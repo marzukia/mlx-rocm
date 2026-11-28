@@ -24,7 +24,7 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/home/andryo/c7flipab")
+sys.path.insert(0, "/home/guest/c7flipab")
 import c7run  # noqa: E402
 
 import mlx.core as mx  # noqa: E402
