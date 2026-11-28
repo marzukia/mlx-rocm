@@ -13,6 +13,7 @@
 #   D2H BW       = N / time    (N bytes across the PCIe link, device -> host)
 # N = 512 MB (saturates both HBM and the PCIe link; well under the 14.53 GB cap).
 import time
+
 import mlx.core as mx
 import numpy as np
 
@@ -45,6 +46,7 @@ def d2d():
 t = tavg(d2d)
 d2d_bw = 2 * N / t / 1e9
 
+
 # --- pure read (sum over N; the write is a small accumulator) ---
 def read():
     s = mx.sum(a)
@@ -72,12 +74,11 @@ mx.eval(dev2)
 
 
 def d2h():
-    h = np.array(dev2)
+    np.array(dev2)
 
 
 t = tavg(d2h)
 d2h_bw = N / t / 1e9
 
-print("BWFLOOR device=0 N=%.0fMB iters=%d" % (N / 1e6, ITERS))
-print("D2D_copy_GB/s=%.2f  READ_GB/s=%.2f  H2D_GB/s=%.2f  D2H_GB/s=%.2f"
-      % (d2d_bw, read_bw, h2d_bw, d2h_bw))
+print(f"BWFLOOR device=0 N={N / 1e6:.0f}MB iters={ITERS}")
+print(f"D2D_copy_GB/s={d2d_bw:.2f}  READ_GB/s={read_bw:.2f}  H2D_GB/s={h2d_bw:.2f}  D2H_GB/s={d2h_bw:.2f}")
