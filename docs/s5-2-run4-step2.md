@@ -2,10 +2,7 @@
 
 The per-step host counter session (step 1) measures the host timeline on a fixed 7-entry
 API surface. All percentages below are of the stock M64 step wall (2695.7 ms p50); the
-10% threshold is 269.6 ms. The in-session walls reproduce the record: L1 2695.7 vs
-recorded 2713.3 (M64 stock), L2 4080.9 vs recorded 4084.6 (M128 stock, p50-all) — the
-recorded +1371.3 ms growth reproduces in-session as +1385.2 ms (0.9% above the recorded
-delta).
+10% threshold is 269.6 ms. The in-session walls reproduce the record: L1 2695.7 vs recorded 2713.3 (M64 stock), L2 4080.9 vs recorded 4084.6 (M128 stock, p50-all) — the recorded +1371.3 ms growth reproduces in-session as +1385.2 ms (0.9% above the recorded delta).
 
 ## Gate (a): the depth delta (L1 M64 → L2 M128, stock, p50 basis)
 
@@ -27,8 +24,7 @@ the GPU execution time and the launch/host time that does not pass the 7 interpo
 entry points. This answers run 3's residue question directly: the stock-env depth growth
 is **not** a shadow/delivery flush or an H2D-copy cost scaling with the growing state —
 neither of those is present in the measured per-step surface at either depth (the 2 GiB
-chunked-async flush pattern from the sanity run appears only in the buffer-resize class,
-not in the decode step windows).
+chunked-async flush pattern from the sanity run appears only in the buffer-resize class, not in the decode step windows).
 
 The secondary copy classes are small and flat with depth (ms/step p50): the per-op
 `hipHostMalloc` 11.7 → 11.8, the blocking D2D 9.6 → 9.6, the blocking D2H 7.5 → 7.8 —

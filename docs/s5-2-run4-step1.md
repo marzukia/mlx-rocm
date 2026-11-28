@@ -1,7 +1,6 @@
 # S5-2 run 4 — step 1: the stock-arm host counter session (sessions, counters, verification)
 
-One flock-held GPU session on guest-a (RX 9070 XT, gfx1201, ROCm 10.1 guest userland),
-back-to-back legs, 15 s clock cadence, session window 12:24:19Z → 12:55:53Z (31.6 min).
+One flock-held GPU session on guest-a (RX 9070 XT, gfx1201, ROCm 10.1 guest userland), back-to-back legs, 15 s clock cadence, session window 12:24:19Z → 12:55:53Z (31.6 min).
 No SDK preload on any leg (run-3 finding: the rocprofiler-SDK preload changes the token
 stream on the C1 wheel). No wheel build; the host cost is measured by a pure-logging
 `LD_PRELOAD` interposer plus the c7run-r4 per-step boundary markers.
