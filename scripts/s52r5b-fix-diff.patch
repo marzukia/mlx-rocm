@@ -1,8 +1,6 @@
-diff --git a/b9tree/mlx/backend/rocm/allocator.cpp b/fixtree/mlx/backend/rocm/allocator.cpp
-index 1414328..fa7b37d 100644
---- a/b9tree/mlx/backend/rocm/allocator.cpp
-+++ b/fixtree/mlx/backend/rocm/allocator.cpp
-@@ -1416,21 +1416,24 @@ static size_t host_shadow_chunk_bytes() {
+--- mlx/backend/rocm/allocator.cpp	2026-11-29 05:24:42.246763466 +1100
++++ mlx/backend/rocm/allocator.cpp	2026-11-29 05:30:07.298842524 +1100
+@@ -1416,21 +1416,24 @@
    return chunk;
  }
  
@@ -40,7 +38,7 @@ index 1414328..fa7b37d 100644
  }();
  
  // run-515 (k3): chunked host-shadow staging copy. Each chunk is issued on its own freshly created stream (hipMemcpyAsync + hipStreamSynchronize) so no chunk inherits a queue with a pending un-retired KFD completion event — the per-chunk queue reset is the hang-avoidance property (run-460).
-@@ -1582,11 +1585,6 @@ void RocmAllocator::flush_all_dirty_shadows() {
+@@ -1582,11 +1585,6 @@
          hipError_t mc = shadow_chunked_copy(buf->data, buf->host_shadow,
                                              buf->size, hipMemcpyHostToDevice);
          g1_check_hip("shadow_chunked_copy H2D (flush_all_dirty_shadows)", mc);
@@ -52,7 +50,7 @@ index 1414328..fa7b37d 100644
          buf->host_dirty = false;
          if (capturing && g_release_shadow)
            buf->shadow_release_pending = true; // T3435: node recorded
-@@ -1748,14 +1746,6 @@ void* Buffer::raw_ptr() {
+@@ -1748,14 +1746,6 @@
    // (run-583: non-deterministic first token across runs, degenerate decode).
    // hipDeviceSynchronize covers every writer stream (the same call the
    // device>=0 branch already made) and is a no-op when the GPU is idle.
