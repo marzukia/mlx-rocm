@@ -1,0 +1,42 @@
+--- /tmp/c7run-orig.py	2026-11-28 23:04:02.856157556 +1100
++++ /tmp/c7run-r4.py	2026-11-28 23:03:52.817266298 +1100
+@@ -167,6 +167,10 @@
+     a = ap.parse_args()
+     MAXTOK = a.maxtok
+     O = a.outdir
++    # S5-2 run 4: per-step CLOCK_MONOTONIC boundary markers (the host-gap
++    # split; additive — no decode-logic change). Off unless the env is set.
++    bnd_path = os.environ.get("C7R4_BOUNDARY_LOG")
++    bnd = open(bnd_path, "w") if bnd_path else None
+     t0 = time.time()
+     log("LOAD-START t0=%.2f tag=%s" % (t0, a.tag))
+     env = {k: os.environ.get(k) for k in
+@@ -224,11 +228,16 @@
+     margins = []
+     maxlogs = []
+     eos_at = None
++    if bnd is not None:
++        bnd.write("DECODE-START %d\n" % time.monotonic_ns())
++        bnd.flush()
+     for i in range(MAXTOK):
++        tb_iter = time.monotonic_ns()
+         lrow = logits if logits.ndim == 1 else logits[0, -1]
+         mx.eval(lrow)
+         ln = np.asarray(mx.astype(lrow, mx.float32))
+         s0 = time.perf_counter()
++        tb_s0 = time.monotonic_ns()
+         nt = int(np.argmax(ln))
+         toks.append(nt)
+         if i < MAXTOK:
+@@ -243,7 +252,11 @@
+         t = mx.array([[nt]])
+         logits = model(t, cache=cache)
+         mx.eval(logits)
++        tb_e = time.monotonic_ns()
+         step_times.append(time.perf_counter() - s0)
++        if bnd is not None:
++            bnd.write("%d %d %d %d\n" % (i, tb_iter, tb_s0, tb_e))
++            bnd.flush()
+     wall = float(sum(step_times))
+     n_out = len(toks) - len(ids)
+     st = np.array(step_times) if step_times else np.array([0.0])
