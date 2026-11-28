@@ -26,26 +26,26 @@
 #            named defect (t3621, reproduced 2x) — the MD5 line is what
 #            the gate reads
 set -uo pipefail
-O=/home/andryo/s52r4
-PY=/home/andryo/venv-ar/bin/python
-LIB=/home/andryo/venv-ar/lib/python3.14/site-packages/mlx/lib/libmlx.so
+O=/home/guest/s52r4
+PY=/home/guest/venv-ar/bin/python
+LIB=/home/guest/venv-ar/lib/python3.14/site-packages/mlx/lib/libmlx.so
 SMI=/opt/rocm/bin/rocm-smi
-HP=/home/andryo/s52r4/hostprobe.so
-C7=/home/andryo/c7flipab/c7run-r4.py
+HP=/home/guest/s52r4/hostprobe.so
+C7=/home/guest/c7flipab/c7run-r4.py
 mkdir -p $O
-exec 9>/home/andryo/gpu.lock
+exec 9>/home/guest/gpu.lock
 flock -w 300 9 || { echo "S52R4-LOCK-FAIL $(date -u +%FT%TZ)"; exit 1; }
 echo "S52R4-START $(date -u +%FT%TZ)"
 fuser /dev/kfd 2>/dev/null && { echo "S52R4-KFD-BUSY-ABORT $(date -u +%FT%TZ)"; flock -u 9; exit 1; }
 
 echo "PROV venv-ar lib md5=$(md5sum $LIB | cut -d' ' -f1)"
-echo "PROV venv-ar dist-info=$(ls /home/andryo/venv-ar/lib/python3.14/site-packages/ | grep -a 'mlx-0.32.3' | head -1)"
-echo "PROV model sha256=$(sha256sum /home/andryo/models/Qwen3.8-27B-Q2_K-plain.gguf | cut -d' ' -f1)"
-echo "PROV prompt bytes=$(wc -c < /home/andryo/d500x-20261115/prompt.oneline)"
-echo "PROV prompt sha256=$(sha256sum /home/andryo/d500x-20261115/prompt.oneline | cut -d' ' -f1)"
+echo "PROV venv-ar dist-info=$(ls /home/guest/venv-ar/lib/python3.14/site-packages/ | grep -a 'mlx-0.32.3' | head -1)"
+echo "PROV model sha256=$(sha256sum /home/guest/models/Qwen3.8-27B-Q2_K-plain.gguf | cut -d' ' -f1)"
+echo "PROV prompt bytes=$(wc -c < /home/guest/d500x-20261115/prompt.oneline)"
+echo "PROV prompt sha256=$(sha256sum /home/guest/d500x-20261115/prompt.oneline | cut -d' ' -f1)"
 echo "PROV shim md5=$(md5sum $HP | cut -d' ' -f1)"
 echo "PROV c7run-r4 md5=$(md5sum $C7 | cut -d' ' -f1)"
-echo "PROV c7run-orig md5=$(md5sum /home/andryo/c7flipab/c7run.py | cut -d' ' -f1)"
+echo "PROV c7run-orig md5=$(md5sum /home/guest/c7flipab/c7run.py | cut -d' ' -f1)"
 
 smi_vram() { $SMI --showmeminfo vram --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys; print(int(json.load(sys.stdin)["card0"]["VRAM Total Used Memory (B)"]))' 2>/dev/null; }
 clock_read() {
@@ -113,7 +113,7 @@ run_leg() {  # $1=tag $2=timeout_s $3=maxtok rest=env assignments only
       sleep 15
     done ) > $O/$tag.clock 2>&1 &
   local ck=$!
-  ( cd /home/andryo/c7flipab && env -u MLX_ROCM_RELEASE_SHADOW "$@" timeout $to $PY $C7 --tag $tag --outdir $O --maxtok $maxtok > $O/$tag.log 2>&1 )
+  ( cd /home/guest/c7flipab && env -u MLX_ROCM_RELEASE_SHADOW "$@" timeout $to $PY $C7 --tag $tag --outdir $O --maxtok $maxtok > $O/$tag.log 2>&1 )
   local rc=$?
   kill $ck 2>/dev/null; wait $ck 2>/dev/null
   kfd_wait
