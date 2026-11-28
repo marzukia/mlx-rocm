@@ -38,6 +38,11 @@ target-version = "py311"
 # bench/mtp-bench{3,5,6}.py, bench/mtp-bench3-side.py, bench/mtp-bench6-phase.py + bench/g1-t3-parts.py = as-run guest bench harness (run-612/run-631, audit run-638; mtp-bench3-side.py = the as-run fused-arm bench of the PR3-HYBRID 80.93 tok/s wheel; mtp-bench6.py = the K=3 arm, t1224/t1225; mtp-bench6-phase.py = the K=3 phase-timing harness, mtp-fix-round2, md5 608a7770); kept byte-identical to as-run evidence; excluded.
 extend-exclude = [
     "np-rca-*.py",
+    # S5-2 run-3 as-run trace harness (deployed byte-identical to guest-a; the
+    # per-call/per-layer window harness + the containment-tree attributor).
+    "scripts/s52trd.py",
+    "scripts/s52trd-smoke.py",
+    "scripts/s52trd-attribute.py",
     "bench/mtp-bench3.py",
     "bench/mtp-bench3-side.py",
     "bench/mtp-bench5.py",

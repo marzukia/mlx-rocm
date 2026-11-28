@@ -48,6 +48,9 @@ def bucketize(lab):
         return "EMBED"
     if name == "LMHEAD":
         return "LMHEAD"
+    if kind == "G" and name == "?":
+        return "GEMM_OTHER"  # the unlabeled KQLinear calls (the MLP class
+        # in the trd3c harness; labeled in the trd3d harness)
     base = name.split(".", 1)[0]
     role = name.split(".", 1)[1]
     if kind == "G":
@@ -108,20 +111,67 @@ def main():
             nsteps = max(nsteps, int(lab[2].split("|")[1]) + 1)
     steady = list(range(WARMUP, nsteps)) if nsteps > WARMUP else list(range(nsteps))
 
+    # The .win file is in COMPLETION order, not start order (a layer
+    # window row is written when the layer finishes, after its children's
+    # rows, yet its t0 is the earliest) -- so a bisection over file-order
+    # t0s is invalid. Build a proper containment tree per step and use
+    # each window's exclusive span: segment list (start, end, lab) that
+    # partitions [step.t0, step.t1] such that a kernel at time s lands
+    # in the span of the innermost window containing s.
+    seg_by_step = []
+    for i in range(len(swins)):
+        st0, st1 = swins[i]
+        wl = [(st0, st1, "S|%d" % i)]
+        for (a, b, lab) in wins:
+            if lab.startswith("S|"):
+                continue
+            if a >= st0 - 1e-9 and b <= st1 + 1e-9:
+                wl.append((a, b, lab))
+        wl.sort(key=lambda w: (w[0], -w[1]))  # left-to-right sweep
+        segs = []
+
+        def emit(node):
+            a, b, lab = node[0], node[1], node[2]
+            cur = a
+            for c in sorted(node[3], key=lambda x: x[0]):  # time-ascending
+                segs.append((cur, c[0], lab))
+                emit(c)
+                cur = c[1]
+            segs.append((cur, b, lab))
+
+        stack = []
+        roots = []
+        for w in wl:
+            node = [w[0], w[1], w[2], []]
+            # pop windows that finished before this one started
+            while stack and stack[-1][1] < w[0] + 1e-9:
+                stack.pop()
+            if stack:
+                stack[-1][3].append(node)  # innermost active window = parent
+            else:
+                roots.append(node)
+            stack.append(node)
+        for r_ in roots:  # the S root (smallest t0, processed first)
+            emit(r_)
+        seg_by_step.append(segs)
+    seg_start_by_step = [[g[0] for g in segs] for segs in seg_by_step]
+
+    def window_of(step, s):
+        segs = seg_by_step[step]
+        jdx = bisect.bisect_right(seg_start_by_step[step], s + 1e-9) - 1
+        if jdx >= 0 and segs[jdx][1] >= s - 1e-9:
+            return segs[jdx][2]
+        return "S|%d" % step  # a kernel inside the step but in no sub-window
+
     names = {}
     per_call = {}      # (lab, step) -> [ms, n]
     per_step_bucket = {}  # step -> {bucket -> ms}
+    gap_ms = [0.0] * max(0, len(swins) - 1)  # one gap between each pair of steps
+    gap_names = {}
+    gap_tail = 0.0
+    gap_tail_names = {}
     for s, dur, name in rows:
         names[name] = names.get(name, 0) + dur
-        idx = bisect.bisect_right(t0s, s + 1e-9) - 1
-        lab = None
-        while idx >= 0:
-            if t1s[idx] >= s - 1e-9:
-                lab = wins[idx][2]
-                break
-            idx -= 1
-        if lab is None:
-            lab = "U"
         # step mapping
         jdx = bisect.bisect_right(sw0, s + 1e-9) - 1
         step = None
@@ -131,9 +181,22 @@ def main():
                 break
             jdx -= 1
         if step is None:
-            continue  # prefill / load-phase kernel
-        if lab.startswith("S|"):
-            continue  # the step window itself carries no kernel (innermost rule)
+            # inter-step gap: gap index = the last step that ended before
+            # s; the gap region is [step_gi end, step_gi+1 start). The
+            # C1 kquant_file gemm executes outside the per-call eval
+            # window and lands here (overlapping the inter-step host
+            # time). gi == -1 -> prefill / load phase (skipped).
+            gi = bisect.bisect_left(sw1, s - 1e-9) - 1
+            if gi >= 0 and gi + 1 < len(swins):
+                if s < sw0[gi + 1] + 1e-9:  # between step gi end and step gi+1 start
+                    gap_ms[gi] += dur
+                    gap_names[name] = gap_names.get(name, 0) + dur
+                # else: unreachable (the step mapping would have caught it)
+            elif gi >= 0:  # tail after the last step: the deferred-work region
+                gap_tail += dur
+                gap_tail_names[name] = gap_tail_names.get(name, 0) + dur
+            continue  # prefill / load-phase / gap / tail kernel
+        lab = window_of(step, s)
         per_call[(lab, step)] = [
             per_call.get((lab, step), [0.0, 0])[0] + dur,
             per_call.get((lab, step), [0, 0])[1] + 1,
@@ -196,6 +259,21 @@ def main():
             out["wall_" + cls]["gpu_share_of_wall_pct"] = round(
                 100.0 * (tot / nb) / out["wall_" + cls]["mean_ms"], 2)
         out["buckets_" + cls] = buckets
+    if gap_ms:
+        out["gap"] = {
+            "n_gaps": len(gap_ms),
+            "ms_per_gap_mean": round(sum(gap_ms) / max(1, len(gap_ms)), 3),
+            "ms_total": round(sum(gap_ms), 1),
+            "top_kernels_ms": [
+                {"name": k[:80], "ms": round(v, 1)}
+                for k, v in sorted(gap_names.items(), key=lambda kv: -kv[1])[:8]
+            ],
+            "tail_ms": round(gap_tail, 1),
+            "tail_top_kernels_ms": [
+                {"name": k[:80], "ms": round(v, 1)}
+                for k, v in sorted(gap_tail_names.items(), key=lambda kv: -kv[1])[:5]
+            ],
+        }
     print(json.dumps(out, indent=1))
 
 

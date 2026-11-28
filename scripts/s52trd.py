@@ -81,36 +81,49 @@ def patch_classes():
 def labelize(model):
     tmod = model.model
     LABEL[id(model.lm_head)] = "LMHEAD"
+    LIDX = {}
+    for i, layer in enumerate(tmod.layers):
+        LIDX[id(layer)] = i
+    # The per-layer windows must patch the class-level __call__: both layer
+    # classes (qwen3_5.DecoderLayer and c7run.FullLayer64) define their OWN
+    # __call__ in the class namespace, so a type-level call finds it and
+    # NEVER consults the instance dict -- the instance-level
+    # layer.__call__ = wc of the first session silently never fired
+    # (zero L| windows in the .win file; 26240 = 64 x 410 windows).
+    from mlx_lm.models.qwen3_5 import DecoderLayer as _DL
+    for cls in (_DL, c7run.FullLayer64):
+        oc = cls.__call__  # the class-level (Python) __call__
+
+        def wc(self, *a, _o=oc, **kw):
+            i = LIDX.get(id(self), -1)
+            lab = "L|L%02d.%s" % (
+                i, "GDN" if getattr(self, "is_linear", False) else "ATTN")
+            if not TRACING:
+                return _o(self, *a, **kw)
+            t0 = time.monotonic()
+            y = _o(self, *a, **kw)
+            mx.eval(y)
+            t1 = time.monotonic()
+            wlog(t0, t1, lab)
+            return y
+
+        cls.__call__ = wc
     for i, layer in enumerate(tmod.layers):
         if getattr(layer, "is_linear", False):
             la = layer.linear_attn
             LABEL[id(la.in_proj_qkv)] = "L%02d.gdn_qkv" % i
             LABEL[id(la.in_proj_z)] = "L%02d.gdn_z" % i
             LABEL[id(la.out_proj)] = "L%02d.gdn_out" % i
-            llab = "L|L%02d.GDN" % i
         else:
             sa = layer.self_attn
             LABEL[id(sa.q_proj)] = "L%02d.attn_q" % i
             LABEL[id(sa.k_proj)] = "L%02d.attn_k" % i
             LABEL[id(sa.v_proj)] = "L%02d.attn_v" % i
             LABEL[id(sa.o_proj)] = "L%02d.attn_o" % i
-            llab = "L|L%02d.ATTN" % i
-        LABEL[id(layer.mlp.gate_proj)] = "L%02d.mlp_g" % i
-        LABEL[id(layer.mlp.up_proj)] = "L%02d.mlp_u" % i
-        LABEL[id(layer.mlp.down_proj)] = "L%02d.mlp_d" % i
-        orig = layer.__call__
-
-        def wc(*a, _o=orig, _l=llab, **kw):
-            if not TRACING:
-                return _o(*a, **kw)
-            t0 = time.monotonic()
-            y = _o(*a, **kw)
-            mx.eval(y)
-            t1 = time.monotonic()
-            wlog(t0, t1, _l)
-            return y
-
-        layer.__call__ = wc
+        mlp = layer.mlp
+        LABEL[id(mlp.gate_proj)] = "L%02d.mlp_g" % i
+        LABEL[id(mlp.up_proj)] = "L%02d.mlp_u" % i
+        LABEL[id(mlp.down_proj)] = "L%02d.mlp_d" % i
 
 
 def main():
@@ -136,7 +149,20 @@ def main():
 
     patch_classes()
     mx.random.seed(42)
-    model = c7run.build(weights, mtp_on=False)
+    # The c7run main() build sequence, replicated exactly: the mtp_on=True
+    # attempt (which allocates the MTP module, consumes RNG, and fails at
+    # the first weight key) then the mtp_on=False build. Replicating the
+    # failed attempt matters: the freed MTP buffers change the allocator
+    # reuse pattern of the real build (the wheel's load-bearing zeros()
+    # fill class, run-2 RCA) and a different build order diverges the
+    # token stream from token 0 (the named md5 mismatch of the first
+    # session: eb4aa060 vs 387b252b). The per-call instrumentation is
+    # TRACING-off (passthrough) during prefill, so the first token must
+    # match if this sequence is replicated.
+    try:
+        model = c7run.build(weights, mtp_on=True)
+    except KeyError:
+        model = c7run.build(weights, mtp_on=False)
     labelize(model)
     mx.eval([p for p in model.parameters()])
     print("BUILD-OK mtp_on=False n_layers=%d" %
