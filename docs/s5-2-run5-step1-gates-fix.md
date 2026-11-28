@@ -1,7 +1,6 @@
 # S5-2 run 5b step 1: the pre-leg gates + the exact-fix read + the fix diff
 
-RUN 5b of s5-2 (the per-op sync-wait fix leg), continuing the leg wall-killed
-mid mechanism-read. State of record: the step-0 box-state ledger + the step-1
+RUN 5b of s5-2 (the per-op sync-wait fix leg), continuing the leg wall-killed mid mechanism-read. State of record: the step-0 box-state ledger + the step-1
 mechanism read + the step-2 58x census (both arms, 16 steps each, matched-clock
 legs).
 
@@ -56,14 +55,8 @@ sync itself?** — **NO.** Read from the WIP tree of record:
   sync.
 
 So the env does not remove the wait — it changes the pinned-shadow lifecycle,
-which changes the KFD completion-event retirement on the runtime-internal
-delivery stream that the (unconditional) sync waits on. The census's verdict
-holds and is now mechanism-complete: **the per-op wait is a KFD completion-
-event retirement latency on the runtime delivery stream (the single tracked
-stream 0x3e54a6b0, pending on both arms — 32,640 vs 26,304 slow syncs/leg),
-and the stock vs shadow difference is a wait-semantics difference, not a
-pending-work difference.** Stock: the pinned shadow stays allocated for the
-buffer lifetime → the async-copy completion event is not promptly retired
+which changes the KFD completion-event retirement on the runtime-internal delivery stream that the (unconditional) sync waits on. The census's verdict holds and is now mechanism-complete: **the per-op wait is a KFD completion-
+event retirement latency on the runtime delivery stream (the single tracked stream 0x3e54a6b0, pending on both arms — 32,640 vs 26,304 slow syncs/leg), and the stock vs shadow difference is a wait-semantics difference, not a pending-work difference.** Stock: the pinned shadow stays allocated for the buffer lifetime → the async-copy completion event is not promptly retired
 (the gfx1201 property) → every per-op hipDeviceSynchronize waits ~952 µs.
 RELEASE: the hipFreeHost after the H2D completion forces the driver to retire
 the event → the next sync returns in ~16 µs. (27,045 fresh hipHostMallocs/
@@ -98,8 +91,7 @@ library, the env unset) keeps the stock semantics exactly.
 Gate-4 check: the fix removes the per-op wait **without breaking semantics**
 (the shadow arm proves it, bit-identical md5 on this vehicle) — gate 4 does
 **not** fire; the OP-stance default-flip item [the t3621 config lever] is
-subsumed: the default flip IS the mechanism-backed presentation of that lever,
-and the A/B below measures it.
+subsumed: the default flip IS the mechanism-backed presentation of that lever, and the A/B below measures it.
 
 ## 4. The gate-2 build + the gate-3 A/B (see the step-2 doc for the ledger)
 

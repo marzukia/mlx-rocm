@@ -5,8 +5,7 @@
 - Fix diff (scripts/s52r5b-fix-diff.patch, allocator.cpp only, 3 hunks):
   `g_release_shadow` **default ON** (the T3434 release-on-completion path is
   the default; `MLX_ROCM_RELEASE_SHADOW=0` = stock legacy, `=1` = explicit on)
-  + the R5 probe hunk removed (the WIP diff's own note: "reverted before the
-  run-5 gate build").
+  + the R5 probe hunk removed (the WIP diff's own note: "reverted before the run-5 gate build").
 - Tree of record restored on the box (b9cb137 + the WIP diff of record,
   allocator md5 35d32ec6), the fix diff applied (patch rc=0, probe lines 0,
   the default-flip line present), `touch` of the edited TU, then
@@ -28,8 +27,7 @@
 - **Behavioral confirmation of the built lib** (the interposer, the 16-token
   smoke): the fix lib does 7,428 `hipFreeHost` (the release churn) vs 0 in
   stock, the probe strings absent from the lib, the md5 of the 16-token leg
-  bit-identical to the control smoke (3848086972…). **The built lib is
-  behaviorally the release path.**
+  bit-identical to the control smoke (3848086972…). **The built lib is behaviorally the release path.**
 
 ## 2. The gate-3 A/B (matched-clock, order-swappable, flock-held, box clean pre / inter-leg / post)
 
@@ -76,8 +74,7 @@ box clean before the successful dispatch). Order: control-first (samval-first).
    (P2 terminal: "shadow 1.71x faster but segfaulted rc=139 in the
    post-decode artifact tail") surfacing on the 9B vehicle — in THIS build.
    The census shadow (the venv-ar lib + env-gated, the same code path)
-   completed the 64-token leg clean (298.4 s). The build-vs-box-state
-   attribution is OPEN (the same source path, a different build: the 11-27
+   completed the 64-token leg clean (298.4 s). The build-vs-box-state attribution is OPEN (the same source path, a different build: the 11-27
    venv-ar build vs the 11-28 2.7-min fix build — or a box-state
    dependency); it is a named residue for RUN-6.
 
@@ -101,12 +98,7 @@ either arm, contradicting the "16.4 µs per call" figure). The 58× (run-4:
 fewer in-step device syncs) and (ii) the average per-call duration within
 the shared 1–5 ms class (957 µs vs 25.6 µs — the stock arm's distribution
 has a long heavy tail the release arm's does not). The per-call 952 µs vs
-16.4 µs figure was the per-step total divided by a fixed sync count — a
-division artifact. The named finding stands in its corrected form: **the
-per-step sync-wait class is the lever (984 ms → 16.1 ms, 61×), the per-call
-wait is a shared 1–5 ms class, and the per-step count is 39% lower under
-release.** (The 16-token smoke showed the same: 34 672 vs 21 616 dqs, the
-same 1.60× count ratio.)
+16.4 µs figure was the per-step total divided by a fixed sync count — a division artifact. The named finding stands in its corrected form: **the per-step sync-wait class is the lever (984 ms → 16.1 ms, 61×), the per-call wait is a shared 1–5 ms class, and the per-step count is 39% lower under release.** (The 16-token smoke showed the same: 34 672 vs 21 616 dqs, the same 1.60× count ratio.)
 
 ## 4. The state-dependence record (the box state, on the record)
 
