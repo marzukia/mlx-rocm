@@ -60,6 +60,19 @@ static __inline long long hp_now(void) {
 
 static __thread int t_in_blocking = 0;
 
+// Resolve the real implementation. During the runtime's own init some hip
+// entry points are called before RTLD_NEXT has bound them; the dlopen
+// fallback both loads the runtime library if needed and resolves the symbol.
+static void *resolve(const char *name) {
+  void *r = dlsym(RTLD_NEXT, name);
+  if (r)
+    return r;
+  void *h = dlopen("libamdhip64.so.7", RTLD_LAZY | RTLD_LOCAL);
+  if (h)
+    r = dlsym(h, name);
+  return r;
+}
+
 static void hp_rec(const char *name, const char *kind, unsigned long long n,
                    int rc, long long dur, const char *extra, int nested) {
   if (!g_on || !g_log)
@@ -71,13 +84,17 @@ static void hp_rec(const char *name, const char *kind, unsigned long long n,
 static const char *kmap(int kind) {
   switch (kind) {
   case 0:
-    return "H2D"; // hipMemcpyHostToDevice
-  case 1:
-    return "D2H"; // hipMemcpyDeviceToHost
+    return "HH"; // hipMemcpyHostToHost = 0 (the hip enum is offset by one
+  case 1:            // vs the cuda one: hipMemcpyHostToDevice = 1)
+    return "H2D"; // hipMemcpyHostToDevice = 1
   case 2:
-    return "DD";
+    return "D2H"; // hipMemcpyDeviceToHost = 2
+  case 3:
+    return "DD"; // hipMemcpyDeviceToDevice = 3
+  case 4:
+    return "DEF"; // hipMemcpyDefault = 4
   default:
-    return "HH";
+    return "UNK";
   }
 }
 
@@ -86,7 +103,7 @@ typedef int (*fn_mcpy)(void *, const void *, size_t, int);
 int hipMemcpy(void *dst, const void *src, size_t n, int kind) {
   static fn_mcpy real = NULL;
   if (!real)
-    real = (fn_mcpy)dlsym(RTLD_NEXT, "hipMemcpy");
+    real = (fn_mcpy)resolve("hipMemcpy");
   if (!real)
     return -1;
   if (!g_on)
@@ -107,7 +124,7 @@ int hipMemcpyAsync(void *dst, const void *src, size_t n, int kind,
                    void *stream) {
   static fn_mcpy_async real = NULL;
   if (!real)
-    real = (fn_mcpy_async)dlsym(RTLD_NEXT, "hipMemcpyAsync");
+    real = (fn_mcpy_async)resolve("hipMemcpyAsync");
   if (!real)
     return -1;
   if (!g_on)
@@ -126,7 +143,7 @@ typedef int (*fn_sync)(void *);
 int hipStreamSynchronize(void *stream) {
   static fn_sync real = NULL;
   if (!real)
-    real = (fn_sync)dlsym(RTLD_NEXT, "hipStreamSynchronize");
+    real = (fn_sync)resolve("hipStreamSynchronize");
   if (!real)
     return -1;
   if (!g_on)
@@ -141,9 +158,9 @@ int hipStreamSynchronize(void *stream) {
 }
 
 int hipDeviceSynchronize(void) {
-  static fn_sync real = NULL;
+  static int (*real)(void) = NULL;
   if (!real)
-    real = (fn_sync)dlsym(RTLD_NEXT, "hipDeviceSynchronize");
+    real = (int (*)(void))resolve("hipDeviceSynchronize");
   if (!real)
     return -1;
   if (!g_on)
@@ -160,7 +177,7 @@ typedef int (*fn_hostmalloc)(void **, size_t, unsigned int);
 int hipHostMalloc(void **ptr, size_t size, unsigned int flags) {
   static fn_hostmalloc real = NULL;
   if (!real)
-    real = (fn_hostmalloc)dlsym(RTLD_NEXT, "hipHostMalloc");
+    real = (fn_hostmalloc)resolve("hipHostMalloc");
   if (!real)
     return -1;
   if (!g_on)
@@ -176,7 +193,7 @@ typedef int (*fn_hostfree)(void *);
 int hipHostFree(void *ptr) {
   static fn_hostfree real = NULL;
   if (!real)
-    real = (fn_hostfree)dlsym(RTLD_NEXT, "hipHostFree");
+    real = (fn_hostfree)resolve("hipHostFree");
   if (!real)
     return -1;
   if (!g_on)
@@ -192,7 +209,7 @@ typedef int (*fn_streamcreate)(void **, unsigned int);
 int hipStreamCreate(void **ps, unsigned int flags) {
   static fn_streamcreate real = NULL;
   if (!real)
-    real = (fn_streamcreate)dlsym(RTLD_NEXT, "hipStreamCreate");
+    real = (fn_streamcreate)resolve("hipStreamCreate");
   if (!real)
     return -1;
   if (!g_on)

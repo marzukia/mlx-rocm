@@ -15,7 +15,9 @@
 #                 carries the logits-row D2H readback)
 #   h2d_sync    = blocking hipMemcpy H2D (count / bytes / duration — the
 #                 duration IS the transfer, the small-copy flush path)
-#   h2d_async   = hipMemcpyAsync H2D (count / bytes; the per-100 MB-chunk
+#   h2d_async   = hipMemcpyAsync H2D-or-DD (count / bytes; the per-100 MB-chunk
+#                 flush; the kind is run-dependent H2D/D2D = the is_managed
+#                 state of the buffer, same code path)
 #                 flush path; the transfer time is the matching same-
 #                 stream hipStreamSynchronize — attributed below)
 #   sync_other  = the stream/device sync duration NOT attributed to a
@@ -87,7 +89,7 @@ def step_chunks(steps, ev):
                 key = extra
                 prior = last_sync.get(key, -1)
                 has_async = any(
-                    x[1] == "hipMemcpyAsync" and x[2] == "H2D" and
+                    x[1] == "hipMemcpyAsync" and x[2] in ("H2D", "DD") and
                     (x[7] == 0) and x[6] == key and prior < x[0] < ts
                     for x in in_step)
                 if has_async:
@@ -109,7 +111,12 @@ def step_chunks(steps, ev):
                 c["h2d_sync_n"] += 1
                 c["h2d_sync_b"] += n
                 c["h2d_sync_ms"] += dur / 1e6
-            elif name == "hipMemcpyAsync" and kind == "H2D":
+            elif name == "hipMemcpyAsync" and kind in ("H2D", "DD"):
+                # the flush class: the dirty-shadow flush is 21x100 MB
+                # chunked per fresh stream; the kind is run-dependent
+                # (hipMemcpyHostToDevice when the buffer is not managed,
+                # hipMemcpyDeviceToDevice when it is unified/managed —
+                # observed both on the stock wheel, same code path)
                 c["h2d_async_n"] += 1
                 c["h2d_async_b"] += n
             elif name in ("hipStreamSynchronize", "hipDeviceSynchronize"):
@@ -132,7 +139,7 @@ def step_chunks(steps, ev):
             c["gap_h2d_b"] = sum(
                 x[3] for x in g
                 if x[7] == 0 and x[1] in ("hipMemcpy", "hipMemcpyAsync")
-                and x[2] == "H2D")
+                and x[2] in ("H2D", "DD"))
             c["gap_sync_ms"] = sum(
                 x[5] for x in g
                 if x[7] == 0 and x[1] in
