@@ -1,0 +1,69 @@
+diff --git a/b9tree/mlx/backend/rocm/allocator.cpp b/fixtree/mlx/backend/rocm/allocator.cpp
+index 1414328..fa7b37d 100644
+--- a/b9tree/mlx/backend/rocm/allocator.cpp
++++ b/fixtree/mlx/backend/rocm/allocator.cpp
+@@ -1416,21 +1416,24 @@ static size_t host_shadow_chunk_bytes() {
+   return chunk;
+ }
+ 
+-// T3434 (pool fix, release-on-completion): with MLX_ROCM_RELEASE_SHADOW=1 the
+-// pinned host shadow is freed at H2D completion (the flush paths below), so the
+-// driver memfd arena (system Shmem) does not hold weight bytes for the buffer
+-// lifetime. The next D2H need re-allocates via ensure_host_shadow. Default off
+-// = stock behavior (the unpatched control arm runs this lib with the env unset
+-// or with the pre-patch lib).
++// T3434 (pool fix, release-on-completion) + R5B (run 5b): the pinned host
++// shadow is freed at H2D completion (the flush paths below), so the driver
++// memfd arena (system Shmem) does not hold weight bytes for the buffer
++// lifetime; the next D2H need re-allocates via ensure_host_shadow. R5B: the
++// release-on-completion path is DEFAULT ON. It is the fast-wait path: the
++// hipFreeHost after the H2D completion forces the KFD completion event on the
++// runtime delivery stream to retire (the gfx1201 property: async-copy
++// completion events are not retired promptly); stock (hold the shadow for the
++// buffer lifetime) leaves the event pending and every per-op
++// hipDeviceSynchronize (the raw_ptr read path) waits on it (~952us per call
++// vs ~16us; the run-5 census: the single tracked delivery stream pending on
++// both arms, a wait-semantics difference). MLX_ROCM_RELEASE_SHADOW=0 selects
++// the stock (legacy, hold-shadow) behavior; =1 is explicit on.
+ static bool g_release_shadow = [] {
+   const char* e = getenv("MLX_ROCM_RELEASE_SHADOW");
+-  return e != nullptr && e[0] == '1';
+-}();
+-
+-// R5 diagnostic probe (temporary; reverted before the run-5 gate build)
+-static bool g_r5probe = [] {
+-  const char* e = getenv("R5_PROBE");
+-  return e != nullptr && e[0] == '1';
++  if (e != nullptr)
++    return e[0] == '1';
++  return true; // R5B: default on (the T3434 release-on-completion path)
+ }();
+ 
+ // run-515 (k3): chunked host-shadow staging copy. Each chunk is issued on its own freshly created stream (hipMemcpyAsync + hipStreamSynchronize) so no chunk inherits a queue with a pending un-retired KFD completion event — the per-chunk queue reset is the hang-avoidance property (run-460).
+@@ -1582,11 +1585,6 @@ void RocmAllocator::flush_all_dirty_shadows() {
+         hipError_t mc = shadow_chunked_copy(buf->data, buf->host_shadow,
+                                             buf->size, hipMemcpyHostToDevice);
+         g1_check_hip("shadow_chunked_copy H2D (flush_all_dirty_shadows)", mc);
+-        if (g_r5probe) {
+-          fprintf(stderr, "[R5F] size=%zu ptr=%p cap=%d\n", buf->size,
+-                  buf->data, (int)capturing);
+-          fflush(stderr);
+-        }
+         buf->host_dirty = false;
+         if (capturing && g_release_shadow)
+           buf->shadow_release_pending = true; // T3435: node recorded
+@@ -1748,14 +1746,6 @@ void* Buffer::raw_ptr() {
+   // (run-583: non-deterministic first token across runs, degenerate decode).
+   // hipDeviceSynchronize covers every writer stream (the same call the
+   // device>=0 branch already made) and is a no-op when the GPU is idle.
+-  if (rocm::g_r5probe) {
+-    static long r5p_n = 0;
+-    int r5_dq = hipStreamQuery(nullptr);
+-    fprintf(stderr, "[R5P] %ld size=%zu hv=%d ptr=%p sh=%d dq=%d\n",
+-            r5p_n++, cbuf.size, (int)host_visible, cbuf.data,
+-            (int)(cbuf.host_shadow != nullptr), r5_dq);
+-    fflush(stderr);
+-  }
+   G1_HL_SYNC("hipDeviceSynchronize (raw_ptr)", hipDeviceSynchronize(), "raw_ptr");
+ 
+   if (host_visible) {
