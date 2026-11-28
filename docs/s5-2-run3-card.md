@@ -11,9 +11,7 @@
 - One flock-held GPU session on guest-a (C1-only wheel, lib `e377b26f`
   re-verified; model sha `3b8d3c60…`; env `MLX_KQFILE_MMQ_M1=1` +
   `MLX_ROCM_RELEASE_SHADOW=1`), rocprofiler-SDK 7.2.4 CSV kernel trace,
-  harness per-call/per-layer/per-step monotonic windows (containment-tree
-  innermost attribution, synthetic-tested). M64 (64 steps) + M128 (128 steps,
-  steady ≥100). c7run model glue imported byte-for-byte.
+  harness per-call/per-layer/per-step monotonic windows (containment-tree innermost attribution, synthetic-tested). M64 (64 steps) + M128 (128 steps, steady ≥100). c7run model glue imported byte-for-byte.
 - Controls for the named md5 check: CTRL-A (stock, no SDK, plain c7run) and
   CTRL-C (shadow+SDK, plain c7run).
 - Data of record: step 1 (sessions, md5s, wall), analysis: step 2 (table).
@@ -22,8 +20,7 @@
 
 1. **Wall flat in the profiled shadow arm**: M64 1859.6ms p50 → M128 1864.0ms
    p50 (+4.4ms). The stock record (2713.3→4084.6ms mean, +1371.3ms) does not
-   reproduce under shadow+SDK (CTRL-C 1832ms vs CTRL-A 2551ms, 1.4× class
-   gap — the shadow arm executes less H2D copy work).
+   reproduce under shadow+SDK (CTRL-C 1832ms vs CTRL-A 2551ms, 1.4× class gap — the shadow arm executes less H2D copy work).
 2. **Per-bucket flatness (ms/step, steady)**: GEMM_OTHER(MLP) 980.7→980.6
    (52.7% of wall), GDN_GEMM 609.8→609.8 (32.8%), ATTN_GEMM 139.7→139.5
    (7.5%), LMHEAD 43.4→43.4 (2.3%), GDN/ATTN_COMP <0.2, EMBED <0.02. All

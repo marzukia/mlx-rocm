@@ -48,17 +48,14 @@ steps ≥100 (M128) per the WARMUP=100 record convention.
 
 Record (S5-2 run-2, stock env): M64 `387b252b…`, M128 `23558e8f…`.
 Profiled harness (trd3c): M64 `eb4aa060…`, M128 `04e6f601…` — token-0 divergence
-(240691 vs 161122). Determinism within the profiled vehicle holds (trd3 ≡ trd3b,
-and trd3c M128 ≡ trd3b M128).
+(240691 vs 161122). Determinism within the profiled vehicle holds (trd3 ≡ trd3b, and trd3c M128 ≡ trd3b M128).
 
 RCA by controls (this run): CTRL-A (stock, no SDK, plain c7run) = `387b252b` —
 the vehicle reproduces the record bit-exactly, so the harness build sequence
 (seed 42, mtp_on True→False, FullLayer64) is neutral. CTRL-C (shadow + SDK,
 plain c7run, no harness) = `5382c838` — diverges without any harness
 instrumentation present. **Named cause: the rocprofiler-SDK preload changes the
-token stream on the C1 wheel** (S4(1)'s bit-invariance holds for the venv-ar
-wheel / no-SDK control, not for the SDK-instrumented C1 vehicle). Both legs of
-the trd3c run are self-consistent (same vehicle, same SDK, same env), which is
+token stream on the C1 wheel** (S4(1)'s bit-invariance holds for the venv-ar wheel / no-SDK control, not for the SDK-instrumented C1 vehicle). Both legs of the trd3c run are self-consistent (same vehicle, same SDK, same env), which is
 what the per-bucket delta requires; absolute md5 comparison against the record is
 not valid for the profiled legs.
 
@@ -86,12 +83,10 @@ confirmed in step 2 by the per-bucket flatness.
    attributor builds a per-step containment tree (left-to-right sweep) and uses
    each window's exclusive span, so the innermost-window rule is exact
    (synthetic-tested, `SYNTH-PASS`).
-2. The big mmq gemm kernels execute asynchronously **outside** the per-call eval
-   windows (deferred delivery under the shadow regime): inter-step gap +
+2. The big mmq gemm kernels execute asynchronously **outside** the per-call eval windows (deferred delivery under the shadow regime): inter-step gap +
    warmup-phase carry the remainder. Per-bucket totals in step 2 attribute
    kernels by execution time (in-window); gap/tail are reported separately
-   (≈0.0ms/step — the deferred work overlaps the warmup phase, not the steady
-   inter-step gaps).
+   (≈0.0ms/step — the deferred work overlaps the warmup phase, not the steady inter-step gaps).
 3. `G|?` windows (195/step = 65 layers × 3 MLP projections; the trd3c harness
    predates the MLP label fix, commit after this doc) map 1:1 to the MLP class
    and are reported as `GEMM_OTHER (MLP)`.

@@ -30,8 +30,7 @@ Deltas are all <0.25ms (≤0.15%), i.e. flat to measurement noise
    the depth-dependent attention (sdpa over 17 full-attn layers + the
    FullLayer64) contributes 0.04ms/step inside the layer windows and its
    gemm projections 7.5% of the step — both flat, because the M=1 attention
-   query is a single row and the kernel time is dominated by weight
-   streaming, not cache length (and the deferred-execution regime, step 1
+   query is a single row and the kernel time is dominated by weight streaming, not cache length (and the deferred-execution regime, step 1
    note 2, hides the remainder under the warmup phase).
 2. The two large buckets (GEMM_OTHER 52.7%, GDN_GEMM 32.8%) are the fixed
    per-step weight-streaming cost of the 403 KQLinear projections + lm_head;
@@ -39,9 +38,7 @@ Deltas are all <0.25ms (≤0.15%), i.e. flat to measurement noise
 3. Therefore the record's stock-env growth (+1371.3ms M64→M128) is **not
    carried by any per-bucket GPU work** in this measurement; the profiled
    shadow arm does not reproduce the growth at all (+4.4ms, +0.24%). The
-   growth is named as host-side (shadow/delivery flush or H2D copy cost
-   scaling with the growing state), out of scope for a GPU-side fix ticket
-   on this data.
+   growth is named as host-side (shadow/delivery flush or H2D copy cost scaling with the growing state), out of scope for a GPU-side fix ticket on this data.
 
 ## GATE (10%-of-M64-step-wall filter, per named chunk)
 
