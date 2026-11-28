@@ -1,0 +1,13 @@
+# S5-2 run 7, step 3 — the gate-2 build (one build into a fresh venv) + the WIP-SMOKE at the top
+
+Task 3 of RUN 7: the one build of the fixed source (the step-2 patch on the as-run tree b9cb137 + WIP diff + run-5b fix diff), the proven venv-ar recipe, and the WIP-SMOKE gate at the top (a 16-token decode-start smoke on each venv that the A/B uses, before any GPU investment).
+
+## The WIP-SMOKE at the top (control arm, before the build investment)
+
+SMOKE-AR7 (venv-ar SoT + `MLX_ROCM_RELEASE_SHADOW=1`, 16 tokens, the control-arm config of this run): decode-start **PASS** — 16/16 tokens + the md5 complete, `MS-STEP p50=1575.713 ms/step` (the 1582.7/1584.9 release-face class), `MD5 first100=full=3848086972ea274e66d4efaef7d7431d` (bit-identical to the run-6 16-token release-ON record), then rc=139 in the post-decode artifact tail = the **known box-state window class** (on the record in every release-ON leg since ~20:19Z; the pre-crash-read protocol applies: a leg that completes the full tokens + the bit-identical md5 before the artifact tail is a valid measurement leg, the rc class on the record). The `Signals leaked` line is absent from the crashed leg (the segfault preempts the runtime's exit check — the leak count face is recorded at the clean exits).
+
+## The gate-2 build (the venv-ar recipe)
+
+The step-2 patch applied on the box (restored to the pre-r7 as-run state first, then `patch -p0`; round-trip-verified, allocator md5 `1e3f5b0c…`), `touch` of the edited TU, then `CMAKE_PREFIX_PATH=/opt/rocm CMAKE_ARGS="-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DBLA_VENDOR=OpenBLAS" gauntlet-build-venv/bin/pip wheel . --no-deps --no-cache-dir` (the system prefix — the amdpkgs 10.1 userland is gone; the build is the incremental in-tree build dir, so only the edited TU + relink, 29 s, build rc=0).
+
+**Build-cache gate: PASS.** Ledger: wheel md5 `8807729baf2191be2e2d06e5aaa8d298`; lib md5 **`bfbb8b01db8be0a2393ca1f93abe2c6d`** — differs from BOTH `cdb74a5794fed2bdfec5103e085969c6` (venv-ar SoT) AND `461473a382b7975381eae5510046369a` (venv-r5b) — it is a new build of the fixed source. The `[leakfix] exit: destroyed N tracked run-515 no-destroy streams` marker string is present in the new lib (the fixed TU is compiled + linked in). Fresh venv `venv-r7` (a copy of the venv-ar base — same python 3.14.8, same site-packages incl. mlx_lm 0.32.2 — with only the mlx wheel unpacked in; the system `python3.14 -m venv` create is broken, ensurepip missing, neither working venv has a pip module — the unpack recipe of record). Import **OK** with the env unset (`R7 IMPORT OK 0.32.3.dev20261128+b9cb137`, `ENV-SET: False`).
