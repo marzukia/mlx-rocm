@@ -1,0 +1,1753 @@
+diff --git a/mlx/backend/rocm/allocator.cpp b/mlx/backend/rocm/allocator.cpp
+index f38a956..1414328 100644
+--- a/mlx/backend/rocm/allocator.cpp
++++ b/mlx/backend/rocm/allocator.cpp
+@@ -1416,6 +1416,23 @@ static size_t host_shadow_chunk_bytes() {
+   return chunk;
+ }
+ 
++// T3434 (pool fix, release-on-completion): with MLX_ROCM_RELEASE_SHADOW=1 the
++// pinned host shadow is freed at H2D completion (the flush paths below), so the
++// driver memfd arena (system Shmem) does not hold weight bytes for the buffer
++// lifetime. The next D2H need re-allocates via ensure_host_shadow. Default off
++// = stock behavior (the unpatched control arm runs this lib with the env unset
++// or with the pre-patch lib).
++static bool g_release_shadow = [] {
++  const char* e = getenv("MLX_ROCM_RELEASE_SHADOW");
++  return e != nullptr && e[0] == '1';
++}();
++
++// R5 diagnostic probe (temporary; reverted before the run-5 gate build)
++static bool g_r5probe = [] {
++  const char* e = getenv("R5_PROBE");
++  return e != nullptr && e[0] == '1';
++}();
++
+ // run-515 (k3): chunked host-shadow staging copy. Each chunk is issued on its own freshly created stream (hipMemcpyAsync + hipStreamSynchronize) so no chunk inherits a queue with a pending un-retired KFD completion event — the per-chunk queue reset is the hang-avoidance property (run-460).
+ // run-461-class segfault fix: the run-460 design also DESTROYED the per-chunk stream (hipStreamDestroy). On gfx1201 the KFD completion event of an async copy is not retired promptly; destroying the per-chunk stream while that event is still pending races the runtime stream/event bookkeeping and segfaults in this function (run-506: core x4 in the GDN bf16 D2H, backtrace at the chunked-copy region). The stream is therefore intentionally NOT destroyed: one small bounded leak per chunk per shadow copy (a 1.2 GB copy leaks 12 streams; negligible for a server process) in exchange for no stream-lifecycle race.
+ static hipError_t shadow_chunked_copy(void* dst, const void* src, size_t size,
+@@ -1489,6 +1506,7 @@ void RocmAllocator::ensure_host_shadow(RocmBuffer& buf) {
+   if (buf.host_shadow == nullptr) {
+     hipError_t err =
+         hipHostMalloc(&buf.host_shadow, buf.size, hipHostMallocDefault);
++    buf.shadow_release_pending = false; // fresh backing supersedes any pending
+     if (err != hipSuccess) {
+       buf.host_shadow = nullptr;
+       std::ostringstream oss;
+@@ -1525,10 +1543,24 @@ void RocmAllocator::flush_host_shadow(RocmBuffer& buf) {
+     hipError_t mc = hipMemcpyAsync(buf.data, buf.host_shadow, buf.size,
+                                   hipMemcpyHostToDevice, cs);
+     g1_check_hip("hipMemcpyAsync H2D (flush_host_shadow in-capture)", mc);
++    if (g_release_shadow) {
++      buf.shadow_release_pending = true;
++      mark_dirty_shadow(&buf); // T3435: stay tracked until the non-capture
++                              // pass frees it
++    }
+   } else {
+     hipError_t mc = shadow_chunked_copy(buf.data, buf.host_shadow, buf.size,
+                                        hipMemcpyHostToDevice);
+     g1_check_hip("shadow_chunked_copy H2D (flush_host_shadow)", mc);
++    // T3434: release-on-completion. The H2D copy above is synced; the pinned
++    // shadow no longer holds live bytes. Free it here (the in-capture path
++    // keeps the shadow for launch-time re-delivery, so it is not released
++    // there). The next ensure_host_shadow re-allocates + D2H on demand.
++    if (g_release_shadow) {
++      hipError_t fr = hipFreeHost(buf.host_shadow);
++      buf.host_shadow = nullptr;
++      g1_check_hip("hipFreeHost (shadow release-on-completion)", fr);
++    }
+   }
+   buf.host_dirty = false;
+ }
+@@ -1540,15 +1572,37 @@ void RocmAllocator::mark_dirty_shadow(RocmBuffer* buf) {
+ 
+ void RocmAllocator::flush_all_dirty_shadows() {
+   std::lock_guard lock(mutex_);
+-  for (auto* buf : dirty_shadows_) {
+-    if (buf && buf->host_shadow && buf->host_dirty) {
+-      hipError_t mc = shadow_chunked_copy(buf->data, buf->host_shadow, buf->size,
+-                                         hipMemcpyHostToDevice);
+-      g1_check_hip("shadow_chunked_copy H2D (flush_all_dirty_shadows)", mc);
+-      buf->host_dirty = false;
++  const bool capturing = g_decode_capturing.load(std::memory_order_relaxed);
++  auto it = dirty_shadows_.begin();
++  while (it != dirty_shadows_.end()) {
++    auto* buf = *it;
++    if (buf && buf->host_shadow &&
++        (buf->host_dirty || buf->shadow_release_pending)) {
++      if (buf->host_dirty) {
++        hipError_t mc = shadow_chunked_copy(buf->data, buf->host_shadow,
++                                            buf->size, hipMemcpyHostToDevice);
++        g1_check_hip("shadow_chunked_copy H2D (flush_all_dirty_shadows)", mc);
++        if (g_r5probe) {
++          fprintf(stderr, "[R5F] size=%zu ptr=%p cap=%d\n", buf->size,
++                  buf->data, (int)capturing);
++          fflush(stderr);
++        }
++        buf->host_dirty = false;
++        if (capturing && g_release_shadow)
++          buf->shadow_release_pending = true; // T3435: node recorded
++                                             // in-graph: free later
++      }
++      if (g_release_shadow && !capturing) {
++        hipError_t fr = hipFreeHost(buf->host_shadow);
++        buf->host_shadow = nullptr;
++        buf->shadow_release_pending = false;
++        g1_check_hip("hipFreeHost (shadow release-on-completion, bulk)", fr);
++        it = dirty_shadows_.erase(it);
++        continue;
++      }
+     }
++    ++it;
+   }
+-  dirty_shadows_.clear();
+ }
+ 
+ size_t RocmAllocator::get_active_memory() const {
+@@ -1694,6 +1748,14 @@ void* Buffer::raw_ptr() {
+   // (run-583: non-deterministic first token across runs, degenerate decode).
+   // hipDeviceSynchronize covers every writer stream (the same call the
+   // device>=0 branch already made) and is a no-op when the GPU is idle.
++  if (rocm::g_r5probe) {
++    static long r5p_n = 0;
++    int r5_dq = hipStreamQuery(nullptr);
++    fprintf(stderr, "[R5P] %ld size=%zu hv=%d ptr=%p sh=%d dq=%d\n",
++            r5p_n++, cbuf.size, (int)host_visible, cbuf.data,
++            (int)(cbuf.host_shadow != nullptr), r5_dq);
++    fflush(stderr);
++  }
+   G1_HL_SYNC("hipDeviceSynchronize (raw_ptr)", hipDeviceSynchronize(), "raw_ptr");
+ 
+   if (host_visible) {
+diff --git a/mlx/backend/rocm/allocator.h b/mlx/backend/rocm/allocator.h
+index 587294f..1c66235 100644
+--- a/mlx/backend/rocm/allocator.h
++++ b/mlx/backend/rocm/allocator.h
+@@ -42,6 +42,9 @@ struct RocmBuffer {
+   // fallback (async pool failed to extend); free must use hipFree,
+   // not hipFreeAsync (pool-memory-only).
+   bool sync_alloc;
++  // T3435: flushed in-capture, free on the next non-capture
++  // pass. LAST member: positional brace-init sites (allocator.cpp 597/652/668/766/966/1385) keep their layout.
++  bool shadow_release_pending;
+ };
+ 
+ // ---------------------------------------------------------------------------
+diff --git a/mlx/backend/rocm/quantized/kquant_file_gemm.hip b/mlx/backend/rocm/quantized/kquant_file_gemm.hip
+index 548eb92..17f5aa9 100644
+--- a/mlx/backend/rocm/quantized/kquant_file_gemm.hip
++++ b/mlx/backend/rocm/quantized/kquant_file_gemm.hip
+@@ -41,6 +41,13 @@
+ #include "mlx/kquant_file_gemm.h"
+ #include "mlx/backend/rocm/quantized/kquant_file_gemm.h"
+ 
++// W1 Q2_K file path (wave-13 P1): the in-tree rdna4 mmq launcher for the raw
++// file bytes (defined in mmq/mmq.hip, same backend library).
++namespace rocm {
++bool mmq_q2k_file(const void* x, bool x_bf16, const void* w, void* out,
++                  bool dst_f32, int M, int N, int K, hipStream_t stream);
++}  // namespace rocm
++
+ #include <hip/hip_bfloat16.h>
+ #include <hip/hip_fp16.h>
+ #include <hip/hip_runtime.h>
+@@ -56,6 +63,8 @@ inline int block_bytes_for(int ktype) {
+   switch (ktype) {
+     case 8:
+       return 272;  // Q8_0: 8 x 34 B 32-element blocks
++    case 10:
++      return 84;  // Q2_K: 84 B / 256 elements (WS3 table)
+     case 12:
+       return 144;  // Q4_K
+     case 13:
+@@ -183,6 +192,22 @@ __device__ __forceinline__ float sub_exact(float a, float b) {
+ template <int ktype>
+ __device__ __forceinline__ float deq_elem(const uint8_t* __restrict__ blk,
+                                int e) {
++  if (ktype == 10) {
++    // Q2_K: 84 B / 256 elements: sc[16] @0 (one byte per 16-element
++    // sub-block: low nibble = scale index, high nibble = min index),
++    // qs[64] @16 (2 bits / element: element e reads byte 16 +
++    // 32*(e/128) + (e%32), shift 2*((e/32)&3)), d f16 @80, min f16 @82.
++    // The WS3-verified kq_dequant_q2k (kquants.hip:95) op order:
++    // mul, mul, sub - each rounded once.
++    const float d = f16w(blk + 80);
++    const float minv = f16w(blk + 82);
++    const uint8_t s = blk[e / 16];
++    const int qv = (blk[16 + 32 * (e / 128) + (e % 32)]
++                    >> (2 * ((e / 32) & 3))) & 3;
++    const float dl = d * (float)(s & 0xF);
++    const float ml = minv * (float)(s >> 4);
++    return sub_exact(dl * (float)qv, ml);
++  }
+   if (ktype == 12) {
+     return rocm::kquant::dequant_elem(blk, e);
+   }
+@@ -489,6 +514,28 @@ __global__ void kqfg_mr_gemm_kernel(
+           const int code = sub ? (qb[j] >> 4) : (qb[j] & 0xF);
+           wv[j] = d1 * (float)code - m1;
+         }
++      } else if (ktype == 10) {
++        // Q2_K: 84 B / 256: sc[16] @0 (low nibble = scale, high nibble =
++        // min; one byte per 16-element sub-block), qs[64] @16 (2 bits /
++        // element: element 16m+j reads byte 16 + 32*(m/8) + 16*(m%2) + j,
++        // one common shift 2*((m/2)&3) over the 16), d f16 @80, min f16
++        // @82. NVEC=16 = exactly one sub-block (e0 % 16 == 0): one uint4
++        // of quant bytes + one scale byte. The WS3-verified
++        // kq_dequant_q2k (kquants.hip:95) op order (mul, mul, sub).
++        const int m = e0 / 16;
++        const uint8_t s = sb[m];
++        const uint8_t* qb = sb + 16 + 32 * (m / 8) + 16 * (m % 2);
++        const uint4 q16 = *reinterpret_cast<const uint4*>(qb);
++        const uint8_t* q8 = reinterpret_cast<const uint8_t*>(&q16);
++        const int sh = 2 * ((m / 2) & 3);
++        const float d = f16w(sb + 80);
++        const float minv = f16w(sb + 82);
++        const float d1 = d * (float)(s & 0xF);
++        const float m1v = minv * (float)(s >> 4);
++        #pragma unroll
++        for (int j = 0; j < NVEC; ++j) {
++          wv[j] = sub_exact(d1 * (float)((q8[j] >> sh) & 3), m1v);
++        }
+       } else {
+         // ktype 8: Q8_0 - 8 x 34B sub-blocks (d f16 @0, 32 x int8 @2).
+         const uint8_t* qsb = sb + 34 * q8sub + 2 + l0;
+@@ -670,6 +717,8 @@ bool launch_gemm(const XT* x,
+       } while (0)
+     if (ktype == 8) {
+       KQFG_MR_LAUNCH(8);
++    } else if (ktype == 10) {
++      KQFG_MR_LAUNCH(10);
+     } else if (ktype == 12) {
+       KQFG_MR_LAUNCH(12);
+     } else if (ktype == 13) {
+@@ -686,6 +735,9 @@ bool launch_gemm(const XT* x,
+   if (ktype == 8) {
+     kqfg_gemm_kernel<XT, 8><<<grid, 256, 0, stream>>>(
+         x, wp, op, M, K, NBS, bb, mode, axis, group, keep_ends, pairs);
++  } else if (ktype == 10) {
++    kqfg_gemm_kernel<XT, 10><<<grid, 256, 0, stream>>>(
++        x, wp, op, M, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+   } else if (ktype == 12) {
+     kqfg_gemm_kernel<XT, 12><<<grid, 256, 0, stream>>>(
+         x, wp, op, M, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+@@ -701,6 +753,40 @@ bool launch_gemm(const XT* x,
+   return true;
+ }
+ 
++// ---- GEMM-1 3b-2' A/B hook entry (R1 shim, jimmy 2026-11-19) ----
++// plan-c-slice launch_gemm is f32-output only (no OutT template): the
++// bfile-orientation A/B call site (mmq.hip:1165) is env-gated and NOT active
++// in the R1 session; f32-dst is exact, bf16-dst returns false (the caller
++// falls back to the mmq path). Symbol + canary satisfy the k2arm import.
++extern "C" bool kqfg_ab_gemm(const void* x,
++                             bool x_bf16,
++                             const uint8_t* w,
++                             void* out,
++                             bool dst_f32,
++                             int M,
++                             int K,
++                             int NBS,
++                             hipStream_t stream) {
++  const int bb = 144;   // Q4_K
++  const int ktype = 12, mode = 0, axis = 0, group = 0, keep_ends = 0, pairs = 0;
++  if (!dst_f32) return false;
++  if (x_bf16) {
++    return launch_gemm<__hip_bfloat16>(
++        (const __hip_bfloat16*)x, w, (float*)out, M, K, NBS, bb, ktype,
++        mode, axis, group, keep_ends, pairs, stream, 1);
++  }
++  return launch_gemm<float>(
++      (const float*)x, w, (float*)out, M, K, NBS, bb, ktype, mode, axis,
++      group, keep_ends, pairs, stream, 1);
++}
++
++static volatile char KQFG_AB_CANARY[] = "KQFG-AB3-20261119-KQFILE-HOOK";
++extern "C" const volatile char* mlx_rocm_kqfg_ab_canary() {
++  return KQFG_AB_CANARY;
++}
++
++
++
+ template <typename OutT>
+ void launch_gather(const int32_t* idx,
+                    const uint8_t* wp,
+@@ -721,6 +807,9 @@ void launch_gather(const int32_t* idx,
+   if (ktype == 8) {
+     kqfg_gather_kernel<OutT, 8><<<dim3(blocks), 256, 0, stream>>>(
+         idx, wp, op, B, K, NBS, bb, mode, axis, group, keep_ends, pairs);
++  } else if (ktype == 10) {
++    kqfg_gather_kernel<OutT, 10><<<dim3(blocks), 256, 0, stream>>>(
++        idx, wp, op, B, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+   } else if (ktype == 12) {
+     kqfg_gather_kernel<OutT, 12><<<dim3(blocks), 256, 0, stream>>>(
+         idx, wp, op, B, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+@@ -752,6 +841,9 @@ void launch_dequant(const uint8_t* wp,
+   if (ktype == 8) {
+     kqfg_dequant_kernel<8><<<dim3(blocks), 256, 0, stream>>>(
+         wp, op, K, NBS, bb, mode, axis, group, keep_ends, pairs);
++  } else if (ktype == 10) {
++    kqfg_dequant_kernel<10><<<dim3(blocks), 256, 0, stream>>>(
++        wp, op, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+   } else if (ktype == 12) {
+     kqfg_dequant_kernel<12><<<dim3(blocks), 256, 0, stream>>>(
+         wp, op, K, NBS, bb, mode, axis, group, keep_ends, pairs);
+@@ -801,8 +893,8 @@ void check_layout(
+   out.bb = block_bytes_for(ktype);
+   if (out.bb < 0) {
+     throw std::invalid_argument(
+-        "kquant_file_*: ktype must be 8 (Q8_0), 12 (Q4_K), 13 (Q5_K) "
+-        "or 14 (Q6_K).");
++        "kquant_file_*: ktype must be 8 (Q8_0), 10 (Q2_K), 12 (Q4_K), "
++        "13 (Q5_K) or 14 (Q6_K).");
+   }
+   if (w.dtype() != uint8 || w.shape().size() != 3) {
+     throw std::invalid_argument(
+@@ -1080,7 +1172,11 @@ void KQuantFileGemm::eval_gpu(
+   std::unique_ptr<array> tmpf32;
+   if (!f32_target) {
+     tmpf32 = std::make_unique<array>(
+-        mlx::core::zeros(Shape{(int)x.shape()[0], (int)((int64_t)NBS * 256)}, float32, s));
++        rocm::malloc_async((int64_t)M * NBS * 256 * sizeof(float), encoder),
++        Shape{(int)x.shape()[0], (int)((int64_t)NBS * 256)}, float32);
++    // S5-2: uninitialized scratch (no zeros() fill dispatch = keeps C2’s -404);
++    // the set_data reallocation below is KEPT (2-alloc cadence = OOM-safety per the RCA:
++    // the 2->1 cadence change raised the active envelope over the 85% reclaim cap).
+     encoder.add_temporary(*tmpf32);
+     f32_target = tmpf32.get();
+   }
+@@ -1106,6 +1202,20 @@ void KQuantFileGemm::eval_gpu(
+       }
+       return 1;
+     }();
++    // W1 Q2_K file path (wave-13 P1): decode (M <= mr_gate) Q2_K GEMV ->
++    // the in-tree rdna4 mmq dp4a (the 41.2 t/s control class). Raw-bytes
++    // feed requires the identity layout (mode 0, axis 0); any gate fail
++    // falls through to the kqfg path below.
++    if (ktype_ == 10 && mode == 0 && axis == 0 && M <= mr_gate) {
++      const int Nq = NBS * 256;
++      const bool ok_mmq = ::rocm::mmq_q2k_file(
++          xp, x.dtype() == bfloat16, wp,
++          out.dtype() == bfloat16 ? gpu_ptr<void>(out) : (void*)op,
++          out.dtype() == float32, M, Nq, K, stream);
++      if (ok_mmq) {
++        return;
++      }
++    }
+     bool ok = (x.dtype() == float32)
+         ? launch_gemm<float>(
+               (const float*)xp, wp, op, M, K, NBS, bb, ktype_, mode, axis,
+diff --git a/mlx/backend/rocm/quantized/kquants.hip b/mlx/backend/rocm/quantized/kquants.hip
+index 9effe8c..2816e99 100644
+--- a/mlx/backend/rocm/quantized/kquants.hip
++++ b/mlx/backend/rocm/quantized/kquants.hip
+@@ -113,15 +113,18 @@ __global__ void kq_dequant_q2k(const uint8_t* __restrict__ in,
+       float ml = minv * (s >> 4);
+       #pragma unroll
+       for (int l = 0; l < 16; ++l) {
+-        // C: *y++ = dl * ((int8_t)((q[l] >> shift) & 3)) - ml;
+-        o[n + l] = dl * ((q[l] >> shift) & 3) - ml;
++        // C: *y++ = dl * ((int8_t)((q[l] >> shift) & 3)) - ml; the y
++        // pointer streams 32 elements per j (o[n + 32*j + l]); the
++        // j term is required or j=3 overwrites j=0..2 and 192/256
++        // elements are never written (G1, NEON 2.5-bit lane).
++        o[n + 32 * j + l] = dl * ((q[l] >> shift) & 3) - ml;
+       }
+       s = sc[is++];
+       dl = d * (s & 0xF);
+       ml = minv * (s >> 4);
+       #pragma unroll
+       for (int l = 0; l < 16; ++l) {
+-        o[n + 16 + l] = dl * ((q[16 + l] >> shift) & 3) - ml;
++        o[n + 32 * j + 16 + l] = dl * ((q[16 + l] >> shift) & 3) - ml;
+       }
+       shift += 2;
+     }
+diff --git a/mlx/backend/rocm/quantized/mmq/mmq-host.hip b/mlx/backend/rocm/quantized/mmq/mmq-host.hip
+index 54b070a..70446ca 100644
+--- a/mlx/backend/rocm/quantized/mmq/mmq-host.hip
++++ b/mlx/backend/rocm/quantized/mmq/mmq-host.hip
+@@ -23,6 +23,9 @@
+ #include <cstdlib>
+ #include <memory>
+ 
++// P1 plan-B (2026-11-16): the plain Q4_K port canary (defined in mmq.hip).
++extern "C" const volatile char* mlx_rocm_mmq_p1b_canary();
++
+ // ------------------------------------------------------------ device runtime
+ int ggml_cuda_get_device() {
+   return 0;
+@@ -162,6 +165,12 @@ void quantize_mmq_fp4_cuda(const float*, const int32_t*, void*, float*,
+   // G1.5 probe build-hygiene canary (same volatile-array + host odr-use pattern)
+   volatile const char b97probe_canary_ref = B97PROBE_CANARY[0];
+   (void)b97probe_canary_ref;
++  // P1 plan-B build-hygiene canary (the plain Q4_K mmq port, mmq.hip):
++  // volatile pointer + volatile element load - non-foldable, keeps the
++  // volatile array (and the port TU) in the linked image.
++  const volatile char* p1b_canary_ref = mlx_rocm_mmq_p1b_canary();
++  volatile const char p1b_canary_ref0 = p1b_canary_ref[0];
++  (void)p1b_canary_ref0;
+   mmq_shim_unreachable("quantize_mmq_fp4_cuda");
+ }
+ void quantize_scatter_mmq_q8_1_cuda(const float*, const int32_t*, void*,
+diff --git a/mlx/backend/rocm/quantized/mmq/mmq-load-tiles.cuh b/mlx/backend/rocm/quantized/mmq/mmq-load-tiles.cuh
+index 2a1541d..6270796 100644
+--- a/mlx/backend/rocm/quantized/mmq/mmq-load-tiles.cuh
++++ b/mlx/backend/rocm/quantized/mmq/mmq-load-tiles.cuh
+@@ -1,4 +1,4 @@
+-#define DBG_T4K 1  // PATCH61-TMP (loader debug; mmq-vec-dot.cuh defines it later too)
++#define DBG_T4K 0 // P1B19: probes off (measurement build, cloudy cross-box data point)  // P1B4-AUDIT2: effective define (load-tiles is last-include)  // PATCH61-TMP disabled for the P1 plan-B measurement build (in-kernel printf stalls the model run)
+ static volatile const char B97T2FIX_CANARY[] = "B97T2FIX-CANARY-20261115";
+ static_assert(sizeof(B97T2FIX_CANARY) > 16, "canary");
+ static volatile const char B97PROBE_CANARY[] = "B97PROBE-CANARY-20261116";
+@@ -621,6 +621,9 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+         }
+ 
+         const block_q2_K * bxi = (const block_q2_K *) x + kbx0 + i*stride;
++        if (threadIdx.x == 0 && threadIdx.y == 0 && blockIdx.x == 0 && blockIdx.y == 0) {
++            printf("[q2kload] blk=(%d,%d) i=%d F=%d stride=%d kbx0=%d\n", (int)blockIdx.y, (int)blockIdx.x, i, kbx0 + i*stride, stride, kbx0);
++        }
+ 
+         const int x_ql_0 = get_int_b2(bxi->qs, kqsx);
+ 
+@@ -804,18 +807,17 @@ template <ggml_type type, int J, bool fallback, bool has_fusion> static __device
+         const int qs0 = get_int_b4(bxi->qs, txi);
+ 
+ #if defined(AMD_MFMA_AVAILABLE) || defined(TURING_MMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE)
+-        // B97 (2026-11-16, p97p [t4r] byte-verified): the WMMA int8 mma consumes
+-        // 8 consecutive words as 32 IN-ORDER K lanes (D1 fragment layout).
+-        // The even/odd nibble split (upstream mma Q8_1 shape, kept for Q4_K here)
+-        // pairs weight element f(k) = 64*(k//64) + 2*(k%32) + (k%64>=32) with
+-        // activation element k -> a 256-periodic K permutation: on-card C0 =
+-        // sum_k w(f(k))*x(k) (p97p: even/odd sim 4/4 byte-exact, in-order 0/4).
+-        // Write 4 codes per word IN ORDER: word 2t = c(8t..8t+3),
+-        // word 2t+1 = c(8t+4..8t+7) (qs0 byte j = (c(2j+1)<<4)|c(2j)).
+-        const int q4b0 = (qs0 >>  0) & 0xFF, q4b1 = (qs0 >>  8) & 0xFF;
+-        const int q4b2 = (qs0 >> 16) & 0xFF, q4b3 = (qs0 >> 24) & 0xFF;
+-        x_qs[i*sram_stride + 2*txi]   = q4b0 | ((q4b0 >> 4) <<  8) | (q4b1 << 16) | ((q4b1 >> 4) << 24);
+-        x_qs[i*sram_stride + 2*txi+1] = q4b2 | ((q4b2 >> 4) <<  8) | (q4b3 << 16) | ((q4b3 >> 4) << 24);
++        // P1B4-C (2026-11-17): REFERENCE-VERBATIM staging (29c720eaf
++        // ggml-cuda/mmq-load-tiles.cuh, load_tiles_q4_K AMD branch). The mma
++        // D1 word pattern is natural K (word w = elements 4w..4w+3); this
++        // two-line gather unpermutes the CANONICAL q4_K qs layout (the
++        // P1B4-STDQS repack emits exactly quantize_row_q4_K_ref order) to
++        // that order - the reference's own combination, D1 battery-verified
++        // on this box (clear2 500x 3683 t/s). B97 raw-byte-stream (permuted
++        // on canonical input: p97p on-card) and candidate B (stride-2
++        // mispair: AUDIT3 RELERR 1.9, FITC c=-0.004) both measured wrong.
++        x_qs[i*sram_stride + 16*(txi/8) + txi % 8 + 0] = (qs0 >> 0) & 0x0F0F0F0F;
++        x_qs[i*sram_stride + 16*(txi/8) + txi % 8 + 8] = (qs0 >> 4) & 0x0F0F0F0F;
+ #else
+         // PORT-INTERLEAVE-Q4K-DP4A (PATCH58, 2026-11-15): the dp4a q4_K dot
+         // (vec_dot_q4_K_q8_1_impl_mmq) pairs tile word m (g=m/8, j=m%8),
+@@ -884,7 +886,7 @@ template <ggml_type type, int J, bool fallback, bool has_fusion> static __device
+             const uint8_t * sc8 = (const uint8_t *) &sc32;
+             const uint8_t *  m8 = (const uint8_t *)  &m32;
+ 
+-            const half2 dm = bxi->dm * make_half2(1.0f, -1.0f);
++            const half2 dm = bxi->dm * make_half2(1.0f, -1.0f); // P1B9: flip restored (kq identity v = d1*q - m1)
+ 
+ #if DBG_T4K
+             if (i == 0 && blockIdx.x == 0 && kbx0 == 0 && threadIdx.x < 2) {
+diff --git a/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh b/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh
+index 72cc68b..898d734 100644
+--- a/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh
++++ b/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh
+@@ -1,6 +1,6 @@
+ #pragma once
+ 
+-#define DBG_T4K 1  // PATCH60-TMP
++#define DBG_T4K 0 // P1B19: probes off (measurement build, cloudy cross-box data point)  // P1B4-AUDIT 07:2xZ: t4k single-fire dump (block0 i0 j0 thread0)  // PATCH60-TMP disabled for the P1 plan-B measurement build (in-kernel printf stalls the model run)
+ // build96 (2026-11-15): zero-init all mma C accumulator tiles. Uninitialized tile_C C/; the i32 WMMA builtin reads C as input accumulator -> per-k-block garbage (prev-iteration mma result) added to every product. Named by kprobe 2026-11-15: per-k-block const-magnitude random-sign error, prefix rms linear in K, output-relative via GLU amplification, p10-small elements exact.
+ 
+ #include "vecdotq.cuh"
+@@ -322,7 +322,10 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+     constexpr data_layout input_layout = get_input_data_layout();
+     typedef tile<16,  8, int, input_layout>        tile_A;
+     typedef tile<16,  8, int, input_layout>        tile_B;
+-    typedef tile<16, 16, int, DATA_LAYOUT_J_MAJOR> tile_C;
++    // P1B16 (AUDIT18): C tile = I_MAJOR (probed gfx1201 fragment layout, 93 fix) - the
++    // J_MAJOR transpose mislabels the raw wmma fragment: += used x-scale row c and
++    // y-scale col 8h instead of row 8h+l / col c (AUDIT17 t6a: executed (i,j)=(t%16, 8h)).
++    typedef tile<16, 16, int, DATA_LAYOUT_I_MAJOR> tile_C;
+ 
+     constexpr int sram_stride   = ggml_cuda_mmq_get_sram_stride(type, J, fallback, GGML_PREC_Q8);
+     constexpr int rows_per_warp = ggml_cuda_mmq_get_rows_per_warp(type, J, fallback, GGML_PREC_Q8);
+@@ -366,8 +369,113 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+                     sum[(j0/tile_C::J + n)*tile_C::ne + l] += dmA.x*dsB.x*C.x[l];
+                     sum[(j0/tile_C::J + n)*tile_C::ne + l] += dmA.y*dsB.y;
+ #if DBG_T4K
++                    {
++                        const int sl = (j0/tile_C::J + n)*tile_C::ne + l;
++                        if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.y == 0 && j0 == 0 && k01 == 0 && k00 == 0) {
++                            if (false) printf("[t6a] t=%d l=%d i=%d j=%d slot=%d C=%d dma=%08x dsb=%08x T=%.9g\n",
++                                   (int)threadIdx.x, (int)l, (int)i, (int)j, (int)sl, (int)C.x[l],
++                                   (unsigned)*(const uint32_t*)&dmA, (unsigned)*(const uint32_t*)&dsB,
++                                   dmA.x*dsB.x*C.x[l] + dmA.y*dsB.y);
++                        }
++                    }
++#endif
++#if DBG_T4K
++                    if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.y == 0 && l == 0 && j0 == 0 && k0 % 8 == 0 && k0 < 64) {
++                        // P1B11 (AUDIT13): per-thread full-K dump - C.x[0..7] + 8 x_dm words (rows 8h..8h+7) + y_dm word (col c)
++                        const int h4 = threadIdx.x >> 4;
++                        const int c4 = threadIdx.x & 15;
++                        if (false) printf("[t4p] t=%d k0=%d C: %d %d %d %d %d %d %d %d dma: %08x %08x %08x %08x %08x %08x %08x %08x dsb: %08x\n",
++                               (int)threadIdx.x, (int)k0,
++                               (int)C.x[0],(int)C.x[1],(int)C.x[2],(int)C.x[3],(int)C.x[4],(int)C.x[5],(int)C.x[6],(int)C.x[7],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+0)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+1)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+2)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+3)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+4)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+5)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+6)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&x_dm[(8*h4+7)*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&y_dm[c4*MMQ_TILE_Y_K + k01/8]);
++                    }
++                    if (k0 == 0 && j0 == 0 && l == 0 && threadIdx.x == 0 && threadIdx.y == 0) {
++                        // P1B17 (AUDIT19): x-tile rows 0..1 words 0..63 for blocks (0,0)/(0,1)/(0,2),
++                        // y-tile rows 0..1 words 0..35 for blocks (0,0)/(1,0) - first pass only (k00==0 && k01==0)
++                        if ((blockIdx.x == 0 && blockIdx.y < 3) || (blockIdx.x == 1 && blockIdx.y == 0)) {
++                            if (k00 == 0 && k01 == 0) {
++                                for (int r = 0; r < 2; ++r) {
++                                    if (false) printf("[t4qx] k0=0 bx=%d by=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)blockIdx.x, (int)blockIdx.y, r,
++                                           (unsigned)x_qs[r*sram_stride+0],(unsigned)x_qs[r*sram_stride+8],(unsigned)x_qs[r*sram_stride+16],(unsigned)x_qs[r*sram_stride+24],(unsigned)x_qs[r*sram_stride+32],(unsigned)x_qs[r*sram_stride+40],(unsigned)x_qs[r*sram_stride+48],(unsigned)x_qs[r*sram_stride+56],
++                                           (unsigned)x_qs[r*sram_stride+1],(unsigned)x_qs[r*sram_stride+9],(unsigned)x_qs[r*sram_stride+17],(unsigned)x_qs[r*sram_stride+25],(unsigned)x_qs[r*sram_stride+33],(unsigned)x_qs[r*sram_stride+41],(unsigned)x_qs[r*sram_stride+49],(unsigned)x_qs[r*sram_stride+57],
++                                           (unsigned)x_qs[r*sram_stride+2],(unsigned)x_qs[r*sram_stride+10],(unsigned)x_qs[r*sram_stride+18],(unsigned)x_qs[r*sram_stride+26],(unsigned)x_qs[r*sram_stride+34],(unsigned)x_qs[r*sram_stride+42],(unsigned)x_qs[r*sram_stride+50],(unsigned)x_qs[r*sram_stride+58],
++                                           (unsigned)x_qs[r*sram_stride+3],(unsigned)x_qs[r*sram_stride+11],(unsigned)x_qs[r*sram_stride+19],(unsigned)x_qs[r*sram_stride+27],(unsigned)x_qs[r*sram_stride+35],(unsigned)x_qs[r*sram_stride+43],(unsigned)x_qs[r*sram_stride+51],(unsigned)x_qs[r*sram_stride+59],
++                                           (unsigned)x_qs[r*sram_stride+4],(unsigned)x_qs[r*sram_stride+12],(unsigned)x_qs[r*sram_stride+20],(unsigned)x_qs[r*sram_stride+28],(unsigned)x_qs[r*sram_stride+36],(unsigned)x_qs[r*sram_stride+44],(unsigned)x_qs[r*sram_stride+52],(unsigned)x_qs[r*sram_stride+60],
++                                           (unsigned)x_qs[r*sram_stride+5],(unsigned)x_qs[r*sram_stride+13],(unsigned)x_qs[r*sram_stride+21],(unsigned)x_qs[r*sram_stride+29],(unsigned)x_qs[r*sram_stride+37],(unsigned)x_qs[r*sram_stride+45],(unsigned)x_qs[r*sram_stride+53],(unsigned)x_qs[r*sram_stride+61],
++                                           (unsigned)x_qs[r*sram_stride+6],(unsigned)x_qs[r*sram_stride+14],(unsigned)x_qs[r*sram_stride+22],(unsigned)x_qs[r*sram_stride+30],(unsigned)x_qs[r*sram_stride+38],(unsigned)x_qs[r*sram_stride+46],(unsigned)x_qs[r*sram_stride+54],(unsigned)x_qs[r*sram_stride+62],
++                                           (unsigned)x_qs[r*sram_stride+7],(unsigned)x_qs[r*sram_stride+15],(unsigned)x_qs[r*sram_stride+23],(unsigned)x_qs[r*sram_stride+31],(unsigned)x_qs[r*sram_stride+39],(unsigned)x_qs[r*sram_stride+47],(unsigned)x_qs[r*sram_stride+55],(unsigned)x_qs[r*sram_stride+63]);
++                                }
++                                if (blockIdx.x == 1 || blockIdx.y == 0) {
++                                    for (int r = 0; r < 2; ++r) {
++                                        if (false) printf("[t4qy] k0=0 bx=%d by=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)blockIdx.x, (int)blockIdx.y, r,
++                                               (unsigned)y_qs[r*MMQ_TILE_Y_K+0],(unsigned)y_qs[r*MMQ_TILE_Y_K+1],(unsigned)y_qs[r*MMQ_TILE_Y_K+2],(unsigned)y_qs[r*MMQ_TILE_Y_K+3],(unsigned)y_qs[r*MMQ_TILE_Y_K+4],(unsigned)y_qs[r*MMQ_TILE_Y_K+5],(unsigned)y_qs[r*MMQ_TILE_Y_K+6],(unsigned)y_qs[r*MMQ_TILE_Y_K+7],
++                                               (unsigned)y_qs[r*MMQ_TILE_Y_K+8],(unsigned)y_qs[r*MMQ_TILE_Y_K+9],(unsigned)y_qs[r*MMQ_TILE_Y_K+10],(unsigned)y_qs[r*MMQ_TILE_Y_K+11],(unsigned)y_qs[r*MMQ_TILE_Y_K+12],(unsigned)y_qs[r*MMQ_TILE_Y_K+13],(unsigned)y_qs[r*MMQ_TILE_Y_K+14],(unsigned)y_qs[r*MMQ_TILE_Y_K+15],
++                                               (unsigned)y_qs[r*MMQ_TILE_Y_K+16],(unsigned)y_qs[r*MMQ_TILE_Y_K+17],(unsigned)y_qs[r*MMQ_TILE_Y_K+18],(unsigned)y_qs[r*MMQ_TILE_Y_K+19],(unsigned)y_qs[r*MMQ_TILE_Y_K+20],(unsigned)y_qs[r*MMQ_TILE_Y_K+21],(unsigned)y_qs[r*MMQ_TILE_Y_K+22],(unsigned)y_qs[r*MMQ_TILE_Y_K+23],
++                                               (unsigned)y_qs[r*MMQ_TILE_Y_K+24],(unsigned)y_qs[r*MMQ_TILE_Y_K+25],(unsigned)y_qs[r*MMQ_TILE_Y_K+26],(unsigned)y_qs[r*MMQ_TILE_Y_K+27],(unsigned)y_qs[r*MMQ_TILE_Y_K+28],(unsigned)y_qs[r*MMQ_TILE_Y_K+29],(unsigned)y_qs[r*MMQ_TILE_Y_K+30],(unsigned)y_qs[r*MMQ_TILE_Y_K+31],
++                                               (unsigned)y_qs[r*MMQ_TILE_Y_K+32],(unsigned)y_qs[r*MMQ_TILE_Y_K+33],(unsigned)y_qs[r*MMQ_TILE_Y_K+34],(unsigned)y_qs[r*MMQ_TILE_Y_K+35]);
++                                    }
++                                }
++                            }
++                        }
++                    } else if (k0 == 0 && j0 == 0 && l == 0 && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x == 0 && threadIdx.y == 0) {
++                        // P1B12 (AUDIT14): full staged code words (x rows 0..15 words 0..63, y rows 0..15 words 0..31), first kb0 only
++                        static __device__ unsigned t4q_count;
++                        if (t4q_count < 32) {
++                            for (int r = 0; r < 16; ++r) {
++                                if (false) printf("[t4qx] k0=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)k0, r,
++                                   (unsigned)x_qs[r*sram_stride+0],(unsigned)x_qs[r*sram_stride+8],(unsigned)x_qs[r*sram_stride+16],(unsigned)x_qs[r*sram_stride+24],(unsigned)x_qs[r*sram_stride+32],(unsigned)x_qs[r*sram_stride+40],(unsigned)x_qs[r*sram_stride+48],(unsigned)x_qs[r*sram_stride+56],
++                                   (unsigned)x_qs[r*sram_stride+1],(unsigned)x_qs[r*sram_stride+9],(unsigned)x_qs[r*sram_stride+17],(unsigned)x_qs[r*sram_stride+25],(unsigned)x_qs[r*sram_stride+33],(unsigned)x_qs[r*sram_stride+41],(unsigned)x_qs[r*sram_stride+49],(unsigned)x_qs[r*sram_stride+57],
++                                   (unsigned)x_qs[r*sram_stride+2],(unsigned)x_qs[r*sram_stride+10],(unsigned)x_qs[r*sram_stride+18],(unsigned)x_qs[r*sram_stride+26],(unsigned)x_qs[r*sram_stride+34],(unsigned)x_qs[r*sram_stride+42],(unsigned)x_qs[r*sram_stride+50],(unsigned)x_qs[r*sram_stride+58],
++                                   (unsigned)x_qs[r*sram_stride+3],(unsigned)x_qs[r*sram_stride+11],(unsigned)x_qs[r*sram_stride+19],(unsigned)x_qs[r*sram_stride+27],(unsigned)x_qs[r*sram_stride+35],(unsigned)x_qs[r*sram_stride+43],(unsigned)x_qs[r*sram_stride+51],(unsigned)x_qs[r*sram_stride+59],
++                                   (unsigned)x_qs[r*sram_stride+4],(unsigned)x_qs[r*sram_stride+12],(unsigned)x_qs[r*sram_stride+20],(unsigned)x_qs[r*sram_stride+28],(unsigned)x_qs[r*sram_stride+36],(unsigned)x_qs[r*sram_stride+44],(unsigned)x_qs[r*sram_stride+52],(unsigned)x_qs[r*sram_stride+60],
++                                   (unsigned)x_qs[r*sram_stride+5],(unsigned)x_qs[r*sram_stride+13],(unsigned)x_qs[r*sram_stride+21],(unsigned)x_qs[r*sram_stride+29],(unsigned)x_qs[r*sram_stride+37],(unsigned)x_qs[r*sram_stride+45],(unsigned)x_qs[r*sram_stride+53],(unsigned)x_qs[r*sram_stride+61],
++                                   (unsigned)x_qs[r*sram_stride+6],(unsigned)x_qs[r*sram_stride+14],(unsigned)x_qs[r*sram_stride+22],(unsigned)x_qs[r*sram_stride+30],(unsigned)x_qs[r*sram_stride+38],(unsigned)x_qs[r*sram_stride+46],(unsigned)x_qs[r*sram_stride+54],(unsigned)x_qs[r*sram_stride+62],
++                                   (unsigned)x_qs[r*sram_stride+7],(unsigned)x_qs[r*sram_stride+15],(unsigned)x_qs[r*sram_stride+23],(unsigned)x_qs[r*sram_stride+31],(unsigned)x_qs[r*sram_stride+39],(unsigned)x_qs[r*sram_stride+47],(unsigned)x_qs[r*sram_stride+55],(unsigned)x_qs[r*sram_stride+63]);
++                            }
++                            t4q_count += 16;
++                        }
++                        if (t4q_count >= 32 && t4q_count < 64) {
++                            for (int r = 0; r < 16; ++r) {
++                                if (false) printf("[t4qy] k0=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)k0, r,
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+0],(unsigned)y_qs[r*MMQ_TILE_Y_K+1],(unsigned)y_qs[r*MMQ_TILE_Y_K+2],(unsigned)y_qs[r*MMQ_TILE_Y_K+3],(unsigned)y_qs[r*MMQ_TILE_Y_K+4],(unsigned)y_qs[r*MMQ_TILE_Y_K+5],(unsigned)y_qs[r*MMQ_TILE_Y_K+6],(unsigned)y_qs[r*MMQ_TILE_Y_K+7],
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+8],(unsigned)y_qs[r*MMQ_TILE_Y_K+9],(unsigned)y_qs[r*MMQ_TILE_Y_K+10],(unsigned)y_qs[r*MMQ_TILE_Y_K+11],(unsigned)y_qs[r*MMQ_TILE_Y_K+12],(unsigned)y_qs[r*MMQ_TILE_Y_K+13],(unsigned)y_qs[r*MMQ_TILE_Y_K+14],(unsigned)y_qs[r*MMQ_TILE_Y_K+15],
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+16],(unsigned)y_qs[r*MMQ_TILE_Y_K+17],(unsigned)y_qs[r*MMQ_TILE_Y_K+18],(unsigned)y_qs[r*MMQ_TILE_Y_K+19],(unsigned)y_qs[r*MMQ_TILE_Y_K+20],(unsigned)y_qs[r*MMQ_TILE_Y_K+21],(unsigned)y_qs[r*MMQ_TILE_Y_K+22],(unsigned)y_qs[r*MMQ_TILE_Y_K+23],
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+24],(unsigned)y_qs[r*MMQ_TILE_Y_K+25],(unsigned)y_qs[r*MMQ_TILE_Y_K+26],(unsigned)y_qs[r*MMQ_TILE_Y_K+27],(unsigned)y_qs[r*MMQ_TILE_Y_K+28],(unsigned)y_qs[r*MMQ_TILE_Y_K+29],(unsigned)y_qs[r*MMQ_TILE_Y_K+30],(unsigned)y_qs[r*MMQ_TILE_Y_K+31]);
++                            }
++                            t4q_count += 16;
++                        }
++                    }
++                    if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x == 0 && threadIdx.y == 0 && i == 0 && j == 0 && l == 0 && k0 < 64) {
++                        // P1B10 (AUDIT12): all 16 mma C lanes + full x_dm/y_dm smem words, every iteration
++                        if (false) printf("[t4c] k0=%d C: %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d dmA=%08x dsB=%08x\n",
++                               (int)k0,
++                               (int)C.x[0],(int)C.x[1],(int)C.x[2],(int)C.x[3],(int)C.x[4],(int)C.x[5],(int)C.x[6],(int)C.x[7],
++                               (int)C.x[8],(int)C.x[9],(int)C.x[10],(int)C.x[11],(int)C.x[12],(int)C.x[13],(int)C.x[14],(int)C.x[15],
++                               (unsigned)*(const uint32_t*)&x_dm[i*sram_stride + k0/8],
++                               (unsigned)*(const uint32_t*)&y_dm[j*MMQ_TILE_Y_K + k01/8]);
++                    }
++                    if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x == 0 && threadIdx.y == 0 && i == 0 && j == 0 && l == 0 && (k0 == 0 || k0 == 32)) {
++                        // P1B10: staged code words - all 16 x rows + 16 y rows per call (k0=0 -> x words 0..7, k0=32 -> x words 32..39)
++                        if (k0 == 0) if (false) printf("[t4k] sram_stride=%d tile_yk=%d\n", (int)sram_stride, (int)MMQ_TILE_Y_K);
++                        for (int r = 0; r < 16; ++r) {
++                            if (false) printf("[t4x1] k0=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)k0, r,
++                                   (unsigned)x_qs[r*sram_stride+k0+0],(unsigned)x_qs[r*sram_stride+k0+1],(unsigned)x_qs[r*sram_stride+k0+2],(unsigned)x_qs[r*sram_stride+k0+3],
++                                   (unsigned)x_qs[r*sram_stride+k0+4],(unsigned)x_qs[r*sram_stride+k0+5],(unsigned)x_qs[r*sram_stride+k0+6],(unsigned)x_qs[r*sram_stride+k0+7]);
++                            if (false) printf("[t4y1] k0=%d row%d : %08x %08x %08x %08x %08x %08x %08x %08x\n", (int)k0, r,
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+k01+0],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+1],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+2],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+3],
++                                   (unsigned)y_qs[r*MMQ_TILE_Y_K+k01+4],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+5],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+6],(unsigned)y_qs[r*MMQ_TILE_Y_K+k01+7]);
++                        }
++                    }
+                     if (threadIdx.x == 0 && threadIdx.y == 0 && i == 0 && j == 0 && k0 < 40) {
+-                        printf("[t4r] l=%d bx=%d by=%d i=%d j=%d k0=%d k01=%d dmA=(%04x,%04x) dsB=(%04x,%04x) C0=%d\n",
++                        if (false) printf("[t4r] l=%d bx=%d by=%d i=%d j=%d k0=%d k01=%d dmA=(%04x,%04x) dsB=(%04x,%04x) C0=%d\n",
+                                (int)l, (int)blockIdx.x, (int)blockIdx.y, (int)i, (int)j,
+                                (int)k0, (int)k01,
+                                (unsigned)*(const uint16_t*)&dmA.x, (unsigned)*(const uint16_t*)&dmA.y,
+@@ -377,6 +485,15 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+                 }
+             }
+         }
++#if DBG_T4K
++        if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.y == 0) {
++            const int tid = threadIdx.x;
++            for (int l = 0; l < 8; ++l) {
++                if (false) printf("[t6b] k0=%d t=%d s%d: %.9g\n",
++                       (int)(k00 + k01), (int)tid, l, sum[l]);
++            }
++        }
++#endif
+     }
+ #else
+     typedef tile<16,  8, int> tile_A;
+@@ -882,6 +999,85 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+ #endif // AMD_MFMA_AVAILABLE || AMD_WMMA_AVAILABLE
+ }
+ 
++// P1D-FORKB (2026-12-04, option B): Q2_K file layout [K, N/256], 84B blocks
++// (sc[16]@0: low nibble = d index, high nibble = dmin index; pure 2-bit codes
++// qs[64]@16: element e reads byte 16 + 32*(e/128) + (e%32) at bit
++// 2*((e/32)&3); d f16 @80, dmin f16 @82). 256 N per block, K-major.
++// w = (q*sc)*d - (mn)*dmin (integer-exact; only the stored f16 d/dmin round,
++// ~5e-4 per term; the MINUS matches the kqfg deq_elem ktype-10 sub_exact
++// order and the g1v2.py numpy ref - both G1-verified ground truth). y dequant (d2s6 header, W13 P1): y = dy*t + my with dy the
++// per-64 f16 scale (word 0) and my = s_g/16 for K 0-95 of the 128 (s_g = the
++// f16 per-16 sum, word 1 + g/2, even g -> .x, odd g -> .y), 0 for K 96-127.
++// 16 x rows per warp (rows_per_warp = 16 for all Q2_K configs, ntx = 1): the
++// 16 rows sit in one 256-N superblock (n0 % 16 == 0, 16 | 256) -> ONE 84B
++// block per K per warp, read directly from global (no x sram staging; d/dmin
++// and the scale byte are L1-shared across the 16-row group). C writeback = 93
++// layout (verified on-card, leg-2 probe): sum[(j0/16 + n)*8 + l] ->
++// i = i0 + n*16 + 8h + l, j = j0 + lane&15 (one y row per thread).
++template <int J> static __device__ __forceinline__ void ggml_cuda_mmq_vec_dot_q2_K_file(
++        const char * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum,
++        const int k00, const int n0, const int NBS, const int kb0) {
++    const int warp = threadIdx.y;               // 0..I/16-1 (rows_per_warp = 16)
++    const int i0   = warp * 16;
++    const int lane = threadIdx.x;
++    const int h    = lane >> 4;
++    // n0 % 16 == 0 (I % 16 == 0): e = b + r (r = 0..15) keeps e/128 = b/128,
++    // e%32 = b%32 + r (b%32 in {0,16}), e/16 = b/16, (e/32)&3 = (b/32)&3.
++    // b = the WARP's 16-row window base (n0 + i0, n0 = the tile base,
++    // i0 = warp*16; 64 % 16 == 0 so each warp's window is 16-aligned).
++    const int b    = (n0 + i0) % 256;
++    const int c    = (n0 + i0) / 256;          // one superblock for all 16 rows
++    const int shift = 2 * ((b / 32) & 3);
++    const int cbb   = 16 + 32 * (b / 128) + 16 * ((b / 16) & 1); // code-byte base (e%16 offset: 1 byte per element, 2 bits)
++    const int sci   = b / 16;                 // scale-byte index (constant over the window)
++    const uint8_t * base = (const uint8_t *) x + ((int64_t)(kb0 * 256 + k00) * (int64_t)NBS + (int64_t)c) * 84;
++
++    for (int k = 0; k < 128; ++k) {
++        const uint8_t * blk = base + (int64_t)k * (int64_t)NBS * 84;
++        // d f16 @80, dmin f16 @82: one aligned 4B read (84 % 4 == 0, 80 % 4 == 0).
++        const uint32_t dd   = *reinterpret_cast<const uint32_t *>(blk + 80);
++        const half * hp     = reinterpret_cast<const half *>(&dd);
++        const float d        = __half2float(hp[0]);
++        const float dmin     = __half2float(hp[1]);
++        const int sc         = blk[sci];
++        const float c2       = (float)(sc >> 4) * dmin;   // (mn)*dmin (mn warp-constant)
++
++        // Two explicit 4B loads (16B-aligned base + 16: never vectorize the 8
++        // byte-loads: the unrolled sequence read zeros on gfx1201 while the
++        // scalar probes of the same bytes were correct - keep 4B scalar loads).
++        const uint32_t b4a = *reinterpret_cast<const uint32_t *>(blk + cbb + 8*h);
++        const uint32_t b4b = *reinterpret_cast<const uint32_t *>(blk + cbb + 8*h + 4);
++
++        float w8[8];
++#pragma unroll
++        for (int l = 0; l < 8; ++l) {
++            const int r  = 8*h + l;                       // in-window row (0..15)
++            const uint32_t b4 = (l < 4) ? b4a : b4b;
++            const int q  = (int)((b4 >> (8*(l & 3))) >> shift) & 3;  // 2-bit code
++            w8[l] = (float)(q * (sc & 15)) * d - c2;     // (q*sc)*d - (mn)*dmin (exact)
++        }
++
++        // y side: one y row per thread (m = lane&15 of the 16-row j0 group).
++        const float2 dy2 = __half22float2(*reinterpret_cast<const half2 *>(y)); // (d0, d1)
++        const float dy   = (k < 64) ? dy2.x : dy2.y;
++        const int g      = k >> 4;                        // 0..5
++        const float2 sg2 = __half22float2(*reinterpret_cast<const half2 *>(y + 1 + (g >> 1)));
++        const float my   = (k < 96) ? (((g & 1) ? sg2.y : sg2.x) / 16.f) : 0.f;
++
++        for (int j0 = 0; j0 < J; j0 += 16) {
++            const int m = lane & 15;                   // y row in the 16-row group
++            const int t = (int8_t)(y[(j0+m)*MMQ_TILE_Y_K + 4 + (k >> 2)] >> (8*(k & 3)));
++            const float v = dy * (float)t + my;
++            if (v != 0.f) {
++#pragma unroll
++                for (int l = 0; l < 8; ++l) {
++                    sum[(j0 >> 4) * 8 + l] += w8[l] * v;
++                }
++            }
++        }
++    }
++}
++
+ template <ggml_type type, int J, bool fallback> static __device__ __forceinline__ void ggml_cuda_mmq_vec_dot_q3_K_q8_1_dp4a(
+         const int * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum, const int k00) {
+     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
+@@ -946,9 +1142,9 @@ template <ggml_type type, int J, bool fallback> static __device__ __forceinline_
+ 
+ #if DBG_T4K
+                 if (k00 == 0 && k01 == 0 && blockIdx.x == 0 && blockIdx.y == 0 && i == 0 && j == 0 && threadIdx.x == 0 && threadIdx.y == 0) {
+-                    printf("[t4k] bx=%d by=%d i=%d j=%d\n", (int)blockIdx.x, (int)blockIdx.y, (int)i, (int)j);
+-                    for (int w4 = 0; w4 < 8; w4++) printf("[t4k] v[%d]=%08x u[%d]=%08x\n", w4, (unsigned)x_qs[w4], w4, (unsigned)y_qs[w4]);
+-                    printf("[t4k] sc=%02x%02x%02x%02x m=%02x%02x%02x%02x dm=%04x ds8_0=%04x ds8_1=%04x\n",
++                    if (false) printf("[t4k] bx=%d by=%d i=%d j=%d\n", (int)blockIdx.x, (int)blockIdx.y, (int)i, (int)j);
++                    for (int w4 = 0; w4 < 8; w4++) if (false) printf("[t4k] v[%d]=%08x u[%d]=%08x\n", w4, (unsigned)x_qs[w4], w4, (unsigned)y_qs[w4]);
++                    if (false) printf("[t4k] sc=%02x%02x%02x%02x m=%02x%02x%02x%02x dm=%04x ds8_0=%04x ds8_1=%04x\n",
+                         sc[0], sc[1], sc[2], sc[3], sc[8], sc[9], sc[10], sc[11],
+                         *(const unsigned short*)&x_dm[0], *(const unsigned short*)&y_ds[0], *(const unsigned short*)&y_ds[1]);
+                 }
+diff --git a/mlx/backend/rocm/quantized/mmq/mmq.cuh b/mlx/backend/rocm/quantized/mmq/mmq.cuh
+index 1e74b04..a383896 100644
+--- a/mlx/backend/rocm/quantized/mmq/mmq.cuh
++++ b/mlx/backend/rocm/quantized/mmq/mmq.cuh
+@@ -3,20 +3,6 @@
+ #include "common.cuh"
+ #include "unary.cuh"
+ 
+-// PORT-DP4A-FORCE (2026-11-14): force the dp4a (non-MMA) data layout for this
+-// TU. The ported WMMA i32 fragment packing (load_ldmatrix + the two-call
+-// wmma_i32_16x16x16_iu8 mma) mispairs K slices for specific (j, k) slots:
+-// identity-pattern data passes, random data shows d4 slot swaps
+-// (e.g. col 155 seed 6: block 1 contribution replaced by block 19).
+-// The dp4a Q8_0 x Q8_1 path (same rdna4 config table, __dp4a dot) is the
+-// original port intent and is numerically verified against mx.dequantize.
+-// 1b RE-ENABLE (2026-11-15, REV 3.1 lock): the K-slice mispairing was the
+-// fragment packing - load_ldmatrix assumed one contiguous 8-i8 run per
+-// lane; the gfx12 int8 fragment is two runs of four (probed on-card,
+-// wmma_i8_layout_probe.hip). mma.cuh now loads the two runs for T=int.
+-// Gate order per REV 3.1: F6 with non-identity (random/real) data BEFORE
+-// the 45/55 rate gate - identity data cannot see this class of bug.
+-
+ #include <climits>
+ #include <cstdint>
+ 
+@@ -701,9 +687,9 @@ static constexpr __device__ ggml_cuda_mmq_util_funcs ggml_cuda_mmq_get_util_func
+             case GGML_TYPE_Q8_0:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_Q8_0_Q8_1_MMQ,
+-                    ggml_cuda_mmq_load_tiles_q8_0<type, J, fallback, has_fusion>,
++                    ggml_cuda_mmq_load_tiles_q8_0<type, J, fallback, false>,
+                     ggml_cuda_mmq_vec_dot_q8_0_q8_1_dp4a<type, J, fallback>,
+-                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1, has_fusion>);
++                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1>);
+ // ---------------------------------------------------------------------------------------------
+             case GGML_TYPE_Q2_K:
+                 return ggml_cuda_mmq_util_funcs(
+@@ -720,21 +706,21 @@ static constexpr __device__ ggml_cuda_mmq_util_funcs ggml_cuda_mmq_get_util_func
+             case GGML_TYPE_Q4_K:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_Q4_K_Q8_1_MMQ,
+-                    ggml_cuda_mmq_load_tiles_q4_K<type, J, fallback, has_fusion>,
++                    ggml_cuda_mmq_load_tiles_q4_K<type, J, fallback, false>,
+                     ggml_cuda_mmq_vec_dot_q4_K_q8_1_dp4a<type, J, fallback>,
+-                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1, has_fusion>);
++                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1>);
+             case GGML_TYPE_Q5_K:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_Q5_K_Q8_1_MMQ,
+-                    ggml_cuda_mmq_load_tiles_q5_K<type, J, fallback, has_fusion>,
++                    ggml_cuda_mmq_load_tiles_q5_K<type, J, fallback, false>,
+                     ggml_cuda_mmq_vec_dot_q5_K_q8_1_dp4a<type, J, fallback>,
+-                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1, has_fusion>);
++                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1>);
+             case GGML_TYPE_Q6_K:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_Q6_K_Q8_1_MMQ,
+-                    ggml_cuda_mmq_load_tiles_q6_K<type, J, fallback, has_fusion>,
++                    ggml_cuda_mmq_load_tiles_q6_K<type, J, fallback, false>,
+                     ggml_cuda_mmq_vec_dot_q6_K_q8_1_dp4a<type, J, fallback>,
+-                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1, has_fusion>);
++                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1>);
+ // ---------------------------------------------------------------------------------------------
+             case GGML_TYPE_IQ1_S:
+                 return ggml_cuda_mmq_util_funcs(
+@@ -775,9 +761,9 @@ static constexpr __device__ ggml_cuda_mmq_util_funcs ggml_cuda_mmq_get_util_func
+             case GGML_TYPE_IQ4_XS:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_IQ4_XS_Q8_1_MMQ,
+-                    ggml_cuda_mmq_load_tiles_iq4_xs<type, J, fallback, has_fusion>,
++                    ggml_cuda_mmq_load_tiles_iq4_xs<type, J, fallback, false>,
+                     ggml_cuda_mmq_vec_dot_q8_0_q8_1_dp4a<type, J, fallback>,
+-                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1, has_fusion>);
++                    ggml_cuda_mmq_write_back_dp4a<type, J, fallback, prec_src1>);
+             case GGML_TYPE_IQ4_NL:
+                 return ggml_cuda_mmq_util_funcs(
+                     VDR_IQ4_NL_Q8_1_MMQ,
+@@ -995,12 +981,12 @@ static constexpr __device__ ggml_cuda_mmq_write_back_t ggml_cuda_mmq_get_write_b
+ // ---------------------------------------------------------------------------------------------
+ 
+ // has_fusion: x and x_gate are the up and gate weights.
+-template <ggml_type type, int J, bool fallback, bool fixup, ggml_prec prec_src1, bool has_fusion>
++template <ggml_type type, int J, bool fallback, bool fixup, ggml_prec prec_src1, bool has_fusion, bool x_file = false>
+ static __device__ __forceinline__ void mul_mat_q_process_tile(
+         const char * __restrict__ x, const char * __restrict__ x_gate, const int offset_x, const int * __restrict__ y,
+         const int * __restrict__ ids_dst, float * __restrict__ dst, float * __restrict__ tmp_fixup,
+         const float * __restrict__ y_scale, const ggml_glu_op glu_op, const float glu_limit,
+-        const int stride_row_x, const int ncols_y, const int stride_col_dst,
++        const int stride_row_x, const int stride_kbx, const int ncols_y, const int stride_col_dst,
+         const int tile_x_max_i, const int tile_y_max_j, const int kb0_start, const int kb0_stop,
+         const bool dst_bf16) {
+     static_assert(!(fixup && has_fusion), "the fused gate/up path does not split K");
+@@ -1017,6 +1003,21 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
+     extern __shared__ int data_mul_mat_q[];
+     int * tile_y = data_mul_mat_q + J;
+     int * tile_x = tile_y + GGML_PAD(J*MMQ_TILE_Y_K, nwarps*warp_size);
++    // P1B5B (2026-11-17): dense paths pass ids_dst=nullptr (the ref only ran padded
++    // identity buffers for MoE; should_use_mmq=false for dense Q4_K RDNA4-M, so the ref
++    // never exercised this write-back on gfx1201). AUDIT6: an extern []-alias in a
++    // sibling function was a SEPARATE shared region (wb index still garbage) - fill the
++    // identity in THIS function's own array (the free [0,J) prefix before tile_y).
++    for (int j0 = 0; j0 < J; j0 += nwarps*warp_size) {
++        const int j = j0 + threadIdx.y*warp_size + threadIdx.x;
++        if (j < J) data_mul_mat_q[j] = j;
++    }
++    __syncthreads();
++    const int * wb_ids = ids_dst ? ids_dst : data_mul_mat_q;
++    if (blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x == 0 && threadIdx.y == 0) {
++        if (false) printf("[p1b5b] wb_ids=%p ids_dst=%p data_mul_mat_q=%p wb0=%d wb5=%d stride=%d ncols_y=%d dst_bf16=%d\n",
++               (void *) wb_ids, (void *) ids_dst, (void *) data_mul_mat_q, wb_ids[0], wb_ids[5], stride_col_dst, ncols_y, (int) dst_bf16);
++    }
+ 
+ #if defined(BLACKWELL_MMA_AVAILABLE)
+     // FP4 tile stores 8 blocks. src1 above Q4 uses the generic
+@@ -1034,10 +1035,53 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
+ 
+     constexpr int sz = sizeof(block_q8_1_mmq) / sizeof(int);
+ 
++    if constexpr (x_file) {
++        // P1D-FORKB (2026-12-04, option B): Q2_K file layout [K, N/256], 84B blocks.
++        // Bypasses the dp4a path entirely (no x sram staging: the vecdot reads the
++        // raw file blocks from global; the legacy load_tiles would misread the
++        // transposed [N, K/256] convention and the 2 x 32K vecdot calls leave 192
++        // of the 256 K of a block uncomputed). The y tile is 36-word packed (144B
++        // per 128 K) - the shared 40-word tile load above misaligns it for the
++        // second 128-K half (kb0 >= 1), so the file path loads its own tiles with
++        // the 36-word stride (words 36..39 zeroed; they are never read). 256 K per
++        // kb0 (2 x 128).
++        constexpr int ysz = 36; // 144B / 4: the packed q8_1-mmq block word count
++        for (int kb0 = kb0_start; kb0 < kb0_stop; kb0 += blocks_per_iter) {
++            {
++                const int * by0 = y + ncols_y * ((kb0 * 2) * ysz);
++#pragma unroll
++                for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
++                    int l = l0 + threadIdx.y*warp_size + threadIdx.x;
++                    tile_y[l] = (l % MMQ_TILE_Y_K) < ysz ? by0[(l / MMQ_TILE_Y_K) * ysz + (l % MMQ_TILE_Y_K)] : 0;
++                }
++            }
++            __syncthreads();
++            ggml_cuda_mmq_vec_dot_q2_K_file<J>(x, tile_y, sum, 0, offset_x, stride_kbx, kb0);
++            __syncthreads();
++            {
++                const int * by0 = y + ncols_y * ((kb0 * 2) * ysz + ysz);
++#pragma unroll
++                for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
++                    int l = l0 + threadIdx.y*warp_size + threadIdx.x;
++                    tile_y[l] = (l % MMQ_TILE_Y_K) < ysz ? by0[(l / MMQ_TILE_Y_K) * ysz + (l % MMQ_TILE_Y_K)] : 0;
++                }
++            }
++            __syncthreads();
++            ggml_cuda_mmq_vec_dot_q2_K_file<J>(x, tile_y, sum, 128, offset_x, stride_kbx, kb0);
++            __syncthreads();
++        }
++        if (fixup) {
++            write_back(sum, wb_ids, tmp_fixup + blockIdx.x*(J*I), y_scale, I, I, J, glu_op, glu_limit, false);
++        } else {
++            write_back(sum, wb_ids, dst, y_scale, stride_col_dst, tile_x_max_i, tile_y_max_j, glu_op, glu_limit, dst_bf16);
++        }
++        return;
++    }
++
+     for (int kb0 = kb0_start; kb0 < kb0_stop; kb0 += blocks_per_iter) {
+-        load_tiles(x, x_gate, tile_x, offset_x + kb0, tile_x_max_i, stride_row_x);
++        load_tiles(x, x_gate, tile_x, offset_x + kb0*stride_kbx, tile_x_max_i, stride_row_x);
+         {
+-            const int * by0 = y + ncols_y * (kb0 * qk / ne_block) * sz;
++            const int * by0 = y + ncols_y * (kb0 * 2 * MMQ_TILE_Y_K); // P1B6: 144B tile per 128 elems (2 per kb0)
+ #pragma unroll
+             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
+                 int l = l0 + threadIdx.y*warp_size + threadIdx.x;
+@@ -1048,11 +1092,8 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
+ 
+         __syncthreads();
+ 
+-
+         vec_dot(tile_x, tile_y, sum, 0);
+ 
+-
+-
+         __syncthreads();
+ 
+         {
+@@ -1073,30 +1114,31 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
+     }
+ 
+     if (fixup) {
+-        write_back(sum, ids_dst, tmp_fixup + blockIdx.x*(J*I), y_scale, I, I, J, glu_op, glu_limit, false);
++        write_back(sum, wb_ids, tmp_fixup + blockIdx.x*(J*I), y_scale, I, I, J, glu_op, glu_limit, false);
+     } else {
+-        write_back(sum, ids_dst, dst, y_scale, stride_col_dst, tile_x_max_i, tile_y_max_j, glu_op, glu_limit, dst_bf16);
++        write_back(sum, wb_ids, dst, y_scale, stride_col_dst, tile_x_max_i, tile_y_max_j, glu_op, glu_limit, dst_bf16);
+     }
+ }
+ 
+ 
+ // The mul_mat_q kernel implements "stream-k" work partitioning as described in https://arxiv.org/abs/2301.03598
+ 
+-template <ggml_type type, int J, bool fallback, ggml_prec prec_src1, bool has_fusion>
++template <ggml_type type, int J, bool fallback, ggml_prec prec_src1, bool has_fusion, bool x_file = false>
+ __launch_bounds__(ggml_cuda_mmq_get_nthreads(type, J, fallback, prec_src1), ggml_cuda_mmq_get_occupancy(type, J, fallback, prec_src1))
+ static __global__ void mul_mat_q(
+         const char * __restrict__ x, const char * __restrict__ x_gate, const int * __restrict__ y, const int32_t * __restrict__ ids_dst,
+         const int32_t * __restrict__ expert_bounds, float * __restrict__ dst, float * __restrict__ tmp_fixup,
+         const float * __restrict__ y_scale, const ggml_glu_op glu_op, const float glu_limit,
+-        const uint3 blocks_per_ne00, const int nrows_x, const int ncols_dst, const int stride_row_x, const int ncols_y, const int stride_col_dst,
++        const uint3 blocks_per_ne00, const int nrows_x, const int ncols_dst, const int stride_row_x, const int stride_kbx, const int ncols_y, const int stride_col_dst,
+         const uint3 channel_ratio, const uint3 nchannels_y, const int stride_channel_x, const int stride_channel_y, const int stride_channel_dst,
+         const uint3 sample_ratio, const uint3 nsamples_y, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
+         const uint3 ntx, const bool dst_bf16) {
+ 
+-    // PORT-FUSION-DP4A (2026-11-14): the dp4a write-back carries the
+-    // has_fusion template (ggml_cuda_mmq_write_back_dp4a) - fusion is
+-    // available on this port (the TURING_MMA gate is an NV leftover).
++#ifdef TURING_MMA_AVAILABLE
+     constexpr bool fusion_available = true;
++#else
++    constexpr bool fusion_available = false;
++#endif // TURING_MMA_AVAILABLE
+ 
+     // Skip unused template specializations for faster compilation:
+     if (ggml_cuda_mmq_get_config(type, J, fallback, prec_src1).type == GGML_TYPE_COUNT || (has_fusion && !fusion_available)) {
+@@ -1109,7 +1151,6 @@ static __global__ void mul_mat_q(
+     constexpr int qk        = ggml_cuda_type_traits<type>::qk;
+     constexpr int I         = ggml_cuda_mmq_get_I(type, J, fallback, prec_src1);
+ 
+-
+     const uint32_t nty = (nrows_x + I - 1) / I; // Number of tiles y
+ 
+     // Initialize the ids for writing back data with just the index.
+@@ -1195,9 +1236,14 @@ static __global__ void mul_mat_q(
+         const int offset_x = fastdiv(wt, sample_ratio)*stride_sample_x + fastdiv(zt, channel_ratio)*stride_channel_x + it*I_dst*stride_row_x;
+ 
+         constexpr bool fixup = false;
+-        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, has_fusion>
+-            (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + offset_dst, tmp_fixup, y_scale_tile,
+-             glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
++        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, has_fusion, x_file>
++            (x, x_gate, offset_x, // P1B18 (AUDIT20): dst_bf16 - offset_dst is in OUTPUT-ELEMENT units (bf16 = 2B),
++            // dst is float* (4B/step) -> advance by offset_dst/2 (even: jt*J*N + it*I, J=I=128).
++            // Unfixed: every nonzero (jt,it) tile lands at 2x offset - M=256 J-tile1 OOB
++            // (region = stale HBM), M=128 it-odd zero / it-even shifted +128 w-cols, M=512
++            // row-512 OOB corner; block (0,0) offset 0 stayed clean through AUDIT14-19.
++            y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
++             glu_op, glu_limit, stride_row_x, stride_kbx, ncols_y, stride_col_dst,
+              tile_x_max_i, tile_y_max_j, 0, blocks_per_ne00.z, dst_bf16);
+         return;
+     }
+@@ -1289,9 +1335,9 @@ static __global__ void mul_mat_q(
+         const int offset_x = fastdiv(wt, sample_ratio)*stride_sample_x + fastdiv(zt, channel_ratio)*stride_channel_x + it*I*stride_row_x;
+ 
+         constexpr bool fixup = false; // All but (potentially) the last iterations write their data to dst rather than the fixup buffer.
+-        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
+-            (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + offset_dst, tmp_fixup, y_scale_tile,
+-             glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
++        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false, x_file>
++            (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
++             glu_op, glu_limit, stride_row_x, stride_kbx, ncols_y, stride_col_dst,
+              tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16);
+ 
+         kbc += blocks_per_ne00.z;
+@@ -1373,9 +1419,9 @@ static __global__ void mul_mat_q(
+     const int offset_x = fastdiv(wt, sample_ratio)*stride_sample_x + fastdiv(zt, channel_ratio)*stride_channel_x + it*I*stride_row_x;
+ 
+     constexpr bool fixup = true; // Last index writes its data to fixup buffer to avoid data races with other blocks.
+-    mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
+-        (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + offset_dst, tmp_fixup, y_scale_tile,
+-         glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
++    mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false, x_file>
++        (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
++         glu_op, glu_limit, stride_row_x, stride_kbx, ncols_y, stride_col_dst,
+          tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16);
+ }
+ 
+@@ -1465,7 +1511,7 @@ static __global__ void mul_mat_q_stream_k_fixup(
+ 
+     if (!ids_dst) {
+         const int offset_dst = wt*stride_sample_dst + zt*stride_channel_dst + jt*J*stride_col_dst + it*I;
+-        dst += offset_dst;
++        dst += (dst_bf16 ? offset_dst/2 : offset_dst); // P1B18: bf16 out -> half the float* step
+ 
+         const int i_max = nrows_x   - it*I - 1;
+         const int j_max = ncols_dst - jt*J - 1;
+@@ -1527,7 +1573,9 @@ struct mmq_args {
+     int64_t ncols_max;
+     int J_best; // Tile width in ne11(dense)/ne12(MoE) direction to use for optimal performance.
+     ggml_cuda_mm_fusion_args_device fusion = {}; // gate != nullptr selects the fused gate/up/GLU path
+-    bool dst_bf16 = false; // PATCH81: out is bf16 -> GEMM writes bf16 in place (no f32 temp + tcopy)
++    int64_t stride_kbx = 1; // K-block stride of the weight buffer (1 = upstream [N, K/256] row-major; = N for the file [K/256, N] K-major layout, wave-13 P1-d 2026-11-27; = N/256 for the P1D-FORKB option-B file [K, N/256] 84B-block layout, 2026-12-04)
++    bool x_file = false; // P1D-FORKB (2026-12-04): Q2_K file [K, N/256] 84B-block layout (option B) - the kernel reads the raw file blocks directly (no x sram staging); requires J == 16 (M <= 16), N % 256 == 0, N % I == 0, K % 256 == 0
++    bool dst_bf16 = false; // AB-PORT-ADAPTATION: PATCH81 field (out is bf16 -> GEMM writes bf16 in place)
+ };
+ 
+ static size_t mmq_get_nbytes_shared(const ggml_cuda_mmq_config & config, const int cc) {
+@@ -1562,6 +1610,7 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
+     const int ntzw = args.nchannels_y * args.nsamples_y;
+     // Column tiles innermost so that the concurrently running blocks share the same tile of x and read it from L2.
+     const dim3 block_nums_xy_tiling(ntx, nty, ntzw);
++
+     GGML_ASSERT(args.nchannels_y % args.nchannels_x == 0);
+     GGML_ASSERT(args.nsamples_y  % args.nsamples_x  == 0);
+     const int channel_ratio = args.nchannels_y / args.nchannels_x;
+@@ -1574,20 +1623,39 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
+     const uint3 channel_ratio_fd   = init_fastdiv_values(channel_ratio);
+     const uint3 sample_ratio_fd    = init_fastdiv_values(sample_ratio);
+ 
++    // P1D-FORKB (2026-12-04, option B): Q2_K file [K, N/256] 84B-block layout.
++    // The weight x is raw file bytes - no x sram staging (the process_tile
++    // x_file branch reads the blocks directly). Only the non-stream Q2_K
++    // config is valid (the launcher gates J == 16 / stream_k == false).
++    if constexpr (type == GGML_TYPE_Q2_K) {
++        if (args.x_file) {
++            GGML_ASSERT(!config.stream_k);
++            GGML_ASSERT(nty <= 65535); // gridDim.y limit
++            CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ false, prec_src1, has_fusion, /*x_file =*/ true>), nbytes_shared);
++            if constexpr (!has_fusion) {
++                CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ true, prec_src1, false, /*x_file =*/ true>), nbytes_shared);
++            }
++            mul_mat_q<type, J, fallback, prec_src1, has_fusion, /*x_file =*/ true><<<block_nums_xy_tiling, block_dims, nbytes_shared, stream>>>
++                (args.x, (const char *) args.fusion.gate, args.y, args.ids_dst, args.expert_bounds, args.dst, nullptr, args.y_scale, args.fusion.glu_op, args.fusion.glu_limit,
++                 blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.stride_kbx, args.ncols_y, args.nrows_dst,
++                 channel_ratio_fd, nchannels_y_fd, args.stride_channel_x, args.stride_channel_y, args.stride_channel_dst,
++                 sample_ratio_fd, nsamples_y_fd, args.stride_sample_x, args.stride_sample_y, args.stride_sample_dst,
++                 ntx_fd, args.dst_bf16);
++            return;
++        }
++    }
++
+     if (has_fusion || !config.stream_k) {
+         GGML_ASSERT(nty <= 65535); // gridDim.y limit
+         mul_mat_q<type, J, fallback, prec_src1, has_fusion><<<block_nums_xy_tiling, block_dims, nbytes_shared, stream>>>
+             (args.x, (const char *) args.fusion.gate, args.y, args.ids_dst, args.expert_bounds, args.dst, nullptr, args.y_scale, args.fusion.glu_op, args.fusion.glu_limit,
+-             blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.ncols_y, args.nrows_dst,
++             blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.stride_kbx, args.ncols_y, args.nrows_dst,
+              channel_ratio_fd, nchannels_y_fd, args.stride_channel_x, args.stride_channel_y, args.stride_channel_dst,
+              sample_ratio_fd, nsamples_y_fd, args.stride_sample_x, args.stride_sample_y, args.stride_sample_dst,
+              ntx_fd, args.dst_bf16);
+         if constexpr (type == GGML_TYPE_Q4_K) {
+             hipError_t lrc = hipGetLastError();
+-            fprintf(stderr, "[stage4k] mmq-launch J=%d grid=(%u,%u,%u) block=(%u,%u) smem=%zu rc=%d\n",
+-                    J, (unsigned)block_nums_xy_tiling.x, (unsigned)block_nums_xy_tiling.y,
+-                    (unsigned)block_nums_xy_tiling.z, (unsigned)block_dims.x, (unsigned)block_dims.y,
+-                    (size_t)nbytes_shared, (int)lrc);
++            if (lrc != hipSuccess) fprintf(stderr, "[stage4k] mmq-launch rc=%d\n", (int)lrc);
+         }
+         return;
+     }
+@@ -1616,7 +1684,7 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
+ 
+     mul_mat_q<type, J, fallback, prec_src1, has_fusion><<<block_nums_stream_k, block_dims, nbytes_shared, stream>>>
+         (args.x, (const char *) args.fusion.gate, args.y, args.ids_dst, args.expert_bounds, args.dst, tmp_fixup.ptr, args.y_scale, args.fusion.glu_op, args.fusion.glu_limit,
+-         blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.ncols_y, args.nrows_dst,
++         blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.stride_kbx, args.ncols_y, args.nrows_dst,
+          channel_ratio_fd, nchannels_y_fd, args.stride_channel_x, args.stride_channel_y, args.stride_channel_dst,
+          sample_ratio_fd, nsamples_y_fd, args.stride_sample_x, args.stride_sample_y, args.stride_sample_dst,
+          ntx_fd, args.dst_bf16);
+diff --git a/mlx/backend/rocm/quantized/mmq/mmq.hip b/mlx/backend/rocm/quantized/mmq/mmq.hip
+index 9fdd6a7..64fb969 100644
+--- a/mlx/backend/rocm/quantized/mmq/mmq.hip
++++ b/mlx/backend/rocm/quantized/mmq/mmq.hip
+@@ -26,12 +26,16 @@
+ #include <hip/hip_bfloat16.h>
+ 
+ #include <atomic>
++#include <algorithm>
+ #include <cstdio>
+ #include <cstdlib>
++#include <deque>
+ #include <mutex>
++#include <unordered_map>
+ 
+ #include "mlx/backend/gpu/copy.h"
+ #include "mlx/backend/rocm/device.h"
++#include "mlx/backend/rocm/allocator.h"
+ #include "mlx/backend/rocm/kernel_utils.hpp"
+ #include "mlx/fast_primitives.h"
+ 
+@@ -304,19 +308,92 @@ __global__ void mmq_quant_g64_q8_0(const uint32_t* __restrict__ w,
+ 
+ // f32 activations -> Q8_1-mmq layout (144B per 128 values, K-block-major
+ // y[k_block][m]). One thread per (m, k128).
+-__global__ void mmq_quant_f32_q8_1_mmq(const float* __restrict__ x,
+-                                       char* __restrict__ y, int M, int K,
+-                                       int64_t total, bool ds4) {
++// P1 plan-B (2026-11-16): templated input (f32 or bf16) - the in-model
++// activations are bf16 (static_cast is the identity for f32).
++template <typename InT>
++__global__ void mmq_quant_in_q8_1_mmq(const InT* __restrict__ x,
++                                     char* __restrict__ y, int M, int K,
++                                     int64_t total, bool ds4,
++                                     bool d2s6 = false,
++                                     int64_t real_total = -1) {
+   int64_t idx = (int64_t)blockIdx.x * blockDim.x + threadIdx.x;
+   if (idx >= total) return;
++  if (real_total >= 0 && idx >= real_total) {
++    // S5-1: pad block - zero 144B (replaces the per-call hipMemsetAsync
++    // dispatch that zeroed the same [x_tiles*144, x_tiles_pad*144) region).
++    char* yb = y + idx * 144;
++    const uint4 z = make_uint4(0u, 0u, 0u, 0u);
++    for (int b = 0; b < 9; ++b) *reinterpret_cast<uint4*>(yb + b * 16) = z;
++    return;
++  }
+   const int kb128 = K / 128;
+   const int m = (int)(idx / kb128);
+   const int k128 = (int)(idx % kb128);
+-  const float* xr = x + (int64_t)m * K + (int64_t)k128 * 128;
++  const InT* xr = x + (int64_t)m * K + (int64_t)k128 * 128;
+   float v[128];
+ #pragma unroll
+-  for (int i = 0; i < 128; ++i) v[i] = xr[i];
++  for (int i = 0; i < 128; ++i) v[i] = static_cast<float>(xr[i]);
+   char* yb = y + ((int64_t)k128 * M + m) * 144;
++  if (d2s6) {
++    // D2S6 header (upstream quantize_mmq_q8_1, MMQ_Q8_1_DS_LAYOUT_D2S6):
++    // d2s6[8] = {d0(0..63), d1(64..127), s1..s6}, vals_per_scale=64,
++    // vals_per_sum=16; the Q2_K mma vecdot reads y_ds[0].x/.y as the two
++    // 64-scales, y_ds[1+k01/8] as the per-16 sums, last-32 via mma(1,B).
++    // (W13 P1 fix, 2026-11-27: the DS4 header zeroes the min term and
++    // mis-scales the k01>=16 q term.)
++    // LEG-4 min-term fix (2026-11-27, wave-3 C5.3; host-side ONLY - the mma
++    // reads s_g/16 unchanged): the as-built design t = rint(v*d_inv) on the
++    // RAW values with s_g = f16(d_g*sum(t)) reconstructs
++    // d_g*(t + mean(t)) = v + mean(group) - the group mean is ADDED on top of
++    // the raw-value quantization (G1 battery floor 2.29e-1). The fix: per-16
++    // group mean subtract (i<96 only; last-32 plain), the two per-64-half
++    // scales recomputed on the residual (d1's amax over the 64..95 residual
++    // and the 96..127 raw values jointly), t = rint(residual*d_inv) clamped,
++    // s_g = f16(raw group sum). Reconstruction: d_g*(v-mean) + mean = v
++    // (battery floor 5.6e-3, 41x; wave-3 3-scale numpy table 5.363e-3).
++    float mean[6];
++#pragma unroll
++    for (int g = 0; g < 6; ++g) {
++      float sm = 0.f;
++#pragma unroll
++      for (int i = 0; i < 16; ++i) sm += v[g * 16 + i];
++      mean[g] = sm / 16.f;
++    }
++    float amax0 = 0.f;
++    float amax1 = 0.f;
++#pragma unroll
++    for (int i = 0; i < 64; ++i) amax0 = fmaxf(amax0, fabsf(v[i] - mean[i / 16]));
++#pragma unroll
++    for (int i = 0; i < 32; ++i) amax1 = fmaxf(amax1, fabsf(v[64 + i] - mean[4 + i / 16]));
++#pragma unroll
++    for (int i = 0; i < 32; ++i) amax1 = fmaxf(amax1, fabsf(v[96 + i]));
++    const float d_inv0 = amax0 > 0.f ? 127.f / amax0 : 0.f;
++    const float d_inv1 = amax1 > 0.f ? 127.f / amax1 : 0.f;
++    const float d0 = amax0 > 0.f ? 1.f / d_inv0 : 0.f;
++    const float d1 = amax1 > 0.f ? 1.f / d_inv1 : 0.f;
++    float rawsum[6] = {0.f, 0.f, 0.f, 0.f, 0.f, 0.f};
++    int8_t q[128];
++#pragma unroll
++    for (int i = 0; i < 128; ++i) {
++      const float d_inv = i < 64 ? d_inv0 : d_inv1;
++      const float base = i < 96 ? v[i] - mean[i / 16] : v[i];
++      int t = (int)rintf(base * d_inv);
++      t = max(-127, min(127, t));
++      q[i] = (int8_t)t;
++      if (i < 96) rawsum[i / 16] += v[i];
++    }
++    *reinterpret_cast<half2*>(yb + 0) = __floats2half2_rn(d0, d1);
++    // d2s6[2+g] = f16(raw group sum), g=0..5 (the mma reads s_g/16 = the raw
++    // per-16 group mean; 16 small f32 terms sum exact in f32).
++#pragma unroll
++    for (int g = 0; g < 3; ++g) {
++      *reinterpret_cast<half2*>(yb + 4 + g * 4) =
++          __floats2half2_rn(rawsum[2 * g], rawsum[2 * g + 1]);
++    }
++    int8_t* qp = reinterpret_cast<int8_t*>(yb + 16);
++#pragma unroll
++    for (int i = 0; i < 128; ++i) qp[i] = q[i];
++  } else {
+ #pragma unroll
+   for (int sub = 0; sub < 4; ++sub) {
+     float amax = 0.f;
+@@ -354,6 +431,7 @@ __global__ void mmq_quant_f32_q8_1_mmq(const float* __restrict__ x,
+ #pragma unroll
+     for (int i = 0; i < 32; ++i) qp[i] = q[i];
+   }
++  }
+ }
+ 
+ // plain (M, N) f32 -> OutT copy (no transpose; the fused dst is already
+@@ -459,7 +537,7 @@ static void mmq_glu_g64(const float* x,
+       reinterpret_cast<const uint32_t*>(w_gate), sg, bg,
+       reinterpret_cast<block_q8_0*>(wq8_g), N, K, w_total);
+   if (prof) CUDA_CHECK(hipEventRecord(ev[2], stream));
+-  mmq_quant_f32_q8_1_mmq<<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
++  mmq_quant_in_q8_1_mmq<float><<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
+       x, reinterpret_cast<char*>(xq81), M, K, x_tiles, /*ds4=*/false);
+   if (prof) CUDA_CHECK(hipEventRecord(ev[3], stream));
+ 
+@@ -540,9 +618,13 @@ static void mmq_glu_g64(const float* x,
+ // superblock d/dmin halves) - the scale byte layout unpack_scales_q45_K
+ // reads: byte c (c<4) = sc_c | mn_c<<4 | mn_{c+4}<<6, byte 4+c = mn_c,
+ // byte 8+c = sc_{c+4} | mn_{c+4}<<4. One 256-thread block per 256 weights.
++// P1 plan-B (2026-11-16): templated scale/bias dtype (f32 or bf16) - the
++// in-model G64 affine scales/biases are bf16 (the R6 recipe dequants
++// v = q*scale + bias in f32; static_cast is the identity for f32).
++template <typename ST>
+ __global__ void mmq_repack_g64_q4k(const uint32_t* __restrict__ w,
+-                                   const float* __restrict__ s,
+-                                   const float* __restrict__ b,
++                                   const ST* __restrict__ s,
++                                   const ST* __restrict__ b,
+                                    block_q4_K* __restrict__ out) {
+   const int64_t e0 = (int64_t)blockIdx.x * 256;
+   __shared__ float s32[8], m32[8];
+@@ -557,8 +639,8 @@ __global__ void mmq_repack_g64_q4k(const uint32_t* __restrict__ w,
+   const int sb = (int)(e0 / 64) + warp / 2;  // the G64-64 index for this 32
+   const uint32_t wv = w[e0 / 8 + (int64_t)warp * 4 + w_idx];
+   const int q = (int)((wv >> (4 * nib)) & 0xF);
+-  const float sv = s[sb];
+-  const float bv = b[sb];
++  const float sv = static_cast<float>(s[sb]);
++  const float bv = b ? static_cast<float>(b[sb]) : 0.f;
+   const float v = (float)q * sv + bv;
+   float vmin = v, vmax = v;
+   #pragma unroll
+@@ -609,12 +691,24 @@ __global__ void mmq_repack_g64_q4k(const uint32_t* __restrict__ w,
+       ? (int) rintf((v + m32c) / s32c)
+       : 0;
+   const int q4kc = max(0, min(15, q4k));
+-  // build 63f: single-writer nibble pack. The two-lane byte |= raced on LDS
+-  // (lost updates + uninitialized shared bits) and scrambled the nibbles.
+-  // The even lane fetches its odd partner via shfl and writes the whole byte.
+-  const int q4k_pair = __shfl_xor(q4kc, 1);
+-  if (lane % 2 == 0) {
+-    qs128[warp * 16 + lane / 2] = (uint8_t)(q4kc | (q4k_pair << 4));
++  // P1B4-STDQS (2026-11-17, audit vs 29c720eaf quantize_row_q4_K_ref): the
++  // CANONICAL q4_K qs layout - per 64 group, 32 bytes:
++  //   byte 32*g4 + l = (elem 64g4+32+l << 4) | elem 64g4+l, l = 0..31.
++  // The reference WMMA two-line staging (loader P1B4-C, verbatim from
++  // 29c720eaf) unpermutes exactly this layout to natural K lanes (mma word
++  // w = elements 4w..4w+3) - the D1 battery-verified reference combination.
++  // The build-63f per-subblock (elem 2j, 2j+1) pack is a different layout:
++  // every loader variant tried against it mispairs (AUDIT3: candidate B
++  // RELERR 1.9 c=-0.004; B97-era raw-stream 8.9x c=0.01).
++  // Two-phase shared pack (no byte |= race: phase 1 writes every byte once,
++  // phase 2 reads it back, ORs the partner warp's nibble, stores).
++  if ((warp % 2) == 0) {
++    qs128[32 * (warp / 2) + lane] = (uint8_t)q4kc;
++  }
++  __syncthreads();
++  if ((warp % 2) == 1) {
++    qs128[32 * (warp / 2) + lane] =
++        (uint8_t)(qs128[32 * (warp / 2) + lane] | (q4kc << 4));
+   }
+   __syncthreads();
+   if (warp == 0) {
+@@ -659,17 +753,17 @@ static void mmq_glu_q4k_g64(const float* x,
+     if (rc != hipSuccess) fprintf(stderr, "[stage4k] %s rc=%d\n", st, (int)rc);
+   };
+   // PATCH81: the f32 memset of the temp is gone (no temp; the GEMM writes every element).
+-  mmq_repack_g64_q4k<<<(int)w_total256, tb, 0, stream>>>(
++  mmq_repack_g64_q4k<float><<<(int)w_total256, tb, 0, stream>>>(
+       reinterpret_cast<const uint32_t*>(w_up), su, bu,
+       reinterpret_cast<block_q4_K*>(wq4_u));
+   stage4k("repack_u", hipGetLastError());
+   if (prof) CUDA_CHECK(hipEventRecord(ev[1], stream));
+-  mmq_repack_g64_q4k<<<(int)w_total256, tb, 0, stream>>>(
++  mmq_repack_g64_q4k<float><<<(int)w_total256, tb, 0, stream>>>(
+       reinterpret_cast<const uint32_t*>(w_gate), sg, bg,
+       reinterpret_cast<block_q4_K*>(wq4_g));
+   stage4k("repack_g", hipGetLastError());
+   if (prof) CUDA_CHECK(hipEventRecord(ev[2], stream));
+-  mmq_quant_f32_q8_1_mmq<<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
++  mmq_quant_in_q8_1_mmq<float><<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
+       x, reinterpret_cast<char*>(xq81), M, K, x_tiles, /*ds4=*/true);
+   stage4k("xpreq", hipGetLastError());
+   if (prof) CUDA_CHECK(hipEventRecord(ev[3], stream));
+@@ -780,6 +874,282 @@ static void mmq_glu_q4k_g64(const float* x,
+   // PATCH81: no f32 temp to free.
+ }
+ 
++// P1 plan-B port (2026-11-16): plain (non-GLU) Q4_K-weight mmq launcher -
++// the reference ggml R6 recipe (q8_1 x q8_1 INT8 WMMA, in-order K lanes,
++// I=128/J=128/nthreads=256, smem 57856B) on in-model G64-affine Q4_K.
++// Orientation = the GLU launcher minus fusion: x slot = the Q4_K weights
++// (N rows), y slot = the Q8_1 activations (M rows, in-order DS4), dst
++// row-major (M, N) [the dst_bf16 store - the in-model WMMA out is bf16].
++// Per-call weight repack + activation quant (the established W1 GDN fix
++// structure; 1,992 dispatches per 4K pass). The non-fallback config needs
++// N % I == 0 (I = 128 for the J = 128 row; the dispatch gate enforces
++// N % 128 == 0). M is clamped per-tile by the j_max writeback clamp.
++// (namespace-scope, external linkage: called from qmm.hip's dispatch.)
++// P1B20 (KPROF2 fix line, 2026-11-17): persistent mmq scratch cache.
++// Mechanism (scratch path read first, per the fix-line gate): mmq_q4k_g64
++// allocates+releases wq4 (N*K/256*320B repack buffer) and xq81 (M*K/128*144B
++// activation staging buffer) on EVERY dispatch. 1992 dispatches per 4K pass:
++//   - raw hipMalloc/hipFree (ALLOC=0): hipFree = whole-device sync = the 3.2x
++//     e2e drag (GEMM-only ~12% of the raw wall, per KPROF2);
++//   - pool malloc_async (default): the pool retains the high-water mark =
++//     3/3 HBM-full on neon 16GB (18,874,368B request at the first prefill
++//     eval, GPU idle, VRAM 0% between runs) + state-dependent OOM on helium.
++// Fix: persistent raw-hipMalloc buffers keyed (N,K,stream)/(M,K,stream),
++// LRU-evicted past the cap - no per-dispatch alloc, no free, outside the pool
++// (no HWM retention). MLX_ROCM_MMQ_Q4K_SCRATCH=0 restores the legacy path.
++struct mmq_scratch_cache {
++  std::mutex mtx;
++  std::unordered_map<uint64_t, std::pair<void*, size_t>> m;
++  std::deque<uint64_t> lru;  // back = MRU
++  size_t total = 0;
++  size_t cap;
++  explicit mmq_scratch_cache(size_t c) : cap(c) {}
++};
++static mmq_scratch_cache g_wq4_cache(8ULL << 30);   // 8GB
++static mmq_scratch_cache g_xq81_cache(1ULL << 30);  // 1GB
++static bool mmq_scratch_enabled() {
++  static const bool en = [] {
++    const char* e = std::getenv("MLX_ROCM_MMQ_Q4K_SCRATCH");
++    return !(e != nullptr && e[0] == '0');
++  }();
++  return en;
++}
++static uint64_t mmq_key3(int a, int b, hipStream_t st) {
++  uint64_t h = (uint64_t)(uint32_t)a * 1315423911ull;
++  h ^= (uint64_t)(uint32_t)b * 2654435761ull;
++  h ^= (uint64_t)(uintptr_t)st * 2246822519ull;
++  return h;
++}
++// P1B23 (repack content cache, 2026-11-17, cloudy ruling 21:3xZ): the
++// repacked q4_K buffer is a pure function of the weight identity
++// (w, scales, biases, N, K, dtype). Key the wq4 buffer by that identity and
++// skip the mmq_repack_g64_q4k launch on a content-valid hit. P1B20's
++// (N,K,stream) key shared one buffer across all weights of equal shape, so
++// the content was stale across weights and the repack ran every call (1608
++// per 4K pass = 37.1% of the measure wall, P1B22). Cost: one repack buffer
++// per unique weight = the full repack set resident (~5.5GB class;
++// HBM-fit pre-registered: CH512 arm < 1200 t/s = LRU/fit class named with
++// raw bytes; CH1024 HBM-full death = THE LINE). The 8GB LRU cap holds the
++// full set for qwen3-9b. MLX_ROCM_MMQ_Q4K_REPACK=0 restores the P1B20 key
++// + always-repack.
++static bool mmq_repack_cache_enabled() {
++  static const bool en = [] {
++    const char* e = std::getenv("MLX_ROCM_MMQ_Q4K_REPACK");
++    return !(e != nullptr && e[0] == '0');
++  }();
++  return en;
++}
++static uint64_t mmq_wkey(const void* w, const void* sc, const void* bi, int N,
++                         int K, hipStream_t st, bool bf16) {
++  uint64_t h = (uint64_t)(uintptr_t)w * 1315423911ull;
++  h ^= (uint64_t)(uintptr_t)sc * 2654435761ull;
++  h ^= (uint64_t)(uintptr_t)bi * 97531ull;
++  h ^= (uint64_t)(uint32_t)N * 1597334671ull;
++  h ^= (uint64_t)(uint32_t)K * 3938420197ull;
++  h ^= (uint64_t)(uintptr_t)st * 2246822519ull ^
++       (bf16 ? 0xA5A5A5ull : 0x5A5A5Aull);
++  return h;
++}
++// Content-valid peek: existing same-size buffer for key -> ptr + LRU
++// promotion; miss or size mismatch -> nullptr (no allocation, no mutation
++// beyond LRU order).
++static void* mmq_scratch_peek(mmq_scratch_cache& c, uint64_t key, size_t need) {
++  if (!mmq_scratch_enabled()) return nullptr;
++  std::lock_guard<std::mutex> lk(c.mtx);
++  auto it = c.m.find(key);
++  if (it == c.m.end() || it->second.second < need) return nullptr;
++  auto pos = std::find(c.lru.begin(), c.lru.end(), key);
++  if (pos != c.lru.end()) { c.lru.erase(pos); c.lru.push_back(key); }
++  return it->second.first;
++}
++// Hit (or fresh/evicting fill) -> true + *out set. Miss -> false, *out untouched.
++static bool mmq_scratch_try(mmq_scratch_cache& c, uint64_t key, size_t need, void** out) {
++  if (!mmq_scratch_enabled()) return false;
++  std::lock_guard<std::mutex> lk(c.mtx);
++  auto it = c.m.find(key);
++  if (it != c.m.end() && it->second.second >= need) {
++    auto pos = std::find(c.lru.begin(), c.lru.end(), key);
++    if (pos != c.lru.end()) { c.lru.erase(pos); c.lru.push_back(key); }
++    *out = it->second.first;
++    return true;
++  }
++  if (it != c.m.end()) {  // grow in place
++    hipFree(it->second.first);
++    c.total -= it->second.second;
++    c.m.erase(it);
++  }
++  while (!c.lru.empty() && c.total + need > c.cap) {
++    uint64_t old = c.lru.front();
++    c.lru.pop_front();
++    auto oit = c.m.find(old);
++    if (oit == c.m.end()) continue;
++    hipFree(oit->second.first);
++    c.total -= oit->second.second;
++    c.m.erase(oit);
++  }
++  void* p = nullptr;
++  if (hipMalloc(&p, need) != hipSuccess || p == nullptr) return false;
++  c.m[key] = {p, need};
++  c.total += need;
++  c.lru.push_back(key);
++  *out = p;
++  return true;
++}
++void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
++                       const void* scales, const void* biases, void* out,
++                       bool dst_f32, int M, int N, int K,
++                       hipStream_t stream) {
++  ggml_backend_cuda_context ctx(0);
++  const int cc = GGML_CUDA_CC_OFFSET_AMD + 0x1201;
++  const size_t smpbo = ggml_cuda_info().devices[0].smpbo;
++
++  const int64_t w_total256 = (int64_t)N * K / 256;  // q4_K blocks per weight
++  const int64_t x_tiles = (int64_t)M * (K / 128);
++  // P1B4-SCRATCH-FIX (2026-11-17, RCA t3116 accepted 05:53Z/05:56Z, op
++  // order 06:1xZ): route the per-dispatch scratch through the hardened
++  // rocm allocator pool. Raw hipMalloc/hipFree per call bypassed the pool
++  // (hipFree = whole-device sync; HSA async-signal pool edge under churn);
++  // 1992 dispatches per 4K pass stalled the in-model P arm (GPU 41 MHz
++  // idle, rc=124). MLX_ROCM_MMQ_Q4K_ALLOC=0 restores raw hipMalloc (A/B).
++  static const int alloc_raw = [] {
++    const char* ae = std::getenv("MLX_ROCM_MMQ_Q4K_ALLOC");
++    return (ae != nullptr && atoi(ae) == 0) ? 1 : 0;
++  }();
++  mlx::core::allocator::Buffer wq4_b{nullptr}, xq81_b{nullptr};
++  void* wq4 = nullptr;
++  void* xq81 = nullptr;
++  // P1B20: cache hit -> no per-dispatch alloc, no free at scope end. Miss -> legacy path.
++  // P1B23: wq4 key = weight identity when the repack cache is enabled; the
++  // cached buffer's CONTENT is then valid and the repack kernel is skipped
++  // below. REPACK=0 -> P1B20 (N,K) key, always repack (exact old behavior).
++  const bool repack_cache = mmq_repack_cache_enabled();
++  const uint64_t wq4_key = repack_cache
++                               ? mmq_wkey(w, scales, biases, N, K, stream, x_bf16)
++                               : mmq_key3(N, K, stream);
++  const size_t need_wq4 = (size_t)w_total256 * sizeof(block_q4_K);
++  const bool wq4_valid = repack_cache &&
++                         (mmq_scratch_peek(g_wq4_cache, wq4_key, need_wq4) != nullptr);
++  const bool from_cache =
++      mmq_scratch_try(g_wq4_cache, wq4_key, need_wq4, &wq4) &&
++      mmq_scratch_try(g_xq81_cache, mmq_key3(M, K, stream),
++                      (size_t)x_tiles * 144, &xq81);
++  if (!from_cache) {
++    if (alloc_raw) {
++      CUDA_CHECK(hipMalloc(&wq4, (size_t)w_total256 * sizeof(block_q4_K)));
++      CUDA_CHECK(hipMalloc(&xq81, (size_t)x_tiles * 144));
++    } else {
++      wq4_b = mlx::core::rocm::allocator().malloc_async(
++          (size_t)w_total256 * sizeof(block_q4_K), 0, (void*)stream);
++      xq81_b = mlx::core::rocm::allocator().malloc_async((size_t)x_tiles * 144, 0, (void*)stream);
++      wq4 = wq4_b.raw_ptr();
++      xq81 = xq81_b.raw_ptr();
++    }
++  }
++
++  const int tb = 256;
++  if (std::getenv("MLX_MMQ_DBG")) {
++    fprintf(stderr, "[mmq-dbg] M=%ld N=%ld K=%ld wq4=%p(%ldB) xq81=%p(%ldB) out=%p(%ldB) w=%p x=%p\n",
++            (long)M, (long)N, (long)K, wq4, (long)w_total256*sizeof(block_q4_K),
++            xq81, (long)x_tiles*144, out, (long)M*N*(dst_f32?4:2), w, x);
++  }
++
++  auto stage4k = [](const char* st, hipError_t rc) {
++    if (rc != hipSuccess) fprintf(stderr, "[stage4k] %s rc=%d\n", st, (int)rc);
++  };
++  // P1B23: skip the repack when the cached wq4 content is valid for this
++  // weight identity. !from_cache always implies a fresh/legacy wq4 buffer
++  // (the legacy path reassigns wq4), so the repack must run then even if a
++  // valid cached entry exists under wq4_key.
++  if (!wq4_valid || !from_cache) {
++    if (x_bf16) {
++      mmq_repack_g64_q4k<hip_bfloat16><<<(int)w_total256, tb, 0, stream>>>(
++          reinterpret_cast<const uint32_t*>(w),
++          reinterpret_cast<const hip_bfloat16*>(scales),
++          reinterpret_cast<const hip_bfloat16*>(biases),
++          reinterpret_cast<block_q4_K*>(wq4));
++    } else {
++      mmq_repack_g64_q4k<float><<<(int)w_total256, tb, 0, stream>>>(
++          reinterpret_cast<const uint32_t*>(w),
++          reinterpret_cast<const float*>(scales),
++          reinterpret_cast<const float*>(biases),
++          reinterpret_cast<block_q4_K*>(wq4));
++    }
++  }
++  stage4k("repack", hipGetLastError());
++  if (x_bf16) {
++    mmq_quant_in_q8_1_mmq<hip_bfloat16><<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
++        reinterpret_cast<const hip_bfloat16*>(x),
++        reinterpret_cast<char*>(xq81), M, K, x_tiles, /*ds4=*/true);
++  } else {
++    mmq_quant_in_q8_1_mmq<float><<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
++        reinterpret_cast<const float*>(x),
++        reinterpret_cast<char*>(xq81), M, K, x_tiles, /*ds4=*/true);
++  }
++  stage4k("xpreq", hipGetLastError());
++
++  int nthreads_best = 0;
++  // J is the y-slot tile = the activations (M rows).
++  int J_best = ggml_cuda_mmq_get_J_best(GGML_TYPE_Q4_K, M, false, cc,
++                                       smpbo, GGML_PREC_Q8, &nthreads_best);
++  if (const char* je = std::getenv("MLX_MMQ_J")) {
++    int jf = std::atoi(je);
++    if (jf >= 8 && jf <= 128 && jf % 8 == 0) J_best = jf;
++  }
++  const int I_val = ggml_cuda_mmq_get_I(GGML_TYPE_Q4_K, J_best, false, cc,
++                                       GGML_PREC_Q8);
++  // The non-fallback config: full I-tiles of the N (x slot) rows.
++  if (J_best < 8 || N % I_val != 0) {
++    if (alloc_raw && !from_cache) {
++      hipFree(wq4);
++      hipFree(xq81);
++    }
++    return;  // pool path: RAII release at scope end; P1B20 cached buffers persist
++  }
++  if (const char* cje = std::getenv("MLX_MMQ_CFG")) {
++    const ggml_cuda_mmq_config c =
++        ggml_cuda_mmq_get_config(GGML_TYPE_Q4_K, J_best, false, cc,
++                                GGML_PREC_Q8);
++    fprintf(stderr, "[cfgq4k] M=%d N=%d K=%d cc=%d J=%d nthreads=%d cfg.I=%d cfg.nthreads=%d nbytes=%zu nty=%d ntx=%d\n",
++            M, N, K, cc, J_best, nthreads_best, c.I, c.nthreads,
++            mmq_get_nbytes_shared(c, cc), (int)((M + J_best - 1) / J_best),
++            (int)((N + c.I - 1) / c.I));
++  }
++  float* dst = reinterpret_cast<float*>(out);
++  mmq_args args = {reinterpret_cast<const char*>(wq4), GGML_TYPE_Q4_K,
++                   reinterpret_cast<const int*>(xq81), nullptr, nullptr,
++                   dst, nullptr, K, N, M, K / 256, M, N,
++                   1, 1, 0, 0, 0,
++                   1, 1, 0, 0, 0,
++                   M, J_best, {}};
++  args.dst_bf16 = !dst_f32;
++  mul_mat_q_case<GGML_TYPE_Q4_K, GGML_PREC_Q8>(ctx, args, stream);
++  hipError_t rc = hipGetLastError();
++  if (rc != hipSuccess) {
++    fprintf(stderr, "[stage4k] mmq rc=%d\n", (int)rc);
++    CUDA_CHECK(hipGetLastError());
++  }
++  stage4k("mmq", hipGetLastError());
++  if (alloc_raw && !from_cache) {
++    CUDA_CHECK(hipFree(wq4));
++    CUDA_CHECK(hipFree(xq81));
++  }
++  // pool path: the Buffers release to the allocator at scope end
++  // P1B20: cached scratch persists across dispatches (no free)
++}
++
++// P1 plan-B build-hygiene canary (host odr-use in mmq-host.hip: volatile
++// array, non-foldable load - the pattern of the B97T2FIX / G1 probes).
++static volatile char P1B_MMQ_PORT_CANARY[] = "P1B4-STDQS-20261117";
++extern "C" const volatile char* mlx_rocm_mmq_p1b_canary() {
++  return P1B_MMQ_PORT_CANARY;
++}
++// P1B23 canary (repack content cache, 2026-11-17): host volatile array,
++// odr-used; verify by strings|grep on the built lib.
++static volatile char P1B23_REPACK_CANARY[] = "P1B23-REPACK-20261117";
++extern "C" const volatile char* mlx_rocm_mmq_p1b23_canary() {
++  return P1B23_REPACK_CANARY;
++}
++
+ }  // namespace rocm
+ 
+ // MmulQGlu (R6 recipe item 1): the GLU-fused mmq variant.
+diff --git a/mlx/backend/rocm/quantized/qmm.hip b/mlx/backend/rocm/quantized/qmm.hip
+index a27d5ff..cee537a 100644
+--- a/mlx/backend/rocm/quantized/qmm.hip
++++ b/mlx/backend/rocm/quantized/qmm.hip
+@@ -63,10 +63,124 @@ __device__ inline float load_scale_value(ScaleT raw);
+ #include <unordered_map>
+ #include <set>
+ 
++namespace rocm {
++// W1 Q2_K file path (2026-11-26, wave-13 P1): the Q2_K decode mmq launcher.
++// The weights are RAW file bytes (canonical block_q2_K, 84B/256, zero-gap;
++// mode=0 identity - the wave-13 census found 0/410 mode-1 tensors), so there
++// is no repack: the raw w pointer feeds the x slot directly into the in-tree
++// Q2_K dp4a path (tile-x mmq.cuh:392/409, type cases 694/864, vecdot
++// mmq-vec-dot.cuh:613+, load-tiles 601, explicit instantiation
++// mmq-host.hip:124). x (M x K) is pre-quantized to the q8_1 mmq layout with
++// mmq_quant_in_q8_1_mmq (the Q4_K launcher's x path). Returns false when the
++// shape cannot be served - the caller (KQuantFileGemm::eval_gpu) falls back
++// to the kqfg path. Forward-declared in kquant_file_gemm.hip.
++bool mmq_q2k_file(const void* x, bool x_bf16, const void* w, void* out,
++                  bool dst_f32, int M, int N, int K, hipStream_t stream) {
++  ggml_backend_cuda_context ctx(0);
++  const int cc = GGML_CUDA_CC_OFFSET_AMD + 0x1201;  // gfx1201
++  const size_t smpbo = ggml_cuda_info().devices[0].smpbo;
++  const bool fallback = ggml_cuda_mmq_needs_fallback(M);
++  const int64_t x_tiles = (int64_t)M * (K / 128);
++  // J_best for the pad computation (the tile window reads J blocks per tile;
++  // M < J leaves rows J..M padded - the raw load is a flat J*36-int copy, so
++  // the buffer must carry (J-1) tail blocks or the last K window faults).
++  int J_best_pre = ggml_cuda_mmq_get_J_best(GGML_TYPE_Q2_K, M, fallback, cc,
++                                            smpbo, GGML_PREC_Q8, nullptr);
++  if (const char* je = std::getenv("MLX_MMQ_J")) {
++    const int jf = std::atoi(je);
++    if (jf >= 8 && jf <= 128 && jf % 8 == 0) J_best_pre = jf;
++  }
++  const int64_t x_tiles_pad = x_tiles + (J_best_pre > 0 ? J_best_pre - 1 : 15);
++  mlx::core::allocator::Buffer xq81_b{nullptr};
++  void* xq81 = nullptr;
++  xq81_b = mlx::core::rocm::allocator().malloc_async((size_t)x_tiles_pad * 144, 0,
++                                               (void*)stream);
++  xq81 = xq81_b.raw_ptr();
++  if (xq81 == nullptr) {
++    return false;
++  }
++  // S5-1: the pad region is zeroed INSIDE the quant launch (pad blocks
++  // write 144B of zeros) - the per-call hipMemsetAsync dispatch is gone.
++  const int tb = 256;
++  if (x_bf16) {
++    mmq_quant_in_q8_1_mmq<hip_bfloat16>
++        <<<((unsigned)((x_tiles_pad + tb - 1) / tb)), tb, 0, stream>>>(
++            reinterpret_cast<const hip_bfloat16*>(x),
++            reinterpret_cast<char*>(xq81), M, K, x_tiles_pad, /*ds4=*/false,
++            /*d2s6=*/true, x_tiles);
++  } else {
++    mmq_quant_in_q8_1_mmq<float>
++        <<<((unsigned)((x_tiles_pad + tb - 1) / tb)), tb, 0, stream>>>(
++            reinterpret_cast<const float*>(x),
++            reinterpret_cast<char*>(xq81), M, K, x_tiles_pad, /*ds4=*/false,
++            /*d2s6=*/true, x_tiles);
++  }
++  if (hipGetLastError() != hipSuccess) {
++    return false;
++  }
++  int nthreads_best = 0;
++  int J_best = ggml_cuda_mmq_get_J_best(GGML_TYPE_Q2_K, M, fallback, cc,
++                                       smpbo, GGML_PREC_Q8, &nthreads_best);
++  if (const char* je = std::getenv("MLX_MMQ_J")) {
++    const int jf = std::atoi(je);
++    if (jf >= 8 && jf <= 128 && jf % 8 == 0) J_best = jf;
++  }
++  const int I_val = ggml_cuda_mmq_get_I(GGML_TYPE_Q2_K, J_best, fallback, cc,
++                                        GGML_PREC_Q8);
++  {
++    static std::atomic<bool> q2k_cfg_done{false};
++    if (q2k_cfg_done.exchange(true) == false) {
++      const ggml_cuda_mmq_config c = ggml_cuda_mmq_get_config(GGML_TYPE_Q2_K, J_best, fallback, cc, GGML_PREC_Q8);
++      fprintf(stderr, "[cfgq2k] M=%d N=%d K=%d cc=%d fallback=%d J_best=%d nthreads_best=%d cfg.I=%d cfg.nthreads=%d nbytes=%zu I_dst=%d ntx=%d nty=%d\n",
++              M, N, K, cc, (int)fallback, J_best, nthreads_best, c.I, c.nthreads,
++              mmq_get_nbytes_shared(c, cc), c.I / 2,
++              (int)(( (size_t)M + c.J - 1) / c.J), (int)(( (size_t)N + c.I / 2 - 1) / (c.I / 2)));
++    }
++  }
++  if (J_best < 8 || I_val <= 0 || N % I_val != 0 || K % 256 != 0 || N % 256 != 0) {
++    fprintf(stderr, "[cfgq2k-gate] M=%d N=%d K=%d J_best=%d I_val=%d fallback=%d -> kqfg\n", M, N, K, J_best, I_val, (int)fallback);
++    return false;  // fall back to the kqfg path
++  }
++  // P1D-FORKB (2026-12-04, option B): the option-B file kernel is the J=16
++  // (M <= 16, decode) config - the J > 16 tiles use the kernel's 40-word y
++  // offset (jt*J*40) which drifts on the 36-word (144B) packing, so gate to
++  // J == 16 (larger M falls back to the kqfg path, as before).
++  const bool x_file = (J_best == 16);
++  mmq_args args = {reinterpret_cast<const char*>(w), GGML_TYPE_Q2_K,
++                   reinterpret_cast<const int*>(xq81), nullptr, nullptr,
++                   reinterpret_cast<float*>(out), nullptr, K, N, M, 1,
++                   M, N, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, M, J_best, {}};
++  args.dst_bf16 = !dst_f32;  // the GEMM writes out directly (PATCH81 class)
++  if (x_file) {
++    // P1D-FORKB (2026-12-04, option B): the file weight buffer is [K, N/256]
++    // (K-major 84B blocks: block (k, c) = w + (k*(N/256) + c)*84). The kernel
++    // reads the blocks directly (no x sram staging): stride_row_x = 1 (the
++    // offset_x = it*I N-row base), stride_kbx = N/256 (the per-K-block stride
++    // in block units). The legacy stride_kbx = N (the [N, K/256] convention)
++    // transposed-read the file and the 2 x 32K vecdot calls left 192 of the
++    // 256 K of a block uncomputed (leg-2 findings).
++    args.stride_kbx = N / 256;
++    args.x_file = true;
++  } else {
++    // Wave-13 P1-d (G1 true-base, 2026-11-27): the file weight buffer is
++    // [K/256, N] (K-major blocks); the mmq loader addresses kbx0 + i*stride_row_x
++    // in the upstream [N, K/256] convention. stride_row_x = 1 (N-row stride) and
++    // stride_kbx = N (K-block stride) resolve block (kb0, n) to kb0*N + n.
++    // (K=256 degenerate: 1 == K/256, the old value - the K=256 probes were clean.)
++    args.stride_kbx = N;
++  }
++  mul_mat_q_case<GGML_TYPE_Q2_K, GGML_PREC_Q8>(ctx, args, stream);
++  return hipGetLastError() == hipSuccess;
++}
++}  // namespace rocm
++
+ namespace mlx::core {
+ 
+ namespace rocm {
+ 
++
++
++
+ // G1 first-error tracking (defined in device.cpp).
+ extern void g1_check_hip(const char* call, hipError_t err, const char* phase = nullptr);
+ extern void g1_check_rocblas(const char* call, rocblas_status st);
+@@ -3777,6 +3891,30 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
+         batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 8 &&
+         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
+         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
++      // P1 plan-B (2026-11-16): Q4_K prefill -> the reference ggml mmq
++      // Q4_K x Q8_1 (R6 recipe: q8_1 x q8_1 INT8 WMMA, in-order K lanes,
++      // I=128/J=128/nthreads=256, smem 57856B; plain non-GLU - the in-model
++      // MTP graph uses separate gate/up GEMMs, no MmulQGlu node). Default
++      // ON; MLX_ROCM_MMQ_Q4K=0 restores the wmma launch (the A/B A arm).
++      // Shapes it can't serve (K % 256 != 0 / N % 128 != 0 / bits != 4)
++      // fall through to the wmma launch below (bias-less: the repack
++      // dequants v = q*scale + bias with bias = 0 when the graph has none).
++      static const int mmq_q4k_env = [] {
++        const char* e = std::getenv("MLX_ROCM_MMQ_Q4K");
++        return (e != nullptr && atoi(e) == 0) ? 0 : 1;
++      }();
++      if (mmq_q4k_env == 1 && bits_ == 4 &&
++          (K % 256 == 0) && (N % 128 == 0)) {
++        ::rocm::mmq_q4k_g64(gpu_ptr<const void>(x), true,
++                           gpu_ptr<const void>(w),
++                           gpu_ptr<const void>(scales),
++                           biases.has_value()
++                               ? gpu_ptr<const void>(*biases)
++                               : nullptr,
++                           gpu_ptr<void>(out), out.dtype() == float32,
++                           M, N, K, enc.stream());
++        return;
++      }
+       dim3 block(128, 1, 1);
+       dim3 grid((M + 63) / 64, (N + 127) / 128, 1);
+       const bool hb = biases.has_value();
+diff --git a/mlx/io/gguf_quants.cpp b/mlx/io/gguf_quants.cpp
+index 4e9fc6b..aca0d70 100644
+--- a/mlx/io/gguf_quants.cpp
++++ b/mlx/io/gguf_quants.cpp
+@@ -226,7 +226,15 @@ void gguf_load_kquant_raw(
+            "corrupt file?";
+     throw std::runtime_error(msg.str());
+   }
+-  if (tensor.bsize != nblocks * (uint64_t)bpb) {
++  uint64_t nbytes64 = nblocks * (uint64_t)bpb;
++  // gguflib (pinned 8fa6eb65) derives bsize from its own type table,
++  // whose Q2_K entry is 82 B/block; the ggml block is 84 B (16 scales +
++  // 64 qs + 2 x f16; static_assert in ggml-common.h). Q5_K/Q6_K entries
++  // are correct (176/210). Accept the 82-based size for Q2_K only; the
++  // data region is contiguous and the exact geometry is fixed by the
++  // nelem % epb check above (corruption guard = the file sha256).
++  if (tensor.bsize != nbytes64 &&
++      !(bpb == 84 && tensor.bsize == nblocks * (uint64_t)(bpb - 2))) {
+     std::ostringstream msg;
+     msg << "[load_gguf] K-quant tensor '" << name
+         << "' has a compressed byte size that does not match the "
+@@ -234,11 +242,12 @@ void gguf_load_kquant_raw(
+            "corrupt file?";
+     throw std::runtime_error(msg.str());
+   }
+-  size_t nbytes = (size_t)nblocks * (size_t)bpb;
++  size_t nbytes = (size_t)nbytes64;
+   array loaded_array(
+       allocator::malloc(nbytes),
+       Shape{(ShapeElem)nblocks, (ShapeElem)bpb},
+       uint8);
++  std::memcpy(loaded_array.data<uint8_t>(), tensor.weights_data, nbytes);
+   a.insert({name, loaded_array});
+ }
+ 
