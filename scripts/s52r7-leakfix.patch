@@ -1,0 +1,72 @@
+--- mlx/backend/rocm/allocator.cpp
++++ mlx/backend/rocm/allocator.cpp
+@@ -1400,6 +1400,47 @@
+   return off;
+ }
+ 
++// RUN-7 (S5-2): the SharedSignalPool exit-leak fix (the 1384 class; step 1).
++// The run-515 no-destroy policy (the per-chunk staging streams + the in-capture
++// private raw_ptr stream) keeps its streams alive for the whole run (the
++// run-506 race is avoided exactly as before); the registry records them and a
++// single std::atexit handler batch-destroys them at interpreter exit - every
++// chunk is then hipStreamSynchronize-complete and the process is tearing down,
++// so the batched destroy retires the ROCr-runtime SharedSignals
++// (libhsa-runtime64) before the runtime's exit check. In-run behavior is
++// byte-identical: only bookkeeping is added, no token-path change.
++namespace {
++std::vector<hipStream_t> g_exit_destroy_streams;
++std::mutex g_exit_destroy_streams_mx;
++bool g_exit_destroy_streams_reg = false;
++
++void exit_destroy_tracked_streams() {
++  std::vector<hipStream_t> streams;
++  {
++    std::lock_guard<std::mutex> lk(g_exit_destroy_streams_mx);
++    streams.swap(g_exit_destroy_streams);
++  }
++  for (auto s : streams) {
++    (void)hipStreamSynchronize(s);  // already complete; confirm nothing queued
++    if (hipStreamDestroy(s) != hipSuccess)
++      (void)hipGetLastError();
++  }
++  fprintf(stderr,
++          "[leakfix] exit: destroyed %zu tracked run-515 no-destroy streams\n",
++          streams.size());
++}
++
++void track_stream_for_exit(hipStream_t s) {
++  {
++    std::lock_guard<std::mutex> lk(g_exit_destroy_streams_mx);
++    g_exit_destroy_streams.push_back(s);
++  }
++  if (!g_exit_destroy_streams_reg) {
++    std::atexit(exit_destroy_tracked_streams);
++    g_exit_destroy_streams_reg = true;
++  }
++}
++}  // namespace
+ // gfx1201 / ROCm 10.1: a single large host-shadow staging copy (>=300 MB; the 1.2 GB model-weight scale) intermittently hangs in kfd_wait_on_events with the GPU idle (run-444/run-454 lineage). Keep each staging copy at or below the safe size. Override with MLX_ROCM_D2H_CHUNK_MB (0 = single copy, the pre-chunking behavior).
+ static size_t host_shadow_chunk_bytes() {
+   static const size_t chunk = [] {
+@@ -1490,10 +1531,11 @@
+     if (err == hipSuccess) {
+       err = G1_HL_SYNC("hipStreamSynchronize (shadow_chunked)", hipStreamSynchronize(stream), "shadow_chunked");
+     }
+-    // run-515: no hipStreamDestroy(stream) — see the comment above.
++    // run-515: no hipStreamDestroy(stream) in-run — see the comment above.
+     if (err != hipSuccess) {
+       return err;
+     }
++    track_stream_for_exit(stream);  // RUN-7: released at interpreter exit
+     off += n;
+   }
+   if (getenv("MLX_GDN_DEBUG")) {
+@@ -1721,6 +1763,8 @@
+           err = G1_HL_SYNC("hipStreamSynchronize (raw_ptr in-cap)",
+                           hipStreamSynchronize(ps), "raw_ptr");
+         ok = (err == hipSuccess);
++        if (ok)
++          rocm::track_stream_for_exit(ps);  // RUN-7: released at interpreter exit
+       } else {
+         (void)hipGetLastError();
+       }
