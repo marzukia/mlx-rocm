@@ -7,12 +7,7 @@ Control arm of record: venv-ar `libmlx.so` md5 `cdb74a5794` (re-verified 02:22Z)
 
 **C arm (mlx 0.6.1-rc.1+rocm10.1, venv-ar = leg-4 wheel), per Q2_K gemm call (M=1, ktype 10, in-model bf16 activations, gate passes — all 410 gemm-family tensors pass the 84 remainder check per S4(1)):**
 
-1. `zeros()` f32 temp fill (dead: `KQuantFileGemm::eval_gpu` builds the f32 temp via `mlx::core::zeros(...)` then `set_data(malloc_async(...))` re-allocates it — the filled buffer is discarded; dead in BOTH arms)
-2. `hipMemsetAsync` pad region (15 blocks x 144B; M=1 < J=16 always)
-3. `mmq_quant_in_q8_1_mmq` launch.
-4. `mul_mat_q` (x_file) single launch (no stream-K fixup at M=1)
-
-= **4 dispatches/call**. The dead zero-fill is confirmed by the profiled C mix: `fill 171.9ms/step` ~= 404 fills x 0.43ms.
+The per-call dispatch sequence (numbered for the C1/C2 references below): (1) the `zeros()` f32 temp fill (dead: `KQuantFileGemm::eval_gpu` builds the f32 temp via `mlx::core::zeros(...)` then `set_data(malloc_async(...))` re-allocates it — the filled buffer is discarded; dead in BOTH arms); (2) the `hipMemsetAsync` pad region (15 blocks x 144B; M=1 < J=16 always); (3) the `mmq_quant_in_q8_1_mmq` launch; (4) the `mul_mat_q` (x_file) single launch (no stream-K fixup at M=1) — **4 dispatches/call** in total. The dead zero-fill is confirmed by the profiled C mix: `fill 171.9ms/step` ~= 404 fills x 0.43ms.
 
 **B arm (MLX_KQUANT_FILE_MR=0), same call:** zeros() fill (dead) + `kqfg_mr_gemm_kernel` (M<=16 path, grid NBS*4 x 256, direct store `op[...]=acc[j]` with in-register acc from 0 — every op element overwritten) + `kqfg_cast` (bf16 out) = **3 dispatches/call**.
 
