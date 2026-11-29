@@ -116,9 +116,7 @@ weight (LRU-cached), paid in prewarm — NOT a per-step cost.
   swiglu 3.9 + norm 0.1 on the official timeline) + host residual (13.8 ms/step) + the MTP
   draft mechanism cost (which the plain-AR anchor does not pay — the mechanism asymmetry).
 - Per-token: us 24.72 ms/tok (89.61/3.625) vs anchor 14.24 ms/tok (1000/70.21) = 1.73×;
-  weight bytes/tok: us 3.75 GB (13.6/3.625) vs anchor 13.6 GB — we read 3.6× less weight per
-  token yet take 1.73× longer per token: the per-byte pipeline throughput is the gap, not
-  the byte count.
+  weight bytes/tok: us 3.75 GB (13.6/3.625) vs anchor 13.6 GB — we read 3.6× less weight per token yet take 1.73× longer per token: the per-byte pipeline throughput is the gap, not the byte count.
 
 ## 8. Named top levers (with gap share, from §7)
 

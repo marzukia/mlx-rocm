@@ -24,10 +24,7 @@ instrumented timeline where the buckets were measured): gemm 68.0% (613 op calls
 157 µs/call), gdntape 7.7% (56.6 calls, 192 µs), attn 4.4%, swiglu 4.4%, norm 0.2%,
 host-side residual 15.4% (upper bound). GEMM weight sweep ≈13.6 GB/step (one full sweep;
 census from the M=512 `[cfgq4k]` labels); HBM floor 306.4 GB/s → sweep floor 44.4 ms/step;
-GEMM runs at ~73% of that floor on the official timeline. Repack (mmq) is one-shot per
-distinct weight (17.8 ms first touch, 0.19 ms hit) — amortized in prewarm, not a per-step
-cost. Per-token: 24.72 ms/tok vs the anchor's 14.24 ms/tok while reading 3.6× LESS weight
-per token — the gap is per-byte pipeline throughput + glue, not byte count.
+GEMM runs at ~73% of that floor on the official timeline. Repack (mmq) is one-shot per distinct weight (17.8 ms first touch, 0.19 ms hit) — amortized in prewarm, not a per-step cost. Per-token: 24.72 ms/tok vs the anchor's 14.24 ms/tok while reading 3.6× LESS weight per token — the gap is per-byte pipeline throughput + glue, not byte count.
 
 ## 3. Measurement mechanism (carried forward)
 
@@ -63,8 +60,7 @@ Banked `t3374_restamp_4bit.sh` + 3552 deltas a–f + the 3552-delta'd driver as 
 (f97c63c8) + deltas g–j (INSTR armed, results dir, both-card labeled sampler, placement
 probe). Wall ≈ 4 min (HBM probe 1 s, placement probe 20 s, official prewarm+3 ≈ 2 min,
 INSTR prewarm+1 ≈ 75 s). Gate: official median ≥ 40.0, lossless 3/3, D1/D2/D3 =
-96.9/86.3/98.1 class, TPK 3.625 — the 42.3-class face must reproduce before any
-optimization claim.
+96.9/86.3/98.1 class, TPK 3.625 — the 42.3-class face must reproduce before any optimization claim.
 
 ## 6. Ground rules (binding, from the strategy review R2)
 
@@ -72,5 +68,4 @@ optimization claim.
   fusion, the draft pipeline. The 42.46 vs 70.21 gap is a per-byte throughput + glue gap
   on the same silicon, the same HBM (306.4 GB/s measured both ways), same clocks (AUTO).
 - Every number in the next leg's card carries MEASURED / DERIVED (method) / SOURCE
-  (chain). The class-sum > step-wall overlap (33%) of the instrumented timeline is a
-  documented property of the sync-boundary mechanism, not a bug to "fix" in the numbers.
+  (chain). The class-sum > step-wall overlap (33%) of the instrumented timeline is a documented property of the sync-boundary mechanism, not a bug to "fix" in the numbers.

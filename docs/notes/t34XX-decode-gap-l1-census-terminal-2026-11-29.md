@@ -1,7 +1,6 @@
 # T34XX DECODE-GAP L1 CENSUS — TERMINAL CARD (guest-a, 2026-11-29)
 
-**Verdict: FACE REPRODUCES + L1 CENSUS COMPLETE + ROUTING FINDING.** G1 face (venv-baseline
-wheel d89fe540, label ON via the wheel-embedded label): median **42.45** (42.27/42.45/42.53,
+**Verdict: FACE REPRODUCES + L1 CENSUS COMPLETE + ROUTING FINDING.** G1 face (venv-baseline wheel d89fe540, label ON via the wheel-embedded label): median **42.45** (42.27/42.45/42.53,
 ≥ 40.0), **lossless 3/3** (all measured rounds byte-identical to the banked 42.3 reference
 stream md5 `272fc82b…`), D1/D2/D3 = **96.9/86.3/98.1**, TPK **3.625** (all 3 rounds). L1
 census (per-shape decode GEMM config + op count, the 42.3 face): **M=1 → qmv_wide 94,980
