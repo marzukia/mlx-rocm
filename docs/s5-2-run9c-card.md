@@ -26,7 +26,7 @@ Bit-identity argument (levers 2 + 3): the global-K visit order is identical (kb0
 
 - A/B: the c7leak-r7.py harness (greedy, seed 42, 4096-token prompt, CH=256 prefill, K-cache to_quantized q8 group 64), MLX_KQFILE_MMQ_M1=1, release path (env unset), 15 s rocm-smi sampler (sclk/mclk), one flock holder, box clean pre / inter-leg / post.
 - Determinism re-fire (the salvage leg): the ab3 128 leg was bit-identical while 16/64 diverged — a pattern that cannot be per-depth-deterministic under a fixed prefill, so the fix arm was re-fired at all three depths plus one base-16 control (same harness/env) to classify per-run nondeterminism vs per-depth determinism.
-- GEMM face: the 64-step trace basis (the run-3 SDK-injected rocprof recipe over s52trd.py; the 1.1.0 build /home/andryo/rcp/new724 — the 1.3.2 tool of record is NO-TRACE on this box; the 11-27 KPROF-verified env: dual LD_PRELOAD + ROCP_TOOL_LIBRARIES + ROCPROF_OUTPUT_PATH/FILE_NAME), s52trd-attribute.py innermost-window rule (step > layer > call). The 2-call trace smoke (the S4(1) infra gotcha) PASSES on the salvaged recipe (rows=5, dur_positive=5).
+- GEMM face: the 64-step trace basis (the run-3 SDK-injected rocprof recipe over s52trd.py; the 1.1.0 build (the box rcp/new724 tree) — the 1.3.2 tool of record is NO-TRACE on this box; the 11-27 KPROF-verified env: dual LD_PRELOAD + ROCP_TOOL_LIBRARIES + ROCPROF_OUTPUT_PATH/FILE_NAME), s52trd-attribute.py innermost-window rule (step > layer > call). The 2-call trace smoke (the S4(1) infra gotcha) PASSES on the salvaged recipe (rows=5, dur_positive=5).
 - Kill face (pre-registered): if the levers do not move the effective-GB/s face beyond the session-variance class, report and stop.
 
 ## Gates
