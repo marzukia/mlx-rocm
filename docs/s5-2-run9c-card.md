@@ -70,9 +70,18 @@ Step-wall face (secondary): fix ~+8% slower at 16/64 (1220/1228/1231 vs 1131/114
 
 Face: effective GB/s = 5.70 GB (GEMM_OTHER weight traffic / step, M64) / GEMM_OTHER ms/step. Floors: 25.00 ms (in-run, 228 GB/s) / 15.36 ms (boost, 371 GB/s). 9b proportional reference: GEMM_OTHER ~544.9 ms/step (10.46 GB/s effective).
 
-| arm | GEMM_OTHER ms/step | effective GB/s |
-|---|---|---|
-| 9c BASE (d57d36c2) | TBD | TBD |
-| 9c FIX (f5e45820) | TBD | TBD |
+| arm | GEMM_OTHER ms/step | effective GB/s | wall p50 ms/step | GPU share |
+|---|---|---|---|---|
+| 9c BASE (d57d36c2) | 647.167 | 8.81 | 1423.02 | 93.33 |
+| 9c FIX (f5e45820) | 700.642 | 8.13 | 1500.71 | 93.83 |
 
-## Verdict (TBD — the GEMM face + the kill-face reading)
+Both arms bit-identical in this trace run (md5 eb4aa060 — the named trace-vehicle face, 64/64 steps, win_count 30400 each; the run-3 shadow recipe, not the release path). The face moves the WRONG way: the fix arm is +53.5 ms/step (+8.26%) slower on GEMM_OTHER, +77.7 ms (+5.45%) on wall. The GDN_GEMM / ATTN_GEMM / LMHEAD buckets track each other within 2-8% (551.7/566.8, 119.2/129.4, 15.3/16.1) — the lever's own face is the outlier, exactly where levers 2+3 land. The lever-1 xquant dedup savings (the ~195/408 skipped re-quant launches) are not visible as a bucket gain: the x-quant work sits inside the GEMM buckets (the kqfg kernels, 2653 ms/step of overlapped kernel time in the base mix), and the streamed-kernel regression swamps it. Session-variance reference: the same base lib measured 544.9 ms/step in the 9b session and 647.2 here (an 18.8% session/clock-class spread on the profiled face) — the +8.26% within-session base-vs-fix gap is smaller than that class, but it is consistent and same-direction across every independent measurement (the profiled 64 face +8.26%, the unprofiled 16/64 faces +6.9/+7.8/+7.4%, 128 inconclusive on the base HBM tail), which a pure session-variance reading would not be. Both arms land nowhere near the floors (25.00 ms / 15.36 ms).
+
+## Verdict
+
+**FAIL on both pre-registered gates; per the kill face, report and stop — do not chase.**
+
+- Gate 1 (MD5 bit-identity, BIND 3848086972 / 387b252b / 23558e8f): **FAIL**. The three-lever build (f5e45820) is per-run nondeterministic at all depths under greedy + fixed seed (6 of 7 fix legs diverged from the base face; the ab3 128 match was the per-run lottery — the refire 128 diverged). The base arm is bit-deterministic (3/3). The pre-registered bit-identity argument (identical K-visit order, byte-identical staged blocks, unchanged accumulation) did not hold: the levers changed the numerics. (The one 128 hit plus this trace run's eb4aa060 base==fix match show the fix arm's per-run output is a lottery over trajectories, not a single new fixed trajectory.)
+- GEMM face (the deliverable): the levers do not move the effective-GB/s face in the positive direction — GEMM_OTHER 647.167 -> 700.642 ms/step (8.81 -> 8.13 GB/s, +53.5 ms / +8.26%), wall 1423.02 -> 1500.71 (+5.45%), the unprofiled A/B +6.9-7.8% at 16/64. The streamed 256-K pipeline (levers 2+3) regressed its own face faster than the xquant launch-dedup (lever 1) saved anything. No floor approach (25.00 / 15.36 ms).
+- Kill face reading: "if the residual-structure levers do not move the effective-GB/s face beyond the session-variance class, REPORT IT, do not chase it" — the face moved, but in the negative direction, consistently across every measurement. **Verdict: the 9c three-lever build does not pass the pre-registered gates. Per the kill face, this is a report, not a chase: the residual-structure attack on the Q2_K file vecdot is parked at this result.**
+- Carry for the next leg (not chased this run): (a) the fix arm's per-run nondeterminism is itself the headline — a numerics change in the GEMM/quant path under greedy decode, worth a separate diagnosis if the structure is ever revisited; (b) the 2-call structure's cross-launch overlap (two 128-K kernel launches per 256-K) appears to be worth more than the in-kernel prefetch the levers added — the streamed kernel serialized work the 2-call layout had been running concurrently; (c) the 128 base-leg HBM tail (p50 1505.94, min 1146.42, the 16GB-pressure class) makes 128 A/B inconclusive and is a separate face.
