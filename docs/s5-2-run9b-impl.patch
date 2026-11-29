@@ -1,57 +1,57 @@
 --- a/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh
 +++ b/mlx/backend/rocm/quantized/mmq/mmq-vec-dot.cuh
-@@ -1014,9 +1014,35 @@
+@@ -1014,9 +1014,36 @@
  // and the scale byte are L1-shared across the 16-row group). C writeback = 93
  // layout (verified on-card, leg-2 probe): sum[(j0/16 + n)*8 + l] ->
  // i = i0 + n*16 + 8h + l, j = j0 + lane&15 (one y row per thread).
-+// S5-2 RUN 9b (quantized-gather restructure, leg 1+2): the 84B block (and
-+// the NEXT block, which the original reads out-of-bounds into) is staged
-+// into a CTA-wide DOUBLE-BUFFERED LDS (sblk[2][176]) and the dequant
-+// extracts from LDS instead of re-reading global per lane. Per k the CTA
-+// cooperatively loads the 168B (two contiguous 84B blocks) it needs (all
-+// 128 threads' 64 x-rows are a slice of one 256-N superblock, so a single
-+// block serves the whole CTA) with 42 x 4B loads (the 84B block is
-+// 84-byte-strided -> only 4B aligned, so 16B global vectorization is not
-+// possible; the wider vectorized extraction is on the LDS side). The second
-+// block is staged because the original's code-byte reads can extend past
-+// byte 83 into the next block (cbb==64, h==2/3 reach byte 95) - staging
-+// both blocks makes the LDS copy byte-identical to the global the original
-+// reads (bit-identity by construction). Double-buffered (prefetch k+1 into
-+// the other buffer, one __syncthreads per k) to hide the 168B load latency.
-+// The dequant math is byte-identical to the pre-fix kernel: the code bytes
-+// are read as ONE 8B LDS read (wider than the 2 x 4B global reads) and split
-+// into b4a/b4b exactly as before; d/dmin (4B @80) and the scale byte are
-+// read from the staged copy. The y-side and the sum accumulation are
-+// unchanged.
++// S5-2 RUN 9b (quantized-gather restructure, leg 1+2, trim round): the 84B
++// block is staged into a CTA-wide DOUBLE-BUFFERED LDS (sblk[2][96]) and the
++// dequant extracts from LDS instead of re-reading global per lane. Per k the
++// CTA cooperatively loads the ONE 84B block it needs (all 128 threads' 64
++// x-rows are a slice of one 256-N superblock, so a single block serves the
++// whole CTA) with 21 x 4B loads (the 84B block is 84-byte-strided -> only
++// 4B aligned, so 16B global vectorization is not possible; the wider
++// vectorized extraction is on the LDS side). ONE block per k suffices: every
++// dequant read is within bytes 0..83 (the code-byte read max = cbb + 8h + 7
++// = byte 79 with cbb <= 64 (b = the 176 class, 16-aligned window base),
++// h <= 1 (h = lane>>4, lane < 32); d/dmin @80-83), so the staged copy is
++// byte-identical to the global bytes the dequant consumes (bit-identity by
++// the covering argument). Double-buffered (prefetch k+1 into the other
++// buffer, one __syncthreads per k) to hide the 84B load latency. The dequant
++// math is byte-identical to the pre-fix kernel: the code bytes are read as
++// ONE 8B LDS read (wider than the 2 x 4B global reads) and split into b4a/
++// b4b exactly as before; d/dmin (4B @80) and the scale byte are read from
++// the staged copy. The y-side and the sum accumulation are unchanged.
  template <int J> static __device__ __forceinline__ void ggml_cuda_mmq_vec_dot_q2_K_file(
          const char * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum,
          const int k00, const int n0, const int NBS, const int kb0) {
-+    __shared__ uint8_t sblk[2][176];   // double-buffered staging: TWO contiguous 84B
-+                                       // blocks (168B) + pad to 176B (11 x 16B). The
-+                                       // original's code-byte reads can extend past
-+                                       // byte 83 into the NEXT block (cbb==64, h==2/3
-+                                       // read up to byte 95), so both blocks must be
-+                                       // staged for the LDS copy to be byte-identical
-+                                       // to the global the original reads.
++    __shared__ uint8_t sblk[2][96];    // double-buffered staging: ONE 84B block per k
++                                       // (96B = 84B + 12B pad; buffers 16B-aligned).
++                                       // Every dequant read is within bytes 0..83
++                                       // (max code-byte read = cbb + 8h + 7 = byte 79
++                                       // with cbb <= 64, h <= 1 (h = lane>>4, lane <
++                                       // 32); d/dmin @80-83), so one block per k
++                                       // suffices and the staged copy is
++                                       // byte-identical to the global bytes the
++                                       // dequant consumes (covering argument).
      const int warp = threadIdx.y;               // 0..I/16-1 (rows_per_warp = 16)
      const int i0   = warp * 16;
      const int lane = threadIdx.x;
-@@ -1030,28 +1056,42 @@
+@@ -1030,28 +1057,40 @@
      const int shift = 2 * ((b / 32) & 3);
      const int cbb   = 16 + 32 * (b / 128) + 16 * ((b / 16) & 1); // code-byte base (e%16 offset: 1 byte per element, 2 bits)
      const int sci   = b / 16;                 // scale-byte index (constant over the window)
 -    const uint8_t * base = (const uint8_t *) x + ((int64_t)(kb0 * 256 + k00) * (int64_t)NBS + (int64_t)c) * 84;
+-
 +    const int tid   = threadIdx.y * 32 + threadIdx.x;  // 0..127
- 
-+    // Cooperative 42 x 4B load of TWO contiguous 84B blocks (168B, bytes 0..167)
-+    // into sblk[buf]: thread t loads bytes [4t, 4t+3] (4B-aligned: the 84B block
-+    // base is 4B aligned, 84 % 4 == 0). 42 x 4B == 168B. Bytes 0..83 = this
-+    // block (c); bytes 84..167 = the next block (c+1), which the original reads
-+    // out-of-bounds into (the code-byte reads can reach byte 95). Inlined (not a
++
++    // Cooperative 21 x 4B load of the ONE 84B block (bytes 0..83) into
++    // sblk[0]: thread t loads bytes [4t, 4t+3] (4B-aligned: the 84B block
++    // base is 4B aligned, 84 % 4 == 0). 21 x 4B == 84B. Inlined (not a
 +    // lambda) to avoid any device-lambda capture of __shared__ edge case.
 +    {
 +        const uint8_t * blk = (const uint8_t *) x + ((int64_t)(kb0 * 256 + k00 + 0) * (int64_t)NBS + (int64_t)c) * 84;
-+        if (tid < 42) {
++        if (tid < 21) {
 +            *reinterpret_cast<uint32_t *>(&sblk[0][tid * 4]) = *reinterpret_cast<const uint32_t *>(blk + tid * 4);
 +        }
 +    }
@@ -90,7 +90,7 @@
              const uint32_t b4 = (l < 4) ? b4a : b4b;
              const int q  = (int)((b4 >> (8*(l & 3))) >> shift) & 3;  // 2-bit code
              w8[l] = (float)(q * (sc & 15)) * d - c2;     // (q*sc)*d - (mn)*dmin (exact)
-@@ -1075,6 +1115,19 @@
+@@ -1075,6 +1114,19 @@
                  }
              }
          }
@@ -102,7 +102,7 @@
 +        if (k + 1 < 128) {
 +            const uint8_t * blk = (const uint8_t *) x + ((int64_t)(kb0 * 256 + k00 + (k + 1)) * (int64_t)NBS + (int64_t)c) * 84;
 +            const int buf = (k + 1) & 1;
-+            if (tid < 42) {
++            if (tid < 21) {
 +                *reinterpret_cast<uint32_t *>(&sblk[buf][tid * 4]) = *reinterpret_cast<const uint32_t *>(blk + tid * 4);
 +            }
 +        }
@@ -121,7 +121,7 @@
 +// the y tile from the dynamic shared; it does NOT use the x sram (the legacy
 +// load_tiles/tile_x path is bypassed). So the ~25KB x-sram reservation is
 +// dropped for the file path, cutting the per-CTA dynamic shared from ~27.7KB
-+// to ~3.1KB and letting many more CTAs co-resident on the CU (the legacy
++// to 2.6KB and letting many more CTAs co-resident on the CU (the legacy
 +// layout only fit 1-2). The file path needs only ids + the y tile; tile_y
 +// uses J*MMQ_TILE_Y_K words (it overflows the nbs_y reservation into the now-
 +// dropped x region in the legacy layout, so reserve the full y-tile words).
@@ -146,9 +146,10 @@
 +            CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ false, prec_src1, has_fusion, /*x_file =*/ true>), nbytes_shared_file);
              if constexpr (!has_fusion) {
 -                CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ true, prec_src1, false, /*x_file =*/ true>), nbytes_shared);
-+                CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ true, prec_src1, false, /*x_file =*/ true>), nbytes_shared_file);
-             }
+-            }
 -            mul_mat_q<type, J, fallback, prec_src1, has_fusion, /*x_file =*/ true><<<block_nums_xy_tiling, block_dims, nbytes_shared, stream>>>
++                CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, /*fallback =*/ true, prec_src1, false, /*x_file =*/ true>), nbytes_shared_file);
++            }
 +            mul_mat_q<type, J, fallback, prec_src1, has_fusion, /*x_file =*/ true><<<block_nums_xy_tiling, block_dims, nbytes_shared_file, stream>>>
                  (args.x, (const char *) args.fusion.gate, args.y, args.ids_dst, args.expert_bounds, args.dst, nullptr, args.y_scale, args.fusion.glu_op, args.fusion.glu_limit,
                   blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.stride_kbx, args.ncols_y, args.nrows_dst,

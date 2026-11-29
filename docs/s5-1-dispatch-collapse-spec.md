@@ -1,17 +1,15 @@
 # S5-1 spec: collapse the per-step dispatch count on the mmq M=1 path
 
-Date: 2026-11-28 (spec phase, 02:19-02:40Z). Source of record: box tree
-`/home/guest/build-p2seq` at b9cb137 + dirty leg-4 patch (11 modified files, all mtimes <= 09:44:56Z build start; md5 ledger recorded in the session log).
+Date: 2026-11-28 (spec phase, 02:19-02:40Z). Source of record: box tree `/home/guest/build-p2seq` at b9cb137 + dirty leg-4 patch (11 modified files, all mtimes <= 09:44:56Z build start; md5 ledger recorded in the session log).
 Control arm of record: venv-ar `libmlx.so` md5 `cdb74a5794` (re-verified 02:22Z).
 
 ## Per-call dispatch model (source-read, not inferred)
 
-**C arm (mlx 0.6.1-rc.1+rocm10.1, venv-ar = leg-4 wheel), per Q2_K gemm call
-(M=1, ktype 10, in-model bf16 activations, gate passes — all 410 gemm-family tensors pass the 84 remainder check per S4(1)):**
+**C arm (mlx 0.6.1-rc.1+rocm10.1, venv-ar = leg-4 wheel), per Q2_K gemm call (M=1, ktype 10, in-model bf16 activations, gate passes — all 410 gemm-family tensors pass the 84 remainder check per S4(1)):**
 
 1. `zeros()` f32 temp fill (dead: `KQuantFileGemm::eval_gpu` builds the f32 temp via `mlx::core::zeros(...)` then `set_data(malloc_async(...))` re-allocates it — the filled buffer is discarded; dead in BOTH arms)
 2. `hipMemsetAsync` pad region (15 blocks x 144B; M=1 < J=16 always)
-3. `mmq_quant_in_q8_1_mmq` launch
+3. `mmq_quant_in_q8_1_mmq` launch.
 4. `mul_mat_q` (x_file) single launch (no stream-K fixup at M=1)
 
 = **4 dispatches/call**. The dead zero-fill is confirmed by the profiled C mix: `fill 171.9ms/step` ~= 404 fills x 0.43ms.
@@ -37,19 +35,15 @@ if (real_total >= 0 && idx >= real_total) {
 }
 ```
 
-All existing call sites (mmq.hip:531, 757 GLU; 1071/1075 Q4_K launcher)
-use the default `real_total = -1` — behavior unchanged.
+All existing call sites (mmq.hip:531, 757 GLU; 1071/1075 Q4_K launcher) use the default `real_total = -1` — behavior unchanged.
 
 `mlx/backend/rocm/quantized/qmm.hip` — `mmq_q2k_file`:
 - DELETE the `hipMemsetAsync` pad block (11 lines: offset/size compute + memset + error check).
 - Quant launch: `total` arg becomes `x_tiles_pad`, add `x_tiles` as `real_total`. Grid becomes `(x_tiles_pad + tb - 1) / tb`.
 
-Correctness: the pad region bytes `[x_tiles*144, x_tiles_pad*144)` are exactly the bytes the removed memset zeroed; the kernel zeroes them EVERY
-call (no buffer-reuse state dependency). Real-block writes untouched.
-Bit-identical to the removed memset.
+Correctness: the pad region bytes `[x_tiles*144, x_tiles_pad*144)` are exactly the bytes the removed memset zeroed; the kernel zeroes them EVERY call (no buffer-reuse state dependency). Real-block writes untouched. Bit-identical to the removed memset.
 
-### C2: replace the dead `zeros()` f32 temp with an uninitialized buffer
-(removes dispatch #1)
+### C2: replace the dead `zeros()` f32 temp with an uninitialized buffer (removes dispatch #1)
 
 `mlx/backend/rocm/quantized/kquant_file_gemm.hip` — `eval_gpu`:
 
@@ -96,5 +90,4 @@ Safety (verified by source read): every kqfg kernel path (`kqfg_gemm_kernel` gri
 
 ## Gate
 
-Measured tps improvement, test vs control, SAME session, UNPROFILED
-(arm protocol per P2 card). Dispatch count is the mechanism, not the gate.
+Measured tps improvement, test vs control, SAME session, UNPROFILED (arm protocol per P2 card). Dispatch count is the mechanism, not the gate.
