@@ -15,8 +15,7 @@ state). Box restored byte-identical (13/13 files, M=13/untracked=69, venv d89fe5
 
 ## 1. Box preflight (all green)
 
-- ssh/gfx1201 RX 9070 XT, ROCm 7.2.0 toolchain (container mlx72, Up 7 days), serve
-  vllm PID 425267/426079 health 200, GPU lock free, disk OK.
+- ssh/gfx1201 RX 9070 XT, ROCm 7.2.0 toolchain (container mlx72, Up 7 days), serve vllm PID 425267/426079 health 200, GPU lock free, disk OK.
 - Vehicle md5s: wrap `32dac05c`, gate `894099db` (t3298-k2arm-gate.py), prompt p4096,
   3552 driver `f97c63c8`, scope-pass `aafe1929`, hbm-probe `f039d7a4` — all unchanged.
 - Venv (lib/python3.14/site-packages): libmlx.so **d89fe540**, core stub **10c1b831** —
@@ -35,7 +34,7 @@ state). Box restored byte-identical (13/13 files, M=13/untracked=69, venv d89fe5
   `md5-pre-stash.txt`, 13 entries).
 - Stash: 13 files → git HEAD via `docker exec mlx72` (root, /work); post-stash M=0,
   69 untracked. qmm.hip → `71508754`, mmq.hip → `c195f601` (HEAD).
-- **vendor.json incident (recorded):** a failed `andryo`-user checkout reverted
+- **vendor.json incident (recorded):** a failed box-user checkout reverted
   vendor.json to HEAD (`ee7d5555`) mid-stash (root-owned dir); pre-stash content
   `fd45efb5` secured in the backup and restored at termination.
 - Label hunk: 12 sites in qmm.hip QMV region (deq-rocblas, lx, rows, mr2, dp4a, mr3p,
@@ -105,9 +104,7 @@ path — §5). Venv restored to d89fe540 after G2.
    bf16 class (the 27B layout) is HARD-ROUTED to the exact wmma-dense (QMV family) and
    the repack is FORCE-only (`MLX_ROCM_MMQ_Q4K_FORCE=1`). d89fe540's tree was on (or
    equivalent to) the fixed routing.
-5. **Performance consequence: routing does not move the 42.3 class** — repack (G2
-   42.21) ≈ QMV (G1 42.45), D-accepts + TPK identical. The F1 fix is a losslessness
-   fix, not a speed fix, on this box state.
+5. **Performance consequence: routing does not move the 42.3 class** — repack (G2 42.21) ≈ QMV (G1 42.45), D-accepts + TPK identical. The F1 fix is a losslessness fix, not a speed fix, on this box state.
 6. `ad1eb41a` was not located in any fleet log/card (grep across
    gauntlet-results) — no banked md5 for the pre-fix MTP stream; attribution rests on
    the mechanism (3–4).
@@ -213,3 +210,8 @@ Gate mode 0 (plain greedy, VERIFIES=0, no draft). Prewarm + 1 measured 256-token
    this leg (the gate runs M=1 single-token + M=4 verify batches); the M=2–4 single-
    stream class is not censused on this model/protocol — M=1 and M=4 are the executed
    decode M classes.
+
+## 11. Check line
+
+- Persona-leak: 0 hits (diff-scope markdown, author field exempt).
+- Line-wrap: 0 hits (diff-scope markdown, repo detector).

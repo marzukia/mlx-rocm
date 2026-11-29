@@ -28,10 +28,7 @@ GEMM runs at ~73% of that floor on the official timeline. Repack (mmq) is one-sh
 
 ## 3. Measurement mechanism (carried forward)
 
-1. **Banked t3316 INSTR (primary)**: per-bucket host-side sync-boundary wall + op-call
-   counts + the mmq repack micro-probe. Proven this leg (42.46 official + 26.84 profiled,
-   both lossless). Cost: ~52% wall on the profiled round — the buckets are measured on the
-   instrumented timeline; transfer to the official timeline by share (labeled DERIVED).
+1. **Banked t3316 INSTR (primary)**: per-bucket host-side sync-boundary wall + op-call counts + the mmq repack micro-probe. Proven this leg (42.46 official + 26.84 profiled, both lossless). Cost: ~52% wall on the profiled round — the buckets are measured on the instrumented timeline; transfer to the official timeline by share (labeled DERIVED).
 2. **`[cfgq4k]`/`[launch4k]` labels (MLX_MMQ_CFG=1)**: per-launch config for GEMMs — but on
    this wheel they only label the M=512 (prefill chunk) shape. **Mechanism gap: extend the
    label site to the decode M-class (M=1–4)** so the decode GEMM kernel config
@@ -39,9 +36,7 @@ GEMM runs at ~73% of that floor on the official timeline. Repack (mmq) is one-sh
    cfg label site (vendor clone; re-pin in a PR when the base moves).
 3. **smi battery (both cards labeled)** + HBM floor probe + clock-regime recording (AUTO,
    unpinned; record sclk class per round). Carried verbatim.
-4. **Blocked**: per-kernel GPU timing (rocprof broken on record). Until fixed, the
-   host-side residual stays an upper bound. Do not spend a leg "measuring" what the
-   mechanism cannot measure; fix the mechanism first (G3 precondition).
+4. **Blocked**: per-kernel GPU timing (rocprof broken on record). Until fixed, the host-side residual stays an upper bound. Do not spend a leg "measuring" what the mechanism cannot measure; fix the mechanism first (G3 precondition).
 
 ## 4. Box discipline (carried verbatim)
 
@@ -56,16 +51,10 @@ GEMM runs at ~73% of that floor on the official timeline. Repack (mmq) is one-sh
 
 ## 5. Leg shape (proven this leg)
 
-Banked `t3374_restamp_4bit.sh` + 3552 deltas a–f + the 3552-delta'd driver as base
-(f97c63c8) + deltas g–j (INSTR armed, results dir, both-card labeled sampler, placement
-probe). Wall ≈ 4 min (HBM probe 1 s, placement probe 20 s, official prewarm+3 ≈ 2 min,
-INSTR prewarm+1 ≈ 75 s). Gate: official median ≥ 40.0, lossless 3/3, D1/D2/D3 =
-96.9/86.3/98.1 class, TPK 3.625 — the 42.3-class face must reproduce before any optimization claim.
+Banked `t3374_restamp_4bit.sh` + 3552 deltas a–f + the 3552-delta'd driver as base (f97c63c8) + deltas g–j (INSTR armed, results dir, both-card labeled sampler, placement probe). Wall ≈ 4 min (HBM probe 1 s, placement probe 20 s, official prewarm+3 ≈ 2 min, INSTR prewarm+1 ≈ 75 s). Gate: official median ≥ 40.0, lossless 3/3, D1/D2/D3 = 96.9/86.3/98.1 class, TPK 3.625 — the 42.3-class face must reproduce before any optimization claim.
 
 ## 6. Ground rules (binding, from the strategy review R2)
 
-- No platform/hardware blame. Levers are code-side: kernel config, launch strategy, op
-  fusion, the draft pipeline. The 42.46 vs 70.21 gap is a per-byte throughput + glue gap
-  on the same silicon, the same HBM (306.4 GB/s measured both ways), same clocks (AUTO).
+- No platform/hardware blame. Levers are code-side: kernel config, launch strategy, op fusion, the draft pipeline. The 42.46 vs 70.21 gap is a per-byte throughput + glue gap on the same silicon, the same HBM (306.4 GB/s measured both ways), same clocks (AUTO).
 - Every number in the next leg's card carries MEASURED / DERIVED (method) / SOURCE
   (chain). The class-sum > step-wall overlap (33%) of the instrumented timeline is a documented property of the sync-boundary mechanism, not a bug to "fix" in the numbers.

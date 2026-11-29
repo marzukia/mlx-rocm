@@ -1,6 +1,6 @@
 # T34XX DECODE-GAP SCOPE (helium, card 1): TERMINAL — REPRODUCES 42.3 CLASS + PER-BUCKET PROFILE COMPLETE
 
-2026-11-29. Box `100.94.200.100` ("helium"), leg on HSA agent 1 / rocm-smi GPU[0] (PCI 0b,
+2026-11-29. Box helium, leg on HSA agent 1 / rocm-smi GPU[0] (PCI 0b,
 "AMD Radeon AI PRO R9700" gfx1201), serve on rocm-smi GPU[1] (PCI 0e) untouched.
 Anchor: 70.21 t/s same-card llama.cpp plain-AR decode of record since the t3278 era (cited;
 not re-measured this leg — mechanism asymmetry: anchor = plain AR 1 tok/step, no MTP/draft).
@@ -38,7 +38,7 @@ not re-measured this leg — mechanism asymmetry: anchor = plain AR 1 tok/step, 
   - (g) t3316 INSTR section ARMED (restored from the banked base driver, section verbatim;
     `T3316_PROF_OUT` adapted; md5ledger POST-INSTR restored): prewarm + 1 measured round under
     the class-instrumented wrap (`t3316_wrap.py` + `t3316prof.py`), after the official section.
-  - (h) results dir `/home/andryo/gauntlet-results/t34XX-decode-gap-scope`.
+  - (h) results dir `BH/gauntlet-results/t34XX-decode-gap-scope` (BH = the box home root; box paths in this card are relative to it).
   - (i) smi sampler + pre/post greps sample BOTH cards labeled (`LEG-G0` = leg card GPU[0],
     `SRV-G1` = serve card GPU[1]) — 3552 sampled GPU[1], which is the serve card under the
     post-2026-11-27 kfd state. Banked 460×5 s cadence stays.
@@ -137,11 +137,10 @@ weight (LRU-cached), paid in prewarm — NOT a per-step cost.
 
 ## 9. Artifacts / provenance
 
-- Box: `/home/andryo/gauntlet-results/t34XX-decode-gap-scope/` — `run.sh` (aaafe192),
+- Box: `BH/gauntlet-results/t34XX-decode-gap-scope/` — `run.sh` (aaafe192),
   `battery.log`, `battery-smi.log`, `kprof-official.log`, `kprof-instr.log`,
   `t34XX-decode-gap-scope-prof.json`, `hbm-probe.log`, `place-probe.{py,out}`.
-- Leg: 08:07:36Z → 08:11:27Z (lock held then released). No staged wheels, no builds,
-  venv baseline AS-IS (d89fe540 / 10c1b831 at every ledger point).
+- Leg: 08:07:36Z → 08:11:27Z (lock held then released). No staged wheels, no builds, venv baseline AS-IS (d89fe540 / 10c1b831 at every ledger point).
 - Scope doc for the next speed leg: `docs/notes/t34XX-decode-gap-next-leg-scope-2026-11-29.md`.
 - 70.21 anchor: of record since the t3278 era (cited via the 3552 card §6.2/§8; the t3278
   salvage on the mirror is exit-143 — the anchor number itself is the standing record).
