@@ -10,11 +10,7 @@ Files pulled to `/tmp/s52r9/` for this analysis (md5-verified against the box):
 
 The measurement of record (run 6 step 3, banked): the KQLinear GEMM runs
 **61.7x the pure streaming minimum in the GEMM_OTHER bucket** (5.70 GB,
-980.7 ms/step, effective **5.82 GB/s** vs the 359 GB/s READ floor at the
-in-run mclk 772 state). This step derives, from the kernel source, (ii) the
-weight access pattern (contiguity, granularity, prefetch) and (iii) the
-occupancy at the in-run clock state - the inputs to the guardrail
-discrimination (step 2, the dequant-ALU probe A/B).
+980.7 ms/step, effective **5.82 GB/s** vs the 359 GB/s READ floor at the in-run mclk 772 state). This step derives, from the kernel source, (ii) the weight access pattern (contiguity, granularity, prefetch) and (iii) the occupancy at the in-run clock state - the inputs to the guardrail discrimination (step 2, the dequant-ALU probe A/B).
 
 ## 1. The active path (M = 1 decode, all 408 KQLinear GEMMs/step)
 
@@ -163,8 +159,7 @@ legs (step 2) carry the same sampler.
   is dequant ALU (still fixable in-family: dequant from LDS at wider
   granularity / pre-dequant into registers over a larger k window; guardrail
   1 either way). Either outcome names a fixable cause; the format class
-  (guardrail 2) is the fallback only if the probe shows the ALU-free kernel
-  still cannot move the wall - which the source says it can, since the
+  (guardrail 2) is the fallback only if the probe shows the ALU-free kernel still cannot move the wall - which the source says it can, since the
   ALU-free kernel then is a pure contiguous stream at 4B granularity.
 
 Probe of record (built step 2): the `S52R9-DEQKILL` patch on

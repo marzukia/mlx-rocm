@@ -56,8 +56,7 @@ venv = venv-r7 base + probe wheel. **Probe lib md5 `6969f66896f743c6bf3b38ba4f1f
 
 - **Measured:** partial dequant removal = **22.1% of the step wall**
   (349.95 ms of the 1580.77 ms vehicle step).
-- **Derived (proportional, labeled):** extrapolating to a full dequant removal
-  at the ~60% removed fraction: the full dequant-ALU share is
+- **Derived (proportional, labeled):** extrapolating to a full dequant removal at the ~60% removed fraction: the full dequant-ALU share is
   **~34-37% of the step wall** (~540-580 ms). Not linear (the ALU pipeline
   is partially hidden by the load stalls), so read it as: the dequant ALU is
   **a quarter to a third of the wall, and the measured lower bound is 22.1%**.
@@ -91,28 +90,18 @@ format/structure-class limit) - NOT established.**
    the 16-element window), or dequant from an LDS-staged copy at wider
    granularity.
 2. **Named fixable cause #2 - the serial, non-prefetched 4B/1B weight load
-   structure at 2 waves/CU** (step-1 section 2: no 16B vectorization, no
-   cross-iteration prefetch, 4 CTA barriers + 2 global->LDS loads per 256-K,
-   per-call xquant kernel + per-call malloc): the dequant-ALU-free kernel
-   still runs at 1230.82 ms/step with the GEMM dominant - the load-latency
-   structure (step-1 section 3: ~256 threads x a few loads in flight vs the
-   ~22 KB/CU needed to hide the round trip at the 359 GB/s floor) is the
-   dominant residual. The fix shape (a future run, not this one): LDS-stage
-   the 1344B contiguous 16-block window with 16B-vectorized double-buffered
+   structure at 2 waves/CU** (step-1 section 2: no 16B vectorization, no cross-iteration prefetch, 4 CTA barriers + 2 global->LDS loads per 256-K, per-call xquant kernel + per-call malloc): the dequant-ALU-free kernel still runs at 1230.82 ms/step with the GEMM dominant - the load-latency structure (step-1 section 3: ~256 threads x a few loads in flight vs the
+   ~22 KB/CU needed to hide the round trip at the 359 GB/s floor) is the dominant residual. The fix shape (a future run, not this one): LDS-stage the 1344B contiguous 16-block window with 16B-vectorized double-buffered
    loads across kb0 - the pattern the in-tree `kqfg_mr_gemm_kernel` already
    implements for the 64-row path - plus higher occupancy.
-3. **Why the format class is not the limit:** the Q2_K format streams
-   contiguously (84B blocks, K-major, read exactly once per CTA-k - step-1
+3. **Why the format class is not the limit:** the Q2_K format streams contiguously (84B blocks, K-major, read exactly once per CTA-k - step-1
    section 2.1); the 2-bit extraction is ALU, not a memory-access-pattern
    defect; the banked T3388 dp4a port (1.42 GB/s, 6 waves/CU, serial K-loop
-   latency-bound) is the same wall shape, i.e. the wall is the kernel access
-   structure, not the format. A properly structured kernel (16B-vectorized
+   latency-bound) is the same wall shape, i.e. the wall is the kernel access structure, not the format. A properly structured kernel (16B-vectorized
    LDS staging, double-buffered, higher occupancy) can stream the blocks at
    near-HBM speed - the 359 GB/s READ floor is reachable for this format.
 
-**One-line verdict:** the 61.7x GEMM_OTHER gap is a **fixable kernel
-structure** (the file-vecdot's dequant ALU chain - measured 22.1% of the step
-wall - plus the serial non-prefetched 4B/1B load structure at 2 waves/CU -
+**One-line verdict:** the 61.7x GEMM_OTHER gap is a **fixable kernel structure** (the file-vecdot's dequant ALU chain - measured 22.1% of the step wall - plus the serial non-prefetched 4B/1B load structure at 2 waves/CU -
 the dominant residual), **not** a Q2_K format/structure-class limit.
 
 ## 5. What this run does NOT do (scope boundary)
