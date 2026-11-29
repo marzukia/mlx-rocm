@@ -1,8 +1,7 @@
 # WAVE-20 C — Harness soundness of the s5-2 run9c terminal FAIL
 
 Reviewer 3/3 (harness angle). Fresh adversarial, zero-GPU: record + code reads only
-(git history, guest-a record files, build/ctl/trace logs, kernel trace CSVs,
-clock samplers, lib md5 scan). No GPU work, no record mutation.
+(git history, guest-a record files, build/ctl/trace logs, kernel trace CSVs, clock samplers, lib md5 scan). No GPU work, no record mutation.
 
 Card: `card-2026-1129-run9c-residual-structure-ab3-terminal-kill.md`
 @ b9125fe on `s5-2-run9c-residual-structure` (all 6 remotes at 5e5113e, one
@@ -77,12 +76,9 @@ re-fire; none overturn the verdict.
   each). One-run-per-arm is a real single-shot limitation: measured control-
   bucket drift between the two runs is GDN_GEMM +2.74%, LMHEAD +5.33%,
   ATTN_GEMM +8.51% — i.e. the per-arm single-run error bar is of order a
-  few percent. The verdict sign is nevertheless pinned by the uninstrumented
-  face: 5 clean pairs all +7.0-7.9% (F2/F11), same direction as the
-  instrumented +8.26%. The card's cross-leg consistency argument rescues the
+  few percent. The verdict sign is nevertheless pinned by the uninstrumented face: 5 clean pairs all +7.0-7.9% (F2/F11), same direction as the instrumented +8.26%. The card's cross-leg consistency argument rescues the
   sign; the magnitude carries the control-drift caveat.
-- **2b bucket attribution of kqfg kernels — the card's mechanism text is
-  mislabeled (F1).** Measured from the trace CSVs + window join:
+- **2b bucket attribution of kqfg kernels — the card's mechanism text is mislabeled (F1).** Measured from the trace CSVs + window join:
   - The skipped work is the `mmq_quant_in_q8_1_mmq` quant kernel: 408 ->
     261 launches/step (-147/step, NOT ~195), raw time 4119.6 -> 2424.9
     ms/step.
@@ -96,8 +92,7 @@ re-fire; none overturn the verdict.
     stated reason does not.
   - No `streamed`/`file` kernel names appear in either arm (mul_mat_q
     23039/3073 and kqfg 6528/3073 counts identical); lever-2/3 work is
-    indistinguishable by kernel name — bucket-level attribution is the only
-    basis available.
+    indistinguishable by kernel name — bucket-level attribution is the only basis available.
   - The in-session attribute pass crashed (IndexError, 12:43Z); the script
     was patched (mtime 13:13Z) and re-run (attr.json 13:17Z). The card's
     bucket numbers match the re-run output exactly (647.167 / 700.642 etc.).
@@ -194,9 +189,7 @@ re-fire; none overturn the verdict.
   the card; card numbers match the re-run output.
 - **F10 (DERIVED).** Shadow vs release contrast: fix lib bit-identical to
   base under the shadow recipe (trace, `eb4aa060`) but per-run-variable
-  under the release path — divergence is release-path specific. Useful
-  diagnostic signal for the re-fire (e.g. a release-path-only isolation
-  leg).
+  under the release path — divergence is release-path specific. Useful diagnostic signal for the re-fire (e.g. a release-path-only isolation leg).
 - **F11 (MEASURED, minor).** Uninstrumented delta range: card "+6.9-7.8%";
   measured pairs +7.00/+7.82/+7.45/+7.78 (plus +7.87 vs WIP-SMOKE). No
   6.9 appears; correct range 7.0-7.9%. Immaterial to the verdict.
