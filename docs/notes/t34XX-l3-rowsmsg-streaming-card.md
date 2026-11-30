@@ -5,8 +5,7 @@
 the serve lane moved to hydrogen mid-leg (the op's pool->hydrogen switch that killed t3673 mechanically at 02:53Z, T22 class), so the box is dev-only for this leg: no vLLM touches, nothing to protect on GPU[1]
 (PCI 0e). Base: main 3e84320e (the mirror; the on-box build base is the
 lane worktree at 2add222 = the d89 source state for the rows_msg
-dispatch, byte-identical vendor files verified). Wheel under test after
-the Phase-2 build: d89 wheel unpacked + libmlx.so swapped from the
+dispatch, byte-identical vendor files verified). Wheel under test after the Phase-2 build: d89 wheel unpacked + libmlx.so swapped from the
 fresh build (the w311 repack pattern; the vehicle venv keeps
 d89fe540/10c1b831 at PRE/POST/EXIT — the PYTHONPATH-stage "new venv" of
 the L2 class, the record path byte-identical at exit). Contracts: the
@@ -62,8 +61,7 @@ L3 contract (https://drop.junkyard.sh/368de267a2401e3e1925e930.html, binds verba
   (272fc82b 3/3) before any G3 claim"; the A2 terminal: B3
   artifact-anchor, the 11-21 state does not byte-reproduce from the
   2add222 git tree). The streaming kernel is EXONERATED: the fault
-  fires identically without the stream env (arm N), and the faulting
-  path (draft-head stage4k) is not the rows_msg dispatch.
+  fires identically without the stream env (arm N), and the faulting path (draft-head stage4k) is not the rows_msg dispatch.
 - K3 FIRED (the hard gate): any arm that breaks G1 = excluded from
   ranking — the new-wheel arms (S and N) are excluded from the e2e ranking. G3 (the e2e A/B) and the INSTR in-context wall (the K1
   input) are both NOT RUN for the new wheel: G1/G1N ARE the G3 arm C/S
@@ -99,11 +97,9 @@ before the leg-1 face sections: LEG-G0-only landing (VRAM 7% mid-hold
 (d89fe540817c454b138026a65ab1456d / 10c1b83112d5c85c9565def3a61c2dcc)
 PRE/POST/EXIT invariant (the stage pattern never writes the record
 path — verified at exit 04:5xZ). The P2 per-round clock sampler
-(pp_dpm_sclk + pp_dpm_mclk, card0, 2s cadence) in every G2 face + the
-leg-1 runs (the DPM state reporting lag is the named artifact — the
+(pp_dpm_sclk + pp_dpm_mclk, card0, 2s cadence) in every G2 face + the leg-1 runs (the DPM state reporting lag is the named artifact — the
 sysfs DPM level lags the actual boost; the time-invariance across the
-2.6-3.3 GHz class is the evidence, §5). /tmp clean of all leg scratch
-at exit (host: l3b-sync/hbstage/inc72*/l3b-lapacke*/lapack.h.proven/
+2.6-3.3 GHz class is the evidence, §5). /tmp clean of all leg scratch at exit (host: l3b-sync/hbstage/inc72*/l3b-lapacke*/lapack.h.proven/
 blas-test*/blastest/d89ctl_alltoks*/fmap*/cuquery*/al3.sh/l3-
 stream-kernel.hip/l3-dispatch-edit.py removed; the t3673 probe
 residue removed too; /var/tmp/ldextra removed; containers: the
@@ -123,8 +119,7 @@ pool model serve (the box card) went down mid-run in the op's pool->hydrogen swi
 no verdict, nothing committed or pushed (head stayed at base
 3e84320e). T22 mechanical class (like t3648) — NOT a measured FAIL.
 Salvage sources: the worktree /srv/fleetwork/work/3673 (clean at
-base), its .fleetwork/session.jsonl (579 events, the full transcript
-incl. 4 compactions), and the box residue (enumerated in the leg-0
+base), its .fleetwork/session.jsonl (579 events, the full transcript incl. 4 compactions), and the box residue (enumerated in the leg-0
 card commit f09bb27). VERDICT: Phase 0 + Phase 1 RECOVERED (cited);
 Phase 2 NOT RECOVERED (died mid-build at a root-caused, one-line fix).
 
