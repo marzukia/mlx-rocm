@@ -14,12 +14,12 @@ The record battery = gauntlet-mlx-bench/t3376_arm_rows.sh OFFICIAL (the 385.4 le
 
 | prefill face (t/s) | prewarm (cold) | round 1 | round 2 | round 3 | round 4 | median |
 |---|---|---|---|---|---|---|
-| S1 this run (record wheel) | 312.7 | **384.9** | **380.7** | **381.7** | **382.1** | 381.4 |
-| banked t3376 (11-22) | 321.1 | 385.4 | 381.0 | 384.8 | 386.9 | 383.9 |
+| S1 this run (record wheel) | 312.7 | **384.9** | **380.7** | **381.7** | **382.1** | 381.9 |
+| banked t3376 (11-22) | 321.1 | 385.4 | 381.0 | 384.8 | 386.9 | 385.1 |
 | banked t3372 (11-22) | 359.3 | 383.5 | 383.7 | 387.2 | 385.4 | 384.6 |
 | S3 this run (d89 bare) | 252.0 | 291.5 | 290.5 | 291.7 | 292.7 | 291.6 |
 
-**G1 PASS**: the record face 385.4 +/- session class (381-387) reproduced on GPU[1] — 384.9/380.7/381.7/382.1, median 381.4 (this run) vs 383.9/384.6 (banked); the decode trajectory is bit-identical class (D1ACC=123 D2ACC=44 D3ACC=3, TOK_PER_STEP=2.328, same as the t3376 bank); the [cfgq4k] dispatch counts are 16040 per 5 passes = identical to the t3376 bank (the mmq_q4k routing is verbatim).
+**G1 PASS**: the record face 385.4 +/- session class (381-387) reproduced on GPU[1] — 384.9/380.7/381.7/382.1, median 381.9 (this run) vs 385.1/384.6 (banked); the decode trajectory is bit-identical class (D1ACC=123 D2ACC=44 D3ACC=3, TOK_PER_STEP=2.328, same as the t3376 bank); the [cfgq4k] dispatch counts are 16040 per 5 passes = identical to the t3376 bank (the mmq_q4k routing is verbatim).
 
 **Wheel-confounder arm (named, quantified)**: the contract's G1 names the "d89 wheel"; the verbatim record invocation stages the t3368 wheel (that is how 385.4 was produced). The d89-bare arm (same invocation, PYTHONPATH staging removed, venv lib d89fe540817c454b138026a65ab1456d) lands at **291.6 median = -23.6% vs the record wheel** (banked L1b d89 face 294.4-295.1, same class). The clock does not explain it (S3 ran at a HIGHER compute-median sclk, 3202-3231 MHz, than S1's 3121-3158). The mechanism is the mmq_q4k band dispatch class: per-call GEMM ms, t3368 vs d89 (this census vs the banked L1b d89 per-shape): gate/up 3.742 vs 5.136 (-27.1%), down 3.765 vs 5.336 (-29.4%), qkv 2.377 vs 3.189 (-25.5%), out/o 1.512 vs 2.193 (-31.0%), in_z 1.437 vs 1.974 (-27.2%), q_proj 2.743 vs 4.017 (-31.7%), k/v 0.378 vs 0.629 (-40.0%), lm_head 50.55 vs 69.35 (-27.1%) — while the N=48 wmma-dense band is unchanged (0.395 vs 0.382, +3.4% = session noise) and d89 routes 3-4% of the M=512 calls off the mmq band (cfgq4k lines 15525 vs 16040 per 5 passes). The t3368 lib is the "stream-311 mr3" build (11-22) over the d89 W3.1.1 lib (11-21): the delta is the mmq_q4k band tuning.
 
