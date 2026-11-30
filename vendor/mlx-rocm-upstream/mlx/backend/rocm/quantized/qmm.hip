@@ -4297,7 +4297,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       // t1251: mr2 — vectorized-LDS, K/4 chunked-staging MR (4-bit, M = 2..4, large N). Covers K = 8192 / 12288 (16 / 24 KB staging, M = 4) which the full-staging MR cannot (64 KB + 1 KB > 64 KB per-block limit), and is 6-9% faster than the full-staging MR at K = 4096 (lab 2026-11-01, gfx1201: lm_head N = 248320 M = 4, 2.59 vs 2.79 ms, per-row 4.00 ms; bit-identical to per-row, maxdiff 0.0). Large-N only (N >= 16384): below that the per-row wide kernel wins on block count (lab gate_up N = 12288: mr2 0.138 vs per-row 0.131; down N = 4096: mr2 0.154 vs per-row 0.123). Opt out: MLX_QMV_NO_MR (shared); threshold: MLX_QMV_MR2_MIN_N.
       static int mr2_min_n_env = parse_non_negative_int_env("MLX_QMV_MR2_MIN_N", 0);
       int mr2_min_n = (mr2_min_n_env > 0) ? mr2_min_n_env : 16384;
-      // t1253: rows-msg — multi-row QMV with shared weight decode (the MTPLX msg morphology ported to gfx1201/HIP; see qmv_rows_msg_kernel.hip). One workgroup = 6 waves, each wave owns BN=4 columns and all M rows in a 16- accumulator array; full-K lane-strided over 128-bit pack- interleaved weight loads; each 4/8-bit weight tile is decoded once and MAC'd against all rows (one shared weight-tile read regardless of M). No LDS, no barriers. Per-row math transcribes qmv_wide verbatim (row-exact contract: output row r == quantized_matmul(x[r:r+1]) bit for bit). Large-N band (N >= rows_min_n). OPT-IN ONLY: MLX_ROCM_QMV_ROWS=1 (DEFAULT OFF — zero behavior change when unset); band floor: MLX_ROCM_QMV_ROWS_MIN_N (default 16384).
+      // t1253: rows-msg — multi-row QMV with shared weight decode (the MTPLX msg morphology ported to gfx1201/HIP; see qmv_rows_msg_kernel.hip). One workgroup = 6 waves, each wave owns BN=4 columns and all M rows in a 16- accumulator array; full-K lane-strided over 128-bit pack- interleaved weight loads; each 4/8-bit weight tile is decoded once and MAC'd against all rows (one shared weight-tile read regardless of M). No LDS, no barriers. Per-row math transcribes qmv_wide verbatim (row-exact contract: output row r == quantized_matmul(x[r:r+1]) bit for bit). Large-N band (N >= rows_min_n). DEFAULT ON since W1-FIX 2026-11-10 (opt out: MLX_ROCM_QMV_ROWS=0); band floor: MLX_ROCM_QMV_ROWS_MIN_N (default 16384).
       // W1-FIX 2026-11-10 (OP ruling: the verify_wall 20.8-vs-16.0 regression
       // is code, not machine): the record 1024 battery ran QMV_ROWS=1
       // (rows_msg for N >= 16384, 4-bit M=2..4); the k2arm reference arms ran
@@ -4310,6 +4310,18 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           (w1fix_rows_env == nullptr) || (w1fix_rows_env[0] != '0');
       static bool use_hoist =
           (std::getenv("MLX_ROCM_QMV_ROWS_HOIST") != nullptr);
+      // t34XX-L3 (wave-21 code review design): the streaming rows_msg
+      // variant - the per-column 16B weight tile is loaded ONCE per (c,
+      // k-tile) and shared across all M rows (4x -> 1x), and the NEXT
+      // k-tile's c-tiles are software-pipelined into a register double
+      // buffer (HBM-overlap; the mr3_pref idiom transposed to the
+      // weight stream). FMA count + per-row order are INVARIANT (the
+      // row-exact contract: the tile bytes are bit-identical; see
+      // qmv_rows_msg_stream_kernel in qmv_rows_msg_kernel.hip). OPT-IN
+      // ONLY: MLX_ROCM_QMV_ROWS_STREAM=1 (DEFAULT OFF - the base
+      // rows_msg kernel runs verbatim when unset).
+      static bool use_stream =
+          (std::getenv("MLX_ROCM_QMV_ROWS_STREAM") != nullptr);
       static int rows_min_n_env =
           parse_non_negative_int_env("MLX_ROCM_QMV_ROWS_MIN_N", 0);
       // F3-M4X (120+ lane, per RCA-r3 section 6.1 + RCA-r1 section 3.8):
@@ -4338,7 +4350,11 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           (N >= rows_min_n) && (K % 32 == 0);
       if (rows_ok && !(m4rexact && M == 4)) {
         // F3-M4X B(b): block split at M = 4 (3 waves / 12 cols vs 6 / 24).
-        const int rw = (m4pref && M == 4 && !use_hoist) ? 3 : 6;
+        // t34XX-L3: the stream arm keeps the 6-wave block of record (the
+        // A/B is the streaming pipeline only; the block split is a
+        // separate mechanism and stays off in this arm).
+        const int rw = use_stream ? 6
+                                 : ((m4pref && M == 4 && !use_hoist) ? 3 : 6);
         dim3 rblock(32 * rw);
         dim3 rgrid((N + rw * 4 - 1) / (rw * 4), 1);
 #define LAUNCH_QMV_ROWS_MSG(TT, ST, GS, BV)                              \
@@ -4351,9 +4367,18 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       &rocm::qmv_rows_msg_hoist_kernel<TT, ST, GS, BV>, rgrid, rblock, 0u,   \
       (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                 \
       (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_S(TT, ST, GS, BV)                              \
+  enc.add_kernel_node(                                                  \
+      &rocm::qmv_rows_msg_stream_kernel<TT, ST, GS, BV>, rgrid, rblock, 0u,   \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                 \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
 #define LAUNCH_QMV_ROWS_MSG_GS(TT, ST, BV)                             \
   do {                                                                  \
-    if (use_hoist) {                                                  \
+    if (use_stream) {                                                 \
+      if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_S(TT, ST, 32, BV); }   \
+      else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_S(TT, ST, 64, BV); } \
+      else { LAUNCH_QMV_ROWS_MSG_S(TT, ST, 128, BV); }                    \
+    } else if (use_hoist) {                                         \
       if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_H(TT, ST, 32, BV); }   \
       else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_H(TT, ST, 64, BV); } \
       else { LAUNCH_QMV_ROWS_MSG_H(TT, ST, 128, BV); }                    \
@@ -4374,6 +4399,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           if (bits_ == 4) { LAUNCH_QMV_ROWS_MSG_GS(__half, __half, 4); }
           else { LAUNCH_QMV_ROWS_MSG_GS(__half, __half, 8); }
         }
+#undef LAUNCH_QMV_ROWS_MSG_S
 #undef LAUNCH_QMV_ROWS_MSG_GS
 #undef LAUNCH_QMV_ROWS_MSG
         return;
