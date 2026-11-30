@@ -252,12 +252,35 @@ hipblas-common hiprand rocprim rocroller rocthrust rocwmma — the
 /opt/rocm/lib/cmake set now byte-identical by package list); the two
 untracked lane-local build files (vendor CMakeLists.txt = the tracked
 CMakeLists.upstream.txt copy, verified; mlx.pc.in = the lane's 255 B
-untracked config-file template, copied); and the flag-name typo in the
+untracked config-file template, copied); the flag-name typo in the
 t3673 build runner (-DBUILD_TESTS=OFF -> the proven
 -DMLX_BUILD_TESTS=OFF, the option default ON = the add_subdirectory
-(tests) on a missing dir). Build #7 (03:39Z) = the first full-proven-
-flag configure; make mlx = the target of the proven restamp/t3339kg/
-t3357 configures (CMAKE_HOME_DIRECTORY verified on the vendor tree).
+(tests) on a missing dir); and the baked-in shim: the vendor build
+rule (mlx/backend/rocm/CMakeLists.txt:250, tracked at 2add222)
+force-includes /tmp/hipblas-shim/cccl_shim.h + -I/tmp/hipblas-shim and
+the CCCL tree resolves from the hand-installed /usr/local/include
+(thrust/rocprim/hip/hipblas + cccl_shim.h) of the proven container —
+both mirrored into mlx72l3 byte-identical (the shim cccl_shim.h md5
+38b5bf51bbe8bc3838ad9c2bb6c417b0 in the host /tmp and in the proven
+container; a build-only macro prelude, no kernel semantics change, G1
+binds). Build #8 (03:44Z) = the first compile: cmake RC=0, the HIP
+make proceeding with zero errors (the mmq.cuh:1087 loop-unroll
+warning = the known benign class).
+
+Harness ledger (this leg's additions over the t3673 scripts, all
+mechanical): l3-repack.sh unzip -> python-zipfile (the box has no
+unzip; the d89 wheel at stepA-forensics-tmp/wheel.whl verified =
+md5 4e1249696e94a81057485f52d85e71bf containing libmlx.so d89fe540 +
+core 10c1b831, the t3317dev3 dist-info); l3-g2.sh P1 cu-probe = the
+soname list (libamdhip64.so.7 class, the host userland has no
+unversioned symlink); the INSTR per-op face (l3-instr.sh, new): the
+L1b t3316 vehicle verbatim (l1b_wrap.py a9afbcda + t3316prof.py
+85e06ea8 = the banked 236.1 us per-shape table mechanism) on the new
+wheel, ARM N (no stream env, the tree-equivalence per-op control) +
+ARM S (STREAM=1, the fix), 1 measured round + prewarm each, the
+target row = gemm_shape["verify|4|5120|17408"] ([total_ms, n_ops] =
+the 3869.05/16384 = 236.1 us banked face), the P2 windows in-run,
+the ALLTOKS stream identity gate on both arms.
 
 [TO BE FILLED — build state, the repack ledger, G1 3/3, G2 per-shape
 faces + P2 windows, G3 e2e A/B, the INSTR per-op in-context face on the
