@@ -2,9 +2,7 @@
 
 2026-11-30. Box helium, leg on HSA agent 1 / rocm-smi GPU[0] (PCI 0b,
 "AMD Radeon AI PRO R9700" gfx1201), the GPU[0]-pinned 27B decode lane;
-the serve lane moved to hydrogen mid-leg (the op's pool->hydrogen switch
-that killed t3673 mechanically at 02:53Z, T22 class), so the box is
-dev-only for this leg: no vLLM touches, nothing to protect on GPU[1]
+the serve lane moved to hydrogen mid-leg (the op's pool->hydrogen switch that killed t3673 mechanically at 02:53Z, T22 class), so the box is dev-only for this leg: no vLLM touches, nothing to protect on GPU[1]
 (PCI 0e). Base: main 3e84320e (the mirror; the on-box build base is the
 lane worktree at 2add222 = the d89 source state for the rows_msg
 dispatch, byte-identical vendor files verified). Wheel under test after
@@ -12,8 +10,7 @@ the Phase-2 build: d89 wheel unpacked + libmlx.so swapped from the
 fresh build (the w311 repack pattern; the vehicle venv keeps
 d89fe540/10c1b831 at PRE/POST/EXIT — the PYTHONPATH-stage "new venv" of
 the L2 class, the record path byte-identical at exit). Contracts: the
-L3 contract (https://drop.junkyard.sh/368de267a2401e3e1925e930.html,
-binds verbatim) + the continuation contract
+L3 contract (https://drop.junkyard.sh/368de267a2401e3e1925e930.html, binds verbatim) + the continuation contract
 (https://drop.junkyard.sh/ab3f9be98bf7d21b452c48d9.html, this run).
 
 ## 1. Verdict (the report leads with the fix number)
@@ -68,23 +65,18 @@ binds verbatim) + the continuation contract
   fires identically without the stream env (arm N), and the faulting
   path (draft-head stage4k) is not the rows_msg dispatch.
 - K3 FIRED (the hard gate): any arm that breaks G1 = excluded from
-  ranking — the new-wheel arms (S and N) are excluded from the e2e
-  ranking. G3 (the e2e A/B) and the INSTR in-context wall (the K1
+  ranking — the new-wheel arms (S and N) are excluded from the e2e ranking. G3 (the e2e A/B) and the INSTR in-context wall (the K1
   input) are both NOT RUN for the new wheel: G1/G1N ARE the G3 arm C/S
   results (same verbatim invocations), and the INSTR vehicle shares
-  the faulting prewarm phase — running them would only re-record the
-  same fault.
+  the faulting prewarm phase — running them would only re-record the same fault.
 - K1: NOT EVALUATED on its own face (the post-fix in-context dominant-
   shape wall + e2e t/s are unavailable — the deterministic prewarm
-  fault precedes the measured rounds). The isolated delta (−6.3%) is
-  inside the prediction band, but K1 is defined on the in-context
+  fault precedes the measured rounds). The isolated delta (−6.3%) is inside the prediction band, but K1 is defined on the in-context
   face; per the contract tail, NO second build on the streaming design
   in this leg — the next named candidate on a G1-passing wheel is
   launch-batching (613 ops/step, +2-4% class) ONLY if the streaming
   e2e face lands >180 us OR t/s <45.
-- K2: CLEARED (Phase 1, banked — the bubble census is HBM-stream
-  class). K4: fired co-terminally with K3 (the build fights exceeded
-  the budget: 8 root-caused env gaps + the artifact-anchor prewarm
+- K2: CLEARED (Phase 1, banked — the bubble census is HBM-stream class). K4: fired co-terminally with K3 (the build fights exceeded the budget: 8 root-caused env gaps + the artifact-anchor prewarm
   fault class; the card lands the Phase-0/1 state + the fix-number
   faces + what is owed, per the K4 face).
 
@@ -118,8 +110,7 @@ residue removed too; /var/tmp/ldextra removed; containers: the
 build-test scratch removed, mlx72l3 /tmp = only the required
 hipblas-shim). The lane tree (/home/andryo/mlx-rocm-dev) work files
 untouched (83-line porcelain manifest, no l3 entries); one metadata
-restoration: .git/index + objects subdirs were root-owned (prior-leg
-docker-exec residue, the A2 EACCES-class note) — chown 1000:1000 via
+restoration: .git/index + objects subdirs were root-owned (prior-leg docker-exec residue, the A2 EACCES-class note) — chown 1000:1000 via
 the root-in-container mlx72 so the l3-tree worktree could commit;
 no lane-repo content change (the l3-tree commits live on the
 t34XX-l3-rowsmsg-streaming branch of the shared object DB).
@@ -127,8 +118,7 @@ t34XX-l3-rowsmsg-streaming branch of the shared object DB).
 ## 3. Salvage verdict (leg 0 — what t3673 left, what was re-run)
 
 t3673 ran 3h07m (23:46:15Z -> 02:53:22Z) and DIED MECHANICALLY: the
-pool model serve (the box card) went down mid-run in the op's
-pool->hydrogen switch, the session record ends in repeated
+pool model serve (the box card) went down mid-run in the op's pool->hydrogen switch, the session record ends in repeated
 "Connection error." (02:53:06/10/18Z) -> exit-1, trigger empty-final,
 no verdict, nothing committed or pushed (head stayed at base
 3e84320e). T22 mechanical class (like t3648) — NOT a measured FAIL.
@@ -159,8 +149,7 @@ RECOVERED — P1 (CU-count named source, on-box, session.jsonl
 t159-t237): three-way resolution, relayed 01:50:39Z. (1) the vehicle
 10.1-userland wheel bind-time KFD query: cus=32 (the census log
 FACE-A line "[mlx-rocm] bound HIP device 0: gfx1201 ... cus=32");
-(2) the hardware FMA-peak capacity probe (chain-6f hipcc, card0,
-in-run sclk sampling): sustained 2905.7 GFMA/s @ DPM 3282-3319 MHz,
+(2) the hardware FMA-peak capacity probe (chain-6f hipcc, card0, in-run sclk sampling): sustained 2905.7 GFMA/s @ DPM 3282-3319 MHz,
 W=16384 saturation curve flat W=16..512 / step at W=1024 = 32
 parallel waves -> CU 32.06 at 2.83 GHz actual (64 CU would need 1.4
 GHz actual — implausible); (3) rocminfo (ROCk 1.18 userland) says 64
@@ -221,15 +210,13 @@ aab450b: (a) the per-column 16B weight tile is loaded ONCE per (c,
 k-tile) and shared across all M rows (the base re-loads it once per
 m: 4x -> 1x); (b) the NEXT k-tile's c-tiles are software-pipelined
 into a register double buffer (the mr3_pref x-tile idiom transposed
-to the weight stream — while the current k-tile's decode + FMA runs,
-the next k-tile's HBM loads are in flight). FMA count + per-row order
+to the weight stream — while the current k-tile's decode + FMA runs, the next k-tile's HBM loads are in flight). FMA count + per-row order
 INVARIANT (the row-exact contract): verified source-line by source-
 line in this leg — the per-(m,c) la chain is the SAME q-major/j-
 minor 32-FMA over the SAME decoded values (the same ws[4] inline
 shift+mask+cvt chain, the t1281 codegen-safe form; the tile bytes are
 bit-identical: same address, same 16B, only the load time and the m-
-deduplication differ), same s/b scalar loads, same x-tile load + lx
-chain (base verbatim, the F3-M4X has_bias-only lx audit preserved),
+deduplication differ), same s/b scalar loads, same x-tile load + lx chain (base verbatim, the F3-M4X has_bias-only lx audit preserved),
 same `acc[m][c] += s*la + b*lx` update, same 5-stage __shfl_down
 reduction, same T cast. The in-build check (G2): the MAXDIFF/ROW0
 parity values are bit-identical across all arms = the d89 values.
@@ -258,8 +245,7 @@ run):
 - Run 2 (8 back-to-back L2 vehicle runs): 159.1-159.6 us across R1-R8
   (warm R5-R8 = 159.2/159.2/159.2/159.4); the P2 samples report DPM
   level 1 (0.5-1.2 GHz) — the sysfs DPM state lag class.
-- Run 3 (ONE process, a continuous 120 x 500-op loop — this leg's
-  own vehicle microbench-sustained.py (md5
+- Run 3 (ONE process, a continuous 120 x 500-op loop — this leg's own vehicle microbench-sustained.py (md5
   b52b28108ea2ab7154b8fd9d278e9e56, ledgered in the run log; the op
   call + seed-0 tensors verbatim from the L2 microbench.py, md5
   4ec543f344474a38e9b9d31c99822329)): **159.9 us (349.5 GB/s), the
