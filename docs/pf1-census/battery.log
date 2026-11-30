@@ -1,7 +1,7 @@
 2026-11-30T05:30:18Z === PF1-CENSUS-PRE 2026-11-30T05:30:18Z pid=638359 epoch=1796016618
-/home/andryo/gpu.lock mtime=2026-11-30 04:52:56.240456247 +0000
-/home/andryo/gauntlet-gpu-t3298.lock mtime=2026-11-29 09:09:00.051984946 +0000
-stat: cannot statx '/home/andryo/gpu.lock.1': No such file or directory
+$HOME/gpu.lock mtime=2026-11-30 04:52:56.240456247 +0000
+$HOME/gauntlet-gpu-t3298.lock mtime=2026-11-29 09:09:00.051984946 +0000
+stat: cannot statx '$HOME/gpu.lock.1': No such file or directory
 2026-11-30T05:30:18Z gpu.lock=FREE epoch=1796016618
 2026-11-30T05:30:18Z t3298.lock=FREE epoch=1796016618
 2026-11-30T05:30:18Z SERVE[PRE]: epoch=1796016618
@@ -22,18 +22,18 @@ G1 : Memory Activity: N/A
 G1 : Not supported on the given system
 hostmem avail=27G
 2026-11-30T05:30:19Z MD5-LEDGER[PRE]: epoch=1796016619
-2d68ac6ef664908cccbbda5aa70be988  /home/andryo/wheel-t3368/staged/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
-d89fe540817c454b138026a65ab1456d  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
+2d68ac6ef664908cccbbda5aa70be988  $HOME/wheel-t3368/staged/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
+d89fe540817c454b138026a65ab1456d  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
 2026-11-30T05:30:19Z VEHICLE-MD5: epoch=1796016619
-32dac05c3655cb5bff97bee67c6cac10  /home/andryo/gauntlet-mlx-bench/wrap_mtp27b.py
-894099dbac15251e916b00c7a72febc0  /home/andryo/mlx-rocm-dev/t3298-k2arm-gate.py
-8d016ec214b42faa4b5d8e162a627efb  /home/andryo/gauntlet-mlx-bench/qwen3_5_tree.py
-a9afbcda022338f47024a5297a7ab259  /home/andryo/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms/l1b_wrap.py
-85e06ea83e9ad1751fbce3b6a6e9c08c  /home/andryo/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms/t3316prof.py
-69852886dc834ee701626c362afe4b0d  /home/andryo/h27b-bench/prompts/p4096.txt
-298e157a33bad953cd265048bef2de66  /home/andryo/models/Qwen3.8-27B-4bit/model.safetensors.index.json
+32dac05c3655cb5bff97bee67c6cac10  $HOME/gauntlet-mlx-bench/wrap_mtp27b.py
+894099dbac15251e916b00c7a72febc0  $HOME/mlx-rocm-dev/t3298-k2arm-gate.py
+8d016ec214b42faa4b5d8e162a627efb  $HOME/gauntlet-mlx-bench/qwen3_5_tree.py
+a9afbcda022338f47024a5297a7ab259  $HOME/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms/l1b_wrap.py
+85e06ea83e9ad1751fbce3b6a6e9c08c  $HOME/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms/t3316prof.py
+69852886dc834ee701626c362afe4b0d  $HOME/h27b-bench/prompts/p4096.txt
+298e157a33bad953cd265048bef2de66  $HOME/models/Qwen3.8-27B-4bit/model.safetensors.index.json
 2026-11-30T05:30:19Z GAUNTLET-TREE[PRE]: epoch=1796016619
 17954c273208dd0a9a4c9e08198168c6  -
 /dev/mapper/ubuntu--vg-lv--0  837G  770G   25G  97% /home
@@ -90,12 +90,12 @@ WRAP wall=150.3 PEAK_MEM_GB=21.391 ACTIVE_GB=16.272 CACHE_GB=5.762
     640 M=512 N=12288 K=5120 cc=16781825
      40 M=512 N=248320 K=5120 cc=16781825
 2026-11-30T05:33:15Z MD5-LEDGER[POST-S1]: epoch=1796016795
-2d68ac6ef664908cccbbda5aa70be988  /home/andryo/wheel-t3368/staged/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
-d89fe540817c454b138026a65ab1456d  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
-a9afbcda022338f47024a5297a7ab259  /home/andryo/gauntlet-results/t34XX-prefill-parity-pf1-census/l1b_wrap.py
-85e06ea83e9ad1751fbce3b6a6e9c08c  /home/andryo/gauntlet-results/t34XX-prefill-parity-pf1-census/t3316prof.py
+2d68ac6ef664908cccbbda5aa70be988  $HOME/wheel-t3368/staged/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
+d89fe540817c454b138026a65ab1456d  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
+a9afbcda022338f47024a5297a7ab259  $HOME/gauntlet-results/t34XX-prefill-parity-pf1-census/l1b_wrap.py
+85e06ea83e9ad1751fbce3b6a6e9c08c  $HOME/gauntlet-results/t34XX-prefill-parity-pf1-census/t3316prof.py
 2026-11-30T05:33:16Z S2-INSTR-START 2026-11-30T05:33:16Z epoch=1796016796
 2026-11-30T05:34:50Z S2 rc=0 epoch=1796016890
 INJECT_OK md5=8d016ec214b42faa4b5d8e162a627efb MTPModule=True GDN_FUSE_CALLS_counter=True
@@ -121,10 +121,10 @@ T3316-REPACK-PROBE M=253 N=17408 K=5120 miss=24.009 ms hit=3.971 ms repack_unit=
     256 M=512 N=12288 K=5120 cc=16781825
      16 M=512 N=248320 K=5120 cc=16781825
 2026-11-30T05:34:50Z MD5-LEDGER[POST-S2]: epoch=1796016890
-2d68ac6ef664908cccbbda5aa70be988  /home/andryo/wheel-t3368/staged/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
-d89fe540817c454b138026a65ab1456d  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
+2d68ac6ef664908cccbbda5aa70be988  $HOME/wheel-t3368/staged/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
+d89fe540817c454b138026a65ab1456d  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
 2026-11-30T05:34:51Z S3-OFFICIAL-D89-START 2026-11-30T05:34:51Z epoch=1796016891
 2026-11-30T05:37:31Z S3 rc=0 epoch=1796017051
 INJECT_OK md5=8d016ec214b42faa4b5d8e162a627efb MTPModule=True GDN_FUSE_CALLS_counter=True
@@ -156,10 +156,10 @@ WRAP wall=157.0 PEAK_MEM_GB=21.391 ACTIVE_GB=16.272 CACHE_GB=5.760
     607 M=512 N=12288 K=5120 cc=16781825
      39 M=512 N=248320 K=5120 cc=16781825
 2026-11-30T05:37:32Z MD5-LEDGER[POST-S3]: epoch=1796017052
-2d68ac6ef664908cccbbda5aa70be988  /home/andryo/wheel-t3368/staged/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
-d89fe540817c454b138026a65ab1456d  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
+2d68ac6ef664908cccbbda5aa70be988  $HOME/wheel-t3368/staged/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
+d89fe540817c454b138026a65ab1456d  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
 1796017052.325 0 0 96 1 0 96
 1796017052.583 0 0 96 1 0 96
 1796017052.843 0 0 96 1 0 96
@@ -186,13 +186,13 @@ hostmem avail=27G
 17954c273208dd0a9a4c9e08198168c6  -
 /dev/mapper/ubuntu--vg-lv--0  837G  770G   25G  97% /home
 2026-11-30T05:37:33Z MD5-LEDGER[EXIT]: epoch=1796017053
-2d68ac6ef664908cccbbda5aa70be988  /home/andryo/wheel-t3368/staged/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
-d89fe540817c454b138026a65ab1456d  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
-10c1b83112d5c85c9565def3a61c2dcc  /home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
+2d68ac6ef664908cccbbda5aa70be988  $HOME/wheel-t3368/staged/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/wheel-t3368/staged/mlx/core.cpython-314-x86_64-linux-gnu.so
+d89fe540817c454b138026a65ab1456d  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/lib/libmlx.so
+10c1b83112d5c85c9565def3a61c2dcc  $HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so
 2026-11-30T05:37:33Z BOX-EXIT-LEDGER: epoch=1796017053
-/home/andryo/gpu.lock mtime=2026-11-30 04:52:56.240456247 +0000
-/home/andryo/gauntlet-gpu-t3298.lock mtime=2026-11-29 09:09:00.051984946 +0000
-/home/andryo/gpu.lock.1 mtime=2026-11-30 05:30:19.745598013 +0000
+$HOME/gpu.lock mtime=2026-11-30 04:52:56.240456247 +0000
+$HOME/gauntlet-gpu-t3298.lock mtime=2026-11-29 09:09:00.051984946 +0000
+$HOME/gpu.lock.1 mtime=2026-11-30 05:30:19.745598013 +0000
 /dev/mapper/ubuntu--vg-lv--0  837G  770G   25G  97% /home
 2026-11-30T05:37:33Z === PF1-CENSUS-DONE 2026-11-30T05:37:33Z (lock released) epoch=1796017053

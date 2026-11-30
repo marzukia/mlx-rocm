@@ -23,20 +23,20 @@
 # Floor cited (NOT re-measured, per the L1b delta (d)): L1-PRE sustained
 # 579.3-586.7 GB/s (16 GB 581.0-581.7 / 32 GB 586.4-586.7, 11-29 12:0xZ).
 set -u
-R=/home/andryo/gauntlet-results/t34XX-prefill-parity-pf1-census
+R=$HOME/gauntlet-results/t34XX-prefill-parity-pf1-census
 mkdir -p "$R"
-B=/home/andryo/gauntlet-mlx-bench
-D=/home/andryo/mlx-rocm-dev
-L1B=/home/andryo/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms
-PY=/home/andryo/gauntlet-vehicle-venv/bin/python
-VP=/home/andryo/gauntlet-vehicle-venv/lib/python3.14/site-packages
-STAGE=/home/andryo/wheel-t3368/staged
-P4=/home/andryo/h27b-bench/prompts/p4096.txt
-M=/home/andryo/models/Qwen3.8-27B-4bit
+B=$HOME/gauntlet-mlx-bench
+D=$HOME/mlx-rocm-dev
+L1B=$HOME/gauntlet-results/t34XX-decode-gap-l1b-per-shape-ms
+PY=$HOME/gauntlet-vehicle-venv/bin/python
+VP=$HOME/gauntlet-vehicle-venv/lib/python3.14/site-packages
+STAGE=$HOME/wheel-t3368/staged
+P4=$HOME/h27b-bench/prompts/p4096.txt
+M=$HOME/models/Qwen3.8-27B-4bit
 LOG=$R/battery.log
 CL=$R/clocks.log
 # t3376_arm_rows.sh env VERBATIM (the record invocation)
-ENV="env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=/andryo TMPDIR=/var/tmp/mlxbench PYTHONPATH=$STAGE CPATH=/home/andryo/h27b-bench/rocmroot/opt/rocm-7.2.0/include ROCM_HOME=/home/andryo/h27b-bench/rocmroot/opt/rocm ROCM_PATH=/home/andryo/h27b-bench/rocmroot/opt/rocm HCC_AMDGPU_TARGET=gfx1201 HIP_VISIBLE_DEVICES=1 ROCBLASLT_DIR=/home/andryo/h27b-bench/rocmbundle/rocblas/library LD_LIBRARY_PATH=/home/andryo/h27b-bench/rocmroot/usr/lib/x86_64-linux-gnu:/home/andryo/h27b-bench/rocmroot/opt/rocm-7.2.0/lib"
+ENV="env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin HOME=$HOME TMPDIR=/var/tmp/mlxbench PYTHONPATH=$STAGE CPATH=$HOME/h27b-bench/rocmroot/opt/rocm-7.2.0/include ROCM_HOME=$HOME/h27b-bench/rocmroot/opt/rocm ROCM_PATH=$HOME/h27b-bench/rocmroot/opt/rocm HCC_AMDGPU_TARGET=gfx1201 HIP_VISIBLE_DEVICES=1 ROCBLASLT_DIR=$HOME/h27b-bench/rocmbundle/rocblas/library LD_LIBRARY_PATH=$HOME/h27b-bench/rocmroot/usr/lib/x86_64-linux-gnu:$HOME/h27b-bench/rocmroot/opt/rocm-7.2.0/lib"
 # S3 arm: identical except the staging shadow (the d89 venv lib resolves)
 ENVD="${ENV/PYTHONPATH=$STAGE /}"
 
@@ -50,9 +50,9 @@ rm -f "$LOG" "$CL" "$R/place-probe.out"
 
 # --- pre-checks: the other lanes' locks FREE, serve state, pre ledgers ---
 log "=== PF1-CENSUS-PRE $(date -u +%FT%TZ) pid=$$"
-stat -c "%n mtime=%y" /home/andryo/gpu.lock /home/andryo/gauntlet-gpu-t3298.lock /home/andryo/gpu.lock.1 >> "$LOG" 2>&1
-flock -n /home/andryo/gpu.lock true && log "gpu.lock=FREE" || { log "LOCK-BUSY-ABORT (legacy gpu.lock held - the decode lane)"; exit 1; }
-flock -n /home/andryo/gauntlet-gpu-t3298.lock true && log "t3298.lock=FREE" || { log "T3298-LOCK-BUSY-ABORT"; exit 1; }
+stat -c "%n mtime=%y" $HOME/gpu.lock $HOME/gauntlet-gpu-t3298.lock $HOME/gpu.lock.1 >> "$LOG" 2>&1
+flock -n $HOME/gpu.lock true && log "gpu.lock=FREE" || { log "LOCK-BUSY-ABORT (legacy gpu.lock held - the decode lane)"; exit 1; }
+flock -n $HOME/gauntlet-gpu-t3298.lock true && log "t3298.lock=FREE" || { log "T3298-LOCK-BUSY-ABORT"; exit 1; }
 serveled PRE
 boxstat PRE
 md5ledger PRE
@@ -60,7 +60,7 @@ log "VEHICLE-MD5:"; md5sum "$B/wrap_mtp27b.py" "$D/t3298-k2arm-gate.py" "$B/qwen
 treeledger PRE
 
 # --- the ONE flock hold for the whole leg on the PER-CARD lock ---
-exec 9>/home/andryo/gpu.lock.1
+exec 9>$HOME/gpu.lock.1
 if ! flock -n 9; then log "GPU1-LOCK-BUSY-ABORT"; exit 1; fi
 trap 'flock -u 9' EXIT
 log "LOCK-HELD gpu.lock.1 $(date -u +%FT%TZ)"
@@ -197,7 +197,7 @@ boxstat POST
 treeledger POST
 md5ledger EXIT
 log "BOX-EXIT-LEDGER:"
-stat -c "%n mtime=%y" /home/andryo/gpu.lock /home/andryo/gauntlet-gpu-t3298.lock /home/andryo/gpu.lock.1 >> "$LOG" 2>&1
+stat -c "%n mtime=%y" $HOME/gpu.lock $HOME/gauntlet-gpu-t3298.lock $HOME/gpu.lock.1 >> "$LOG" 2>&1
 rm -rf /var/tmp/mlxbench 2>/dev/null
 df -h /home | tail -1 >> "$LOG"
 flock -u 9
