@@ -196,17 +196,68 @@ the t1281 ws form + v4[8], ~= 104 VGPRs), the kernel header stale
 "DEFAULT OFF" dispatch line (DEFAULT ON since W1-FIX), the qmm.hip
 t1253 extension comment stale "DEFAULT OFF" line (same fix).
 
-## 4. Phase 1 faces (banked; leg-1 re-run below)
+## 4. Phase 1 faces (banked; leg-1 re-run DONE)
 
 Banked as measured in §1 (the census log + the Phase-1 TERMINAL say).
-Leg-1 re-run (the ONLY unrecovered cheap part): the sustained-clock
-isolated M=4 baseline with the in-run P2 window — back-to-back
-microbench runs on d89 under the lock, the first run discarded as
-warm-up, the measured runs taken at the sustained state, the sustained
-class verified from the window samples (the FACE-B class 3.2-3.3 GHz),
-the FMA-roofline efficiency re-quoted at the captured window.
+Leg-1 re-run — the sustained-clock isolated M=4 baseline (d89 wheel, NO
+build, ONE lock hold, GPU[0]; the P2 window captured in-run):
+- Run 2 (8 back-to-back L2 vehicle runs, the 3s-gap class): 159.1-159.6
+  us across R1-R8 (the warm R5-R8 = 159.2/159.2/159.2/159.4); the P2
+  samples report DPM level 1 (0.5-1.2 GHz) throughout — the sysfs DPM
+  state lag class (the reported state, not the actual boost frequency).
+- Run 3 (ONE process, a continuous 120 x 500-op loop — this leg's own
+  vehicle microbench-sustained.py (md5 b52b28108ea2ab7154b8fd9d278e9e56,
+  ledgered in the run log; the op call + seed-0 tensors verbatim from
+  the L2 microbench.py, md5 4ec543f344474a38e9b9d31c99822329): **159.9 us (349.5 GB/s),
+  the median of the middle rounds R30-R120; 159.6 us all-rounds
+  median; the per-round wall stable across the whole 12 s continuous
+  load (round 120 = 160.4 us)**; the P2 window shows DPM committing to
+  **sclk 2913-2926 MHz (level 1) held across the continuous window** —
+  the sustained state for this mixed FMA+HBM workload (the pure-FMA
+  capacity probe commits 3.28-3.30 GHz; this shape does not).
+- RULING: the isolated face is **clock-class-invariant (159.1-159.9 us,
+  ±0.4%, across the 2.6-3.3 GHz class)** — the L2 burst face, the
+  census FACE-A, and the run-3 sustained face are the same number; the
+  reported DPM state lags the actual boost (the time-invariance is the
+  evidence: an FMA-bound kernel cannot hold 159 us at a reported 0.5-
+  1.2 GHz). The Phase-1 (a) requirement ("the baseline not sampled in
+  the ramp class") is met by the run-3 committed window 2.91-2.93 GHz.
+- EFFICIENCY AT THE COMMITTED WINDOW (2.92 GHz): 356.5e6 FMA / 159.9 us
+  = 2229.5 GFMA/s achieved = 86.3% of the clock-scaled measured
+  machine capacity (2583 GFMA/s, the 2905.7 @ 3282 MHz anchor scaled) =
+  74.5% of the theoretical roof (2990 GFMA/s; roof 119.2 us). The
+  WAVE-21 82.2-84.2% band (theoretical roof at the 2.595-2.637 GHz
+  sampled window, 133.5 us roof / 159.4-160.6 us measured) reproduces
+  at its stated window; at the run-3 committed 2.92 GHz window the
+  theoretical-roof efficiency is 74.5% (the roof drops 15.6% faster
+  than the wall — the clock-invariant component = the HBM stream +
+  overlap gap, the streaming design's target: 55.8 MB traffic at
+  349.5 GB/s = 159.6 us of pure-stream class vs 95.9 us at the 579.3-
+  586.7 GB/s L1-PRE floor).
+- Placement probe (run 3): LEG-G0 only (VRAM 7% mid-hold -> 0% post-
+  free), ALLOC-OK / FREE-OK, rc=0. MD5 ledger d89fe540 / 10c1b831
+  invariant PRE/POST both run 2 and run 3; lock trap-released.
 
 ## 5. Phase 2 (ONE build + the A/B; leg 2)
+
+Build env fights (the K4 watch; all root-caused, none design-class):
+the fresh mlx72l3 container (rocm/dev-ubuntu-24.04:7.2) lacked, in
+sequence: cmake (apt 3.28.3, the proven version); the BLAS dev set
+(libopenblas0-pthread alone = only the versioned .so.0, the
+unversioned libopenblas.so the FindBLAS check needs comes from
+libopenblas-dev, + liblapack3/liblapack-dev — the proven mlx72 apt set
+mirrored); git (the gguflib/fmt/json FetchContent clones); the 8 ROCm
+apt packages the proven container carries (rocblas hipblaslt
+hipblas-common hiprand rocprim rocroller rocthrust rocwmma — the
+/opt/rocm/lib/cmake set now byte-identical by package list); the two
+untracked lane-local build files (vendor CMakeLists.txt = the tracked
+CMakeLists.upstream.txt copy, verified; mlx.pc.in = the lane's 255 B
+untracked config-file template, copied); and the flag-name typo in the
+t3673 build runner (-DBUILD_TESTS=OFF -> the proven
+-DMLX_BUILD_TESTS=OFF, the option default ON = the add_subdirectory
+(tests) on a missing dir). Build #7 (03:39Z) = the first full-proven-
+flag configure; make mlx = the target of the proven restamp/t3339kg/
+t3357 configures (CMAKE_HOME_DIRECTORY verified on the vendor tree).
 
 [TO BE FILLED — build state, the repack ledger, G1 3/3, G2 per-shape
 faces + P2 windows, G3 e2e A/B, the INSTR per-op in-context face on the
