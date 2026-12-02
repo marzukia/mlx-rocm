@@ -1113,15 +1113,17 @@ void KQuantFileGemm::eval_gpu(
       : nullptr;
   std::unique_ptr<array> tmpf32;
   if (!f32_target) {
+    // S5-1: uninitialized f32 scratch (no zeros() fill dispatch). The kqfg
+    // kernel writes ALL op elements (direct store, in-register acc from 0)
+    // before the cast reads them; on the mmq path this temp is unused.
     tmpf32 = std::make_unique<array>(
-        mlx::core::zeros(Shape{(int)x.shape()[0], (int)((int64_t)NBS * 256)}, float32, s));
+        rocm::malloc_async((int64_t)M * NBS * 256 * sizeof(float), encoder),
+        Shape{(int)x.shape()[0], (int)((int64_t)NBS * 256)},
+        float32);
     encoder.add_temporary(*tmpf32);
     f32_target = tmpf32.get();
   }
   out.set_data(rocm::malloc_async(out.nbytes(), encoder));
-  if (f32_target != &out) {
-    f32_target->set_data(rocm::malloc_async(f32_target->nbytes(), encoder));
-  }
 
   encoder.launch_kernel([=](hipStream_t stream) {
     const void* xp = gpu_ptr<const void>(x);
