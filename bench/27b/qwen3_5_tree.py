@@ -1,8 +1,9 @@
-import os
 # Copyright © 2026 Apple Inc.
-
+import importlib.util as _importlib_util
+import os
+import sys as _sys
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Union
+from typing import Any
 
 import mlx.core as mx
 import mlx.nn as nn
@@ -17,129 +18,37 @@ from .base import (
 )
 from .cache import ArraysCache, KVCache
 from .gated_delta import gated_delta_update, normalize_qk
-
-
-# MTP_INJECT_PATCH: MTP drafter module (mlx-lm PR #990 MTPModule, vendored via
-# vllm_mlx/spec_decode/mtp/head.py, verbatim upstream). Predicts token t+2 from
-# (prenorm hidden at t, embedding of token t+1); shared lm_head applies after.
-class MTPDecoderLayer(nn.Module):
-    def __init__(self, args: TextModelArgs, quant: bool = False):
-        super().__init__()
-        self.self_attn = Attention(args)
-        if quant:
-            a = self.self_attn
-            for n in ("q_proj", "k_proj", "v_proj", "o_proj"):
-                old = getattr(a, n)
-                setattr(a, n, nn.QuantizedLinear(old.weight.shape[1], old.weight.shape[0], bias=False, bits=int(os.environ.get("MTP_QBITS", "4"))))
-        self.input_layernorm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-        self.post_attention_layernorm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-        if getattr(args, "num_experts", 0) > 0:
-            self.mlp = SparseMoeBlock(args)
-        else:
-            m = MLP(args.hidden_size, args.intermediate_size)
-            if quant:
-                for n in ("gate_proj", "up_proj", "down_proj"):
-                    old = getattr(m, n)
-                    nl = nn.QuantizedLinear(old.weight.shape[1], old.weight.shape[0], bias=False, bits=int(os.environ.get("MTP_QBITS", "4")))
-                    setattr(m, n, nl)
-            self.mlp = m
-
-    def __call__(self, x, mask=None, cache=None):
-        r = self.self_attn(self.input_layernorm(x), mask, cache)
-        h = x + r
-        return h + self.mlp(self.post_attention_layernorm(h))
-
-
-class MTPModule(nn.Module):
-    # MTP6_MOD_BF16 (W1 phase 1, change B): one-shot lazy-cast guard
-    # (class-level: one mtp instance per model, one model per process).
-    _MTP6_BF16_CAST_DONE = False
-
-    def __init__(self, args: TextModelArgs, n_layers: int, quant: bool = False):
-        super().__init__()
-        self.pre_fc_norm_hidden = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-        self.pre_fc_norm_embedding = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-        if quant:
-            self.fc = nn.QuantizedLinear(args.hidden_size * 2, args.hidden_size, bias=False, bits=int(os.environ.get("MTP_QBITS", "4")))
-        else:
-            self.fc = nn.Linear(args.hidden_size * 2, args.hidden_size, bias=False)
-        self.layers = [MTPDecoderLayer(args, quant=quant) for _ in range(n_layers)]
-        self.norm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-
-    def __call__(self, hidden_states: mx.array, embedding: mx.array, cache=None):
-        # MTP6_MOD_BF16: one-time lazy cast on first use (after load's
-        # mx.eval has pinned the trunk array layout on the f32 sidecar
-        # state - the load-site cast placement is layout-perturbing, see
-        # cast_bf16).
-        if (
-            os.environ.get("MTP6_MOD_BF16", "0") == "1"
-            and not MTPModule._MTP6_BF16_CAST_DONE
-        ):
-            MTPModule._MTP6_BF16_CAST_DONE = True
-            self.cast_bf16()
-        if hidden_states.ndim == 1:
-            hidden_states = hidden_states.reshape(1, 1, -1)
-        if embedding.ndim == 1:
-            embedding = embedding.reshape(1, 1, -1)
-        e = self.pre_fc_norm_embedding(embedding)
-        h = self.pre_fc_norm_hidden(hidden_states)
-        fused = self.fc(mx.concatenate([e, h], axis=-1))
-        if cache is None:
-            cache = [None] * len(self.layers)
-        mask = create_attention_mask(fused, cache[0])
-        for layer, c in zip(self.layers, cache):
-            fused = layer(fused, mask, c)
-        return self.norm(fused)
-
-    def cast_bf16(self):
-        # MTP6_MOD_BF16 (W1 phase 1, change B): cast all 15 sidecar f32
-        # module keys to bf16 (module weights bf16 at first use). LAZY
-        # placement is load-bearing (measured 11-12): the load-site
-        # (sanitize) cast changes the heap layout before the trunk arrays
-        # are pinned by mx.eval -> the trunk numerics perturb (prompt-
-        # forward logits non-deterministic under the bf16 sidecar layout).
-        # Post-eval: trunk arrays keep their addresses; the 15 module
-        # leaves are rebound to fresh bf16 arrays (f32 originals freed).
-        # DEFAULT OFF (no call site) -> module stays f32, byte-identical
-        # base behavior. N1 WALK-SCOPE FIX (12-02, the cert load death):
-        # the walk is scoped to the f32 sidecar keys - QuantizedLinear
-        # leaves are SKIPPED (their qweight/scales are packed/bf16, not
-        # f32; casting them under quant=True was the cert load death
-        # class, the 11-19 sidecar re-enable x MTP6_MOD_BF16 incident).
-        # Change C (MTP6_SLOT_SKIPCS) is PARKED for this
-        # session (cloudy ruling 01:58Z).
-        cast = 0
-
-        def walk(m):
-            nonlocal cast
-            if isinstance(m, (list, tuple)):
-                for v in m:
-                    if isinstance(v, (nn.Module, list, tuple, mx.array)):
-                        walk(v)
-                return
-            for k, v in m.items():
-                if isinstance(v, nn.QuantizedLinear):
-                    continue  # N1: the quant leaves are not f32 sidecar keys
-                if isinstance(v, mx.array):
-                    setattr(m, k, v.astype(mx.bfloat16))
-                    cast += 1
-                elif isinstance(v, (nn.Module, list, tuple)):
-                    walk(v)
-
-        walk(self)
-        mx.eval(self.parameters())
-        return cast
-
-GDN_FUSE_CALLS = 0  # F-branch fused-op dispatch counter
-GDN_TAPE_CALLS = 0  # TAPE_BRANCH_PATCH dispatch counter
-GDN_SLOT_CALLS = 0  # SLOT_BRANCH_PATCH (Phase B) dispatch counter
-GDN_SLOT2_CALLS = 0  # SLOT2_BRANCH_PATCH (R1b, the fused sequential slot design) dispatch counter
-GDN_SEQ_CALLS = 0  # SEQ_BRANCH_PATCH (Phase 2, the sequential GDN kernel - the llama.cpp GDN design port) dispatch counter
 from .pipeline import PipelineMixin
 from .qwen3_next import Qwen3NextAttention as Attention
 from .qwen3_next import Qwen3NextMLP as MLP
 from .qwen3_next import Qwen3NextRMSNormGated as RMSNormGated
 from .qwen3_next import Qwen3NextSparseMoeBlock as SparseMoeBlock
+
+# MTP_INJECT_PATCH (size-gate split, 12-02): the MTP drafter module lives in
+# the sibling qwen3_5_mtp.py. This file is loaded BY FILE PATH as
+# mlx_lm.models.qwen3_5 (the inject wrapper's spec_from_file_location), so a
+# sibling in this directory is NOT importable by a relative or plain import -
+# load it the same way, under a synthetic module name registered in
+# sys.modules before anything references it. The names below stay module
+# attributes: the wrapper's MTPModule liveness check and the bench drivers'
+# `from mlx_lm.models.qwen3_5 import MTPModule` keep resolving.
+_mtp_name = "mlx_lm.models.qwen3_5_mtp"
+_mtp_spec = _importlib_util.spec_from_file_location(
+    _mtp_name, os.path.join(os.path.dirname(os.path.abspath(__file__)), "qwen3_5_mtp.py")
+)
+_mtp_mod = _importlib_util.module_from_spec(_mtp_spec)
+_sys.modules[_mtp_name] = _mtp_mod
+_mtp_spec.loader.exec_module(_mtp_mod)
+MTPDecoderLayer = _mtp_mod.MTPDecoderLayer
+MTPModule = _mtp_mod.MTPModule
+
+GDN_FUSE_CALLS = 0  # F-branch fused-op dispatch counter
+GDN_TAPE_CALLS = 0  # TAPE_BRANCH_PATCH dispatch counter
+GDN_SLOT_CALLS = 0  # SLOT_BRANCH_PATCH (Phase B) dispatch counter
+GDN_SLOT2_CALLS = 0  # SLOT2_BRANCH_PATCH (R1b, the fused sequential slot design) dispatch counter
+GDN_SEQ_CALLS = (
+    0  # SEQ_BRANCH_PATCH (Phase 2, the sequential GDN kernel - the llama.cpp GDN design port) dispatch counter
+)
 
 
 @dataclass
@@ -160,7 +69,7 @@ class TextModelArgs(BaseModelArgs):
     linear_conv_kernel_dim: int = 4
     tie_word_embeddings: bool = False
     attention_bias: bool = False
-    head_dim: Optional[int] = None
+    head_dim: int | None = None
     full_attention_interval: int = 4
 
     # MoE fields (optional, for Qwen3_5MoeForConditionalGeneration)
@@ -176,7 +85,7 @@ class TextModelArgs(BaseModelArgs):
     mtp_use_dedicated_embeddings: bool = False
 
     # Rope parameters
-    rope_parameters: Optional[Dict[str, Union[float, str, bool, List[int]]]] = field(
+    rope_parameters: dict[str, float | str | bool | list[int]] | None = field(
         default_factory=lambda: {
             "type": "default",
             "mrope_section": [11, 11, 10],
@@ -188,22 +97,17 @@ class TextModelArgs(BaseModelArgs):
     # Derived from rope_parameters (set in __post_init__)
     partial_rotary_factor: float = 0.25
     rope_theta: float = 100000.0
-    rope_scaling: Optional[Dict[str, Union[float, str]]] = None
+    rope_scaling: dict[str, float | str] | None = None
 
     def __post_init__(self):
         if self.head_dim is None:
             self.head_dim = self.hidden_size // self.num_attention_heads
 
         if self.rope_parameters:
-            if (
-                "type" not in self.rope_parameters
-                and "rope_type" in self.rope_parameters
-            ):
+            if "type" not in self.rope_parameters and "rope_type" in self.rope_parameters:
                 self.rope_parameters["type"] = self.rope_parameters.pop("rope_type")
 
-            self.partial_rotary_factor = self.rope_parameters.get(
-                "partial_rotary_factor", 0.25
-            )
+            self.partial_rotary_factor = self.rope_parameters.get("partial_rotary_factor", 0.25)
             self.rope_theta = self.rope_parameters.get("rope_theta", 100000.0)
             self.rope_scaling = self.rope_parameters
 
@@ -219,9 +123,7 @@ class GatedDeltaNet(nn.Module):
         self.key_dim = self.head_k_dim * self.num_k_heads
         self.value_dim = self.head_v_dim * self.num_v_heads
         if self.num_v_heads % self.num_k_heads != 0:
-            raise ValueError(
-                f"num_v_heads ({self.num_v_heads}) must be divisible by num_k_heads ({self.num_k_heads})"
-            )
+            raise ValueError(f"num_v_heads ({self.num_v_heads}) must be divisible by num_k_heads ({self.num_k_heads})")
 
         self.conv_kernel_size = config.linear_conv_kernel_dim
         self.layer_norm_epsilon = config.rms_norm_eps
@@ -236,9 +138,7 @@ class GatedDeltaNet(nn.Module):
             padding=0,
         )
 
-        self.in_proj_qkv = nn.Linear(
-            self.hidden_size, self.key_dim * 2 + self.value_dim, bias=False
-        )
+        self.in_proj_qkv = nn.Linear(self.hidden_size, self.key_dim * 2 + self.value_dim, bias=False)
         self.in_proj_z = nn.Linear(self.hidden_size, self.value_dim, bias=False)
         self.in_proj_b = nn.Linear(self.hidden_size, self.num_v_heads, bias=False)
         self.in_proj_a = nn.Linear(self.hidden_size, self.num_v_heads, bias=False)
@@ -257,8 +157,8 @@ class GatedDeltaNet(nn.Module):
     def __call__(
         self,
         inputs: mx.array,
-        mask: Optional[mx.array] = None,
-        cache: Optional[Any] = None,
+        mask: mx.array | None = None,
+        cache: Any | None = None,
     ) -> mx.array:
         B, S, _ = inputs.shape
 
@@ -277,35 +177,32 @@ class GatedDeltaNet(nn.Module):
                     group_size=self.in_proj_b.group_size,
                     bias=False,
                 )
-                fused.weight = mx.concatenate(
-                    [self.in_proj_b.weight, self.in_proj_a.weight], axis=0
-                )
-                fused.scales = mx.concatenate(
-                    [self.in_proj_b.scales, self.in_proj_a.scales], axis=0
-                )
+                fused.weight = mx.concatenate([self.in_proj_b.weight, self.in_proj_a.weight], axis=0)
+                fused.scales = mx.concatenate([self.in_proj_b.scales, self.in_proj_a.scales], axis=0)
                 # W1 ZP-FIX 2026-11-13 (cloudy ruling, axis read): the
                 # QuantizedLinear constructor's group zero-points come from
                 # mx.quantize of an mx.random.uniform weight = per-process
                 # RANDOM. The fused GEMM must use the model's true
                 # zero-points or its output is non-deterministic per process.
-                fused.biases = mx.concatenate(
-                    [self.in_proj_b.biases, self.in_proj_a.biases], axis=0
-                )
+                fused.biases = mx.concatenate([self.in_proj_b.biases, self.in_proj_a.biases], axis=0)
                 self._inba_fused = fused
             ba = fused(inputs)
             b = mx.contiguous(ba[..., : self.num_v_heads])
-            a = mx.contiguous(ba[..., self.num_v_heads:])
+            a = mx.contiguous(ba[..., self.num_v_heads :])
             if os.environ.get("MLX_W1_INBA_DUMP", "0") == "1" and getattr(self, "_layer_idx", -1) == 0:
                 import numpy as _np
+
                 b_ref = self.in_proj_b(inputs)
                 a_ref = self.in_proj_a(inputs)
                 _dump_n = getattr(self, "_inba_dump_n", 0)
                 self._inba_dump_n = _dump_n + 1
                 if _dump_n < 4:
-                    _fn = "/tmp/inba_l0_%d_%s.npz" % (_dump_n, os.environ.get("W1_DUMP_TAG", "x"))
-                    _d = lambda x: _np.asarray(mx.astype(x, mx.float32))
-                    _np.savez(_fn, inp=_d(inputs), ba=_d(ba), b=_d(b),
-                              a=_d(a), b_ref=_d(b_ref), a_ref=_d(a_ref))
+                    _fn = "/tmp/inba_l0_{}_{}.npz".format(_dump_n, os.environ.get("W1_DUMP_TAG", "x"))
+
+                    def _d(x):
+                        return _np.asarray(mx.astype(x, mx.float32))
+
+                    _np.savez(_fn, inp=_d(inputs), ba=_d(ba), b=_d(b), a=_d(a), b_ref=_d(b_ref), a_ref=_d(a_ref))
         else:
             b = self.in_proj_b(inputs)
             a = self.in_proj_a(inputs)
@@ -336,28 +233,37 @@ class GatedDeltaNet(nn.Module):
         # unchanged. S=1 falls through to the F-branch (the seq op has no
         # commit rows at T=1).
         _seq_state = cache[1] if cache is not None else None
-        if (os.environ.get("MLX_ROCM_GDN_SEQ", "0") == "1"
-                and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
-                and 2 <= S <= 4 and B == 1 and _seq_state is not None):
+        if (
+            os.environ.get("MLX_ROCM_GDN_SEQ", "0") == "1"
+            and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
+            and 2 <= S <= 4
+            and B == 1
+            and _seq_state is not None
+        ):
             global GDN_SEQ_CALLS
             GDN_SEQ_CALLS += 1
             q3 = qkv[:, :, : self.key_dim]
             k3 = qkv[:, :, self.key_dim : 2 * self.key_dim]
             v3 = qkv[:, :, 2 * self.key_dim :]
-            out, seq_state, state_slot, conv_slot, conv_state_new = (
-                mx.fast.gdn_fused_step_seq(
-                    q3, k3, v3, b, a, self.A_log, self.dt_bias,
-                    conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
-                    self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
-                    z, _seq_state, self.norm.weight,
-                    inv_scale=self.head_k_dim**-0.5,
-                    prep_eps=1e-6,
-                    norm_eps=self.layer_norm_epsilon,
-                )
+            out, seq_state, state_slot, conv_slot, conv_state_new = mx.fast.gdn_fused_step_seq(
+                q3,
+                k3,
+                v3,
+                b,
+                a,
+                self.A_log,
+                self.dt_bias,
+                conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
+                self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
+                z,
+                _seq_state,
+                self.norm.weight,
+                inv_scale=self.head_k_dim**-0.5,
+                prep_eps=1e-6,
+                norm_eps=self.layer_norm_epsilon,
             )
             if cache is not None:
-                cache[0] = conv_state_new.reshape(
-                    B, self.conv_kernel_size - 1, self.conv_dim)
+                cache[0] = conv_state_new.reshape(B, self.conv_kernel_size - 1, self.conv_dim)
                 cache[1] = seq_state
                 cache.advance(S)
             self.last_tape = (state_slot, conv_slot)
@@ -383,28 +289,37 @@ class GatedDeltaNet(nn.Module):
         # code is unchanged. S=1 falls through to the F-branch (the slot2
         # op has no commit rows at T=1).
         _state2 = cache[1] if cache is not None else None
-        if (os.environ.get("MLX_ROCM_GDN_SLOT2", "0") == "1"
-                and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
-                and 2 <= S <= 4 and B == 1 and _state2 is not None):
+        if (
+            os.environ.get("MLX_ROCM_GDN_SLOT2", "0") == "1"
+            and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
+            and 2 <= S <= 4
+            and B == 1
+            and _state2 is not None
+        ):
             global GDN_SLOT2_CALLS
             GDN_SLOT2_CALLS += 1
             q3 = qkv[:, :, : self.key_dim]
             k3 = qkv[:, :, self.key_dim : 2 * self.key_dim]
             v3 = qkv[:, :, 2 * self.key_dim :]
-            out, state2, state_slot, conv_slot, conv_state_new = (
-                mx.fast.gdn_fused_step_slot2(
-                    q3, k3, v3, b, a, self.A_log, self.dt_bias,
-                    conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
-                    self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
-                    z, _state2, self.norm.weight,
-                    inv_scale=self.head_k_dim**-0.5,
-                    prep_eps=1e-6,
-                    norm_eps=self.layer_norm_epsilon,
-                )
+            out, state2, state_slot, conv_slot, conv_state_new = mx.fast.gdn_fused_step_slot2(
+                q3,
+                k3,
+                v3,
+                b,
+                a,
+                self.A_log,
+                self.dt_bias,
+                conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
+                self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
+                z,
+                _state2,
+                self.norm.weight,
+                inv_scale=self.head_k_dim**-0.5,
+                prep_eps=1e-6,
+                norm_eps=self.layer_norm_epsilon,
             )
             if cache is not None:
-                cache[0] = conv_state_new.reshape(
-                    B, self.conv_kernel_size - 1, self.conv_dim)
+                cache[0] = conv_state_new.reshape(B, self.conv_kernel_size - 1, self.conv_dim)
                 cache[1] = state2
                 cache.advance(S)
             self.last_tape = (state_slot, conv_slot)
@@ -430,25 +345,35 @@ class GatedDeltaNet(nn.Module):
         # commit() rebind code is unchanged. S=1 falls through to the
         # F-branch (the slot op has no commit rows at T=1).
         _state = cache[1] if cache is not None else None
-        if (os.environ.get("MLX_ROCM_GDN_SLOT", "0") == "1"
-                and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
-                and 2 <= S <= 4 and B == 1 and _state is not None):
+        if (
+            os.environ.get("MLX_ROCM_GDN_SLOT", "0") == "1"
+            and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
+            and 2 <= S <= 4
+            and B == 1
+            and _state is not None
+        ):
             global GDN_SLOT_CALLS
             GDN_SLOT_CALLS += 1
             q3 = qkv[:, :, : self.key_dim]
             k3 = qkv[:, :, self.key_dim : 2 * self.key_dim]
             v3 = qkv[:, :, 2 * self.key_dim :]
             state = cache[1] if cache is not None else None
-            out, state, state_slot, conv_slot = (
-                mx.fast.gdn_fused_step_slot(
-                    q3, k3, v3, b, a, self.A_log, self.dt_bias,
-                    conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
-                    self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
-                    z, state, self.norm.weight,
-                    inv_scale=self.head_k_dim**-0.5,
-                    prep_eps=1e-6,
-                    norm_eps=self.layer_norm_epsilon,
-                )
+            out, state, state_slot, conv_slot = mx.fast.gdn_fused_step_slot(
+                q3,
+                k3,
+                v3,
+                b,
+                a,
+                self.A_log,
+                self.dt_bias,
+                conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
+                self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
+                z,
+                state,
+                self.norm.weight,
+                inv_scale=self.head_k_dim**-0.5,
+                prep_eps=1e-6,
+                norm_eps=self.layer_norm_epsilon,
             )
             if cache is not None:
                 cache[1] = state
@@ -465,25 +390,35 @@ class GatedDeltaNet(nn.Module):
         # state; on the first S<=4 forward of a fresh cache (state is
         # None) fall through to the default chain (which handles a None
         # state) instead of crashing on the pybind conversion.
-        if (os.environ.get("MLX_ROCM_GDN_TAPE", "0") == "1"
-                and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
-                and S <= 4 and B == 1 and _state is not None):
+        if (
+            os.environ.get("MLX_ROCM_GDN_TAPE", "0") == "1"
+            and os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1"
+            and S <= 4
+            and B == 1
+            and _state is not None
+        ):
             global GDN_TAPE_CALLS
             GDN_TAPE_CALLS += 1
             q3 = qkv[:, :, : self.key_dim]
             k3 = qkv[:, :, self.key_dim : 2 * self.key_dim]
             v3 = qkv[:, :, 2 * self.key_dim :]
             state = cache[1] if cache is not None else None
-            out, state, state_tape, conv_state_tape = (
-                mx.fast.gdn_fused_step_tape(
-                    q3, k3, v3, b, a, self.A_log, self.dt_bias,
-                    conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
-                    self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
-                    z, state, self.norm.weight,
-                    inv_scale=self.head_k_dim**-0.5,
-                    prep_eps=1e-6,
-                    norm_eps=self.layer_norm_epsilon,
-                )
+            out, state, state_tape, conv_state_tape = mx.fast.gdn_fused_step_tape(
+                q3,
+                k3,
+                v3,
+                b,
+                a,
+                self.A_log,
+                self.dt_bias,
+                conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
+                self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
+                z,
+                state,
+                self.norm.weight,
+                inv_scale=self.head_k_dim**-0.5,
+                prep_eps=1e-6,
+                norm_eps=self.layer_norm_epsilon,
             )
             if cache is not None:
                 cache[1] = state
@@ -494,8 +429,7 @@ class GatedDeltaNet(nn.Module):
                 out = mx.distributed.all_sum(out, group=self.sharding_group)
             return out
         # FUSE_BRANCH_PATCH: single gdn_fused_step for S<=4 decode/verify (81-build F-branch port, T=1..4 kernel)
-        if (os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1" and S <= 4
-                and B == 1 and _state is not None):
+        if os.environ.get("MLX_ROCM_GDN_FUSE", "0") == "1" and S <= 4 and B == 1 and _state is not None:
             global GDN_FUSE_CALLS
             GDN_FUSE_CALLS += 1
             q3 = qkv[:, :, : self.key_dim]
@@ -503,10 +437,18 @@ class GatedDeltaNet(nn.Module):
             v3 = qkv[:, :, 2 * self.key_dim :]
             state = cache[1] if cache is not None else None
             out, state, conv_state_new = mx.fast.gdn_fused_step(
-                q3, k3, v3, b, a, self.A_log, self.dt_bias,
+                q3,
+                k3,
+                v3,
+                b,
+                a,
+                self.A_log,
+                self.dt_bias,
                 conv_state.reshape(self.conv_kernel_size - 1, self.conv_dim),
                 self.conv1d.weight.reshape(self.conv_dim, self.conv_kernel_size),
-                z, state, self.norm.weight,
+                z,
+                state,
+                self.norm.weight,
                 inv_scale=self.head_k_dim**-0.5,
                 prep_eps=1e-6,
                 norm_eps=self.layer_norm_epsilon,
@@ -530,6 +472,7 @@ class GatedDeltaNet(nn.Module):
                 mx.split(conv_out, [self.key_dim, 2 * self.key_dim], -1),
                 [self.num_k_heads, self.num_k_heads, self.num_v_heads],
                 [self.head_k_dim, self.head_k_dim, self.head_v_dim],
+                strict=False,
             )
         ]
 
@@ -573,9 +516,7 @@ class DecoderLayer(nn.Module):
             self.self_attn = Attention(args)
 
         self.input_layernorm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
-        self.post_attention_layernorm = nn.RMSNorm(
-            args.hidden_size, eps=args.rms_norm_eps
-        )
+        self.post_attention_layernorm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
 
         if args.num_experts > 0:
             self.mlp = SparseMoeBlock(args)
@@ -585,8 +526,8 @@ class DecoderLayer(nn.Module):
     def __call__(
         self,
         x: mx.array,
-        mask: Optional[mx.array] = None,
-        cache: Optional[Any] = None,
+        mask: mx.array | None = None,
+        cache: Any | None = None,
     ) -> mx.array:
         if self.is_linear:
             r = self.linear_attn(self.input_layernorm(x), mask, cache)
@@ -601,9 +542,7 @@ class Qwen3_5TextModel(PipelineMixin, nn.Module):
     def __init__(self, args: TextModelArgs):
         super().__init__()
         self.embed_tokens = nn.Embedding(args.vocab_size, args.hidden_size)
-        self.layers = [
-            DecoderLayer(args=args, layer_idx=i) for i in range(args.num_hidden_layers)
-        ]
+        self.layers = [DecoderLayer(args=args, layer_idx=i) for i in range(args.num_hidden_layers)]
         self.norm = nn.RMSNorm(args.hidden_size, eps=args.rms_norm_eps)
         self.ssm_idx = 0
         self.fa_idx = args.full_attention_interval - 1
@@ -612,10 +551,10 @@ class Qwen3_5TextModel(PipelineMixin, nn.Module):
         super().pipeline(group, split=split)
         self.ssm_idx = None
         self.fa_idx = None
-        for e, l in enumerate(self.pipeline_layers):
-            if self.ssm_idx is None and l.is_linear:
+        for e, lay in enumerate(self.pipeline_layers):
+            if self.ssm_idx is None and lay.is_linear:
                 self.ssm_idx = e
-            elif self.fa_idx is None and not l.is_linear:
+            elif self.fa_idx is None and not lay.is_linear:
                 self.fa_idx = e
             if self.ssm_idx is not None and self.fa_idx is not None:
                 break
@@ -623,14 +562,11 @@ class Qwen3_5TextModel(PipelineMixin, nn.Module):
     def __call__(
         self,
         inputs: mx.array,
-        cache: Optional[Any] = None,
-        input_embeddings: Optional[mx.array] = None,
+        cache: Any | None = None,
+        input_embeddings: mx.array | None = None,
         return_prenorm: bool = False,
     ) -> mx.array:
-        if input_embeddings is not None:
-            hidden_states = input_embeddings
-        else:
-            hidden_states = self.embed_tokens(inputs)
+        hidden_states = input_embeddings if input_embeddings is not None else self.embed_tokens(inputs)
 
         pipeline_rank = self.pipeline_rank
         pipeline_size = self.pipeline_size
@@ -649,15 +585,13 @@ class Qwen3_5TextModel(PipelineMixin, nn.Module):
         if pipeline_rank < pipeline_size - 1:
             hidden_states = mx.distributed.recv_like(hidden_states, (pipeline_rank + 1))
 
-        for layer, c in zip(self.pipeline_layers, cache):
+        for layer, c in zip(self.pipeline_layers, cache, strict=False):
             mask = ssm_mask if layer.is_linear else fa_mask
             hidden_states = layer(hidden_states, mask=mask, cache=c)
 
         # Send to the next process in the pipeline
         if pipeline_rank != 0:
-            hidden_states = mx.distributed.send(
-                hidden_states, (pipeline_rank - 1) % pipeline_size
-            )
+            hidden_states = mx.distributed.send(hidden_states, (pipeline_rank - 1) % pipeline_size)
             if cache[-1] is not None:
                 if hasattr(cache[-1], "keys"):
                     cache[-1].keys = mx.depends(cache[-1].keys, hidden_states)
@@ -666,9 +600,7 @@ class Qwen3_5TextModel(PipelineMixin, nn.Module):
 
         # Broadcast h while keeping it in the graph
         if pipeline_size > 1:
-            hidden_states = mx.distributed.all_gather(hidden_states)[
-                : hidden_states.shape[0]
-            ]
+            hidden_states = mx.distributed.all_gather(hidden_states)[: hidden_states.shape[0]]
 
         # PRENORM_PATCH: expose pre-final-norm hidden for MTP drafter
         post = self.norm(hidden_states)
@@ -695,13 +627,15 @@ class TextModel(nn.Module):
     def __call__(
         self,
         inputs: mx.array,
-        cache: Optional[Any] = None,
-        input_embeddings: Optional[mx.array] = None,
+        cache: Any | None = None,
+        input_embeddings: mx.array | None = None,
         return_hidden: bool = False,
         return_prenorm: bool = False,
     ) -> mx.array:
         out = self.model(
-            inputs, cache, input_embeddings=input_embeddings,
+            inputs,
+            cache,
+            input_embeddings=input_embeddings,
             return_prenorm=return_prenorm,
         )
         hidden_pre = None
@@ -722,12 +656,10 @@ class TextModel(nn.Module):
         return self.model.pipeline_layers
 
     def make_cache(self):
-        return [ArraysCache(size=2) if l.is_linear else KVCache() for l in self.layers]
+        return [ArraysCache(size=2) if lay.is_linear else KVCache() for lay in self.layers]
 
     def sanitize(self, weights):
-        has_unsanitized_conv1d = any(
-            "conv1d.weight" in k and v.shape[-1] != 1 for k, v in weights.items()
-        )
+        has_unsanitized_conv1d = any("conv1d.weight" in k and v.shape[-1] != 1 for k, v in weights.items())
         # MTP_INJECT_PATCH: keep mtp.* keys when the module exists so they load
         if getattr(self, "mtp", None) is None:
             weights = {k: v for k, v in weights.items() if "mtp." not in k}
@@ -745,9 +677,8 @@ class TextModel(nn.Module):
         for k, v in weights.items():
             if "conv1d.weight" in k and v.shape[-1] != 1:
                 weights[k] = v.moveaxis(2, 1)
-            if has_unsanitized_conv1d and any(k.endswith(sfx) for sfx in norm_keys):
-                if v.ndim == 1:
-                    weights[k] = v + 1.0
+            if has_unsanitized_conv1d and any(k.endswith(sfx) for sfx in norm_keys) and v.ndim == 1:
+                weights[k] = v + 1.0
         return weights
 
     @property
@@ -765,9 +696,7 @@ class TextModel(nn.Module):
     @property
     def cast_predicate(self):
         def predicate(path: str):
-            if path.endswith("A_log"):
-                return False
-            return True
+            return not path.endswith("A_log")
 
         return predicate
 
@@ -795,11 +724,9 @@ class Model(nn.Module):
         self,
         inputs: mx.array,
         cache=None,
-        input_embeddings: Optional[mx.array] = None,
+        input_embeddings: mx.array | None = None,
     ):
-        return self.language_model(
-            inputs, cache=cache, input_embeddings=input_embeddings
-        )
+        return self.language_model(inputs, cache=cache, input_embeddings=input_embeddings)
 
     @property
     def model(self):
@@ -840,7 +767,7 @@ class Model(nn.Module):
 
         def repeat_kv_layer_inplace(layer, h):
             # No repeat needed cause we have more heads than nodes
-            if N <= h:
+            if h >= N:
                 return
 
             # Repeat function to apply to the layer weights
@@ -866,21 +793,11 @@ class Model(nn.Module):
                     segments=[kd, 2 * kd],
                     group=group,
                 )
-                shard_inplace(
-                    layer.linear_attn.in_proj_z, "all-to-sharded", group=group
-                )
-                shard_inplace(
-                    layer.linear_attn.in_proj_b, "all-to-sharded", group=group
-                )
-                shard_inplace(
-                    layer.linear_attn.in_proj_a, "all-to-sharded", group=group
-                )
-                layer.linear_attn.dt_bias = mx.contiguous(
-                    mx.split(layer.linear_attn.dt_bias, N)[rank]
-                )
-                layer.linear_attn.A_log = mx.contiguous(
-                    mx.split(layer.linear_attn.A_log, N)[rank]
-                )
+                shard_inplace(layer.linear_attn.in_proj_z, "all-to-sharded", group=group)
+                shard_inplace(layer.linear_attn.in_proj_b, "all-to-sharded", group=group)
+                shard_inplace(layer.linear_attn.in_proj_a, "all-to-sharded", group=group)
+                layer.linear_attn.dt_bias = mx.contiguous(mx.split(layer.linear_attn.dt_bias, N)[rank])
+                layer.linear_attn.A_log = mx.contiguous(mx.split(layer.linear_attn.A_log, N)[rank])
                 shard_inplace(layer.linear_attn.out_proj, "sharded-to-all", group=group)
                 layer.linear_attn.num_k_heads //= N
                 layer.linear_attn.num_v_heads //= N
@@ -890,62 +807,30 @@ class Model(nn.Module):
 
             # Softmax attention
             else:
-                layer.self_attn.o_proj = shard_linear(
-                    layer.self_attn.o_proj, "sharded-to-all", group=group
-                )
-                layer.self_attn.q_proj = shard_linear(
-                    layer.self_attn.q_proj, "all-to-sharded", group=group
-                )
-                repeat_kv_layer_inplace(
-                    layer.self_attn.k_proj, layer.self_attn.num_key_value_heads
-                )
-                repeat_kv_layer_inplace(
-                    layer.self_attn.v_proj, layer.self_attn.num_key_value_heads
-                )
-                layer.self_attn.k_proj = shard_linear(
-                    layer.self_attn.k_proj, "all-to-sharded", group=group
-                )
-                layer.self_attn.v_proj = shard_linear(
-                    layer.self_attn.v_proj, "all-to-sharded", group=group
-                )
+                layer.self_attn.o_proj = shard_linear(layer.self_attn.o_proj, "sharded-to-all", group=group)
+                layer.self_attn.q_proj = shard_linear(layer.self_attn.q_proj, "all-to-sharded", group=group)
+                repeat_kv_layer_inplace(layer.self_attn.k_proj, layer.self_attn.num_key_value_heads)
+                repeat_kv_layer_inplace(layer.self_attn.v_proj, layer.self_attn.num_key_value_heads)
+                layer.self_attn.k_proj = shard_linear(layer.self_attn.k_proj, "all-to-sharded", group=group)
+                layer.self_attn.v_proj = shard_linear(layer.self_attn.v_proj, "all-to-sharded", group=group)
                 layer.self_attn.num_attention_heads //= N
-                layer.self_attn.num_key_value_heads = max(
-                    1, layer.self_attn.num_key_value_heads // N
-                )
+                layer.self_attn.num_key_value_heads = max(1, layer.self_attn.num_key_value_heads // N)
 
             # MLP
             if isinstance(layer.mlp, MLP):
-                layer.mlp.gate_proj = shard_linear(
-                    layer.mlp.gate_proj, "all-to-sharded", group=group
-                )
-                layer.mlp.down_proj = shard_linear(
-                    layer.mlp.down_proj, "sharded-to-all", group=group
-                )
-                layer.mlp.up_proj = shard_linear(
-                    layer.mlp.up_proj, "all-to-sharded", group=group
-                )
+                layer.mlp.gate_proj = shard_linear(layer.mlp.gate_proj, "all-to-sharded", group=group)
+                layer.mlp.down_proj = shard_linear(layer.mlp.down_proj, "sharded-to-all", group=group)
+                layer.mlp.up_proj = shard_linear(layer.mlp.up_proj, "all-to-sharded", group=group)
 
             # MoE
             else:
                 layer.mlp.sharding_group = group
-                shard_inplace(
-                    layer.mlp.shared_expert.gate_proj, "all-to-sharded", group=group
-                )
-                shard_inplace(
-                    layer.mlp.shared_expert.down_proj, "sharded-to-all", group=group
-                )
-                shard_inplace(
-                    layer.mlp.shared_expert.up_proj, "all-to-sharded", group=group
-                )
-                shard_inplace(
-                    layer.mlp.switch_mlp.gate_proj, "all-to-sharded", group=group
-                )
-                shard_inplace(
-                    layer.mlp.switch_mlp.down_proj, "sharded-to-all", group=group
-                )
-                shard_inplace(
-                    layer.mlp.switch_mlp.up_proj, "all-to-sharded", group=group
-                )
+                shard_inplace(layer.mlp.shared_expert.gate_proj, "all-to-sharded", group=group)
+                shard_inplace(layer.mlp.shared_expert.down_proj, "sharded-to-all", group=group)
+                shard_inplace(layer.mlp.shared_expert.up_proj, "all-to-sharded", group=group)
+                shard_inplace(layer.mlp.switch_mlp.gate_proj, "all-to-sharded", group=group)
+                shard_inplace(layer.mlp.switch_mlp.down_proj, "sharded-to-all", group=group)
+                shard_inplace(layer.mlp.switch_mlp.up_proj, "all-to-sharded", group=group)
 
     @property
     def layers(self):
