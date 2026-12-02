@@ -230,7 +230,7 @@ foreach(hip_src ${HIP_SOURCES})
     OUTPUT ${hip_obj}
     COMMAND
       ${_hip_launcher} ${CMAKE_HIP_COMPILER} -c ${hip_src} -o ${hip_obj} -fPIC -DMLX_USE_ROCM
-      ${HIP_ARCH_FLAGS} ${HIP_INCLUDE_FLAGS} -std=c++20
+      ${HIP_ARCH_FLAGS} ${HIP_INCLUDE_FLAGS} -std=c++20 -include /tmp/hipblas-shim/cccl_shim.h -I/tmp/hipblas-shim
     DEPENDS ${hip_src}
     COMMENT "Compiling HIP source ${hip_src}"
     VERBATIM)
