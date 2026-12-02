@@ -3624,7 +3624,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // decode -> int8 in the kernel, the same dp4a core); dst f32 direct (bf16 out: f32 temp + convert).
   // Opt-in: MLX_Q8_0_MMQ=1. Dense (no MoE), affine G64 with bias only.
   if (std::getenv("MLX_Q8_0_MMQ") && std::getenv("MLX_Q8_0_MMQ")[0] == '1' &&
-      transpose_ && bits_ == 4 && group_size_ == 64 && has_bias && M > 8 && M % 32 == 0 &&
+      transpose_ && bits_ == 4 && group_size_ == 64 && has_bias && M > 3 && M % 32 == 0 &&
       K % 128 == 0 && N % 16 == 0 && x.dtype() == float32 &&
       (out.dtype() == bfloat16 || out.dtype() == float32)) {
     static std::atomic<int> mmq_dispatch_count{0};
@@ -3783,7 +3783,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
-        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 8 &&
+        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 3 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
       // P1 plan-B (2026-11-16): Q4_K prefill -> the reference ggml mmq
