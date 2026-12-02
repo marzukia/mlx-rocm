@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <mutex>
+#include <unordered_map>
 #include <vector>
 
 // G1 root-cause instrumentation (defined in device.cpp, gated by MLX_G1_TRACE).
@@ -723,8 +724,61 @@ static bool is_graph_split_op(const char* name) {
   return std::strcmp(name, "Concatenate") == 0;
 }
 
+// Census face (MLX_G1_CENSUS, WAVE-28 census leg, CLOUDY 12-01 ruling):
+// the per-step op-name histogram, PILOT-FREE (active on the arm N class =
+// pure eager; the graph_decode_pilot gate does not apply). A step = a
+// Synchronize-delimited eval burst (the bench int()/mx.eval boundary = one
+// python-visible forward). The [g1c] STEP line carries a wall-clock ns
+// timestamp for the join with the bench phase windows (T3298_CENSUS).
+// The TABLE dumps every 128 steps (the last dump ~ the round tail).
+static bool census_on() {
+  static const bool e = std::getenv("MLX_G1_CENSUS") != nullptr;
+  return e;
+}
+static std::unordered_map<std::string, long> census_step_ops;
+static std::unordered_map<std::string, long> census_total_ops;
+static long census_stepn{0};
+
+static void census_dump(const char* tag) {
+  for (auto& kv : census_total_ops)
+    fprintf(stderr, "[g1c] %s %s %ld\n", tag, kv.first.c_str(),
+            (long)kv.second);
+}
+
+static void census_on_op(const char* name) {
+  if (!census_on())
+    return;
+  census_step_ops[name]++;
+  census_total_ops[name]++;
+}
+
+static void census_step_end() {
+  if (!census_on() || census_step_ops.empty())
+    return;
+  long ops = 0;
+  for (auto& kv : census_step_ops)
+    ops += kv.second;
+  census_stepn++;
+  fprintf(
+      stderr, "[g1c] STEP t=%ld seq=%ld ops=%ld\n",
+      (long)std::chrono::duration_cast<std::chrono::nanoseconds>(
+          std::chrono::system_clock::now().time_since_epoch())
+          .count(),
+      (long)census_stepn, (long)ops);
+  census_step_ops.clear();
+  if (census_stepn % 128 == 0)
+    census_dump("TABLE");
+}
+
 void eval(array& arr) {
   graph_decode_pilot(arr);
+  if (census_on()) {
+    const char* cn = arr.primitive().name();
+    if (std::strcmp(cn, "Synchronize") == 0)
+      census_step_end();
+    else
+      census_on_op(cn);
+  }
   auto outputs = arr.outputs();
   auto& encoder = rocm::get_command_encoder(arr.primitive().stream());
   const bool split =

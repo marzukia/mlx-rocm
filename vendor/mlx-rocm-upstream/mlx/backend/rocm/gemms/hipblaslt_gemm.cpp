@@ -1067,6 +1067,15 @@ bool is_hipblaslt_available() {
   return state.available;
 }
 
+// L3e 3b gate fix (CLOUDY 12-01 ruling, the 3b/3b2 fault terminals): the
+// bf16 GEMM capability of this device (the gfx1201 box reports bf16=0 -
+// the missing Tensile library). The dequant dispatch (qmm.hip) checks this
+// before routing: without it, the DEFAULT-ON dequant path is a latent
+// fault/OOM trap for any lowered-threshold workload.
+bool hipblaslt_bf16_ok(int device_id) {
+  return gemm_caps(device_id).bf16;
+}
+
 void hipblaslt_gemm_ptrs(
     CommandEncoder& encoder,
     bool transpose_a,

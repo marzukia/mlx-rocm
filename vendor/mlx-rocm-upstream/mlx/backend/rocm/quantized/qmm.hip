@@ -3771,6 +3771,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     auto hw_early = detect_rocm_hw_info(d);
     const bool want_wmma = (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
+    // WAVE-29 (t34XX-L3e GEMM campaign, CLOUDY strategy+confab verdict,
+    // ticket 3729): the LEG-3 M>3 lowering is REVERTED. The mmq adaptive J
+    // config at M=4 (J=16/I=64, mmq-config-rdna4.cuh) measured 12.7x slower
+    // on the M=4 verify (the LEG-3 A/B, 13:05Z): the WMMA M-tile floor 16 =
+    // 12/16 dead rows at M=4, untunable; the x q8_1 requant token shift is
+    // inherent to the int8-fragment path; the GEMM-only lever is bounded at
+    // the 1.53x HBM-floor ceiling (verify 67.38 vs 44.0). M > 8 stands: the
+    // small-M decode/verify band runs the QMV rows_msg kernels (the 3a
+    // occupancy/load tuning lane, contract-safe).
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
@@ -3831,9 +3840,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
 
   // Dequant + rocBLAS GEMM path
   // Disable with MLX_ROCM_QMM_DEQUANT_GEMM=0 if needed
+  // L3e 3b gate fix (CLOUDY 12-01 ruling): check the hipBLASLt bf16 cap
+  // BEFORE routing - the gfx1201 box reports bf16=0 (the missing Tensile
+  // library) and the DEFAULT-ON path was a latent fault/OOM trap for any
+  // lowered-threshold workload (the 3b/3b2 fault terminals: all three
+  // dequant configs faulted cache-size-independent).
   if (dequant_gemm_supported_mode && d.is_rocblas_available() &&
       use_rocblas_dequant_path() &&
-      (force_dequant_gemm || should_prefer_dequant)) {
+      (force_dequant_gemm || should_prefer_dequant) &&
+      (x.dtype() != bfloat16 || rocm::hipblaslt_bf16_ok(d.hip_device()))) {
     if (!((x_batch_count == 1) || (x_batch_count == batch_count))) {
       throw std::runtime_error(
           "Unsupported x batch shape for dequant GEMM fallback");
@@ -4297,7 +4312,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       // t1251: mr2 — vectorized-LDS, K/4 chunked-staging MR (4-bit, M = 2..4, large N). Covers K = 8192 / 12288 (16 / 24 KB staging, M = 4) which the full-staging MR cannot (64 KB + 1 KB > 64 KB per-block limit), and is 6-9% faster than the full-staging MR at K = 4096 (lab 2026-11-01, gfx1201: lm_head N = 248320 M = 4, 2.59 vs 2.79 ms, per-row 4.00 ms; bit-identical to per-row, maxdiff 0.0). Large-N only (N >= 16384): below that the per-row wide kernel wins on block count (lab gate_up N = 12288: mr2 0.138 vs per-row 0.131; down N = 4096: mr2 0.154 vs per-row 0.123). Opt out: MLX_QMV_NO_MR (shared); threshold: MLX_QMV_MR2_MIN_N.
       static int mr2_min_n_env = parse_non_negative_int_env("MLX_QMV_MR2_MIN_N", 0);
       int mr2_min_n = (mr2_min_n_env > 0) ? mr2_min_n_env : 16384;
-      // t1253: rows-msg — multi-row QMV with shared weight decode (the MTPLX msg morphology ported to gfx1201/HIP; see qmv_rows_msg_kernel.hip). One workgroup = 6 waves, each wave owns BN=4 columns and all M rows in a 16- accumulator array; full-K lane-strided over 128-bit pack- interleaved weight loads; each 4/8-bit weight tile is decoded once and MAC'd against all rows (one shared weight-tile read regardless of M). No LDS, no barriers. Per-row math transcribes qmv_wide verbatim (row-exact contract: output row r == quantized_matmul(x[r:r+1]) bit for bit). Large-N band (N >= rows_min_n). OPT-IN ONLY: MLX_ROCM_QMV_ROWS=1 (DEFAULT OFF — zero behavior change when unset); band floor: MLX_ROCM_QMV_ROWS_MIN_N (default 16384).
+      // t1253: rows-msg — multi-row QMV with shared weight decode (the MTPLX msg morphology ported to gfx1201/HIP; see qmv_rows_msg_kernel.hip). One workgroup = 6 waves, each wave owns BN=4 columns and all M rows in a 16- accumulator array; full-K lane-strided over 128-bit pack- interleaved weight loads; each 4/8-bit weight tile is decoded once and MAC'd against all rows (one shared weight-tile read regardless of M). No LDS, no barriers. Per-row math transcribes qmv_wide verbatim (row-exact contract: output row r == quantized_matmul(x[r:r+1]) bit for bit). Large-N band (N >= rows_min_n). DEFAULT ON (W1-FIX 2026-11-10 code below; this t1253 opt-in tail is stale) — opt out with MLX_ROCM_QMV_ROWS=0); band floor: MLX_ROCM_QMV_ROWS_MIN_N (default 16384); M=4 wave count: MLX_ROCM_QMV_ROWS_WARPS=8|16 (3a, WAVE-29).
       // W1-FIX 2026-11-10 (OP ruling: the verify_wall 20.8-vs-16.0 regression
       // is code, not machine): the record 1024 battery ran QMV_ROWS=1
       // (rows_msg for N >= 16384, 4-bit M=2..4); the k2arm reference arms ran
@@ -4338,12 +4353,36 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           (N >= rows_min_n) && (K % 32 == 0);
       if (rows_ok && !(m4rexact && M == 4)) {
         // F3-M4X B(b): block split at M = 4 (3 waves / 12 cols vs 6 / 24).
-        const int rw = (m4pref && M == 4 && !use_hoist) ? 3 : 6;
+        // 3a (WAVE-29 ticket 3729 strategy+confab ACCEPT, the rows_msg
+        // occupancy face): MLX_ROCM_QMV_ROWS_WARPS=8|16 selects the 8-wave
+        // (256-thr / 32-col) or 16-wave (512-thr / 64-col) rows_msg block -
+        // the existing WARPS_T template parameter, no new kernel family.
+        // The gfx1201 CU carries 16 wavefronts (KFD topology on-card:
+        // max_waves_per_simd=16, wave_front_size=32, PCI 1002:7551): the
+        // 6-wave block leaves 12/16 = 75% of the wave slots (2 blocks/CU);
+        // 8 waves x 2 blocks or 16 waves x 1 block fill 16/16. Per-wave math
+        // is unchanged (BN=4 columns, all M rows, the FMA order verbatim) -
+        // the contract-safe grid/launch-shape change. WAVE-30 (CLOUDY 3a
+        // terminal ruling): DEFAULT 8 (the w8 banked: lossless 16/16
+        // byte-identical, -2.08ms = 8.9% of the 23.5ms excess, the 3a
+        // A/B 1.0239x class); MLX_ROCM_QMV_ROWS_WARPS=6|16 restores the
+        // A/B faces.
+        static int rows_warps_env = [] {
+          const char* e = std::getenv("MLX_ROCM_QMV_ROWS_WARPS");
+          if (!e)
+            return 8;  // WAVE-30: the w8 default (banked)
+          int v = std::atoi(e);
+          return (v == 6 || v == 8 || v == 16) ? v : 8;
+        }();
+        const int rw = (m4pref && M == 4 && !use_hoist) ? 3 : rows_warps_env;
         dim3 rblock(32 * rw);
         dim3 rgrid((N + rw * 4 - 1) / (rw * 4), 1);
 #define LAUNCH_QMV_ROWS_MSG(TT, ST, GS, BV)                              \
   enc.add_kernel_node(                                                  \
-      (rw == 3) ? &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 3> : &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 6>, rgrid, rblock, 0u,   \
+      (rw == 3) ? &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 3>                     \
+      : (rw == 8) ? &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 8>                   \
+      : (rw == 16) ? &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 16>                 \
+      : &rocm::qmv_rows_msg_kernel<TT, ST, GS, BV, 6>, rgrid, rblock, 0u,   \
       (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                 \
       (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
 #define LAUNCH_QMV_ROWS_MSG_H(TT, ST, GS, BV)                              \

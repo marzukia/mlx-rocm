@@ -160,4 +160,9 @@ void hipblaslt_gemm_fp8_raw(
     const float* a_scale,
     const float* b_scale);
 
+// L3e 3b gate fix (CLOUDY 12-01 ruling): the bf16 GEMM capability of this
+// device (the gfx1201 box reports bf16=0). The dequant dispatch checks
+// this before routing (the 3b/3b2 fault terminals).
+bool hipblaslt_bf16_ok(int device_id);
+
 } // namespace mlx::core::rocm

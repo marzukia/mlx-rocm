@@ -171,19 +171,48 @@ qmv_rows_msg_kernel(
         // Per-row math: the qmv_wide_kernel inner loop, verbatim order
         // (inline decode == same cvt chain as the shared decode; FMA
         // order q-major, j-minor, identical values).
+        // LEG 2 (t34XX-L3e GEMM campaign, CLOUDY 12-01 ruling): the
+        // hoisted 2 x 16-value (4-bit) / 2 x 8-value (8-bit) decode -
+        // the t1281 codegen-safe class (the 8/16-value forms survive at
+        // -O3; the 32-element 4-word form qnan-poisons the k-loop).
+        // The FMA order is UNCHANGED: the two sequential chunks
+        // accumulate in the original q-major, j-minor order (bit-identical
+        // values, identical accumulation sequence - the row-exact
+        // contract). Mechanism: the inline decode interleaved with the
+        // FMA serialized a 4-stage dependency per value on the ALU pipe
+        // (the M=4 limiter, the 23.5ms verify excess above the HBM
+        // floor); the hoisted form = two independent phases.
         float la = 0.0f;
         if constexpr (BITS == 4) {
+          float wn[2][16];
 #pragma unroll
-          for (int q = 0; q < 4; ++q)
+          for (int h = 0; h < 2; ++h)
 #pragma unroll
-            for (int j = 0; j < 8; ++j)
-              la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+            for (int q = 0; q < 2; ++q)
+#pragma unroll
+              for (int j = 0; j < 8; ++j)
+                wn[h][q * 8 + j] =
+                    static_cast<float>((ws[2 * h + q] >> (4 * j)) & 0xF);
+#pragma unroll
+          for (int h = 0; h < 2; ++h)
+#pragma unroll
+            for (int t = 0; t < 16; ++t)
+              la += xn[h * 16 + t] * wn[h][t];
         } else {
+          float wn[2][8];
 #pragma unroll
-          for (int q = 0; q < 4; ++q)
+          for (int h = 0; h < 2; ++h)
 #pragma unroll
-            for (int j = 0; j < 4; ++j)
-              la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+            for (int q = 0; q < 2; ++q)
+#pragma unroll
+              for (int j = 0; j < 4; ++j)
+                wn[h][q * 4 + j] =
+                    static_cast<float>((ws[2 * h + q] >> (8 * j)) & 0xFF);
+#pragma unroll
+          for (int h = 0; h < 2; ++h)
+#pragma unroll
+            for (int t = 0; t < 8; ++t)
+              la += xn[h * 8 + t] * wn[h][t];
         }
         acc[m][c] += s * la + b * lx;
       }

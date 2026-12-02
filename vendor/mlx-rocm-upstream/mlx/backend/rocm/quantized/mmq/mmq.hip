@@ -1608,7 +1608,7 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
     const ggml_cuda_mmq_config c =
         ggml_cuda_mmq_get_config(GGML_TYPE_Q4_K, J_best, false, cc,
                                 GGML_PREC_Q8);
-    fprintf(stderr, "[cfgq4k] M=%d N=%d K=%d cc=%d J=%d nthreads=%d cfg.I=%d cfg.nthreads=%d nbytes=%zu nty=%d ntx=%d\n",
+    fprintf(stderr, "[cfgq4k] M=%d N=%d K=%d cc=%d J=%d nthreads=%d cfg.I=%d cfg.nthreads=%d nbytes=%zu ntx=%d nty=%d\n",
             M, N, K, cc, J_best, nthreads_best, c.I, c.nthreads,
             mmq_get_nbytes_shared(c, cc), (int)((M + J_best - 1) / J_best),
             (int)((N + c.I - 1) / c.I));

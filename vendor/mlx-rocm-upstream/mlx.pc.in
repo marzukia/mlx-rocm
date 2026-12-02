@@ -1,0 +1,9 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=@CMAKE_INSTALL_LIBDIR@
+includedir=@CMAKE_INSTALL_INCLUDEDIR@
+Name=MLX
+Description=MLX machine learning framework (ROCm build)
+Version=@MLX_VERSION@
+Libs: -L${libdir} -lmlx
+Cflags: -I${includedir}
