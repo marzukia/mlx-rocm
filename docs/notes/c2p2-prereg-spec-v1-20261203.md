@@ -73,3 +73,13 @@ helium GPU[0], my fence (gpu.lock.session + gpu.lock.0 + gpu.lock.1, the H5 clas
 ## The C1a i>=1 verify-median one-liner (owed per the W44 ruling item 5)
 
 From the preserved C1a.log CENSUS-TABLE faces (lib 0ee7483, the full-tail arm), the measured rounds 1-4 verify medians: 868.83 / 866.46 / 870.81 / 868.97 ms (cross-round median ~= 868.9 ms). The cost sub-bar (<= 67.53) is MISSED by ~12.9x. i=0 is not an outlier within this arm (the per-round max 915.53-933.89 ms sits inside the arm's own ~870-900 ms class), so the all-cycle median equals the i>=1 median to the emitted precision.
+## W44-CODE notes (banked per the W44-STRATEGY ACCEPT, the redirect stands)
+
+The PHASE-2 CAPS FACE = MOOT FOR THE c1restripe VEHICLE (it is the row-exact route on the A lib, not the hipBLASLt path) BUT banked for the op-stance arm (fire-despite-cap):
+
+- The L3e face = bf16=0: the box's CURRENT bf16 face is stale (re-probe with the [hipBLASLt caps] line, not the 12-01 terminal).
+- The cap-miss falls back SILENTLY to phase-1-only (no print at the cap-miss branch, qmm.hip:3887) - any future phase-2 pre-reg arms a cap-miss print so the fallback is a face, not an inference.
+- Two phase-2-specific hazards found by the code angle (t3856): (1) hipBLASLt is force-DISABLED during stream capture (gemms/hipblaslt_gemm.cpp:1043-1059) - the captured decode path runs rocBLAS bf16 while the eager path runs hipBLASLt = TWO ENGINES ACROSS A ROUND BOUNDARY; (2) the GEMM algo is heuristic/state-dependent (not a fixed solution). Both are the software-fix class (the capture-state machine + the algo selection), per the op standing order 12-03 05:4xZ (no hardware framing; every gap = the software-fix class until measured otherwise; cross-box faces = CONTEXT only).
+- Any future phase-2 pre-reg arms the [hipBLASLt caps] line + the FIRSTFLIP emitter (the wiring-proven amendment, harness class 876835b0/de40287e).
+
+This spec (868d0588) stands PARKED with these notes. The op-stance question (fire despite the cap) is carried by the orchestrator.
