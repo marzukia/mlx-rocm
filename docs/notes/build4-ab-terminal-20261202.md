@@ -1,0 +1,34 @@
+# W37 BUILD #4 REARM A/B TERMINAL (t34XX-m4gd-build4) = QUALIFIED WIN: verify-median down, headline HOLDS with a named trade item
+Run: 2026-12-02 23:19:52 to 23:27:25Z (453s), helium GPU0 post plan-842 reboot, driver ab-build4-run.sh (H1-fixed MED face + repack/hipFree/DBG_T4K debt faces + G0 J-knob check), pid 17359, all 3 locks held for the full run (session + card0 + card1 H5 fence), released at DONE. Follows the rescope A/B KILL (card c33e09a8, 12.27x same-session loss) per the pre-registered same-action. W41 3/3 consolidated preceded it (12.3x owned = the M=4 DP4A kernel path; OOB did not execute; trace exonerated).
+
+## RULING
+QUALIFIED WIN. The pre-registered binding face is met: ARM-B (J=4) verify median 60.35 ms &lt; ARM-A control 67.53 ms, same session, -10.6%, t4r=0 BINDS on all arms, 4/4 clean rounds, dispatch evidence positive. The headline is NOT re-stamped: the C4 trade-item bar is breached on the t/s face. Same-session TOKS_S: ARM-B 44.18 vs ARM-A 49.73 = -11.2% (&gt;10%). The owner: the D2/D3 draft-acceptance collapse on the q8-staged approximate numerics in the N=17408 band (D2 116 to 88 = 90.6% to 68.8%; D3 116 to 69 = 90.6% to 53.9%; D1 119 to 114). The G1 near-tie CHECK class: t4r=0 = the output stream identity BINDS (the tokens are still correct), but the acceptance loss is real and exceeds the near-tie expectation. Banked headline 51.56 t/s = 73.4% of anchor 70.21 HOLDS (ARM-B 44.18 sits below the banked class, not above). The pre-registered ~59 t/s = 84.2% expectation is REFUTED on the acceptance face (44.18 measured). The J-tile verify win is banked as a sub-headline face; the decode stack does not retire (the binding verify-median face won), and the next named lever is the D2/D3 acceptance-drop owner (mmq N=17408 numerics vs the qmv path) for the next card window.
+
+## PER-ARM FACE
+
+| arm | lib / env | verify MED ms (round meds, H1-fixed n=4) | TOKS_S | D1/D2/D3 ACC (per 128) | rc | t4r |
+| A control | f6f88d23 (rebuilt byte-exact at 572db7d), no env | 67.53 (67.09 / 67.52 / 67.69 / 67.54; prewarm r0 66.16 excluded) | 49.73 (479 tok/round) | 119 / 116 / 116 (92.9 / 90.6 / 90.6%) | 0 | 0 (BINDS) |
+| B J=4 (primary) | 394d0529 + MLX_MMQ_J=4 + REPACK 8G | 60.35 (60.29 / 60.50 / 60.38 / 60.32; r0 60.03 excluded) = -7.18 ms vs A | 44.18 (400 tok/round) | 114 / 88 / 69 (89.1 / 68.8 / 53.9%) | 0 | 0 (BINDS) |
+| C J=8 (alt) | 394d0529 + MLX_MMQ_J=8 + REPACK 8G | 60.46 (60.44 / 60.57 / 60.48 / 60.44; r0 59.79 excluded) = -7.07 ms vs A | 44.27 (400 tok/round) | 114 / 88 / 69 (89.1 / 68.8 / 53.9%) | 0 | 0 (BINDS) |
+
+J=4 vs J=8 is statistically indistinguishable on this band (60.35 vs 60.46 = 0.11 ms; identical t/s and acceptance). The P3 band-only scope is active: M in [4,8] retiles N==17408 only (the gate/up band); the whole-population DP4A route stays dormant (env off). The control reproduces the rescope session (D1/D2/D3 = 119/116/116 in both; TOKS_S 49.73 vs 51.48 = -3.4% box-class, in-band per the W41 C4 confirmation methodology).
+
+## DISPATCH EVIDENCE (G0 in flight)
+ARM-B cfgq4k M=4 lines: 66,048, all N=17408 K=5120 J=4, nbytes=20496 (the new J=4 fingerprint; the W41 code card's 21024 = J=8 fingerprint). ARM-C: 66,048, N=17408 K=5120 J=8, nbytes=21024. ARM-A: 0 M=4 lines (control runs M=4 on the qmv path). The non-M=4 band is identical in all three arms (16,040 lines @ nbytes=57856) = single-variable protocol holds. H4 band-scope verified in flight: the J env bound only in the M&lt;=8 band.
+
+## DEBT FACES + GATES
+- Pre-fire debt faces (W41 t3834): per-arm repack/arena-lines = 0, hipFree-lines = 0, DBG_T4K-lines = 0 on all three arms (the churn + amplifier + trace suspects stay closed on this vehicle).
+- [das]: ARM-A cap_wq4=2G (no P2 in its env, protocol), ARM-B/C cap_wq4=8G (P2); release=off; W29 evict storm = 0 lines (the 1 evict/release grep hit per arm is the das line's own release=off token).
+- H2 (PF26 #655): external GPU0 VRAM peak = 95% of 31G; min host MemAvailable = 12 GB (start 28G; above the OOM(2)-class margin that bit the rescope session at 10G; no arm died from it).
+- GATE-PASS: build lib 394d0529b8c77553690d67453982ff28 differs from all 6 ancestors; control-vehicle md5 = f6f88d23599904f261798624581ca397 (the REBUILT adopted vehicle: tmpfs-wiped by the plan-842 reboot, rebuilt at 572db7d with 0 errors = byte-exact deterministic repro, banked at /home/andryo/lib-bank/).
+- G0-PASS: DP4A env string (dormant) + cfgq4k printer + MLX_MMQ_J knob string all linked in the lib before the A/B slot.
+- MD5-LEDGER[PRE] byte-identical to the rescope session: wrap 32dac05c, bench 6c6eb134, tree 8d016ec2, prompt 69852886, index 298e157a.
+- KPROF re-face (J=4 env): rc=0, 65,472 per-call GEMM entries (default path /home/andryo/gauntlet-results/kprof-calls.json) + t3316 class json; profiler-overhead labeled (round-1 GEN 16.91 vs the clean arm class ~9.05).
+- One self-inflicted GATE-FAIL at 23:19:11Z (the stage directory layout: my cp wrapped the package one level off; the driver's control-md5 gate CAUGHT it, re-staged, re-fired green at 23:19:52Z) = the gate doing its job, banked as the REDO's one blip.
+
+## NEXT (named, not auto-fired)
+(1) The D2/D3 acceptance-drop owner: mmq N=17408 q8-staged numerics vs the qmv path (why the draft heads accept 88/69 instead of 116/116 under the J-tile band) = the next card window (strategy lane). (2) If the acceptance face is repaired (or the band is scoped to where the numerics stay near-tie), the verify-median win (-10.6%) re-enters the headline race as a t/s improvement. (3) The whole-population DP4A class stays PARKED per W41 (named re-arm condition unchanged: per-N owner read + staging fix + fresh pre-reg).
+
+## RULING (cloudy, 2026-12-02 23:4xZ)
+
+ACCEPTED as QUALIFIED WIN. (1) The J-tile verify win is BANKED SUB-HEADLINE; J=4/J=8 indistinguishable (0.11ms) = the J-tile axis on the N=17408 band is at its floor; the 7.18ms measured cut vs the 10.7ms pre-reg is under the envelope - the W43 code angle owns why (not pre-answered). (2) The e2e pre-reg (~59 t/s = 84.2%) = REFUTED and RETIRED FROM THE RECORD (same-session TOKS_S 44.18 vs 49.73 = -11.2%; owner = the D2/D3 acceptance collapse on the q8-staged numerics, draft-side class, verify path bit-invariant t4r=0). (3) C4: the headline 51.56 = 73.4% HOLDS, no re-stamp (control 49.73 = -3.55% in-band vs banked; arm B is a non-banked experimental arm). (4) W43 fires same action (code / strategy+confab / harness, zero-GPU xhigh). (5) NEXT LEG ORDERED (CPU-first, zero-GPU, before any next card fire): the D2/D3 acceptance-drop owner read (mmq N=17408 numerics vs qmv, file:line) - decision question: is the q8-staging numeric class G1-safely fixable (name the fix + the G1 risk before any pre-reg), or is the band-only scope acceptance-costly by construction (then the J-tile win needs the whole-population vehicle = the parked DP4A class re-arm per its re-arm condition).
