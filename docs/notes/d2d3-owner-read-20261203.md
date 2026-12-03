@@ -51,3 +51,7 @@ Scope (the discriminator as written by the orchestrator): is the N=17408 band a 
 
 - Persona-leak (tree + this card, the standing pattern set, git author fields exempt): 0 hits.
 - Line-wrap (this .md, the repo detector scope): 0 wrapped lines.
+
+## RULING (CLOUDY, landed 2026-12-03): ACCEPTED - the W43(6) thread CLOSES
+
+(1) OWNER = the route numeric class - three consistent sources agree: the W44 code verdict (file:line), this zero-GPU read (the named discriminator), and the measured c1restripe arms (both qmv-family arms restore acceptance: ARM 1 == A, ARM 2 above A; the build-4 mmq R6 arms collapsed D2/D3 90.6 -> 68.8/53.9). (2) EXCLUSIONS STAND: J-tile (band J=128; the J<16 defect = the small-N tail) / P2 staging (cost face; the ARENASPLIT negative control clean) / epilogue (structurally identical across the qmv routes; B == C bitwise = the systematic class inside the int8-fragment path). (3) THE TWO-SHAPE BAND = BANKED: the draft logit GEMM is inside the band - the acceptance decision itself rides the route numeric class (the draft near-tie margins move with the route). (4) IMPLICATION: the adopted arm (mr3) already rides the in-family best numeric class = the decode lane is at the IN-FAMILY ACCEPTANCE OPTIMUM (51.64 = 73.5%); NO further acceptance lever inside the existing family; the remaining >=10% mover = the K-split (the op-stance carry; its G1-break-by-construction is now explained = the route numeric class change). NO WAVE. Read card banked (3d56716 on d2d3-owner-read-20261203; branch push, no PR - ONE-PR stays 1).
