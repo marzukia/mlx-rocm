@@ -38,6 +38,8 @@ __device__ inline float load_scale_value(ScaleT raw);
 #include <mutex>
 #include <unordered_set>
 #include "mlx/backend/rocm/w1probe.h"
+#include <chrono>
+#include <cstdlib>
 
 
 // rocWMMA is only supported on CDNA (gfx9xx) and RDNA 3+ (gfx11xx, gfx12xx).
@@ -998,6 +1000,31 @@ struct DequantCacheEntry {
   size_t bytes;
   std::list<DequantCacheKey>::iterator lru_it;
 };
+
+// W44-HARNESS owed printer (t3858, mirror w44-harness @ 2e8c5a8f):
+// the ARENASPLIT face - per N=17408-band unit, the arena-alloc /
+// repack-miss / repack-hit split (the (d) confounder closure: the
+// rows-msg band vehicle reports the negative control). 3-guard class:
+// single getenv at lib init into a static, every print site guarded,
+// zero unguarded reference. Default 0 = bit-inert (no prints).
+namespace mlx_arenasplit {
+inline bool enabled() {
+  static bool on = [] {
+    const char* e = std::getenv("MLX_ROCM_MMQ_ARENA_PRINT");
+    return (e != nullptr && e[0] == '1');
+  }();
+  return on;
+}
+inline int& unit_counter() {
+  static int n = 0;
+  return n;
+}
+inline double now_ms() {
+  return std::chrono::duration<double, std::milli>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
+}  // namespace mlx_arenasplit
 
 inline int dequant_cache_capacity() {
   static int capacity = []() {
@@ -3786,6 +3813,20 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 8 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
+      // ARENASPLIT (W44-HARNESS t3858): the arena-alloc face - once per
+      // process at the first mmq dispatch (the DAS caps; the [das] line
+      // under MLX_MMQ_CFG carries the same caps in its own format).
+      if (mlx_arenasplit::enabled()) {
+        static bool aa_done = false;
+        if (!aa_done) {
+          aa_done = true;
+          fprintf(stderr,
+                  "ARENASPLIT unit=0 kind=arena_alloc bytes=%zu ms=0 "
+                  "(first mmq dispatch; DAS wq4/xq81 caps on the [das] "
+                  "line)\n",
+                  (size_t)::rocm::g_wq4_cache.cap + (size_t)::rocm::g_xq81_cache.cap);
+        }
+      }
       // P1 plan-B (2026-11-16): Q4_K prefill -> the reference ggml mmq
       // Q4_K x Q8_1 (R6 recipe: q8_1 x q8_1 INT8 WMMA, in-order K lanes,
       // I=128/J=128/nthreads=256, smem 57856B; plain non-GLU - the in-model
@@ -3891,6 +3932,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
 
     array w_dequant(w_dequant_shape, x.dtype(), nullptr, {});
     bool cache_hit = false;
+    double _as_t0 = 0.0;
     int cache_cap = dequant_cache_capacity();
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
@@ -3924,6 +3966,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         }
       }
 
+      if (mlx_arenasplit::enabled() && N == 17408 && M <= 8) {
+        _as_t0 = mlx_arenasplit::now_ms();
+      }
       if (w1probe::enabled() && N == 64 && K == 4096 && bits_ == 4 &&
           transpose_) {
         static std::mutex w1deq_mx;
@@ -4027,6 +4072,20 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       }
     }
 
+    if (mlx_arenasplit::enabled() && N == 17408 && M <= 8) {
+      int _as_unit = mlx_arenasplit::unit_counter();
+      mlx_arenasplit::unit_counter()++;
+      if (cache_hit) {
+        fprintf(stderr,
+                "ARENASPLIT unit=%d kind=repack_hit bytes=%zu ms=0\n",
+                _as_unit, w_dequant.nbytes());
+      } else {
+        fprintf(stderr,
+                "ARENASPLIT unit=%d kind=repack_miss bytes=%zu ms=%.3f\n",
+                _as_unit, w_dequant.nbytes(),
+                mlx_arenasplit::now_ms() - _as_t0);
+      }
+    }
     if (!cache_hit) {
       enc.add_temporary(w_dequant);
     }
@@ -4328,8 +4387,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       static int rows_min_n_env =
           parse_non_negative_int_env("MLX_ROCM_QMV_ROWS_MIN_N", 0);
       // F3-M4X (120+ lane, per RCA-r3 section 6.1 + RCA-r1 section 3.8):
-      // two pre-registered M=4 variants, both DEFAULT OFF (zero behavior
-      // change when unset; the K=2 / M=3 record path is untouched).
+      // two pre-registered M=4 variants (the K=2 / M=3 record path is
+      // untouched). VARIANT A is DEFAULT ON per the c1restripe adoption
+      // (CLOUDY ruling 2026-12-03, the terminal card); VARIANT B stays
+      // DEFAULT OFF (the COST-missed arm, parked as the G1-purity option).
       // VARIANT A (MLX_ROCM_M4ROWEXACT): at M = 4 (the K = 3 verify
       // lm_head shape) skip the unproven rows_msg and fall through to
       // the proven row-exact shared-decode record kernel (qmv_wide_mr3,
@@ -4344,14 +4405,35 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       // rows_msg at M = 4 launches the 3-wave (96-thread / 12-col)
       // block split to relieve the 16-accumulator register-pressure /
       // scheduler candidate (per-wave math unchanged).
-      static bool m4rexact =
-          (std::getenv("MLX_ROCM_M4ROWEXACT") != nullptr);
+      // C1RESTRIPE ADOPTION (CLOUDY ruling 2026-12-03): the mr3+pref arm
+      // is the c1restripe vehicle (the band-route default). PASS terminal:
+      // e2e 51.64 > 51.56, cost 65.9 <= 67.74, D 123/120/119, G1 near-tie
+      // (first-flip 5.625 <= 10.5625); record re-stamped to 51.64.
+      // MLX_ROCM_M4ROWEXACT=0 opts out to the rows-msg route.
+      static bool m4rexact = [] {
+        const char* e = std::getenv("MLX_ROCM_M4ROWEXACT");
+        if (e && std::atoi(e) == 0)
+          return false;
+        return true;
+      }();
       static bool m4pref =
           (std::getenv("MLX_ROCM_M4PREF") != nullptr);
       int rows_min_n = (rows_min_n_env > 0) ? rows_min_n_env : 16384;
       bool rows_ok = use_rows_qmv && (M >= 2) && (M <= 4) &&
           (N >= rows_min_n) && (K % 32 == 0);
       if (rows_ok && !(m4rexact && M == 4)) {
+        // ARENASPLIT (W44-HARNESS t3858): the forced-print positive
+        // control - the rows-msg band has NO arena/repack path (the
+        // negative control face); once per process, first band dispatch.
+        if (mlx_arenasplit::enabled() && N == 17408 && M <= 8) {
+          static bool rm_smoke_done = false;
+          if (!rm_smoke_done) {
+            rm_smoke_done = true;
+            fprintf(stderr,
+                    "ARENASPLIT unit=0 kind=rows_msg_no_arena bytes=0 "
+                    "ms=0 (forced-print positive control)\n");
+          }
+        }
         // F3-M4X B(b): block split at M = 4 (3 waves / 12 cols vs 6 / 24).
         // 3a (WAVE-29 ticket 3729 strategy+confab ACCEPT, the rows_msg
         // occupancy face): MLX_ROCM_QMV_ROWS_WARPS=8|16 selects the 8-wave
