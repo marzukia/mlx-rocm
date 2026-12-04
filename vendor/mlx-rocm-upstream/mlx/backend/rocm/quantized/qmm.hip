@@ -4371,6 +4371,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         static bool m4u_on =
             (std::getenv("MLX_ROCM_QMV_ROWS_M4U") != nullptr);
         if (m4u_on && M == 4 && bits_ == 4) {
+          static long m4u_trace_n = 0;
+          if (m4u_trace_n++ < 64)
+            fprintf(stderr, "[m4u-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
 #define LAUNCH_QMV_ROWS_MSG_M4U(TT, ST, GS)                                \
   enc.add_kernel_node(                                                    \
       &rocm::qmv_rows_msg_m4u_kernel<TT, ST, GS, 4>,                     \
@@ -4399,6 +4402,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         static bool m4w64_on =
             (std::getenv("MLX_ROCM_QMV_ROWS_M4W64") != nullptr);
         if (m4w64_on && M == 4 && bits_ == 4) {
+          static long m4w64_trace_n = 0;
+          if (m4w64_trace_n++ < 64)
+            fprintf(stderr, "[m4w64-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
 #define LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, GS)                              \
   enc.add_kernel_node(                                                    \
       &rocm::qmv_rows_msg_m4w64_kernel<TT, ST, GS, 4>,                   \
@@ -4416,6 +4422,36 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           else { LAUNCH_QMV_ROWS_MSG_M4W64_GS(__half, __half); }
 #undef LAUNCH_QMV_ROWS_MSG_M4W64_GS
 #undef LAUNCH_QMV_ROWS_MSG_M4W64
+          return;
+        }
+        // M4BN8 (op goal 12-04, rebuild leg variant 3): the 8-cols/wave
+        // wave-width fallback - base structure verbatim, no hoisted state
+        // (the 2e1ae0f1 rows_msg trajectory is the contract gate). 192-
+        // thread block = 6 waves x 8 cols = the (N+47)/48 grid. Opt-in:
+        // MLX_ROCM_QMV_ROWS_M4BN8=1 (DEFAULT OFF).
+        static bool m4bn8_on =
+            (std::getenv("MLX_ROCM_QMV_ROWS_M4BN8") != nullptr);
+        if (m4bn8_on && M == 4 && bits_ == 4) {
+          static long m4bn8_trace_n = 0;
+          if (m4bn8_trace_n++ < 64)
+            fprintf(stderr, "[m4bn8-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
+#define LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, GS)                             \
+  enc.add_kernel_node(                                                    \
+      &rocm::qmv_rows_msg_m4bn8_kernel<TT, ST, GS, 4>,                  \
+      dim3((N + 47) / 48, 1), dim3(192), 0u,                             \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                   \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_M4BN8_GS(TT, ST)                              \
+  do {                                                                    \
+    if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 32); }    \
+    else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 64); } \
+    else { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 128); }                    \
+  } while (0)
+          if (x.dtype() == bfloat16) { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(hip_bfloat16, hip_bfloat16); }
+          else if (x.dtype() == float32) { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(float, float); }
+          else { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(__half, __half); }
+#undef LAUNCH_QMV_ROWS_MSG_M4BN8_GS
+#undef LAUNCH_QMV_ROWS_MSG_M4BN8
           return;
         }
         if (x.dtype() == bfloat16) {

@@ -749,4 +749,162 @@ qmv_rows_msg_m4w64_kernel(
   }
 }
 
+
+// M4BN8 (op goal 12-04, rebuild leg variant 3 = the ordered in-build
+// fallback after the WPER=64 M4W64 flat): the 8-cols-per-wave wave-width
+// variant of the base rows_msg kernel. Base structure verbatim: no hoisted
+// state, no k-pair merge - the same lane-strided k-loop (k = lane*WPER,
+// stepping 32*WPER), the same per-(row,col,k-chunk) FMA order, the same
+// per-lane partial sums, the same 5-stage shfl tree. Each wave owns
+// BN = 8 consecutive output columns instead of 4 (the 192-thread block =
+// 6 waves covers 48 cols; grid (N+47)/48). Per-column math is bit-identical
+// to the base kernel - the column->wave mapping differs, the arithmetic
+// does not: the 2e1ae0f1 rows_msg trajectory is the contract gate. The
+// bet: doubled in-flight 16B weight loads per wave-iteration (8 cols vs
+// 4) at unchanged x-tile reuse; acc 16->32 VGPR/lane (base ~=100 ->
+// ~=116-124, under the gfx1201 2-wave/SIMD limit, occupancy unchanged).
+// M = 4, 4-bit, K%32==0 (the rows_ok band, N>=16384). OPT-IN:
+// MLX_ROCM_QMV_ROWS_M4BN8=1 (DEFAULT OFF - base kernel verbatim when unset).
+template <typename T, typename ScaleT, int GROUP_SIZE, int BITS>
+__global__ void __launch_bounds__(192)
+qmv_rows_msg_m4bn8_kernel(
+    const T* __restrict__ x,           // [M, K]
+    const uint8_t* __restrict__ w,     // [N, K*BITS/8] packed
+    const ScaleT* __restrict__ scales, // [N, K/GROUP_SIZE]
+    const ScaleT* __restrict__ biases, // [N, K/GROUP_SIZE] or nullptr
+    T* __restrict__ out,               // [M, N]
+    int M,
+    int N,
+    int K,
+    bool has_bias) {
+  constexpr int MAXM = 4;
+  constexpr int BN = 8;
+  constexpr int WARPS = 6;
+  constexpr int WPER = 128 / BITS;   // 32 (4-bit) / 16 (8-bit)
+  constexpr int V = 32 / BITS;       // values per 32-bit word (8 / 4)
+  constexpr int NVEC = WPER / 8;     // 16B loads per row k-tile (4 / 2)
+  constexpr int ES = (int)sizeof(T);  // element bytes (2 f16/bf16, 4 f32)
+  constexpr int EPU = 16 / ES;       // elements per 16B uint4 load
+  constexpr int NLOAD = WPER * ES / 16;  // uint4 loads per row k-tile
+
+  const int lane = threadIdx.x & 31;
+  const int wid = threadIdx.x >> 5;
+  const int col0 = blockIdx.x * (WARPS * BN) + wid * BN;
+
+  const int ng = (K + GROUP_SIZE - 1) / GROUP_SIZE;
+  const int row_bytes = (K * BITS) / 8;
+
+  float acc[MAXM][BN];
+#pragma unroll
+  for (int m = 0; m < MAXM; ++m)
+#pragma unroll
+    for (int c = 0; c < BN; ++c)
+      acc[m][c] = 0.0f;
+
+  for (int k = lane * WPER; k < K; k += 32 * WPER) {
+    const int g = k / GROUP_SIZE;
+    // Row-major: the row's x-tile is loaded ONCE per k-tile and MAC'd
+    // against all BN columns (shared x, same values as the per-row scalar
+    // reads; FMA order preserved — see the row-exact note above).
+    for (int m = 0; m < MAXM; ++m) {
+      if (m >= M)
+        break;
+      float xn[WPER];
+      {
+        const T* xp = &x[static_cast<size_t>(m) * K + k];
+        // Type-generic x-tile load: NLOAD 16B uint4 loads covering WPER
+        // elements of any 2/4-byte T (f16/bf16: 8 elems/load; f32: 4).
+        // 2-byte path is bit-identical to the original (EPU=8, NLOAD=WPER/8).
+        uint4 v4[8];
+#pragma unroll
+        for (int q = 0; q < NLOAD; ++q)
+          v4[q] = *reinterpret_cast<const uint4*>(xp + q * EPU);
+        const T* px = reinterpret_cast<const T*>(v4);
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          xn[j] = static_cast<float>(px[j]);
+      }
+      // Per-row x-chunk sum: the qmv_wide_kernel lx chain (q-major,
+      // j-minor, same values). F3-M4X audit fix: accumulated ONLY when
+      // has_bias, mirroring the per-row kernel verbatim — the per-row
+      // kernel never accumulates lx when !has_bias, and 0.0f * a
+      // non-finite x sum is NaN while the per-row 0.0f * 0.0f is +0.0f
+      // (the one source-level row inexactness found in the audit;
+      // bit-identical to the previous code for all finite inputs).
+      float lx = 0.0f;
+      if (has_bias) {
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          lx += xn[j];
+      }
+      for (int c = 0; c < BN; ++c) {
+        const int col = col0 + c;
+        if (col >= N)
+          continue;
+        const float s = load_scale_value<ScaleT, GROUP_SIZE, true>(
+            scales[static_cast<size_t>(col) * ng + g]);
+        const float b = has_bias
+            ? static_cast<float>(biases[static_cast<size_t>(col) * ng + g])
+            : 0.0f;
+        // 128-bit pack-interleaved weight load (coalescing is load-bearing:
+        // adjacent lanes read adjacent 16B chunks).
+        const uint4 wv = *reinterpret_cast<const uint4*>(
+            &w[static_cast<size_t>(col) * row_bytes + (k * BITS) / 8]);
+        const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
+        // Weight words: keep the four 32-bit pack-interleaved words in a
+        // 4-element array (ws) instead of a 32-element decoded float
+        // array (wn[V]), and run the identical shift+mask+cvt chain
+        // inline in the MAC loop. The decoded values are bit-identical
+        // to a standalone decode (same int->float conversion, same order)
+        // and the FMA order is unchanged (q-major, j-minor). The 4-element
+        // form is required to dodge a codegen defect in the ROCm 10.0 /
+        // clang 23.0.0rocm7.14 toolchain: the 32-element wn[V] array in
+        // this position qnan-poisons the acc initialization and deletes
+        // the entire k-loop body (all 18 instantiations compile to a no-op
+        // storing qnan). Probe matrix (t1281): 1-word/8-value and
+        // 2-word/16-value decode arrays survive at -O3; the 32-element
+        // 4-word form degenerates regardless of 16B vs 4B weight load
+        // and regardless of whether xn is an array or scalar loads.
+        uint32_t ws[4];
+#pragma unroll
+        for (int q = 0; q < 4; ++q)
+          ws[q] = wp[q];
+        // Per-row math: the qmv_wide_kernel inner loop, verbatim order
+        // (inline decode == same cvt chain as the shared decode; FMA
+        // order q-major, j-minor, identical values).
+        float la = 0.0f;
+        if constexpr (BITS == 4) {
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+#pragma unroll
+            for (int j = 0; j < 8; ++j)
+              la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+        } else {
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+#pragma unroll
+            for (int j = 0; j < 4; ++j)
+              la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+        }
+        acc[m][c] += s * la + b * lx;
+      }
+    }
+  }
+  // Same 5-stage shfl_down reduction + T cast as the per-row kernel.
+  for (int m = 0; m < MAXM; ++m) {
+    if (m >= M)
+      break;
+    for (int c = 0; c < BN; ++c) {
+      const int col = col0 + c;
+      if (col >= N)
+        continue;
+      float a = acc[m][c];
+#pragma unroll
+      for (int o = 16; o > 0; o >>= 1)
+        a += __shfl_down(a, o);
+      if (lane == 0)
+        out[static_cast<size_t>(m) * N + col] = static_cast<T>(a);
+    }
+  }
+}
 } // namespace mlx::core::rocm
