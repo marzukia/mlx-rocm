@@ -704,7 +704,7 @@ class TextModel(nn.Module):
         if self.args.tie_word_embeddings:
             out = self.model.embed_tokens.as_linear(out)
         else:
-            out = self.lm_head(out)
+            out = self.lm_head(out[..., -1:, :])  # C1-SLICE M=1 (last-position vocab GEMM, named deviation)
             if self.sharding_group is not None:
                 out = gather_last_axis(out, self.sharding_group)
         if return_hidden:  # PRENORM_PATCH
