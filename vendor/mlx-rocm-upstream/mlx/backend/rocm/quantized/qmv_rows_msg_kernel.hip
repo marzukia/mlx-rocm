@@ -324,4 +324,169 @@ qmv_rows_msg_hoist_kernel(
   }
 }
 
+
+// M4U (op goal 12-04, 27B decode card 1, budget-authorized rebuild leg):
+// the base msg morphology with weight-tile software prefetch. The base
+// k-loop runs 5 sequential k-iterations at K = 5120 (the 17408 GDN decode
+// shape) at ~15% of HBM peak = the MLP gap: each iteration issues four 16B
+// weight loads, decodes, MACs, then the next iteration issues the next four
+// (the load latency serializes on the MAC). This variant issues the NEXT
+// k-tile's four 16B weight loads (+ next scales/biases) at the top of the
+// body, before the current tile's decode+MAC, doubling the in-flight DRAM
+// loads per iteration. The x-tile handling, the per-(row, col, k-tile) math
+// (q-major/j-minor FMA order, the inline shift+mask+cvt decode chain, the
+// `acc += s*la + b*lx` update in ascending-k order), and the 5-stage
+// shfl_down reduction are the base kernel verbatim, so the row-exact
+// contract holds: output row r == quantized_matmul(x[r:r+1]) bit for bit
+// (same argument as the t1334 hoist audit: shared values, same order).
+// M = 4 (the decode verify shape), 4-bit affine, K % 32 == 0. OPT-IN:
+// MLX_ROCM_QMV_ROWS_M4U=1 (DEFAULT OFF — the base kernel runs verbatim,
+// zero behavior change when unset).
+template <typename T, typename ScaleT, int GROUP_SIZE, int BITS>
+__global__ void __launch_bounds__(192)
+qmv_rows_msg_m4u_kernel(
+    const T* __restrict__ x,           // [M, K]
+    const uint8_t* __restrict__ w,     // [N, K*BITS/8] packed
+    const ScaleT* __restrict__ scales, // [N, K/GROUP_SIZE]
+    const ScaleT* __restrict__ biases, // [N, K/GROUP_SIZE] or nullptr
+    T* __restrict__ out,               // [M, N]
+    int M,
+    int N,
+    int K,
+    bool has_bias) {
+  constexpr int MAXM = 4;
+  constexpr int BN = 4;
+  constexpr int WARPS = 6;
+  constexpr int WPER = 128 / BITS;   // 32 (4-bit)
+  constexpr int EPU = 16 / (int)sizeof(T);
+  constexpr int NLOAD = WPER * (int)sizeof(T) / 16;
+  const int lane = threadIdx.x & 31;
+  const int wid = threadIdx.x >> 5;
+  const int col0 = blockIdx.x * (WARPS * BN) + wid * BN;
+  const int ng = (K + GROUP_SIZE - 1) / GROUP_SIZE;
+  const int row_bytes = (K * BITS) / 8;
+  const int kstep = 32 * WPER;
+  float acc[MAXM][BN];
+#pragma unroll
+  for (int m = 0; m < MAXM; ++m)
+#pragma unroll
+    for (int c = 0; c < BN; ++c)
+      acc[m][c] = 0.0f;
+  // Current-tile state (the first k-tile's weight words + scales/biases).
+  uint4 wv_c[BN];
+  float s_c[BN], b_c[BN];
+  {
+    const int k0 = lane * WPER;
+    const int g0 = k0 / GROUP_SIZE;
+#pragma unroll
+    for (int c = 0; c < BN; ++c) {
+      const int col = col0 + c;
+      if (col >= N)
+        continue;
+      s_c[c] = load_scale_value<ScaleT, GROUP_SIZE, true>(
+          scales[static_cast<size_t>(col) * ng + g0]);
+      b_c[c] = has_bias ? static_cast<float>(biases[static_cast<size_t>(col) * ng + g0]) : 0.0f;
+      wv_c[c] = *reinterpret_cast<const uint4*>(
+          &w[static_cast<size_t>(col) * row_bytes + (k0 * BITS) / 8]);
+    }
+  }
+  for (int k = lane * WPER; k < K; k += kstep) {
+    // Issue the NEXT k-tile's weight loads before this tile's MAC (the
+    // doubled MLP). The loads are independent of the current-tile MAC.
+    uint4 nwv[BN];
+    float ns[BN], nb[BN];
+    const int kn = k + kstep;
+    if (kn < K) {
+      const int gn = kn / GROUP_SIZE;
+#pragma unroll
+      for (int c = 0; c < BN; ++c) {
+        const int col = col0 + c;
+        if (col >= N)
+          continue;
+        ns[c] = load_scale_value<ScaleT, GROUP_SIZE, true>(
+            scales[static_cast<size_t>(col) * ng + gn]);
+        nb[c] = has_bias ? static_cast<float>(biases[static_cast<size_t>(col) * ng + gn]) : 0.0f;
+        nwv[c] = *reinterpret_cast<const uint4*>(
+            &w[static_cast<size_t>(col) * row_bytes + (kn * BITS) / 8]);
+      }
+    }
+    // x-tile + MAC: the base body verbatim, over the current tile.
+    for (int m = 0; m < MAXM; ++m) {
+      if (m >= M)
+        break;
+      float xn[WPER];
+      {
+        const T* xp = &x[static_cast<size_t>(m) * K + k];
+        uint4 v4[8];
+#pragma unroll
+        for (int q = 0; q < NLOAD; ++q)
+          v4[q] = *reinterpret_cast<const uint4*>(xp + q * EPU);
+        const T* px = reinterpret_cast<const T*>(v4);
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          xn[j] = static_cast<float>(px[j]);
+      }
+      float lx = 0.0f;
+      if (has_bias) {
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          lx += xn[j];
+      }
+#pragma unroll
+      for (int c = 0; c < BN; ++c) {
+        const int col = col0 + c;
+        if (col >= N)
+          continue;
+        const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv_c[c]);
+        uint32_t ws[4];
+#pragma unroll
+        for (int q = 0; q < 4; ++q)
+          ws[q] = wp[q];
+        float la = 0.0f;
+        if constexpr (BITS == 4) {
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+#pragma unroll
+            for (int j = 0; j < 8; ++j)
+              la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+        } else {
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+#pragma unroll
+            for (int j = 0; j < 4; ++j)
+              la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+        }
+        acc[m][c] += s_c[c] * la + b_c[c] * lx;
+      }
+    }
+    // Advance the prefetch into the current state (guarded: the last
+    // iteration's next-tile values are unused).
+    if (kn < K) {
+#pragma unroll
+      for (int c = 0; c < BN; ++c) {
+        wv_c[c] = nwv[c];
+        s_c[c] = ns[c];
+        b_c[c] = nb[c];
+      }
+    }
+  }
+  // Same 5-stage shfl_down reduction + T cast as the base kernel.
+  for (int m = 0; m < MAXM; ++m) {
+    if (m >= M)
+      break;
+#pragma unroll
+    for (int c = 0; c < BN; ++c) {
+      const int col = col0 + c;
+      if (col >= N)
+        continue;
+      float a = acc[m][c];
+#pragma unroll
+      for (int o = 16; o > 0; o >>= 1)
+        a += __shfl_down(a, o);
+      if (lane == 0)
+        out[static_cast<size_t>(m) * N + col] = static_cast<T>(a);
+    }
+  }
+}
+
 } // namespace mlx::core::rocm
