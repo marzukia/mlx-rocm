@@ -1382,6 +1382,16 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
   }
   const int I_val = ggml_cuda_mmq_get_I(GGML_TYPE_Q4_K, J_best, false, cc,
                                        GGML_PREC_Q8);
+  // M4MMA (op goal 12-04): the M<=8 launch trace (the t1251 form,
+  // first 64) - the launch proof that the new path ran (the M4W64
+  // codegen-nondeterminism lesson: file md5 + config are not proof).
+  // M>8 callers = the existing path (no trace spam).
+  if (M <= 8) {
+    static long m4mma_trace_n = 0;
+    if (m4mma_trace_n++ < 64)
+      fprintf(stderr, "[m4mma-trace] M=%d N=%d K=%d J=%d ntx=%d nty=%d\n", M, N, K, J_best,
+              (int)((N + I_val - 1) / I_val), (int)((M + J_best - 1) / J_best));
+  }
   // The non-fallback config: full I-tiles of the N (x slot) rows.
   if (J_best < 8 || N % I_val != 0) {
     if (alloc_raw && !from_cache) {

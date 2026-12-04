@@ -1039,6 +1039,9 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
     constexpr int sz = sizeof(block_q8_1_mmq) / sizeof(int);
 
     for (int kb0 = kb0_start; kb0 < kb0_stop; kb0 += blocks_per_iter) {
+        // M4MMA (op goal 12-04): ncols_y = M - the M-OOB clamp row bound
+        // for both y-copies below (a no-op when M >= J = the existing callers).
+        const int yrows = ncols_y;
         // W42 lever audit (12-03, build C): the canary block + its sync retired
         // (audit bisection - the 2 unconditional syncthreads per kb0 iteration
         // were not in the 2d68ac6e control).
@@ -1048,11 +1051,16 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
             // W42 lever audit (12-03, build B): the L3 revert (audit bisection) -
             // the pre-dc40 scalar global->LDS copy (4608 % 256 == 0, no overflow
             // possible; the int4 form + the fix5 guard retire together).
+            // M4MMA (op goal 12-04): the M-OOB x-row clamp for M < J (the decode
+            // M=4 on the J=16 tile): rows r >= M read the in-bounds row M-1 (the
+            // value is discarded by the write-back j_max guard) - prevents the
+            // OOB read past the exact xq81 allocation (the qmemfault class).
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
                 int l = l0 + threadIdx.y*warp_size + threadIdx.x;
-
-                tile_y[l] = by0[l];
+                const int r = l / MMQ_TILE_Y_K;
+                const int rc = (r < yrows) ? r : (yrows - 1);
+                tile_y[l] = by0[rc * MMQ_TILE_Y_K + (l - r * MMQ_TILE_Y_K)];
             }
         }
 
@@ -1080,11 +1088,15 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
             // W42 lever audit (12-03, build B): the L3 revert (audit bisection) -
             // the pre-dc40 scalar global->LDS copy (4608 % 256 == 0, no overflow
             // possible; the int4 form + the fix5 guard retire together).
+            // M4MMA (op goal 12-04): the M-OOB x-row clamp (see the first y-copy
+            // above; rows r >= M read in-bounds row M-1, the value is discarded
+            // by the write-back j_max guard).
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
                 int l = l0 + threadIdx.y*warp_size + threadIdx.x;
-
-                tile_y[l] = by0[l];
+                const int r = l / MMQ_TILE_Y_K;
+                const int rc = (r < yrows) ? r : (yrows - 1);
+                tile_y[l] = by0[rc * MMQ_TILE_Y_K + (l - r * MMQ_TILE_Y_K)];
             }
         }
 

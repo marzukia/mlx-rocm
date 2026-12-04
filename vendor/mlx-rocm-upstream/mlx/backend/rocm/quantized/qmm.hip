@@ -3768,13 +3768,25 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         return 1;
       return -1;
     }();
+    // M4MMA (op goal 12-04): the M=4 decode GEMM on the mmq Q4_K WMMA
+    // path (J=16 tile, I=64, the repack-cache wq4) - opt-in, any-set
+    // value arms (variant-A semantics); default off = zero behavior
+    // change. The M > 8 precedent (the 64x128 DENSE tile at M=2 = 32x
+    // the useful work, 5.8x slower) does not carry: the mmq Q4_K
+    // J-tile at M=4 wastes 4/16 M rows, not 12/64, and the weight
+    // (A operand) is fully utilized.
+    static const bool m4mma_env = [] {
+      const char* e = std::getenv("MLX_ROCM_M4MMA");
+      return e != nullptr;
+    }();
     auto hw_early = detect_rocm_hw_info(d);
     const bool want_wmma = (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
-        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 8 &&
+        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
+        (M > 8 || (m4mma_env && M >= 2 && M <= 8)) &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
       // P1 plan-B (2026-11-16): Q4_K prefill -> the reference ggml mmq
