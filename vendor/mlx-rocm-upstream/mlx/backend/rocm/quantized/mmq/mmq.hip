@@ -1073,6 +1073,24 @@ static uint64_t mmq_wkey(const void* w, const void* sc, const void* bi, int N,
        (bf16 ? 0xA5A5A5ull : 0x5A5A5Aull);
   return h;
 }
+// M4MMA leg (a) (op goal 12-04, cloudy ruling): the one-shot repack at load.
+// The P1B23 wq4 key is pointer+stream; the per-call repack tax (the 8g/10g/
+// REPACK=0 discriminators) pins a cache-miss regime where the repack runs
+// every call. The no-stream key (w + scales + biases + N + K + bf16, NO
+// stream) isolates the GEMM from the stream instability: the repack is done
+// once (the warm pass), and the timed run hits the cache (no per-call
+// repack). Env-gated, M=2..8 (the M4MMA path) only. Default off = the
+// pointer+stream key (zero behavior change).
+static uint64_t mmq_wkey_nostream(const void* w, const void* sc, const void* bi,
+                                  int N, int K, bool bf16) {
+  uint64_t h = (uint64_t)(uintptr_t)w * 1315423911ull;
+  h ^= (uint64_t)(uintptr_t)sc * 2654435761ull;
+  h ^= (uint64_t)(uintptr_t)bi * 97531ull;
+  h ^= (uint64_t)(uint32_t)N * 1597334671ull;
+  h ^= (uint64_t)(uint32_t)K * 3938420197ull;
+  h ^= (bf16 ? 0xA5A5A5ull : 0x5A5A5Aull);
+  return h;
+}
 // Content-valid peek: existing same-size buffer for key -> ptr + LRU
 // promotion; miss or size mismatch -> nullptr (no allocation, no mutation
 // beyond LRU order).
@@ -1275,8 +1293,21 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
   // below. REPACK=0 -> P1B20 (N,K) key, always repack (exact old behavior).
   v5d_stprobe("v5d pre-acq", stream);
   const bool repack_cache = mmq_repack_cache_enabled();
+  // M4MMA leg (a) (op goal 12-04, cloudy ruling): the one-shot repack at
+  // load. The no-stream key (w + scales + biases + N + K + bf16, NO stream)
+  // isolates the GEMM from the stream instability: the repack is done once
+  // (the warm pass), and the timed run hits the cache (no per-call repack).
+  // Env-gated, M=2..8 (the M4MMA path) only. Default off = the pointer+stream
+  // key (zero behavior change).
+  static const bool m4mma_repack_load = [] {
+    const char* e = std::getenv("MLX_ROCM_M4MMA_REPACK_LOAD");
+    return e != nullptr;
+  }();
+  const bool use_nostream_key = m4mma_repack_load && (M >= 2 && M <= 8);
   const uint64_t wq4_key = repack_cache
-                               ? mmq_wkey(w, scales, biases, N, K, stream, x_bf16)
+                               ? (use_nostream_key
+                                      ? mmq_wkey_nostream(w, scales, biases, N, K, x_bf16)
+                                      : mmq_wkey(w, scales, biases, N, K, stream, x_bf16))
                                : mmq_key3(N, K, stream);
   const size_t need_wq4 = (size_t)w_total256 * sizeof(block_q4_K);
   const bool wq4_valid = repack_cache &&
