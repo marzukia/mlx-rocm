@@ -126,7 +126,7 @@ static constexpr __host__ __device__ ggml_cuda_mmq_config ggml_cuda_mmq_get_conf
     CASE(GGML_TYPE_Q4_K, 256, 2, 128,  80, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
     CASE(GGML_TYPE_Q4_K, 256, 2, 128,  96, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
     CASE(GGML_TYPE_Q4_K, 256, 2, 128, 112, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
-    CASE(GGML_TYPE_Q4_K, 256, 2, 128, 128, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, true, false);  // SK-LEG (w9f27b L2, cloudy order 12-04): stream_k=true on the Q4_K J=128 in-use row; line 121 (fallback=true J=128) untouched per the 9B in-use-key evidence
+    CASE(GGML_TYPE_Q4_K, 256, 2, 128, 128, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);  // SK-LEG REVERT (w9l27b/w9m27b terminal, cloudy ruling 12-04): stream_k=false - the row measured a 0.77x pp regression on the 27B (import-gated A/B, hunk builds 551-612 vs no-hunk 773-789, the launch-geometry flip to the fixed (1024,8,1) fork stream-k form is the active proof); the 9B 1.86x vs-ref did not transfer to the 27B shape regime. Opt-in env form = follow-up (the kernel constexpr branch also reads the row, a 1-line env cannot reach it). lib4 build: manual *mmq*.o nuke + object-mtime verify (the .cuh is not in the nuke-rule header list, the trap-4 class)
 
     CASE(GGML_TYPE_Q5_K, 128, 2,  64,  16, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, true);
     CASE(GGML_TYPE_Q5_K, 128, 2,  64,  32, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, true);
