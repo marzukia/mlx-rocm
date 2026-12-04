@@ -1,14 +1,16 @@
 // Device code for the ported fattn kernel (attention port, v3 card 35ce5495).
 //
 // Algorithm, tiling and config follow the ggml fattn mma-f16 path for the
-// production instance <256,256,16,4> (ncols1=16 q rows/block, ncols2=4 GQA
-// heads, D=256 one pass, nbatch_fa=32 KV rows/softmax tile, 64 threads /
-// 2 waves): ref = llama.cpp b12062 @ 29c720eaf, fattn-mma-f16.cuh
+// instances <256,256,16,4> v1 (ncols1=16 q rows/block, ncols2=4 GQA heads,
+// 64 threads / 2 warps - the 9B: 16 q heads / 4 kv) and <256,256,8,6> v2
+// (ncols1=8, ncols2=6, 96 threads / 3 warps - the 27B: 24 q heads / 4 kv =
+// GQA6); D=256 one pass, nbatch_fa=32 KV rows/softmax tile): ref =
+// llama.cpp b12062 @ 29c720eaf, fattn-mma-f16.cuh
 // (process_tile + kernel driver) + fattn.cu dispatch (switch_ncols1/2,
 // get_best_fattn_kernel). Fragment ops use the rocwmma 16x16x16 bf16->f32
 // idiom proven by arm A (flash_attention_wmma.hip) on gfx1201.
 //
-// v1 scope (instance (16,4), the spec as written):
+// scope (instances (16,4) v1 + (8,6) v2, the spec as written):
 //   - bf16 in / bf16 out. rocwmma fragments carry 4x the elements of the
 //     ref's 16x8 ggml mma B-frags, so two port adjustments (both noted in
 //     the PR body; stage 0 is the numeric gate either way):
@@ -37,17 +39,23 @@
 // column per fragment: per-column max / rowsum / rescale / mask / store
 // are self-contained per lane (no shuffles).
 //
-// LDS (bf16), 65,536 B total = EXACTLY the gfx1201 per-block cap (verified
-// 2026-11-18: hipGetDeviceProperties smemPerBlock = 65,536 B, RX 9070 XT):
-//   Q_lo [NC][128] = 16,384 B   (d-half 0: 128 d, zero pad)
-//   Q_hi [NC][128] = 16,384 B   (d-half 1, zero pad)
-//   KV   [FA][256] x2 = 32,768 B (K then V, co-resident, zero pad)
-// P (bf16, [NC col][FA]) aliases the K region (written after the S mmas
-// consume K - barrier-enforced below; read during the O mmas, co-resident
-// with V). Zero-pad layout:
+// LDS (bf16), per-instance totals vs the gfx1201 per-block cap of 65,536 B
+// (verified 2026-11-18: hipGetDeviceProperties smemPerBlock, RX 9070 XT):
+//   v1 (16,4): Q [64][128] x2 = 32,768 B + KV [32][256] x2 = 32,768 B
+//       = 65,536 B = EXACTLY the cap (zero-pad layout; fallback if the
+//       exactly-max launch fails = Q-in-regs, 32,768 B, the ref's
+//       Q_in_reg footprint class).
+//   v2 (8,6): Q [48][128] x2 = 24,576 B + KV [32][256] x2 = 32,768 B
+//       = 57,344 B (8 KB headroom). The NC1=16/NC2=6 primary is
+//       2 x 96 x 128 x 2 + 32,768 = 81,920 B = OVER the cap, so GQA6
+//       carries the pre-registered NC1=8 fallback (cloudy ruling 12-04;
+//       w9n27b: the 27B = 24 q heads / 4 kv = ratio 6, v1's ratio-4 gate
+//       rejected the dispatch).
+// P (bf16, [NC col][FA]) aliases the K region in both instances (v2 P =
+// 6,144 B <= the 16,384 B K region; written after the S mmas consume K -
+// barrier-enforced below; read during the O mmas, co-resident with V).
 // gfx1201 LDS has no NVIDIA-style bank-conflict class and the ref itself
-// runs an unaligned 264-elem stride; fallback if exactly-max launch fails =
-// Q-in-regs (32,768 B, the ref's Q_in_reg footprint class).
+// runs an unaligned 264-elem stride.
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define FATTN_WMMA 1
@@ -62,15 +70,16 @@ namespace mlx::core {
 namespace rocm {
 namespace fattn {
 
-// Tile constants — ref config (256, 256, ncols1=16), instance (16, 4).
-constexpr int NC1 = 16;   // q rows per block
-constexpr int NC2 = 4;    // gqa heads per block
-constexpr int NC = NC1 * NC2;  // 64 S columns
+// Tile constants — instance-invariant (D=256 one pass, FA=32 KV rows per
+// softmax tile) + the per-instance quantities (the kernel is templated on
+// (NC1_, NC2_, NTHREADS_)):
+//   v1 (16, 4, 64): NC=64, NWARPS=2, CHW=2 (2 col chunks of 16 per warp),
+//       TPC=1 (1 thread per S col), QHALF=8,192 bf16, LDS=65,536 B (= cap)
+//   v2 (8, 6, 96): NC=48, NWARPS=3, CHW=1 (1 col chunk of 16 per warp),
+//       TPC=2 (2 threads per S col, one d-half each), QHALF=6,144 bf16,
+//       LDS=57,344 B (8 KB headroom)
 constexpr int FA = 32;    // nbatch_fa: KV rows per softmax tile
 constexpr int D = 256;    // head dim, one pass (nbatch_K2 = D/2 pairs)
-constexpr int NTHREADS = 64;
-constexpr int NWARPS = NTHREADS / 32;
-constexpr int CW = NC / NWARPS;  // 32 S columns per warp (2 col chunks of 16)
 constexpr int DCHUNKS = D / 16;  // 16 mma steps over the head dim
 
 // Row strides in bf16 element units (pair = 2 bf16 = 4 B = one ref half2
@@ -78,13 +87,26 @@ constexpr int DCHUNKS = D / 16;  // 16 mma steps over the head dim
 // 4 B aligned — load_matrix_sync needs no 16 B row alignment in LDS).
 constexpr int SQH = D / 2;       // 128: Q d-half row (128 d, zero pad)
 constexpr int SKV = D;           // 256: K/V row (256 d, zero pad)
-constexpr int SP = FA;           // 32:  P row ([64 col][32])
+constexpr int SP = FA;           // 32:  P row ([NC col][FA])
 
-// LDS sizes (bf16 elements); all pointer math below is in bf16 units.
-constexpr int QHALF_ELEMS = NC * SQH;          // 8,192 bf16 per d-half
-constexpr int KV_ELEMS = 2 * FA * SKV;         // 16,384 bf16 (K + V regions)
-constexpr int LDS_ELEMS = 2 * QHALF_ELEMS + KV_ELEMS;  // 32,768
-constexpr int LDS_BYTES = LDS_ELEMS * 2;       // 65,536 B (= device cap)
+// Per-instance derived quantities (bf16 element units).
+template <int NC1_, int NC2_, int NTHREADS_>
+struct FaFftnTile {
+  static constexpr int NC1 = NC1_;    // q rows per block
+  static constexpr int NC2 = NC2_;    // gqa heads per block
+  static constexpr int NTHREADS = NTHREADS_;
+  static constexpr int NWARPS = NTHREADS / 32;
+  static constexpr int NC = NC1 * NC2;         // S columns per block
+  static constexpr int CW = NC / NWARPS;       // S columns per warp
+  static constexpr int CHW = NC / 16 / NWARPS; // 16-wide col chunks per warp
+  static constexpr int TPC = NTHREADS / NC;    // threads per S col (1/2)
+  static constexpr int QHALF_ELEMS = NC * SQH; // bf16 per Q d-half
+  static constexpr int KV_ELEMS = 2 * FA * SKV;
+  static constexpr int LDS_ELEMS = 2 * QHALF_ELEMS + KV_ELEMS;
+  static constexpr int LDS_BYTES = LDS_ELEMS * 2;
+};
+using TileV1 = FaFftnTile<16, 4, 64>;  // GQA4 (the 9B), 65,536 B (= cap)
+using TileV2 = FaFftnTile<8, 6, 96>;   // GQA6 (the 27B), 57,344 B
 
 } // namespace fattn
 
@@ -119,8 +141,8 @@ __device__ __forceinline__ hip_bfloat16 f32_to_bf16(float f) {
 }
 
 
-template <bool DoCausal>
-__global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
+template <bool DoCausal, int NC1_, int NC2_, int NTHREADS_>
+__global__ void __launch_bounds__(NTHREADS_) kernel_sdpa_flash_fattn(
     const hip_bfloat16* __restrict__ q,
     const hip_bfloat16* __restrict__ k,
     const hip_bfloat16* __restrict__ v,
@@ -128,12 +150,13 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
     FaFftnParams p) {
 #if FATTN_WMMA
   using namespace fattn;
+  using T = FaFftnTile<NC1_, NC2_, NTHREADS_>;
   extern __shared__ char smem_raw[];
   hip_bfloat16* smem = reinterpret_cast<hip_bfloat16*>(smem_raw);
 
   hip_bfloat16* Q_lo = smem;
-  hip_bfloat16* Q_hi = Q_lo + QHALF_ELEMS;
-  hip_bfloat16* K_t = Q_hi + QHALF_ELEMS;   // [FA][SKV]
+  hip_bfloat16* Q_hi = Q_lo + T::QHALF_ELEMS;
+  hip_bfloat16* K_t = Q_hi + T::QHALF_ELEMS;   // [FA][SKV]
   hip_bfloat16* V_t = K_t + FA * SKV;       // [FA][SKV]
   // P aliases K_t: [NC col][SP]
 
@@ -149,30 +172,36 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
   const int col0 = lane & 15;       // acc col within a 16-col chunk
   const int warp = threadIdx.x >> 5;
   // Chunk bases (lane-independent) and the lane's own S column per chunk:
-  // S col c -> q row j = c/4, gqa sub-head g = c%4.
-  const int chunk0[2] = {warp * CW, warp * CW + 16};
-  const int s_col[2] = {chunk0[0] + col0, chunk0[1] + col0};
+  // S col c -> q row j = c/NC2, gqa sub-head g = c%NC2.
+  int chunk0[T::CHW];
+  int s_col[T::CHW];
+#pragma unroll
+  for (int c = 0; c < T::CHW; c++) {
+    chunk0[c] = warp * T::CW + c * 16;
+    s_col[c] = chunk0[c] + col0;
+  }
 
   // ---- Q tile load (scale applied at load, ref-faithful; for D=256 the
   // scale is 2^-4, exact in bf16, so Q*scale rounds nothing extra) ----
   {
-    // 128 row-halves (64 S cols x 2 halves) x 128 bf16 over 64 threads:
-    // 2 row-halves per thread. Element-wise (ROCm 7.2.0 hip header has no
-    // bf16 pair type / conversion intrinsics in the 7.2.0 headers; the
-    // self-contained bit-op helpers below (bf16_to_f32 / f32_to_bf16) are the
-    // port, cf. lm_head_int2.hip li2_bf2f16 union-cast idiom.
-    const int r0 = threadIdx.x;                     // S col
-    for (int hh = 0; hh < 2; hh++) {
+    // 2 x NC row-halves x 128 bf16 over NTHREADS threads (v1 TPC=1: 2
+    // row-halves per thread; v2 TPC=2: 1 d-half per thread). Element-wise
+    // (ROCm 7.2.0 hip header has no bf16 pair type / conversion intrinsics
+    // in the 7.2.0 headers; the self-contained bit-op helpers below
+    // (bf16_to_f32 / f32_to_bf16) are the port, cf. lm_head_int2.hip
+    // li2_bf2f16 union-cast idiom.
+    const int r0 = threadIdx.x / T::TPC;            // S col
+    for (int hh = threadIdx.x % T::TPC; hh < 2; hh += T::TPC) {
       // Each d-half is a separate [NC][128] array: offset within the half
       // row is 0; the global d offset lives in the source pointer.
       const int d0 = hh * (D / 2);                  // bf16 offset in qsrc
-      const int j = r0 / NC2;                       // q row within tile
-      const int g = r0 % NC2;                       // gqa sub-head
-      const int qrow = jt * NC1 + j;
+      const int j = r0 / T::NC2;                    // q row within tile
+      const int g = r0 % T::NC2;                    // gqa sub-head
+      const int qrow = jt * T::NC1 + j;
       hip_bfloat16* qdst = (hh ? Q_hi : Q_lo) + r0 * SQH;
       const hip_bfloat16* qsrc =
           q + static_cast<int64_t>(seq) * p.Q_sb
-              + static_cast<int64_t>(zKV * NC2 + g) * p.Q_sh
+              + static_cast<int64_t>(zKV * T::NC2 + g) * p.Q_sh
               + static_cast<int64_t>(qrow) * p.Q_sl + d0;
       if (qrow < p.qL) {
 #pragma unroll
@@ -212,13 +241,18 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
   using fC = rocwmma::fragment<rocwmma::accumulator, 16, 16, 16, float>;
 
   // S fragments: [kv16][col chunk] — live across the 16 d-mma steps.
-  fC s_acc[2][2];
-  float s_max[2] = {-FLT_MAX / 2.0f, -FLT_MAX / 2.0f};  // ref KQ_max init
-  float s_rowsum[2] = {0.0f, 0.0f};
-  // O accumulator: bf16 (ref half2 C), [col chunk][d16] x 8 bf16.
-  hip_bfloat16 o_acc[2][DCHUNKS][8];
+  fC s_acc[2][T::CHW];
+  float s_max[T::CHW];
+  float s_rowsum[T::CHW];
 #pragma unroll
-  for (int cX = 0; cX < 2; cX++)
+  for (int cX = 0; cX < T::CHW; cX++) {
+    s_max[cX] = -FLT_MAX / 2.0f;  // ref KQ_max init
+    s_rowsum[cX] = 0.0f;
+  }
+  // O accumulator: bf16 (ref half2 C), [col chunk][d16] x 8 bf16.
+  hip_bfloat16 o_acc[T::CHW][DCHUNKS][8];
+#pragma unroll
+  for (int cX = 0; cX < T::CHW; cX++)
 #pragma unroll
     for (int d16 = 0; d16 < DCHUNKS; d16++)
 #pragma unroll
@@ -231,13 +265,14 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
 
     // Causal early break: last visible kv of the last col of this block.
     if constexpr (DoCausal) {
-      const int max_kv = p.kv_offset + (jt * NC1 + NC1 - 1);
+      const int max_kv = p.kv_offset + (jt * T::NC1 + T::NC1 - 1);
       if (kv0 > max_kv) break;
     }
 
-    // ---- K tile load: 32 rows x 256 bf16 over 64 threads (2 rows per
-    // thread, 128 contiguous bf16 each) ----
-    {
+    // ---- K tile load: 32 rows x 256 bf16 = 64 slots of 128 contiguous
+    // bf16 (row = slot>>1, d-half = slot&1); threads 0..63 load, any extra
+    // threads (v2: 96) idle ----
+    if (threadIdx.x < FA * 2) {
       const int kr = threadIdx.x >> 1;
       const int k2s = (threadIdx.x & 1) * (D / 2);  // bf16 offset
       const int krow = kv0 + kr;
@@ -260,7 +295,7 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
 #pragma unroll
     for (int kv16 = 0; kv16 < 2; kv16++)
 #pragma unroll
-      for (int cX = 0; cX < 2; cX++)
+      for (int cX = 0; cX < T::CHW; cX++)
         rocwmma::fill_fragment(s_acc[kv16][cX], 0.0f);
     for (int d16 = 0; d16 < DCHUNKS; d16++) {
       const int d0 = d16 * 16;
@@ -270,7 +305,7 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
         fA aK;
         rocwmma::load_matrix_sync(aK, K_t + (kv16 * 16) * SKV + d0, SKV);
 #pragma unroll
-        for (int cX = 0; cX < 2; cX++) {
+        for (int cX = 0; cX < T::CHW; cX++) {
           fB aQ;
           // B = Q^T [d16 x col16]: element (d, c) = qtile[c][d] ->
           // col-major load, ldm = SQH (bf16 units); base = chunk base.
@@ -288,8 +323,8 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
 
     // ---- Causal mask (on-the-fly) + online softmax, per col chunk ----
 #pragma unroll
-    for (int cX = 0; cX < 2; cX++) {
-      const int qrow = jt * NC1 + s_col[cX] / NC2;
+    for (int cX = 0; cX < T::CHW; cX++) {
+      const int qrow = jt * T::NC1 + s_col[cX] / T::NC2;
       // Finite masked sentinel (not -inf): keeps max/exp NaN-free even when
       // a whole 32-row tile is invisible to this column (causal tail).
       constexpr float MASKED = -FLT_MAX / 4.0f;
@@ -366,8 +401,9 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
     }
     __syncthreads();
 
-    // ---- V tile load (co-resident with P; the V region is free) ----
-    {
+    // ---- V tile load (co-resident with P; the V region is free) — 64
+    // slots as the K load; threads 0..63 load, extras (v2: 96) idle ----
+    if (threadIdx.x < FA * 2) {
       const int vr = threadIdx.x >> 1;
       const int k2s = (threadIdx.x & 1) * (D / 2);  // bf16 offset
       const int vrow = kv0 + vr;
@@ -395,7 +431,7 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
         fBr bV;
         rocwmma::load_matrix_sync(bV, V_t + (kv16 * 16) * SKV + d0, SKV);
 #pragma unroll
-        for (int cX = 0; cX < 2; cX++) {
+        for (int cX = 0; cX < T::CHW; cX++) {
           fA aP;
           // A = P [col16 x kv16] row-major, ldm = SP; base = chunk base.
           rocwmma::load_matrix_sync(aP, K_t + chunk0[cX] * SP + kv16 * 16,
@@ -417,7 +453,7 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
   // ---- Finalize: O /= rowsum, store bf16 ----
   // O frag element e: S-col local = e + 8*half, d local = lane&15.
 #pragma unroll
-  for (int cX = 0; cX < 2; cX++) {
+  for (int cX = 0; cX < T::CHW; cX++) {
     // O fragment row = S-col (e + 8*half): gather that col's rowsum (the
     // per-lane s_rowsum is for col L&15). All-masked col (rs = 0) -> O := 0
     // (the 0*inf NaN guard for the fully-masked class).
@@ -433,13 +469,13 @@ __global__ void __launch_bounds__(fattn::NTHREADS) kernel_sdpa_flash_fattn(
 #pragma unroll
       for (int e = 0; e < 8; e++) {
         const int sc = chunk0[cX] + e + 8 * half;  // global S col
-        const int j = sc / NC2;                    // q row within tile
-        const int g = sc % NC2;                    // gqa sub-head
-        const int qrow = jt * NC1 + j;
+        const int j = sc / T::NC2;                 // q row within tile
+        const int g = sc % T::NC2;                 // gqa sub-head
+        const int qrow = jt * T::NC1 + j;
         if (qrow >= p.qL) continue;
         const float val = bf16_to_f32(o_acc[cX][d16][e]);
         o[static_cast<int64_t>(seq) * p.O_sb
-             + static_cast<int64_t>(zKV * NC2 + g) * p.O_sh
+             + static_cast<int64_t>(zKV * T::NC2 + g) * p.O_sh
              + static_cast<int64_t>(qrow) * p.O_sl + d] =
             f32_to_bf16(val * inv_rs_e[e]);
       }
