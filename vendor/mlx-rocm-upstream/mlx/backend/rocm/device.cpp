@@ -40,6 +40,15 @@ void g1_check_hip(const char* call, hipError_t err, const char* phase = nullptr)
 void g1_check_rocblas(const char* call, rocblas_status st);
 // G1f: GEMM shape prewarm (defined in qmm.hip, same namespace).
 void g1_prewarm_gemm_shapes(rocblas_handle handle, hipStream_t stream);
+// 843: Q4_K scratch prewarm (defined in mmq.hip, same namespace).
+void g1_prewarm_q4k_scratch(hipStream_t stream);
+// 843 host class (face v2, 12-03): in-capture host-read shadow pool pre-arm
+// (defined in allocator.cpp, same namespace): ANY hipHostMalloc during
+// capture 900s (hipErrorStreamCaptureUnsupported, size-independent).
+bool g1_prewarm_host_shadow_pool();
+// 843 host class v4 (face v3): pre-copy the known read VAs OUTSIDE the
+// capture (the v3 real-time in-cap copy invalidated the global capture).
+size_t g1_hsp_precopy_all(hipStream_t stream);
 void g1_check_status(const char* call, int code, const char* msg,
                     const char* phase = nullptr);
 void g1_reset_first_error();
@@ -1569,6 +1578,29 @@ bool CommandEncoder::decode_capture_begin(int slot) {
   if (g1_fe_on())
     g1_reset_first_error();
   g1_prewarm_rocblas(device_, stream_);
+  // 843 (fix half (a)): pre-arm the Q4_K scratch class OUTSIDE the capture
+  // (the g1 shape prewarm pattern extended to the mmq scratch class).
+  g1_prewarm_q4k_scratch(stream_);
+  // 843 host class (face v2 ruling): pre-arm the host shadow pool OUTSIDE
+  // the capture (before the capture flag + BeginCapture); the in_cap raw_ptr
+  // read carves per-buffer blocks from it instead of hipHostMalloc (900).
+  g1_prewarm_host_shadow_pool();
+  // 843 host class v4 (face v3 ruling): pre-copy the known read VAs
+  // OUTSIDE the capture (stream_ is drained by this point; the copies +
+  // sync happen before BeginCapture so the in-cap read does zero stream
+  // ops - the v3 real-time in-cap copy on a during-capture-created stream
+  // invalidated the global capture: 901 at the next capture-stream op).
+  const size_t precopy_n = g1_hsp_precopy_all(stream_);
+  if (g1_trace_on())
+    fprintf(stderr, "[g1t] precopy n=%zu\n", precopy_n);
+  // 843 R3c (face 8): pre-arm the decode slots (value x4 + zero + token)
+  // OUTSIDE the capture: the lazy in-capture first-allocation
+  // hipHostMalloc 900s (capture-state gate); the nil host makes the
+  // captured H2D un-neutralizable (g1fe code 1) and the uncleared error
+  // state 901s the next capture.
+  rocm::allocator().decode_slots_prewarm();
+  if (g1_trace_on())
+    fprintf(stderr, "[g1t] slots-prearmed\n");
   g_decode_capturing.store(true, std::memory_order_relaxed);
   // G1f: mirror the capture flag into stream_capturing() — is_hipblaslt_available()
   // consults it to force the capture-safe rocBLAS path during capture (the flag
@@ -1601,6 +1633,7 @@ bool CommandEncoder::decode_capture_begin(int slot) {
             static_cast<void*>(stream_),
             static_cast<int>(st));
   }
+  rocm::allocator().decode_arena_capture_set(true);  // 843 R3b
   return true;
 }
 
@@ -1631,6 +1664,7 @@ bool CommandEncoder::decode_capture_end_record(int slot) {
   g_decode_capturing.store(false, std::memory_order_relaxed);
   set_stream_capturing(false);
   set_capture_stream(nullptr);
+  rocm::allocator().decode_arena_capture_set(false);  // 843 R3b
   // GD-idx (R4): the staging-source seed is delivered IN-window as a
   // recorded memcpy node (the fresh-capture gather branch records an
   // async H2D from the pinned shadow, or a D2D from the per-step idx

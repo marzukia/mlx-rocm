@@ -64,6 +64,21 @@ long g1_trace_ops_limit() {
   return lim;
 }
 
+// STATIC LAYOUT (B-substrate in-pass reclaim, ruling bjZGS08rUHEB): the
+// layout mechanism applies only to the prefill classes (the pass-shaped
+// steps, batch > 4); the decode classes (T=1, S=3, S=4) keep the existing
+// bump-arena decode path untouched.
+static bool sl_on() {
+  static const bool on = [] {
+    const char* e = std::getenv("MLX_ROCM_STATIC_LAYOUT");
+    return e && e[0] == '1';
+  }();
+  return on;
+}
+static bool sl_class(long batch) {
+  return sl_on() && batch > 4;
+}
+
 using rocm::GdPilotLogic;  // the unit-tested pilot state machine
 
 struct GraphDecodePilot : public GdPilotLogic {
@@ -104,6 +119,17 @@ GraphDecodePilot& pilot() {
   p.big_ops = [] {
     const char* e = std::getenv("MLX_ROCM_GRAPH_DECODE_BIG_OPS");
     return e ? std::max<long>(100, std::atol(e)) : 4000;
+  }();
+  // WIRING-FIX (WAVE-38 code angle t3817, binding correction): the
+  // fused-protocol mega-op class (2-23 ops per eval, <100) never opens the
+  // 289/315 arming gate at the default micro_max=100 (silent return false;
+  // deterministic on the SL lib, proven by the lock-held probe). The
+  // battery lowers the threshold via MLX_ROCM_GD_MICRO_MAX (2): mega-op
+  // steps become arming candidates; the op-count shape_match streak + the
+  // S-keyed verify separation carry the rest. Unset = 100 = stock behavior.
+  p.micro_max = [] {
+    const char* e = std::getenv("MLX_ROCM_GD_MICRO_MAX");
+    return e ? std::max<long>(1, std::atol(e)) : 100;
   }();
   // MLX_ROCM_GRAPH_DECODE_VERIFY=1: arm the S>1 verify (batched) steps as
   // their own capture/replay class (per-S, a separate exec slot per S).
@@ -317,6 +343,9 @@ void gd_begin_capture(GraphDecodePilot& p, Stream s) {
   // pointer pairs are persistent and their pinned host shadows are
   // rewritten in place by every step's gather op).
   auto& enc = rocm::get_command_encoder(s);
+  if (sl_class(p.step_batch)) {
+    rocm::allocator().sl_layout_arm();
+  }
   if (!enc.decode_capture_begin(
           (int)GdPilotLogic::slot_for_batch(p.step_batch))) {
     p.log("graph decode: capture begin failed; staying eager");
@@ -334,6 +363,9 @@ void gd_begin_replay(GraphDecodePilot& p, Stream s) {
   if (!gd_step_prepare(p, s)) {
     p.step_kind = GraphDecodePilot::Kind::Eager;
     return;
+  }
+  if (sl_class(p.step_batch)) {
+    rocm::allocator().sl_layout_arm();
   }
   rocm::get_command_encoder(s).set_decode_replay_suppress(true);
   p.cpu_t0 = std::chrono::steady_clock::now();
@@ -385,6 +417,20 @@ void gd_step_end(GraphDecodePilot& p, Stream s, long ops) {
     }
   };
   p.step_seq++;
+  if (sl_class(p.step_batch) &&
+      p.step_kind != GdPilotLogic::Kind::Eager &&
+      rocm::allocator().decode_arena_overflowed()) {
+    // STATIC LAYOUT divergence: the malloc order differs from the trace -
+    // the captured/replayed exec's slots are stale. Cooldown + re-trace;
+    // this step's launch is best-effort (the fail-safe is exactly today's
+    // eager behavior on the next step).
+    p.log("static layout: slot divergence (kind=%d); cooldown + re-trace",
+          (int)p.step_kind);
+    rocm::allocator().sl_layout_reset();
+    rocm::allocator().sl_layout_release();
+    class_cool();
+    return;
+  }
   if (p.active && p.step_kind == GdPilotLogic::Kind::Replay) {
     // This step replayed the cached exec (per-op launches were suppressed). Time the CPU side (first op -> graph launch).
     double dt = std::chrono::duration<double, std::milli>(
@@ -602,6 +648,9 @@ void gd_step_end(GraphDecodePilot& p, Stream s, long ops) {
               iss.data, iss.host);
     }
   }
+  if (sl_class(p.step_batch) && p.step_kind == GdPilotLogic::Kind::Eager) {
+    rocm::allocator().sl_trace_end();
+  }
   p.step_done();
 }
 
@@ -643,6 +692,33 @@ void gd_on_op(GraphDecodePilot& p, const array& arr, Stream s) {
       // capture's token load, which this step is not).
       rocm::set_graph_decode_mode(false);
       rocm::set_gd_idx_persistent(false);
+    }
+    if (sl_class(p.step_batch)) {
+      // STATIC LAYOUT: eager steps trace the pass's malloc/free sequence;
+      // the capture step computes the liveness layout from the last eager
+      // step's trace (and grows the arena base if the peak needs it); the
+      // replay step re-arms the same slots (no exec refresh: fixed VAs).
+      auto& al = rocm::allocator();
+      if (p.step_kind == GdPilotLogic::Kind::Eager) {
+        al.sl_trace_begin();
+      } else if (p.step_kind == GdPilotLogic::Kind::Capture) {
+        if (!al.sl_layout_compute()) {
+          p.log("static layout: no usable trace; staying eager");
+          p.step_kind = GdPilotLogic::Kind::Eager;
+          al.sl_trace_begin();
+          if (p.step_batch > 0 && p.verify) {
+            p.cool_down();
+          } else {
+            p.arming = GdPilotLogic::Arming::Cooldown;
+            p.next_capture = false;
+          }
+        } else if (al.sl_peak() > al.decode_arena_capacity()) {
+          p.arena_cap = al.sl_peak() + (al.sl_peak() >> 2);
+          p.arena_realloc = true;
+          p.log("static layout: arena grow %zu MB -> %zu MB",
+                al.decode_arena_capacity() >> 20, p.arena_cap >> 20);
+        }
+      }
     }
     if (p.step_kind == GdPilotLogic::Kind::Replay) {
       gd_begin_replay(p, s);
@@ -739,11 +815,17 @@ void eval(array& arr) {
   }
   // G1 trace: print the op name BEFORE eval_gpu so the throwing op is named.
   if (g1_trace_on() && rocm::g_decode_capturing.load(std::memory_order_relaxed)) {
+    // 843 v5-diag: capture status + last-error at pre-op (bisect the
+    // op6-901 invalidation: where between op5-clean and the repack 901).
+    hipStreamCaptureStatus v5st = hipStreamCaptureStatusNone;
+    (void)hipStreamIsCapturing(static_cast<hipStream_t>(encoder.stream()),
+                               &v5st);
     fprintf(stderr,
-            "[g1t] pre op %ld %s stream=%p\n",
+            "[g1t] pre op %ld %s stream=%p st=%d le=%d\n",
             rocm::g1_trace_n + 1,
             arr.primitive().name(),
-            static_cast<void*>(encoder.stream()));
+            static_cast<void*>(encoder.stream()),
+            (int)v5st, (int)hipGetLastError());
   }
   {
     std::vector<array> inputs;

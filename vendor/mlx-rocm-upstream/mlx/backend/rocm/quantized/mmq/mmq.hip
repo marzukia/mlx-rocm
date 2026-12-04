@@ -20,6 +20,14 @@
 #include "common.cuh"
 #include "unary.cuh"
 #include "mmq.cuh"
+
+// 843 v5-diag: capture status + thread last-error probe.
+static inline void v5d_stprobe(const char* where, hipStream_t stream) {
+  hipStreamCaptureStatus st = hipStreamCaptureStatusNone;
+  (void)hipStreamIsCapturing(stream, &st);
+  fprintf(stderr, "[v5d] %s st=%d le=%d\n", where, (int)st,
+          (int)hipGetLastError());
+}
 #include "mmq-vec-dot.cuh"
 #include "mmq.cu"
 
@@ -31,13 +39,47 @@
 #include <cstdlib>
 #include <deque>
 #include <mutex>
+#include <set>
+#include <tuple>
 #include <unordered_map>
+#include <vector>
 
 #include "mlx/backend/gpu/copy.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/kernel_utils.hpp"
 #include "mlx/fast_primitives.h"
+
+// 843: Q4_K shape registry (EARLY global scope: the log site in
+// mmq_q4k_g64 - inside the bare shim `namespace rocm` below - needs
+// the struct complete at point of use; the prewarm function consuming
+// this registry is defined later in this file, after the bare-rocm
+// close. Global scope merges with the real ::mlx::core::rocm.)
+namespace mlx {
+namespace core {
+namespace rocm {
+struct G1Q4KShape {
+  int m, n, k;
+  bool operator<(const G1Q4KShape& o) const {
+    return std::tie(m, n, k) < std::tie(o.m, o.n, o.k);
+  }
+};
+inline std::set<G1Q4KShape>& g1_q4k_shapes() {
+  static std::set<G1Q4KShape> s;
+  return s;
+}
+inline std::mutex& g1_q4k_shapes_mu() {
+  static std::mutex m;
+  return m;
+}
+inline std::vector<G1Q4KShape> g1_get_q4k_shapes() {
+  std::lock_guard lock(g1_q4k_shapes_mu());
+  return std::vector<G1Q4KShape>(g1_q4k_shapes().begin(),
+                                 g1_q4k_shapes().end());
+}
+} // namespace rocm
+} // namespace core
+} // namespace mlx
 
 namespace rocm {
 
@@ -1054,6 +1096,15 @@ static bool mmq_scratch_try(mmq_scratch_cache& c, uint64_t key, size_t need, voi
     *out = it->second.first;
     return true;
   }
+  // 843 v5 (face v4, 12-03): no hipFree/hipMalloc during a graph capture -
+  // a raw hipMalloc 900s (hipErrorStreamCaptureUnsupported) and the
+  // unchecked 900 stays in the thread error state: the global capture is
+  // invalidated and the next capture op 901s (48/49 cycles EndCapture-fail
+  // -> eager fallback -> HBM exhaustion). Miss during capture = no fill
+  // (the malloc_async pool path supplies the buffer); the fill + evictions
+  // happen on the eager cycles.
+  if (mlx::core::rocm::g_decode_capturing.load(std::memory_order_relaxed))
+    return false;
   if (it != c.m.end()) {  // grow in place
     hipFree(it->second.first);
     c.total -= it->second.second;
@@ -1098,6 +1149,7 @@ static inline int mmq_ab_class_idx(int N, int K) {
   if (N == 248320 && K == 4096) return 5;
   return -1;
 }
+
 extern "C" bool kqfg_ab_gemm(const void* x, bool x_bf16, const uint8_t* w,
                              void* out, bool dst_f32, int M, int K, int NBS,
                              hipStream_t stream);
@@ -1111,6 +1163,12 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
 
   const int64_t w_total256 = (int64_t)N * K / 256;  // q4_K blocks per weight
   const int64_t x_tiles = (int64_t)M * (K / 128);
+  // 843: log the Q4_K shape during eager steps (not during capture) so the
+  // pre-capture pre-arm covers the exact scratch class the capture step uses.
+  if (!::mlx::core::rocm::g_decode_capturing.load(std::memory_order_relaxed)) {
+    std::lock_guard lock(::mlx::core::rocm::g1_q4k_shapes_mu());
+    ::mlx::core::rocm::g1_q4k_shapes().insert({M, N, K});
+  }
   // GEMM-1 3b-2' A/B hook v2 (jimmy 2026-11-19): MLX_ROCM_MMQ_Q4K_KQFILE=1
   // -> swap the GEMM op ONLY. The W1 kqfg op needs FILE-order 144B blocks
   // (256 consecutive n at fixed k); the G64 storage is (N, K) K-fastest
@@ -1215,6 +1273,7 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
   // P1B23: wq4 key = weight identity when the repack cache is enabled; the
   // cached buffer's CONTENT is then valid and the repack kernel is skipped
   // below. REPACK=0 -> P1B20 (N,K) key, always repack (exact old behavior).
+  v5d_stprobe("v5d pre-acq", stream);
   const bool repack_cache = mmq_repack_cache_enabled();
   const uint64_t wq4_key = repack_cache
                                ? mmq_wkey(w, scales, biases, N, K, stream, x_bf16)
@@ -1239,6 +1298,7 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
     }
   }
 
+  v5d_stprobe("v5d post-acq", stream);
   const int tb = 256;
   if (std::getenv("MLX_MMQ_DBG")) {
     fprintf(stderr, "[mmq-dbg] M=%ld N=%ld K=%ld wq4=%p(%ldB) xq81=%p(%ldB) out=%p(%ldB) w=%p x=%p\n",
@@ -1253,6 +1313,7 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
   // weight identity. !from_cache always implies a fresh/legacy wq4 buffer
   // (the legacy path reassigns wq4), so the repack must run then even if a
   // valid cached entry exists under wq4_key.
+  v5d_stprobe("v5d pre-repack", stream);
   if (!wq4_valid || !from_cache) {
     if (x_bf16) {
       mmq_repack_g64_q4k<hip_bfloat16><<<(int)w_total256, tb, 0, stream>>>(
@@ -1299,6 +1360,7 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
       }
     }
   }
+  v5d_stprobe("v5d pre-xpreq", stream);
   if (x_bf16) {
     mmq_quant_in_q8_1_mmq<hip_bfloat16><<<(x_tiles + tb - 1) / tb, tb, 0, stream>>>(
         reinterpret_cast<const hip_bfloat16*>(x),
@@ -1345,6 +1407,21 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
                    1, 1, 0, 0, 0,
                    M, J_best, {}};
   args.dst_bf16 = !dst_f32;
+  // W42 (12-03): the one-shot SRAM tile dump scratch + the dsB index toggle (the 816-col residual localization).
+  static int* g_dmp_dbg = nullptr;
+  const char* dmp_env = std::getenv("MMQ_AB_DBG_DMP");
+  // W42 face-10 (12-03): extended scratch = the SRAM-tile region (16*76 + 16*36)
+  // + one-shot flag (1) + per-lane first-fragment capture (256 * 33).
+  if (dmp_env && !g_dmp_dbg)
+    CUDA_CHECK(hipMalloc(&g_dmp_dbg, (16*76 + 16*36 + 1 + 256*33) * sizeof(int)));
+  static const int dmp_mode_env = [] {
+    const char* e = std::getenv("MLX_MMQ_DSBIDX");
+    return (e && e[0] == 'k' && e[1] == '1') ? 1 : 0;
+  }();  // 1 = the pre-c8e3339 k16 index (a3fix); default 0 = the fix (nanf)
+  args.dbg = dmp_env ? g_dmp_dbg : nullptr;
+  args.dbg_mode = dmp_mode_env;
+  if (dmp_env && g_dmp_dbg)
+    CUDA_CHECK(hipMemsetAsync(g_dmp_dbg + (16*76 + 16*36) * sizeof(int), 0, sizeof(int), stream));  // face-10 one-shot flag
   mul_mat_q_case<GGML_TYPE_Q4_K, GGML_PREC_Q8>(ctx, args, stream);
   hipError_t rc = hipGetLastError();
   if (rc != hipSuccess) {
@@ -1352,6 +1429,21 @@ void mmq_q4k_g64(const void* x, bool x_bf16, const void* w,
     CUDA_CHECK(hipGetLastError());
   }
   stage4k("mmq", hipGetLastError());
+  if (dmp_env && g_dmp_dbg) {
+    const int ndbg = 16*76 + 16*36 + 1 + 256*33;  // W42 face-10 extended layout
+    void* hd = nullptr;
+    if (hipMallocHost(&hd, ndbg * sizeof(int)) == hipSuccess) {
+      hipMemcpyAsync(hd, g_dmp_dbg, ndbg * sizeof(int), hipMemcpyDeviceToHost, stream);
+      hipStreamSynchronize(stream);
+      const char* dd = (dmp_env[0] == '/' || dmp_env[0] == '.') ? dmp_env : ".";
+      char fn[512];
+      snprintf(fn, sizeof(fn), "%s/mmq_dbg-N%dk%d.bin", dd, N, K);
+      FILE* f = fopen(fn, "wb");
+      if (f) { fwrite(hd, 1, ndbg * sizeof(int), f); fclose(f); }
+      fprintf(stderr, "[mmq-dmp] dbg dumped %s mode=%d\n", fn, dmp_mode_env);
+      hipFreeHost(hd);
+    }
+  }
   if (alloc_raw && !from_cache) {
     CUDA_CHECK(hipFree(wq4));
     CUDA_CHECK(hipFree(xq81));
@@ -1449,6 +1541,57 @@ extern "C" const volatile char* mlx_rocm_plan_d_repackcap_canary() {
 }
 
 }  // namespace rocm
+
+// 843: Q4_K shape registry + capture pre-arm. GLOBAL scope on purpose: this merges with the real ::mlx::core::rocm (the qmm.hip g1_gemm_shapes pattern). It must NOT be nested inside the bare shim `namespace rocm` above: that would create rocm::mlx and shadow the `mlx` name for the rest of this file (fix round 3, the build-2 breakage).
+namespace mlx {
+namespace core {
+namespace rocm {
+extern void g1_check_hip(const char* call, hipError_t err,
+                         const char* phase);
+// 843 (fix half (a)): pre-arm + commit the Q4_K scratch class OUTSIDE the
+// capture. For each decode-sized Q4_K shape logged during the eager steps,
+// alloc + memset + free the wq4/xq81 scratch sizes through the async pool
+// path on the prewarm stream (the same driver path the capture step's
+// try_device_alloc takes), then sync: the pool is extended + committed before
+// BeginCapture, so the capture step's first Q4_K GEMM finds its scratch class
+// already present (no first-capture new-allocation path under capture, the
+// r44b park class).
+void g1_prewarm_q4k_scratch(hipStream_t stream) {
+  auto shapes = g1_get_q4k_shapes();
+  bool any = false;
+  for (auto& s : shapes) {
+    if (s.m > 32)
+      continue;
+    const size_t wq4_sz = (size_t)s.n * (size_t)s.k / 256 * 144;
+    const size_t xq81_sz = (size_t)s.m * ((size_t)s.k / 128) * 144;
+    if (wq4_sz == 0 || xq81_sz == 0)
+      continue;
+    void* a = nullptr;
+    void* b = nullptr;
+    hipError_t m1 = hipMallocAsync(&a, wq4_sz, stream);
+    hipError_t m2 =
+        (m1 == hipSuccess) ? hipMallocAsync(&b, xq81_sz, stream) : hipSuccess;
+    g1_check_hip("hipMallocAsync (843 q4k prewarm)",
+                 (m1 == hipSuccess) ? m2 : m1, "843-prewarm");
+    if (m1 == hipSuccess && a) {
+      (void)hipMemsetAsync(a, 0, wq4_sz, stream);
+      (void)hipFreeAsync(a, stream);
+    }
+    if (m2 == hipSuccess && b) {
+      (void)hipMemsetAsync(b, 0, xq81_sz, stream);
+      (void)hipFreeAsync(b, stream);
+    }
+    any = any || (m1 == hipSuccess || m2 == hipSuccess);
+  }
+  if (any) {
+    hipError_t sy = hipStreamSynchronize(stream);
+    g1_check_hip("hipStreamSynchronize (843 q4k prewarm)", sy, "843-prewarm");
+    (void)hipGetLastError();
+  }
+}
+} // namespace rocm
+} // namespace core
+} // namespace mlx
 
 // MmulQGlu (R6 recipe item 1): the GLU-fused mmq variant.
 namespace mlx::core::fast {

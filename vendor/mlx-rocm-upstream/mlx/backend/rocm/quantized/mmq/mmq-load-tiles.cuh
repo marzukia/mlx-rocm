@@ -773,6 +773,13 @@ template <ggml_type type, int J, bool fallback, bool has_fusion> static __device
     constexpr int sram_stride = ggml_cuda_mmq_get_sram_stride(type, J, fallback, GGML_PREC_Q8);
     int   * x_qs = (int   *)  x_tile;
     half2 * x_dm = (half2 *) (x_qs + 2*MMQ_TILE_NE_K);
+    // W42 fix-round 7 (12-03): the root cause is NOT the loader (the as-run
+    // 12-01 RCA misattributed it): the dc40 L3 int4 y-staging tail overflowed
+    // into tile_x rows 0-5 + row-6 cols 0..55 (1152 int4 not divisible by the
+    // 256-thread count; the guard is in mmq.cuh, fix5). The unroll-1 caps +
+    // volatile stores were fix-rounds 1-4 countermeasures - dropped here: the
+    // nanf-era stock loader ran the 773 pp class; volatile cost 33% on the
+    // 27B gate (r47 521 pp).
 #else
     constexpr tile_x_sizes txs = mmq_get_dp4a_tile_x_sizes(GGML_TYPE_Q4_K, I);
     int   * x_qs = (int   *)  x_tile;
@@ -834,10 +841,9 @@ template <ggml_type type, int J, bool fallback, bool has_fusion> static __device
 
             const half2 dm = bxi->dm * make_half2(1.0f, -1.0f);
 
-    #pragma unroll
-            for (int l = 0; l < int(sizeof(int)); ++l) {
+            #pragma unroll
+            for (int l = 0; l < int(sizeof(int)); ++l)
                 x_dm[i*sram_stride + sizeof(int)*ksc + l] = dm*make_half2(sc8[l], m8[l]);
-            }
         }
     }
 #else

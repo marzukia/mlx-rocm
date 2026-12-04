@@ -4442,6 +4442,42 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             (w1fix_m3_env == nullptr) || (w1fix_m3_env[0] != '0');
         bool m3ok = use_qmm_m3 && (bits_ == 4) && (M >= 2) && (M <= 4);
         if (m3ok) {
+          // 843 mr3d (12-03): fault-arg extraction (the n=2253 tail-fault
+          // kernel): every M3 dispatch - all launch pointers + shape.
+          static long g_mr3d_n = 0;
+          fprintf(stderr, "[mr3d] n=%ld x=%p w=%p s=%p b=%p out=%p M=%d "
+                          "N=%d K=%d bias=%d\n",
+                  ++g_mr3d_n, (const void*)x_ptr, (const void*)w_ptr,
+                  (const void*)scales_ptr, (const void*)biases_ptr,
+                  (const void*)out_ptr, (int)M, (int)N, (int)K,
+                  (int)has_bias);
+          // 843 mr3d-pa (12-03): real allocation base/size/type for all 5
+          // launch args + the HBM free at the tail launches (the
+          // fault-offset question + the tail KFD state).
+          if (g_mr3d_n >= 958) {
+            static const char* argn[5] = {"x", "w", "s", "b", "out"};
+            const void* ap[5] = {x_ptr, w_ptr, scales_ptr, biases_ptr,
+                                 out_ptr};
+            for (int pi = 0; pi < 5; pi++) {
+              hipPointerAttribute_t pa;
+              int at = (hipPointerGetAttributes(&pa, ap[pi]) == hipSuccess)
+                           ? (int)pa.type
+                           : -1;
+              void* base = nullptr;
+              size_t asz = 0;
+              hipError_t ra = hipMemGetAddressRange(
+                  &base, &asz, const_cast<void*>(ap[pi]));
+              fprintf(stderr,
+                      "[mr3d-pa] n=%ld %s ptr=%p type=%d range_ok=%d "
+                      "base=%p size=%zu\n",
+                      g_mr3d_n, argn[pi], ap[pi], at,
+                      (int)(ra == hipSuccess), base, asz);
+            }
+            size_t fr = 0, to = 0;
+            (void)hipMemGetInfo(&fr, &to);
+            fprintf(stderr, "[mr3d-pa] n=%ld hbm_free=%zu hbm_total=%zu\n",
+                    g_mr3d_n, fr, to);
+          }
           dim3 m3block(32, 16);
           dim3 m3grid((N + 15) / 16, (M + 3) / 4);
           // F3-M4X B(a): M = 4 x-load prefetch kernel (bf16 only — the

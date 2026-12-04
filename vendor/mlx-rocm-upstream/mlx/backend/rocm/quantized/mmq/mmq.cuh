@@ -13,10 +13,10 @@
 
 typedef void (*ggml_cuda_mmq_load_tiles_t)(const char * __restrict__ x, const char * __restrict__ x_gate, int * x_tile,
     const int kbx0, const int i_max, const int stride);
-typedef void (*ggml_cuda_mmq_vec_dot_t)(const int * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum, const int k00);
+typedef void (*ggml_cuda_mmq_vec_dot_t)(const int * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum, const int k00, int dbg_mode, int * __restrict__ dbg);
 typedef void (*ggml_cuda_mmq_write_back_t)(const float * __restrict__ sum, const int32_t * __restrict__ get_rows_to_sorted,
     float * __restrict__ dst, const float * __restrict__ y_scale, const int stride, const int i_max, const int j_max,
-    const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16);
+    const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16, const bool wb_identity);
 
 enum mmq_q8_1_ds_layout {
     MMQ_Q8_1_DS_LAYOUT_D4,
@@ -468,8 +468,8 @@ static __device__ __forceinline__ void mmq_dst_store(float * __restrict__ dst, c
 template <ggml_type type, int J, bool fallback, ggml_prec prec_src1, bool has_fusion = false> static __device__ __forceinline__ void ggml_cuda_mmq_write_back_dp4a(
         const float * __restrict__ sum, const int32_t * __restrict__ ids_dst, float * __restrict__ dst,
         const float * __restrict__ y_scale, const int stride, const int i_max, const int j_max,
-        const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16) {
-    GGML_UNUSED_VARS(glu_op, glu_limit);
+        const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16, const bool wb_identity) {
+    GGML_UNUSED_VARS(glu_op, glu_limit, wb_identity);
 
     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
     constexpr int nwarps    = ggml_cuda_mmq_get_nthreads(type, J, fallback, prec_src1) / warp_size;
@@ -556,7 +556,7 @@ template<ggml_type type, int J, bool fallback, ggml_prec prec_src1, bool has_fus
 static __device__ __forceinline__ void ggml_cuda_mmq_write_back_mma(
             const float * __restrict__ sum, const int * __restrict__ ids_dst, float * __restrict__ dst,
             const float * __restrict__ y_scale, const int stride, const int i_max, const int j_max,
-            const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16) {
+            const ggml_glu_op glu_op, const float glu_limit, const bool dst_bf16, const bool wb_identity) {
 
 #if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE)
     typedef tile<16, 16, int, DATA_LAYOUT_J_MAJOR> tile_C;
@@ -605,6 +605,9 @@ static __device__ __forceinline__ void ggml_cuda_mmq_write_back_mma(
                     }
                 }
             } else {
+                // W42 lever audit (12-03, build B): the L4 revert (audit bisection) -
+                // the pre-dc40 per-element ids_dst[j]*stride form (the wb_identity
+                // flag stays in the signature, unused in this branch).
                 #pragma unroll
                 for (int l = 0; l < tile_C::ne; ++l) {
                     const int i = i0 + n*tile_C::I + 8*hwb + l;  // m = 8h + l (16 rows per warp)
@@ -626,7 +629,7 @@ static __device__ __forceinline__ void ggml_cuda_mmq_write_back_mma(
     }
 
 
-    GGML_UNUSED_VARS(glu_op, glu_limit);
+    GGML_UNUSED_VARS(glu_op, glu_limit, wb_identity);
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------
@@ -988,7 +991,7 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
         const float * __restrict__ y_scale, const ggml_glu_op glu_op, const float glu_limit,
         const int stride_row_x, const int ncols_y, const int stride_col_dst,
         const int tile_x_max_i, const int tile_y_max_j, const int kb0_start, const int kb0_stop,
-        const bool dst_bf16) {
+        const bool dst_bf16, const bool wb_identity, int dbg_mode, int * __restrict__ dbg) {
     static_assert(!(fixup && has_fusion), "the fused gate/up path does not split K");
     static_assert(!(fallback && has_fusion), "the fused gate/up path needs nrows_x % 128 == 0");
 
@@ -1036,9 +1039,15 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
     constexpr int sz = sizeof(block_q8_1_mmq) / sizeof(int);
 
     for (int kb0 = kb0_start; kb0 < kb0_stop; kb0 += blocks_per_iter) {
+        // W42 lever audit (12-03, build C): the canary block + its sync retired
+        // (audit bisection - the 2 unconditional syncthreads per kb0 iteration
+        // were not in the 2d68ac6e control).
         load_tiles(x, x_gate, tile_x, offset_x + kb0, tile_x_max_i, stride_row_x);
         {
             const int * by0 = y + ncols_y * (kb0 * 2 * MMQ_TILE_Y_K); // P1B6: 144B tile per 128 elems (2 per kb0)
+            // W42 lever audit (12-03, build B): the L3 revert (audit bisection) -
+            // the pre-dc40 scalar global->LDS copy (4608 % 256 == 0, no overflow
+            // possible; the int4 form + the fix5 guard retire together).
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
                 int l = l0 + threadIdx.y*warp_size + threadIdx.x;
@@ -1049,12 +1058,28 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
 
         __syncthreads();
 
-        vec_dot(tile_x, tile_y, sum, 0);
+        // W42 (12-03): one-shot SRAM tile dump (block 0, first kb0, thread 0,0): tile_x rows 0..15 (sram_stride_d int) + tile_y rows 0..15 (MMQ_TILE_Y_K int). Read-only; dbg = nullptr (default) = no-op. Size gate: 16*76 + 16*36 (the Q4_K J=128 class).
+        if (false && dbg && blockIdx.x == 0 && blockIdx.y == 0 && threadIdx.x == 0 && threadIdx.y == 0 && kb0 == kb0_start) {  // W42 build C: dump off (re-arm per T1)
+            const int sram_stride_d = ggml_cuda_mmq_get_sram_stride(type, J, fallback, prec_src1);
+            if (sram_stride_d == 76 && MMQ_TILE_Y_K == 36) {
+                int * dp = dbg;
+#pragma unroll
+                for (int r = 0; r < 16; ++r)
+                    for (int c = 0; c < sram_stride_d; ++c) *dp++ = tile_x[r*sram_stride_d + c];
+#pragma unroll
+                for (int r = 0; r < 16; ++r)
+                    for (int c = 0; c < MMQ_TILE_Y_K; ++c) *dp++ = tile_y[r*MMQ_TILE_Y_K + c];
+            }
+        }
+        vec_dot(tile_x, tile_y, sum, 0, dbg_mode, dbg);
 
         __syncthreads();
 
         {
             const int * by0 = y + ncols_y * ((kb0 * qk / ne_block) * sz + sz);
+            // W42 lever audit (12-03, build B): the L3 revert (audit bisection) -
+            // the pre-dc40 scalar global->LDS copy (4608 % 256 == 0, no overflow
+            // possible; the int4 form + the fix5 guard retire together).
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
                 int l = l0 + threadIdx.y*warp_size + threadIdx.x;
@@ -1065,15 +1090,15 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
 
         __syncthreads();
 
-        vec_dot(tile_x, tile_y, sum, MMQ_TILE_NE_K);
+        vec_dot(tile_x, tile_y, sum, MMQ_TILE_NE_K, dbg_mode, dbg);
 
         __syncthreads();
     }
 
     if (fixup) {
-        write_back(sum, wb_ids, tmp_fixup + blockIdx.x*(J*I), y_scale, I, I, J, glu_op, glu_limit, false);
+        write_back(sum, wb_ids, tmp_fixup + blockIdx.x*(J*I), y_scale, I, I, J, glu_op, glu_limit, false, wb_identity);
     } else {
-        write_back(sum, wb_ids, dst, y_scale, stride_col_dst, tile_x_max_i, tile_y_max_j, glu_op, glu_limit, dst_bf16);
+        write_back(sum, wb_ids, dst, y_scale, stride_col_dst, tile_x_max_i, tile_y_max_j, glu_op, glu_limit, dst_bf16, wb_identity);
     }
 }
 
@@ -1089,7 +1114,7 @@ static __global__ void mul_mat_q(
         const uint3 blocks_per_ne00, const int nrows_x, const int ncols_dst, const int stride_row_x, const int ncols_y, const int stride_col_dst,
         const uint3 channel_ratio, const uint3 nchannels_y, const int stride_channel_x, const int stride_channel_y, const int stride_channel_dst,
         const uint3 sample_ratio, const uint3 nsamples_y, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
-        const uint3 ntx, const bool dst_bf16) {
+        const uint3 ntx, const bool dst_bf16, int dbg_mode, int * __restrict__ dbg) {
 
 #ifdef TURING_MMA_AVAILABLE
     constexpr bool fusion_available = true;
@@ -1201,7 +1226,7 @@ static __global__ void mul_mat_q(
             // row-512 OOB corner; block (0,0) offset 0 stayed clean through AUDIT14-19.
             y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
              glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
-             tile_x_max_i, tile_y_max_j, 0, blocks_per_ne00.z, dst_bf16);
+             tile_x_max_i, tile_y_max_j, 0, blocks_per_ne00.z, dst_bf16, ids_dst == nullptr, dbg_mode, dbg);
         return;
     }
 
@@ -1295,7 +1320,7 @@ static __global__ void mul_mat_q(
         mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
             (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
              glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
-             tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16);
+             tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16, ids_dst == nullptr, dbg_mode, dbg);
 
         kbc += blocks_per_ne00.z;
         kbc -= fastmodulo(kbc, blocks_per_ne00);
@@ -1379,7 +1404,7 @@ static __global__ void mul_mat_q(
     mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
         (x, x_gate, offset_x, y + offset_y, ids_dst_shared, dst + (dst_bf16 ? offset_dst/2 : offset_dst), tmp_fixup, y_scale_tile,
          glu_op, glu_limit, stride_row_x, ncols_y, stride_col_dst,
-         tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16);
+         tile_x_max_i, tile_y_max_j, kb0_start, kb0_stop, dst_bf16, true, dbg_mode, dbg);
 }
 
 template <ggml_type type, int J, bool fallback, ggml_prec prec_src1>
@@ -1388,7 +1413,7 @@ static __global__ void mul_mat_q_stream_k_fixup(
         const int32_t * __restrict__ ids_dst, const int32_t * __restrict__ expert_bounds, float * __restrict__ dst,
         float * __restrict__ tmp_last_tile, const uint3 blocks_per_ne00, const int nrows_x, const int ncols_dst,
         const int stride_col_dst, const uint3 nchannels_y, const int stride_channel_dst, const uint3 nsamples_y,
-        const int stride_sample_dst, const uint3 ntx, const bool dst_bf16) {
+        const int stride_sample_dst, const uint3 ntx, const bool dst_bf16, int dbg_mode, int * __restrict__ dbg) {
     constexpr int warp_size       = ggml_cuda_get_physical_warp_size();
     constexpr int nwarps          = (ggml_cuda_mmq_get_nthreads(type, J, fallback, prec_src1) / 2) / warp_size;
     constexpr int I               = ggml_cuda_mmq_get_I(type, J, fallback, prec_src1);
@@ -1531,6 +1556,8 @@ struct mmq_args {
     int J_best; // Tile width in ne11(dense)/ne12(MoE) direction to use for optimal performance.
     ggml_cuda_mm_fusion_args_device fusion = {}; // gate != nullptr selects the fused gate/up/GLU path
     bool dst_bf16 = false; // AB-PORT-ADAPTATION: PATCH81 field (out is bf16 -> GEMM writes bf16 in place)
+    int dbg_mode = 0; // W42 (12-03): 1 = the pre-c8e3339 k16 dsB index (a3fix behavior); 0 = the k01/QI8_1 fix (nanf behavior)
+    int * dbg = nullptr; // W42 (12-03): the one-shot SRAM tile dump scratch (nullptr = off)
 };
 
 static size_t mmq_get_nbytes_shared(const ggml_cuda_mmq_config & config, const int cc) {
@@ -1585,7 +1612,7 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
              blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.ncols_y, args.nrows_dst,
              channel_ratio_fd, nchannels_y_fd, args.stride_channel_x, args.stride_channel_y, args.stride_channel_dst,
              sample_ratio_fd, nsamples_y_fd, args.stride_sample_x, args.stride_sample_y, args.stride_sample_dst,
-             ntx_fd, args.dst_bf16);
+             ntx_fd, args.dst_bf16, args.dbg_mode, args.dbg);
         if constexpr (type == GGML_TYPE_Q4_K) {
             hipError_t lrc = hipGetLastError();
             if (lrc != hipSuccess) fprintf(stderr, "[stage4k] mmq-launch rc=%d\n", (int)lrc);
@@ -1620,7 +1647,7 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
          blocks_per_ne00_fd, args.nrows_x, args.ncols_dst, args.stride_row_x, args.ncols_y, args.nrows_dst,
          channel_ratio_fd, nchannels_y_fd, args.stride_channel_x, args.stride_channel_y, args.stride_channel_dst,
          sample_ratio_fd, nsamples_y_fd, args.stride_sample_x, args.stride_sample_y, args.stride_sample_dst,
-         ntx_fd, args.dst_bf16);
+         ntx_fd, args.dst_bf16, args.dbg_mode, args.dbg);
 
     if (!fixup_needed) {
         return;
@@ -1630,7 +1657,7 @@ static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & a
     mul_mat_q_stream_k_fixup<type, J, fallback, prec_src1><<<block_nums_fixup, block_dims_fixup, 0, stream>>>
         (args.ids_dst, args.expert_bounds, args.dst, tmp_fixup.ptr, blocks_per_ne00_fd, args.nrows_x, args.ncols_dst,
          args.nrows_dst, nchannels_y_fd, args.stride_channel_dst, nsamples_y_fd, args.stride_sample_dst,
-         ntx_fd, args.dst_bf16);
+         ntx_fd, args.dst_bf16, args.dbg_mode, args.dbg);
 }
 
 template <ggml_type type, bool fallback, ggml_prec prec_src1, bool has_fusion>
