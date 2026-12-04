@@ -489,4 +489,264 @@ qmv_rows_msg_m4u_kernel(
   }
 }
 
+
+// M4W64 (op goal 12-04, rebuild leg variant 2, per the 09:4xZ ruling):
+// the base msg morphology with the 2x-16B-load K chunk and NO hoisted
+// state (the variant-1 m4u failure mode - the pre-loop wv_c/s_c/b_c
+// arrays + conditional advance - avoided). Each loop iteration merges
+// TWO base k-iterations for the lane: the lane's two chunks (kA = the
+// base iteration 2p chunk, kB = the base iteration 2p+1 chunk, 2048 K
+// values apart) are loaded as two independent 16B weight loads per
+// column BEFORE the MAC, doubling the in-flight DRAM loads per body.
+// The per-lane GROUP ASSIGNMENT is the base kernel's verbatim: lane l
+// handles base groups {32p+l, 32(p+1)+l, ...} in the base's ascending
+// order, each group a separate `acc += s*la + b*lx` update (the same
+// two updates the base runs as its two sequential k-iterations), so the
+// per-lane partial sums - and the final 5-stage shfl tree - are
+// bit-identical to the base kernel: the rows_msg trajectory is preserved
+// (the 2e1ae0f1 identity class is the contract gate, not just t/s).
+// K % (2*32*WPER) != 0 tail = one base iteration, the base body
+// verbatim. M = 4 (the decode verify shape), 4-bit, K % 32 == 0.
+// OPT-IN: MLX_ROCM_QMV_ROWS_M4W64=1 (DEFAULT OFF - base kernel
+// verbatim when unset).
+template <typename T, typename ScaleT, int GROUP_SIZE, int BITS>
+__global__ void __launch_bounds__(192)
+qmv_rows_msg_m4w64_kernel(
+    const T* __restrict__ x,           // [M, K]
+    const uint8_t* __restrict__ w,     // [N, K*BITS/8] packed
+    const ScaleT* __restrict__ scales, // [N, K/GROUP_SIZE]
+    const ScaleT* __restrict__ biases, // [N, K/GROUP_SIZE] or nullptr
+    T* __restrict__ out,               // [M, N]
+    int M,
+    int N,
+    int K,
+    bool has_bias) {
+  constexpr int MAXM = 4;
+  constexpr int BN = 4;
+  constexpr int WARPS = 6;
+  constexpr int WPER = 128 / BITS;   // 32 (the base chunk)
+  constexpr int EPU = 16 / (int)sizeof(T);
+  constexpr int NLOAD = WPER * (int)sizeof(T) / 16;  // 2 (bf16)
+  const int lane = threadIdx.x & 31;
+  const int wid = threadIdx.x >> 5;
+  const int col0 = blockIdx.x * (WARPS * BN) + wid * BN;
+  const int ng = (K + GROUP_SIZE - 1) / GROUP_SIZE;
+  const int row_bytes = (K * BITS) / 8;
+  const int kstep = 32 * WPER;          // 1024 (the base iteration stride)
+  const int kpairs = K / (2 * kstep);   // full base-iteration pairs
+  float acc[MAXM][BN];
+#pragma unroll
+  for (int m = 0; m < MAXM; ++m)
+#pragma unroll
+    for (int c = 0; c < BN; ++c)
+      acc[m][c] = 0.0f;
+  for (int p = 0; p < kpairs; ++p) {
+    // The pair's two base iterations: kA = base 2p, kB = base 2p+1.
+    // Both chunks' weight loads (+ scales/biases) are issued BEFORE the
+    // MAC (the doubled in-flight DRAM loads; no hoisted loop state -
+    // the loads live in this body and are consumed in this body).
+    const int kA = (2 * p) * kstep + lane * WPER;
+    const int kB = (2 * p + 1) * kstep + lane * WPER;
+    uint4 wA[BN], wB[BN];
+    float sA[BN], bA[BN], sB[BN], bB[BN];
+#pragma unroll
+    for (int c = 0; c < BN; ++c) {
+      const int col = col0 + c;
+      if (col >= N)
+        continue;
+      const int gA = kA / GROUP_SIZE;
+      const int gB = kB / GROUP_SIZE;
+      sA[c] = load_scale_value<ScaleT, GROUP_SIZE, true>(
+          scales[static_cast<size_t>(col) * ng + gA]);
+      bA[c] = has_bias ? static_cast<float>(biases[static_cast<size_t>(col) * ng + gA]) : 0.0f;
+      sB[c] = load_scale_value<ScaleT, GROUP_SIZE, true>(
+          scales[static_cast<size_t>(col) * ng + gB]);
+      bB[c] = has_bias ? static_cast<float>(biases[static_cast<size_t>(col) * ng + gB]) : 0.0f;
+      wA[c] = *reinterpret_cast<const uint4*>(
+          &w[static_cast<size_t>(col) * row_bytes + (kA * BITS) / 8]);
+      wB[c] = *reinterpret_cast<const uint4*>(
+          &w[static_cast<size_t>(col) * row_bytes + (kB * BITS) / 8]);
+    }
+    for (int m = 0; m < MAXM; ++m) {
+      if (m >= M)
+        break;
+      // Chunk A: the base body over kA (x load, cvt, lx, MAC).
+      {
+        float xn[WPER];
+        const T* xp = &x[static_cast<size_t>(m) * K + kA];
+        uint4 v4[8];
+#pragma unroll
+        for (int q = 0; q < NLOAD; ++q)
+          v4[q] = *reinterpret_cast<const uint4*>(xp + q * EPU);
+        const T* px = reinterpret_cast<const T*>(v4);
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          xn[j] = static_cast<float>(px[j]);
+        float lx = 0.0f;
+        if (has_bias) {
+#pragma unroll
+          for (int j = 0; j < WPER; ++j)
+            lx += xn[j];
+        }
+#pragma unroll
+        for (int c = 0; c < BN; ++c) {
+          const int col = col0 + c;
+          if (col >= N)
+            continue;
+          const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wA[c]);
+          uint32_t ws[4];
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+            ws[q] = wp[q];
+          float la = 0.0f;
+          if constexpr (BITS == 4) {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 8; ++j)
+                la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+          } else {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 4; ++j)
+                la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+          }
+          acc[m][c] += sA[c] * la + bA[c] * lx;
+        }
+      }
+      // Chunk B: the base body over kB - the second acc update the base
+      // kernel runs as its next sequential k-iteration.
+      {
+        float xn[WPER];
+        const T* xp = &x[static_cast<size_t>(m) * K + kB];
+        uint4 v4[8];
+#pragma unroll
+        for (int q = 0; q < NLOAD; ++q)
+          v4[q] = *reinterpret_cast<const uint4*>(xp + q * EPU);
+        const T* px = reinterpret_cast<const T*>(v4);
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          xn[j] = static_cast<float>(px[j]);
+        float lx = 0.0f;
+        if (has_bias) {
+#pragma unroll
+          for (int j = 0; j < WPER; ++j)
+            lx += xn[j];
+        }
+#pragma unroll
+        for (int c = 0; c < BN; ++c) {
+          const int col = col0 + c;
+          if (col >= N)
+            continue;
+          const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wB[c]);
+          uint32_t ws[4];
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+            ws[q] = wp[q];
+          float la = 0.0f;
+          if constexpr (BITS == 4) {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 8; ++j)
+                la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+          } else {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 4; ++j)
+                la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+          }
+          acc[m][c] += sB[c] * la + bB[c] * lx;
+        }
+      }
+    }
+  }
+  // Tail: the leftover single base iteration (K % (2*kstep) != 0), the
+  // base body verbatim.
+  {
+    const int kT = (2 * kpairs) * kstep + lane * WPER;
+    if (kT < K) {
+      const int gT = kT / GROUP_SIZE;
+      uint4 wT[BN];
+      float sT[BN], bT[BN];
+#pragma unroll
+      for (int c = 0; c < BN; ++c) {
+        const int col = col0 + c;
+        if (col >= N)
+          continue;
+        sT[c] = load_scale_value<ScaleT, GROUP_SIZE, true>(
+            scales[static_cast<size_t>(col) * ng + gT]);
+        bT[c] = has_bias ? static_cast<float>(biases[static_cast<size_t>(col) * ng + gT]) : 0.0f;
+        wT[c] = *reinterpret_cast<const uint4*>(
+            &w[static_cast<size_t>(col) * row_bytes + (kT * BITS) / 8]);
+      }
+      for (int m = 0; m < MAXM; ++m) {
+        if (m >= M)
+          break;
+        float xn[WPER];
+        const T* xp = &x[static_cast<size_t>(m) * K + kT];
+        uint4 v4[8];
+#pragma unroll
+        for (int q = 0; q < NLOAD; ++q)
+          v4[q] = *reinterpret_cast<const uint4*>(xp + q * EPU);
+        const T* px = reinterpret_cast<const T*>(v4);
+#pragma unroll
+        for (int j = 0; j < WPER; ++j)
+          xn[j] = static_cast<float>(px[j]);
+        float lx = 0.0f;
+        if (has_bias) {
+#pragma unroll
+          for (int j = 0; j < WPER; ++j)
+            lx += xn[j];
+        }
+#pragma unroll
+        for (int c = 0; c < BN; ++c) {
+          const int col = col0 + c;
+          if (col >= N)
+            continue;
+          const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wT[c]);
+          uint32_t ws[4];
+#pragma unroll
+          for (int q = 0; q < 4; ++q)
+            ws[q] = wp[q];
+          float la = 0.0f;
+          if constexpr (BITS == 4) {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 8; ++j)
+                la += xn[q * 8 + j] * static_cast<float>((ws[q] >> (4 * j)) & 0xF);
+          } else {
+#pragma unroll
+            for (int q = 0; q < 4; ++q)
+#pragma unroll
+              for (int j = 0; j < 4; ++j)
+                la += xn[q * 4 + j] * static_cast<float>((ws[q] >> (8 * j)) & 0xFF);
+          }
+          acc[m][c] += sT[c] * la + bT[c] * lx;
+        }
+      }
+    }
+  }
+  // Same 5-stage shfl_down reduction + T cast as the base kernel.
+  for (int m = 0; m < MAXM; ++m) {
+    if (m >= M)
+      break;
+#pragma unroll
+    for (int c = 0; c < BN; ++c) {
+      const int col = col0 + c;
+      if (col >= N)
+        continue;
+      float a = acc[m][c];
+#pragma unroll
+      for (int o = 16; o > 0; o >>= 1)
+        a += __shfl_down(a, o);
+      if (lane == 0)
+        out[static_cast<size_t>(m) * N + col] = static_cast<T>(a);
+    }
+  }
+}
+
 } // namespace mlx::core::rocm

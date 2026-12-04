@@ -4390,6 +4390,34 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
 #undef LAUNCH_QMV_ROWS_MSG_M4U
           return;
         }
+        // M4W64 (op goal 12-04, rebuild leg variant 2): the 2x-16B-load
+        // K-chunk variant at M = 4 - no hoisted state, the per-lane
+        // group assignment is the base kernel's verbatim (the 2e1ae0f1
+        // rows_msg trajectory is the contract gate). Opt-in:
+        // MLX_ROCM_QMV_ROWS_M4W64=1 (DEFAULT OFF). The 6-wave / 24-col
+        // grid = the base launch geometry (launch_bounds(192) matches).
+        static bool m4w64_on =
+            (std::getenv("MLX_ROCM_QMV_ROWS_M4W64") != nullptr);
+        if (m4w64_on && M == 4 && bits_ == 4) {
+#define LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, GS)                              \
+  enc.add_kernel_node(                                                    \
+      &rocm::qmv_rows_msg_m4w64_kernel<TT, ST, GS, 4>,                   \
+      dim3((N + 23) / 24, 1), dim3(192), 0u,                             \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                   \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_M4W64_GS(TT, ST)                               \
+  do {                                                                     \
+    if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 32); }     \
+    else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 64); } \
+    else { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 128); }                     \
+  } while (0)
+          if (x.dtype() == bfloat16) { LAUNCH_QMV_ROWS_MSG_M4W64_GS(hip_bfloat16, hip_bfloat16); }
+          else if (x.dtype() == float32) { LAUNCH_QMV_ROWS_MSG_M4W64_GS(float, float); }
+          else { LAUNCH_QMV_ROWS_MSG_M4W64_GS(__half, __half); }
+#undef LAUNCH_QMV_ROWS_MSG_M4W64_GS
+#undef LAUNCH_QMV_ROWS_MSG_M4W64
+          return;
+        }
         if (x.dtype() == bfloat16) {
           if (bits_ == 4) { LAUNCH_QMV_ROWS_MSG_GS(hip_bfloat16, hip_bfloat16, 4); }
           else { LAUNCH_QMV_ROWS_MSG_GS(hip_bfloat16, hip_bfloat16, 8); }
