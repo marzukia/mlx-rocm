@@ -12,6 +12,7 @@
 #include "mlx/backend/common/buffer_cache.h"
 
 #include <deque>
+#include <unordered_map>
 #include <mutex>
 #include <unordered_set>
 #include <utility>
@@ -42,6 +43,9 @@ struct RocmBuffer {
   // fallback (async pool failed to extend); free must use hipFree,
   // not hipFreeAsync (pool-memory-only).
   bool sync_alloc;
+  // STATIC LAYOUT: the pass-trace malloc index this buffer belongs to
+  // (-1 = not traced). Set at handout (pool + arena paths), read at free.
+  int64_t sl_idx{-1};
 };
 
 // ---------------------------------------------------------------------------
@@ -53,6 +57,9 @@ class SmallSizePool {
   union Block {
     Block* next;
     RocmBuffer buf;
+    // RocmBuffer carries an NSDMI (sl_idx); without a user-provided ctor
+    // the implicit default ctor is deleted and new Block[N] fails.
+    Block() : next(nullptr) {}
   };
 
   Block* buffer_{nullptr};
@@ -83,6 +90,14 @@ struct DecodeArena {
   bool base_host{false};
   size_t offset{0};
   bool active{false};
+  // 843 R3b (12-03): true inside the BeginCapture..EndCapture window.
+  // In-capture mallocs carve even when untraced (a raw pool hipMalloc
+  // in-capture is the 900 class).
+  bool capture_active{false};
+  // 843 R3b (12-03): retired arena bases. Re-allocation RETIRES the old
+  // base (it may hold live carve-outs) instead of freeing it; freed at
+  // the next reallocation or process exit (hipFinalize).
+  std::vector<std::pair<void*, size_t>> retired;
   bool overflowed{false};
   int device{-1};
   std::deque<RocmBuffer> wrappers;
@@ -106,6 +121,27 @@ struct DecodeArena {
   int current_key{-1};  // the class whose step is allocating (the cross-key boundary guard)
   bool slots_allocated{false};  // the shared slot region (6 wrappers: value 0-3 + zero + token) has been allocated in this base's history
 
+  // STATIC LAYOUT (B-substrate in-pass reclaim, ruling bjZGS08rUHEB):
+  // MLX_ROCM_STATIC_LAYOUT=1. Eager steps of the prefill classes trace the
+  // pass's malloc/free sequence (Trace); the capture step interval-allocates
+  // it into fixed arena slots and capture/replay force the Nth malloc to
+  // slot N (Layout) - residency = max liveness, no address drift, no exec
+  // refresh. A slot miss (malloc-order divergence) sets overflowed -> the
+  // pilot's cooldown + re-trace fail-safe.
+  enum class LayoutMode { Off, Trace, Layout };
+  LayoutMode layout_mode{LayoutMode::Off};
+  bool trace_open{false};
+  std::vector<int> t_alloc;    // global event seq per malloc (Trace)
+  int t_global_seq{0};         // global event counter (malloc + free)
+  std::vector<size_t> t_sizes; // malloc order (Trace)
+  std::vector<int> t_free;     // free global-seq per malloc, -1 = alive at pass end (Trace)
+  std::vector<size_t> layout_offsets;  // pass malloc index -> arena offset (Layout)
+  std::vector<size_t> layout_aligned;  // pass malloc index -> aligned size (Layout)
+  size_t layout_prefix{0};    // arena offset where the layout slots start (after the slot region) (Layout)
+  size_t layout_slot_base{0}; // next_wrapper value at arm time (the slot-region malloc count) (Layout)
+  size_t layout_peak{0};      // computed layout high-water (the arena need)
+  bool layout_valid{false};   // an offsets table is ready for the next capture
+
   bool contains(const void* p) const {
     return base && p >= base && p < static_cast<const char*>(base) + capacity;
   }
@@ -119,6 +155,9 @@ class RocmAllocator : public allocator::Allocator {
  public:
   Buffer malloc(size_t size) override;
   Buffer malloc_async(size_t size, int device, void* stream);
+  // STATIC LAYOUT: the malloc body; sl_idx = the pass-trace index for
+  // this malloc (-1 = not traced; the caller passes the trace result).
+  Buffer malloc_impl(size_t size, int device, void* stream, int64_t sl_idx);
   void free(Buffer buffer) override {
     free(buffer, /*force=*/false);
   }
@@ -158,6 +197,18 @@ class RocmAllocator : public allocator::Allocator {
     return decode_arena_.contains(p);
   }
   bool decode_arena_begin(size_t capacity, int device, void* stream);
+  void decode_arena_capture_set(bool on);  // 843 R3b: capture window flag
+  // STATIC LAYOUT (see DecodeArena::LayoutMode).
+  int64_t sl_trace_malloc(size_t size);   // record a pass malloc (pool or arena); -1 if not tracing
+  void sl_trace_begin();                  // open the trace window for an eager step (resets the buffers)
+  void sl_trace_end();                    // close the window (keeps the buffers)
+  bool sl_layout_compute();               // Trace -> offsets + peak (host-side first-fit); sets layout_valid
+  void sl_layout_arm();                   // Layout mode live: slots start after the slot region
+  void sl_layout_release();               // Layout mode off (the next step re-arms or traces)
+  void sl_layout_reset();                 // clear offsets (a divergence: re-trace, recompute)
+  size_t sl_peak() const {
+    return decode_arena_.layout_peak;
+  }
   void decode_arena_reset();
   void decode_arena_freeze_floor();
   void decode_arena_reset_to_floor();
@@ -196,6 +247,7 @@ class RocmAllocator : public allocator::Allocator {
     void* data{nullptr};  // device data pointer (buf wraps the RocmBuffer; ptr() is the wrapper, data is the kernel-facing VA)
   };
   DecodeValueSlot decode_value_slot(int index);
+  void decode_slots_prewarm();  // 843 R3c: pre-arm slots before BeginCapture
   void decode_arena_reserve_wrappers(size_t n);
   // A persistent 8-byte device buffer holding 0, for the dynamic-copy "missing offset" case in decode mode: a per-step malloc + memset would shift the arena layout (and add a node), breaking the replay step's stable addresses. Zeroed once per arena incarnation.
   DecodeValueSlot decode_zero_slot();
@@ -278,7 +330,8 @@ class RocmAllocator : public allocator::Allocator {
   RocmAllocator();
   friend RocmAllocator& allocator();
 
-  RocmBuffer* arena_alloc(size_t size);
+  RocmBuffer* arena_alloc(size_t size, int64_t sl_idx = -1,
+                          bool slot_carve = false);
   // A new arena session (see the implementation note in allocator.cpp); the
   // caller holds mutex_.
   void decode_arena_session_reset(bool base_reallocated);

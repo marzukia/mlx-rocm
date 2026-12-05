@@ -126,7 +126,7 @@ static constexpr __host__ __device__ ggml_cuda_mmq_config ggml_cuda_mmq_get_conf
     CASE(GGML_TYPE_Q4_K, 256, 2, 128,  80, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
     CASE(GGML_TYPE_Q4_K, 256, 2, 128,  96, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
     CASE(GGML_TYPE_Q4_K, 256, 2, 128, 112, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
-    CASE(GGML_TYPE_Q4_K, 256, 2, 128, 128, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);
+    CASE(GGML_TYPE_Q4_K, 256, 2, 64, 128, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, false);  // FAST-PATH candB (cloudy-approved scope 12-05; ROW FIX 12-05): halve I 128->64 on the IN-USE fallback=false row to cut smem 57856 -> ~28928 (<= 32768) -> occupancy 2 (the verify GEMM was LDS-bound to 1 block/CU). Row 121 (fallback=TRUE) was the WRONG row - the first apply never took effect (in-use dispatch = fallback=false, commit 0e87113 + the cfgq4k I=128 face). stream_k REVERTED true->false (the working form; the ee1efcf stream_k=true re-test = REFUTED 12-05: lib10 456.5 = 0.58x, decider AMBIGUOUS). Decider FIRST: prove occupancy=2 by launch geometry (nbytes <= 32768 + nty/ntx) before the face. Pre-reg (verdict-first, target 63.19): face >= 63.19 = 90% MET / 60-63.19 partial / <60 lose; identity + cfgq4k n=2000 carry.
 
     CASE(GGML_TYPE_Q5_K, 128, 2,  64,  16, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, true);
     CASE(GGML_TYPE_Q5_K, 128, 2,  64,  32, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_1, MMQ_ITER_K, false, true);

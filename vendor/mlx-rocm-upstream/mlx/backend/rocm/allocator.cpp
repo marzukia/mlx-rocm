@@ -26,6 +26,13 @@
 // B97-HBMFIX diagnostics: live-buffer size histogram (debug only).
 static std::map<size_t, long> g_live_hist;
 static std::mutex g_live_mu;
+
+// STATIC LAYOUT (B-substrate in-pass reclaim): env gate.
+static bool g_sl_on = [] {
+  const char* e = getenv("MLX_ROCM_STATIC_LAYOUT");
+  return e != nullptr && e[0] == '1';
+}();
+
 static inline void dbg_live_add(size_t size, long delta) {
   if (!getenv("MLX_WORKER_DEBUG"))
     return;
@@ -357,6 +364,8 @@ RocmBuffer* SmallSizePool::malloc() {
   b->buf.host_shadow = nullptr;
   b->buf.host_dirty = false;
   b->buf.alloc_stream = nullptr;
+  // STATIC LAYOUT: a recycled block owes no stale trace index.
+  b->buf.sl_idx = -1;
   return &b->buf;
 }
 
@@ -567,23 +576,31 @@ Buffer RocmAllocator::malloc(size_t size) {
         "Cannot allocate ROCm memory: no ROCm-capable device detected. "
         "Please use CPU backend instead.");
   }
-  if (decode_arena_.active && size > 0) {
-    std::lock_guard lock(mutex_);
-    if (RocmBuffer* b = arena_alloc(size)) {
-      return Buffer{b};
-    }
-  }
-  return malloc_async(size, /*device=*/-1, /*stream=*/nullptr);
+  return malloc_impl(size, /*device=*/-1, /*stream=*/nullptr,
+                     sl_trace_malloc(size));
 }
 
 // CUDA malloc_async — mirrored with hip names.
 Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
+  return malloc_impl(size, device, stream_v, sl_trace_malloc(size));
+}
+
+Buffer RocmAllocator::malloc_impl(size_t size, int device, void* stream_v,
+                                  int64_t sl_idx) {
   if (decode_arena_.active && size > 0) {
     std::lock_guard lock(mutex_);
-    if (RocmBuffer* b = arena_alloc(size)) {
-      return Buffer{b};
+    // 843 R3b: a pass-gate rejection (untraced + not in-capture + not
+    // layout) is not an overflow - skip arena_alloc + the fallback log
+    // (it was thousands of lines per load, mislabeling the gate).
+    const bool gated =
+        decode_arena_.layout_mode != DecodeArena::LayoutMode::Layout &&
+        sl_idx < 0 && !decode_arena_.capture_active;
+    if (!gated) {
+      if (RocmBuffer* b = arena_alloc(size, sl_idx)) {
+        return Buffer{b};
+      }
+      fprintf(stderr, "[g1t] arena fallback (overflow) size=%zu\n", size);
     }
-    fprintf(stderr, "[g1t] arena fallback (overflow) size=%zu\n", size);
   }
 
   if (size == 0) {
@@ -697,24 +714,39 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
             }
           }
         }
+        // A3FIX-KFD-GATE (W42 face 5, 2026-12-03): the over>0 policy is
+        // KFD-blind (r44a: over=-6.4 GB while hbm_free=1.09 GB at death,
+        // 3.65 GB cache unreleased -> the GDN gate-prep launch OOM(2)).
+        // Read the actual KFD free every alloc and release the cache to a
+        // low-water mark (2 GB or 10% of total) when KFD is low, in addition
+        // to the policy headroom gate.
+        size_t _ff = 0, _tt = 0;
+        (void)hipMemGetInfo(&_ff, &_tt);
+        const size_t kfd_low_water = std::max<size_t>(2ull << 30, _tt / 10);
         if (getenv("MLX_WORKER_DEBUG")) {
-          size_t _ff = 0, _tt = 0;
-          (void)hipMemGetInfo(&_ff, &_tt);
           fprintf(stderr,
               "[worker] RECLAIM over=%ld cache=%zu active=%zu peak=%zu "
-              "hbm_free=%zu hbm_total=%zu arena=%zu\n",
+              "hbm_free=%zu hbm_total=%zu lowwater=%zu arena=%zu\n",
               (long)over, get_cache_memory(), get_active_memory(),
-              peak_memory_, _ff, _tt, decode_arena_.capacity);
+              peak_memory_, _ff, _tt, kfd_low_water,
+              decode_arena_.capacity);
         }
-        if (over > 0 && get_cache_memory() > 0) {
+        const int64_t kfd_over =
+            (static_cast<int64_t>(kfd_low_water) > static_cast<int64_t>(_ff))
+                ? static_cast<int64_t>(kfd_low_water) - static_cast<int64_t>(_ff)
+                : 0;
+        if ((over > 0 || kfd_over > 0) && get_cache_memory() > 0) {
           // free_ callback → free_rocm_buffer → hipFreeAsync when pool path.
           if (getenv("MLX_WORKER_DEBUG")) {
-            fprintf(stderr, "[worker] RECLAIM over=%ld cache=%zu\n",
-                    (long)over, get_cache_memory());
+            fprintf(stderr,
+                "[worker] RECLAIM fire over=%ld kfd_over=%ld cache=%zu\n",
+                (long)over, (long)kfd_over, get_cache_memory());
           }
-          buffer_cache_.release_cached_buffers(static_cast<size_t>(over));
+          buffer_cache_.release_cached_buffers(
+              static_cast<size_t>(std::max<int64_t>(over, kfd_over)));
         }
       };
+
 
       lock.lock();
       reclaim(size);
@@ -800,6 +832,7 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
   active_memory_ += buf->size;
   dbg_live_add(buf->size, +1);
   peak_memory_ = std::max(active_memory_, peak_memory_);
+  buf->sl_idx = sl_idx;
   // No eager max_pool_size_ trim here — that was the free/alloc storm.
   // clear_cache() / set_cache_limit() still shrink explicitly.
   return Buffer{buf};
@@ -894,6 +927,16 @@ void RocmAllocator::free(Buffer buffer, bool force) {
   if (buf->size == 0) {
     delete buf;
     return;
+  }
+  // STATIC LAYOUT: record the free order for the traced window (pool and
+  // arena buffers alike; sl_idx == -1 is not traced).
+  if (g_sl_on && buf->sl_idx >= 0) {
+    std::lock_guard lock(mutex_);
+    auto& a = decode_arena_;
+    if (a.trace_open && static_cast<size_t>(buf->sl_idx) < a.t_free.size() &&
+        a.t_free[buf->sl_idx] < 0) {
+      a.t_free[buf->sl_idx] = a.t_global_seq++;
+    }
   }
   if (buf->data && decode_arena_.contains(buf->data)) {
     // Arena window check: the HBM is arena-owned (never freed here).
@@ -1001,12 +1044,71 @@ size_t RocmAllocator::size(Buffer buffer) const {
 
 // --- Decode arena (graph decode only; not used by CUDA or train default) ----
 
-RocmBuffer* RocmAllocator::arena_alloc(size_t size) {
+RocmBuffer* RocmAllocator::arena_alloc(size_t size, int64_t sl_idx,
+                                        bool slot_carve) {
   auto& a = decode_arena_;
   if (!a.active || !a.base || size == 0) {
     return nullptr;
   }
+  // 843 R3+R3b (12-03): carve only PASS mallocs unless in-capture.
+  // Load-time mallocs (weights, GDN conv-state) arrive with sl_idx < 0
+  // while layout_mode == Off and the stream is NOT capturing; they are
+  // unified-pool buffers and must survive the arena re-allocation
+  // (carving them was the 843 tail UAF: the doubling hipFree of the old
+  // base killed the terminal weights, face 7). In-capture mallocs still
+  // carve: a raw pool hipMalloc in-capture is the 900 class
+  // (hipErrorStreamCaptureUnsupported - the arming small-step 40MB GDN
+  // out_proj materialization, face 8); the carve needs no hip call, and
+  // any persistent in-capture materialization survives via the
+  // retired-base fallback in decode_arena_begin.
+  if (a.layout_mode != DecodeArena::LayoutMode::Layout && sl_idx < 0 &&
+      !a.capture_active && !slot_carve) {
+    return nullptr;
+  }
   size_t aligned = (size + 255) & ~size_t(255);
+  // STATIC LAYOUT: the Nth pass malloc gets its pre-assigned slot (no bump,
+  // no free-list - the liveness layout already assigned disjoint slots).
+  // Mallocs before layout_slot_base are the slot-region allocations (the
+  // 6 value/zero/token slots + idx materialization) and bump normally.
+  if (a.layout_mode == DecodeArena::LayoutMode::Layout) {
+    size_t idx = a.next_wrapper - a.layout_slot_base;
+    if (idx >= a.layout_offsets.size() ||
+        a.layout_prefix + a.layout_offsets[idx] + aligned > a.capacity) {
+      a.overflowed = true;
+      static std::atomic<int> n_sl{0};
+      int n = n_sl.fetch_add(1) + 1;
+      if (n <= 16) {
+        fprintf(stderr,
+                "[sl] slot-miss #d: wrapper=%zu idx=%zu n_slots=%zu "
+                "prefix=%zu off=%zu aligned=%zu cap=%zu\n",
+                n, a.next_wrapper, idx, a.layout_offsets.size(),
+                a.layout_prefix,
+                idx < a.layout_offsets.size() ? a.layout_offsets[idx] : 0,
+                aligned, a.capacity);
+      }
+      return nullptr;
+    }
+    RocmBuffer* rb;
+    if (a.next_wrapper < a.wrappers.size()) {
+      rb = &a.wrappers[a.next_wrapper];
+    } else {
+      a.wrappers.emplace_back();
+      rb = &a.wrappers.back();
+    }
+    a.next_wrapper++;
+    size_t off = a.layout_prefix + a.layout_offsets[idx];
+    rb->data = static_cast<char*>(a.base) + off;
+    rb->size = size;
+    rb->is_managed = true;
+    rb->device = -1;
+    rb->host_backed = a.base_host;
+    rb->host_shadow = nullptr;
+    rb->host_dirty = false;
+    rb->alloc_stream = nullptr;
+    rb->sl_idx = -1;
+    a.high_water = std::max(a.high_water, off + aligned);
+    return rb;
+  }
   if (a.offset + aligned > a.capacity) {
     a.overflowed = true;
     {
@@ -1036,6 +1138,7 @@ RocmBuffer* RocmAllocator::arena_alloc(size_t size) {
   rb->host_shadow = nullptr;
   rb->host_dirty = false;
   rb->alloc_stream = nullptr;
+  rb->sl_idx = sl_idx;
   a.offset += aligned;
   a.high_water = std::max(a.high_water, a.offset);
   // Cross-key boundary guard (multi-class decode arena): this step's class
@@ -1071,10 +1174,25 @@ bool RocmAllocator::decode_arena_begin(
   std::lock_guard lock(mutex_);
   bool base_reallocated = false;
   if (!decode_arena_.base || decode_arena_.capacity < capacity) {
+    // 843 R3b (12-03): free the PREVIOUSLY-retired bases first - two
+    // reallocations apart, with the gd_step_prepare stream sync covering
+    // all work in between: their carve-outs are dead by construction.
+    for (auto& rb : decode_arena_.retired) {
+      hipError_t rf = hipFree(rb.first);
+      g1_check_hip("hipFree (decode_arena_begin, retired)", rf);
+      active_memory_ -= rb.second;
+    }
+    decode_arena_.retired.clear();
     if (decode_arena_.base) {
-      hipError_t af = hipFree(decode_arena_.base);
-      g1_check_hip("hipFree (decode_arena_begin, reallocate)", af);
-      active_memory_ -= decode_arena_.capacity;
+      // 843 R3b (12-03): RETIRE the old base, do not free it. The old
+      // base may hold LIVE carve-outs (persistent weights materialized
+      // in-capture; the contains() free-path no-op keeps them
+      // arena-owned). Freeing it here was the 843 tail UAF (face 7: the
+      // terminal M3 read a weight carved in the freed old arena). Freed
+      // at the next reallocation or process exit (hipFinalize).
+      // active_memory_ unchanged (the retired HBM is still in use).
+      decode_arena_.retired.emplace_back(decode_arena_.base,
+                                         decode_arena_.capacity);
       decode_arena_.base = nullptr;
       decode_arena_.capacity = 0;
     }
@@ -1101,6 +1219,12 @@ bool RocmAllocator::decode_arena_begin(
   return true;
 }
 
+void RocmAllocator::decode_arena_capture_set(bool on) {
+  std::lock_guard lock(mutex_);
+  decode_arena_.capture_active = on;
+  fprintf(stderr, "[g1t] capture-active=%d\n", on ? 1 : 0);
+}
+
 // A new arena session (begin without a reallocation after a deferred
 // teardown, or a full reset): the slot wrappers are reclaimed with the
 // reset; their pinned host buffers are freed so the next session's slots
@@ -1111,6 +1235,23 @@ bool RocmAllocator::decode_arena_begin(
 // floor VAs are still valid for the next session's same-class steps); a
 // reallocated base invalidates them (the new base has no prefixes).
 void RocmAllocator::decode_arena_session_reset(bool base_reallocated) {
+  // STATIC LAYOUT: a (re)allocated base invalidates the traced sequence and
+  // any computed layout (their VAs die with the old base).
+  if (base_reallocated) {
+    auto& ar = decode_arena_;
+    ar.t_alloc.clear();
+    ar.t_sizes.clear();
+    ar.t_free.clear();
+    ar.t_global_seq = 0;
+    ar.layout_offsets.clear();
+    ar.layout_aligned.clear();
+    ar.layout_prefix = 0;
+    ar.layout_slot_base = 0;
+    ar.layout_peak = 0;
+    ar.layout_valid = false;
+    ar.layout_mode = DecodeArena::LayoutMode::Off;
+    ar.trace_open = false;
+  }
   // The caller holds the lock.
   auto& a = decode_arena_;
   a.offset = 0;
@@ -1239,7 +1380,7 @@ RocmAllocator::decode_value_slot(int index) {
   if (!st.host) {
     // Buffer is non-owning; the arena's wrappers own the RocmBuffer (and free() is a no-op for arena-allocated memory).
     // 4 KB wrapper: a decode gather writes its whole row into the slot (observed row sizes up to 2 KB, e.g. the 512xint32 lm-head gather). A 256 B wrapper let that row spill into the adjacent wrapper (the idx/zero slot), which a later kernel then read as an index / dyn offset -> off-arena (aperture) fault.
-    RocmBuffer* b = arena_alloc(4096);
+    RocmBuffer* b = arena_alloc(4096, -1, true);
     if (!b) {
       return {Buffer{nullptr}, nullptr};
     }
@@ -1286,7 +1427,7 @@ RocmAllocator::decode_zero_slot() {
     st = DecodeValueSlotState{};
   }
   if (!st.host) {
-    RocmBuffer* b = arena_alloc(4096);
+    RocmBuffer* b = arena_alloc(4096, -1, true);
     if (!b) {
       return {Buffer{nullptr}, nullptr, nullptr};
     }
@@ -1319,7 +1460,7 @@ RocmAllocator::decode_token_slot() {
     st = DecodeValueSlotState{};
   }
   if (!st.host) {
-    RocmBuffer* b = arena_alloc(4096);
+    RocmBuffer* b = arena_alloc(4096, -1, true);
     if (!b) {
       return {Buffer{nullptr}, nullptr, nullptr};
     }
@@ -1335,6 +1476,26 @@ RocmAllocator::decode_token_slot() {
     decode_arena_.slots_allocated = true;
   }
   return {st.buf, st.host, st.data};
+}
+
+// 843 R3c (12-03, face 8): pre-arm the decode slots (value x4 + zero +
+// token) OUTSIDE the capture (the g1 prewarm pattern, called from
+// device.cpp before BeginCapture). The lazy in-capture first-allocation
+// hipHostMalloc 900s (capture-state gate); the 900'd nil host leaves the
+// captured H2D node un-neutralizable (the g1fe code-1 residual) and the
+// uncleared error state 901s the NEXT capture (the 2nd-arming fatal).
+void RocmAllocator::decode_slots_prewarm() {
+  // No lock here: the slot functions take mutex_ themselves; the capture
+  // begin is single-threaded per encoder (the g1 prewarm calls are the
+  // same pattern).
+  if (!decode_arena_.active) {
+    return;
+  }
+  for (int i = 0; i < 4; i++) {
+    (void)decode_value_slot(i);
+  }
+  (void)decode_zero_slot();
+  (void)decode_token_slot();
 }
 
 RocmAllocator::DecodeValueSlot
@@ -1598,8 +1759,22 @@ void RocmAllocator::flush_host_shadow(RocmBuffer& buf) {
     // stream instead: the node is captured, neutralized at end_record, and
     // re-delivered from the pinned shadow before every launch (the slot
     // re-delivery pattern) - the value reaches VRAM at launch time.
+    // 843 v4-diag (12-03): status transition around the in-cap flush
+    // H2D (the op6-901 invalidation site) + the flush buffer identity.
+    hipStreamCaptureStatus st0 = hipStreamCaptureStatusNone;
+    hipStreamCaptureStatus st1 = hipStreamCaptureStatusNone;
+    (void)hipStreamIsCapturing(cs, &st0);
     hipError_t mc = hipMemcpyAsync(buf.data, buf.host_shadow, buf.size,
                                   hipMemcpyHostToDevice, cs);
+    (void)hipStreamIsCapturing(cs, &st1);
+    static std::atomic<long> g_flushcap_n{0};
+    const long fc = g_flushcap_n.fetch_add(1, std::memory_order_relaxed) + 1;
+    if (fc <= 40 || mc != hipSuccess)
+      fprintf(stderr,
+              "[flush-cap] n=%ld va=%p sz=%zu managed=%d st_before=%d "
+              "st_after=%d memcpy=%d\n",
+              fc, buf.data, buf.size, (int)buf.is_managed, (int)st0,
+              (int)st1, (int)mc);
     g1_check_hip("hipMemcpyAsync H2D (flush_host_shadow in-capture)", mc);
   } else {
     hipError_t mc = shadow_chunked_copy(buf.data, buf.host_shadow, buf.size,
@@ -1680,6 +1855,201 @@ Buffer malloc_async(size_t size, CommandEncoder& encoder) {
       static_cast<hipStream_t>(encoder.stream()));
 }
 
+// 843 host class (face v2, cloudy ruling 12-03): the in-capture host read
+// (Buffer::raw_ptr in_cap branch) cannot hipHostMalloc during capture -
+// ROCm returns 900 (hipErrorStreamCaptureUnsupported) for ANY host alloc
+// while a stream is capturing (verified probe: 17.7MB out-capture = err 0,
+// 4KB in-capture = 900; size-independent; memlock 8MiB soft==hard is NOT
+// the gate). The shadows are therefore pre-armed OUTSIDE the capture as one
+// pinned pool (g1_prewarm_host_shadow_pool, called from device.cpp before
+// BeginCapture) and carved per-buffer here. Pool blocks are owned by
+// cbuf.host_shadow for the WHOLE decode run (slot re-delivery reads them
+// before every launch), so the pool is process-lifetime (run-515
+// bounded-leak policy), NOT freed at end_record.
+namespace {
+struct g1_hsp_state {
+  char* base = nullptr;
+  std::atomic<size_t> used{0};
+  std::atomic<int> copy_done{0};
+  static constexpr size_t kSize = 512u * 1024u * 1024u; // 512 MB
+};
+g1_hsp_state g_hsp;
+}  // namespace
+
+// 843 host class v3: per-VA shadow registry - the same buffer is host-read
+// on EVERY capture cycle (the g1 graph decode re-captures per step); one
+// pool block per distinct VA, reused (re-copied) across cycles. The v2
+// per-call carve leaked: 11 reads = 236 MB -> EXHAUSTED at read 12.
+struct g1_hsp_entry {
+  void* block;
+  size_t size;
+  bool fresh = false; // v4: pre-copied at the current cycle's drain
+};
+static std::map<const void*, g1_hsp_entry> g_hsp_by_va;
+static std::mutex g_hsp_mu;
+
+bool g1_prewarm_host_shadow_pool() {
+  if (g_hsp.base)
+    return true;
+  hipError_t e =
+      hipHostMalloc(&g_hsp.base, g1_hsp_state::kSize, hipHostMallocDefault);
+  if (e != hipSuccess) {
+    (void)hipGetLastError();
+    g_hsp.base = nullptr;
+    fprintf(stderr,
+            "[raw_ptr-in-cap] host-shadow-pool arm FAILED err=%d size=%zu "
+            "(in-capture reads fall back to hipHostMalloc)\n",
+            (int)e, g1_hsp_state::kSize);
+    return false;
+  }
+  g_hsp.used.store(0, std::memory_order_relaxed);
+  fprintf(stderr,
+          "[raw_ptr-in-cap] host-shadow-pool armed base=%p size=%zu\n",
+          (void*)g_hsp.base, g1_hsp_state::kSize);
+  return true;
+}
+
+void* g1_host_shadow_pool_alloc(const void* va, size_t size) {
+  if (!g_hsp.base)
+    return nullptr;
+  size = (size + 255u) / 256u * 256u; // 256 B alignment
+  {
+    std::lock_guard<std::mutex> lk(g_hsp_mu);
+    auto it = g_hsp_by_va.find(va);
+    if (it != g_hsp_by_va.end() && it->second.size >= size)
+      return it->second.block; // per-VA reuse (the caller re-copies)
+  }
+  size_t u = g_hsp.used.load(std::memory_order_relaxed);
+  if (u + size > g1_hsp_state::kSize) {
+    fprintf(stderr,
+            "[raw_ptr-in-cap] host-shadow-pool EXHAUSTED ask=%zu used=%zu\n",
+            size, u);
+    return nullptr;
+  }
+  void* p = nullptr;
+  for (;;) {
+    if (g_hsp.used.compare_exchange_strong(u, u + size,
+                                           std::memory_order_relaxed)) {
+      p = g_hsp.base + u;
+      break;
+    }
+    if (u + size > g1_hsp_state::kSize)
+      return nullptr;
+  }
+  {
+    std::lock_guard<std::mutex> lk(g_hsp_mu);
+    g_hsp_by_va[va] = g1_hsp_entry{p, size};
+  }
+  return p;
+}
+
+// 843 host class v2: the in-cap D2H snapshot completes on the private
+// non-blocking stream; the wait cannot use hipStreamSynchronize /
+// hipStreamQuery / hipEventQuery / hipEventSynchronize (all 900 while any
+// stream on the context is in global capture - probe 12-03) and uses a
+// real-time host function instead (hipLaunchHostFunc on a NON-capturing
+// stream runs out-of-band: probe P9/P10 err=0, flag in ~1ms).
+static void g1_hsp_hostfunc(void* arg) {
+  (void)arg;
+  g_hsp.copy_done.store(1, std::memory_order_release);
+}
+
+hipError_t g1_hsp_wait(hipStream_t ps) {
+  if (!g_hsp.base)
+    return hipSuccess;
+  g_hsp.copy_done.store(0, std::memory_order_relaxed);
+  hipError_t e = hipLaunchHostFunc(ps, g1_hsp_hostfunc, nullptr);
+  if (e != hipSuccess)
+    return e;
+  int spins = 0;
+  while (!g_hsp.copy_done.load(std::memory_order_acquire) && spins < 2000) {
+    usleep(1000); // 1 ms x 2000 = 2 s bound
+    spins++;
+  }
+  if (g_hsp.copy_done.load(std::memory_order_acquire))
+    return hipSuccess;
+  fprintf(stderr,
+          "[raw_ptr-in-cap] hostfunc wait BOUNDED-EXCEEDED spins=%d\n", spins);
+  return hipErrorNotReady;
+}
+
+// 843 host class v4 (face v3): the in-cap read of a PRE-COPIED VA needs
+// zero stream ops during capture - the v3 real-time copy on a private
+// stream created during the global capture invalidated the capture (901
+// at the next capture-stream op; 48/49 cycles EndCapture-fail -> eager
+// fallback -> HBM exhaustion). The snapshot is stable: the step is
+// drained before BeginCapture (no in-flight unrecorded GPU work), so the
+// pre-copy at the drain is the exact snapshot the in-cap read wants.
+void g1_hsp_register(const void* va, void* block, size_t size) {
+  size = (size + 255u) / 256u * 256u; // 256 B alignment
+  std::lock_guard<std::mutex> lk(g_hsp_mu);
+  auto& e = g_hsp_by_va[va];
+  if (e.block == block) {
+    if (e.size < size)
+      e.size = size;
+    return;
+  }
+  e.block = block;
+  e.size = size;
+  e.fresh = false;
+}
+
+void* g1_hsp_precopy_hit(const void* va, size_t size) {
+  std::lock_guard<std::mutex> lk(g_hsp_mu);
+  auto it = g_hsp_by_va.find(va);
+  if (it == g_hsp_by_va.end())
+    return nullptr;
+  if (it->second.fresh && it->second.size >= size)
+    return it->second.block;
+  return nullptr;
+}
+
+size_t g1_hsp_precopy_all(hipStream_t stream) {
+  std::vector<const void*> vas;
+  {
+    std::lock_guard<std::mutex> lk(g_hsp_mu);
+    for (auto& kv : g_hsp_by_va)
+      vas.push_back(kv.first);
+  }
+  size_t n = 0;
+  for (auto va : vas) {
+    g1_hsp_entry e;
+    {
+      std::lock_guard<std::mutex> lk(g_hsp_mu);
+      auto it = g_hsp_by_va.find(va);
+      if (it == g_hsp_by_va.end())
+        continue;
+      e = it->second;
+    }
+    hipError_t m = hipMemcpyAsync(e.block, const_cast<void*>(va), e.size,
+                                  hipMemcpyDeviceToHost, stream);
+    if (m != hipSuccess) {
+      // stale VA (freed between cycles): drop the entry, keep going
+      (void)hipGetLastError();
+      std::lock_guard<std::mutex> lk(g_hsp_mu);
+      g_hsp_by_va.erase(va);
+      fprintf(stderr,
+              "[raw_ptr-in-cap] precopy SKIP va=%p (stale, memcpy err=%d)\n",
+              const_cast<void*>(va), (int)m);
+      continue;
+    }
+    n++;
+  }
+  if (n) {
+    hipError_t s = hipStreamSynchronize(stream);
+    g1_check_hip("hipStreamSynchronize (precopy drain)", s, "precopy");
+    if (s != hipSuccess) {
+      fprintf(stderr,
+              "[raw_ptr-in-cap] precopy sync FAIL err=%d n=%zu\n", (int)s, n);
+      return 0;
+    }
+    std::lock_guard<std::mutex> lk(g_hsp_mu);
+    for (auto& kv : g_hsp_by_va)
+      kv.second.fresh = true;
+  }
+  return n;
+}
+
 } // namespace rocm
 
 namespace allocator {
@@ -1729,21 +2099,88 @@ void* Buffer::raw_ptr() {
     // idx/token-id arrays) needs. No stream destroy (run-515 policy:
     // bounded leak).
     void* shadow = nullptr;
-    hipError_t err = hipHostMalloc(&shadow, cbuf.size, hipHostMallocDefault);
+    // 843-diag2 (cloudy ruling (a)/(c), 12-03): the in-capture pinned
+    // tracker - cumulative alloc bytes + count, and on failure the headroom
+    // readout (VmLck self + Mlocked system): arbitrates a single oversized
+    // alloc (cumulative ~= this size -> the pre-arm fix class, same as 843)
+    // from cumulative pin growth (cumulative >> size -> the unpin/release
+    // fix class).
+    static std::atomic<size_t> g_incap_pinned_bytes{0};
+    static std::atomic<long> g_incap_pinned_n{0};
+    // 843 host class v4 (face v3): prefer the shadow pre-copied at the
+    // pre-capture drain (g1_hsp_precopy_all) - ZERO stream ops during
+    // capture (the v3 real-time in-cap copy invalidated the global
+    // capture: 901 at the next capture-stream op). A miss (new VA) takes
+    // the pool + real-time path once; the VA is registered so the next
+    // cycle pre-copies it. A hipHostMalloc here 900s (capture-state gate)
+    // - on a pool miss it is only the last-resort fallback (diag line).
+    shadow = rocm::g1_hsp_precopy_hit(cbuf.data, cbuf.size);
+    const bool pre_copied = shadow != nullptr;
+    // 843 v4-diag (12-03): per-read classification (pre-copied hit vs
+    // real-time path) + the read VA (correlates with the precopy n lines).
+    static std::atomic<long> g_readclass_n{0};
+    if (g_readclass_n.fetch_add(1, std::memory_order_relaxed) < 40)
+      fprintf(stderr,
+              "[raw_ptr-in-cap] read va=%p sz=%zu pre_copied=%d\n",
+              cbuf.data, cbuf.size, (int)pre_copied);
+    hipError_t err = hipSuccess;
+    if (!pre_copied) {
+      shadow = rocm::g1_host_shadow_pool_alloc(cbuf.data, cbuf.size);
+      if (!shadow) {
+        err = hipHostMalloc(&shadow, cbuf.size, hipHostMallocDefault);
+      }
+    }
     if (err != hipSuccess) {
+      long vmlck = -1, mlocked = -1;
+      FILE* f1 = fopen("/proc/self/status", "r");
+      if (f1) {
+        char ln[256];
+        while (fgets(ln, sizeof(ln), f1)) {
+          if (strncmp(ln, "VmLck:", 6) == 0) {
+            vmlck = atol(ln + 6);
+            break;
+          }
+        }
+        fclose(f1);
+      }
+      FILE* f2 = fopen("/proc/meminfo", "r");
+      if (f2) {
+        char ln[256];
+        while (fgets(ln, sizeof(ln), f2)) {
+          if (strncmp(ln, "Mlocked:", 8) == 0) {
+            mlocked = atol(ln + 8);
+            break;
+          }
+        }
+        fclose(f2);
+      }
+      fprintf(stderr,
+              "[raw_ptr-in-cap] host-malloc-fail err=%d size=%zu va=%p "
+              "device=%d is_managed=%d alloc_stream=%p cum_pinned=%zu "
+              "cum_n=%ld vmlck_self_kB=%ld mlocked_sys_kB=%ld\n",
+              (int)err, cbuf.size, cbuf.data, (int)cbuf.device,
+              (int)cbuf.is_managed, cbuf.alloc_stream,
+              g_incap_pinned_bytes.load(std::memory_order_relaxed),
+              g_incap_pinned_n.load(std::memory_order_relaxed),
+              vmlck, mlocked);
       (void)hipGetLastError();
       err = hipErrorOutOfMemory;
+    } else {
+      g_incap_pinned_bytes.fetch_add(cbuf.size, std::memory_order_relaxed);
+      g_incap_pinned_n.fetch_add(1, std::memory_order_relaxed);
     }
-    bool ok = false;
-    if (err == hipSuccess && shadow) {
+    bool ok = pre_copied;
+    if (err == hipSuccess && shadow && !pre_copied) {
       hipStream_t ps = nullptr;
       if (hipStreamCreateWithFlags(&ps, hipStreamNonBlocking) == hipSuccess &&
           ps) {
         err = hipMemcpyAsync(shadow, cbuf.data, cbuf.size,
                             hipMemcpyDeviceToHost, ps);
+        // 843 host class v2: hipStreamSynchronize 900s during capture
+        // (probe: sync/query/eventQuery/eventSync all gated); wait via the
+        // real-time host function (rocm::g1_hsp_wait, bounded 2s).
         if (err == hipSuccess)
-          err = G1_HL_SYNC("hipStreamSynchronize (raw_ptr in-cap)",
-                          hipStreamSynchronize(ps), "raw_ptr");
+          err = rocm::g1_hsp_wait(ps);
         ok = (err == hipSuccess);
       } else {
         (void)hipGetLastError();
@@ -1753,6 +2190,8 @@ void* Buffer::raw_ptr() {
       cbuf.host_shadow = shadow;
       cbuf.host_dirty = true;
       rocm::allocator().mark_dirty_shadow(&cbuf);
+      if (!pre_copied)
+        rocm::g1_hsp_register(cbuf.data, shadow, cbuf.size);
       return shadow;
     }
     (void)hipGetLastError();
@@ -1995,3 +2434,160 @@ void finish() {
 }
 
 } // namespace w1probe
+
+namespace mlx::core::rocm {
+// ---------------------------------------------------------------------------
+// STATIC LAYOUT (B-substrate in-pass reclaim, ruling bjZGS08rUHEB): the
+// pass-trace malloc/free sequence, the first-fit interval layout, and the
+// capture/replay slot-forcing mode. All host-side; the arena base is the
+// one GPU touch.
+// ---------------------------------------------------------------------------
+int64_t RocmAllocator::sl_trace_malloc(size_t size) {
+  if (!g_sl_on || size == 0) {
+    return -1;
+  }
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  if (!a.trace_open) {
+    return -1;
+  }
+  a.t_alloc.push_back(a.t_global_seq);
+  a.t_global_seq++;
+  a.t_sizes.push_back(size);
+  a.t_free.push_back(-1);
+  return static_cast<int64_t>(a.t_sizes.size()) - 1;
+}
+
+void RocmAllocator::sl_trace_begin() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  a.t_alloc.clear();
+  a.t_sizes.clear();
+  a.t_free.clear();
+  a.t_global_seq = 0;
+  a.layout_offsets.clear();
+  a.layout_aligned.clear();
+  a.layout_prefix = 0;
+  a.layout_slot_base = 0;
+  a.layout_peak = 0;
+  a.layout_valid = false;
+  a.layout_mode = DecodeArena::LayoutMode::Trace;
+  a.trace_open = true;
+}
+
+void RocmAllocator::sl_trace_end() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  a.trace_open = false;
+  a.layout_mode = DecodeArena::LayoutMode::Off;
+}
+
+// First-fit interval allocation over the traced global event timeline:
+// each malloc i lives [alloc_i, free_i); free_i = its free event seq, or the
+// pass end (alive at the end of the pass). Slots are aligned 256 B; a slot
+// is reused only when its live range is disjoint from the reuser's.
+bool RocmAllocator::sl_layout_compute() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  if (a.layout_mode != DecodeArena::LayoutMode::Trace || a.t_sizes.empty()) {
+    return false;
+  }
+  const size_t n = a.t_sizes.size();
+  struct Ev {
+    int seq;
+    int idx;
+    bool is_alloc;
+  };
+  std::vector<Ev> evs;
+  evs.reserve(2 * n);
+  for (size_t i = 0; i < n; i++) {
+    evs.push_back({a.t_alloc[i], (int)i, true});
+    if (a.t_free[i] >= 0) {
+      evs.push_back({a.t_free[i], (int)i, false});
+    }
+  }
+  std::sort(evs.begin(), evs.end(),
+            [](const Ev& x, const Ev& y) { return x.seq < y.seq; });
+  a.layout_offsets.resize(n);
+  a.layout_aligned.resize(n);
+  std::vector<std::pair<size_t, size_t>> free_ranges;  // (offset, len)
+  free_ranges.reserve(n / 2 + 16);
+  size_t hw = 0;
+  for (const auto& e : evs) {
+    if (e.is_alloc) {
+      size_t need = (a.t_sizes[e.idx] + 255) & ~size_t(255);
+      a.layout_aligned[e.idx] = need;
+      bool placed = false;
+      for (auto& r : free_ranges) {
+        if (r.second >= need) {
+          a.layout_offsets[e.idx] = r.first;
+          r = {r.first + need, r.second - need};
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        a.layout_offsets[e.idx] = hw;
+        hw += need;
+      }
+    } else {
+      free_ranges.push_back({a.layout_offsets[e.idx], a.layout_aligned[e.idx]});
+    }
+  }
+  a.layout_peak = hw;
+  a.layout_valid = true;
+  static std::atomic<int> n_ld{0};
+  int no = n_ld.fetch_add(1) + 1;
+  if (no <= 8) {
+    fprintf(stderr,
+            "[sl] layout #%d: mallocs=%zu free_events=%d peak=%zu MB "
+            "(cumulative trace=%zu MB)\n",
+            no, n, (int)a.t_global_seq, hw >> 20,
+            [&] {
+              size_t c = 0;
+              for (size_t s : a.t_sizes) {
+                c += (s + 255) & ~size_t(255);
+              }
+              return c;
+            }() >> 20);
+  }
+  return true;
+}
+
+void RocmAllocator::sl_layout_arm() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  if (!a.layout_valid || a.layout_offsets.empty()) {
+    return;
+  }
+  // The slot region (value/zero/token/idx slots) has already bumped the
+  // arena this step; the layout slots start after it, at the current
+  // offset, and the pass's i-th malloc is the (layout_slot_base + i)-th
+  // arena malloc.
+  a.layout_prefix = a.offset;
+  a.layout_slot_base = a.next_wrapper;
+  a.layout_mode = DecodeArena::LayoutMode::Layout;
+  a.trace_open = false;
+}
+
+void RocmAllocator::sl_layout_release() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  if (a.layout_mode == DecodeArena::LayoutMode::Layout) {
+    a.layout_mode = DecodeArena::LayoutMode::Off;
+  }
+}
+
+void RocmAllocator::sl_layout_reset() {
+  std::lock_guard lock(mutex_);
+  auto& a = decode_arena_;
+  a.layout_offsets.clear();
+  a.layout_aligned.clear();
+  a.layout_prefix = 0;
+  a.layout_slot_base = 0;
+  a.layout_peak = 0;
+  a.layout_valid = false;
+  a.layout_mode = DecodeArena::LayoutMode::Off;
+}
+
+} // namespace mlx::core::rocm

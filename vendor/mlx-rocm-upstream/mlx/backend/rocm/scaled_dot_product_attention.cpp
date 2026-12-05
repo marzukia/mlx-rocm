@@ -60,8 +60,9 @@ bool supports_sdpa_flash_fattn(
     bool has_arr_mask,
     bool output_logsumexp);
 
-// LDS bytes the ported fattn kernel needs for a given head dim (v1: D=256).
-int sdpa_flash_fattn_smem(int D);
+// LDS bytes the ported fattn kernel needs for a given geometry (D=256,
+// kv_heads=4; ratio 4 = v1 instance, ratio 6 = v2 instance).
+int sdpa_flash_fattn_smem(int D, int H, int KVH);
 
 void sdpa_flash_fattn(
     const array& q,
@@ -211,7 +212,7 @@ bool ScaledDotProductAttention::use_fallback(
   bool fattn_ok = sdpa_fattn_enabled() &&
       supports_sdpa_flash_fattn(q, k, v, has_arr_mask, output_logsumexp) &&
       s.device == Device::gpu && rocm::device(s.device).has_native_wmma() &&
-      sdpa_flash_fattn_smem(q.shape(-1)) <=
+      sdpa_flash_fattn_smem(q.shape(-1), q.shape(1), k.shape(1)) <=
           rocm::device(s.device).max_shared_memory_per_block();
   if (output_logsumexp) {
     fattn_ok = fattn_ok && q.shape(2) > 4;
@@ -274,7 +275,7 @@ void ScaledDotProductAttention::eval_gpu(
   bool fattn_supported = sdpa_fattn_enabled() &&
       supports_sdpa_flash_fattn(q, k, v, has_arr_mask, output_logsumexp_) &&
       !has_sinks_ && rocm::device(s.device).has_native_wmma() &&
-      sdpa_flash_fattn_smem(q.shape(-1)) <=
+      sdpa_flash_fattn_smem(q.shape(-1), q.shape(1), k.shape(1)) <=
           rocm::device(s.device).max_shared_memory_per_block();
 #else
   bool fattn_supported = false;

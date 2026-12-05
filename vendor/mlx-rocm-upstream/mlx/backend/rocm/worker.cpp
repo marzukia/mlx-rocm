@@ -83,26 +83,37 @@ void Worker::commit(hipStream_t stream) {
   if (pending_tasks_.empty()) {
     return;
   }
+  // 843 (capture-safe commit flush, fix half (b)): during a full decode-step
+  // capture, run the pending completion handlers INLINE on the committing
+  // (capturing) thread instead of deferring them to the worker for the
+  // post-capture flush. The handlers destroy the step's temporary Buffers ->
+  // free_async -> hipFreeAsync on the capture stream: a SAME-THREAD
+  // stream-ordered op, recorded into the graph (replayed in stream order,
+  // after the kernels that use the buffer). The proven capture-invalidator
+  // is the CROSS-THREAD free (a worker-thread hipFreeAsync on the capture
+  // stream); running the handlers on the committing thread removes that
+  // class. The r44b park (commit DEFERRED batch 6/7 = first captured Q4_K
+  // GEMM scratch+out; the deferred flush never serviced before EndCapture;
+  // host parks: futex, GPU idle, no FIRST_ERR) is eliminated by
+  // construction: no deferred state accumulates during the capture. The
+  // post-capture signal_now flush remains as a no-op safety net (empty
+  // worker_tasks_).
+  if (g_decode_capturing.load(std::memory_order_relaxed)) {
+    if (getenv("MLX_WORKER_DEBUG")) {
+      fprintf(stderr,
+              "[worker] commit: FLUSHED-INLINE (capturing) n=%zu stream=%p\n",
+              pending_tasks_.size(), static_cast<void*>(stream));
+    }
+    Tasks tasks = std::move(pending_tasks_);
+    for (auto& t : tasks) {
+      t();
+    }
+    return;
+  }
   {
     std::lock_guard lock(mtx_);
     // Move pending tasks into ready tasks
     worker_tasks_[++committed_batch_] = std::move(pending_tasks_);
-  }
-  // During a full decode-step capture, do NOT signal the worker inline.
-  // The completion handlers free temporaries via hipFreeAsync on the worker
-  // thread; a cross-thread hipFreeAsync on a thread-local capture stream
-  // invalidates the capture (the next kernel launch then fails with
-  // "operation failed due to a previous error during capture"). Defer the
-  // tasks: they stay queued in worker_tasks_ and run after the capture ends
-  // (signaled from decode_capture_end_record). The deterministic decode arena
-  // makes deferring the frees safe: arena buffers are not actually freed and
-  // persistent buffers keep a refcount > 1.
-  if (g_decode_capturing.load(std::memory_order_relaxed)) {
-    if (getenv("MLX_WORKER_DEBUG")) {
-      fprintf(stderr, "[worker] commit: DEFERRED (capturing) committed_batch_=%llu\n",
-              (unsigned long long)committed_batch_);
-    }
-    return;
   }
   // Use hipLaunchHostFunc to signal when stream operations complete
   hipError_t hf = hipLaunchHostFunc(stream, signal, this);

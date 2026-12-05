@@ -42,7 +42,8 @@ inline float fp8e4m3_to_f32(std::uint8_t x) {
     // subnormal: 0.mmm * 2^-6  ==  m * 2^-9
     return s * (float)m * 0x1p-9f;
   }
-  return s * (1.0f + (float)m * 0x1p-3f) * std::ldexpf(1.0f, e - 7);
+  // TILING-BUILD-FIX: container libstdc++ <cmath> lacks std::ldexpf (wrapper-only file, not in libmlx)
+  return s * (1.0f + (float)m * 0x1p-3f) * ::ldexpf(1.0f, e - 7);
 }
 
 /* D[m,n] = A[m,k] * B[k,n], bf16 in/out, f32 accumulation. */

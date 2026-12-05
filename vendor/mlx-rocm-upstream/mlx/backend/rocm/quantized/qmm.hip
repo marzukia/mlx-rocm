@@ -3768,13 +3768,25 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         return 1;
       return -1;
     }();
+    // M4MMA (op goal 12-04): the M=4 decode GEMM on the mmq Q4_K WMMA
+    // path (J=16 tile, I=64, the repack-cache wq4) - opt-in, any-set
+    // value arms (variant-A semantics); default off = zero behavior
+    // change. The M > 8 precedent (the 64x128 DENSE tile at M=2 = 32x
+    // the useful work, 5.8x slower) does not carry: the mmq Q4_K
+    // J-tile at M=4 wastes 4/16 M rows, not 12/64, and the weight
+    // (A operand) is fully utilized.
+    static const bool m4mma_env = [] {
+      const char* e = std::getenv("MLX_ROCM_M4MMA");
+      return e != nullptr;
+    }();
     auto hw_early = detect_rocm_hw_info(d);
     const bool want_wmma = (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
-        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 8 &&
+        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
+        (M > 8 || (m4mma_env && M >= 2 && M <= 8)) &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
       // P1 plan-B (2026-11-16): Q4_K prefill -> the reference ggml mmq
@@ -4363,6 +4375,97 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       else { LAUNCH_QMV_ROWS_MSG(TT, ST, 128, BV); }                    \
     }                                                                 \
   } while (0)
+        // M4U (op goal 12-04): the weight-prefetch variant at M = 4 (the
+        // decode verify shape) — same morphology + row-exact contract as
+        // the base kernel, doubled in-flight weight MLP. Opt-in:
+        // MLX_ROCM_QMV_ROWS_M4U=1 (DEFAULT OFF). The 6-wave / 24-col grid
+        // is the base launch geometry (launch_bounds(192) matches).
+        static bool m4u_on =
+            (std::getenv("MLX_ROCM_QMV_ROWS_M4U") != nullptr);
+        if (m4u_on && M == 4 && bits_ == 4) {
+          static long m4u_trace_n = 0;
+          if (m4u_trace_n++ < 64)
+            fprintf(stderr, "[m4u-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
+#define LAUNCH_QMV_ROWS_MSG_M4U(TT, ST, GS)                                \
+  enc.add_kernel_node(                                                    \
+      &rocm::qmv_rows_msg_m4u_kernel<TT, ST, GS, 4>,                     \
+      dim3((N + 23) / 24, 1), dim3(192), 0u,                             \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                   \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_M4U_GS(TT, ST)                                 \
+  do {                                                                     \
+    if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_M4U(TT, ST, 32); }       \
+    else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_M4U(TT, ST, 64); }  \
+    else { LAUNCH_QMV_ROWS_MSG_M4U(TT, ST, 128); }                       \
+  } while (0)
+          if (x.dtype() == bfloat16) { LAUNCH_QMV_ROWS_MSG_M4U_GS(hip_bfloat16, hip_bfloat16); }
+          else if (x.dtype() == float32) { LAUNCH_QMV_ROWS_MSG_M4U_GS(float, float); }
+          else { LAUNCH_QMV_ROWS_MSG_M4U_GS(__half, __half); }
+#undef LAUNCH_QMV_ROWS_MSG_M4U_GS
+#undef LAUNCH_QMV_ROWS_MSG_M4U
+          return;
+        }
+        // M4W64 (op goal 12-04, rebuild leg variant 2): the 2x-16B-load
+        // K-chunk variant at M = 4 - no hoisted state, the per-lane
+        // group assignment is the base kernel's verbatim (the 2e1ae0f1
+        // rows_msg trajectory is the contract gate). Opt-in:
+        // MLX_ROCM_QMV_ROWS_M4W64=1 (DEFAULT OFF). The 6-wave / 24-col
+        // grid = the base launch geometry (launch_bounds(192) matches).
+        static bool m4w64_on =
+            (std::getenv("MLX_ROCM_QMV_ROWS_M4W64") != nullptr);
+        if (m4w64_on && M == 4 && bits_ == 4) {
+          static long m4w64_trace_n = 0;
+          if (m4w64_trace_n++ < 64)
+            fprintf(stderr, "[m4w64-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
+#define LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, GS)                              \
+  enc.add_kernel_node(                                                    \
+      &rocm::qmv_rows_msg_m4w64_kernel<TT, ST, GS, 4>,                   \
+      dim3((N + 23) / 24, 1), dim3(192), 0u,                             \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                   \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_M4W64_GS(TT, ST)                               \
+  do {                                                                     \
+    if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 32); }     \
+    else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 64); } \
+    else { LAUNCH_QMV_ROWS_MSG_M4W64(TT, ST, 128); }                     \
+  } while (0)
+          if (x.dtype() == bfloat16) { LAUNCH_QMV_ROWS_MSG_M4W64_GS(hip_bfloat16, hip_bfloat16); }
+          else if (x.dtype() == float32) { LAUNCH_QMV_ROWS_MSG_M4W64_GS(float, float); }
+          else { LAUNCH_QMV_ROWS_MSG_M4W64_GS(__half, __half); }
+#undef LAUNCH_QMV_ROWS_MSG_M4W64_GS
+#undef LAUNCH_QMV_ROWS_MSG_M4W64
+          return;
+        }
+        // M4BN8 (op goal 12-04, rebuild leg variant 3): the 8-cols/wave
+        // wave-width fallback - base structure verbatim, no hoisted state
+        // (the 2e1ae0f1 rows_msg trajectory is the contract gate). 192-
+        // thread block = 6 waves x 8 cols = the (N+47)/48 grid. Opt-in:
+        // MLX_ROCM_QMV_ROWS_M4BN8=1 (DEFAULT OFF).
+        static bool m4bn8_on =
+            (std::getenv("MLX_ROCM_QMV_ROWS_M4BN8") != nullptr);
+        if (m4bn8_on && M == 4 && bits_ == 4) {
+          static long m4bn8_trace_n = 0;
+          if (m4bn8_trace_n++ < 64)
+            fprintf(stderr, "[m4bn8-trace] M=%d N=%d K=%d gs=%d\n", (int)M, (int)N, (int)K, (int)group_size_);
+#define LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, GS)                             \
+  enc.add_kernel_node(                                                    \
+      &rocm::qmv_rows_msg_m4bn8_kernel<TT, ST, GS, 4>,                  \
+      dim3((N + 47) / 48, 1), dim3(192), 0u,                             \
+      (const TT*)x_ptr, w_ptr, (const ST*)scales_ptr,                   \
+      (const ST*)biases_ptr, (TT*)out_ptr, M, N, K, has_bias)
+#define LAUNCH_QMV_ROWS_MSG_M4BN8_GS(TT, ST)                              \
+  do {                                                                    \
+    if (group_size_ == 32) { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 32); }    \
+    else if (group_size_ == 64) { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 64); } \
+    else { LAUNCH_QMV_ROWS_MSG_M4BN8(TT, ST, 128); }                    \
+  } while (0)
+          if (x.dtype() == bfloat16) { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(hip_bfloat16, hip_bfloat16); }
+          else if (x.dtype() == float32) { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(float, float); }
+          else { LAUNCH_QMV_ROWS_MSG_M4BN8_GS(__half, __half); }
+#undef LAUNCH_QMV_ROWS_MSG_M4BN8_GS
+#undef LAUNCH_QMV_ROWS_MSG_M4BN8
+          return;
+        }
         if (x.dtype() == bfloat16) {
           if (bits_ == 4) { LAUNCH_QMV_ROWS_MSG_GS(hip_bfloat16, hip_bfloat16, 4); }
           else { LAUNCH_QMV_ROWS_MSG_GS(hip_bfloat16, hip_bfloat16, 8); }
@@ -4442,6 +4545,42 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             (w1fix_m3_env == nullptr) || (w1fix_m3_env[0] != '0');
         bool m3ok = use_qmm_m3 && (bits_ == 4) && (M >= 2) && (M <= 4);
         if (m3ok) {
+          // 843 mr3d (12-03): fault-arg extraction (the n=2253 tail-fault
+          // kernel): every M3 dispatch - all launch pointers + shape.
+          static long g_mr3d_n = 0;
+          fprintf(stderr, "[mr3d] n=%ld x=%p w=%p s=%p b=%p out=%p M=%d "
+                          "N=%d K=%d bias=%d\n",
+                  ++g_mr3d_n, (const void*)x_ptr, (const void*)w_ptr,
+                  (const void*)scales_ptr, (const void*)biases_ptr,
+                  (const void*)out_ptr, (int)M, (int)N, (int)K,
+                  (int)has_bias);
+          // 843 mr3d-pa (12-03): real allocation base/size/type for all 5
+          // launch args + the HBM free at the tail launches (the
+          // fault-offset question + the tail KFD state).
+          if (g_mr3d_n >= 958) {
+            static const char* argn[5] = {"x", "w", "s", "b", "out"};
+            const void* ap[5] = {x_ptr, w_ptr, scales_ptr, biases_ptr,
+                                 out_ptr};
+            for (int pi = 0; pi < 5; pi++) {
+              hipPointerAttribute_t pa;
+              int at = (hipPointerGetAttributes(&pa, ap[pi]) == hipSuccess)
+                           ? (int)pa.type
+                           : -1;
+              void* base = nullptr;
+              size_t asz = 0;
+              hipError_t ra = hipMemGetAddressRange(
+                  &base, &asz, const_cast<void*>(ap[pi]));
+              fprintf(stderr,
+                      "[mr3d-pa] n=%ld %s ptr=%p type=%d range_ok=%d "
+                      "base=%p size=%zu\n",
+                      g_mr3d_n, argn[pi], ap[pi], at,
+                      (int)(ra == hipSuccess), base, asz);
+            }
+            size_t fr = 0, to = 0;
+            (void)hipMemGetInfo(&fr, &to);
+            fprintf(stderr, "[mr3d-pa] n=%ld hbm_free=%zu hbm_total=%zu\n",
+                    g_mr3d_n, fr, to);
+          }
           dim3 m3block(32, 16);
           dim3 m3grid((N + 15) / 16, (M + 3) / 4);
           // F3-M4X B(a): M = 4 x-load prefetch kernel (bf16 only — the

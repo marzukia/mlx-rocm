@@ -399,11 +399,42 @@ def main():
     prompt_ids = tok.encode(PROMPT, add_special_tokens=False)
     cache = lm.make_cache()
 
-    logits, hidden = lm(
-        mx.array([prompt_ids]), cache=cache, return_hidden=True, return_prenorm=True
-    )
-    l = logits[0, -1]
-    h = hidden[0, -1]
+    if os.environ.get("T3297_NEED_HIDDEN", "0") == "1":
+        # t3297 fit lever (MTP mode): chunked prefill (CHUNK=1024, the AR
+        # record protocol class - t3287/t3290 "CHUNK 1024"). The stock
+        # single-batch 4096 prefill is the HBM-ceiling OOM class on the
+        # 31.91GiB card (t3285): its transient pushes the allocator
+        # high-water to 99% SMI before the MTP additions (module +
+        # mtp_cache) can be placed. The per-position pre-final-norm hidden
+        # is assembled across chunks for the MTP6_PREFILL_FILL catch-up
+        # (semantics unchanged).
+        _CH = int(os.environ.get("T3297_PREFILL_CHUNK", "1024"))
+        _l = None
+        _hparts = []
+        for _c in range(0, len(prompt_ids), _CH):
+            _seg = prompt_ids[_c : _c + _CH]
+            _logits, _hid = lm(
+                mx.array([_seg]),
+                cache=cache,
+                return_hidden=True,
+                return_prenorm=True,
+            )
+            _l = _logits[0, -1]
+            _hparts.append(_hid[0])
+        l = _l
+        hidden = mx.expand_dims(mx.concatenate(_hparts, axis=0), axis=0)
+        h = hidden[0, -1]
+    else:
+        # AR control (stock model): chunked plain prefill (CHUNK=1024, the
+        # AR record protocol - t3287/t3290 "CHUNK 1024"; single-batch
+        # prefill is the HBM-ceiling OOM class, t3285), no hidden.
+        _CH = int(os.environ.get("T3297_PREFILL_CHUNK", "1024"))
+        _l = None
+        for _c in range(0, len(prompt_ids), _CH):
+            _l = lm(mx.array([prompt_ids[_c : _c + _CH]]), cache=cache)[0, -1]
+        l = _l
+        hidden = None
+        h = None
     draft1 = None
     draft2 = None
     draft3 = None
