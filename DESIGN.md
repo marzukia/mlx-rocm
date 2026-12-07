@@ -7,7 +7,7 @@ Binding for all work in this repo: code, fixes, review, harness.
 Kernels are generic parameterised implementations driven by model-config values (head counts, KV heads, GQA ratio, window size, soft-cap flag, layer-type mix) — never by model family name.
 
 - A family's pattern shows up as config values, not as code branches. No "if gemma", no "if GDN", no sliding-window bolt-ons.
-- Dispatch reads config, not family. One code path serves every architecture; the 10-family gauntlet is the proof of generality.
+- Dispatch reads config, not family. One code path serves every architecture; the multi-family gauntlet (op floor ≥3B) is the proof of generality.
 - Genuinely separate math (e.g. a delta-net scan) gets its own generic kernel — still parameterised, still config-dispatched, never named after a model family.
 - Family-specific defects are fixed in the generic path so every family inherits the fix. A per-family patch is a regression of this principle and gets called in review.
 

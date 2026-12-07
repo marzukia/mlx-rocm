@@ -29,7 +29,7 @@ ROOT = HERE.parent
 BATTERY = HERE / "battery"
 PINS = HERE / "pins"
 
-SCENARIO_MAX_TOKENS = 512  # qwen3 thinking phase needs headroom; greedy = deterministic either way
+SCENARIO_MAX_TOKENS = 1024  # qwen3 thinking phase needs headroom (uniform for all models); greedy = deterministic
 
 
 GATE_FILES = [
