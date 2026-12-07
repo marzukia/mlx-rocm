@@ -13,9 +13,11 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -246,22 +248,70 @@ def loaded_libs():
     return out
 
 
-def rocm_env():
-    env = {}
-    try:
-        env["gpu_targets"] = subprocess.run(
-            ["rocm_agent_enumerator"], capture_output=True, text=True, timeout=20
-        ).stdout.strip().splitlines()
-    except (OSError, subprocess.SubprocessError):
-        env["gpu_targets"] = []
+def runtime_info():
+    """Driver/runtime provenance for the manifest: what ROCm, what kernel
+    driver, what GPU - recorded, never assumed."""
+    def try_run(cmd, to=20):
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True, timeout=to).stdout.strip()
+        except Exception:
+            return ""
+    info = {}
     for f in ("/opt/rocm/rocm_version.txt", "/opt/rocm/.info/version"):
         p = Path(f)
         if p.exists():
-            env["rocm_version_file"] = f
-            env["rocm_version"] = p.read_text().strip()
+            info["rocm_version_file"] = f
+            info["rocm_version"] = p.read_text().strip()
             break
-    env["clock_policy"] = "as-ran (unlocked)"
-    return env
+    rmi = try_run(["rocminfo", "--version"])
+    if rmi:
+        info["rocminfo_version"] = rmi.splitlines()
+    drv = try_run(["sh", "-c", "modinfo amdgpu 2>/dev/null | awk '/^version/{print $3; exit}'"])
+    if drv:
+        info["amdgpu_driver_version"] = drv
+    else:
+        info["amdgpu_driver_version"] = "unknown"
+    fw = try_run(["sh", "-c", "ls /sys/kernel/firmware/amdgpu 2>/dev/null"])
+    info["amdgpu_firmware_files"] = fw.splitlines() if fw else []
+    try:
+        info["gpu_targets"] = try_run(["rocm_agent_enumerator"]).splitlines()
+    except Exception:
+        info["gpu_targets"] = []
+    info["clock_policy"] = "as-ran (unlocked)"
+    return info
+
+
+def run_kernel_trace(model_dir, n_tokens=256):
+    """Kernel dispatch inventory: one short generation under rocprofv3.
+    Returns {kernel_name: count}. Degrades to a status note, never a run failure.
+    The speed gate runs UNtraced - this is evidence, not the measurement."""
+    if shutil.which("rocprofv3") is None:
+        return {"_tracer": "none (rocprofv3 not on PATH)"}
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(
+            ["rocprofv3", "--kernel-trace", "-o", td,
+             sys.executable, str(HERE / "kernel_trace.py"), str(model_dir), str(n_tokens)],
+            capture_output=True, text=True, timeout=600)
+        counts = {}
+        for p in sorted(Path(td).rglob("*")):
+            if not p.is_file() or p.stat().st_size == 0:
+                continue
+            head = p.read_text(errors="replace")[:4096]
+            if "Kernel_Name" not in head and "kernel_name" not in head.lower():
+                continue
+            try:
+                import csv as _csv
+                rows = list(_csv.DictReader(p.open(errors="replace")))
+                key = next((c for c in rows[0] if "ernel_name" in c), None) if rows else None
+                if key:
+                    for r in rows:
+                        counts[r[key]] = counts.get(r[key], 0) + 1
+            except Exception:
+                continue
+        if counts:
+            return {"_tracer": "rocprofv3", "n_tokens_traced": n_tokens, **counts}
+        return {"_tracer": "rocprofv3 (trace produced no parsable kernel records)"}
+
 
 
 def dep_list():
@@ -279,7 +329,7 @@ def dep_list():
         return []
 
 
-def write_manifest(out: Path, model_id, model_dir, model_md5):
+def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None):
     sha, dirty = git_state()
     manifest = {
         "run_utc_box": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -290,9 +340,10 @@ def write_manifest(out: Path, model_id, model_dir, model_md5):
         "model_id": model_id,
         "model_md5": model_md5,
         "loaded_libs_md5": loaded_libs(),
+        "kernels_used": kernels_used if kernels_used is not None else {"_status": "not traced (run with --trace-kernels)"},
         "python": sys.version.split()[0],
         "deps": dep_list(),
-        "env": rocm_env(),
+        "env": runtime_info(),
     }
     (out / f"run-manifest-{model_id}.json").write_text(json.dumps(manifest, indent=1))
     return manifest
@@ -339,6 +390,8 @@ def main():
     ap.add_argument("--gauntlet", action="store_true", help="run all gauntlet models")
     ap.add_argument("--out", required=True)
     ap.add_argument("--set-pin", action="store_true", help="store this run's token stream as the pin")
+    ap.add_argument("--trace-kernels", action="store_true",
+                    help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)")
     args = ap.parse_args()
 
     g = json.loads((HERE / "gauntlet.json").read_text())
@@ -352,7 +405,8 @@ def main():
         model_id = entry["id"]
         model, tokenizer, model_dir = load_engine(entry["mlx"])
         model_md5 = model_dir_md5(model_dir)
-        write_manifest(out, model_id, model_dir, model_md5)
+        kernels = run_kernel_trace(model_dir) if args.trace_kernels else None
+        write_manifest(out, model_id, model_dir, model_md5, kernels)
         results["gate1"].append(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]), args.set_pin, chat=entry["chat"]))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))

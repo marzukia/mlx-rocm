@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 TAG="$(date -u +%Y%m%dT%H%M%SZ)"
 OUT="reports/pr_$TAG"
 echo "gauntlet -> $OUT"
-python3 harness/run.py --gauntlet --out "$OUT"
+python3 harness/run.py --gauntlet --trace-kernels --out "$OUT"
 
 PR="$(gh pr view --json number -q .number 2>/dev/null || true)"
 if [ -n "$PR" ]; then
