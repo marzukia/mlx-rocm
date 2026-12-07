@@ -86,6 +86,33 @@ def diversity(text):
     return len(set(words)) if words else 0
 
 
+
+def answer_segment(text, thinking_cfg):
+    """s09 correct reasoning parser (op 12-07) - PRE-REGISTERED in
+    GATE-CHANGELOG v1.1 before the first graded run. Grades the ANSWER
+    segment of a thinking model's output, not the raw stream:
+      thinking=none -> identity (full text is the answer segment)
+      thinking=free -> free-text thinking model: answer = the FIRST
+          non-empty line of the output (qwen3-4b emits the answer
+          before trailing verification reasoning; verified on
+          1024-token s01 + s09 outputs, 12-07)
+      thinking=tag:<name> -> strip through the LAST </name>; the
+          remainder is the answer
+    exact-kind scenarios grade this segment; contains-kind keep
+    full-text matching. MUST stay byte-identical to the copy in the
+    other arm script (run.py <-> llama_arm.py grade identically)."""
+    if thinking_cfg in (None, "", "none"):
+        return text
+    if thinking_cfg == "free":
+        lines = [l for l in text.splitlines() if l.strip()]
+        return lines[0] if lines else text
+    if thinking_cfg.startswith("tag:"):
+        name = thinking_cfg[4:]
+        close = "</" + name + ">"
+        idx = text.rfind(close)
+        return text[idx + len(close):] if idx >= 0 else text
+    return text
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gguf-repo", required=True)
@@ -130,12 +157,17 @@ def main():
     # scenarios
     needle = {"@NEEDLE_A@": (BATTERY / "needle_a.txt").read_text().strip(),
               "@NEEDLE_B@": (BATTERY / "needle_b.txt").read_text().strip()}
+    thinking = next((m.get("thinking", "none") for m in _G["models"] if m["gguf"] == gguf), "none")
     for s in json.loads((BATTERY / "scenarios.json").read_text()):
         prompt = s["prompt"].replace("@NEEDLE_A@", needle["@NEEDLE_A@"]).replace("@NEEDLE_B@", needle["@NEEDLE_B@"])
         got, _ = run_llama(gguf, prompt, SCENARIO_MAX, extra)
         want = s["expected"].strip().lower()
         got_clean = re.sub(r"<[^>]+>", " ", got).strip().lower()
-        passed = (got_clean == want) if s["kind"] == "exact" else (want in got_clean)
+        if s["kind"] == "exact":
+            graded = re.sub(r"<[^>]+>", " ", answer_segment(got, thinking)).strip().lower()
+            passed = graded == want
+        else:
+            passed = want in got_clean
         lines.append(f"- [{'ok ' if passed else 'FAIL'}] {s['id']} expected `{s['expected']}` got: {got[:200]!r}")
 
     (out / "report-llama.md").write_text("\n".join(lines))

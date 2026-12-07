@@ -322,6 +322,33 @@ def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
 
 # ---------------------------------------------------------------- gate 3
 
+
+def answer_segment(text, thinking_cfg):
+    """s09 correct reasoning parser (op 12-07) - PRE-REGISTERED in
+    GATE-CHANGELOG v1.1 before the first graded run. Grades the ANSWER
+    segment of a thinking model's output, not the raw stream:
+      thinking=none -> identity (full text is the answer segment)
+      thinking=free -> free-text thinking model: answer = the FIRST
+          non-empty line of the output (qwen3-4b emits the answer
+          before trailing verification reasoning; verified on
+          1024-token s01 + s09 outputs, 12-07)
+      thinking=tag:<name> -> strip through the LAST </name>; the
+          remainder is the answer
+    exact-kind scenarios grade this segment; contains-kind keep
+    full-text matching. MUST stay byte-identical to the copy in the
+    other arm script (run.py <-> llama_arm.py grade identically)."""
+    if thinking_cfg in (None, "", "none"):
+        return text
+    if thinking_cfg == "free":
+        lines = [l for l in text.splitlines() if l.strip()]
+        return lines[0] if lines else text
+    if thinking_cfg.startswith("tag:"):
+        name = thinking_cfg[4:]
+        close = "</" + name + ">"
+        idx = text.rfind(close)
+        return text[idx + len(close):] if idx >= 0 else text
+    return text
+
 def gate3(model, tokenizer, gauntlet_entry, scenario_max):
     import mlx_lm
 
@@ -337,14 +364,16 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max):
             prompt = prompt.replace(k, v)
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
         out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=scenario_max)
-        text = out.strip()
+        raw = out.strip()
         specials = getattr(tokenizer, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
-        for sp in specials:
-            text = text.replace(sp, " ")
-        text = " ".join(text.split())
+        def clean(t):
+            for sp in specials:
+                t = t.replace(sp, " ")
+            return " ".join(t.split())
+        text = clean(raw)
         want = s["expected"].strip().lower()
         if s["kind"] == "exact":
-            passed = text.lower() == want
+            passed = clean(answer_segment(raw, gauntlet_entry.get("thinking", "none"))).lower() == want
         else:
             passed = want in text.lower()
         rows.append({"id": s["id"], "passed": passed, "expected": s["expected"], "got": text[:200]})
