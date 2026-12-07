@@ -67,6 +67,9 @@ def gate_lock_check():
     if mismatches:
         return {"ok": False, "status": f"goalposts moved without re-lock: {', '.join(mismatches)}"}
     return {"ok": True, "status": f"locked v{lock.get('version')} - gate hashes match"}
+
+
+def md5_file(path: Path) -> str:
     h = hashlib.md5()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
