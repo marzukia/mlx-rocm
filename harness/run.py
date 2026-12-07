@@ -102,9 +102,9 @@ def identity_run(model, tokenizer, ids_prompt, gen_tokens):
     return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]
 
 
-def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False):
+def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False):
     text = (BATTERY / "identity_prompt.txt").read_text()
-    ids_prompt = encode(tokenizer, text, chat=False)
+    ids_prompt = encode(tokenizer, text, chat=chat)
     stream = identity_run(model, tokenizer, ids_prompt, gen_tokens)
     failures = []
 
@@ -134,7 +134,7 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False):
         identity = "match" if not failures else "MISMATCH"
     else:
         identity = "no pin (first run - operator approval needed to set)"
-    return {"model_id": model_id, "length": len(stream), "identity": identity,
+    return {"model_id": model_id, "length": len(stream), "prefill_tokens": len(ids_prompt), "identity": identity,
             "failures": failures, "ok": not failures}
 
 
@@ -159,6 +159,7 @@ def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
     decode_tokens = gen_tokens - 1
     result = {
         "model_id": model_id,
+        "prefill_tokens": len(prefill_ids),
         "prefill_tok_s": round(len(prefill_ids) / prefill_med, 2),
         "decode_tok_s": round(decode_tokens / decode_wall, 2),
         "ms_per_step": round(1000.0 * decode_wall / decode_tokens, 3),
@@ -303,7 +304,7 @@ def write_report(out: Path, results):
             elif g == "gate2":
                 verdict = "PASS" if r["ok"] else "FAIL"
                 extra = f" (vs baseline {r.get('vs_baseline', 'n/a')})" if "vs_baseline" in r else ""
-                lines.append(f"- GATE2 (speed) {mid}: {verdict} - prefill {r['prefill_tok_s']} tok/s, "
+                lines.append(f"- GATE2 (speed) {mid}: {verdict} - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
                              f"decode {r['decode_tok_s']} tok/s, {r['ms_per_step']} ms/step{extra}")
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
@@ -344,8 +345,8 @@ def main():
         model, tokenizer, model_dir = load_engine(entry["mlx"])
         model_md5 = model_dir_md5(model_dir)
         write_manifest(out, model_id, model_dir, model_md5)
-        results["gate1"].append(gate1(model, tokenizer, model_id, g["gen_tokens"], args.set_pin))
-        prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=False)
+        results["gate1"].append(gate1(model, tokenizer, model_id, g["gen_tokens"], args.set_pin, chat=entry["chat"]))
+        prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
         r3 = gate3(model, tokenizer, entry)
         r3["model_id"] = model_id
