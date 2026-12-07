@@ -64,7 +64,7 @@ def encode(tokenizer, text, chat: bool):
         text = tokenizer.apply_chat_template(
             [{"role": "user", "content": text}], add_generation_prompt=True
         )
-    return tokenizer([text])[0]
+    return tokenizer.encode([text])[0]
 
 
 # ---------------------------------------------------------------- gate 1
@@ -96,7 +96,7 @@ def token_stream_sanity(ids, gen_tokens):
 def identity_run(model, tokenizer, ids_prompt, gen_tokens):
     import mlx_lm
 
-    out = mlx_lm.generate(model, tokenizer, prompt=ids_prompt, max_tokens=gen_tokens, temperature=0.0)
+    out = mlx_lm.generate(model, tokenizer, prompt=ids_prompt, max_tokens=gen_tokens)
     return list(out.tokens)
 
 
@@ -191,7 +191,7 @@ def gate3(model, tokenizer, gauntlet_entry):
         for k, v in needle.items():
             prompt = prompt.replace(k, v)
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
-        out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=SCENARIO_MAX_TOKENS, temperature=0.0)
+        out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=SCENARIO_MAX_TOKENS)
         text = tokenizer.decode(out.tokens).strip()
         want = s["expected"].strip().lower()
         if s["kind"] == "exact":
