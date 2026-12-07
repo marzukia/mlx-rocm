@@ -1,0 +1,23 @@
+# Design principles
+
+Binding for all work in this repo: code, fixes, review, harness.
+
+## 1. Generalise — no family patterns in the code
+
+Kernels are generic parameterised implementations driven by model-config values (head counts, KV heads, GQA ratio, window size, soft-cap flag, layer-type mix) — never by model family name.
+
+- A family's pattern shows up as config values, not as code branches. No "if gemma", no "if GDN", no sliding-window bolt-ons.
+- Dispatch reads config, not family. One code path serves every architecture; the 10-family gauntlet is the proof of generality.
+- Genuinely separate math (e.g. a delta-net scan) gets its own generic kernel — still parameterised, still config-dispatched, never named after a model family.
+- Family-specific defects are fixed in the generic path so every family inherits the fix. A per-family patch is a regression of this principle and gets called in review.
+
+## 2. Deterministic test gauntlet — no number without a gate
+
+The harness is the definition of done. Every change is proven by the gauntlet, not by a smoke run.
+
+- Greedy only. No sampling anywhere in the harness. Same tree + same pinned model = same tokens, always.
+- The battery is frozen in git: prompts, scenarios, needle texts, lengths. Never regenerated at run time.
+- Correctness gates: validity (finite outputs, no loops, no low-diversity collapse over the long-output window), token identity (a pinned stream every run must match byte-for-byte), and the 10-scenario answer gauntlet (known answers, per-item match rule, every miss reports the actual output).
+- Speed gates: prefill and decode measured separately on the fixed workload, with a regression band against the pinned baseline. The llama.cpp parity arm runs the same gauntlet and lands in the same report.
+- Manifest on every run: commit, loaded-library MD5s, model MD5s, environment. No number without its manifest.
+- PR evidence on every PR: the report is posted to the PR. A PR without a fresh green evidence run is not merge-ready.
