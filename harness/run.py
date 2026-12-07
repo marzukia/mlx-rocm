@@ -35,12 +35,16 @@ SCENARIO_MAX_TOKENS = 1024  # qwen3 thinking phase needs headroom (uniform for a
 GATE_FILES = [
     "harness/run.py",
     "harness/kernel_trace.py",
+    "harness/llama_arm.py",
     "harness/gauntlet.json",
     "harness/battery/identity_prompt.txt",
     "harness/battery/needle_a.txt",
     "harness/battery/needle_b.txt",
     "harness/battery/scenarios.json",
     "scripts/pr_evidence.sh",
+    "scripts/build.sh",
+    "GATE-CHANGELOG.md",
+    "DESIGN.md",
 ]
 
 
@@ -51,22 +55,50 @@ def sha256_file(path: Path) -> str:
 def gate_lock_check():
     """The gate is immovable: every run re-hashes the gate definition and
     fails the run if anything moved without a re-lock. Moving the goal posts
-    is a detected condition, not a trust assumption."""
+    is a detected condition, not a trust assumption.
+    (F1/F2/F8: canonical target set, tap binding, pin coverage, no no-op PASS.)"""
     lock_path = HERE / "gate_lock.json"
     if not lock_path.exists():
-        return {"ok": True, "status": "no lock (pre-lock era)"}
+        return {"ok": True, "binding": False, "status": "no lock (pre-lock era)"}
     lock = json.loads(lock_path.read_text())
     state = lock.get("state", "pending_op_tap")
     if state != "active":
-        return {"ok": True, "status": f"lock {state} - activates on op tap (tap regenerates hashes)"}
+        return {"ok": True, "binding": False, "status": f"NOT CHECKED (lock {state}) - activates on op tap"}
+    # tap binding: the lock file must be byte-identical to the tap commit's copy
+    tap = lock.get("tap_commit", "")
+    if not tap:
+        return {"ok": False, "binding": True, "status": "active lock has no tap_commit"}
+    try:
+        tap_bytes = subprocess.run(["git", "show", f"{tap}:harness/gate_lock.json"],
+                                   cwd=ROOT, capture_output=True).stdout
+        if tap_bytes != lock_path.read_bytes():
+            return {"ok": False, "binding": True, "status": "lock edited since tap"}
+    except Exception:
+        return {"ok": False, "binding": True, "status": f"tap commit {tap[:8]} unreadable"}
+    # canonical target set: every gate file must be a lock target
+    missing = [f for f in GATE_FILES if f not in lock.get("files", {})]
+    if missing or not lock.get("files"):
+        return {"ok": False, "binding": True, "status": f"lock target set incomplete: {', '.join(missing) or 'empty'}"}
     mismatches = []
     for f, h in lock.get("files", {}).items():
         p = ROOT / f
         if not p.exists() or sha256_file(p) != h:
             mismatches.append(f)
     if mismatches:
-        return {"ok": False, "status": f"goalposts moved without re-lock: {', '.join(mismatches)}"}
-    return {"ok": True, "status": f"locked v{lock.get('version')} - gate hashes match"}
+        return {"ok": False, "binding": True, "status": f"goalposts moved without re-lock: {', '.join(mismatches)}"}
+    # pins are gate reference values: covered, set-and-hash, no drift
+    pin_dir = HERE / "pins"
+    pinned = lock.get("pins", {})
+    on_disk = {}
+    if pin_dir.exists():
+        for p in sorted(pin_dir.glob("*.json")):
+            on_disk[p.name] = sha256_file(p)
+    if set(on_disk) != set(pinned):
+        return {"ok": False, "binding": True, "status": f"pin set changed without re-lock (disk={sorted(on_disk)} lock={sorted(pinned)})"}
+    for name, h in pinned.items():
+        if on_disk.get(name) != h:
+            return {"ok": False, "binding": True, "status": f"pin {name} edited without re-lock"}
+    return {"ok": True, "binding": True, "status": f"locked v{lock.get('version')} - gate + pins hash-match tap {tap[:8]}"}
 
 
 def md5_file(path: Path) -> str:
@@ -128,11 +160,13 @@ DEGENERACY_MIN_DIVERSITY = 0.2  # <20% unique tokens over the long window = coll
 
 
 def token_stream_sanity(ids, gen_tokens):
-    """No early stop, no single-token loop (localized), no low-diversity collapse."""
+    """No single-token loop (localized), no low-diversity collapse. Early stop:
+    a diverse stream ending before the requested length is an EOS-class completion
+    (noted, not a failure); a short low-diversity stream is degenerate (failure)."""
     n = len(ids)
-    if n < min(gen_tokens, 16):
-        return [f"short output ({n} tokens, expected ~{gen_tokens})"]
-    problems = []
+    if n < 16:
+        return [f"short output ({n} tokens, expected ~{gen_tokens})"], []
+    problems, notes = [], []
     for i in range(n - 7):
         if ids[i] == ids[i + 1] == ids[i + 2] == ids[i + 3] == ids[i + 4] == ids[i + 5] == ids[i + 6] == ids[i + 7]:
             problems.append(f"single-token loop at position {i} (id {ids[i]})")
@@ -141,7 +175,9 @@ def token_stream_sanity(ids, gen_tokens):
     diversity = unique / n
     if diversity < DEGENERACY_MIN_DIVERSITY:
         problems.append(f"degenerate low-diversity output: {unique} unique / {n} tokens (diversity {diversity:.3f})")
-    return problems
+    elif n < gen_tokens:
+        notes.append(f"completed early at {n}/{gen_tokens} (diverse, EOS-class)")
+    return problems, notes
 
 
 def identity_run(model, tokenizer, ids_prompt, gen_tokens):
@@ -165,9 +201,11 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
         ids_prompt = full_ids if length is None else full_ids[:length]
         stream = identity_run(model, tokenizer, ids_prompt, gen_tokens)
         failures = []
+        notes = []
         if probe_failed and idx == 0:
             failures.append("non-finite logits in probe forward")
-        failures += token_stream_sanity(stream, gen_tokens)
+        san, notes = token_stream_sanity(stream, gen_tokens)
+        failures += san
         pin_path = PINS / f"{model_id}.{name}.json"
         identity = None
         if set_pin:
@@ -193,11 +231,42 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
         else:
             identity = "no pin (first run - operator approval needed to set)"
         results.append({"model_id": model_id, "length": name, "prefill_tokens": len(ids_prompt),
-                        "identity": identity, "failures": failures, "ok": not failures})
+                        "identity": identity, "failures": failures, "notes": notes, "ok": not failures})
     return results
 
 
 # ---------------------------------------------------------------- gate 2
+
+def clock_sample(duration_s=1.0, interval_ms=200):
+    """F3: measured clock/thermal state, recorded in baseline + manifest.
+    Returns what is readable; 'unreadable' is a recorded state, not a silence."""
+    import glob
+    freq_paths = sorted(glob.glob("/sys/class/hwmon/hwmon*/freq*_input"))
+    dpm_paths = sorted(glob.glob("/sys/class/drm/card*/device/pp_dpm_sclk"))
+    samples = []
+    end = time.time() + duration_s
+    while time.time() < end:
+        vals = []
+        for p in freq_paths[:4]:
+            try:
+                vals.append(int(Path(p).read_text().strip()))
+            except Exception:
+                pass
+        for p in dpm_paths[:2]:
+            try:
+                vals.append(Path(p).read_text().strip())
+            except Exception:
+                pass
+        samples.append(vals)
+        time.sleep(interval_ms / 1000.0)
+    nums = [v for s in samples for v in s if isinstance(v, int)]
+    strs = [v for s in samples for v in s if isinstance(v, str)]
+    if nums:
+        return {"sclk_mhz_min": min(nums), "sclk_mhz_max": max(nums)}
+    if strs:
+        return {"dpm_state": sorted(set(strs))}
+    return {"note": "unreadable (no clock sysfs visible to this user)"}
+
 
 def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
     import mlx_lm
@@ -225,21 +294,35 @@ def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
         "tok_per_step": 1.0,
         "prefill_walls": [round(w, 4) for w in pre_walls],
         "full_walls": [round(w, 4) for w in full_walls],
+        "clock": clock_sample(),
         "ok": decode_wall > 0,
     }
+    # F3: the baseline is a gate reference value - validated, bounded both ways, prefill included.
     baseline = PINS / f"{model_id}.speed.json"
+    lock_active = gate_lock_check().get("binding", False)
+    result["baseline_state"] = "unbound"
     if baseline.exists():
-        b = json.loads(baseline.read_text())
-        d = result["decode_tok_s"] / b["decode_tok_s"]
-        result["baseline_decode_tok_s"] = b["decode_tok_s"]
-        result["vs_baseline"] = f"{(d - 1) * 100:+.1f}%"
-        result["ok"] = result["ok"] and d >= 0.95 * b["decode_tok_s"]
+        try:
+            b = json.loads(baseline.read_text())
+            assert b["decode_tok_s"] > 0 and b["prefill_tok_s"] > 0 and b.get("commit")
+            d = result["decode_tok_s"] / b["decode_tok_s"]
+            p = result["prefill_tok_s"] / b["prefill_tok_s"]
+            result["baseline_decode_tok_s"] = b["decode_tok_s"]
+            result["vs_baseline"] = f"decode {(d - 1) * 100:+.1f}%, prefill {(p - 1) * 100:+.1f}%"
+            result["baseline_state"] = "bound"
+            result["ok"] = result["ok"] and 0.95 <= d <= 1.05 and 0.95 <= p <= 1.05
+        except (ValueError, KeyError, TypeError, AssertionError, json.JSONDecodeError):
+            result["baseline_state"] = "invalid"
+            result["ok"] = False
+    elif lock_active:
+        result["baseline_state"] = "unbound (post-activation)"
+        result["ok"] = False
     return result
 
 
 # ---------------------------------------------------------------- gate 3
 
-def gate3(model, tokenizer, gauntlet_entry):
+def gate3(model, tokenizer, gauntlet_entry, scenario_max):
     import mlx_lm
 
     scenarios = json.loads((BATTERY / "scenarios.json").read_text())
@@ -253,7 +336,7 @@ def gate3(model, tokenizer, gauntlet_entry):
         for k, v in needle.items():
             prompt = prompt.replace(k, v)
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
-        out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=SCENARIO_MAX_TOKENS)
+        out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=scenario_max)
         text = out.strip()
         specials = getattr(tokenizer, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
         for sp in specials:
@@ -411,7 +494,7 @@ def dep_list():
         return []
 
 
-def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None):
+def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None, model_revision=None):
     sha, dirty = git_state()
     manifest = {
         "run_utc_box": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -421,6 +504,7 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None)
         "argv": sys.argv,
         "model_id": model_id,
         "model_md5": model_md5,
+        "model_revision": model_revision,
         "loaded_libs_md5": loaded_libs(),
         "kernels_used": kernels_used if kernels_used is not None else {"_status": "not traced (run with --trace-kernels)"},
         "python": sys.version.split()[0],
@@ -436,19 +520,25 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None)
 def write_report(out: Path, results):
     lines = ["# gauntlet report", ""]
     for r in results.get("gate_lock", []):
-        verdict = "PASS" if r["ok"] else "FAIL"
-        lines.append(f"- GATE-LOCK (gate immovability): {verdict} - {r['status']}")
+        if r.get("binding"):
+            verdict = "PASS" if r["ok"] else "FAIL"
+            lines.append(f"- GATE-LOCK (gate immovability): {verdict} - {r['status']}")
+        else:
+            lines.append(f"- GATE-LOCK (gate immovability): NOT CHECKED - {r['status']}")
     for g in ("gate1", "gate2", "gate3"):
         for r in results.get(g, []):
             mid = r.get("model_id", "?")
             if g == "gate1":
                 verdict = "PASS" if r["ok"] else "FAIL"
-                lines.append(f"- GATE1 (validity) {mid} {r.get('length', '')}: {verdict}"
-                             + (f" - {'; '.join(r['failures'])}" if r["failures"] else ""))
+                pin_state = r.get("identity", "")
+                pin_marker = "UNSET" if pin_state.startswith("no pin") else pin_state
+                lines.append(f"- GATE1 (validity) {mid} {r.get('length', '')}: {verdict} [pin: {pin_marker}]"
+                             + (f" - {'; '.join(r['failures'])}" if r["failures"] else "")
+                             + (f" - notes: {'; '.join(r['notes'])}" if r.get("notes") else ""))
             elif g == "gate2":
                 verdict = "PASS" if r["ok"] else "FAIL"
                 extra = f" (vs baseline {r.get('vs_baseline', 'n/a')})" if "vs_baseline" in r else ""
-                lines.append(f"- GATE2 (speed) {mid}: {verdict} - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
+                lines.append(f"- GATE2 (speed) {mid}: {verdict} [baseline: {r.get('baseline_state', 'unbound')}] - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
                              f"decode {r['decode_tok_s']} tok/s, {r['ms_per_step']} ms/step{extra}")
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
@@ -457,9 +547,15 @@ def write_report(out: Path, results):
                                 ", ".join(x["id"] for x in r["rows"] if not x["passed"])))
     for r in results.get("manifest", []):
         mid = r.get("model_id", "?")
+        if r.get("skipped"):
+            lines.append(f"- GATE-M (manifest) {mid}: SKIPPED (non-evidence run)")
+        else:
+            verdict = "PASS" if r["ok"] else "FAIL"
+            lines.append(f"- GATE-M (manifest) {mid}: {verdict}"
+                         + ("" if r["ok"] else f" - {r['status']} (NO MERGE)"))
+    for r in results.get("complete", []):
         verdict = "PASS" if r["ok"] else "FAIL"
-        lines.append(f"- GATE-M (manifest) {mid}: {verdict}"
-                     + ("" if r["ok"] else f" - {r['status']} (NO MERGE)"))
+        lines.append(f"- GATE-COMPLETE (row counts): {verdict} - {r['status']}")
     lines.append("")
     lines.append("## gate3 detail")
     for r in results.get("gate3", []):
@@ -480,13 +576,34 @@ def main():
     ap.add_argument("--gauntlet", action="store_true", help="run all gauntlet models")
     ap.add_argument("--out", required=True)
     ap.add_argument("--set-pin", action="store_true", help="store this run's token stream as the pin")
+    ap.add_argument("--set-baseline", action="store_true", help="store this run's speed numbers as the baseline (op act)")
     ap.add_argument("--trace-kernels", action="store_true",
                     help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)")
     args = ap.parse_args()
+    if (args.set_pin or args.set_baseline) and not os.environ.get("OP_APPROVAL"):
+        print("pin/baseline setting is an OPERATOR act: set OP_APPROVAL=<order ref> (F1: not a script flag)", file=sys.stderr)
+        sys.exit(2)
 
     g = json.loads((HERE / "gauntlet.json").read_text())
+    # F16: battery schema validated on load - an invalid battery is a hard stop, not a silent pass
+    sc_all = json.loads((BATTERY / "scenarios.json").read_text())
+    sc_problems = []
+    ids_seen = [s.get("id") for s in sc_all]
+    if len(ids_seen) != len(set(ids_seen)):
+        sc_problems.append("duplicate scenario ids")
+    for s in sc_all:
+        if s.get("kind") not in ("exact", "contains"):
+            sc_problems.append(f"{s.get('id')}: unknown kind {s.get('kind')!r}")
+        if not (s.get("expected") or "").strip():
+            sc_problems.append(f"{s.get('id')}: empty expected")
+    if sc_problems:
+        print("battery schema invalid: " + "; ".join(sc_problems), file=sys.stderr)
+        sys.exit(2)
     models = g["models"] if args.gauntlet else [
         {"id": args.model_id or args.model.rsplit("/", 1)[-1], "mlx": args.model, "chat": True}]
+    if not models:
+        print("gauntlet model list empty - a run with no models is not a pass (F6)", file=sys.stderr)
+        sys.exit(2)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     results = {"gate1": [], "gate2": [], "gate3": [], "manifest": [], "gate_lock": [gate_lock_check()]}
@@ -495,8 +612,15 @@ def main():
         model_id = entry["id"]
         model, tokenizer, model_dir = load_engine(entry["mlx"])
         model_md5 = model_dir_md5(model_dir)
+        revision = None
+        if not Path(entry["mlx"]).is_dir():
+            try:
+                from huggingface_hub import repo_info
+                revision = repo_info(entry["mlx"]).commit_sha
+            except Exception:
+                revision = "revision unreadable"
         kernels = run_kernel_trace(model_dir) if args.trace_kernels else None
-        manifest = write_manifest(out, model_id, model_dir, model_md5, kernels)
+        manifest = write_manifest(out, model_id, model_dir, model_md5, kernels, model_revision=revision)
         if args.trace_kernels:
             env = manifest["env"]
             env_ok = bool(env.get("rocm_version")) and bool(env.get("gpu_targets"))
@@ -507,13 +631,25 @@ def main():
                 ["missing or unparsable kernel inventory" if not inv_ok else "",
                  "driver block incomplete" if not env_ok else ""]).strip("; ") or "incomplete"
             results["manifest"].append({"model_id": model_id, "ok": m_ok, "status": status})
+        else:
+            results["manifest"].append({"model_id": model_id, "ok": None, "skipped": True})
         results["gate1"].extend(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]),
                                      args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None})))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
-        r3 = gate3(model, tokenizer, entry)
+        r3 = gate3(model, tokenizer, entry, g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS))
         r3["model_id"] = model_id
         results["gate3"].append(r3)
+        if args.set_baseline:
+            g2 = results["gate2"][-1]
+            if g2["ok"] and g2["baseline_state"] in ("unbound",):
+                PINS.mkdir(exist_ok=True)
+                (PINS / f"{model_id}.speed.json").write_text(json.dumps({
+                    "model_id": model_id, "decode_tok_s": g2["decode_tok_s"],
+                    "prefill_tok_s": g2["prefill_tok_s"], "prefill_tokens": g2["prefill_tokens"],
+                    "commit": manifest["repo_commit"], "clock": g2.get("clock"),
+                    "op_approval": os.environ.get("OP_APPROVAL", ""),
+                    "set_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1))
         del model
         try:
             import mlx.core as mx
@@ -521,11 +657,28 @@ def main():
         except Exception:
             pass
 
+    # F6: vacuous-pass guard - the run must produce the expected number of verdicts
+    lengths = g.get("identity_lengths", {"idfull": None})
+    expected = {"gate1": len(models) * len(lengths), "gate2": len(models), "gate3": len(models)}
+    results["complete"] = []
+    for gk, exp in expected.items():
+        got = len(results[gk])
+        results["complete"].append({"ok": got == exp,
+                                    "status": f"{gk}: expected {exp} rows, got {got}" if got != exp
+                                    else f"{gk}: {exp}/{exp} rows present"})
+    if args.trace_kernels:
+        non_skip = [m for m in results["manifest"] if not m.get("skipped")]
+        results["complete"].append({"ok": len(non_skip) == len(models),
+                                    "status": f"gate-M: expected {len(models)} manifest rows, got {len(non_skip)}"})
+
     write_report(out, results)
     print(f"report: {out / 'report.md'}")
-    all_ok = all(r["ok"] for r in results["gate1"] + results["gate2"] + results["gate3"]
-                 + results.get("manifest", []) + results.get("gate_lock", []))
-    print("GATE1/GATE2/GATE3:", "PASS" if all_ok else "FAIL")
+    judged = [r for coll in (results["gate1"], results["gate2"], results["gate3"],
+                             results.get("manifest", []), results.get("gate_lock", []),
+                             results.get("complete", []))
+              for r in coll if r.get("ok") is not None]
+    all_ok = len(judged) > 0 and all(r["ok"] for r in judged)
+    print("GATES:", "PASS" if all_ok else "FAIL")
     sys.exit(0 if all_ok else 1)
 
 

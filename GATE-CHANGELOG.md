@@ -22,3 +22,18 @@ Every change to the gate — battery text, scenarios, thresholds, gauntlet list,
 | GATE3 binding: 10/10 on ALL ten models (op chose Option A, 12-07) | supersedes the "capability model only" proposal; exemption dead |
 
 Activation: the op's tap commit flips `gate_lock.json` state to `active` and regenerates the gate hashes (this commit's tree is the frozen definition).
+
+## Guard wave (op order 12-07: "dispatch adversarial review ... tell me if it's missing any additional integrity guards")
+
+| change | cause |
+|---|---|
+| Lock v2: canonical target set (adds arm, build.sh, changelog, DESIGN.md), tap binding (lock must equal the tap commit's copy), pins covered + hashed, no no-op "PASS" pre-activation ("NOT CHECKED") | review F1/F2/F8 (run 3939) |
+| pin/baseline setting = operator act (OP_APPROVAL env required, exit 2) + speed-baseline writer with schema (decode+prefill tok/s, commit, clock, op ref) | review F1 |
+| GATE2: baseline validated, ±5% band BOTH ways incl. prefill, unbound post-activation = FAIL, clock state sampled into result + manifest + baseline | review F3 |
+| row-count assertions (expected verdicts per model×gate; short count = FAIL "incomplete run"), empty model list = hard stop, judged-empty = no pass | review F6 |
+| bound-state markers on every gate line ([pin: ...] / [baseline: ...] / GATE-M SKIPPED) | review F7 |
+| pr_evidence: fail-closed (no PR = exit 2), machine line (commit + report-md5 + manifests-md5 + dirty), venv python explicit, run-uuid out dir | review F5/F13 |
+| parity arm: under the lock, params from gauntlet.json, gguf md5 + llama-cli version recorded, temp files out of the tree | review F8 |
+| battery schema validation on load (kind, expected, unique ids); early-stop notes (diverse short = noted, not failed); model HF revision in manifest; dead prefill_tokens key removed | review F14/F15/F16/F9 |
+
+Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
