@@ -20,4 +20,5 @@ The harness is the definition of done. Every change is proven by the gauntlet, n
 - Correctness gates: validity (finite outputs, no loops, no low-diversity collapse over the long-output window), token identity (a pinned stream every run must match byte-for-byte), and the 10-scenario answer gauntlet (known answers, per-item match rule, every miss reports the actual output).
 - Speed gates: prefill and decode measured separately on the fixed workload, with a regression band against the pinned baseline. The llama.cpp parity arm runs the same gauntlet and lands in the same report.
 - Manifest on every run: commit, loaded-library MD5s, model MD5s, the dispatched kernel inventory (name + launch count, from a short traced generation), and the driver/runtime environment (ROCm version, kernel driver, firmware, GPU, clock policy). No number without its manifest.
+- The manifest is a GATE, not a courtesy: a missing or unparsable kernel inventory or driver block is a FAIL and NO MERGE — there is no status-note fallback (op order 12-07).
 - PR evidence on every PR: the report is posted to the PR. A PR without a fresh green evidence run is not merge-ready.

@@ -5,6 +5,8 @@ Gates (spec v0.1):
   gate1  validity   finite logits, token-stream sanity, pinned token identity
   gate2  speed      prefill tok/s, decode tok/s, ms/step (median of N measures)
   gate3  answers    10 scenarios, exact / contains matching
+  gate-M manifest   with --trace-kernels: a real kernel inventory + driver block is MANDATORY
+                    - unparsable/missing = FAIL, NO MERGE (no status-note fallback, op order 12-07)
 
 Every run writes run-manifest-<model-id>.json and report.md under --out.
 Same tree + same pinned model = same tokens, always.
@@ -370,6 +372,11 @@ def write_report(out: Path, results):
                 lines.append(f"- GATE3 (answers) {mid}: {verdict} - {r['score']}"
                              + ("" if r["ok"] else " - failed: " +
                                 ", ".join(x["id"] for x in r["rows"] if not x["passed"])))
+    for r in results.get("manifest", []):
+        mid = r.get("model_id", "?")
+        verdict = "PASS" if r["ok"] else "FAIL"
+        lines.append(f"- GATE-M (manifest) {mid}: {verdict}"
+                     + ("" if r["ok"] else f" - {r['status']} (NO MERGE)"))
     lines.append("")
     lines.append("## gate3 detail")
     for r in results.get("gate3", []):
@@ -399,14 +406,24 @@ def main():
         {"id": args.model_id or args.model.rsplit("/", 1)[-1], "mlx": args.model, "chat": True}]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    results = {"gate1": [], "gate2": [], "gate3": []}
+    results = {"gate1": [], "gate2": [], "gate3": [], "manifest": []}
 
     for entry in models:
         model_id = entry["id"]
         model, tokenizer, model_dir = load_engine(entry["mlx"])
         model_md5 = model_dir_md5(model_dir)
         kernels = run_kernel_trace(model_dir) if args.trace_kernels else None
-        write_manifest(out, model_id, model_dir, model_md5, kernels)
+        manifest = write_manifest(out, model_id, model_dir, model_md5, kernels)
+        if args.trace_kernels:
+            env = manifest["env"]
+            env_ok = bool(env.get("rocm_version")) and bool(env.get("gpu_targets"))
+            inv_ok = isinstance(kernels, dict) and kernels.get("_tracer") == "rocprofv3" and any(
+                k for k in kernels if not k.startswith("_"))
+            m_ok = inv_ok and env_ok
+            status = "ok" if m_ok else "; ".join(
+                ["missing or unparsable kernel inventory" if not inv_ok else "",
+                 "driver block incomplete" if not env_ok else ""]).strip("; ") or "incomplete"
+            results["manifest"].append({"model_id": model_id, "ok": m_ok, "status": status})
         results["gate1"].append(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]), args.set_pin, chat=entry["chat"]))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
@@ -422,7 +439,8 @@ def main():
 
     write_report(out, results)
     print(f"report: {out / 'report.md'}")
-    all_ok = all(r["ok"] for r in results["gate1"] + results["gate2"] + results["gate3"])
+    all_ok = all(r["ok"] for r in results["gate1"] + results["gate2"] + results["gate3"]
+                 + results.get("manifest", []))
     print("GATE1/GATE2/GATE3:", "PASS" if all_ok else "FAIL")
     sys.exit(0 if all_ok else 1)
 
