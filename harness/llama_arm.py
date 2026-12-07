@@ -44,7 +44,7 @@ def download_gguf(repo):
 def run_llama(gguf, prompt, n_tokens, extra=None):
     prompt_file = Path(tempfile.mkdtemp(prefix="llama-arm-")) / f"prompt_{n_tokens}.txt"
     prompt_file.write_text(prompt)
-    cmd = [llm_cli(), "-m", gguf, "-p", str(prompt_file), "-n", str(n_tokens),
+    cmd = [llm_cli(), "-m", gguf, "-f", str(prompt_file), "-n", str(n_tokens),
            "--temp", "0", "--no-display-prompt", "-v"]
     if extra:
         cmd += extra
