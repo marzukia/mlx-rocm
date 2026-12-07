@@ -327,7 +327,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
             except Exception:
                 pass
         if counts:
-            return {"_tracer": "rocprof-sys-run", "n_tokens_traced": n_tokens, **counts}
+            return {"_tracer": "rocprof-sys-run", "_n_tokens_traced": n_tokens, **counts}
         # rocprofv3 style: CSV kernel trace
         for p in sorted(Path(td).rglob("*")):
             if not p.is_file() or p.stat().st_size == 0:
@@ -345,7 +345,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
             except Exception:
                 continue
         if counts:
-            return {"_tracer": "rocprofv3", "n_tokens_traced": n_tokens, **counts}
+            return {"_tracer": "rocprofv3", "_n_tokens_traced": n_tokens, **counts}
         return {"_tracer": f"{Path(tracer).name} (trace produced no parsable kernel records)"}
 
 
