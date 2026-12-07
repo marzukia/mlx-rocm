@@ -62,7 +62,8 @@ def load_engine(model_src: str):
 def encode(tokenizer, text, chat: bool):
     if chat:
         text = tokenizer.apply_chat_template(
-            [{"role": "user", "content": text}], add_generation_prompt=True
+            [{"role": "user", "content": text}], add_generation_prompt=True,
+            tokenize=False,
         )
     return tokenizer.encode([text])[0]
 
