@@ -47,7 +47,7 @@ def run_llama(gguf, prompt, n_tokens, extra=None):
         cmd += extra
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     prompt_file.unlink(missing_ok=True)
-    return proc.stdout + "\n" + proc.stderr
+    return parse(proc.stdout + "\n" + proc.stderr)
 
 
 def parse(output):
