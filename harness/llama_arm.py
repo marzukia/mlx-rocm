@@ -77,6 +77,8 @@ def main():
     ap.add_argument("--model-id", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--chat", action="store_true", help="apply the GGUF chat template (-chat)")
+    ap.add_argument("--short-seed", action="store_true",
+                    help="also probe short-seed collapse: identity from the first ~550 chars (~128-140 tok)")
     ap.add_argument("--threads", type=int, default=8)
     args = ap.parse_args()
     out = Path(args.out)
@@ -94,6 +96,12 @@ def main():
     div = diversity(gen)
     lines += [f"- IDENTITY (full, gen {GEN_TOKENS}): {'PASS' if div >= 0.2 * max(len(gen.split()), 1) else 'FAIL'} "
               f"- unique-word ratio {div}/{max(len(gen.split()), 1)}"]
+    if args.short_seed:
+        gen_s, _ = run_llama(gguf, text[:550], GEN_TOKENS, extra)
+        div_s = diversity(gen_s)
+        words_s = max(len(gen_s.split()), 1)
+        lines.append(f"- IDENTITY-SHORT (~128-tok seed, gen {GEN_TOKENS}): {'PASS' if div_s >= 0.2 * words_s else 'FAIL'} "
+                     f"- unique-word ratio {div_s}/{words_s}")
     if timings:
         lines.append(f"- GATE2-LLAMA: prefill {timings['prefill_tok_s']} tok/s, decode {timings['decode_tok_s']} tok/s")
     lines.append("")
