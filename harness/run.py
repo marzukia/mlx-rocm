@@ -82,15 +82,23 @@ def finite_probe(model, tokenizer, n_tokens=64):
     return ok
 
 
+DEGENERACY_MIN_DIVERSITY = 0.2  # <20% unique tokens over the long window = collapse (tunable)
+
+
 def token_stream_sanity(ids, gen_tokens):
-    """No early EOS, no single-token loop, sane length."""
+    """No early stop, no single-token loop (localized), no low-diversity collapse."""
+    n = len(ids)
+    if n < min(gen_tokens, 16):
+        return [f"short output ({n} tokens, expected ~{gen_tokens})"]
     problems = []
-    if len(ids) < min(gen_tokens, 16):
-        problems.append(f"short output ({len(ids)} tokens, expected ~{gen_tokens})")
-    for i in range(len(ids) - 7):
+    for i in range(n - 7):
         if ids[i] == ids[i + 1] == ids[i + 2] == ids[i + 3] == ids[i + 4] == ids[i + 5] == ids[i + 6] == ids[i + 7]:
-            problems.append(f"token loop at position {i} (id {ids[i]})")
+            problems.append(f"single-token loop at position {i} (id {ids[i]})")
             break
+    unique = len(set(ids))
+    diversity = unique / n
+    if diversity < DEGENERACY_MIN_DIVERSITY:
+        problems.append(f"degenerate low-diversity output: {unique} unique / {n} tokens (diversity {diversity:.3f})")
     return problems
 
 
@@ -345,7 +353,7 @@ def main():
         model, tokenizer, model_dir = load_engine(entry["mlx"])
         model_md5 = model_dir_md5(model_dir)
         write_manifest(out, model_id, model_dir, model_md5)
-        results["gate1"].append(gate1(model, tokenizer, model_id, g["gen_tokens"], args.set_pin, chat=entry["chat"]))
+        results["gate1"].append(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]), args.set_pin, chat=entry["chat"]))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
         r3 = gate3(model, tokenizer, entry)

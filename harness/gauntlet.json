@@ -2,6 +2,7 @@
   "comment": "Deterministic benchmark gauntlet. 10 models, small (<=9B), 4-bit, fits a 16GB card. mlx = MLX-format source; gguf = llama.cpp parity arm. File selection: prefer the Q4_K_M file from the GGUF repo, pinned by sha at download. chat = apply the chat template (instruct models).",
   "prefill_tokens": 2048,
   "gen_tokens": 512,
+  "identity_gen_tokens": 1024,
   "speed_measures": 3,
   "models": [
     {"id": "qwen25-0.5b",     "name": "Qwen2.5-0.5B-Instruct",   "mlx": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",   "gguf": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",   "chat": true},
