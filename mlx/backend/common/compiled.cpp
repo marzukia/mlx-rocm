@@ -77,7 +77,8 @@ bool has_negative_strides(const array& x) {
 
 std::pair<bool, bool> compiled_check_contiguity(
     const std::vector<array>& inputs,
-    const Shape& shape) {
+    const Shape& shape,
+    const std::function<bool(size_t)>& is_constant) {
   bool contiguous = true;
   bool all_contig = true;
   bool all_row_contig = true;

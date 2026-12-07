@@ -103,6 +103,19 @@ MLX_API CustomKernelFunction cuda_kernel(
     bool ensure_row_contiguous = true,
     int shared_memory = 0);
 
+// ROCm (hipRTC) custom kernel. CUDA-style kernel bodies (threadIdx, blockIdx,
+// __global__ __shared__ etc.) compile unchanged under HIP; on ROCm-only builds
+// cuda_kernel() forwards here.
+MLX_API CustomKernelFunction hip_kernel(
+    const std::string& name,
+    const std::vector<std::string>& input_names,
+    const std::vector<std::string>& output_names,
+    const std::string& source,
+    const std::string& header = "",
+    bool ensure_row_contiguous = true,
+    int shared_memory = 0,
+    std::vector<std::pair<int, int>> output_input_aliases = {});
+
 MLX_API std::vector<array> precompiled_cuda_kernel(
     const std::string& name,
     const std::string& compiled_source,

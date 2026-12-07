@@ -70,7 +70,10 @@ inline bool is_scalar(const array& x) {
 // Also returns if any input has negative strides.
 std::pair<bool, bool> compiled_check_contiguity(
     const std::vector<array>& inputs,
-    const Shape& shape);
+    const Shape& shape,
+    const std::function<bool(size_t)>& is_constant = [](size_t) {
+      return false;
+    });
 
 // Allocate space for the outputs possibly with input donation
 void compiled_allocate_outputs(

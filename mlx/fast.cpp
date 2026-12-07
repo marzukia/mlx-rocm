@@ -1192,4 +1192,23 @@ bool ConvertFP8::is_equivalent(const Primitive& other) const {
   return to_fp8_ == a_other.to_fp8_;
 }
 
+// Stub eval_gpu for CrossEntropyVJP — the fallback path is used on all
+// backends, but the vtable symbol must be defined somewhere.
+void CrossEntropyVJP::eval_gpu(
+    const std::vector<array>& /*inputs*/,
+    std::vector<array>& /*outputs*/) {
+  throw std::runtime_error("CrossEntropyVJP::eval_gpu not implemented");
+}
+
+// Stub eval_gpu for CrossEntropy — same reason.
+void CrossEntropy::eval_gpu(
+    const std::vector<array>& /*inputs*/,
+    std::vector<array>& /*outputs*/) {
+  throw std::runtime_error("CrossEntropy::eval_gpu not implemented");
+}
+
+bool CrossEntropy::use_fallback(Stream /*s*/) {
+  return true; // always use fallback on ROCm
+}
+
 } // namespace mlx::core::fast

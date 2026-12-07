@@ -21,8 +21,8 @@
 
 namespace mlx::core {
 
-constexpr int max_compile_depth = 11;
-constexpr int max_compile_arrays = 24;
+constexpr int max_compile_depth = 16;
+constexpr int max_compile_arrays = 32;
 
 bool is_unary(const Primitive& p) {
   return (

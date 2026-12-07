@@ -37,6 +37,37 @@ class MLXTestRunner(unittest.TestProgram):
         kwargs["exit"] = False
         super().__init__(*args, **kwargs)
 
+    def createTests(self, *args, **kwargs):
+        super().createTests(*args, **kwargs)
+
+        # Check if we're running on a non-Metal GPU backend (CUDA or ROCm)
+        device_name = os.getenv("DEVICE", None)
+        if device_name is not None:
+            device = getattr(mx, device_name)
+        else:
+            device = mx.default_device()
+
+        skip_tests, _ = _get_backend_skip_tests(device)
+
+        if not skip_tests:
+            return
+
+        filtered_suite = unittest.TestSuite()
+
+        def filter_and_add(t):
+            if isinstance(t, unittest.TestSuite):
+                for sub_t in t:
+                    filter_and_add(sub_t)
+            else:
+                t_id = ".".join(t.id().split(".")[-2:])
+                if t_id in skip_tests:
+                    print(f"Skipping {t_id}")
+                else:
+                    filtered_suite.addTest(t)
+
+        filter_and_add(self.test)
+        self.test = filtered_suite
+
     def runTests(self):
         super().runTests()
         mx.clear_streams()
@@ -50,9 +81,19 @@ class MLXTestCase(unittest.TestCase):
 
     def setUp(self):
         self.default = mx.default_device()
-        device = os.getenv("DEVICE", None)
-        if device is not None:
-            device = getattr(mx, device)
+
+        device_name = os.getenv("DEVICE", None)
+        if device_name is not None:
+            device = getattr(mx, device_name)
+        else:
+            device = self.default
+
+        skip_tests, backend = _get_backend_skip_tests(device)
+        test_id = f"{self.__class__.__name__}.{self._testMethodName}"
+        if test_id in skip_tests:
+            self.skipTest(f"Skipped on {backend} backend")
+
+        if device_name is not None:
             mx.set_default_device(device)
 
     def tearDown(self):
