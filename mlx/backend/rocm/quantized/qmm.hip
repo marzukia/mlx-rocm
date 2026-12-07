@@ -3497,6 +3497,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // materialization. Default ON where the device has native WMMA (opt out with
   // MLX_ROCM_WMMA_QMM=0); dispatch below falls to rocBLAS when WMMA is absent or
   // the shape doesn't qualify. Single (non-batched) bf16 affine prefill.
+  // M >= 1 (T4 12-07): decode (M=1) MUST share this kernel with prefill so the
+  // K/V projection is bit-identical across row counts - the QMV decode family
+  // reduced K in lane-local order and drifted 1-10 bf16 ULPs per row vs the
+  // WMMA tile-sum (the prefill->decode boundary drift).
   // Low-CU iGPUs (gfx1152 4–8 CU): skip WMMA-QMM — fat 64×128 tiles thrash the
   // tiny L2 and have produced garbage/NaN under APU memory pressure; QMV/dequant
   // paths are safer. Force on with MLX_ROCM_WMMA_QMM=1.
@@ -3517,7 +3521,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
-        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 && M > 1 &&
+        batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
+        M >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
       dim3 block(128, 1, 1);
