@@ -15,7 +15,15 @@ UV=${UV:-$HOME/.local/bin/uv}
 "$UV" venv --python 3.14 "$VENV"
 "$UV" pip install --python "$VENV/bin/python" --quiet "setuptools>=80" "cmake>=3.25" typing_extensions huggingface_hub
 
-CMAKE_ARGS="-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=$ARCH -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release" \
+CMAKE_ARGS="-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=$ARCH -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release"
+
+# Box toolchain: ROCm lib cmake configs (rocwmma & co) live under /opt/rocm
+# (alternatives symlink), outside CMake's default /usr search.
+if [ -d /opt/rocm/lib/cmake ]; then
+  CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_PREFIX_PATH=/opt/rocm"
+fi
+
+CMAKE_ARGS="$CMAKE_ARGS" \
 CMAKE_BUILD_PARALLEL_LEVEL=$JOBS \
 "$UV" pip install --python "$VENV/bin/python" --no-build-isolation --quiet "$ROOT"
 
