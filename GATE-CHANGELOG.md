@@ -29,6 +29,12 @@ Activation: the op's tap commit flips `gate_lock.json` state to `active` and reg
 |---|---|
 | **s09 correct reasoning parser (op 12-07, cloudy relay): per-model `thinking` in gauntlet.json (none x5, free x1 = qwen3-4b); exact-kind scenarios grade the ANSWER SEGMENT, contains-kind keep full-text matching. PRE-REGISTERED RULE (fixed before the first graded run; model-agnostic, expected-value-free): free-text thinking = answer is the FIRST non-empty line of the output (verified on 1024-token s01+s09 outputs: qwen3-4b emits the answer before trailing verification reasoning); tag-based = strip through the last close tag. Same function in run.py gate3 + llama_arm.py (the parity arm grades identically - the both-arms-fail s09 verdict was under raw-stream grading and is re-adjudicated under this parser)** | op ruling: NOT reword, NOT thinking-off - the gate grades the answer part of a thinking model's output; pre-registration is the gate (a rule fitted to the observed answer after the fact is F1-class); byte-identity gate: the 5 non-thinking models + all contains-kind rows grade unchanged |
 
+## v1.1.1 (2026-12-07, state: pending op tap)
+
+| change | cause |
+|---|---|
+| **s09 parser rule refinement (free-text form)**: strip a leading span-tagged thinking block before taking the first non-empty line as the answer. Re-registered BEFORE the next graded run (v1.1 rule failed s09 in rerun7 pass1 21:09Z: the chat template makes qwen3-4b open the span before the answer - first non-empty line = the whole think block, not the answer). Rule stays expected-value-free; tag-based branch unchanged; byte-identical in both arms | rerun7 pass1 evidence (s09 graded FAIL under v1.1, output opens with the span under the chat template); pre-registration discipline preserved - the refined rule is banked here before any graded run uses it |
+
 ## Guard wave (op order 12-07: "dispatch adversarial review ... tell me if it's missing any additional integrity guards")
 
 | change | cause |

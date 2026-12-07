@@ -104,8 +104,17 @@ def answer_segment(text, thinking_cfg):
     if thinking_cfg in (None, "", "none"):
         return text
     if thinking_cfg == "free":
+        # strip a leading span-tagged thinking block (chat-templated
+        # prompts make the model open the span before the answer -
+        # verified qwen3-4b s09, 12-07); the answer is the first
+        # non-empty line of what remains (verified on 1024-token
+        # s01 + s09 outputs, raw and chat-templated).
+        if text.lstrip().startswith("<think>"):
+            close = text.find("</think>")
+            text = text[close + 9:] if close >= 0 else text
         lines = [l for l in text.splitlines() if l.strip()]
         return lines[0] if lines else text
+
     if thinking_cfg.startswith("tag:"):
         name = thinking_cfg[4:]
         close = "</" + name + ">"
