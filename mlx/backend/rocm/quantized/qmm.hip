@@ -10,6 +10,7 @@
 #include "mlx/backend/rocm/quantized/qmv_tiled_kernel.hip"
 #include "mlx/primitives.h"
 
+
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_fp16.h>
 #include <hip/hip_fp8.h>
@@ -3286,6 +3287,36 @@ __global__ void __launch_bounds__(1024) qmv_wide_kernel(
     out[static_cast<size_t>(row) * N + col] = static_cast<T>(acc);
 }
 
+// Slice-back for the canonical decode form (T4 row-count invariance 12-07):
+// out (M rows) = the first M rows of the (kMCanonical, N) GEMM output -
+// contiguous, one kernel. A lazy slice op assigned to `out` inside eval_gpu
+// is never scheduled by the graph eval (the node did not exist in the
+// original graph), so the copy must be an explicit kernel node here.
+template <typename T>
+__global__ void qmm_canonical_slice_kernel(const T* __restrict__ src,
+                                           T* __restrict__ dst, int M,
+                                           int N) {
+  int64_t i = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+  if (i < static_cast<int64_t>(M) * N)
+    dst[i] = src[i];
+}
+
+// Row-pad for the canonical decode form (T4 row-count invariance 12-07):
+// write the real M rows of x into the top of dst (kMCanonical rows), zero
+// the remainder. All pointers are materialized at node-creation time (no
+// lazy-op buffers - kernel args need concrete pointers).
+template <typename T>
+__global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
+                                        T* __restrict__ dst, int M, int K,
+                                        int64_t total) {
+  int64_t i = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+  int64_t n = static_cast<int64_t>(M) * K;
+  if (i < n)
+    dst[i] = x[i];
+  else if (i < total)
+    dst[i] = T(0);
+}
+
 // Dense fused WMMA quantized GEMM (q4/q6/q8 affine), graph-addable.
 //   out[M,N] = x[M,K] @ dequant(w)[K,N], w stored [N, K*BITS/32] packed (transpose).
 // Unpacks packed weights in-kernel (128-bit loads, bit-level) — no bf16 weight
@@ -3493,6 +3524,51 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   bool should_prefer_dequant = should_use_dequant_gemm_path(
       M, N, K, batch_count, non_batched, transpose_, can_use_batched_qmv, d);
 
+  // Row-count invariance (T4 discriminator 12-07, neon M-class probe): the
+  // GEMM row-0 result is a class function of the M argument (threshold
+  // 17/18), content-independent above row 16; the zero-canonical M=18 form
+  // runs bit-identical across M=18/128/978, and the zero-padded decode row-0
+  // == the full prefill row-0 (op probe, phi4-mini L0 fused qkv, real
+  // weights). Canonicalize M < 18 -> 18 (zero-pad x, run into a padded out,
+  // slice back) so decode and prefill share one bit-exact class - design
+  // rule 1 (the kernel-independent path).
+  constexpr int kMCanonical = 18;
+  array xrun = x;
+  array outrun = out;
+  int Mrun = M;
+  // dtype-agnostic: the op upcasts x/scales for affine mode (ops.cpp
+  // astype-to-promoted-dtype), so the gate config arrives float32 - the
+  // canonicalization must fire regardless of the GEMM dtype.
+  const bool qmm_canonical =
+      (M < kMCanonical) && (batch_count == 1) && (x_batch_count == 1) &&
+      (w_batch_count == 1) && non_batched && transpose_ &&
+      (mode_ == QuantizationMode::Affine);
+  if (qmm_canonical) {
+    // xrun: materialized (kMCanonical, K) buffer, real rows + zero pad
+    xrun = array({kMCanonical, K}, x.dtype(), nullptr, {});
+    xrun.set_data(mlx::core::rocm::malloc_async(xrun.nbytes(), enc));
+    {
+      const int64_t total = static_cast<int64_t>(kMCanonical) * K;
+      dim3 pgrid((total + 255) / 256, 1, 1);
+      if (x.dtype() == float32) {
+        enc.add_kernel_node(
+            &rocm::qmm_canonical_pad_kernel<float>, pgrid, dim3(256, 1, 1), 0u,
+            gpu_ptr<const float>(x), gpu_ptr<float>(xrun), M, K, total);
+      } else {
+        enc.add_kernel_node(
+            &rocm::qmm_canonical_pad_kernel<hip_bfloat16>, pgrid,
+            dim3(256, 1, 1), 0u,
+            gpu_ptr<const hip_bfloat16>(x), gpu_ptr<hip_bfloat16>(xrun), M, K,
+            total);
+      }
+    }
+    // outrun: materialized (kMCanonical, N) GEMM output buffer
+    outrun = array({kMCanonical, N}, out.dtype(), nullptr, {});
+    outrun.set_data(mlx::core::rocm::malloc_async(outrun.nbytes(), enc));
+    Mrun = kMCanonical;
+    should_prefer_dequant = true; // same dequant GEMM class as M >= 18
+  }
+
   // Fused WMMA quantized GEMM (q4/q6/q8): graph-addable single node, no dequant
   // materialization. Default ON where the device has native WMMA (opt out with
   // MLX_ROCM_WMMA_QMM=0); dispatch below falls to rocBLAS when WMMA is absent or
@@ -3522,11 +3598,11 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
         (!biases.has_value() || biases->dtype() == bfloat16) &&
         batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
-        M >= 1 &&
+        Mrun >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
       dim3 block(128, 1, 1);
-      dim3 grid((M + 63) / 64, (N + 127) / 128, 1);
+      dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
       auto launch = [&](auto bits_tag, auto hb_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
@@ -3534,13 +3610,13 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         enc.add_kernel_node(
             &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
             grid, block, 0u,
-            gpu_ptr<const hip_bfloat16>(x),
+            gpu_ptr<const hip_bfloat16>(xrun),
             gpu_ptr<const uint32_t>(w),
             gpu_ptr<const hip_bfloat16>(scales),
             static_cast<const hip_bfloat16*>(
                 hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
-            gpu_ptr<hip_bfloat16>(out),
-            M, N, K);
+            gpu_ptr<hip_bfloat16>(outrun),
+            Mrun, N, K);
       };
       auto by_bias = [&](auto bits_tag) {
         if (hb) launch(bits_tag, std::true_type{});
@@ -3549,6 +3625,19 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       if (bits_ == 4) by_bias(std::integral_constant<int, 4>{});
       else if (bits_ == 6) by_bias(std::integral_constant<int, 6>{});
       else by_bias(std::integral_constant<int, 8>{});
+      if (qmm_canonical) {
+        dim3 sgrid((static_cast<int64_t>(M) * N + 255) / 256, 1, 1);
+        if (out.dtype() == float32) {
+          enc.add_kernel_node(
+              &rocm::qmm_canonical_slice_kernel<float>, sgrid, dim3(256, 1, 1),
+              0u, gpu_ptr<const float>(outrun), gpu_ptr<float>(out), M, N);
+        } else {
+          enc.add_kernel_node(
+              &rocm::qmm_canonical_slice_kernel<hip_bfloat16>, sgrid,
+              dim3(256, 1, 1), 0u, gpu_ptr<const hip_bfloat16>(outrun),
+              gpu_ptr<hip_bfloat16>(out), M, N);
+        }
+      }
       return;
     }
   }
@@ -3724,18 +3813,18 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           enc,
           false,
           transpose_,
-          M,
+          Mrun,
           N,
           K,
           1.0f,
-          x,
+          xrun,
           lda,
           w_dequant,
           ldb,
           0.0f,
-          out,
+          outrun,
           N,
-          x.dtype());
+          xrun.dtype());
     } else {
       int64_t stride_a =
           (x_batch_count == 1) ? 0 : static_cast<int64_t>(x.shape(-2)) * K;
@@ -3764,6 +3853,19 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           stride_c,
           batch_count,
           x.dtype());
+    }
+    if (qmm_canonical) {
+      dim3 sgrid((static_cast<int64_t>(M) * N + 255) / 256, 1, 1);
+      if (out.dtype() == float32) {
+        enc.add_kernel_node(
+            &rocm::qmm_canonical_slice_kernel<float>, sgrid, dim3(256, 1, 1),
+            0u, gpu_ptr<const float>(outrun), gpu_ptr<float>(out), M, N);
+      } else {
+        enc.add_kernel_node(&rocm::qmm_canonical_slice_kernel<hip_bfloat16>,
+                            sgrid, dim3(256, 1, 1), 0u,
+                            gpu_ptr<const hip_bfloat16>(outrun),
+                            gpu_ptr<hip_bfloat16>(out), M, N);
+      }
     }
     return;
   }
