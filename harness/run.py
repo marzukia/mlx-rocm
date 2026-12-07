@@ -94,10 +94,11 @@ def token_stream_sanity(ids, gen_tokens):
 
 
 def identity_run(model, tokenizer, ids_prompt, gen_tokens):
-    import mlx_lm
+    import mlx.core as mx
+    from mlx_lm.generate import generate_step
 
-    out = mlx_lm.generate(model, tokenizer, prompt=ids_prompt, max_tokens=gen_tokens)
-    return list(out.tokens)
+    out = mx.array(list(ids_prompt), dtype=mx.int32)
+    return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]
 
 
 def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False):
@@ -192,7 +193,7 @@ def gate3(model, tokenizer, gauntlet_entry):
             prompt = prompt.replace(k, v)
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
         out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=SCENARIO_MAX_TOKENS)
-        text = tokenizer.decode(out.tokens).strip()
+        text = out.strip()
         want = s["expected"].strip().lower()
         if s["kind"] == "exact":
             passed = text.lower() == want
