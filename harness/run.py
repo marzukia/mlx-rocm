@@ -149,40 +149,49 @@ def identity_run(model, tokenizer, ids_prompt, gen_tokens):
     return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]
 
 
-def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False):
+def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None):
+    """Length ladder (op order: 128 + full-length degeneracy tests). Each length
+    gets its own stream pin; every length binds. A length-dependent regression
+    that the single full-length run cannot see is caught by the ladder."""
     text = (BATTERY / "identity_prompt.txt").read_text()
-    ids_prompt = encode(tokenizer, text, chat=chat)
-    stream = identity_run(model, tokenizer, ids_prompt, gen_tokens)
-    failures = []
-
-    if not finite_probe(model, tokenizer):
-        failures.append("non-finite logits in probe forward")
-    failures += token_stream_sanity(stream, gen_tokens)
-
-    pin_path = PINS / f"{model_id}.json"
-    identity = None
-    if set_pin:
-        PINS.mkdir(exist_ok=True)
-        pin_path.write_text(json.dumps(
-            {"model_id": model_id, "prompt_sha": hashlib.sha256(text.encode()).hexdigest(),
-             "gen_tokens": gen_tokens, "tokens": stream}, indent=0))
-        identity = "pin set"
-    elif pin_path.exists():
-        pin = json.loads(pin_path.read_text())
-        if pin["prompt_sha"] != hashlib.sha256(text.encode()).hexdigest():
-            failures.append("identity prompt changed since pin (battery drift)")
-        if pin["tokens"] != stream:
-            n = 0
-            for a, b in zip(pin["tokens"], stream):
-                if a != b:
-                    break
-                n += 1
-            failures.append(f"token stream diverged from pin at position {n}")
-        identity = "match" if not failures else "MISMATCH"
-    else:
-        identity = "no pin (first run - operator approval needed to set)"
-    return {"model_id": model_id, "length": len(stream), "prefill_tokens": len(ids_prompt), "identity": identity,
-            "failures": failures, "ok": not failures}
+    full_ids = encode(tokenizer, text, chat=chat)
+    prompt_sha = hashlib.sha256(text.encode()).hexdigest()
+    probe_failed = not finite_probe(model, tokenizer)
+    results = []
+    for idx, (name, length) in enumerate(lengths.items()):
+        ids_prompt = full_ids if length is None else full_ids[:length]
+        stream = identity_run(model, tokenizer, ids_prompt, gen_tokens)
+        failures = []
+        if probe_failed and idx == 0:
+            failures.append("non-finite logits in probe forward")
+        failures += token_stream_sanity(stream, gen_tokens)
+        pin_path = PINS / f"{model_id}.{name}.json"
+        identity = None
+        if set_pin:
+            PINS.mkdir(exist_ok=True)
+            pin_path.write_text(json.dumps(
+                {"model_id": model_id, "length": name, "prompt_tokens": len(ids_prompt),
+                 "gen_tokens": gen_tokens, "prompt_sha": prompt_sha, "tokens": stream}, indent=0))
+            identity = "pin set"
+        elif pin_path.exists():
+            pin = json.loads(pin_path.read_text())
+            if pin["prompt_sha"] != prompt_sha:
+                failures.append("identity prompt changed since pin (battery drift)")
+            if pin.get("prompt_tokens") != len(ids_prompt):
+                failures.append("identity length changed since pin (gate drift)")
+            if pin["tokens"] != stream:
+                n = 0
+                for a, b in zip(pin["tokens"], stream):
+                    if a != b:
+                        break
+                    n += 1
+                failures.append(f"token stream diverged from pin at position {n}")
+            identity = "match" if not failures else "MISMATCH"
+        else:
+            identity = "no pin (first run - operator approval needed to set)"
+        results.append({"model_id": model_id, "length": name, "prefill_tokens": len(ids_prompt),
+                        "identity": identity, "failures": failures, "ok": not failures})
+    return results
 
 
 # ---------------------------------------------------------------- gate 2
@@ -431,7 +440,7 @@ def write_report(out: Path, results):
             mid = r.get("model_id", "?")
             if g == "gate1":
                 verdict = "PASS" if r["ok"] else "FAIL"
-                lines.append(f"- GATE1 (validity) {mid}: {verdict}"
+                lines.append(f"- GATE1 (validity) {mid} {r.get('length', '')}: {verdict}"
                              + (f" - {'; '.join(r['failures'])}" if r["failures"] else ""))
             elif g == "gate2":
                 verdict = "PASS" if r["ok"] else "FAIL"
@@ -495,7 +504,8 @@ def main():
                 ["missing or unparsable kernel inventory" if not inv_ok else "",
                  "driver block incomplete" if not env_ok else ""]).strip("; ") or "incomplete"
             results["manifest"].append({"model_id": model_id, "ok": m_ok, "status": status})
-        results["gate1"].append(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]), args.set_pin, chat=entry["chat"]))
+        results["gate1"].extend(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]),
+                                     args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None})))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
         r3 = gate3(model, tokenizer, entry)
