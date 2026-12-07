@@ -1,6 +1,5 @@
 {
   "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only (op order: 'Can our model gauntlet be 3b or bigger'). 6 models, 4-bit, fit a 16GB card. mlx = MLX-format source; gguf = llama.cpp parity arm (Q4_K_M). Tests run SERIALLY, one GPU job at a time (op order: 'Just do the tests serially').",
-  "prefill_tokens": 2048,
   "gen_tokens": 512,
   "identity_gen_tokens": 1024,
   "identity_lengths": {
@@ -51,5 +50,6 @@
       "gguf": "bartowski/gemma-2-9b-it-GGUF",
       "chat": true
     }
-  ]
+  ],
+  "scenario_max_tokens": 1024
 }

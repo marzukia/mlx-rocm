@@ -18,12 +18,15 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
+import hashlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BATTERY = HERE / "battery"
-GEN_TOKENS = 1024
-SCENARIO_MAX = 512
+_G = json.loads((HERE / "gauntlet.json").read_text())
+GEN_TOKENS = _G.get("identity_gen_tokens", 1024)
+SCENARIO_MAX = _G.get("scenario_max_tokens", 1024)
 
 
 def llm_cli():
@@ -39,7 +42,7 @@ def download_gguf(repo):
 
 
 def run_llama(gguf, prompt, n_tokens, extra=None):
-    prompt_file = HERE / f".tmp_prompt_{n_tokens}.txt"
+    prompt_file = Path(tempfile.mkdtemp(prefix="llama-arm-")) / f"prompt_{n_tokens}.txt"
     prompt_file.write_text(prompt)
     cmd = [llm_cli(), "-m", gguf, "-p", str(prompt_file), "-n", str(n_tokens),
            "--temp", "0", "--no-display-prompt", "-v"]
@@ -98,9 +101,14 @@ def main():
     gguf = download_gguf(args.gguf_repo)
     # llama.cpp >= b5000 dropped the -chat CLI flag; instruct GGUFs carry an embedded chat template that llama-cli applies automatically.
     extra = ["-t", str(args.threads)]
-
+    try:
+        cli_ver = subprocess.run([llm_cli(), "--version"], capture_output=True, text=True, timeout=20).stdout.strip().splitlines()[:1]
+    except Exception:
+        cli_ver = ["version unreadable"]
+    gguf_md5 = hashlib.md5(Path(gguf).read_bytes()).hexdigest()
     lines = [f"# llama.cpp parity arm - {args.model_id}",
-             f"gguf: {args.gguf_repo} ({Path(gguf).name})", "",
+             f"gguf: {args.gguf_repo} ({Path(gguf).name}, md5 {gguf_md5})",
+             f"llama-cli: {cli_ver}", "",
              "- engine: llama-cli, temp=0 (greedy), same battery files", ""]
 
     # identity: full text, greedy
