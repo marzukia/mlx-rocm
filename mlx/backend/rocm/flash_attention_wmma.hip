@@ -198,6 +198,7 @@ __global__ void __launch_bounds__(256)
             KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
         __syncthreads();
+        rocwmma::synchronize_workgroup();
 
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
@@ -336,6 +337,7 @@ __global__ void __launch_bounds__(256)
             o_tmp[wave * WT * OT_PAD + lane * OT_PAD + c] *= s;
         }
         __syncthreads();
+        rocwmma::synchronize_workgroup();
 
         rocwmma::load_matrix_sync(
             o_acc[d], o_tmp + wave * WT * OT_PAD, OT_PAD,
@@ -366,6 +368,7 @@ __global__ void __launch_bounds__(256)
       }
     }
     __syncthreads();
+    rocwmma::synchronize_workgroup();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
     // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
@@ -385,6 +388,7 @@ __global__ void __launch_bounds__(256)
             V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
         __syncthreads();
+        rocwmma::synchronize_workgroup();
 
         for (int dl = 0; dl < DW_TILES; dl++) {
           const int dglobal = dc * DW_TILES + dl;
