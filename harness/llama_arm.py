@@ -85,6 +85,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     gguf = download_gguf(args.gguf_repo)
     # llama.cpp >= b5000 dropped the -chat CLI flag; instruct GGUFs carry an embedded chat template that llama-cli applies automatically.
+    extra = ["-t", str(args.threads)]
 
     lines = [f"# llama.cpp parity arm - {args.model_id}",
              f"gguf: {args.gguf_repo} ({Path(gguf).name})", "",
