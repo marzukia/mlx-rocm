@@ -6,7 +6,7 @@ Gates (spec v0.1):
   gate2  speed      prefill tok/s, decode tok/s, ms/step (median of N measures)
   gate3  answers    10 scenarios, exact / contains matching
 
-Every run writes run-manifest.json and report.md under --out.
+Every run writes run-manifest-<model-id>.json and report.md under --out.
 Same tree + same pinned model = same tokens, always.
 """
 import argparse
@@ -24,7 +24,7 @@ ROOT = HERE.parent
 BATTERY = HERE / "battery"
 PINS = HERE / "pins"
 
-SCENARIO_MAX_TOKENS = 128
+SCENARIO_MAX_TOKENS = 512  # qwen3 thinking phase needs headroom; greedy = deterministic either way
 
 
 def md5_file(path: Path) -> str:
@@ -195,6 +195,10 @@ def gate3(model, tokenizer, gauntlet_entry):
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
         out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=SCENARIO_MAX_TOKENS)
         text = out.strip()
+        specials = getattr(tokenizer, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
+        for sp in specials:
+            text = text.replace(sp, " ")
+        text = " ".join(text.split())
         want = s["expected"].strip().lower()
         if s["kind"] == "exact":
             passed = text.lower() == want
@@ -251,10 +255,26 @@ def rocm_env():
     return env
 
 
+def dep_list():
+    """deps = pip freeze, fall back to uv pip list (uv venvs ship no pip)."""
+    out = subprocess.run([sys.executable, "-m", "pip", "freeze"],
+                         capture_output=True, text=True).stdout.strip()
+    if out:
+        return out.splitlines()
+    try:
+        out = subprocess.run(["uv", "pip", "list", "--python", sys.executable,
+                              "--format", "freeze"],
+                             capture_output=True, text=True).stdout.strip()
+        return out.splitlines()
+    except OSError:
+        return []
+
+
 def write_manifest(out: Path, model_id, model_dir, model_md5):
     sha, dirty = git_state()
     manifest = {
-        "run_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "run_utc_box": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "run_utc_note": "box clock (may lag NTP)",
         "repo_commit": sha,
         "repo_dirty": dirty,
         "argv": sys.argv,
@@ -262,11 +282,10 @@ def write_manifest(out: Path, model_id, model_dir, model_md5):
         "model_md5": model_md5,
         "loaded_libs_md5": loaded_libs(),
         "python": sys.version.split()[0],
-        "deps": subprocess.run([sys.executable, "-m", "pip", "freeze"],
-                               capture_output=True, text=True).stdout.strip().splitlines(),
+        "deps": dep_list(),
         "env": rocm_env(),
     }
-    (out / "run-manifest.json").write_text(json.dumps(manifest, indent=1))
+    (out / f"run-manifest-{model_id}.json").write_text(json.dumps(manifest, indent=1))
     return manifest
 
 
