@@ -3850,8 +3850,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   bool x6_dtype_supported =
       (x.dtype() == bfloat16 || x.dtype() == float16);
   // Host launch dims MUST use runtime wavefront size (hw_info.warp_size), not
-  // compile-time WARP_SIZE. lemon-mlx-engine multi-arch fatbins match "gfx9"
-  // and set MLX_HOST_WARP_SIZE=64 even when the running device is gfx1152/32 —
+  // compile-time WARP_SIZE. Multi-arch fatbins may match the "gfx9" name and
+  // set MLX_HOST_WARP_SIZE=64 even when the running device is wave32 —
   // launching dim3(64, tile_n) into kernels compiled for wave32 produces
   // garbage output (wrong lane/warp reductions).
   const int host_warp =
