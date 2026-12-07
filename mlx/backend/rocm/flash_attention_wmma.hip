@@ -269,10 +269,15 @@ __global__ void __launch_bounds__(256)
       local_max = fmaxf(local_max, __shfl_xor(local_max, 4));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 8));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 16));
-      float new_m = local_max;
-
       float old_m = m_arr[row];
       float old_l = l_arr[row];
+      // Running max across tiles: m must be non-decreasing so that
+      // (old_m - new_m) <= 0 and scale_old = exp(old_m - new_m) can never
+      // overflow to inf. With new_m = current-tile max only, a row whose
+      // score max drops sharply between tiles (e.g. 227 -> 0) overflowed
+      // scale_old, rescaled the O accumulator by inf (0*inf = NaN) and
+      // poisoned the output row (T3, 12-07: phi4-mini/gemma idfull loops).
+      float new_m = fmaxf(old_m, local_max);
       float scale_old =
           (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;
 
