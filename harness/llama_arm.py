@@ -53,7 +53,7 @@ def run_llama(gguf, prompt, n_tokens, extra=None):
 def parse(output):
     """Generated text (last chunk after the prompt echo) + timings."""
     m_prompt = re.search(r"prompt eval time\s*=\s*([\d.]+) ms / (\d+) tokens", output)
-    m_eval = re.search(r"eval time\s*=\s*([\d.]+) ms / (\d+) tokens", output)
+    m_eval = re.search(r"(?<!prompt )eval time\s*=\s*([\d.]+) ms / (\d+) tokens", output)
     timings = None
     if m_prompt and m_eval:
         timings = {
@@ -62,7 +62,19 @@ def parse(output):
             "prefill_ms": float(m_prompt.group(1)), "eval_ms": float(m_eval.group(1)),
             "prefill_tokens": int(m_prompt.group(2)), "eval_tokens": int(m_eval.group(2)),
         }
-    gen = output.split("llama_print_timings", 1)[0]
+    # Generated text = stdout between the prompt marker line ("> ...") and the
+    # "[ Prompt:" timing summary. The interactive CLI splices its loading spinner,
+    # banner and command help into stdout around the generation, so slicing on
+    # those markers keeps the arm clean on any recent llama.cpp build.
+    start = None
+    for m in re.finditer(r"^> .*\n", output, re.M):
+        start = m.end()
+        break
+    end_m = re.search(r"^\[ Prompt:", output, re.M)
+    if start is not None:
+        gen = output[start:end_m.start()] if end_m else output[start:]
+    else:
+        gen = output.split("llama_print_timings", 1)[0]
     return gen.strip(), timings
 
 
