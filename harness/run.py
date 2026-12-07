@@ -14,6 +14,7 @@ Same tree + same pinned model = same tokens, always.
 import argparse
 import hashlib
 import json
+import glob
 import os
 import shutil
 import statistics
@@ -283,18 +284,51 @@ def runtime_info():
     return info
 
 
+def _find_tracer():
+    env = os.environ.get("ROCPROF_TRACER")
+    if env:
+        return env
+    for cand in ("rocprof-sys-run", "rocprofv3"):
+        p = shutil.which(cand)
+        if p:
+            return p
+    hits = sorted(glob.glob("/opt/rcpsys/*/bin/rocprof-sys-run"))
+    return hits[-1] if hits else None
+
+
 def run_kernel_trace(model_dir, n_tokens=256):
-    """Kernel dispatch inventory: one short generation under rocprofv3.
+    """Kernel dispatch inventory: one short generation under the box profiler.
     Returns {kernel_name: count}. Degrades to a status note, never a run failure.
-    The speed gate runs UNtraced - this is evidence, not the measurement."""
-    if shutil.which("rocprofv3") is None:
-        return {"_tracer": "none (rocprofv3 not on PATH)"}
+    The speed gate runs UNtraced - this is evidence, not the measurement.
+    Tracers: rocprof-sys-run (rocprofv3 successor) --flat-profile, or
+    rocprofv3 --kernel-trace CSV. Box note: Ubuntu ROCm 7.2 debs ship only
+    the v1/v2 profilers, both broken on this GPU class; the rocprof-sys
+    bundle lives under /opt/rcpsys."""
+    tracer = _find_tracer()
+    if tracer is None:
+        return {"_tracer": "none (no rocprof-sys-run / rocprofv3 found)"}
     with tempfile.TemporaryDirectory() as td:
-        subprocess.run(
-            ["rocprofv3", "--kernel-trace", "-o", td,
-             sys.executable, str(HERE / "kernel_trace.py"), str(model_dir), str(n_tokens)],
-            capture_output=True, text=True, timeout=600)
+        if tracer.endswith("rocprof-sys-run"):
+            cmd = [tracer, "--flat-profile", "--device", "--output", td,
+                   "--", sys.executable, str(HERE / "kernel_trace.py"),
+                   str(model_dir), str(n_tokens)]
+        else:
+            cmd = [tracer, "--kernel-trace", "-o", td,
+                   sys.executable, str(HERE / "kernel_trace.py"), str(model_dir), str(n_tokens)]
+        subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         counts = {}
+        # rocprof-sys flat-profile: functions-*.json {name: [slice ids...]}
+        for p in sorted(Path(td).rglob("functions-*.json")):
+            try:
+                d = json.loads(p.read_text(errors="replace"))
+                funcs = d.get("rocprofiler-systems", {}).get("functions", {})
+                for name, ids in funcs.items():
+                    counts[name] = len(ids) if isinstance(ids, list) else 1
+            except Exception:
+                pass
+        if counts:
+            return {"_tracer": "rocprof-sys-run", "n_tokens_traced": n_tokens, **counts}
+        # rocprofv3 style: CSV kernel trace
         for p in sorted(Path(td).rglob("*")):
             if not p.is_file() or p.stat().st_size == 0:
                 continue
@@ -312,7 +346,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 continue
         if counts:
             return {"_tracer": "rocprofv3", "n_tokens_traced": n_tokens, **counts}
-        return {"_tracer": "rocprofv3 (trace produced no parsable kernel records)"}
+        return {"_tracer": f"{Path(tracer).name} (trace produced no parsable kernel records)"}
 
 
 
@@ -417,7 +451,7 @@ def main():
         if args.trace_kernels:
             env = manifest["env"]
             env_ok = bool(env.get("rocm_version")) and bool(env.get("gpu_targets"))
-            inv_ok = isinstance(kernels, dict) and kernels.get("_tracer") == "rocprofv3" and any(
+            inv_ok = isinstance(kernels, dict) and str(kernels.get("_tracer", "")).startswith("rocprof") and any(
                 k for k in kernels if not k.startswith("_"))
             m_ok = inv_ok and env_ok
             status = "ok" if m_ok else "; ".join(
