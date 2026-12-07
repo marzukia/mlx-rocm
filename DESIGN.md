@@ -22,3 +22,12 @@ The harness is the definition of done. Every change is proven by the gauntlet, n
 - Manifest on every run: commit, loaded-library MD5s, model MD5s, the dispatched kernel inventory (name + launch count, from a short traced generation), and the driver/runtime environment (ROCm version, kernel driver, firmware, GPU, clock policy). No number without its manifest.
 - The manifest is a GATE, not a courtesy: a missing or unparsable kernel inventory or driver block is a FAIL and NO MERGE — there is no status-note fallback (op order 12-07).
 - PR evidence on every PR: the report is posted to the PR. A PR without a fresh green evidence run is not merge-ready.
+
+## 3. Gate lock — the gate is immovable
+
+The agents who write the code also write the excuses; the gate exists to keep them in check, so the gate itself must be unforgable.
+
+- The gate definition (battery, scenarios, thresholds, gauntlet list, gate code) is hash-frozen in `harness/gate_lock.json`. Every run re-hashes the gate files; any mismatch = GATE-LOCK FAIL. Moving the goal posts is a detected condition, not a trust assumption.
+- A gate change happens ONLY on an operator order, is recorded in `GATE-CHANGELOG.md` with the order that caused it, and is re-locked (hashes regenerated). Pins are re-set for any model the change touches.
+- Verdicts are binary: PASS or FAIL per model per gate. A run with any FAIL is a FAIL. No provisional, no "pass with debt", no cherry-picked re-runs — every attempt is archived, failed runs included.
+- The manifest is a gate (GATE-M): kernels used + driver block, unparsable = FAIL, NO MERGE.

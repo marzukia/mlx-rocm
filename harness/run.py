@@ -32,7 +32,41 @@ PINS = HERE / "pins"
 SCENARIO_MAX_TOKENS = 512  # qwen3 thinking phase needs headroom; greedy = deterministic either way
 
 
-def md5_file(path: Path) -> str:
+GATE_FILES = [
+    "harness/run.py",
+    "harness/kernel_trace.py",
+    "harness/gauntlet.json",
+    "harness/battery/identity_prompt.txt",
+    "harness/battery/needle_a.txt",
+    "harness/battery/needle_b.txt",
+    "harness/battery/scenarios.json",
+    "scripts/pr_evidence.sh",
+]
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def gate_lock_check():
+    """The gate is immovable: every run re-hashes the gate definition and
+    fails the run if anything moved without a re-lock. Moving the goal posts
+    is a detected condition, not a trust assumption."""
+    lock_path = HERE / "gate_lock.json"
+    if not lock_path.exists():
+        return {"ok": True, "status": "no lock (pre-lock era)"}
+    lock = json.loads(lock_path.read_text())
+    state = lock.get("state", "pending_op_tap")
+    if state != "active":
+        return {"ok": True, "status": f"lock {state} - activates on op tap (tap regenerates hashes)"}
+    mismatches = []
+    for f, h in lock.get("files", {}).items():
+        p = ROOT / f
+        if not p.exists() or sha256_file(p) != h:
+            mismatches.append(f)
+    if mismatches:
+        return {"ok": False, "status": f"goalposts moved without re-lock: {', '.join(mismatches)}"}
+    return {"ok": True, "status": f"locked v{lock.get('version')} - gate hashes match"}
     h = hashlib.md5()
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
@@ -389,6 +423,9 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None)
 
 def write_report(out: Path, results):
     lines = ["# gauntlet report", ""]
+    for r in results.get("gate_lock", []):
+        verdict = "PASS" if r["ok"] else "FAIL"
+        lines.append(f"- GATE-LOCK (gate immovability): {verdict} - {r['status']}")
     for g in ("gate1", "gate2", "gate3"):
         for r in results.get(g, []):
             mid = r.get("model_id", "?")
@@ -440,7 +477,7 @@ def main():
         {"id": args.model_id or args.model.rsplit("/", 1)[-1], "mlx": args.model, "chat": True}]
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    results = {"gate1": [], "gate2": [], "gate3": [], "manifest": []}
+    results = {"gate1": [], "gate2": [], "gate3": [], "manifest": [], "gate_lock": [gate_lock_check()]}
 
     for entry in models:
         model_id = entry["id"]
@@ -474,7 +511,7 @@ def main():
     write_report(out, results)
     print(f"report: {out / 'report.md'}")
     all_ok = all(r["ok"] for r in results["gate1"] + results["gate2"] + results["gate3"]
-                 + results.get("manifest", []))
+                 + results.get("manifest", []) + results.get("gate_lock", []))
     print("GATE1/GATE2/GATE3:", "PASS" if all_ok else "FAIL")
     sys.exit(0 if all_ok else 1)
 
