@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--gguf-repo", required=True)
     ap.add_argument("--model-id", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--chat", action="store_true", help="apply the GGUF chat template (-chat)")
+    ap.add_argument("--chat", action="store_true", help="instruct model (template applied via embedded GGUF template)")
     ap.add_argument("--short-seed", action="store_true",
                     help="also probe short-seed collapse: identity from the first ~550 chars (~128-140 tok)")
     ap.add_argument("--threads", type=int, default=8)
@@ -84,7 +84,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     gguf = download_gguf(args.gguf_repo)
-    extra = ["-t", str(args.threads)] + (["-chat"] if args.chat else [])
+    # llama.cpp >= b5000 dropped the -chat CLI flag; instruct GGUFs carry an embedded chat template that llama-cli applies automatically.
 
     lines = [f"# llama.cpp parity arm - {args.model_id}",
              f"gguf: {args.gguf_repo} ({Path(gguf).name})", "",
