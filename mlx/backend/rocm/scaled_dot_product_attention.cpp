@@ -225,7 +225,19 @@ void ScaledDotProductAttention::eval_gpu(
   bool flash_first = flash_supported &&
       prefer_flash_for_decode(q, k, has_arr_mask, has_sinks_);
 
-  if (wmma_supported && q.shape(2) > 4) {
+  // (a3) attention canonicalization (T4 residual, op order 12-07): the
+  // query-row-count dispatch split sent prefill (qL > 4) through the WMMA
+  // flash kernel and decode (qL <= 4) through the vector kernel - two
+  // tiling classes for the same logical op, the L1+ drift class (batched
+  // vs stepwise SDPA). Route small-qL through the same WMMA kernel so the
+  // row count does not select the tiling (2ff36bff pattern: the small-M
+  // path rides the canonical path). Causal with qL <= 4 is key-complete
+  // for the query rows (j <= kL - qL + q_idx covers every key), so
+  // do_causal_ passes through unchanged. Masked / sink / LSE calls keep
+  // their existing paths (use_fallback gates those).
+  const bool decode_canonical = q.shape(2) <= 4 && !has_mask && !has_arr_mask &&
+      !has_sinks_ && !output_logsumexp_;
+  if (wmma_supported && (q.shape(2) > 4 || decode_canonical)) {
 #ifdef MLX_HAS_ROCM_WMMA
     // Use WMMA kernel for prefill (qL > 4); decode still uses vector kernel.
     // When output_logsumexp_ is set (training + fast VJP), write LSE into
