@@ -340,6 +340,9 @@ def answer_segment(text, thinking_cfg):
     if thinking_cfg in (None, "", "none"):
         return text
     if thinking_cfg == "free":
+        # v1.1.2 (pre-registered, 12-08): the span path below is byte-for-byte
+        # v1.1.1 (reproduces the MLX 10/10); the elif adds the llama.cpp
+        # raw [Start thinking]/[End thinking] form.
         # strip a leading span-tagged thinking block (chat-templated
         # prompts make the model open the span before the answer -
         # verified qwen3-4b s09, 12-07); the answer is the first
@@ -348,6 +351,9 @@ def answer_segment(text, thinking_cfg):
         if text.lstrip().startswith("<think>"):
             close = text.find("</think>")
             text = text[close + 9:] if close >= 0 else text
+        elif text.lstrip().startswith("[Start thinking]"):  # v1.1.2: llama.cpp raw form
+            close = text.find("[End thinking]")
+            text = text[close + 15:] if close >= 0 else text
         lines = [l for l in text.splitlines() if l.strip()]
         return lines[0] if lines else text
 
@@ -358,19 +364,74 @@ def answer_segment(text, thinking_cfg):
         return text[idx + len(close):] if idx >= 0 else text
     return text
 
-def gate3(model, tokenizer, gauntlet_entry, scenario_max):
+def vision_path(model, model_dir):
+    """Image-gate capability probe (records a gap, not a FAIL): the loaded
+    model must retain the vision tower and expose the processor +
+    embed_inputs. The current mlx build sanitizes the vision tower out
+    (gemma4.py / qwen3_5.py skip the vision_tower / model.visual keys), so
+    mm models load text-only until the engine lands the vision path
+    (pre-registered engine gap, GATE-CHANGELOG v1.2)."""
+    if not hasattr(model, "embed_inputs"):
+        return None
+    try:
+        from mlx_lm.utils import load_config
+        from mlx_lm.processors import load_processor
+    except ImportError:
+        return None
+    cfg = load_config(model_dir)
+    if not cfg.get("vision_config"):
+        return None
+    return load_processor(model, cfg)  # None when the processor type is not registered
+
+
+def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
     import mlx_lm
+    import mlx.core as mx
 
     scenarios = json.loads((BATTERY / "scenarios.json").read_text())
     needle = {
         "@NEEDLE_A@": (BATTERY / "needle_a.txt").read_text().strip(),
         "@NEEDLE_B@": (BATTERY / "needle_b.txt").read_text().strip(),
     }
+    mm = bool(gauntlet_entry.get("mm"))
+    proc = vision_path(model, model_dir) if (mm and model_dir) else None
     rows = []
     for s in scenarios:
         prompt = s["prompt"]
         for k, v in needle.items():
             prompt = prompt.replace(k, v)
+        if s.get("image"):
+            if not mm:
+                rows.append({"id": s["id"], "passed": None, "expected": s["expected"],
+                             "skipped": "image gate: model not in mm scope (op order 12-08: the two multimodal models only)",
+                             "got": ""})
+                continue
+            if proc is None:
+                rows.append({"id": s["id"], "passed": None, "expected": s["expected"],
+                             "skipped": "no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)",
+                             "got": ""})
+                continue
+            import numpy as np
+            from PIL import Image
+            img = np.asarray(Image.open(BATTERY / "images" / s["image"]).convert("RGB"))
+            ptext = tokenizer.apply_chat_template(
+                [{"role": "user", "content": prompt}], add_generation_prompt=True,
+                tokenize=False)
+            p2, pixel_values = proc(ptext, images=[img])
+            ids2 = tokenizer.encode(p2, add_special_tokens=False)
+            emb = model.embed_inputs(mx.array(ids2), pixel_values=mx.array(pixel_values))
+            mx.eval(emb)
+            out = mlx_lm.generate(model, tokenizer, prompt=ids2,
+                                  max_tokens=scenario_max, input_embeddings=emb)
+            raw = out.strip()
+            text = " ".join(raw.split())
+            want = s["expected"].strip().lower()
+            if s["kind"] == "exact":
+                passed = answer_segment(raw, gauntlet_entry.get("thinking", "none")).strip().lower() == want
+            else:
+                passed = want in text.lower()
+            rows.append({"id": s["id"], "passed": passed, "expected": s["expected"], "got": text[:200]})
+            continue
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
         out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=scenario_max)
         raw = out.strip()
@@ -386,8 +447,12 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max):
         else:
             passed = want in text.lower()
         rows.append({"id": s["id"], "passed": passed, "expected": s["expected"], "got": text[:200]})
-    ok = all(r["passed"] for r in rows)
-    return {"model_id": "", "ok": ok, "score": f"{sum(r['passed'] for r in rows)}/{len(rows)}", "rows": rows}
+    judged = [r for r in rows if r["passed"] is not None]
+    ok = len(judged) > 0 and all(r["passed"] for r in judged)
+    score = f"{sum(1 for r in judged if r["passed"])}/{len(judged)}"
+    if len(rows) > len(judged):
+        score += f" (skipped {len(rows) - len(judged)})"
+    return {"model_id": "", "ok": ok, "score": score, "rows": rows}
 
 
 # ---------------------------------------------------------------- manifest
@@ -582,7 +647,7 @@ def write_report(out: Path, results):
                 verdict = "PASS" if r["ok"] else "FAIL"
                 lines.append(f"- GATE3 (answers) {mid}: {verdict} - {r['score']}"
                              + ("" if r["ok"] else " - failed: " +
-                                ", ".join(x["id"] for x in r["rows"] if not x["passed"])))
+                                ", ".join(x["id"] for x in r["rows"] if x["passed"] is False)))
     for r in results.get("manifest", []):
         mid = r.get("model_id", "?")
         if r.get("skipped"):
@@ -599,8 +664,9 @@ def write_report(out: Path, results):
     for r in results.get("gate3", []):
         lines.append(f"### {r['model_id']}")
         for row in r["rows"]:
-            mark = "ok " if row["passed"] else "FAIL"
-            lines.append(f"- [{mark}] {row['id']} expected `{row['expected']}` got: {row['got']!r}")
+            mark = "ok " if row["passed"] else ("skip" if row["passed"] is None else "FAIL")
+            extra = f" - {row['skipped']}" if row.get("skipped") else ""
+            lines.append(f"- [{mark}] {row['id']} expected `{row['expected']}` got: {row['got']!r}{extra}")
         lines.append("")
     (out / "report.md").write_text("\n".join(lines))
 
@@ -675,7 +741,7 @@ def main():
                                      args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None})))
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
         results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
-        r3 = gate3(model, tokenizer, entry, g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS))
+        r3 = gate3(model, tokenizer, entry, g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS), model_dir)
         r3["model_id"] = model_id
         results["gate3"].append(r3)
         if args.set_baseline:

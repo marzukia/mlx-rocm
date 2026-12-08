@@ -104,6 +104,9 @@ def answer_segment(text, thinking_cfg):
     if thinking_cfg in (None, "", "none"):
         return text
     if thinking_cfg == "free":
+        # v1.1.2 (pre-registered, 12-08): the span path below is byte-for-byte
+        # v1.1.1 (reproduces the MLX 10/10); the elif adds the llama.cpp
+        # raw [Start thinking]/[End thinking] form.
         # strip a leading span-tagged thinking block (chat-templated
         # prompts make the model open the span before the answer -
         # verified qwen3-4b s09, 12-07); the answer is the first
@@ -112,6 +115,9 @@ def answer_segment(text, thinking_cfg):
         if text.lstrip().startswith("<think>"):
             close = text.find("</think>")
             text = text[close + 9:] if close >= 0 else text
+        elif text.lstrip().startswith("[Start thinking]"):  # v1.1.2: llama.cpp raw form
+            close = text.find("[End thinking]")
+            text = text[close + 15:] if close >= 0 else text
         lines = [l for l in text.splitlines() if l.strip()]
         return lines[0] if lines else text
 
@@ -167,8 +173,31 @@ def main():
     needle = {"@NEEDLE_A@": (BATTERY / "needle_a.txt").read_text().strip(),
               "@NEEDLE_B@": (BATTERY / "needle_b.txt").read_text().strip()}
     thinking = next((m.get("thinking", "none") for m in _G["models"] if m["gguf"] == gguf), "none")
+    # image scenarios (gate v0, GATE-CHANGELOG v1.2): mmproj required -
+    # absent = text-only parity + recorded gap (cloudy order 12-08)
+    mmproj = None
+    try:
+        from huggingface_hub import list_repo_tree
+        mmfiles = [f.rfilename for f in list_repo_tree(args.gguf_repo, recursive=False)
+                   if "mmproj" in f.rfilename.lower() and f.rfilename.endswith(".gguf")]
+        if mmfiles:
+            mmproj = hf_hub_download(args.gguf_repo, mmfiles[0])
+    except Exception as e:
+        mmproj = None
+        print(f"mmproj lookup failed: {str(e)[:120]}")
     for s in json.loads((BATTERY / "scenarios.json").read_text()):
         prompt = s["prompt"].replace("@NEEDLE_A@", needle["@NEEDLE_A@"]).replace("@NEEDLE_B@", needle["@NEEDLE_B@"])
+        if s.get("image"):
+            if mmproj is None:
+                lines.append(f"- [skip] {s['id']} image gate: no mmproj in {args.gguf_repo} (gap recorded)")
+                continue
+            img = BATTERY / "images" / s["image"]
+            got, _ = run_llama(gguf, prompt, SCENARIO_MAX,
+                              extra + ["--image", str(img), "--mmproj", str(mmproj)])
+            want = s["expected"].strip().lower()
+            passed = (got.strip().lower() == want) if s["kind"] == "exact" else (want in got.lower())
+            lines.append(f"- [{'ok ' if passed else 'FAIL'}] {s['id']} expected `{s['expected']}` got: {got[:200]!r}")
+            continue
         got, _ = run_llama(gguf, prompt, SCENARIO_MAX, extra)
         want = s["expected"].strip().lower()
         got_clean = re.sub(r"<[^>]+>", " ", got).strip().lower()

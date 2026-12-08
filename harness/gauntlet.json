@@ -1,5 +1,5 @@
 {
- "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only (op order: 'Can our model gauntlet be 3b or bigger'). 6 models, 4-bit, fit a 16GB card. mlx = MLX-format source; gguf = llama.cpp parity arm (Q4_K_M). Tests run SERIALLY, one GPU job at a time (op order: 'Just do the tests serially').",
+ "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only. OP ORDER 12-08 (cloudy relay): 7 models - gemma2-9b + qwen3-4b OUT; gemma-4-e4b-it, qwen3.5-4b (multimodal), nemotron-e4b (text-only per order) IN. 4-bit, fit a 16GB card. mlx = MLX-format source (local dirs on neon for the 12-08 adds); gguf = llama.cpp parity arm. Tests run SERIALLY, one GPU job at a time. mm flag = image-gate scope (op order 12-08: the two multimodal models only).",
  "gen_tokens": 512,
  "identity_gen_tokens": 1024,
  "identity_lengths": {
@@ -25,14 +25,6 @@
    "thinking": "none"
   },
   {
-   "id": "qwen3-4b",
-   "name": "Qwen3-4B",
-   "mlx": "mlx-community/Qwen3-4B-4bit",
-   "gguf": "Qwen/Qwen3-4B-GGUF",
-   "chat": true,
-   "thinking": "free"
-  },
-  {
    "id": "mistral-7b",
    "name": "Mistral-7B-Instruct-v0.3",
    "mlx": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
@@ -49,12 +41,31 @@
    "thinking": "none"
   },
   {
-   "id": "gemma2-9b",
-   "name": "Gemma-2-9B-it",
-   "mlx": "mlx-community/gemma-2-9b-it-4bit",
-   "gguf": "bartowski/gemma-2-9b-it-GGUF",
+   "id": "gemma-4-e4b",
+   "name": "Gemma 4 E4B it",
+   "mlx": "/home/andryo/models/gemma-4-e4b-it-4bit",
+   "gguf": "unsloth/gemma-4-E4B-it-GGUF",
    "chat": true,
-   "thinking": "none"
+   "thinking": "none",
+   "mm": true
+  },
+  {
+   "id": "qwen35-4b",
+   "name": "Qwen3.5-4B",
+   "mlx": "/home/andryo/models/Qwen3.5-4B-4bit",
+   "gguf": "unsloth/Qwen3.5-4B-GGUF",
+   "chat": true,
+   "thinking": "free",
+   "mm": true
+  },
+  {
+   "id": "nemotron-e4b",
+   "name": "NVIDIA Nemotron 3.5 Bolt E4B",
+   "mlx": "/home/andryo/models/Nemotron-3.5-Bolt-E4B-4bit",
+   "gguf": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+   "chat": true,
+   "thinking": "none",
+   "mm": false
   }
  ],
  "scenario_max_tokens": 1024
