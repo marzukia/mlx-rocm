@@ -353,7 +353,7 @@ static std::unordered_map<GemmPipeKey, GemmPipe, GemmPipeKeyHash> g_pipe_cache;
 // and uses its own heuristic for the process (correctness over canonicity).
 // Kill-switch: MLX_ROCM_DEQUANT_F32_PIN=0.
 // ---------------------------------------------------------------------------
-struct PinnedDequantF32Algo {
+struct PinnedGemmAlgo {
   bool ready = false;
   bool fetch_failed = false;
   hipblasLtMatmulAlgo_t algo{};
@@ -371,7 +371,8 @@ static bool dequant_f32_pin_enabled() {
 }
 
 static std::mutex g_pin_mutex;
-static PinnedDequantF32Algo g_pin;
+static PinnedGemmAlgo g_pin_f32;
+static PinnedGemmAlgo g_pin_bf16;
 static std::unordered_set<uint64_t> g_pin_invalid;
 
 static inline uint64_t dequant_pin_key(int m, int n, int k) {
@@ -380,10 +381,17 @@ static inline uint64_t dequant_pin_key(int m, int n, int k) {
          static_cast<uint32_t>(k);
 }
 
-static const PinnedDequantF32Algo* get_pinned_dequant_f32_algo(
-    hipblasLtHandle_t handle) {
-  std::lock_guard<std::mutex> lock(g_pin_mutex);
-  PinnedDequantF32Algo& p = g_pin;
+static const PinnedGemmAlgo* get_pinned_gemm_algo(
+    hipblasLtHandle_t handle, hipDataType dtype) {
+  PinnedGemmAlgo& p = (dtype == HIP_R_32F) ? g_pin_f32 : g_pin_bf16;
+  {
+    std::lock_guard<std::mutex> lock(g_pin_mutex);
+    if (p.ready || p.fetch_failed) {
+      return p.ready ? &p : nullptr;
+    }
+  }
+  // Critical section for the one-time fetch (layouts/heuristic are host-side).
+  std::lock_guard<std::mutex> lock2(g_pin_mutex);
   if (p.ready || p.fetch_failed) {
     return p.ready ? &p : nullptr;
   }
@@ -416,11 +424,11 @@ static const PinnedDequantF32Algo* get_pinned_dequant_f32_algo(
   hipblasLtMatrixLayout_t la = nullptr, lb = nullptr, lc = nullptr;
   // Mirror the impl layout math for op_a=T op_b=N with impl(M,N) = (5120,1024):
   // A: (K x M_impl) ld K ; B: (K x N_impl) ld K ; C/D: (M_impl x N_impl) ld M
-  if (hipblasLtMatrixLayoutCreate(&la, HIP_R_32F, 3072, 5120, 3072) !=
+  if (hipblasLtMatrixLayoutCreate(&la, dtype, 3072, 5120, 3072) !=
           HIPBLAS_STATUS_SUCCESS ||
-      hipblasLtMatrixLayoutCreate(&lb, HIP_R_32F, 3072, 1024, 3072) !=
+      hipblasLtMatrixLayoutCreate(&lb, dtype, 3072, 1024, 3072) !=
           HIPBLAS_STATUS_SUCCESS ||
-      hipblasLtMatrixLayoutCreate(&lc, HIP_R_32F, 5120, 1024, 5120) !=
+      hipblasLtMatrixLayoutCreate(&lc, dtype, 5120, 1024, 5120) !=
           HIPBLAS_STATUS_SUCCESS) {
     destroy_all(desc, la, lb, lc);
     p.fetch_failed = true;
@@ -972,16 +980,19 @@ void hipblaslt_gemm_impl(
   // resolves it here.
   hipblasLtMatmulHeuristicResult_t heuristic_orig = heuristic;
   bool pin_used = false;
-  if (dequant_f32_pin_enabled() && data_type == HIP_R_32F && batch_count == 1 &&
-      bias_ptr == nullptr && epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
-    const uint64_t pk = dequant_pin_key(M, N, K);
+  if (dequant_f32_pin_enabled() &&
+      (data_type == HIP_R_32F || data_type == HIP_R_16BF) &&
+      batch_count == 1 && bias_ptr == nullptr &&
+      epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
+    const uint64_t pk = dequant_pin_key(M, N, K) ^
+        (data_type == HIP_R_32F ? 0 : (1ULL << 63));
     bool invalid = false;
     {
       std::lock_guard<std::mutex> lock(g_pin_mutex);
       invalid = g_pin_invalid.find(pk) != g_pin_invalid.end();
     }
     if (!invalid) {
-      const PinnedDequantF32Algo* p = get_pinned_dequant_f32_algo(handle);
+      const PinnedGemmAlgo* p = get_pinned_gemm_algo(handle, data_type);
       if (p != nullptr) {
         heuristic.algo = p->algo;
         heuristic.workspaceSize =
@@ -1095,7 +1106,8 @@ void hipblaslt_gemm_impl(
     if (pin_used) {
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
-        g_pin_invalid.insert(dequant_pin_key(M, N, K));
+        g_pin_invalid.insert(dequant_pin_key(M, N, K) ^
+                             (data_type == HIP_R_32F ? 0 : (1ULL << 63)));
       }
       heuristic = heuristic_orig;
       status = hipblasLtMatmul(
