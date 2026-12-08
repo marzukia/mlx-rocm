@@ -81,6 +81,18 @@ Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
 |---|---|
 | **Per-model slice artifact**: the moment a model completes, its gate1/gate2/gate3 rows are appended to `<out>/slices.jsonl` and one SLICE-DONE line is printed (stdout, flushed). Reporting artifact only - no gate logic, threshold, or verdict change (report.md and GATE-COMPLETE untouched) | op order 12-08 (second): incremental per-model reporting, no batched end-of-pass reports; a slice is one model (~12 min wall at low clocks) |
 
+## v1.3 identity gen_tokens 1024 -> 512 (op order 12-08 via cloudy ruling; PRE-REGISTERED before the first 512 run)
+
+| change | cause |
+|---|---|
+| **identity ladder generation: identity_gen_tokens 1024 -> 512 (both rungs, id128 + idfull; gauntlet.json only). gate2 speed-measure gen_tokens stays 512 (unchanged); scenario budget scenario_max_tokens stays 1024 (unchanged). Effective from the NEXT full run (the post-(b)-fix 2-pass) - both passes 512. The rerun9 1024 data stays on the record as characterization, not baseline** | op order 12-08 (cloudy) verbatim: "identity gen_tokens 1024 -> 512 (both ladder rungs), changelog v1.3 citing the order, effective from the NEXT full run (post-(b)-fix) - both passes 512, scenario budget stays 1024, rerun9's 1024 data stays on the record as characterization" |
+
+## v0.1 image gate (img03 grade form, op ruling 12-08 via cloudy; PRE-REGISTERED before the first re-graded run)
+
+| change | cause |
+|---|---|
+| **img03: exact 'GATE42' -> CONTAINS 'GATE42'** (the code string must appear in the output; prose around it allowed). img01/02/04/05 unchanged (already contains). The 5 image bytes stay frozen (the v0 md5s stand). Both arms grade identically (MLX arm gate3 + parity arm contains path = case-insensitive substring) | op ruling 12-08: the gate tests whether the model READS the code, not whether it answers in exactly six characters - nemotron's sentence-form correct answer ("The code written in the image is **GATE42**.") proves exact-form was wrong; qwen35's misread (CATE4K4) still fails contains, so the misread is not laundered. The row + image stay frozen (one model read it correctly - the image is legible; qwen35's char-level misread is recorded data with its trace) |
+
 ## rerun9 findings (12-08; run record per cloudy ruling)
 
 | finding | evidence |
