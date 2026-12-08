@@ -1224,6 +1224,11 @@ void dequant_rocblas_gemm(
     // Prefer hipBLASLt for all supported dtypes. rocBLAS/Tensile ships
     // incomplete gfx1201 coverage (missing large-tile kernels such as
     // MT128x128x32) and faults on large prefill GEMMs; hipBLASLt covers them.
+    if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+      std::fprintf(stderr, "[qmm-path] DEQUANT inner: hipblaslt_avail=%d dtype=%s M=%d\n",
+                   (int)rocm::is_hipblaslt_available(),
+                   dtype == float32 ? "f32" : (dtype == bfloat16 ? "bf16" : "other"),
+                   M);
     if (rocm::is_hipblaslt_available() &&
         (dtype == float32 || dtype == float16 || dtype == bfloat16)) {
       int dt_hint = (dtype == float16) ? 1 : (dtype == bfloat16) ? 2 : 3;

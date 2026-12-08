@@ -10,6 +10,8 @@
 #include <cstdlib>
 #include <iostream>
 #include <mutex>
+#include <set>
+#include <string>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -490,6 +492,15 @@ void hipblaslt_gemm_impl(
     const void* bias_ptr = nullptr,
     int epilogue_i = 1 /* HIPBLASLT_EPILOGUE_DEFAULT */) {
   hipblasStatus_t status;
+  if (std::getenv("MLX_ROCM_GEMM_IMPL_TRACE") != nullptr) {
+    static std::set<std::string> seen;
+    std::string kk = std::to_string(M) + "," + std::to_string(N) + "," +
+        std::to_string(K) + "," + std::to_string((int)data_type);
+    if (seen.insert(kk).second)
+      std::fprintf(stderr, "[gemm-impl] M=%d N=%d K=%d dt=%d ta=%d tb=%d batch=%d bias=%d epi=%d\n",
+                   M, N, K, (int)data_type, (int)op_a, (int)op_b, batch_count,
+                   (int)(bias_ptr != nullptr), (int)epilogue_i);
+  }
 
   // Discover this device's GEMM capability table on first use (prints once).
   GemmPrecision precision = preferred_gemm_precision(device_id);
