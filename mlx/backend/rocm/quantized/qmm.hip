@@ -3674,7 +3674,13 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
       std::fprintf(stderr, "[qmm-path] DEQUANT-EMM M=%d N=%d K=%d x=%s\n", M, N, K,
                    x.dtype() == float32 ? "f32" : "other");
-    if ((mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
+    // Kill-switch for the fp8 e4m3 prefill path (probe instrument, c-lane 12-08):
+    // MLX_ROCM_QMM_FP8=0 forces the bf16 dequant fallback below. Default on = unchanged dispatch.
+    static const bool fp8_path_on = [] {
+      const char* e = std::getenv("MLX_ROCM_QMM_FP8");
+      return !e || (e[0] == '1' && e[1] == '\0');
+    }();
+    if (fp8_path_on && (mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(
