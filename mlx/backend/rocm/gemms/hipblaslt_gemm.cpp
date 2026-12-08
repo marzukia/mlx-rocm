@@ -373,9 +373,15 @@ static bool dequant_f32_pin_enabled() {
 }
 
 static std::mutex g_pin_mutex;
-static PinnedGemmAlgo g_pin_f32;
-static PinnedGemmAlgo g_pin_bf16;
+static PinnedGemmAlgo g_pin_by_dtype[3];
 static std::unordered_set<uint64_t> g_pin_invalid;
+
+static int pin_dtype_slot(hipDataType dt) {
+  if (dt == HIP_R_32F) return 0;
+  if (dt == HIP_R_16F) return 1;
+  if (dt == HIP_R_16BF) return 2;
+  return -1;
+}
 
 static inline uint64_t dequant_pin_key(int m, int n, int k) {
   return (static_cast<uint64_t>(static_cast<uint32_t>(m)) << 40) |
@@ -385,7 +391,9 @@ static inline uint64_t dequant_pin_key(int m, int n, int k) {
 
 static const PinnedGemmAlgo* get_pinned_gemm_algo(
     hipblasLtHandle_t handle, hipDataType dtype) {
-  PinnedGemmAlgo& p = (dtype == HIP_R_32F) ? g_pin_f32 : g_pin_bf16;
+  const int slot = pin_dtype_slot(dtype);
+  if (slot < 0) return nullptr;
+  PinnedGemmAlgo& p = g_pin_by_dtype[slot];
   {
     std::lock_guard<std::mutex> lock(g_pin_mutex);
     if (p.ready || p.fetch_failed) {
@@ -1006,12 +1014,12 @@ void hipblaslt_gemm_impl(
   }
   hipblasLtMatmulHeuristicResult_t heuristic_orig = heuristic;
   bool pin_used = false;
-  if (dequant_f32_pin_enabled() &&
-      (data_type == HIP_R_32F || data_type == HIP_R_16BF) &&
+  const int pin_slot = pin_dtype_slot(data_type);
+  if (dequant_f32_pin_enabled() && pin_slot >= 0 &&
       batch_count == 1 && bias_ptr == nullptr &&
       epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
     const uint64_t pk = dequant_pin_key(M, N, K) ^
-        (data_type == HIP_R_32F ? 0 : (1ULL << 63));
+        (static_cast<uint64_t>(pin_slot + 1) << 60);
     bool invalid = false;
     {
       std::lock_guard<std::mutex> lock(g_pin_mutex);
@@ -1140,7 +1148,7 @@ void hipblaslt_gemm_impl(
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
         g_pin_invalid.insert(dequant_pin_key(M, N, K) ^
-                             (data_type == HIP_R_32F ? 0 : (1ULL << 63)));
+                             (static_cast<uint64_t>(pin_slot + 1) << 60));
       }
       heuristic = heuristic_orig;
       status = hipblasLtMatmul(
