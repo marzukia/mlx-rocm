@@ -365,7 +365,7 @@ static bool dequant_f32_pin_enabled() {
     const char* e = std::getenv("MLX_ROCM_DEQUANT_F32_PIN");
     if (e == nullptr)
       return 1; // (b) canonicalization is the default (op order 12-08)
-    return (e[0] != '0');
+    return (e[0] != '0') ? 1 : 0;
   }();
   return enabled == 1;
 }
