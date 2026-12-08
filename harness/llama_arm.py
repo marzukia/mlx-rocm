@@ -181,7 +181,7 @@ def main():
     # scenarios
     needle = {"@NEEDLE_A@": (BATTERY / "needle_a.txt").read_text().strip(),
               "@NEEDLE_B@": (BATTERY / "needle_b.txt").read_text().strip()}
-    thinking = next((m.get("thinking", "none") for m in _G["models"] if m["gguf"] == gguf), "none")
+    thinking = next((m.get("thinking", "none") for m in _G["models"] if m["gguf"] in (args.gguf_repo, gguf)), "none")
     # image scenarios (gate v0, GATE-CHANGELOG v1.2): mmproj required -
     # absent = text-only parity + recorded gap (cloudy order 12-08)
     mmproj = None
