@@ -35,6 +35,7 @@
 #endif
 #include <algorithm>
 #include <atomic>
+#include <cstdio>
 #include <cstring>
 #include <list>
 #include <mutex>
@@ -3601,6 +3602,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         Mrun >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
+      if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+        std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
+                     Mrun, N, K, bits_);
       dim3 block(128, 1, 1);
       dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
@@ -3662,6 +3666,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     // fp8 e4m3 path (RDNA4 prefill): dequantize the weight straight to e4m3 and
     // cast the activation, then run the GEMM on fp8 matrix cores. Capability-
     // gated — devices without e4m3 kernels stay on the bf16 dequant path below.
+    if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+      std::fprintf(stderr, "[qmm-path] DEQUANT-EMM M=%d N=%d K=%d x=%s\n", M, N, K,
+                   x.dtype() == float32 ? "f32" : "other");
     if ((mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
@@ -3871,6 +3878,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   }
 
   bool use_fast_qmv = transpose_ && (non_batched || can_use_batched_qmv);
+  if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+    std::fprintf(stderr, "[qmm-path] QMV M=%d N=%d K=%d\n", M, N, K);
   use_fast_qmv = parse_warp_kernel_env("MLX_ROCM_QMV_USE_WARP", use_fast_qmv);
   if (can_use_batched_qmv) {
     use_fast_qmv = true;
