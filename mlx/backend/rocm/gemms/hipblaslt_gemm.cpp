@@ -11,6 +11,7 @@
 #include <iostream>
 #include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 
 // Older hipBLASLt lacks some *_EXT epilogue enums (notably
 // HIPBLASLT_EPILOGUE_SIGMOID_BIAS_EXT). Comparisons below are #ifdef-guarded so
@@ -337,6 +338,117 @@ struct GemmPipe {
 };
 static std::mutex g_pipe_mutex;
 static std::unordered_map<GemmPipeKey, GemmPipe, GemmPipeKeyHash> g_pipe_cache;
+
+// ---------------------------------------------------------------------------
+// (b) row-count canonicalization (T4 residual, op order 12-08): the dequant
+// f32 GEMM family (quantized linear layers) ran the per-shape hipBLASLt
+// heuristic, which picks M-dependent tilings: identical input rows at
+// M=18(canonical)/128/978 flip 14-15/5120 f32 outputs (bf16 output-cast
+// boundary ulps) - the batch-vs-step drift class. Pin ONE algo struct
+// (fetched once for the canonical QKV-projection shape m=5120 n=1024 k=3072,
+// op_a=T op_b=N, f32) and reuse it for every f32 non-batched default-epilogue
+// GEMM: same tiling for every row count -> bit-identical rows across M (a3
+// pattern: the small-M path rides the canonical tiling). Per-shape fallback:
+// if the pinned algo fails for a shape, that shape records the pin invalid
+// and uses its own heuristic for the process (correctness over canonicity).
+// Kill-switch: MLX_ROCM_DEQUANT_F32_PIN=0.
+// ---------------------------------------------------------------------------
+struct PinnedDequantF32Algo {
+  bool ready = false;
+  bool fetch_failed = false;
+  hipblasLtMatmulAlgo_t algo{};
+  size_t workspaceSize = 0;
+};
+
+static bool dequant_f32_pin_enabled() {
+  static const int enabled = [] {
+    const char* e = std::getenv("MLX_ROCM_DEQUANT_F32_PIN");
+    if (e == nullptr)
+      return 1; // (b) canonicalization is the default (op order 12-08)
+    return (e[0] != '0');
+  }();
+  return enabled == 1;
+}
+
+static std::mutex g_pin_mutex;
+static PinnedDequantF32Algo g_pin;
+static std::unordered_set<uint64_t> g_pin_invalid;
+
+static inline uint64_t dequant_pin_key(int m, int n, int k) {
+  return (static_cast<uint64_t>(static_cast<uint32_t>(m)) << 40) |
+         (static_cast<uint64_t>(static_cast<uint32_t>(n)) << 20) |
+         static_cast<uint32_t>(k);
+}
+
+static const PinnedDequantF32Algo* get_pinned_dequant_f32_algo(
+    hipblasLtHandle_t handle) {
+  std::lock_guard<std::mutex> lock(g_pin_mutex);
+  PinnedDequantF32Algo& p = g_pin;
+  if (p.ready || p.fetch_failed) {
+    return p.ready ? &p : nullptr;
+  }
+  auto destroy_all = [](hipblasLtMatmulDesc_t d, hipblasLtMatrixLayout_t a,
+                        hipblasLtMatrixLayout_t b, hipblasLtMatrixLayout_t c) {
+    if (a) hipblasLtMatrixLayoutDestroy(a);
+    if (b) hipblasLtMatrixLayoutDestroy(b);
+    if (c) hipblasLtMatrixLayoutDestroy(c);
+    if (d) hipblasLtMatmulDescDestroy(d);
+  };
+  hipblasLtMatmulDesc_t desc = nullptr;
+  if (hipblasLtMatmulDescCreate(&desc, HIPBLAS_COMPUTE_32F, HIP_R_32F) !=
+          HIPBLAS_STATUS_SUCCESS ||
+      desc == nullptr) {
+    p.fetch_failed = true;
+    return nullptr;
+  }
+  int32_t ta = HIPBLAS_OP_T;
+  int32_t tb = HIPBLAS_OP_N;
+  if (hipblasLtMatmulDescSetAttribute(
+          desc, HIPBLASLT_MATMUL_DESC_TRANSA, &ta, sizeof(ta)) !=
+          HIPBLAS_STATUS_SUCCESS ||
+      hipblasLtMatmulDescSetAttribute(
+          desc, HIPBLASLT_MATMUL_DESC_TRANSB, &tb, sizeof(tb)) !=
+          HIPBLAS_STATUS_SUCCESS) {
+    destroy_all(desc, nullptr, nullptr, nullptr);
+    p.fetch_failed = true;
+    return nullptr;
+  }
+  hipblasLtMatrixLayout_t la = nullptr, lb = nullptr, lc = nullptr;
+  // A: K x n_hip (op T): rows=k cols=n ld=k ; B: K x m_hip (op N); C: m x n
+  if (hipblasLtMatrixLayoutCreate(&la, HIP_R_32F, 3072, 1024, 3072) !=
+          HIPBLAS_STATUS_SUCCESS ||
+      hipblasLtMatrixLayoutCreate(&lb, HIP_R_32F, 3072, 5120, 3072) !=
+          HIPBLAS_STATUS_SUCCESS ||
+      hipblasLtMatrixLayoutCreate(&lc, HIP_R_32F, 5120, 1024, 5120) !=
+          HIPBLAS_STATUS_SUCCESS) {
+    destroy_all(desc, la, lb, lc);
+    p.fetch_failed = true;
+    return nullptr;
+  }
+  hipblasLtMatmulPreference_t pref = nullptr;
+  if (hipblasLtMatmulPreferenceCreate(&pref) != HIPBLAS_STATUS_SUCCESS) {
+    destroy_all(desc, la, lb, lc);
+    p.fetch_failed = true;
+    return nullptr;
+  }
+  uint64_t max_ws = kMaxWorkspaceBytes;
+  hipblasLtMatmulPreferenceSetAttribute(
+      pref, HIPBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES, &max_ws, sizeof(max_ws));
+  hipblasLtMatmulHeuristicResult_t heuristics[1];
+  int n_returned = 0;
+  hipblasStatus_t st = hipblasLtMatmulAlgoGetHeuristic(
+      handle, desc, la, lb, lc, lc, pref, 1, heuristics, &n_returned);
+  hipblasLtMatmulPreferenceDestroy(pref);
+  destroy_all(desc, la, lb, lc);
+  if (st != HIPBLAS_STATUS_SUCCESS || n_returned == 0) {
+    p.fetch_failed = true;
+    return nullptr;
+  }
+  p.algo = heuristics[0].algo;
+  p.workspaceSize = heuristics[0].workspaceSize;
+  p.ready = true;
+  return &p;
+}
 
 // Core implementation: set up descriptors, find the best algorithm, and
 // execute the matmul on the given stream.
@@ -850,6 +962,30 @@ void hipblaslt_gemm_impl(
     }
   }
 
+  // (b) pin injection: same tiling for every M (see block above). The pipe
+  // fast path already carries the pin baked in at build time; the slow path
+  // resolves it here.
+  hipblasLtMatmulHeuristicResult_t heuristic_orig = heuristic;
+  bool pin_used = false;
+  if (dequant_f32_pin_enabled() && data_type == HIP_R_32F && batch_count == 1 &&
+      bias_ptr == nullptr && epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
+    const uint64_t pk = dequant_pin_key(M, N, K);
+    bool invalid = false;
+    {
+      std::lock_guard<std::mutex> lock(g_pin_mutex);
+      invalid = g_pin_invalid.find(pk) != g_pin_invalid.end();
+    }
+    if (!invalid) {
+      const PinnedDequantF32Algo* p = get_pinned_dequant_f32_algo(handle);
+      if (p != nullptr) {
+        heuristic.algo = p->algo;
+        heuristic.workspaceSize =
+            std::max(heuristic.workspaceSize, p->workspaceSize);
+        pin_used = true;
+      }
+    }
+  }
+
   // --- Workspace allocation ---
   size_t ws_needed = heuristic.workspaceSize;
   void* ws_ptr = nullptr;
@@ -945,8 +1081,22 @@ void hipblaslt_gemm_impl(
       stream);
 
   // One retry with a fresh exact-size heuristic if the cached algo is bad
-  // (bucketed NN hit used on a slightly different geometry).
-  if (status != HIPBLAS_STATUS_SUCCESS && cache_hit) {
+  // (bucketed NN hit used on a slightly different geometry); pin-invalid
+  // shapes fall back to their own heuristic (first retry) instead.
+  if (status != HIPBLAS_STATUS_SUCCESS && (cache_hit || pin_used)) {
+    if (pin_used) {
+      {
+        std::lock_guard<std::mutex> lock(g_pin_mutex);
+        g_pin_invalid.insert(dequant_pin_key(M, N, K));
+      }
+      heuristic = heuristic_orig;
+      status = hipblasLtMatmul(
+          handle, use_desc, alpha, a_ptr, use_la, b_ptr, use_lb, beta, c_ptr,
+          use_lc, c_ptr, use_ld, &heuristic.algo, ws_ptr, ws_actual, stream);
+      if (status == HIPBLAS_STATUS_SUCCESS) {
+        return;
+      }
+    }
     {
       std::lock_guard<std::mutex> lock(algo_mutex);
       algo_cache.erase(key);
