@@ -572,6 +572,9 @@ void hipblaslt_gemm_impl(
           ws_actual,
           stream);
       if (status == HIPBLAS_STATUS_SUCCESS) {
+        if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr)
+          std::cerr << "[pin-debug] PIPE-HIT M=" << M << " N=" << N << " K=" << K
+                    << std::endl;
         return;
       }
       // Stale/incompatible algo (common when bucketed NN algos were reused for
