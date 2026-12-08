@@ -186,7 +186,7 @@ def main():
     # absent = text-only parity + recorded gap (cloudy order 12-08)
     mmproj = None
     try:
-        from huggingface_hub import list_repo_tree
+        from huggingface_hub import list_repo_tree, hf_hub_download
         mmfiles = [f.rfilename for f in list_repo_tree(args.gguf_repo, recursive=False)
                    if "mmproj" in f.rfilename.lower() and f.rfilename.endswith(".gguf")]
         if mmfiles:
