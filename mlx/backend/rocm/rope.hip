@@ -474,9 +474,22 @@ void RoPE::eval_gpu(
   dispatch_float_types(out.dtype(), "rope", [&](auto type_tag) {
     using CTYPE = MLX_GET_TYPE(type_tag);
     using DataType = hip_type_t<CTYPE>;
-    
+
+    // (c) rope canonicalization (T4 residual, op order 12-08): the 1D
+    // single-token kernels are a separate tiling class from the general
+    // kernel - the per-element formula is identical, but codegen diverges by
+    // ~1 f32 ulp in the theta/sincos intermediates (measured on real phi4 K
+    // data: 123/1024 f32-ulp out at offset 60, 1/1024 fp16 output flip). The
+    // qL split then seeds per-position drift that the FFN chain amplifies to
+    // token-level divergence (phi4 id128 degeneration). Route ALL dispatches
+    // through the general kernel so row count never selects the code path
+    // ((a3) pattern). The 1D kernels stay behind MLX_ROCM_ROPE_1D=1
+    // (kill-switch: old behavior).
+    static const bool use_1d_single =
+        std::getenv("MLX_ROCM_ROPE_1D") != nullptr;
+
     // Get grid/block dimensions outside the lambda to avoid C++20 structured binding capture
-    if (single && !with_freqs) {
+    if (single && !with_freqs && use_1d_single) {
       // Use optimized 1D kernel for single-token decode
       uint32_t half_dims = dims_ / 2;
       uint32_t n_heads = N;
@@ -506,7 +519,7 @@ void RoPE::eval_gpu(
         ADD_ROPE_SINGLE_1D(false, false);
       }
       #undef ADD_ROPE_SINGLE_1D
-    } else if (single) {
+    } else if (single && use_1d_single) {
       // Use optimized 1D kernel for single-token decode with freqs
       uint32_t half_dims = dims_ / 2;
       uint32_t n_heads = N;
