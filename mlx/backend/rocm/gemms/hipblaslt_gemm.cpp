@@ -989,6 +989,14 @@ void hipblaslt_gemm_impl(
   // (b) pin injection: same tiling for every M (see block above). The pipe
   // fast path already carries the pin baked in at build time; the slow path
   // resolves it here.
+  if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr &&
+      (data_type == HIP_R_32F || data_type == HIP_R_16BF)) {
+    std::cerr << "[pin-debug] INJECT-POINT M=" << M << " N=" << N << " K=" << K
+              << " dt=" << (int)data_type << " batch=" << batch_count
+              << " bias=" << (bias_ptr != nullptr) << " epi=" << (int)epilogue
+              << " DEFAULT=" << (int)HIPBLASLT_EPILOGUE_DEFAULT
+              << " enabled=" << dequant_f32_pin_enabled() << std::endl;
+  }
   hipblasLtMatmulHeuristicResult_t heuristic_orig = heuristic;
   bool pin_used = false;
   if (dequant_f32_pin_enabled() &&
