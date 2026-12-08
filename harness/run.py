@@ -328,10 +328,12 @@ def answer_segment(text, thinking_cfg):
     GATE-CHANGELOG v1.1 before the first graded run. Grades the ANSWER
     segment of a thinking model's output, not the raw stream:
       thinking=none -> identity (full text is the answer segment)
-      thinking=free -> free-text thinking model: answer = the FIRST
-          non-empty line of the output (qwen3-4b emits the answer
-          before trailing verification reasoning; verified on
-          1024-token s01 + s09 outputs, 12-07)
+      thinking=free -> free-text thinking model: span/raw-delimiter
+          forms strip the block and grade the FIRST non-empty line of
+          the remainder (v1.1.1/v1.1.2); plain free-text with no
+          delimiter (qwen3.5 "Thinking Process:" class) grades the
+          LAST non-empty line (v1.1.3, cloudy ruling 12-08 - thinking
+          occupies the preceding lines)
       thinking=tag:<name> -> strip through the LAST </name>; the
           remainder is the answer
     exact-kind scenarios grade this segment; contains-kind keep
@@ -348,14 +350,21 @@ def answer_segment(text, thinking_cfg):
         # verified qwen3-4b s09, 12-07); the answer is the first
         # non-empty line of what remains (verified on 1024-token
         # s01 + s09 outputs, raw and chat-templated).
+        stripped = False
         if text.lstrip().startswith("<think>"):
             close = text.find("</think>")
             text = text[close + 9:] if close >= 0 else text
+            stripped = True
         elif text.lstrip().startswith("[Start thinking]"):  # v1.1.2: llama.cpp raw form
             close = text.find("[End thinking]")
             text = text[close + 15:] if close >= 0 else text
+            stripped = True
         lines = [l for l in text.splitlines() if l.strip()]
-        return lines[0] if lines else text
+        # v1.1.3 (cloudy ruling 12-08): stripped delimiter forms keep the
+        # first-line rule (span/raw - byte-for-byte v1.1.2); plain free-text
+        # (no delimiter - qwen3.5 "Thinking Process:" class) = the LAST
+        # non-empty line is the answer (thinking occupies preceding lines).
+        return lines[0] if (stripped and lines) else (lines[-1] if lines else text)
 
     if thinking_cfg.startswith("tag:"):
         name = thinking_cfg[4:]

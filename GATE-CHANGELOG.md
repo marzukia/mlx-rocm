@@ -69,6 +69,12 @@ Activation: the op's tap commit flips `gate_lock.json` state to `active` and reg
 
 Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
 
+## v1.1.3 (2026-12-08, state: pending op tap)
+
+| change | cause |
+|---|---|
+| **s09 parser third form (plain free-text = LAST line, cloudy ruling 12-08)**: for free-text thinking models whose output carries NO delimiter form (no think span, no [Start thinking] block - the qwen3.5-4b "Thinking Process:" prose class), the answer = the LAST non-empty line of the output (thinking occupies the preceding lines). The span path and the raw path stay byte-for-byte v1.1.2 (first line of the remainder after stripping the leading block). Same function in run.py + llama_arm.py (both arms grade identically) | qwen35-4b s09 graded FAIL under v1.1.2 in rerun9 pass1+pass2 (9/10): the output opens "Thinking Process: 1. **Analyze the Request:** ..." - a third, delimiter-less thinking form the v1.1.2 first-line rule grades on the literal thinking header. HONEST BREAK RECORD (cloudy ruling 12-08): new model, new format, rule registered AFTER its first graded pass - the rerun9 record keeps s09 graded-FAIL under v1.1.2; the re-grade under v1.1.3 rides the next full run after the (b) fix. Parity arm carries the same v1.1.3 form for Qwen3.5 output |
+
 ## v1.2.2 slice recording (op order 12-08, second order: "nothing longer than 15 minutes")
 
 | change | cause |
