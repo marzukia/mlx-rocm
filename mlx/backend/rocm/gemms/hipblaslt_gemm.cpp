@@ -414,10 +414,11 @@ static const PinnedDequantF32Algo* get_pinned_dequant_f32_algo(
     return nullptr;
   }
   hipblasLtMatrixLayout_t la = nullptr, lb = nullptr, lc = nullptr;
-  // A: K x n_hip (op T): rows=k cols=n ld=k ; B: K x m_hip (op N); C: m x n
-  if (hipblasLtMatrixLayoutCreate(&la, HIP_R_32F, 3072, 1024, 3072) !=
+  // Mirror the impl layout math for op_a=T op_b=N with impl(M,N) = (5120,1024):
+  // A: (K x M_impl) ld K ; B: (K x N_impl) ld K ; C/D: (M_impl x N_impl) ld M
+  if (hipblasLtMatrixLayoutCreate(&la, HIP_R_32F, 3072, 5120, 3072) !=
           HIPBLAS_STATUS_SUCCESS ||
-      hipblasLtMatrixLayoutCreate(&lb, HIP_R_32F, 3072, 5120, 3072) !=
+      hipblasLtMatrixLayoutCreate(&lb, HIP_R_32F, 3072, 1024, 3072) !=
           HIPBLAS_STATUS_SUCCESS ||
       hipblasLtMatrixLayoutCreate(&lc, HIP_R_32F, 5120, 1024, 5120) !=
           HIPBLAS_STATUS_SUCCESS) {
@@ -447,6 +448,10 @@ static const PinnedDequantF32Algo* get_pinned_dequant_f32_algo(
   p.algo = heuristics[0].algo;
   p.workspaceSize = heuristics[0].workspaceSize;
   p.ready = true;
+  if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr) {
+    std::cerr << "[pin-debug] canonical fetch ok, ws=" << p.workspaceSize
+              << std::endl;
+  }
   return &p;
 }
 
@@ -982,6 +987,9 @@ void hipblaslt_gemm_impl(
         heuristic.workspaceSize =
             std::max(heuristic.workspaceSize, p->workspaceSize);
         pin_used = true;
+      } else if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr) {
+        std::cerr << "[pin-debug] pin fetch failed (M=" << M << ",N=" << N
+                  << ",K=" << K << ") - heuristic" << std::endl;
       }
     }
   }
