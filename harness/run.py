@@ -737,13 +737,25 @@ def main():
             results["manifest"].append({"model_id": model_id, "ok": m_ok, "status": status})
         else:
             results["manifest"].append({"model_id": model_id, "ok": None, "skipped": True})
-        results["gate1"].extend(gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]),
-                                     args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None})))
+        g1 = gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]),
+                   args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None}))
+        results["gate1"].extend(g1)
         prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
-        results["gate2"].append(gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"]))
+        g2 = gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"])
+        results["gate2"].append(g2)
         r3 = gate3(model, tokenizer, entry, g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS), model_dir)
         r3["model_id"] = model_id
         results["gate3"].append(r3)
+        # slice recording (op order 12-08): per-model results land on disk the
+        # moment the model completes - incremental reporting, no batched
+        # end-of-pass wait. Artifact only - no gate logic change.
+        with (out / "slices.jsonl").open("a") as sf:
+            sf.write(json.dumps({"model_id": model_id,
+                                 "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                 "gate1": g1, "gate2": g2, "gate3": r3}) + "\n")
+        print(f"SLICE-DONE {model_id} | g1 {sum(1 for x in g1 if x["ok"])}/{len(g1)}"
+              f" | g3 {sum(1 for row in r3["rows"] if row["passed"])}/{sum(1 for row in r3["rows"] if row["passed"] is not None)}"
+              f" | dec {g2["decode_tok_s"]} tok/s", flush=True)
         if args.set_baseline:
             g2 = results["gate2"][-1]
             if g2["ok"] and g2["baseline_state"] in ("unbound",):

@@ -68,3 +68,9 @@ Activation: the op's tap commit flips `gate_lock.json` state to `active` and reg
 | battery schema validation on load (kind, expected, unique ids); early-stop notes (diverse short = noted, not failed); model HF revision in manifest; dead prefill_tokens key removed | review F14/F15/F16/F9 |
 
 Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
+
+## v1.2.2 slice recording (op order 12-08, second order: "nothing longer than 15 minutes")
+
+| change | cause |
+|---|---|
+| **Per-model slice artifact**: the moment a model completes, its gate1/gate2/gate3 rows are appended to `<out>/slices.jsonl` and one SLICE-DONE line is printed (stdout, flushed). Reporting artifact only - no gate logic, threshold, or verdict change (report.md and GATE-COMPLETE untouched) | op order 12-08 (second): incremental per-model reporting, no batched end-of-pass reports; a slice is one model (~12 min wall at low clocks) |
