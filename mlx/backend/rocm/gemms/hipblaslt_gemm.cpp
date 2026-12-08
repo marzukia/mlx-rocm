@@ -1005,6 +1005,13 @@ void hipblaslt_gemm_impl(
     if (!invalid) {
       const PinnedGemmAlgo* p = get_pinned_gemm_algo(handle, data_type);
       if (p != nullptr) {
+        if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr) {
+          std::cerr << "[pin-debug] APPLIED M=" << M << " N=" << N << " K="
+                    << K << " dt=" << (int)data_type
+                    << " pin_algo0=" << (p->algo.data[0])
+                    << " heuristic_algo0=" << (heuristics[0].algo.data[0])
+                    << std::endl;
+        }
         heuristic.algo = p->algo;
         heuristic.workspaceSize =
             std::max(heuristic.workspaceSize, p->workspaceSize);
