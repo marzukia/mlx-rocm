@@ -31,3 +31,9 @@ The agents who write the code also write the excuses; the gate exists to keep th
 - A gate change happens ONLY on an operator order, is recorded in `GATE-CHANGELOG.md` with the order that caused it, and is re-locked (hashes regenerated). Pins are re-set for any model the change touches.
 - Verdicts are binary: PASS or FAIL per model per gate. A run with any FAIL is a FAIL. No provisional, no "pass with debt", no cherry-picked re-runs — every attempt is archived, failed runs included.
 - The manifest is a gate (GATE-M): kernels used + driver block, unparsable = FAIL, NO MERGE.
+
+## 4. Parity deficit columns — the reference is in the report (op order 12-09, permanent)
+
+- Every gauntlet report carries the llama.cpp parity deficit per model, in the run itself: llama prefill | llama decode | ours prefill | ours decode | deficit (our/llama ratio + the number to close). The deficit is the chase target - it is visible in every run, not only in anchor tables.
+- The reference is the banked same-GPU table (`harness/pins/llama-anchors-9070xt-1209.json`: llama.cpp f10ff3b, RX 9070 XT -ngl 99, temp 0, prompt_sha d28eebde). It is re-measured ONLY when the build or the device changes (a new provenance line lands with the new bank) - never per run.
+- Wrong-configuration numbers are void: the CPU arm (b1-f10ff3b, 9700X -t 8) was VOID-REJECTED off the record (op order 12-09) and never appears in these columns. Every table carries an explicit device line; the device is verified before any number is accepted.

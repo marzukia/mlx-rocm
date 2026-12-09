@@ -685,8 +685,44 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None,
 
 # ---------------------------------------------------------------- report
 
+def parity_reference():
+    """Banked llama.cpp SAME-GPU anchor (op order 12-09, permanent gate change):
+    every gauntlet report carries the parity deficit per model - llama prefill |
+    llama decode | ours prefill | ours decode | deficit (ratio + the number to
+    close). Reference = the banked 12-09 table (f10ff3b, RX 9070 XT -ngl 99, temp
+    0, prompt_sha d28eebde); re-measure ONLY when the build or the device changes
+    (a new provenance line), never per run. CPU-arm numbers are off the record
+    (VOID-REJECTED) and never enter these columns. Returns {model_id: row} +
+    _device provenance line, or None if the bank is missing (reported, not
+    skipped)."""
+    p = HERE / "pins" / "llama-anchors-9070xt-1209.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    g = json.loads((HERE / "gauntlet.json").read_text())
+    by_name = {m["name"]: m["id"] for m in g["models"]}
+    out = {}
+    for row in d.get("rows", []):
+        if "error" in row:
+            continue
+        mid = by_name.get(row.get("model"))
+        if mid:
+            out[mid] = {"lpref": row["prefill_tok_s"], "ldecode": row["decode_tok_s"],
+                        "gguf": row.get("gguf_file"), "md5": row.get("gguf_md5")}
+    if not out:
+        return None
+    out["_device"] = (f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
+                     f"temp 0, prompt_sha {d.get('prompt_sha', '?')[:12]}")
+    return out
+
+
 def write_report(out: Path, results):
+    parity = parity_reference()
     lines = ["# gauntlet report", ""]
+    if parity:
+        lines.append(f"- GATE-PARITY REF: {parity['_device']} (banked: harness/pins/llama-anchors-9070xt-1209.json)")
+    else:
+        lines.append("- GATE-PARITY REF: MISSING - banked llama anchor absent (harness/pins/llama-anchors-9070xt-1209.json) - parity deficit not reported")
     for r in results.get("gate_lock", []):
         if r.get("binding"):
             verdict = "PASS" if r["ok"] else "FAIL"
@@ -708,6 +744,16 @@ def write_report(out: Path, results):
                 extra = f" (vs baseline {r.get('vs_baseline', 'n/a')})" if "vs_baseline" in r else ""
                 lines.append(f"- GATE2 (speed) {mid}: {verdict} [baseline: {r.get('baseline_state', 'unbound')}] - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
                              f"decode {r['decode_tok_s']} tok/s, {r['ms_per_step']} ms/step{extra}")
+                p = parity.get(mid) if parity else None
+                if p:
+                    rd = r["decode_tok_s"] / p["ldecode"] if p["ldecode"] else 0.0
+                    rp = r["prefill_tok_s"] / p["lpref"] if p["lpref"] else 0.0
+                    lines.append(
+                        f"- GATE-PARITY {mid}: decode {r['decode_tok_s']} vs llama {p['ldecode']} "
+                        f"({rd:.0%}; close {p['ldecode'] - r['decode_tok_s']:.1f} tok/s) | "
+                        f"prefill {r['prefill_tok_s']} vs llama {p['lpref']} "
+                        f"({rp:.0%}; close {p['lpref'] - r['prefill_tok_s']:.1f} tok/s) "
+                        f"[ref gguf {p['gguf']} md5 {p['md5'][:8]}]")
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
                 lines.append(f"- GATE3 (answers) {mid}: {verdict} - {r['score']}"
