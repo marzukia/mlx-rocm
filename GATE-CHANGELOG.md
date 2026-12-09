@@ -88,6 +88,14 @@ Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
 | **phi4-mini gauntlet weight file: mlx-community/Phi-4-mini-instruct-4bit -> /home/andryo/models/Phi-4-mini-instruct-q8full (full 8-bit convert of the bf16 build)**. 4bit entry DROPPED from the gauntlet - the gate runs 8bit; the 4bit cache entry is removed from the box (op 12-09: "Just get rid of the 4bit one") | op 12-09 "A" (approval of (a) pin re-stage + 8bit swap). Data (post-rope-fix, canonical env): 4bit id128 div 0.066 @512 with a 10-token loop; 8bit div 0.041 no loop and tracks the bf16 stream (first 8 tokens identical); bf16 div 0.123 - also under the 0.2 threshold on the same short prompt, so the short-test collapse is model behavior, not the quantization. phi4 is kept as the gauntlet's only longrope/SuScaledRoPE coverage - the exact path the 12-09 freq fix landed on |
 | **Full pin re-stage: all 7 identity pins (id128 + idfull) regenerated via --set-pin in the canonical env (f32 logits hook ON + rope-freq patch ON, kill-switches default)** | same order. The f32 hook moved the logit surface (argmax flips at phi4-class magnitudes) and the rope-freq patch moved the phi4 stream - every identity stream moved with them; pins are the gate's reference values (lock v2: set-and-hash, no drift), so the whole set re-stages, not just the touched models |
 
+## v1.7 serial model unload between gauntlet faces (op order 12-09 night: "completely unload the previous models before proceeding")
+
+| change | cause |
+|---|---|
+| **f32_logits.py: the state entry releases on model garbage-collection (weakref callback drops the entry; the sweep on next wrap stays as backstop). Before: the entry's strong refs (inner module, lm holder, cached f32 vocab ~1.6-2.7 GB) pinned the entire previous model until the next face's wrap - with the 8 GiB dequant cache (uplift v1.6 leg 1) the overlap OOM'd the next load (llama31-8b: 29 MB alloc, HBM free = 0)** | op order 12-09 night verbatim: the gauntlet is meant to run serially - completely unload the previous models before proceeding. Evidence: the 12-09 v15-full run (1 GiB cache) fit the overlap; the 8 GiB cache does not. Token semantics unchanged (the f32 surface is identical; only the release timing of dead-model state moved) |
+| **run.py already does `del model` + `mx.metal.clear_cache()` per face - unchanged; this entry covers the hook-side half of the unload** | same order |
+| **Lock hashes regenerate at the next op tap (the lock is pending_op_tap; no re-tap needed beyond the standing one)** | gate-immovability rule (a gate change without a log entry and a re-lock is a moved goal post) |
+
 ## v1.6 parity deficit columns in every report (op order 12-09, permanent gate change, via cloudy relay)
 
 | change | cause |

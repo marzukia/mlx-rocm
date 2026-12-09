@@ -111,8 +111,18 @@ def wrap_f32_logits(model):
     else:
         holder = getattr(lm, "lm_head")
     _sweep_state()
+    # Release the state entry (and its strong refs: inner module, lm holder,
+    # cached f32 vocab) as soon as the wrapped model is garbage-collected.
+    # Without this the entry pins the whole previous model (+ the f32 copy)
+    # until the NEXT model's wrap call, which OOMs the 8 GiB dequant-cache
+    # gauntlet on the next load (op order 12-09 night: fully unload each
+    # model before the next proceeds).
+    def _release(id_lm, _state=_state):
+        def _cb(_ref):
+            _state.pop(id_lm, None)
+        return _cb
     try:
-        ref = weakref.ref(lm)
+        ref = weakref.ref(lm, _release(id(lm)))
     except TypeError:
         ref = None
     _state[id(lm)] = {
