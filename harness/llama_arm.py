@@ -144,7 +144,12 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--chat", action="store_true", help="instruct model (template applied via embedded GGUF template)")
     ap.add_argument("--short-seed", action="store_true",
-                    help="also probe short-seed collapse: identity from the first ~550 chars (~128-140 tok)")
+                    help="also probe short-seed collapse: the SAME closed 128-token "
+                         "vector the engine gate builds (template parity, v1.5)")
+    ap.add_argument("--hf-repo", default=None,
+                    help="HF repo for the parity tokenizer: --short-seed needs it to "
+                         "build the closed vector (chat_closed_ids recipe); without it "
+                         "the legacy text[:550] raw feed runs (NOT vector-matched)")
     ap.add_argument("--threads", type=int, default=8)
     args = ap.parse_args()
     out = Path(args.out)
@@ -169,10 +174,27 @@ def main():
     lines += [f"- IDENTITY (full, gen {GEN_TOKENS}): {'PASS' if div >= 0.2 * max(len(gen.split()), 1) else 'FAIL'} "
               f"- unique-word ratio {div}/{max(len(gen.split()), 1)}"]
     if args.short_seed:
-        gen_s, _ = run_llama(gguf, text[:550], GEN_TOKENS, extra)
+        if args.hf_repo:
+            # template parity (op 12-09, v1.5): feed the content segment of the SAME
+            # closed 128-token vector the engine gate builds (run.chat_closed_ids,
+            # same K selection). llama-cli's GGUF-embedded template closes it, so the
+            # model sees exactly open + K content + close on both arms. The legacy
+            # text[:550] raw feed and the gate's full_ids[:128] open-cut were DIFFERENT
+            # vectors - the 12-08 "clean llama / degenerate engine" comparison was
+            # prompt-mismatched (phi4: the closed form is clean on both arms).
+            from run import chat_closed_ids
+            from transformers import AutoTokenizer
+            htok = AutoTokenizer.from_pretrained(args.hf_repo)
+            target = _G.get("identity_lengths", {}).get("id128", 128)
+            _ids, seed_text = chat_closed_ids(htok, text, target)
+            seed_note = f"closed {target}-tok vector (gate-matched; GGUF template closes)"
+        else:
+            seed_text = text[:550]
+            seed_note = "legacy text[:550] raw (NOT vector-matched - pass --hf-repo)"
+        gen_s, _ = run_llama(gguf, seed_text, GEN_TOKENS, extra)
         div_s = diversity(gen_s)
         words_s = max(len(gen_s.split()), 1)
-        lines.append(f"- IDENTITY-SHORT (~128-tok seed, gen {GEN_TOKENS}): {'PASS' if div_s >= 0.2 * words_s else 'FAIL'} "
+        lines.append(f"- IDENTITY-SHORT ({seed_note}, gen {GEN_TOKENS}): {'PASS' if div_s >= 0.2 * words_s else 'FAIL'} "
                      f"- unique-word ratio {div_s}/{words_s}")
     if timings:
         lines.append(f"- GATE2-LLAMA: prefill {timings['prefill_tok_s']} tok/s, decode {timings['decode_tok_s']} tok/s")

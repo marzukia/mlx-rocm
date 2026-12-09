@@ -199,6 +199,39 @@ def identity_run(model, tokenizer, ids_prompt, gen_tokens):
     return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]
 
 
+def chat_closed_ids(tokenizer, text, target_len):
+    """Closed-chat prompt of exactly target_len tokens: template open + K content
+    + template close (the instruct form the model was trained on). Returns
+    (ids, seg_text) where seg_text is the content-only segment - the llama parity
+    arm feeds seg_text and lets the GGUF's embedded template close it, so both
+    arms build the same vector from the same K selection.
+
+    The pre-v1.5 vector was full_ids[:128] - a mid-content cut with NO closing
+    tokens (a dangling user message). That vector, not the engine, was the phi4
+    id128 red: the closed form is clean on the same weights (op order 12-09,
+    template parity; phi4 div 0.123 open-cut vs 0.371 closed, llama arm 0.451
+    on its closed prompt, 12-09 parity probe)."""
+    probe = "a"
+    p_ids = tokenizer.encode([probe])[0]
+    r1 = tokenizer.encode([tokenizer.apply_chat_template(
+        [{"role": "user", "content": probe}], add_generation_prompt=True, tokenize=False)])[0]
+    O = len(r1) - len(p_ids)  # template overhead (open + close + generation prompt)
+    content_ids = tokenizer.encode([text])[0]
+    ids, seg = None, None
+    for k in (target_len - O, target_len - O + 1, target_len - O - 1):
+        if not (0 < k <= len(content_ids)):
+            continue
+        seg_text = tokenizer.decode(list(content_ids[:k]))
+        cand = tokenizer.encode([tokenizer.apply_chat_template(
+            [{"role": "user", "content": seg_text}], add_generation_prompt=True, tokenize=False)])[0]
+        if len(cand) == target_len:
+            ids, seg = cand, seg_text
+            break
+    if ids is None:
+        raise ValueError(f"closed {target_len}-token vector not derivable (O={O}, content {len(content_ids)} tok)")
+    return list(ids), seg
+
+
 def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None):
     """Length ladder (op order: 128 + full-length degeneracy tests). Each length
     gets its own stream pin; every length binds. A length-dependent regression
@@ -209,7 +242,13 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
     probe_failed = not finite_probe(model, tokenizer)
     results = []
     for idx, (name, length) in enumerate(lengths.items()):
-        ids_prompt = full_ids if length is None else full_ids[:length]
+        if length is None:
+            ids_prompt, prompt_form = full_ids, "full"
+        elif chat:
+            ids_prompt, _seg = chat_closed_ids(tokenizer, text, length)
+            prompt_form = "closed-chat"
+        else:
+            ids_prompt, prompt_form = full_ids[:length], "open-cut"
         stream = identity_run(model, tokenizer, ids_prompt, gen_tokens)
         failures = []
         notes = []
@@ -223,7 +262,8 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
             PINS.mkdir(exist_ok=True)
             pin_path.write_text(json.dumps(
                 {"model_id": model_id, "length": name, "prompt_tokens": len(ids_prompt),
-                 "gen_tokens": gen_tokens, "prompt_sha": prompt_sha, "tokens": stream}, indent=0))
+                 "gen_tokens": gen_tokens, "prompt_sha": prompt_sha, "prompt_form": prompt_form,
+                 "tokens": stream}, indent=0))
             identity = "pin set"
         elif pin_path.exists():
             pin = json.loads(pin_path.read_text())
@@ -231,6 +271,8 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
                 failures.append("identity prompt changed since pin (battery drift)")
             if pin.get("prompt_tokens") != len(ids_prompt):
                 failures.append("identity length changed since pin (gate drift)")
+            if pin.get("prompt_form") != prompt_form:
+                failures.append(f"pin prompt form {pin.get('prompt_form') or 'open-cut (pre-v1.5)'} != {prompt_form} (gate drift - re-stage owed)")
             if pin["tokens"] != stream:
                 n = 0
                 for a, b in zip(pin["tokens"], stream):
