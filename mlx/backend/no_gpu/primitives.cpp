@@ -180,8 +180,9 @@ NO_GPU(View)
 NO_GPU(MaskedScatter)
 
 namespace fast {
-NO_GPU_USE_FALLBACK(CrossEntropy)
-NO_GPU_MULTI(CrossEntropyVJP)
+// CrossEntropy + CrossEntropyVJP: the single definitions live in mlx/fast.cpp
+// (stub eval_gpu + use_fallback). The no_gpu backend used to define them here
+// as well - duplicate symbols on the no-GPU link (CI aarch64, 12-09).
 NO_GPU_USE_FALLBACK(LayerNorm)
 NO_GPU_MULTI(LayerNormVJP)
 NO_GPU_USE_FALLBACK(RMSNorm)

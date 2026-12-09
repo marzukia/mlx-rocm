@@ -1211,4 +1211,8 @@ bool CrossEntropy::use_fallback(Stream /*s*/) {
   return true; // always use fallback on ROCm
 }
 
+bool CrossEntropyVJP::use_fallback(Stream /*s*/) {
+  return true; // always use fallback on ROCm
+}
+
 } // namespace mlx::core::fast
