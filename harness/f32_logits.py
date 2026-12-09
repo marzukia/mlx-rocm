@@ -33,14 +33,14 @@ def _sweep_state():
 
 def _f32_weights(holder, w_src):
     """Packed quantized weights (uint32 + scales/biases) must be DEQUANTIZED
-    before casting - astype on the packed bytes is not the weight (q4 packs
-    8 values per uint32: a (vocab, hidden) table arrives as (vocab, hidden/8)).
-    Verified against manual nibble-level dequant, 12-09 (mx.dequantize is
-    exact: value = nibble*scale + f16 bias-addend)."""
+    before casting - astype on the packed bytes is not the weight. Pass bits
+    explicitly from the holder: the validator infers bits=4 from uint32
+    packing and breaks on q8 files (768-word packing of a 3072-col table)."""
     if w_src.dtype == mx.uint32 and hasattr(holder, "scales"):
         return mx.dequantize(
             w_src, holder.scales, getattr(holder, "biases", None),
-            getattr(holder, "group_size", 32), dtype=mx.float32)
+            getattr(holder, "group_size", 32),
+            bits=getattr(holder, "bits", None), dtype=mx.float32)
     return w_src.astype(mx.float32)
 
 
