@@ -890,8 +890,13 @@ inline int dequant_cache_capacity() {
 }
 
 inline size_t dequant_cache_max_bytes() {
+  // 8 GiB default (uplift v1.6 leg 1, op order 12-10): the 1 GiB default LRU-
+  // thrashed on the fp16 4-bit faces (~5.8 GB of dequantized weights in flight:
+  // 1782 dequant launches / 161 decode steps at 1 GiB vs 206 at 8 GiB; llama32
+  // decode 36.6 -> 18.5 ms/tok, warm prefill 40.2 -> 20.1 ms). HBM peak 7.9 GB
+  // fits the 16 GB card. The env override stands.
   static size_t max_bytes = parse_non_negative_size_t_env(
-      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", 1024ULL * 1024ULL * 1024ULL);
+      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", 8ULL * 1024ULL * 1024ULL * 1024ULL);
   return max_bytes;
 }
 

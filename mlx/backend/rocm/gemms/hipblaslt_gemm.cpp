@@ -542,13 +542,6 @@ void hipblaslt_gemm_impl(
       std::getenv("MLX_ROCM_NO_HIPBLASLT_EPILOGUE") != nullptr;
   hipblasLtEpilogue_t epilogue =
       static_cast<hipblasLtEpilogue_t>(no_epi ? 1 : epilogue_i);
-  if (M == 5120 && K == 3072)
-    std::fprintf(
-        stderr,
-        "[qkv-trace] ENTER-IMPL N=%d dt=%d epi=%d\n",
-        N,
-        (int)data_type,
-        (int)epilogue);
 
   // Fast path: full pipeline cache (no bias). ~all train dense + MoE segment
   // GEMMs hit this after warm-up.
@@ -1027,9 +1020,6 @@ void hipblaslt_gemm_impl(
   // (b) pin injection: same tiling for every M (see block above). The pipe
   // fast path already carries the pin baked in at build time; the slow path
   // resolves it here.
-  if (M == 5120 && K == 3072)
-    std::fprintf(
-        stderr, "[qkv-trace] INJECT-POINT N=%d dt=%d\n", N, (int)data_type);
   if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr &&
       (data_type == HIP_R_32F || data_type == HIP_R_16BF)) {
     std::cerr << "[pin-debug] INJECT-POINT M=" << M << " N=" << N << " K=" << K

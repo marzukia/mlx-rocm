@@ -103,12 +103,20 @@ __global__ void gather_rows_kernel(
   if (row >= n_rows) {
     return;
   }
+  T* orow = out + row * static_cast<int64_t>(row_size);
   int64_t r = static_cast<int64_t>(idx[row]);
   if (r < 0) {
     r += src_dim0;
   }
+  if (r < 0 || r >= src_dim0) {
+    // Out-of-bounds index: zero-fill the row instead of an OOB src read
+    // (the memory-fault class reproduced in probes; uplift v1.6 leg 1).
+    for (uint32_t e = threadIdx.x; e < row_size; e += blockDim.x) {
+      orow[e] = T{};
+    }
+    return;
+  }
   const T* srow = src + r * static_cast<int64_t>(row_size);
-  T* orow = out + row * static_cast<int64_t>(row_size);
   for (uint32_t e = threadIdx.x; e < row_size; e += blockDim.x) {
     orow[e] = srow[e];
   }
