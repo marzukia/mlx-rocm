@@ -80,7 +80,7 @@ jobs:
 
     - name: Upload ROCm wheel artifacts
       if: ${{ always() }}
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: rocm-wheel-${{ github.run_attempt }}
         path: wheelhouse/mlx-*.whl
@@ -89,7 +89,7 @@ jobs:
 
     - name: Upload ROCm stacktrace artifacts
       if: ${{ always() }}
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: rocm-stacktraces-${{ github.run_attempt }}
         path: ${{ github.workspace }}/rocm-stacktraces/*
