@@ -21,9 +21,14 @@ Cost: +vocab*hidden*4 bytes VRAM per model instance (phi4 ~2.4GB), decode
 """
 import mlx.core as mx
 import mlx.nn as nn
-from weakref import WeakKeyDictionary
+import weakref
 
-_state = WeakKeyDictionary()  # lm module -> {"inner", "lm_holder", "cache"}
+_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+
+
+def _sweep_state():
+    for k in [k for k, v in _state.items() if v["ref"] is not None and v["ref"]() is None]:
+        del _state[k]
 
 
 def _f32_weights(holder, w_src):
@@ -66,7 +71,7 @@ def wrap_f32_logits(model):
     cls = type(lm)
     if not getattr(cls, "_f32_logits_wrapped", False):
         def f32_call(self, inputs, cache=None, **kw):
-            st = _state[self]
+            st = _state[id(self)]
             hidden = st["inner"](inputs, cache=cache, **kw)
             holder = st["lm_holder"]
             w_src = holder.weight
@@ -92,6 +97,11 @@ def wrap_f32_logits(model):
         holder = inner.embed_tokens
     else:
         holder = getattr(lm, "lm_head")
-    _state[lm] = {"inner": inner, "lm_holder": holder,
-                  "softcap": getattr(lm, "final_logit_softcapping", None), "cache": {}}
+    _sweep_state()
+    try:
+        ref = weakref.ref(lm)
+    except TypeError:
+        ref = None
+    _state[id(lm)] = {"ref": ref, "inner": inner, "lm_holder": holder,
+                      "softcap": getattr(lm, "final_logit_softcapping", None), "cache": {}}
     return model
