@@ -1,24 +1,37 @@
-"""f32 final-projection wrapper (parity fix, op order 12-08, cloudy fix-order item 1).
+"""f32 final-projection wrapper (parity fix, op order 12-08; 12-09 rewrite).
 
-The engine stores the lm_head GEMM output in the model dtype (bf16 for the
-gauntlet models). At phi4-class logit magnitudes (~40), bf16 ulp = 0.25 nats -
-coarser than typical greedy-decode gaps, so argmax flips against f32-surface
-engines (llama.cpp). This wrapper runs ONLY the final projection in f32:
-model weights keep their quant class (4-bit stays 4-bit), one cached f32 copy
-of the vocab table, f32 logits out.
+The engine stores the lm_head GEMM output in the model dtype (bf16/fp16 for
+the gauntlet models). At phi4-class logit magnitudes (~40), bf16 ulp =
+0.25 nats - coarser than typical greedy-decode gaps, so argmax flips
+against f32-surface engines (llama.cpp). This wrapper runs ONLY the final
+projection in f32: weights keep their quant class (4-bit stays 4-bit),
+one cached f32 copy of the vocab table per model instance, f32 logits out.
 
-Cost: +vocab*hidden*4 bytes VRAM (phi4 ~2.4GB), decode +~5-8% on the 4-bit
-models (lm_head is the largest per-step GEMM).
+12-09 rewrite (gauntlet-1209 findings): the first cut captured `tied` from
+the FIRST model of a class into a closure and assumed the inner attribute
+name - a stale tied=True leaked to later non-tied models of the same class
+(mistral/llama31 garbage: lm_head ran as the embed table) and the assumed
+inner name crashed language_model-style wrapper classes (gemma4). Now:
+per-instance state (WeakKeyDictionary - freed models release their f32
+table), the LM module is found by descending explicit `language_model`
+wrapper classes, extra kwargs (input_embeddings, per_layer_inputs) forward.
+
+Cost: +vocab*hidden*4 bytes VRAM per model instance (phi4 ~2.4GB), decode
++~5-8% on the 4-bit models (lm_head is the largest per-step GEMM).
 """
 import mlx.core as mx
+import mlx.nn as nn
+from weakref import WeakKeyDictionary
 
-_f32_cache = {}
+_state = WeakKeyDictionary()  # lm module -> {"inner", "lm_holder", "cache"}
 
 
 def _f32_weights(holder, w_src):
     """Packed quantized weights (uint32 + scales/biases) must be DEQUANTIZED
     before casting - astype on the packed bytes is not the weight (q4 packs
-    8 values per uint32: a (vocab, hidden) table arrives as (vocab, hidden/8))."""
+    8 values per uint32: a (vocab, hidden) table arrives as (vocab, hidden/8)).
+    Verified against manual nibble-level dequant, 12-09 (mx.dequantize is
+    exact: value = nibble*scale + f16 bias-addend)."""
     if w_src.dtype == mx.uint32 and hasattr(holder, "scales"):
         return mx.dequantize(
             w_src, holder.scales, getattr(holder, "biases", None),
@@ -26,33 +39,59 @@ def _f32_weights(holder, w_src):
     return w_src.astype(mx.float32)
 
 
+def _lm_module(model):
+    """Descend explicit wrapper classes (gemma4/qwen35: the outer Model just
+    forwards to a child `language_model`) until the module that performs
+    the lm projection."""
+    m = model
+    for _ in range(4):
+        child = getattr(m, "language_model", None)
+        if child is not None and isinstance(child, nn.Module):
+            m = child
+            continue
+        return m
+    return m
+
+
+def _inner(m):
+    for name in ("model", "gpt2", "transformer"):
+        child = getattr(m, name, None)
+        if isinstance(child, nn.Module):
+            return child
+    raise AttributeError(f"f32 logits hook: inner model module not found on {type(m).__name__}")
+
+
 def wrap_f32_logits(model):
-    cls = type(model)
-    if getattr(cls, "_f32_logits_wrapped", False):
-        return model
-    orig_call = cls.__call__
-    tied = getattr(getattr(model, "args", None), "tie_word_embeddings", None)
-
-    def f32_call(self, inputs, cache=None):
-        hidden = self.model(inputs, cache)
-        if tied:
-            holder = self.model.embed_tokens
+    lm = _lm_module(model)
+    cls = type(lm)
+    if not getattr(cls, "_f32_logits_wrapped", False):
+        def f32_call(self, inputs, cache=None, **kw):
+            st = _state[self]
+            hidden = st["inner"](inputs, cache=cache, **kw)
+            holder = st["lm_holder"]
             w_src = holder.weight
-            b = None
-        else:
-            holder = self.lm_head
-            w_src = holder.weight
-            b = getattr(self.lm_head, "bias", None)
-        key = (id(w_src), w_src.shape)
-        w32 = _f32_cache.get(key)
-        if w32 is None:
-            w32 = _f32_weights(holder, w_src)
-            _f32_cache[key] = w32
-        out = mx.matmul(hidden.astype(mx.float32), w32.T)
-        if b is not None:
-            out = out + b.astype(mx.float32)
-        return out
+            key = (id(w_src), w_src.shape)
+            w32 = st["cache"].get(key)
+            if w32 is None:
+                w32 = _f32_weights(holder, w_src)
+                st["cache"][key] = w32
+            out = mx.matmul(hidden.astype(mx.float32), w32.T)
+            b = getattr(holder, "bias", None)
+            if b is not None:
+                out = out + b.astype(mx.float32)
+            cap = st["softcap"]
+            if cap is not None:
+                out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
+            return out
 
-    cls.__call__ = f32_call
-    cls._f32_logits_wrapped = True
+        cls.__call__ = f32_call
+        cls._f32_logits_wrapped = True
+    tied = getattr(getattr(lm, "args", None), "tie_word_embeddings", None)
+    inner = _inner(lm)
+    if tied:
+        holder = inner.embed_tokens
+    else:
+        holder = getattr(lm, "lm_head")
+    _state[lm] = {"inner": inner, "lm_holder": holder,
+                  "softcap": getattr(lm, "final_logit_softcapping", None), "cache": {}}
     return model
