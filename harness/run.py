@@ -215,12 +215,14 @@ def chat_closed_ids(tokenizer, text, target_len):
     p_ids = tokenizer.encode([probe])[0]
     r1 = tokenizer.encode([tokenizer.apply_chat_template(
         [{"role": "user", "content": probe}], add_generation_prompt=True, tokenize=False)])[0]
-    O = len(r1) - len(p_ids)  # template overhead (open + close + generation prompt)
+    O = len(r1) - len(p_ids)  # template overhead estimate (probe render); whitespace-sensitive
+    # tokenizers (SentencePiece class) can shift it +- a few tokens, so the final K is found by
+    # direct search over a small window, first exact hit wins (deterministic).
     content_ids = tokenizer.encode([text])[0]
     ids, seg = None, None
-    for k in (target_len - O, target_len - O + 1, target_len - O - 1):
-        if not (0 < k <= len(content_ids)):
-            continue
+    lo = max(1, target_len - O - 4)
+    hi = min(len(content_ids), target_len - O + 4)
+    for k in range(lo, hi + 1):
         seg_text = tokenizer.decode(list(content_ids[:k]))
         cand = tokenizer.encode([tokenizer.apply_chat_template(
             [{"role": "user", "content": seg_text}], add_generation_prompt=True, tokenize=False)])[0]
