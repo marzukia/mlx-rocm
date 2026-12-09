@@ -24,6 +24,7 @@ _freqs do not match the config-derived long array are left unpatched
 Kill-switch: MLX_ROCM_ROPE_FREQS=0 restores the upstream single-array
 behavior.
 """
+
 import os
 
 PATCH_VERSION = "1.0"
@@ -63,10 +64,11 @@ def _walk_rope_modules(model):
 def wrap_rope_freq_select(model, model_dir):
     """Install the HF long/short freq-set selection over every SuScaledRoPE
     in the model. Returns a provenance dict for the run manifest."""
+    from pathlib import Path
+
     import mlx.core as mx
     from mlx_lm.models.rope_utils import SuScaledRoPE
     from mlx_lm.utils import load_config
-    from pathlib import Path
 
     status = {"version": PATCH_VERSION, "applied": 0, "skipped": 0, "status": "active"}
     if os.environ.get("MLX_ROCM_ROPE_FREQS", "1") == "0":
@@ -84,14 +86,21 @@ def wrap_rope_freq_select(model, model_dir):
     if long_f is None or short_f is None:
         status["status"] = "not applicable (no factor arrays in config)"
         return status
-    long_f = [float(x) for x in (long_f if isinstance(long_f, (list, tuple)) else [long_f])]
-    short_f = [float(x) for x in (short_f if isinstance(short_f, (list, tuple)) else [short_f])]
+    long_f = [
+        float(x) for x in (long_f if isinstance(long_f, (list, tuple)) else [long_f])
+    ]
+    short_f = [
+        float(x) for x in (short_f if isinstance(short_f, (list, tuple)) else [short_f])
+    ]
     if long_f == short_f:
-        status["status"] = "not applicable (short == long, single array already correct)"
+        status["status"] = (
+            "not applicable (short == long, single array already correct)"
+        )
         return status
     base_theta = float(cfg.get("rope_theta", 10000.0))
-    cfg_orig_max = (cfg.get("original_max_position_embeddings")
-                    or rs.get("original_max_position_embeddings"))
+    cfg_orig_max = cfg.get("original_max_position_embeddings") or rs.get(
+        "original_max_position_embeddings"
+    )
 
     # class-level call swap (idempotent): pick the freq array per forward,
     # then delegate to the original __call__ unbound (all other logic -
@@ -107,7 +116,11 @@ def wrap_rope_freq_select(model, model_dir):
             except AttributeError:
                 off = int(offset)
             seq = off + x.shape[-2]
-            self._freqs = self._lmx_long_freqs if seq > self._lmx_orig_max else self._lmx_short_freqs
+            self._freqs = (
+                self._lmx_long_freqs
+                if seq > self._lmx_orig_max
+                else self._lmx_short_freqs
+            )
             return orig_call(self, x, offset=offset)
 
         SuScaledRoPE.__call__ = freq_call
@@ -124,18 +137,27 @@ def wrap_rope_freq_select(model, model_dir):
             status["status"] = "skipped: factor arrays shorter than rope dim"
             continue
         idx = mx.arange(0, dim, 2, dtype=mx.float32) / dim
-        base_f = base_theta ** idx  # same formula as SuScaledRoPE.__init__
+        base_f = base_theta**idx  # same formula as SuScaledRoPE.__init__
         long_arr = mx.array(long_f[:n], dtype=mx.float32) * base_f
         short_arr = mx.array(short_f[:n], dtype=mx.float32) * base_f
         # sanity: the stored engine array must equal the config-derived long
         # array, else the config is not what this instance was built with
-        dev = float(mx.max(mx.abs(long_arr - rope._freqs)
-                           / mx.maximum(mx.abs(rope._freqs), 1e-30)).item())
+        dev = float(
+            mx.max(
+                mx.abs(long_arr - rope._freqs) / mx.maximum(mx.abs(rope._freqs), 1e-30)
+            ).item()
+        )
         if dev > 1e-4:
             status["skipped"] += 1
-            status["status"] = f"skipped: stored _freqs deviate {dev:.2e} from config long array"
+            status["status"] = (
+                f"skipped: stored _freqs deviate {dev:.2e} from config long array"
+            )
             continue
-        omax = int(getattr(rope, "original_max_position_embeddings", cfg_orig_max) or cfg_orig_max or 4096)
+        omax = int(
+            getattr(rope, "original_max_position_embeddings", cfg_orig_max)
+            or cfg_orig_max
+            or 4096
+        )
         rope._lmx_long_freqs = long_arr
         rope._lmx_short_freqs = short_arr
         rope._lmx_orig_max = omax

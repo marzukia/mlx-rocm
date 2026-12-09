@@ -137,8 +137,7 @@ inline void* unified_malloc(size_t size, bool& is_managed) {
   hipError_t err;
   ensure_mlx_device_current();
 
-  static const bool force_vram =
-      std::getenv("MLX_ROCM_USE_VRAM") != nullptr;
+  static const bool force_vram = std::getenv("MLX_ROCM_USE_VRAM") != nullptr;
   static const bool use_managed =
       std::getenv("MLX_ROCM_FINEGRAINED") != nullptr;
 
@@ -222,8 +221,7 @@ SmallSizePool::SmallSizePool() {
   // host RAM (hipHostMalloc) instead: CPU can write it directly, and the GPU
   // accesses it via zero-copy over PCIe (fine for 8-byte scalars).
   ensure_mlx_device_current();
-  hipError_t err =
-      hipHostMalloc(&data_, small_pool_size, hipHostMallocDefault);
+  hipError_t err = hipHostMalloc(&data_, small_pool_size, hipHostMallocDefault);
   if (err != hipSuccess || data_ == nullptr) {
     // Fallback to the normal path if pinned alloc fails.
     data_ = unified_malloc(small_pool_size, data_managed_);
@@ -896,7 +894,8 @@ void RocmAllocator::flush_all_dirty_shadows() {
   std::lock_guard lock(mutex_);
   for (auto* buf : dirty_shadows_) {
     if (buf && buf->host_shadow && buf->host_dirty) {
-      (void)hipMemcpy(buf->data, buf->host_shadow, buf->size, hipMemcpyHostToDevice);
+      (void)hipMemcpy(
+          buf->data, buf->host_shadow, buf->size, hipMemcpyHostToDevice);
       buf->host_dirty = false;
     }
   }
@@ -973,8 +972,7 @@ void* Buffer::raw_ptr() {
   // Alien buffer: make_buffer() wrapping an external host pointer.
   // Identified by the alien sentinel alloc_stream == (void*)1.
   // The data pointer is already host-accessible — return it directly.
-  if (cbuf.alloc_stream ==
-      reinterpret_cast<void*>(static_cast<uintptr_t>(1))) {
+  if (cbuf.alloc_stream == reinterpret_cast<void*>(static_cast<uintptr_t>(1))) {
     return cbuf.data;
   }
 

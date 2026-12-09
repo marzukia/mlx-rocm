@@ -11,10 +11,11 @@ Gates (spec v0.1):
 Every run writes run-manifest-<model-id>.json and report.md under --out.
 Same tree + same pinned model = same tokens, always.
 """
+
 import argparse
+import glob
 import hashlib
 import json
-import glob
 import os
 import shutil
 import statistics
@@ -66,29 +67,48 @@ def gate_lock_check():
     lock = json.loads(lock_path.read_text())
     state = lock.get("state", "pending_op_tap")
     if state != "active":
-        return {"ok": True, "binding": False, "status": f"NOT CHECKED (lock {state}) - activates on op tap"}
+        return {
+            "ok": True,
+            "binding": False,
+            "status": f"NOT CHECKED (lock {state}) - activates on op tap",
+        }
     # tap binding: the lock file must be byte-identical to the tap commit's copy
     tap = lock.get("tap_commit", "")
     if not tap:
         return {"ok": False, "binding": True, "status": "active lock has no tap_commit"}
     try:
-        tap_bytes = subprocess.run(["git", "show", f"{tap}:harness/gate_lock.json"],
-                                   cwd=ROOT, capture_output=True).stdout
+        tap_bytes = subprocess.run(
+            ["git", "show", f"{tap}:harness/gate_lock.json"],
+            cwd=ROOT,
+            capture_output=True,
+        ).stdout
         if tap_bytes != lock_path.read_bytes():
             return {"ok": False, "binding": True, "status": "lock edited since tap"}
     except Exception:
-        return {"ok": False, "binding": True, "status": f"tap commit {tap[:8]} unreadable"}
+        return {
+            "ok": False,
+            "binding": True,
+            "status": f"tap commit {tap[:8]} unreadable",
+        }
     # canonical target set: every gate file must be a lock target
     missing = [f for f in GATE_FILES if f not in lock.get("files", {})]
     if missing or not lock.get("files"):
-        return {"ok": False, "binding": True, "status": f"lock target set incomplete: {', '.join(missing) or 'empty'}"}
+        return {
+            "ok": False,
+            "binding": True,
+            "status": f"lock target set incomplete: {', '.join(missing) or 'empty'}",
+        }
     mismatches = []
     for f, h in lock.get("files", {}).items():
         p = ROOT / f
         if not p.exists() or sha256_file(p) != h:
             mismatches.append(f)
     if mismatches:
-        return {"ok": False, "binding": True, "status": f"goalposts moved without re-lock: {', '.join(mismatches)}"}
+        return {
+            "ok": False,
+            "binding": True,
+            "status": f"goalposts moved without re-lock: {', '.join(mismatches)}",
+        }
     # pins are gate reference values: covered, set-and-hash, no drift
     pin_dir = HERE / "pins"
     pinned = lock.get("pins", {})
@@ -97,11 +117,23 @@ def gate_lock_check():
         for p in sorted(pin_dir.glob("*.json")):
             on_disk[p.name] = sha256_file(p)
     if set(on_disk) != set(pinned):
-        return {"ok": False, "binding": True, "status": f"pin set changed without re-lock (disk={sorted(on_disk)} lock={sorted(pinned)})"}
+        return {
+            "ok": False,
+            "binding": True,
+            "status": f"pin set changed without re-lock (disk={sorted(on_disk)} lock={sorted(pinned)})",
+        }
     for name, h in pinned.items():
         if on_disk.get(name) != h:
-            return {"ok": False, "binding": True, "status": f"pin {name} edited without re-lock"}
-    return {"ok": True, "binding": True, "status": f"locked v{lock.get('version')} - gate + pins hash-match tap {tap[:8]}"}
+            return {
+                "ok": False,
+                "binding": True,
+                "status": f"pin {name} edited without re-lock",
+            }
+    return {
+        "ok": True,
+        "binding": True,
+        "status": f"locked v{lock.get('version')} - gate + pins hash-match tap {tap[:8]}",
+    }
 
 
 def md5_file(path: Path) -> str:
@@ -124,10 +156,11 @@ def model_dir_md5(model_dir: Path) -> dict:
 # Thin adapter over the built MLX+ROCm stack. The API surface lives here
 # so an engine version bump touches one file.
 
+
 def load_engine(model_src: str):
-    from huggingface_hub import snapshot_download
     import mlx.core as mx
     import mlx_lm
+    from huggingface_hub import snapshot_download
 
     model_dir = Path(model_src)
     if not model_dir.is_dir():
@@ -135,19 +168,28 @@ def load_engine(model_src: str):
     model, tokenizer = mlx_lm.utils.load(str(model_dir))
     if os.environ.get("MLX_ROCM_F32_LOGITS", "1") != "0":
         import f32_logits
+
         f32_logits.wrap_f32_logits(model)
     import rope_freqs_patch
+
     if os.environ.get("MLX_ROCM_ROPE_FREQS", "1") != "0":
-        PARITY_PATCHES["rope_freq_select"] = rope_freqs_patch.wrap_rope_freq_select(model, str(model_dir))
+        PARITY_PATCHES["rope_freq_select"] = rope_freqs_patch.wrap_rope_freq_select(
+            model, str(model_dir)
+        )
     else:
-        PARITY_PATCHES["rope_freq_select"] = {"version": rope_freqs_patch.PATCH_VERSION, "applied": 0, "status": "kill-switch off"}
+        PARITY_PATCHES["rope_freq_select"] = {
+            "version": rope_freqs_patch.PATCH_VERSION,
+            "applied": 0,
+            "status": "kill-switch off",
+        }
     return model, tokenizer, model_dir
 
 
 def encode(tokenizer, text, chat: bool):
     if chat:
         text = tokenizer.apply_chat_template(
-            [{"role": "user", "content": text}], add_generation_prompt=True,
+            [{"role": "user", "content": text}],
+            add_generation_prompt=True,
             tokenize=False,
         )
     return tokenizer.encode([text])[0]
@@ -155,10 +197,13 @@ def encode(tokenizer, text, chat: bool):
 
 # ---------------------------------------------------------------- gate 1
 
+
 def finite_probe(model, tokenizer, n_tokens=64):
     import mlx.core as mx
 
-    ids = encode(tokenizer, "The quick brown fox jumps over the lazy dog. " * 3, chat=False)
+    ids = encode(
+        tokenizer, "The quick brown fox jumps over the lazy dog. " * 3, chat=False
+    )
     ids = ids[:n_tokens]
     logits = model(mx.array([ids]))
     mx.eval(logits)
@@ -167,7 +212,9 @@ def finite_probe(model, tokenizer, n_tokens=64):
     return ok
 
 
-DEGENERACY_MIN_DIVERSITY = 0.2  # <20% unique tokens over the long window = collapse (tunable)
+DEGENERACY_MIN_DIVERSITY = (
+    0.2  # <20% unique tokens over the long window = collapse (tunable)
+)
 
 
 def token_stream_sanity(ids, gen_tokens):
@@ -179,13 +226,24 @@ def token_stream_sanity(ids, gen_tokens):
         return [f"short output ({n} tokens, expected ~{gen_tokens})"], []
     problems, notes = [], []
     for i in range(n - 7):
-        if ids[i] == ids[i + 1] == ids[i + 2] == ids[i + 3] == ids[i + 4] == ids[i + 5] == ids[i + 6] == ids[i + 7]:
+        if (
+            ids[i]
+            == ids[i + 1]
+            == ids[i + 2]
+            == ids[i + 3]
+            == ids[i + 4]
+            == ids[i + 5]
+            == ids[i + 6]
+            == ids[i + 7]
+        ):
             problems.append(f"single-token loop at position {i} (id {ids[i]})")
             break
     unique = len(set(ids))
     diversity = unique / n
     if diversity < DEGENERACY_MIN_DIVERSITY:
-        problems.append(f"degenerate low-diversity output: {unique} unique / {n} tokens (diversity {diversity:.3f})")
+        problems.append(
+            f"degenerate low-diversity output: {unique} unique / {n} tokens (diversity {diversity:.3f})"
+        )
     elif n < gen_tokens:
         notes.append(f"completed early at {n}/{gen_tokens} (diverse, EOS-class)")
     return problems, notes
@@ -213,9 +271,18 @@ def chat_closed_ids(tokenizer, text, target_len):
     on its closed prompt, 12-09 parity probe)."""
     probe = "a"
     p_ids = tokenizer.encode([probe])[0]
-    r1 = tokenizer.encode([tokenizer.apply_chat_template(
-        [{"role": "user", "content": probe}], add_generation_prompt=True, tokenize=False)])[0]
-    O = len(r1) - len(p_ids)  # template overhead estimate (probe render); whitespace-sensitive
+    r1 = tokenizer.encode(
+        [
+            tokenizer.apply_chat_template(
+                [{"role": "user", "content": probe}],
+                add_generation_prompt=True,
+                tokenize=False,
+            )
+        ]
+    )[0]
+    O = len(r1) - len(
+        p_ids
+    )  # template overhead estimate (probe render); whitespace-sensitive
     # tokenizers (SentencePiece class) can shift it +- a few tokens, so the final K is found by
     # direct search over a small window, first exact hit wins (deterministic).
     content_ids = tokenizer.encode([text])[0]
@@ -224,17 +291,28 @@ def chat_closed_ids(tokenizer, text, target_len):
     hi = min(len(content_ids), target_len - O + 4)
     for k in range(lo, hi + 1):
         seg_text = tokenizer.decode(list(content_ids[:k]))
-        cand = tokenizer.encode([tokenizer.apply_chat_template(
-            [{"role": "user", "content": seg_text}], add_generation_prompt=True, tokenize=False)])[0]
+        cand = tokenizer.encode(
+            [
+                tokenizer.apply_chat_template(
+                    [{"role": "user", "content": seg_text}],
+                    add_generation_prompt=True,
+                    tokenize=False,
+                )
+            ]
+        )[0]
         if len(cand) == target_len:
             ids, seg = cand, seg_text
             break
     if ids is None:
-        raise ValueError(f"closed {target_len}-token vector not derivable (O={O}, content {len(content_ids)} tok)")
+        raise ValueError(
+            f"closed {target_len}-token vector not derivable (O={O}, content {len(content_ids)} tok)"
+        )
     return list(ids), seg
 
 
-def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None):
+def gate1(
+    model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None
+):
     """Length ladder (op order: 128 + full-length degeneracy tests). Each length
     gets its own stream pin; every length binds. A length-dependent regression
     that the single full-length run cannot see is caught by the ladder."""
@@ -262,10 +340,21 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
         identity = None
         if set_pin:
             PINS.mkdir(exist_ok=True)
-            pin_path.write_text(json.dumps(
-                {"model_id": model_id, "length": name, "prompt_tokens": len(ids_prompt),
-                 "gen_tokens": gen_tokens, "prompt_sha": prompt_sha, "prompt_form": prompt_form,
-                 "op_approval": os.environ.get("OP_APPROVAL", ""), "tokens": stream}, indent=0))
+            pin_path.write_text(
+                json.dumps(
+                    {
+                        "model_id": model_id,
+                        "length": name,
+                        "prompt_tokens": len(ids_prompt),
+                        "gen_tokens": gen_tokens,
+                        "prompt_sha": prompt_sha,
+                        "prompt_form": prompt_form,
+                        "op_approval": os.environ.get("OP_APPROVAL", ""),
+                        "tokens": stream,
+                    },
+                    indent=0,
+                )
+            )
             identity = "pin set"
         elif pin_path.exists():
             pin = json.loads(pin_path.read_text())
@@ -274,7 +363,9 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
             if pin.get("prompt_tokens") != len(ids_prompt):
                 failures.append("identity length changed since pin (gate drift)")
             if pin.get("prompt_form") != prompt_form:
-                failures.append(f"pin prompt form {pin.get('prompt_form') or 'open-cut (pre-v1.5)'} != {prompt_form} (gate drift - re-stage owed)")
+                failures.append(
+                    f"pin prompt form {pin.get('prompt_form') or 'open-cut (pre-v1.5)'} != {prompt_form} (gate drift - re-stage owed)"
+                )
             if pin["tokens"] != stream:
                 n = 0
                 for a, b in zip(pin["tokens"], stream):
@@ -285,17 +376,28 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
             identity = "match" if not failures else "MISMATCH"
         else:
             identity = "no pin (first run - operator approval needed to set)"
-        results.append({"model_id": model_id, "length": name, "prefill_tokens": len(ids_prompt),
-                        "identity": identity, "failures": failures, "notes": notes, "ok": not failures})
+        results.append(
+            {
+                "model_id": model_id,
+                "length": name,
+                "prefill_tokens": len(ids_prompt),
+                "identity": identity,
+                "failures": failures,
+                "notes": notes,
+                "ok": not failures,
+            }
+        )
     return results
 
 
 # ---------------------------------------------------------------- gate 2
 
+
 def clock_sample(duration_s=1.0, interval_ms=200):
     """F3: measured clock/thermal state, recorded in baseline + manifest.
     Returns what is readable; 'unreadable' is a recorded state, not a silence."""
     import glob
+
     freq_paths = sorted(glob.glob("/sys/class/hwmon/hwmon*/freq*_input"))
     dpm_paths = sorted(glob.glob("/sys/class/drm/card*/device/pp_dpm_sclk"))
     samples = []
@@ -363,7 +465,9 @@ def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
             d = result["decode_tok_s"] / b["decode_tok_s"]
             p = result["prefill_tok_s"] / b["prefill_tok_s"]
             result["baseline_decode_tok_s"] = b["decode_tok_s"]
-            result["vs_baseline"] = f"decode {(d - 1) * 100:+.1f}%, prefill {(p - 1) * 100:+.1f}%"
+            result["vs_baseline"] = (
+                f"decode {(d - 1) * 100:+.1f}%, prefill {(p - 1) * 100:+.1f}%"
+            )
             result["baseline_state"] = "bound"
             result["ok"] = result["ok"] and 0.95 <= d <= 1.05 and 0.95 <= p <= 1.05
         except (ValueError, KeyError, TypeError, AssertionError, json.JSONDecodeError):
@@ -408,11 +512,11 @@ def answer_segment(text, thinking_cfg):
         stripped = False
         if text.lstrip().startswith("<think>"):
             close = text.find("</think>")
-            text = text[close + 9:] if close >= 0 else text
+            text = text[close + 9 :] if close >= 0 else text
             stripped = True
         elif text.lstrip().startswith("[Start thinking]"):  # v1.1.2: llama.cpp raw form
             close = text.find("[End thinking]")
-            text = text[close + 15:] if close >= 0 else text
+            text = text[close + 15 :] if close >= 0 else text
             stripped = True
         lines = [l for l in text.splitlines() if l.strip()]
         # v1.1.3 (cloudy ruling 12-08): stripped delimiter forms keep the
@@ -425,8 +529,9 @@ def answer_segment(text, thinking_cfg):
         name = thinking_cfg[4:]
         close = "</" + name + ">"
         idx = text.rfind(close)
-        return text[idx + len(close):] if idx >= 0 else text
+        return text[idx + len(close) :] if idx >= 0 else text
     return text
+
 
 def vision_path(model, model_dir):
     """Image-gate capability probe (records a gap, not a FAIL): the loaded
@@ -438,8 +543,8 @@ def vision_path(model, model_dir):
     if not hasattr(model, "embed_inputs"):
         return None
     try:
-        from mlx_lm.utils import load_config
         from mlx_lm.processors import load_processor
+        from mlx_lm.utils import load_config
     except ImportError:
         return None
     cfg = load_config(model_dir)
@@ -449,8 +554,8 @@ def vision_path(model, model_dir):
 
 
 def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
-    import mlx_lm
     import mlx.core as mx
+    import mlx_lm
 
     scenarios = json.loads((BATTERY / "scenarios.json").read_text())
     needle = {
@@ -466,51 +571,104 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
             prompt = prompt.replace(k, v)
         if s.get("image"):
             if not mm:
-                rows.append({"id": s["id"], "passed": None, "expected": s["expected"],
-                             "skipped": "image gate: model not in mm scope (op order 12-08: the two multimodal models only)",
-                             "got": ""})
+                rows.append(
+                    {
+                        "id": s["id"],
+                        "passed": None,
+                        "expected": s["expected"],
+                        "skipped": "image gate: model not in mm scope (op order 12-08: the two multimodal models only)",
+                        "got": "",
+                    }
+                )
                 continue
             if proc is None:
-                rows.append({"id": s["id"], "passed": None, "expected": s["expected"],
-                             "skipped": "no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)",
-                             "got": ""})
+                rows.append(
+                    {
+                        "id": s["id"],
+                        "passed": None,
+                        "expected": s["expected"],
+                        "skipped": "no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)",
+                        "got": "",
+                    }
+                )
                 continue
             import numpy as np
             from PIL import Image
+
             img = np.asarray(Image.open(BATTERY / "images" / s["image"]).convert("RGB"))
             ptext = tokenizer.apply_chat_template(
-                [{"role": "user", "content": prompt}], add_generation_prompt=True,
-                tokenize=False)
+                [{"role": "user", "content": prompt}],
+                add_generation_prompt=True,
+                tokenize=False,
+            )
             p2, pixel_values = proc(ptext, images=[img])
             ids2 = tokenizer.encode(p2, add_special_tokens=False)
-            emb = model.embed_inputs(mx.array(ids2), pixel_values=mx.array(pixel_values))
+            emb = model.embed_inputs(
+                mx.array(ids2), pixel_values=mx.array(pixel_values)
+            )
             mx.eval(emb)
-            out = mlx_lm.generate(model, tokenizer, prompt=ids2,
-                                  max_tokens=scenario_max, input_embeddings=emb)
+            out = mlx_lm.generate(
+                model,
+                tokenizer,
+                prompt=ids2,
+                max_tokens=scenario_max,
+                input_embeddings=emb,
+            )
             raw = out.strip()
             text = " ".join(raw.split())
             want = s["expected"].strip().lower()
             if s["kind"] == "exact":
-                passed = answer_segment(raw, gauntlet_entry.get("thinking", "none")).strip().lower() == want
+                passed = (
+                    answer_segment(raw, gauntlet_entry.get("thinking", "none"))
+                    .strip()
+                    .lower()
+                    == want
+                )
             else:
                 passed = want in text.lower()
-            rows.append({"id": s["id"], "passed": passed, "expected": s["expected"], "got": text[:200]})
+            rows.append(
+                {
+                    "id": s["id"],
+                    "passed": passed,
+                    "expected": s["expected"],
+                    "got": text[:200],
+                }
+            )
             continue
         ids = encode(tokenizer, prompt, chat=gauntlet_entry["chat"])
         out = mlx_lm.generate(model, tokenizer, prompt=ids, max_tokens=scenario_max)
         raw = out.strip()
-        specials = getattr(tokenizer, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
+        specials = getattr(tokenizer, "all_special_tokens", None) or [
+            "<end_of_turn>",
+            "<start_of_turn>",
+            "</s>",
+            "<end>",
+        ]
+
         def clean(t):
             for sp in specials:
                 t = t.replace(sp, " ")
             return " ".join(t.split())
+
         text = clean(raw)
         want = s["expected"].strip().lower()
         if s["kind"] == "exact":
-            passed = clean(answer_segment(raw, gauntlet_entry.get("thinking", "none"))).lower() == want
+            passed = (
+                clean(
+                    answer_segment(raw, gauntlet_entry.get("thinking", "none"))
+                ).lower()
+                == want
+            )
         else:
             passed = want in text.lower()
-        rows.append({"id": s["id"], "passed": passed, "expected": s["expected"], "got": text[:200]})
+        rows.append(
+            {
+                "id": s["id"],
+                "passed": passed,
+                "expected": s["expected"],
+                "got": text[:200],
+            }
+        )
     judged = [r for r in rows if r["passed"] is not None]
     ok = len(judged) > 0 and all(r["passed"] for r in judged)
     score = f"{sum(1 for r in judged if r["passed"])}/{len(judged)}"
@@ -521,9 +679,13 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
 
 # ---------------------------------------------------------------- manifest
 
+
 def git_state():
     def run(*a):
-        return subprocess.run(a, cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return subprocess.run(
+            a, cwd=ROOT, capture_output=True, text=True
+        ).stdout.strip()
+
     sha = run("git", "rev-parse", "HEAD")
     dirty = bool(run("git", "status", "--porcelain"))
     return sha or "unknown", dirty
@@ -550,11 +712,15 @@ def loaded_libs():
 def runtime_info():
     """Driver/runtime provenance for the manifest: what ROCm, what kernel
     driver, what GPU - recorded, never assumed."""
+
     def try_run(cmd, to=20):
         try:
-            return subprocess.run(cmd, capture_output=True, text=True, timeout=to).stdout.strip()
+            return subprocess.run(
+                cmd, capture_output=True, text=True, timeout=to
+            ).stdout.strip()
         except Exception:
             return ""
+
     info = {}
     for f in ("/opt/rocm/rocm_version.txt", "/opt/rocm/.info/version"):
         p = Path(f)
@@ -565,7 +731,9 @@ def runtime_info():
     rmi = try_run(["rocminfo", "--version"])
     if rmi:
         info["rocminfo_version"] = rmi.splitlines()
-    drv = try_run(["sh", "-c", "modinfo amdgpu 2>/dev/null | awk '/^version/{print $3; exit}'"])
+    drv = try_run(
+        ["sh", "-c", "modinfo amdgpu 2>/dev/null | awk '/^version/{print $3; exit}'"]
+    )
     if drv:
         info["amdgpu_driver_version"] = drv
     else:
@@ -605,12 +773,29 @@ def run_kernel_trace(model_dir, n_tokens=256):
         return {"_tracer": "none (no rocprof-sys-run / rocprofv3 found)"}
     with tempfile.TemporaryDirectory() as td:
         if tracer.endswith("rocprof-sys-run"):
-            cmd = [tracer, "--flat-profile", "--device", "--output", td,
-                   "--", sys.executable, str(HERE / "kernel_trace.py"),
-                   str(model_dir), str(n_tokens)]
+            cmd = [
+                tracer,
+                "--flat-profile",
+                "--device",
+                "--output",
+                td,
+                "--",
+                sys.executable,
+                str(HERE / "kernel_trace.py"),
+                str(model_dir),
+                str(n_tokens),
+            ]
         else:
-            cmd = [tracer, "--kernel-trace", "-o", td,
-                   sys.executable, str(HERE / "kernel_trace.py"), str(model_dir), str(n_tokens)]
+            cmd = [
+                tracer,
+                "--kernel-trace",
+                "-o",
+                td,
+                sys.executable,
+                str(HERE / "kernel_trace.py"),
+                str(model_dir),
+                str(n_tokens),
+            ]
         subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         counts = {}
         # rocprof-sys flat-profile: functions-*.json {name: [slice ids...]}
@@ -623,7 +808,11 @@ def run_kernel_trace(model_dir, n_tokens=256):
             except Exception:
                 pass
         if counts:
-            return {"_tracer": "rocprof-sys-run", "_n_tokens_traced": n_tokens, **counts}
+            return {
+                "_tracer": "rocprof-sys-run",
+                "_n_tokens_traced": n_tokens,
+                **counts,
+            }
         # rocprofv3 style: CSV kernel trace
         for p in sorted(Path(td).rglob("*")):
             if not p.is_file() or p.stat().st_size == 0:
@@ -633,8 +822,13 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 continue
             try:
                 import csv as _csv
+
                 rows = list(_csv.DictReader(p.open(errors="replace")))
-                key = next((c for c in rows[0] if "ernel_name" in c), None) if rows else None
+                key = (
+                    next((c for c in rows[0] if "ernel_name" in c), None)
+                    if rows
+                    else None
+                )
                 if key:
                     for r in rows:
                         counts[r[key]] = counts.get(r[key], 0) + 1
@@ -642,26 +836,32 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 continue
         if counts:
             return {"_tracer": "rocprofv3", "_n_tokens_traced": n_tokens, **counts}
-        return {"_tracer": f"{Path(tracer).name} (trace produced no parsable kernel records)"}
-
+        return {
+            "_tracer": f"{Path(tracer).name} (trace produced no parsable kernel records)"
+        }
 
 
 def dep_list():
     """deps = pip freeze, fall back to uv pip list (uv venvs ship no pip)."""
-    out = subprocess.run([sys.executable, "-m", "pip", "freeze"],
-                         capture_output=True, text=True).stdout.strip()
+    out = subprocess.run(
+        [sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True
+    ).stdout.strip()
     if out:
         return out.splitlines()
     try:
-        out = subprocess.run(["uv", "pip", "list", "--python", sys.executable,
-                              "--format", "freeze"],
-                             capture_output=True, text=True).stdout.strip()
+        out = subprocess.run(
+            ["uv", "pip", "list", "--python", sys.executable, "--format", "freeze"],
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
         return out.splitlines()
     except OSError:
         return []
 
 
-def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None, model_revision=None):
+def write_manifest(
+    out: Path, model_id, model_dir, model_md5, kernels_used=None, model_revision=None
+):
     sha, dirty = git_state()
     manifest = {
         "run_utc_box": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -674,7 +874,11 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None,
         "model_revision": model_revision,
         "parity_patches": {k: dict(v) for k, v in PARITY_PATCHES.items()},
         "loaded_libs_md5": loaded_libs(),
-        "kernels_used": kernels_used if kernels_used is not None else {"_status": "not traced (run with --trace-kernels)"},
+        "kernels_used": (
+            kernels_used
+            if kernels_used is not None
+            else {"_status": "not traced (run with --trace-kernels)"}
+        ),
         "python": sys.version.split()[0],
         "deps": dep_list(),
         "env": runtime_info(),
@@ -684,6 +888,7 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None,
 
 
 # ---------------------------------------------------------------- report
+
 
 def parity_reference():
     """Banked llama.cpp SAME-GPU anchor (op order 12-09, permanent gate change):
@@ -707,12 +912,18 @@ def parity_reference():
             continue
         mid = by_name.get(row.get("model"))
         if mid:
-            out[mid] = {"lpref": row["prefill_tok_s"], "ldecode": row["decode_tok_s"],
-                        "gguf": row.get("gguf_file"), "md5": row.get("gguf_md5")}
+            out[mid] = {
+                "lpref": row["prefill_tok_s"],
+                "ldecode": row["decode_tok_s"],
+                "gguf": row.get("gguf_file"),
+                "md5": row.get("gguf_md5"),
+            }
     if not out:
         return None
-    out["_device"] = (f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
-                     f"temp 0, prompt_sha {d.get('prompt_sha', '?')[:12]}")
+    out["_device"] = (
+        f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
+        f"temp 0, prompt_sha {d.get('prompt_sha', '?')[:12]}"
+    )
     return out
 
 
@@ -720,15 +931,21 @@ def write_report(out: Path, results):
     parity = parity_reference()
     lines = ["# gauntlet report", ""]
     if parity:
-        lines.append(f"- GATE-PARITY REF: {parity['_device']} (banked: harness/pins/llama-anchors-9070xt-1209.json)")
+        lines.append(
+            f"- GATE-PARITY REF: {parity['_device']} (banked: harness/pins/llama-anchors-9070xt-1209.json)"
+        )
     else:
-        lines.append("- GATE-PARITY REF: MISSING - banked llama anchor absent (harness/pins/llama-anchors-9070xt-1209.json) - parity deficit not reported")
+        lines.append(
+            "- GATE-PARITY REF: MISSING - banked llama anchor absent (harness/pins/llama-anchors-9070xt-1209.json) - parity deficit not reported"
+        )
     for r in results.get("gate_lock", []):
         if r.get("binding"):
             verdict = "PASS" if r["ok"] else "FAIL"
             lines.append(f"- GATE-LOCK (gate immovability): {verdict} - {r['status']}")
         else:
-            lines.append(f"- GATE-LOCK (gate immovability): NOT CHECKED - {r['status']}")
+            lines.append(
+                f"- GATE-LOCK (gate immovability): NOT CHECKED - {r['status']}"
+            )
     for g in ("gate1", "gate2", "gate3"):
         for r in results.get(g, []):
             mid = r.get("model_id", "?")
@@ -736,14 +953,22 @@ def write_report(out: Path, results):
                 verdict = "PASS" if r["ok"] else "FAIL"
                 pin_state = r.get("identity", "")
                 pin_marker = "UNSET" if pin_state.startswith("no pin") else pin_state
-                lines.append(f"- GATE1 (validity) {mid} {r.get('length', '')}: {verdict} [pin: {pin_marker}]"
-                             + (f" - {'; '.join(r['failures'])}" if r["failures"] else "")
-                             + (f" - notes: {'; '.join(r['notes'])}" if r.get("notes") else ""))
+                lines.append(
+                    f"- GATE1 (validity) {mid} {r.get('length', '')}: {verdict} [pin: {pin_marker}]"
+                    + (f" - {'; '.join(r['failures'])}" if r["failures"] else "")
+                    + (f" - notes: {'; '.join(r['notes'])}" if r.get("notes") else "")
+                )
             elif g == "gate2":
                 verdict = "PASS" if r["ok"] else "FAIL"
-                extra = f" (vs baseline {r.get('vs_baseline', 'n/a')})" if "vs_baseline" in r else ""
-                lines.append(f"- GATE2 (speed) {mid}: {verdict} [baseline: {r.get('baseline_state', 'unbound')}] - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
-                             f"decode {r['decode_tok_s']} tok/s, {r['ms_per_step']} ms/step{extra}")
+                extra = (
+                    f" (vs baseline {r.get('vs_baseline', 'n/a')})"
+                    if "vs_baseline" in r
+                    else ""
+                )
+                lines.append(
+                    f"- GATE2 (speed) {mid}: {verdict} [baseline: {r.get('baseline_state', 'unbound')}] - prefill {r['prefill_tok_s']} tok/s ({r.get('prefill_tokens', '?')} tok context), "
+                    f"decode {r['decode_tok_s']} tok/s, {r['ms_per_step']} ms/step{extra}"
+                )
                 p = parity.get(mid) if parity else None
                 if p:
                     rd = r["decode_tok_s"] / p["ldecode"] if p["ldecode"] else 0.0
@@ -753,20 +978,29 @@ def write_report(out: Path, results):
                         f"({rd:.0%}; close {p['ldecode'] - r['decode_tok_s']:.1f} tok/s) | "
                         f"prefill {r['prefill_tok_s']} vs llama {p['lpref']} "
                         f"({rp:.0%}; close {p['lpref'] - r['prefill_tok_s']:.1f} tok/s) "
-                        f"[ref gguf {p['gguf']} md5 {p['md5'][:8]}]")
+                        f"[ref gguf {p['gguf']} md5 {p['md5'][:8]}]"
+                    )
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
-                lines.append(f"- GATE3 (answers) {mid}: {verdict} - {r['score']}"
-                             + ("" if r["ok"] else " - failed: " +
-                                ", ".join(x["id"] for x in r["rows"] if x["passed"] is False)))
+                lines.append(
+                    f"- GATE3 (answers) {mid}: {verdict} - {r['score']}"
+                    + (
+                        ""
+                        if r["ok"]
+                        else " - failed: "
+                        + ", ".join(x["id"] for x in r["rows"] if x["passed"] is False)
+                    )
+                )
     for r in results.get("manifest", []):
         mid = r.get("model_id", "?")
         if r.get("skipped"):
             lines.append(f"- GATE-M (manifest) {mid}: SKIPPED (non-evidence run)")
         else:
             verdict = "PASS" if r["ok"] else "FAIL"
-            lines.append(f"- GATE-M (manifest) {mid}: {verdict}"
-                         + ("" if r["ok"] else f" - {r['status']} (NO MERGE)"))
+            lines.append(
+                f"- GATE-M (manifest) {mid}: {verdict}"
+                + ("" if r["ok"] else f" - {r['status']} (NO MERGE)")
+            )
     for r in results.get("complete", []):
         verdict = "PASS" if r["ok"] else "FAIL"
         lines.append(f"- GATE-COMPLETE (row counts): {verdict} - {r['status']}")
@@ -775,14 +1009,21 @@ def write_report(out: Path, results):
     for r in results.get("gate3", []):
         lines.append(f"### {r['model_id']}")
         for row in r["rows"]:
-            mark = "ok " if row["passed"] else ("skip" if row["passed"] is None else "FAIL")
+            mark = (
+                "ok "
+                if row["passed"]
+                else ("skip" if row["passed"] is None else "FAIL")
+            )
             extra = f" - {row['skipped']}" if row.get("skipped") else ""
-            lines.append(f"- [{mark}] {row['id']} expected `{row['expected']}` got: {row['got']!r}{extra}")
+            lines.append(
+                f"- [{mark}] {row['id']} expected `{row['expected']}` got: {row['got']!r}{extra}"
+            )
         lines.append("")
     (out / "report.md").write_text("\n".join(lines))
 
 
 # ---------------------------------------------------------------- main
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -790,13 +1031,27 @@ def main():
     ap.add_argument("--model-id", help="stable id (defaults to gauntlet entry / slug)")
     ap.add_argument("--gauntlet", action="store_true", help="run all gauntlet models")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--set-pin", action="store_true", help="store this run's token stream as the pin")
-    ap.add_argument("--set-baseline", action="store_true", help="store this run's speed numbers as the baseline (op act)")
-    ap.add_argument("--trace-kernels", action="store_true",
-                    help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)")
+    ap.add_argument(
+        "--set-pin",
+        action="store_true",
+        help="store this run's token stream as the pin",
+    )
+    ap.add_argument(
+        "--set-baseline",
+        action="store_true",
+        help="store this run's speed numbers as the baseline (op act)",
+    )
+    ap.add_argument(
+        "--trace-kernels",
+        action="store_true",
+        help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)",
+    )
     args = ap.parse_args()
     if (args.set_pin or args.set_baseline) and not os.environ.get("OP_APPROVAL"):
-        print("pin/baseline setting is an OPERATOR act: set OP_APPROVAL=<order ref> (F1: not a script flag)", file=sys.stderr)
+        print(
+            "pin/baseline setting is an OPERATOR act: set OP_APPROVAL=<order ref> (F1: not a script flag)",
+            file=sys.stderr,
+        )
         sys.exit(2)
 
     g = json.loads((HERE / "gauntlet.json").read_text())
@@ -814,14 +1069,32 @@ def main():
     if sc_problems:
         print("battery schema invalid: " + "; ".join(sc_problems), file=sys.stderr)
         sys.exit(2)
-    models = g["models"] if args.gauntlet else [
-        {"id": args.model_id or args.model.rsplit("/", 1)[-1], "mlx": args.model, "chat": True}]
+    models = (
+        g["models"]
+        if args.gauntlet
+        else [
+            {
+                "id": args.model_id or args.model.rsplit("/", 1)[-1],
+                "mlx": args.model,
+                "chat": True,
+            }
+        ]
+    )
     if not models:
-        print("gauntlet model list empty - a run with no models is not a pass (F6)", file=sys.stderr)
+        print(
+            "gauntlet model list empty - a run with no models is not a pass (F6)",
+            file=sys.stderr,
+        )
         sys.exit(2)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    results = {"gate1": [], "gate2": [], "gate3": [], "manifest": [], "gate_lock": [gate_lock_check()]}
+    results = {
+        "gate1": [],
+        "gate2": [],
+        "gate3": [],
+        "manifest": [],
+        "gate_lock": [gate_lock_check()],
+    }
 
     for entry in models:
         model_id = entry["id"]
@@ -831,79 +1104,167 @@ def main():
         if not Path(entry["mlx"]).is_dir():
             try:
                 from huggingface_hub import repo_info
+
                 revision = repo_info(entry["mlx"]).commit_sha
             except Exception:
                 revision = "revision unreadable"
         kernels = run_kernel_trace(model_dir) if args.trace_kernels else None
-        manifest = write_manifest(out, model_id, model_dir, model_md5, kernels, model_revision=revision)
+        manifest = write_manifest(
+            out, model_id, model_dir, model_md5, kernels, model_revision=revision
+        )
         if args.trace_kernels:
             env = manifest["env"]
             env_ok = bool(env.get("rocm_version")) and bool(env.get("gpu_targets"))
-            inv_ok = isinstance(kernels, dict) and str(kernels.get("_tracer", "")).startswith("rocprof") and any(
-                k for k in kernels if not k.startswith("_"))
+            inv_ok = (
+                isinstance(kernels, dict)
+                and str(kernels.get("_tracer", "")).startswith("rocprof")
+                and any(k for k in kernels if not k.startswith("_"))
+            )
             m_ok = inv_ok and env_ok
-            status = "ok" if m_ok else "; ".join(
-                ["missing or unparsable kernel inventory" if not inv_ok else "",
-                 "driver block incomplete" if not env_ok else ""]).strip("; ") or "incomplete"
-            results["manifest"].append({"model_id": model_id, "ok": m_ok, "status": status})
+            status = (
+                "ok"
+                if m_ok
+                else "; ".join(
+                    [
+                        "missing or unparsable kernel inventory" if not inv_ok else "",
+                        "driver block incomplete" if not env_ok else "",
+                    ]
+                ).strip("; ")
+                or "incomplete"
+            )
+            results["manifest"].append(
+                {"model_id": model_id, "ok": m_ok, "status": status}
+            )
         else:
-            results["manifest"].append({"model_id": model_id, "ok": None, "skipped": True})
-        g1 = gate1(model, tokenizer, model_id, g.get("identity_gen_tokens", g["gen_tokens"]),
-                   args.set_pin, chat=entry["chat"], lengths=g.get("identity_lengths", {"idfull": None}))
+            results["manifest"].append(
+                {"model_id": model_id, "ok": None, "skipped": True}
+            )
+        g1 = gate1(
+            model,
+            tokenizer,
+            model_id,
+            g.get("identity_gen_tokens", g["gen_tokens"]),
+            args.set_pin,
+            chat=entry["chat"],
+            lengths=g.get("identity_lengths", {"idfull": None}),
+        )
         results["gate1"].extend(g1)
-        prefill_ids = encode(tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"])
-        g2 = gate2(model, tokenizer, model_id, prefill_ids, g["gen_tokens"], g["speed_measures"])
+        prefill_ids = encode(
+            tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"]
+        )
+        g2 = gate2(
+            model,
+            tokenizer,
+            model_id,
+            prefill_ids,
+            g["gen_tokens"],
+            g["speed_measures"],
+        )
         results["gate2"].append(g2)
-        r3 = gate3(model, tokenizer, entry, g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS), model_dir)
+        r3 = gate3(
+            model,
+            tokenizer,
+            entry,
+            g.get("scenario_max_tokens", SCENARIO_MAX_TOKENS),
+            model_dir,
+        )
         r3["model_id"] = model_id
         results["gate3"].append(r3)
         # slice recording (op order 12-08): per-model results land on disk the
         # moment the model completes - incremental reporting, no batched
         # end-of-pass wait. Artifact only - no gate logic change.
         with (out / "slices.jsonl").open("a") as sf:
-            sf.write(json.dumps({"model_id": model_id,
-                                 "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                 "gate1": g1, "gate2": g2, "gate3": r3}) + "\n")
-        print(f"SLICE-DONE {model_id} | g1 {sum(1 for x in g1 if x["ok"])}/{len(g1)}"
-              f" | g3 {sum(1 for row in r3["rows"] if row["passed"])}/{sum(1 for row in r3["rows"] if row["passed"] is not None)}"
-              f" | dec {g2["decode_tok_s"]} tok/s", flush=True)
+            sf.write(
+                json.dumps(
+                    {
+                        "model_id": model_id,
+                        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                        "gate1": g1,
+                        "gate2": g2,
+                        "gate3": r3,
+                    }
+                )
+                + "\n"
+            )
+        print(
+            f"SLICE-DONE {model_id} | g1 {sum(1 for x in g1 if x["ok"])}/{len(g1)}"
+            f" | g3 {sum(1 for row in r3["rows"] if row["passed"])}/{sum(1 for row in r3["rows"] if row["passed"] is not None)}"
+            f" | dec {g2["decode_tok_s"]} tok/s",
+            flush=True,
+        )
         if args.set_baseline:
             g2 = results["gate2"][-1]
             if g2["ok"] and g2["baseline_state"] in ("unbound",):
                 PINS.mkdir(exist_ok=True)
-                (PINS / f"{model_id}.speed.json").write_text(json.dumps({
-                    "model_id": model_id, "decode_tok_s": g2["decode_tok_s"],
-                    "prefill_tok_s": g2["prefill_tok_s"], "prefill_tokens": g2["prefill_tokens"],
-                    "commit": manifest["repo_commit"], "clock": g2.get("clock"),
-                    "op_approval": os.environ.get("OP_APPROVAL", ""),
-                    "set_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, indent=1))
+                (PINS / f"{model_id}.speed.json").write_text(
+                    json.dumps(
+                        {
+                            "model_id": model_id,
+                            "decode_tok_s": g2["decode_tok_s"],
+                            "prefill_tok_s": g2["prefill_tok_s"],
+                            "prefill_tokens": g2["prefill_tokens"],
+                            "commit": manifest["repo_commit"],
+                            "clock": g2.get("clock"),
+                            "op_approval": os.environ.get("OP_APPROVAL", ""),
+                            "set_utc": time.strftime(
+                                "%Y-%m-%dT%H:%M:%SZ", time.gmtime()
+                            ),
+                        },
+                        indent=1,
+                    )
+                )
         del model
         try:
             import mlx.core as mx
+
             mx.metal.clear_cache()
         except Exception:
             pass
 
     # F6: vacuous-pass guard - the run must produce the expected number of verdicts
     lengths = g.get("identity_lengths", {"idfull": None})
-    expected = {"gate1": len(models) * len(lengths), "gate2": len(models), "gate3": len(models)}
+    expected = {
+        "gate1": len(models) * len(lengths),
+        "gate2": len(models),
+        "gate3": len(models),
+    }
     results["complete"] = []
     for gk, exp in expected.items():
         got = len(results[gk])
-        results["complete"].append({"ok": got == exp,
-                                    "status": f"{gk}: expected {exp} rows, got {got}" if got != exp
-                                    else f"{gk}: {exp}/{exp} rows present"})
+        results["complete"].append(
+            {
+                "ok": got == exp,
+                "status": (
+                    f"{gk}: expected {exp} rows, got {got}"
+                    if got != exp
+                    else f"{gk}: {exp}/{exp} rows present"
+                ),
+            }
+        )
     if args.trace_kernels:
         non_skip = [m for m in results["manifest"] if not m.get("skipped")]
-        results["complete"].append({"ok": len(non_skip) == len(models),
-                                    "status": f"gate-M: expected {len(models)} manifest rows, got {len(non_skip)}"})
+        results["complete"].append(
+            {
+                "ok": len(non_skip) == len(models),
+                "status": f"gate-M: expected {len(models)} manifest rows, got {len(non_skip)}",
+            }
+        )
 
     write_report(out, results)
     print(f"report: {out / 'report.md'}")
-    judged = [r for coll in (results["gate1"], results["gate2"], results["gate3"],
-                             results.get("manifest", []), results.get("gate_lock", []),
-                             results.get("complete", []))
-              for r in coll if r.get("ok") is not None]
+    judged = [
+        r
+        for coll in (
+            results["gate1"],
+            results["gate2"],
+            results["gate3"],
+            results.get("manifest", []),
+            results.get("gate_lock", []),
+            results.get("complete", []),
+        )
+        for r in coll
+        if r.get("ok") is not None
+    ]
     all_ok = len(judged) > 0 and all(r["ok"] for r in judged)
     print("GATES:", "PASS" if all_ok else "FAIL")
     sys.exit(0 if all_ok else 1)

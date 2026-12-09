@@ -4,6 +4,7 @@ v1.2 with the md5s BEFORE the first graded run). Deterministic: fixed geometry,
 fixed colors, fixed font, no randomness. Regenerating must reproduce the
 committed PNGs byte-for-byte.
 """
+
 import math
 
 from PIL import Image, ImageDraw, ImageFont
@@ -73,6 +74,12 @@ def v03():
 
 
 if __name__ == "__main__":
-    for name, fn in (("v01", v01), ("v02", v02), ("v03", v03), ("v04", v04), ("v05", v05)):
+    for name, fn in (
+        ("v01", v01),
+        ("v02", v02),
+        ("v03", v03),
+        ("v04", v04),
+        ("v05", v05),
+    ):
         fn().save(f"images/{name}.png")
         print("rendered", name)

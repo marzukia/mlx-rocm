@@ -6,12 +6,13 @@ Intended to be executed under `rocprofv3 --kernel-trace` so the harness
 can record WHICH kernels the backend actually dispatched for this model.
 Usage: python kernel_trace.py <model-dir-or-slug> [n_tokens]
 """
+
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from run import load_engine, encode, identity_run  # noqa: E402
+from run import encode, identity_run, load_engine  # noqa: E402
 
 
 def main():

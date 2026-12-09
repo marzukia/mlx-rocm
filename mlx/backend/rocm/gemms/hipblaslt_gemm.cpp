@@ -377,22 +377,27 @@ static PinnedGemmAlgo g_pin_by_dtype[3];
 static std::unordered_set<uint64_t> g_pin_invalid;
 
 static int pin_dtype_slot(hipDataType dt) {
-  if (dt == HIP_R_32F) return 0;
-  if (dt == HIP_R_16F) return 1;
-  if (dt == HIP_R_16BF) return 2;
+  if (dt == HIP_R_32F)
+    return 0;
+  if (dt == HIP_R_16F)
+    return 1;
+  if (dt == HIP_R_16BF)
+    return 2;
   return -1;
 }
 
 static inline uint64_t dequant_pin_key(int m, int n, int k) {
   return (static_cast<uint64_t>(static_cast<uint32_t>(m)) << 40) |
-         (static_cast<uint64_t>(static_cast<uint32_t>(n)) << 20) |
-         static_cast<uint32_t>(k);
+      (static_cast<uint64_t>(static_cast<uint32_t>(n)) << 20) |
+      static_cast<uint32_t>(k);
 }
 
 static const PinnedGemmAlgo* get_pinned_gemm_algo(
-    hipblasLtHandle_t handle, hipDataType dtype) {
+    hipblasLtHandle_t handle,
+    hipDataType dtype) {
   const int slot = pin_dtype_slot(dtype);
-  if (slot < 0) return nullptr;
+  if (slot < 0)
+    return nullptr;
   PinnedGemmAlgo& p = g_pin_by_dtype[slot];
   {
     std::lock_guard<std::mutex> lock(g_pin_mutex);
@@ -405,12 +410,18 @@ static const PinnedGemmAlgo* get_pinned_gemm_algo(
   if (p.ready || p.fetch_failed) {
     return p.ready ? &p : nullptr;
   }
-  auto destroy_all = [](hipblasLtMatmulDesc_t d, hipblasLtMatrixLayout_t a,
-                        hipblasLtMatrixLayout_t b, hipblasLtMatrixLayout_t c) {
-    if (a) hipblasLtMatrixLayoutDestroy(a);
-    if (b) hipblasLtMatrixLayoutDestroy(b);
-    if (c) hipblasLtMatrixLayoutDestroy(c);
-    if (d) hipblasLtMatmulDescDestroy(d);
+  auto destroy_all = [](hipblasLtMatmulDesc_t d,
+                        hipblasLtMatrixLayout_t a,
+                        hipblasLtMatrixLayout_t b,
+                        hipblasLtMatrixLayout_t c) {
+    if (a)
+      hipblasLtMatrixLayoutDestroy(a);
+    if (b)
+      hipblasLtMatrixLayoutDestroy(b);
+    if (c)
+      hipblasLtMatrixLayoutDestroy(c);
+    if (d)
+      hipblasLtMatmulDescDestroy(d);
   };
   hipblasLtMatmulDesc_t desc = nullptr;
   if (hipblasLtMatmulDescCreate(&desc, HIPBLAS_COMPUTE_32F, HIP_R_32F) !=
@@ -505,9 +516,18 @@ void hipblaslt_gemm_impl(
     std::string kk = std::to_string(M) + "," + std::to_string(N) + "," +
         std::to_string(K) + "," + std::to_string((int)data_type);
     if (seen.insert(kk).second)
-      std::fprintf(stderr, "[gemm-impl] M=%d N=%d K=%d dt=%d ta=%d tb=%d batch=%d bias=%d epi=%d\n",
-                   M, N, K, (int)data_type, (int)op_a, (int)op_b, batch_count,
-                   (int)(bias_ptr != nullptr), (int)epilogue_i);
+      std::fprintf(
+          stderr,
+          "[gemm-impl] M=%d N=%d K=%d dt=%d ta=%d tb=%d batch=%d bias=%d epi=%d\n",
+          M,
+          N,
+          K,
+          (int)data_type,
+          (int)op_a,
+          (int)op_b,
+          batch_count,
+          (int)(bias_ptr != nullptr),
+          (int)epilogue_i);
   }
 
   // Discover this device's GEMM capability table on first use (prints once).
@@ -523,7 +543,12 @@ void hipblaslt_gemm_impl(
   hipblasLtEpilogue_t epilogue =
       static_cast<hipblasLtEpilogue_t>(no_epi ? 1 : epilogue_i);
   if (M == 5120 && K == 3072)
-    std::fprintf(stderr, "[qkv-trace] ENTER-IMPL N=%d dt=%d epi=%d\n", N, (int)data_type, (int)epilogue);
+    std::fprintf(
+        stderr,
+        "[qkv-trace] ENTER-IMPL N=%d dt=%d epi=%d\n",
+        N,
+        (int)data_type,
+        (int)epilogue);
 
   // Fast path: full pipeline cache (no bias). ~all train dense + MoE segment
   // GEMMs hit this after warm-up.
@@ -583,8 +608,8 @@ void hipblaslt_gemm_impl(
           stream);
       if (status == HIPBLAS_STATUS_SUCCESS) {
         if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr)
-          std::cerr << "[pin-debug] PIPE-HIT M=" << M << " N=" << N << " K=" << K
-                    << std::endl;
+          std::cerr << "[pin-debug] PIPE-HIT M=" << M << " N=" << N
+                    << " K=" << K << std::endl;
         return;
       }
       // Stale/incompatible algo (common when bucketed NN algos were reused for
@@ -1003,7 +1028,8 @@ void hipblaslt_gemm_impl(
   // fast path already carries the pin baked in at build time; the slow path
   // resolves it here.
   if (M == 5120 && K == 3072)
-    std::fprintf(stderr, "[qkv-trace] INJECT-POINT N=%d dt=%d\n", N, (int)data_type);
+    std::fprintf(
+        stderr, "[qkv-trace] INJECT-POINT N=%d dt=%d\n", N, (int)data_type);
   if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr &&
       (data_type == HIP_R_32F || data_type == HIP_R_16BF)) {
     std::cerr << "[pin-debug] INJECT-POINT M=" << M << " N=" << N << " K=" << K
@@ -1015,11 +1041,10 @@ void hipblaslt_gemm_impl(
   hipblasLtMatmulHeuristicResult_t heuristic_orig = heuristic;
   bool pin_used = false;
   const int pin_slot = pin_dtype_slot(data_type);
-  if (dequant_f32_pin_enabled() && pin_slot >= 0 &&
-      batch_count == 1 && bias_ptr == nullptr &&
-      epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
-    const uint64_t pk = dequant_pin_key(M, N, K) ^
-        (static_cast<uint64_t>(pin_slot + 1) << 60);
+  if (dequant_f32_pin_enabled() && pin_slot >= 0 && batch_count == 1 &&
+      bias_ptr == nullptr && epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
+    const uint64_t pk =
+        dequant_pin_key(M, N, K) ^ (static_cast<uint64_t>(pin_slot + 1) << 60);
     bool invalid = false;
     {
       std::lock_guard<std::mutex> lock(g_pin_mutex);
@@ -1029,8 +1054,8 @@ void hipblaslt_gemm_impl(
       const PinnedGemmAlgo* p = get_pinned_gemm_algo(handle, data_type);
       if (p != nullptr) {
         if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr) {
-          std::cerr << "[pin-debug] APPLIED M=" << M << " N=" << N << " K="
-                    << K << " dt=" << (int)data_type
+          std::cerr << "[pin-debug] APPLIED M=" << M << " N=" << N << " K=" << K
+                    << " dt=" << (int)data_type
                     << " pin_algo0=" << (p->algo.data[0])
                     << " heuristic_algo0=" << (heuristics[0].algo.data[0])
                     << std::endl;
@@ -1147,13 +1172,28 @@ void hipblaslt_gemm_impl(
     if (pin_used) {
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
-        g_pin_invalid.insert(dequant_pin_key(M, N, K) ^
-                             (static_cast<uint64_t>(pin_slot + 1) << 60));
+        g_pin_invalid.insert(
+            dequant_pin_key(M, N, K) ^
+            (static_cast<uint64_t>(pin_slot + 1) << 60));
       }
       heuristic = heuristic_orig;
       status = hipblasLtMatmul(
-          handle, use_desc, alpha, a_ptr, use_la, b_ptr, use_lb, beta, c_ptr,
-          use_lc, c_ptr, use_ld, &heuristic.algo, ws_ptr, ws_actual, stream);
+          handle,
+          use_desc,
+          alpha,
+          a_ptr,
+          use_la,
+          b_ptr,
+          use_lb,
+          beta,
+          c_ptr,
+          use_lc,
+          c_ptr,
+          use_ld,
+          &heuristic.algo,
+          ws_ptr,
+          ws_actual,
+          stream);
       if (status == HIPBLAS_STATUS_SUCCESS) {
         return;
       }

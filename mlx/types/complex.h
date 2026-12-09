@@ -120,7 +120,7 @@ template <typename T>
 #ifdef __HIPCC__
 __host__ __device__
 #endif
-inline bool isnan(T v) {
+    inline bool isnan(T v) {
   if constexpr (is_complex<T>) {
     return std::isnan(std::real(v)) || std::isnan(std::imag(v));
   } else {

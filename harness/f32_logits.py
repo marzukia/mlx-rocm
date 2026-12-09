@@ -19,15 +19,21 @@ wrapper classes, extra kwargs (input_embeddings, per_layer_inputs) forward.
 Cost: +vocab*hidden*4 bytes VRAM per model instance (phi4 ~2.4GB), decode
 +~5-8% on the 4-bit models (lm_head is the largest per-step GEMM).
 """
-import mlx.core as mx
-import mlx.nn as nn
+
 import weakref
 
-_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+import mlx.core as mx
+import mlx.nn as nn
+
+_state = (
+    {}
+)  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
 
 
 def _sweep_state():
-    for k in [k for k, v in _state.items() if v["ref"] is not None and v["ref"]() is None]:
+    for k in [
+        k for k, v in _state.items() if v["ref"] is not None and v["ref"]() is None
+    ]:
         del _state[k]
 
 
@@ -38,9 +44,13 @@ def _f32_weights(holder, w_src):
     packing and breaks on q8 files (768-word packing of a 3072-col table)."""
     if w_src.dtype == mx.uint32 and hasattr(holder, "scales"):
         return mx.dequantize(
-            w_src, holder.scales, getattr(holder, "biases", None),
+            w_src,
+            holder.scales,
+            getattr(holder, "biases", None),
             getattr(holder, "group_size", 32),
-            bits=getattr(holder, "bits", None), dtype=mx.float32)
+            bits=getattr(holder, "bits", None),
+            dtype=mx.float32,
+        )
     return w_src.astype(mx.float32)
 
 
@@ -63,13 +73,16 @@ def _inner(m):
         child = getattr(m, name, None)
         if isinstance(child, nn.Module):
             return child
-    raise AttributeError(f"f32 logits hook: inner model module not found on {type(m).__name__}")
+    raise AttributeError(
+        f"f32 logits hook: inner model module not found on {type(m).__name__}"
+    )
 
 
 def wrap_f32_logits(model):
     lm = _lm_module(model)
     cls = type(lm)
     if not getattr(cls, "_f32_logits_wrapped", False):
+
         def f32_call(self, inputs, cache=None, **kw):
             st = _state[id(self)]
             hidden = st["inner"](inputs, cache=cache, **kw)
@@ -102,6 +115,11 @@ def wrap_f32_logits(model):
         ref = weakref.ref(lm)
     except TypeError:
         ref = None
-    _state[id(lm)] = {"ref": ref, "inner": inner, "lm_holder": holder,
-                      "softcap": getattr(lm, "final_logit_softcapping", None), "cache": {}}
+    _state[id(lm)] = {
+        "ref": ref,
+        "inner": inner,
+        "lm_holder": holder,
+        "softcap": getattr(lm, "final_logit_softcapping", None),
+        "cache": {},
+    }
     return model
