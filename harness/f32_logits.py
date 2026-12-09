@@ -15,6 +15,17 @@ import mlx.core as mx
 _f32_cache = {}
 
 
+def _f32_weights(holder, w_src):
+    """Packed quantized weights (uint32 + scales/biases) must be DEQUANTIZED
+    before casting - astype on the packed bytes is not the weight (q4 packs
+    8 values per uint32: a (vocab, hidden) table arrives as (vocab, hidden/8))."""
+    if w_src.dtype == mx.uint32 and hasattr(holder, "scales"):
+        return mx.dequantize(
+            w_src, holder.scales, getattr(holder, "biases", None),
+            getattr(holder, "group_size", 32), dtype=mx.float32)
+    return w_src.astype(mx.float32)
+
+
 def wrap_f32_logits(model):
     cls = type(model)
     if getattr(cls, "_f32_logits_wrapped", False):
@@ -25,15 +36,17 @@ def wrap_f32_logits(model):
     def f32_call(self, inputs, cache=None):
         hidden = self.model(inputs, cache)
         if tied:
-            w_src = self.model.embed_tokens.weight
+            holder = self.model.embed_tokens
+            w_src = holder.weight
             b = None
         else:
-            w_src = self.lm_head.weight
+            holder = self.lm_head
+            w_src = holder.weight
             b = getattr(self.lm_head, "bias", None)
         key = (id(w_src), w_src.shape)
         w32 = _f32_cache.get(key)
         if w32 is None:
-            w32 = w_src.astype(mx.float32)
+            w32 = _f32_weights(holder, w_src)
             _f32_cache[key] = w32
         out = mx.matmul(hidden.astype(mx.float32), w32.T)
         if b is not None:
