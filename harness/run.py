@@ -265,7 +265,7 @@ def gate1(model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, len
             pin_path.write_text(json.dumps(
                 {"model_id": model_id, "length": name, "prompt_tokens": len(ids_prompt),
                  "gen_tokens": gen_tokens, "prompt_sha": prompt_sha, "prompt_form": prompt_form,
-                 "tokens": stream}, indent=0))
+                 "op_approval": os.environ.get("OP_APPROVAL", ""), "tokens": stream}, indent=0))
             identity = "pin set"
         elif pin_path.exists():
             pin = json.loads(pin_path.read_text())
