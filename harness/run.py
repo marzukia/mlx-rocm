@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BATTERY = HERE / "battery"
 PINS = HERE / "pins"
+PARITY_PATCHES = {}  # per-model provenance for the run manifest (cloudy ruling 12-09)
 
 SCENARIO_MAX_TOKENS = 1024  # qwen3 thinking phase needs headroom (uniform for all models); greedy = deterministic
 
@@ -37,6 +38,8 @@ GATE_FILES = [
     "harness/kernel_trace.py",
     "harness/llama_arm.py",
     "harness/gauntlet.json",
+    "harness/f32_logits.py",
+    "harness/rope_freqs_patch.py",
     "harness/battery/identity_prompt.txt",
     "harness/battery/needle_a.txt",
     "harness/battery/needle_b.txt",
@@ -130,6 +133,14 @@ def load_engine(model_src: str):
     if not model_dir.is_dir():
         model_dir = Path(snapshot_download(model_src))
     model, tokenizer = mlx_lm.utils.load(str(model_dir))
+    if os.environ.get("MLX_ROCM_F32_LOGITS", "1") != "0":
+        import f32_logits
+        f32_logits.wrap_f32_logits(model)
+    import rope_freqs_patch
+    if os.environ.get("MLX_ROCM_ROPE_FREQS", "1") != "0":
+        PARITY_PATCHES["rope_freq_select"] = rope_freqs_patch.wrap_rope_freq_select(model, str(model_dir))
+    else:
+        PARITY_PATCHES["rope_freq_select"] = {"version": rope_freqs_patch.PATCH_VERSION, "applied": 0, "status": "kill-switch off"}
     return model, tokenizer, model_dir
 
 
@@ -617,6 +628,7 @@ def write_manifest(out: Path, model_id, model_dir, model_md5, kernels_used=None,
         "model_id": model_id,
         "model_md5": model_md5,
         "model_revision": model_revision,
+        "parity_patches": {k: dict(v) for k, v in PARITY_PATCHES.items()},
         "loaded_libs_md5": loaded_libs(),
         "kernels_used": kernels_used if kernels_used is not None else {"_status": "not traced (run with --trace-kernels)"},
         "python": sys.version.split()[0],
