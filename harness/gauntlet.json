@@ -1,18 +1,72 @@
 {
-  "comment": "Deterministic benchmark gauntlet. 10 models, small (<=9B), 4-bit, fits a 16GB card. mlx = MLX-format source; gguf = llama.cpp parity arm. File selection: prefer the Q4_K_M file from the GGUF repo, pinned by sha at download. chat = apply the chat template (instruct models).",
-  "prefill_tokens": 2048,
+  "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only. OP ORDER 12-08 (cloudy relay): 7 models - gemma2-9b + qwen3-4b OUT; gemma-4-e4b-it, qwen3.5-4b (multimodal), nemotron-e4b (text-only per order) IN. 4-bit, fit a 16GB card. mlx = MLX-format source (local dirs on neon for the 12-08 adds); gguf = llama.cpp parity arm. Tests run SERIALLY, one GPU job at a time. mm flag = image-gate scope (op order 12-08: the two multimodal models only).",
   "gen_tokens": 512,
+  "identity_gen_tokens": 512,
+  "identity_lengths": {
+    "id128": 128,
+    "idfull": null
+  },
   "speed_measures": 3,
   "models": [
-    {"id": "qwen25-0.5b",     "name": "Qwen2.5-0.5B-Instruct",   "mlx": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",   "gguf": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",   "chat": true},
-    {"id": "llama32-1b",      "name": "Llama-3.2-1B-Instruct",   "mlx": "mlx-community/Llama-3.2-1B-Instruct-4bit",   "gguf": "hugging-quants/Llama-3.2-1B-Instruct-Q4_K_M-GGUF", "chat": true},
-    {"id": "qwen3-1.7b",      "name": "Qwen3-1.7B",             "mlx": "mlx-community/Qwen3-1.7B-4bit",              "gguf": "Qwen/Qwen3-1.7B-GGUF",              "chat": true},
-    {"id": "gemma2-2b",       "name": "Gemma-2-2B-it",          "mlx": "mlx-community/gemma-2-2b-it-4bit",           "gguf": "google/gemma-2-2b-it-GGUF",           "chat": true},
-    {"id": "llama32-3b",      "name": "Llama-3.2-3B-Instruct",  "mlx": "mlx-community/Llama-3.2-3B-Instruct-4bit",   "gguf": "lmstudio-community/Llama-3.2-3B-Instruct-GGUF", "chat": true},
-    {"id": "phi4-mini",       "name": "Phi-4-mini",             "mlx": "mlx-community/Phi-4-mini-instruct-4bit",     "gguf": "unsloth/Phi-4-mini-instruct-GGUF",    "chat": true},
-    {"id": "qwen3-4b",        "name": "Qwen3-4B",               "mlx": "mlx-community/Qwen3-4B-4bit",                "gguf": "Qwen/Qwen3-4B-GGUF",                  "chat": true},
-    {"id": "mistral-7b",      "name": "Mistral-7B-Instruct-v0.3","mlx": "mlx-community/Mistral-7B-Instruct-v0.3-4bit","gguf": "bartowski/Mistral-7B-Instruct-v0.3-GGUF", "chat": true},
-    {"id": "llama31-8b",      "name": "Llama-3.1-8B-Instruct",  "mlx": "mlx-community/Llama-3.1-8B-Instruct-4bit",   "gguf": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF", "chat": true},
-    {"id": "gemma2-9b",       "name": "Gemma-2-9B-it",          "mlx": "mlx-community/gemma-2-9b-it-4bit",           "gguf": "bartowski/gemma-2-9b-it-GGUF",        "chat": true}
-  ]
+    {
+      "id": "llama32-3b",
+      "name": "Llama-3.2-3B-Instruct",
+      "mlx": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+      "gguf": "lmstudio-community/Llama-3.2-3B-Instruct-GGUF",
+      "chat": true,
+      "thinking": "none"
+    },
+    {
+      "id": "phi4-mini",
+      "name": "Phi-4-mini",
+      "mlx": "/home/andryo/models/Phi-4-mini-instruct-q8full",
+      "gguf": "unsloth/Phi-4-mini-instruct-GGUF",
+      "chat": true,
+      "thinking": "none"
+    },
+    {
+      "id": "mistral-7b",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "mlx": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+      "gguf": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+      "chat": true,
+      "thinking": "none"
+    },
+    {
+      "id": "llama31-8b",
+      "name": "Llama-3.1-8B-Instruct",
+      "mlx": "mlx-community/Llama-3.1-8B-Instruct-4bit",
+      "gguf": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "chat": true,
+      "thinking": "none"
+    },
+    {
+      "id": "gemma-4-e4b",
+      "name": "Gemma 4 E4B it",
+      "mlx": "/home/andryo/models/gemma-4-e4b-it-4bit",
+      "gguf": "unsloth/gemma-4-E4B-it-GGUF",
+      "chat": true,
+      "thinking": "none",
+      "mm": true
+    },
+    {
+      "id": "qwen35-4b",
+      "name": "Qwen3.5-4B",
+      "mlx": "/home/andryo/models/Qwen3.5-4B-4bit",
+      "gguf": "unsloth/Qwen3.5-4B-GGUF",
+      "chat": true,
+      "thinking": "free",
+      "mm": true
+    },
+    {
+      "id": "nemotron-e4b",
+      "name": "NVIDIA Nemotron 3.5 Bolt E4B",
+      "mlx": "/home/andryo/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "gguf": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "chat": true,
+      "thinking": "none",
+      "mm": false
+    }
+  ],
+  "scenario_max_tokens": 1024
 }
