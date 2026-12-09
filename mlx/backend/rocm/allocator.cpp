@@ -410,6 +410,9 @@ void RocmAllocator::free_rocm_buffer(RocmBuffer* buf) {
   if (!buf) {
     return;
   }
+  // Record for the dequant cache invalidation (uplift v1.6 leg 1):
+  // a freed weight buffer is a stale dequant cache key.
+  record_freed_buffer(buf->data);
   if (scalar_pool_.in_pool(buf)) {
     scalar_pool_.free(buf);
   } else {
@@ -557,9 +560,36 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
           buf = try_device_alloc();
         }
         if (!buf) {
-          throw std::runtime_error(
-              "[malloc_async] Unable to allocate " + std::to_string(size) +
-              " bytes (HBM full after cache reclaim).");
+          // Last-resort reclaim: release dequant cache entries whose source
+          // weights were freed (model unload) before giving up. The evicted
+          // buffers land in buffer_cache_ (recycle policy) - reclaim them to
+          // the HBM cap so the freed bytes actually return to free HBM.
+          dequant_cache_evict_freed();
+          lock.lock();
+          reclaim(size);
+          lock.unlock();
+          if (!buf) {
+            buf = try_device_alloc();
+          }
+          if (!buf) {
+            if (std::getenv("MLX_ROCM_MALLOC_DEBUG") != nullptr)
+              std::fprintf(
+                  stderr,
+                  "[malloc-fail] size=%zu active=%zu cache=%zu cap=%zu\n",
+                  size, get_active_memory(), get_cache_memory(),
+                  static_cast<size_t>(total_memory_ * 0.85));
+            if (std::getenv("MLX_ROCM_MALLOC_DEBUG") != nullptr) {
+              size_t freeb = 0, totalb = 0;
+              hipMemGetInfo(&freeb, &totalb);
+              std::fprintf(stderr,
+                          "[malloc-fail] hipMemGetInfo free=%zu total=%zu "
+                          "last_err=%d\n",
+                          freeb, totalb, (int)hipGetLastError());
+            }
+            throw std::runtime_error(
+                "[malloc_async] Unable to allocate " + std::to_string(size) +
+                " bytes (HBM full after cache reclaim).");
+          }
         }
       }
     }

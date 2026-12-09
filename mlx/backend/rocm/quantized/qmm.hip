@@ -1,6 +1,7 @@
 // Copyright © 2025 Apple Inc.
 
 #include "mlx/backend/gpu/copy.h"
+#include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/gemms/naive_gemm.h"
 #include "mlx/backend/rocm/gemms/hipblaslt_gemm.h"
@@ -862,9 +863,14 @@ struct DequantCacheKeyHasher {
 
 struct DequantCacheEntry {
   array weight;
-  array w_source;
-  array scales_source;
-  std::optional<array> biases_source;
+  // Weak source refs (uplift v1.6 leg 1): the cache must NOT keep the
+  // quantized source weights alive - a strong ref leaked the whole dequant
+  // working set (and its source) for the process life, OOM'ing the next
+  // model in a multi-model process. When the source is freed the entry is
+  // evicted (dequant_cache_evict_freed + the hit-path weak check).
+  std::weak_ptr<array::Data> w_weak;
+  std::weak_ptr<array::Data> scales_weak;
+  std::optional<std::weak_ptr<array::Data>> biases_weak;
   size_t bytes;
   std::list<DequantCacheKey>::iterator lru_it;
 };
@@ -900,6 +906,49 @@ inline size_t dequant_cache_max_bytes() {
   return max_bytes;
 }
 
+// Dequant cache state hoisted to namespace scope so the allocator's
+// malloc-failure reclaim (dequant_cache_evict_freed, declared in
+// allocator.h) can release entries whose source weights were freed.
+inline std::mutex& dequant_cache_mutex() {
+  static std::mutex m;
+  return m;
+}
+inline std::list<DequantCacheKey>& dequant_cache_lru() {
+  static std::list<DequantCacheKey> l;
+  return l;
+}
+inline size_t& dequant_cached_bytes() {
+  static size_t b = 0;
+  return b;
+}
+inline std::unordered_map<DequantCacheKey, DequantCacheEntry, DequantCacheKeyHasher>&
+dequant_cache_map() {
+  static std::unordered_map<DequantCacheKey, DequantCacheEntry, DequantCacheKeyHasher>
+      m;
+  return m;
+}
+inline bool dequant_entry_sources_live(const DequantCacheEntry& e) {
+  if (!e.w_weak.lock() || !e.scales_weak.lock()) {
+    return false;
+  }
+  if (e.biases_weak && !e.biases_weak->lock()) {
+    return false;
+  }
+  return true;
+}
+inline bool dequant_cacheable(
+    const array& w,
+    const array& scales,
+    const std::optional<array>& biases,
+    bool has_bias) {
+  if (w.data_shared_ptr() == nullptr || scales.data_shared_ptr() == nullptr) {
+    return false;
+  }
+  if (has_bias && (*biases).data_shared_ptr() == nullptr) {
+    return false;
+  }
+  return true;
+}
 inline int qmm_gemm_solution_index_f32(bool batched) {
   static int single_index =
       parse_non_negative_int_env("MLX_ROCM_GEMM_F32_SOLUTION_INDEX", 0);
@@ -1675,6 +1724,50 @@ void dequant_rocblas_gemm_batched(
 } // namespace
 
 namespace rocm {
+
+// Evict entries whose source weights were freed (model unload): the weak
+// ref expired, or the source data pointer is in the freed-buffer registry.
+// Called by the allocator's malloc-failure reclaim; the cache path releases
+// its lock before any malloc, so no lock-order cycle.
+void dequant_cache_evict_freed() {
+  std::lock_guard<std::mutex> lock(dequant_cache_mutex());
+  auto& cache = dequant_cache_map();
+  static const bool dbg =
+      std::getenv("MLX_ROCM_DEQUANT_CACHE_DEBUG") != nullptr;
+  if (dbg)
+    std::fprintf(stderr, "[qmm-dcache] evict_freed called: %zu entries\n",
+                 cache.size());
+  if (cache.empty()) {
+    return;
+  }
+  std::unordered_set<std::uintptr_t> freed_snapshot;
+  {
+    std::lock_guard rl(freed_buffer_registry_mutex());
+    freed_snapshot = freed_buffer_registry();
+  }
+  auto& lru = dequant_cache_lru();
+  auto& bytes = dequant_cached_bytes();
+  size_t evicted = 0;
+  for (auto it = cache.begin(); it != cache.end();) {
+    bool stale =
+        !dequant_entry_sources_live(it->second) ||
+        freed_snapshot.count(it->first.w_ptr) > 0 ||
+        freed_snapshot.count(it->first.scales_ptr) > 0 ||
+        (it->first.biases_ptr != 0 &&
+         freed_snapshot.count(it->first.biases_ptr) > 0);
+    if (stale) {
+      bytes -= it->second.bytes;
+      lru.erase(it->second.lru_it);
+      evicted += it->second.bytes;
+      it = cache.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  if (dbg)
+    std::fprintf(stderr, "[qmm-dcache] evicted %zu bytes, %zu remain\n", evicted,
+                 cache.size());
+}
 
 template <int BITS>
 __device__ inline uint8_t
@@ -3715,15 +3808,6 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     int cache_cap = dequant_cache_capacity();
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
-      static std::mutex cache_mutex;
-      static std::list<DequantCacheKey> lru;
-      static size_t cached_bytes = 0;
-      static std::unordered_map<
-          DequantCacheKey,
-          DequantCacheEntry,
-          DequantCacheKeyHasher>
-          cache;
-
       DequantCacheKey key{
           reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(w)),
           reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(scales)),
@@ -3736,12 +3820,22 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           x.dtype()};
 
       {
-        std::lock_guard<std::mutex> lock(cache_mutex);
+        std::lock_guard<std::mutex> lock(dequant_cache_mutex());
+        auto& cache = dequant_cache_map();
+        auto& lru = dequant_cache_lru();
         auto it = cache.find(key);
         if (it != cache.end() && it->second.weight.shape() == w_dequant_shape) {
-          lru.splice(lru.begin(), lru, it->second.lru_it);
-          w_dequant = it->second.weight;
-          cache_hit = true;
+          if (dequant_entry_sources_live(it->second)) {
+            lru.splice(lru.begin(), lru, it->second.lru_it);
+            w_dequant = it->second.weight;
+            cache_hit = true;
+          } else {
+            // Source weights were freed (model unload) - drop the entry now
+            // instead of serving a stale buffer.
+            dequant_cached_bytes() -= it->second.bytes;
+            lru.erase(it->second.lru_it);
+            cache.erase(it);
+          }
         }
       }
 
@@ -3755,7 +3849,13 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           fp_dequantize(w, scales, w_dequant, group_size_, bits_, enc, s);
         }
 
-        std::lock_guard<std::mutex> lock(cache_mutex);
+        // Cache only when the sources have a trackable owner (the weak ref
+        // is the invalidation signal).
+        if (dequant_cacheable(w, scales, biases, has_bias)) {
+        std::lock_guard<std::mutex> lock(dequant_cache_mutex());
+        auto& cache = dequant_cache_map();
+        auto& lru = dequant_cache_lru();
+        auto& bytes = dequant_cached_bytes();
         auto it = cache.find(key);
         if (it == cache.end()) {
           size_t entry_bytes = w_dequant.nbytes();
@@ -3765,19 +3865,23 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
                 key,
                 DequantCacheEntry{
                     w_dequant,
-                    w,
-                    scales,
-                    has_bias ? std::optional<array>(*biases) : std::nullopt,
+                    std::weak_ptr<array::Data>(w.data_shared_ptr()),
+                    std::weak_ptr<array::Data>(scales.data_shared_ptr()),
+                    has_bias
+                        ? std::optional<std::weak_ptr<array::Data>>(
+                              std::weak_ptr<array::Data>(
+                                  (*biases).data_shared_ptr()))
+                        : std::optional<std::weak_ptr<array::Data>>(std::nullopt),
                     entry_bytes,
                     lru.begin()});
-            cached_bytes += entry_bytes;
+            bytes += entry_bytes;
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   cached_bytes > cache_max_bytes) {
+                   bytes > cache_max_bytes) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
-                cached_bytes -= evict_it->second.bytes;
+                bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
               }
               lru.pop_back();
@@ -3786,31 +3890,36 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         } else {
           size_t entry_bytes = w_dequant.nbytes();
           if (entry_bytes > cache_max_bytes) {
-            cached_bytes -= it->second.bytes;
+            bytes -= it->second.bytes;
             lru.erase(it->second.lru_it);
             cache.erase(it);
           } else {
-            cached_bytes -= it->second.bytes;
-            it->second.w_source = w;
-            it->second.scales_source = scales;
-            it->second.biases_source =
-                has_bias ? std::optional<array>(*biases) : std::nullopt;
+            bytes -= it->second.bytes;
+            it->second.w_weak = std::weak_ptr<array::Data>(w.data_shared_ptr());
+            it->second.scales_weak =
+                std::weak_ptr<array::Data>(scales.data_shared_ptr());
+            it->second.biases_weak = has_bias
+                ? std::optional<std::weak_ptr<array::Data>>(
+                      std::weak_ptr<array::Data>(
+                          (*biases).data_shared_ptr()))
+                : std::nullopt;
             it->second.weight = w_dequant;
             it->second.bytes = entry_bytes;
-            cached_bytes += it->second.bytes;
+            bytes += it->second.bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   cached_bytes > cache_max_bytes) {
+                   bytes > cache_max_bytes) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
-                cached_bytes -= evict_it->second.bytes;
+                bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
               }
               lru.pop_back();
             }
           }
+        }
         }
       }
     } else {
