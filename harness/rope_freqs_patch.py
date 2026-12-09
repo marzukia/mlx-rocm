@@ -30,7 +30,9 @@ PATCH_VERSION = "1.0"
 
 
 def _walk_rope_modules(model):
-    """Yield every SuScaledRoPE instance reachable in the model tree."""
+    """Yield every SuScaledRoPE instance reachable in the model tree.
+    Descends through nn.Module children, plain lists (e.g. model.layers)
+    and dicts alike."""
     from mlx_lm.models.rope_utils import SuScaledRoPE
 
     def rec(m):
@@ -38,13 +40,21 @@ def _walk_rope_modules(model):
         if c is None:
             return
         try:
-            items = list((c() if callable(c) else c).items())
+            items = c() if callable(c) else c
+            pairs = list(items.items()) if hasattr(items, "items") else list(items)
         except Exception:
             return
-        for name, child in items:
+        for pair in pairs:
+            child = pair[1] if isinstance(pair, tuple) else pair
             if isinstance(child, SuScaledRoPE):
                 yield child
-            else:
+            elif isinstance(child, (list, tuple)):
+                for item in child:
+                    if isinstance(item, SuScaledRoPE):
+                        yield item
+                    elif hasattr(item, "children"):
+                        yield from rec(item)
+            elif hasattr(child, "children"):
                 yield from rec(child)
 
     yield from rec(model)
