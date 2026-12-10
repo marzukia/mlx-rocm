@@ -76,6 +76,16 @@ Follow our coding style and formatting to maintain a consistent, readable codeba
   pre-commit install
   ```
 
+#### Pull request evidence (mandatory)
+
+Every PR that changes the gate, the engine, or the battery carries an evidence index in its body, one entry per gate run, with a device line per table. The reader must not have to trust a bare number.
+
+1. **Per-gate full outcome.** Each run: PASS/FAIL, the per-face gate counts (gate1 pin identity, gate2 speed, gate3 sanity), and the run report reference.
+2. **Reference table with provenance.** Speed numbers are reported as a percentage of the banked reference, never as a pre-to-post relative delta. The reference line carries the build and device identity (box SHA, lib md5, wheel tag, device, reference build, quantization, prompt_sha) so every number traces to a byte-identical run.
+3. **Artifact links.** The full run reports (report.md, per-face slices, per-model run manifests) are webdropped and linked in the body; raw report text is not pasted into the body.
+4. **Determinism.** Kernel-class changes (anything that changes the token stream) close with a full-stream re-run byte-identical to the banked pins (all GATE1 [pin: match]) before the PR is terminal.
+5. **Negatives named.** Per-face regressions are reported in the body with the same-box control that rules out clock drift, not hidden.
+
 #### Testing
 
 All contributions require thorough testing.
