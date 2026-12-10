@@ -3558,18 +3558,10 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
 
 } // namespace rocm
 
-// Forward declaration (defined in affine_quantize.hip; that file is not
-// included here to avoid duplicate symbols):
 namespace rocm {
-template <typename T, int BITS>
-__global__ void affine_dequantize_packed_kernel(
-    const uint8_t* __restrict__ input,
-    const T* __restrict__ scales,
-    const T* __restrict__ biases,
-    T* __restrict__ output,
-    size_t size,
-    int group_size);
+#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
 } // namespace rocm
+
 
 // ---------------------------------------------------------------------------
 // uplift v1.6 (12-10, op bar: generic, not battery-fit): prefill (Mrun >= 64)

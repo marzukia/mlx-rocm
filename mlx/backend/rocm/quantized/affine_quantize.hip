@@ -116,46 +116,7 @@ __global__ void affine_dequantize_kernel(
 // RDNA 3.5 (gfx1151) with hipcc 7.13 / LLVM 23: Avoid #pragma unroll — the
 // compiler emits incorrectly optimized vectorized stores that corrupt output.
 // Use explicit scalar stores instead (same root cause as the uint4 load fix
-// in qdequant.hpp).
-template <typename T, int BITS>
-__global__ void affine_dequantize_packed_kernel(
-    const uint8_t* __restrict__ input,
-    const T* __restrict__ scales,
-    const T* __restrict__ biases,
-    T* __restrict__ output,
-    size_t size,
-    int group_size) {
-  constexpr int pack_factor = 8 / BITS;
-
-  size_t idx = blockIdx.x * blockDim.x + threadIdx.x;
-  size_t oindex = idx * pack_factor;
-
-  if (oindex >= size) {
-    return;
-  }
-
-  size_t gindex = oindex / group_size;
-  float scale = static_cast<float>(scales[gindex]);
-  float bias = biases ? static_cast<float>(biases[gindex]) : 0.0f;
-
-  uint8_t val = input[idx];
-
-  // Manual unroll with explicit scalar stores — avoids LLVM 23 codegen bug
-  // on RDNA 3.5 that corrupted #pragma unroll vectorized stores.
-  for (int i = 0; i < pack_factor; ++i) {
-    if (oindex + i >= size)
-      break;
-    uint8_t d;
-    if constexpr (BITS == 2) {
-      d = (val >> (BITS * i)) & 0x03;
-    } else if constexpr (BITS == 4) {
-      d = (val >> (BITS * i)) & 0x0f;
-    } else if constexpr (BITS == 8) {
-      d = val;
-    }
-    output[oindex + i] = static_cast<T>(scale * static_cast<float>(d) + bias);
-  }
-}
+#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
 
 } // namespace rocm
 
