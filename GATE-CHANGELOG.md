@@ -88,6 +88,13 @@ Findings (full): https://drop.junkyard.sh/a42016cf73669b7c43831981.html
 | **phi4-mini gauntlet weight file: mlx-community/Phi-4-mini-instruct-4bit -> /home/andryo/models/Phi-4-mini-instruct-q8full (full 8-bit convert of the bf16 build)**. 4bit entry DROPPED from the gauntlet - the gate runs 8bit; the 4bit cache entry is removed from the box (op 12-09: "Just get rid of the 4bit one") | op 12-09 "A" (approval of (a) pin re-stage + 8bit swap). Data (post-rope-fix, canonical env): 4bit id128 div 0.066 @512 with a 10-token loop; 8bit div 0.041 no loop and tracks the bf16 stream (first 8 tokens identical); bf16 div 0.123 - also under the 0.2 threshold on the same short prompt, so the short-test collapse is model behavior, not the quantization. phi4 is kept as the gauntlet's only longrope/SuScaledRoPE coverage - the exact path the 12-09 freq fix landed on |
 | **Full pin re-stage: all 7 identity pins (id128 + idfull) regenerated via --set-pin in the canonical env (f32 logits hook ON + rope-freq patch ON, kill-switches default)** | same order. The f32 hook moved the logit surface (argmax flips at phi4-class magnitudes) and the rope-freq patch moved the phi4 stream - every identity stream moved with them; pins are the gate's reference values (lock v2: set-and-hash, no drift), so the whole set re-stages, not just the touched models |
 
+## v1.8 pin re-stage (leg 2 changes-numerics, op order 12-10 PR #2)
+
+| change | cause |
+|---|---|
+| **All 7 faces x id128+idfull pins re-staged (v1.8), canonical env (f32 hook ON + rope patch ON), OP_APPROVAL = op ruling 12-10 (merge tap = gate-lock re-pin tap; merge approval is the authoritative re-pin act - no separate pre-merge tap)** | op order 12-10 (PR #2 brief, leg 2 sub-legs: pin re-stage per sub-leg). Changes: 2.1 WMMA packed-QMM fp16 extension + 2.2 decode M<=8 -> qmv_wide + 2.3 fp8 prefill gate generalization - a kernel-class change moves the greedy argmax at knife-edge positions (mid-stream divergence class, pos 11-428); the pre-re-stage face was sane (gate3 10/10 all faces, zero degeneration flags, 3-arm text comparison + logit A/B = no systematic bias, ulp-class spread) |
+| **Lock hashes regenerate at the op's merge tap (the ruling act); the pre-tap gate lines read NOT CHECKED (lock pending_op_tap)** | same ruling; the PR #1 squash-severed tap lineage binds at that tap (PR #6 named-blocker line) |
+
 ## v1.7 serial model unload between gauntlet faces (op order 12-09 night: "completely unload the previous models before proceeding")
 
 | change | cause |
