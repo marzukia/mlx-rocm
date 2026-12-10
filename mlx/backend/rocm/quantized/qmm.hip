@@ -3638,7 +3638,7 @@ if (has_bias) {                                    \
 }
 #define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
 hipLaunchKernelGGL(                                  \
-    ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
+    ((affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
     (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
     (TT*)wq_scratch, w.size(), group_size)
   auto run_wmma_arm = [&]() {
