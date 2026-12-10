@@ -3690,8 +3690,6 @@ hipLaunchKernelGGL(                                  \
     // (hipBLASLt first for f16/bf16, rocBLAS fallback per dtype).
     {
       rocblas_handle handle = d.get_rocblas_handle();
-      rocblas_stream orig = nullptr;
-      rocblas_get_stream(handle, &orig);
       d.set_rocblas_stream(bs);
       rocblas_operation opa = to_rocblas_op(false);
       rocblas_operation opb = to_rocblas_op(transpose);
