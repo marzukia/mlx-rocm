@@ -3623,7 +3623,7 @@ static bool qmm_prefill_bench_wmma(
 
 #define BENCH_WMMA_LAUNCH(TT, BITS, HB)                 \
 hipLaunchKernelGGL(                                  \
-    rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>, wgrid, wblock, \
+    ((rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>)), wgrid, wblock, \
     0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr, \
     (const TT*)s_ptr, \
     (HB ? (const TT*)bias_ptr : (const TT*)nullptr), \
@@ -3638,7 +3638,7 @@ if (has_bias) {                                    \
 }
 #define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
 hipLaunchKernelGGL(                                  \
-    rocm::affine_dequantize_packed_kernel<TT, BITS>, dgrid, dblock, 0, bs, \
+    ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
     (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
     (TT*)wq_scratch, w.size(), group_size)
   auto run_wmma_arm = [&]() {
