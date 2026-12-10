@@ -3816,14 +3816,30 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       const char* e = std::getenv("MLX_ROCM_QMM_FP8");
       return !e || (e[0] == '1' && e[1] == '\0');
     }();
-    // Per-dtype policy (12-10, op bar: no net-negative face in the branch):
-    // bf16 x takes the fp8 prefill path (the e4b/bf16 faces win: gemma4
-    // 33.3 -> 48.4, nemotron 28.7 -> 41.7). fp16 x does NOT take it - the
-    // 4 fp16 faces measured SLOWER on fp8 than the cached dequant GEMM
-    // (llama32 44.4 -> 30.2, mistral 47.5 -> 30.9, llama31 61.1 -> 45.4;
-    // qwen35 9.5 -> 10.0 small gain, falls to the leg-1 baseline) - fp16 x
-    // falls through to the cached dequant path where they win.
-    if (fp8_path_on && (mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
+    // Per-dtype policy (12-10, op bar: no net-negative face in the branch),
+    // env-overridable per side without a rebuild (defaults = the committed
+    // measured policy): MLX_ROCM_QMM_FP8 = global kill (0 = off, both sides).
+    // MLX_ROCM_QMM_FP8_BF16 = 0/1 (default 1: bf16 x takes fp8 - the e4b
+    // faces win: gemma4 33.3 -> 48.4, nemotron 28.7 -> 41.7).
+    // MLX_ROCM_QMM_FP8_F16 = 0/1 (default 0: fp16 x -> cached dequant - the
+    // 4 fp16 faces measured SLOWER on fp8: llama32 44.4 -> 30.2, mistral
+    // 47.5 -> 30.9, llama31 61.1 -> 45.4; qwen35 9.5 -> 10.0 small gain,
+    // falls to the leg-1 baseline). Phase-2 candidate (ticketed, NOT here):
+    // per-dtype runtime auto-selection (first-call benchmark per
+    // dtype/device pair, pick the faster path) = the self-adaptive form.
+    static const bool fp8_bf16_on = [] {
+      const char* e = std::getenv("MLX_ROCM_QMM_FP8_BF16");
+      if (e) return e[0] == '1' && e[1] == '\0';
+      return true;
+    }();
+    static const bool fp8_f16_on = [] {
+      const char* e = std::getenv("MLX_ROCM_QMM_FP8_F16");
+      if (e) return e[0] == '1' && e[1] == '\0';
+      return false;
+    }();
+    const bool fp8_dtype_ok =
+        (x.dtype() == bfloat16 && fp8_bf16_on) || (x.dtype() == float16 && fp8_f16_on);
+    if (fp8_path_on && fp8_dtype_ok && (mode_ == QuantizationMode::Affine) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(
