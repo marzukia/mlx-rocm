@@ -39,6 +39,7 @@
 #include <cstdio>
 #include <cstring>
 #include <list>
+#include <map>
 #include <mutex>
 #include <unordered_map>
 
@@ -1145,8 +1146,8 @@ void dequant_fp8_gemm(
     enc.set_input_array(*biases);
   enc.set_output_array(out);
 
-  rocblas_operation op_a = to_rocblas_op(false);
-  rocblas_operation op_b = to_rocblas_op(transpose);
+  rocblas_operation op_a = rocm::to_rocblas_op(false);
+  rocblas_operation op_b = rocm::to_rocblas_op(transpose);
   int lda = K;
   int ldb = transpose ? K : N;
   Dtype xdt = x.dtype();
@@ -3557,6 +3558,227 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
 
 } // namespace rocm
 
+// ---------------------------------------------------------------------------
+// uplift v1.6 (12-10, op bar: generic, not battery-fit): prefill (Mrun >= 64)
+// path auto-selection. The fused WMMA dense GEMM and the dequant->rocBLAS
+// GEMM are shape-dependent winners on this card (measured 12-10, same dtype
+// class: WMMA wins gemma4/nemotron/qwen35 prefill, loses llama32/mistral/
+// llama31 - no static per-dtype or per-M policy can split them). First call
+// per (M, N, K, bits, dtype, bias) key: benchmark both arms on a side stream
+// with the real input (1 warmup + 3 timed, hip events, min), cache the winner
+// for the session. Env: MLX_ROCM_QMM_PREFILL_PATH = 1 force WMMA, = 2 force
+// dequant, unset = auto (default). Decode (Mrun < 64) is untouched (T4 row
+// invariance + the 2.2 qmv_wide class stand). A benchmark failure fails safe
+// to the dequant arm (the pre-2.1 path).
+// ---------------------------------------------------------------------------
+struct QmmPrefillKey {
+  int m, n, k, bits, dtype, hb;
+  bool operator<(const QmmPrefillKey& o) const {
+    if (m != o.m) return m < o.m;
+    if (n != o.n) return n < o.n;
+    if (k != o.k) return k < o.k;
+    if (bits != o.bits) return bits < o.bits;
+    if (dtype != o.dtype) return dtype < o.dtype;
+    return hb < o.hb;
+  }
+};
+static std::map<QmmPrefillKey, bool>& qmm_prefill_choice_map() {
+  static std::map<QmmPrefillKey, bool> m;
+  return m;
+}
+static std::mutex& qmm_prefill_choice_mutex() {
+  static std::mutex m;
+  return m;
+}
+static bool qmm_prefill_bench_wmma(
+    rocm::Device& d, const array& x, const array& w,
+    const array& scales, const std::optional<array>& biases,
+    int Mrun, int N, int K, int bits, int group_size, bool transpose,
+    bool has_bias, bool is_fp16) {
+  const void* x_ptr = rocm::gpu_ptr<void>(x);
+  const void* w_ptr = rocm::gpu_ptr<void>(w);
+  const void* s_ptr = rocm::gpu_ptr<void>(scales);
+  const void* bias_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
+  int dequant_rows = transpose ? N : K;
+  int dequant_cols = transpose ? K : N;
+
+  hipStream_t bs = nullptr;
+  if (hipStreamCreate(&bs) != hipSuccess) return false; // fail-safe: dequant
+  void* wq_scratch = nullptr;
+  void* out_scratch = nullptr;
+  if (hipMalloc(&wq_scratch, size_t(dequant_rows) * dequant_cols * 2) !=
+          hipSuccess ||
+      hipMalloc(&out_scratch, size_t(Mrun) * N * 2) != hipSuccess) {
+    hipFree(wq_scratch);
+    hipFree(out_scratch);
+    hipStreamDestroy(bs);
+    return false;
+  }
+
+  dim3 wgrid((Mrun + 63) / 64, (N + 127) / 128, 1);
+  dim3 wblock(128, 1, 1);
+  size_t pack_size = w.size() / (8 / bits);
+  dim3 dgrid((pack_size + 255) / 256, 1, 1);
+  dim3 dblock(256, 1, 1);
+
+#define BENCH_WMMA_LAUNCH(TT, BITS)                     \
+hipLaunchKernelGGL(                                  \
+    rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, has_bias>, wgrid, wblock, \
+    0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr, \
+    (const TT*)s_ptr, (const TT*)bias_ptr, (TT*)out_scratch, Mrun, N, K)
+#define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
+hipLaunchKernelGGL(                                  \
+    rocm::affine_dequantize_packed_kernel<TT, BITS>, dgrid, dblock, 0, bs, \
+    (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
+    (TT*)wq_scratch, w.size(), group_size)
+  auto run_wmma_arm = [&]() {
+    switch (bits) {
+    case 4:
+      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 4);
+      else BENCH_WMMA_LAUNCH(hip_bfloat16, 4);
+      break;
+    case 6:
+      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 6);
+      else BENCH_WMMA_LAUNCH(hip_bfloat16, 6);
+      break;
+    case 8:
+      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 8);
+      else BENCH_WMMA_LAUNCH(hip_bfloat16, 8);
+      break;
+    default:
+      break;
+    }
+  };
+  auto run_dequant_arm = [&]() {
+    switch (bits) {
+    case 4:
+      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 4);
+      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 4);
+      break;
+    case 6:
+      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 6);
+      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 6);
+      break;
+    case 8:
+      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 8);
+      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 8);
+      break;
+    default:
+      break;
+    }
+    // GEMM on the side stream - replicates the dequant_rocblas_gemm body
+    // (hipBLASLt first for f16/bf16, rocBLAS fallback per dtype).
+    {
+      rocblas_handle handle = d.get_rocblas_handle();
+      rocblas_stream orig = nullptr;
+      rocblas_get_stream(handle, &orig);
+      d.set_rocblas_stream(bs);
+      rocblas_operation opa = rocm::to_rocblas_op(false);
+      rocblas_operation opb = rocm::to_rocblas_op(transpose);
+      int lda = K;
+      int ldb = transpose ? K : N;
+      int ldc = N;
+      float alpha_f = 1.0f;
+      float beta_f = 0.0f;
+      bool done = false;
+      if (rocm::is_hipblaslt_available()) {
+        int dt_hint = is_fp16 ? 1 : 2;
+        try {
+          rocm::hipblaslt_gemm_raw(
+              bs, static_cast<int>(opb), static_cast<int>(opa), N, Mrun, K,
+              &alpha_f, wq_scratch, ldb, x_ptr, lda, &beta_f, out_scratch,
+              ldc, dt_hint, 0);
+          done = true;
+        } catch (...) {
+          // fall through to rocBLAS (mirrors production)
+        }
+      }
+      if (!done) {
+        if (is_fp16) {
+          rocblas_half alpha_h, beta_h;
+          __half alpha_f16 = static_cast<__half>(alpha_f);
+          __half beta_f16 = static_cast<__half>(beta_f);
+          std::memcpy(&alpha_h, &alpha_f16, sizeof(rocblas_half));
+          std::memcpy(&beta_h, &beta_f16, sizeof(rocblas_half));
+          rocblas_hgemm(
+              handle, opb, opa, N, Mrun, K, &alpha_h,
+              reinterpret_cast<const rocblas_half*>(wq_scratch), ldb,
+              reinterpret_cast<const rocblas_half*>(x_ptr), lda, &beta_h,
+              reinterpret_cast<rocblas_half*>(out_scratch), ldc);
+        } else {
+          rocblas_gemm_ex(
+              handle, opb, opa, N, Mrun, K, &alpha_f, wq_scratch,
+              rocblas_datatype_bf16_r, ldb, x_ptr, rocblas_datatype_bf16_r,
+              lda, &beta_f, out_scratch, rocblas_datatype_bf16_r, ldc,
+              out_scratch, rocblas_datatype_bf16_r, ldc,
+              rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0);
+        }
+      }
+      d.set_rocblas_stream(orig);
+    }
+  };
+#undef BENCH_WMMA_LAUNCH
+#undef BENCH_DEQUANT_LAUNCH
+
+  hipEvent_t e0 = nullptr;
+  hipEvent_t e1 = nullptr;
+  hipEventCreate(&e0);
+  hipEventCreate(&e1);
+  auto time_arm = [&](auto fn) {
+    float best = 1e30f;
+    fn();
+    hipStreamSynchronize(bs); // warmup (cold allocs, instruction cache)
+    for (int i = 0; i < 3; i++) {
+      hipEventRecord(e0, bs);
+      fn();
+      hipEventRecord(e1, bs);
+      hipEventSynchronize(e1);
+      float ms = 0;
+      hipEventElapsedTime(&ms, e0, e1);
+      if (ms < best) best = ms;
+    }
+    return best;
+  };
+  float t_wmma = time_arm(run_wmma_arm);
+  float t_deq = time_arm(run_dequant_arm);
+  hipEventDestroy(e0);
+  hipEventDestroy(e1);
+  hipFree(wq_scratch);
+  hipFree(out_scratch);
+  hipStreamSynchronize(bs);
+  hipStreamDestroy(bs);
+  return t_wmma < t_deq;
+}
+static bool qmm_prefill_use_wmma(
+    rocm::Device& d, const array& x, const array& w,
+    const array& scales, const std::optional<array>& biases,
+    int Mrun, int N, int K, int bits, int group_size, bool transpose,
+    bool has_bias, bool is_fp16) {
+  static const int force = [] {
+    const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
+    if (e) {
+      if (e[0] == '1' && e[1] == '\0') return 1;
+      if (e[0] == '2' && e[1] == '\0') return 2;
+    }
+    return 0;
+  }();
+  if (force == 1) return true;
+  if (force == 2) return false;
+  QmmPrefillKey key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
+  std::lock_guard<std::mutex> lock(qmm_prefill_choice_mutex());
+  auto& m = qmm_prefill_choice_map();
+  auto it = m.find(key);
+  if (it != m.end()) return it->second;
+  bool use_wmma = qmm_prefill_bench_wmma(
+      d, x, w, scales, biases, Mrun, N, K, bits, group_size, transpose,
+      has_bias, is_fp16);
+  m.emplace(key, use_wmma);
+  if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+    std::fprintf(
+        stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s\n",
+        Mrun, N, K, bits, use_wmma ? "WMMA" : "DEQUANT");
+  return use_wmma;
+}
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
   auto& d = rocm::device(s.device);
@@ -3689,6 +3911,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     should_prefer_dequant = true; // same dequant GEMM class as M >= 18
   }
 
+
   // Fused WMMA quantized GEMM (q4/q6/q8): graph-addable single node, no dequant
   // materialization. Default ON where the device has native WMMA (opt out with
   // MLX_ROCM_WMMA_QMM=0); dispatch below falls to rocBLAS when WMMA is absent or
@@ -3722,7 +3945,13 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
         Mrun >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
-        (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma()) {
+        (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma() &&
+        // M >= 64 (prefill): the WMMA-vs-dequant choice is per-shape on this
+        // card (auto-selected by first-call benchmark, see the block above).
+        (Mrun < 64 ||
+         qmm_prefill_use_wmma(
+             d, xrun, w, scales, biases, Mrun, N, K, bits_, group_size_,
+             transpose_, biases.has_value(), xrun.dtype() == float16))) {
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
@@ -3870,9 +4099,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
       DequantCacheKey key{
-          reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(w)),
-          reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(scales)),
-          has_bias ? reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(*biases))
+          reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(w)),
+          reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(scales)),
+          has_bias ? reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(*biases))
                    : 0,
           group_size_,
           bits_,
@@ -4117,10 +4346,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   int64_t w_batch_stride = (w_batch_count == 1) ? 0 : w_matrix_stride;
   int64_t sb_batch_stride = (w_batch_count == 1) ? 0 : sb_matrix_stride;
 
-  const void* x_ptr = gpu_ptr<void>(x);
+  const void* x_ptr = rocm::gpu_ptr<void>(x);
   const uint8_t* w_ptr = gpu_ptr<const uint8_t>(w);
-  const void* scales_ptr = gpu_ptr<void>(scales);
-  const void* biases_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
+  const void* scales_ptr = rocm::gpu_ptr<void>(scales);
+  const void* biases_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
   void* out_ptr = gpu_ptr<void>(out);
 
   // The noshared variant reads x from global memory redundantly per warp.
@@ -6555,9 +6784,9 @@ void GatherQMM::eval_gpu(const std::vector<array>& inputs, array& out) {
     // !use_wmma: fall through to the standard (non-grouped) dispatch below.
   }
 
-  const void *x_ptr = gpu_ptr<void>(x), *w_ptr = gpu_ptr<void>(w),
-             *scales_ptr = gpu_ptr<void>(scales),
-             *biases_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
+  const void *x_ptr = rocm::gpu_ptr<void>(x), *w_ptr = rocm::gpu_ptr<void>(w),
+             *scales_ptr = rocm::gpu_ptr<void>(scales),
+             *biases_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
   const uint32_t *li_ptr = gpu_ptr<const uint32_t>(lhs_indices),
                  *ri_ptr = gpu_ptr<const uint32_t>(rhs_indices);
   void* out_ptr = gpu_ptr<void>(out);
