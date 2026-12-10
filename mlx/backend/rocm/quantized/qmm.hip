@@ -3628,6 +3628,21 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   bool should_prefer_dequant = should_use_dequant_gemm_path(
       M, N, K, batch_count, non_batched, transpose_, can_use_batched_qmv, d);
 
+  // 2.2 (uplift v1.6 leg 2.2, op order 12-10): decode M<=8 takes the
+  // purpose-built qmv_wide path (packed 4-bit, ~175 GB/s measured) instead
+  // of the 64x128 WMMA tile - canonical M=18 pads 72% dead rows, a direct
+  // M<=8 WMMA run would pad 87%. The T4 row-count invariance (canonical
+  // bit-exact vs prefill) is superseded for M<=8 by this order; the
+  // prefill->decode boundary drift is the documented QMV lane-local K
+  // reduction class, not a gate condition (pins re-stage v1.8).
+  const bool wide_qmv_eligible =
+      (M >= 1) && (M <= 8) && (batch_count == 1) && (x_batch_count == 1) &&
+      (w_batch_count == 1) && non_batched && transpose_ &&
+      (mode_ == QuantizationMode::Affine) && (bits_ == 4 || bits_ == 8) &&
+      (K % 32 == 0) &&
+      (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
+      (x.dtype() == bfloat16 || x.dtype() == float16) && has_bias &&
+      (detect_rocm_hw_info(d).warp_size == 32);
   // Row-count invariance (T4 discriminator 12-07, neon M-class probe): the
   // GEMM row-0 result is a class function of the M argument (threshold
   // 17/18), content-independent above row 16; the zero-canonical M=18 form
@@ -3644,7 +3659,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // astype-to-promoted-dtype), so the gate config arrives float32 - the
   // canonicalization must fire regardless of the GEMM dtype.
   const bool qmm_canonical =
-      (M < kMCanonical) && (batch_count == 1) && (x_batch_count == 1) &&
+      (!wide_qmv_eligible) && (M < kMCanonical) && (batch_count == 1) &&
+      (x_batch_count == 1) &&
       (w_batch_count == 1) && non_batched && transpose_ &&
       (mode_ == QuantizationMode::Affine);
   if (qmm_canonical) {
@@ -3699,6 +3715,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     const bool want_wmma = (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
+        !wide_qmv_eligible &&
         (x.dtype() == bfloat16 || x.dtype() == float16) &&
         scales.dtype() == x.dtype() &&
         (!biases.has_value() || biases->dtype() == x.dtype()) &&
