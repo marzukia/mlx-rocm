@@ -493,16 +493,20 @@ void sdpa_vector(
   // N3 (phase 2, op order 12-10): decode (qL == 1) with a long-enough KV
   // runs the split-KV (flash-declass) path: S blocks share the KV reads
   // (32 CUs get work instead of H blocks serially reading everything), then
-  // the LSE reduce merges. Sizing: 2 waves of 32 CUs over H heads, capped.
+  // the LSE reduce merges. Sizing: wave-selectable (MLX_ROCM_SDPA_DECODE_SPLIT:
+  // 0 = kill-switch 1-pass, 1 = 2 waves of 32 CUs over H heads [default],
+  // 2 = 4-wave decision arm), capped at 32.
   if (qL == 1 && kL >= 256) {
-    static const bool decode_split_on = [] {
+    static const int decode_split_waves = [] {
       const char* e = std::getenv("MLX_ROCM_SDPA_DECODE_SPLIT");
-      return !e || (e[0] == '1' && e[1] == '\0');
+      if (e && e[0] == '0' && e[1] == '\0') return 0; // kill-switch: 1-pass kernel
+      if (e && e[0] == '2' && e[1] == '\0') return 4; // 4-wave decision arm (128/H)
+      return 2;                                       // default 2-wave (64/H)
     }();
-    if (!decode_split_on) {
+    if (decode_split_waves == 0) {
       // kill-switch: fall through to the 1-pass kernel below
     } else {
-    int S = std::min(32, std::max(1, 64 / H));
+    int S = std::min(32, std::max(1, 32 * decode_split_waves / H));
     int BH = B * H;
     array ws_m({BH, (int)S}, float32, nullptr, {});
     ws_m.set_data(mlx::core::rocm::malloc_async(ws_m.nbytes(), encoder));
