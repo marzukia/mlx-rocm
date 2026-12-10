@@ -3558,6 +3558,19 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
 
 } // namespace rocm
 
+// Forward declaration (defined in affine_quantize.hip; that file is not
+// included here to avoid duplicate symbols):
+namespace rocm {
+template <typename T, int BITS>
+__global__ void affine_dequantize_packed_kernel(
+    const uint8_t* __restrict__ input,
+    const T* __restrict__ scales,
+    const T* __restrict__ biases,
+    T* __restrict__ output,
+    size_t size,
+    int group_size);
+} // namespace rocm
+
 // ---------------------------------------------------------------------------
 // uplift v1.6 (12-10, op bar: generic, not battery-fit): prefill (Mrun >= 64)
 // path auto-selection. The fused WMMA dense GEMM and the dequant->rocBLAS
@@ -3638,7 +3651,7 @@ if (has_bias) {                                    \
 }
 #define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
 hipLaunchKernelGGL(                                  \
-    ((affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
+    ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
     (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
     (TT*)wq_scratch, w.size(), group_size)
   auto run_wmma_arm = [&]() {
@@ -3721,8 +3734,7 @@ hipLaunchKernelGGL(                                  \
               rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0);
         }
       }
-      d.set_rocblas_stream(orig);
-    }
+          }
   };
 #undef BENCH_WMMA_LAUNCH
 #undef BENCH_DEQUANT_LAUNCH
