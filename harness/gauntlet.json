@@ -1,5 +1,5 @@
 {
-  "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only. OP ORDER 12-08 (cloudy relay): 7 models - gemma2-9b + qwen3-4b OUT; gemma-4-e4b-it, qwen3.5-4b (multimodal), nemotron-e4b (text-only per order) IN. 4-bit, fit a 16GB card. mlx = MLX-format source (local dirs on neon for the 12-08 adds); gguf = llama.cpp parity arm. Tests run SERIALLY, one GPU job at a time. mm flag = image-gate scope (op order 12-08: the two multimodal models only).",
+  "comment": "Deterministic benchmark gauntlet. OP FLOOR 12-07: models >= 3B only. OP ORDER 12-08 (cloudy relay): 7 models - gemma2-9b + qwen3-4b OUT; gemma-4-e4b-it, qwen3.5-4b (multimodal), nemotron-e4b (text-only per order) IN. 4-bit, fit a 16GB card. mlx = MLX-format source (local dirs on the lane box (models/... relative to the tree root) for the 12-08 adds); gguf = llama.cpp parity arm. Tests run SERIALLY, one GPU job at a time. mm flag = image-gate scope (op order 12-08: the two multimodal models only).",
   "gen_tokens": 512,
   "identity_gen_tokens": 512,
   "identity_lengths": {
@@ -19,7 +19,7 @@
     {
       "id": "phi4-mini",
       "name": "Phi-4-mini",
-      "mlx": "/home/andryo/models/Phi-4-mini-instruct-q8full",
+      "mlx": "models/Phi-4-mini-instruct-q8full",
       "gguf": "unsloth/Phi-4-mini-instruct-GGUF",
       "chat": true,
       "thinking": "none"
@@ -43,7 +43,7 @@
     {
       "id": "gemma-4-e4b",
       "name": "Gemma 4 E4B it",
-      "mlx": "/home/andryo/models/gemma-4-e4b-it-4bit",
+      "mlx": "models/gemma-4-e4b-it-4bit",
       "gguf": "unsloth/gemma-4-E4B-it-GGUF",
       "chat": true,
       "thinking": "none",
@@ -52,7 +52,7 @@
     {
       "id": "qwen35-4b",
       "name": "Qwen3.5-4B",
-      "mlx": "/home/andryo/models/Qwen3.5-4B-4bit",
+      "mlx": "models/Qwen3.5-4B-4bit",
       "gguf": "unsloth/Qwen3.5-4B-GGUF",
       "chat": true,
       "thinking": "free",
@@ -61,7 +61,7 @@
     {
       "id": "nemotron-e4b",
       "name": "NVIDIA Nemotron 3.5 Bolt E4B",
-      "mlx": "/home/andryo/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "mlx": "models/Nemotron-3.5-Bolt-E4B-4bit",
       "gguf": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
       "chat": true,
       "thinking": "none",

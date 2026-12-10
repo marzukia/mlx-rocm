@@ -3643,7 +3643,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
       (x.dtype() == bfloat16 || x.dtype() == float16) && has_bias &&
       (detect_rocm_hw_info(d).warp_size == 32);
-  // Row-count invariance (T4 discriminator 12-07, neon M-class probe): the
+  // Row-count invariance (T4 discriminator 12-07, lane-box M-class probe): the
   // GEMM row-0 result is a class function of the M argument (threshold
   // 17/18), content-independent above row 16; the zero-canonical M=18 form
   // runs bit-identical across M=18/128/978, and the zero-padded decode row-0
