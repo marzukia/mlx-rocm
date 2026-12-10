@@ -3816,7 +3816,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       const char* e = std::getenv("MLX_ROCM_QMM_FP8");
       return !e || (e[0] == '1' && e[1] == '\0');
     }();
-    if (fp8_path_on && (mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
+    if (fp8_path_on && (mode_ == QuantizationMode::Affine) &&
+        (x.dtype() == bfloat16 || x.dtype() == float16) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(
