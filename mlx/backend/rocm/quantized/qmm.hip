@@ -1146,8 +1146,8 @@ void dequant_fp8_gemm(
     enc.set_input_array(*biases);
   enc.set_output_array(out);
 
-  rocblas_operation op_a = rocm::to_rocblas_op(false);
-  rocblas_operation op_b = rocm::to_rocblas_op(transpose);
+  rocblas_operation op_a = to_rocblas_op(false);
+  rocblas_operation op_b = to_rocblas_op(transpose);
   int lda = K;
   int ldb = transpose ? K : N;
   Dtype xdt = x.dtype();
@@ -3595,10 +3595,10 @@ static bool qmm_prefill_bench_wmma(
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
-  const void* x_ptr = rocm::gpu_ptr<void>(x);
-  const void* w_ptr = rocm::gpu_ptr<void>(w);
-  const void* s_ptr = rocm::gpu_ptr<void>(scales);
-  const void* bias_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
+  const void* x_ptr = gpu_ptr<void>(x);
+  const void* w_ptr = gpu_ptr<void>(w);
+  const void* s_ptr = gpu_ptr<void>(scales);
+  const void* bias_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
   int dequant_rows = transpose ? N : K;
   int dequant_cols = transpose ? K : N;
 
@@ -3673,8 +3673,8 @@ hipLaunchKernelGGL(                                  \
       rocblas_stream orig = nullptr;
       rocblas_get_stream(handle, &orig);
       d.set_rocblas_stream(bs);
-      rocblas_operation opa = rocm::to_rocblas_op(false);
-      rocblas_operation opb = rocm::to_rocblas_op(transpose);
+      rocblas_operation opa = to_rocblas_op(false);
+      rocblas_operation opb = to_rocblas_op(transpose);
       int lda = K;
       int ldb = transpose ? K : N;
       int ldc = N;
@@ -4099,9 +4099,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
       DequantCacheKey key{
-          reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(w)),
-          reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(scales)),
-          has_bias ? reinterpret_cast<std::uintptr_t>(rocm::gpu_ptr<void>(*biases))
+          reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(w)),
+          reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(scales)),
+          has_bias ? reinterpret_cast<std::uintptr_t>(gpu_ptr<void>(*biases))
                    : 0,
           group_size_,
           bits_,
@@ -4346,10 +4346,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   int64_t w_batch_stride = (w_batch_count == 1) ? 0 : w_matrix_stride;
   int64_t sb_batch_stride = (w_batch_count == 1) ? 0 : sb_matrix_stride;
 
-  const void* x_ptr = rocm::gpu_ptr<void>(x);
+  const void* x_ptr = gpu_ptr<void>(x);
   const uint8_t* w_ptr = gpu_ptr<const uint8_t>(w);
-  const void* scales_ptr = rocm::gpu_ptr<void>(scales);
-  const void* biases_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
+  const void* scales_ptr = gpu_ptr<void>(scales);
+  const void* biases_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
   void* out_ptr = gpu_ptr<void>(out);
 
   // The noshared variant reads x from global memory redundantly per warp.
@@ -6784,9 +6784,9 @@ void GatherQMM::eval_gpu(const std::vector<array>& inputs, array& out) {
     // !use_wmma: fall through to the standard (non-grouped) dispatch below.
   }
 
-  const void *x_ptr = rocm::gpu_ptr<void>(x), *w_ptr = rocm::gpu_ptr<void>(w),
-             *scales_ptr = rocm::gpu_ptr<void>(scales),
-             *biases_ptr = has_bias ? rocm::gpu_ptr<void>(*biases) : nullptr;
+  const void *x_ptr = gpu_ptr<void>(x), *w_ptr = gpu_ptr<void>(w),
+             *scales_ptr = gpu_ptr<void>(scales),
+             *biases_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
   const uint32_t *li_ptr = gpu_ptr<const uint32_t>(lhs_indices),
                  *ri_ptr = gpu_ptr<const uint32_t>(rhs_indices);
   void* out_ptr = gpu_ptr<void>(out);
