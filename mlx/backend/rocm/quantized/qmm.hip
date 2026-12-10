@@ -3621,11 +3621,21 @@ static bool qmm_prefill_bench_wmma(
   dim3 dgrid((pack_size + 255) / 256, 1, 1);
   dim3 dblock(256, 1, 1);
 
-#define BENCH_WMMA_LAUNCH(TT, BITS)                     \
+#define BENCH_WMMA_LAUNCH(TT, BITS, HB)                 \
 hipLaunchKernelGGL(                                  \
-    rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, has_bias>, wgrid, wblock, \
+    rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>, wgrid, wblock, \
     0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr, \
-    (const TT*)s_ptr, (const TT*)bias_ptr, (TT*)out_scratch, Mrun, N, K)
+    (const TT*)s_ptr, \
+    (HB ? (const TT*)bias_ptr : (const TT*)nullptr), \
+    (TT*)out_scratch, Mrun, N, K)
+#define BENCH_WMMA_CASE(TT, BITS)                     \
+if (has_bias) {                                    \
+  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, true);  \
+  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, true); \
+} else {                                           \
+  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, false); \
+  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, false); \
+}
 #define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
 hipLaunchKernelGGL(                                  \
     rocm::affine_dequantize_packed_kernel<TT, BITS>, dgrid, dblock, 0, bs, \
@@ -3634,16 +3644,13 @@ hipLaunchKernelGGL(                                  \
   auto run_wmma_arm = [&]() {
     switch (bits) {
     case 4:
-      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 4);
-      else BENCH_WMMA_LAUNCH(hip_bfloat16, 4);
+      BENCH_WMMA_CASE(__half, 4);
       break;
     case 6:
-      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 6);
-      else BENCH_WMMA_LAUNCH(hip_bfloat16, 6);
+      BENCH_WMMA_CASE(__half, 6);
       break;
     case 8:
-      if (is_fp16) BENCH_WMMA_LAUNCH(__half, 8);
-      else BENCH_WMMA_LAUNCH(hip_bfloat16, 8);
+      BENCH_WMMA_CASE(__half, 8);
       break;
     default:
       break;
