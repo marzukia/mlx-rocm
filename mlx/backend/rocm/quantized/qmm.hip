@@ -3449,11 +3449,11 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
   const int Kp = K * BITS / 32;        // uint32 per weight row
   const int Kg = K / GROUP_SIZE;       // quant groups per row
 
-  __shared__ hip_bfloat16 sX[BM][BK];
-  __shared__ hip_bfloat16 sB[BK][BN];
+  __shared__ T sX[BM][BK];
+  __shared__ T sB[BK][BN];
   __shared__ float sC[BM][BN];
-  using frag_a   = rocwmma::fragment<rocwmma::matrix_a,   WM, WN, WK, hip_bfloat16, rocwmma::row_major>;
-  using frag_b   = rocwmma::fragment<rocwmma::matrix_b,   WM, WN, WK, hip_bfloat16, rocwmma::row_major>;
+  using frag_a   = rocwmma::fragment<rocwmma::matrix_a,   WM, WN, WK, T, rocwmma::row_major>;
+  using frag_b   = rocwmma::fragment<rocwmma::matrix_b,   WM, WN, WK, T, rocwmma::row_major>;
   using frag_acc = rocwmma::fragment<rocwmma::accumulator, WM, WN, WK, float>;
 
   for (int m0 = blockIdx.x * BM; m0 < M; m0 += gridDim.x * BM) {
@@ -3493,7 +3493,7 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
               const uint64_t w64 = uint64_t(wl[idx2]) |
                   (uint64_t((idx2 + 1 < BK * 6 / 32) ? wl[idx2 + 1] : 0u) << 32);
               const uint32_t q = uint32_t(w64 >> off) & 0x3Fu;
-              sB[k][col] = static_cast<hip_bfloat16>(float(q) * scl + bia);
+              sB[k][col] = static_cast<T>(float(q) * scl + bia);
             }
           } else {
             constexpr int WPER = 32 / BITS;
@@ -3509,7 +3509,7 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
                 #pragma unroll
                 for (int j = 0; j < WPER; ++j) {
                   const int k = (u * 4 + q) * WPER + j;
-                  sB[k][col] = static_cast<hip_bfloat16>(
+                  sB[k][col] = static_cast<T>(
                       float((wd >> (BITS * j)) & QM) * scl + bia);
                 }
               }
@@ -3517,7 +3517,7 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
           }
         } else {
           #pragma unroll
-          for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<hip_bfloat16>(0.0f);
+          for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
         }
       }
       __syncthreads();
@@ -3699,8 +3699,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     const bool want_wmma = (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
-        x.dtype() == bfloat16 && scales.dtype() == bfloat16 &&
-        (!biases.has_value() || biases->dtype() == bfloat16) &&
+        (x.dtype() == bfloat16 || x.dtype() == float16) &&
+        scales.dtype() == x.dtype() &&
+        (!biases.has_value() || biases->dtype() == x.dtype()) &&
         batch_count == 1 && x_batch_count == 1 && w_batch_count == 1 &&
         Mrun >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
@@ -3711,19 +3712,35 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       dim3 block(128, 1, 1);
       dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
+      const bool is_fp16 = x.dtype() == float16;
       auto launch = [&](auto bits_tag, auto hb_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
         constexpr bool HB = decltype(hb_tag)::value;
-        enc.add_kernel_node(
-            &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
-            grid, block, 0u,
-            gpu_ptr<const hip_bfloat16>(xrun),
-            gpu_ptr<const uint32_t>(w),
-            gpu_ptr<const hip_bfloat16>(scales),
-            static_cast<const hip_bfloat16*>(
-                hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
-            gpu_ptr<hip_bfloat16>(outrun),
-            Mrun, N, K);
+        if (is_fp16) {
+          // uplift v1.6 leg 2.1: fp16-scale 4-bit faces run the fused WMMA
+          // path (previously bf16-only gate -> dequant->fp16->GEMM fallback).
+          enc.add_kernel_node(
+              &rocm::qmm_wmma_dense_kernel<__half, __half, BITS, 64, HB>,
+              grid, block, 0u,
+              gpu_ptr<const __half>(xrun),
+              gpu_ptr<const uint32_t>(w),
+              gpu_ptr<const __half>(scales),
+              static_cast<const __half*>(
+                  hb ? gpu_ptr<const __half>(*biases) : nullptr),
+              gpu_ptr<__half>(outrun),
+              Mrun, N, K);
+        } else {
+          enc.add_kernel_node(
+              &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
+              grid, block, 0u,
+              gpu_ptr<const hip_bfloat16>(xrun),
+              gpu_ptr<const uint32_t>(w),
+              gpu_ptr<const hip_bfloat16>(scales),
+              static_cast<const hip_bfloat16*>(
+                  hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
+              gpu_ptr<hip_bfloat16>(outrun),
+              Mrun, N, K);
+        }
       };
       auto by_bias = [&](auto bits_tag) {
         if (hb) launch(bits_tag, std::true_type{});
@@ -3738,6 +3755,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           enc.add_kernel_node(
               &rocm::qmm_canonical_slice_kernel<float>, sgrid, dim3(256, 1, 1),
               0u, gpu_ptr<const float>(outrun), gpu_ptr<float>(out), M, N);
+        } else if (out.dtype() == float16) {
+          enc.add_kernel_node(
+              &rocm::qmm_canonical_slice_kernel<__half>, sgrid, dim3(256, 1, 1),
+              0u, gpu_ptr<const __half>(outrun), gpu_ptr<__half>(out), M, N);
         } else {
           enc.add_kernel_node(
               &rocm::qmm_canonical_slice_kernel<hip_bfloat16>, sgrid,
