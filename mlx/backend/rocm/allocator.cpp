@@ -576,15 +576,20 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
               std::fprintf(
                   stderr,
                   "[malloc-fail] size=%zu active=%zu cache=%zu cap=%zu\n",
-                  size, get_active_memory(), get_cache_memory(),
+                  size,
+                  get_active_memory(),
+                  get_cache_memory(),
                   static_cast<size_t>(total_memory_ * 0.85));
             if (std::getenv("MLX_ROCM_MALLOC_DEBUG") != nullptr) {
               size_t freeb = 0, totalb = 0;
               hipMemGetInfo(&freeb, &totalb);
-              std::fprintf(stderr,
-                          "[malloc-fail] hipMemGetInfo free=%zu total=%zu "
-                          "last_err=%d\n",
-                          freeb, totalb, (int)hipGetLastError());
+              std::fprintf(
+                  stderr,
+                  "[malloc-fail] hipMemGetInfo free=%zu total=%zu "
+                  "last_err=%d\n",
+                  freeb,
+                  totalb,
+                  (int)hipGetLastError());
             }
             throw std::runtime_error(
                 "[malloc_async] Unable to allocate " + std::to_string(size) +
