@@ -3816,8 +3816,14 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       const char* e = std::getenv("MLX_ROCM_QMM_FP8");
       return !e || (e[0] == '1' && e[1] == '\0');
     }();
-    if (fp8_path_on && (mode_ == QuantizationMode::Affine) &&
-        (x.dtype() == bfloat16 || x.dtype() == float16) &&
+    // Per-dtype policy (12-10, op bar: no net-negative face in the branch):
+    // bf16 x takes the fp8 prefill path (the e4b/bf16 faces win: gemma4
+    // 33.3 -> 48.4, nemotron 28.7 -> 41.7). fp16 x does NOT take it - the
+    // 4 fp16 faces measured SLOWER on fp8 than the cached dequant GEMM
+    // (llama32 44.4 -> 30.2, mistral 47.5 -> 30.9, llama31 61.1 -> 45.4;
+    // qwen35 9.5 -> 10.0 small gain, falls to the leg-1 baseline) - fp16 x
+    // falls through to the cached dequant path where they win.
+    if (fp8_path_on && (mode_ == QuantizationMode::Affine) && (x.dtype() == bfloat16) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(
