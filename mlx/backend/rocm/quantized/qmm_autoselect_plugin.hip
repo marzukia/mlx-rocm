@@ -34,7 +34,7 @@
 
 // C ABI in the main lib (qmm.hip): arm 0 = WMMA op, arm 1 = dequant op.
 extern "C" int mlx_bench_prefill_arm(
-    void* device, int arm,
+    void* device, void* stream, int arm,
     const void* x, const void* w, const void* scales, const void* bias,
     int Mrun, int N, int K, int bits, int group_size, int transpose,
     int has_bias, int is_fp16);
@@ -77,7 +77,7 @@ std::mutex& qmm_prefill_choice_mutex() {
 // MAIN-LIB production ops through the C ABI wrapper (the plugin itself carries
 // no kernels - see the header note above).
 bool qmm_prefill_bench_wmma(
-    void* device, const void* x_ptr, const void* w_ptr,
+    void* device, void* stream, const void* x_ptr, const void* w_ptr,
     const void* s_ptr, const void* bias_ptr,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
@@ -85,7 +85,7 @@ bool qmm_prefill_bench_wmma(
     float best = 1e30f;
     for (int i = 0; i < 4; i++) {
       auto t0 = std::chrono::steady_clock::now();
-      mlx_bench_prefill_arm(device, arm, x_ptr, w_ptr, s_ptr, bias_ptr,
+      mlx_bench_prefill_arm(device, stream, arm, x_ptr, w_ptr, s_ptr, bias_ptr,
                            Mrun, N, K, bits, group_size,
                            transpose ? 1 : 0, has_bias ? 1 : 0,
                            is_fp16 ? 1 : 0);
@@ -109,9 +109,9 @@ bool qmm_prefill_bench_wmma(
 // C ABI entry point - called by the dlopen shim in qmm.hip. Returns > 0 for
 // the WMMA arm, <= 0 for the dequant arm (including all failure modes).
 extern "C" int mlx_qmm_autoselect_select(
-    void* device, const void* x, const void* w, const void* scales,
-    const void* biases, int Mrun, int N, int K, int bits, int group_size,
-    int transpose, int has_bias, int is_fp16) {
+    void* device, void* stream, const void* x, const void* w,
+    const void* scales, const void* biases, int Mrun, int N, int K, int bits,
+    int group_size, int transpose, int has_bias, int is_fp16) {
   static const int force = [] {
     const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
     if (e) {
@@ -128,7 +128,7 @@ extern "C" int mlx_qmm_autoselect_select(
   auto it = m.find(key);
   if (it != m.end()) return it->second ? 1 : 0;
   bool use_wmma = qmm_prefill_bench_wmma(
-      device, x, w, scales, biases, Mrun, N, K, bits, group_size,
+      device, stream, x, w, scales, biases, Mrun, N, K, bits, group_size,
       transpose != 0, has_bias != 0, is_fp16 != 0);
   m.emplace(key, use_wmma);
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)

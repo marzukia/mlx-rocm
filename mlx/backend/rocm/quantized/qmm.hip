@@ -3448,12 +3448,12 @@ static std::mutex& qmm_prefill_cache_lock() {
 // dlopen the auto-select plugin, run one selection, dlclose immediately.
 // Returns false (the dequant arm, the pre-2.1 fail-safe) on any failure.
 static bool run_qmm_autoselect_select(
-    rocm::Device& d, const array& x, const array& w,
+    Stream& s, rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
   using SelectFn = int (*)(
-      void*, const void*, const void*, const void*, const void*,
+      void*, void*, const void*, const void*, const void*, const void*,
       int, int, int, int, int, int, int, int);
   bool choice = false;
   void* handle = dlopen("libmlx_qmm_autoselect.so", RTLD_NOW);
@@ -3477,7 +3477,7 @@ static bool run_qmm_autoselect_select(
         dlsym(handle, "mlx_qmm_autoselect_select"));
     if (select)
       choice = select(
-          &d, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
+          &d, &s, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
           has_bias ? gpu_ptr<void>(*biases) : nullptr,
           Mrun, N, K, bits, group_size, transpose ? 1 : 0,
           has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
@@ -3495,33 +3495,45 @@ static std::atomic<int> g_qmm_bench_arm{-1};
 // its own kernels (kernel-image residency is the 8B-decode cost, 12-11 state
 // table); it measures the production arms through this wrapper.
 extern "C" int mlx_bench_prefill_arm(
-    void* device, int arm,
+    void* device, void* stream, int arm,
     const void* x, const void* w, const void* scales, const void* bias,
     int Mrun, int N, int K, int bits, int group_size, int transpose,
     int has_bias, int is_fp16) {
   auto& d = *static_cast<rocm::Device*>(device);
-  QuantizedMatmul op(default_stream(d), group_size, bits,
-                     QuantizationMode::Affine, transpose != 0);
+  auto& s = *static_cast<Stream*>(stream);
+  QuantizedMatmul op(s, group_size, bits, QuantizationMode::Affine,
+                     transpose != 0);
   Dtype dt = is_fp16 ? float16 : bfloat16;
   // non-owning wraps (empty deleter): the raw buffers are the model's
   static const std::function<void(void*)> nofree = [](void*) {};
-  array xw(const_cast<void*>(x), std::vector<int64_t>{Mrun, K}, dt, nofree);
+  Shape xshape;
+  xshape.push_back(Mrun);
+  xshape.push_back(K);
+  array xw(const_cast<void*>(x), xshape, dt, nofree);
   int64_t wrows = transpose ? N : K;
   int64_t wcols = (transpose ? K : N) * bits / 8;
-  array ww(const_cast<void*>(w), std::vector<int64_t>{wrows, wcols}, uint8,
-           nofree);
+  Shape wshape;
+  wshape.push_back(wrows);
+  wshape.push_back(wcols);
+  array ww(const_cast<void*>(w), wshape, uint8, nofree);
   int64_t srows = transpose ? N : K;
   int64_t scols = (transpose ? K : N) / group_size;
-  array sw(const_cast<void*>(scales), std::vector<int64_t>{srows, scols}, dt,
-           nofree);
+  Shape sshape;
+  sshape.push_back(srows);
+  sshape.push_back(scols);
+  array sw(const_cast<void*>(scales), sshape, dt, nofree);
   std::vector<array> inputs{xw, ww, sw};
   if (has_bias)
-    inputs.push_back(array(const_cast<void*>(bias),
-                          std::vector<int64_t>{srows, scols}, dt, nofree));
-  array out(std::vector<int64_t>{Mrun, N}, dt);
+    inputs.push_back(array(const_cast<void*>(bias), sshape, dt, nofree));
+  Shape outshape;
+  outshape.push_back(Mrun);
+  outshape.push_back(N);
+  array out(outshape, dt);
+  auto& enc = d.get_command_encoder(s);
   g_qmm_bench_arm.store(arm, std::memory_order_relaxed);
   op.eval_gpu(inputs, out);
-  d.synchronize();
+  enc.maybe_commit();
+  enc.synchronize();
   g_qmm_bench_arm.store(-1, std::memory_order_relaxed);
   return 0;
 }
@@ -3538,7 +3550,7 @@ extern "C" int mlx_bench_prefill_arm(
 // per model; the load is a one-time prefill cost, not a decode cost).
 // Load/resolve failure fails safe to the dequant arm (the pre-2.1 path).
 bool qmm_prefill_use_wmma(
-    rocm::Device& d, const array& x, const array& w,
+    Stream& s, rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
@@ -3561,7 +3573,7 @@ bool qmm_prefill_use_wmma(
     auto it = c.find(key);
     if (it != c.end()) return it->second;
     bool choice = run_qmm_autoselect_select(
-        d, x, w, scales, biases, Mrun, N, K, bits, group_size,
+        s, d, x, w, scales, biases, Mrun, N, K, bits, group_size,
         transpose, has_bias, is_fp16);
     c.emplace(key, choice);
     return choice;
@@ -3739,7 +3751,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         // card (auto-selected by first-call benchmark, see the block above).
         (Mrun < 64 ||
          qmm_prefill_use_wmma(
-             d, xrun, w, scales, biases, Mrun, N, K, bits_, group_size_,
+             s, d, xrun, w, scales, biases, Mrun, N, K, bits_, group_size_,
              transpose_, biases.has_value(), xrun.dtype() == float16))) {
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
