@@ -23,10 +23,6 @@
 #include "mlx/backend/rocm/kernel_utils.hpp"
 #include "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
 
-namespace rocm {
-#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
-} // namespace rocm
-
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_fp16.h>
 #include <hip/hip_fp8.h>
@@ -40,6 +36,9 @@ namespace rocm {
 #include <mutex>
 
 namespace mlx::core {
+namespace rocm {
+#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
+} // namespace rocm
 namespace {
 
 // The prefill (Mrun >= 64) path auto-selection. The fused WMMA dense GEMM and
