@@ -273,5 +273,6 @@ bool qmm_prefill_use_wmma(
         stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s\n",
         Mrun, N, K, bits, use_wmma ? "WMMA" : "DEQUANT");
   return use_wmma;
+}
 
 } // namespace mlx::core

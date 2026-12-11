@@ -3435,7 +3435,7 @@ bool qmm_prefill_use_wmma(
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16);
-}
+
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
   auto& d = rocm::device(s.device);
