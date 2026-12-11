@@ -3477,7 +3477,8 @@ static bool run_qmm_autoselect_select(
         dlsym(handle, "mlx_qmm_autoselect_select"));
     if (select)
       choice = select(
-          &d, &s, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
+          &d, const_cast<Stream*>(&s), gpu_ptr<void>(x),
+          gpu_ptr<void>(w), gpu_ptr<void>(scales),
           has_bias ? gpu_ptr<void>(*biases) : nullptr,
           Mrun, N, K, bits, group_size, transpose ? 1 : 0,
           has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
