@@ -264,7 +264,7 @@ add_custom_command(
 add_custom_target(mlx_qmm_autoselect_kernels DEPENDS ${PLUGIN_LIB})
 add_library(mlx_qmm_autoselect SHARED ${PLUGIN_LIB})
 add_dependencies(mlx_qmm_autoselect mlx_qmm_autoselect_kernels)
-set_target_properties(mlx_qmm_autoselect PROPERTIES PREFIX "lib")
+set_target_properties(mlx_qmm_autoselect PROPERTIES LINKER_LANGUAGE CXX)
 target_link_libraries(
   mlx_qmm_autoselect PRIVATE mlx ${AMDHIP64_LIB} ${ROCBLAS_LIB} ${HIPRTC_LIB}
                              ${HIPBLASLT_LIB})
