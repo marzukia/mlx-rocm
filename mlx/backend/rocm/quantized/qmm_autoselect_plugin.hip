@@ -1,28 +1,27 @@
 // Copyright © 2025 Apple Inc.
 
-// uplift v1.6 prefill (Mrun >= 64) path auto-selection - in its own
-// translation unit (12-11, 8B-decode regression fix). The block previously
-// lived at file scope in qmm.hip; its first-call bench machinery (hip side
-// stream + events, hipBLASLt/rocBLAS arm launches, the choice map + mutex)
-// recompiled the qmm hot TU and bloated the host dispatch (241 host-side
-// functions differ vs the v1.8 build, eval_gpu +~1.1%) while the 1131/1131
-// decode device kernels stayed byte-identical - the 8B decode -10% (21.5 vs
-// the 23.9 class, bench exonerated: on = off) was host codegen. Relocating
-// it here restores the qmm.o host dispatch to the v1.8 class; the
-// auto-decision itself is unchanged. The WMMA kernel definition and the
-// dequant packed kernel are shared headers (qmm_wmma_kernel.hip,
-// dequant_packed_kernel.hip) so both TUs launch them.
+// uplift v1.6 prefill (Mrun >= 64) path auto-selection - a dlopen'd PLUGIN
+// (12-11, 8B-decode regression fix, probe-verified). The first-call bench
+// machinery (hip side stream + events, hipBLASLt/rocBLAS arm launches, the
+// choice map + mutex) and its WMMA/dequant kernel copies must NOT live in the
+// main libmlx.so: probe 12-11 (same window, box healthy) - main lib with the
+// auto-select code = 21.5 decode (the -10% class), main lib without it =
+// 23.9 decode + 2/2 pin match (the v1.8 class). The code's PRESENCE in the
+// library is the cost (moving it between objects in the same .so changed
+// nothing: 21.52 = 21.52). The plugin is dlopen'd lazily on the first prefill
+// (Mrun >= 64) by the shim in qmm.hip; the decode dispatch (Mrun < 64) never
+// touches it. A plugin load/resolve failure fails safe to the dequant arm.
+//
+// The WMMA kernel definition and the dequant packed kernel are shared headers
+// (qmm_wmma_kernel.hip, dequant_packed_kernel.hip); the plugin carries its own
+// compiled copies, so the main lib keeps exactly the v1.8 kernel set.
 
-#include "mlx/backend/gpu/copy.h"
-#include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/gemms/naive_gemm.h"
 #include "mlx/backend/rocm/gemms/hipblaslt_gemm.h"
 #include "mlx/backend/rocm/gemms/rocblas_gemm.h"
 #include "mlx/backend/rocm/kernel_utils.hpp"
-#include "mlx/backend/rocm/quantized/quantized.h"
 #include "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
-#include "mlx/primitives.h"
 
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_fp16.h>
@@ -32,30 +31,23 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstring>
 #include <map>
 #include <mutex>
-#include <optional>
 
-namespace mlx::core {
+namespace {
 
-namespace rocm {
-#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
-} // namespace rocm
-
-
-// ---------------------------------------------------------------------------
-// uplift v1.6 (12-10, op bar: generic, not battery-fit): prefill (Mrun >= 64)
-// path auto-selection. The fused WMMA dense GEMM and the dequant->rocBLAS
-// GEMM are shape-dependent winners on this card (measured 12-10, same dtype
-// class: WMMA wins gemma4/nemotron/qwen35 prefill, loses llama32/mistral/
-// llama31 - no static per-dtype or per-M policy can split them). First call
-// per (M, N, K, bits, dtype, bias) key: benchmark both arms on a side stream
-// with the real input (1 warmup + 3 timed, hip events, min), cache the winner
-// for the session. Env: MLX_ROCM_QMM_PREFILL_PATH = 1 force WMMA, = 2 force
-// dequant, unset = auto (default). Decode (Mrun < 64) is untouched (T4 row
-// invariance + the 2.2 qmv_wide class stand). A benchmark failure fails safe
-// to the dequant arm (the pre-2.1 path).
-// ---------------------------------------------------------------------------
+// The prefill (Mrun >= 64) path auto-selection. The fused WMMA dense GEMM and
+// the dequant->rocBLAS GEMM are shape-dependent winners on this card
+// (measured 12-10, same dtype class: WMMA wins gemma4/nemotron/qwen35
+// prefill, loses llama32/mistral/llama31 - no static per-dtype or per-M
+// policy can split them). First call per (M, N, K, bits, dtype, bias) key:
+// benchmark both arms on a side stream with the real input (1 warmup + 3
+// timed, hip events, min), cache the winner for the session. Env:
+// MLX_ROCM_QMM_PREFILL_PATH = 1 force WMMA, = 2 force dequant, unset = auto
+// (default). Decode (Mrun < 64) is untouched (T4 row invariance + the 2.2
+// qmv_wide class stand). A benchmark failure fails safe to the dequant arm
+// (the pre-2.1 path).
 struct QmmPrefillKey {
   int m, n, k, bits, dtype, hb;
   bool operator<(const QmmPrefillKey& o) const {
@@ -67,23 +59,21 @@ struct QmmPrefillKey {
     return hb < o.hb;
   }
 };
-static std::map<QmmPrefillKey, bool>& qmm_prefill_choice_map() {
+std::map<QmmPrefillKey, bool>& qmm_prefill_choice_map() {
   static std::map<QmmPrefillKey, bool> m;
   return m;
 }
-static std::mutex& qmm_prefill_choice_mutex() {
+std::mutex& qmm_prefill_choice_mutex() {
   static std::mutex m;
   return m;
 }
-static bool qmm_prefill_bench_wmma(
-    rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
+
+// Benchmark both arms on a side stream with the real (raw) input pointers.
+bool qmm_prefill_bench_wmma(
+    rocm::Device& d, const void* x_ptr, const void* w_ptr,
+    const void* s_ptr, const void* bias_ptr,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
-  const void* x_ptr = gpu_ptr<void>(x);
-  const void* w_ptr = gpu_ptr<void>(w);
-  const void* s_ptr = gpu_ptr<void>(scales);
-  const void* bias_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
   int dequant_rows = transpose ? N : K;
   int dequant_cols = transpose ? K : N;
 
@@ -102,30 +92,30 @@ static bool qmm_prefill_bench_wmma(
 
   dim3 wgrid((Mrun + 63) / 64, (N + 127) / 128, 1);
   dim3 wblock(128, 1, 1);
-  size_t pack_size = w.size() / (8 / bits);
+  size_t pack_size = size_t(dequant_rows) * K * bits / 32;
   dim3 dgrid((pack_size + 255) / 256, 1, 1);
   dim3 dblock(256, 1, 1);
 
-#define BENCH_WMMA_LAUNCH(TT, BITS, HB)                 \
-hipLaunchKernelGGL(                                  \
-    ((rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>)), wgrid, wblock, \
-    0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr, \
-    (const TT*)s_ptr, \
-    (HB ? (const TT*)bias_ptr : (const TT*)nullptr), \
-    (TT*)out_scratch, Mrun, N, K)
-#define BENCH_WMMA_CASE(TT, BITS)                     \
-if (has_bias) {                                    \
-  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, true);  \
-  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, true); \
-} else {                                           \
-  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, false); \
-  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, false); \
-}
-#define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
-hipLaunchKernelGGL(                                  \
-    ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
-    (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
-    (TT*)wq_scratch, w.size(), group_size)
+#define BENCH_WMMA_LAUNCH(TT, BITS, HB)                     \
+  hipLaunchKernelGGL(                                     \
+      ((rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>)), wgrid, wblock, \
+      0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr,    \
+      (const TT*)s_ptr,                                   \
+      (HB ? (const TT*)bias_ptr : (const TT*)nullptr),    \
+      (TT*)out_scratch, Mrun, N, K)
+#define BENCH_WMMA_CASE(TT, BITS)                         \
+  if (has_bias) {                                        \
+    if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, true);      \
+    else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, true);    \
+  } else {                                               \
+    if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, false);     \
+    else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, false);   \
+  }
+#define BENCH_DEQUANT_LAUNCH(TT, BITS)                   \
+  hipLaunchKernelGGL(                                   \
+      ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, \
+      bs, (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr,      \
+      (TT*)wq_scratch, size_t(dequant_rows) * dequant_cols, group_size)
   auto run_wmma_arm = [&]() {
     switch (bits) {
     case 4:
@@ -237,18 +227,21 @@ hipLaunchKernelGGL(                                  \
   hipStreamSynchronize(bs);
   hipStreamDestroy(bs);
   // Deterministic tie-break (12-11 determinism bar): the near-parity arms
-  // flip on timing noise between runs. WMMA is chosen only when it beats
-  // dequant by more than the margin band; inside the band take the pre-2.1
-  // path (dequant) - stable per shape, bit-identical to the v1.8 class.
-  // Consistent winners (margin >= the band) are unaffected.
+  // flip on timing noise between runs. Inside the margin band take the arm
+  // the v1.8 static policy runs on the 4-bit prefill faces - WMMA (the
+  // pin-compatible arm: the v1.8 pin was staged on the 2.1 static WMMA
+  // policy, probe-verified 2/2 pin match). Dequant wins only when it is
+  // faster by more than the band (the 12-10 measured winners).
   constexpr float kSelMarginBand = 0.03f;
-  return t_wmma * (1.0f + kSelMarginBand) < t_deq;
+  return t_wmma <= t_deq * (1.0f + kSelMarginBand);
 }
-bool qmm_prefill_use_wmma(
-    rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
-    int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16) {
+
+// C ABI entry point - called by the dlopen shim in qmm.hip. Returns > 0 for
+// the WMMA arm, <= 0 for the dequant arm (including all failure modes).
+extern "C" int mlx_qmm_autoselect_select(
+    void* device, const void* x, const void* w, const void* scales,
+    const void* biases, int Mrun, int N, int K, int bits, int group_size,
+    int transpose, int has_bias, int is_fp16) {
   static const int force = [] {
     const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
     if (e) {
@@ -257,22 +250,23 @@ bool qmm_prefill_use_wmma(
     }
     return 0;
   }();
-  if (force == 1) return true;
-  if (force == 2) return false;
+  if (force == 1) return 1;
+  if (force == 2) return 0;
+  auto& d = *static_cast<rocm::Device*>(device);
   QmmPrefillKey key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
   std::lock_guard<std::mutex> lock(qmm_prefill_choice_mutex());
   auto& m = qmm_prefill_choice_map();
   auto it = m.find(key);
-  if (it != m.end()) return it->second;
+  if (it != m.end()) return it->second ? 1 : 0;
   bool use_wmma = qmm_prefill_bench_wmma(
-      d, x, w, scales, biases, Mrun, N, K, bits, group_size, transpose,
-      has_bias, is_fp16);
+      d, x, w, scales, biases, Mrun, N, K, bits, group_size,
+      transpose != 0, has_bias != 0, is_fp16 != 0);
   m.emplace(key, use_wmma);
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
     std::fprintf(
         stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s\n",
         Mrun, N, K, bits, use_wmma ? "WMMA" : "DEQUANT");
-  return use_wmma;
+  return use_wmma ? 1 : 0;
 }
 
-} // namespace mlx::core
+} // namespace

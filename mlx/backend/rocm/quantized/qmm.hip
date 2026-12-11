@@ -36,6 +36,7 @@
 #else
 #define ROCM_HAS_WMMA 0
 #endif
+#include <dlfcn.h>
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
@@ -3426,15 +3427,57 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 
 // The prefill (Mrun >= 64) path auto-selection (first-call side-stream bench,
 // session cache, MLX_ROCM_QMM_PREFILL_PATH / MLX_ROCM_QMM_PATH_TRACE env)
-// lives in its own translation unit - qmm_auto_select.hip (12-11: keeping the
-// bench machinery out of this hot TU restores the host dispatch to the v1.8
-// class; the 8B-decode -10% regression was host codegen, 1131/1131 decode
-// kernels byte-identical).
+// lives in a dlopen'd plugin (libmlx_qmm_autoselect.so) - 12-11, probe-
+// verified: the bench machinery's PRESENCE in the main libmlx.so is the
+// 8B-decode -10% (21.5 vs 23.9 same window; main lib without it = 23.9 +
+// 2/2 pin match). The plugin is loaded lazily on the first prefill; the
+// decode dispatch (Mrun < 64) never touches it. Load/resolve failure fails
+// safe to the dequant arm (the pre-2.1 path).
 bool qmm_prefill_use_wmma(
     rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16);
+    bool has_bias, bool is_fp16) {
+  using SelectFn = int (*)(
+      void*, const void*, const void*, const void*, const void*,
+      int, int, int, int, int, int, int, int);
+  struct Shim {
+    void* handle = nullptr;
+    SelectFn select = nullptr;
+    bool tried = false;
+    bool load() {
+      tried = true;
+      handle = dlopen("libmlx_qmm_autoselect.so", RTLD_NOW);
+      if (!handle) {
+        // no rpath on libmlx.so - fall back to the directory of this library
+        // (the plugin installs alongside it)
+        Dl_info info;
+        if (dladdr((void*)qmm_prefill_use_wmma, &info) && info.dli_fname) {
+          char path[4096];
+          std::snprintf(path, sizeof(path), "%s", info.dli_fname);
+          char* slash = std::strrchr(path, '/');
+          if (slash) {
+            std::snprintf(slash + 1, sizeof(path) - (slash + 1 - path),
+                          "libmlx_qmm_autoselect.so");
+            handle = dlopen(path, RTLD_NOW);
+          }
+        }
+      }
+      if (handle)
+        select = reinterpret_cast<SelectFn>(
+            dlsym(handle, "mlx_qmm_autoselect_select"));
+      return select != nullptr;
+    }
+  };
+  static Shim shim;
+  if (!shim.select && !shim.tried) shim.load();
+  if (!shim.select) return false; // fail-safe: dequant
+  return shim.select(
+             &d, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
+             has_bias ? gpu_ptr<void>(*biases) : nullptr,
+             Mrun, N, K, bits, group_size, transpose ? 1 : 0,
+             has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
+}
 
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
