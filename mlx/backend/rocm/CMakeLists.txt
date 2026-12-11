@@ -236,7 +236,6 @@ add_custom_command(
 
 add_custom_target(mlx_rocm_kernels_lib DEPENDS ${HIP_STATIC_LIB})
 
-
 # Add C++ sources directly to mlx target
 target_sources(
   mlx
