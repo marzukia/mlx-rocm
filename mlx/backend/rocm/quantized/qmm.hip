@@ -3524,7 +3524,7 @@ bool qmm_prefill_use_wmma(
     c.emplace(key, choice);
     return choice;
   }
-
+}
 
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
