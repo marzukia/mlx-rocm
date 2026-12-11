@@ -236,39 +236,6 @@ add_custom_command(
 
 add_custom_target(mlx_rocm_kernels_lib DEPENDS ${HIP_STATIC_LIB})
 
-# ---------------------------------------------------------------------------
-# Prefill auto-select plugin (12-11): the first-call bench machinery is kept
-# OUT of the main libmlx.so (probe-verified: its presence in the main lib is
-# the 8B-decode -10%; out of the lib = 23.9 class + 2/2 pin match). dlopen'd
-# lazily on the first prefill by the shim in qmm.hip; the decode dispatch
-# never touches it. The plugin carries its own compiled copies of the WMMA
-# dense kernel + the dequant packed kernel (shared headers), so the main lib
-# keeps exactly the v1.8 kernel set.
-set(PLUGIN_SRC ${CMAKE_CURRENT_SOURCE_DIR}/quantized/qmm_autoselect_plugin.hip)
-set(PLUGIN_OBJ ${CMAKE_CURRENT_BINARY_DIR}/hip_objs/quantized/qmm_autoselect_plugin.o)
-set(PLUGIN_LIB ${CMAKE_CURRENT_BINARY_DIR}/libmlx_qmm_autoselect_kernels.a)
-file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/hip_objs/quantized)
-add_custom_command(
-  OUTPUT ${PLUGIN_OBJ}
-  COMMAND ${_hip_launcher} ${CMAKE_HIP_COMPILER} -c ${PLUGIN_SRC} -o ${PLUGIN_OBJ}
-          -fPIC -DMLX_USE_ROCM ${HIP_ARCH_FLAGS} ${HIP_INCLUDE_FLAGS} -std=c++20
-  DEPENDS ${PLUGIN_SRC}
-  COMMENT "Compiling auto-select plugin ${PLUGIN_SRC}"
-  VERBATIM)
-add_custom_command(
-  OUTPUT ${PLUGIN_LIB}
-  COMMAND ${CMAKE_AR} rcs ${PLUGIN_LIB} ${PLUGIN_OBJ}
-  DEPENDS ${PLUGIN_OBJ}
-  COMMENT "Creating auto-select plugin archive"
-  VERBATIM)
-add_custom_target(mlx_qmm_autoselect_kernels DEPENDS ${PLUGIN_LIB})
-add_library(mlx_qmm_autoselect SHARED ${PLUGIN_LIB})
-add_dependencies(mlx_qmm_autoselect mlx_qmm_autoselect_kernels)
-set_target_properties(mlx_qmm_autoselect PROPERTIES LINKER_LANGUAGE CXX)
-target_link_libraries(
-  mlx_qmm_autoselect PRIVATE mlx ${AMDHIP64_LIB} ${ROCBLAS_LIB} ${HIPRTC_LIB}
-                             ${HIPBLASLT_LIB})
-install(TARGETS mlx_qmm_autoselect LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
 
 # Add C++ sources directly to mlx target
 target_sources(

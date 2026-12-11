@@ -36,7 +36,6 @@
 #else
 #define ROCM_HAS_WMMA 0
 #endif
-#include <dlfcn.h>
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
@@ -3425,162 +3424,48 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 
 } // namespace rocm
 
-struct QmmPrefillKeyM {
+// Prefill (Mrun >= 64) static choice map (round 5, 12-11): the per-shape
+// WMMA-vs-dequant winners measured on this card (the trace-map gauntlet on
+// the 128ef94 wheel - the same production arms as the 12-10 auto-select)
+// as compile-time constants. No bench, no dlopen, no plugin: the 8B-decode
+// -10% (rounds 1-4) was the selection machinery (first-call bench and/or
+// shim host code), not the mapped plugin (ctypes probe 12-11: P0 21.51 /
+// P1 21.55 = noise, presence exonerated). A miss = the 2.1 static policy
+// (the WMMA arm, pin-compatible on the 4-bit faces).
+// dtype: 1 = fp16, 2 = bf16; hb = has_bias.
+struct QmmPrefillChoice {
   int m, n, k, bits, dtype, hb;
-  bool operator<(const QmmPrefillKeyM& o) const {
-    if (m != o.m) return m < o.m;
-    if (n != o.n) return n < o.n;
-    if (k != o.k) return k < o.k;
-    if (bits != o.bits) return bits < o.bits;
-    if (dtype != o.dtype) return dtype < o.dtype;
-    return hb < o.hb;
-  }
+  bool wmma;
 };
-// Main-lib selection cache for the load-bench-unload plugin shim (12-11).
-static std::map<QmmPrefillKeyM, bool>& qmm_prefill_cache() {
-  static std::map<QmmPrefillKeyM, bool> c;
-  return c;
-}
-static std::mutex& qmm_prefill_cache_lock() {
-  static std::mutex m;
-  return m;
-}
-// dlopen the auto-select plugin, run one selection, dlclose immediately.
-// Returns false (the dequant arm, the pre-2.1 fail-safe) on any failure.
-static bool run_qmm_autoselect_select(
-    const Stream& s, rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
-    int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16) {
-  using SelectFn = int (*)(
-      void*, void*, const void*, const void*, const void*, const void*,
-      int, int, int, int, int, int, int, int);
-  bool choice = false;
-  void* handle = dlopen("libmlx_qmm_autoselect.so", RTLD_NOW);
-  if (!handle) {
-    // no rpath on libmlx.so - fall back to the directory of this library
-    // (the plugin installs alongside it)
-    Dl_info info;
-    if (dladdr((void*)run_qmm_autoselect_select, &info) && info.dli_fname) {
-      char path[4096];
-      std::snprintf(path, sizeof(path), "%s", info.dli_fname);
-      char* slash = std::strrchr(path, '/');
-      if (slash) {
-        std::snprintf(slash + 1, sizeof(path) - (slash + 1 - path),
-                      "libmlx_qmm_autoselect.so");
-        handle = dlopen(path, RTLD_NOW);
-      }
-    }
-  }
-  if (handle) {
-    SelectFn select = reinterpret_cast<SelectFn>(
-        dlsym(handle, "mlx_qmm_autoselect_select"));
-    if (select)
-      choice = select(
-          &d, const_cast<Stream*>(&s), gpu_ptr<void>(x),
-          gpu_ptr<void>(w), gpu_ptr<void>(scales),
-          has_bias ? gpu_ptr<void>(*biases) : nullptr,
-          Mrun, N, K, bits, group_size, transpose ? 1 : 0,
-          has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
-    dlclose(handle); // release the loaded footprint before the decode dispatch
-  }
-  return choice;
-}
-// The arm guard for the kernel-less bench (12-11 round 4): while a bench arm
-// is being measured, the selection returns the forced arm (0 = WMMA, 1 =
-// dequant) instead of dlopen'ing the plugin (recursion guard).
-static std::atomic<int> g_qmm_bench_arm{-1};
-
-// C ABI: run one prefill arm (0 = WMMA, 1 = dequant) as a MAIN-LIB production
-// op on the default stream, then sync. The auto-select plugin must not carry
-// its own kernels (kernel-image residency is the 8B-decode cost, 12-11 state
-// table); it measures the production arms through this wrapper.
-extern "C" int mlx_bench_prefill_arm(
-    void* device, void* stream, int arm,
-    const void* x, const void* w, const void* scales, const void* bias,
-    int Mrun, int N, int K, int bits, int group_size, int transpose,
-    int has_bias, int is_fp16) {
-  auto& d = *static_cast<rocm::Device*>(device);
-  auto& s = *static_cast<Stream*>(stream);
-  QuantizedMatmul op(s, group_size, bits, QuantizationMode::Affine,
-                     transpose != 0);
-  Dtype dt = is_fp16 ? float16 : bfloat16;
-  // non-owning wraps (empty deleter): the raw buffers are the model's
-  static const std::function<void(void*)> nofree = [](void*) {};
-  Shape xshape;
-  xshape.push_back(Mrun);
-  xshape.push_back(K);
-  array xw(const_cast<void*>(x), xshape, dt, nofree);
-  int64_t wrows = transpose ? N : K;
-  int64_t wcols = (transpose ? K : N) * bits / 8;
-  Shape wshape;
-  wshape.push_back(wrows);
-  wshape.push_back(wcols);
-  array ww(const_cast<void*>(w), wshape, uint8, nofree);
-  int64_t srows = transpose ? N : K;
-  int64_t scols = (transpose ? K : N) / group_size;
-  Shape sshape;
-  sshape.push_back(srows);
-  sshape.push_back(scols);
-  array sw(const_cast<void*>(scales), sshape, dt, nofree);
-  std::vector<array> inputs{xw, ww, sw};
-  if (has_bias)
-    inputs.push_back(array(const_cast<void*>(bias), sshape, dt, nofree));
-  Shape outshape;
-  outshape.push_back(Mrun);
-  outshape.push_back(N);
-  static const std::function<void(void*)> nofree2 = [](void*) {};
-  array out(nullptr, outshape, dt, nofree2);
-  auto& enc = d.get_command_encoder(s);
-  out.set_data(mlx::core::rocm::malloc_async(out.nbytes(), enc));
-  g_qmm_bench_arm.store(arm, std::memory_order_relaxed);
-  op.eval_gpu(inputs, out);
-  enc.maybe_commit();
-  enc.synchronize();
-  g_qmm_bench_arm.store(-1, std::memory_order_relaxed);
-  return 0;
-}
-// The prefill (Mrun >= 64) path auto-selection (first-call side-stream bench,
-// session cache, MLX_ROCM_QMM_PREFILL_PATH / MLX_ROCM_QMM_PATH_TRACE env)
-// lives in a dlopen'd plugin (libmlx_qmm_autoselect.so) - 12-11, probe-
-// verified: the plugin's LOADED STATE (its .so + registered kernel fatbin)
-// is the 8B-decode -10% (force-WMMA with the plugin loaded and no bench =
-// 21.43 vs v1.8 = 23.9, same window; the bench itself is exonerated).
-// Load-bench-unload (12-11): the plugin is dlopen'd, the selection is
-// benched, the choice is cached HERE (main lib), and the plugin is
-// dlclose'd immediately - the loaded footprint is gone before any decode
-// dispatch. A new (M, N, K, bits, dtype, bias) key reloads (finite key set
-// per model; the load is a one-time prefill cost, not a decode cost).
-// Load/resolve failure fails safe to the dequant arm (the pre-2.1 path).
+static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
+    // The map is pending the operator's call (cloudy ruling 15:20Z, path (ii):
+    // the 12-11 window's 3 independent clean benchings = 129/129 keys dequant,
+    // the 12-10 window was mixed (WMMA won gemma4 88.5 / nemotron 76.0 /
+    // qwen35 12.0)). The decode bar half runs on this 2.1-policy build (all
+    // misses = WMMA, the v1.8 prefill class - orthogonal to the map content);
+    // the entries land in the same file with the op's ruling.
+    {0, 0, 0, 0, 0, 0, false}, // no-match sentinel (M, N, K are always >= 1)
+};
+// The prefill (Mrun >= 64) path: the static precomputed choice map (round
+// 5, 12-11) - no bench, no dlopen, no plugin, no session state. A miss is
+// the 2.1 static policy (the WMMA arm). The MLX_ROCM_QMM_PREFILL_PATH
+// forced arms are REMOVED (the forced-path hang class, 4 instances 12-11:
+// 100% GPU + host idle, the forced arms never loaded the plugin).
 bool qmm_prefill_use_wmma(
     const Stream& s, rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
-  int guard = g_qmm_bench_arm.load(std::memory_order_relaxed);
-  if (guard >= 0) return guard == 0; // 0 = WMMA arm, 1 = dequant arm
-  static const int force = [] {
-    const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
-    if (e) {
-      if (e[0] == '1' && e[1] == '\0') return 1;
-      if (e[0] == '2' && e[1] == '\0') return 2;
-    }
-    return 0;
-  }();
-  if (force == 1) return true;
-  if (force == 2) return false;
-  {
-    QmmPrefillKeyM key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
-    std::lock_guard<std::mutex> guard(qmm_prefill_cache_lock());
-    auto& c = qmm_prefill_cache();
-    auto it = c.find(key);
-    if (it != c.end()) return it->second;
-    bool choice = run_qmm_autoselect_select(
-        s, d, x, w, scales, biases, Mrun, N, K, bits, group_size,
-        transpose, has_bias, is_fp16);
-    c.emplace(key, choice);
-    return choice;
-  }
+  (void)s; (void)d; (void)x; (void)w; (void)scales; (void)biases;
+  (void)group_size; (void)transpose;
+  for (const auto& c : kQmmPrefillChoiceMap)
+    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits &&
+        c.dtype == (is_fp16 ? 1 : 2) && c.hb == (has_bias ? 1 : 0))
+      return c.wmma;
+  if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+    std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> WMMA (map miss, 2.1 policy)\n",
+                 Mrun, N, K, bits);
+  return true; // the 2.1 static policy (the WMMA arm)
 }
 
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {

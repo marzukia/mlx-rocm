@@ -1,12 +1,12 @@
 // Copyright © 2025 Apple Inc.
 
 // Shared definition of the dense fused WMMA quantized GEMM kernel, included
-// by qmm.hip (the production launch) and qmm_auto_select.hip (the first-call
-// bench arm). Extracted 12-11 so the prefill auto-selection logic can live in
-// its own translation unit without recompiling the qmm hot TU (the 8B-decode
-// host-dispatch regression class - 1131/1131 decode device kernels were
-// byte-identical between the v1.8 and 20bbad1 builds; only the host side of
-// qmm.o moved).
+// by qmm.hip (the production launch). Extracted 12-11 for the auto-select
+// TU/plugin class (since removed, round 5 - the kernel-less/plugin-less
+// static choice map); the extraction is kept (clean separation of the
+// WMMA kernel definition from the qmm hot TU - the 8B-decode host-dispatch
+// regression class: 1131/1131 decode device kernels were byte-identical
+// between the v1.8 and 20bbad1 builds; only the host side of qmm.o moved).
 
 #pragma once
 
