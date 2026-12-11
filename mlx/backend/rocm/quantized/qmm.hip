@@ -3425,6 +3425,66 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 
 } // namespace rocm
 
+struct QmmPrefillKeyM {
+  int m, n, k, bits, dtype, hb;
+  bool operator<(const QmmPrefillKeyM& o) const {
+    if (m != o.m) return m < o.m;
+    if (n != o.n) return n < o.n;
+    if (k != o.k) return k < o.k;
+    if (bits != o.bits) return bits < o.bits;
+    if (dtype != o.dtype) return dtype < o.dtype;
+    return hb < o.hb;
+  }
+};
+// Main-lib selection cache for the load-bench-unload plugin shim (12-11).
+static std::map<QmmPrefillKeyM, bool>& qmm_prefill_cache() {
+  static std::map<QmmPrefillKeyM, bool> c;
+  return c;
+}
+static std::mutex& qmm_prefill_cache_lock() {
+  static std::mutex m;
+  return m;
+}
+// dlopen the auto-select plugin, run one selection, dlclose immediately.
+// Returns false (the dequant arm, the pre-2.1 fail-safe) on any failure.
+static bool run_qmm_autoselect_select(
+    rocm::Device& d, const array& x, const array& w,
+    const array& scales, const std::optional<array>& biases,
+    int Mrun, int N, int K, int bits, int group_size, bool transpose,
+    bool has_bias, bool is_fp16) {
+  using SelectFn = int (*)(
+      void*, const void*, const void*, const void*, const void*,
+      int, int, int, int, int, int, int, int);
+  bool choice = false;
+  void* handle = dlopen("libmlx_qmm_autoselect.so", RTLD_NOW);
+  if (!handle) {
+    // no rpath on libmlx.so - fall back to the directory of this library
+    // (the plugin installs alongside it)
+    Dl_info info;
+    if (dladdr((void*)run_qmm_autoselect_select, &info) && info.dli_fname) {
+      char path[4096];
+      std::snprintf(path, sizeof(path), "%s", info.dli_fname);
+      char* slash = std::strrchr(path, '/');
+      if (slash) {
+        std::snprintf(slash + 1, sizeof(path) - (slash + 1 - path),
+                      "libmlx_qmm_autoselect.so");
+        handle = dlopen(path, RTLD_NOW);
+      }
+    }
+  }
+  if (handle) {
+    SelectFn select = reinterpret_cast<SelectFn>(
+        dlsym(handle, "mlx_qmm_autoselect_select"));
+    if (select)
+      choice = select(
+          &d, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
+          has_bias ? gpu_ptr<void>(*biases) : nullptr,
+          Mrun, N, K, bits, group_size, transpose ? 1 : 0,
+          has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
+    dlclose(handle); // release the loaded footprint before the decode dispatch
+  }
+  return choice;
+}
 // The prefill (Mrun >= 64) path auto-selection (first-call side-stream bench,
 // session cache, MLX_ROCM_QMM_PREFILL_PATH / MLX_ROCM_QMM_PATH_TRACE env)
 // lives in a dlopen'd plugin (libmlx_qmm_autoselect.so) - 12-11, probe-
@@ -3452,64 +3512,19 @@ bool qmm_prefill_use_wmma(
   }();
   if (force == 1) return true;
   if (force == 2) return false;
-  struct Key {
-    int m, n, k, bits, dtype, hb;
-    bool operator<(const Key& o) const {
-      if (m != o.m) return m < o.m;
-      if (n != o.n) return n < o.n;
-      if (k != o.k) return k < o.k;
-      if (bits != o.bits) return bits < o.bits;
-      if (dtype != o.dtype) return dtype < o.dtype;
-      return hb < o.hb;
-    }
-  };
-  static std::map<Key, bool>& cache() {
-    static std::map<Key, bool> c;
-    return c;
+  {
+    QmmPrefillKeyM key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
+    std::lock_guard<std::mutex> guard(qmm_prefill_cache_lock());
+    auto& c = qmm_prefill_cache();
+    auto it = c.find(key);
+    if (it != c.end()) return it->second;
+    bool choice = run_qmm_autoselect_select(
+        d, x, w, scales, biases, Mrun, N, K, bits, group_size,
+        transpose, has_bias, is_fp16);
+    c.emplace(key, choice);
+    return choice;
   }
-  static std::mutex& lock() {
-    static std::mutex m;
-    return m;
-  }
-  Key key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
-  std::lock_guard<std::mutex> guard(lock());
-  auto& c = cache();
-  auto it = c.find(key);
-  if (it != c.end()) return it->second;
-  using SelectFn = int (*)(
-      void*, const void*, const void*, const void*, const void*,
-      int, int, int, int, int, int, int, int);
-  bool choice = false; // fail-safe: dequant
-  void* handle = dlopen("libmlx_qmm_autoselect.so", RTLD_NOW);
-  if (!handle) {
-    // no rpath on libmlx.so - fall back to the directory of this library
-    // (the plugin installs alongside it)
-    Dl_info info;
-    if (dladdr((void*)qmm_prefill_use_wmma, &info) && info.dli_fname) {
-      char path[4096];
-      std::snprintf(path, sizeof(path), "%s", info.dli_fname);
-      char* slash = std::strrchr(path, '/');
-      if (slash) {
-        std::snprintf(slash + 1, sizeof(path) - (slash + 1 - path),
-                      "libmlx_qmm_autoselect.so");
-        handle = dlopen(path, RTLD_NOW);
-      }
-    }
-  }
-  if (handle) {
-    SelectFn select = reinterpret_cast<SelectFn>(
-        dlsym(handle, "mlx_qmm_autoselect_select"));
-    if (select)
-      choice = select(
-          &d, gpu_ptr<void>(x), gpu_ptr<void>(w), gpu_ptr<void>(scales),
-          has_bias ? gpu_ptr<void>(*biases) : nullptr,
-          Mrun, N, K, bits, group_size, transpose ? 1 : 0,
-          has_bias ? 1 : 0, is_fp16 ? 1 : 0) > 0;
-    dlclose(handle); // release the loaded footprint before the decode dispatch
-  }
-  c.emplace(key, choice);
-  return choice;
-}
+
 
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
