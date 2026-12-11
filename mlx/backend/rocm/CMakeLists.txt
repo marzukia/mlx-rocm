@@ -172,6 +172,7 @@ set(HIP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/quantized/fp_quantize.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/quantized/convert_fp8.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/quantized/qmm.hip
+    ${CMAKE_CURRENT_SOURCE_DIR}/quantized/qmm_auto_select.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/quantized/qmv_tiled_kernel.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/conv/gemm_conv.hip)
 
