@@ -16,29 +16,30 @@
 // (qmm_wmma_kernel.hip, dequant_packed_kernel.hip); the plugin carries its own
 // compiled copies, so the main lib keeps exactly the v1.8 kernel set.
 
-#include "mlx/backend/rocm/device.h"
-#include "mlx/backend/rocm/gemms/naive_gemm.h"
-#include "mlx/backend/rocm/gemms/hipblaslt_gemm.h"
-#include "mlx/backend/rocm/gemms/rocblas_gemm.h"
-#include "mlx/backend/rocm/kernel_utils.hpp"
-#include "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
+// KERNEL-LESS plugin (12-11 round 4): this library carries NO device code.
+// The 12-11 state table: the persistent residency of the auto-select code (in
+// the main .so - round 1, in a kept-loaded plugin - round 2, or loaded-then-
+// unloaded with its kernels launched - round 3) all measured 21.5 decode,
+// while a dlopen+dlclose WITHOUT any kernel launch was zero-cost (52.82 =
+// 52.87 A/B). The bench therefore measures the MAIN-LIB production arms
+// (WMMA op / dequant op) through the mlx_bench_prefill_arm C ABI (default
+// stream, arm guard, sync inside, host wall timing) - this .so has no fatbin,
+// so no kernel image is ever resident on the GPU.
 
-#include <hip/hip_bfloat16.h>
-#include <hip/hip_fp16.h>
-#include <hip/hip_fp8.h>
-#include <hip/hip_runtime.h>
-#include <rocblas/rocblas.h>
-
-#include <algorithm>
+#include <chrono>
 #include <cstdio>
-#include <cstring>
+#include <cstdlib>
 #include <map>
 #include <mutex>
 
+// C ABI in the main lib (qmm.hip): arm 0 = WMMA op, arm 1 = dequant op.
+extern "C" int mlx_bench_prefill_arm(
+    void* device, int arm,
+    const void* x, const void* w, const void* scales, const void* bias,
+    int Mrun, int N, int K, int bits, int group_size, int transpose,
+    int has_bias, int is_fp16);
+
 namespace mlx::core {
-namespace rocm {
-#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
-} // namespace rocm
 namespace {
 
 // The prefill (Mrun >= 64) path auto-selection. The fused WMMA dense GEMM and
@@ -72,164 +73,30 @@ std::mutex& qmm_prefill_choice_mutex() {
   return m;
 }
 
-// Benchmark both arms on a side stream with the real (raw) input pointers.
+// Benchmark both arms (1 warmup + 3 timed, min, host wall) by measuring the
+// MAIN-LIB production ops through the C ABI wrapper (the plugin itself carries
+// no kernels - see the header note above).
 bool qmm_prefill_bench_wmma(
-    rocm::Device& d, const void* x_ptr, const void* w_ptr,
+    void* device, const void* x_ptr, const void* w_ptr,
     const void* s_ptr, const void* bias_ptr,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
-  int dequant_rows = transpose ? N : K;
-  int dequant_cols = transpose ? K : N;
-
-  hipStream_t bs = nullptr;
-  if (hipStreamCreate(&bs) != hipSuccess) return false; // fail-safe: dequant
-  void* wq_scratch = nullptr;
-  void* out_scratch = nullptr;
-  if (hipMalloc(&wq_scratch, size_t(dequant_rows) * dequant_cols * 2) !=
-          hipSuccess ||
-      hipMalloc(&out_scratch, size_t(Mrun) * N * 2) != hipSuccess) {
-    hipFree(wq_scratch);
-    hipFree(out_scratch);
-    hipStreamDestroy(bs);
-    return false;
-  }
-
-  dim3 wgrid((Mrun + 63) / 64, (N + 127) / 128, 1);
-  dim3 wblock(128, 1, 1);
-  size_t pack_size = size_t(dequant_rows) * K * bits / 32;
-  dim3 dgrid((pack_size + 255) / 256, 1, 1);
-  dim3 dblock(256, 1, 1);
-
-#define BENCH_WMMA_LAUNCH(TT, BITS, HB)                     \
-  hipLaunchKernelGGL(                                     \
-      ((rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>)), wgrid, wblock, \
-      0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr,    \
-      (const TT*)s_ptr,                                   \
-      (HB ? (const TT*)bias_ptr : (const TT*)nullptr),    \
-      (TT*)out_scratch, Mrun, N, K)
-#define BENCH_WMMA_CASE(TT, BITS)                         \
-  if (has_bias) {                                        \
-    if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, true);      \
-    else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, true);    \
-  } else {                                               \
-    if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, false);     \
-    else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, false);   \
-  }
-#define BENCH_DEQUANT_LAUNCH(TT, BITS)                   \
-  hipLaunchKernelGGL(                                   \
-      ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, \
-      bs, (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr,      \
-      (TT*)wq_scratch, size_t(dequant_rows) * dequant_cols, group_size)
-  auto run_wmma_arm = [&]() {
-    switch (bits) {
-    case 4:
-      BENCH_WMMA_CASE(__half, 4);
-      break;
-    case 6:
-      BENCH_WMMA_CASE(__half, 6);
-      break;
-    case 8:
-      BENCH_WMMA_CASE(__half, 8);
-      break;
-    default:
-      break;
-    }
-  };
-  auto run_dequant_arm = [&]() {
-    switch (bits) {
-    case 4:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 4);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 4);
-      break;
-    case 6:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 6);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 6);
-      break;
-    case 8:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 8);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 8);
-      break;
-    default:
-      break;
-    }
-    // GEMM on the side stream - replicates the dequant_rocblas_gemm body
-    // (hipBLASLt first for f16/bf16, rocBLAS fallback per dtype).
-    {
-      rocblas_handle handle = d.get_rocblas_handle();
-      d.set_rocblas_stream(bs);
-      rocblas_operation opa = to_rocblas_op(false);
-      rocblas_operation opb = to_rocblas_op(transpose);
-      int lda = K;
-      int ldb = transpose ? K : N;
-      int ldc = N;
-      float alpha_f = 1.0f;
-      float beta_f = 0.0f;
-      bool done = false;
-      if (rocm::is_hipblaslt_available()) {
-        int dt_hint = is_fp16 ? 1 : 2;
-        try {
-          rocm::hipblaslt_gemm_raw(
-              bs, static_cast<int>(opb), static_cast<int>(opa), N, Mrun, K,
-              &alpha_f, wq_scratch, ldb, x_ptr, lda, &beta_f, out_scratch,
-              ldc, dt_hint, 0);
-          done = true;
-        } catch (...) {
-          // fall through to rocBLAS (mirrors production)
-        }
-      }
-      if (!done) {
-        if (is_fp16) {
-          rocblas_half alpha_h, beta_h;
-          __half alpha_f16 = static_cast<__half>(alpha_f);
-          __half beta_f16 = static_cast<__half>(beta_f);
-          std::memcpy(&alpha_h, &alpha_f16, sizeof(rocblas_half));
-          std::memcpy(&beta_h, &beta_f16, sizeof(rocblas_half));
-          rocblas_hgemm(
-              handle, opb, opa, N, Mrun, K, &alpha_h,
-              reinterpret_cast<const rocblas_half*>(wq_scratch), ldb,
-              reinterpret_cast<const rocblas_half*>(x_ptr), lda, &beta_h,
-              reinterpret_cast<rocblas_half*>(out_scratch), ldc);
-        } else {
-          rocblas_gemm_ex(
-              handle, opb, opa, N, Mrun, K, &alpha_f, wq_scratch,
-              rocblas_datatype_bf16_r, ldb, x_ptr, rocblas_datatype_bf16_r,
-              lda, &beta_f, out_scratch, rocblas_datatype_bf16_r, ldc,
-              out_scratch, rocblas_datatype_bf16_r, ldc,
-              rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0);
-        }
-      }
-          }
-  };
-#undef BENCH_WMMA_LAUNCH
-#undef BENCH_DEQUANT_LAUNCH
-
-  hipEvent_t e0 = nullptr;
-  hipEvent_t e1 = nullptr;
-  hipEventCreate(&e0);
-  hipEventCreate(&e1);
-  auto time_arm = [&](auto fn) {
+  auto time_arm = [&](int arm) {
     float best = 1e30f;
-    fn();
-    hipStreamSynchronize(bs); // warmup (cold allocs, instruction cache)
-    for (int i = 0; i < 3; i++) {
-      hipEventRecord(e0, bs);
-      fn();
-      hipEventRecord(e1, bs);
-      hipEventSynchronize(e1);
-      float ms = 0;
-      hipEventElapsedTime(&ms, e0, e1);
-      if (ms < best) best = ms;
+    for (int i = 0; i < 4; i++) {
+      auto t0 = std::chrono::steady_clock::now();
+      mlx_bench_prefill_arm(device, arm, x_ptr, w_ptr, s_ptr, bias_ptr,
+                           Mrun, N, K, bits, group_size,
+                           transpose ? 1 : 0, has_bias ? 1 : 0,
+                           is_fp16 ? 1 : 0);
+      auto t1 = std::chrono::steady_clock::now();
+      float ms = std::chrono::duration<float, std::milli>(t1 - t0).count();
+      if (i > 0 && ms < best) best = ms;
     }
     return best;
   };
-  float t_wmma = time_arm(run_wmma_arm);
-  float t_deq = time_arm(run_dequant_arm);
-  hipEventDestroy(e0);
-  hipEventDestroy(e1);
-  hipFree(wq_scratch);
-  hipFree(out_scratch);
-  hipStreamSynchronize(bs);
-  hipStreamDestroy(bs);
+  float t_wmma = time_arm(0);
+  float t_deq = time_arm(1);
   // Deterministic tie-break (12-11 determinism bar, op-confirmed merge-gate
   // item): the near-parity arms flip on timing noise between runs (the raw
   // t_wmma < t_deq decision is the defect). Inside the margin band take the
@@ -255,14 +122,13 @@ extern "C" int mlx_qmm_autoselect_select(
   }();
   if (force == 1) return 1;
   if (force == 2) return 0;
-  auto& d = *static_cast<rocm::Device*>(device);
   QmmPrefillKey key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
   std::lock_guard<std::mutex> lock(qmm_prefill_choice_mutex());
   auto& m = qmm_prefill_choice_map();
   auto it = m.find(key);
   if (it != m.end()) return it->second ? 1 : 0;
   bool use_wmma = qmm_prefill_bench_wmma(
-      d, x, w, scales, biases, Mrun, N, K, bits, group_size,
+      device, x, w, scales, biases, Mrun, N, K, bits, group_size,
       transpose != 0, has_bias != 0, is_fp16 != 0);
   m.emplace(key, use_wmma);
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)

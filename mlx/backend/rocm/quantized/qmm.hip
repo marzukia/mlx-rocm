@@ -3485,6 +3485,46 @@ static bool run_qmm_autoselect_select(
   }
   return choice;
 }
+// The arm guard for the kernel-less bench (12-11 round 4): while a bench arm
+// is being measured, the selection returns the forced arm (0 = WMMA, 1 =
+// dequant) instead of dlopen'ing the plugin (recursion guard).
+static std::atomic<int> g_qmm_bench_arm{-1};
+
+// C ABI: run one prefill arm (0 = WMMA, 1 = dequant) as a MAIN-LIB production
+// op on the default stream, then sync. The auto-select plugin must not carry
+// its own kernels (kernel-image residency is the 8B-decode cost, 12-11 state
+// table); it measures the production arms through this wrapper.
+extern "C" int mlx_bench_prefill_arm(
+    void* device, int arm,
+    const void* x, const void* w, const void* scales, const void* bias,
+    int Mrun, int N, int K, int bits, int group_size, int transpose,
+    int has_bias, int is_fp16) {
+  auto& d = *static_cast<rocm::Device*>(device);
+  QuantizedMatmul op(default_stream(d), group_size, bits,
+                     QuantizationMode::Affine, transpose != 0);
+  Dtype dt = is_fp16 ? float16 : bfloat16;
+  // non-owning wraps (empty deleter): the raw buffers are the model's
+  static const std::function<void(void*)> nofree = [](void*) {};
+  array xw(const_cast<void*>(x), std::vector<int64_t>{Mrun, K}, dt, nofree);
+  int64_t wrows = transpose ? N : K;
+  int64_t wcols = (transpose ? K : N) * bits / 8;
+  array ww(const_cast<void*>(w), std::vector<int64_t>{wrows, wcols}, uint8,
+           nofree);
+  int64_t srows = transpose ? N : K;
+  int64_t scols = (transpose ? K : N) / group_size;
+  array sw(const_cast<void*>(scales), std::vector<int64_t>{srows, scols}, dt,
+           nofree);
+  std::vector<array> inputs{xw, ww, sw};
+  if (has_bias)
+    inputs.push_back(array(const_cast<void*>(bias),
+                          std::vector<int64_t>{srows, scols}, dt, nofree));
+  array out(std::vector<int64_t>{Mrun, N}, dt);
+  g_qmm_bench_arm.store(arm, std::memory_order_relaxed);
+  op.eval_gpu(inputs, out);
+  d.synchronize();
+  g_qmm_bench_arm.store(-1, std::memory_order_relaxed);
+  return 0;
+}
 // The prefill (Mrun >= 64) path auto-selection (first-call side-stream bench,
 // session cache, MLX_ROCM_QMM_PREFILL_PATH / MLX_ROCM_QMM_PATH_TRACE env)
 // lives in a dlopen'd plugin (libmlx_qmm_autoselect.so) - 12-11, probe-
@@ -3502,6 +3542,8 @@ bool qmm_prefill_use_wmma(
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
+  int guard = g_qmm_bench_arm.load(std::memory_order_relaxed);
+  if (guard >= 0) return guard == 0; // 0 = WMMA arm, 1 = dequant arm
   static const int force = [] {
     const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
     if (e) {
