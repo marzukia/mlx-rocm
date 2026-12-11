@@ -35,6 +35,7 @@
 #include <map>
 #include <mutex>
 
+namespace mlx::core {
 namespace {
 
 // The prefill (Mrun >= 64) path auto-selection. The fused WMMA dense GEMM and
@@ -270,3 +271,4 @@ extern "C" int mlx_qmm_autoselect_select(
 }
 
 } // namespace
+} // namespace mlx::core
