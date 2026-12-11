@@ -236,7 +236,13 @@ hipLaunchKernelGGL(                                  \
   hipFree(out_scratch);
   hipStreamSynchronize(bs);
   hipStreamDestroy(bs);
-  return t_wmma < t_deq;
+  // Deterministic tie-break (12-11 determinism bar): the near-parity arms
+  // flip on timing noise between runs. WMMA is chosen only when it beats
+  // dequant by more than the margin band; inside the band take the pre-2.1
+  // path (dequant) - stable per shape, bit-identical to the v1.8 class.
+  // Consistent winners (margin >= the band) are unaffected.
+  constexpr float kSelMarginBand = 0.03f;
+  return t_wmma * (1.0f + kSelMarginBand) < t_deq;
 }
 bool qmm_prefill_use_wmma(
     rocm::Device& d, const array& x, const array& w,
