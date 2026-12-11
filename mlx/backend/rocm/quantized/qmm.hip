@@ -3448,7 +3448,7 @@ static std::mutex& qmm_prefill_cache_lock() {
 // dlopen the auto-select plugin, run one selection, dlclose immediately.
 // Returns false (the dequant arm, the pre-2.1 fail-safe) on any failure.
 static bool run_qmm_autoselect_select(
-    Stream& s, rocm::Device& d, const array& x, const array& w,
+    const Stream& s, rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
@@ -3528,8 +3528,10 @@ extern "C" int mlx_bench_prefill_arm(
   Shape outshape;
   outshape.push_back(Mrun);
   outshape.push_back(N);
-  array out(outshape, dt);
+  static const std::function<void(void*)> nofree2 = [](void*) {};
+  array out(nullptr, outshape, dt, nofree2);
   auto& enc = d.get_command_encoder(s);
+  out.set_data(mlx::core::rocm::malloc_async(out.nbytes(), enc));
   g_qmm_bench_arm.store(arm, std::memory_order_relaxed);
   op.eval_gpu(inputs, out);
   enc.maybe_commit();
@@ -3550,7 +3552,7 @@ extern "C" int mlx_bench_prefill_arm(
 // per model; the load is a one-time prefill cost, not a decode cost).
 // Load/resolve failure fails safe to the dequant arm (the pre-2.1 path).
 bool qmm_prefill_use_wmma(
-    Stream& s, rocm::Device& d, const array& x, const array& w,
+    const Stream& s, rocm::Device& d, const array& x, const array& w,
     const array& scales, const std::optional<array>& biases,
     int Mrun, int N, int K, int bits, int group_size, bool transpose,
     bool has_bias, bool is_fp16) {
