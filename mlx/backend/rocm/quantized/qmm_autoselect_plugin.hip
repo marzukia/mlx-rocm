@@ -23,6 +23,10 @@
 #include "mlx/backend/rocm/kernel_utils.hpp"
 #include "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
 
+namespace rocm {
+#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
+} // namespace rocm
+
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_fp16.h>
 #include <hip/hip_fp8.h>
@@ -227,14 +231,13 @@ bool qmm_prefill_bench_wmma(
   hipFree(out_scratch);
   hipStreamSynchronize(bs);
   hipStreamDestroy(bs);
-  // Deterministic tie-break (12-11 determinism bar): the near-parity arms
-  // flip on timing noise between runs. Inside the margin band take the arm
-  // the v1.8 static policy runs on the 4-bit prefill faces - WMMA (the
-  // pin-compatible arm: the v1.8 pin was staged on the 2.1 static WMMA
-  // policy, probe-verified 2/2 pin match). Dequant wins only when it is
-  // faster by more than the band (the 12-10 measured winners).
+  // Deterministic tie-break (12-11 determinism bar, op-confirmed merge-gate
+  // item): the near-parity arms flip on timing noise between runs (the raw
+  // t_wmma < t_deq decision is the defect). Inside the margin band take the
+  // pre-2.1 path (dequant) - stable per shape, the fail-safe arm.
+  // Consistent winners (margin >= the band) are unaffected.
   constexpr float kSelMarginBand = 0.03f;
-  return t_wmma <= t_deq * (1.0f + kSelMarginBand);
+  return t_wmma * (1.0f + kSelMarginBand) < t_deq;
 }
 
 // C ABI entry point - called by the dlopen shim in qmm.hip. Returns > 0 for
