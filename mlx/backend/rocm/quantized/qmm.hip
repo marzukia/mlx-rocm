@@ -3434,7 +3434,16 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 // machinery executed on every QMM call), not the mapped plugin (ctypes probe
 // 12-11: P0 21.51 / P1 21.55 = noise, presence exonerated). A miss = the 2.1
 // static policy (the WMMA arm, pin-compatible on the 4-bit faces).
-// dtype: 1 = fp16, 2 = bf16; hb = has_bias.
+// The lookup key is shape-only (M, N, K, bits): the winners were measured
+// on the real runtime, where every battery model carries per-Linear
+// biases (hb=1) and the fp16/bf16 faces differ in dtype - matching the
+// recorded dtype/hb fields would miss every entry (the 12-12 trace: all
+// PREFILL-SELECT = map miss, prefill on the WMMA fallback, the 12-10
+// dequant-era pin positions 67/428 re-diverged). The per-dtype dequant
+// sub-route (fp8 vs cached, the 12-10 policy) and the bias (baked into
+// the dequant) are orthogonal to the WMMA-vs-dequant choice.
+// dtype: 1 = fp16, 2 = bf16; hb = has_bias (recorded provenance, not
+// matched).
 struct QmmPrefillChoice {
   int m, n, k, bits, dtype, hb;
   bool wmma;
@@ -3577,9 +3586,9 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 // 100% GPU + host idle, the forced arms never loaded the plugin).
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
+  (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
   for (const auto& c : kQmmPrefillChoiceMap)
-    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits &&
-        c.dtype == (is_fp16 ? 1 : 2) && c.hb == (has_bias ? 1 : 0))
+    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits)
       return c.wmma;
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
     std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> WMMA (map miss, 2.1 policy)\n",
