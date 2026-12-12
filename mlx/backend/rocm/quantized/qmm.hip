@@ -899,13 +899,32 @@ inline int dequant_cache_capacity() {
 }
 
 inline size_t dequant_cache_max_bytes() {
-  // 8 GiB default (uplift v1.6 leg 1, op order 12-10): the 1 GiB default LRU-
-  // thrashed on the fp16 4-bit faces (~5.8 GB of dequantized weights in flight:
-  // 1782 dequant launches / 161 decode steps at 1 GiB vs 206 at 8 GiB; llama32
-  // decode 36.6 -> 18.5 ms/tok, warm prefill 40.2 -> 20.1 ms). HBM peak 7.9 GB
-  // fits the 16 GB card. The env override stands.
-  static size_t max_bytes = parse_non_negative_size_t_env(
-      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", 8ULL * 1024ULL * 1024ULL * 1024ULL);
+  // Named constants (leg 1, op order 12-11 scale-probe reframe; the 12-12 bar
+  // splitter data): the fixed 8 GiB default churns on models whose
+  // dequantized weights exceed it (llama31-8b: 16 GB > 8 GiB - prefill 2197
+  // < 2407 no-cache, decode 23.91 -> 21.52 with the 8 GiB held through the
+  // decode) and holds stale HBM during the decode phase. The HBM-aware
+  // default = this fraction of the HBM free at first use (at model load);
+  // the env override (MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES, 0 = no cache)
+  // stands as the escape; the malloc-failure eviction/reclaim stands.
+  static constexpr unsigned DEQUANT_CACHE_HBM_FRACTION_NUM = 1;
+  static constexpr unsigned DEQUANT_CACHE_HBM_FRACTION_DEN = 4;
+  static constexpr size_t DEQUANT_CACHE_FALLBACK_MAX_BYTES =
+      8ULL * 1024ULL * 1024ULL * 1024ULL;
+  static size_t max_bytes = []() {
+    const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES");
+    if (raw != nullptr && *raw != '\0') {
+      return parse_non_negative_size_t_env(
+          "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
+          DEQUANT_CACHE_FALLBACK_MAX_BYTES);
+    }
+    size_t free = 0, total = 0;
+    if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
+      return free * DEQUANT_CACHE_HBM_FRACTION_NUM /
+             DEQUANT_CACHE_HBM_FRACTION_DEN;
+    }
+    return DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+  }();
   return max_bytes;
 }
 
@@ -3870,7 +3889,14 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     // MLX_ROCM_QMM_FP8_F16 = 0/1 (default 0: fp16 x -> cached dequant - the
     // 4 fp16 faces measured SLOWER on fp8: llama32 44.4 -> 30.2, mistral
     // 47.5 -> 30.9, llama31 61.1 -> 45.4; qwen35 9.5 -> 10.0 small gain,
-    // falls to the leg-1 baseline). Phase-2 candidate (ticketed, NOT here):
+    // falls to the leg-1 baseline). BITS GATE (12-12, the phi4 negative face
+    // + the A/B non-determinism, df180e6 suite): the e4m3 cast is lossless
+    // only for the e4b (4-bit) class; an 8-bit model (phi4 q8full) on the fp8
+    // route measured SLOWER than the WMMA fallback (1275 vs 1433 prefill,
+    // both arms) and was A/B non-deterministic (id128 A@28 vs B@35), so the
+    // route is gated on bits_ == 4; 8-bit falls to the cached dequant route
+    // (the 12-11 re-harvest bench measured that route, the winner). Phase-2
+    // candidate (ticketed, NOT here):
     // per-dtype runtime auto-selection (first-call benchmark per
     // dtype/device pair, pick the faster path) = the self-adaptive form.
     static const bool fp8_bf16_on = [] {
@@ -3886,6 +3912,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     const bool fp8_dtype_ok =
         (x.dtype() == bfloat16 && fp8_bf16_on) || (x.dtype() == float16 && fp8_f16_on);
     if (fp8_path_on && fp8_dtype_ok && (mode_ == QuantizationMode::Affine) &&
+        (bits_ == 4) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(
