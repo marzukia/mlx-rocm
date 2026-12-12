@@ -3449,7 +3449,11 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 // +18 llama32, -16 qwen35 idfull). The M values are re-verified on
 // the harness load_engine path against the 12-12 harvest ground truth;
 // the shape sets and the DEQUANT choice are unchanged (the 12-11
-// re-harvest 129/129 measurement). The per-shape
+// re-harvest 129/129 measurement). The 12-13 harvest A correction:
+// the K=3072 4-bit set is llama32's (M 1022/745/751) and the 7-shape
+// K=2560 set is qwen35's (M 1005/728/730) - the initial remap swapped
+// the two faces (the harvest A miss lines prove the attribution).
+// The per-shape
 // WMMA-vs-dequant winners measured on this card (the 26a2eb0a trace gauntlet
 // - the round-1 build with the bench in the MAIN lib, no dlopen, selection
 // guaranteed active; the 12-11 re-harvest window: 129/129 keys dequant
@@ -3475,9 +3479,9 @@ struct QmmPrefillChoice {
 };
 static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {128, 32, 2560, 4, 2, 0, false},  // M=128 N=32 K=2560 bits=4 -> DEQUANT
-    {745, 32, 2560, 4, 2, 0, false},  // M=745 N=32 K=2560 bits=4 -> DEQUANT
-    {751, 32, 2560, 4, 2, 0, false},  // M=751 N=32 K=2560 bits=4 -> DEQUANT
-    {1022, 32, 2560, 4, 2, 0, false},  // M=1022 N=32 K=2560 bits=4 -> DEQUANT
+    {728, 32, 2560, 4, 2, 0, false},  // M=728 N=32 K=2560 bits=4 -> DEQUANT
+    {730, 32, 2560, 4, 2, 0, false},  // M=730 N=32 K=2560 bits=4 -> DEQUANT
+    {1005, 32, 2560, 4, 2, 0, false},  // M=1005 N=32 K=2560 bits=4 -> DEQUANT
     {128, 256, 2560, 4, 2, 0, false},  // M=128 N=256 K=2560 bits=4 -> DEQUANT
     {731, 256, 2560, 4, 2, 0, false},  // M=731 N=256 K=2560 bits=4 -> DEQUANT
     {733, 256, 2560, 4, 2, 0, false},  // M=733 N=256 K=2560 bits=4 -> DEQUANT
@@ -3487,16 +3491,16 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {733, 512, 2560, 4, 2, 0, false},  // M=733 N=512 K=2560 bits=4 -> DEQUANT
     {982, 512, 2560, 4, 2, 0, false},  // M=982 N=512 K=2560 bits=4 -> DEQUANT
     {128, 1024, 2560, 4, 2, 0, false},  // M=128 N=1024 K=2560 bits=4 -> DEQUANT
-    {745, 1024, 2560, 4, 2, 0, false},  // M=745 N=1024 K=2560 bits=4 -> DEQUANT
-    {751, 1024, 2560, 4, 2, 0, false},  // M=751 N=1024 K=2560 bits=4 -> DEQUANT
+    {728, 1024, 2560, 4, 2, 0, false},  // M=728 N=1024 K=2560 bits=4 -> DEQUANT
+    {730, 1024, 2560, 4, 2, 0, false},  // M=730 N=1024 K=2560 bits=4 -> DEQUANT
     {731, 1024, 2560, 4, 2, 0, false},  // M=731 N=1024 K=2560 bits=4 -> DEQUANT
     {733, 1024, 2560, 4, 2, 0, false},  // M=733 N=1024 K=2560 bits=4 -> DEQUANT
     {982, 1024, 2560, 4, 2, 0, false},  // M=982 N=1024 K=2560 bits=4 -> DEQUANT
-    {1022, 1024, 2560, 4, 2, 0, false},  // M=1022 N=1024 K=2560 bits=4 -> DEQUANT
+    {1005, 1024, 2560, 4, 2, 0, false},  // M=1005 N=1024 K=2560 bits=4 -> DEQUANT
     {128, 1024, 3072, 4, 2, 0, false},  // M=128 N=1024 K=3072 bits=4 -> DEQUANT
-    {728, 1024, 3072, 4, 2, 0, false},  // M=728 N=1024 K=3072 bits=4 -> DEQUANT
-    {730, 1024, 3072, 4, 2, 0, false},  // M=730 N=1024 K=3072 bits=4 -> DEQUANT
-    {1005, 1024, 3072, 4, 2, 0, false},  // M=1005 N=1024 K=3072 bits=4 -> DEQUANT
+    {745, 1024, 3072, 4, 2, 0, false},  // M=745 N=1024 K=3072 bits=4 -> DEQUANT
+    {751, 1024, 3072, 4, 2, 0, false},  // M=751 N=1024 K=3072 bits=4 -> DEQUANT
+    {1022, 1024, 3072, 4, 2, 0, false},  // M=1022 N=1024 K=3072 bits=4 -> DEQUANT
     {128, 1024, 4096, 4, 2, 0, false},  // M=128 N=1024 K=4096 bits=4 -> DEQUANT
     {745, 1024, 4096, 4, 2, 0, false},  // M=745 N=1024 K=4096 bits=4 -> DEQUANT
     {751, 1024, 4096, 4, 2, 0, false},  // M=751 N=1024 K=4096 bits=4 -> DEQUANT
@@ -3517,16 +3521,16 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {733, 2560, 2048, 4, 2, 0, false},  // M=733 N=2560 K=2048 bits=4 -> DEQUANT
     {982, 2560, 2048, 4, 2, 0, false},  // M=982 N=2560 K=2048 bits=4 -> DEQUANT
     {128, 2560, 4096, 4, 2, 0, false},  // M=128 N=2560 K=4096 bits=4 -> DEQUANT
-    {745, 2560, 4096, 4, 2, 0, false},  // M=745 N=2560 K=4096 bits=4 -> DEQUANT
-    {751, 2560, 4096, 4, 2, 0, false},  // M=751 N=2560 K=4096 bits=4 -> DEQUANT
+    {728, 2560, 4096, 4, 2, 0, false},  // M=728 N=2560 K=4096 bits=4 -> DEQUANT
+    {730, 2560, 4096, 4, 2, 0, false},  // M=730 N=2560 K=4096 bits=4 -> DEQUANT
     {731, 2560, 4096, 4, 2, 0, false},  // M=731 N=2560 K=4096 bits=4 -> DEQUANT
     {733, 2560, 4096, 4, 2, 0, false},  // M=733 N=2560 K=4096 bits=4 -> DEQUANT
     {982, 2560, 4096, 4, 2, 0, false},  // M=982 N=2560 K=4096 bits=4 -> DEQUANT
-    {1022, 2560, 4096, 4, 2, 0, false},  // M=1022 N=2560 K=4096 bits=4 -> DEQUANT
+    {1005, 2560, 4096, 4, 2, 0, false},  // M=1005 N=2560 K=4096 bits=4 -> DEQUANT
     {128, 2560, 9216, 4, 2, 0, false},  // M=128 N=2560 K=9216 bits=4 -> DEQUANT
-    {745, 2560, 9216, 4, 2, 0, false},  // M=745 N=2560 K=9216 bits=4 -> DEQUANT
-    {751, 2560, 9216, 4, 2, 0, false},  // M=751 N=2560 K=9216 bits=4 -> DEQUANT
-    {1022, 2560, 9216, 4, 2, 0, false},  // M=1022 N=2560 K=9216 bits=4 -> DEQUANT
+    {728, 2560, 9216, 4, 2, 0, false},  // M=728 N=2560 K=9216 bits=4 -> DEQUANT
+    {730, 2560, 9216, 4, 2, 0, false},  // M=730 N=2560 K=9216 bits=4 -> DEQUANT
+    {1005, 2560, 9216, 4, 2, 0, false},  // M=1005 N=2560 K=9216 bits=4 -> DEQUANT
     {128, 2560, 10240, 4, 2, 0, false},  // M=128 N=2560 K=10240 bits=4 -> DEQUANT
     {731, 2560, 10240, 4, 2, 0, false},  // M=731 N=2560 K=10240 bits=4 -> DEQUANT
     {733, 2560, 10240, 4, 2, 0, false},  // M=733 N=2560 K=10240 bits=4 -> DEQUANT
@@ -3535,25 +3539,25 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {128, 3072, 3072, 8, 2, 0, false},  // M=128 N=3072 K=3072 bits=8 -> DEQUANT
     {711, 3072, 3072, 8, 2, 0, false},  // M=711 N=3072 K=3072 bits=8 -> DEQUANT
     {716, 3072, 3072, 8, 2, 0, false},  // M=716 N=3072 K=3072 bits=8 -> DEQUANT
-    {728, 3072, 3072, 4, 2, 0, false},  // M=728 N=3072 K=3072 bits=4 -> DEQUANT
-    {730, 3072, 3072, 4, 2, 0, false},  // M=730 N=3072 K=3072 bits=4 -> DEQUANT
+    {745, 3072, 3072, 4, 2, 0, false},  // M=745 N=3072 K=3072 bits=4 -> DEQUANT
+    {751, 3072, 3072, 4, 2, 0, false},  // M=751 N=3072 K=3072 bits=4 -> DEQUANT
     {978, 3072, 3072, 8, 2, 0, false},  // M=978 N=3072 K=3072 bits=8 -> DEQUANT
-    {1005, 3072, 3072, 4, 2, 0, false},  // M=1005 N=3072 K=3072 bits=4 -> DEQUANT
+    {1022, 3072, 3072, 4, 2, 0, false},  // M=1022 N=3072 K=3072 bits=4 -> DEQUANT
     {128, 3072, 8192, 4, 2, 0, false},  // M=128 N=3072 K=8192 bits=4 -> DEQUANT
     {128, 3072, 8192, 8, 2, 0, false},  // M=128 N=3072 K=8192 bits=8 -> DEQUANT
     {711, 3072, 8192, 8, 2, 0, false},  // M=711 N=3072 K=8192 bits=8 -> DEQUANT
     {716, 3072, 8192, 8, 2, 0, false},  // M=716 N=3072 K=8192 bits=8 -> DEQUANT
-    {728, 3072, 8192, 4, 2, 0, false},  // M=728 N=3072 K=8192 bits=4 -> DEQUANT
-    {730, 3072, 8192, 4, 2, 0, false},  // M=730 N=3072 K=8192 bits=4 -> DEQUANT
+    {745, 3072, 8192, 4, 2, 0, false},  // M=745 N=3072 K=8192 bits=4 -> DEQUANT
+    {751, 3072, 8192, 4, 2, 0, false},  // M=751 N=3072 K=8192 bits=4 -> DEQUANT
     {978, 3072, 8192, 8, 2, 0, false},  // M=978 N=3072 K=8192 bits=8 -> DEQUANT
-    {1005, 3072, 8192, 4, 2, 0, false},  // M=1005 N=3072 K=8192 bits=4 -> DEQUANT
+    {1022, 3072, 8192, 4, 2, 0, false},  // M=1022 N=3072 K=8192 bits=4 -> DEQUANT
     {128, 4096, 2560, 4, 2, 0, false},  // M=128 N=4096 K=2560 bits=4 -> DEQUANT
-    {745, 4096, 2560, 4, 2, 0, false},  // M=745 N=4096 K=2560 bits=4 -> DEQUANT
-    {751, 4096, 2560, 4, 2, 0, false},  // M=751 N=4096 K=2560 bits=4 -> DEQUANT
+    {728, 4096, 2560, 4, 2, 0, false},  // M=728 N=4096 K=2560 bits=4 -> DEQUANT
+    {730, 4096, 2560, 4, 2, 0, false},  // M=730 N=4096 K=2560 bits=4 -> DEQUANT
     {731, 4096, 2560, 4, 2, 0, false},  // M=731 N=4096 K=2560 bits=4 -> DEQUANT
     {733, 4096, 2560, 4, 2, 0, false},  // M=733 N=4096 K=2560 bits=4 -> DEQUANT
     {982, 4096, 2560, 4, 2, 0, false},  // M=982 N=4096 K=2560 bits=4 -> DEQUANT
-    {1022, 4096, 2560, 4, 2, 0, false},  // M=1022 N=4096 K=2560 bits=4 -> DEQUANT
+    {1005, 4096, 2560, 4, 2, 0, false},  // M=1005 N=4096 K=2560 bits=4 -> DEQUANT
     {128, 4096, 4096, 4, 2, 0, false},  // M=128 N=4096 K=4096 bits=4 -> DEQUANT
     {745, 4096, 4096, 4, 2, 0, false},  // M=745 N=4096 K=4096 bits=4 -> DEQUANT
     {751, 4096, 4096, 4, 2, 0, false},  // M=751 N=4096 K=4096 bits=4 -> DEQUANT
@@ -3573,17 +3577,17 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {716, 5120, 3072, 8, 2, 0, false},  // M=716 N=5120 K=3072 bits=8 -> DEQUANT
     {978, 5120, 3072, 8, 2, 0, false},  // M=978 N=5120 K=3072 bits=8 -> DEQUANT
     {128, 8192, 2560, 4, 2, 0, false},  // M=128 N=8192 K=2560 bits=4 -> DEQUANT
-    {745, 8192, 2560, 4, 2, 0, false},  // M=745 N=8192 K=2560 bits=4 -> DEQUANT
-    {751, 8192, 2560, 4, 2, 0, false},  // M=751 N=8192 K=2560 bits=4 -> DEQUANT
-    {1022, 8192, 2560, 4, 2, 0, false},  // M=1022 N=8192 K=2560 bits=4 -> DEQUANT
+    {728, 8192, 2560, 4, 2, 0, false},  // M=728 N=8192 K=2560 bits=4 -> DEQUANT
+    {730, 8192, 2560, 4, 2, 0, false},  // M=730 N=8192 K=2560 bits=4 -> DEQUANT
+    {1005, 8192, 2560, 4, 2, 0, false},  // M=1005 N=8192 K=2560 bits=4 -> DEQUANT
     {128, 8192, 3072, 4, 2, 0, false},  // M=128 N=8192 K=3072 bits=4 -> DEQUANT
-    {728, 8192, 3072, 4, 2, 0, false},  // M=728 N=8192 K=3072 bits=4 -> DEQUANT
-    {730, 8192, 3072, 4, 2, 0, false},  // M=730 N=8192 K=3072 bits=4 -> DEQUANT
-    {1005, 8192, 3072, 4, 2, 0, false},  // M=1005 N=8192 K=3072 bits=4 -> DEQUANT
+    {745, 8192, 3072, 4, 2, 0, false},  // M=745 N=8192 K=3072 bits=4 -> DEQUANT
+    {751, 8192, 3072, 4, 2, 0, false},  // M=751 N=8192 K=3072 bits=4 -> DEQUANT
+    {1022, 8192, 3072, 4, 2, 0, false},  // M=1022 N=8192 K=3072 bits=4 -> DEQUANT
     {128, 9216, 2560, 4, 2, 0, false},  // M=128 N=9216 K=2560 bits=4 -> DEQUANT
-    {745, 9216, 2560, 4, 2, 0, false},  // M=745 N=9216 K=2560 bits=4 -> DEQUANT
-    {751, 9216, 2560, 4, 2, 0, false},  // M=751 N=9216 K=2560 bits=4 -> DEQUANT
-    {1022, 9216, 2560, 4, 2, 0, false},  // M=1022 N=9216 K=2560 bits=4 -> DEQUANT
+    {728, 9216, 2560, 4, 2, 0, false},  // M=728 N=9216 K=2560 bits=4 -> DEQUANT
+    {730, 9216, 2560, 4, 2, 0, false},  // M=730 N=9216 K=2560 bits=4 -> DEQUANT
+    {1005, 9216, 2560, 4, 2, 0, false},  // M=1005 N=9216 K=2560 bits=4 -> DEQUANT
     {128, 10240, 2560, 4, 2, 0, false},  // M=128 N=10240 K=2560 bits=4 -> DEQUANT
     {731, 10240, 2560, 4, 2, 0, false},  // M=731 N=10240 K=2560 bits=4 -> DEQUANT
     {733, 10240, 2560, 4, 2, 0, false},  // M=733 N=10240 K=2560 bits=4 -> DEQUANT
