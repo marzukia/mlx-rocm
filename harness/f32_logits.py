@@ -16,6 +16,11 @@ per-instance state (WeakKeyDictionary - freed models release their f32
 table), the LM module is found by descending explicit `language_model`
 wrapper classes, extra kwargs (input_embeddings, per_layer_inputs) forward.
 
+12-12: the unconditionally-tied class (gemma2: head = embed_tokens.as_linear,
+ModelArgs has no tie_word_embeddings field) - the args-field tie detect
+misses it; the lm_head-absent fallback takes inner.embed_tokens (the
+12-12 scale probe used the MLX_ROCM_F32_LOGITS=0 kill switch around it).
+
 Cost: +vocab*hidden*4 bytes VRAM per model instance (phi4 ~2.4GB), decode
 +~5-8% on the 4-bit models (lm_head is the largest per-step GEMM).
 """
@@ -108,8 +113,19 @@ def wrap_f32_logits(model):
     inner = _inner(lm)
     if tied:
         holder = inner.embed_tokens
+    elif hasattr(lm, "lm_head"):
+        holder = lm.lm_head
     else:
-        holder = getattr(lm, "lm_head")
+        # Unconditionally-tied class (gemma2, the 12-12 scale-probe finding):
+        # the head is embed_tokens.as_linear - no top-level lm_head, and
+        # ModelArgs carries no tie_word_embeddings field, so the args-field
+        # tie detect misses the class. The softcap rides
+        # final_logit_softcapping (the wrapper state reads it from the model).
+        if not hasattr(inner, "embed_tokens"):
+            raise AttributeError(
+                f"f32 logits hook: no lm_head and no embed_tokens on {type(lm).__name__}"
+            )
+        holder = inner.embed_tokens
     _sweep_state()
 
     # Release the state entry (and its strong refs: inner module, lm holder,
