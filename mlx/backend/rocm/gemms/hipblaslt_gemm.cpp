@@ -1795,6 +1795,7 @@ void hipblaslt_gemm_fp8_raw(
     } else {
       double best = 1e30;
       int best_idx = 0;
+      double t_top = 1e30;
       for (int a = 0; a < cnt; ++a) {
         size_t need = res[a].workspaceSize;
         void* wp = nullptr;
@@ -1860,8 +1861,22 @@ void hipblaslt_gemm_fp8_raw(
           best = ms;
           best_idx = a;
         }
+        if (a == 0)
+          t_top = ms;
       }
-      chosen = res[best_idx];
+      // Margin band (the 12-11 determinism-bar pattern): the first-call
+      // benchmark's choice varies with the machine state at the first
+      // call (the df180e6-suite A/B drift: the 3 fp8 faces' pin
+      // positions differed between arms); a fixed algo is deterministic
+      // (the df180e6 suite A/B matched 6/6 pin positions on a stable
+      // choice). Take the timed winner only when it beats the
+      // heuristic top pick by more than the 3% margin band; inside the
+      // band take the top pick (stable per shape).
+      if (best < t_top * 0.97) {
+        chosen = res[best_idx];
+      } else {
+        chosen = res[0];
+      }
     }
     std::lock_guard<std::mutex> lock(mtx);
     algo_cache[key] = chosen;
