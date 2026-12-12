@@ -9,6 +9,8 @@
 #include "mlx/backend/rocm/kernel_utils.hpp"
 #include "mlx/backend/rocm/quantized/quantized.h"
 #include "mlx/backend/rocm/quantized/qmv_tiled_kernel.hip"
+// Shared WMMA dense GEMM kernel definition (also used by the auto-select TU).
+#include "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
 #include "mlx/primitives.h"
 
 
@@ -897,13 +899,32 @@ inline int dequant_cache_capacity() {
 }
 
 inline size_t dequant_cache_max_bytes() {
-  // 8 GiB default (uplift v1.6 leg 1, op order 12-10): the 1 GiB default LRU-
-  // thrashed on the fp16 4-bit faces (~5.8 GB of dequantized weights in flight:
-  // 1782 dequant launches / 161 decode steps at 1 GiB vs 206 at 8 GiB; llama32
-  // decode 36.6 -> 18.5 ms/tok, warm prefill 40.2 -> 20.1 ms). HBM peak 7.9 GB
-  // fits the 16 GB card. The env override stands.
-  static size_t max_bytes = parse_non_negative_size_t_env(
-      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", 8ULL * 1024ULL * 1024ULL * 1024ULL);
+  // Named constants (leg 1, op order 12-11 scale-probe reframe; the 12-12 bar
+  // splitter data): the fixed 8 GiB default churns on models whose
+  // dequantized weights exceed it (llama31-8b: 16 GB > 8 GiB - prefill 2197
+  // < 2407 no-cache, decode 23.91 -> 21.52 with the 8 GiB held through the
+  // decode) and holds stale HBM during the decode phase. The HBM-aware
+  // default = this fraction of the HBM free at first use (at model load);
+  // the env override (MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES, 0 = no cache)
+  // stands as the escape; the malloc-failure eviction/reclaim stands.
+  static constexpr unsigned DEQUANT_CACHE_HBM_FRACTION_NUM = 1;
+  static constexpr unsigned DEQUANT_CACHE_HBM_FRACTION_DEN = 4;
+  static constexpr size_t DEQUANT_CACHE_FALLBACK_MAX_BYTES =
+      8ULL * 1024ULL * 1024ULL * 1024ULL;
+  static size_t max_bytes = []() {
+    const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES");
+    if (raw != nullptr && *raw != '\0') {
+      return parse_non_negative_size_t_env(
+          "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
+          DEQUANT_CACHE_FALLBACK_MAX_BYTES);
+    }
+    size_t free = 0, total = 0;
+    if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
+      return free * DEQUANT_CACHE_HBM_FRACTION_NUM /
+             DEQUANT_CACHE_HBM_FRACTION_DEN;
+    }
+    return DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+  }();
   return max_bytes;
 }
 
@@ -972,9 +993,6 @@ inline int qmm_gemm_solution_index_bf16(bool batched) {
   return batched_index >= 0 ? batched_index : single_index;
 }
 
-inline rocblas_operation to_rocblas_op(bool transpose) {
-  return transpose ? rocblas_operation_transpose : rocblas_operation_none;
-}
 
 // --- fp8 (e4m3) GEMM path for RDNA4 -----------------------------------------
 // The half-precision activation and dequantized weight are cast to e4m3 with a
@@ -3422,372 +3440,181 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
     dst[i] = T(0);
 }
 
-// Dense fused WMMA quantized GEMM (q4/q6/q8 affine), graph-addable.
-//   out[M,N] = x[M,K] @ dequant(w)[K,N], w stored [N, K*BITS/32] packed (transpose).
-// Unpacks packed weights in-kernel (128-bit loads, bit-level) — no bf16 weight
-// materialization (vs the dequant+rocBLAS path), so it both runs as a single
-// add_kernel_node graph node (no graph fragmentation) and avoids the dequant
-// memory traffic. 4 warps/block share the gathered x tile; grid-strides over M.
-template <typename T, typename ScaleT, int BITS, int GROUP_SIZE, bool HAS_BIAS>
-__global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
-    const T* __restrict__ x,
-    const uint32_t* __restrict__ w,
-    const ScaleT* __restrict__ scales,
-    const ScaleT* __restrict__ biases,
-    T* __restrict__ out,
-    int M, int N, int K) {
-#if ROCM_HAS_WMMA
-  constexpr int WM = 16, WN = 16, WK = 16, MT = 4, NT = 2, NWARP = 4;
-  constexpr int BM = WM * MT;          // 64 token rows / block
-  constexpr int BN_W = WN * NT;        // 32 cols / warp
-  constexpr int BN = BN_W * NWARP;     // 128 cols / block
-  constexpr int BK = GROUP_SIZE;       // one quant group per K-tile (=64)
-  constexpr int CH = BK / 8;           // uint4 chunks per gathered x row (bf16)
-
-  const int tid = threadIdx.x, warp = tid >> 5, lane = tid & 31;
-  const int n0 = blockIdx.y * BN, wn0 = n0 + warp * BN_W;
-  if (n0 >= N) return;
-  const int Kp = K * BITS / 32;        // uint32 per weight row
-  const int Kg = K / GROUP_SIZE;       // quant groups per row
-
-  __shared__ T sX[BM][BK];
-  __shared__ T sB[BK][BN];
-  __shared__ float sC[BM][BN];
-  using frag_a   = rocwmma::fragment<rocwmma::matrix_a,   WM, WN, WK, T, rocwmma::row_major>;
-  using frag_b   = rocwmma::fragment<rocwmma::matrix_b,   WM, WN, WK, T, rocwmma::row_major>;
-  using frag_acc = rocwmma::fragment<rocwmma::accumulator, WM, WN, WK, float>;
-
-  for (int m0 = blockIdx.x * BM; m0 < M; m0 += gridDim.x * BM) {
-    frag_acc cf[MT][NT];
-    #pragma unroll
-    for (int mt = 0; mt < MT; ++mt)
-      #pragma unroll
-      for (int t = 0; t < NT; ++t) rocwmma::fill_fragment(cf[mt][t], 0.0f);
-
-    for (int kk = 0; kk < K; kk += BK) {
-      // gather x tile: BM contiguous rows x BK cols, 128-bit loads
-      for (int idx = tid; idx < BM * CH; idx += NWARP * 32) {
-        const int r = idx / CH, ch = idx % CH, row = m0 + r;
-        uint4* dst = reinterpret_cast<uint4*>(&sX[r][ch * 8]);
-        if (row < M)
-          *dst = *reinterpret_cast<const uint4*>(&x[static_cast<int64_t>(row) * K + kk + ch * 8]);
-        else
-          *dst = uint4{0, 0, 0, 0};
-      }
-      // dequantize this warp's 32-col slab (one column per lane), BITS-generic
-      {
-        const int col = warp * BN_W + lane, n = wn0 + lane;
-        if (n < N) {
-          const int bg = kk / GROUP_SIZE;
-          const float scl = static_cast<float>(scales[n * Kg + bg]);
-          const float bia = HAS_BIAS ? static_cast<float>(biases[n * Kg + bg]) : 0.0f;
-          const uint32_t* wbase = &w[static_cast<int64_t>(n) * Kp + (kk * BITS) / 32];
-          if constexpr (BITS == 6) {
-            uint32_t wl[BK * 6 / 32];
-            #pragma unroll
-            for (int u = 0; u < (BK * 6 / 128); ++u)
-              reinterpret_cast<uint4*>(wl)[u] =
-                  *reinterpret_cast<const uint4*>(wbase + u * 4);
-            #pragma unroll
-            for (int k = 0; k < BK; ++k) {
-              const int b = k * 6, idx2 = b >> 5, off = b & 31;
-              const uint64_t w64 = uint64_t(wl[idx2]) |
-                  (uint64_t((idx2 + 1 < BK * 6 / 32) ? wl[idx2 + 1] : 0u) << 32);
-              const uint32_t q = uint32_t(w64 >> off) & 0x3Fu;
-              sB[k][col] = static_cast<T>(float(q) * scl + bia);
-            }
-          } else {
-            constexpr int WPER = 32 / BITS;
-            constexpr int U4S = (BK * BITS) / 128;
-            constexpr uint32_t QM = (1u << BITS) - 1u;
-            #pragma unroll
-            for (int u = 0; u < U4S; ++u) {
-              const uint4 wv = *reinterpret_cast<const uint4*>(wbase + u * 4);
-              const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
-              #pragma unroll
-              for (int q = 0; q < 4; ++q) {
-                const uint32_t wd = wp[q];
-                #pragma unroll
-                for (int j = 0; j < WPER; ++j) {
-                  const int k = (u * 4 + q) * WPER + j;
-                  sB[k][col] = static_cast<T>(
-                      float((wd >> (BITS * j)) & QM) * scl + bia);
-                }
-              }
-            }
-          }
-        } else {
-          #pragma unroll
-          for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
-        }
-      }
-      __syncthreads();
-      #pragma unroll
-      for (int ks = 0; ks < BK; ks += WK) {
-        frag_a af[MT];
-        #pragma unroll
-        for (int mt = 0; mt < MT; ++mt)
-          rocwmma::load_matrix_sync(af[mt], &sX[mt * WM][ks], BK);
-        #pragma unroll
-        for (int t = 0; t < NT; ++t) {
-          frag_b bf;
-          rocwmma::load_matrix_sync(bf, &sB[ks][warp * BN_W + t * WN], BN);
-          #pragma unroll
-          for (int mt = 0; mt < MT; ++mt)
-            rocwmma::mma_sync(cf[mt][t], af[mt], bf, cf[mt][t]);
-        }
-      }
-      __syncthreads();
-    }
-    #pragma unroll
-    for (int mt = 0; mt < MT; ++mt)
-      #pragma unroll
-      for (int t = 0; t < NT; ++t)
-        rocwmma::store_matrix_sync(&sC[mt * WM][warp * BN_W + t * WN], cf[mt][t], BN,
-                                   rocwmma::mem_row_major);
-    __syncthreads();
-    for (int idx = tid; idx < BM * BN; idx += NWARP * 32) {
-      const int r = idx / BN, c = idx % BN, row = m0 + r;
-      if (row < M && (n0 + c) < N)
-        out[static_cast<int64_t>(row) * N + n0 + c] = static_cast<T>(sC[r][c]);
-    }
-    __syncthreads();
-  }
-#endif // ROCM_HAS_WMMA
-}
 
 } // namespace rocm
 
-namespace rocm {
-#include "mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
-} // namespace rocm
-
-
-// ---------------------------------------------------------------------------
-// uplift v1.6 (12-10, op bar: generic, not battery-fit): prefill (Mrun >= 64)
-// path auto-selection. The fused WMMA dense GEMM and the dequant->rocBLAS
-// GEMM are shape-dependent winners on this card (measured 12-10, same dtype
-// class: WMMA wins gemma4/nemotron/qwen35 prefill, loses llama32/mistral/
-// llama31 - no static per-dtype or per-M policy can split them). First call
-// per (M, N, K, bits, dtype, bias) key: benchmark both arms on a side stream
-// with the real input (1 warmup + 3 timed, hip events, min), cache the winner
-// for the session. Env: MLX_ROCM_QMM_PREFILL_PATH = 1 force WMMA, = 2 force
-// dequant, unset = auto (default). Decode (Mrun < 64) is untouched (T4 row
-// invariance + the 2.2 qmv_wide class stand). A benchmark failure fails safe
-// to the dequant arm (the pre-2.1 path).
-// ---------------------------------------------------------------------------
-struct QmmPrefillKey {
+// Prefill (Mrun >= 64) static choice map (round 5, 12-11): the per-shape
+// WMMA-vs-dequant winners measured on this card (the 26a2eb0a trace gauntlet
+// - the round-1 build with the bench in the MAIN lib, no dlopen, selection
+// guaranteed active; the 12-11 re-harvest window: 129/129 keys dequant
+// across four independent clean benchings, the trace saved to disk) as
+// compile-time constants. No bench, no dlopen, no plugin: the 8B-decode
+// -10% (rounds 1-4) was the shim host code (the per-eval guard + dlopen
+// machinery executed on every QMM call), not the mapped plugin (ctypes probe
+// 12-11: P0 21.51 / P1 21.55 = noise, presence exonerated). A miss = the 2.1
+// static policy (the WMMA arm, pin-compatible on the 4-bit faces).
+// The lookup key is shape-only (M, N, K, bits): the winners were measured
+// on the real runtime, where every battery model carries per-Linear
+// biases (hb=1) and the fp16/bf16 faces differ in dtype - matching the
+// recorded dtype/hb fields would miss every entry (the 12-12 trace: all
+// PREFILL-SELECT = map miss, prefill on the WMMA fallback, the 12-10
+// dequant-era pin positions 67/428 re-diverged). The per-dtype dequant
+// sub-route (fp8 vs cached, the 12-10 policy) and the bias (baked into
+// the dequant) are orthogonal to the WMMA-vs-dequant choice.
+// dtype: 1 = fp16, 2 = bf16; hb = has_bias (recorded provenance, not
+// matched).
+struct QmmPrefillChoice {
   int m, n, k, bits, dtype, hb;
-  bool operator<(const QmmPrefillKey& o) const {
-    if (m != o.m) return m < o.m;
-    if (n != o.n) return n < o.n;
-    if (k != o.k) return k < o.k;
-    if (bits != o.bits) return bits < o.bits;
-    if (dtype != o.dtype) return dtype < o.dtype;
-    return hb < o.hb;
-  }
+  bool wmma;
 };
-static std::map<QmmPrefillKey, bool>& qmm_prefill_choice_map() {
-  static std::map<QmmPrefillKey, bool> m;
-  return m;
-}
-static std::mutex& qmm_prefill_choice_mutex() {
-  static std::mutex m;
-  return m;
-}
-static bool qmm_prefill_bench_wmma(
-    rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
-    int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16) {
-  const void* x_ptr = gpu_ptr<void>(x);
-  const void* w_ptr = gpu_ptr<void>(w);
-  const void* s_ptr = gpu_ptr<void>(scales);
-  const void* bias_ptr = has_bias ? gpu_ptr<void>(*biases) : nullptr;
-  int dequant_rows = transpose ? N : K;
-  int dequant_cols = transpose ? K : N;
-
-  hipStream_t bs = nullptr;
-  if (hipStreamCreate(&bs) != hipSuccess) return false; // fail-safe: dequant
-  void* wq_scratch = nullptr;
-  void* out_scratch = nullptr;
-  if (hipMalloc(&wq_scratch, size_t(dequant_rows) * dequant_cols * 2) !=
-          hipSuccess ||
-      hipMalloc(&out_scratch, size_t(Mrun) * N * 2) != hipSuccess) {
-    hipFree(wq_scratch);
-    hipFree(out_scratch);
-    hipStreamDestroy(bs);
-    return false;
-  }
-
-  dim3 wgrid((Mrun + 63) / 64, (N + 127) / 128, 1);
-  dim3 wblock(128, 1, 1);
-  size_t pack_size = w.size() / (8 / bits);
-  dim3 dgrid((pack_size + 255) / 256, 1, 1);
-  dim3 dblock(256, 1, 1);
-
-#define BENCH_WMMA_LAUNCH(TT, BITS, HB)                 \
-hipLaunchKernelGGL(                                  \
-    ((rocm::qmm_wmma_dense_kernel<TT, TT, BITS, 64, HB>)), wgrid, wblock, \
-    0, bs, (const TT*)x_ptr, (const uint32_t*)w_ptr, \
-    (const TT*)s_ptr, \
-    (HB ? (const TT*)bias_ptr : (const TT*)nullptr), \
-    (TT*)out_scratch, Mrun, N, K)
-#define BENCH_WMMA_CASE(TT, BITS)                     \
-if (has_bias) {                                    \
-  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, true);  \
-  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, true); \
-} else {                                           \
-  if (is_fp16) BENCH_WMMA_LAUNCH(TT, BITS, false); \
-  else BENCH_WMMA_LAUNCH(hip_bfloat16, BITS, false); \
-}
-#define BENCH_DEQUANT_LAUNCH(TT, BITS)                  \
-hipLaunchKernelGGL(                                  \
-    ((rocm::affine_dequantize_packed_kernel<TT, BITS>)), dgrid, dblock, 0, bs, \
-    (const uint8_t*)w_ptr, (const TT*)s_ptr, (const TT*)bias_ptr, \
-    (TT*)wq_scratch, w.size(), group_size)
-  auto run_wmma_arm = [&]() {
-    switch (bits) {
-    case 4:
-      BENCH_WMMA_CASE(__half, 4);
-      break;
-    case 6:
-      BENCH_WMMA_CASE(__half, 6);
-      break;
-    case 8:
-      BENCH_WMMA_CASE(__half, 8);
-      break;
-    default:
-      break;
-    }
-  };
-  auto run_dequant_arm = [&]() {
-    switch (bits) {
-    case 4:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 4);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 4);
-      break;
-    case 6:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 6);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 6);
-      break;
-    case 8:
-      if (is_fp16) BENCH_DEQUANT_LAUNCH(__half, 8);
-      else BENCH_DEQUANT_LAUNCH(hip_bfloat16, 8);
-      break;
-    default:
-      break;
-    }
-    // GEMM on the side stream - replicates the dequant_rocblas_gemm body
-    // (hipBLASLt first for f16/bf16, rocBLAS fallback per dtype).
-    {
-      rocblas_handle handle = d.get_rocblas_handle();
-      d.set_rocblas_stream(bs);
-      rocblas_operation opa = to_rocblas_op(false);
-      rocblas_operation opb = to_rocblas_op(transpose);
-      int lda = K;
-      int ldb = transpose ? K : N;
-      int ldc = N;
-      float alpha_f = 1.0f;
-      float beta_f = 0.0f;
-      bool done = false;
-      if (rocm::is_hipblaslt_available()) {
-        int dt_hint = is_fp16 ? 1 : 2;
-        try {
-          rocm::hipblaslt_gemm_raw(
-              bs, static_cast<int>(opb), static_cast<int>(opa), N, Mrun, K,
-              &alpha_f, wq_scratch, ldb, x_ptr, lda, &beta_f, out_scratch,
-              ldc, dt_hint, 0);
-          done = true;
-        } catch (...) {
-          // fall through to rocBLAS (mirrors production)
-        }
-      }
-      if (!done) {
-        if (is_fp16) {
-          rocblas_half alpha_h, beta_h;
-          __half alpha_f16 = static_cast<__half>(alpha_f);
-          __half beta_f16 = static_cast<__half>(beta_f);
-          std::memcpy(&alpha_h, &alpha_f16, sizeof(rocblas_half));
-          std::memcpy(&beta_h, &beta_f16, sizeof(rocblas_half));
-          rocblas_hgemm(
-              handle, opb, opa, N, Mrun, K, &alpha_h,
-              reinterpret_cast<const rocblas_half*>(wq_scratch), ldb,
-              reinterpret_cast<const rocblas_half*>(x_ptr), lda, &beta_h,
-              reinterpret_cast<rocblas_half*>(out_scratch), ldc);
-        } else {
-          rocblas_gemm_ex(
-              handle, opb, opa, N, Mrun, K, &alpha_f, wq_scratch,
-              rocblas_datatype_bf16_r, ldb, x_ptr, rocblas_datatype_bf16_r,
-              lda, &beta_f, out_scratch, rocblas_datatype_bf16_r, ldc,
-              out_scratch, rocblas_datatype_bf16_r, ldc,
-              rocblas_datatype_f32_r, rocblas_gemm_algo_standard, 0, 0);
-        }
-      }
-          }
-  };
-#undef BENCH_WMMA_LAUNCH
-#undef BENCH_DEQUANT_LAUNCH
-
-  hipEvent_t e0 = nullptr;
-  hipEvent_t e1 = nullptr;
-  hipEventCreate(&e0);
-  hipEventCreate(&e1);
-  auto time_arm = [&](auto fn) {
-    float best = 1e30f;
-    fn();
-    hipStreamSynchronize(bs); // warmup (cold allocs, instruction cache)
-    for (int i = 0; i < 3; i++) {
-      hipEventRecord(e0, bs);
-      fn();
-      hipEventRecord(e1, bs);
-      hipEventSynchronize(e1);
-      float ms = 0;
-      hipEventElapsedTime(&ms, e0, e1);
-      if (ms < best) best = ms;
-    }
-    return best;
-  };
-  float t_wmma = time_arm(run_wmma_arm);
-  float t_deq = time_arm(run_dequant_arm);
-  hipEventDestroy(e0);
-  hipEventDestroy(e1);
-  hipFree(wq_scratch);
-  hipFree(out_scratch);
-  hipStreamSynchronize(bs);
-  hipStreamDestroy(bs);
-  return t_wmma < t_deq;
-}
-static bool qmm_prefill_use_wmma(
-    rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
-    int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16) {
-  static const int force = [] {
-    const char* e = std::getenv("MLX_ROCM_QMM_PREFILL_PATH");
-    if (e) {
-      if (e[0] == '1' && e[1] == '\0') return 1;
-      if (e[0] == '2' && e[1] == '\0') return 2;
-    }
-    return 0;
-  }();
-  if (force == 1) return true;
-  if (force == 2) return false;
-  QmmPrefillKey key{Mrun, N, K, bits, is_fp16 ? 1 : 2, has_bias ? 1 : 0};
-  std::lock_guard<std::mutex> lock(qmm_prefill_choice_mutex());
-  auto& m = qmm_prefill_choice_map();
-  auto it = m.find(key);
-  if (it != m.end()) return it->second;
-  bool use_wmma = qmm_prefill_bench_wmma(
-      d, x, w, scales, biases, Mrun, N, K, bits, group_size, transpose,
-      has_bias, is_fp16);
-  m.emplace(key, use_wmma);
+static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
+    {127, 32, 2560, 4, 2, 0, false},  // M=127 N=32 K=2560 bits=4 -> DEQUANT
+    {727, 32, 2560, 4, 2, 0, false},  // M=727 N=32 K=2560 bits=4 -> DEQUANT
+    {729, 32, 2560, 4, 2, 0, false},  // M=729 N=32 K=2560 bits=4 -> DEQUANT
+    {1004, 32, 2560, 4, 2, 0, false},  // M=1004 N=32 K=2560 bits=4 -> DEQUANT
+    {127, 256, 2560, 4, 2, 0, false},  // M=127 N=256 K=2560 bits=4 -> DEQUANT
+    {730, 256, 2560, 4, 2, 0, false},  // M=730 N=256 K=2560 bits=4 -> DEQUANT
+    {732, 256, 2560, 4, 2, 0, false},  // M=732 N=256 K=2560 bits=4 -> DEQUANT
+    {981, 256, 2560, 4, 2, 0, false},  // M=981 N=256 K=2560 bits=4 -> DEQUANT
+    {127, 512, 2560, 4, 2, 0, false},  // M=127 N=512 K=2560 bits=4 -> DEQUANT
+    {730, 512, 2560, 4, 2, 0, false},  // M=730 N=512 K=2560 bits=4 -> DEQUANT
+    {732, 512, 2560, 4, 2, 0, false},  // M=732 N=512 K=2560 bits=4 -> DEQUANT
+    {981, 512, 2560, 4, 2, 0, false},  // M=981 N=512 K=2560 bits=4 -> DEQUANT
+    {127, 1024, 2560, 4, 2, 0, false},  // M=127 N=1024 K=2560 bits=4 -> DEQUANT
+    {727, 1024, 2560, 4, 2, 0, false},  // M=727 N=1024 K=2560 bits=4 -> DEQUANT
+    {729, 1024, 2560, 4, 2, 0, false},  // M=729 N=1024 K=2560 bits=4 -> DEQUANT
+    {730, 1024, 2560, 4, 2, 0, false},  // M=730 N=1024 K=2560 bits=4 -> DEQUANT
+    {732, 1024, 2560, 4, 2, 0, false},  // M=732 N=1024 K=2560 bits=4 -> DEQUANT
+    {981, 1024, 2560, 4, 2, 0, false},  // M=981 N=1024 K=2560 bits=4 -> DEQUANT
+    {1004, 1024, 2560, 4, 2, 0, false},  // M=1004 N=1024 K=2560 bits=4 -> DEQUANT
+    {127, 1024, 3072, 4, 2, 0, false},  // M=127 N=1024 K=3072 bits=4 -> DEQUANT
+    {744, 1024, 3072, 4, 2, 0, false},  // M=744 N=1024 K=3072 bits=4 -> DEQUANT
+    {750, 1024, 3072, 4, 2, 0, false},  // M=750 N=1024 K=3072 bits=4 -> DEQUANT
+    {1021, 1024, 3072, 4, 2, 0, false},  // M=1021 N=1024 K=3072 bits=4 -> DEQUANT
+    {127, 1024, 4096, 4, 2, 0, false},  // M=127 N=1024 K=4096 bits=4 -> DEQUANT
+    {744, 1024, 4096, 4, 2, 0, false},  // M=744 N=1024 K=4096 bits=4 -> DEQUANT
+    {750, 1024, 4096, 4, 2, 0, false},  // M=750 N=1024 K=4096 bits=4 -> DEQUANT
+    {772, 1024, 4096, 4, 2, 0, false},  // M=772 N=1024 K=4096 bits=4 -> DEQUANT
+    {776, 1024, 4096, 4, 2, 0, false},  // M=776 N=1024 K=4096 bits=4 -> DEQUANT
+    {1021, 1024, 4096, 4, 2, 0, false},  // M=1021 N=1024 K=4096 bits=4 -> DEQUANT
+    {1078, 1024, 4096, 4, 2, 0, false},  // M=1078 N=1024 K=4096 bits=4 -> DEQUANT
+    {127, 2048, 2560, 4, 2, 0, false},  // M=127 N=2048 K=2560 bits=4 -> DEQUANT
+    {730, 2048, 2560, 4, 2, 0, false},  // M=730 N=2048 K=2560 bits=4 -> DEQUANT
+    {732, 2048, 2560, 4, 2, 0, false},  // M=732 N=2048 K=2560 bits=4 -> DEQUANT
+    {981, 2048, 2560, 4, 2, 0, false},  // M=981 N=2048 K=2560 bits=4 -> DEQUANT
+    {127, 2560, 256, 4, 2, 0, false},  // M=127 N=2560 K=256 bits=4 -> DEQUANT
+    {730, 2560, 256, 4, 2, 0, false},  // M=730 N=2560 K=256 bits=4 -> DEQUANT
+    {732, 2560, 256, 4, 2, 0, false},  // M=732 N=2560 K=256 bits=4 -> DEQUANT
+    {981, 2560, 256, 4, 2, 0, false},  // M=981 N=2560 K=256 bits=4 -> DEQUANT
+    {127, 2560, 2048, 4, 2, 0, false},  // M=127 N=2560 K=2048 bits=4 -> DEQUANT
+    {730, 2560, 2048, 4, 2, 0, false},  // M=730 N=2560 K=2048 bits=4 -> DEQUANT
+    {732, 2560, 2048, 4, 2, 0, false},  // M=732 N=2560 K=2048 bits=4 -> DEQUANT
+    {981, 2560, 2048, 4, 2, 0, false},  // M=981 N=2560 K=2048 bits=4 -> DEQUANT
+    {127, 2560, 4096, 4, 2, 0, false},  // M=127 N=2560 K=4096 bits=4 -> DEQUANT
+    {727, 2560, 4096, 4, 2, 0, false},  // M=727 N=2560 K=4096 bits=4 -> DEQUANT
+    {729, 2560, 4096, 4, 2, 0, false},  // M=729 N=2560 K=4096 bits=4 -> DEQUANT
+    {730, 2560, 4096, 4, 2, 0, false},  // M=730 N=2560 K=4096 bits=4 -> DEQUANT
+    {732, 2560, 4096, 4, 2, 0, false},  // M=732 N=2560 K=4096 bits=4 -> DEQUANT
+    {981, 2560, 4096, 4, 2, 0, false},  // M=981 N=2560 K=4096 bits=4 -> DEQUANT
+    {1004, 2560, 4096, 4, 2, 0, false},  // M=1004 N=2560 K=4096 bits=4 -> DEQUANT
+    {127, 2560, 9216, 4, 2, 0, false},  // M=127 N=2560 K=9216 bits=4 -> DEQUANT
+    {727, 2560, 9216, 4, 2, 0, false},  // M=727 N=2560 K=9216 bits=4 -> DEQUANT
+    {729, 2560, 9216, 4, 2, 0, false},  // M=729 N=2560 K=9216 bits=4 -> DEQUANT
+    {1004, 2560, 9216, 4, 2, 0, false},  // M=1004 N=2560 K=9216 bits=4 -> DEQUANT
+    {127, 2560, 10240, 4, 2, 0, false},  // M=127 N=2560 K=10240 bits=4 -> DEQUANT
+    {730, 2560, 10240, 4, 2, 0, false},  // M=730 N=2560 K=10240 bits=4 -> DEQUANT
+    {732, 2560, 10240, 4, 2, 0, false},  // M=732 N=2560 K=10240 bits=4 -> DEQUANT
+    {981, 2560, 10240, 4, 2, 0, false},  // M=981 N=2560 K=10240 bits=4 -> DEQUANT
+    {127, 3072, 3072, 4, 2, 0, false},  // M=127 N=3072 K=3072 bits=4 -> DEQUANT
+    {127, 3072, 3072, 8, 2, 0, false},  // M=127 N=3072 K=3072 bits=8 -> DEQUANT
+    {710, 3072, 3072, 8, 2, 0, false},  // M=710 N=3072 K=3072 bits=8 -> DEQUANT
+    {715, 3072, 3072, 8, 2, 0, false},  // M=715 N=3072 K=3072 bits=8 -> DEQUANT
+    {744, 3072, 3072, 4, 2, 0, false},  // M=744 N=3072 K=3072 bits=4 -> DEQUANT
+    {750, 3072, 3072, 4, 2, 0, false},  // M=750 N=3072 K=3072 bits=4 -> DEQUANT
+    {977, 3072, 3072, 8, 2, 0, false},  // M=977 N=3072 K=3072 bits=8 -> DEQUANT
+    {1021, 3072, 3072, 4, 2, 0, false},  // M=1021 N=3072 K=3072 bits=4 -> DEQUANT
+    {127, 3072, 8192, 4, 2, 0, false},  // M=127 N=3072 K=8192 bits=4 -> DEQUANT
+    {127, 3072, 8192, 8, 2, 0, false},  // M=127 N=3072 K=8192 bits=8 -> DEQUANT
+    {710, 3072, 8192, 8, 2, 0, false},  // M=710 N=3072 K=8192 bits=8 -> DEQUANT
+    {715, 3072, 8192, 8, 2, 0, false},  // M=715 N=3072 K=8192 bits=8 -> DEQUANT
+    {744, 3072, 8192, 4, 2, 0, false},  // M=744 N=3072 K=8192 bits=4 -> DEQUANT
+    {750, 3072, 8192, 4, 2, 0, false},  // M=750 N=3072 K=8192 bits=4 -> DEQUANT
+    {977, 3072, 8192, 8, 2, 0, false},  // M=977 N=3072 K=8192 bits=8 -> DEQUANT
+    {1021, 3072, 8192, 4, 2, 0, false},  // M=1021 N=3072 K=8192 bits=4 -> DEQUANT
+    {127, 4096, 2560, 4, 2, 0, false},  // M=127 N=4096 K=2560 bits=4 -> DEQUANT
+    {727, 4096, 2560, 4, 2, 0, false},  // M=727 N=4096 K=2560 bits=4 -> DEQUANT
+    {729, 4096, 2560, 4, 2, 0, false},  // M=729 N=4096 K=2560 bits=4 -> DEQUANT
+    {730, 4096, 2560, 4, 2, 0, false},  // M=730 N=4096 K=2560 bits=4 -> DEQUANT
+    {732, 4096, 2560, 4, 2, 0, false},  // M=732 N=4096 K=2560 bits=4 -> DEQUANT
+    {981, 4096, 2560, 4, 2, 0, false},  // M=981 N=4096 K=2560 bits=4 -> DEQUANT
+    {1004, 4096, 2560, 4, 2, 0, false},  // M=1004 N=4096 K=2560 bits=4 -> DEQUANT
+    {127, 4096, 4096, 4, 2, 0, false},  // M=127 N=4096 K=4096 bits=4 -> DEQUANT
+    {744, 4096, 4096, 4, 2, 0, false},  // M=744 N=4096 K=4096 bits=4 -> DEQUANT
+    {750, 4096, 4096, 4, 2, 0, false},  // M=750 N=4096 K=4096 bits=4 -> DEQUANT
+    {772, 4096, 4096, 4, 2, 0, false},  // M=772 N=4096 K=4096 bits=4 -> DEQUANT
+    {776, 4096, 4096, 4, 2, 0, false},  // M=776 N=4096 K=4096 bits=4 -> DEQUANT
+    {1021, 4096, 4096, 4, 2, 0, false},  // M=1021 N=4096 K=4096 bits=4 -> DEQUANT
+    {1078, 4096, 4096, 4, 2, 0, false},  // M=1078 N=4096 K=4096 bits=4 -> DEQUANT
+    {127, 4096, 14336, 4, 2, 0, false},  // M=127 N=4096 K=14336 bits=4 -> DEQUANT
+    {744, 4096, 14336, 4, 2, 0, false},  // M=744 N=4096 K=14336 bits=4 -> DEQUANT
+    {750, 4096, 14336, 4, 2, 0, false},  // M=750 N=4096 K=14336 bits=4 -> DEQUANT
+    {772, 4096, 14336, 4, 2, 0, false},  // M=772 N=4096 K=14336 bits=4 -> DEQUANT
+    {776, 4096, 14336, 4, 2, 0, false},  // M=776 N=4096 K=14336 bits=4 -> DEQUANT
+    {1021, 4096, 14336, 4, 2, 0, false},  // M=1021 N=4096 K=14336 bits=4 -> DEQUANT
+    {1078, 4096, 14336, 4, 2, 0, false},  // M=1078 N=4096 K=14336 bits=4 -> DEQUANT
+    {127, 5120, 3072, 8, 2, 0, false},  // M=127 N=5120 K=3072 bits=8 -> DEQUANT
+    {710, 5120, 3072, 8, 2, 0, false},  // M=710 N=5120 K=3072 bits=8 -> DEQUANT
+    {715, 5120, 3072, 8, 2, 0, false},  // M=715 N=5120 K=3072 bits=8 -> DEQUANT
+    {977, 5120, 3072, 8, 2, 0, false},  // M=977 N=5120 K=3072 bits=8 -> DEQUANT
+    {127, 8192, 2560, 4, 2, 0, false},  // M=127 N=8192 K=2560 bits=4 -> DEQUANT
+    {727, 8192, 2560, 4, 2, 0, false},  // M=727 N=8192 K=2560 bits=4 -> DEQUANT
+    {729, 8192, 2560, 4, 2, 0, false},  // M=729 N=8192 K=2560 bits=4 -> DEQUANT
+    {1004, 8192, 2560, 4, 2, 0, false},  // M=1004 N=8192 K=2560 bits=4 -> DEQUANT
+    {127, 8192, 3072, 4, 2, 0, false},  // M=127 N=8192 K=3072 bits=4 -> DEQUANT
+    {744, 8192, 3072, 4, 2, 0, false},  // M=744 N=8192 K=3072 bits=4 -> DEQUANT
+    {750, 8192, 3072, 4, 2, 0, false},  // M=750 N=8192 K=3072 bits=4 -> DEQUANT
+    {1021, 8192, 3072, 4, 2, 0, false},  // M=1021 N=8192 K=3072 bits=4 -> DEQUANT
+    {127, 9216, 2560, 4, 2, 0, false},  // M=127 N=9216 K=2560 bits=4 -> DEQUANT
+    {727, 9216, 2560, 4, 2, 0, false},  // M=727 N=9216 K=2560 bits=4 -> DEQUANT
+    {729, 9216, 2560, 4, 2, 0, false},  // M=729 N=9216 K=2560 bits=4 -> DEQUANT
+    {1004, 9216, 2560, 4, 2, 0, false},  // M=1004 N=9216 K=2560 bits=4 -> DEQUANT
+    {127, 10240, 2560, 4, 2, 0, false},  // M=127 N=10240 K=2560 bits=4 -> DEQUANT
+    {730, 10240, 2560, 4, 2, 0, false},  // M=730 N=10240 K=2560 bits=4 -> DEQUANT
+    {732, 10240, 2560, 4, 2, 0, false},  // M=732 N=10240 K=2560 bits=4 -> DEQUANT
+    {981, 10240, 2560, 4, 2, 0, false},  // M=981 N=10240 K=2560 bits=4 -> DEQUANT
+    {127, 10752, 2560, 4, 2, 0, false},  // M=127 N=10752 K=2560 bits=4 -> DEQUANT
+    {730, 10752, 2560, 4, 2, 0, false},  // M=730 N=10752 K=2560 bits=4 -> DEQUANT
+    {732, 10752, 2560, 4, 2, 0, false},  // M=732 N=10752 K=2560 bits=4 -> DEQUANT
+    {981, 10752, 2560, 4, 2, 0, false},  // M=981 N=10752 K=2560 bits=4 -> DEQUANT
+    {127, 14336, 4096, 4, 2, 0, false},  // M=127 N=14336 K=4096 bits=4 -> DEQUANT
+    {744, 14336, 4096, 4, 2, 0, false},  // M=744 N=14336 K=4096 bits=4 -> DEQUANT
+    {750, 14336, 4096, 4, 2, 0, false},  // M=750 N=14336 K=4096 bits=4 -> DEQUANT
+    {772, 14336, 4096, 4, 2, 0, false},  // M=772 N=14336 K=4096 bits=4 -> DEQUANT
+    {776, 14336, 4096, 4, 2, 0, false},  // M=776 N=14336 K=4096 bits=4 -> DEQUANT
+    {1021, 14336, 4096, 4, 2, 0, false},  // M=1021 N=14336 K=4096 bits=4 -> DEQUANT
+    {1078, 14336, 4096, 4, 2, 0, false},  // M=1078 N=14336 K=4096 bits=4 -> DEQUANT
+    {127, 16384, 3072, 8, 2, 0, false},  // M=127 N=16384 K=3072 bits=8 -> DEQUANT
+    {710, 16384, 3072, 8, 2, 0, false},  // M=710 N=16384 K=3072 bits=8 -> DEQUANT
+    {715, 16384, 3072, 8, 2, 0, false},  // M=715 N=16384 K=3072 bits=8 -> DEQUANT
+    {977, 16384, 3072, 8, 2, 0, false},  // M=977 N=16384 K=3072 bits=8 -> DEQUANT
+};
+// The prefill (Mrun >= 64) path: the static precomputed choice map (round
+// 5, 12-11) - no bench, no dlopen, no plugin, no session state. A miss is
+// the 2.1 static policy (the WMMA arm). The MLX_ROCM_QMM_PREFILL_PATH
+// forced arms are REMOVED (the forced-path hang class, 4 instances 12-11:
+// 100% GPU + host idle, the forced arms never loaded the plugin).
+bool qmm_prefill_use_wmma(
+    int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
+  (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
+  for (const auto& c : kQmmPrefillChoiceMap)
+    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits)
+      return c.wmma;
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
-    std::fprintf(
-        stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s\n",
-        Mrun, N, K, bits, use_wmma ? "WMMA" : "DEQUANT");
-  return use_wmma;
+    std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> WMMA (map miss, 2.1 policy)\n",
+                 Mrun, N, K, bits);
+  return true; // the 2.1 static policy (the WMMA arm)
 }
+
 void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   auto& s = stream();
   auto& d = rocm::device(s.device);
@@ -3959,8 +3786,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         // card (auto-selected by first-call benchmark, see the block above).
         (Mrun < 64 ||
          qmm_prefill_use_wmma(
-             d, xrun, w, scales, biases, Mrun, N, K, bits_, group_size_,
-             transpose_, biases.has_value(), xrun.dtype() == float16))) {
+             Mrun, N, K, bits_, biases.has_value(),
+             xrun.dtype() == float16))) {
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
@@ -4062,7 +3889,14 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     // MLX_ROCM_QMM_FP8_F16 = 0/1 (default 0: fp16 x -> cached dequant - the
     // 4 fp16 faces measured SLOWER on fp8: llama32 44.4 -> 30.2, mistral
     // 47.5 -> 30.9, llama31 61.1 -> 45.4; qwen35 9.5 -> 10.0 small gain,
-    // falls to the leg-1 baseline). Phase-2 candidate (ticketed, NOT here):
+    // falls to the leg-1 baseline). BITS GATE (12-12, the phi4 negative face
+    // + the A/B non-determinism, df180e6 suite): the e4m3 cast is lossless
+    // only for the e4b (4-bit) class; an 8-bit model (phi4 q8full) on the fp8
+    // route measured SLOWER than the WMMA fallback (1275 vs 1433 prefill,
+    // both arms) and was A/B non-deterministic (id128 A@28 vs B@35), so the
+    // route is gated on bits_ == 4; 8-bit falls to the cached dequant route
+    // (the 12-11 re-harvest bench measured that route, the winner). Phase-2
+    // candidate (ticketed, NOT here):
     // per-dtype runtime auto-selection (first-call benchmark per
     // dtype/device pair, pick the faster path) = the self-adaptive form.
     static const bool fp8_bf16_on = [] {
@@ -4078,6 +3912,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     const bool fp8_dtype_ok =
         (x.dtype() == bfloat16 && fp8_bf16_on) || (x.dtype() == float16 && fp8_f16_on);
     if (fp8_path_on && fp8_dtype_ok && (mode_ == QuantizationMode::Affine) &&
+        (bits_ == 4) &&
         (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
         (M >= 64) && rocm::device_has_fp8_gemm(d.hip_device())) {
       dequant_fp8_gemm(

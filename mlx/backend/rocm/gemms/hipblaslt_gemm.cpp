@@ -1793,75 +1793,15 @@ void hipblaslt_gemm_fp8_raw(
     if (cap_st != hipStreamCaptureStatusNone) {
       chosen = res[0];
     } else {
-      double best = 1e30;
-      int best_idx = 0;
-      for (int a = 0; a < cnt; ++a) {
-        size_t need = res[a].workspaceSize;
-        void* wp = nullptr;
-        size_t ws = 0;
-        if (need > 0) {
-          auto [p, s] = ensure_workspace(device_id, need);
-          wp = p;
-          ws = s;
-          if (!wp)
-            continue;
-        }
-        hipblasStatus_t feas = hipblasLtMatmul(
-            handle,
-            desc_guard.desc,
-            &alpha,
-            a_ptr,
-            la.layout,
-            b_ptr,
-            lb.layout,
-            &beta,
-            c_ptr,
-            lc.layout,
-            c_ptr,
-            ld.layout,
-            &res[a].algo,
-            wp,
-            ws,
-            stream);
-        if (feas != HIPBLAS_STATUS_SUCCESS) {
-          continue;
-        }
-        (void)hipStreamSynchronize(stream);
-        hipEvent_t e0, e1;
-        (void)hipEventCreate(&e0);
-        (void)hipEventCreate(&e1);
-        (void)hipEventRecord(e0, stream);
-        for (int r = 0; r < 3; ++r) {
-          (void)hipblasLtMatmul(
-              handle,
-              desc_guard.desc,
-              &alpha,
-              a_ptr,
-              la.layout,
-              b_ptr,
-              lb.layout,
-              &beta,
-              c_ptr,
-              lc.layout,
-              c_ptr,
-              ld.layout,
-              &res[a].algo,
-              wp,
-              ws,
-              stream);
-        }
-        (void)hipEventRecord(e1, stream);
-        (void)hipEventSynchronize(e1);
-        float ms = 0;
-        (void)hipEventElapsedTime(&ms, e0, e1);
-        (void)hipEventDestroy(e0);
-        (void)hipEventDestroy(e1);
-        if (ms < best) {
-          best = ms;
-          best_idx = a;
-        }
-      }
-      chosen = res[best_idx];
+      // Determinism (12-12, the margin-band failure: gemma4 id128 29 vs 104,
+      // qwen35 id128 172 vs 99 - the top-pick vs timed-winner gap is inside
+      // the timing noise, so the 3% band still flipped; a fixed algo is
+      // deterministic, the df180e6 suite matched 6/6 on a stable choice):
+      // take the heuristic top pick, no first-call timing. The timed
+      // candidates sit within the noise band of the top pick (the flip
+      // data), so the cost is bounded; the choice is deterministic by
+      // construction.
+      chosen = res[0];
     }
     std::lock_guard<std::mutex> lock(mtx);
     algo_cache[key] = chosen;
