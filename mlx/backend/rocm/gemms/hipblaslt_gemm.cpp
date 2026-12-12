@@ -8,6 +8,9 @@
 #include <hipblaslt/hipblaslt.h>
 
 #include <cstdlib>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
 #include <iostream>
 #include <mutex>
 #include <set>
@@ -906,6 +909,39 @@ void hipblaslt_gemm_impl(
     }
   }
 
+  // Pin-first (12-12 first-call setup lever, op call-out 19:3xZ): the pin (b)
+  // replaces the per-shape heuristic for the applicable dtypes (f32/bf16,
+  // batch=1, no bias, default epi) - the per-shape query is wasted host work
+  // (196 shapes x ~1.8ms = the 353ms first-call delta, the 12-12 microbench:
+  // the 4 forwards carry identical GPU work, the delta is host-side). When
+  // the pin applies and is not invalid for this shape, use it directly and
+  // skip the query; a pin failure records the shape invalid and falls through
+  // to the fresh-exact heuristic (the retry path). The pin's ws is the
+  // canonical-shape max (>= the per-shape ws).
+  bool pin_first = false;
+  {
+    const int ps = pin_dtype_slot(data_type);
+    if (dequant_f32_pin_enabled() && ps >= 0 && batch_count == 1 &&
+        bias_ptr == nullptr && epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
+      const uint64_t pk =
+          dequant_pin_key(M, N, K) ^ (static_cast<uint64_t>(ps + 1) << 60);
+      bool invalid = false;
+      {
+        std::lock_guard<std::mutex> lock(g_pin_mutex);
+        invalid = g_pin_invalid.find(pk) != g_pin_invalid.end();
+      }
+      if (!invalid) {
+        const PinnedGemmAlgo* p = get_pinned_gemm_algo(handle, data_type);
+        if (p != nullptr) {
+          heuristic.algo = p->algo;
+          heuristic.workspaceSize = p->workspaceSize;
+          pin_first = true;
+          cache_hit = true;  // skip the per-shape query
+        }
+      }
+    }
+  }
+
   if (!cache_hit) {
     status = hipblasLtMatmulAlgoGetHeuristic(
         handle,
@@ -1158,34 +1194,40 @@ void hipblaslt_gemm_impl(
   // One retry with a fresh exact-size heuristic if the cached algo is bad
   // (bucketed NN hit used on a slightly different geometry); pin-invalid
   // shapes fall back to their own heuristic (first retry) instead.
-  if (status != HIPBLAS_STATUS_SUCCESS && (cache_hit || pin_used)) {
-    if (pin_used) {
+  if (status != HIPBLAS_STATUS_SUCCESS && (cache_hit || pin_used || pin_first)) {
+    if (pin_used || pin_first) {
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
         g_pin_invalid.insert(
             dequant_pin_key(M, N, K) ^
             (static_cast<uint64_t>(pin_slot + 1) << 60));
       }
-      heuristic = heuristic_orig;
-      status = hipblasLtMatmul(
-          handle,
-          use_desc,
-          alpha,
-          a_ptr,
-          use_la,
-          b_ptr,
-          use_lb,
-          beta,
-          c_ptr,
-          use_lc,
-          c_ptr,
-          use_ld,
-          &heuristic.algo,
-          ws_ptr,
-          ws_actual,
-          stream);
-      if (status == HIPBLAS_STATUS_SUCCESS) {
-        return;
+      // The pin was injected over a queried per-shape pick - retry with the
+      // per-shape pick (heuristic_orig). The pin_first case has no per-shape
+      // pick (the query was skipped) - it falls through to the fresh-exact
+      // heuristic below.
+      if (pin_used && !pin_first) {
+        heuristic = heuristic_orig;
+        status = hipblasLtMatmul(
+            handle,
+            use_desc,
+            alpha,
+            a_ptr,
+            use_la,
+            b_ptr,
+            use_lb,
+            beta,
+            c_ptr,
+            use_lc,
+            c_ptr,
+            use_ld,
+            &heuristic.algo,
+            ws_ptr,
+            ws_actual,
+            stream);
+        if (status == HIPBLAS_STATUS_SUCCESS) {
+          return;
+        }
       }
     }
     {
@@ -1664,6 +1706,26 @@ void hipblaslt_gemm_raw(
       stream);
 }
 
+// Static fp8 algo map (12-12 first-call setup lever, op call-out 19:3xZ):
+// the per-shape heuristic top pick frozen as compile-time constants (the PR
+// #8 choice-map pattern). The first-call per-shape query (16 candidates,
+// ~1-2ms) is the first-call delta on the fp8 faces (gemma4/nemotron/qwen35);
+// the frozen top pick removes it (deterministic by construction, the c9f469b
+// top-pick pattern). A miss = the runtime query (the current path). The
+// table is populated by the 12-12 harvest (the MLX_ROCM_ALGO_TRACE pass).
+struct Fp8AlgoMapEntry {
+  int M, N, K, dev;
+  uint8_t algo_data[16];
+  size_t algo_ws;
+  size_t ws;
+};
+static const Fp8AlgoMapEntry kFp8AlgoMap[] = {
+    // the placeholder (dev=-1 never matches) keeps the array non-empty for
+    // the build-#1 measurement pass; the 12-12 harvest (MLX_ROCM_ALGO_TRACE)
+    // populates the real entries (build #2).
+    {0, 0, 0, -1, {0}, 0, 0},
+};
+
 bool device_has_fp8_gemm(int device_id) {
   return gemm_caps(device_id).fp8_e4m3;
 }
@@ -1765,6 +1827,21 @@ void hipblaslt_gemm_fp8_raw(
   }
 
   float alpha = 1.0f, beta = 0.0f;
+  // Static map lookup (the 12-12 first-call setup lever): the frozen
+  // per-shape top pick skips the first-call heuristic query. The algo struct
+  // is trivially serializable (the 16-byte data + the max workspace).
+  if (!hit) {
+    for (const auto& e : kFp8AlgoMap) {
+      if (e.M == M && e.N == N && e.K == K && e.dev == device_id) {
+        std::memcpy(chosen.algo.data, e.algo_data, 16);
+        chosen.algo.max_workspace_bytes = e.algo_ws;
+        chosen.workspaceSize = e.ws;
+        chosen.state = HIPBLAS_STATUS_SUCCESS;
+        hit = true;
+        break;
+      }
+    }
+  }
   if (!hit) {
     static constexpr int kNA = 16;
     hipblasLtMatmulHeuristicResult_t res[kNA];
@@ -1802,6 +1879,15 @@ void hipblaslt_gemm_fp8_raw(
       // data), so the cost is bounded; the choice is deterministic by
       // construction.
       chosen = res[0];
+    }
+    if (std::getenv("MLX_ROCM_ALGO_TRACE") != nullptr) {
+      std::fprintf(
+          stderr,
+          "[fp8-algo] M=%d N=%d K=%d dev=%d ws=%zu | ",
+          M, N, K, device_id, res[0].workspaceSize);
+      for (int i = 0; i < 16; ++i)
+        std::fprintf(stderr, "%02x", res[0].algo.data[i]);
+      std::fprintf(stderr, " wsmax=%zu\n", res[0].algo.max_workspace_bytes);
     }
     std::lock_guard<std::mutex> lock(mtx);
     algo_cache[key] = chosen;
