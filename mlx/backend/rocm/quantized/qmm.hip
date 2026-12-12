@@ -3425,13 +3425,15 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 } // namespace rocm
 
 // Prefill (Mrun >= 64) static choice map (round 5, 12-11): the per-shape
-// WMMA-vs-dequant winners measured on this card (the trace-map gauntlet on
-// the 128ef94 wheel - the same production arms as the 12-10 auto-select)
-// as compile-time constants. No bench, no dlopen, no plugin: the 8B-decode
-// -10% (rounds 1-4) was the selection machinery (first-call bench and/or
-// shim host code), not the mapped plugin (ctypes probe 12-11: P0 21.51 /
-// P1 21.55 = noise, presence exonerated). A miss = the 2.1 static policy
-// (the WMMA arm, pin-compatible on the 4-bit faces).
+// WMMA-vs-dequant winners measured on this card (the 26a2eb0a trace gauntlet
+// - the round-1 build with the bench in the MAIN lib, no dlopen, selection
+// guaranteed active; the 12-11 re-harvest window: 129/129 keys dequant
+// across four independent clean benchings, the trace saved to disk) as
+// compile-time constants. No bench, no dlopen, no plugin: the 8B-decode
+// -10% (rounds 1-4) was the shim host code (the per-eval guard + dlopen
+// machinery executed on every QMM call), not the mapped plugin (ctypes probe
+// 12-11: P0 21.51 / P1 21.55 = noise, presence exonerated). A miss = the 2.1
+// static policy (the WMMA arm, pin-compatible on the 4-bit faces).
 // dtype: 1 = fp16, 2 = bf16; hb = has_bias.
 struct QmmPrefillChoice {
   int m, n, k, bits, dtype, hb;
@@ -3574,12 +3576,7 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 // forced arms are REMOVED (the forced-path hang class, 4 instances 12-11:
 // 100% GPU + host idle, the forced arms never loaded the plugin).
 bool qmm_prefill_use_wmma(
-    const Stream& s, rocm::Device& d, const array& x, const array& w,
-    const array& scales, const std::optional<array>& biases,
-    int Mrun, int N, int K, int bits, int group_size, bool transpose,
-    bool has_bias, bool is_fp16) {
-  (void)s; (void)d; (void)x; (void)w; (void)scales; (void)biases;
-  (void)group_size; (void)transpose;
+    int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   for (const auto& c : kQmmPrefillChoiceMap)
     if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits &&
         c.dtype == (is_fp16 ? 1 : 2) && c.hb == (has_bias ? 1 : 0))
@@ -3761,8 +3758,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         // card (auto-selected by first-call benchmark, see the block above).
         (Mrun < 64 ||
          qmm_prefill_use_wmma(
-             s, d, xrun, w, scales, biases, Mrun, N, K, bits_, group_size_,
-             transpose_, biases.has_value(), xrun.dtype() == float16))) {
+             Mrun, N, K, bits_, biases.has_value(),
+             xrun.dtype() == float16))) {
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
