@@ -7,9 +7,9 @@
 #include <hip/hip_runtime.h>
 #include <hipblaslt/hipblaslt.h>
 
-#include <cstdlib>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <mutex>
@@ -936,7 +936,7 @@ void hipblaslt_gemm_impl(
           heuristic.algo = p->algo;
           heuristic.workspaceSize = p->workspaceSize;
           pin_first = true;
-          cache_hit = true;  // skip the per-shape query
+          cache_hit = true; // skip the per-shape query
         }
       }
     }
@@ -1194,7 +1194,8 @@ void hipblaslt_gemm_impl(
   // One retry with a fresh exact-size heuristic if the cached algo is bad
   // (bucketed NN hit used on a slightly different geometry); pin-invalid
   // shapes fall back to their own heuristic (first retry) instead.
-  if (status != HIPBLAS_STATUS_SUCCESS && (cache_hit || pin_used || pin_first)) {
+  if (status != HIPBLAS_STATUS_SUCCESS &&
+      (cache_hit || pin_used || pin_first)) {
     if (pin_used || pin_first) {
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
@@ -1729,7 +1730,8 @@ struct Fp8AlgoMapEntry {
 };
 static const Fp8AlgoMapEntry kFp8AlgoMap[] = {
     // the placeholder (dev=-1 never matches) keeps the array non-empty;
-    // the 12-13 re-harvest (the generate_step path, the model-level M) collected
+    // the 12-13 re-harvest (the generate_step path, the model-level M)
+    // collected
     // 69 full-struct top picks, but the probe-4 side-by-side (the same (M,N,K)
     // key, the same process library) shows the top pick is NOT stable across
     // processes (the harvest 0x...0625 vs the probe 0x...0265 in data[0..3])
@@ -1859,7 +1861,8 @@ void hipblaslt_gemm_fp8_raw(
         // The full-struct copy (the 12-13 segfault fix): the runtime path's
         // res[0] verbatim - the Tensile host init reads the algo struct
         // beyond data[16] (the reserved/wavesCount fields).
-        std::memcpy(&chosen, e.result, sizeof(hipblasLtMatmulHeuristicResult_t));
+        std::memcpy(
+            &chosen, e.result, sizeof(hipblasLtMatmulHeuristicResult_t));
         hit = true;
         break;
       }
@@ -1905,9 +1908,7 @@ void hipblaslt_gemm_fp8_raw(
     }
     if (std::getenv("MLX_ROCM_ALGO_TRACE") != nullptr) {
       std::fprintf(
-          stderr,
-          "[fp8-algo] M=%d N=%d K=%d dev=%d | ",
-          M, N, K, device_id);
+          stderr, "[fp8-algo] M=%d N=%d K=%d dev=%d | ", M, N, K, device_id);
       const auto* p = reinterpret_cast<const uint8_t*>(&res[0]);
       for (size_t i = 0; i < sizeof(hipblasLtMatmulHeuristicResult_t); ++i)
         std::fprintf(stderr, "%02x", p[i]);
