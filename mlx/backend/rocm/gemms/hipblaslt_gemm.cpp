@@ -1886,7 +1886,12 @@ void hipblaslt_gemm_fp8_raw(
       algo_cache;
 
   Key key{M, N, K, device_id};
-  hipblasLtMatmulHeuristicResult_t chosen;
+  // Zero-initialized (12-13, the gauntlet A/B segfault on gemma4 - the first
+  // run where the map-hit path executes): the struct carries wavesCount +
+  // reserved[4] (the hipBLASLt extension, /usr/include/hipblaslt/hipblaslt.h)
+  // that the map-hit copy below does not set; the garbage fields are the
+  // crash. The runtime-query path overwrites the whole struct (res[0]).
+  hipblasLtMatmulHeuristicResult_t chosen{};
   bool hit = false;
   {
     std::lock_guard<std::mutex> lock(mtx);
@@ -1908,6 +1913,7 @@ void hipblaslt_gemm_fp8_raw(
         chosen.algo.max_workspace_bytes = e.algo_ws;
         chosen.workspaceSize = e.ws;
         chosen.state = HIPBLAS_STATUS_SUCCESS;
+        chosen.wavesCount = 1.0f; // the header default (the zero-init is 0)
         hit = true;
         break;
       }
