@@ -7,7 +7,10 @@
 #include <hip/hip_runtime.h>
 #include <hipblaslt/hipblaslt.h>
 
+#include <cstdint>
+#include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <iostream>
 #include <mutex>
 #include <set>
@@ -542,13 +545,6 @@ void hipblaslt_gemm_impl(
       std::getenv("MLX_ROCM_NO_HIPBLASLT_EPILOGUE") != nullptr;
   hipblasLtEpilogue_t epilogue =
       static_cast<hipblasLtEpilogue_t>(no_epi ? 1 : epilogue_i);
-  if (M == 5120 && K == 3072)
-    std::fprintf(
-        stderr,
-        "[qkv-trace] ENTER-IMPL N=%d dt=%d epi=%d\n",
-        N,
-        (int)data_type,
-        (int)epilogue);
 
   // Fast path: full pipeline cache (no bias). ~all train dense + MoE segment
   // GEMMs hit this after warm-up.
@@ -913,6 +909,39 @@ void hipblaslt_gemm_impl(
     }
   }
 
+  // Pin-first (12-12 first-call setup lever, op call-out 19:3xZ): the pin (b)
+  // replaces the per-shape heuristic for the applicable dtypes (f32/bf16,
+  // batch=1, no bias, default epi) - the per-shape query is wasted host work
+  // (196 shapes x ~1.8ms = the 353ms first-call delta, the 12-12 microbench:
+  // the 4 forwards carry identical GPU work, the delta is host-side). When
+  // the pin applies and is not invalid for this shape, use it directly and
+  // skip the query; a pin failure records the shape invalid and falls through
+  // to the fresh-exact heuristic (the retry path). The pin's ws is the
+  // canonical-shape max (>= the per-shape ws).
+  bool pin_first = false;
+  {
+    const int ps = pin_dtype_slot(data_type);
+    if (dequant_f32_pin_enabled() && ps >= 0 && batch_count == 1 &&
+        bias_ptr == nullptr && epilogue == HIPBLASLT_EPILOGUE_DEFAULT) {
+      const uint64_t pk =
+          dequant_pin_key(M, N, K) ^ (static_cast<uint64_t>(ps + 1) << 60);
+      bool invalid = false;
+      {
+        std::lock_guard<std::mutex> lock(g_pin_mutex);
+        invalid = g_pin_invalid.find(pk) != g_pin_invalid.end();
+      }
+      if (!invalid) {
+        const PinnedGemmAlgo* p = get_pinned_gemm_algo(handle, data_type);
+        if (p != nullptr) {
+          heuristic.algo = p->algo;
+          heuristic.workspaceSize = p->workspaceSize;
+          pin_first = true;
+          cache_hit = true; // skip the per-shape query
+        }
+      }
+    }
+  }
+
   if (!cache_hit) {
     status = hipblasLtMatmulAlgoGetHeuristic(
         handle,
@@ -1027,9 +1056,6 @@ void hipblaslt_gemm_impl(
   // (b) pin injection: same tiling for every M (see block above). The pipe
   // fast path already carries the pin baked in at build time; the slow path
   // resolves it here.
-  if (M == 5120 && K == 3072)
-    std::fprintf(
-        stderr, "[qkv-trace] INJECT-POINT N=%d dt=%d\n", N, (int)data_type);
   if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr &&
       (data_type == HIP_R_32F || data_type == HIP_R_16BF)) {
     std::cerr << "[pin-debug] INJECT-POINT M=" << M << " N=" << N << " K=" << K
@@ -1168,34 +1194,41 @@ void hipblaslt_gemm_impl(
   // One retry with a fresh exact-size heuristic if the cached algo is bad
   // (bucketed NN hit used on a slightly different geometry); pin-invalid
   // shapes fall back to their own heuristic (first retry) instead.
-  if (status != HIPBLAS_STATUS_SUCCESS && (cache_hit || pin_used)) {
-    if (pin_used) {
+  if (status != HIPBLAS_STATUS_SUCCESS &&
+      (cache_hit || pin_used || pin_first)) {
+    if (pin_used || pin_first) {
       {
         std::lock_guard<std::mutex> lock(g_pin_mutex);
         g_pin_invalid.insert(
             dequant_pin_key(M, N, K) ^
             (static_cast<uint64_t>(pin_slot + 1) << 60));
       }
-      heuristic = heuristic_orig;
-      status = hipblasLtMatmul(
-          handle,
-          use_desc,
-          alpha,
-          a_ptr,
-          use_la,
-          b_ptr,
-          use_lb,
-          beta,
-          c_ptr,
-          use_lc,
-          c_ptr,
-          use_ld,
-          &heuristic.algo,
-          ws_ptr,
-          ws_actual,
-          stream);
-      if (status == HIPBLAS_STATUS_SUCCESS) {
-        return;
+      // The pin was injected over a queried per-shape pick - retry with the
+      // per-shape pick (heuristic_orig). The pin_first case has no per-shape
+      // pick (the query was skipped) - it falls through to the fresh-exact
+      // heuristic below.
+      if (pin_used && !pin_first) {
+        heuristic = heuristic_orig;
+        status = hipblasLtMatmul(
+            handle,
+            use_desc,
+            alpha,
+            a_ptr,
+            use_la,
+            b_ptr,
+            use_lb,
+            beta,
+            c_ptr,
+            use_lc,
+            c_ptr,
+            use_ld,
+            &heuristic.algo,
+            ws_ptr,
+            ws_actual,
+            stream);
+        if (status == HIPBLAS_STATUS_SUCCESS) {
+          return;
+        }
       }
     }
     {
@@ -1674,6 +1707,45 @@ void hipblaslt_gemm_raw(
       stream);
 }
 
+// Static fp8 algo map (12-12 first-call setup lever, op call-out 19:3xZ):
+// the per-shape heuristic top pick frozen as compile-time constants (the PR
+// #8 choice-map pattern). The first-call per-shape query (16 candidates,
+// ~1-2ms) is the first-call delta on the fp8 faces (gemma4/nemotron/qwen35);
+// the frozen top pick removes it (deterministic by construction, the c9f469b
+// top-pick pattern). A miss = the runtime query (the current path). The
+// table is populated by the 12-12 harvest (the MLX_ROCM_ALGO_TRACE pass).
+struct Fp8AlgoMapEntry {
+  int M, N, K, dev;
+  // The FULL hipblasLtMatmulHeuristicResult_t (56 bytes, the
+  // /usr/include/hipblaslt/hipblaslt.h layout: algo{data[16],
+  // max_workspace_bytes}, workspaceSize, state, wavesCount, reserved[4]).
+  // The 12-13 segfault (gauntlet A/B, repro-2, the 0x2f0 null deref in
+  // libhipblaslt): the Tensile host init reads the algo struct BEYOND
+  // data[16] (the reserved/wavesCount fields) - a partial copy (the
+  // build #4/5 form) fails the "Could not initialize Tensile host:
+  // unordered_map::at" lookup; the full struct is the runtime path's
+  // res[0] verbatim. The single-process probe (algo-probe3) isolates it:
+  // full copy passes the host check, the partial copy fails.
+  uint8_t result[56];
+};
+static const Fp8AlgoMapEntry kFp8AlgoMap[] = {
+    // the placeholder (dev=-1 never matches) keeps the array non-empty;
+    // the 12-13 re-harvest (the generate_step path, the model-level M)
+    // collected
+    // 69 full-struct top picks, but the probe-4 side-by-side (the same (M,N,K)
+    // key, the same process library) shows the top pick is NOT stable across
+    // processes (the harvest 0x...0625 vs the probe 0x...0265 in data[0..3])
+    // and the frozen ID fails the Tensile host init in the fresh process
+    // ("Could not initialize Tensile host: unordered_map::at", the 12-13
+    // segfault at 0x2f0): the algo struct is not portable across processes
+    // (the Tensile backend). The cross-process freeze is void; the runtime
+    // query (the c9f469b path) is the fp8 route's algo source. The lever keeps
+    // the dequant pin-first (the 196-shape query delta removed) + the prefill
+    // choice map; the fp8 faces carry the per-shape query residual (~1.8ms x
+    // 11 shapes on the first call, the algo_cache warms it for the rest).
+    {0, 0, 0, -1, {0}},
+};
+
 bool device_has_fp8_gemm(int device_id) {
   return gemm_caps(device_id).fp8_e4m3;
 }
@@ -1763,7 +1835,12 @@ void hipblaslt_gemm_fp8_raw(
       algo_cache;
 
   Key key{M, N, K, device_id};
-  hipblasLtMatmulHeuristicResult_t chosen;
+  // Zero-initialized (12-13, the gauntlet A/B segfault on gemma4 - the first
+  // run where the map-hit path executes): the struct carries wavesCount +
+  // reserved[4] (the hipBLASLt extension, /usr/include/hipblaslt/hipblaslt.h)
+  // that the map-hit copy below does not set; the garbage fields are the
+  // crash. The runtime-query path overwrites the whole struct (res[0]).
+  hipblasLtMatmulHeuristicResult_t chosen{};
   bool hit = false;
   {
     std::lock_guard<std::mutex> lock(mtx);
@@ -1775,6 +1852,22 @@ void hipblaslt_gemm_fp8_raw(
   }
 
   float alpha = 1.0f, beta = 0.0f;
+  // Static map lookup (the 12-12 first-call setup lever): the frozen
+  // per-shape top pick skips the first-call heuristic query. The algo struct
+  // is trivially serializable (the 16-byte data + the max workspace).
+  if (!hit) {
+    for (const auto& e : kFp8AlgoMap) {
+      if (e.M == M && e.N == N && e.K == K && e.dev == device_id) {
+        // The full-struct copy (the 12-13 segfault fix): the runtime path's
+        // res[0] verbatim - the Tensile host init reads the algo struct
+        // beyond data[16] (the reserved/wavesCount fields).
+        std::memcpy(
+            &chosen, e.result, sizeof(hipblasLtMatmulHeuristicResult_t));
+        hit = true;
+        break;
+      }
+    }
+  }
   if (!hit) {
     static constexpr int kNA = 16;
     hipblasLtMatmulHeuristicResult_t res[kNA];
@@ -1803,75 +1896,23 @@ void hipblaslt_gemm_fp8_raw(
     if (cap_st != hipStreamCaptureStatusNone) {
       chosen = res[0];
     } else {
-      double best = 1e30;
-      int best_idx = 0;
-      for (int a = 0; a < cnt; ++a) {
-        size_t need = res[a].workspaceSize;
-        void* wp = nullptr;
-        size_t ws = 0;
-        if (need > 0) {
-          auto [p, s] = ensure_workspace(device_id, need);
-          wp = p;
-          ws = s;
-          if (!wp)
-            continue;
-        }
-        hipblasStatus_t feas = hipblasLtMatmul(
-            handle,
-            desc_guard.desc,
-            &alpha,
-            a_ptr,
-            la.layout,
-            b_ptr,
-            lb.layout,
-            &beta,
-            c_ptr,
-            lc.layout,
-            c_ptr,
-            ld.layout,
-            &res[a].algo,
-            wp,
-            ws,
-            stream);
-        if (feas != HIPBLAS_STATUS_SUCCESS) {
-          continue;
-        }
-        (void)hipStreamSynchronize(stream);
-        hipEvent_t e0, e1;
-        (void)hipEventCreate(&e0);
-        (void)hipEventCreate(&e1);
-        (void)hipEventRecord(e0, stream);
-        for (int r = 0; r < 3; ++r) {
-          (void)hipblasLtMatmul(
-              handle,
-              desc_guard.desc,
-              &alpha,
-              a_ptr,
-              la.layout,
-              b_ptr,
-              lb.layout,
-              &beta,
-              c_ptr,
-              lc.layout,
-              c_ptr,
-              ld.layout,
-              &res[a].algo,
-              wp,
-              ws,
-              stream);
-        }
-        (void)hipEventRecord(e1, stream);
-        (void)hipEventSynchronize(e1);
-        float ms = 0;
-        (void)hipEventElapsedTime(&ms, e0, e1);
-        (void)hipEventDestroy(e0);
-        (void)hipEventDestroy(e1);
-        if (ms < best) {
-          best = ms;
-          best_idx = a;
-        }
-      }
-      chosen = res[best_idx];
+      // Determinism (12-12, the margin-band failure: gemma4 id128 29 vs 104,
+      // qwen35 id128 172 vs 99 - the top-pick vs timed-winner gap is inside
+      // the timing noise, so the 3% band still flipped; a fixed algo is
+      // deterministic, the df180e6 suite matched 6/6 on a stable choice):
+      // take the heuristic top pick, no first-call timing. The timed
+      // candidates sit within the noise band of the top pick (the flip
+      // data), so the cost is bounded; the choice is deterministic by
+      // construction.
+      chosen = res[0];
+    }
+    if (std::getenv("MLX_ROCM_ALGO_TRACE") != nullptr) {
+      std::fprintf(
+          stderr, "[fp8-algo] M=%d N=%d K=%d dev=%d | ", M, N, K, device_id);
+      const auto* p = reinterpret_cast<const uint8_t*>(&res[0]);
+      for (size_t i = 0; i < sizeof(hipblasLtMatmulHeuristicResult_t); ++i)
+        std::fprintf(stderr, "%02x", p[i]);
+      std::fprintf(stderr, "\n");
     }
     std::lock_guard<std::mutex> lock(mtx);
     algo_cache[key] = chosen;

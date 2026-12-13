@@ -21,6 +21,38 @@ namespace mlx::core::rocm {
 
 using allocator::Buffer;
 
+// ---------------------------------------------------------------------------
+// Freed-buffer registry (dequant cache invalidation, uplift v1.6 leg 1).
+// Buffers freed through the allocator record their data pointer here; the
+// qmm dequant cache (quantized/qmm.hip) evicts entries whose source weights
+// were freed (model unload) instead of holding their dequantized VRAM for the
+// life of the process (the 8 GiB cap previously OOM'd the next face).
+// ---------------------------------------------------------------------------
+inline std::mutex& freed_buffer_registry_mutex() {
+  static std::mutex m;
+  return m;
+}
+inline std::unordered_set<std::uintptr_t>& freed_buffer_registry() {
+  static std::unordered_set<std::uintptr_t> s;
+  return s;
+}
+inline void record_freed_buffer(void* p) {
+  if (p == nullptr) {
+    return;
+  }
+  std::lock_guard lock(freed_buffer_registry_mutex());
+  auto& s = freed_buffer_registry();
+  s.insert(reinterpret_cast<std::uintptr_t>(p));
+  // Unbounded growth guard: dropping old entries only delays an eviction
+  // (the weak-ref expiry check in the cache is the correctness backstop).
+  if (s.size() > 8192) {
+    s.clear();
+  }
+}
+// Defined in quantized/qmm.hip; called by the allocator on HBM-full, and by
+// the cache on access.
+void dequant_cache_evict_freed();
+
 // Matches CudaBuffer + fields required for discrete-GPU host access and
 // stream-ordered free (CUDA uses move_to_unified_memory instead of shadow).
 // Field order is ABI-stable for brace-init sites outside this file

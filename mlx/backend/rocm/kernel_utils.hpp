@@ -18,6 +18,7 @@
 #include <hip/hip_complex.h>
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
+#include <rocblas/rocblas.h>
 #include <sstream>
 #include <stdexcept>
 
@@ -247,6 +248,13 @@ get_launch_args(const array& arr, bool large, int work_per_thread = 1) {
 template <typename T>
 inline T ceildiv(T a, T b) {
   return (a + b - 1) / b;
+}
+
+
+// Map a transpose flag to the rocBLAS operation. Promoted from qmm.hip 12-11
+// so the prefill auto-select TU (qmm_auto_select.hip) shares it.
+inline rocblas_operation to_rocblas_op(bool transpose) {
+  return transpose ? rocblas_operation_transpose : rocblas_operation_none;
 }
 
 } // namespace mlx::core

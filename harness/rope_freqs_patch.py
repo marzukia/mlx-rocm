@@ -9,7 +9,7 @@ short freqs (short_factor * base_freqs; phi4-mini short_factor is all 1.0).
 The cos/sin scale (_scale, HF attention_factor - same formula both paths)
 is unchanged by this patch.
 
-Evidence (12-09, neon, full 32-layer model, gauntlet 128+8-token seq):
+Evidence (12-09, lane box, full 32-layer model, gauntlet 128+8-token seq):
 f32 mirror with engine long freqs vs transformers = 0.20-0.38 nat top30
 logit diff from position 1 on; with HF-selected freqs = 0.00001
 (bit-agreement). This was the owner of the phi4 id128 red (the 0.5-nat
