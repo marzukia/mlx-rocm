@@ -11,13 +11,13 @@ Shape-driven (the mtp.* weight shapes) so the same module serves every
 Qwen MTP family (3.5 / 3.6 / 3.8); head_dim is the family's attention
 head dim (256 for the 3.5/3.6 line, passed explicitly).
 """
+
 import pickle
 import time
 from pathlib import Path
 
 import mlx.core as mx
 import mlx.nn as nn
-
 from mlx_lm.models.cache import ConcatenateKVCache
 
 
@@ -141,9 +141,7 @@ class MTPDraft(nn.Module):
         qg = self.q_proj(h).reshape(1, self.n_q_heads, 2 * self.head_dim)
         q, gate = mx.split(qg, 2, axis=-1)
         q = self.q_norm(q.reshape(1, self.n_q_heads, self.head_dim))
-        k = self.k_norm(
-            self.k_proj(h).reshape(1, self.n_kv_heads, self.head_dim)
-        )
+        k = self.k_norm(self.k_proj(h).reshape(1, self.n_kv_heads, self.head_dim))
         v = self.v_proj(h).reshape(1, self.n_kv_heads, self.head_dim)
         q = self.rope(q, offset=self.mtp_cache.offset)
         k = self.rope(k, offset=self.mtp_cache.offset)
@@ -156,10 +154,7 @@ class MTPDraft(nn.Module):
         attn = mx.fast.scaled_dot_product_attention(
             q, keys, values, scale=1.0 / (self.head_dim**0.5)
         )
-        h = (
-            self.o_proj(attn.reshape(1, -1) * mx.sigmoid(gate.reshape(1, -1)))
-            + h_sa
-        )
+        h = self.o_proj(attn.reshape(1, -1) * mx.sigmoid(gate.reshape(1, -1))) + h_sa
         h_att = h
         h = self.post_attention_layernorm(h)
         g = self.gate_proj(h)

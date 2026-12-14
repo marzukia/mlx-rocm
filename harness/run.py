@@ -1111,7 +1111,8 @@ def write_report(out: Path, results):
                                         s += f" ({leg['decode_tok_s'] / a:.0%} of banked {a})"
                                 seg.append(s)
                             lines.append(
-                                f"- GATE-MTP {mid}: " + " | ".join(seg)
+                                f"- GATE-MTP {mid}: "
+                                + " | ".join(seg)
                                 + " [battery protocol, reference data - not gated]"
                             )
                         else:
@@ -1302,7 +1303,9 @@ def main():
         results["gate2"].append(g2)
         mtp_res = None
         if entry.get("mtp"):
-            mtp_res = mtp_gate(model, tokenizer, model_id, entry, model_dir, g["speed_measures"])
+            mtp_res = mtp_gate(
+                model, tokenizer, model_id, entry, model_dir, g["speed_measures"]
+            )
             results["mtp"].append(mtp_res)
         r3 = gate3(
             model,
