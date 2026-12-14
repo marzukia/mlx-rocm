@@ -479,6 +479,50 @@ def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
     return result
 
 
+def mtp_gate(model, tokenizer, model_id, entry, model_dir, n_measures):
+    """The MTP speed legs (op order 12-14): per k in entry["mtp"], the MTP
+    decode (the shared MTPDraft module, the 12-14 norm fix: the 1-centered
+    checkpoint norms load as 1.0 + w) on the identity prompt, the battery
+    protocol (the prefill + 256 decode wall split, median of n_measures,
+    warmup first). Reference data - reported, not gated (the 12-09 audit
+    stance: the gauntlet is an audit, not a target). The banked llama MTP
+    anchor is the % denominator (the GATE-PARITY-MTP pattern)."""
+    from mtp_draft import MTPDraft, load_mtp_weights, make_lm_head, mtp_generate
+
+    mtp_w = load_mtp_weights(model_dir)
+    if mtp_w is None:
+        return {
+            "model_id": model_id,
+            "status": "weights sidecar missing (mtp_weights.pkl)",
+            "legs": [],
+        }
+    lm = model.language_model
+    lmh, embed = make_lm_head(lm)
+    mtp = MTPDraft(mtp_w, lm.args)
+    mtp.bind(embed, lmh)
+    ids = encode(
+        tokenizer, (BATTERY / "identity_prompt.txt").read_text(), chat=entry["chat"]
+    )
+    legs = []
+    for k in entry["mtp"]:
+        mtp_generate(lm, mtp, ids, 8, k, lmh)  # warmup, unmeasured
+        pre = statistics.median(
+            [mtp_generate(lm, mtp, ids, 1, k, lmh) for _ in range(n_measures)]
+        )
+        full = statistics.median(
+            [mtp_generate(lm, mtp, ids, 256, k, lmh) for _ in range(n_measures)]
+        )
+        dw = full - pre
+        legs.append(
+            {
+                "k": k,
+                "decode_tok_s": round(255.0 / dw, 2),
+                "ms_per_step": round(1000.0 * dw / 255.0, 2),
+            }
+        )
+    return {"model_id": model_id, "status": "ok", "legs": legs}
+
+
 # ---------------------------------------------------------------- gate 3
 
 
@@ -927,8 +971,53 @@ def parity_reference():
     return out
 
 
+def mtp_parity_reference():
+    """Banked llama.cpp MTP (draft-mtp) SAME-GPU reference (op order 12-14,
+    the like-for-like GPU run): every gauntlet report carries the MTP parity
+    line per MTP-capable model - our decode (no MTP) vs the llama AR decode +
+    vs the llama MTP k=max (the chase target: the ratio + the tok/s to close),
+    plus the llama MTP draft acceptance per k. Reference = the banked 12-14
+    table (f10ff3b build-rocm HIP, RX 9070 XT -ngl 99, -t 8, temp 0,
+    prompt_sha d28eebde); re-measure ONLY when the build or the device
+    changes (a new provenance line lands with the new bank) - never per run.
+    CPU-build numbers are VOID (the 12-14 CPU incident, off the record) and
+    never enter these columns. Returns {model_id: {ar, ks, gguf, md5}} +
+    _device provenance, or None if the bank is missing or empty (reported,
+    not skipped)."""
+    p = HERE / "pins" / "llama-mtp-anchors-9070xt-1214.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    g = json.loads((HERE / "gauntlet.json").read_text())
+    by_name = {m["name"]: m["id"] for m in g["models"]}
+    out = {}
+    for row in d.get("rows", []):
+        if "error" in row:
+            continue
+        mid = by_name.get(row.get("model"))
+        if not mid:
+            continue
+        e = out.setdefault(
+            mid, {"ks": {}, "gguf": row.get("gguf_file"), "md5": row.get("gguf_md5")}
+        )
+        if row.get("spec") == "none":
+            e["ar"] = row
+        else:
+            e["ks"][int(row.get("draft_n_max", 0))] = row
+    for mid in [m for m, e in out.items() if "ar" not in e or not e["ks"]]:
+        del out[mid]
+    if not out:
+        return None
+    out["_device"] = (
+        f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
+        f"temp 0, prompt_sha {d.get('prompt_sha', '?')[:12]}"
+    )
+    return out
+
+
 def write_report(out: Path, results):
     parity = parity_reference()
+    mtp_parity = mtp_parity_reference()
     lines = ["# gauntlet report", ""]
     if parity:
         lines.append(
@@ -937,6 +1026,14 @@ def write_report(out: Path, results):
     else:
         lines.append(
             "- GATE-PARITY REF: MISSING - banked llama anchor absent (harness/pins/llama-anchors-9070xt-1209.json) - parity deficit not reported"
+        )
+    if mtp_parity:
+        lines.append(
+            f"- GATE-PARITY-MTP REF: {mtp_parity['_device']} (banked: harness/pins/llama-mtp-anchors-9070xt-1214.json)"
+        )
+    else:
+        lines.append(
+            "- GATE-PARITY-MTP REF: MISSING - banked llama MTP anchor absent (harness/pins/llama-mtp-anchors-9070xt-1214.json) - MTP parity not reported"
         )
     for r in results.get("gate_lock", []):
         if r.get("binding"):
@@ -980,6 +1077,48 @@ def write_report(out: Path, results):
                         f"({rp:.0%}; close {p['lpref'] - r['prefill_tok_s']:.1f} tok/s) "
                         f"[ref gguf {p['gguf']} md5 {p['md5'][:8]}]"
                     )
+                mp = mtp_parity.get(mid) if mtp_parity else None
+                if mp:
+                    ar = mp["ar"]["decode_tok_s"]
+                    kmax = max(mp["ks"].keys())
+                    mrow = mp["ks"][kmax]
+                    md = r["decode_tok_s"]
+                    pa = md / ar if ar else 0.0
+                    pm = md / mrow["decode_tok_s"] if mrow["decode_tok_s"] else 0.0
+                    accs = " ".join(
+                        f"k={k} {mp['ks'][k]['draft_acceptance']:.2f}"
+                        for k in sorted(mp["ks"])
+                    )
+                    lines.append(
+                        f"- GATE-PARITY-MTP {mid}: decode {md} vs llama AR {ar} "
+                        f"({pa:.0%}) | vs llama MTP k={kmax} {mrow['decode_tok_s']} "
+                        f"({pm:.0%}; close {mrow['decode_tok_s'] - md:.1f} tok/s) "
+                        f"[llama MTP acc {accs}] [ref gguf {mp['gguf']} md5 {mp['md5'][:8]}]"
+                    )
+                    mleg = next(
+                        (m for m in results.get("mtp", []) if m.get("model_id") == mid),
+                        None,
+                    )
+                    if mleg:
+                        if mleg["status"] == "ok":
+                            seg = []
+                            for leg in mleg["legs"]:
+                                k = leg["k"]
+                                s = f"k={k} {leg['decode_tok_s']} tok/s"
+                                if mp and k in mp["ks"]:
+                                    a = mp["ks"][k]["decode_tok_s"]
+                                    if a:
+                                        s += f" ({leg['decode_tok_s'] / a:.0%} of banked {a})"
+                                seg.append(s)
+                            lines.append(
+                                f"- GATE-MTP {mid}: "
+                                + " | ".join(seg)
+                                + " [battery protocol, reference data - not gated]"
+                            )
+                        else:
+                            lines.append(
+                                f"- GATE-MTP {mid}: {mleg['status']} - legs not run"
+                            )
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
                 lines.append(
@@ -1092,6 +1231,7 @@ def main():
         "gate1": [],
         "gate2": [],
         "gate3": [],
+        "mtp": [],
         "manifest": [],
         "gate_lock": [gate_lock_check()],
     }
@@ -1161,6 +1301,12 @@ def main():
             g["speed_measures"],
         )
         results["gate2"].append(g2)
+        mtp_res = None
+        if entry.get("mtp"):
+            mtp_res = mtp_gate(
+                model, tokenizer, model_id, entry, model_dir, g["speed_measures"]
+            )
+            results["mtp"].append(mtp_res)
         r3 = gate3(
             model,
             tokenizer,
@@ -1182,6 +1328,7 @@ def main():
                         "gate1": g1,
                         "gate2": g2,
                         "gate3": r3,
+                        "mtp": mtp_res,
                     }
                 )
                 + "\n"

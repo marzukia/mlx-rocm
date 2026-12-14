@@ -250,7 +250,12 @@ bool supports_sdpa_vector(
        query_head_dim == 256);
 
   const bool supported_vector_config =
-      sdpa_supported_head_dim && query_sequence_length < 4;
+      sdpa_supported_head_dim && query_sequence_length <= 4;
+  // The <= 4 (the 12-13 decode lever): the small-qL decode (qL <= 4,
+  // no mask/sinks/LSE) rides this kernel instead of the WMMA flash
+  // kernel (the prefill-oriented 64x64 tile wastes 63/64 of the M-tile
+  // at qL = 1). The kernel grid is (H, qL, B) - qL = 4 is 4x the qL = 1
+  // per-block work, still far below the flash tile at long kL.
 
   return supported_vector_config && !has_arr_mask;
 }
