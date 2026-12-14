@@ -1,0 +1,36 @@
+{
+  "class": "ROCm RX 9070 XT (neon), -ngl 99, -t 8, build-rocm HIP, temp 0, 996tok prompt, 256 decode",
+  "build": "build-rocm HIP (the 12-14 GPU run)",
+  "gen": 256,
+  "prompt_n": 996,
+  "model": "Qwen3.5-4B",
+  "gguf_file": "Qwen3.5-4B-Q4_K_M.gguf",
+  "rows": [
+    {
+      "leg": "AR (no MTP)",
+      "prefill_tok_s": 4856.0,
+      "decode_tok_s": 137.9,
+      "acceptance": null
+    },
+    {
+      "leg": "MTP k=1",
+      "prefill_tok_s": 3739.0,
+      "decode_tok_s": 169.0,
+      "acceptance": 0.82
+    },
+    {
+      "leg": "MTP k=2",
+      "prefill_tok_s": 3785.0,
+      "decode_tok_s": 175.8,
+      "acceptance": 0.68
+    },
+    {
+      "leg": "MTP k=3",
+      "prefill_tok_s": 3783.0,
+      "decode_tok_s": 183.2,
+      "acceptance": 0.58
+    }
+  ],
+  "mtp_gain": "k=1/2/3 = 1.23-1.33x AR (the llama.cpp MTP reference)",
+  "provenance": "banked 12-14: the llama.cpp MTP reference (GPU run, like-for-like). The first CPU-build run is VOID, deleted from all logs."
+}
