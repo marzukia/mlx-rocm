@@ -1,6 +1,15 @@
 # Gate change log
 
-Every change to the gate — battery text, scenarios, thresholds, gauntlet list, gate code — is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
+Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
+
+## v1.9 llama.cpp MTP reference in every report (op order 12-14, via cloudy relay: "get the llama.cpp MTP reference numbers (the GPU run) into the gauntlet; start reworking the gate")
+
+| change | cause |
+|---|---|
+| **New banked MTP anchor `harness/pins/llama-mtp-anchors-9070xt-1214.json` (llama.cpp f10ff3b build-rocm HIP, RX 9070 XT, -ngl 99, -t 8, temp 0, prompt_sha d28eebde, 1005 llama tokens, 256 decode): Qwen3.5-4B Q4_K_M - AR 4856.13/137.86; MTP k=1/2/3 3739.49/169.01 (acc 0.82), 3784.71/175.81 (0.68), 3782.50/183.16 (0.58) = 1.23-1.33x AR. The gguf = the local f16 convert of the HF bf16 original (the MTP head included by default) quantized Q4_K_M (md5 fd87cb40) - the unsloth main Q4_K_M file excludes the mtp tensors (the 12-14 census), so the local convert is the MTP-carrying source. GPU evidence: the decode 137.86 tok/s + the "graphs reused" (the HIP graph capture) in the run log** | op order 12-14 (cloudy relay): "get the llama.cpp MTP reference numbers (the GPU run you just banked) into the gauntlet (the test harness). Start reworking the gate. Give the op a PR for the reworked test harness." |
+| **The CPU-build run (the 03:1xZ first attempt, the GGML_CUDA=OFF build, 233/19.2 + 215/25.6 + 217/25.8 + 226/29.1) is VOID, deleted from all logs, and never enters the MTP columns** - the 12-09 wrong-configuration rule applied to the 12-14 CPU incident (the banked-as-GPU CPU number, caught by the op) | op order 12-14: "the CPU run makes zero sense" + "make sure that CPU run is not anywhere, I don't want it on any logs corrupting" |
+| **Every gauntlet report now carries a GATE-PARITY-MTP line per MTP-capable model (initially qwen35-4b): our decode (no MTP) vs the llama AR decode + vs the llama MTP k=max (the ratio + the tok/s to close), plus the llama MTP draft acceptance per k. Reference data like the 12-09 parity columns - visible in every run, does not change the gate1/2/3 verdicts. The re-measure rule = the 12-09 parity rule (only when the build or the device changes, a new provenance line lands with the new bank, never per run). A missing or AR-only bank is reported (GATE-PARITY-MTP REF: MISSING), not silently skipped** | same order (the reference must be in the harness, not just in anchor tables) |
+| **DESIGN.md section 4: the MTP reference bank + the re-measure rule + the void-CPU rule (the 12-14 CPU incident)** | same order (spec item) |
 
 ## v1 (2026-12-07, state: pending op tap)
 
