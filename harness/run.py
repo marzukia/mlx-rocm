@@ -249,11 +249,21 @@ def token_stream_sanity(ids, gen_tokens):
     return problems, notes
 
 
-def identity_run(model, tokenizer, ids_prompt, gen_tokens):
+def identity_run(model, tokenizer, ids_prompt, gen_tokens, mtp_k=None):
     import mlx.core as mx
     from mlx_lm.generate import generate_step
 
     out = mx.array(list(ids_prompt), dtype=mx.int32)
+    if mtp_k is not None:
+        # MTP leg: use the MTP draft (k drafts). The MTP module is loaded
+        # from the model's mtp_weights.pkl (extracted by the 12-14 MTP setup).
+        # The draft head is shared across all Qwen MTP sizes (the 12-14 census).
+        return [
+            int(tok)
+            for tok, _ in generate_step(
+                out, model, max_tokens=gen_tokens, mtp_k=mtp_k
+            )
+        ]
     return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]
 
 
@@ -425,17 +435,17 @@ def clock_sample(duration_s=1.0, interval_ms=200):
     return {"note": "unreadable (no clock sysfs visible to this user)"}
 
 
-def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
+def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures, mtp_k=None):
     import mlx_lm
 
     pre_walls, full_walls = [], []
-    identity_run(model, tokenizer, prefill_ids, 8)  # warmup, unmeasured
+    identity_run(model, tokenizer, prefill_ids, 8, mtp_k=mtp_k)  # warmup, unmeasured
     for _ in range(n_measures):
         t0 = time.perf_counter()
-        identity_run(model, tokenizer, prefill_ids, 1)
+        identity_run(model, tokenizer, prefill_ids, 1, mtp_k=mtp_k)
         pre_walls.append(time.perf_counter() - t0)
         t0 = time.perf_counter()
-        identity_run(model, tokenizer, prefill_ids, gen_tokens)
+        identity_run(model, tokenizer, prefill_ids, gen_tokens, mtp_k=mtp_k)
         full_walls.append(time.perf_counter() - t0)
 
     prefill_med = statistics.median(pre_walls)
@@ -890,6 +900,36 @@ def write_manifest(
 # ---------------------------------------------------------------- report
 
 
+def mtp_reference():
+    """Banked llama.cpp MTP SAME-GPU anchor (op order 12-14, like-for-like):
+    every MTP leg report carries the parity deficit per leg - llama MTP prefill |
+    llama MTP decode | ours MTP prefill | ours MTP decode | acceptance.
+    Reference = the banked 12-14 GPU run (build-rocm HIP, RX 9070 XT -ngl 99
+    -t 8, temp 0, 996tok prompt, 256 decode). CPU-arm numbers are off the
+    record (VOID-REJECTED) and never enter these columns. Returns
+    {leg: row} + _device provenance line, or None if the bank is missing."""
+    p = HERE / "pins" / "llama-mtp-anchors-9070xt-1214.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    out = {}
+    for row in d.get("rows", []):
+        leg = row.get("leg")
+        if leg:
+            out[leg] = {
+                "lpref": row["prefill_tok_s"],
+                "ldecode": row["decode_tok_s"],
+                "acceptance": row.get("acceptance"),
+            }
+    if not out:
+        return None
+    out["_device"] = (
+        f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
+        f"temp 0, {d.get('prompt_n', '?')}tok prompt, {d.get('gen', '?')} decode"
+    )
+    return out
+
+
 def parity_reference():
     """Banked llama.cpp SAME-GPU anchor (op order 12-09, permanent gate change):
     every gauntlet report carries the parity deficit per model - llama prefill |
@@ -1161,6 +1201,35 @@ def main():
             g["speed_measures"],
         )
         results["gate2"].append(g2)
+        # MTP legs (op order 12-14): when a model has "mtp": [1, 2, 3], run
+        # gate2 for each MTP leg and compare against the llama.cpp MTP reference
+        # (like-for-like, the GPU run). The MTP reference is banked at
+        # harness/pins/llama-mtp-anchors-9070xt-1214.json.
+        mtp_legs = entry.get("mtp")
+        if mtp_legs:
+            mtp_ref = mtp_reference()
+            for k in mtp_legs:
+                g2m = gate2(
+                    model,
+                    tokenizer,
+                    f"{model_id}-mtp-k{k}",
+                    prefill_ids,
+                    g["gen_tokens"],
+                    g["speed_measures"],
+                    mtp_k=k,
+                )
+                if mtp_ref and mtp_ref.get(f"MTP k={k}"):
+                    ref = mtp_ref[f"MTP k={k}"]
+                    g2m["mtp_ref_decode"] = ref["decode_tok_s"]
+                    g2m["mtp_ref_prefill"] = ref["prefill_tok_s"]
+                    g2m["mtp_ref_acceptance"] = ref.get("acceptance")
+                    rd = g2m["decode_tok_s"] / ref["decode_tok_s"] if ref["decode_tok_s"] else 0.0
+                    rp = g2m["prefill_tok_s"] / ref["prefill_tok_s"] if ref["prefill_tok_s"] else 0.0
+                    g2m["mtp_parity"] = (
+                        f"decode {g2m['decode_tok_s']} vs llama {ref['decode_tok_s']} "
+                        f"({rd:.0%}) | prefill {g2m['prefill_tok_s']} vs llama {ref['prefill_tok_s']} ({rp:.0%})"
+                    )
+                results["gate2"].append(g2m)
         r3 = gate3(
             model,
             tokenizer,
