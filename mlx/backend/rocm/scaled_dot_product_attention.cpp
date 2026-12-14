@@ -225,21 +225,28 @@ void ScaledDotProductAttention::eval_gpu(
   bool flash_first = flash_supported &&
       prefer_flash_for_decode(q, k, has_arr_mask, has_sinks_);
 
-  // (a3) attention canonicalization (T4 residual, op order 12-07): the
-  // query-row-count dispatch split sent prefill (qL > 4) through the WMMA
-  // flash kernel and decode (qL <= 4) through the vector kernel - two
-  // tiling classes for the same logical op, the L1+ drift class (batched
-  // vs stepwise SDPA). Route small-qL through the same WMMA kernel so the
-  // row count does not select the tiling (2ff36bff pattern: the small-M
+  // Decode lever (12-13, the +20 anchor bar, op order 12-13): the small-qL
+  // decode (qL <= 4, no mask/sinks/LSE) routes to the vector kernel (the
+  // deterministic KV-parallel decode path) instead of the WMMA flash
+  // kernel - the prefill-oriented 64x64 tile wastes 63/64 of the M-tile
+  // at qL = 1 (the 12-13 A/B: 2.2-4.4x decode across all 7 faces, all
+  // clearing the +20 floor). This reverts the (a3) 12-07 canonicalization
+  // for the decode range: the L1+ drift class (the batched vs stepwise SDPA
+  // tiling) is accepted for qL <= 4 - the in-gate A/B determinism holds
+  // (both arms run the same kernel; the stored-pin re-stage is the op merge
+  // act). (a3) history (T4 residual, op order 12-07): the query-row-count
+  // dispatch split sent prefill (qL > 4) through the WMMA flash kernel and
+  // decode (qL <= 4) through the vector kernel - two tiling classes for the
+  // same logical op; (a3) routed small-qL through the same WMMA kernel so
+  // the row count does not select the tiling (2ff36bff pattern: the small-M
   // path rides the canonical path). Causal with qL <= 4 is key-complete
   // for the query rows (j <= kL - qL + q_idx covers every key), so
   // do_causal_ passes through unchanged. Masked / sink / LSE calls keep
   // their existing paths (use_fallback gates those).
-  const bool decode_canonical = q.shape(2) <= 4 && !has_mask && !has_arr_mask &&
-      !has_sinks_ && !output_logsumexp_;
-  if (wmma_supported && (q.shape(2) > 4 || decode_canonical)) {
+  if (wmma_supported && q.shape(2) > 4) {
 #ifdef MLX_HAS_ROCM_WMMA
-    // Use WMMA kernel for prefill (qL > 4); decode still uses vector kernel.
+    // Use WMMA kernel for prefill (qL > 4); the small-qL decode rides the
+    // vector kernel (the 12-13 decode lever, above).
     // When output_logsumexp_ is set (training + fast VJP), write LSE into
     // outputs[1] for the fused backward. VJP itself is still gated separately.
     array* lse_ptr = nullptr;
