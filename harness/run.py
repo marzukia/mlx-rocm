@@ -927,8 +927,53 @@ def parity_reference():
     return out
 
 
+def mtp_parity_reference():
+    """Banked llama.cpp MTP (draft-mtp) SAME-GPU reference (op order 12-14,
+    the like-for-like GPU run): every gauntlet report carries the MTP parity
+    line per MTP-capable model - our decode (no MTP) vs the llama AR decode +
+    vs the llama MTP k=max (the chase target: the ratio + the tok/s to close),
+    plus the llama MTP draft acceptance per k. Reference = the banked 12-14
+    table (f10ff3b build-rocm HIP, RX 9070 XT -ngl 99, -t 8, temp 0,
+    prompt_sha d28eebde); re-measure ONLY when the build or the device
+    changes (a new provenance line lands with the new bank) - never per run.
+    CPU-build numbers are VOID (the 12-14 CPU incident, off the record) and
+    never enter these columns. Returns {model_id: {ar, ks, gguf, md5}} +
+    _device provenance, or None if the bank is missing or empty (reported,
+    not skipped)."""
+    p = HERE / "pins" / "llama-mtp-anchors-9070xt-1214.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    g = json.loads((HERE / "gauntlet.json").read_text())
+    by_name = {m["name"]: m["id"] for m in g["models"]}
+    out = {}
+    for row in d.get("rows", []):
+        if "error" in row:
+            continue
+        mid = by_name.get(row.get("model"))
+        if not mid:
+            continue
+        e = out.setdefault(
+            mid, {"ks": {}, "gguf": row.get("gguf_file"), "md5": row.get("gguf_md5")}
+        )
+        if row.get("spec") == "none":
+            e["ar"] = row
+        else:
+            e["ks"][int(row.get("draft_n_max", 0))] = row
+    for mid in [m for m, e in out.items() if "ar" not in e or not e["ks"]]:
+        del out[mid]
+    if not out:
+        return None
+    out["_device"] = (
+        f"llama.cpp {d.get('build', '?')}, device {d.get('class', '?')}, "
+        f"temp 0, prompt_sha {d.get('prompt_sha', '?')[:12]}"
+    )
+    return out
+
+
 def write_report(out: Path, results):
     parity = parity_reference()
+    mtp_parity = mtp_parity_reference()
     lines = ["# gauntlet report", ""]
     if parity:
         lines.append(
@@ -937,6 +982,14 @@ def write_report(out: Path, results):
     else:
         lines.append(
             "- GATE-PARITY REF: MISSING - banked llama anchor absent (harness/pins/llama-anchors-9070xt-1209.json) - parity deficit not reported"
+        )
+    if mtp_parity:
+        lines.append(
+            f"- GATE-PARITY-MTP REF: {mtp_parity['_device']} (banked: harness/pins/llama-mtp-anchors-9070xt-1214.json)"
+        )
+    else:
+        lines.append(
+            "- GATE-PARITY-MTP REF: MISSING - banked llama MTP anchor absent (harness/pins/llama-mtp-anchors-9070xt-1214.json) - MTP parity not reported"
         )
     for r in results.get("gate_lock", []):
         if r.get("binding"):
@@ -979,6 +1032,24 @@ def write_report(out: Path, results):
                         f"prefill {r['prefill_tok_s']} vs llama {p['lpref']} "
                         f"({rp:.0%}; close {p['lpref'] - r['prefill_tok_s']:.1f} tok/s) "
                         f"[ref gguf {p['gguf']} md5 {p['md5'][:8]}]"
+                    )
+                mp = mtp_parity.get(mid) if mtp_parity else None
+                if mp:
+                    ar = mp["ar"]["decode_tok_s"]
+                    kmax = max(mp["ks"].keys())
+                    mrow = mp["ks"][kmax]
+                    md = r["decode_tok_s"]
+                    pa = md / ar if ar else 0.0
+                    pm = md / mrow["decode_tok_s"] if mrow["decode_tok_s"] else 0.0
+                    accs = " ".join(
+                        f"k={k} {mp['ks'][k]['draft_acceptance']:.2f}"
+                        for k in sorted(mp["ks"])
+                    )
+                    lines.append(
+                        f"- GATE-PARITY-MTP {mid}: decode {md} vs llama AR {ar} "
+                        f"({pa:.0%}) | vs llama MTP k={kmax} {mrow['decode_tok_s']} "
+                        f"({pm:.0%}; close {mrow['decode_tok_s'] - md:.1f} tok/s) "
+                        f"[llama MTP acc {accs}] [ref gguf {mp['gguf']} md5 {mp['md5'][:8]}]"
                     )
             else:
                 verdict = "PASS" if r["ok"] else "FAIL"
