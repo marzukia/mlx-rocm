@@ -294,10 +294,16 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // Vp = W0 * exp(-Gs)  [C, BLOCK_DV] (Vpb, elementwise; exp(-Gs) in (0,1]).
+    // Vp = Ainv @ (exp(-Gs) * bc * vc)  [C, BLOCK_DV] (Vpb; reads vc from small2).
+    // exp(-Gs) is applied to the INPUT (before the GEMM), not to the output.
     for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
-      int c = idx / BLOCK_DV;
-      Vpb[idx] = W0b[idx] * expf(-Gc[c]);
+      int i = idx / BLOCK_DV;
+      int j = idx % BLOCK_DV;
+      float acc = 0.0f;
+      for (int c = 0; c < C; ++c) {
+        acc += small1[i * C + c] * expf(-Gc[c]) * bc[c] * small2[c * BLOCK_DV + j];
+      }
+      Vpb[i * BLOCK_DV + j] = acc;
     }
     __syncthreads();
 
