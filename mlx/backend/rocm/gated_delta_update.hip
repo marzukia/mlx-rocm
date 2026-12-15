@@ -645,6 +645,9 @@ __global__ void __launch_bounds__(256)
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
     s_out[i] = S[i];
   }
+  if (threadIdx.x == 0 && blockIdx.x == 0 && blockIdx.y == 0) {
+    s_out[0] = 12345.0f; // DEBUG sentinel: the real kernel ran
+  }
 }
 #else
 // Host-compile stub: the WMMA kernel body is device-only (the rocwmma
