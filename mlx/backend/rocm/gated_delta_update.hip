@@ -29,6 +29,12 @@
 // Grid: (B*Hv, Dv / BLOCK_DV). Block: 256 threads. Each block owns one
 // (b, hv) head and a BLOCK_DV-row slice of the state; the chunk recurrence
 // is sequential in the block (state dependency), the Dv rows parallelize.
+//
+// The WMMA variant (gated_delta_fused_wmma, 16-bit inputs only) offloads the
+// six chunk GEMMs (kk, S0k, S0q, qk, state-update, y) to the gfx1201 matrix
+// cores (rocwmma 16x16x16, f32 accumulators); the u-solve stays scalar.
+// BLOCK_DV is 16 (one 16-row WMMA M-tile per block); the grid is
+// (B*Hv, Dv/16). C is a template constant (32 or 64, host-dispatched).
 
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/allocator.h"
@@ -80,7 +86,7 @@ __global__ void gated_delta_fused(
     T* __restrict__ y, // [B, T, Hv, Dv]
     float* __restrict__ state_out, // [B, Hv, Dv, Dk]
     const GdnParams p) {
-  constexpr int C = 32;
+  const int C = p.C;
   const int n = blockIdx.x;
   const int dv_block = blockIdx.y;
   const int tid = threadIdx.x; // 0..255
@@ -317,6 +323,328 @@ __global__ void gated_delta_fused(
   }
 }
 
+// WMMA variant: the six chunk GEMMs (kk, S0k, S0q, qk, state-update, y) on the
+// gfx1201 matrix cores (rocwmma 16x16x16, 16-bit operands, f32 accumulators).
+// The u-solve (the stable decay-scaled lower-triangular form) is unchanged;
+// it stays scalar (sequential in j, 16 dv-rows in parallel). BLOCK_DV is 16
+// (one 16-row WMMA M-tile per block); the grid is (B*Hv, Dv/16).
+//
+// Operand staging: k/q fragments load straight from global (the row stride is
+// Hk*Dk); the state, u and the y-score matrices stage through 16-bit LDS
+// (f32 -> 16-bit rounds at the operand boundary; the recurrent state itself
+// stays f32 in LDS). LDS: ~57KB at C=64 Dk=128 (the 64KB RDNA budget).
+//
+// rocwmma 16x16x16 layout (verified on this box): matrix_a row_major buffer
+// is [M][K]; matrix_b row_major buffer is [K][N] (the standard A*B); matrix_b
+// col_major buffer is [N][K] (the A*B^T shape). store_matrix_sync row_major
+// writes [M][N].
+template <typename T, int C>
+__global__ void __launch_bounds__(256)
+    gated_delta_fused_wmma(
+        const T* __restrict__ q, //  [B, T, Hk, Dk]
+        const T* __restrict__ k, //  [B, T, Hk, Dk]
+        const T* __restrict__ v, //  [B, T, Hv, Dv]
+        const T* __restrict__ g, //  [B, T, Hv]
+        const T* __restrict__ beta, // [B, T, Hv]
+        const float* __restrict__ state_in, // [B, Hv, Dv, Dk]
+        T* __restrict__ y, // [B, T, Hv, Dv]
+        float* __restrict__ state_out, // [B, Hv, Dv, Dk]
+        const GdnParams p) {
+  constexpr int BLOCK_DV = 16;
+  const int n = blockIdx.x;
+  const int dv_block = blockIdx.y;
+  const int tid = threadIdx.x;
+  const int wave = tid >> 5;
+
+  const int b_idx = n / p.Hv;
+  const int hv_idx = n % p.Hv;
+  const int hk_idx = hv_idx / p.gqa;
+
+  const int Dk = p.Dk;
+  const int Dv = p.Dv;
+  const int Tseq = p.T;
+  const int Hk = p.Hk;
+  const int Hv = p.Hv;
+
+  const T* q_ = q + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
+  const T* k_ = k + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
+  const T* v_ = v + ((int64_t)b_idx * Tseq) * Hv * Dv + hv_idx * Dv;
+  const T* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const T* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  T* y_ = y + (int64_t)b_idx * Tseq * Hv * Dv + hv_idx * Dv;
+
+  const int dv0 = dv_block * BLOCK_DV;
+  const float* s_in = state_in + ((int64_t)n * Dv + dv0) * Dk;
+  float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
+
+  extern __shared__ char smem[];
+  // Layout (C=64, Dk=128): ~57KB (the 64KB RDNA LDS budget).
+  auto align16 = [](char* p) { return reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(p) + 7) & ~uintptr_t(7)); };
+  float* S = reinterpret_cast<float*>(smem);                 // [BLOCK_DV][Dk] f32 (resident state)
+  char* cp = smem + BLOCK_DV * Dk * sizeof(float);
+  T* S16 = reinterpret_cast<T*>(align16(cp));               // [BLOCK_DV][Dk+4] 16-bit (S operand)
+  cp = align16(reinterpret_cast<char*>(S16) + BLOCK_DV * (Dk + 4) * sizeof(T));
+  float* small1 = reinterpret_cast<float*>(cp);             // [C][C] f32 (kk, then qk)
+  cp = reinterpret_cast<char*>(small1) + C * C * sizeof(float);
+  float* small3 = reinterpret_cast<float*>(cp);             // [BLOCK_DV][C] f32 (S0k, then S0q)
+  cp = reinterpret_cast<char*>(small3) + BLOCK_DV * C * sizeof(float);
+  float* vc = reinterpret_cast<float*>(cp);                // [C][BLOCK_DV] f32
+  cp = reinterpret_cast<char*>(vc) + C * BLOCK_DV * sizeof(float);
+  float* W0b = reinterpret_cast<float*>(cp);                // [C][BLOCK_DV] f32 (u)
+  cp = reinterpret_cast<char*>(W0b) + C * BLOCK_DV * sizeof(float);
+  float* Y = reinterpret_cast<float*>(cp);                  // [C][BLOCK_DV] f32
+  cp = reinterpret_cast<char*>(Y) + C * BLOCK_DV * sizeof(float);
+  T* Up = reinterpret_cast<T*>(align16(cp));               // [BLOCK_DV][C] 16-bit (state-update A operand)
+  cp = align16(reinterpret_cast<char*>(Up) + BLOCK_DV * C * sizeof(T));
+  T* W0b16 = reinterpret_cast<T*>(cp);                      // [C][BLOCK_DV] 16-bit (y B operand)
+  cp = align16(reinterpret_cast<char*>(W0b16) + C * BLOCK_DV * sizeof(T));
+  T* M = reinterpret_cast<T*>(cp);                          // [C][C+4] 16-bit (y A operand)
+  cp = align16(reinterpret_cast<char*>(M) + C * (C + 4) * sizeof(T));
+  float* Gc = reinterpret_cast<float*>(cp);                 // [C]
+  float* bc = Gc + C;                                      // [C]
+
+  using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
+  using frag_b = rocwmma::fragment<rocwmma::matrix_b, 16, 16, 16, T, rocwmma::row_major>;
+  using frag_bt = rocwmma::fragment<rocwmma::matrix_b, 16, 16, 16, T, rocwmma::col_major>;
+  using frag_acc = rocwmma::fragment<rocwmma::accumulator, 16, 16, 16, float>;
+
+  for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
+    S[i] = s_in[i];
+  }
+  __syncthreads();
+
+  int t = 0;
+  for (; t + C <= Tseq; t += C) {
+    // Load the chunk's v, g, beta; stage S -> 16-bit.
+    for (int i = tid; i < C * BLOCK_DV; i += 256) {
+      int c = i / BLOCK_DV;
+      int dv = i % BLOCK_DV;
+      vc[i] = (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv];
+    }
+    for (int i = tid; i < C; i += 256) {
+      Gc[i] = logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f));
+      bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
+    }
+    for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
+      S16[(i / Dk) * (Dk + 4) + (i % Dk)] = (T)S[i];
+    }
+    __syncthreads();
+
+    // Gc = inclusive cumsum (log decay, <= 0, decreasing).
+    if (tid == 0) {
+      float acc = 0.0f;
+      for (int i = 0; i < C; ++i) {
+        acc += Gc[i];
+        Gc[i] = acc;
+      }
+    }
+    __syncthreads();
+
+    // kk = kc @ kc^T  [C, C] (small1). A [M][K] row, B [N][K] col (kc^T).
+    for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
+      int mt = ti / (C / 16);
+      int nt = ti % (C / 16);
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < Dk / 16; ++s) {
+        frag_a a;
+        frag_bt b;
+        rocwmma::load_matrix_sync(a, k_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
+    }
+    rocwmma::synchronize_workgroup();
+
+    // S0k = S @ kc^T  [BLOCK_DV, C] (small3).
+    for (int ti = wave; ti < C / 16; ti += 8) {
+      int nt = ti;
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < Dk / 16; ++s) {
+        frag_a a;
+        frag_bt b;
+        rocwmma::load_matrix_sync(a, S16 + s * 16, Dk + 4);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      rocwmma::store_matrix_sync(small3 + nt * 16, acc, C, rocwmma::mem_row_major);
+    }
+    rocwmma::synchronize_workgroup();
+
+    // u = forward substitution [C, BLOCK_DV] (W0b). The stable decay-scaled
+    // lower-triangular form (the round-4 math, unchanged): sequential in j,
+    // the 16 dv rows in parallel.
+    for (int j = 0; j < C; ++j) {
+      if (tid < BLOCK_DV) {
+        int dv = tid;
+        float acc = bc[j] * vc[j * BLOCK_DV + dv] -
+            bc[j] * expf(Gc[j]) * small3[dv * C + j];
+        for (int i = 0; i < j; ++i) {
+          acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+              W0b[i * BLOCK_DV + dv];
+        }
+        W0b[j * BLOCK_DV + dv] = acc;
+      }
+      __syncthreads();
+    }
+
+    // Stage the 16-bit WMMA operands: Up = the decay-scaled u (dv-major, the
+    // state-update A operand), W0b16 = u (the y B operand).
+    for (int i = tid; i < BLOCK_DV * C; i += 256) {
+      int dv = i / C;
+      int j = i % C;
+      Up[i] = (T)(expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv]);
+    }
+    for (int i = tid; i < C * BLOCK_DV; i += 256) {
+      W0b16[i] = (T)W0b[i];
+    }
+    __syncthreads();
+
+    // S0q = S @ qc^T  [BLOCK_DV, C] (small3, overwrites S0k).
+    for (int ti = wave; ti < C / 16; ti += 8) {
+      int nt = ti;
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < Dk / 16; ++s) {
+        frag_a a;
+        frag_bt b;
+        rocwmma::load_matrix_sync(a, S16 + s * 16, Dk + 4);
+        rocwmma::load_matrix_sync(b, q_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      rocwmma::store_matrix_sync(small3 + nt * 16, acc, C, rocwmma::mem_row_major);
+    }
+    rocwmma::synchronize_workgroup();
+
+    // qk = qc @ kc^T  [C, C] (small1, overwrites kk).
+    for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
+      int mt = ti / (C / 16);
+      int nt = ti % (C / 16);
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < Dk / 16; ++s) {
+        frag_a a;
+        frag_bt b;
+        rocwmma::load_matrix_sync(a, q_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
+    }
+    rocwmma::synchronize_workgroup();
+
+    // State update: S' = exp(Gc[C-1]) * S + Up^T @ kc. The GEMM lands in the
+    // wave's accumulators; the f32 state stays in LDS (each element is read
+    // and written by the thread that owns its accumulator element).
+    for (int ti = wave; ti < Dk / 16; ti += 8) {
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < C / 16; ++s) {
+        frag_a a;
+        frag_b b;
+        rocwmma::load_matrix_sync(a, Up + s * 16, C);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + s * 16) * Hk * Dk, Hk * Dk);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      for (int e = 0; e < acc.num_elements; ++e) {
+        int lane = tid & 31;
+        int m = 8 * (lane >> 4) + e; // dv row
+        int nn = lane & 15;          // dim within the 16-col tile
+        S[m * Dk + ti * 16 + nn] = expf(Gc[C - 1]) * S[m * Dk + ti * 16 + nn] + acc.x[e];
+      }
+    }
+
+    // M = tri(qk * decay) [C, C] 16-bit: M[t][j] = qk[t][j] * exp(Gc[t]-Gc[j])
+    // (j <= t, the decay <= 1), 0 above the diagonal.
+    for (int i = tid; i < C * C; i += 256) {
+      int tt = i / C;
+      int jj = i % C;
+      M[tt * (C + 4) + jj] = (jj <= tt) ?
+          (T)(small1[tt * C + jj] * expf(Gc[tt] - Gc[jj])) : (T)0.0f;
+    }
+    __syncthreads();
+
+    // y GEMM: Y = M @ u  [C, BLOCK_DV] (Y). A [M][K] row, B [K][N] row (u
+    // stored [token][dv] is the standard B).
+    for (int ti = wave; ti < C / 16; ti += 8) {
+      int mt = ti;
+      frag_acc acc;
+      rocwmma::fill_fragment(acc, 0.0f);
+      for (int s = 0; s < C / 16; ++s) {
+        frag_a a;
+        frag_b b;
+        rocwmma::load_matrix_sync(a, M + mt * 16 * (C + 4) + s * 16, C + 4);
+        rocwmma::load_matrix_sync(b, W0b16 + s * 16, BLOCK_DV);
+        rocwmma::mma_sync(acc, a, b, acc);
+      }
+      rocwmma::store_matrix_sync(Y + mt * 16 * BLOCK_DV, acc, BLOCK_DV, rocwmma::mem_row_major);
+    }
+    rocwmma::synchronize_workgroup();
+
+    // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV].
+    for (int i = tid; i < C * BLOCK_DV; i += 256) {
+      int tt = i / BLOCK_DV;
+      int dv = i % BLOCK_DV;
+      y_[(int64_t)(t + tt) * Hv * Dv + dv0 + dv] =
+          (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
+    }
+    __syncthreads();
+  }
+
+  // Tail chunk (T % C != 0): sequential per-token recurrence (exact kernel
+  // math) for the remaining tokens. k/q are read straight from global (the
+  // tail is at most C-1 tokens; no staging into the state buffer).
+  if (t < Tseq) {
+    const int ntail = Tseq - t;
+    for (int i = tid; i < ntail * BLOCK_DV; i += 256) {
+      int c = i / BLOCK_DV;
+      int dv = i % BLOCK_DV;
+      vc[c * BLOCK_DV + dv] = (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv];
+    }
+    for (int i = tid; i < ntail; i += 256) {
+      Gc[i] = logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f));
+      bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
+    }
+    __syncthreads();
+    if (tid == 0) {
+      float ktmp[128];
+      for (int c = 0; c < ntail; ++c) {
+        float gc = Gc[c];
+        for (int d = 0; d < Dk; ++d) {
+          ktmp[d] = (float)k_[(int64_t)(t + c) * Hk * Dk + d];
+        }
+        for (int i = 0; i < BLOCK_DV; ++i) {
+          for (int d = 0; d < Dk; ++d) {
+            S[i * Dk + d] *= expf(gc);
+          }
+        }
+        for (int i = 0; i < BLOCK_DV; ++i) {
+          float kv = 0.0f;
+          for (int d = 0; d < Dk; ++d) {
+            kv += S[i * Dk + d] * ktmp[d];
+          }
+          float delta = bc[c] * (vc[c * BLOCK_DV + i] - kv);
+          for (int d = 0; d < Dk; ++d) {
+            S[i * Dk + d] += delta * ktmp[d];
+          }
+          float oy = 0.0f;
+          for (int d = 0; d < Dk; ++d) {
+            oy += S[i * Dk + d] * (float)q_[(int64_t)(t + c) * Hk * Dk + d];
+          }
+          y_[(int64_t)(t + c) * Hv * Dv + dv0 + i] = (T)oy;
+        }
+      }
+    }
+    __syncthreads();
+  }
+
+  for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
+    s_out[i] = S[i];
+  }
+}
+
 } // namespace rocm
 
 bool supports_gdn_fused(
@@ -331,11 +659,18 @@ bool supports_gdn_fused(
   if (s.device != Device::gpu) {
     return false;
   }
-  if (q.shape(3) != 128 || v.shape(3) != 128) {
+  int Dk = q.shape(3);
+  int Dv = v.shape(3);
+  if (q.dtype() == float32) {
+    // The scalar path: the fixed C=32 layout (Dk=Dv=128).
+    return Dk == 128 && Dv == 128;
+  }
+  if (q.dtype() != float16 && q.dtype() != bfloat16) {
     return false;
   }
-  return q.dtype() == float16 || q.dtype() == bfloat16 ||
-      q.dtype() == float32;
+  // The WMMA path: 16x16x16 tiles need 16-multiple dims; the LDS budget
+  // (the ~57KB C=64 layout) caps Dk at 128.
+  return Dk % 16 == 0 && Dv % 16 == 0 && Dk <= 128;
 }
 
 void gdn_fused(
@@ -358,26 +693,38 @@ void gdn_fused(
   int Dv = v.shape(3);
   int gqa = Hv / Hk;
 
-  rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, 32};
+  // Chunk size: the dispatch input (generic constraint). Default 64 (the
+  // reference chunked-scan chunk); 32 for the round-4 comparison config.
+  int C = 64;
+  const char* ce = std::getenv("MLX_GDN_CHUNK");
+  if (ce != nullptr) {
+    int cv = std::atoi(ce);
+    if (cv == 32) {
+      C = 32;
+    }
+  }
 
-  constexpr int BLOCK_DV = 8;
-  dim3 grid(B * Hv, (Dv + BLOCK_DV - 1) / BLOCK_DV);
-  dim3 block(256);
+  const bool wmma = (q.dtype() == float16 || q.dtype() == bfloat16);
 
-  constexpr int C = 32;
-  int smem = (C * Dk) + // kc
-      (C * Dk) + // qc
-      (BLOCK_DV * Dk) + // S
-      (C * C) + // small1 (kk)
-      (C * C) + // qk
-      (C * BLOCK_DV) + // small2 (vc)
-      (C * BLOCK_DV) + // W0b (u)
-      (BLOCK_DV * C) + // small3 (S0k -> S0q)
-      (C + 1) + // Gc
-      (C); // bc
-
-  auto launch = [&](auto type_tag) {
+  auto launch_scalar = [&](auto type_tag) {
     using DT = decltype(type_tag);
+    constexpr int BLOCK_DV = 8;
+    // The scalar layout is sized for C=32 (the C=64 variant is ~120KB, over
+    // the 64KB RDNA LDS budget); the f32 path keeps C=32.
+    constexpr int Csc = 32;
+    dim3 grid(B * Hv, (Dv + BLOCK_DV - 1) / BLOCK_DV);
+    dim3 block(256);
+    int smem = (Csc * Dk) + // kc
+        (Csc * Dk) + // qc
+        (BLOCK_DV * Dk) + // S
+        (Csc * Csc) + // small1 (kk)
+        (Csc * Csc) + // qk
+        (Csc * BLOCK_DV) + // small2 (vc)
+        (Csc * BLOCK_DV) + // W0b (u)
+        (BLOCK_DV * Csc) + // small3 (S0k -> S0q)
+        (Csc + 1) + // Gc
+        (Csc); // bc
+    rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, Csc};
     encoder.add_kernel_node(
         &rocm::gated_delta_fused<DT, BLOCK_DV>,
         grid,
@@ -394,12 +741,64 @@ void gdn_fused(
         params);
   };
 
-  if (q.dtype() == float32) {
-    launch(float());
+  auto launch_wmma = [&](auto type_tag) {
+    using DT = decltype(type_tag);
+    constexpr int BLOCK_DV = 16;
+    dim3 grid(B * Hv, Dv / BLOCK_DV);
+    dim3 block(256);
+    // Same layout as the kernel's align16 walk (8-byte aligned 16-bit buffers;
+    // each align step adds at most 7B of slack, the end carries 16B).
+    int smem = (int)BLOCK_DV * Dk * 4 + 8 + (int)BLOCK_DV * (Dk + 4) * 2 +
+        C * C * 4 + (int)BLOCK_DV * C * 4 + C * (int)BLOCK_DV * 4 +
+        C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 + 8 +
+        (int)BLOCK_DV * C * 2 + 8 + C * (int)BLOCK_DV * 2 + 8 +
+        C * (C + 4) * 2 + C * 4 + C * 4 + 16;
+    rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C};
+    if (C == 64) {
+      encoder.add_kernel_node(
+          &rocm::gated_delta_fused_wmma<DT, 64>,
+          grid,
+          block,
+          smem,
+          gpu_ptr<DT>(q),
+          gpu_ptr<DT>(k),
+          gpu_ptr<DT>(v),
+          gpu_ptr<DT>(g),
+          gpu_ptr<DT>(beta),
+          gpu_ptr<float>(state_in),
+          gpu_ptr<DT>(out),
+          gpu_ptr<float>(state_out),
+          params);
+    } else {
+      encoder.add_kernel_node(
+          &rocm::gated_delta_fused_wmma<DT, 32>,
+          grid,
+          block,
+          smem,
+          gpu_ptr<DT>(q),
+          gpu_ptr<DT>(k),
+          gpu_ptr<DT>(v),
+          gpu_ptr<DT>(g),
+          gpu_ptr<DT>(beta),
+          gpu_ptr<float>(state_in),
+          gpu_ptr<DT>(out),
+          gpu_ptr<float>(state_out),
+          params);
+    }
+  };
+
+  if (wmma) {
+    if (q.dtype() == float16) {
+      launch_wmma(__half());
+    } else {
+      launch_wmma(hip_bfloat16());
+    }
+  } else if (q.dtype() == float32) {
+    launch_scalar(float());
   } else if (q.dtype() == float16) {
-    launch(__half());
+    launch_scalar(__half());
   } else {
-    launch(hip_bfloat16());
+    launch_scalar(hip_bfloat16());
   }
 }
 
