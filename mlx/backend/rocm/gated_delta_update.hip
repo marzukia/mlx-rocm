@@ -386,11 +386,11 @@ __global__ void __launch_bounds__(256)
   const float* s_in = state_in + ((int64_t)n * Dv + dv0) * Dk;
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
-  extern __shared__ char smem[];
+  extern __shared__ char ws_mem[];
   // Layout (C=64, Dk=128): ~57KB (the 64KB RDNA LDS budget).
   auto align16 = [](char* p) { return reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(p) + 7) & ~uintptr_t(7)); };
-  float* S = reinterpret_cast<float*>(smem);                 // [BLOCK_DV][Dk] f32 (resident state)
-  char* cp = smem + BLOCK_DV * Dk * sizeof(float);
+  float* S = reinterpret_cast<float*>(ws_mem);                 // [BLOCK_DV][Dk] f32 (resident state)
+  char* cp = ws_mem + BLOCK_DV * Dk * sizeof(float);
   T* S16 = reinterpret_cast<T*>(align16(cp));               // [BLOCK_DV][Dk+4] 16-bit (S operand)
   cp = align16(reinterpret_cast<char*>(S16) + BLOCK_DV * (Dk + 4) * sizeof(T));
   float* small1 = reinterpret_cast<float*>(cp);             // [C][C] f32 (kk, then qk)
