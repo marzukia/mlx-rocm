@@ -117,11 +117,12 @@ __global__ void gated_delta_fused(
   float* small1 = vp + BLOCK_DV * Dk; // [C, C] 4KB (KKt -> Ainv)
   float* qk = small1 + C * C;         // [C, C] 4KB (qc @ kc^T, precomputed)
   float* small2 = qk + C * C;         // [C, BLOCK_DV] 1KB (vc)
-  float* Vpb = small2 + C * BLOCK_DV; // [C, BLOCK_DV] 1KB (Vp -> V0)
+  float* W0b = small2 + C * BLOCK_DV; // [C, BLOCK_DV] 1KB (W0 = Ainv@(bc*vc))
+  float* Vpb = W0b + C * BLOCK_DV;    // [C, BLOCK_DV] 1KB (Vp = W0*exp(-Gs))
   float* small3 = Vpb + C * BLOCK_DV; // [BLOCK_DV, C] 1KB (temp1)
   float* tempb = small3 + BLOCK_DV * C; // [BLOCK_DV, C] 1KB (temp)
   float* P1 = tempb + BLOCK_DV * C;   // [C, BLOCK_DV] 1KB
-  float* P2 = P1 + C * BLOCK_DV;      // [C, BLOCK_DV] 1KB
+  float* P2 = P1 + C * BLOCK_DV;      // [C, BLOCK_DV] 1KB (P2' = tri_sum(qk*exp(Gs diff)*W0))
   float* Gc = P2 + C * BLOCK_DV;      // [C+1]
   float* bc = Gc + (C + 1);           // [C]
 
@@ -180,9 +181,6 @@ __global__ void gated_delta_fused(
     __syncthreads();
 
     const float m = Gc[C];
-    const float exp_m = expf(m);
-    const float exp_GCm = expf(Gc[C - 1]); // exp(GC - m)
-    const float exp_GC = exp_GCm * exp_m; // exp(GC)
 
     // KKt = kc @ kc^T  [C, C] (small1).
     for (int c1 = tid / C; c1 < C; c1 += 256 / C) {
@@ -268,16 +266,38 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // Vp = Ainv @ (exp(-Gs) * bc * vc)  [C, BLOCK_DV] (Vpb; reads vc from small2).
+    // W0 = Ainv @ (bc * vc)  [C, BLOCK_DV] (W0b; reads vc from small2). No exp
+    // factor (overflow-safe); Vp is derived from it below.
     for (int i = tid / BLOCK_DV; i < C; i += 256 / BLOCK_DV) {
       for (int j = tid % BLOCK_DV; j < BLOCK_DV; j += 256 / BLOCK_DV) {
         float acc = 0.0f;
         for (int c = 0; c < C; ++c) {
-          acc += small1[i * C + c] * expf(-Gc[c]) * bc[c] *
-              small2[c * BLOCK_DV + j];
+          acc += small1[i * C + c] * bc[c] * small2[c * BLOCK_DV + j];
         }
-        Vpb[i * BLOCK_DV + j] = acc;
+        W0b[i * BLOCK_DV + j] = acc;
       }
+    }
+    __syncthreads();
+
+    // P2' = tri_sum(qk * exp(Gs[t]-Gs[j]) * W0)  [C, BLOCK_DV] (P2).
+    // exp(Gs[c1]-Gs[c2]) = exp(Gc_orig[c1]-Gc_orig[c2]) <= 1 for c2 <= c1
+    // (Gc_orig non-increasing), so this is overflow-safe.
+    for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
+      for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
+        float p2 = 0.0f;
+        for (int c2 = 0; c2 <= c1; ++c2) {
+          p2 += qk[c1 * C + c2] * expf(Gc[c1] - Gc[c2]) *
+              W0b[c2 * BLOCK_DV + dv];
+        }
+        P2[c1 * BLOCK_DV + dv] = p2;
+      }
+    }
+    __syncthreads();
+
+    // Vp = W0 * exp(-Gs)  [C, BLOCK_DV] (Vpb, elementwise; exp(-Gs) in (0,1]).
+    for (int i = tid; i < C * BLOCK_DV; i += 256) {
+      int c = i / BLOCK_DV;
+      Vpb[i] = W0b[i] * expf(-Gc[c]);
     }
     __syncthreads();
 
@@ -294,37 +314,21 @@ __global__ void gated_delta_fused(
     __syncthreads();
 
     // State update: S' = exp(GC) (S - Swu) + exp(GC - m) vp.
+    // exp(GC) = expf(Gs[C-1] + m) (single exp, finite in (0,1]);
+    // exp(GC - m) = expf(Gs[C-1]) (= 1 when the chunk ends at its min).
     for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
-      S[i] = exp_GC * (S[i] - Swu[i]) + exp_GCm * vp[i];
+      S[i] = expf(Gc[C - 1] + m) * (S[i] - Swu[i]) + expf(Gc[C - 1]) * vp[i];
     }
     __syncthreads();
 
-    // V0 = exp(-m) * Vp  [C, BLOCK_DV] (Vpb, in-place elementwise).
-    for (int i = tid; i < C * BLOCK_DV; i += 256) {
-      Vpb[i] = Vpb[i] / exp_m;
-    }
-    __syncthreads();
-
-    // P2 = tri_sum(qk * V0)  [C, BLOCK_DV] (P2). Uses precomputed qk + Vpb (V0).
-    for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
-      for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
-        float p2 = 0.0f;
-        for (int c2 = 0; c2 <= c1; ++c2) {
-          p2 += qk[c1 * C + c2] * Vpb[c2 * BLOCK_DV + dv];
-        }
-        P2[c1 * BLOCK_DV + dv] = p2;
-      }
-    }
-    __syncthreads();
-
-    // y = exp(Gc) * (qs - P1 + P2)  [C, BLOCK_DV].
-    // exp(Gc_orig) = exp(Gs + m) = exp(Gs) * exp_m.
+    // y = exp(Gc_orig) * (qs - P1) + P2'  [C, BLOCK_DV].
+    // exp(Gc_orig) = expf(Gs + m) (single exp, finite in (0,1]).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int c1 = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
-      float val = (expf(Gc[c1]) * exp_m) *
-          (small3[dv * C + c1] - P1[c1 * BLOCK_DV + dv] +
-           P2[c1 * BLOCK_DV + dv]);
+      float val = expf(Gc[c1] + m) *
+          (small3[dv * C + c1] - P1[c1 * BLOCK_DV + dv]) +
+          P2[c1 * BLOCK_DV + dv];
       y_[(int64_t)(t + c1) * Hv * Dv + dv0 + dv] = (T)val;
     }
     __syncthreads();
@@ -443,7 +447,8 @@ void gdn_fused(
       (C * C) + // small1
       (C * C) + // qk
       (C * BLOCK_DV) + // small2 (vc)
-      (C * BLOCK_DV) + // Vpb (Vp -> V0)
+      (C * BLOCK_DV) + // W0b (W0)
+      (C * BLOCK_DV) + // Vpb (Vp)
       (BLOCK_DV * C) + // small3 (temp1)
       (BLOCK_DV * C) + // tempb (temp)
       (C * BLOCK_DV) + // P1
