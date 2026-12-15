@@ -5,6 +5,7 @@
 #include "mlx/primitives.h"
 #include "mlx/backend/gpu/copy.h"
 #include "mlx/backend/rocm/device.h"
+#include "mlx/backend/rocm/allocator.h"
 
 namespace mlx::core {
 
