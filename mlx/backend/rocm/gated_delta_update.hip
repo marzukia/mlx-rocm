@@ -186,17 +186,21 @@ __global__ void gated_delta_fused(
     //       * kk[j,i] * u_i. The coefficients are decay-scaled (exp(Gc_j-Gc_i)
     //       <= 1), so the triangular system is well-conditioned (unlike the WY
     //       form's (I - tril(kk*bc,-1)), which is near-singular for normalized
-    //       keys and diverges in f32).
-    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
-      int j = idx / BLOCK_DV;
-      int dv = idx % BLOCK_DV;
-      float acc = bc[j] * small2[j * BLOCK_DV + dv] -
-          bc[j] * expf(Gc[j]) * small3[dv * C + j];
-      for (int i = 0; i < j; ++i) {
-        acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
-            W0b[i * BLOCK_DV + dv];
+    //       keys and diverges in f32). SEQUENTIAL over j (the forward
+    //       substitution): each j reads u[i] for i < j, so the j loop must not
+    //       be parallelized; the dv dimension is parallel within each j.
+    for (int j = 0; j < C; ++j) {
+      if (tid < BLOCK_DV) {
+        int dv = tid;
+        float acc = bc[j] * small2[j * BLOCK_DV + dv] -
+            bc[j] * expf(Gc[j]) * small3[dv * C + j];
+        for (int i = 0; i < j; ++i) {
+          acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+              W0b[i * BLOCK_DV + dv];
+        }
+        W0b[j * BLOCK_DV + dv] = acc;
       }
-      W0b[j * BLOCK_DV + dv] = acc;
+      __syncthreads();
     }
     __syncthreads();
 
