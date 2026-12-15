@@ -42,6 +42,7 @@
 #include "mlx/fast_primitives.h"
 
 #include <hip/hip_runtime.h>
+#include <cstdio>
 #include <cstdlib>
 
 namespace mlx::core {
@@ -825,6 +826,11 @@ void gdn_fused(
     launch_scalar(__half());
   } else {
     launch_scalar(hip_bfloat16());
+  }
+
+  if (std::getenv("GDN_DEBUG")) {
+    hipError_t se = hipDeviceSynchronize();
+    fprintf(stderr, "GDN_DEBUG: sync err %s (%d)\n", hipGetErrorString(se), (int)se);
   }
 }
 
