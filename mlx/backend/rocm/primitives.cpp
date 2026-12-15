@@ -9,6 +9,24 @@
 
 namespace mlx::core {
 
+// Defined in gated_delta_update.hip (in namespace mlx::core, not rocm/fast).
+bool supports_gdn_fused(
+    const array& q,
+    const array& k,
+    const array& v,
+    bool has_mask,
+    Stream s);
+void gdn_fused(
+    const array& q,
+    const array& k,
+    const array& v,
+    const array& g,
+    const array& beta,
+    const array& state_in,
+    array& out,
+    array& state_out,
+    Stream s);
+
 #define NO_GPU_MULTI(func)                                             \
   void func::eval_gpu(                                                 \
       const std::vector<array>& inputs, std::vector<array>& outputs) { \
@@ -56,24 +74,6 @@ NO_GPU_MULTI(Eigh)
 // - Convolution: conv/conv.cpp
 
 namespace fast {
-
-// Defined in gated_delta_update.hip
-bool supports_gdn_fused(
-    const array& q,
-    const array& k,
-    const array& v,
-    bool has_mask,
-    Stream s);
-void gdn_fused(
-    const array& q,
-    const array& k,
-    const array& v,
-    const array& g,
-    const array& beta,
-    const array& state_in,
-    array& out,
-    array& state_out,
-    Stream s);
 
 // Fused ROCm gated-delta kernel: shape-generic in Hk/Hv (gqa), Dk=Dv=128,
 // chunk size 32, f16/bf16/f32 inputs, no mask. Otherwise take the graph
