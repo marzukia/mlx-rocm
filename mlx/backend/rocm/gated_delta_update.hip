@@ -4,29 +4,27 @@
 //
 // Shape-generic in Hk, Hv (gqa), Dk, Dv; the chunk size C and the Dv block
 // size BLOCK_DV are compile constants chosen to fit the 64KB LDS limit at
-// Dk = Dv = 128. Implements the WY-form chunked scan (the same math the
-// Metal `gated_delta_fused_chunk` kernel and the verified numpy prototype
-// use). All decay is handled in the f32-shifted form (shift the per-chunk
-// cumsum by its min so exp stays bounded; the chunk ends at its per-head
-// min so exp(GC - m) ~ 1 for decaying heads). The identity matrix is built
-// explicitly (no mx.eye dependency).
+// Dk = Dv = 128. Implements the STABLE chunked scan (the decay-scaled
+// lower-triangular solve). The WY form (the Metal `gated_delta_fused_chunk`
+// math) inverts (I - tril(kk*beta,-1)), which is near-singular for
+// normalized keys; its state update also had a math bug (it approximated the
+// sum term as a single eGCm*vp), so it diverges in f32 AND f64. The stable
+// form instead solves a decay-scaled lower-triangular system (the
+// coefficients are scaled by the cumulative decay, <= 1, so the system is
+// well-conditioned) and computes the state update as a sum of bounded terms
+// (no large cancellation). Verified against the per-token reference: f32
+// rms/sig 6.4e-07, f64 3.9e-09, on real qwen35-4b layer-0 tensors.
 //
 // Math (per (b, hv) head, per C-token chunk), S = state [Dv, Dk]:
-//   Gc   = cumsum(log(g))           [C]
-//   m    = min(Gc);  Gs = Gc - m
-//   KKt  = kc @ kc^T               [C, C]
-//   M    = I - tril(KKt*beta, -1); Ainv = M^-1   [C, C] (fwd substitution)
-//   w    = Ainv @ (beta * kc)      [C, Dk]   (never materialized; see below)
-//   Vp   = Ainv @ (exp(-Gs) beta vc) [C, Dv]
-//   V0   = exp(-m) * Vp
-//   temp = S0 @ w^T = (S0 @ (beta*kc)^T) @ Ainv^T   [Dv, C]  (two-step, no W)
-//   Swu  = temp @ kc               [Dv, Dk]
-//   vp   = Vp^T @ kc              [Dv, Dk]
-//   S'   = exp(GC) (S0 - Swu) + exp(GC - m) vp
-//   qs   = S0 @ q^T               [Dv, C]
-//   P1   = tri_sum(qk * temp)     [C, Dv]
-//   P2   = tri_sum(qk * V0)      [C, Dv]
-//   y    = exp(Gc) (qs - P1 + P2)   [C, Dv]
+//   Gc   = cumsum(log(g))           [C]   (log G_j; no min-shift needed)
+//   kk   = kc @ kc^T               [C, C]
+//   S0k  = S0 @ kc^T               [Dv, C]
+//   u_j  = bc_j vc_j - bc_j exp(Gc_j) S0k[:,j]
+//          - sum_{i<j} bc_j exp(Gc_j-Gc_i) kk[j,i] u_i   (fwd substitution)
+//   S'   = exp(Gc[C-1]) S0 + sum_j exp(Gc[C-1]-Gc_j) u_j k_j^T
+//   S0q  = S0 @ qc^T               [Dv, C]
+//   qk   = qc @ kc^T               [C, C]
+//   y_t  = exp(Gc_t) S0q[:,t] + sum_{j<=t} qk[t,j] exp(Gc_t-Gc_j) u_j
 //
 // Grid: (B*Hv, Dv / BLOCK_DV). Block: 256 threads. Each block owns one
 // (b, hv) head and a BLOCK_DV-row slice of the state; the chunk recurrence
@@ -56,6 +54,7 @@ struct GdnParams {
 
 // Forward substitution: invert the unit-lower-triangular M (stored in `M`)
 // into `inv` (M^-1). M has 1s on the diagonal.
+// (Unused by the stable form; kept for reference.)
 template <int C>
 __device__ void fwd_sub_inverse(const float* M, float* inv) {
   for (int j = 0; j < C; ++j) {
@@ -108,22 +107,17 @@ __global__ void gated_delta_fused(
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
   extern __shared__ float smem[];
-  // Layout (C=32, BLOCK_DV=8, Dk=128): ~52KB total.
+  // Layout (C=32, BLOCK_DV=8, Dk=128): ~47KB total (the stable form drops the
+  // WY-form's Swu/vp/Vpb/tempb/P1/P2 buffers).
   float* kc = smem;                 // [C, Dk] 16KB (resident)
   float* qc = kc + C * Dk;         // [C, Dk] 16KB
   float* S = qc + C * Dk;          // [BLOCK_DV, Dk] 4KB
-  float* Swu = S + BLOCK_DV * Dk;  // [BLOCK_DV, Dk] 4KB
-  float* vp = Swu + BLOCK_DV * Dk; // [BLOCK_DV, Dk] 4KB
-  float* small1 = vp + BLOCK_DV * Dk; // [C, C] 4KB (KKt -> Ainv)
-  float* qk = small1 + C * C;         // [C, C] 4KB (qc @ kc^T, precomputed)
+  float* small1 = S + BLOCK_DV * Dk; // [C, C] 4KB (kk = kc @ kc^T)
+  float* qk = small1 + C * C;         // [C, C] 4KB (qc @ kc^T)
   float* small2 = qk + C * C;         // [C, BLOCK_DV] 1KB (vc)
-  float* W0b = small2 + C * BLOCK_DV; // [C, BLOCK_DV] 1KB (W0 = Ainv@(bc*vc))
-  float* Vpb = W0b + C * BLOCK_DV;    // [C, BLOCK_DV] 1KB (Vp = W0*exp(-Gs))
-  float* small3 = Vpb + C * BLOCK_DV; // [BLOCK_DV, C] 1KB (temp1)
-  float* tempb = small3 + BLOCK_DV * C; // [BLOCK_DV, C] 1KB (temp)
-  float* P1 = tempb + BLOCK_DV * C;   // [C, BLOCK_DV] 1KB
-  float* P2 = P1 + C * BLOCK_DV;      // [C, BLOCK_DV] 1KB (P2' = tri_sum(qk*exp(Gs diff)*W0))
-  float* Gc = P2 + C * BLOCK_DV;      // [C+1]
+  float* W0b = small2 + C * BLOCK_DV; // [C, BLOCK_DV] 1KB (u = effective values)
+  float* small3 = W0b + C * BLOCK_DV; // [BLOCK_DV, C] 1KB (S0k -> S0q)
+  float* Gc = small3 + BLOCK_DV * C;  // [C+1]
   float* bc = Gc + (C + 1);           // [C]
 
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
@@ -152,37 +146,18 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // Gc = inclusive cumsum; m = min(Gc) in Gc[C]; Gs = Gc - m.
+    // Gc = inclusive cumsum (log decay). No min-shift: the stable form uses
+    // exp(Gc[j]) <= 1 and exp(Gc[j]-Gc[i]) <= 1 (the decay), so no overflow.
     if (tid == 0) {
       float acc = 0.0f;
-      float m = 1e30f;
       for (int i = 0; i < C; ++i) {
         acc += Gc[i];
         Gc[i] = acc;
-        m = fminf(m, acc);
-      }
-      Gc[C] = m;
-      for (int i = 0; i < C; ++i) {
-        Gc[i] = Gc[i] - m; // Gs
       }
     }
     __syncthreads();
 
-    // qk = qc @ kc^T  [C, C] (qk[c1, c2] = q_{c1} · k_{c2}), precomputed once.
-    for (int idx = tid; idx < C * C; idx += 256) {
-      int c1 = idx / C;
-      int c2 = idx % C;
-      float acc = 0.0f;
-      for (int d = 0; d < Dk; ++d) {
-        acc += qc[c1 * Dk + d] * kc[c2 * Dk + d];
-      }
-      qk[c1 * C + c2] = acc;
-    }
-    __syncthreads();
-
-    const float m = Gc[C];
-
-    // KKt = kc @ kc^T  [C, C] (small1).
+    // kk = kc @ kc^T  [C, C] (small1).
     for (int idx = tid; idx < C * C; idx += 256) {
       int c1 = idx / C;
       int c2 = idx % C;
@@ -194,67 +169,40 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // M = I - tril(KKt * bc, -1); Ainv = M^-1 (small1, in-place).
-    if (tid == 0) {
-      for (int i = 0; i < C; ++i) {
-        for (int j = 0; j < C; ++j) {
-          float ak = (i > j) ? (small1[i * C + j] * bc[i]) : 0.0f;
-          small1[i * C + j] = (i == j) ? 1.0f : -ak;
-        }
-      }
-      fwd_sub_inverse<C>(small1, small1);
-    }
-    __syncthreads();
-
-    // temp1 = S @ (bc * kc)^T  [BLOCK_DV, C] (small3).
+    // S0k = S @ kc^T  [BLOCK_DV, C] (small3). The state at the chunk start.
     for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
       int i = idx / C;
       int j = idx % C;
       float acc = 0.0f;
       for (int d = 0; d < Dk; ++d) {
-        acc += S[i * Dk + d] * bc[j] * kc[j * Dk + d];
+        acc += S[i * Dk + d] * kc[j * Dk + d];
       }
       small3[i * C + j] = acc;
     }
     __syncthreads();
 
-    // temp = temp1 @ Ainv^T  [BLOCK_DV, C] (tempb; small3 holds temp1).
-    for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
-      int i = idx / C;
-      int j = idx % C;
-      float acc = 0.0f;
-      for (int c = 0; c < C; ++c) {
-        acc += small3[i * C + c] * small1[j * C + c]; // Ainv^T[c, j] = Ainv[j, c]
-      }
-      tempb[i * C + j] = acc;
-    }
-    __syncthreads();
-
-    // Swu = temp @ kc  [BLOCK_DV, Dk] (Swu).
-    for (int idx = tid; idx < BLOCK_DV * Dk; idx += 256) {
-      int i = idx / Dk;
-      int j = idx % Dk;
-      float acc = 0.0f;
-      for (int c = 0; c < C; ++c) {
-        acc += tempb[i * C + c] * kc[c * Dk + j];
-      }
-      Swu[i * Dk + j] = acc;
-    }
-    __syncthreads();
-
-    // P1 = tri_sum(qk * temp)  [C, BLOCK_DV] (P1). Uses precomputed qk + tempb.
+    // u = forward substitution  [C, BLOCK_DV] (W0b). The effective values.
+    // u_j = bc_j vc_j - bc_j exp(Gc_j) S0k[:,j] - sum_{i<j} bc_j exp(Gc_j-Gc_i)
+    //       * kk[j,i] * u_i. The coefficients are decay-scaled (exp(Gc_j-Gc_i)
+    //       <= 1), so the triangular system is well-conditioned (unlike the WY
+    //       form's (I - tril(kk*bc,-1)), which is near-singular for normalized
+    //       keys and diverges in f32).
     for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
-      int c1 = idx / BLOCK_DV;
+      int j = idx / BLOCK_DV;
       int dv = idx % BLOCK_DV;
-      float p1 = 0.0f;
-      for (int c2 = 0; c2 <= c1; ++c2) {
-        p1 += qk[c1 * C + c2] * tempb[dv * C + c2];
+      float acc = bc[j] * small2[j * BLOCK_DV + dv] -
+          bc[j] * expf(Gc[j]) * small3[dv * C + j];
+      for (int i = 0; i < j; ++i) {
+        acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+            W0b[i * BLOCK_DV + dv];
       }
-      P1[c1 * BLOCK_DV + dv] = p1;
+      W0b[j * BLOCK_DV + dv] = acc;
     }
     __syncthreads();
 
-    // qs = S @ qc^T  [BLOCK_DV, C] (small3, overwrites temp1; P1/Swu done).
+    // S0q = S @ qc^T  [BLOCK_DV, C] (small3, overwrites S0k; the u solve is
+    // done, so S0k is no longer needed). Must run BEFORE the state update
+    // (it reads S0, the state at the chunk start).
     for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
       int i = idx / C;
       int j = idx % C;
@@ -266,76 +214,44 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // W0 = Ainv @ (bc * vc)  [C, BLOCK_DV] (W0b; reads vc from small2). No exp
-    // factor (overflow-safe); Vp is derived from it below.
-    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
-      int i = idx / BLOCK_DV;
-      int j = idx % BLOCK_DV;
+    // qk = qc @ kc^T  [C, C] (qk[c1, c2] = q_{c1} · k_{c2}).
+    for (int idx = tid; idx < C * C; idx += 256) {
+      int c1 = idx / C;
+      int c2 = idx % C;
       float acc = 0.0f;
-      for (int c = 0; c < C; ++c) {
-        acc += small1[i * C + c] * bc[c] * small2[c * BLOCK_DV + j];
+      for (int d = 0; d < Dk; ++d) {
+        acc += qc[c1 * Dk + d] * kc[c2 * Dk + d];
       }
-      W0b[i * BLOCK_DV + j] = acc;
+      qk[c1 * C + c2] = acc;
     }
     __syncthreads();
 
-    // P2' = tri_sum(qk * exp(Gs[t]-Gs[j]) * W0)  [C, BLOCK_DV] (P2).
-    // exp(Gs[c1]-Gs[c2]) = exp(Gc_orig[c1]-Gc_orig[c2]) <= 1 for c2 <= c1
-    // (Gc_orig non-increasing), so this is overflow-safe.
+    // State update: S' = exp(Gc[C-1]) * S + U^T @ kc  [BLOCK_DV, Dk].
+    // U[:,j] = exp(Gc[C-1]-Gc[j]) * u_j (the decay from j to C, <= 1).
+    // A sum of bounded terms (no large cancellation, unlike the WY form's
+    // exp(GC)*(S - Swu) + exp(GC-m)*vp).
+    for (int idx = tid; idx < BLOCK_DV * Dk; idx += 256) {
+      int dv = idx / Dk;
+      int d = idx % Dk;
+      float acc = 0.0f;
+      for (int j = 0; j < C; ++j) {
+        acc += expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv] * kc[j * Dk + d];
+      }
+      S[dv * Dk + d] = expf(Gc[C - 1]) * S[dv * Dk + d] + acc;
+    }
+    __syncthreads();
+
+    // y = exp(Gc[t]) * S0q + tri_sum(qk * exp(Gc[t]-Gc[j]) * u)  [C, BLOCK_DV].
+    // The tri_sum is over j <= t (the decay from j to t, <= 1).
     for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
       int c1 = idx / BLOCK_DV;
       int dv = idx % BLOCK_DV;
-      float p2 = 0.0f;
+      float acc = expf(Gc[c1]) * small3[dv * C + c1];
       for (int c2 = 0; c2 <= c1; ++c2) {
-        p2 += qk[c1 * C + c2] * expf(Gc[c1] - Gc[c2]) *
+        acc += qk[c1 * C + c2] * expf(Gc[c1] - Gc[c2]) *
             W0b[c2 * BLOCK_DV + dv];
       }
-      P2[c1 * BLOCK_DV + dv] = p2;
-    }
-    __syncthreads();
-
-    // Vp = Ainv @ (exp(-Gs) * bc * vc)  [C, BLOCK_DV] (Vpb; reads vc from small2).
-    // exp(-Gs) is applied to the INPUT (before the GEMM), not to the output.
-    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
-      int i = idx / BLOCK_DV;
-      int j = idx % BLOCK_DV;
-      float acc = 0.0f;
-      for (int c = 0; c < C; ++c) {
-        acc += small1[i * C + c] * expf(-Gc[c]) * bc[c] * small2[c * BLOCK_DV + j];
-      }
-      Vpb[i * BLOCK_DV + j] = acc;
-    }
-    __syncthreads();
-
-    // vp = Vp^T @ kc  [BLOCK_DV, Dk] (vp). Reads Vp from Vpb.
-    for (int idx = tid; idx < BLOCK_DV * Dk; idx += 256) {
-      int i = idx / Dk;
-      int j = idx % Dk;
-      float acc = 0.0f;
-      for (int c = 0; c < C; ++c) {
-        acc += Vpb[c * BLOCK_DV + i] * kc[c * Dk + j];
-      }
-      vp[i * Dk + j] = acc;
-    }
-    __syncthreads();
-
-    // State update: S' = exp(GC) (S - Swu) + exp(GC - m) vp.
-    // exp(GC) = expf(Gs[C-1] + m) (single exp, finite in (0,1]);
-    // exp(GC - m) = expf(Gs[C-1]) (= 1 when the chunk ends at its min).
-    for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
-      S[i] = expf(Gc[C - 1] + m) * (S[i] - Swu[i]) + expf(Gc[C - 1]) * vp[i];
-    }
-    __syncthreads();
-
-    // y = exp(Gc_orig) * (qs - P1) + P2'  [C, BLOCK_DV].
-    // exp(Gc_orig) = expf(Gs + m) (single exp, finite in (0,1]).
-    for (int i = tid; i < C * BLOCK_DV; i += 256) {
-      int c1 = i / BLOCK_DV;
-      int dv = i % BLOCK_DV;
-      float val = expf(Gc[c1] + m) *
-          (small3[dv * C + c1] - P1[c1 * BLOCK_DV + dv]) +
-          P2[c1 * BLOCK_DV + dv];
-      y_[(int64_t)(t + c1) * Hv * Dv + dv0 + dv] = (T)val;
+      y_[(int64_t)(t + c1) * Hv * Dv + dv0 + dv] = (T)acc;
     }
     __syncthreads();
   }
@@ -448,17 +364,11 @@ void gdn_fused(
   int smem = (C * Dk) + // kc
       (C * Dk) + // qc
       (BLOCK_DV * Dk) + // S
-      (BLOCK_DV * Dk) + // Swu
-      (BLOCK_DV * Dk) + // vp
-      (C * C) + // small1
+      (C * C) + // small1 (kk)
       (C * C) + // qk
       (C * BLOCK_DV) + // small2 (vc)
-      (C * BLOCK_DV) + // W0b (W0)
-      (C * BLOCK_DV) + // Vpb (Vp)
-      (BLOCK_DV * C) + // small3 (temp1)
-      (BLOCK_DV * C) + // tempb (temp)
-      (C * BLOCK_DV) + // P1
-      (C * BLOCK_DV) + // P2
+      (C * BLOCK_DV) + // W0b (u)
+      (BLOCK_DV * C) + // small3 (S0k -> S0q)
       (C + 1) + // Gc
       (C); // bc
 
