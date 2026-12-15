@@ -169,28 +169,28 @@ __global__ void gated_delta_fused(
     __syncthreads();
 
     // qk = qc @ kc^T  [C, C] (qk[c1, c2] = q_{c1} · k_{c2}), precomputed once.
-    for (int c1 = tid / C; c1 < C; c1 += 256 / C) {
-      for (int c2 = tid % C; c2 < C; c2 += 256 / C) {
-        float acc = 0.0f;
-        for (int d = 0; d < Dk; ++d) {
-          acc += qc[c1 * Dk + d] * kc[c2 * Dk + d];
-        }
-        qk[c1 * C + c2] = acc;
+    for (int idx = tid; idx < C * C; idx += 256) {
+      int c1 = idx / C;
+      int c2 = idx % C;
+      float acc = 0.0f;
+      for (int d = 0; d < Dk; ++d) {
+        acc += qc[c1 * Dk + d] * kc[c2 * Dk + d];
       }
+      qk[c1 * C + c2] = acc;
     }
     __syncthreads();
 
     const float m = Gc[C];
 
     // KKt = kc @ kc^T  [C, C] (small1).
-    for (int c1 = tid / C; c1 < C; c1 += 256 / C) {
-      for (int c2 = tid % C; c2 < C; c2 += 256 / C) {
-        float acc = 0.0f;
-        for (int d = 0; d < Dk; ++d) {
-          acc += kc[c1 * Dk + d] * kc[c2 * Dk + d];
-        }
-        small1[c1 * C + c2] = acc;
+    for (int idx = tid; idx < C * C; idx += 256) {
+      int c1 = idx / C;
+      int c2 = idx % C;
+      float acc = 0.0f;
+      for (int d = 0; d < Dk; ++d) {
+        acc += kc[c1 * Dk + d] * kc[c2 * Dk + d];
       }
+      small1[c1 * C + c2] = acc;
     }
     __syncthreads();
 
@@ -207,109 +207,109 @@ __global__ void gated_delta_fused(
     __syncthreads();
 
     // temp1 = S @ (bc * kc)^T  [BLOCK_DV, C] (small3).
-    for (int i = tid / C; i < BLOCK_DV; i += 256 / C) {
-      for (int j = tid % C; j < C; j += 256 / C) {
-        float acc = 0.0f;
-        for (int d = 0; d < Dk; ++d) {
-          acc += S[i * Dk + d] * bc[j] * kc[j * Dk + d];
-        }
-        small3[i * C + j] = acc;
+    for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
+      int i = idx / C;
+      int j = idx % C;
+      float acc = 0.0f;
+      for (int d = 0; d < Dk; ++d) {
+        acc += S[i * Dk + d] * bc[j] * kc[j * Dk + d];
       }
+      small3[i * C + j] = acc;
     }
     __syncthreads();
 
     // temp = temp1 @ Ainv^T  [BLOCK_DV, C] (tempb; small3 holds temp1).
-    for (int i = tid / C; i < BLOCK_DV; i += 256 / C) {
-      for (int j = tid % C; j < C; j += 256 / C) {
-        float acc = 0.0f;
-        for (int c = 0; c < C; ++c) {
-          acc += small3[i * C + c] * small1[j * C + c]; // Ainv^T[c, j] = Ainv[j, c]
-        }
-        tempb[i * C + j] = acc;
+    for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
+      int i = idx / C;
+      int j = idx % C;
+      float acc = 0.0f;
+      for (int c = 0; c < C; ++c) {
+        acc += small3[i * C + c] * small1[j * C + c]; // Ainv^T[c, j] = Ainv[j, c]
       }
+      tempb[i * C + j] = acc;
     }
     __syncthreads();
 
     // Swu = temp @ kc  [BLOCK_DV, Dk] (Swu).
-    for (int i = tid / Dk; i < BLOCK_DV; i += 256 / Dk) {
-      for (int j = tid % Dk; j < Dk; j += 256 / Dk) {
-        float acc = 0.0f;
-        for (int c = 0; c < C; ++c) {
-          acc += tempb[i * C + c] * kc[c * Dk + j];
-        }
-        Swu[i * Dk + j] = acc;
+    for (int idx = tid; idx < BLOCK_DV * Dk; idx += 256) {
+      int i = idx / Dk;
+      int j = idx % Dk;
+      float acc = 0.0f;
+      for (int c = 0; c < C; ++c) {
+        acc += tempb[i * C + c] * kc[c * Dk + j];
       }
+      Swu[i * Dk + j] = acc;
     }
     __syncthreads();
 
     // P1 = tri_sum(qk * temp)  [C, BLOCK_DV] (P1). Uses precomputed qk + tempb.
-    for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
-      for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
-        float p1 = 0.0f;
-        for (int c2 = 0; c2 <= c1; ++c2) {
-          p1 += qk[c1 * C + c2] * tempb[dv * C + c2];
-        }
-        P1[c1 * BLOCK_DV + dv] = p1;
+    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
+      int c1 = idx / BLOCK_DV;
+      int dv = idx % BLOCK_DV;
+      float p1 = 0.0f;
+      for (int c2 = 0; c2 <= c1; ++c2) {
+        p1 += qk[c1 * C + c2] * tempb[dv * C + c2];
       }
+      P1[c1 * BLOCK_DV + dv] = p1;
     }
     __syncthreads();
 
-    // qs = S @ qc^T  [BLOCK_DV, C] (small3, overwrites temp; P1/Swu done).
-    for (int i = tid / C; i < BLOCK_DV; i += 256 / C) {
-      for (int j = tid % C; j < C; j += 256 / C) {
-        float acc = 0.0f;
-        for (int d = 0; d < Dk; ++d) {
-          acc += S[i * Dk + d] * qc[j * Dk + d];
-        }
-        small3[i * C + j] = acc;
+    // qs = S @ qc^T  [BLOCK_DV, C] (small3, overwrites temp1; P1/Swu done).
+    for (int idx = tid; idx < BLOCK_DV * C; idx += 256) {
+      int i = idx / C;
+      int j = idx % C;
+      float acc = 0.0f;
+      for (int d = 0; d < Dk; ++d) {
+        acc += S[i * Dk + d] * qc[j * Dk + d];
       }
+      small3[i * C + j] = acc;
     }
     __syncthreads();
 
     // W0 = Ainv @ (bc * vc)  [C, BLOCK_DV] (W0b; reads vc from small2). No exp
     // factor (overflow-safe); Vp is derived from it below.
-    for (int i = tid / BLOCK_DV; i < C; i += 256 / BLOCK_DV) {
-      for (int j = tid % BLOCK_DV; j < BLOCK_DV; j += 256 / BLOCK_DV) {
-        float acc = 0.0f;
-        for (int c = 0; c < C; ++c) {
-          acc += small1[i * C + c] * bc[c] * small2[c * BLOCK_DV + j];
-        }
-        W0b[i * BLOCK_DV + j] = acc;
+    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
+      int i = idx / BLOCK_DV;
+      int j = idx % BLOCK_DV;
+      float acc = 0.0f;
+      for (int c = 0; c < C; ++c) {
+        acc += small1[i * C + c] * bc[c] * small2[c * BLOCK_DV + j];
       }
+      W0b[i * BLOCK_DV + j] = acc;
     }
     __syncthreads();
 
     // P2' = tri_sum(qk * exp(Gs[t]-Gs[j]) * W0)  [C, BLOCK_DV] (P2).
     // exp(Gs[c1]-Gs[c2]) = exp(Gc_orig[c1]-Gc_orig[c2]) <= 1 for c2 <= c1
     // (Gc_orig non-increasing), so this is overflow-safe.
-    for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
-      for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
-        float p2 = 0.0f;
-        for (int c2 = 0; c2 <= c1; ++c2) {
-          p2 += qk[c1 * C + c2] * expf(Gc[c1] - Gc[c2]) *
-              W0b[c2 * BLOCK_DV + dv];
-        }
-        P2[c1 * BLOCK_DV + dv] = p2;
+    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
+      int c1 = idx / BLOCK_DV;
+      int dv = idx % BLOCK_DV;
+      float p2 = 0.0f;
+      for (int c2 = 0; c2 <= c1; ++c2) {
+        p2 += qk[c1 * C + c2] * expf(Gc[c1] - Gc[c2]) *
+            W0b[c2 * BLOCK_DV + dv];
       }
+      P2[c1 * BLOCK_DV + dv] = p2;
     }
     __syncthreads();
 
     // Vp = W0 * exp(-Gs)  [C, BLOCK_DV] (Vpb, elementwise; exp(-Gs) in (0,1]).
-    for (int i = tid; i < C * BLOCK_DV; i += 256) {
-      int c = i / BLOCK_DV;
-      Vpb[i] = W0b[i] * expf(-Gc[c]);
+    for (int idx = tid; idx < C * BLOCK_DV; idx += 256) {
+      int c = idx / BLOCK_DV;
+      Vpb[idx] = W0b[idx] * expf(-Gc[c]);
     }
     __syncthreads();
 
     // vp = Vp^T @ kc  [BLOCK_DV, Dk] (vp). Reads Vp from Vpb.
-    for (int i = tid / Dk; i < BLOCK_DV; i += 256 / Dk) {
-      for (int j = tid % Dk; j < Dk; j += 256 / Dk) {
-        float acc = 0.0f;
-        for (int c = 0; c < C; ++c) {
-          acc += Vpb[c * BLOCK_DV + i] * kc[c * Dk + j];
-        }
-        vp[i * Dk + j] = acc;
+    for (int idx = tid; idx < BLOCK_DV * Dk; idx += 256) {
+      int i = idx / Dk;
+      int j = idx % Dk;
+      float acc = 0.0f;
+      for (int c = 0; c < C; ++c) {
+        acc += Vpb[c * BLOCK_DV + i] * kc[c * Dk + j];
       }
+      vp[i * Dk + j] = acc;
     }
     __syncthreads();
 
