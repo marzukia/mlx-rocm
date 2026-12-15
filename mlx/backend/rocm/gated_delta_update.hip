@@ -45,6 +45,13 @@
 #include <cstdio>
 #include <cstdlib>
 
+#if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
+#define ROCM_GDN_WMMA 1
+#include <rocwmma/rocwmma.hpp>
+#else
+#define ROCM_GDN_WMMA 0
+#endif
+
 namespace mlx::core {
 namespace rocm {
 
