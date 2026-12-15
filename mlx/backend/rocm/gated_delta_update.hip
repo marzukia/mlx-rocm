@@ -92,16 +92,16 @@ __global__ void gated_delta_fused(
 
   const int Dk = p.Dk;
   const int Dv = p.Dv;
-  const int T = p.T;
+  const int Tseq = p.T;
   const int Hk = p.Hk;
   const int Hv = p.Hv;
 
-  const T* q_ = q + ((int64_t)b_idx * T) * Hk * Dk + hk_idx * Dk;
-  const T* k_ = k + ((int64_t)b_idx * T) * Hk * Dk + hk_idx * Dk;
-  const T* v_ = v + ((int64_t)b_idx * T) * Hv * Dv + hv_idx * Dv;
-  const T* g_ = g + (int64_t)b_idx * T * Hv + hv_idx;
-  const T* beta_ = beta + (int64_t)b_idx * T * Hv + hv_idx;
-  T* y_ = y + (int64_t)b_idx * T * Hv * Dv + hv_idx * Dv;
+  const T* q_ = q + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
+  const T* k_ = k + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
+  const T* v_ = v + ((int64_t)b_idx * Tseq) * Hv * Dv + hv_idx * Dv;
+  const T* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const T* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  T* y_ = y + (int64_t)b_idx * Tseq * Hv * Dv + hv_idx * Dv;
 
   const int dv0 = dv_block * BLOCK_DV;
   const float* s_in = state_in + ((int64_t)n * Dv + dv0) * Dk;
@@ -116,12 +116,14 @@ __global__ void gated_delta_fused(
   float* vp = Swu + BLOCK_DV * Dk; // [BLOCK_DV, Dk] 4KB
   float* small1 = vp + BLOCK_DV * Dk; // [C, C] 4KB (KKt -> Ainv)
   float* qk = small1 + C * C;         // [C, C] 4KB (qc @ kc^T, precomputed)
-  float* small2 = qk + C * C;         // [C, BLOCK_DV] 1KB (vc -> Vp -> V0)
-  float* small3 = small2 + C * BLOCK_DV; // [BLOCK_DV, C] 1KB (temp1/temp/qs)
-  float* P1 = small3 + BLOCK_DV * C; // [C, BLOCK_DV] 1KB
-  float* P2 = P1 + C * BLOCK_DV;    // [C, BLOCK_DV] 1KB
-  float* Gc = P2 + C * BLOCK_DV;    // [C+1]
-  float* bc = Gc + (C + 1);         // [C]
+  float* small2 = qk + C * C;         // [C, BLOCK_DV] 1KB (vc)
+  float* Vpb = small2 + C * BLOCK_DV; // [C, BLOCK_DV] 1KB (Vp -> V0)
+  float* small3 = Vpb + C * BLOCK_DV; // [BLOCK_DV, C] 1KB (temp1)
+  float* tempb = small3 + BLOCK_DV * C; // [BLOCK_DV, C] 1KB (temp)
+  float* P1 = tempb + BLOCK_DV * C;   // [C, BLOCK_DV] 1KB
+  float* P2 = P1 + C * BLOCK_DV;      // [C, BLOCK_DV] 1KB
+  float* Gc = P2 + C * BLOCK_DV;      // [C+1]
+  float* bc = Gc + (C + 1);           // [C]
 
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
     S[i] = s_in[i];
@@ -129,7 +131,7 @@ __global__ void gated_delta_fused(
   __syncthreads();
 
   int t = 0;
-  for (; t + C <= T; t += C) {
+  for (; t + C <= Tseq; t += C) {
     // Load the chunk's k, q, v, g, beta.
     for (int i = tid; i < C * Dk; i += 256) {
       int c = i / Dk;
@@ -218,14 +220,14 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // temp = temp1 @ Ainv^T  [BLOCK_DV, C] (small3).
+    // temp = temp1 @ Ainv^T  [BLOCK_DV, C] (tempb; small3 holds temp1).
     for (int i = tid / C; i < BLOCK_DV; i += 256 / C) {
       for (int j = tid % C; j < C; j += 256 / C) {
         float acc = 0.0f;
         for (int c = 0; c < C; ++c) {
           acc += small3[i * C + c] * small1[j * C + c]; // Ainv^T[c, j] = Ainv[j, c]
         }
-        small3[i * C + j] = acc;
+        tempb[i * C + j] = acc;
       }
     }
     __syncthreads();
@@ -235,19 +237,19 @@ __global__ void gated_delta_fused(
       for (int j = tid % Dk; j < Dk; j += 256 / Dk) {
         float acc = 0.0f;
         for (int c = 0; c < C; ++c) {
-          acc += small3[i * C + c] * kc[c * Dk + j];
+          acc += tempb[i * C + c] * kc[c * Dk + j];
         }
         Swu[i * Dk + j] = acc;
       }
     }
     __syncthreads();
 
-    // P1 = tri_sum(qk * temp)  [C, BLOCK_DV] (P1). Uses precomputed qk.
+    // P1 = tri_sum(qk * temp)  [C, BLOCK_DV] (P1). Uses precomputed qk + tempb.
     for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
       for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
         float p1 = 0.0f;
         for (int c2 = 0; c2 <= c1; ++c2) {
-          p1 += qk[c1 * C + c2] * small3[dv * C + c2];
+          p1 += qk[c1 * C + c2] * tempb[dv * C + c2];
         }
         P1[c1 * BLOCK_DV + dv] = p1;
       }
@@ -266,7 +268,7 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // Vp = Ainv @ (exp(-Gs) * bc * vc)  [C, BLOCK_DV] (small2, overwrites vc).
+    // Vp = Ainv @ (exp(-Gs) * bc * vc)  [C, BLOCK_DV] (Vpb; reads vc from small2).
     for (int i = tid / BLOCK_DV; i < C; i += 256 / BLOCK_DV) {
       for (int j = tid % BLOCK_DV; j < BLOCK_DV; j += 256 / BLOCK_DV) {
         float acc = 0.0f;
@@ -274,17 +276,17 @@ __global__ void gated_delta_fused(
           acc += small1[i * C + c] * expf(-Gc[c]) * bc[c] *
               small2[c * BLOCK_DV + j];
         }
-        small2[i * BLOCK_DV + j] = acc;
+        Vpb[i * BLOCK_DV + j] = acc;
       }
     }
     __syncthreads();
 
-    // vp = Vp^T @ kc  [BLOCK_DV, Dk] (vp).
+    // vp = Vp^T @ kc  [BLOCK_DV, Dk] (vp). Reads Vp from Vpb.
     for (int i = tid / Dk; i < BLOCK_DV; i += 256 / Dk) {
       for (int j = tid % Dk; j < Dk; j += 256 / Dk) {
         float acc = 0.0f;
         for (int c = 0; c < C; ++c) {
-          acc += small2[c * BLOCK_DV + i] * kc[c * Dk + j];
+          acc += Vpb[c * BLOCK_DV + i] * kc[c * Dk + j];
         }
         vp[i * Dk + j] = acc;
       }
@@ -297,18 +299,18 @@ __global__ void gated_delta_fused(
     }
     __syncthreads();
 
-    // V0 = exp(-m) * Vp  [C, BLOCK_DV] (small2, overwrites Vp).
+    // V0 = exp(-m) * Vp  [C, BLOCK_DV] (Vpb, in-place elementwise).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
-      small2[i] = small2[i] / exp_m;
+      Vpb[i] = Vpb[i] / exp_m;
     }
     __syncthreads();
 
-    // P2 = tri_sum(qk * V0)  [C, BLOCK_DV] (P2). Uses precomputed qk.
+    // P2 = tri_sum(qk * V0)  [C, BLOCK_DV] (P2). Uses precomputed qk + Vpb (V0).
     for (int c1 = tid / BLOCK_DV; c1 < C; c1 += 256 / BLOCK_DV) {
       for (int dv = tid % BLOCK_DV; dv < BLOCK_DV; dv += 256 / BLOCK_DV) {
         float p2 = 0.0f;
         for (int c2 = 0; c2 <= c1; ++c2) {
-          p2 += qk[c1 * C + c2] * small2[c2 * BLOCK_DV + dv];
+          p2 += qk[c1 * C + c2] * Vpb[c2 * BLOCK_DV + dv];
         }
         P2[c1 * BLOCK_DV + dv] = p2;
       }
@@ -330,8 +332,8 @@ __global__ void gated_delta_fused(
 
   // Tail chunk (T % C != 0): sequential per-token recurrence (exact kernel
   // math) for the remaining tokens.
-  if (t < T) {
-    const int ntail = T - t;
+  if (t < Tseq) {
+    const int ntail = Tseq - t;
     for (int i = tid; i < ntail * Dk; i += 256) {
       int c = i / Dk;
       int d = i % Dk;
@@ -426,7 +428,7 @@ void gdn_fused(
   int Dv = v.shape(3);
   int gqa = Hv / Hk;
 
-  GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, 32};
+  rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, 32};
 
   constexpr int BLOCK_DV = 8;
   dim3 grid(B * Hv, (Dv + BLOCK_DV - 1) / BLOCK_DV);
@@ -440,8 +442,10 @@ void gdn_fused(
       (BLOCK_DV * Dk) + // vp
       (C * C) + // small1
       (C * C) + // qk
-      (C * BLOCK_DV) + // small2
-      (BLOCK_DV * C) + // small3
+      (C * BLOCK_DV) + // small2 (vc)
+      (C * BLOCK_DV) + // Vpb (Vp -> V0)
+      (BLOCK_DV * C) + // small3 (temp1)
+      (BLOCK_DV * C) + // tempb (temp)
       (C * BLOCK_DV) + // P1
       (C * BLOCK_DV) + // P2
       (C + 1) + // Gc
