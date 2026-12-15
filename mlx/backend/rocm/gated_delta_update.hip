@@ -338,6 +338,7 @@ __global__ void gated_delta_fused(
 // is [M][K]; matrix_b row_major buffer is [K][N] (the standard A*B); matrix_b
 // col_major buffer is [N][K] (the A*B^T shape). store_matrix_sync row_major
 // writes [M][N].
+#if ROCM_GDN_WMMA
 template <typename T, int C>
 __global__ void __launch_bounds__(256)
     gated_delta_fused_wmma(
@@ -644,6 +645,31 @@ __global__ void __launch_bounds__(256)
     s_out[i] = S[i];
   }
 }
+#else
+// Host-compile stub: the WMMA kernel body is device-only (the rocwmma
+// include is guarded by __HIP_DEVICE_COMPILE__).
+template <typename T, int C>
+__global__ void gated_delta_fused_wmma(
+    const T* q,
+    const T* k,
+    const T* v,
+    const T* g,
+    const T* beta,
+    const float* state_in,
+    T* y,
+    float* state_out,
+    const GdnParams p) {
+  (void)q;
+  (void)k;
+  (void)v;
+  (void)g;
+  (void)beta;
+  (void)state_in;
+  (void)y;
+  (void)state_out;
+  (void)p;
+}
+#endif
 
 } // namespace rocm
 
