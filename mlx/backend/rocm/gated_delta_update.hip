@@ -773,6 +773,10 @@ void gdn_fused(
 
   auto launch_wmma = [&](auto type_tag) {
     using DT = decltype(type_tag);
+    if (std::getenv("GDN_DEBUG")) {
+      fprintf(stderr, "GDN_DEBUG: launch_wmma DT=%s grid=(%d,%d) smem computed below\n",
+              q.dtype() == float16 ? "f16" : "bf16", B * Hv, Dv / 16);
+    }
     constexpr int BLOCK_DV = 16;
     dim3 grid(B * Hv, Dv / BLOCK_DV);
     dim3 block(256);
@@ -817,6 +821,11 @@ void gdn_fused(
     }
   };
 
+  if (std::getenv("GDN_DEBUG")) {
+    fprintf(stderr, "GDN_DEBUG: dtype=%s Dk=%d Dv=%d B=%d T=%d Hk=%d Hv=%d gqa=%d C=%d wmma=%d\n",
+            q.dtype() == float32 ? "f32" : (q.dtype() == float16 ? "f16" : "bf16"),
+            Dk, Dv, B, T, Hk, Hv, gqa, C, (int)wmma);
+  }
   if (wmma) {
     if (q.dtype() == float16) {
       launch_wmma(__half());
