@@ -379,6 +379,13 @@ __global__ void __launch_bounds__(256)
   const float* s_in = state_in + ((int64_t)n * Dv + dv0) * Dk;
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
+  // Phase profiling (dbg != null, block 0 only): per-phase cycles in
+  // dbg[128 + ph], accumulated over all chunks of the block.
+  const bool prof = (dbg != nullptr) && (n == 0) && (dv_block == 0);
+  uint64_t pstart = 0;
+  auto pbegin = [&]() { if (prof) pstart = clock64(); };
+  auto pend = [&](int ph) { if (prof) dbg[128 + ph] += (float)(clock64() - pstart); };
+
   extern __shared__ char ws_mem[];
   // Layout (C=64, Dk=128): ~51KB (the 64KB RDNA LDS budget). The S16 and Up
   // 16-bit stages are gone (the scalar f32 state path made them dead, the
@@ -417,6 +424,7 @@ __global__ void __launch_bounds__(256)
 
   int t = 0;
   for (; t + C <= Tseq; t += C) {
+    pbegin();
     // Load the chunk's v, g, beta.
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int c = i / BLOCK_DV;
@@ -428,6 +436,8 @@ __global__ void __launch_bounds__(256)
       bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
     }
     __syncthreads();
+    pend(0);
+    pbegin();
 
     // Gc = inclusive cumsum (log decay, <= 0, decreasing).
     if (tid == 0) {
@@ -438,6 +448,8 @@ __global__ void __launch_bounds__(256)
       }
     }
     __syncthreads();
+    pend(1);
+    pbegin();
 
     // Decay factors precomputed once per chunk (the 2x scan lever): E[j] =
     // expf(Gc[j]), D[j][i] = expf(Gc[j] - Gc[i]) (j >= i). The u loop, the
@@ -450,6 +462,8 @@ __global__ void __launch_bounds__(256)
       D[i] = (jj <= j) ? expf(Gc[j] - Gc[jj]) : 0.0f;
     }
     __syncthreads();
+    pend(2);
+    pbegin();
 
     // kk = kc @ kc^T  [C, C] (small1). A [M][K] row, B [N][K] col (kc^T).
     for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
@@ -467,6 +481,8 @@ __global__ void __launch_bounds__(256)
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
     }
     rocwmma::synchronize_workgroup();
+    pend(3);
+    pbegin();
 
     // S0k = S @ kc^T  [BLOCK_DV, C] (small3). f32 state (no bf16 rounding):
     // the WMMA S16 operand lost the state's low bits on weak-decay heads
@@ -481,6 +497,8 @@ __global__ void __launch_bounds__(256)
       small3[dv * C + j] = acc;
     }
     __syncthreads();
+    pend(4);
+    pbegin();
 
     // u = forward substitution [C, BLOCK_DV] (W0b). The stable decay-scaled
     // lower-triangular form (the round-4 math, unchanged): sequential in j,
@@ -501,6 +519,8 @@ __global__ void __launch_bounds__(256)
       }
     }
     __syncthreads();
+    pend(5);
+    pbegin();
 
     // Stage the 16-bit y B operand (W0b16 = u). The Up staging is gone (the
     // state update reads the f32 W0b directly, the 2x scan lever).
@@ -508,6 +528,8 @@ __global__ void __launch_bounds__(256)
       W0b16[i] = (T)W0b[i];
     }
     __syncthreads();
+    pend(6);
+    pbegin();
 
     // S0q = S @ qc^T  [BLOCK_DV, C] (small3, overwrites S0k). f32 state
     // (no bf16 rounding), the same fix as S0k.
@@ -521,6 +543,8 @@ __global__ void __launch_bounds__(256)
       small3[dv * C + j] = acc;
     }
     __syncthreads();
+    pend(7);
+    pbegin();
 
     // qk = qc @ kc^T  [C, C] (small1, overwrites kk).
     for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
@@ -538,6 +562,8 @@ __global__ void __launch_bounds__(256)
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
     }
     rocwmma::synchronize_workgroup();
+    pend(8);
+    pbegin();
 
     // State update: S' = E[C-1] * S + sum_j D[C-1][j] * W0b[j] * k_j (the
     // decay factors from the precomputed E/D, the 2x scan lever). The delta
@@ -554,6 +580,7 @@ __global__ void __launch_bounds__(256)
       S[dv * Dk + d] = E[C - 1] * S[dv * Dk + d] + acc;
     }
     __syncthreads();
+    pend(9);
     if (dbg != nullptr && n == 0 && dv_block == 0 && t == 0 && tid == 0) {
       // head 0, dv block 0, chunk 0: dump the state-update chain.
       int o = 0;
@@ -582,6 +609,7 @@ __global__ void __launch_bounds__(256)
           dbg[o++] = vc[j * BLOCK_DV + dv];
     }
 
+    pbegin();
     // M = tri(qk * decay) [C, C] 16-bit: M[t][j] = qk[t][j] * D[t][j]
     // (j <= t, the decay <= 1), 0 above the diagonal (D precomputed).
     for (int i = tid; i < C * C; i += 256) {
@@ -591,6 +619,8 @@ __global__ void __launch_bounds__(256)
           (T)(small1[tt * C + jj] * D[i]) : (T)0.0f;
     }
     __syncthreads();
+    pend(10);
+    pbegin();
 
     // y GEMM: Y = M @ u  [C, BLOCK_DV] (Y). A [M][K] row, B [K][N] row (u
     // stored [token][dv] is the standard B).
@@ -608,6 +638,8 @@ __global__ void __launch_bounds__(256)
       rocwmma::store_matrix_sync(Y + mt * 16 * BLOCK_DV, acc, BLOCK_DV, rocwmma::mem_row_major);
     }
     rocwmma::synchronize_workgroup();
+    pend(11);
+    pbegin();
 
     // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV].
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
@@ -617,6 +649,7 @@ __global__ void __launch_bounds__(256)
           (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
     }
     __syncthreads();
+    pend(12);
   }
 
   // Tail chunk (T % C != 0): parallel per-token recurrence (256 threads;
@@ -662,6 +695,15 @@ __global__ void __launch_bounds__(256)
 
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
     s_out[i] = S[i];
+  }
+
+  // Phase profiling readback (block 0 only): the per-phase cycles (all
+  // chunks) + the tail. Phases: 0 load, 1 cumsum, 2 E/D, 3 kk, 4 S0k, 5 u,
+  // 6 stage, 7 S0q, 8 qk, 9 state, 10 M, 11 y GEMM, 12 y combine.
+  if (prof && tid == 0) {
+    fprintf(stderr, "GDNPHASE C=%d T=%d: %f %f %f %f %f %f %f %f %f %f %f %f\n",
+            C, Tseq, dbg[128], dbg[129], dbg[130], dbg[131], dbg[132],
+            dbg[133], dbg[134], dbg[135], dbg[136], dbg[137], dbg[138]);
   }
 #else
   // Host-compile pass: empty body (the FA pattern: one function definition;
@@ -802,6 +844,14 @@ void gdn_fused(
         8 + C * (int)BLOCK_DV * 2 + 8 +
         C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C};
+    // Phase profiling (GDN_PROFILE=1): the WMMA kernel's block 0 accumulates
+    // the per-phase cycles into dbg[128..139] and prints them (the readback
+    // path; the dbg buffer is host-invisible otherwise).
+    float* dbg_buf = nullptr;
+    if (std::getenv("GDN_PROFILE") != nullptr) {
+      auto dbg_alloc = rocm::malloc_async(140 * sizeof(float), encoder);
+      dbg_buf = (float*)dbg_alloc.ptr();
+    }
     if (C == 64) {
       encoder.add_kernel_node(
           &rocm::gated_delta_fused_wmma<DT, 64>,
@@ -816,7 +866,7 @@ void gdn_fused(
           gpu_ptr<float>(state_in),
           gpu_ptr<DT>(out),
           gpu_ptr<float>(state_out),
-          nullptr, // dbg (off)
+          dbg_buf, // dbg (GDN_PROFILE)
           params);
     } else {
       encoder.add_kernel_node(
@@ -832,7 +882,7 @@ void gdn_fused(
           gpu_ptr<float>(state_in),
           gpu_ptr<DT>(out),
           gpu_ptr<float>(state_out),
-          nullptr, // dbg (off)
+          dbg_buf, // dbg (GDN_PROFILE)
           params);
     }
   };
