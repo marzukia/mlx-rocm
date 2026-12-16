@@ -443,7 +443,7 @@ __global__ void __launch_bounds__(256)
 
   int t = 0;
   for (; t < Tseq; t += C) {
-    const int Ce = min(C, Tseq - t);  // the effective chunk length (the tail is zero-padded)
+    const int Ce = std::min(C, Tseq - t);  // the effective chunk length (the tail is zero-padded)
     if constexpr (C > 32)
       if (Ce < C)
         break;  // the C=64 path keeps the full-chunks-only + per-token tail (the GEMMs read global; the pad rows would be OOB)
