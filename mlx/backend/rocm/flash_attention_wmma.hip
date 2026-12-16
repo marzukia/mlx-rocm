@@ -371,8 +371,10 @@ __global__ void __launch_bounds__(256)
       constexpr int TILE_F32 = WT * OT_PAD;
       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
       // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
-      // (the Q_sh region is the V prefetch buffer, below).
-      float* o_tmp = reinterpret_cast<float*>(Q_sh) + (BLOCK_M * Q_PAD * sizeof(T)) / 4;
+      // (K is dead after the S GEMM; the Q_sh region must stay the hoisted Q
+      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh
+      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).
+      float* o_tmp = reinterpret_cast<float*>(KV_sh);
 
       for (int wp = 0; wp < 2; wp++) {
         for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {
@@ -461,6 +463,11 @@ __global__ void __launch_bounds__(256)
         if (idx < pad_total)
           KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
       }
+      // Barrier: the V store below writes bf16 into the S_sh region that the
+      // P-convert read as f32 (the V store for row r overlaps the P read for
+      // rows r-1 and r - the old code had this sync between the P-convert
+      // block and the standalone V stage; the merged pass must keep it).
+      __syncthreads();
       // The V store (the register -> the S_sh region; the D=256 path keeps
       // the old S_sh streaming below).
       if (N_DCHUNKS == 1) {
