@@ -380,12 +380,12 @@ __global__ void __launch_bounds__(256)
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
   extern __shared__ char ws_mem[];
-  // Layout (C=64, Dk=128): ~57KB (the 64KB RDNA LDS budget).
+  // Layout (C=64, Dk=128): ~51KB (the 64KB RDNA LDS budget). The S16 and Up
+  // 16-bit stages are gone (the scalar f32 state path made them dead, the
+  // 2x scan lever); E/D hold the precomputed decay factors.
   auto align16 = [](char* p) { return reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(p) + 7) & ~uintptr_t(7)); };
   float* S = reinterpret_cast<float*>(ws_mem);                 // [BLOCK_DV][Dk] f32 (resident state)
   char* cp = ws_mem + BLOCK_DV * Dk * sizeof(float);
-  T* S16 = reinterpret_cast<T*>(align16(cp));               // [BLOCK_DV][Dk+4] 16-bit (S operand)
-  cp = align16(reinterpret_cast<char*>(S16) + BLOCK_DV * (Dk + 4) * sizeof(T));
   float* small1 = reinterpret_cast<float*>(cp);             // [C][C] f32 (kk, then qk)
   cp = reinterpret_cast<char*>(small1) + C * C * sizeof(float);
   float* small3 = reinterpret_cast<float*>(cp);             // [BLOCK_DV][C] f32 (S0k, then S0q)
@@ -396,14 +396,14 @@ __global__ void __launch_bounds__(256)
   cp = reinterpret_cast<char*>(W0b) + C * BLOCK_DV * sizeof(float);
   float* Y = reinterpret_cast<float*>(cp);                  // [C][BLOCK_DV] f32
   cp = reinterpret_cast<char*>(Y) + C * BLOCK_DV * sizeof(float);
-  T* Up = reinterpret_cast<T*>(align16(cp));               // [BLOCK_DV][C] 16-bit (state-update A operand)
-  cp = align16(reinterpret_cast<char*>(Up) + BLOCK_DV * C * sizeof(T));
-  T* W0b16 = reinterpret_cast<T*>(cp);                      // [C][BLOCK_DV] 16-bit (y B operand)
+  T* W0b16 = reinterpret_cast<T*>(align16(cp));             // [C][BLOCK_DV] 16-bit (y B operand)
   cp = align16(reinterpret_cast<char*>(W0b16) + C * BLOCK_DV * sizeof(T));
   T* M = reinterpret_cast<T*>(cp);                          // [C][C+4] 16-bit (y A operand)
   cp = align16(reinterpret_cast<char*>(M) + C * (C + 4) * sizeof(T));
   float* Gc = reinterpret_cast<float*>(cp);                 // [C]
   float* bc = Gc + C;                                      // [C]
+  float* E = bc + C;                                       // [C] (expf(Gc[j]))
+  float* D = E + C;                                        // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
 
   using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
   using frag_b = rocwmma::fragment<rocwmma::matrix_b, 16, 16, 16, T, rocwmma::row_major>;
@@ -417,7 +417,7 @@ __global__ void __launch_bounds__(256)
 
   int t = 0;
   for (; t + C <= Tseq; t += C) {
-    // Load the chunk's v, g, beta; stage S -> 16-bit.
+    // Load the chunk's v, g, beta.
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int c = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
@@ -426,9 +426,6 @@ __global__ void __launch_bounds__(256)
     for (int i = tid; i < C; i += 256) {
       Gc[i] = logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f));
       bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
-    }
-    for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
-      S16[(i / Dk) * (Dk + 4) + (i % Dk)] = (T)S[i];
     }
     __syncthreads();
 
@@ -439,6 +436,18 @@ __global__ void __launch_bounds__(256)
         acc += Gc[i];
         Gc[i] = acc;
       }
+    }
+    __syncthreads();
+
+    // Decay factors precomputed once per chunk (the 2x scan lever): E[j] =
+    // expf(Gc[j]), D[j][i] = expf(Gc[j] - Gc[i]) (j >= i). The u loop, the
+    // state update and the M tri used to recompute these per dv row (16x
+    // redundant expf). Bit-identical math (the same expf on the same values).
+    for (int i = tid; i < C; i += 256)
+      E[i] = expf(Gc[i]);
+    for (int i = tid; i < C * C; i += 256) {
+      int j = i / C, jj = i % C;
+      D[i] = (jj <= j) ? expf(Gc[j] - Gc[jj]) : 0.0f;
     }
     __syncthreads();
 
@@ -475,28 +484,26 @@ __global__ void __launch_bounds__(256)
 
     // u = forward substitution [C, BLOCK_DV] (W0b). The stable decay-scaled
     // lower-triangular form (the round-4 math, unchanged): sequential in j,
-    // the 16 dv rows in parallel.
+    // the 16 dv rows in parallel. Each thread owns one dv column end-to-end
+    // (W0b[i][dv] for i < j is its own earlier write), so the per-iteration
+    // barrier is not needed (the 2x scan lever: 32 barriers per chunk gone).
+    // The decay factors come from the precomputed E/D (no per-row expf).
     for (int j = 0; j < C; ++j) {
       if (tid < BLOCK_DV) {
         int dv = tid;
         float acc = bc[j] * vc[j * BLOCK_DV + dv] -
-            bc[j] * expf(Gc[j]) * small3[dv * C + j];
+            bc[j] * E[j] * small3[dv * C + j];
         for (int i = 0; i < j; ++i) {
-          acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+          acc -= bc[j] * D[j * C + i] * small1[j * C + i] *
               W0b[i * BLOCK_DV + dv];
         }
         W0b[j * BLOCK_DV + dv] = acc;
       }
-      __syncthreads();
     }
+    __syncthreads();
 
-    // Stage the 16-bit WMMA operands: Up = the decay-scaled u (dv-major, the
-    // state-update A operand), W0b16 = u (the y B operand).
-    for (int i = tid; i < BLOCK_DV * C; i += 256) {
-      int dv = i / C;
-      int j = i % C;
-      Up[i] = (T)(expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv]);
-    }
+    // Stage the 16-bit y B operand (W0b16 = u). The Up staging is gone (the
+    // state update reads the f32 W0b directly, the 2x scan lever).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       W0b16[i] = (T)W0b[i];
     }
@@ -532,19 +539,19 @@ __global__ void __launch_bounds__(256)
     }
     rocwmma::synchronize_workgroup();
 
-    // State update: S' = exp(Gc[C-1]) * S + sum_j exp(Gc[C-1]-Gc[j]) * W0b[j] * k_j.
-    // The delta term is a scalar f32 loop over the f32 delta (W0b), not the
-    // bf16 Up staging (the WMMA GEMM lost the delta's low bits on weak-decay
-    // heads). The f32 state stays in LDS; kc is read from global (the chunk's
-    // k rows are already in L2 from the kk GEMM).
+    // State update: S' = E[C-1] * S + sum_j D[C-1][j] * W0b[j] * k_j (the
+    // decay factors from the precomputed E/D, the 2x scan lever). The delta
+    // term is a scalar f32 loop over the f32 delta (W0b). The f32 state stays
+    // in LDS; kc is read from global (the chunk's k rows are already in L2
+    // from the kk GEMM).
     for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
       int dv = i / Dk;
       int d = i % Dk;
       float acc = 0.0f;
       for (int j = 0; j < C; ++j) {
-        acc += expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
+        acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
-      S[dv * Dk + d] = expf(Gc[C - 1]) * S[dv * Dk + d] + acc;
+      S[dv * Dk + d] = E[C - 1] * S[dv * Dk + d] + acc;
     }
     __syncthreads();
     if (dbg != nullptr && n == 0 && dv_block == 0 && t == 0 && tid == 0) {
@@ -560,9 +567,9 @@ __global__ void __launch_bounds__(256)
       for (int j = 0; j < 4; ++j)
         for (int dv = 0; dv < 4; ++dv)
           dbg[o++] = W0b[j * BLOCK_DV + dv];  // u
-      for (int dv = 0; dv < 4; ++dv)
-        for (int j = 0; j < 4; ++j)
-          dbg[o++] = (float)Up[dv * C + j];  // Up
+      for (int j = 0; j < 4; ++j)
+        for (int jj = 0; jj < 4; ++jj)
+          dbg[o++] = D[j * C + jj];  // D (the decay factors)
       for (int dv = 0; dv < 4; ++dv)
         for (int d = 0; d < 4; ++d)
           dbg[o++] = S[dv * Dk + d];  // S' (after chunk 0)
@@ -575,13 +582,13 @@ __global__ void __launch_bounds__(256)
           dbg[o++] = vc[j * BLOCK_DV + dv];
     }
 
-    // M = tri(qk * decay) [C, C] 16-bit: M[t][j] = qk[t][j] * exp(Gc[t]-Gc[j])
-    // (j <= t, the decay <= 1), 0 above the diagonal.
+    // M = tri(qk * decay) [C, C] 16-bit: M[t][j] = qk[t][j] * D[t][j]
+    // (j <= t, the decay <= 1), 0 above the diagonal (D precomputed).
     for (int i = tid; i < C * C; i += 256) {
       int tt = i / C;
       int jj = i % C;
       M[tt * (C + 4) + jj] = (jj <= tt) ?
-          (T)(small1[tt * C + jj] * expf(Gc[tt] - Gc[jj])) : (T)0.0f;
+          (T)(small1[tt * C + jj] * D[i]) : (T)0.0f;
     }
     __syncthreads();
 
@@ -787,12 +794,13 @@ void gdn_fused(
     dim3 grid(B * Hv, Dv / BLOCK_DV);
     dim3 block(256);
     // Same layout as the kernel's align16 walk (8-byte aligned 16-bit buffers;
-    // each align step adds at most 7B of slack, the end carries 16B).
-    int smem = (int)BLOCK_DV * Dk * 4 + 8 + (int)BLOCK_DV * (Dk + 4) * 2 +
+    // each align step adds at most 7B of slack, the end carries 16B). The
+    // S16/Up 16-bit stages are gone; E/D (the decay factors) are added.
+    int smem = (int)BLOCK_DV * Dk * 4 +
         C * C * 4 + (int)BLOCK_DV * C * 4 + C * (int)BLOCK_DV * 4 +
-        C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 + 8 +
-        (int)BLOCK_DV * C * 2 + 8 + C * (int)BLOCK_DV * 2 + 8 +
-        C * (C + 4) * 2 + C * 4 + C * 4 + 16;
+        C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 +
+        8 + C * (int)BLOCK_DV * 2 + 8 +
+        C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C};
     if (C == 64) {
       encoder.add_kernel_node(
