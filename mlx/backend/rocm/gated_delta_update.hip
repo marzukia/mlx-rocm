@@ -93,22 +93,22 @@ __device__ void fwd_sub_inverse(const float* M, float* inv) {
 // 256 outputs, H=8: 64, H=4: 16, H=2: 4). `tmp` is an (C/2)x(C/2) block;
 // the two sub-inversions get DISJOINT (C/4)x(C/4) quarters of it (no
 // cross-call race).
-template <int C>
+template <int C, int S> // C = block size, S = row stride (S >= C; the sub-calls
 __device__ void tri_inverse(const float* M, float* N, float* tmp, int tid) {
   if constexpr (C == 1) {
     N[0] = 1.0f; // unit diagonal
   } else {
     constexpr int H = C / 2;
     constexpr int SH = H / 2;
-    tri_inverse<H>(M, N, tmp, tid);
-    tri_inverse<H>(M + H * C + H, N + H * C + H, tmp + SH * SH, tid);
+    tri_inverse<H, S>(M, N, tmp, tid);
+    tri_inverse<H, S>(M + H * S + H, N + H * S + H, tmp + SH * SH, tid);
     __syncthreads();
     if (tid < H * H) {
       const int r = tid / H;
       const int c = tid % H;
       float acc = 0.0f;
       for (int k = 0; k < H; ++k)
-        acc += N[(H + r) * C + (H + k)] * M[(H + k) * C + c]; // T = Nb @ Cblock
+        acc += N[(H + r) * S + (H + k)] * M[(H + k) * S + c]; // T = Nb @ Cblock
       tmp[r * H + c] = acc;
     }
     __syncthreads();
@@ -117,8 +117,8 @@ __device__ void tri_inverse(const float* M, float* N, float* tmp, int tid) {
       const int c = tid % H;
       float acc = 0.0f;
       for (int k = 0; k < H; ++k)
-        acc += tmp[r * H + k] * N[k * C + c]; // Nc = -(T @ Na)
-      N[(H + r) * C + c] = -acc;
+        acc += tmp[r * H + k] * N[k * S + c]; // Nc = -(T @ Na)
+      N[(H + r) * S + c] = -acc;
     }
   }
 }
@@ -584,7 +584,7 @@ __global__ void __launch_bounds__(256)
       for (int i = tid; i < C * C; i += 256)
         Ninv[i] = 0.0f;
       __syncthreads();
-      tri_inverse<C>(Mu, Ninv, tri_tmp, tid);
+      tri_inverse<C, C>(Mu, Ninv, tri_tmp, tid);
       __syncthreads();
       // rhs into Y (the buffer is dead during this phase; the y GEMM
       // rewrites it later).
