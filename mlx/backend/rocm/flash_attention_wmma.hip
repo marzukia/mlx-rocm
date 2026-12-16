@@ -33,6 +33,8 @@ struct FAWmmaParams {
   // Optional LSE output strides for shape [B, H, qL, 1] (float32). Unused when
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
+  int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
 // Helper: collaborative load from global to shared memory
@@ -118,6 +120,16 @@ __global__ void __launch_bounds__(256)
   static_assert(WAVE == 32 || WAVE == 64, "unexpected wavefront size");
   const int NTHREADS = blockDim.x; // = M_TILES * WAVE
 
+  // Phase profiling (FA_PROFILE=1): the per-phase cycles (all K blocks),
+  // block (0,0,0) only. Phases: 0 Q+K stage, 1 S GEMM, 2 S store + flush,
+  // 3 softmax, 4 rescale, 5 P convert, 6 V stage, 7 O GEMM, 8 block sync,
+  // 9 finalize.
+  const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
+  const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+  uint64_t pstart = 0;
+  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+  auto pend = [&](int ph) { if (prof_write) params.dbg[128 + ph] += (float)(clock64() - pstart); };
+
   const int bid_b = blockIdx.z;
   const int bid_h = blockIdx.x;
   const int bid_kv_h = bid_h / params.gqa_factor;
@@ -170,6 +182,7 @@ __global__ void __launch_bounds__(256)
 
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+    pbegin();
 
     // Causal skip: if entire K block is after all queries' causal limits
     if constexpr (do_causal) {
@@ -183,6 +196,7 @@ __global__ void __launch_bounds__(256)
     const T* K_base = K + bid_b * params.K_strides[0]
                         + bid_kv_h * params.K_strides[1]
                         + k_start * params.K_strides[2];
+    pend(0);
 
     // ---- S = Q @ K^T via WMMA, accumulated over the head dim in DW slices ----
     // Each wave computes S[wave*16 : (wave+1)*16, 0:BLOCK_N]. For D>DW the Q/K
@@ -219,6 +233,8 @@ __global__ void __launch_bounds__(256)
         }
         __syncthreads();
       }
+      pend(1);
+      pbegin();
 
       // Scale and store S to shared memory
       for (int n = 0; n < N_TILES; n++) {
@@ -238,8 +254,8 @@ __global__ void __launch_bounds__(256)
     // 16..31 written by wave1 — a cross-wave LDS read of WMMA stores. That is
     // why L<=16 (single wave of real query rows) passed while L>=32 diverged.
     rocwmma::synchronize_workgroup();
-
-    // ---- Online softmax: each wave processes its own 16 query rows ----
+    pend(2);
+    pbegin();
     // Dynamic smem slot for per-row scale_old (avoids static/dynamic LDS aliasing).
     // Cooperative wave-32 online softmax.
     // All 32 lanes of the wave cooperate on each of the 16 rows owned by this
@@ -330,6 +346,8 @@ __global__ void __launch_bounds__(256)
     if (lane == 0)
       flag_sh[wave] = wave_need ? 1 : 0;
     __syncthreads();
+    pend(3);
+    pbegin();
     const bool do_rescale =
         (flag_sh[0] | flag_sh[1] | flag_sh[2] | flag_sh[3]) != 0;
 
@@ -381,6 +399,8 @@ __global__ void __launch_bounds__(256)
               OT_PAD, rocwmma::mem_row_major);
         __syncthreads();
       }
+      pend(4);
+      pbegin();
     }
 
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
@@ -405,6 +425,8 @@ __global__ void __launch_bounds__(256)
       }
     }
     __syncthreads();
+    pend(5);
+    pbegin();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
     // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
@@ -442,10 +464,14 @@ __global__ void __launch_bounds__(256)
         __syncthreads();
       }
     }
+    pend(6);
+    pbegin();
     __syncthreads();
+    pend(7);
   } // end K/V loop
 
   // ---- Finalize: normalize O and write to global ----
+  pbegin();
   {
     float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
     constexpr int OT_PAD = WT + 4;
@@ -486,6 +512,14 @@ __global__ void __launch_bounds__(256)
             q_idx * params.LSE_strides[2]] = lse;
       }
     }
+  }
+  pend(9);
+  if (prof_print) {
+    printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
+           D, params.qL, params.kL, params.dbg[128], params.dbg[129],
+           params.dbg[130], params.dbg[131], params.dbg[132],
+           params.dbg[133], params.dbg[134], params.dbg[135],
+           params.dbg[136], params.dbg[137]);
   }
 #endif // ROCM_FA_WMMA
 }
@@ -582,6 +616,17 @@ void sdpa_flash_wmma(
   }
 
   float* lse_ptr = lse ? gpu_ptr<float>(*lse) : nullptr;
+
+  // Phase profiling (FA_PROFILE=1): the dbg buffer (4096 floats, the same
+  // pattern as the GDN profiling; the kernel accumulates the per-phase
+  // cycles, block 0 prints).
+  float* fa_dbg = nullptr;
+  if (std::getenv("FA_PROFILE") != nullptr) {
+    auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), enc);
+    fa_dbg = (float*)dbg_alloc.raw_ptr();
+    p.pmode = 3;
+    p.dbg = fa_dbg;
+  }
 
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
