@@ -578,6 +578,12 @@ __global__ void __launch_bounds__(256)
         Mu[i] = (ii == j) ? 1.0f : (ii < j) ? bc[j] * D[i] * small1[i] : 0.0f;
       }
       __syncthreads();
+      // Ninv's upper triangle is never written by tri_inverse (the lower
+      // triangular inverse + the diagonal only); zero it before the solve
+      // (uninitialized LDS garbage poisoned the W0b GEMM on the first run).
+      for (int i = tid; i < C * C; i += 256)
+        Ninv[i] = 0.0f;
+      __syncthreads();
       tri_inverse<C>(Mu, Ninv, tri_tmp, tid);
       __syncthreads();
       // rhs into Y (the buffer is dead during this phase; the y GEMM
