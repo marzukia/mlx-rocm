@@ -410,18 +410,6 @@ __global__ void __launch_bounds__(256)
   cp = reinterpret_cast<char*>(W0b) + C * BLOCK_DV * sizeof(float);
   float* Y = reinterpret_cast<float*>(cp);                  // [C][BLOCK_DV] f32
   cp = reinterpret_cast<char*>(Y) + C * BLOCK_DV * sizeof(float);
-  // Staged k/q rows (the 2x scan lever, C<=32 only: the C=64 layout has no
-  // LDS headroom for them). The GEMMs + the scalar loops read from LDS;
-  // the pad tokens (the partial tail chunk) are zero so the OOB global
-  // reads never poison the 0 x nan state update.
-  T* kc = nullptr;
-  T* qc = nullptr;
-  if constexpr (C <= 32) {
-    kc = reinterpret_cast<T*>(align16(cp));                // [C][Dk+4] 16-bit
-    cp = align16(reinterpret_cast<char*>(kc) + C * (Dk + 4) * sizeof(T));
-    qc = reinterpret_cast<T*>(align16(cp));                // [C][Dk+4] 16-bit
-    cp = align16(reinterpret_cast<char*>(qc) + C * (Dk + 4) * sizeof(T));
-  }
   T* W0b16 = reinterpret_cast<T*>(align16(cp));             // [C][BLOCK_DV] 16-bit (y B operand)
   cp = align16(reinterpret_cast<char*>(W0b16) + C * BLOCK_DV * sizeof(T));
   T* M = reinterpret_cast<T*>(cp);                          // [C][C+4] 16-bit (y A operand)
@@ -449,21 +437,17 @@ __global__ void __launch_bounds__(256)
   __syncthreads();
 
   int t = 0;
-  for (; t < Tseq; t += C) {
-    const int Ce = std::min(C, Tseq - t);  // the effective chunk length (the tail is zero-padded)
-    if constexpr (C > 32)
-      if (Ce < C)
-        break;  // the C=64 path keeps the full-chunks-only + per-token tail (the GEMMs read global; the pad rows would be OOB)
+  for (; t + C <= Tseq; t += C) {
     pbegin();
     // Load the chunk's v, g, beta (the pad tokens: v=0, g=1 (log 0), beta=0).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int c = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
-      vc[i] = (c < Ce) ? (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv] : 0.0f;
+      vc[i] = (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv];
     }
     for (int i = tid; i < C; i += 256) {
-      Gc[i] = (i < Ce) ? logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f)) : 0.0f;
-      bc[i] = (i < Ce) ? (float)beta_[(int64_t)(t + i) * Hv] : 0.0f;
+      Gc[i] = logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f));
+      bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
     }
     __syncthreads();
     pend(0);
@@ -498,18 +482,6 @@ __global__ void __launch_bounds__(256)
     pend(2);
     pbegin();
 
-    // Stage the chunk's k/q rows (the 2x scan lever, C<=32): the GEMMs + the
-    // scalar loops read from LDS (the global loads were latency-bound).
-    if constexpr (C <= 32) {
-      for (int i = tid; i < C * Dk; i += 256) {
-        int c = i / Dk;
-        int d = i % Dk;
-        kc[c * (Dk + 4) + d] = (c < Ce) ? k_[(int64_t)(t + c) * Hk * Dk + d] : (T)0;
-        qc[c * (Dk + 4) + d] = (c < Ce) ? q_[(int64_t)(t + c) * Hk * Dk + d] : (T)0;
-      }
-      __syncthreads();
-    }
-
     // kk = kc @ kc^T  [C, C] (small1). A [M][K] row, B [N][K] col (kc^T).
     for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
       int mt = ti / (C / 16);
@@ -519,13 +491,8 @@ __global__ void __launch_bounds__(256)
       for (int s = 0; s < Dk / 16; ++s) {
         frag_a a;
         frag_bt b;
-        if constexpr (C <= 32) {
-          rocwmma::load_matrix_sync(a, kc + mt * 16 * (Dk + 4) + s * 16, Dk + 4);
-          rocwmma::load_matrix_sync(b, kc + nt * 16 * (Dk + 4) + s * 16, Dk + 4, rocwmma::mem_col_major);
-        } else {
-          rocwmma::load_matrix_sync(a, k_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
-          rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
-        }
+        rocwmma::load_matrix_sync(a, k_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
         rocwmma::mma_sync(acc, a, b, acc);
       }
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
@@ -542,10 +509,7 @@ __global__ void __launch_bounds__(256)
       int j = i % C;
       float acc = 0.0f;
       for (int d = 0; d < Dk; ++d) {
-        if constexpr (C <= 32)
-          acc += S[dv * Dk + d] * (float)kc[j * (Dk + 4) + d];
-        else
-          acc += S[dv * Dk + d] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
+        acc += S[dv * Dk + d] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
       small3[dv * C + j] = acc;
     }
@@ -616,10 +580,7 @@ __global__ void __launch_bounds__(256)
       int j = i % C;
       float acc = 0.0f;
       for (int d = 0; d < Dk; ++d) {
-        if constexpr (C <= 32)
-          acc += S[dv * Dk + d] * (float)qc[j * (Dk + 4) + d];
-        else
-          acc += S[dv * Dk + d] * (float)q_[(int64_t)(t + j) * Hk * Dk + d];
+        acc += S[dv * Dk + d] * (float)q_[(int64_t)(t + j) * Hk * Dk + d];
       }
       small3[dv * C + j] = acc;
     }
@@ -636,13 +597,8 @@ __global__ void __launch_bounds__(256)
       for (int s = 0; s < Dk / 16; ++s) {
         frag_a a;
         frag_bt b;
-        if constexpr (C <= 32) {
-          rocwmma::load_matrix_sync(a, qc + mt * 16 * (Dk + 4) + s * 16, Dk + 4);
-          rocwmma::load_matrix_sync(b, kc + nt * 16 * (Dk + 4) + s * 16, Dk + 4, rocwmma::mem_col_major);
-        } else {
-          rocwmma::load_matrix_sync(a, q_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
-          rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
-        }
+        rocwmma::load_matrix_sync(a, q_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
         rocwmma::mma_sync(acc, a, b, acc);
       }
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
@@ -662,7 +618,7 @@ __global__ void __launch_bounds__(256)
       float acc = 0.0f;
       for (int j = 0; j < C; ++j) {
         if constexpr (C <= 32)
-          acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)kc[j * (Dk + 4) + d];
+          acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
         else
           acc += expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
@@ -738,21 +694,20 @@ __global__ void __launch_bounds__(256)
     pend(11);
     pbegin();
 
-    // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV] (the pad tokens are not written).
+    // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV].
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int tt = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
-      if (tt < Ce)
-        y_[(int64_t)(t + tt) * Hv * Dv + dv0 + dv] =
-            (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
+      y_[(int64_t)(t + tt) * Hv * Dv + dv0 + dv] =
+          (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
     }
     __syncthreads();
     pend(12);
   }
 
-  // Tail chunk (T % C != 0): the per-token recurrence is kept for C=64 only
-  // (the C<=32 path handles the tail as a zero-padded partial chunk above).
-  if constexpr (C > 32) {
+  // Tail chunk (T % C != 0): parallel per-token recurrence (256 threads;
+  // the old single-thread version took ~100us/token). Per token: decay,
+  // kv dot (16 dots x 128, 16 lanes per dot), delta update, y dot.
   if (t < Tseq) {
     const int ntail = Tseq - t;
     for (int c = 0; c < ntail; ++c) {
@@ -790,7 +745,6 @@ __global__ void __launch_bounds__(256)
       __syncthreads();
     }
   }
-  } // end if constexpr (C > 32) tail
 
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
     s_out[i] = S[i];
@@ -944,8 +898,6 @@ void gdn_fused(
         C * (C + 4) * 2 + C * 4 + C * 4 + 16;
     if (C <= 32)
       smem += C * 4 + C * C * 4;  // E + D (the decay factors)
-    if (C <= 32)
-      smem += 2 * C * (Dk + 4) * 2;  // the kc/qc staging (the 2x scan lever)
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
     // Phase profiling (fault bisect): the launcher allocates the dbg buffer
     // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
