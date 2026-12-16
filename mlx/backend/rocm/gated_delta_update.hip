@@ -85,6 +85,44 @@ __device__ void fwd_sub_inverse(const float* M, float* inv) {
   }
 }
 
+// 2x scan lever: N = M^{-1} for the unit-lower-triangular M (row-stride C),
+// via the 2x2 block recursion. M = [[A, 0], [C, B]] ->
+// M^{-1} = [[A^{-1}, 0], [-(B^{-1} C A^{-1}), B^{-1}]]. All f32, all 256
+// threads (the forward substitution's 32-step serial read-after-write chain
+// ran on 16 threads). The HxHxH GEMMs use one output per thread (H=16:
+// 256 outputs, H=8: 64, H=4: 16, H=2: 4). `tmp` is an (C/2)x(C/2) block;
+// the two sub-inversions get DISJOINT (C/4)x(C/4) quarters of it (no
+// cross-call race).
+template <int C>
+__device__ void tri_inverse(const float* M, float* N, float* tmp, int tid) {
+  if constexpr (C == 1) {
+    N[0] = 1.0f; // unit diagonal
+  } else {
+    constexpr int H = C / 2;
+    constexpr int SH = H / 2;
+    tri_inverse<H>(M, N, tmp, tid);
+    tri_inverse<H>(M + H * C + H, N + H * C + H, tmp + SH * SH, tid);
+    __syncthreads();
+    if (tid < H * H) {
+      const int r = tid / H;
+      const int c = tid % H;
+      float acc = 0.0f;
+      for (int k = 0; k < H; ++k)
+        acc += N[(H + r) * C + (H + k)] * M[(H + k) * C + c]; // T = Nb @ Cblock
+      tmp[r * H + c] = acc;
+    }
+    __syncthreads();
+    if (tid < H * H) {
+      const int r = tid / H;
+      const int c = tid % H;
+      float acc = 0.0f;
+      for (int k = 0; k < H; ++k)
+        acc += tmp[r * H + k] * N[k * C + c]; // Nc = -(T @ Na)
+      N[(H + r) * C + c] = -acc;
+    }
+  }
+}
+
 template <typename T, int BLOCK_DV>
 __global__ void gated_delta_fused(
     const T* __restrict__ q, //  [B, T, Hk, Dk]
@@ -421,9 +459,15 @@ __global__ void __launch_bounds__(256)
   // keeps the inline expf (the round-0 math).
   float* E = nullptr;
   float* D = nullptr;
+  float* Mu = nullptr;   // [C][C] f32 (the u matrix: bc[j]*D[j][i]*kk[j][i])
+  float* Ninv = nullptr;  // [C][C] f32 (Mu^{-1})
+  float* tri_tmp = nullptr; // (C/2)x(C/2) f32 (the tri_inverse scratch)
   if constexpr (C <= 32) {
     E = bc + C;                                            // [C] (expf(Gc[j]))
     D = E + C;                                             // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
+    Mu = D + C * C;                                        // [C][C] f32
+    Ninv = Mu + C * C;                                     // [C][C] f32
+    tri_tmp = Ninv + C * C;                                // (C/2)x(C/2) f32
   }
 
   using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
@@ -517,45 +561,51 @@ __global__ void __launch_bounds__(256)
     pend(4);
     pbegin();
 
-    // u = forward substitution [C, BLOCK_DV] (W0b). The stable decay-scaled
-    // lower-triangular form (the round-4 math, unchanged): sequential in j,
-    // the 16 dv rows in parallel. Each thread owns one dv column end-to-end
-    // (W0b[i][dv] for i < j is its own earlier write), so the per-iteration
-    // barrier is not needed (the 2x scan lever: 32 barriers per chunk gone).
-    // The decay factors come from the precomputed E/D (no per-row expf).
-    // The i-row is SOFTWARE-PREFETCHED (the 2x scan lever: the fused
-    // load+FMA loop serialized the LDS latency; the full-row preload arrays
-    // (96 registers) dropped occupancy and were 2x slower). The prefetch
-    // registers (w_next/d_next/s_next) issue the next iteration's loads
-    // while the current FMA runs.
-    for (int j = 0; j < C; ++j) {
-      if (tid < BLOCK_DV) {
-        int dv = tid;
-        if constexpr (C <= 32) {
-          // W0b[i] is computed IN this loop (the forward substitution), so it
-          // cannot be prefetched (the read-after-write chain is the critical
-          // path). Only D/small1 (computed in earlier phases) are preloaded.
-          float acc = bc[j] * vc[j * BLOCK_DV + dv] -
-              bc[j] * E[j] * small3[dv * C + j];
-          float d_next = 0.0f, s_next = 0.0f;
-          if (j > 0) {
-            d_next = D[j * C + 0];
-            s_next = small1[j * C + 0];
-          }
-          for (int i = 0; i < j; ++i) {
-            float w_cur = W0b[i * BLOCK_DV + dv];  // the read-after-write chain (the critical path)
-            acc -= bc[j] * d_next * s_next * w_cur;
-            if (i + 1 < j) {
-              d_next = D[j * C + i + 1];
-              s_next = small1[j * C + i + 1];
-            }
-          }
-          W0b[j * BLOCK_DV + dv] = acc;
-        } else {
+    // u = W0b = Mu^{-1} @ rhs  [C, BLOCK_DV] (the 2x scan lever: the forward
+    // substitution's 32-step serial read-after-write chain (16 threads, ~90k
+    // cycles/chunk) is replaced by the parallel triangular inverse (the 2x2
+    // block recursion, all 256 threads, ~3k cycles) + the f32 GEMM). The u
+    // matrix is Mu[j][i] = bc[j]*D[j][i]*kk[j][i] (j >= i, unit diagonal) -
+    // the SAME per-term product as the old math (left-to-right); rhs[j][dv] =
+    // bc[j]*vc[j][dv] - bc[j]*E[j]*S0k[dv][j]. The summation order changes
+    // (the inverse's GEMM chains), so this is in-class, not bit-exact.
+    if constexpr (C <= 32) {
+      for (int i = tid; i < C * C; i += 256) {
+        int j = i / C;
+        int ii = i % C;
+        Mu[i] = (ii <= j) ? bc[j] * D[i] * small1[i] : 0.0f;
+      }
+      __syncthreads();
+      tri_inverse<C>(Mu, Ninv, tri_tmp, tid);
+      __syncthreads();
+      // rhs into Y (the buffer is dead during this phase; the y GEMM
+      // rewrites it later).
+      for (int i = tid; i < C * BLOCK_DV; i += 256) {
+        int j = i / BLOCK_DV;
+        int dv = i % BLOCK_DV;
+        Y[i] = bc[j] * vc[j * BLOCK_DV + dv] -
+            bc[j] * E[j] * small3[dv * C + j];
+      }
+      __syncthreads();
+      // W0b = Ninv @ rhs (the f32 scalar GEMM, K = C; 2 outputs per thread).
+      for (int i = tid; i < C * BLOCK_DV; i += 256) {
+        int j = i / BLOCK_DV;
+        int dv = i % BLOCK_DV;
+        float acc = 0.0f;
+        for (int k = 0; k < C; ++k)
+          acc += Ninv[j * C + k] * Y[k * BLOCK_DV + dv];
+        W0b[j * BLOCK_DV + dv] = acc;
+      }
+    } else {
+      // C=64: the old serial forward substitution (the inverse buffers do not
+      // fit the LDS budget at C=64; the model path is C=32).
+      for (int j = 0; j < C; ++j) {
+        if (tid < BLOCK_DV) {
+          int dv = tid;
           float acc = bc[j] * vc[j * BLOCK_DV + dv] -
               bc[j] * expf(Gc[j]) * small3[dv * C + j];
           for (int i = 0; i < j; ++i) {
-            acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+            acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] * 
                 W0b[i * BLOCK_DV + dv];
           }
           W0b[j * BLOCK_DV + dv] = acc;
@@ -899,7 +949,8 @@ void gdn_fused(
         8 + C * (int)BLOCK_DV * 2 + 8 +
         C * (C + 4) * 2 + C * 4 + C * 4 + 16;
     if (C <= 32)
-      smem += C * 4 + C * C * 4;  // E + D (the decay factors)
+      smem += C * 4 + C * C * 4 +  // E + D (the decay factors)
+          C * C * 4 + C * C * 4 + (C / 2) * (C / 2) * 4;  // Mu + Ninv + tri_tmp
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
     // Phase profiling (fault bisect): the launcher allocates the dbg buffer
     // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
