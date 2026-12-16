@@ -532,18 +532,20 @@ __global__ void __launch_bounds__(256)
       if (tid < BLOCK_DV) {
         int dv = tid;
         if constexpr (C <= 32) {
+          // W0b[i] is computed IN this loop (the forward substitution), so it
+          // cannot be prefetched (the read-after-write chain is the critical
+          // path). Only D/small1 (computed in earlier phases) are preloaded.
           float acc = bc[j] * vc[j * BLOCK_DV + dv] -
               bc[j] * E[j] * small3[dv * C + j];
-          float w_next = 0.0f, d_next = 0.0f, s_next = 0.0f;
+          float d_next = 0.0f, s_next = 0.0f;
           if (j > 0) {
-            w_next = W0b[0 * BLOCK_DV + dv];
             d_next = D[j * C + 0];
             s_next = small1[j * C + 0];
           }
           for (int i = 0; i < j; ++i) {
-            acc -= bc[j] * d_next * s_next * w_next;
+            float w_cur = W0b[i * BLOCK_DV + dv];  // the read-after-write chain (the critical path)
+            acc -= bc[j] * d_next * s_next * w_cur;
             if (i + 1 < j) {
-              w_next = W0b[(i + 1) * BLOCK_DV + dv];
               d_next = D[j * C + i + 1];
               s_next = small1[j * C + i + 1];
             }
