@@ -428,8 +428,15 @@ __global__ void __launch_bounds__(256)
   cp = align16(reinterpret_cast<char*>(M) + C * (C + 4) * sizeof(T));
   float* Gc = reinterpret_cast<float*>(cp);                 // [C]
   float* bc = Gc + C;                                      // [C]
-  float* E = bc + C;                                       // [C] (expf(Gc[j]))
-  float* D = E + C;                                        // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
+  // E/D (the decay factors) are C<=32 only: the C=64 layout has no LDS
+  // headroom for D (C x C f32 = 16KB over the 64KB budget); the C=64 path
+  // keeps the inline expf (the round-0 math).
+  float* E = nullptr;
+  float* D = nullptr;
+  if constexpr (C <= 32) {
+    E = bc + C;                                            // [C] (expf(Gc[j]))
+    D = E + C;                                             // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
+  }
 
   using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
   using frag_b = rocwmma::fragment<rocwmma::matrix_b, 16, 16, 16, T, rocwmma::row_major>;
@@ -474,17 +481,20 @@ __global__ void __launch_bounds__(256)
     pend(1);
     pbegin();
 
-    // Decay factors precomputed once per chunk (the 2x scan lever): E[j] =
-    // expf(Gc[j]), D[j][i] = expf(Gc[j] - Gc[i]) (j >= i). The u loop, the
-    // state update and the M tri used to recompute these per dv row (16x
-    // redundant expf). Bit-identical math (the same expf on the same values).
-    for (int i = tid; i < C; i += 256)
-      E[i] = expf(Gc[i]);
-    for (int i = tid; i < C * C; i += 256) {
-      int j = i / C, jj = i % C;
-      D[i] = (jj <= j) ? expf(Gc[j] - Gc[jj]) : 0.0f;
+    // Decay factors precomputed once per chunk (the 2x scan lever, C<=32):
+    // E[j] = expf(Gc[j]), D[j][i] = expf(Gc[j] - Gc[i]) (j >= i). The u
+    // loop, the state update and the M tri used to recompute these per dv
+    // row (16x redundant expf). Bit-identical math (the same expf on the
+    // same values). C=64 keeps the inline expf (no E/D, the LDS budget).
+    if constexpr (C <= 32) {
+      for (int i = tid; i < C; i += 256)
+        E[i] = expf(Gc[i]);
+      for (int i = tid; i < C * C; i += 256) {
+        int j = i / C, jj = i % C;
+        D[i] = (jj <= j) ? expf(Gc[j] - Gc[jj]) : 0.0f;
+      }
+      __syncthreads();
     }
-    __syncthreads();
     pend(2);
     pbegin();
 
@@ -570,9 +580,9 @@ __global__ void __launch_bounds__(256)
           W0b[j * BLOCK_DV + dv] = acc;
         } else {
           float acc = bc[j] * vc[j * BLOCK_DV + dv] -
-              bc[j] * E[j] * small3[dv * C + j];
+              bc[j] * expf(Gc[j]) * small3[dv * C + j];
           for (int i = 0; i < j; ++i) {
-            acc -= bc[j] * D[j * C + i] * small1[j * C + i] *
+            acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
                 W0b[i * BLOCK_DV + dv];
           }
           W0b[j * BLOCK_DV + dv] = acc;
@@ -647,9 +657,12 @@ __global__ void __launch_bounds__(256)
         if constexpr (C <= 32)
           acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)kc[j * (Dk + 4) + d];
         else
-          acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
+          acc += expf(Gc[C - 1] - Gc[j]) * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
-      S[dv * Dk + d] = E[C - 1] * S[dv * Dk + d] + acc;
+      if constexpr (C <= 32)
+        S[dv * Dk + d] = E[C - 1] * S[dv * Dk + d] + acc;
+      else
+        S[dv * Dk + d] = expf(Gc[C - 1]) * S[dv * Dk + d] + acc;
     }
     __syncthreads();
     pend(9);
@@ -683,12 +696,17 @@ __global__ void __launch_bounds__(256)
 
     pbegin();
     // M = tri(qk * decay) [C, C] 16-bit: M[t][j] = qk[t][j] * D[t][j]
-    // (j <= t, the decay <= 1), 0 above the diagonal (D precomputed).
+    // (j <= t, the decay <= 1), 0 above the diagonal (D precomputed; the
+    // C=64 path keeps the inline expf).
     for (int i = tid; i < C * C; i += 256) {
       int tt = i / C;
       int jj = i % C;
-      M[tt * (C + 4) + jj] = (jj <= tt) ?
-          (T)(small1[tt * C + jj] * D[i]) : (T)0.0f;
+      if constexpr (C <= 32)
+        M[tt * (C + 4) + jj] = (jj <= tt) ?
+            (T)(small1[tt * C + jj] * D[i]) : (T)0.0f;
+      else
+        M[tt * (C + 4) + jj] = (jj <= tt) ?
+            (T)(small1[tt * C + jj] * expf(Gc[tt] - Gc[jj])) : (T)0.0f;
     }
     __syncthreads();
     pend(10);
@@ -916,7 +934,9 @@ void gdn_fused(
         C * C * 4 + (int)BLOCK_DV * C * 4 + C * (int)BLOCK_DV * 4 +
         C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 +
         8 + C * (int)BLOCK_DV * 2 + 8 +
-        C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
+        C * (C + 4) * 2 + C * 4 + C * 4 + 16;
+    if (C <= 32)
+      smem += C * 4 + C * C * 4;  // E + D (the decay factors)
     if (C <= 32)
       smem += 2 * C * (Dk + 4) * 2;  // the kc/qc staging (the 2x scan lever)
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
