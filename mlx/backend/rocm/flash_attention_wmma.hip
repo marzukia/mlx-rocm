@@ -180,6 +180,17 @@ __global__ void __launch_bounds__(256)
                       + q_start * params.Q_strides[2];
   const int q_valid = min(BLOCK_M, params.qL - q_start);
 
+  // ---- Hoisted Q staging (the ATTN lever: Q is constant across K blocks;
+  //      the per-K-block Q stage was a redundant global->LDS pass) ----
+  for (int dc = 0; dc < N_DCHUNKS; dc++) {
+    const int d0 = dc * DW;
+    const int dwid = min(DW, D - d0);
+    load_tile<T, Q_PAD>(
+        Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
+        NTHREADS);
+  }
+  __syncthreads();
+
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
     pbegin();
@@ -210,9 +221,6 @@ __global__ void __launch_bounds__(256)
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
-        load_tile<T, Q_PAD>(
-            Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
-            NTHREADS);
         load_tile<T, KV_PAD>(
             KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
@@ -353,58 +361,85 @@ __global__ void __launch_bounds__(256)
 
     // ---- Rescale O accumulators by scale_old (conditional + batched) ----
     // Since the fragment layout is opaque, store→scale→reload via shared
-    // memory. Batched: TILES_PER_BATCH tiles per batch (3 barriers per batch
-    // instead of 3 per tile); the per-tile row stride (WT + 4 f32) keeps the
-    // proven 2-way bank spread; tiles of a batch are stacked per wave. Temp =
-    // the free Q_sh + KV_sh region (K is no longer needed after S = Q@K^T).
-    // D=64 gets 2 tiles per batch (the Q_sh + KV_sh region is smaller when
-    // DW = 64: 17408 B vs the 20480 B the 4-tile batch needs).
+    // memory. ATTN lever: the 2-wave batch (the 4-wave batch's 20.5KB footprint
+    // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
+    // the KV_sh region next to the V buffer (the Q_sh region)). The
+    // per-element scale is unchanged (bit-exact).
     if (do_rescale) {
       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
-      float* o_tmp = reinterpret_cast<float*>(Q_sh);
+      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
+      // (the Q_sh region is the V prefetch buffer, below).
+      float* o_tmp = reinterpret_cast<float*>(Q_sh) + (BLOCK_M * Q_PAD * sizeof(T)) / 4;
 
-      for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {
-        const int t0 = b * TILES_PER_BATCH;
-        const int tn = min(TILES_PER_BATCH, D_TILES - t0);
-        // Store this batch's tiles, then one WMMA→LDS flush (required by
-        // rocWMMA LDS semantics before the scalar row scale). Tiles are placed
-        // at the batch-RELATIVE offset t * TILE_F32 (not (t0 + t) * TILE_F32):
-        // the batches reuse the same per-wave region in time (the __syncthreads
-        // after each load separates them). The absolute layout overflowed the
-        // Q_sh + KV_sh region into S_sh at D=256 (16 tiles: 8960 f32 > 8448)
-        // and corrupted the P values the P conversion writes there.
-        for (int t = 0; t < tn; t++)
-          rocwmma::store_matrix_sync(
-              o_tmp + wave * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],
-              OT_PAD, rocwmma::mem_row_major);
-        rocwmma::synchronize_workgroup();
+      for (int wp = 0; wp < 2; wp++) {
+        for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {
+          const int t0 = b * TILES_PER_BATCH;
+          const int tn = min(TILES_PER_BATCH, D_TILES - t0);
+          const bool in_pair = (wave == 2 * wp) || (wave == 2 * wp + 1);
+          if (in_pair) {
+            for (int t = 0; t < tn; t++)
+              rocwmma::store_matrix_sync(
+                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],
+                  OT_PAD, rocwmma::mem_row_major);
+          }
+          rocwmma::synchronize_workgroup();
 
-        // Scale rows (16 threads per wave, all tiles of the batch)
-        if (lane < WT) {
-          int row = wave * WT + lane;
-          float s = wave_scale[row];
-          for (int t = 0; t < tn; t++)
-            for (int c = 0; c < WT; c++)
-              o_tmp[wave * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
+          // Scale rows (16 threads per wave, all tiles of the batch)
+          if (in_pair && lane < WT) {
+            int row = wave * WT + lane;
+            float s = wave_scale[row];
+            for (int t = 0; t < tn; t++)
+              for (int c = 0; c < WT; c++)
+                o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
+          }
+          __syncthreads();
+
+          if (in_pair) {
+            for (int t = 0; t < tn; t++)
+              rocwmma::load_matrix_sync(
+                  o_acc[t0 + t],
+                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32,
+                  OT_PAD, rocwmma::mem_row_major);
+          }
+          __syncthreads();
         }
-        __syncthreads();
-
-        for (int t = 0; t < tn; t++)
-          rocwmma::load_matrix_sync(
-              o_acc[t0 + t],
-              o_tmp + wave * WAVE_F32 + t * TILE_F32,
-              OT_PAD, rocwmma::mem_row_major);
-        __syncthreads();
       }
       pend(4);
       pbegin();
     }
 
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
+    // ATTN lever: the V[k] global load is merged into this pass (the V
+    // values sit in registers while the P convert's LDS work runs; the V
+    // store is the next pass into the Q_sh region (dead after the S GEMM)).
+    // The V stage used to be a standalone global->LDS pass (24-31% of the
+    // kernel wall); the load latency is now hidden behind the P convert.
     {
+      const T* V_base = V + bid_b * params.V_strides[0]
+                          + bid_kv_h * params.V_strides[1]
+                          + k_start * params.V_strides[2];
+      T vreg[2 * DW];
+      int vn = 0;
+      if (N_DCHUNKS == 1) {
+        for (int dc = 0; dc < N_DCHUNKS; dc++) {
+          const int d0 = dc * DW;
+          const int dwid = min(DW, D - d0);
+          const int vtotal = BLOCK_N * dwid;
+          const int vper_t = (vtotal + NTHREADS - 1) / NTHREADS;
+          for (int i = 0; i < vper_t; i++) {
+            int idx = i * NTHREADS + tid;
+            if (idx < vtotal) {
+              int r = idx / dwid;
+              int c = idx % dwid;
+              vreg[vn++] = (r < k_valid) ?
+                  V_base[r * params.V_strides[2] + d0 + c] : (T)0;
+            }
+          }
+        }
+      }
       int total = BLOCK_M * BLOCK_N;
       int per_t = (total + NTHREADS - 1) / NTHREADS;
       for (int i = 0; i < per_t; i++) {
@@ -423,32 +458,66 @@ __global__ void __launch_bounds__(256)
         if (idx < pad_total)
           KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
       }
+      // The V store (the register -> the Q_sh region; the D=256 path keeps
+      // the old S_sh staging below).
+      if (N_DCHUNKS == 1) {
+        vn = 0;
+        for (int dc = 0; dc < N_DCHUNKS; dc++) {
+          const int d0 = dc * DW;
+          const int dwid = min(DW, D - d0);
+          const int vtotal = BLOCK_N * dwid;
+          const int vper_t = (vtotal + NTHREADS - 1) / NTHREADS;
+          for (int i = 0; i < vper_t; i++) {
+            int idx = i * NTHREADS + tid;
+            if (idx < vtotal) {
+              int r = idx / dwid;
+              int c = idx % dwid;
+              Q_sh[r * KV_PAD + c] = vreg[vn++];
+            }
+          }
+        }
+      }
     }
     __syncthreads();
     pend(5);
     pbegin();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
-    // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
-    // S_sh (the f32 scores are no longer needed) and consumed immediately, so
-    // a full D=256 V tile never has to coexist with P in LDS.
+    // P (bf16) stays resident in KV_sh; V is the prefetched Q_sh region
+    // (the ATTN lever; the D=256 path keeps the old S_sh streaming).
     {
       T* P_sh = KV_sh;
-      T* V_sh = reinterpret_cast<T*>(S_sh);
-      const T* V_base = V + bid_b * params.V_strides[0]
-                          + bid_kv_h * params.V_strides[1]
-                          + k_start * params.V_strides[2];
-
-      for (int dc = 0; dc < N_DCHUNKS; dc++) {
-        const int d0 = dc * DW;
-        const int dwid = min(DW, D - d0);
-        load_tile<T, KV_PAD>(
-            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
-            NTHREADS);
-        __syncthreads();
-
+      T* V_sh = (N_DCHUNKS == 1) ? Q_sh : reinterpret_cast<T*>(S_sh);
+      if (N_DCHUNKS != 1) {
+        const T* V_base = V + bid_b * params.V_strides[0]
+                            + bid_kv_h * params.V_strides[1]
+                            + k_start * params.V_strides[2];
+        for (int dc = 0; dc < N_DCHUNKS; dc++) {
+          const int d0 = dc * DW;
+          const int dwid = min(DW, D - d0);
+          load_tile<T, KV_PAD>(
+              V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+              NTHREADS);
+          __syncthreads();
+          for (int dl = 0; dl < DW_TILES; dl++) {
+            const int dglobal = dc * DW_TILES + dl;
+            if (dglobal >= D_TILES)
+              break;
+            for (int n = 0; n < N_TILES; n++) {
+              frag_a p_frag;
+              frag_b_row v_frag;
+              rocwmma::load_matrix_sync(
+                  p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+              rocwmma::load_matrix_sync(
+                  v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+              rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+            }
+            __syncthreads();
+          }
+        }
+      } else {
         for (int dl = 0; dl < DW_TILES; dl++) {
-          const int dglobal = dc * DW_TILES + dl;
+          const int dglobal = dl;
           if (dglobal >= D_TILES)
             break;
           for (int n = 0; n < N_TILES; n++) {
@@ -461,7 +530,6 @@ __global__ void __launch_bounds__(256)
             rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
           }
         }
-        __syncthreads();
       }
     }
     pend(6);
