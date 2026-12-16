@@ -414,13 +414,16 @@ __global__ void __launch_bounds__(256)
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
     // ATTN lever: the V[k] global load is merged into this pass (the V
     // values sit in registers while the P convert's LDS work runs; the V
-    // store is the next pass into the Q_sh region (dead after the S GEMM)).
-    // The V stage used to be a standalone global->LDS pass (24-31% of the
-    // kernel wall); the load latency is now hidden behind the P convert.
+    // store is the next pass into the S_sh region (dead after the P
+    // convert; the old V stage location - the Q_sh region must stay the
+    // hoisted Q across K blocks)). The V stage used to be a standalone
+    // global->LDS pass (24-31% of the kernel wall); the load latency is
+    // now hidden behind the P convert.
     {
       const T* V_base = V + bid_b * params.V_strides[0]
                           + bid_kv_h * params.V_strides[1]
                           + k_start * params.V_strides[2];
+      T* V_buf = reinterpret_cast<T*>(S_sh);
       T vreg[2 * DW];
       int vn = 0;
       if (N_DCHUNKS == 1) {
@@ -458,8 +461,8 @@ __global__ void __launch_bounds__(256)
         if (idx < pad_total)
           KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
       }
-      // The V store (the register -> the Q_sh region; the D=256 path keeps
-      // the old S_sh staging below).
+      // The V store (the register -> the S_sh region; the D=256 path keeps
+      // the old S_sh streaming below).
       if (N_DCHUNKS == 1) {
         vn = 0;
         for (int dc = 0; dc < N_DCHUNKS; dc++) {
@@ -472,7 +475,7 @@ __global__ void __launch_bounds__(256)
             if (idx < vtotal) {
               int r = idx / dwid;
               int c = idx % dwid;
-              Q_sh[r * KV_PAD + c] = vreg[vn++];
+              V_buf[r * KV_PAD + c] = vreg[vn++];
             }
           }
         }
@@ -483,11 +486,11 @@ __global__ void __launch_bounds__(256)
     pbegin();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
-    // P (bf16) stays resident in KV_sh; V is the prefetched Q_sh region
+    // P (bf16) stays resident in KV_sh; V is the prefetched S_sh region
     // (the ATTN lever; the D=256 path keeps the old S_sh streaming).
     {
       T* P_sh = KV_sh;
-      T* V_sh = (N_DCHUNKS == 1) ? Q_sh : reinterpret_cast<T*>(S_sh);
+      T* V_sh = reinterpret_cast<T*>(S_sh);
       if (N_DCHUNKS != 1) {
         const T* V_base = V + bid_b * params.V_strides[0]
                             + bid_kv_h * params.V_strides[1]
