@@ -849,7 +849,7 @@ void gdn_fused(
     // path; the dbg buffer is host-invisible otherwise).
     float* dbg_buf = nullptr;
     if (std::getenv("GDN_PROFILE") != nullptr) {
-      auto dbg_alloc = rocm::malloc_async(140 * sizeof(float), encoder);
+      auto dbg_alloc = rocm::malloc_async(148 * sizeof(float), encoder);
       dbg_buf = (float*)dbg_alloc.ptr();
     }
     if (C == 64) {
