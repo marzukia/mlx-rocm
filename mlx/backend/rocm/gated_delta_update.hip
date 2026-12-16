@@ -94,27 +94,35 @@ __device__ void fwd_sub_inverse(const float* M, float* inv) {
 // the two sub-inversions get DISJOINT (C/4)x(C/4) quarters of it (no
 // cross-call race).
 template <int C, int S> // C = block size, S = row stride (S >= C; the sub-calls
-__device__ void tri_inverse(const float* M, float* N, float* tmp, int tid) {
+__device__ void tri_inverse_split(const float* M, float* N, float* tmp, int tid,
+                                  int nthreads) {
+  // The two sub-inversions run on HALF the threads each (the groups are
+  // parallel; the old sequential version doubled the critical path per
+  // level). The GEMM steps spread H*H outputs over the group's threads.
   if constexpr (C == 1) {
-    N[0] = 1.0f; // unit diagonal
+    if (tid == 0)
+      N[0] = 1.0f; // unit diagonal
   } else {
     constexpr int H = C / 2;
     constexpr int SH = H / 2;
-    tri_inverse<H, S>(M, N, tmp, tid);
-    tri_inverse<H, S>(M + H * S + H, N + H * S + H, tmp + SH * SH, tid);
+    const int half = nthreads / 2;
+    if (tid < half)
+      tri_inverse_split<H, S>(M, N, tmp, tid, half);
+    else
+      tri_inverse_split<H, S>(M + H * S + H, N + H * S + H, tmp + SH * SH, tid - half, half);
     __syncthreads();
-    if (tid < H * H) {
-      const int r = tid / H;
-      const int c = tid % H;
+    for (int o = tid; o < H * H; o += nthreads) {
+      const int r = o / H;
+      const int c = o % H;
       float acc = 0.0f;
       for (int k = 0; k < H; ++k)
         acc += N[(H + r) * S + (H + k)] * M[(H + k) * S + c]; // T = Nb @ Cblock
       tmp[r * H + c] = acc;
     }
     __syncthreads();
-    if (tid < H * H) {
-      const int r = tid / H;
-      const int c = tid % H;
+    for (int o = tid; o < H * H; o += nthreads) {
+      const int r = o / H;
+      const int c = o % H;
       float acc = 0.0f;
       for (int k = 0; k < H; ++k)
         acc += tmp[r * H + k] * N[k * S + c]; // Nc = -(T @ Na)
@@ -462,14 +470,14 @@ __global__ void __launch_bounds__(256)
   float* Mu = nullptr;   // = small1 (kk is consumed by the Mu materialization;
   // the phase-8 qk GEMM rewrites small1 fresh)
   float* Ninv = nullptr;  // [C][C] f32 (the only new buffer: 4KB)
-  float* tri_tmp = nullptr; // the first (C/2)^2 = 256 floats of Y (Y is dead
-  // until the rhs materialization; the 2KB Y buffer holds the 1KB scratch)
+  float* tri_tmp = nullptr; // the full Y buffer (512 floats): the two 128-thread
+  // groups get disjoint 256-float halves (the thread-split tri_inverse)
   if constexpr (C <= 32) {
     E = bc + C;                                            // [C] (expf(Gc[j]))
     D = E + C;                                             // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
     Mu = small1;                                           // [C][C] f32 (in-place over kk)
     Ninv = D + C * C;                                      // [C][C] f32
-    tri_tmp = Y;                                          // (C/2)x(C/2) f32
+    tri_tmp = Y;                                          // 512 floats (2 x 256)
   }
 
   using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
@@ -586,7 +594,7 @@ __global__ void __launch_bounds__(256)
       for (int i = tid; i < C * C; i += 256)
         Ninv[i] = 0.0f;
       __syncthreads();
-      tri_inverse<C, C>(Mu, Ninv, tri_tmp, tid);
+      tri_inverse_split<C, C>(Mu, Ninv, tri_tmp, tid, 256);
       __syncthreads();
       // rhs into Y (the buffer is dead during this phase; the y GEMM
       // rewrites it later).
