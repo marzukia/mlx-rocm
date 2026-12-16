@@ -892,14 +892,15 @@ void gdn_fused(
   int Dv = v.shape(3);
   int gqa = Hv / Hk;
 
-  // Chunk size: the dispatch input (generic constraint). Default 64 (the
-  // reference chunked-scan chunk); 32 for the round-4 comparison config.
-  int C = 64;
+  // Chunk size: the dispatch input (generic constraint). Default 32 (the r4
+  // adoption: the C=32 scan rework is 2.4x the C=64 standalone; the model
+  // path default). 64 for the legacy config (MLX_GDN_CHUNK=64).
+  int C = 32;
   const char* ce = std::getenv("MLX_GDN_CHUNK");
   if (ce != nullptr) {
     int cv = std::atoi(ce);
-    if (cv == 32) {
-      C = 32;
+    if (cv == 32 || cv == 64) {
+      C = cv;
     }
   }
 
