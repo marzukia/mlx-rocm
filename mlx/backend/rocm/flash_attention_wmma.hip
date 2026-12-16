@@ -139,6 +139,11 @@ __global__ void __launch_bounds__(256)
   T* Q_sh = reinterpret_cast<T*>(l_arr + BLOCK_M);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
   float* S_sh = reinterpret_cast<float*>(KV_sh + BLOCK_N * KV_PAD);
+  // Rescale-skip flags: 4 bytes (one per wave), published per K block in the
+  // softmax section, read before the conditional batched rescale.
+  unsigned char* flag_sh = reinterpret_cast<unsigned char*>(
+      reinterpret_cast<char*>(S_sh) + BLOCK_M * S_PAD * sizeof(float)
+          + BLOCK_M * sizeof(float));
 
   // Fragment types
   using frag_a     = rocwmma::fragment<rocwmma::matrix_a,   WT, WT, WT, T, rocwmma::row_major>;
@@ -247,6 +252,7 @@ __global__ void __launch_bounds__(256)
         reinterpret_cast<char*>(S_sh) + BLOCK_M * S_PAD * sizeof(float));
     constexpr float LOG2E = 1.4426950408889634f;
     constexpr int VALS_PER_LANE = BLOCK_N / 32; // 2 for BLOCK_N=64
+    bool wave_need = false;
     #pragma unroll 1
     for (int r_local = 0; r_local < WT; ++r_local) {
       int row = wave * WT + r_local;
@@ -280,6 +286,7 @@ __global__ void __launch_bounds__(256)
       float new_m = fmaxf(old_m, local_max);
       float scale_old =
           (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;
+      wave_need = wave_need || (new_m > old_m);
 
       // Per-lane local sum-of-exp (writes exp back to LDS for P@V).
       float local_sum = 0.0f;
@@ -310,36 +317,64 @@ __global__ void __launch_bounds__(256)
         wave_scale[row] = scale_old;
       }
     }
+    // Workgroup-wide rescale flag (the conditional skip, below): any row whose
+    // running max increased this block needs a rescale; if none, every
+    // scale_old is 1.0 and the rescale is a bit-exact no-op (the all-masked-row
+    // edge, old_m = new_m = -1e30 with scale_old = 0.0f, is harmless to skip:
+    // that row's O accumulator is 0, 0 * 0.0f == 0 * 1.0).
+    wave_need = wave_need || __shfl_xor(wave_need, 1);
+    wave_need = wave_need || __shfl_xor(wave_need, 2);
+    wave_need = wave_need || __shfl_xor(wave_need, 4);
+    wave_need = wave_need || __shfl_xor(wave_need, 8);
+    wave_need = wave_need || __shfl_xor(wave_need, 16);
+    if (lane == 0)
+      flag_sh[wave] = wave_need ? 1 : 0;
     __syncthreads();
+    const bool do_rescale =
+        (flag_sh[0] | flag_sh[1] | flag_sh[2] | flag_sh[3]) != 0;
 
-    // ---- Rescale O accumulators by scale_old ----
-    // Each wave rescales its 16-row O tiles.
-    // Since fragment layout is opaque, store→scale→reload via shared memory.
-    {
-      // Use KV_sh area as f32 temp (it held K which we no longer need)
-      float* o_tmp = reinterpret_cast<float*>(KV_sh);
+    // ---- Rescale O accumulators by scale_old (conditional + batched) ----
+    // Since the fragment layout is opaque, store→scale→reload via shared
+    // memory. Batched: TILES_PER_BATCH tiles per batch (3 barriers per batch
+    // instead of 3 per tile); the per-tile row stride (WT + 4 f32) keeps the
+    // proven 2-way bank spread; tiles of a batch are stacked per wave. Temp =
+    // the free Q_sh + KV_sh region (K is no longer needed after S = Q@K^T).
+    // D=64 gets 2 tiles per batch (the Q_sh + KV_sh region is smaller when
+    // DW = 64: 17408 B vs the 20480 B the 4-tile batch needs).
+    if (do_rescale) {
+      constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
+      constexpr int TILE_F32 = WT * OT_PAD;
+      constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
+      float* o_tmp = reinterpret_cast<float*>(Q_sh);
 
-      for (int d = 0; d < D_TILES; d++) {
-        rocwmma::store_matrix_sync(
-            o_tmp + wave * WT * OT_PAD, o_acc[d], OT_PAD,
-            rocwmma::mem_row_major);
-        // Flush WMMA→LDS before scalar row scale (same-wave, but required by
-        // rocWMMA LDS semantics; also keeps multi-arch behavior consistent).
+      for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {
+        const int t0 = b * TILES_PER_BATCH;
+        const int tn = min(TILES_PER_BATCH, D_TILES - t0);
+        // Store this batch's tiles, then one WMMA→LDS flush (required by
+        // rocWMMA LDS semantics before the scalar row scale).
+        for (int t = 0; t < tn; t++)
+          rocwmma::store_matrix_sync(
+              o_tmp + wave * WAVE_F32 + (t0 + t) * TILE_F32, o_acc[t0 + t],
+              OT_PAD, rocwmma::mem_row_major);
         rocwmma::synchronize_workgroup();
 
-        // Scale rows (only 16 threads needed per wave)
+        // Scale rows (16 threads per wave, all tiles of the batch)
         if (lane < WT) {
           int row = wave * WT + lane;
           float s = wave_scale[row];
-          for (int c = 0; c < WT; c++)
-            o_tmp[wave * WT * OT_PAD + lane * OT_PAD + c] *= s;
+          for (int t = 0; t < tn; t++)
+            for (int c = 0; c < WT; c++)
+              o_tmp[wave * WAVE_F32 + (t0 + t) * TILE_F32 + lane * OT_PAD + c]
+                  *= s;
         }
         __syncthreads();
 
-        rocwmma::load_matrix_sync(
-            o_acc[d], o_tmp + wave * WT * OT_PAD, OT_PAD,
-            rocwmma::mem_row_major);
+        for (int t = 0; t < tn; t++)
+          rocwmma::load_matrix_sync(
+              o_acc[t0 + t],
+              o_tmp + wave * WAVE_F32 + (t0 + t) * TILE_F32,
+              OT_PAD, rocwmma::mem_row_major);
         __syncthreads();
       }
     }
@@ -484,7 +519,8 @@ int sdpa_flash_wmma_smem(int D) {
        + BM * (DW + 4) * (int)sizeof(uint16_t)
        + BN * (DW + 4) * (int)sizeof(uint16_t)
        + BM * (BN + 4) * (int)sizeof(float)
-       + BM * (int)sizeof(float);
+       + BM * (int)sizeof(float)
+       + 4; // flag_sh (rescale-skip, one byte per wave)
 }
 
 void sdpa_flash_wmma(
