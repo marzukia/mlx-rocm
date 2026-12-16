@@ -573,7 +573,9 @@ __global__ void __launch_bounds__(256)
       for (int i = tid; i < C * C; i += 256) {
         int j = i / C;
         int ii = i % C;
-        Mu[i] = (ii <= j) ? bc[j] * D[i] * small1[i] : 0.0f;
+        // Unit lower-triangular: the diagonal is 1 (the old sum runs i < j
+        // only; the diagonal term never appears).
+        Mu[i] = (ii == j) ? 1.0f : (ii < j) ? bc[j] * D[i] * small1[i] : 0.0f;
       }
       __syncthreads();
       tri_inverse<C>(Mu, Ninv, tri_tmp, tid);
