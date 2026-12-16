@@ -459,15 +459,17 @@ __global__ void __launch_bounds__(256)
   // keeps the inline expf (the round-0 math).
   float* E = nullptr;
   float* D = nullptr;
-  float* Mu = nullptr;   // [C][C] f32 (the u matrix: bc[j]*D[j][i]*kk[j][i])
-  float* Ninv = nullptr;  // [C][C] f32 (Mu^{-1})
-  float* tri_tmp = nullptr; // (C/2)x(C/2) f32 (the tri_inverse scratch)
+  float* Mu = nullptr;   // = small1 (kk is consumed by the Mu materialization;
+  // the phase-8 qk GEMM rewrites small1 fresh)
+  float* Ninv = nullptr;  // [C][C] f32 (the only new buffer: 4KB)
+  float* tri_tmp = nullptr; // the first (C/2)^2 = 256 floats of Y (Y is dead
+  // until the rhs materialization; the 2KB Y buffer holds the 1KB scratch)
   if constexpr (C <= 32) {
     E = bc + C;                                            // [C] (expf(Gc[j]))
     D = E + C;                                             // [C][C] (expf(Gc[j]-Gc[i]), j >= i)
-    Mu = D + C * C;                                        // [C][C] f32
-    Ninv = Mu + C * C;                                     // [C][C] f32
-    tri_tmp = Ninv + C * C;                                // (C/2)x(C/2) f32
+    Mu = small1;                                           // [C][C] f32 (in-place over kk)
+    Ninv = D + C * C;                                      // [C][C] f32
+    tri_tmp = Y;                                          // (C/2)x(C/2) f32
   }
 
   using frag_a = rocwmma::fragment<rocwmma::matrix_a, 16, 16, 16, T, rocwmma::row_major>;
@@ -958,7 +960,7 @@ void gdn_fused(
         C * (C + 4) * 2 + C * 4 + C * 4 + 16;
     if (C <= 32)
       smem += C * 4 + C * C * 4 +  // E + D (the decay factors)
-          C * C * 4 + C * C * 4 + (C / 2) * (C / 2) * 4;  // Mu + Ninv + tri_tmp
+          C * C * 4;  // Ninv (Mu reuses small1; tri_tmp reuses Y)
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
     // Phase profiling (fault bisect): the launcher allocates the dbg buffer
     // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
