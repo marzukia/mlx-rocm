@@ -701,9 +701,9 @@ __global__ void __launch_bounds__(256)
   // chunks) + the tail. Phases: 0 load, 1 cumsum, 2 E/D, 3 kk, 4 S0k, 5 u,
   // 6 stage, 7 S0q, 8 qk, 9 state, 10 M, 11 y GEMM, 12 y combine.
   if (prof && tid == 0) {
-    fprintf(stderr, "GDNPHASE C=%d T=%d: %f %f %f %f %f %f %f %f %f %f %f %f\n",
-            C, Tseq, dbg[128], dbg[129], dbg[130], dbg[131], dbg[132],
-            dbg[133], dbg[134], dbg[135], dbg[136], dbg[137], dbg[138]);
+    printf("GDNPHASE C=%d T=%d: %f %f %f %f %f %f %f %f %f %f %f %f\n",
+           C, Tseq, dbg[128], dbg[129], dbg[130], dbg[131], dbg[132],
+           dbg[133], dbg[134], dbg[135], dbg[136], dbg[137], dbg[138]);
   }
 #else
   // Host-compile pass: empty body (the FA pattern: one function definition;
