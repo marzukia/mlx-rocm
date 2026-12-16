@@ -380,11 +380,21 @@ __global__ void __launch_bounds__(256)
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
   // Phase profiling (dbg != null, block 0 only): per-phase cycles in
-  // dbg[128 + ph], accumulated over all chunks of the block.
-  const bool prof = (dbg != nullptr) && (n == 0) && (dv_block == 0);
+  // dbg[128 + ph], accumulated over all chunks of the block. Fault bisect:
+  // GDN_P_ALLOC (1) = the allocation only; GDN_P_WRITE (2) = the writes,
+  // no printf; GDN_P_PRINT (3) = the printf, no writes; GDN_PROFILE (4) =
+  // the full path.
+  static const int pmode =
+      std::getenv("GDN_P_ALLOC") != nullptr ? 1 :
+      std::getenv("GDN_P_WRITE") != nullptr ? 2 :
+      std::getenv("GDN_P_PRINT") != nullptr ? 3 :
+      std::getenv("GDN_PROFILE") != nullptr ? 4 : 0;
+  const bool prof_write = (dbg != nullptr) && (pmode >= 2) && (n == 0) && (dv_block == 0);
+  const bool prof_print = (dbg != nullptr) && (pmode == 3 || pmode == 4) && (n == 0) && (dv_block == 0);
+  const bool prof_dump = (dbg != nullptr) && (pmode == 4) && (n == 0) && (dv_block == 0);
   uint64_t pstart = 0;
-  auto pbegin = [&]() { if (prof) pstart = clock64(); };
-  auto pend = [&](int ph) { if (prof) dbg[128 + ph] += (float)(clock64() - pstart); };
+  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+  auto pend = [&](int ph) { if (prof_write) dbg[128 + ph] += (float)(clock64() - pstart); };
 
   extern __shared__ char ws_mem[];
   // Layout (C=64, Dk=128): ~51KB (the 64KB RDNA LDS budget). The S16 and Up
@@ -581,7 +591,7 @@ __global__ void __launch_bounds__(256)
     }
     __syncthreads();
     pend(9);
-    if (dbg != nullptr && n == 0 && dv_block == 0 && t == 0 && tid == 0) {
+    if (prof_dump && t == 0 && tid == 0) {
       // head 0, dv block 0, chunk 0: dump the state-update chain.
       int o = 0;
       for (int dv = 0; dv < 4; ++dv)
@@ -700,7 +710,7 @@ __global__ void __launch_bounds__(256)
   // Phase profiling readback (block 0 only): the per-phase cycles (all
   // chunks) + the tail. Phases: 0 load, 1 cumsum, 2 E/D, 3 kk, 4 S0k, 5 u,
   // 6 stage, 7 S0q, 8 qk, 9 state, 10 M, 11 y GEMM, 12 y combine.
-  if (prof && tid == 0) {
+  if (prof_print && tid == 0) {
     printf("GDNPHASE C=%d T=%d: %f %f %f %f %f %f %f %f %f %f %f %f\n",
            C, Tseq, dbg[128], dbg[129], dbg[130], dbg[131], dbg[132],
            dbg[133], dbg[134], dbg[135], dbg[136], dbg[137], dbg[138]);
@@ -844,11 +854,13 @@ void gdn_fused(
         8 + C * (int)BLOCK_DV * 2 + 8 +
         C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C};
-    // Phase profiling (GDN_PROFILE=1): the WMMA kernel's block 0 accumulates
-    // the per-phase cycles into dbg[128..139] and prints them (the readback
-    // path; the dbg buffer is host-invisible otherwise).
+    // Phase profiling (fault bisect): the launcher allocates the dbg buffer
+    // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
+    // set; the kernel path is gated by pmode (the comment above the prof_*
+    // definitions).
     float* dbg_buf = nullptr;
-    if (std::getenv("GDN_PROFILE") != nullptr) {
+    if (std::getenv("GDN_PROFILE") != nullptr || std::getenv("GDN_P_ALLOC") != nullptr ||
+        std::getenv("GDN_P_WRITE") != nullptr || std::getenv("GDN_P_PRINT") != nullptr) {
       auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), encoder);
       dbg_buf = (float*)dbg_alloc.ptr();
     }
