@@ -352,10 +352,15 @@ __global__ void __launch_bounds__(256)
         const int t0 = b * TILES_PER_BATCH;
         const int tn = min(TILES_PER_BATCH, D_TILES - t0);
         // Store this batch's tiles, then one WMMA→LDS flush (required by
-        // rocWMMA LDS semantics before the scalar row scale).
+        // rocWMMA LDS semantics before the scalar row scale). Tiles are placed
+        // at the batch-RELATIVE offset t * TILE_F32 (not (t0 + t) * TILE_F32):
+        // the batches reuse the same per-wave region in time (the __syncthreads
+        // after each load separates them). The absolute layout overflowed the
+        // Q_sh + KV_sh region into S_sh at D=256 (16 tiles: 8960 f32 > 8448)
+        // and corrupted the P values the P conversion writes there.
         for (int t = 0; t < tn; t++)
           rocwmma::store_matrix_sync(
-              o_tmp + wave * WAVE_F32 + (t0 + t) * TILE_F32, o_acc[t0 + t],
+              o_tmp + wave * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],
               OT_PAD, rocwmma::mem_row_major);
         rocwmma::synchronize_workgroup();
 
@@ -365,15 +370,14 @@ __global__ void __launch_bounds__(256)
           float s = wave_scale[row];
           for (int t = 0; t < tn; t++)
             for (int c = 0; c < WT; c++)
-              o_tmp[wave * WAVE_F32 + (t0 + t) * TILE_F32 + lane * OT_PAD + c]
-                  *= s;
+              o_tmp[wave * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
         }
         __syncthreads();
 
         for (int t = 0; t < tn; t++)
           rocwmma::load_matrix_sync(
               o_acc[t0 + t],
-              o_tmp + wave * WAVE_F32 + (t0 + t) * TILE_F32,
+              o_tmp + wave * WAVE_F32 + t * TILE_F32,
               OT_PAD, rocwmma::mem_row_major);
         __syncthreads();
       }
