@@ -859,7 +859,7 @@ void gdn_fused(
     if (std::getenv("GDN_PROFILE") != nullptr || std::getenv("GDN_P_ALLOC") != nullptr ||
         std::getenv("GDN_P_WRITE") != nullptr || std::getenv("GDN_P_PRINT") != nullptr) {
       auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), encoder);
-      dbg_buf = (float*)dbg_alloc.ptr();
+      dbg_buf = (float*)dbg_alloc.raw_ptr();
       params.pmode = std::getenv("GDN_P_ALLOC") != nullptr ? 1 :
           std::getenv("GDN_P_WRITE") != nullptr ? 2 :
           std::getenv("GDN_P_PRINT") != nullptr ? 3 : 4;
