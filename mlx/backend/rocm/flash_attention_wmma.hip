@@ -414,37 +414,11 @@ __global__ void __launch_bounds__(256)
     }
 
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
-    // ATTN lever: the V[k] global load is merged into this pass (the V
-    // values sit in registers while the P convert's LDS work runs; the V
-    // store is the next pass into the S_sh region (dead after the P
-    // convert; the old V stage location - the Q_sh region must stay the
-    // hoisted Q across K blocks)). The V stage used to be a standalone
-    // global->LDS pass (24-31% of the kernel wall); the load latency is
-    // now hidden behind the P convert.
+    // Next lever (the same-day A/B verdict: the vreg V-merge is not a wall
+    // win - the 512B/thread vreg pressure + the extra barrier cost the V
+    // load latency it hides; the old standalone V stage is restored, the Q
+    // hoist + the 2-wave rescale stay).
     {
-      const T* V_base = V + bid_b * params.V_strides[0]
-                          + bid_kv_h * params.V_strides[1]
-                          + k_start * params.V_strides[2];
-      T* V_buf = reinterpret_cast<T*>(S_sh);
-      T vreg[2 * DW];
-      int vn = 0;
-      if (N_DCHUNKS == 1) {
-        for (int dc = 0; dc < N_DCHUNKS; dc++) {
-          const int d0 = dc * DW;
-          const int dwid = min(DW, D - d0);
-          const int vtotal = BLOCK_N * dwid;
-          const int vper_t = (vtotal + NTHREADS - 1) / NTHREADS;
-          for (int i = 0; i < vper_t; i++) {
-            int idx = i * NTHREADS + tid;
-            if (idx < vtotal) {
-              int r = idx / dwid;
-              int c = idx % dwid;
-              vreg[vn++] = (r < k_valid) ?
-                  V_base[r * params.V_strides[2] + d0 + c] : (T)0;
-            }
-          }
-        }
-      }
       int total = BLOCK_M * BLOCK_N;
       int per_t = (total + NTHREADS - 1) / NTHREADS;
       for (int i = 0; i < per_t; i++) {
@@ -463,71 +437,32 @@ __global__ void __launch_bounds__(256)
         if (idx < pad_total)
           KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
       }
-      // Barrier: the V store below writes bf16 into the S_sh region that the
-      // P-convert read as f32 (the V store for row r overlaps the P read for
-      // rows r-1 and r - the old code had this sync between the P-convert
-      // block and the standalone V stage; the merged pass must keep it).
-      __syncthreads();
-      // The V store (the register -> the S_sh region; the D=256 path keeps
-      // the old S_sh streaming below).
-      if (N_DCHUNKS == 1) {
-        vn = 0;
-        for (int dc = 0; dc < N_DCHUNKS; dc++) {
-          const int d0 = dc * DW;
-          const int dwid = min(DW, D - d0);
-          const int vtotal = BLOCK_N * dwid;
-          const int vper_t = (vtotal + NTHREADS - 1) / NTHREADS;
-          for (int i = 0; i < vper_t; i++) {
-            int idx = i * NTHREADS + tid;
-            if (idx < vtotal) {
-              int r = idx / dwid;
-              int c = idx % dwid;
-              V_buf[r * KV_PAD + c] = vreg[vn++];
-            }
-          }
-        }
-      }
     }
     __syncthreads();
     pend(5);
     pbegin();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
-    // P (bf16) stays resident in KV_sh; V is the prefetched S_sh region
-    // (the ATTN lever; the D=256 path keeps the old S_sh streaming).
+    // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
+    // S_sh (the f32 scores are no longer needed) and consumed immediately, so
+    // a full D=256 V tile never has to coexist with P in LDS.
     {
       T* P_sh = KV_sh;
       T* V_sh = reinterpret_cast<T*>(S_sh);
-      if (N_DCHUNKS != 1) {
-        const T* V_base = V + bid_b * params.V_strides[0]
-                            + bid_kv_h * params.V_strides[1]
-                            + k_start * params.V_strides[2];
-        for (int dc = 0; dc < N_DCHUNKS; dc++) {
-          const int d0 = dc * DW;
-          const int dwid = min(DW, D - d0);
-          load_tile<T, KV_PAD>(
-              V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
-              NTHREADS);
-          __syncthreads();
-          for (int dl = 0; dl < DW_TILES; dl++) {
-            const int dglobal = dc * DW_TILES + dl;
-            if (dglobal >= D_TILES)
-              break;
-            for (int n = 0; n < N_TILES; n++) {
-              frag_a p_frag;
-              frag_b_row v_frag;
-              rocwmma::load_matrix_sync(
-                  p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
-              rocwmma::load_matrix_sync(
-                  v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
-              rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
-            }
-            __syncthreads();
-          }
-        }
-      } else {
+      const T* V_base = V + bid_b * params.V_strides[0]
+                          + bid_kv_h * params.V_strides[1]
+                          + k_start * params.V_strides[2];
+
+      for (int dc = 0; dc < N_DCHUNKS; dc++) {
+        const int d0 = dc * DW;
+        const int dwid = min(DW, D - d0);
+        load_tile<T, KV_PAD>(
+            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+            NTHREADS);
+        __syncthreads();
+
         for (int dl = 0; dl < DW_TILES; dl++) {
-          const int dglobal = dl;
+          const int dglobal = dc * DW_TILES + dl;
           if (dglobal >= D_TILES)
             break;
           for (int n = 0; n < N_TILES; n++) {
@@ -539,6 +474,7 @@ __global__ void __launch_bounds__(256)
                 v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
             rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
           }
+          __syncthreads();
         }
       }
     }
