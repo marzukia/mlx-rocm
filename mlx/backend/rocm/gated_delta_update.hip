@@ -89,8 +89,8 @@ __global__ void gated_delta_fused(
     const T* __restrict__ q, //  [B, T, Hk, Dk]
     const T* __restrict__ k, //  [B, T, Hk, Dk]
     const T* __restrict__ v, //  [B, T, Hv, Dv]
-    const T* __restrict__ g, //  [B, T, Hv]
-    const T* __restrict__ beta, // [B, T, Hv]
+    const float* __restrict__ g, //  [B, T, Hv] (f32: the decay gate keeps full precision, the bf16 cast degraded the long-gen state)
+    const float* __restrict__ beta, // [B, T, Hv] (f32)
     const float* __restrict__ state_in, // [B, Hv, Dv, Dk]
     T* __restrict__ y, // [B, T, Hv, Dv]
     float* __restrict__ state_out, // [B, Hv, Dv, Dk]
@@ -113,8 +113,8 @@ __global__ void gated_delta_fused(
   const T* q_ = q + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
   const T* k_ = k + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
   const T* v_ = v + ((int64_t)b_idx * Tseq) * Hv * Dv + hv_idx * Dv;
-  const T* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
-  const T* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const float* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const float* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
   T* y_ = y + (int64_t)b_idx * Tseq * Hv * Dv + hv_idx * Dv;
 
   const int dv0 = dv_block * BLOCK_DV;
@@ -344,8 +344,8 @@ __global__ void __launch_bounds__(256)
         const T* __restrict__ q, //  [B, T, Hk, Dk]
         const T* __restrict__ k, //  [B, T, Hk, Dk]
         const T* __restrict__ v, //  [B, T, Hv, Dv]
-        const T* __restrict__ g, //  [B, T, Hv]
-        const T* __restrict__ beta, // [B, T, Hv]
+        const float* __restrict__ g, //  [B, T, Hv] (f32: the decay gate keeps full precision)
+        const float* __restrict__ beta, // [B, T, Hv] (f32)
         const float* __restrict__ state_in, // [B, Hv, Dv, Dk]
         T* __restrict__ y, // [B, T, Hv, Dv]
         float* __restrict__ state_out, // [B, Hv, Dv, Dk]
@@ -371,8 +371,8 @@ __global__ void __launch_bounds__(256)
   const T* q_ = q + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
   const T* k_ = k + ((int64_t)b_idx * Tseq) * Hk * Dk + hk_idx * Dk;
   const T* v_ = v + ((int64_t)b_idx * Tseq) * Hv * Dv + hv_idx * Dv;
-  const T* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
-  const T* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const float* g_ = g + (int64_t)b_idx * Tseq * Hv + hv_idx;
+  const float* beta_ = beta + (int64_t)b_idx * Tseq * Hv + hv_idx;
   T* y_ = y + (int64_t)b_idx * Tseq * Hv * Dv + hv_idx * Dv;
 
   const int dv0 = dv_block * BLOCK_DV;
@@ -769,8 +769,8 @@ void gdn_fused(
         gpu_ptr<DT>(q2),
         gpu_ptr<DT>(k2),
         gpu_ptr<DT>(v2),
-        gpu_ptr<DT>(g),
-        gpu_ptr<DT>(beta),
+        gpu_ptr<float>(g),
+        gpu_ptr<float>(beta),
         gpu_ptr<float>(state_in),
         gpu_ptr<DT>(out),
         gpu_ptr<float>(state_out),
@@ -803,8 +803,8 @@ void gdn_fused(
           gpu_ptr<DT>(q2),
           gpu_ptr<DT>(k2),
           gpu_ptr<DT>(v2),
-          gpu_ptr<DT>(g),
-          gpu_ptr<DT>(beta),
+          gpu_ptr<float>(g),
+          gpu_ptr<float>(beta),
           gpu_ptr<float>(state_in),
           gpu_ptr<DT>(out),
           gpu_ptr<float>(state_out),
@@ -819,8 +819,8 @@ void gdn_fused(
           gpu_ptr<DT>(q2),
           gpu_ptr<DT>(k2),
           gpu_ptr<DT>(v2),
-          gpu_ptr<DT>(g),
-          gpu_ptr<DT>(beta),
+          gpu_ptr<float>(g),
+          gpu_ptr<float>(beta),
           gpu_ptr<float>(state_in),
           gpu_ptr<DT>(out),
           gpu_ptr<float>(state_out),
