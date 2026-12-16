@@ -410,6 +410,18 @@ __global__ void __launch_bounds__(256)
   cp = reinterpret_cast<char*>(W0b) + C * BLOCK_DV * sizeof(float);
   float* Y = reinterpret_cast<float*>(cp);                  // [C][BLOCK_DV] f32
   cp = reinterpret_cast<char*>(Y) + C * BLOCK_DV * sizeof(float);
+  // Staged k/q rows (the 2x scan lever, C<=32 only: the C=64 layout has no
+  // LDS headroom for them). The GEMMs + the scalar loops read from LDS;
+  // the pad tokens (the partial tail chunk) are zero so the OOB global
+  // reads never poison the 0 x nan state update.
+  T* kc = nullptr;
+  T* qc = nullptr;
+  if constexpr (C <= 32) {
+    kc = reinterpret_cast<T*>(align16(cp));                // [C][Dk+4] 16-bit
+    cp = align16(reinterpret_cast<char*>(kc) + C * (Dk + 4) * sizeof(T));
+    qc = reinterpret_cast<T*>(align16(cp));                // [C][Dk+4] 16-bit
+    cp = align16(reinterpret_cast<char*>(qc) + C * (Dk + 4) * sizeof(T));
+  }
   T* W0b16 = reinterpret_cast<T*>(align16(cp));             // [C][BLOCK_DV] 16-bit (y B operand)
   cp = align16(reinterpret_cast<char*>(W0b16) + C * BLOCK_DV * sizeof(T));
   T* M = reinterpret_cast<T*>(cp);                          // [C][C+4] 16-bit (y A operand)
@@ -430,17 +442,21 @@ __global__ void __launch_bounds__(256)
   __syncthreads();
 
   int t = 0;
-  for (; t + C <= Tseq; t += C) {
+  for (; t < Tseq; t += C) {
+    const int Ce = min(C, Tseq - t);  // the effective chunk length (the tail is zero-padded)
+    if constexpr (C > 32)
+      if (Ce < C)
+        break;  // the C=64 path keeps the full-chunks-only + per-token tail (the GEMMs read global; the pad rows would be OOB)
     pbegin();
-    // Load the chunk's v, g, beta.
+    // Load the chunk's v, g, beta (the pad tokens: v=0, g=1 (log 0), beta=0).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int c = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
-      vc[i] = (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv];
+      vc[i] = (c < Ce) ? (float)v_[(int64_t)(t + c) * Hv * Dv + dv0 + dv] : 0.0f;
     }
     for (int i = tid; i < C; i += 256) {
-      Gc[i] = logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f));
-      bc[i] = (float)beta_[(int64_t)(t + i) * Hv];
+      Gc[i] = (i < Ce) ? logf(fmaxf((float)g_[(int64_t)(t + i) * Hv], 1e-6f)) : 0.0f;
+      bc[i] = (i < Ce) ? (float)beta_[(int64_t)(t + i) * Hv] : 0.0f;
     }
     __syncthreads();
     pend(0);
@@ -472,6 +488,18 @@ __global__ void __launch_bounds__(256)
     pend(2);
     pbegin();
 
+    // Stage the chunk's k/q rows (the 2x scan lever, C<=32): the GEMMs + the
+    // scalar loops read from LDS (the global loads were latency-bound).
+    if constexpr (C <= 32) {
+      for (int i = tid; i < C * Dk; i += 256) {
+        int c = i / Dk;
+        int d = i % Dk;
+        kc[c * (Dk + 4) + d] = (c < Ce) ? k_[(int64_t)(t + c) * Hk * Dk + d] : (T)0;
+        qc[c * (Dk + 4) + d] = (c < Ce) ? q_[(int64_t)(t + c) * Hk * Dk + d] : (T)0;
+      }
+      __syncthreads();
+    }
+
     // kk = kc @ kc^T  [C, C] (small1). A [M][K] row, B [N][K] col (kc^T).
     for (int ti = wave; ti < (C / 16) * (C / 16); ti += 8) {
       int mt = ti / (C / 16);
@@ -481,8 +509,13 @@ __global__ void __launch_bounds__(256)
       for (int s = 0; s < Dk / 16; ++s) {
         frag_a a;
         frag_bt b;
-        rocwmma::load_matrix_sync(a, k_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
-        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        if constexpr (C <= 32) {
+          rocwmma::load_matrix_sync(a, kc + mt * 16 * (Dk + 4) + s * 16, Dk + 4);
+          rocwmma::load_matrix_sync(b, kc + nt * 16 * (Dk + 4) + s * 16, Dk + 4, rocwmma::mem_col_major);
+        } else {
+          rocwmma::load_matrix_sync(a, k_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+          rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        }
         rocwmma::mma_sync(acc, a, b, acc);
       }
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
@@ -499,7 +532,10 @@ __global__ void __launch_bounds__(256)
       int j = i % C;
       float acc = 0.0f;
       for (int d = 0; d < Dk; ++d) {
-        acc += S[dv * Dk + d] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
+        if constexpr (C <= 32)
+          acc += S[dv * Dk + d] * (float)kc[j * (Dk + 4) + d];
+        else
+          acc += S[dv * Dk + d] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
       small3[dv * C + j] = acc;
     }
@@ -513,16 +549,34 @@ __global__ void __launch_bounds__(256)
     // (W0b[i][dv] for i < j is its own earlier write), so the per-iteration
     // barrier is not needed (the 2x scan lever: 32 barriers per chunk gone).
     // The decay factors come from the precomputed E/D (no per-row expf).
+    // The row is PRELOADED (independent loads, pipelined; the 2x scan lever:
+    // the fused load+FMA loop serialized the LDS latency, about 5.6K cycles
+    // per working thread per chunk).
     for (int j = 0; j < C; ++j) {
       if (tid < BLOCK_DV) {
         int dv = tid;
-        float acc = bc[j] * vc[j * BLOCK_DV + dv] -
-            bc[j] * E[j] * small3[dv * C + j];
-        for (int i = 0; i < j; ++i) {
-          acc -= bc[j] * D[j * C + i] * small1[j * C + i] *
-              W0b[i * BLOCK_DV + dv];
+        if constexpr (C <= 32) {
+          float w[C], d[C], s[C];
+          for (int i = 0; i < j; ++i) {
+            w[i] = W0b[i * BLOCK_DV + dv];
+            d[i] = D[j * C + i];
+            s[i] = small1[j * C + i];
+          }
+          float acc = bc[j] * vc[j * BLOCK_DV + dv] -
+              bc[j] * E[j] * small3[dv * C + j];
+          for (int i = 0; i < j; ++i) {
+            acc -= bc[j] * d[i] * s[i] * w[i];
+          }
+          W0b[j * BLOCK_DV + dv] = acc;
+        } else {
+          float acc = bc[j] * vc[j * BLOCK_DV + dv] -
+              bc[j] * E[j] * small3[dv * C + j];
+          for (int i = 0; i < j; ++i) {
+            acc -= bc[j] * D[j * C + i] * small1[j * C + i] *
+                W0b[i * BLOCK_DV + dv];
+          }
+          W0b[j * BLOCK_DV + dv] = acc;
         }
-        W0b[j * BLOCK_DV + dv] = acc;
       }
     }
     __syncthreads();
@@ -545,7 +599,10 @@ __global__ void __launch_bounds__(256)
       int j = i % C;
       float acc = 0.0f;
       for (int d = 0; d < Dk; ++d) {
-        acc += S[dv * Dk + d] * (float)q_[(int64_t)(t + j) * Hk * Dk + d];
+        if constexpr (C <= 32)
+          acc += S[dv * Dk + d] * (float)qc[j * (Dk + 4) + d];
+        else
+          acc += S[dv * Dk + d] * (float)q_[(int64_t)(t + j) * Hk * Dk + d];
       }
       small3[dv * C + j] = acc;
     }
@@ -562,8 +619,13 @@ __global__ void __launch_bounds__(256)
       for (int s = 0; s < Dk / 16; ++s) {
         frag_a a;
         frag_bt b;
-        rocwmma::load_matrix_sync(a, q_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
-        rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        if constexpr (C <= 32) {
+          rocwmma::load_matrix_sync(a, qc + mt * 16 * (Dk + 4) + s * 16, Dk + 4);
+          rocwmma::load_matrix_sync(b, kc + nt * 16 * (Dk + 4) + s * 16, Dk + 4, rocwmma::mem_col_major);
+        } else {
+          rocwmma::load_matrix_sync(a, q_ + (int64_t)(t + mt * 16) * Hk * Dk + s * 16, Hk * Dk);
+          rocwmma::load_matrix_sync(b, k_ + (int64_t)(t + nt * 16) * Hk * Dk + s * 16, Hk * Dk, rocwmma::mem_col_major);
+        }
         rocwmma::mma_sync(acc, a, b, acc);
       }
       rocwmma::store_matrix_sync(small1 + mt * 16 * C + nt * 16, acc, C, rocwmma::mem_row_major);
@@ -582,7 +644,10 @@ __global__ void __launch_bounds__(256)
       int d = i % Dk;
       float acc = 0.0f;
       for (int j = 0; j < C; ++j) {
-        acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
+        if constexpr (C <= 32)
+          acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)kc[j * (Dk + 4) + d];
+        else
+          acc += D[(C - 1) * C + j] * W0b[j * BLOCK_DV + dv] * (float)k_[(int64_t)(t + j) * Hk * Dk + d];
       }
       S[dv * Dk + d] = E[C - 1] * S[dv * Dk + d] + acc;
     }
@@ -648,20 +713,21 @@ __global__ void __launch_bounds__(256)
     pend(11);
     pbegin();
 
-    // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV].
+    // y = exp(Gc[t]) * S0q + Y  [C, BLOCK_DV] (the pad tokens are not written).
     for (int i = tid; i < C * BLOCK_DV; i += 256) {
       int tt = i / BLOCK_DV;
       int dv = i % BLOCK_DV;
-      y_[(int64_t)(t + tt) * Hv * Dv + dv0 + dv] =
-          (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
+      if (tt < Ce)
+        y_[(int64_t)(t + tt) * Hv * Dv + dv0 + dv] =
+            (T)(expf(Gc[tt]) * small3[dv * C + tt] + Y[tt * BLOCK_DV + dv]);
     }
     __syncthreads();
     pend(12);
   }
 
-  // Tail chunk (T % C != 0): parallel per-token recurrence (256 threads;
-  // the old single-thread version took ~100us/token). Per token: decay,
-  // kv dot (16 dots x 128, 16 lanes per dot), delta update, y dot.
+  // Tail chunk (T % C != 0): the per-token recurrence is kept for C=64 only
+  // (the C<=32 path handles the tail as a zero-padded partial chunk above).
+  if constexpr (C > 32) {
   if (t < Tseq) {
     const int ntail = Tseq - t;
     for (int c = 0; c < ntail; ++c) {
@@ -699,6 +765,7 @@ __global__ void __launch_bounds__(256)
       __syncthreads();
     }
   }
+  } // end if constexpr (C > 32) tail
 
   for (int i = tid; i < BLOCK_DV * Dk; i += 256) {
     s_out[i] = S[i];
@@ -850,6 +917,8 @@ void gdn_fused(
         C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 +
         8 + C * (int)BLOCK_DV * 2 + 8 +
         C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
+    if (C <= 32)
+      smem += 2 * C * (Dk + 4) * 2;  // the kc/qc staging (the 2x scan lever)
     rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
     // Phase profiling (fault bisect): the launcher allocates the dbg buffer
     // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
