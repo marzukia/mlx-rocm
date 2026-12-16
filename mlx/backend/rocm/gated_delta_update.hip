@@ -65,6 +65,7 @@ struct GdnParams {
   int Dv;
   int gqa; // Hv / Hk
   int C;  // chunk size
+  int pmode; // 0 off, 1 alloc-only, 2 write, 3 print, 4 full (the fault bisect)
 };
 
 // Forward substitution: invert the unit-lower-triangular M (stored in `M`)
@@ -379,16 +380,12 @@ __global__ void __launch_bounds__(256)
   const float* s_in = state_in + ((int64_t)n * Dv + dv0) * Dk;
   float* s_out = state_out + ((int64_t)n * Dv + dv0) * Dk;
 
-  // Phase profiling (dbg != null, block 0 only): per-phase cycles in
+  // Phase profiling (block 0 only): per-phase cycles in
   // dbg[128 + ph], accumulated over all chunks of the block. Fault bisect:
-  // GDN_P_ALLOC (1) = the allocation only; GDN_P_WRITE (2) = the writes,
-  // no printf; GDN_P_PRINT (3) = the printf, no writes; GDN_PROFILE (4) =
-  // the full path.
-  static const int pmode =
-      std::getenv("GDN_P_ALLOC") != nullptr ? 1 :
-      std::getenv("GDN_P_WRITE") != nullptr ? 2 :
-      std::getenv("GDN_P_PRINT") != nullptr ? 3 :
-      std::getenv("GDN_PROFILE") != nullptr ? 4 : 0;
+  // pmode 1 (GDN_P_ALLOC) = the allocation only; 2 (GDN_P_WRITE) = the
+  // writes, no printf; 3 (GDN_P_PRINT) = the printf, no writes; 4
+  // (GDN_PROFILE) = the full path.
+  const int pmode = p.pmode;
   const bool prof_write = (dbg != nullptr) && (pmode >= 2) && (n == 0) && (dv_block == 0);
   const bool prof_print = (dbg != nullptr) && (pmode == 3 || pmode == 4) && (n == 0) && (dv_block == 0);
   const bool prof_dump = (dbg != nullptr) && (pmode == 4) && (n == 0) && (dv_block == 0);
@@ -853,7 +850,7 @@ void gdn_fused(
         C * (int)BLOCK_DV * 4 + C * (int)BLOCK_DV * 4 +
         8 + C * (int)BLOCK_DV * 2 + 8 +
         C * (C + 4) * 2 + C * 4 + C * 4 + C * 4 + C * C * 4 + 16;
-    rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C};
+    rocm::GdnParams params{B, T, Hk, Hv, Dk, Dv, gqa, C, 0};
     // Phase profiling (fault bisect): the launcher allocates the dbg buffer
     // when any of GDN_PROFILE / GDN_P_ALLOC / GDN_P_WRITE / GDN_P_PRINT is
     // set; the kernel path is gated by pmode (the comment above the prof_*
@@ -863,6 +860,9 @@ void gdn_fused(
         std::getenv("GDN_P_WRITE") != nullptr || std::getenv("GDN_P_PRINT") != nullptr) {
       auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), encoder);
       dbg_buf = (float*)dbg_alloc.ptr();
+      params.pmode = std::getenv("GDN_P_ALLOC") != nullptr ? 1 :
+          std::getenv("GDN_P_WRITE") != nullptr ? 2 :
+          std::getenv("GDN_P_PRINT") != nullptr ? 3 : 4;
     }
     if (C == 64) {
       encoder.add_kernel_node(
