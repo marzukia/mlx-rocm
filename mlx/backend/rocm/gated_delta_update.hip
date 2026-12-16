@@ -559,23 +559,30 @@ __global__ void __launch_bounds__(256)
     // (W0b[i][dv] for i < j is its own earlier write), so the per-iteration
     // barrier is not needed (the 2x scan lever: 32 barriers per chunk gone).
     // The decay factors come from the precomputed E/D (no per-row expf).
-    // The row is PRELOADED (independent loads, pipelined; the 2x scan lever:
-    // the fused load+FMA loop serialized the LDS latency, about 5.6K cycles
-    // per working thread per chunk).
+    // The i-row is SOFTWARE-PREFETCHED (the 2x scan lever: the fused
+    // load+FMA loop serialized the LDS latency; the full-row preload arrays
+    // (96 registers) dropped occupancy and were 2x slower). The prefetch
+    // registers (w_next/d_next/s_next) issue the next iteration's loads
+    // while the current FMA runs.
     for (int j = 0; j < C; ++j) {
       if (tid < BLOCK_DV) {
         int dv = tid;
         if constexpr (C <= 32) {
-          float w[C], d[C], s[C];
-          for (int i = 0; i < j; ++i) {
-            w[i] = W0b[i * BLOCK_DV + dv];
-            d[i] = D[j * C + i];
-            s[i] = small1[j * C + i];
-          }
           float acc = bc[j] * vc[j * BLOCK_DV + dv] -
               bc[j] * E[j] * small3[dv * C + j];
+          float w_next = 0.0f, d_next = 0.0f, s_next = 0.0f;
+          if (j > 0) {
+            w_next = W0b[0 * BLOCK_DV + dv];
+            d_next = D[j * C + 0];
+            s_next = small1[j * C + 0];
+          }
           for (int i = 0; i < j; ++i) {
-            acc -= bc[j] * d[i] * s[i] * w[i];
+            acc -= bc[j] * d_next * s_next * w_next;
+            if (i + 1 < j) {
+              w_next = W0b[(i + 1) * BLOCK_DV + dv];
+              d_next = D[j * C + i + 1];
+              s_next = small1[j * C + i + 1];
+            }
           }
           W0b[j * BLOCK_DV + dv] = acc;
         } else {
