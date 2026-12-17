@@ -263,8 +263,12 @@ __global__ void __launch_bounds__(256)
         // into KV_sh; every later block stages only rows 32-63 (rows 0-31
         // were prefetched into K2_sh by the previous block, hidden behind the
         // P-convert + P GEMM + O GEMM). Rows beyond k_valid are zeroed by the
-        // load_tile valid-row handling.
-        if (k_start == 0) {
+        // load_tile valid-row handling. K2 engages only for the single-chunk
+        // shapes (N_DCHUNKS == 1, D <= DW): the double-chunk D=256 shape would
+        // need a 32 x (D+4) tile (16.6KB, 67.0KB total, over the 64KB cap),
+        // and the D=256 faces (gemma/qwen35/nemotron) already clear 80%, so
+        // they keep the original full-load path.
+        if (k_start == 0 || N_DCHUNKS > 1) {
           load_tile<T, KV_PAD>(
               KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid,
               tid, NTHREADS);
@@ -287,13 +291,15 @@ __global__ void __launch_bounds__(256)
 
           for (int n = 0; n < N_TILES; n++) {
             frag_b_col k_frag;
-            // K2: the first block reads all four 16-row tiles from KV_sh;
-            // later blocks read tiles 0-1 (rows 0-31) from K2_sh and tiles
-            // 2-3 (rows 32-63) from KV_sh.
+            // K2: the first block (and the double-chunk D=256 shape) reads
+            // all four 16-row tiles from KV_sh; later single-chunk blocks
+            // read tiles 0-1 (rows 0-31) from K2_sh and tiles 2-3 (rows
+            // 32-63) from KV_sh at the 32-row offset.
             const T* k_row =
-                (k_start == 0) ? KV_sh + n * WT * KV_PAD
-                : (n < 2 ? K2_sh + n * WT * KV_PAD
-                         : KV_sh + (n - 2) * WT * KV_PAD);
+                (k_start == 0 || N_DCHUNKS > 1)
+                    ? KV_sh + n * WT * KV_PAD
+                    : (n < 2 ? K2_sh + n * WT * KV_PAD
+                            : KV_sh + 32 * KV_PAD + (n - 2) * WT * KV_PAD);
             rocwmma::load_matrix_sync(
                 k_frag, k_row + d * WT, KV_PAD);
             rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);
@@ -487,7 +493,7 @@ __global__ void __launch_bounds__(256)
     //      load_matrix_sync (a WMMA-unit read): the P-convert sync + the
     //      block-boundary syncs separate them, the class-fix flush at the
     //      K stage covers the final handoff.)
-    if (k_start + BLOCK_N < params.kL) {
+    if (N_DCHUNKS == 1 && k_start + BLOCK_N < params.kL) {
       const int k2_valid = min(32, params.kL - k_start - BLOCK_N);
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
