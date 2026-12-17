@@ -40,11 +40,16 @@ struct FAWmmaParams {
 // Helper: collaborative load from global to shared memory
 // Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
 // prevented the global-load pipelining (the per-load latency serialized the
-// pass - the 9.3K-cycle V stage). The 8B alignment holds: the row stride is
-// a multiple of 4 elements (256B/2048B class), the column offset is 4
-// elements (8B), and the LDS row stride (264B bf16 / 272B f32) is a multiple
-// of 8B. The thread-to-element mapping changes, the values do not
-// (bit-exact).
+// pass - the 9.3K-cycle V stage). The 8B vector path has explicit
+// preconditions (cloudy finding 1, 7a89200 audit): cols is a multiple of
+// 4 (full coverage - no un-loaded tail columns, no groups=0 divide-by-
+// zero), the row stride is a multiple of 4 elements (per-row global
+// addresses stay 8B-aligned), the base pointer is 8B-aligned (a sliced /
+// non-contiguous view is not guaranteed to be), and the LDS row stride
+// (STRIDE) is a multiple of 4 elements (LDS row offsets stay 8B-aligned).
+// Any precondition unmet falls back to the scalar per-element path (the
+// pre-7a89200 staging, safe for any shape). The thread-to-element mapping
+// changes, the values do not (bit-exact where the vector path engages).
 template <typename T, int STRIDE>
 __device__ void load_tile(
     T* __restrict__ dst,
@@ -56,15 +61,32 @@ __device__ void load_tile(
     int tid,
     int nthreads) {
   constexpr int VEC = 4;
-  const int groups = cols / VEC;
-  const int tpr = nthreads / groups;
-  const int cg = tid % groups;
-  const int r0 = tid / groups;
-  for (int r = r0; r < rows; r += tpr) {
-    const bool ok = (r < valid_rows);
-    uint2 v = ok ? *reinterpret_cast<const uint2*>(
-        &src_base[r * row_stride + cg * VEC]) : make_uint2(0, 0);
-    *reinterpret_cast<uint2*>(&dst[r * STRIDE + cg * VEC]) = v;
+  const bool vec_ok =
+      (cols >= VEC) && (cols % VEC == 0) && (row_stride % VEC == 0) &&
+      (reinterpret_cast<uintptr_t>(src_base) % 8 == 0) && (STRIDE % VEC == 0);
+  if (vec_ok) {
+    const int groups = cols / VEC;
+    const int tpr = nthreads / groups;
+    const int cg = tid % groups;
+    const int r0 = tid / groups;
+    for (int r = r0; r < rows; r += tpr) {
+      const bool ok = (r < valid_rows);
+      uint2 v = ok ? *reinterpret_cast<const uint2*>(
+          &src_base[r * row_stride + cg * VEC]) : make_uint2(0, 0);
+      *reinterpret_cast<uint2*>(&dst[r * STRIDE + cg * VEC]) = v;
+    }
+  } else {
+    const int total = rows * cols;
+    const int per_t = (total + nthreads - 1) / nthreads;
+    for (int i = 0; i < per_t; i++) {
+      int idx = i * nthreads + tid;
+      if (idx < total) {
+        int r = idx / cols;
+        int c = idx % cols;
+        dst[r * STRIDE + c] =
+            (r < valid_rows) ? src_base[r * row_stride + c] : static_cast<T>(0.0f);
+      }
+    }
   }
   // Zero padding columns
   const int pad = STRIDE - cols;
