@@ -924,6 +924,9 @@ inline dequant_cache_counter& dequant_cache_counters() {
   static dequant_cache_counter c;
   return c;
 }
+// W1 growth state (defined below, after the dump): forward declaration for
+// the exit dump (the effective cap is a named datum).
+inline size_t& dequant_cache_effective_cap();
 inline void dequant_cache_stats_dump() {
   const auto& c = dequant_cache_counters();
   std::fprintf(stderr,
