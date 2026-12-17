@@ -73,3 +73,21 @@ No single-bucket fix exists (section 3): candidates 1+2 together are the rest bu
 Face: phi4 (the churn census is on it, the biggest bucket). The minimal piece: a fused tile dequant feeding the GEMM for ONE weight class (the down_proj class: N=3072, K=4096, q8, one call per layer, 32 calls per prefill), the hard bar = BIT-EXACT vs the current dequant arm (the affine_dequantize + Cijk chain) on the 14-slice.
 
 SUMMATION-ORDER RISK (named BEFORE the build, per the order): the current dequant arm's GEMM is the rocBLAS Cijk kernel (the MT64x64x16/32 tile class); its dot-product accumulation order (the K-tile sequence + the FMA chain within the tile + the f32 accumulation rounding) is internal to rocBLAS and not a stable API. A fused tile-dequant GEMM that dequantizes a K-tile just-in-time and accumulates in its own tiling will, in general, sum in a DIFFERENT order - and under the precision rule a fusion that moves values (a silent rounding change) is a GATE QUESTION, not a merge. If the first random-shape A/B comparison (the fused probe vs the current chain on the down_proj shape, random q8 weights + a bf16 activation) is not bit-identical, the probe STOPS and reports - the next step is replicating the rocBLAS accumulation order exactly (the tile + the FMA chain), a bigger build.
+
+## 9. Probe result (the first A/B, 12-17): the 1024-block structure is bit-identical; the per-block FMA chain is the remaining risk
+
+The first A/B (no model involvement: random bf16 W [3072, 8192] + x, the down_proj shape class; the current arm's GEMM class = the full-K Cijk; the tile-sum variant = the f32 partials per K-tile + the f32 accumulation, the bf16 cast once at the end):
+
+| test | diff / 3072 | verdict |
+|---|---|---|
+| T=8192 (no split) | 0 | identical (trivial) |
+| T=1024 ascending f32 | 0 | BIT-IDENTICAL |
+| T=1024 DESCENDING f32 | 0 | BIT-IDENTICAL (the partial-sum order is invariant) |
+| T=512 | 1 | not identical |
+| T=2048 | 1 | not identical |
+| T=4096 | 1 | not identical |
+| T=1024 bf16 partials | 3070 | broken (the per-block rounding) |
+
+Reading: the rocBLAS full-K Cijk accumulation for K=8192 is structurally equivalent to EIGHT 1024-width K blocks with an f32 partial per block + a final f32 sum (order-invariant in this case). The naive fused staging (its own K-tile granularity: 512/2048/4096) is NOT bit-identical (1/3072 near-tie flips) - the named risk is confirmed at the K-split level. The 1024-block granularity is the identified order that preserves bit-exactness.
+
+Remaining risk (the next probe before any model-path change): a custom fused kernel's per-block FMA chain (the 1024-element dot product in the kernel's own micro-tile order) must replicate the rocBLAS per-block GEMM exactly - the T=1024 test used the rocBLAS per-block GEMM itself (structurally identical per-block computation); a custom per-block kernel is a new FMA-chain risk. If the custom per-block kernel is not bit-identical to the rocBLAS per-block GEMM at K=1024, the probe STOPS and reports (the gate question: the fusion that moves values). The dequant tile must use the existing affine_dequantize_packed formula (bit-identical by construction; the one-hot column probe is invalid for this - M=1 takes the GEMV path, not the dequant arm).
