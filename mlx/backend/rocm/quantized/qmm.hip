@@ -930,11 +930,54 @@ inline void dequant_cache_stats_dump() {
       "[qmm-dcache-stats] hits=%ld weak_drops=%ld weak_drop_bytes=%ld "
       "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
       "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
-      "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu\n",
+      "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu "
+      "effective_cap=%zu\n",
       c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
       c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
       c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
-      c.max_bytes_effective);
+      c.max_bytes_effective, dequant_cache_effective_cap());
+}
+
+// W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
+// 1/4-free-at-load default undersized the measured working set (the 6.00 GiB
+// cached set at the 8 GiB cap -> the 2.94 GiB default, hits=0, the churn;
+// the cap test 12-18: the LRU byte cap binds, the malloc-failure reclaim and
+// the weak-ref path are refuted on the counters). The effective default cap
+// grows with the observed insert set (the working set), up to the growth
+// bound (the 8 GiB pre-12-12 fixed default, the named constant; the t4090
+// audit: the measured cached set is 6.00 GiB, it fits). The env override
+// (0 = no cache) is fixed and never grows. Monotonic: once grown, the cap
+// stays grown (the HBM pressure class is bounded by the bound). Value-
+// neutral: the cap only decides which entries are retained; the dequant
+// computation is untouched (bit-exact).
+inline bool& dequant_cache_env_override() {
+  static bool e = false;
+  return e;
+}
+inline size_t& dequant_cache_growth_bound() {
+  static size_t b = 0;
+  return b;
+}
+inline size_t& dequant_cache_effective_cap() {
+  static size_t c = 0;
+  return c;
+}
+inline size_t dequant_cache_cap_active(size_t initial) {
+  if (dequant_cache_env_override())
+    return initial;
+  auto& eff = dequant_cache_effective_cap();
+  if (eff == 0)
+    eff = initial;
+  return eff;
+}
+inline void dequant_cache_cap_grow(size_t bytes, size_t initial) {
+  if (dequant_cache_env_override())
+    return;
+  auto& eff = dequant_cache_effective_cap();
+  if (eff == 0)
+    eff = initial;
+  if (bytes > eff && eff < dequant_cache_growth_bound())
+    eff = std::min(bytes, dequant_cache_growth_bound());
 }
 
 inline size_t dequant_cache_max_bytes() {
@@ -969,6 +1012,14 @@ inline size_t dequant_cache_max_bytes() {
     // Order A instrumentation: the effective cap (a named datum for the
     // fork report) + the one-time exit dump registration.
     dequant_cache_counters().max_bytes_effective = v;
+    // W1: the working-set-aware growth state - the env override stands as
+    // before (fixed, never grows); the default grows with the observed
+    // insert set, up to the 8 GiB bound (the pre-12-12 fixed default).
+    if (raw != nullptr && *raw != '\0') {
+      dequant_cache_env_override() = true;
+    } else {
+      dequant_cache_growth_bound() = 8ULL * 1024 * 1024 * 1024;
+    }
     std::atexit(dequant_cache_stats_dump);
     return v;
   }();
@@ -4206,13 +4257,14 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
                     entry_bytes,
                     lru.begin()});
             bytes += entry_bytes;
+            dequant_cache_cap_grow(bytes, cache_max_bytes);
             dequant_cache_counters().inserts++;
             dequant_cache_counters().insert_bytes += entry_bytes;
             if (bytes > dequant_cache_counters().cache_bytes_peak)
               dequant_cache_counters().cache_bytes_peak = bytes;
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > cache_max_bytes) {
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
@@ -4244,13 +4296,14 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             it->second.weight = w_dequant;
             it->second.bytes = entry_bytes;
             bytes += it->second.bytes;
+            dequant_cache_cap_grow(bytes, cache_max_bytes);
             dequant_cache_counters().reinserts++;
             if (bytes > dequant_cache_counters().cache_bytes_peak)
               dequant_cache_counters().cache_bytes_peak = bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > cache_max_bytes) {
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
