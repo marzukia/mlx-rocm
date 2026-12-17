@@ -38,6 +38,13 @@ struct FAWmmaParams {
 };
 
 // Helper: collaborative load from global to shared memory
+// Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
+// prevented the global-load pipelining (the per-load latency serialized the
+// pass - the 9.3K-cycle V stage). The 8B alignment holds: the row stride is
+// a multiple of 4 elements (256B/2048B class), the column offset is 4
+// elements (8B), and the LDS row stride (264B bf16 / 272B f32) is a multiple
+// of 8B. The thread-to-element mapping changes, the values do not
+// (bit-exact).
 template <typename T, int STRIDE>
 __device__ void load_tile(
     T* __restrict__ dst,
@@ -48,16 +55,16 @@ __device__ void load_tile(
     int valid_rows,
     int tid,
     int nthreads) {
-  const int total = rows * cols;
-  const int per_t = (total + nthreads - 1) / nthreads;
-  for (int i = 0; i < per_t; i++) {
-    int idx = i * nthreads + tid;
-    if (idx < total) {
-      int r = idx / cols;
-      int c = idx % cols;
-      dst[r * STRIDE + c] = (r < valid_rows) ?
-          src_base[r * row_stride + c] : static_cast<T>(0.0f);
-    }
+  constexpr int VEC = 4;
+  const int groups = cols / VEC;
+  const int tpr = nthreads / groups;
+  const int cg = tid % groups;
+  const int r0 = tid / groups;
+  for (int r = r0; r < rows; r += tpr) {
+    const bool ok = (r < valid_rows);
+    uint2 v = ok ? *reinterpret_cast<const uint2*>(
+        &src_base[r * row_stride + cg * VEC]) : make_uint2(0, 0);
+    *reinterpret_cast<uint2*>(&dst[r * STRIDE + cg * VEC]) = v;
   }
   // Zero padding columns
   const int pad = STRIDE - cols;
