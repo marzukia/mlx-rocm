@@ -425,6 +425,31 @@ static void free_rocm_buffer_cb(RocmBuffer* buf) {
   allocator().free_rocm_buffer(buf);
 }
 
+// Order A instrumentation (12-18, the cloudy relay): the malloc-failure
+// churn counters (cloudy: "no eviction counter exists = a named gap; add as
+// many as you can without touching values"). Instrumentation only: atomic
+// counters at the existing malloc-failure / reclaim sites + one stderr line
+// at process exit; no value path is touched (bit-exact by construction).
+static std::atomic<long> alloc_malloc_failures{0};
+static std::atomic<long> alloc_evict_freed_calls{0};
+static std::atomic<long> alloc_cache_reclaimed_bytes{0};
+static std::atomic<long> alloc_active_cache_peak{0};
+static void alloc_stats_dump() {
+  std::fprintf(stderr,
+      "[rocm-alloc-stats] malloc_failures=%ld evict_freed_calls=%ld "
+      "cache_reclaimed_bytes=%ld active_cache_peak=%ld\n",
+      (long)alloc_malloc_failures.load(),
+      (long)alloc_evict_freed_calls.load(),
+      (long)alloc_cache_reclaimed_bytes.load(),
+      (long)alloc_active_cache_peak.load());
+}
+static void alloc_stats_register() {
+  static std::atomic<bool> registered{false};
+  if (!registered.exchange(true)) {
+    std::atexit(alloc_stats_dump);
+  }
+}
+
 // CUDA: Buffer malloc(size) { return malloc_async(size, -1, nullptr); }
 Buffer RocmAllocator::malloc(size_t size) {
   if (!rocm_available()) {
@@ -443,6 +468,7 @@ Buffer RocmAllocator::malloc(size_t size) {
 
 // CUDA malloc_async — mirrored with hip names.
 Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
+  alloc_stats_register();
   if (decode_arena_.active && size > 0) {
     std::lock_guard lock(mutex_);
     if (RocmBuffer* b = arena_alloc(size)) {
@@ -536,8 +562,14 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
             static_cast<int64_t>(need) - static_cast<int64_t>(hbm_cap);
         if (over > 0 && get_cache_memory() > 0) {
           // free_ callback → free_rocm_buffer → hipFreeAsync when pool path.
+          size_t before = get_cache_memory();
           buffer_cache_.release_cached_buffers(static_cast<size_t>(over));
+          alloc_cache_reclaimed_bytes +=
+              static_cast<long>(before - get_cache_memory());
         }
+        int64_t active_cache = get_active_memory() + get_cache_memory();
+        if (active_cache > alloc_active_cache_peak.load())
+          alloc_active_cache_peak = active_cache;
       };
 
       lock.lock();
@@ -546,11 +578,15 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
 
       buf = try_device_alloc();
       if (!buf) {
+        alloc_malloc_failures++;
         lock.lock();
         size_t want = std::max(size * 2, size_t(1) << 30);
         if (get_cache_memory() > 0) {
+          size_t before = get_cache_memory();
           buffer_cache_.release_cached_buffers(
               std::min(want, get_cache_memory()));
+          alloc_cache_reclaimed_bytes +=
+              static_cast<long>(before - get_cache_memory());
         }
         if (size <= static_cast<size_t>(small_block_size)) {
           buf = scalar_pool_.malloc();
@@ -558,18 +594,25 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
         lock.unlock();
         if (!buf) {
           buf = try_device_alloc();
+          if (!buf) {
+            alloc_malloc_failures++;
+          }
         }
         if (!buf) {
           // Last-resort reclaim: release dequant cache entries whose source
           // weights were freed (model unload) before giving up. The evicted
           // buffers land in buffer_cache_ (recycle policy) - reclaim them to
           // the HBM cap so the freed bytes actually return to free HBM.
+          alloc_evict_freed_calls++;
           dequant_cache_evict_freed();
           lock.lock();
           reclaim(size);
           lock.unlock();
           if (!buf) {
             buf = try_device_alloc();
+            if (!buf) {
+              alloc_malloc_failures++;
+            }
           }
           if (!buf) {
             if (std::getenv("MLX_ROCM_MALLOC_DEBUG") != nullptr)

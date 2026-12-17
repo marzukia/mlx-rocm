@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <list>
 #include <map>
@@ -898,6 +899,44 @@ inline int dequant_cache_capacity() {
   return capacity;
 }
 
+// Order A instrumentation (12-18, the cloudy relay): the eviction mechanism
+// counters (cloudy: "no eviction counter exists = a named gap; add as many
+// as you can without touching values"). Instrumentation only: the counters
+// are incremented under the existing dequant_cache_mutex (the hot path) and
+// dumped once at process exit; no value path is touched (bit-exact by
+// construction).
+struct dequant_cache_counters {
+  long hits = 0;
+  long weak_drops = 0;
+  long weak_drop_bytes = 0;
+  long inserts = 0;
+  long insert_bytes = 0;
+  long reinserts = 0;
+  long lru_evictions = 0;
+  long lru_evict_bytes = 0;
+  long evict_freed_calls = 0;
+  long evict_freed_entries = 0;
+  long evict_freed_bytes = 0;
+  long cache_bytes_peak = 0;
+  size_t max_bytes_effective = 0;
+};
+inline dequant_cache_counters& dequant_cache_counters() {
+  static dequant_cache_counters c;
+  return c;
+}
+inline void dequant_cache_stats_dump() {
+  const auto& c = dequant_cache_counters();
+  std::fprintf(stderr,
+      "[qmm-dcache-stats] hits=%ld weak_drops=%ld weak_drop_bytes=%ld "
+      "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
+      "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
+      "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu\n",
+      c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
+      c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
+      c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
+      c.max_bytes_effective);
+}
+
 inline size_t dequant_cache_max_bytes() {
   // Named constants (leg 1, op order 12-11 scale-probe reframe; the 12-12 bar
   // splitter data): the fixed 8 GiB default churns on models whose
@@ -912,18 +951,26 @@ inline size_t dequant_cache_max_bytes() {
   static constexpr size_t DEQUANT_CACHE_FALLBACK_MAX_BYTES =
       8ULL * 1024ULL * 1024ULL * 1024ULL;
   static size_t max_bytes = []() {
+    size_t v;
     const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES");
     if (raw != nullptr && *raw != '\0') {
-      return parse_non_negative_size_t_env(
+      v = parse_non_negative_size_t_env(
           "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
           DEQUANT_CACHE_FALLBACK_MAX_BYTES);
-    }
-    size_t free = 0, total = 0;
-    if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
-      return free * DEQUANT_CACHE_HBM_FRACTION_NUM /
+    } else {
+      size_t free = 0, total = 0;
+      if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
+        v = free * DEQUANT_CACHE_HBM_FRACTION_NUM /
              DEQUANT_CACHE_HBM_FRACTION_DEN;
+      } else {
+        v = DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+      }
     }
-    return DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+    // Order A instrumentation: the effective cap (a named datum for the
+    // fork report) + the one-time exit dump registration.
+    dequant_cache_counters().max_bytes_effective = v;
+    std::atexit(dequant_cache_stats_dump);
+    return v;
   }();
   return max_bytes;
 }
@@ -1749,6 +1796,7 @@ namespace rocm {
 // Called by the allocator's malloc-failure reclaim; the cache path releases
 // its lock before any malloc, so no lock-order cycle.
 void dequant_cache_evict_freed() {
+  dequant_cache_counters().evict_freed_calls++;
   std::lock_guard<std::mutex> lock(dequant_cache_mutex());
   auto& cache = dequant_cache_map();
   static const bool dbg =
@@ -1778,6 +1826,8 @@ void dequant_cache_evict_freed() {
       bytes -= it->second.bytes;
       lru.erase(it->second.lru_it);
       evicted += it->second.bytes;
+      dequant_cache_counters().evict_freed_entries++;
+      dequant_cache_counters().evict_freed_bytes += it->second.bytes;
       it = cache.erase(it);
     } else {
       ++it;
@@ -4104,12 +4154,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         auto it = cache.find(key);
         if (it != cache.end() && it->second.weight.shape() == w_dequant_shape) {
           if (dequant_entry_sources_live(it->second)) {
+            dequant_cache_counters().hits++;
             lru.splice(lru.begin(), lru, it->second.lru_it);
             w_dequant = it->second.weight;
             cache_hit = true;
           } else {
             // Source weights were freed (model unload) - drop the entry now
             // instead of serving a stale buffer.
+            dequant_cache_counters().weak_drops++;
+            dequant_cache_counters().weak_drop_bytes += it->second.bytes;
             dequant_cached_bytes() -= it->second.bytes;
             lru.erase(it->second.lru_it);
             cache.erase(it);
@@ -4153,6 +4206,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
                     entry_bytes,
                     lru.begin()});
             bytes += entry_bytes;
+            dequant_cache_counters().inserts++;
+            dequant_cache_counters().insert_bytes += entry_bytes;
+            if (bytes > dequant_cache_counters().cache_bytes_peak)
+              dequant_cache_counters().cache_bytes_peak = bytes;
 
             while (static_cast<int>(cache.size()) > cache_cap ||
                    bytes > cache_max_bytes) {
@@ -4161,6 +4218,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               if (evict_it != cache.end()) {
                 bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
               }
               lru.pop_back();
             }
@@ -4184,6 +4244,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             it->second.weight = w_dequant;
             it->second.bytes = entry_bytes;
             bytes += it->second.bytes;
+            dequant_cache_counters().reinserts++;
+            if (bytes > dequant_cache_counters().cache_bytes_peak)
+              dequant_cache_counters().cache_bytes_peak = bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
             while (static_cast<int>(cache.size()) > cache_cap ||
@@ -4193,6 +4256,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               if (evict_it != cache.end()) {
                 bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
               }
               lru.pop_back();
             }
