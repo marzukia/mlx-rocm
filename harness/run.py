@@ -789,6 +789,26 @@ def runtime_info():
     except Exception:
         info["gpu_targets"] = []
     info["clock_policy"] = "as-ran (unlocked)"
+    # compiler flags: the build CMAKE_ARGS (the wheel's compiler config) as a
+    # named field (the profile-mismatch prevention, 12-17 gate change). build.sh
+    # writes .build-flags.txt at build time; the fallback is the queryable
+    # compiler state (hipcc version) if the file is absent. A profile-mismatch
+    # (the GEMM path differs between runs) is diagnosed from these, not assumed.
+    bf = Path(ROOT) / ".build-flags.txt"
+    if bf.exists():
+        info["compiler_flags"] = bf.read_text().strip()
+    else:
+        hv = try_run(["hipcc", "--version"])
+        info["compiler_flags"] = (
+            "queryable-only (build-flags absent): "
+            + (hv.splitlines()[0] if hv else "hipcc version unknown")
+        )
+    # profiler state: the ROCPROF_TRACER env + the resolved tracer (the
+    # profiler config is a named field, not assumed).
+    info["profiler_state"] = {
+        "ROCPROF_TRACER": os.environ.get("ROCPROF_TRACER", "unset"),
+        "tracer": _find_tracer() or "none",
+    }
     return info
 
 

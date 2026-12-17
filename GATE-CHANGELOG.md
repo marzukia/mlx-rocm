@@ -2,6 +2,13 @@
 
 Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
 
+## v1.11 profile-mismatch prevention + robust M generalization (12-17, the GEMM-delta finding follow-through)
+
+| change | cause |
+|---|---|
+| **The manifest block (harness/run.py runtime_info) now carries two named fields: `profiler_state` (the ROCPROF_TRACER env + the resolved tracer) and `compiler_flags` (the build CMAKE_ARGS, read from .build-flags.txt which scripts/build.sh writes at build time; the fallback is the queryable compiler state - the hipcc version - if the file is absent). The manifest already carried the build identity (repo_commit + loaded_libs_md5 + deps); the gap was that the profiler state + the compiler flags were not named fields, so a profile-mismatch (the GEMM path differs between runs) could not be diagnosed from the manifest. This is the prevention half of the profile-mismatch guard (PR #1082 / issue #1081). The run.py change is a gate change (run.py is a GATE_FILE) -> a re-lock is required at the next op tap (the lock is pending_op_tap).** | 12-17 gate change (prevention): "the manifest already carries build identity; the real gap is narrow (the profiler state + the compiler flags are not named fields) - a small amendment to the existing block" |
+| **The prefill choice map select (qmm.hip qmm_prefill_use_wmma) is now a nearest-M match, not an exact-match on M. For a query (M, N, K, bits), it finds the entry with the same (N, K, bits) and the nearest M, bounded by a threshold (T=128 tokens: covers realistic prompt-length shifts, avoids a far-off M using an invalid verdict). An exact match (distance 0) is preferred; a within-threshold match uses the nearest entry; otherwise the 2.1 static policy (WMMA). The WMMA-vs-dequant choice is a per-(N, K, bits) property that is stable across M (the GEMM perf is ~linear in M), so the nearest-M verdict is valid. This generalizes the map on M (cloudy 12-17 flag 2): the exact-match on M is a design fragility - any future prompt-length shift (979, 980, a different prompt) misses again and silently falls back to the slowest arm. The wheel change (qmm.hip) requires a rebuild + verification (0 map misses at a shifted M).** | cloudy 12-17 flag 2: "the exact-match on M is a design fragility, not just a one-off miss" |
+
 ## v1.10 prefill choice map M=978/1022/1079 blocks (12-17, the GEMM-delta finding, cloudy verification + flags)
 
 | change | cause |

@@ -3724,9 +3724,35 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
+  // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
+  // exact-match on M is a design fragility - any prompt-length shift (979,
+  // 980, a different prompt) misses and silently falls back to the WMMA policy
+  // (the slowest arm). For a query (M, N, K, bits), find the entry with the
+  // same (N, K, bits) and the nearest M, bounded by a threshold (T=128 tokens:
+  // covers realistic prompt-length shifts, avoids a far-off M using an invalid
+  // verdict). The WMMA-vs-dequant choice is a per-(N, K, bits) property that is
+  // stable across M (the GEMM perf is ~linear in M), so the nearest-M verdict
+  // is valid. An exact match (distance 0) is preferred; a within-threshold
+  // match uses the nearest entry; otherwise the 2.1 static policy (WMMA).
+  const int T = 128;
+  int best_m = -1;
+  bool best_wmma = true;
+  int best_dist = 1 << 28; // sentinel: larger than any realistic M
   for (const auto& c : kQmmPrefillChoiceMap)
-    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits)
-      return c.wmma;
+    if (c.n == N && c.k == K && c.bits == bits) {
+      int dist = std::abs(c.m - Mrun);
+      if (dist < best_dist) {
+        best_dist = dist;
+        best_m = c.m;
+        best_wmma = c.wmma;
+      }
+    }
+  if (best_m != -1 && best_dist <= T) {
+    if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+      std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s (nearest-M %d, dist %d)\n",
+                   Mrun, N, K, bits, best_wmma ? "WMMA" : "DEQUANT", best_m, best_dist);
+    return best_wmma;
+  }
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
     std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> WMMA (map miss, 2.1 policy)\n",
                  Mrun, N, K, bits);

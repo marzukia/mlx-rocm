@@ -24,6 +24,10 @@ if [ -d /opt/rocm/lib/cmake ]; then
   CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_PREFIX_PATH=/opt/rocm"
 fi
 
+# Record the build compiler flags for the manifest (the profile-mismatch
+# prevention: the wheel's compiler config is a named field, not assumed).
+printf '%s\n' "$CMAKE_ARGS" > "$ROOT/.build-flags.txt"
+
 CMAKE_ARGS="$CMAKE_ARGS" \
 CMAKE_BUILD_PARALLEL_LEVEL=$JOBS \
 "$UV" pip install --python "$VENV/bin/python" --no-build-isolation --quiet "$ROOT"
