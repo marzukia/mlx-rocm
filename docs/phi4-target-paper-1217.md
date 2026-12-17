@@ -95,3 +95,19 @@ Remaining risk (the next probe before any model-path change): a custom fused ker
 ## 10. The fused-kernel ceiling (the non-negotiable datum, before A or B)
 
 The fused kernel's ceiling from the banked numbers: the dequant arm 61.4 ms (the probe GEMM bucket, 26% of the 240.5 ms wall) vs the reference's 101.8 ms for the WHOLE job - fusion cannot mathematically exceed ~1.6x on phi4 alone; if the custom GEMM also underperforms Cijk, less. The reference's per-bucket GEMM cost is not banked (the anchor table carries totals only) - the ~1.6x is the ceiling estimate from the total ratio, recorded as the ceiling of THIS bucket (the other buckets keep their own items). This bound decides whether A/B is worth the campaign at all: the op's bar is structural multiples, and 1.6x is the ceiling of the GEMM bucket.
+
+## 11. A-test result (12-17): A is DEAD - the per-block FMA chain is not reproducible
+
+The A test (before any fused kernel, per the order): the hand-written 1024-block dot in the natural micro-tile order vs one rocBLAS 1024-block call (random bf16 W [3072, 1024] + x, the f32 partial, the same 3072-element diff bar):
+
+| variant | structure | bit-identical / 3072 |
+|---|---|---|
+| V0 | single sequential FMA chain over all K | 425 |
+| V1 | 16-chunks, sequential FMA within chunk | 425 |
+| V2 | 16-chunks, 2-deep FMA tree within chunk | 563 |
+| V3 | 32-chunks, sequential | 425 |
+| V4 | 64-chunks, sequential | 425 |
+
+None of the natural orderings reproduces the rocBLAS internal 1024-block FMA tree (the bar is 3072/3072; the best variant is 563/3072 = 18%). A is DEAD. The reason, recorded per the order: chasing the hidden tree is fragile - a rocBLAS version bump silently breaks the pins (the per-block order is an internal codegen property, not a stable API; the 1024-block structural match found in section 9 holds only while the rocBLAS kernel for this shape class is byte-stable).
+
+Decision fork consequence: B activates - the PIN-RESTAGE gate question for the op (the one-line ask): fusion is worth up to ~2x on the worst face (phi4), cost = accepted new deterministic value class (the fused kernel's FMA order is not bit-identical to the current arm; the token stream moves to a new deterministic class). The frozen stamp then needs its one re-capture (the pin re-stage, the op merge act); the gate rule itself is untouched. Do not build on B without the op's yes. The no-cache pre-test is RETIRED (the section 10 arithmetic kills it cheaper than a run).
