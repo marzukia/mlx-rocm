@@ -426,7 +426,13 @@ __global__ void __launch_bounds__(256)
               for (int c = 0; c < WT; c++)
                 o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
           }
-          __syncthreads();
+          // The scalar RMW above writes LDS; the load_matrix_sync below is a
+          // WMMA-unit read. A plain __syncthreads() does not flush the
+          // scalar-to-matrix-unit visibility (the same requirement the S-store
+          // flush above documents in the opposite direction): the rescale
+          // readout was timing-dependent (the pin-class vs 67/478-class
+          // divergence, RCA 12-17). The workgroup sync carries the flush.
+          rocwmma::synchronize_workgroup();
 
           if (in_pair) {
             for (int t = 0; t < tn; t++)
