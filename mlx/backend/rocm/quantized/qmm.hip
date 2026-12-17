@@ -905,7 +905,7 @@ inline int dequant_cache_capacity() {
 // are incremented under the existing dequant_cache_mutex (the hot path) and
 // dumped once at process exit; no value path is touched (bit-exact by
 // construction).
-struct dequant_cache_counters {
+struct dequant_cache_counter {
   long hits = 0;
   long weak_drops = 0;
   long weak_drop_bytes = 0;
@@ -920,8 +920,8 @@ struct dequant_cache_counters {
   long cache_bytes_peak = 0;
   size_t max_bytes_effective = 0;
 };
-inline dequant_cache_counters& dequant_cache_counters() {
-  static dequant_cache_counters c;
+inline dequant_cache_counter& dequant_cache_counters() {
+  static dequant_cache_counter c;
   return c;
 }
 inline void dequant_cache_stats_dump() {
