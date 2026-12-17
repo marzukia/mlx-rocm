@@ -1,0 +1,75 @@
+# Phi-4-mini target paper (12-17, the battery branch 63a66fb class)
+
+Box neon (RX 9070 XT, 16 GB HBM), wheel class fa1459c (the 6ee9bc0 tree, the qmm.hip identical to fa1459c). Every number below carries its report line (the battery GATE2 / the probe / the shim census / the serialized trace); the instrument caveats are in section 7. The drop link (drop.junkyard.sh/e1fa27d07b75463b5b86b2af.html) is transport only - this file is the record (the standing rule: evidence lives in the repo; the eventual PR carries it).
+
+## 1. Status (the anchor-relative position)
+
+| quantity | value | % of anchor | report line |
+|---|---|---|---|
+| prefill wall (battery GATE2, med3, 8-warm) | 216.7 ms (4513.8 tok/s, 978 tok) | 47.0% of 9609.1 | battery GATE-PARITY phi4-mini (the 11:48Z run) |
+| decode (battery GATE2) | 72.83 tok/s | 65.2% of 111.7 | same line |
+| probe total (8-warm, med3) | 240.5 ms (4067 tok/s) | 42.3% of 9609.1 | /tmp/xcheck-probe8.log (13:43Z) |
+
+The probe total runs 10.5% above the battery wall at matched warmup (warmup/clock state; the split is stable across runs: 239.3 / 240.5 ms). The 10.5% offset stays named on every use.
+
+## 2. Bucket split (probe absolute buckets; the unserialized cross-check)
+
+| bucket | probe ms | % of probe total | method |
+|---|---|---|---|
+| attention (the SDPA flash, 32 layers) | 43.1 | 17.9% | plain functional, per-layer med3 (1.35 ms/layer) |
+| GEMM projections (the dequant arm: per-call materialization + the Cijk dense GEMM) | 62.7 | 26.1% | plain functional, the model own linears (qkv 3.8 / o 2.5 / gate_up 11.0 / down 9.0 %) |
+| rest (residual at the battery wall 216.7 ms) | 110.9 | 51.2% | 216.7 - 43.1 - 62.7 (the probe-absolute rest is 134.7 ms = 55.9% at the probe total) |
+
+The unserialized (shim) census confirms the bucket structure: the steady-state dispatch count is flat across 5 windows (520 each), and the copy/materialize class (44% of counted dispatches) is present in every steady-state prefill (section 5).
+
+## 3. Deletion tests (the shape the op reads), probe absolute buckets (total 240.5 ms) vs the reference 101.8 ms
+
+| test | wall | % of reference |
+|---|---|---|
+| rest gone | 106.1 ms | 96.0% |
+| attn gone | 197.4 ms | 51.6% |
+| gemm gone | 177.5 ms | 57.4% |
+| all at reference | 101.8 ms | 100% |
+
+NO single-bucket fix: the rest bucket fully gone lands at 96.0% of the reference (just short); every other single-bucket deletion lands at 51-57%. Reaching the anchor requires the rest bucket (56%) AND the GEMM bucket (26%) to move toward the reference per-bucket cost simultaneously.
+
+## 4. Rest-bucket profile (lever a)
+
+| rest component | share of rest | report line |
+|---|---|---|
+| the copy/materialize chains (copy_gg_byval 72% + copy_g_byval 11% + copy_s/gather/copyBuffer 8%) | 83% | the serialized kernel trace (the distortion caveat, section 7) |
+| norm + rope + kv-cache write (rms_norm, rope_freqs, slice_update_op) | 7% | same |
+| fused activation (CV2ISigmoid class) | 6% | same |
+
+## 5. The churn discriminator (order 1): per-prefill re-materialization, structural
+
+The steady-state dispatch census (the shim, unserialized, launch counts only) vs the cold first prefill:
+
+| class | cold (first prefill after load) | warm (steady, 5 windows) |
+|---|---|---|
+| total counted dispatches | 537 | 520 (flat across 5) |
+| copy/materialize class (affine_dequantize 129 + copy_g_byval 96 + copy_v 1 + gather 3) | 231 | 229 (flat) |
+| affine_dequantize_packed (one per quantized linear, 128 projections + lm_head) | 130 | 129 (flat) |
+
+Verdict: the dequant cache does NOT retain the materialized weights across prefills (the steady-state count is the cold count: 129/129 re-materialized every prefill). This is not a load-time leak (the one-shot float-Multiply kernel: 15 cold, 0 warm, is the only load-time entry). The root-cause hypothesis: the model is 3.9 GB q8 on disk (the 3.8B-param class, verified on disk); the dequantized working set is ~7.8 GB bf16, which exceeds the HBM/4 cap (4 GB) - so the LRU cannot hold it and churns every prefill. The observed FULL re-materialization (129/129, not the ~72 a 4 GB retention of a 7.8 GB set would leave) points to the malloc-failure reclaim under HBM pressure (3.9 + 7.8 + activations + KV approaching the 16 GB HBM) or the weak-source-ref eviction path (the dequant_cache_evict_freed class in the cache code). The dequant cache carries no readable eviction counter; the launch census is the evidence. The op arithmetic (cloudy ruling 12-17): the materialize-everything design does not fit on the 16 GB card - the cache-size knob is dead-on-arrival (an infinite cache still churns at HBM pressure); fusion is mandatory, not optional; the no-cache pre-test is RETIRED (the arithmetic kills it cheaper than a run).
+
+## 6. Named structural candidates (in order)
+
+1. The materialization strategy (the rest bucket, 56%): just-in-time/tile dequantization fused into the GEMM prologue (the WMMA-class reading of the quantized weights directly - the WMMA GEMM is 4.6-5.7x slower, so the research question is the hybrid: the dequant arm without the full materialization), or the HBM headroom class (a smaller model quant for the 16 GB card).
+2. The copy_gg_byval chain (72% of the rest in the serialized trace; raw-HSA-launched, outside the counted API).
+3. Attention (17.9%): the SDPA flash PV-accumulation class is ~49% of the kernel (the FAPHASE phase split at qL=977; the instrument caveat in section 7).
+
+No single-bucket fix exists (section 3): candidates 1+2 together are the rest bucket; candidate 3 is the attention bucket; the GEMM bucket (26%) needs the reference per-bucket cost to be measured (not in the banked anchors - the anchor table carries totals only).
+
+## 7. Instrument caveats (named on every use)
+
+- The kernel-durations instrument (rocprofv3 --kernel-trace) is INVALID on this box for the SDPA flash kernel: the traced wall 2.074 s vs the plain 0.2405 s (8.6x), the SDPA per-dispatch 57.9 ms vs 1.35 ms (43x), the GEMM Cijk per-dispatch consistent (~1x). The 12-12 decomp data is void (fleet mem 802). The serialized-trace proportions are banked with this caveat.
+- The FA_PROFILE device-cycle machinery works (the FAPHASE per-phase counters) but the dbg buffer accumulation is unstable (flat stretches, non-monotonic diffs) - the phase split (relative) is informative, the absolute is not.
+- The shim dispatch count is a LOWER BOUND: the Cijk (rocBLAS) GEMM and the copy_gg_byval launches bypass the intercepted API (the raw HSA path) - the true per-prefill dispatch total is 520 + the uncounted class.
+- The probe total runs 10.5% above the battery wall (warmup/clock state); the split is stable across runs.
+
+## 8. Build probe (cloudy order 2, 12-17): fused tile dequant for one weight class
+
+Face: phi4 (the churn census is on it, the biggest bucket). The minimal piece: a fused tile dequant feeding the GEMM for ONE weight class (the down_proj class: N=3072, K=4096, q8, one call per layer, 32 calls per prefill), the hard bar = BIT-EXACT vs the current dequant arm (the affine_dequantize + Cijk chain) on the 14-slice.
+
+SUMMATION-ORDER RISK (named BEFORE the build, per the order): the current dequant arm's GEMM is the rocBLAS Cijk kernel (the MT64x64x16/32 tile class); its dot-product accumulation order (the K-tile sequence + the FMA chain within the tile + the f32 accumulation rounding) is internal to rocBLAS and not a stable API. A fused tile-dequant GEMM that dequantizes a K-tile just-in-time and accumulates in its own tiling will, in general, sum in a DIFFERENT order - and under the precision rule a fusion that moves values (a silent rounding change) is a GATE QUESTION, not a merge. If the first random-shape A/B comparison (the fused probe vs the current chain on the down_proj shape, random q8 weights + a bf16 activation) is not bit-identical, the probe STOPS and reports - the next step is replicating the rocBLAS accumulation order exactly (the tile + the FMA chain), a bigger build.
