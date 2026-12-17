@@ -218,7 +218,11 @@ __global__ void __launch_bounds__(256)
         Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
         NTHREADS);
   }
-  __syncthreads();
+  // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
+  // S-GEMM load_matrix_sync (a WMMA-unit read); the workgroup sync carries the
+  // scalar-to-matrix-unit flush (the same requirement the rescale readout fix
+  // applied at its site).
+  rocwmma::synchronize_workgroup();
 
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
@@ -253,7 +257,10 @@ __global__ void __launch_bounds__(256)
         load_tile<T, KV_PAD>(
             KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
-        __syncthreads();
+        // Class fix (the RCA 12-17 site audit): the K_sh scalar write is read
+        // by the k_frag load_matrix_sync (a WMMA-unit read); the workgroup
+        // sync carries the scalar-to-matrix-unit flush.
+        rocwmma::synchronize_workgroup();
 
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
@@ -473,7 +480,10 @@ __global__ void __launch_bounds__(256)
           KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
       }
     }
-    __syncthreads();
+    // Class fix (the RCA 12-17 site audit): the P_sh scalar write is read by
+    // the p_frag load_matrix_sync (a WMMA-unit read); the workgroup sync
+    // carries the scalar-to-matrix-unit flush.
+    rocwmma::synchronize_workgroup();
     pend(5);
     pbegin();
 
@@ -494,7 +504,10 @@ __global__ void __launch_bounds__(256)
         load_tile<T, KV_PAD>(
             V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
-        __syncthreads();
+        // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
+        // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+        // sync carries the scalar-to-matrix-unit flush.
+        rocwmma::synchronize_workgroup();
 
         for (int dl = 0; dl < DW_TILES; dl++) {
           const int dglobal = dc * DW_TILES + dl;
