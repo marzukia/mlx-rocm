@@ -108,6 +108,20 @@ The A test (before any fused kernel, per the order): the hand-written 1024-block
 | V3 | 32-chunks, sequential | 425 |
 | V4 | 64-chunks, sequential | 425 |
 
-None of the natural orderings reproduces the rocBLAS internal 1024-block FMA tree (the bar is 3072/3072; the best variant is 563/3072 = 18%). A is DEAD. The reason, recorded per the order: chasing the hidden tree is fragile - a rocBLAS version bump silently breaks the pins (the per-block order is an internal codegen property, not a stable API; the 1024-block structural match found in section 9 holds only while the rocBLAS kernel for this shape class is byte-stable).
+None of the natural orderings reproduces the rocBLAS internal 1024-block FMA tree (the bar is 3072/3072; the best variant is 563/3072 = 18%). A is DEAD. The fragility argument, stated both-sided (cloudy correction 12-17): (a) the SHARED fragility, an argument FOR B, not merely against A: today's pins ALREADY embed the hidden tree - every stored answer is rocBLAS-codegen-dependent, so a rocBLAS version bump can break the pins whether A exists or not; B (make the tree OURS, explicit, recorded in our kernel) removes that shared exposure. (b) the A-SPECIFIC fragility, correctly stated: a hand-reproducer silently flips values at a library upgrade; its mitigation is the wheel-md5 / build-fingerprint already carried in the run manifest (the loaded_libs_md5 + compiler_flags fields, the v1.11/v1.12 prevention block) - the manifest names the exact build the outputs came from, so a flip is detected, not silent.
 
 Decision fork consequence: B activates - the PIN-RESTAGE gate question for the op (the one-line ask): fusion is worth up to ~2x on the worst face (phi4), cost = accepted new deterministic value class (the fused kernel's FMA order is not bit-identical to the current arm; the token stream moves to a new deterministic class). The frozen stamp then needs its one re-capture (the pin re-stage, the op merge act); the gate rule itself is untouched. Do not build on B without the op's yes. The no-cache pre-test is RETIRED (the section 10 arithmetic kills it cheaper than a run).
+
+B re-capture scope, stated plainly: B moves the streams on EVERY face using quantized linears (all 7 faces - the quantized GEMM is shared by every face's projections), so the re-capture is the FULL sheet, ONCE, after the fused build passes its determinism bar (>= 10 repeats bit-identical + rebuild reproducible) - never before.
+
+## 12. Build green-light shape (recorded so there is no round trip if the op says yes)
+
+Scope: fused tile dequant, ONE weight class (the down_proj probed class: N=3072, K=8192, q8, group 64 - one call per layer, 32 calls per prefill), phi4 (the churn census face, the biggest bucket). The fused kernel: the 1024-block K structure (section 9: the identified order that preserves the current arm's block decomposition), per-block dequant via the existing affine_dequantize_packed formula (bit-identical by construction), the per-block GEMM in the kernel's own FMA order (the section 11 result: NOT bit-identical to the rocBLAS per-block tree - the value class moves), the f32 partial per block + final f32 sum, one bf16 cast.
+
+Gates (all four, in order):
+1. The determinism bar: >= 10 repeats bit-identical + rebuild reproducible (the wheel-md5/build-fingerprint in the manifest names the build).
+2. A/B vs the current arm with the stream delta RECORDED NOT MATCHED: the 67/478-class knife-edge flips are expected, sized, and banked (the delta is the banked record, not a failure).
+3. The face number at the battery (the 14-slice class, the prefill wall + the stream delta vs the current arm).
+4. The ceiling claim verified or eaten: if fusion delivers under ~1.4x on phi4, say so as a stated miss (the section 10 ceiling is ~1.6x; the gate is the measured number, not the claim).
+
+DO NOT BUILD until the op answers (the B gate question, the one-line ask posted 12-17). The answer arrives in the op's channel; cloudy relays same-turn.
