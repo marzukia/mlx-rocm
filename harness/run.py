@@ -310,6 +310,38 @@ def chat_closed_ids(tokenizer, text, target_len):
     return list(ids), seg
 
 
+def pin_provenance():
+    """Build provenance recorded into the pin at set time (v1.12 prevention).
+    The pin is only as trustworthy as the build that produced it: the
+    04:34:50 pin-vintage defect (staged without provenance, never reproduced
+    by any subsequent build - the deterministic signature, leg 4) is
+    diagnosed from these fields, not assumed."""
+    sha, dirty = git_state()
+    wheel = "unknown"
+    try:
+        import site
+
+        for sp in site.getsitepackages():
+            for d in sorted(Path(sp).glob("mlx-*.dist-info")):
+                wheel = d.name[: -len(".dist-info")]
+    except Exception:
+        pass
+    rocm = "unknown"
+    for f in ("/opt/rocm/rocm_version.txt", "/opt/rocm/.info/version"):
+        p = Path(f)
+        if p.exists():
+            rocm = p.read_text().strip()
+            break
+    return {
+        "set_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "repo_commit": sha,
+        "repo_dirty": dirty,
+        "mlx_wheel": wheel,
+        "venv": sys.executable,
+        "rocm_version": rocm,
+    }
+
+
 def gate1(
     model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None
 ):
@@ -350,6 +382,7 @@ def gate1(
                         "prompt_sha": prompt_sha,
                         "prompt_form": prompt_form,
                         "op_approval": os.environ.get("OP_APPROVAL", ""),
+                        "provenance": pin_provenance(),
                         "tokens": stream,
                     },
                     indent=0,
@@ -799,9 +832,8 @@ def runtime_info():
         info["compiler_flags"] = bf.read_text().strip()
     else:
         hv = try_run(["hipcc", "--version"])
-        info["compiler_flags"] = (
-            "queryable-only (build-flags absent): "
-            + (hv.splitlines()[0] if hv else "hipcc version unknown")
+        info["compiler_flags"] = "queryable-only (build-flags absent): " + (
+            hv.splitlines()[0] if hv else "hipcc version unknown"
         )
     # profiler state: the ROCPROF_TRACER env + the resolved tracer (the
     # profiler config is a named field, not assumed).
