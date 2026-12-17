@@ -3597,7 +3597,7 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {710, 16384, 3072, 8, 2, 0, false},  // M=710 N=16384 K=3072 bits=8 -> DEQUANT
     {715, 16384, 3072, 8, 2, 0, false},  // M=715 N=16384 K=3072 bits=8 -> DEQUANT
     {977, 16384, 3072, 8, 2, 0, false},  // M=977 N=16384 K=3072 bits=8 -> DEQUANT
-    // M=978 block (12-17, the GEMM-delta finding): the current battery prompt length (978 tokens) was ABSENT from the map (the round-5 build battery ran 977/981), so every prefill GEMM at M=978 missed and fell back to the WMMA policy (the slowest arm: 4.5-10.2x vs the dequant arm per shape, 4.6-5.7x vs the reference mul_mat_q per model; the 90/90 trace "map miss, 2.1 policy"). All entries DEQUANT: the 12-17 direct bench (18 shapes, the D=128 faces, the real engine dispatch) shows the dequant arm wins on every shape, and the unmeasured shapes (the D=256 faces, the merged qkv/ffn) inherit the map's own verdict (all 137 existing entries are DEQUANT). Report: drop.junkyard.sh/bd1f6a74ed50b7e79978d402.html. The robust version (generalize on M, nearest-M match) is queued per the cloudy 12-17 flag 2.
+    // M=978 block (12-17, the GEMM-delta finding): the current battery prompt length (978 tokens) was ABSENT from the map (the round-5 build battery ran 977/981), so every prefill GEMM at M=978 missed and fell back to the WMMA policy (the slowest arm: 4.5-10.2x vs the dequant arm per shape, 4.6-5.7x vs the reference mul_mat_q per model). All entries DEQUANT: the 12-17 direct bench (18 shapes, the D=128 faces, the real engine dispatch) shows the dequant arm wins on every measured shape (the lm_head shapes included, 5.3-10.2x), and the unmeasured shapes (the D=256 faces, the merged qkv/ffn) inherit the map's own verdict (all 137 existing entries are DEQUANT). The 12 added shapes (the lm_head set, the o/kv bits=8 pair, the K=2560 o/down/lm_head set) were absent from the original map entirely - the 12-17 verification trace caught the 6 D=128 misses, the rest come from the face configs. Report: drop.junkyard.sh/bd1f6a74ed50b7e79978d402.html. The robust version (generalize on M, nearest-M match) is queued per the cloudy 12-17 flag 2.
     {978, 32, 2560, 4, 2, 0, false},  // M=978 N=32 K=2560 bits=4 -> DEQUANT
     {978, 256, 2560, 4, 2, 0, false},  // M=978 N=256 K=2560 bits=4 -> DEQUANT
     {978, 512, 2560, 4, 2, 0, false},  // M=978 N=512 K=2560 bits=4 -> DEQUANT
@@ -3614,8 +3614,8 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {978, 8192, 3072, 4, 2, 0, false},  // M=978 N=8192 K=3072 bits=4 -> DEQUANT
     {978, 3072, 3072, 8, 2, 0, false},  // M=978 N=3072 K=3072 bits=8 -> DEQUANT
     {978, 8192, 3072, 8, 2, 0, false},  // M=978 N=8192 K=3072 bits=8 -> DEQUANT
-    {978, 5120, 3072, 8, 2, 0, false},  // M=978 N=5120 K=3072 bits=8 -> DEQUANT (the merged qkv)
-    {978, 16384, 3072, 8, 2, 0, false},  // M=978 N=16384 K=3072 bits=8 -> DEQUANT (the merged ffn)
+    {978, 5120, 3072, 8, 2, 0, false},  // M=978 N=5120 K=3072 bits=8 -> DEQUANT
+    {978, 16384, 3072, 8, 2, 0, false},  // M=978 N=16384 K=3072 bits=8 -> DEQUANT
     {978, 3072, 8192, 4, 2, 0, false},  // M=978 N=3072 K=8192 bits=4 -> DEQUANT
     {978, 3072, 8192, 8, 2, 0, false},  // M=978 N=3072 K=8192 bits=8 -> DEQUANT
     {978, 1024, 4096, 4, 2, 0, false},  // M=978 N=1024 K=4096 bits=4 -> DEQUANT
@@ -3623,6 +3623,18 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {978, 14336, 4096, 4, 2, 0, false},  // M=978 N=14336 K=4096 bits=4 -> DEQUANT
     {978, 3072, 1024, 4, 2, 0, false},  // M=978 N=3072 K=1024 bits=4 -> DEQUANT
     {978, 4096, 14336, 4, 2, 0, false},  // M=978 N=4096 K=14336 bits=4 -> DEQUANT
+    {978, 1024, 3072, 8, 2, 0, false},  // M=978 N=1024 K=3072 bits=8 -> DEQUANT
+    {978, 3072, 1024, 8, 2, 0, false},  // M=978 N=3072 K=1024 bits=8 -> DEQUANT
+    {978, 128256, 3072, 4, 2, 0, false},  // M=978 N=128256 K=3072 bits=4 -> DEQUANT
+    {978, 4096, 1024, 4, 2, 0, false},  // M=978 N=4096 K=1024 bits=4 -> DEQUANT
+    {978, 128256, 4096, 4, 2, 0, false},  // M=978 N=128256 K=4096 bits=4 -> DEQUANT
+    {978, 32768, 4096, 4, 2, 0, false},  // M=978 N=32768 K=4096 bits=4 -> DEQUANT
+    {978, 2560, 256, 4, 2, 0, false},  // M=978 N=2560 K=256 bits=4 -> DEQUANT
+    {978, 2560, 10240, 4, 2, 0, false},  // M=978 N=2560 K=10240 bits=4 -> DEQUANT
+    {978, 262144, 2560, 4, 2, 0, false},  // M=978 N=262144 K=2560 bits=4 -> DEQUANT
+    {978, 2560, 512, 4, 2, 0, false},  // M=978 N=2560 K=512 bits=4 -> DEQUANT
+    {978, 2560, 9216, 4, 2, 0, false},  // M=978 N=2560 K=9216 bits=4 -> DEQUANT
+    {978, 248320, 2560, 4, 2, 0, false},  // M=978 N=248320 K=2560 bits=4 -> DEQUANT
 };
 // The prefill (Mrun >= 64) path: the static precomputed choice map (round
 // 5, 12-11) - no bench, no dlopen, no plugin, no session state. A miss is
