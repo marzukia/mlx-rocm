@@ -2,6 +2,13 @@
 
 Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
 
+## v1.10 prefill choice map M=978 block (12-17, the GEMM-delta finding, cloudy verification + flags)
+
+| change | cause |
+|---|---|
+| **The M=978 block in the prefill choice map (07681d5): 25 entries covering the map's full shape space, all DEQUANT. The current battery prompt length (978) was ABSENT from the round-5 map (built for 977/981) -> every prefill GEMM at M=978 missed -> the WMMA policy (the slowest arm). The 12-17 GEMM-delta bench: the WMMA arm is 4.6-5.7x slower than the reference mul_mat_q per model (llama32 578 vs 126 ms, phi4 423 vs 74, mistral 712 vs 147) and 4.5-10.2x slower than our own dequant arm per shape (worst phi4 lm_head 88.9 vs 8.7 ms); the dequant arm matches or beats the reference (0.65-1.03, 2 of 3 faces faster) with none of its structural features (no fused GLU, no stream-K: the structural part ~0x); the precision part (Q8_1 + weight quant) = 7.1-9.3x (the reference R1 vs R2). The OUTPUT CHANGES at M=978 (WMMA -> dequant GEMM class) -> the pins drift -> a re-stamp is required under the current gate (the 2-2.5x prefill win; the gate change is the alternative per the op trade-off ask). Report: drop.junkyard.sh/bd1f6a74ed50b7e79978d402.html** | cloudy 12-17 (verified against the map in the code): "The fix itself: add the M=978 entries to the map (the benchmark table is the input), NOT change the global miss fallback to dequant - the WMMA fallback is the pin-compatible arm" |
+| **The robust version is QUEUED (not in 07681d5): generalize the map on M (a threshold or a nearest-M match), not exact-match - any future prompt-length shift (979, 980, a different prompt) misses again and silently falls back to the slowest arm** | cloudy 12-17 flag 2: "the exact-match on M is a design fragility, not just a one-off miss" |
+
 ## v1.9 llama.cpp MTP reference in every report (op order 12-14, via cloudy relay: "get the llama.cpp MTP reference numbers (the GPU run) into the gauntlet; start reworking the gate")
 
 | change | cause |
