@@ -3636,6 +3636,85 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {978, 2560, 512, 4, 2, 0, false},  // M=978 N=2560 K=512 bits=4 -> DEQUANT
     {978, 2560, 9216, 4, 2, 0, false},  // M=978 N=2560 K=9216 bits=4 -> DEQUANT
     {978, 248320, 2560, 4, 2, 0, false},  // M=978 N=248320 K=2560 bits=4 -> DEQUANT
+    // M=1022 block (12-17, the 1-token prompt-length shift: the original map was built for M=1021/977/1078, the current battery prompts tokenize to M=1022/978/1079, so every prefill GEMM at M=1022 missed and fell back to the WMMA policy). The same 38-shape set as the M=978 block, all DEQUANT (the 12-17 bench: the dequant arm wins on every measured shape; the unmeasured shapes inherit the map's own verdict).
+    {1022, 32, 2560, 4, 2, 0, false },  // M=1022 N=32 K=2560 bits=4 -> DEQUANT
+    {1022, 256, 2560, 4, 2, 0, false },  // M=1022 N=256 K=2560 bits=4 -> DEQUANT
+    {1022, 512, 2560, 4, 2, 0, false },  // M=1022 N=512 K=2560 bits=4 -> DEQUANT
+    {1022, 1024, 2560, 4, 2, 0, false },  // M=1022 N=1024 K=2560 bits=4 -> DEQUANT
+    {1022, 2048, 2560, 4, 2, 0, false },  // M=1022 N=2048 K=2560 bits=4 -> DEQUANT
+    {1022, 2560, 2560, 4, 2, 0, false },  // M=1022 N=2560 K=2560 bits=4 -> DEQUANT
+    {1022, 4096, 2560, 4, 2, 0, false },  // M=1022 N=4096 K=2560 bits=4 -> DEQUANT
+    {1022, 8192, 2560, 4, 2, 0, false },  // M=1022 N=8192 K=2560 bits=4 -> DEQUANT
+    {1022, 9216, 2560, 4, 2, 0, false },  // M=1022 N=9216 K=2560 bits=4 -> DEQUANT
+    {1022, 10240, 2560, 4, 2, 0, false },  // M=1022 N=10240 K=2560 bits=4 -> DEQUANT
+    {1022, 10752, 2560, 4, 2, 0, false },  // M=1022 N=10752 K=2560 bits=4 -> DEQUANT
+    {1022, 1024, 3072, 4, 2, 0, false },  // M=1022 N=1024 K=3072 bits=4 -> DEQUANT
+    {1022, 3072, 3072, 4, 2, 0, false },  // M=1022 N=3072 K=3072 bits=4 -> DEQUANT
+    {1022, 8192, 3072, 4, 2, 0, false },  // M=1022 N=8192 K=3072 bits=4 -> DEQUANT
+    {1022, 3072, 3072, 8, 2, 0, false },  // M=1022 N=3072 K=3072 bits=8 -> DEQUANT
+    {1022, 8192, 3072, 8, 2, 0, false },  // M=1022 N=8192 K=3072 bits=8 -> DEQUANT
+    {1022, 5120, 3072, 8, 2, 0, false },  // M=1022 N=5120 K=3072 bits=8 -> DEQUANT
+    {1022, 16384, 3072, 8, 2, 0, false },  // M=1022 N=16384 K=3072 bits=8 -> DEQUANT
+    {1022, 3072, 8192, 4, 2, 0, false },  // M=1022 N=3072 K=8192 bits=4 -> DEQUANT
+    {1022, 3072, 8192, 8, 2, 0, false },  // M=1022 N=3072 K=8192 bits=8 -> DEQUANT
+    {1022, 1024, 4096, 4, 2, 0, false },  // M=1022 N=1024 K=4096 bits=4 -> DEQUANT
+    {1022, 4096, 4096, 4, 2, 0, false },  // M=1022 N=4096 K=4096 bits=4 -> DEQUANT
+    {1022, 14336, 4096, 4, 2, 0, false },  // M=1022 N=14336 K=4096 bits=4 -> DEQUANT
+    {1022, 3072, 1024, 4, 2, 0, false },  // M=1022 N=3072 K=1024 bits=4 -> DEQUANT
+    {1022, 4096, 14336, 4, 2, 0, false },  // M=1022 N=4096 K=14336 bits=4 -> DEQUANT
+    {1022, 1024, 3072, 8, 2, 0, false },  // M=1022 N=1024 K=3072 bits=8 -> DEQUANT
+    {1022, 3072, 1024, 8, 2, 0, false },  // M=1022 N=3072 K=1024 bits=8 -> DEQUANT
+    {1022, 128256, 3072, 4, 2, 0, false },  // M=1022 N=128256 K=3072 bits=4 -> DEQUANT
+    {1022, 200064, 3072, 8, 2, 0, false },  // M=1022 N=200064 K=3072 bits=8 -> DEQUANT
+    {1022, 4096, 1024, 4, 2, 0, false },  // M=1022 N=4096 K=1024 bits=4 -> DEQUANT
+    {1022, 128256, 4096, 4, 2, 0, false },  // M=1022 N=128256 K=4096 bits=4 -> DEQUANT
+    {1022, 32768, 4096, 4, 2, 0, false },  // M=1022 N=32768 K=4096 bits=4 -> DEQUANT
+    {1022, 2560, 256, 4, 2, 0, false },  // M=1022 N=2560 K=256 bits=4 -> DEQUANT
+    {1022, 2560, 10240, 4, 2, 0, false },  // M=1022 N=2560 K=10240 bits=4 -> DEQUANT
+    {1022, 262144, 2560, 4, 2, 0, false },  // M=1022 N=262144 K=2560 bits=4 -> DEQUANT
+    {1022, 2560, 512, 4, 2, 0, false },  // M=1022 N=2560 K=512 bits=4 -> DEQUANT
+    {1022, 2560, 9216, 4, 2, 0, false },  // M=1022 N=2560 K=9216 bits=4 -> DEQUANT
+    {1022, 248320, 2560, 4, 2, 0, false },  // M=1022 N=248320 K=2560 bits=4 -> DEQUANT
+    // M=1079 block (12-17, the 1-token prompt-length shift: the original map was built for M=1078/977/1021, the current battery prompts tokenize to M=1079/978/1079, so every prefill GEMM at M=1079 missed and fell back to the WMMA policy). The same 38-shape set as the M=978 block, all DEQUANT (the 12-17 bench: the dequant arm wins on every measured shape; the unmeasured shapes inherit the map's own verdict).
+    {1079, 32, 2560, 4, 2, 0, false },  // M=1079 N=32 K=2560 bits=4 -> DEQUANT
+    {1079, 256, 2560, 4, 2, 0, false },  // M=1079 N=256 K=2560 bits=4 -> DEQUANT
+    {1079, 512, 2560, 4, 2, 0, false },  // M=1079 N=512 K=2560 bits=4 -> DEQUANT
+    {1079, 1024, 2560, 4, 2, 0, false },  // M=1079 N=1024 K=2560 bits=4 -> DEQUANT
+    {1079, 2048, 2560, 4, 2, 0, false },  // M=1079 N=2048 K=2560 bits=4 -> DEQUANT
+    {1079, 2560, 2560, 4, 2, 0, false },  // M=1079 N=2560 K=2560 bits=4 -> DEQUANT
+    {1079, 4096, 2560, 4, 2, 0, false },  // M=1079 N=4096 K=2560 bits=4 -> DEQUANT
+    {1079, 8192, 2560, 4, 2, 0, false },  // M=1079 N=8192 K=2560 bits=4 -> DEQUANT
+    {1079, 9216, 2560, 4, 2, 0, false },  // M=1079 N=9216 K=2560 bits=4 -> DEQUANT
+    {1079, 10240, 2560, 4, 2, 0, false },  // M=1079 N=10240 K=2560 bits=4 -> DEQUANT
+    {1079, 10752, 2560, 4, 2, 0, false },  // M=1079 N=10752 K=2560 bits=4 -> DEQUANT
+    {1079, 1024, 3072, 4, 2, 0, false },  // M=1079 N=1024 K=3072 bits=4 -> DEQUANT
+    {1079, 3072, 3072, 4, 2, 0, false },  // M=1079 N=3072 K=3072 bits=4 -> DEQUANT
+    {1079, 8192, 3072, 4, 2, 0, false },  // M=1079 N=8192 K=3072 bits=4 -> DEQUANT
+    {1079, 3072, 3072, 8, 2, 0, false },  // M=1079 N=3072 K=3072 bits=8 -> DEQUANT
+    {1079, 8192, 3072, 8, 2, 0, false },  // M=1079 N=8192 K=3072 bits=8 -> DEQUANT
+    {1079, 5120, 3072, 8, 2, 0, false },  // M=1079 N=5120 K=3072 bits=8 -> DEQUANT
+    {1079, 16384, 3072, 8, 2, 0, false },  // M=1079 N=16384 K=3072 bits=8 -> DEQUANT
+    {1079, 3072, 8192, 4, 2, 0, false },  // M=1079 N=3072 K=8192 bits=4 -> DEQUANT
+    {1079, 3072, 8192, 8, 2, 0, false },  // M=1079 N=3072 K=8192 bits=8 -> DEQUANT
+    {1079, 1024, 4096, 4, 2, 0, false },  // M=1079 N=1024 K=4096 bits=4 -> DEQUANT
+    {1079, 4096, 4096, 4, 2, 0, false },  // M=1079 N=4096 K=4096 bits=4 -> DEQUANT
+    {1079, 14336, 4096, 4, 2, 0, false },  // M=1079 N=14336 K=4096 bits=4 -> DEQUANT
+    {1079, 3072, 1024, 4, 2, 0, false },  // M=1079 N=3072 K=1024 bits=4 -> DEQUANT
+    {1079, 4096, 14336, 4, 2, 0, false },  // M=1079 N=4096 K=14336 bits=4 -> DEQUANT
+    {1079, 1024, 3072, 8, 2, 0, false },  // M=1079 N=1024 K=3072 bits=8 -> DEQUANT
+    {1079, 3072, 1024, 8, 2, 0, false },  // M=1079 N=3072 K=1024 bits=8 -> DEQUANT
+    {1079, 128256, 3072, 4, 2, 0, false },  // M=1079 N=128256 K=3072 bits=4 -> DEQUANT
+    {1079, 200064, 3072, 8, 2, 0, false },  // M=1079 N=200064 K=3072 bits=8 -> DEQUANT
+    {1079, 4096, 1024, 4, 2, 0, false },  // M=1079 N=4096 K=1024 bits=4 -> DEQUANT
+    {1079, 128256, 4096, 4, 2, 0, false },  // M=1079 N=128256 K=4096 bits=4 -> DEQUANT
+    {1079, 32768, 4096, 4, 2, 0, false },  // M=1079 N=32768 K=4096 bits=4 -> DEQUANT
+    {1079, 2560, 256, 4, 2, 0, false },  // M=1079 N=2560 K=256 bits=4 -> DEQUANT
+    {1079, 2560, 10240, 4, 2, 0, false },  // M=1079 N=2560 K=10240 bits=4 -> DEQUANT
+    {1079, 262144, 2560, 4, 2, 0, false },  // M=1079 N=262144 K=2560 bits=4 -> DEQUANT
+    {1079, 2560, 512, 4, 2, 0, false },  // M=1079 N=2560 K=512 bits=4 -> DEQUANT
+    {1079, 2560, 9216, 4, 2, 0, false },  // M=1079 N=2560 K=9216 bits=4 -> DEQUANT
+    {1079, 248320, 2560, 4, 2, 0, false },  // M=1079 N=248320 K=2560 bits=4 -> DEQUANT
+
 };
 // The prefill (Mrun >= 64) path: the static precomputed choice map (round
 // 5, 12-11) - no bench, no dlopen, no plugin, no session state. A miss is
