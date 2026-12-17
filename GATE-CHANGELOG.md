@@ -2,6 +2,13 @@
 
 Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
 
+## v1.13 cap-test outcome + the working-set-aware default cap (12-18, cloudy ruling: the LRU byte cap binds)
+
+| change | cause |
+|---|---|
+| **The cap test (12-18, cloudy order 3): the cause is settled - the LRU byte cap binds. The HBM-aware 1/4-free-at-load default (2.94 GiB on this card) undersized the measured working set: baseline hits=0, lru_evictions=1731, malloc_failures=0, evict_freed_calls=0, weak_drops=0; the 8 GiB cap: hits=1664, inserts=128 (the measured cached set 6.00 GiB), evictions=0, malloc_failures=0. The warm wall 0.2045-0.2076 s -> 0.1757-0.1813 s (1.15x); peak HBM 14.15/14.82 GiB (fits). The malloc-failure reclaim and the weak-ref eviction path are REFUTED on the counters. No gate change: the counters (633d792) are instrumentation only (no value path touched), and the working-set-aware default cap (d0af30e) is value-neutral (the cap only decides which entries are retained; the dequant computation is untouched). The default cap grows with the observed insert set (the working set), up to the 8 GiB bound (the pre-12-12 fixed default, the named constant; the t4090 audit: the measured cached set is 6.00 GiB, it fits); the env override (0 = no cache) is fixed and never grows. In-gate validation runs (cap-default vs raised, the 4 faces, both legs, back-to-back, the zero-words check) - a config change must move zero words.** | cloudy order 3 (12-18): "run the cache env override at a raised cap with the launch census + peak HBM; report which before any code change" - the fork: churn stops at the raised cap = policy/config fix (the cap was binding); churn persists with headroom = the weak-ref reclaim bug. The counters answer: the cap was binding. The measured absolute (6.00 GiB, the t4090 audit) replaces the old 7.1/7.8 estimates. |
+| **The cap-test evidence is durable: /tmp/churn_a* copied to reports/cap-test-1218/ (md5-verified; the box /tmp wipes). The probe log, both run logs (the counter dumps + the malloc-fail lines), the peak-HBM sampler raw, and the build log (the wheel provenance: 633d792c -> d0af30e). The t4090 violation corrected (the evidence was not banked; the 12-17 precedent: the stamp-era record copied to reports/gauntlet_k2f-1217/).** | cloudy 12-18: "the evidence is NOT banked - /tmp/churn_a* still lives in /tmp (I checked - no durable copy); the box wipes /tmp. Bank it now (the 12-17 precedent)" |
+
 ## v1.12 pin-vintage defect + pin provenance at set time (12-17, cloudy ruling: DETERMINISTIC PIN VINTAGE)
 
 | change | cause |
