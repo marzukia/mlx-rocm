@@ -158,6 +158,16 @@ fddfe8320551142ab9332e6cd62ac65e  ./p3g-1218/plain_N2.json
 3d11774e291655adf483de0b7bd7d09e  ./p3g-1218/wait_N2.json
 de2271b18b61d0f8e6ef46692784edef  ./p3g-1218/wait_N4.json
 7b64996739d6116b9114b4d3a32bafd7  ./p3g-1218/wait_N8.json
+d93946eb36fef22f7c20f4924332b3bd  ./p3j-1218/freereload_N2.json
+6f37e9ded3f10714d1233fee626068a2  ./p3j-1218/freereloadrelease_N2.json
+fdad631eae2e7211b4f493e03a7d0fb5  ./p3j-1218/MANIFEST.md
+c26fccb0b2c8caffc04899deb09c0244  ./p3j-1218/p3j_gemdecide_counts.txt
+4ff8b821472ec337dea34bb416d5c550  ./p3j-1218/p3j_nohup.log
+480dc62051b8d9d2d07ac2ad099a42ae  ./p3j-1218/p3j.out
+7086e356788722aa2e82af7e7145b4d7  ./p3j-1218/p3j_run.sh
+03c5c75a54f8935bb25187b0762fd0d0  ./p3j-1218/p3j_singleinstance.py
+5f511b06391f0601d1913af0abdf80cd  ./p3j-1218/polluted_N2.json
+ec3ab6e967ae6ae3307a5090cbc4a56c  ./p3j-1218/SCRUB-POST.md
 f5f42018d8c492f21afbcf13c022308b  ./w1bat-1218/gemma-4-e4b.json
 be8136bc731effdb3602f0e5c4ae68c6  ./w1bat-1218/gemma-4-e4b.log
 c7f73010902cfa7e6ae25d4129b95f60  ./w1bat-1218/llama31-8b.json
