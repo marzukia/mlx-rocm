@@ -163,11 +163,24 @@ void HipEvent::wait(hipStream_t stream) {
 }
 
 void HipEvent::record(hipStream_t stream) {
+  if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+      g_decode_capturing.load(std::memory_order_relaxed)) {
+    std::fprintf(stderr, "[evrec-cap] hipEventRecord under capture\n");
+  }
   (void)hipEventRecord(event_, stream);
 }
 
 bool HipEvent::completed() const {
-  return hipEventQuery(event_) == hipSuccess;
+  hipError_t e = hipEventQuery(event_);
+  if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+      g_decode_capturing.load(std::memory_order_relaxed)) {
+    std::fprintf(
+        stderr,
+        "[evcomp-cap] hipEventQuery rc=%d (%s) under capture\n",
+        (int)e,
+        hipGetErrorString(e));
+  }
+  return e == hipSuccess;
 }
 
 // Wraps HipEvent with a few features:
