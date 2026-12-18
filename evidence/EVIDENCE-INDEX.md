@@ -2,6 +2,7 @@
 a1-1218 | files=62 | nested_md5=0e35ca004b2e021197b3fcc15b59c637 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 a1b1a3-1218 | files=167 | nested_md5=74b266aaf9249f4522fb4afa9f51cc64 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 c2-1218 | files=20 | nested_md5=c5604bb39cbd0f12485aa39979dad37a | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+c2b-1218 | files=22 | nested_md5=e3bc5cbb82661901989335e27dca9d72 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 cap-test-1218 | files=6 | nested_md5=d3cf6d2a15f48cc18d3fd2ef131b45b2
 ebar-1218 | files=29 | nested_md5=a1cdbd8b9e7dd70ecc9449025319ef23 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 ebar-d-1218 | files=10 | nested_md5=5c659bdc1dd73df9eb26e45c4312410f | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
