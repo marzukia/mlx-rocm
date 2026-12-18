@@ -37,6 +37,23 @@ The 11.8 ms candidate is CONFIRMED: ARM2's token derivation (the argmax) is 12.1
 
 NO BRANCH FIRES. STATUS: the capture path is HELD on two measured facts (the r5a8 frozen-index defect - the baked slot 978 + the frozen range/rope; the measured +6.35 ms/step pool debt) and UNJUDGED on speed. The ordered next test (the cope-check item 4): the swap run (ARM2 first, ARM1 second, the node count per replay launch), r8a2, the pre-registered read: the delta stays ~1.2 medians / ~2.5 totals and the launch prints 583 nodes -> the bound is restated with both statistics, status stays held + speed unjudged; the delta flips sign or moves > 0.674 ms/step (5% of 13.4779) -> the pair is order-bound and supports NO speed sentence at all.
 
+## The swap run (r8a2, 12-18 20:18Z, the cope-check ordered test)
+
+ARM2 (the replay) FIRST, ARM1 (the real step) SECOND, the node count the replay submits per launch printed inside the replay arm. One session, one wheel (so 7d405d81, same-content), phi4, 30 steps, the 10% gate PASSES both arms (dev 0.0%).
+
+| Arm | Whole-step cadence (ms/step, the med) | Total/step (ms) | n | KV |
+|---|---|---|---|---|
+| ARM2 (the replay, first) | 12.2648 | 14.1483 (incl. the record) | 28 (cadence) / 30 (total) | frozen 979 |
+| ARM1 (the real step, second) | 19.6966 | 19.6987 | 29 (cadence) / 30 (total) | grows 980 -> 1009 |
+
+The delta: 7.4318 ms/step (medians) / 5.5504 ms/step (totals). The node count: the replay submits the 583-node captured graph on all 29 launches (graph replay, NOT eager re-dispatch - the gap the cope named is closed).
+
+THE PRE-REGISTERED READ APPLIED: the delta moved 6.2 ms/step from r8a1 (1.23 medians), far past the 0.674 ms/step (5% of 13.4779) bar - THE PAIR IS ORDER-BOUND AND SUPPORTS NO SPEED SENTENCE AT ALL.
+
+THE MECHANISM READ (a read, not a speed sentence): the order bound is the arena. ARM2 (first) opens + freezes the decode arena, so ARM1 (second) runs its real steps under the frozen arena. The arena pool debt is the measured +6.35 ms/step class (the r5a6 in-session pair 19.8347 vs 13.4365 = +6.40). r8a2's ARM1 19.6966 vs r8a1's arena-free ARM1 13.4779 = +6.22 (the same class, cross-session). The decomposition: 7.43 = ~1.2 (the mechanism, the r8a1 class) + ~6.2 (the arena debt charged to ARM1). The replay arm is session-invariant: 12.2479 -> 12.2648 = +0.14%, the same degenerate stream (22d8f47f65884764, all 88835).
+
+STATUS (unchanged by the swap): the capture path is HELD on the two measured facts (the frozen-index defect; the +6.35 ms/step pool debt) and UNJUDGED on speed - the r8a1 pair is degenerate-arm-voided, the r8a2 pair is order-bound; no speed sentence from either.
+
 ## The honest line
 
 The ARM2 stream is degenerate (all 88835, the record step replaying, the g1 class - the re-eval produces the record step's logits, so the argmax returns the first decode token every step). The 12.2479 is a mechanism measurement, not a net-gain number. The output is wrong, the net gain is unapplied. Zero demonstrated speed gain today; the capture path is HELD on the frozen-index defect + the pool debt, UNJUDGED on speed (the cope-check t4108 correction).
