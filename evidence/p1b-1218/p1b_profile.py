@@ -29,7 +29,7 @@ corrected ~160 ms is the truth, the milestone needs 1.243x from attention,
 and the named surface is the value-staging phase (30.52%). No third
 interpretation."""
 import os, sys, time, functools
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
