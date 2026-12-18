@@ -1,0 +1,319 @@
+R12-START 21:57:46 attempt=7
+R12-TOOL-MD5 85893c30389fa9eaae7d2720a360f799
+R12-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R12-ARM REF rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=REF cls=None, steps=30 ts=21:57:48.902
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:57:49.740
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:57:49.740
+B-WARMUP-DONE warm_token=88835 ts=21:57:49.798
+B-WALL-UNINSTR-START 30 steps ts=21:57:49.798
+B-WALL-UNINSTR total=405.42 ms per_step=13.5139 ms ts=21:57:50.203
+B-WALL-UNINSTR-SHA dec10da56294b833 ts=21:57:50.203
+B-WALL-UNINSTR-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:57:50.203
+B-REF-DONE  ts=21:57:50.203
+R12-ARM GEMM rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=GEMM, steps=30 ts=21:57:52.459
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:57:53.263
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:57:53.263
+B-WARMUP-DONE warm_token=88835 ts=21:57:53.321
+B-WALL-GEMM-START 30 steps ts=21:57:53.321
+B-WALL-GEMM total=524.11 ms per_step=17.4703 ms ts=21:57:53.845
+B-WALL-GEMM-SHA dec10da56294b833 ts=21:57:53.845
+B-WALL-GEMM-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:57:53.845
+B-PERCLASS-RESULT cls=GEMM calls=3840 per_step=128.0 per_call_median=100.67 us (call 0.51 + sync 100.14, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:57:53.846
+B-PERCLASS-DONE  ts=21:57:53.846
+R12-ARM NOGEMM rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=GEMM, steps=30 ts=21:57:56.109
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:57:56.899
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:57:56.899
+B-WARMUP-DONE warm_token=88835 ts=21:57:56.957
+B-WALL-NOGEMM-START 30 steps ts=21:57:56.957
+B-WALL-NOGEMM total=144.64 ms per_step=4.8215 ms ts=21:57:57.102
+B-WALL-NOGEMM-SHA 2586f4ab18966918 ts=21:57:57.102
+B-WALL-NOGEMM-HEAD 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 1512 ts=21:57:57.102
+B-EXCLUDE-RESULT cls=GEMM the placeholder probes: 3 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:57:57.102
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:57:57.102
+B-EXCLUDE-DONE  ts=21:57:57.102
+R12-ARM LMHEAD_M rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=LMHEAD_M, steps=30 ts=21:57:59.397
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:00.198
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:00.198
+B-WARMUP-DONE warm_token=88835 ts=21:58:00.256
+B-WALL-LMHEAD_M-START 30 steps ts=21:58:00.256
+B-WALL-LMHEAD_M total=405.75 ms per_step=13.5251 ms ts=21:58:00.662
+B-WALL-LMHEAD_M-SHA dec10da56294b833 ts=21:58:00.662
+B-WALL-LMHEAD_M-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:00.662
+B-PERCLASS-RESULT cls=LMHEAD_M calls=30 per_step=1.0 per_call_median=12835.77 us (call 0.84 + sync 12834.95, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:00.662
+B-PERCLASS-DONE  ts=21:58:00.662
+R12-ARM NOLMHEAD_M rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=LMHEAD_M, steps=30 ts=21:58:02.955
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:03.764
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:03.764
+B-WARMUP-DONE warm_token=88835 ts=21:58:03.822
+B-WALL-NOLMHEAD_M-START 30 steps ts=21:58:03.822
+B-WALL-NOLMHEAD_M total=19.59 ms per_step=0.6529 ms ts=21:58:03.842
+B-WALL-NOLMHEAD_M-SHA 42d93de247add784 ts=21:58:03.842
+B-WALL-NOLMHEAD_M-HEAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ts=21:58:03.842
+B-EXCLUDE-RESULT cls=LMHEAD_M the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:03.842
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:03.842
+B-EXCLUDE-DONE  ts=21:58:03.842
+R12-ARM LMHEAD_C rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=LMHEAD_C, steps=30 ts=21:58:06.130
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:06.939
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:06.939
+B-WARMUP-DONE warm_token=88835 ts=21:58:06.999
+B-WALL-LMHEAD_C-START 30 steps ts=21:58:06.999
+B-WALL-LMHEAD_C total=406.85 ms per_step=13.5615 ms ts=21:58:07.406
+B-WALL-LMHEAD_C-SHA dec10da56294b833 ts=21:58:07.406
+B-WALL-LMHEAD_C-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:07.406
+B-PERCLASS-RESULT cls=LMHEAD_C calls=30 per_step=1.0 per_call_median=8963.59 us (call 0.52 + sync 8962.94, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:07.406
+B-PERCLASS-DONE  ts=21:58:07.406
+R12-ARM NOLMHEAD_C rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=LMHEAD_C, steps=30 ts=21:58:09.681
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:10.483
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:10.483
+B-WARMUP-DONE warm_token=88835 ts=21:58:10.541
+B-WALL-NOLMHEAD_C-START 30 steps ts=21:58:10.541
+B-WALL-NOLMHEAD_C total=137.29 ms per_step=4.5763 ms ts=21:58:10.679
+B-WALL-NOLMHEAD_C-SHA 42d93de247add784 ts=21:58:10.679
+B-WALL-NOLMHEAD_C-HEAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ts=21:58:10.679
+B-EXCLUDE-RESULT cls=LMHEAD_C the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:10.679
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:10.679
+B-EXCLUDE-DONE  ts=21:58:10.679
+R12-ARM ATTN rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=ATTN, steps=30 ts=21:58:12.957
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:13.760
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:13.760
+B-WARMUP-DONE warm_token=88835 ts=21:58:13.818
+B-WALL-ATTN-START 30 steps ts=21:58:13.818
+B-WALL-ATTN total=429.71 ms per_step=14.3237 ms ts=21:58:14.248
+B-WALL-ATTN-SHA dec10da56294b833 ts=21:58:14.248
+B-WALL-ATTN-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:14.248
+B-PERCLASS-RESULT cls=ATTN calls=960 per_step=32.0 per_call_median=303.28 us (call 0.48 + sync 302.82, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:14.248
+B-PERCLASS-DONE  ts=21:58:14.248
+R12-ARM NOATTN rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=ATTN, steps=30 ts=21:58:16.540
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:17.352
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:17.352
+B-WARMUP-DONE warm_token=88835 ts=21:58:17.410
+B-WALL-NOATTN-START 30 steps ts=21:58:17.410
+B-WALL-NOATTN total=315.72 ms per_step=10.5241 ms ts=21:58:17.726
+B-WALL-NOATTN-SHA 87060e24c297aab6 ts=21:58:17.726
+B-WALL-NOATTN-HEAD 34 14000 34 14000 34 14000 34 14000 34 14000 34 14000 34 14000 34 14000 ts=21:58:17.726
+B-EXCLUDE-RESULT cls=ATTN the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:17.726
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:17.726
+B-EXCLUDE-DONE  ts=21:58:17.726
+R12-ARM ROPE rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=ROPE, steps=30 ts=21:58:19.989
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:20.791
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:20.791
+B-WARMUP-DONE warm_token=88835 ts=21:58:20.849
+B-WALL-ROPE-START 30 steps ts=21:58:20.849
+B-WALL-ROPE total=463.41 ms per_step=15.4469 ms ts=21:58:21.312
+B-WALL-ROPE-SHA dec10da56294b833 ts=21:58:21.313
+B-WALL-ROPE-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:21.313
+B-PERCLASS-RESULT cls=ROPE calls=1920 per_step=64.0 per_call_median=104.89 us (call 3.22 + sync 101.08, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:21.313
+B-PERCLASS-DONE  ts=21:58:21.313
+R12-ARM NOROPE rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=ROPE, steps=30 ts=21:58:23.572
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:24.371
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:24.371
+B-WARMUP-DONE warm_token=88835 ts=21:58:24.428
+B-WALL-NOROPE-START 30 steps ts=21:58:24.428
+B-WALL-NOROPE total=375.96 ms per_step=12.5321 ms ts=21:58:24.804
+B-WALL-NOROPE-SHA 372fe846db1f781c ts=21:58:24.804
+B-WALL-NOROPE-HEAD 220 220 220 220 220 220 220 220 220 220 220 220 220 220 220 220 ts=21:58:24.804
+B-EXCLUDE-RESULT cls=ROPE the placeholder probes: 2 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:24.804
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:24.804
+B-EXCLUDE-DONE  ts=21:58:24.804
+R12-ARM RMSNORM rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=RMSNORM, steps=30 ts=21:58:27.073
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:27.876
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:27.876
+B-WARMUP-DONE warm_token=88835 ts=21:58:27.934
+B-WALL-RMSNORM-START 30 steps ts=21:58:27.934
+B-WALL-RMSNORM total=462.84 ms per_step=15.4279 ms ts=21:58:28.397
+B-WALL-RMSNORM-SHA dec10da56294b833 ts=21:58:28.397
+B-WALL-RMSNORM-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:28.397
+B-PERCLASS-RESULT cls=RMSNORM calls=1950 per_step=65.0 per_call_median=159.34 us (call 0.39 + sync 158.72, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:28.397
+B-PERCLASS-DONE  ts=21:58:28.397
+R12-ARM NORMSNORM rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=RMSNORM, steps=30 ts=21:58:30.675
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:31.477
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:31.477
+B-WARMUP-DONE warm_token=88835 ts=21:58:31.535
+B-WALL-NORMSNORM-START 30 steps ts=21:58:31.535
+B-WALL-NORMSNORM total=138.92 ms per_step=4.6307 ms ts=21:58:31.674
+B-WALL-NORMSNORM-SHA 42d93de247add784 ts=21:58:31.674
+B-WALL-NORMSNORM-HEAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ts=21:58:31.674
+B-EXCLUDE-RESULT cls=RMSNORM the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:31.674
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:31.674
+B-EXCLUDE-DONE  ts=21:58:31.674
+R12-ARM ADD rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=ADD, steps=30 ts=21:58:33.954
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:34.765
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:34.765
+B-WARMUP-DONE warm_token=88835 ts=21:58:34.824
+B-WALL-ADD-START 30 steps ts=21:58:34.824
+B-WALL-ADD total=462.10 ms per_step=15.4035 ms ts=21:58:35.286
+B-WALL-ADD-SHA dec10da56294b833 ts=21:58:35.286
+B-WALL-ADD-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:35.286
+B-PERCLASS-RESULT cls=ADD calls=1920 per_step=64.0 per_call_median=184.04 us (call 0.32 + sync 183.75, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:35.286
+B-PERCLASS-DONE  ts=21:58:35.286
+R12-ARM NOADD rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=ADD, steps=30 ts=21:58:37.545
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:38.356
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:38.356
+B-WARMUP-DONE warm_token=88835 ts=21:58:38.414
+B-WALL-NOADD-START 30 steps ts=21:58:38.414
+B-WALL-NOADD total=137.83 ms per_step=4.5943 ms ts=21:58:38.552
+B-WALL-NOADD-SHA 42d93de247add784 ts=21:58:38.552
+B-WALL-NOADD-HEAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ts=21:58:38.552
+B-EXCLUDE-RESULT cls=ADD the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:38.552
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:38.552
+B-EXCLUDE-DONE  ts=21:58:38.552
+R12-ARM SWIGLU rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=SWIGLU, steps=30 ts=21:58:40.810
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:41.618
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:41.618
+B-WARMUP-DONE warm_token=88835 ts=21:58:41.676
+B-WALL-SWIGLU-START 30 steps ts=21:58:41.676
+B-WALL-SWIGLU total=429.78 ms per_step=14.3260 ms ts=21:58:42.106
+B-WALL-SWIGLU-SHA dec10da56294b833 ts=21:58:42.106
+B-WALL-SWIGLU-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:42.106
+B-PERCLASS-RESULT cls=SWIGLU calls=960 per_step=32.0 per_call_median=303.97 us (call 0.76 + sync 303.17, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:42.106
+B-PERCLASS-DONE  ts=21:58:42.106
+R12-ARM NOSWIGLU rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=SWIGLU, steps=30 ts=21:58:44.378
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:45.176
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:45.176
+B-WARMUP-DONE warm_token=88835 ts=21:58:45.234
+B-WALL-NOSWIGLU-START 30 steps ts=21:58:45.234
+B-WALL-NOSWIGLU total=304.11 ms per_step=10.1370 ms ts=21:58:45.538
+B-WALL-NOSWIGLU-SHA 6f7c007389f991b7 ts=21:58:45.538
+B-WALL-NOSWIGLU-HEAD 61253 61253 61253 61253 61253 61253 61253 52623 52623 52623 52623 52623 52623 52623 52623 52623 ts=21:58:45.538
+B-EXCLUDE-RESULT cls=SWIGLU the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:45.538
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:45.538
+B-EXCLUDE-DONE  ts=21:58:45.538
+R12-ARM KVSET rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=KVSET, steps=30 ts=21:58:47.793
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:48.578
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:48.578
+B-WARMUP-DONE warm_token=88835 ts=21:58:48.635
+B-WALL-KVSET-START 30 steps ts=21:58:48.635
+B-WALL-KVSET total=407.93 ms per_step=13.5976 ms ts=21:58:49.043
+B-WALL-KVSET-SHA dec10da56294b833 ts=21:58:49.043
+B-WALL-KVSET-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:49.043
+B-PERCLASS-RESULT cls=KVSET calls=1920 per_step=64.0 per_call_median=1.08 us (call 0.94 + sync 0.14, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:49.044
+B-PERCLASS-DONE  ts=21:58:49.044
+R12-ARM NOKVSET rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=KVSET, steps=30 ts=21:58:51.332
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:52.133
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:52.133
+B-WARMUP-DONE warm_token=88835 ts=21:58:52.191
+B-WALL-NOKVSET-START 30 steps ts=21:58:52.191
+B-WALL-NOKVSET total=384.14 ms per_step=12.8046 ms ts=21:58:52.575
+B-WALL-NOKVSET-SHA 11a0277570dece81 ts=21:58:52.575
+B-WALL-NOKVSET-HEAD 540 290 326 326 290 326 290 326 290 326 290 326 220 290 326 220 ts=21:58:52.575
+B-EXCLUDE-RESULT cls=KVSET the placeholder probes: 0 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:52.575
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:52.575
+B-EXCLUDE-DONE  ts=21:58:52.575
+R12-ARM KVGET rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=KVGET, steps=30 ts=21:58:54.851
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:55.659
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:55.659
+B-WARMUP-DONE warm_token=88835 ts=21:58:55.718
+B-WALL-KVGET-START 30 steps ts=21:58:55.718
+B-WALL-KVGET total=465.06 ms per_step=15.5020 ms ts=21:58:56.183
+B-WALL-KVGET-SHA dec10da56294b833 ts=21:58:56.183
+B-WALL-KVGET-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:58:56.183
+B-PERCLASS-RESULT cls=KVGET calls=2010 per_step=67.0 per_call_median=42.29 us (call 0.83 + sync 41.43, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:58:56.183
+B-PERCLASS-DONE  ts=21:58:56.183
+R12-ARM NOKVGET rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=KVGET, steps=30 ts=21:58:58.445
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:58:59.234
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:58:59.234
+B-WARMUP-DONE warm_token=88835 ts=21:58:59.292
+B-WALL-NOKVGET-START 30 steps ts=21:58:59.292
+B-WALL-NOKVGET total=381.86 ms per_step=12.7288 ms ts=21:58:59.674
+B-WALL-NOKVGET-SHA 42d93de247add784 ts=21:58:59.674
+B-WALL-NOKVGET-HEAD 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ts=21:58:59.674
+B-EXCLUDE-RESULT cls=KVGET the placeholder probes: 3 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:58:59.674
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:58:59.674
+B-EXCLUDE-DONE  ts=21:58:59.674
+R12-ARM DEQUANT rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=PERCLASS cls=DEQUANT, steps=30 ts=21:59:01.967
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:59:02.770
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:59:02.771
+B-WARMUP-DONE warm_token=88835 ts=21:59:02.829
+B-WALL-DEQUANT-START 30 steps ts=21:59:02.829
+B-WALL-DEQUANT total=406.53 ms per_step=13.5509 ms ts=21:59:03.235
+B-WALL-DEQUANT-SHA dec10da56294b833 ts=21:59:03.236
+B-WALL-DEQUANT-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:59:03.236
+B-PERCLASS-RESULT cls=DEQUANT calls=30 per_step=1.0 per_call_median=51.91 us (call 1.32 + sync 50.59, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named) ts=21:59:03.236
+B-PERCLASS-DONE  ts=21:59:03.236
+R12-ARM NODEQUANT rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=EXCLUDE cls=DEQUANT, steps=30 ts=21:59:05.529
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:59:06.344
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:59:06.344
+B-WARMUP-DONE warm_token=88835 ts=21:59:06.402
+B-WALL-NODEQUANT-START 30 steps ts=21:59:06.402
+B-WALL-NODEQUANT total=405.52 ms per_step=13.5175 ms ts=21:59:06.808
+B-WALL-NODEQUANT-SHA 591e36aa89633daa ts=21:59:06.808
+B-WALL-NODEQUANT-HEAD 3968 382 25 25 279 279 279 279 279 279 279 279 279 279 279 279 ts=21:59:06.808
+B-EXCLUDE-RESULT cls=DEQUANT the placeholder probes: 1 unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch) ts=21:59:06.808
+B-EXCLUDE-SHA-NOT-COMPARED the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named) ts=21:59:06.808
+B-EXCLUDE-DONE  ts=21:59:06.808
+R12-ARM DUMMY rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=DUMMY cls=None, steps=30 ts=21:59:09.096
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:59:09.880
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:59:09.880
+B-WARMUP-DONE warm_token=88835 ts=21:59:09.938
+B-WALL-DUMMY-START 30 steps ts=21:59:09.938
+B-WALL-DUMMY total=406.88 ms per_step=13.5628 ms ts=21:59:10.345
+B-WALL-DUMMY-SHA dec10da56294b833 ts=21:59:10.345
+B-WALL-DUMMY-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:59:10.345
+B-DUMMY-RESULT n=31 per_call_median=26.89 us (call 0.05 + sync 26.84, the pure overhead: the Python wrapper + the empty sync latency, no GPU work) ts=21:59:10.345
+B-DUMMY-DONE  ts=21:59:10.345
+R12-ARM FULL rc=0
+B-0-START round 12 v2 the re-fired coverage run, mode=FULL cls=None, steps=30 ts=21:59:12.594
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:59:13.394
+B-DOT-SEGMENT-START the measured dot histogram, 5 steps (the label-to-class mapping source, the same wheel/session) ts=21:59:13.394
+B-DOT-TOTAL total_ops_per_step min=973 max=973 (the r6a 973 class, the measured dot counter) ts=21:59:13.515
+B-DOT-LABEL 129 Transpose ts=21:59:13.515
+B-DOT-LABEL 128 QuantizedMatmul ts=21:59:13.515
+B-DOT-LABEL 128 Reshape ts=21:59:13.515
+B-DOT-LABEL 65 RMSNorm ts=21:59:13.515
+B-DOT-LABEL 64 Add ts=21:59:13.515
+B-DOT-LABEL 64 Broadcast ts=21:59:13.515
+B-DOT-LABEL 64 RoPE ts=21:59:13.515
+B-DOT-LABEL 64 Slice ts=21:59:13.515
+B-DOT-LABEL 64 SliceUpdate ts=21:59:13.515
+B-DOT-LABEL 64 SliceUpdate Prod ts=21:59:13.515
+B-DOT-LABEL 64 Split ts=21:59:13.515
+B-DOT-LABEL 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply ts=21:59:13.515
+B-DOT-LABEL 32 ScaledDotProductAttention ts=21:59:13.515
+B-DOT-LABEL 3 Gather ts=21:59:13.515
+B-DOT-LABEL 3 Squeeze ts=21:59:13.515
+B-DOT-LABEL 1 AsType ts=21:59:13.515
+B-DOT-LABEL 1 Flatten ts=21:59:13.515
+B-DOT-LABEL 1 Matmul ts=21:59:13.515
+B-DOT-LABEL 1 Quantize ts=21:59:13.515
+B-DOT-LABEL 1 Unflatten ts=21:59:13.515
+B-DOT-SEGMENT-DONE distinct_labels=20 ts=21:59:13.516
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:59:13.516
+B-WARMUP-DONE warm_token=88835 ts=21:59:13.529
+B-WALL-UNINSTR-START 30 steps ts=21:59:13.529
+B-WALL-UNINSTR total=404.93 ms per_step=13.4976 ms ts=21:59:13.934
+B-WALL-UNINSTR-SHA dec10da56294b833 ts=21:59:13.934
+B-WALL-UNINSTR-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:59:13.934
+B-WALL-INSTR-START 30 steps ts=21:59:13.934
+B-WALL-INSTR total=832.47 ms per_step=27.7490 ms ts=21:59:14.767
+B-WALL-INSTR-SHA dec10da56294b833 ts=21:59:14.767
+B-WALL-INSTR-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=21:59:14.767
+B-WALL-PAIR uninstr_per_step=13.4976 instr_per_step=27.7490 instrument_cost=14.2514 ms (the serialized overhead, stated next to every figure) ts=21:59:14.767
+B-CAPTURE-START the measured launch counter (the [cap] node count, the same wheel/session) ts=21:59:14.767
+B-CAPTURE-ARENA floor=0 high_water=0 ts=21:59:14.767
+B-CAPTURE-BEGIN ok=True ts=21:59:14.774
+B-CAPTURE-RECORD ok=True cap_nodes=583 (the [cap] value, the measured launch counter) ts=21:59:14.776
+R12-DONE 21:59:15
