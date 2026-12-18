@@ -9,6 +9,8 @@
 #include <map>
 #include <mutex>
 #include <chrono>
+#include <ctime>
+#include <cstdio>
 #include <thread>
 #include <vector>
 #include <immintrin.h>
@@ -18,6 +20,10 @@
 namespace mlx::core {
 
 namespace rocm {
+
+// Defined in device.cpp. True during a full decode-step stream capture.
+// (the round-4 instrument: the [evwait] lines print the capture state)
+extern std::atomic<bool> g_decode_capturing;
 
 ///////////////////////////////////////////////////////////////////////////////
 // HipEvent implementations
@@ -74,13 +80,39 @@ void HipEvent::wait() {
   // poll steals shared-memory-controller bandwidth from the GPU, so blocking can
   // be a net win despite the wakeup latency. Default keeps the legacy spin.
   static const bool blocking = std::getenv("MLX_EVENT_BLOCKING") != nullptr;
+  static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
+  auto dbg_ts = [](const char* tag) {
+    auto now = std::chrono::system_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
+    auto t = std::chrono::system_clock::to_time_t(now);
+    std::tm tm{};
+    gmtime_r(&t, &tm);
+    fprintf(stderr, "%02d:%02d:%02d.%03d %s", tm.tm_hour, tm.tm_min, tm.tm_sec, (int)ms.count(), tag);
+  };
+  if (dbg) {
+    dbg_ts("[evwait] enter (blocking=");
+    fprintf(stderr, "%d, g_decode_capturing=%d)\n", (int)blocking,
+        (int)g_decode_capturing.load(std::memory_order_relaxed));
+  }
   if (blocking) {
     (void)hipEventSynchronize(event_);
     return;
   }
   // Spin-wait with hipEventQuery instead of hipEventSynchronize.
   // Use progressive backoff to reduce hipEventQuery call overhead.
-  for (int spins = 0; hipEventQuery(event_) != hipSuccess; spins++) {
+  // THE ROUND-4 INSTRUMENT (the C-shape spin-site bracket): the event recorded
+  // on a capturing stream is deferred to graph execution, so hipEventQuery
+  // never returns hipSuccess while the capture is open - the first spin line
+  // + the periodic probe name the spin; the "returned" line is the negative.
+  int spins = 0;
+  for (; hipEventQuery(event_) != hipSuccess; spins++) {
+    if (dbg && spins == 0) {
+      dbg_ts("[evwait] spin-start (hipEventQuery != hipSuccess; under an open capture the event never completes, this loop spins)");
+      fprintf(stderr, "\n");
+    } else if (dbg && spins > 0 && spins % 1000000 == 0) {
+      dbg_ts("[evwait] still-spinning spins=");
+      fprintf(stderr, "%d\n", spins);
+    }
     if (spins < 100) {
       // Tight spin for fast completions
     } else if (spins < 1000) {
@@ -88,6 +120,10 @@ void HipEvent::wait() {
     } else {
       std::this_thread::yield();
     }
+  }
+  if (dbg) {
+    dbg_ts("[evwait] returned after spins=");
+    fprintf(stderr, "%d\n", spins);
   }
 }
 

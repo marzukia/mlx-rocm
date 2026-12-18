@@ -19,6 +19,7 @@ printed B6-CAPTURE-BEGIN ok=True then nothing (the eval under capture,
 the B7 line, never printed).
 """
 import os, sys, time, hashlib
+from datetime import datetime, timezone
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -34,7 +35,11 @@ USE_ARENA = ARM in ("arena", "both")
 USE_CAPTURE = ARM in ("capture", "both")
 
 def B(tag, msg):
-    print("B-%s %s" % (tag, msg), flush=True)
+    # the instrument fix (cloudy 17:18Z, standing from tonight): every
+    # instrument line carries HH:MM:SS.mmm (at the line end, the ^B- grep
+    # stays); the flush is per print.
+    now = datetime.now(timezone.utc)
+    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
 
 B("0-START", "arm=%s wheel_so_md5=%s %s" % (
     ARM,
@@ -98,8 +103,8 @@ for i in range(N_STEPS):
     tok = int(mx.argmax(logits[0, -1]))
     stream.append(tok)
     if USE_ARENA:
-        B("HW", "step=%d high_water=%d (the per-step working set above the floor 0; the 512 MB window = 536870912; overflow = the normal pool)" % (
-            i + 1, mr.decode_arena_high_water()))
+        B("HW", "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the 512 MB window = 536870912; overflow = the normal pool)" % (
+            i + 1, mr.decode_arena_high_water(), mr.decode_arena_overflowed()))
 
 wmed = sorted(walls)[len(walls) // 2]
 B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))

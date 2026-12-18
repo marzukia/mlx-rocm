@@ -11,6 +11,7 @@
 
 #include <chrono>
 #include <cstdio>
+#include <ctime>
 #include <cstdlib>
 #include <cstring>
 #include <future>
@@ -1128,19 +1129,33 @@ void CommandEncoder::commit() {
 
 void CommandEncoder::synchronize() {
   static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
-  if (dbg) fprintf(stderr, "[sync] S1 enter (stream capturing=%d)\n", (int)stream_capturing());
+  auto dbg_ts = [](const char* tag) {
+    auto now = std::chrono::system_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
+    auto t = std::chrono::system_clock::to_time_t(now);
+    std::tm tm{};
+    gmtime_r(&t, &tm);
+    fprintf(stderr, "%02d:%02d:%02d.%03d %s", tm.tm_hour, tm.tm_min, tm.tm_sec, (int)ms.count(), tag);
+  };
+  if (dbg) dbg_ts("[sync] S1 enter (stream_capturing flag is VACUOUS - set_stream_capturing has no caller; the decode flag is g_decode_capturing, printed separately)\n");
   hipError_t e1 = hipStreamSynchronize(stream_);
-  if (dbg) fprintf(stderr, "[sync] S2 first hipStreamSynchronize rc=%d\n", (int)e1);
+  if (dbg) {
+    dbg_ts("[sync] S2 first hipStreamSynchronize: ");
+    fprintf(stderr, "rc=%d (%s / %s)\n", (int)e1, hipGetErrorName(e1), hipGetErrorString(e1));
+  }
   auto p = std::make_shared<std::promise<void>>();
   std::future<void> f = p->get_future();
   add_completed_handler([p = std::move(p)]() { p->set_value(); });
-  if (dbg) fprintf(stderr, "[sync] S3 handler added\n");
+  if (dbg) dbg_ts("[sync] S3 handler added\n");
   commit();
-  if (dbg) fprintf(stderr, "[sync] S4 committed\n");
+  if (dbg) dbg_ts("[sync] S4 committed\n");
   f.wait();
-  if (dbg) fprintf(stderr, "[sync] S5 f.wait returned\n");
+  if (dbg) dbg_ts("[sync] S5 f.wait returned (the completed wait is the reason the S2 error is non-fatal)\n");
   hipError_t e2 = hipStreamSynchronize(stream_);
-  if (dbg) fprintf(stderr, "[sync] S6 second hipStreamSynchronize rc=%d\n", (int)e2);
+  if (dbg) {
+    dbg_ts("[sync] S6 second hipStreamSynchronize: ");
+    fprintf(stderr, "rc=%d (%s / %s)\n", (int)e2, hipGetErrorName(e2), hipGetErrorString(e2));
+  }
   // Stream is fully drained. Non-cached (no-reuse) execs reference these Packs
   // until now; cached-exec Packs live in their ExecSlot (clr#138) and are NOT
   // in these vectors, so clearing here is safe.
