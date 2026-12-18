@@ -112,8 +112,9 @@ else:
     gemm_list.insert(-1, ("up", layer0.mlp["up_proj"]))
 for name, linear in gemm_list:
     bits = getattr(linear, "bits", 8)
-    # the phi4 class is 8-bit: one packed element per value (n_in = shape[1])
-    n_in = linear.weight.shape[1] * (32 // bits) if bits <= 4 else linear.weight.shape[1]
+    # the packed last dim is K/(32//bits) elements (the 8-bit class is
+    # uint32 with 4 values per element, the 4-bit class 8 per element)
+    n_in = linear.weight.shape[1] * (32 // bits)
     t1 = gemm_time(linear, n_in)
     detail[name] = t1
     gemm_total += t1
@@ -180,9 +181,10 @@ for name, linear in gemm_list:
         tchain()
     T_chain = med3(tchain)
     # the per-1024-K-block dequant alone (the packed K-slice):
-    # the phi4 class is 8-bit (one packed element per value), so the
-    # 1024-value block is 1024 packed elements; sc = 1024/GS scale columns
-    pk = 1024  # the 8-bit class: one packed element per value
+    # the packed last dim is K/(32//bits) elements, so the 1024-value block
+    # is pk = 1024/(32//bits) packed elements (256 for the 8-bit class);
+    # sc = 1024/GS scale columns
+    pk = 1024 // (32 // bits)
     sc = 1024 // GS
     def tdeqblock():
         t0 = time.perf_counter()
