@@ -26,7 +26,7 @@ One session, 5 runs, one wheel (the so md5 per arm). All 5 arms rc=0.
 | l31 both | (the replay class) | MISMATCH (the same class) |
 | phi4 arena | 19.8347 | 0039dcf61bea65f8 (the identical) |
 
-The pool overhead (the A net): 19.8347 - 13.4365 = 6.40 ms/step (the +6.35 class, the fresh measurement). The both wall 0.0782 ms/step = the 172x replay class (fast, but see below). The l31 per-step need: 4,103,936 B = 3.91 MB/step (the honesty note (a) closed: measured, the ~1.3x phi4 estimate not needed).
+The pool overhead (the A net): 19.8347 - 13.4365 = 6.40 ms/step (the +6.35 class, the fresh measurement). The both wall 0.0782 ms/step = the 172x replay class, but it sits on a degenerate stream (the r5a6 both arm, the 326 fixed-point class), so it is not a performance number by construction (the honest line: zero demonstrated speed gain today; a working record/replay mechanism whose output is wrong). Note for the arithmetic: the phi4 base wall in r5a8 is 14.7277 vs 13.38 in the a3/a4 class (the 8-10% cross-session on the same face, the reason any net claim had to be in-session paired). The l31 per-step need: 4,103,936 B = 3.91 MB/step (the honesty note (a) closed: measured, the ~1.3x phi4 estimate not needed).
 
 The g1 gate FIRES: the stream SHA mismatch on both faces (the defect class per his gate: any byte changed = read (d) again).
 
@@ -52,7 +52,7 @@ No further capture work until he rules (the standing discipline; the spin + the 
 
 ## The C7 scrub (his 17:43Z item 4)
 
-The 2 tracked tracebacks (the /home/andryo/llama.cpp class) scrubbed to the relative form (content only, the git authorship untouched, the b2a4650 commit). The tree scan re-run: the actionable classes 0 hits (the andryo 0, the marzuki-* hostnames 0 - the one @marzukia hit is the op-order-12-09 CODEOWNERS org handle, the given class; the neonvm 0, the /mnt/models 0, the *.junkyard.sh 0, the 100.64.0.0/10 tailnet 0, the @ag.mrzk.io in tree content 0). The 192.168.x class = 7 tracked lines in the upstream-shaped distributed sample code (counted-not-actionable per his item 5).
+The 2 tracked tracebacks (the personal-path class) scrubbed to the relative form (content only, the git authorship untouched, the b2a4650 commit). The tree scan re-run: the actionable families 0 hits (the personal-path 0, the personal-hostname 0 (the one org-handle hit = the op-order-12-09 CODEOWNERS, the given class), the guest-detail 0, the personal-domain 0, the tailnet 0, the personal-email in tree content 0). The upstream-sample-IP class = 7 tracked lines in the upstream-shaped distributed sample code (counted-not-actionable per his item 5).
 
 ## Provenance
 
