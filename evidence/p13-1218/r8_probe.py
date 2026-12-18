@@ -65,6 +65,34 @@ def med(xs):
     s = sorted(xs)
     return s[len(s) // 2]
 
+import re
+
+# the node count the replay submits per launch (the [cap] value, the captured
+# graph's node count, the gap: graph replay vs eager re-dispatch). The [cap]
+# captured N nodes line is printed by the wheel (MLX_PURE_DEBUG=1) at
+# end_record via a C fprintf(stderr) - a sys.stderr redirect does not catch
+# it, so the fd 2 is redirected to a pipe around the call.
+def _cap_stderr(call):
+    saved = os.dup(2)
+    r, w = os.pipe()
+    os.dup2(w, 2)
+    os.close(w)
+    try:
+        ret = call()
+    finally:
+        os.dup2(saved, 2)
+        os.close(saved)
+    chunks = []
+    while True:
+        data = os.read(r, 65536)
+        if not data:
+            break
+        chunks.append(data)
+    os.close(r)
+    out = b"".join(chunks).decode("utf-8", "replace")
+    m = re.search(r"\[cap\] captured (\d+) nodes", out)
+    return ret, (int(m.group(1)) if m else None)
+
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
 ids = R.encode(tok, text, chat=True)
@@ -75,15 +103,81 @@ mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))
 
-# ---- ARM1: the real step (the base, the r6a class, N_STEPS steps) ----
-B("ARM1-START", "the real step (the base), %d steps" % N_STEPS)
+# ---- ARM2 FIRST (the swap, the cope-check ordered test): the replay (the
+# both: the arena + the capture + the (d)+(e) fixes, the r5a8 class,
+# N_STEPS steps: 1 record + N_STEPS-1 replays). The node count the replay
+# submits per launch is printed inside the replay arm (the [cap] value,
+# the captured graph's node count, the gap: does the replay submit the
+# graph or re-dispatch eagerly) ----
+B("ARM2-START", "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps (FIRST, the swap)" % N_STEPS)
+mr.decode_arena_begin(512 * 1024 * 1024)
+mr.decode_arena_freeze_floor()
+B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+t_start2 = []
+t_work2 = []
+replay_w, argmax_w2 = [], []
+kv_lens2 = []
+stream2 = []
+record_logits = None
+cap_nodes = None
+for i in range(N_STEPS):
+    cur = stream2[-1] if stream2 else first_token
+    t0 = time.perf_counter()
+    t_start2.append(t0)
+    t_a = time.perf_counter()
+    if i == 0:
+        tid = mx.array([[cur]])
+        logits = model(tid, cache=cache)
+        ok = mr.decode_capture_begin()
+        B("ARM2-CAPTURE-BEGIN", "ok=%s" % ok)
+        if not ok:
+            sys.exit(2)
+        mx.eval(logits)
+        # capture the [cap] node count (the wheel prints it to fd 2 at end_record)
+        ok, cap_nodes = _cap_stderr(lambda: mr.decode_capture_end_record(0))
+        B("ARM2-END-RECAP", "ok=%s cap_nodes=%s (the [cap] value, the captured graph's node count)" % (ok, cap_nodes))
+        if not ok:
+            sys.exit(3)
+        record_logits = logits
+    else:
+        mx.array([[cur]])
+        ok = mr.decode_capture_replay(0)
+        if not ok:
+            sys.exit(4)
+        logits = record_logits
+        # the node count the replay submits per launch (the [cap] value, the
+        # captured graph's node count, the gap: graph replay vs eager re-dispatch)
+        B("ARM2-REPLAY-NODES", "launch=%d nodes_submitted=%s (the [cap] value, the captured graph's node count)" % (i, cap_nodes))
+    t_b = time.perf_counter()
+    tok_i = int(mx.argmax(logits[0, -1]))            # token derivation (the argmax drain - the 11.8 ms candidate)
+    t_c = time.perf_counter()
+    t_work2.append(t_c)
+    if i > 0:
+        replay_w.append(t_b - t_a)
+    argmax_w2.append(t_c - t_b)
+    kv_lens2.append(kv_len(cache))
+    stream2.append(tok_i)
+arm2_wall = t_work2[-1] - t_start2[0]
+arm2_sub = sum(t_work2[i] - t_start2[i] for i in range(N_STEPS))
+# the comparison cadence: the replay steps only (exclude the record i=0)
+arm2_cad = [t_start2[i + 1] - t_start2[i] for i in range(1, N_STEPS - 1)]
+B("ARM2-WHOLE-STEP-CADENCE", "med=%.4f ms/step n=%d (the replay steps, the record i=0 excluded)" % (med(arm2_cad) * 1000, len(arm2_cad)))
+B("ARM2-TOTAL", "wall=%.2f ms total_per_step=%.4f ms n=%d (the whole arm, the record included)" % (arm2_wall * 1000, arm2_wall * 1000 / N_STEPS, N_STEPS))
+B("ARM2-SUB-REGIONS", "replay_med=%.4f argmax_med=%.4f ms/step (the sum vs the whole-step)" % (med(replay_w) * 1000, med(argmax_w2) * 1000))
+B("ARM2-GATE", "subregion_total=%.2f whole_step_total=%.2f dev=%.1f%% (the 10%% gate: within = the accounting holds)" % (arm2_sub * 1000, arm2_wall * 1000, abs(arm2_sub - arm2_wall) / arm2_wall * 100))
+B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (kv_lens2[0], kv_lens2[-1]))
+B("ARM2-STREAM-SHA", hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16])
+B("ARM2-STREAM-HEAD", " ".join(map(str, stream2[:16])))
+
+# ---- ARM1 SECOND (the swap): the real step (the base, the r6a class, N_STEPS steps) ----
+B("ARM1-START", "the real step (the base), %d steps (SECOND, the swap)" % N_STEPS)
 t_start = []
 t_work = []
 build_w, eval_w, argmax_w = [], [], []
 kv_lens = []
 stream = []
 for i in range(N_STEPS):
-    cur = stream[-1] if stream else first_token
+    cur = stream[-1] if stream else stream2[-1]   # continue from the ARM2 stream (the swap)
     t0 = time.perf_counter()
     t_start.append(t0)
     t_a = time.perf_counter()
@@ -109,61 +203,10 @@ B("ARM1-GATE", "subregion_total=%.2f whole_step_total=%.2f dev=%.1f%% (the 10%% 
 B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))
 B("ARM1-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
 B("ARM1-STREAM-HEAD", " ".join(map(str, stream[:16])))
-
-# ---- ARM2: the replay (the both: the arena + the capture + the (d)+(e)
-# fixes, the r5a8 class, N_STEPS steps: 1 record + N_STEPS-1 replays) ----
-B("ARM2-START", "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps" % N_STEPS)
-mr.decode_arena_begin(512 * 1024 * 1024)
-mr.decode_arena_freeze_floor()
-B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
-t_start2 = []
-t_work2 = []
-replay_w, argmax_w2 = [], []
-kv_lens2 = []
-stream2 = []
-record_logits = None
-for i in range(N_STEPS):
-    cur = stream2[-1] if stream2 else first_token
-    t0 = time.perf_counter()
-    t_start2.append(t0)
-    t_a = time.perf_counter()
-    if i == 0:
-        tid = mx.array([[cur]])
-        logits = model(tid, cache=cache)
-        ok = mr.decode_capture_begin()
-        B("ARM2-CAPTURE-BEGIN", "ok=%s" % ok)
-        if not ok:
-            sys.exit(2)
-        mx.eval(logits)
-        ok = mr.decode_capture_end_record(0)
-        B("ARM2-END-RECORD", "ok=%s" % ok)
-        if not ok:
-            sys.exit(3)
-        record_logits = logits
-    else:
-        mx.array([[cur]])
-        ok = mr.decode_capture_replay(0)
-        if not ok:
-            sys.exit(4)
-        logits = record_logits
-    t_b = time.perf_counter()
-    tok_i = int(mx.argmax(logits[0, -1]))            # token derivation (the argmax drain - the 11.8 ms candidate)
-    t_c = time.perf_counter()
-    t_work2.append(t_c)
-    if i > 0:
-        replay_w.append(t_b - t_a)
-    argmax_w2.append(t_c - t_b)
-    kv_lens2.append(kv_len(cache))
-    stream2.append(tok_i)
-arm2_wall = t_work2[-1] - t_start2[0]
-arm2_sub = sum(t_work2[i] - t_start2[i] for i in range(N_STEPS))
-# the comparison cadence: the replay steps only (exclude the record i=0)
-arm2_cad = [t_start2[i + 1] - t_start2[i] for i in range(1, N_STEPS - 1)]
-B("ARM2-WHOLE-STEP-CADENCE", "med=%.4f ms/step n=%d (the replay steps, the record i=0 excluded)" % (med(arm2_cad) * 1000, len(arm2_cad)))
-B("ARM2-TOTAL", "wall=%.2f ms total_per_step=%.4f ms n=%d (the whole arm, the record included)" % (arm2_wall * 1000, arm2_wall * 1000 / N_STEPS, N_STEPS))
-B("ARM2-SUB-REGIONS", "replay_med=%.4f argmax_med=%.4f ms/step (the sum vs the whole-step)" % (med(replay_w) * 1000, med(argmax_w2) * 1000))
-B("ARM2-GATE", "subregion_total=%.2f whole_step_total=%.2f dev=%.1f%% (the 10%% gate: within = the accounting holds)" % (arm2_sub * 1000, arm2_wall * 1000, abs(arm2_sub - arm2_wall) / arm2_wall * 100))
-B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (kv_lens2[0], kv_lens2[-1]))
-B("ARM2-STREAM-SHA", hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16])
-B("ARM2-STREAM-HEAD", " ".join(map(str, stream2[:16])))
+# the delta (the cope-check pre-registered read: the medians + the totals, both statistics)
+arm1_med = med(arm1_cad) * 1000
+arm2_med = med(arm2_cad) * 1000
+arm1_tot = arm1_wall * 1000 / N_STEPS
+arm2_tot = arm2_wall * 1000 / N_STEPS
+B("DELTA", "medians: ARM1=%.4f ARM2=%.4f delta=%.4f ms/step; totals: ARM1=%.4f ARM2=%.4f delta=%.4f ms/step (the pre-registered read: ~1.2 medians / ~2.5 totals; the 5%% bar = 0.674 ms/step)" % (arm1_med, arm2_med, arm1_med - arm2_med, arm1_tot, arm2_tot, arm1_tot - arm2_tot))
 B("8-DONE", "")
