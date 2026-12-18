@@ -28,3 +28,4 @@ fbank-1218 | files=5 | nested_md5=85f84bf771bcb306528c2bf0b3167a6c | SCRUB-DRIFT
 p1b-1218 | files=7 | nested_md5=10c77a1f13bd3d790c1e81cc847ccb70 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p1c-1218 | files=4 | nested_md5=5797efa60d332bd35c9ff59253b073e8 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p2-1218 | files=4 | nested_md5=51471c4a91416d9434e18b21be29a33c
+p2b-1218 | files=6 | nested_md5=443ef686c33210c6849b28235c73403e | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)

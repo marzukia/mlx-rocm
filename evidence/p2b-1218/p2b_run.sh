@@ -15,7 +15,7 @@ OUT=${OUT-/tmp/p2b}
 [ -n "$SCRIPT" ] || { echo "P2B-ABORT SCRIPT empty"; exit 1; }
 [ -n "$OUT" ] || { echo "P2B-ABORT OUT empty"; exit 1; }
 mkdir -p "$OUT"
-cd /home/andryo/mlx-rocm
+cd $HOME/mlx-rocm
 echo "P2B-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1)"
 "$VENV" -c "import importlib.metadata as m; print('P2B-BASEWHEEL', m.version('mlx'))"
 "$VENV" "$SCRIPT" > "$OUT/p2b.out" 2>&1
