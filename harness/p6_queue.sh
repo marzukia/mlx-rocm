@@ -10,16 +10,20 @@
 # S0 (FIRST): does the reference pay our penalty? ONE server
 #    process (the reference vehicle build-rocm, f10ff3b, the 12-09
 #    anchor vehicle), the same gguf 638ab78d..., the same prompt sha
-#    d28eebde..., --cache-ram 0 (the prompt cache disabled - every
-#    prefill is full, stated): (a) a prefill with NO prior work
-#    (max_tokens=1; the 1-token decode after it is the negligible
-#    prior work, the N=1 class, stated) - expect the prefill-only
-#    class 103.07/103.80; (b) a 512-token generation (max_tokens=512,
-#    the prior work); (c) a FRESH prefill after it (max_tokens=1) -
-#    the alternating form, exactly what our battery does (the
-#    context persists on the slot - the attention span is the
-#    named confound, stated); (d) a prefill with NO generation work
-#    between c and d (max_tokens=1) - the confound control: the
+#    d28eebde..., the DEFAULT cache-ram (like-for-like with the
+#    anchor's vehicle form - the a1 run's --cache-ram 0 was the third
+#    vehicle form, the provenance finding, said), cache_prompt=false
+#    on every request (the task parameter: the slot's common-prefix
+#    reuse disabled - every prefill is full, the a1 run's cache_n=974
+#    hits were the slot's native context reuse, the named defect):
+#    (a) a prefill with NO prior work (max_tokens=1; the 1-token
+#    decode after it is the negligible prior work, the N=1 class,
+#    stated); (b) a 512-token generation (max_tokens=512, the prior
+#    work; its own prefill is full, cache_prompt=false); (c) a FRESH
+#    prefill after it (max_tokens=1, full - cache_prompt=false; the
+#    context persists on the slot - the attention span is the named
+#    confound, stated); (d) a prefill with NO generation work between
+#    c and d (max_tokens=1, full) - the confound control: the
 #    attention-length effect of +978 context with no prior work.
 #    PRE-REGISTERED, no discretion: delta_b = wall_c - wall_a,
 #    delta_d = wall_d - wall_c. delta_b <= 3% of wall_a -> the
@@ -112,7 +116,7 @@ QL=$BASE/queue_a$ATTEMPT.log
 # DRY pre-flight (side-effect-free: the resolved command lines + the
 # digests, once, at the top, no GPU, no mkdir)
 if [ "${DRY:-0}" = "1" ]; then
-    echo "Q-DRY s0: $SERVER -m $M -ngl 99 -t 8 --cache-ram 0 --port 59999 -v > $S0OUT/s0_server.log 2>&1 (ONE process; then 4 /completions requests: A max_tokens=1 (no prior work), B max_tokens=512 (the prior work), C max_tokens=1 (the post-decode prefill, the context persists - the named confound), D max_tokens=1 (the confound control, no generation between C and D))"
+    echo "Q-DRY s0: $SERVER -m $M -ngl 99 -t 8 --port 59999 -v > $S0OUT/s0_server.log 2>&1 (ONE process, the DEFAULT cache-ram - like-for-like with the anchor's vehicle form; then 4 /completions requests, cache_prompt=false on every one (the slot's common-prefix reuse disabled - every prefill is full): A max_tokens=1 (no prior work), B max_tokens=512 (the prior work), C max_tokens=1 (the post-decode prefill, the context persists - the named confound), D max_tokens=1 (the confound control, no generation between C and D))"
     echo "Q-DRY s0: the prompt sha is stamped at the top of the queue log (the same $PROMPT)"
     md5sum "$M" | awk '{print "Q-DRY gguf_md5", $1}'
     md5sum "$UNPATCHED" 2>/dev/null | awk '{print "Q-DRY s0/s2 unpatched_md5", $1}'
@@ -125,12 +129,9 @@ if [ "${DRY:-0}" = "1" ]; then
         d=$(dirname "$(dirname "$v")"); l="$d/lib/python3.14/site-packages/mlx/lib/libmlx.so"
         md5sum "$l" 2>/dev/null | awk '{print "Q-DRY libmlx_md5", $1}'
     done
-    echo "Q-DRY s2: $UNPATCHED -m $M -p <prompt> -n 0 --temp 0 -ngl 99 -t 8 -v > $S2OUT/s2_unpatched.out 2>&1"
-    echo "Q-DRY s2: $PATCHED -m $M -p <prompt> -n 0 --temp 0 -ngl 99 -t 8 -v > $S2OUT/s2_patched.out 2>&1"
-    grep -a "P5CRB4-DONE" "$BUILDLOG" 2>/dev/null | tail -1 || echo "Q-DRY s2 build: P5CRB4-DONE not in $BUILDLOG (the preflight will wait)"
-    grep -aE "GGML_AVAILABLE_BACKENDS" "$HOME/llama.cpp/build-rocm-perf/CMakeCache.txt" 2>/dev/null
+    echo "Q-DRY s2: OUT OF THE QUEUE per the rank (the a1 record stands: 106.29 vs 103.62, -2.5%, within 3%, the offload line 3/3 on both runs)"
+    echo "Q-DRY s5: OUT OF THE QUEUE per the rank (the standalone post-queue step; the 'unless' condition met - the rebuild verified, the offload line printed)"
     echo "Q-DRY s4: $VENV_BASE $REPO/harness/battery_driver.py <face> <src> $S4OUT/<face> <face> (7 faces, one dir each; the round-1 bank $R1BANK)"
-    echo "Q-DRY s5: GGML_PERF=1 $PATCHED -m $M -p <prompt> -n 0 --temp 0 -ngl 99 -t 8 -v > $S5OUT/s5.out 2>&1"
     echo "Q-DRY-DONE $(date -u +%H:%M:%S)"
     exit 0
 fi
@@ -154,8 +155,8 @@ mkdir_fresh() {
 # ============================ S0: the reference penalty question ============================
 step_begin S0
 if mkdir_fresh "$S0OUT"; then
-    echo "Q-S0-CMD $SERVER -m $M -ngl 99 -t 8 --cache-ram 0 --port 59999 -v"
-    timeout 600 "$SERVER" -m "$M" -ngl 99 -t 8 --cache-ram 0 --port 59999 -v > "$S0OUT/s0_server.log" 2>&1 &
+    echo "Q-S0-CMD $SERVER -m $M -ngl 99 -t 8 --port 59999 -v"
+    timeout 600 "$SERVER" -m "$M" -ngl 99 -t 8 --port 59999 -v > "$S0OUT/s0_server.log" 2>&1 &
     SRVPID=$!
     # wait for the server (up to 3 min): the "listening on" line in the log
     ready=0
@@ -175,7 +176,7 @@ out, prompt_path = sys.argv[1], sys.argv[2]
 prompt = open(prompt_path).read()
 def req(max_tokens, tag):
     body = json.dumps({"prompt": prompt, "max_tokens": max_tokens, "stream": False,
-                      "ignore_eos": True, "temperature": 0}).encode()
+                      "ignore_eos": True, "temperature": 0, "cache_prompt": False}).encode()
     r = urllib.request.urlopen("http://127.0.0.1:59999/completions",
                                data=body, timeout=600)
     d = json.loads(r.read())
@@ -285,6 +286,7 @@ gemma-4-e4b:models/gemma-4-e4b-it-4bit
 qwen35-4b:models/Qwen3.5-4B-4bit
 nemotron-e4b:models/Nemotron-3.5-Bolt-E4B-4bit"
     echo "$FACES" | while IFS=: read -r id src; do
+        mkdir -p "$S4OUT/$id"
         echo "Q-S4-RUN $id $(date -u +%H:%M:%S) out=$S4OUT/$id"
         "$VENV_BASE" "$REPO/harness/battery_driver.py" "$id" "$src" "$S4OUT/$id" "$id" > "$S4OUT/$id/$id.log" 2>&1
         echo "Q-S4-RUN-RC $id rc=$?"
@@ -321,144 +323,17 @@ else
     blocked S4 "the directory $S4OUT already exists (the clobber rule)"
 fi
 
-# ============================ S2: the pair (the re-verification) ============================
-SPLIT_VOID=0
-step_begin S2
-if [ ! -f "$BUILDLOG" ] || ! grep -aq "P5CRB4-DONE" "$BUILDLOG"; then
-    echo "Q-S2-PREFLIGHT the rebuild is not done (P5CRB4-DONE absent) - waiting up to 10 min"
-    for i in $(seq 1 40); do
-        grep -aq "P5CRB4-DONE" "$BUILDLOG" 2>/dev/null && break
-        sleep 15
-    done
-fi
-if [ ! -f "$BUILDLOG" ] || ! grep -aq "P5CRB4-DONE" "$BUILDLOG"; then
-    blocked S2 "the rebuild is not done after the 10 min wait (P5CRB4-DONE absent in $BUILDLOG) - SPLIT VOID, S5 skipped"
-    SPLIT_VOID=1
-elif ! grep -aq "P5CRB4-MAKE rc=0" "$BUILDLOG"; then
-    blocked S2 "the rebuild stamp is not clean (P5CRB4-MAKE rc=0 absent in $BUILDLOG) - SPLIT VOID, S5 skipped"
-    SPLIT_VOID=1
-elif ! grep -a "GGML_AVAILABLE_BACKENDS" "$HOME/llama.cpp/build-rocm-perf/CMakeCache.txt" 2>/dev/null | grep -q "ggml-hip"; then
-    blocked S2 "the rebuilt cache does NOT carry ggml-hip (the CPU-only build class) - SPLIT VOID, S5 skipped"
-    SPLIT_VOID=1
-fi
-if [ "$SPLIT_VOID" = "0" ]; then
-    if mkdir_fresh "$S2OUT"; then
-        md5sum "$UNPATCHED" | awk '{print "Q-S2-UNPATCHED-MD5", $1}'
-        md5sum "$PATCHED" | awk '{print "Q-S2-PATCHED-MD5", $1}'
-        echo "Q-S2-UNPATCHED-CMD $UNPATCHED -m $M -p $(cat "$PROMPT") -n 0 --temp 0 -ngl 99 -t 8 -v"
-        timeout 1500 "$UNPATCHED" -m "$M" -p "$(cat "$PROMPT")" -n 0 --temp 0 -ngl 99 -t 8 -v > "$S2OUT/s2_unpatched.out" 2>&1
-        echo "Q-S2-UNPATCHED-RC rc=$?"
-        grep -E "prompt eval time" "$S2OUT/s2_unpatched.out" | head -2
-        grep -c "offloaded 33/33 layers to GPU" "$S2OUT/s2_unpatched.out" | awk '{print "Q-S2-UNPATCHED-OFFLOAD-LINES", $1}'
-        echo "Q-S2-PATCHED-CMD $PATCHED -m $M -p $(cat "$PROMPT") -n 0 --temp 0 -ngl 99 -t 8 -v"
-        timeout 1500 "$PATCHED" -m "$M" -p "$(cat "$PROMPT")" -n 0 --temp 0 -ngl 99 -t 8 -v > "$S2OUT/s2_patched.out" 2>&1
-        echo "Q-S2-PATCHED-RC rc=$?"
-        grep -E "prompt eval time" "$S2OUT/s2_patched.out" | head -2
-        grep -c "offloaded 33/33 layers to GPU" "$S2OUT/s2_patched.out" | awk '{print "Q-S2-PATCHED-OFFLOAD-LINES", $1}'
-        s2read=$(python3 - "$S2OUT" <<'PYEOF'
-import os, re, sys
-out = sys.argv[1]
-walls = {}
-offload = {}
-for tag in ("unpatched", "patched"):
-    p = os.path.join(out, "s2_%s.out" % tag)
-    for ln in open(p):
-        m = re.search(r"prompt eval time =\s+([0-9.]+) ms", ln)
-        if m:
-            walls[tag] = float(m.group(1))
-        if "offloaded 33/33 layers to GPU" in ln:
-            offload[tag] = True
-if not offload.get("unpatched") or not offload.get("patched"):
-    print("Q-S2-OFFLOAD-GATE the offload line is missing in %s - the run does not count, said" % (
-        [t for t in ("unpatched", "patched") if not offload.get(t)]))
-if "unpatched" in walls and "patched" in walls:
-    u, p = walls["unpatched"], walls["patched"]
-    d = (p - u) / u * 100.0
-    print("Q-S2-PAIR unpatched_ms=%.2f patched_ms=%.2f delta=%+.1f%% within_3pct=%s" % (u, p, d, "YES" if abs(d) <= 3.0 else "NO"))
-    if abs(d) > 3.0:
-        print("SPLIT VOID (the instrument changes the measurement by more than 3%% - said immediately; S5 is skipped)")
-else:
-    print("Q-S2-PAIR walls missing: %s" % walls)
-    print("SPLIT VOID (a wall did not print - the pair is void, said; S5 is skipped)")
-PYEOF
-)
-        echo "$s2read"
-        if echo "$s2read" | grep -q "SPLIT VOID\|does not count"; then
-            SPLIT_VOID=1
-        fi
-        step_end S2 "done"
-    else
-        blocked S2 "the directory $S2OUT already exists (the clobber rule)"
-        SPLIT_VOID=1
-    fi
-fi
-
-# ============================ S5: the kernel split ============================
-if [ "$SPLIT_VOID" = "1" ]; then
-    blocked S5 "SPLIT VOID fired at S2 (the >3% rule, the offload gate, or the build preflight) - S5 is skipped, the reason stands"
-else
-    step_begin S5
-    if mkdir_fresh "$S5OUT"; then
-        echo "Q-S5-CMD GGML_PERF=1 $PATCHED -m $M -p $(cat "$PROMPT") -n 0 --temp 0 -ngl 99 -t 8 -v"
-        GGML_PERF=1 timeout 1500 "$PATCHED" -m "$M" -p "$(cat "$PROMPT")" -n 0 --temp 0 -ngl 99 -t 8 -v > "$S5OUT/s5.out" 2>&1
-        echo "Q-S5-RC rc=$?"
-        grep -c "offloaded 33/33 layers to GPU" "$S5OUT/s5.out" | awk '{print "Q-S5-OFFLOAD-LINES", $1}'
-        s5read=$(python3 - "$S5OUT" <<'PYEOF'
-import os, re, sys
-out = sys.argv[1]
-wall = None
-ops = []
-graph = []
-offload = False
-for ln in open(os.path.join(out, "s5.out")):
-    m = re.search(r"prompt eval time =\s+([0-9.]+) ms", ln)
-    if m:
-        wall = float(m.group(1))
-    m = re.match(r"\[ggml-perf\] (\S+) ([0-9.]+)", ln)
-    if m:
-        ops.append((m.group(1), float(m.group(2))))
-    m = re.match(r"\[ggml-perf-graph\] sum_ms=([0-9.]+) ops=(\d+) sync_tail_ms=([0-9.]+)", ln)
-    if m:
-        graph.append((float(m.group(1)), int(m.group(2)), float(m.group(3))))
-    if "offloaded 33/33 layers to GPU" in ln:
-        offload = True
-if not offload:
-    print("Q-S5-OFFLOAD-GATE the offload line is missing - the run does not count, said")
-if wall is None or not graph:
-    print("Q-S5-COVERAGE NOT PARSED (wall=%s, graph lines=%d) - the split is VOID, said" % (wall, len(graph)))
-    sys.exit(0)
-gsum, gops, tail = graph[-1]
-opsum = sum(x[1] for x in ops)
-gemm = sum(ms for name, ms in ops if name.startswith("mul_mat") or name == "dot")
-coverage = gsum / wall * 100.0
-remainder = wall - gsum
-print("Q-S5-COVERAGE kernel_sum=%.2f ms (the graph total; the per-op sum cross-check %.2f ms over %d ops, sync_tail %.2f ms) wall=%.2f ms coverage=%.1f%% valid=%s remainder=%.2f ms (always printed)" % (
-    gsum, opsum, gops, tail, wall, coverage,
-    "YES" if coverage >= 85.0 else "NO - the split is VOID, said", remainder))
-our = 62.1  # the P1 in-model full-QMM bucket (the db23de31 build, the c2b venv, med3, the 12-18 bank)
-if gemm > 0:
-    ratio = our / gemm
-    if ratio <= 1.0:
-        verdict = "DEAD (our GEMM/dequant share is <= their GEMM-class kernels - the matmul lever is dead on a real comparison)"
-    elif ratio >= 1.15:
-        verdict = "LIVE (the prize in ms: %.2f ms = our %.2f - their %.2f; the matmul lever is live)" % (our - gemm, our, gemm)
-    else:
-        verdict = "UNJUDGED (between 1.0 and 1.15)"
-    print("Q-S5-RATIO our_GEMM_dequant=%.2f ms (P1 in-model full-QMM, db23de31, c2b venv, med3, the 12-18 bank) their_gemm_class=%.2f ms (the [ggml-perf] mul_mat-class sum, this run) ratio=%.3f -> %s" % (our, gemm, ratio, verdict))
-else:
-    print("Q-S5-RATIO their_gemm_class=0 (no mul_mat-class ops in the [ggml-perf] lines - the ratio is undefined, said)")
-PYEOF
-)
-        echo "$s5read"
-        step_end S5 "done"
-    else
-        blocked S5 "the directory $S5OUT already exists (the clobber rule)"
-    fi
-fi
-
+# ============================ S2/S5: OUT OF THE QUEUE ============================
+# (cloudy's audit Q4 ruling, 12-18: the queue rank is S0 -> S1 -> S4 -> STOP.
+#  The pair re-verification stands on the a1 record: 106.29 vs 103.62,
+#  -2.5%, within 3%, the offload line 3/3 on both runs, the digests
+#  ed1c14f3 / 70ac00b1. The split is the standalone post-queue step -
+#  the "unless" condition met: the rebuild verified, the offload line
+#  printed. Do not spend the evening's remaining minutes on a question
+#  whose answer cannot move the gate.)
 # ============================ the terminal ============================
 echo "Q-TERMINAL $(date -u +%H:%M:%S) attempt=$ATTEMPT"
-for s in S0 S1 S4 S2 S5; do
+for s in S0 S1 S4; do
     var="S${s}OUT"
     d=${!var}
     if [ -d "$d" ]; then

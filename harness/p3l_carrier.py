@@ -169,12 +169,17 @@ def record_arm(arm, n, fs, rs, rems, resets, pieces):
 
 # arm (1) the N=512 control (the internal validity check: expect the
 # ~173 ms class, the P2/P3b/P3d graded wall; if it does NOT land
-# there, the run is VOID and it is reported as void)
+# there, the run is VOID and it is reported as void). THE P3f/P3k
+# PROTOCOL INVARIANT: the prior work is the LAST action before the
+# region wall (the instrumented region's internal mx.clear_cache() is
+# the P3k carrier - if it runs between the prior work and the region
+# wall, it clears the penalty and the control reads the clean class;
+# the a1 run's 148.38 control was this artifact, on the record).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
     print("P3L-MEASURE-START control N=512 i=%d" % i, flush=True)
-    fw = full_n(512)  # the prior work (the pollution, the full working set)
     c, s, d1, sy, res = instrumented_region()
+    fw = full_n(512)  # the prior work (the pollution, the full working set, LAST before the region wall)
     r = region_wall()
     act, pk, ch = mem_probe()
     fs.append(fw)
@@ -186,15 +191,20 @@ for i in range(3):
         i, act / 1e9, pk / 1e9, ch / 1e9), flush=True)
 record_arm("control_N512", 512, fs, rs, rems, resets, pieces)
 
-# arm (2) N=512 prior work -> mx.clear_cache() (the named call) -> measure
+# arm (2) N=512 prior work -> mx.clear_cache() (the named call) -> measure.
+# The instrumented region runs BEFORE the prior work (the pieces are
+# collected there; its internal clear is then upstream of the prior
+# work, not between the reset and the region wall - the explicit
+# reset is the only clear between the prior work and the region wall,
+# the isolation stated).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
     print("P3L-MEASURE-START clearcache N=512 i=%d" % i, flush=True)
+    c, s, d1, sy, res = instrumented_region()
     fw = full_n(512)  # the prior work (the pollution)
     b_act, b_pk, b_ch = mem_probe()
     mx.clear_cache()  # the reset (the named call, shown executing)
     a_act, a_pk, a_ch = mem_probe()
-    c, s, d1, sy, res = instrumented_region()
     r = region_wall()
     fs.append(fw)
     rs.append(r)
@@ -211,10 +221,12 @@ record_arm("clearcache_N512", 512, fs, rs, rems, resets, pieces)
 
 # arm (3) N=512 prior work -> one 124 MB buffer allocated + freed
 # (the named action, the volume class the P3k cache triple showed
-# before the reset: 0.124 GB) -> measure
+# before the reset: 0.124 GB) -> measure (the instrumented region
+# before the prior work, as arm 2 - the isolation stated).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
     print("P3L-MEASURE-START alloffree N=512 i=%d" % i, flush=True)
+    c, s, d1, sy, res = instrumented_region()
     fw = full_n(512)  # the prior work (the pollution)
     b_act, b_pk, b_ch = mem_probe()
     buf = mx.zeros(65536000, dtype=mx.bfloat16)  # 124 MB bf16 (the named action)
@@ -223,7 +235,6 @@ for i in range(3):
     gc.collect()
     mx.eval()
     a_act, a_pk, a_ch = mem_probe()
-    c, s, d1, sy, res = instrumented_region()
     r = region_wall()
     fs.append(fw)
     rs.append(r)
