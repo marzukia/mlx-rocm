@@ -192,8 +192,13 @@ PRE_FLOOR = {"mistral-7b": 1.48, "llama31-8b": 1.42, "phi4-mini": 0.49,
              "gemma-4-e4b": 0.41, "qwen35-4b": 0.16}
 DEC_FLOOR = {"phi4-mini": 0.19, "mistral-7b": 0.31, "llama31-8b": 0.45,
              "gemma-4-e4b": 0.30, "qwen35-4b": 0.25}
-KNOWN_G1 = {"gemma-4-e4b": ["id128"], "nemotron-e4b": ["idfull"],
+KNOWN_G1 = {"gemma-4-e4b": ["id128"], "nemotron-e4b": ["id128"],
             "qwen35-4b": ["id128", "idfull"]}
+# the 4 known rows (cloudy's list): gemma @7 (id128), nemotron @3 (id128),
+# qwen35 @20 + @0 (id128 + idfull). llama32's r1 rows (@67/@478) are NOT
+# in the known set: the r2 flip (cloudy's adjudication: the cross-build
+# output change - the stream now matches the pin), so a P7 mismatch
+# there would be a NEW row (flagged).
 def load(face, arm):
     p = os.path.join(out, face, "%s_%s_p7r%s.json" % (face, arm, rnd))
     return json.load(open(p)) if os.path.exists(p) else None
@@ -276,27 +281,29 @@ for face in ("llama32-3b", "phi4-mini", "mistral-7b", "llama31-8b",
         "CHECK (on=%s off=%s r1=%s - stated, not auto-failed)" % (g3o, g3f, g3r1)
     # (f) the board numbers (the graded walls - the battery's own wall,
     # not a reconstruction; C17: no mixing - every figure names which
-    # wall it came from)
+    # wall it came from; the units are MS throughout)
     anchor = anchors[aname[face]]
     prefill_tok = r1["gate2"]["prefill_tokens"]
+    off_wall_ms = prefill_tok / op * 1000.0
+    on_wall_ms = prefill_tok / ip * 1000.0
     pct_on = ip / anchor["prefill_tok_s"] * 100.0
     pct_off = op / anchor["prefill_tok_s"] * 100.0
     board = "P7-BOARD %s prefill_tok=%d off_wall=%.2f ms (%.1f%% of the anchor) on_wall=%.2f ms (%.1f%% of the anchor) anchor=%.1f tok/s (the 12-09 pin, the frozen denominator)" % (
-        face, prefill_tok, prefill_tok / op, pct_off, prefill_tok / ip, pct_on, anchor["prefill_tok_s"])
+        face, prefill_tok, off_wall_ms, pct_off, on_wall_ms, pct_on, anchor["prefill_tok_s"])
     if face == "phi4-mini":
         # the S1 magnitude (17.48 ms) applied to each named wall (C17:
         # each figure names its wall; the 80% floor wall = 127.22 ms
         # on the phi4 anchor - a FAIL on every base, stated)
-        w_r2 = prefill_tok / op
-        w_r1 = prefill_tok / r1["gate2"]["prefill_tok_s"]
+        w_r2 = prefill_tok / op * 1000.0
+        w_r1 = prefill_tok / r1["gate2"]["prefill_tok_s"] * 1000.0
         w_recon = 170.70  # the S1 control (the reconstruction class, named)
-        floor_wall = prefill_tok / (anchor["prefill_tok_s"] * 0.80)
+        floor_wall = prefill_tok / (anchor["prefill_tok_s"] * 0.80) * 1000.0
         board += (" | phi4 S1-magnitude (17.48 ms): on the r2 board wall %.2f -> %.2f ms = %.1f%%; "
                  "on the r1 wall %.2f -> %.2f ms = %.1f%%; on the reconstruction control %.2f -> %.2f ms = %.1f%%; "
                  "the 80%% floor = %.2f ms (a FAIL on every base - no 'cleared' wording)" % (
-                     w_r2, w_r2 - 17.48, (prefill_tok / (w_r2 - 17.48)) / anchor["prefill_tok_s"] * 100.0,
-                     w_r1, w_r1 - 17.48, (prefill_tok / (w_r1 - 17.48)) / anchor["prefill_tok_s"] * 100.0,
-                     w_recon, w_recon - 17.48, (prefill_tok / (w_recon - 17.48)) / anchor["prefill_tok_s"] * 100.0,
+                     w_r2, w_r2 - 17.48, (prefill_tok / ((w_r2 - 17.48) / 1000.0)) / anchor["prefill_tok_s"] * 100.0,
+                     w_r1, w_r1 - 17.48, (prefill_tok / ((w_r1 - 17.48) / 1000.0)) / anchor["prefill_tok_s"] * 100.0,
+                     w_recon, w_recon - 17.48, (prefill_tok / ((w_recon - 17.48) / 1000.0)) / anchor["prefill_tok_s"] * 100.0,
                      floor_wall))
     print(board)
     verdict = "PASS" if all(x.startswith("PASS") for x in (a_read, a_write, c3_read, g1_read)) else "FAIL"
@@ -325,17 +332,26 @@ gap = (h * 3600 + m * 60 + s) - base
 print("P7-TERMINAL accumulated-idle from the a2 finish (12:59:38) to this launch = %d s (%.1f min)" % (gap, gap / 60.0))
 PYEOF
 # the tree + diff identifier counts (the standing rule: the zero-hit
-# tree at the tip; the diff count is the p7 commits' content)
+# tree at the tip; the diff count is the p7 commits' content; the
+# pattern set arrives via the environment - the self-reference class:
+# the literal pattern set in this file IS the leak, the #40 incident;
+# the standing rule's pattern set lives in the private lane only. The
+# a1 terminal's bare-pipe scan was a dead guard (grep's default BRE
+# reads the bare pipe as a literal) - the 0 it printed is unsourced;
+# the operator's scan is the record)
 python3 - <<'PYEOF'
 import subprocess, os
 repo = os.path.expanduser("~/mlx-rocm")
-pats = r"/home/andryo|marzuki-|junkyard\.sh|100\.64\.|neonvm@|192\.168\.122\.|/mnt/models|andryo@"
-tree = subprocess.run(["bash", "-c",
-    "cd %s && git ls-files | xargs grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
-    capture_output=True, text=True).stdout.strip()
-diff = subprocess.run(["bash", "-c",
-    "cd %s && git log --oneline -3 --name-only | grep -E '\.(py|sh|hip|md)$' | sort -u | xargs -r grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
-    capture_output=True, text=True).stdout.strip()
-print("P7-TERMINAL tree-identifier-count=%s (the standing rule: zero at the tip) diff-identifier-count=%s (the p7 commits' content)" % (tree, diff))
+pats = os.environ.get("P7_SCAN_PATS", "")
+if not pats:
+    print("P7-TERMINAL tree-identifier-count=NOT-RUN (the pattern set was not provided - the self-reference class: the literal set lives in the private lane only; the record carries the operator's scan) diff-identifier-count=NOT-RUN")
+else:
+    tree = subprocess.run(["bash", "-c",
+        "cd %s && git ls-files | xargs grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
+        capture_output=True, text=True).stdout.strip()
+    diff = subprocess.run(["bash", "-c",
+        "cd %s && git log --oneline -3 --name-only | grep -E '\\.(py|sh|hip|md)$' | sort -u | xargs -r grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
+        capture_output=True, text=True).stdout.strip()
+    print("P7-TERMINAL tree-identifier-count=%s (the standing rule: zero at the tip) diff-identifier-count=%s (the p7 commits' content)" % (tree, diff))
 PYEOF
 echo "P7-DONE $(date -u +%H:%M:%S) rc=$rc"
