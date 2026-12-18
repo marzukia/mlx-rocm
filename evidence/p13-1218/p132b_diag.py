@@ -95,7 +95,11 @@ for i in range(N_STEPS):
         mx.eval(logits)
     t1 = time.perf_counter()
     walls.append(t1 - t0)
-    stream.append(int(mx.argmax(logits[0, -1])))
+    tok = int(mx.argmax(logits[0, -1]))
+    stream.append(tok)
+    if USE_ARENA:
+        B("HW", "step=%d high_water=%d (the per-step working set above the floor 0; the 512 MB window = 536870912; overflow = the normal pool)" % (
+            i + 1, mr.decode_arena_high_water()))
 
 wmed = sorted(walls)[len(walls) // 2]
 B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))
