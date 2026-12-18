@@ -48,7 +48,6 @@ if [ -d "$OUT" ] && [ "${FRESH:-0}" != "1" ]; then
     echo "P3G-ABORT OUT exists (the clobber guard: one output dir per attempt - set FRESH=1 to reuse, or ATTEMPT=<n>)"
     exit 1
 fi
-mkdir -p "$OUT"
 cd "$HOME/mlx-rocm"
 # the wheel + libmlx digest from ONE place (the venv path - no `import
 # mlx` from the CWD: the repo mlx/ namespace dir shadows the venv
@@ -65,6 +64,7 @@ if [ "${DRY:-0}" = "1" ]; then
     echo "P3G-DRY resolved: P3G_OUT=$OUT $VENV $SCRIPT > $OUT/p3g.out 2>&1"
     exit 0
 fi
+mkdir -p "$OUT"
 echo "P3G-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1) attempt=$ATTEMPT"
 "$VENV" -c "import importlib.metadata as m; print('P3G-BASEWHEEL', m.version('mlx'))"
 md5sum "$LIB" | awk '{print "P3G-LIBMD5", $1}'
