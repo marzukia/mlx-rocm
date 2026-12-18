@@ -73,7 +73,7 @@ DRIVER=${DRIVER-$REPO/harness/battery_driver.py}
 R1BANK=${R1BANK-$REPO/evidence/w1bat-1218}
 R2BANK=${R2BANK-/tmp/q/s4_a2}
 ANCHOR=${ANCHOR-$REPO/harness/pins/llama-anchors-9070xt-1209.json}
-OUT=${OUT-$BASE/r$ROUND_a$ATTEMPT}
+OUT=${OUT-$BASE/r${ROUND}_a${ATTEMPT}}
 # the empty-input md5 canary (the guard that matches this value on a
 # driver path is comparing empty strings - a pass launderer; the
 # value is named: the true md5 of empty input, verified on the box).
