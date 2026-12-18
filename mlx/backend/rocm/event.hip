@@ -482,7 +482,7 @@ bool Event::is_signaled() const {
   // g_decode_capturing the work is recorded, not executed - report
   // not-signaled (the wait's skip is the completion path, the graph
   // execution does the work on the replay).
-  if (g_decode_capturing.load(std::memory_order_relaxed)) {
+  if (rocm::g_decode_capturing.load(std::memory_order_relaxed)) {
     return false;
   }
   if (event->hip) {
