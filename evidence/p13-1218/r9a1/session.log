@@ -1,0 +1,38 @@
+R9-START 20:20:46 attempt=1
+R9-TOOL-MD5 41227ed93ba0a7dec6809e030a667d20
+R9-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R9-ARM phi4_r9a1 rc=0
+B-0-START round 9 the per-class decode budget, the k=1 serialized instrument, steps=30 ts=20:20:49.244
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=20:20:50.084
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=20:20:50.084
+B-WARMUP-DONE warm_token=88835 ts=20:20:50.141
+B-WALL-UNINSTR-START the un-instrumented decode step (the r8a1 class), 30 steps ts=20:20:50.141
+B-WALL-UNINSTR total=405.61 ms per_step=13.5202 ms (the r8a1 class, the 13.48 battery class) ts=20:20:50.547
+B-WALL-UNINSTR-SHA dec10da56294b833 ts=20:20:50.547
+B-WALL-UNINSTR-HEAD 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 963 ts=20:20:50.547
+B-WALL-INSTR-START the instrumented (the serialized) decode step, 30 steps ts=20:20:50.547
+B-WALL-INSTR total=769.89 ms per_step=25.6629 ms (the serialized class, the sync overhead stated next to every figure) ts=20:20:51.317
+B-WALL-INSTR-SHA dec10da56294b833 ts=20:20:51.317
+B-WALL-PAIR uninstr_per_step=13.5202 instr_per_step=25.6629 instrument_cost=12.1427 ms (the serialized overhead, stated next to every figure) ts=20:20:51.317
+B-OPS-SEEN n=11610 per_step=387.0 (the wrapped op-creation calls, the views not wrapped, no launch) ts=20:20:51.317
+B-OP-SUM total=641.74 ms per_step=21.3915 ms (the serialized class, the sync overhead included) ts=20:20:51.317
+B-FLOOR per_op_floor=31.38 us (the instrument overhead / the ops-seen, the reference's 18.2 us/op class; the assumption: the uniform per-op sync floor) ts=20:20:51.317
+B-TABLE-START the per-class table (BOTH columns: the serialized + the floor-corrected; the assumption + the arithmetic printed) ts=20:20:51.318
+B-TABLE GEMM n_per_step=128.0 serialized=10.4634 ms (48.91%) floor_corrected=6.4473 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE ROPE n_per_step=64.0 serialized=3.0924 ms (14.46%) floor_corrected=1.0843 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE RMSNORM n_per_step=65.0 serialized=2.4863 ms (11.62%) floor_corrected=0.4468 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE ADD n_per_step=64.0 serialized=2.2283 ms (10.42%) floor_corrected=0.2202 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE ATTN n_per_step=32.0 serialized=1.5667 ms (7.32%) floor_corrected=0.5626 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE KVWRITE n_per_step=32.0 serialized=1.4566 ms (6.81%) floor_corrected=0.4526 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE EMBED n_per_step=1.0 serialized=0.0524 ms (0.24%) floor_corrected=0.0210 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE ARGMAX n_per_step=1.0 serialized=0.0453 ms (0.21%) floor_corrected=0.0139 ms (the serialized - the floor x n) ts=20:20:51.318
+B-TABLE-DONE  ts=20:20:51.318
+B-SHARES the matmul / attention / rest shares of the 21.3915 ms instrumented step: GEMM=10.4634 (48.9%) ATTN=1.5667 (7.3%) REST=9.3613 (43.8%) ts=20:20:51.318
+B-SHARES-FC the floor-corrected shares (the assumption: the uniform per-op floor): GEMM=6.4473 (40.0%) ATTN=0.5626 (3.5%) REST=9.1239 (56.6%) total=16.1338 ms ts=20:20:51.318
+B-CAPTURE-START the measured launch counter (the [cap] node count, the same wheel/session) ts=20:20:51.318
+B-CAPTURE-ARENA floor=0 high_water=0 ts=20:20:51.318
+B-CAPTURE-BEGIN ok=True ts=20:20:51.326
+B-CAPTURE-RECORD ok=True cap_nodes=583 (the [cap] value, the captured graph's node count) ts=20:20:51.327
+B-OPS-EXPECTED n=583 (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage=66.4% (the two-sided band 85-100%; below = the views not wrapped, stated) ts=20:20:51.327
+B-9-DONE  ts=20:20:51.327
+R9-DONE 20:20:51
