@@ -23,3 +23,5 @@ w2-1218 | files=4 | nested_md5=2c05c8926cea80a6fbe9a516bc3d2049
 w3-1218 | files=2 | nested_md5=cb283f27f58db4e670ffc943d01cb6f2
 w4-1218 | files=8 | nested_md5=c88f598f8cb07f8f73e39590f8dff6a3
 p1-1218 | files=8 | nested_md5=fb0bb54d550ccc1a7a9ef816aa532c8d | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+p1conf-1218 | files=6 | nested_md5=af5c459e33662cc71ed6018f68851f40 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+fbank-1218 | files=5 | nested_md5=85f84bf771bcb306528c2bf0b3167a6c | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)

@@ -12,7 +12,7 @@ OUT=${OUT-/tmp/fbank}
 [ -n "$SCRIPT" ] || { echo "FBANK-ABORT SCRIPT empty"; exit 1; }
 [ -n "$OUT" ] || { echo "FBANK-ABORT OUT empty"; exit 1; }
 mkdir -p "$OUT"
-cd /home/andryo/mlx-rocm
+cd $HOME/mlx-rocm
 echo "FBANK-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1)"
 # the one-holder wait: the P1CONF-2 run releases the GPU first
 while ps aux | grep "[p]1conf_profile" | grep -v grep > /dev/null; do

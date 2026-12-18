@@ -11,7 +11,7 @@ cycles (0 Q+K stage, 1 S GEMM, 2 S store + flush, 3 softmax, 4 rescale,
 accumulation is unstable: flat stretches, non-monotonic diffs)."""
 import os, sys, time
 os.environ["FA_PROFILE"] = "1"
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
