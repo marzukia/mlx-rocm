@@ -1174,7 +1174,7 @@ bool graph_decode_mode() {
   }();
   return enabled && g_graph_decode_mode.load(std::memory_order_relaxed);
 }
-void set_graph_decode_mode(bool v) {
+MLX_API void set_graph_decode_mode(bool v) {
   g_graph_decode_mode.store(v, std::memory_order_relaxed);
 }
 
