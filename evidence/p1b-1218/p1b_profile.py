@@ -52,13 +52,6 @@ quantize_cache_fn = functools.partial(
 
 out = mx.array(ids, dtype=mx.int32)
 
-# the same warmup as a normal battery run (the gate1 2x512 identity runs +
-# the 8 warmups - the P1CONF phase-B sequence)
-id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
-R.identity_run(model, tok, id128_prompt, 512)
-R.identity_run(model, tok, ids, 512)
-R.identity_run(model, tok, ids, 8)
-
 def region_wall():
     # the battery's exact timed region (run.py:463-468)
     t0 = time.perf_counter()
@@ -103,10 +96,19 @@ def instrumented_region():
     t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
 
-# warm (8 instrumented + 8 battery-exact, the w3decode discipline)
+# the same warmup as a normal battery run (the gate1 2x512 identity runs +
+# the 8 warmups - the P1CONF phase-B sequence), THEN the instrumented warm
+# (the dequant cache is in its steady state after the battery-exact warmup:
+# the working set fits the 8 GiB cap, the churn class is avoided - the
+# first attempt interleaved the 16 prefill-equivalents and OOM'd at the
+# 16.5 GB allocator peak)
+id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
+R.identity_run(model, tok, id128_prompt, 512)
+R.identity_run(model, tok, ids, 512)
+for i in range(8):
+    region_wall()
 for i in range(8):
     instrumented_region()
-    region_wall()
 
 def med3(fn):
     ts = [fn() for _ in range(3)]
