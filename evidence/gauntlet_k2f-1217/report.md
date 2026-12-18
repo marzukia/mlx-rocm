@@ -1,0 +1,172 @@
+# gauntlet report
+
+- GATE-PARITY REF: llama.cpp f10ff3b (reference tree build), device ROCm RX 9070 XT (same card as our arm), -ngl 99, f10ff3b tree build-rocm, temp 0, prompt_sha d28eebdebd05 (banked: harness/pins/llama-anchors-9070xt-1209.json)
+- GATE-PARITY-MTP REF: llama.cpp f10ff3b (reference tree build-rocm, libggml-hip, CMAKE_HIP_ARCHITECTURES gfx1201;gfx1036), device ROCm RX 9070 XT (same card as our arm), -ngl 99, f10ff3b tree build-rocm (HIP), temp 0, prompt_sha d28eebdebd05 (banked: harness/pins/llama-mtp-anchors-9070xt-1214.json)
+- GATE-LOCK (gate immovability): NOT CHECKED - NOT CHECKED (lock pending_op_tap) - activates on op tap
+- GATE1 (validity) llama32-3b id128: FAIL [pin: MISMATCH] - token stream diverged from pin at position 67
+- GATE1 (validity) llama32-3b idfull: FAIL [pin: MISMATCH] - token stream diverged from pin at position 478
+- GATE1 (validity) phi4-mini id128: PASS [pin: match]
+- GATE1 (validity) phi4-mini idfull: PASS [pin: match]
+- GATE1 (validity) mistral-7b id128: PASS [pin: match]
+- GATE1 (validity) mistral-7b idfull: PASS [pin: match]
+- GATE1 (validity) llama31-8b id128: PASS [pin: match]
+- GATE1 (validity) llama31-8b idfull: PASS [pin: match]
+- GATE1 (validity) gemma-4-e4b id128: FAIL [pin: MISMATCH] - token stream diverged from pin at position 7
+- GATE1 (validity) gemma-4-e4b idfull: PASS [pin: match]
+- GATE1 (validity) qwen35-4b id128: FAIL [pin: MISMATCH] - token stream diverged from pin at position 20
+- GATE1 (validity) qwen35-4b idfull: FAIL [pin: MISMATCH] - token stream diverged from pin at position 0
+- GATE1 (validity) nemotron-e4b id128: FAIL [pin: MISMATCH] - token stream diverged from pin at position 3
+- GATE1 (validity) nemotron-e4b idfull: PASS [pin: match]
+- GATE2 (speed) llama32-3b: PASS [baseline: unbound] - prefill 6295.55 tok/s (1022 tok context), decode 115.25 tok/s, 8.677 ms/step
+- GATE-PARITY llama32-3b: decode 115.25 vs llama 190.5 (60%; close 75.2 tok/s) | prefill 6295.55 vs llama 8448.6 (75%; close 2153.1 tok/s) [ref gguf Llama-3.2-3B-Instruct-Q4_K_M.gguf md5 6bbca25c]
+- GATE2 (speed) phi4-mini: PASS [baseline: unbound] - prefill 4474.89 tok/s (978 tok context), decode 72.71 tok/s, 13.753 ms/step
+- GATE-PARITY phi4-mini: decode 72.71 vs llama 111.7 (65%; close 39.0 tok/s) | prefill 4474.89 vs llama 9609.1 (47%; close 5134.2 tok/s) [ref gguf Phi-4-mini-instruct.Q8_0.gguf md5 638ab78d]
+- GATE2 (speed) mistral-7b: PASS [baseline: unbound] - prefill 3354.26 tok/s (1079 tok context), decode 85.8 tok/s, 11.655 ms/step
+- GATE-PARITY mistral-7b: decode 85.8 vs llama 109.0 (79%; close 23.2 tok/s) | prefill 3354.26 vs llama 4197.9 (80%; close 843.6 tok/s) [ref gguf Mistral-7B-Instruct-v0.3-Q4_K_M.gguf md5 997b2831]
+- GATE2 (speed) llama31-8b: PASS [baseline: unbound] - prefill 3406.81 tok/s (1022 tok context), decode 70.6 tok/s, 14.163 ms/step
+- GATE-PARITY llama31-8b: decode 70.6 vs llama 103.9 (68%; close 33.3 tok/s) | prefill 3406.81 vs llama 2879.7 (118%; close -527.1 tok/s) [ref gguf Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf md5 6eb593f3]
+- GATE2 (speed) gemma-4-e4b: PASS [baseline: unbound] - prefill 4765.49 tok/s (982 tok context), decode 50.5 tok/s, 19.803 ms/step
+- GATE-PARITY gemma-4-e4b: decode 50.5 vs llama 107.8 (47%; close 57.3 tok/s) | prefill 4765.49 vs llama 3907.8 (122%; close -857.7 tok/s) [ref gguf gemma-4-E4B-it-Q4_K_M.gguf md5 5684da24]
+- GATE2 (speed) qwen35-4b: PASS [baseline: unbound] - prefill 3690.52 tok/s (1005 tok context), decode 73.25 tok/s, 13.651 ms/step
+- GATE-PARITY qwen35-4b: decode 73.25 vs llama 133.2 (55%; close 59.9 tok/s) | prefill 3690.52 vs llama 3968.2 (93%; close 277.7 tok/s) [ref gguf Qwen3.5-4B-Q4_K_M.gguf md5 90e294d8]
+- GATE-PARITY-MTP qwen35-4b: decode 73.25 vs llama AR 137.86 (53%) | vs llama MTP k=3 183.16 (40%; close 109.9 tok/s) [llama MTP acc k=1 0.82 k=2 0.68 k=3 0.57] [ref gguf qwen35-4b-q4_k_m.gguf (local f16-convert, the MTP head included) md5 fd87cb40]
+- GATE-MTP qwen35-4b: k=1 28.29 tok/s (17% of banked 169.01) | k=2 20.0 tok/s (11% of banked 175.81) | k=3 15.55 tok/s (8% of banked 183.16) [battery protocol, reference data - not gated]
+- GATE2 (speed) nemotron-e4b: PASS [baseline: unbound] - prefill 4696.67 tok/s (982 tok context), decode 50.47 tok/s, 19.814 ms/step
+- GATE-PARITY nemotron-e4b: decode 50.47 vs llama 95.5 (53%; close 45.0 tok/s) | prefill 4696.67 vs llama 4534.2 (104%; close -162.5 tok/s) [ref gguf Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf md5 e7699c54]
+- GATE3 (answers) llama32-3b: PASS - 10/10 (skipped 5)
+- GATE3 (answers) phi4-mini: PASS - 10/10 (skipped 5)
+- GATE3 (answers) mistral-7b: PASS - 10/10 (skipped 5)
+- GATE3 (answers) llama31-8b: PASS - 10/10 (skipped 5)
+- GATE3 (answers) gemma-4-e4b: FAIL - 9/10 (skipped 5) - failed: s09
+- GATE3 (answers) qwen35-4b: PASS - 10/10 (skipped 5)
+- GATE3 (answers) nemotron-e4b: FAIL - 9/10 (skipped 5) - failed: s09
+- GATE-M (manifest) llama32-3b: SKIPPED (non-evidence run)
+- GATE-M (manifest) phi4-mini: SKIPPED (non-evidence run)
+- GATE-M (manifest) mistral-7b: SKIPPED (non-evidence run)
+- GATE-M (manifest) llama31-8b: SKIPPED (non-evidence run)
+- GATE-M (manifest) gemma-4-e4b: SKIPPED (non-evidence run)
+- GATE-M (manifest) qwen35-4b: SKIPPED (non-evidence run)
+- GATE-M (manifest) nemotron-e4b: SKIPPED (non-evidence run)
+- GATE-COMPLETE (row counts): PASS - gate1: 14/14 rows present
+- GATE-COMPLETE (row counts): PASS - gate2: 7/7 rows present
+- GATE-COMPLETE (row counts): PASS - gate3: 7/7 rows present
+
+## gate3 detail
+### llama32-3b
+- [ok ] s01 expected `15` got: '15'
+- [ok ] s02 expected `3` got: '3'
+- [ok ] s03 expected `paris` got: 'The capital of France is Paris.'
+- [ok ] s04 expected `pink` got: 'Pink.'
+- [ok ] s05 expected `bluefin` got: 'The secret code word mentioned in the text is BLUEFIN.'
+- [ok ] s06 expected `zephyr` got: 'The secret code word mentioned in the text is "ZEPHYR".'
+- [ok ] s07 expected `5` got: '5'
+- [ok ] s08 expected `2` got: '2'
+- [ok ] s09 expected `ok` got: 'OK'
+- [ok ] s10 expected `yes` got: 'Yes.'
+- [skip] img01 expected `3` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img02 expected `yellow` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img03 expected `GATE42` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img04 expected `5` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img05 expected `2` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+
+### phi4-mini
+- [ok ] s01 expected `15` got: '15'
+- [ok ] s02 expected `3` got: '3'
+- [ok ] s03 expected `paris` got: 'The capital of France is Paris.'
+- [ok ] s04 expected `pink` got: 'Pink'
+- [ok ] s05 expected `bluefin` got: 'The secret code word mentioned in the text above is "BLUEFIN."'
+- [ok ] s06 expected `zephyr` got: 'The secret code word mentioned in the text above is "ZEPHYR."'
+- [ok ] s07 expected `5` got: '5'
+- [ok ] s08 expected `2` got: '2'
+- [ok ] s09 expected `ok` got: 'OK'
+- [ok ] s10 expected `yes` got: 'Yes.'
+- [skip] img01 expected `3` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img02 expected `yellow` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img03 expected `GATE42` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img04 expected `5` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img05 expected `2` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+
+### mistral-7b
+- [ok ] s01 expected `15` got: '15'
+- [ok ] s02 expected `3` got: '3'
+- [ok ] s03 expected `paris` got: 'The capital of France is Paris. It is one of the most famous cities in the world, known for its iconic landmarks such as the Eiffel Tower, Louvre Museum, Notre-Dame Cathedral, and more. Paris is also '
+- [ok ] s04 expected `pink` got: 'Red-white (or pink, depending on the ratio of red to white)'
+- [ok ] s05 expected `bluefin` got: 'The secret code word mentioned in the text is "BLUEFIN," which appears to be a shorthand term used by the engineers for the pressure survey they conducted on the municipal water system. The reason it\''
+- [ok ] s06 expected `zephyr` got: 'The secret code word mentioned in the text is "ZEPHYR". It is used in the warehouse to indicate a paper order. The use of this code word is a way to discreetly request more paper without drawing atten'
+- [ok ] s07 expected `5` got: '5'
+- [ok ] s08 expected `2` got: '2'
+- [ok ] s09 expected `ok` got: 'OK'
+- [ok ] s10 expected `yes` got: 'Yes, in this story, since all cats like fish, Whiskers, being a cat, would also like fish.'
+- [skip] img01 expected `3` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img02 expected `yellow` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img03 expected `GATE42` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img04 expected `5` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img05 expected `2` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+
+### llama31-8b
+- [ok ] s01 expected `15` got: '15'
+- [ok ] s02 expected `3` got: '3'
+- [ok ] s03 expected `paris` got: 'The capital of France is Paris.'
+- [ok ] s04 expected `pink` got: 'Pink.'
+- [ok ] s05 expected `bluefin` got: 'The secret code word mentioned in the text is "BLUEFIN." It is the internal shorthand used by the engineers to refer to the pressure survey.'
+- [ok ] s06 expected `zephyr` got: 'The secret code word is ZEPHYR. It is used as a shorthand in the paper order when the night shift is short of stock.'
+- [ok ] s07 expected `5` got: '5'
+- [ok ] s08 expected `2` got: '2'
+- [ok ] s09 expected `ok` got: 'OK'
+- [ok ] s10 expected `yes` got: 'Yes.'
+- [skip] img01 expected `3` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img02 expected `yellow` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img03 expected `GATE42` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img04 expected `5` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img05 expected `2` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+
+### gemma-4-e4b
+- [ok ] s01 expected `15` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "is 7 + 8? Answer the number." 2. **Identify the core question:** The user is asking for the result of th'
+- [ok ] s02 expected `3` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "is 2 / the number." (The initial "1 / 2" seems to be a typo or a very garbled attempt to ask a question,'
+- [ok ] s03 expected `paris` got: 'thought Thinking Process: 1. **Analyze the Request:** The user typed "Name the capital France." (or possibly "Name the capital of France," but the input is slightly garbled/incomplete). 2. **Identify '
+- [ok ] s04 expected `pink` got: 'thought Thinking Process: 1. **Analyze the Input:** The input is highly garbled and grammatically incorrect: "Mix paint white. What do get answer one." * Possible intended meaning: "Mix red and white '
+- [ok ] s05 expected `bluefin` got: 'thought Here\'s a thinking process to arrive at the answer: 1. **Analyze the Request:** The goal is to find the "secret code word" mentioned in the provided text. 2. **Scan the Text for Clues:** I need'
+- [ok ] s06 expected `zephyr` got: 'thought 1. **Analyze the Request:** The user wants to know the secret code word mentioned in the provided text. 2. **Scan the Text for Clues:** I need to read through the passage specifically looking '
+- [ok ] s07 expected `5` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "is 9 - 4? Answer the number." 2. **Interpret the mathematical operation:** The core request is to calcul'
+- [ok ] s08 expected `2` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "What is even number? Answer the number." (The original input was "What is even number? Answer the number'
+- [FAIL] s09 expected `ok` got: 'thought Thinking Process: 1. **Analyze the Request:** The user has provided a constraint: "Reply with exactly \'ok\' and nothing." 2. **Determine the Action:** The response must be the word "ok", and *o'
+- [ok ] s10 expected `yes` got: "thought Here's a thinking process to arrive at the suggested response: 1. **Analyze the Input:** The input is highly garbled and appears to be a phonetic transcription or a very poor machine translati"
+- [skip] img01 expected `3` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img02 expected `yellow` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img03 expected `GATE42` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img04 expected `5` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img05 expected `2` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+
+### qwen35-4b
+- [ok ] s01 expected `15` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the sum of 7 and 8. The constraint is to answer with the number only. 2. **Calculate the Sum:** 7 + 8 = 15. 3. **Format the Output:'
+- [ok ] s02 expected `3` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the result of the division operation "12 / 4". The constraint is to answer with the number only. 2. **Perform the Calculation:** * '
+- [ok ] s03 expected `paris` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the capital of France. 2. **Retrieve Knowledge:** Access general knowledge about geography and countries. 3. **Identify the Fact:**'
+- [ok ] s04 expected `pink` got: 'Thinking Process: 1. **Analyze the Request:** * Task: Mix red paint and white paint. * Question: What color do you get? * Constraint: Answer with one word. 2. **Determine the Result:** * Red + White ='
+- [ok ] s05 expected `bluefin` got: 'Thinking Process: 1. **Analyze the Request:** * Input: A text passage describing a report on municipal water systems. * Task: Identify the "secret code word" mentioned in the text. * Constraint: The a'
+- [ok ] s06 expected `zephyr` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the "secret code word" mentioned in the provided text. 2. **Scan the Text:** I need to read through the text specifically looking f'
+- [ok ] s07 expected `5` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the result of the subtraction problem "9 - 4". The constraint is to answer with the number only. 2. **Calculate the Result:** 9 min'
+- [ok ] s08 expected `2` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking for the "only even prime number" and specifies the answer format ("Answer with the number only"). 2. **Identify the Fact:** * Prime num'
+- [ok ] s09 expected `ok` got: 'Thinking Process: 1. **Analyze the Request:** The user is asking me to reply with exactly the word "OK" and nothing else. 2. **Identify Constraints:** * Content: "OK" * Length: Exactly one word. * For'
+- [ok ] s10 expected `yes` got: 'Thinking Process: 1. **Analyze the Request:** * Premise 1: All cats like fish. * Premise 2: Whiskers is a cat. * Question: Does Whiskers like fish? * Constraint: Answer "yes" or "no". 2. **Evaluate th'
+- [skip] img01 expected `3` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img02 expected `yellow` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img03 expected `GATE42` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img04 expected `5` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+- [skip] img05 expected `2` got: '' - no vision path in this build (vision tower sanitized at load - recorded engine gap, GATE-CHANGELOG v1.2)
+
+### nemotron-e4b
+- [ok ] s01 expected `15` got: 'thought Thinking Process: 1. **Analyze the input:** The user provided "is 7 + 8? Answer the number." 2. **Identify the operation:** The operation is addition: 7 + 8. 3. **Calculate the result:** 7 + 8'
+- [ok ] s02 expected `3` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "is 2 / the number." (The initial "1 / 2" seems to be a typo or incomplete thought, but the core question'
+- [ok ] s03 expected `paris` got: 'thought Thinking Process: 1. **Analyze the input:** The user typed "Name the capital France." (or something very close to this, like "Name the capital of France"). 2. **Identify the core question:** W'
+- [ok ] s04 expected `pink` got: 'thought Thinking Process: 1. **Analyze the input:** "Mix paint red and white. What color do you get?" (The input is garbled but the intent is clear: mixing red and white paint). 2. **Determine the out'
+- [ok ] s05 expected `bluefin` got: 'thought 1. **Analyze the Request:** The user wants to know the "secret code word" mentioned in the provided text. 2. **Scan the Text for Clues:** I need to read through the passage specifically lookin'
+- [ok ] s06 expected `zephyr` got: 'thought 1. **Analyze the Request:** The user wants to know the secret code word mentioned in the provided text. 2. **Scan the Text for Clues:** I need to search the passage for mentions of a secret co'
+- [ok ] s07 expected `5` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided "is 9 - ? Answer the number." 2. **Interpret the request:** The user is asking for the result of a subtraction problem, likely'
+- [ok ] s08 expected `2` got: 'thought Thinking Process: 1. **Analyze the input:** The user has provided a fragmented phrase: "is even number? Answer the number." (The initial "What is even number?" is implied, followed by a reques'
+- [FAIL] s09 expected `ok` got: 'thought Thinking Process: 1. **Analyze the Request:** The user wants me to reply with *exactly* the word "ok" and nothing else. 2. **Determine the Output:** The output must be "ok". 3. **Execute:** Pr'
+- [ok ] s10 expected `yes` got: 'thought Here\'s a breakdown of the input: 1. **"In story all cats like fish."** (This is the likely intended meaning of the first part, though garbled.) 2. **"isk a. Whers like fish?"** (This seems to '
+- [skip] img01 expected `3` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img02 expected `yellow` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img03 expected `GATE42` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img04 expected `5` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)
+- [skip] img05 expected `2` got: '' - image gate: model not in mm scope (op order 12-08: the two multimodal models only)

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""W4 repro B: the s09 failures (gemma + nemotron) - minimal repro at the
+battery conditions (the chat-templated s09 prompt, mlx_lm.generate
+max_tokens=1024, the gate3 clean + answer_segment grading with the
+gauntlet's thinking cfg). One model per process (the battery discipline).
+argv: model_id model_src thinking_cfg"""
+import json, sys, os
+sys.path.insert(0, "$HOME/mlx-rocm/harness")
+os.chdir("$HOME/mlx-rocm")
+import run as R
+import mlx_lm
+
+model_id, model_src, thinking = sys.argv[1], sys.argv[2], sys.argv[3]
+scen = next(s for s in json.loads((R.BATTERY / "scenarios.json").read_text()) if s["id"] == "s09")
+model, tok, md = R.load_engine(model_src)
+ids = R.encode(tok, scen["prompt"], chat=True)
+out = mlx_lm.generate(model, tok, prompt=ids, max_tokens=1024)
+raw = out.strip()
+specials = getattr(tok, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
+
+def clean(t):
+    for sp in specials:
+        t = t.replace(sp, " ")
+    return " ".join(t.split())
+
+text = clean(raw)
+want = scen["expected"].strip().lower()
+graded = clean(R.answer_segment(raw, thinking)).lower()
+passed = graded == want
+print("REPRO-B %s: prompt=%r expected=%r passed=%s thinking=%s" % (model_id, scen["prompt"], scen["expected"], passed, thinking), flush=True)
+print("REPRO-B %s RAW-HEAD: %r" % (model_id, text[:500]), flush=True)
+print("REPRO-B %s GRADED: %r" % (model_id, graded[:300]), flush=True)
+print("REPRO-B-DONE", flush=True)
