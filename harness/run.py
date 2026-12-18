@@ -1237,7 +1237,38 @@ def main():
         action="store_true",
         help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)",
     )
+    ap.add_argument(
+        "--campaign",
+        action="store_true",
+        help="R3 (cloudy audit t4098): run the paired in-session base-arm control (B2) via harness/campaign.sh - the harness entrypoint invokes the control, so every battery round carries it (not an opt-in script)",
+    )
+    ap.add_argument("--test-venv", help="the test-build venv python (for --campaign)")
+    ap.add_argument("--test-driver", help="the test-build driver (for --campaign)")
+    ap.add_argument("--base-venv", help="the base-build venv python (for --campaign)")
+    ap.add_argument("--base-driver", help="the base-build driver (for --campaign)")
     args = ap.parse_args()
+    if args.campaign:
+        # R3: the harness entrypoint invokes campaign.sh (the B2 control),
+        # which carries the driver-digest comparison + the in-session base
+        # arm. The faces are the full gauntlet set (test arm + base arm,
+        # per face, back-to-back).
+        if not (
+            args.test_venv and args.test_driver and args.base_venv and args.base_driver
+        ):
+            print(
+                "--campaign requires --test-venv --test-driver --base-venv --base-driver",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        faces = []
+        for mm in json.loads((HERE / "gauntlet.json").read_text())["models"]:
+            faces.append("%s %s" % (mm["id"], mm["mlx"]))
+        r = subprocess.run(
+            ["bash", str(HERE / "campaign.sh"), args.out,
+             args.test_venv, args.test_driver, args.base_venv, args.base_driver]
+            + faces
+        )
+        sys.exit(r.returncode)
     if (args.set_pin or args.set_baseline) and not os.environ.get("OP_APPROVAL"):
         print(
             "pin/baseline setting is an OPERATOR act: set OP_APPROVAL=<order ref> (F1: not a script flag)",
