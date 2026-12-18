@@ -33,9 +33,16 @@ new_call = """                if (std::getenv("GGML_PERF_SYNC")) {
                     // dispatch wall only, the capture class stated).
                     const auto p9s_t0 = std::chrono::steady_clock::now();
                     ok = ggml_cuda_compute_forward(*cuda_ctx, node);
+#ifdef GGML_USE_HIP
+                    hipStreamCaptureStatus p9s_cap = hipStreamCaptureStatusNone;
+                    hipStreamGetCaptureInfo((hipStream_t)cuda_ctx->stream(), &p9s_cap, nullptr);
+                    const bool p9s_capturing = (p9s_cap != hipStreamCaptureStatusNone);
+#else
                     cudaStreamCaptureStatus p9s_cap = cudaStreamCaptureStatusNone;
                     cudaStreamGetCaptureInfo(cuda_ctx->stream(), nullptr, nullptr, nullptr, &p9s_cap);
-                    if (p9s_cap == cudaStreamCaptureStatusNone) {
+                    const bool p9s_capturing = (p9s_cap != cudaStreamCaptureStatusNone);
+#endif
+                    if (!p9s_capturing) {
                         CUDA_CHECK(cudaDeviceSynchronize());
                     }
                     const auto p9s_t1 = std::chrono::steady_clock::now();
@@ -43,7 +50,7 @@ new_call = """                if (std::getenv("GGML_PERF_SYNC")) {
                     p9s_sum_ms.store(p9s_sum_ms.load() + p9s_ms);
                     p9s_ops.store(p9s_ops.load() + 1);
                     fprintf(stderr, "[ggml-perf-sync] %s %.4f%s\\n", ggml_op_name(node->op), p9s_ms,
-                            p9s_cap == cudaStreamCaptureStatusNone ? "" : " [cap]");
+                            p9s_capturing ? " [cap]" : "");
                 } else if (std::getenv("GGML_PERF")) {"""
 src = src.replace(old_call, new_call, 1)
 
