@@ -1,0 +1,25 @@
+# g1b-1218 manifest (md5, 12-18; the manifest itself is excluded from verification)
+41941091ae72705969f094285cddb191  g1b.out
+f573011ab007e5d9d1f510c46a2ffaa6  g1-llama32-10.json
+8cbe3c3d149a3c9376f43594faf0d9b4  g1-llama32-10.log
+69ed859bac6c348c68a4f8b26cf81efc  g1-llama32-11.json
+e2974d2339d6f015487258f305515814  g1-llama32-11.log
+965f81cf25cbe289b203aeb49fa3c8e9  g1-llama32-12.json
+482097a901ec6a96f3bd9e9315b116f3  g1-llama32-12.log
+3bf8bfc2936aa488120244deec8b7e25  g1-llama32-13.json
+2918e73f6c740097fe63da28c60a70c2  g1-llama32-13.log
+823ddf249ede3d3478bd1355fa541734  g1-llama32-14.json
+cedc151f2d1227930af904ba1e46486c  g1-llama32-14.log
+b93b22a63db9c85b92ed89708182c2f2  g1-llama32-15.json
+047043c2dd98459b9bb9aa757f9d397f  g1-llama32-15.log
+a15e092efc3d323fe06496cfd6dc4ec6  g1-llama32-16.json
+a588a94355645e45039d388aa164181f  g1-llama32-16.log
+3974e17d219d6b875eccc433547e1510  g1-llama32-17.json
+6a3f822380a159b822b47d7e14d21261  g1-llama32-17.log
+77dbd5377adbd6499868796ca6028e37  g1-llama32-7.json
+2a00e9a4e0f95f60da3c27da841c4532  g1-llama32-7.log
+a9bd82ae541dd40e832f14f826492e10  g1-llama32-8.json
+1bfd171d1c8b02d70a557ca0e1315ac2  g1-llama32-8.log
+a6afd857273cb68552afbf2be87a7ffe  g1-llama32-9.json
+f0fb10000a9646fae9bd5a02a402fa14  g1-llama32-9.log
+abda96fccc99c34a0df46fd649acda44  g1_run3.sh
