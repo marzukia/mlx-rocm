@@ -30,7 +30,14 @@ OUT=${OUT-/tmp/p3c}
 mkdir -p "$OUT"
 cd "$HOME/mlx-rocm"
 echo "P3C-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1)"
-"$VENV" -c "import importlib.metadata as m, hashlib, os, mlx; print('P3C-BASEWHEEL', m.version('mlx')); so=os.path.join(mlx.__path__[0],'lib','libmlx.so'); print('P3C-LIBMD5', hashlib.md5(open(so,'rb').read()).hexdigest())"
+# the wheel + libmlx digest from ONE place (the venv path - no `import mlx`
+# from the CWD: the repo mlx/ namespace dir shadows the venv package, the
+# P3c-r1 provenance hole). The venv layout is fixed: <venv>/bin/python ->
+# <venv>/lib/python3.14/site-packages/mlx/lib/libmlx.so.
+VENVDIR=$(dirname "$(dirname "$VENV")")
+LIB="$VENVDIR/lib/python3.14/site-packages/mlx/lib/libmlx.so"
+"$VENV" -c "import importlib.metadata as m; print('P3C-BASEWHEEL', m.version('mlx'))"
+md5sum "$LIB" | awk '{print "P3C-LIBMD5", $1}'
 "$VENV" "$SCRIPT" > "$OUT/p3c.out" 2>&1
 echo "P3C-RC rc=$?"
 echo "P3C-DONE $(date -u +%H:%M:%S)"

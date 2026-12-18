@@ -115,13 +115,13 @@ out = mx.array(ids, dtype=mx.int32)
 
 
 def kv_bytes(prompt_cache):
-    # the instrumented region's own KV state (the region's own cache is
-    # internal to generate_step - not reachable without a build)
-    total = 0
-    for c in prompt_cache:
-        for arr in c.state:
-            total += arr.size * arr.itemsize
-    return total
+    # DROPPED (the P3c-r1 crash, 12-18): the prompt_cache state carries
+    # None entries before the first generation fills them - the probe
+    # raised before the first measure. The region's own prompt_cache is
+    # internal to generate_step, not reachable without a build; a None
+    # guard would just make a broken probe quiet. The counter sets
+    # (the dequant-cache stats + the allocator atomics) stand.
+    return 0
 
 
 def region_wall():
@@ -143,7 +143,6 @@ def instrumented_region():
     # model calls run in the battery's generation_stream context - the
     # second-key-set OOM class is avoided)
     prompt_cache = make_prompt_cache(model, max_kv_size=None)
-    kv_before = kv_bytes(prompt_cache)
     with mx.stream(generation_stream):
         t0 = time.perf_counter()
         processed = out[:CHUNK]
@@ -173,8 +172,7 @@ def instrumented_region():
         t4 = time.perf_counter()
         mx.eval(next_y)
         t_residue = time.perf_counter() - t4
-    kv_after = kv_bytes(prompt_cache)
-    return t_chunk, t_step, t_decode1, t_sync, t_residue, kv_before, kv_after
+    return t_chunk, t_step, t_decode1, t_sync, t_residue
 
 
 # the P1B warmup, byte-identical (the streams + the 8x region warmups +
@@ -201,25 +199,23 @@ for i in range(3):
     d_a, a_a = snapshot()
     rs.append(r)
     _ = [d_b, a_b, d_a, a_a]  # the snapshots ride in the per-measure json
-print("P3C-REGION (the P1B structure + the interleaved full generation, med3) W=%.4f ms (P1B: 148.82; P3 in-driver: 149.50; the uninstrumented driver P2: 173.1)" % (sorted(rs)[1] * 1000), flush=True)
 
 # the per-measure lines (C15): the P1B loop + the interleaved full
 # generation immediately before each region measure
 for k in range(3):
-    c, s, d1, sy, res, kv_b, kv_a = instrumented_region()
+    c, s, d1, sy, res = instrumented_region()
     fw = full512()
     d_before, a_before = snapshot()
     r = region_wall()
     d_after, a_after = snapshot()
-    snap_line("MEASURE-%d-BEFORE kv_bytes=%d" % (k, kv_b), d_before, a_before, kv_b)
-    snap_line("MEASURE-%d-AFTER" % k, d_after, a_after, kv_a)
+    snap_line("MEASURE-%d-BEFORE" % k, d_before, a_before, 0)
+    snap_line("MEASURE-%d-AFTER" % k, d_after, a_after, 0)
     results.append({
         "i": k,
         "chunk_ms": round(c * 1000, 4), "step_ms": round(s * 1000, 4),
         "decode1_ms": round(d1 * 1000, 4), "sync_ms": round(sy * 1000, 4),
         "residue_ms": round(res * 1000, 4),
         "full_wall_s": round(fw, 4), "region_ms": round(r * 1000, 4),
-        "kv_before_bytes": kv_b, "kv_after_bytes": kv_a,
         "dcache_before": d_before, "dcache_after": d_after,
         "alloc_before": a_before, "alloc_after": a_after,
     })
@@ -227,12 +223,13 @@ for k in range(3):
     print("P3C-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f region=%.4f full_wall=%.4f" % (
         k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000,
         r * 1000, fw), flush=True)
+print("P3C-REGION (the P1B structure + the interleaved full generation, med3) W=%.4f ms (P1B: 148.82; P3 in-driver: 149.50; the uninstrumented driver P2: 173.1)" % (sorted(rs)[1] * 1000), flush=True)
 
 # the med3 pieces (the P1B structure, byte-identical - no region measures,
 # no interleaved generations)
 _c, _s, _d1, _sy, _res = [], [], [], [], []
 for _ in range(3):
-    c, s, d1, sy, res, _kb, _ka = instrumented_region()
+    c, s, d1, sy, res = instrumented_region()
     _c.append(c); _s.append(s); _d1.append(d1); _sy.append(sy); _res.append(res)
 W_chunk = sorted(_c)[1] * 1000
 W_step = sorted(_s)[1] * 1000
