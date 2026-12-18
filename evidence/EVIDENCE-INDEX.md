@@ -1,6 +1,7 @@
 # evidence index (the coverage scheme, cloudy ruling 12-18: one line per dir - dir, file count, nested-manifest digest; the 5 SCRUB-DRIFT dirs carry two digest regimes: MANIFEST.md = the pre-scrub box-side provenance (the committed copy fails its own digests by design, the labelled drift), SCRUB-POST.md = the one-line scrub note + the post-scrub re-digest of the same file set (verifies clean); verified from the commit per the C15 check step: md5sum -c against a git-archive extraction of the branch tip, never the box-side one)
 a1-1218 | files=62 | nested_md5=0e35ca004b2e021197b3fcc15b59c637 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 a1b1a3-1218 | files=167 | nested_md5=74b266aaf9249f4522fb4afa9f51cc64 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+c2-1218 | files=20 | nested_md5=c5604bb39cbd0f12485aa39979dad37a | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 cap-test-1218 | files=6 | nested_md5=d3cf6d2a15f48cc18d3fd2ef131b45b2
 ebar-1218 | files=29 | nested_md5=a1cdbd8b9e7dd70ecc9449025319ef23 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 ebar-d-1218 | files=10 | nested_md5=5c659bdc1dd73df9eb26e45c4312410f | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
