@@ -38,7 +38,9 @@ The floor: 31.38 us/op (the instrument overhead / the ops-seen, the reference's 
 | EMBED | 1.0 | 0.0524 | 0.24% | 0.0210 | 21.0 |
 | ARGMAX | 1.0 | 0.0453 | 0.21% | 0.0139 | 13.9 |
 
-The shares (the instrumented 21.3915 ms step): GEMM 48.9% / ATTN 7.3% / REST 43.8%. Floor-corrected (total 16.1338 ms): GEMM 40.0% / ATTN 3.5% / REST 56.6%.
+The shares (CORRECTED per the ROUND 10 ruling item 1 - the printed floor-corrected REST (9.1239) and total (16.1338) were a unit bug (the rest line's extra /N_STEPS); both columns recomputed from the printed rows, the denominators named): serialized (the denominator = the per-step op_sum 21.3915 ms, named): GEMM 48.9% / ATTN 7.3% / REST 43.8% (the REST row sum 9.3613). Floor-corrected (the denominator = the row-sum total 9.2487 ms, named): GEMM 69.7% / ATTN 6.1% / REST 24.2% (the REST row sum 2.2388 = 1.0843 + 0.4468 + 0.2202 + 0.4526 + 0.0210 + 0.0139).
+
+The corrected partition (the ROUND 10 sizing ruling): 9.2487 of the 13.5202 ms wall = 68.4%, leaving 4.2715 ms unexplained (the unwrapped 196 + the views). The 196 is priced at OUR measured 5-10 us class (the P13.1 class - the reference's 1-3 us is the wrong ruler) = 1.0-2.0 ms/step, ~2.5 ms at the machinery rate. The reference-class pricing (9.3-9.7 ms) is struck; round 11 measures it.
 
 ## The consistency note (stated, not hidden)
 

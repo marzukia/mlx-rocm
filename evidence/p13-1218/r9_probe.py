@@ -238,7 +238,7 @@ B("SHARES", "the matmul / attention / rest shares of the %.4f ms instrumented st
 # the floor-corrected shares (the assumption: the uniform per-op floor)
 gemm_fc = max(0.0, gemm - per_op_floor * len(class_walls.get("GEMM", [])) * 1000 / N_STEPS)
 attn_fc = max(0.0, attn - per_op_floor * len(class_walls.get("ATTN", [])) * 1000 / N_STEPS)
-rest_fc = max(0.0, rest - per_op_floor * (ops_seen / N_STEPS - len(class_walls.get("GEMM", [])) / N_STEPS - len(class_walls.get("ATTN", [])) / N_STEPS) * 1000 / N_STEPS)
+rest_fc = max(0.0, rest - per_op_floor * (ops_seen / N_STEPS - len(class_walls.get("GEMM", [])) / N_STEPS - len(class_walls.get("ATTN", [])) / N_STEPS) * 1000)
 tot_fc = gemm_fc + attn_fc + rest_fc
 B("SHARES-FC", "the floor-corrected shares (the assumption: the uniform per-op floor): GEMM=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%) total=%.4f ms" % (
     gemm_fc, gemm_fc / tot_fc * 100 if tot_fc else 0, attn_fc, attn_fc / tot_fc * 100 if tot_fc else 0, rest_fc, rest_fc / tot_fc * 100 if tot_fc else 0, tot_fc))
