@@ -1,0 +1,56 @@
+P8-START 13:56:43 attempt=1
+P8-GGUF-MD5 638ab78d9a60d636c768b0f0dbf9dcf7
+P8-PROMPT-SHA d28eebdebd0506d6
+P8-UNPATCHED-MD5 ed1c14f381a2fc1a46ed058ded5f1854
+P8-PATCHED-MD5 70ac00b1f7f6cfec572722ec1b41deb7
+P8-RUN-CMD form-a-unpatched: $HOME/llama.cpp/build-rocm/bin/llama-cli -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -p <prompt-file> -n 0 --temp 0 -ngl 99 -t 8 -v
+P8-RUN-RC form-a-unpatched rc=0
+P8-GATE1 form-a-unpatched: offload line present (3/3 class: 3)
+P8-RUN-CMD form-a-patched: GGML_PERF=1 $HOME/llama.cpp/build-rocm-perf/bin/llama-cli -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -p <prompt-file> -n 0 --temp 0 -ngl 99 -t 8 -v
+P8-RUN-RC form-a-patched rc=0
+P8-GATE1 form-a-patched: offload line present (3/3 class: 3)
+P8-RUN-CMD form-b-unpatched: $HOME/llama.cpp/build-rocm/bin/llama-cli -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -p <prompt-file> -n 256 --temp 0 -ngl 99 -t 8 -v
+P8-RUN-RC form-b-unpatched rc=0
+P8-GATE1 form-b-unpatched: offload line present (3/3 class: 3)
+P8-RUN-CMD form-b-patched: GGML_PERF=1 $HOME/llama.cpp/build-rocm-perf/bin/llama-cli -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -p <prompt-file> -n 256 --temp 0 -ngl 99 -t 8 -v
+P8-RUN-RC form-b-patched rc=0
+P8-GATE1 form-b-patched: offload line present (3/3 class: 3)
+============================================================
+P8-FORM-A (prefill-only)
+P8-WALL-PAIR form-a: unpatched=111.84 ms patched=106.03 ms instrument_cost=-5.81 ms (-5.19%)
+P8-RATES form-a (unpatched): prefill 8.74 tok/s (111.84 ms / 978 tok)
+P8-RATES form-a (patched): prefill 9.22 tok/s (106.03 ms / 978 tok)
+P8-PEROP form-a (n_op_lines=1405, sum_ms=84.30, sync_tail_ms=43.59):
+  MUL_MAT             26.51 ms   31.45% of op-sum   25.00% of wall  n=509
+  FLASH_ATTN_EXT      17.65 ms   20.94% of op-sum   16.65% of wall  n=128
+  ADD                 16.86 ms   20.00% of op-sum   15.90% of wall  n=251
+  GLU                  7.99 ms    9.47% of op-sum    7.53% of wall  n=127
+  ROPE                 6.18 ms    7.33% of op-sum    5.83% of wall  n=128
+  GET_ROWS             6.04 ms    7.17% of op-sum    5.70% of wall  n=6
+  SET_ROWS             2.74 ms    3.26% of op-sum    2.59% of wall  n=128
+  SCALE                0.33 ms    0.39% of op-sum    0.31% of wall  n=128
+P8-COVERAGE form-a: 120.6% (VALID) - remainder -21.86 ms (always printed)
+============================================================
+P8-FORM-B (prefill+256-decode)
+P8-WALL-PAIR form-b: unpatched=2403.89 ms patched=2408.47 ms instrument_cost=+4.58 ms (+0.19%)
+P8-RATES form-b (unpatched): prefill 9.61 tok/s (101.82 ms / 978 tok)
+P8-RATES form-b (unpatched): decode 0.11 tok/s (2302.07 ms / 256 tok)
+P8-RATES form-b (patched): prefill 9.42 tok/s (103.84 ms / 978 tok)
+P8-RATES form-b (patched): decode 0.11 tok/s (2304.63 ms / 256 tok)
+P8-PEROP form-b (n_op_lines=2317, sum_ms=64.17, sync_tail_ms=8.77):
+  MUL_MAT             21.07 ms   32.83% of op-sum    0.87% of wall  n=769
+  ADD                 12.28 ms   19.13% of op-sum    0.51% of wall  n=255
+  FLASH_ATTN_EXT      11.54 ms   17.98% of op-sum    0.48% of wall  n=256
+  GLU                  6.67 ms   10.40% of op-sum    0.28% of wall  n=255
+  ROPE                 5.23 ms    8.15% of op-sum    0.22% of wall  n=256
+  GET_ROWS             4.75 ms    7.40% of op-sum    0.20% of wall  n=14
+  SET_ROWS             2.21 ms    3.44% of op-sum    0.09% of wall  n=256
+  SCALE                0.43 ms    0.67% of op-sum    0.02% of wall  n=256
+P8-COVERAGE form-b: 3.0% (VOID (coverage < 85%)) - remainder 2335.53 ms (always printed)
+============================================================
+P8-READ-RC rc=0
+P8-TERMINAL accumulated-idle from the P7 finish (13:34:52 UTC) to this launch = 1325 s (22.1 min)
+P8-TERMINAL tree-identifier-count=NOT-RUN (the pattern set was not provided - the self-reference class: the literal set lives in the private lane only; the record carries the operator's scan) diff-identifier-count=NOT-RUN
+P8-DONE 13:56:57 rc=0
+P8-RESULT-FILES 4 (expected 4: one per run)
+P8-TERMINAL tree-identifier-count=0 (the standing rule: zero at the tip) diff-identifier-count=0 (the p8 commits' content)

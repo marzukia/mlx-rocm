@@ -193,16 +193,16 @@ for form in ("a", "b"):
     # the rates (from the same runs)
     if u.get("prompt_ms"):
         print("P8-RATES form-%s (unpatched): prefill %.2f tok/s (%.2f ms / %d tok)" % (
-            form, u["prompt_tok"] / u["prompt_ms"], u["prompt_ms"], u["prompt_tok"]))
+            form, u["prompt_tok"] / (u["prompt_ms"] / 1000.0), u["prompt_ms"], u["prompt_tok"]))
     if u.get("gen_ms"):
         print("P8-RATES form-%s (unpatched): decode %.2f tok/s (%.2f ms / %d tok)" % (
-            form, u["gen_tok"] / u["gen_ms"], u["gen_ms"], u["gen_tok"]))
+            form, u["gen_tok"] / (u["gen_ms"] / 1000.0), u["gen_ms"], u["gen_tok"]))
     if p.get("prompt_ms"):
         print("P8-RATES form-%s (patched): prefill %.2f tok/s (%.2f ms / %d tok)" % (
-            form, p["prompt_tok"] / p["prompt_ms"], p["prompt_ms"], p["prompt_tok"]))
+            form, p["prompt_tok"] / (p["prompt_ms"] / 1000.0), p["prompt_ms"], p["prompt_tok"]))
     if p.get("gen_ms"):
         print("P8-RATES form-%s (patched): decode %.2f tok/s (%.2f ms / %d tok)" % (
-            form, p["gen_tok"] / p["gen_ms"], p["gen_ms"], p["gen_tok"]))
+            form, p["gen_tok"] / (p["gen_ms"] / 1000.0), p["gen_ms"], p["gen_tok"]))
     # the per-op table (the patched run only - the unpatched build has
     # no per-op profiler, stated)
     if p.get("ok") and p.get("ops"):
@@ -253,10 +253,10 @@ if not pats:
     print("P8-TERMINAL tree-identifier-count=NOT-RUN (the pattern set was not provided - the self-reference class: the literal set lives in the private lane only; the record carries the operator's scan) diff-identifier-count=NOT-RUN")
 else:
     tree = subprocess.run(["bash", "-c",
-        "cd %s && git ls-files | xargs grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
+        "cd %s && git ls-files | xargs grep -cE '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
         capture_output=True, text=True).stdout.strip()
     diff = subprocess.run(["bash", "-c",
-        "cd %s && git log --oneline -3 --name-only | grep -E '\\.(py|sh|hip|md)$' | sort -u | xargs -r grep -c '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
+        "cd %s && git log --oneline -3 --name-only | grep -E '\\.(py|sh|hip|md)$' | sort -u | xargs -r grep -cE '%s' 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}'" % (repo, pats)],
         capture_output=True, text=True).stdout.strip()
     print("P8-TERMINAL tree-identifier-count=%s (the standing rule: zero at the tip) diff-identifier-count=%s (the p8 commits' content)" % (tree, diff))
 PYEOF
