@@ -161,8 +161,9 @@ d1abfe1bc288093f9c32f5766f7d3638  ./b1c/b1c-phi4-mini-2-base.log
 1c88b1013e9aa3a58d4d5493ebef4ef5  ./b1c/b1c-phi4-mini-3-base.log
 ec59ac205d1b6dbacf87c563eccbfe59  ./b1c/b1c-phi4-mini-3-test.json
 92fe101d4d079bc9cd771a97ef922abd  ./b1c/b1c-phi4-mini-3-test.log
-5854d008f952fba31039dd692bf504f0  ./b1c/b1c_run.sh
+6df4468993a0f6631c02a490462187bc  ./b1c/b1c_run.sh
 6df4468993a0f6631c02a490462187bc  ./b1c_run.sh
 24409117d5f4808f7530ba975c8d8f85  ./battery_driver.py
 a930531d016043934c157ae061028ff2  ./campaign_b1.sh
 0ccfee13125e44a7835b70f6289c680e  ./MANIFEST.md
+9ffddee037d616cde13471dca1120e84  ./SCRUB-POST.md

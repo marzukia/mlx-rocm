@@ -4,10 +4,10 @@
 # 3 paired runs on each face only, back-to-back (test then base, the B1 order),
 # before ruling. No averaging, no explaining. The repo driver by path (H2).
 set -u
-TVENV=${TVENV-/.venvs/mlx-rocm-g3/bin/python}
+TVENV=${TVENV-$HOME/.venvs/mlx-rocm-g3/bin/python}
 TDRIVER=${TDRIVER-/tmp/g3/work/harness/battery_driver.py}
-BVENV=${BVENV-/.venvs/mlx-rocm/bin/python}
-BDRIVER=${BDRIVER-/mlx-rocm/harness/battery_driver.py}
+BVENV=${BVENV-$HOME/.venvs/mlx-rocm/bin/python}
+BDRIVER=${BDRIVER-$HOME/mlx-rocm/harness/battery_driver.py}
 OUT=${OUT-/tmp/b1c}
 for v in TVENV TDRIVER BVENV BDRIVER OUT; do
   [ -n "${!v}" ] || { echo "B1C-ABORT $v empty" >&2; exit 1; }
@@ -18,7 +18,7 @@ BMD5=$(md5sum "$BDRIVER" 2>/dev/null | cut -d" " -f1 || true)
 [ -n "$BMD5" ] || { echo "B1C-ABORT BDRIVER missing" >&2; exit 1; }
 [ "$TMD5" = "$BMD5" ] || { echo "B1C-ABORT driver mismatch: $TMD5 vs $BMD5" >&2; exit 1; }
 mkdir -p "$OUT"
-cd /mlx-rocm
+cd $HOME/mlx-rocm
 echo "B1C-START $(date -u +%H:%M:%S) driver_md5=$TMD5"
 echo "B1C-TEST-WHEEL $($TVENV -c "import importlib.metadata as m; print(m.version(\"mlx\"))")"
 echo "B1C-BASE-WHEEL $($BVENV -c "import importlib.metadata as m; print(m.version(\"mlx\"))")"
