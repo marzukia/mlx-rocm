@@ -39,7 +39,9 @@ def wheel_stamp(repo_dir):
     so = None
     try:
         import mlx
-        so = os.path.join(os.path.dirname(mlx.__file__), "lib", "libmlx.so")
+        # mlx is a namespace-style package in this build (mlx.__file__ is
+        # None): the package dir is __path__[0].
+        so = os.path.join(mlx.__path__[0], "lib", "libmlx.so")
     except Exception:
         pass
     md5 = "so-not-found"
