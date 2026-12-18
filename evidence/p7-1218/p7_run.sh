@@ -119,14 +119,11 @@ if [ "${DRY:-0}" = "1" ]; then
   echo "P7-DRY r1bank=$R1BANK r2bank=$R2BANK anchor=$ANCHOR"
   echo "P7-DRY out=$OUT (round $ROUND, attempt $ATTEMPT)"
   "$VENV" -c "import importlib.metadata as m; print('P7-DRY wheel', m.version('mlx'))"
-  "$VENV" -c "
-import os, hashlib
-import mlx
-so = os.path.join(mlx.__path__[0], 'lib', 'libmlx.so')
-print('P7-DRY libmlx_md5', hashlib.md5(open(so,'rb').read()).hexdigest())
-import mlx_lm
-g = os.path.join(os.path.dirname(mlx_lm.__file__), 'generate.py')
-print('P7-DRY genmd5', hashlib.md5(open(g,'rb').read()).hexdigest())"
+  VENVDIR=$(dirname "$(dirname "$VENV")")
+  LIB="$VENVDIR/lib/python3.14/site-packages/mlx/lib/libmlx.so"
+  GEN="$VENVDIR/lib/python3.14/site-packages/mlx_lm/generate.py"
+  md5sum "$LIB" 2>/dev/null | awk '{print "P7-DRY libmlx_md5", $1}'
+  md5sum "$GEN" 2>/dev/null | awk '{print "P7-DRY genmd5", $1}'
   for r in on off; do
     echo "P7-DRY arm-$r: MLX_ROCM_PREFILL_CACHE_RELEASE=$([ $r = on ] && echo 1 || echo 0) $VENV $DRIVER <face> <src> $OUT/<face> <face>_<arm>_p7r$ROUND"
   done
@@ -148,27 +145,17 @@ P7_START_HMS=$(date -u +%H:%M:%S)
 echo "P7-START $P7_START_HMS round=$ROUND attempt=$ATTEMPT (the session-level START line, finding 4 - mandatory)"
 echo "P7-A2-FINISH 12:59:38 (the accumulated-idle baseline, cloudy's order)"
 echo "P7-DRIVER-MD5 $DMD5"
-"$VENV" -c "
-import os, hashlib
-import mlx
-so = os.path.join(mlx.__path__[0], 'lib', 'libmlx.so')
-print('P7-LIBMLX-MD5', hashlib.md5(open(so,'rb').read()).hexdigest())
-import mlx_lm
-g = os.path.join(os.path.dirname(mlx_lm.__file__), 'generate.py')
-print('P7-GENMD5', hashlib.md5(open(g,'rb').read()).hexdigest())
-import importlib.metadata as m
-print('P7-WHEEL', m.version('mlx'))"
+VENVDIR=$(dirname "$(dirname "$VENV")")
+LIB="$VENVDIR/lib/python3.14/site-packages/mlx/lib/libmlx.so"
+GEN="$VENVDIR/lib/python3.14/site-packages/mlx_lm/generate.py"
+md5sum "$LIB" | awk '{print "P7-LIBMLX-MD5", $1}'
+md5sum "$GEN" | awk '{print "P7-GENMD5", $1}'
+"$VENV" -c "import importlib.metadata as m; print('P7-WHEEL', m.version('mlx'))"
 # the overlay state (the provenance: the marker present + the md5;
 # the off arm is the pre-fix path untouched - the gate, the flag is
 # the only difference)
-"$VENV" -c "
-import mlx_lm, os
-g = os.path.join(os.path.dirname(mlx_lm.__file__), 'generate.py')
-src = open(g).read()
-print('P7-OVERLAY', 'MARKER-PRESENT' if 'P7-MLX-ROCM-PREFILL-CACHE-RELEASE' in src else 'MARKER-ABSENT (the off arm is the pre-fix path; the on arm would be a no-op - ABORT class, said)')
-import py_compile
-"
-if [ $? -ne 0 ]; then echo "P7-ABORT the venv python failed"; exit 1; fi
+grep -c "P7-MLX-ROCM-PREFILL-CACHE-RELEASE" "$GEN" | awk '{print "P7-OVERLAY", ($1 > 0 ? "MARKER-PRESENT" : "MARKER-ABSENT (the off arm is the pre-fix path; the on arm would be a no-op - ABORT class, said)")}'
+"$VENV" -c "import py_compile; py_compile.compile('$GEN', doraise=True); print('P7-GEN-SYNTAX-OK')"
 
 # the paired round: 7 faces x {off, on}, interleaved per face,
 # NOTHING between the pair (C3), the order rotated by face parity
