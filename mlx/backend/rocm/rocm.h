@@ -51,4 +51,27 @@ MLX_API std::vector<array> moe_swiglu_sorted_vjp(
     const array& dy,
     StreamOrDevice s = {});
 
+// The decode-capture path (P13.2 wiring; the C++ side is inert unless the
+// probe arms it): the deterministic decode arena (the stable-address bump
+// pool) + the full decode-step stream capture (the build-once / replay) +
+// the decode-mode flag (set_graph_decode_mode is declared in device.h).
+MLX_API bool decode_arena_begin(size_t capacity_bytes, int device, void* stream);
+MLX_API void decode_arena_reset();
+MLX_API void decode_arena_freeze_floor();
+MLX_API void decode_arena_reset_to_floor();
+MLX_API void decode_arena_end();
+MLX_API size_t decode_arena_high_water();
+MLX_API bool decode_arena_overflowed();
+
 } // namespace mlx::core::rocm
+
+namespace mlx::core {
+
+// The full decode-step stream-capture bridge (defined in
+// backend/rocm/device.cpp; the build-once capture / replay).
+MLX_API bool decode_capture_begin();
+MLX_API bool decode_capture_end_record(int slot);
+MLX_API bool decode_capture_replay(int slot);
+MLX_API void decode_capture_destroy();
+
+} // namespace mlx::core

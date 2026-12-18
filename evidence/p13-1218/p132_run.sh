@@ -27,6 +27,7 @@ BASE=${BASE-/tmp/p132}
 OUT=${OUT-$BASE/a$ATTEMPT}
 PY=${PY-$HOME/.venvs/mlx-rocm-p13/bin/python}
 PROBE=${PROBE-$HOME/llama.cpp/evidence/p13-1218/p132_captureprobe.py}
+KVPROBE=${KVPROBE-$HOME/llama.cpp/evidence/p13-1218/p132_kvprobe.py}
 PROMPT=${PROMPT-$HOME/mlx-rocm/harness/battery/identity_prompt.txt}
 PHI4=${PHI4-models/Phi-4-mini-instruct-q8full}
 LLAMA31=${LLAMA31-mlx-community/Llama-3.1-8B-Instruct-4bit}
@@ -63,11 +64,16 @@ echo "P132-START $(date -u +%H:%M:%S) attempt=$ATTEMPT"
 md5sum "$PROBE" | awk '{print "P132-PROBE-MD5", $1}'
 ls $HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/*.so 2>/dev/null | head -3 | xargs -r md5sum | awk '{print "P132-WHEEL-SO-MD5 (the arm-own record - the p13 build log)", $1}'
 
+wheelmd5() {
+    ls $HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/*.so 2>/dev/null | head -3 | xargs -r md5sum | awk '{print $1}'
+}
+
 run() {
     # $1 = tag, $2 = model, $3 = mode
     local tag="$1" m="$2" mode="$3"
     local log="$OUT/${tag}_probe.log"
     echo "P132-RUN-CMD $tag: $PY $PROBE $m $PROMPT $mode $N_STEPS"
+    echo "P132-WHEEL-MD5-$tag $(wheelmd5) (the arm-own record: the p13 wheel, the one binary - the env flag is the only difference between the arms, the pairing rule)"
     "$PY" "$PROBE" "$m" "$PROMPT" "$mode" "$N_STEPS" > "$log" 2>&1
     local rc=$?
     echo "P132-RUN-RC $tag rc=$rc"
@@ -87,6 +93,15 @@ run phi4_cap "$PHI4" capture
 run l31_base "$LLAMA31" base
 run l31_cap "$LLAMA31" capture
 
+# the kv-write class (the P13.1 ruling item 4: the missing class,
+# 5 s of card, the real cache shape)
+echo "P132-RUN-CMD kvwrite: $PY $KVPROBE"
+"$PY" "$KVPROBE" > "$OUT/kvwrite_probe.log" 2>&1
+echo "P132-RUN-RC kvwrite rc=$?"
+bound=$(grep -c "bound HIP device" "$OUT/kvwrite_probe.log")
+[ "$bound" -ge 1 ] && echo "P132-GATE1 kvwrite: the device-bound line present ($bound)" || echo "P132-GATE1-FAIL kvwrite: the device-bound line is MISSING - the run does not count"
+grep -E "P132KV-" "$OUT/kvwrite_probe.log" | sed "s/^/P132-kvwrite /"
+
 # the read: the walls side by side (BEFORE the pre-registered reads),
 # the bit-identical stream gate per rung, the pre-registered reads
 # applied by name
@@ -105,6 +120,22 @@ def wall(tag):
 
 print("=" * 60)
 print("P132-DECODE-STEP (one binary, the in-session paired control; the prefill outside the timed region; the record step 2x, not the measured class, stated; the per-step argmax sync after the timed region, stated)")
+# the regression check (the P13.2 gate: the new wheel with the flag OFF
+# vs the banked base numbers, LABELLED CROSS-SESSION - if flag-off is
+# materially different from the banked base, the wiring itself costs
+# something: a finding, not noise)
+BANKED = {"phi4-mini": (13.74, 13.73, "the W3 battery decode (72.75/72.82 tok/s, the error-bar run)"),
+          "llama31-8b": (14.44, 14.39, "the battery decode (69.25/69.49 tok/s, the error-bar run)")}
+for rung, bt in (("phi4-mini", "phi4_base"), ("llama31-8b", "l31_base")):
+    bw, _ = wall(bt)
+    lo, hi, src = BANKED[rung]
+    if bw:
+        if min(lo, hi) - 0.05 * min(lo, hi) <= bw <= max(lo, hi) + 0.05 * max(lo, hi):
+            print("P132-REGRESSION %s: the p13 wheel flag-off %.4f ms/step is inside the banked base %.2f-%.2f ms/step (%s) - the wiring is neutral (the cross-session comparison, labelled)" % (rung, bw, lo, hi, src))
+        else:
+            print("P132-REGRESSION %s: the p13 wheel flag-off %.4f ms/step is OUTSIDE the banked base %.2f-%.2f ms/step (%s) - the wiring itself costs something: a finding, not noise (the cross-session comparison, labelled)" % (rung, bw, lo, hi, src))
+    else:
+        print("P132-REGRESSION %s: NOT-COMPUTED (the base wall is missing)" % rung)
 for rung, bt, ct in (("phi4-mini", "phi4_base", "phi4_cap"), ("llama31-8b", "l31_base", "l31_cap")):
     bw, bs = wall(bt)
     cw, cs = wall(ct)
@@ -119,8 +150,12 @@ for rung, bt, ct in (("phi4-mini", "phi4_base", "phi4_cap"), ("llama31-8b", "l31
             print("P132-STREAM-GATE %s: CHANGED (the capture stream sha %s != the base stream sha %s - the pre-registered (c): a defect in our own unwired path, not a result)" % (rung, cs, bs))
     else:
         print("P132-STREAM-GATE %s: NOT-COMPUTED (a stream sha is missing - the run does not count)" % rung)
-    # the pre-registered reads, applied by name
-    if bw and cw:
+    # the pre-registered reads, applied by name (the stream gate (c)
+    # takes precedence: a changed stream = a defect, regardless of the
+    # wall)
+    if cs and bs and cs != bs:
+        print("P132-PRE-REGISTERED %s: (c) APPLIES (the output CHANGED - a defect in our own unwired path, not a result; bank the defect, the fusion half carries)" % rung)
+    elif bw and cw:
         removed = bw - cw
         if removed >= 2.0:
             print("P132-PRE-REGISTERED %s: (a) APPLIES (capture removes %.2f ms/token >= 2 ms, >= 15%% of the step - the campaign's biggest single item, the main line)" % (rung, removed))
