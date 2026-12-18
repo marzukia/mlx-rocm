@@ -53,8 +53,18 @@ MLX_API std::vector<array> moe_swiglu_sorted_vjp(
 
 // The decode-capture path (P13.2 wiring; the C++ side is inert unless the
 // probe arms it): the deterministic decode arena (the stable-address bump
-// pool) + the full decode-step stream capture (the build-once / replay) +
-// the decode-mode flag (set_graph_decode_mode is declared in device.h).
+// pool; the free functions are in namespace mlx::core, see the block
+// below) + the decode-mode flag (set_graph_decode_mode is declared in
+// device.h; the duplicate declaration here is safe, same namespace).
+MLX_API void set_graph_decode_mode(bool v);
+
+} // namespace mlx::core::rocm
+
+namespace mlx::core {
+
+// The deterministic decode arena (defined in backend/rocm/allocator.cpp,
+// the free functions in namespace mlx::core, NOT mlx::core::rocm - the
+// rocm namespace closes before them).
 MLX_API bool decode_arena_begin(size_t capacity_bytes, int device, void* stream);
 MLX_API void decode_arena_reset();
 MLX_API void decode_arena_freeze_floor();
@@ -62,14 +72,6 @@ MLX_API void decode_arena_reset_to_floor();
 MLX_API void decode_arena_end();
 MLX_API size_t decode_arena_high_water();
 MLX_API bool decode_arena_overflowed();
-
-// The decode-mode flag (defined in device.cpp; declared here because
-// rocm.cpp includes rocm.h, not device.h).
-MLX_API void set_graph_decode_mode(bool v);
-
-} // namespace mlx::core::rocm
-
-namespace mlx::core {
 
 // The full decode-step stream-capture bridge (defined in
 // backend/rocm/device.cpp; the build-once capture / replay).

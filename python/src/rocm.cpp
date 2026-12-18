@@ -40,23 +40,24 @@ void init_rocm(nb::module_& m) {
 
   // The decode-capture path (P13.2, env-flag gated at the probe level;
   // the C++ side is inert unless the probe arms it): the deterministic
-  // decode arena (the stable-address bump pool) + the full decode-step
-  // stream capture (the build-once / replay) + the decode-mode flag.
+  // decode arena (the stable-address bump pool; the free functions are
+  // in namespace mlx::core, NOT mlx::core::rocm - the rocm namespace
+  // closes before them in allocator.cpp) + the full decode-step stream
+  // capture (the build-once / replay) + the decode-mode flag.
   rocm.def(
       "decode_arena_begin",
-      [](size_t cap) { return mx::rocm::decode_arena_begin(cap, 0, nullptr); },
+      [](size_t cap) { return mx::decode_arena_begin(cap, 0, nullptr); },
       nb::arg("capacity_bytes"),
       R"pbdoc(
       Arm the deterministic decode arena (the fixed-address bump pool).
       )pbdoc");
-  rocm.def("decode_arena_reset", &mx::rocm::decode_arena_reset);
+  rocm.def("decode_arena_reset", &mx::decode_arena_reset);
+  rocm.def("decode_arena_freeze_floor", &mx::decode_arena_freeze_floor);
   rocm.def(
-      "decode_arena_freeze_floor", &mx::rocm::decode_arena_freeze_floor);
-  rocm.def(
-      "decode_arena_reset_to_floor", &mx::rocm::decode_arena_reset_to_floor);
-  rocm.def("decode_arena_end", &mx::rocm::decode_arena_end);
-  rocm.def("decode_arena_high_water", &mx::rocm::decode_arena_high_water);
-  rocm.def("decode_arena_overflowed", &mx::rocm::decode_arena_overflowed);
+      "decode_arena_reset_to_floor", &mx::decode_arena_reset_to_floor);
+  rocm.def("decode_arena_end", &mx::decode_arena_end);
+  rocm.def("decode_arena_high_water", &mx::decode_arena_high_water);
+  rocm.def("decode_arena_overflowed", &mx::decode_arena_overflowed);
   rocm.def("decode_capture_begin", &mx::decode_capture_begin);
   rocm.def(
       "decode_capture_end_record", &mx::decode_capture_end_record, nb::arg("slot"));
