@@ -50,7 +50,12 @@ R.identity_run(model, tok, id128_prompt, 512)
 R.identity_run(model, tok, ids, 512)
 R.identity_run(model, tok, ids, 8)
 print("P1CONF-CLOCK-B %s" % R.clock_sample(1.0), flush=True)
-W_B = med3(lambda: R.identity_run(model, tok, ids, 1))
+def gate2_wall():
+    t0 = time.perf_counter()
+    R.identity_run(model, tok, ids, 1)
+    return time.perf_counter() - t0
+
+W_B = med3(gate2_wall)
 print("P1CONF-PHASE-B (battery-exact warmup) W=%.4f ms" % (W_B * 1000), flush=True)
 
 print("P1CONF-DELTA A=%.4f B=%.4f delta=%.4f ms (the banked battery 173.8)" % (
