@@ -1,0 +1,10 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+P133-norm_prefill_975x3072: the med3 walls N=4 0.2166 ms, N=16 0.7696 ms, N=64 2.8602 ms; the slope fit = 43.92 us/call (the residuals: N=4 54.14 us / N=16 48.10 us / N=64 44.69 us)
+P133-rope_q_prefill_975x24x128: the med3 walls N=4 0.1283 ms, N=16 0.3943 ms, N=64 1.4744 ms; the slope fit = 22.46 us/call (the residuals: N=4 32.08 us / N=16 24.64 us / N=64 23.04 us)
+P133-rope_k_prefill_975x8x128: the med3 walls N=4 0.0850 ms, N=16 0.2179 ms, N=64 0.7893 ms; the slope fit = 11.79 us/call (the residuals: N=4 21.25 us / N=16 13.62 us / N=64 12.33 us)
+P133-add_prefill_975x3072: the med3 walls N=4 0.1664 ms, N=16 0.5720 ms, N=64 2.1080 ms; the slope fit = 32.26 us/call (the residuals: N=4 41.60 us / N=16 35.75 us / N=64 32.94 us)
+P133-silu_mul_prefill_975x8192: the med3 walls N=4 0.7167 ms, N=16 2.5998 ms, N=64 10.8794 ms; the slope fit = 170.27 us/call (the residuals: N=4 179.17 us / N=16 162.49 us / N=64 169.99 us)
+P133-kv_write_prefill_256x8x128 (the 256-block class): the med3 walls N=4 0.0005 ms, N=16 0.0002 ms, N=64 0.0002 ms; the slope fit = -0.00 us/write (the residuals: N=4 0.12 us / N=16 0.01 us / N=64 0.00 us)
+P133-DONE
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=2633155120

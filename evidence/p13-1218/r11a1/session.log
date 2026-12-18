@@ -1,0 +1,77 @@
+R11-START 20:58:34 attempt=1
+R11-TOOL-MD5 4b6fcc0dbe29b48fcb7168eeea16b284
+R11-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R11-ARM phi4_r11a1 rc=0
+B-0-START round 11 the in-band coverage run (the leaf-level wrap set, the 583/583 target), steps=30 ts=20:58:37.293
+B-3-PREFILL-DONE first_token=175456139 kv_len=978 ts=20:58:38.117
+B-DOT-SEGMENT-START the measured dot histogram, 5 steps (the label-to-class mapping source, the same wheel/session) ts=20:58:38.117
+B-DOT-TOTAL total_ops_per_step min=973 max=973 (the r6a 973 class, the measured dot counter) ts=20:58:38.239
+B-DOT-LABEL 129 Transpose ts=20:58:38.239
+B-DOT-LABEL 128 QuantizedMatmul ts=20:58:38.239
+B-DOT-LABEL 128 Reshape ts=20:58:38.239
+B-DOT-LABEL 65 RMSNorm ts=20:58:38.239
+B-DOT-LABEL 64 Add ts=20:58:38.239
+B-DOT-LABEL 64 Broadcast ts=20:58:38.239
+B-DOT-LABEL 64 RoPE ts=20:58:38.239
+B-DOT-LABEL 64 Slice ts=20:58:38.239
+B-DOT-LABEL 64 SliceUpdate ts=20:58:38.239
+B-DOT-LABEL 64 SliceUpdate Prod ts=20:58:38.239
+B-DOT-LABEL 64 Split ts=20:58:38.239
+B-DOT-LABEL 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply ts=20:58:38.239
+B-DOT-LABEL 32 ScaledDotProductAttention ts=20:58:38.239
+B-DOT-LABEL 3 Gather ts=20:58:38.239
+B-DOT-LABEL 3 Squeeze ts=20:58:38.239
+B-DOT-LABEL 1 AsType ts=20:58:38.239
+B-DOT-LABEL 1 Flatten ts=20:58:38.239
+B-DOT-LABEL 1 Matmul ts=20:58:38.239
+B-DOT-LABEL 1 Quantize ts=20:58:38.239
+B-DOT-LABEL 1 Unflatten ts=20:58:38.239
+B-DOT-SEGMENT-DONE distinct_labels=20 ts=20:58:38.239
+B-WARMUP the first decode step (the cache growth, outside the timed region) ts=20:58:38.239
+B-WARMUP-DONE warm_token=25 ts=20:58:38.252
+B-WALL-UNINSTR-START the un-instrumented decode step (the r8a1 class), 30 steps ts=20:58:38.252
+B-WALL-UNINSTR total=404.15 ms per_step=13.4716 ms (the 13.48 battery class) ts=20:58:38.657
+B-WALL-UNINSTR-SHA ced7efe6b18327bd ts=20:58:38.657
+B-WALL-UNINSTR-HEAD 355 41339 42904 290 116595 326 174688 2615 328 261 88835 540 52186 11 27837 402 ts=20:58:38.657
+B-WALL-INSTR-START the instrumented (the serialized, the leaf-level wrap set) decode step, 30 steps ts=20:58:38.657
+B-WALL-INSTR total=769.15 ms per_step=25.6384 ms (the serialized class) ts=20:58:39.426
+B-WALL-INSTR-SHA e146b2eeff939870 ts=20:58:39.426
+B-WALL-PAIR uninstr_per_step=13.4716 instr_per_step=25.6384 instrument_cost=12.1668 ms (the serialized overhead, stated next to every figure) ts=20:58:39.426
+B-CAPTURE-START the measured launch counter (the [cap] node count, the same wheel/session) ts=20:58:39.426
+B-CAPTURE-ARENA floor=0 high_water=0 ts=20:58:39.426
+B-CAPTURE-BEGIN ok=True ts=20:58:39.433
+B-CAPTURE-RECORD ok=True cap_nodes=583 (the [cap] value, the measured launch counter) ts=20:58:39.435
+B-OPS-SEEN calls=13586 per_step=452.9 (the leaf-level wrap set) + the KVSET 2:1 (each __setitem__ creates 2 write launches: the SliceUpdate + the SliceUpdate Prod, the same run's dot) = launch_equiv=15506 per_step=516.9 (the r10 audit class) ts=20:58:39.435
+B-OPS-EXPECTED n=583 (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage=88.7% (the 583/583 target: the launch_equiv vs the [cap] counter) ts=20:58:39.435
+B-OP-SUM total=756.66 ms per_step=25.2219 ms (the serialized class, the sync overhead included) ts=20:58:39.435
+B-FLOOR per_op_floor=26.87 us (the instrument overhead / the ops-calls: (25.6384 - 13.4716) ms / 452.9 calls/step = the arithmetic on the line; the sync is per call, the KVSET call covers its 2 write launches; the assumption: the uniform per-call sync floor) ts=20:58:39.435
+B-TABLE-START the per-class table (BOTH columns: the serialized + the floor-corrected; the assumption + the arithmetic printed) ts=20:58:39.436
+B-TABLE GEMM n_per_step=128.0 serialized=10.2129 ms (40.49%) floor_corrected=6.7740 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 128.0 = the arithmetic) ts=20:58:39.436
+B-TABLE LMHEAD_M n_per_step=1.0 serialized=3.8981 ms (15.46%) floor_corrected=3.8713 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 1.0 = the arithmetic) ts=20:58:39.436
+B-TABLE ROPE n_per_step=64.0 serialized=3.0837 ms (12.23%) floor_corrected=1.3643 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 64.0 = the arithmetic) ts=20:58:39.436
+B-TABLE RMSNORM n_per_step=65.0 serialized=2.7220 ms (10.79%) floor_corrected=0.9757 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 65.0 = the arithmetic) ts=20:58:39.436
+B-TABLE KVGET n_per_step=64.9 serialized=2.3880 ms (9.47%) floor_corrected=0.6452 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 64.9 = the arithmetic) ts=20:58:39.436
+B-TABLE ATTN n_per_step=32.0 serialized=1.5518 ms (6.15%) floor_corrected=0.6921 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 32.0 = the arithmetic) ts=20:58:39.436
+B-TABLE SWIGLU n_per_step=32.0 serialized=1.2262 ms (4.86%) floor_corrected=0.3665 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 32.0 = the arithmetic) ts=20:58:39.436
+B-TABLE KVSET n_per_step=64.0 serialized=0.0668 ms (0.26%) floor_corrected=0.0000 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 64.0 = the arithmetic) ts=20:58:39.436
+B-TABLE LMHEAD_C n_per_step=1.0 serialized=0.0362 ms (0.14%) floor_corrected=0.0094 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 1.0 = the arithmetic) ts=20:58:39.436
+B-TABLE DEQUANT n_per_step=1.0 serialized=0.0361 ms (0.14%) floor_corrected=0.0093 ms (the serialized - the floor x n; the floor x n = 26.8663 us x 1.0 = the arithmetic) ts=20:58:39.436
+B-TABLE-DONE  ts=20:58:39.436
+B-SHARES the matmul (GEMM + LMHEAD_M) / attention / rest shares of the 25.2219 ms instrumented op_sum (the denominator = the per-step op_sum, named): GEMM+LMHEAD=14.1110 (55.9%) ATTN=1.5518 (6.2%) REST=9.5591 (37.9%) ts=20:58:39.436
+B-SHARES-FC the floor-corrected shares (the denominator = the fc row-sum total 20.6350 ms, named; the assumption: the uniform per-op floor): GEMM+LMHEAD=10.6453 (51.6%) ATTN=0.6921 (3.4%) REST=9.2977 (45.1%) ts=20:58:39.436
+B-PARTITION the corrected partition vs the un-instrumented wall: fc_total=20.6350 ms vs wall=13.4716 ms = 153.2% (the gate: inside 85-100% of the un-instrumented wall, else SHAPE-ONLY, no budget) ts=20:58:39.436
+B-MAPPING-START the label-to-class mapping (the same run: the per-class wrap counts vs the dot label counts; the totals reconciled) ts=20:58:39.436
+B-MAPPING GEMM 128.0 = QuantizedMatmul 128 (the dot) ts=20:58:39.436
+B-MAPPING LMHEAD_M 1.0 = Matmul 1 (the dot) ts=20:58:39.436
+B-MAPPING LMHEAD_C 1.0 = AsType 1 (the dot) ts=20:58:39.436
+B-MAPPING ATTN 32.0 = ScaledDotProductAttention 32 (the dot) ts=20:58:39.436
+B-MAPPING ROPE 64.0 = RoPE 64 (the dot) ts=20:58:39.436
+B-MAPPING RMSNORM 65.0 = RMSNorm 65 (the dot) ts=20:58:39.436
+B-MAPPING ADD 0.0 = Add 64 (the dot) ts=20:58:39.436
+B-MAPPING SWIGLU 32.0 = CompiledSigmoid... 32 (the dot) ts=20:58:39.436
+B-MAPPING KVSET 64.0 calls = SliceUpdate 64 + SliceUpdate Prod 64 (the dot; the 2:1 - each __setitem__ creates 2 write launches) ts=20:58:39.436
+B-MAPPING KVGET 64.9 = Slice 64 + Gather 3 (the dot; the 3 Gathers = the embedding's weight/scales/biases lookups) ts=20:58:39.436
+B-MAPPING DEQUANT 1.0 = Quantize 1 (the dot) ts=20:58:39.436
+B-MAPPING-DONE call_total=452.9/step + the KVSET 2:1 (64.0 extra launches) = launch_equiv=516.9/step vs dot_launch_class=583 (dot_total=973 - no_launch=390) vs [cap]=583 (the reconciliation: the 583/583 target) ts=20:58:39.436
+B-11-DONE  ts=20:58:39.436
+R11-DONE 20:58:39

@@ -1,0 +1,7 @@
+# r14a8 manifest (md5; the manifest itself is excluded from verification)
+78aa3427213421bedd9f607d40994600  phi4_r14a8_run1_CAP.log
+80c0689e3333f39aaee5888a4b261b87  session.log
+853115489a83bbcaa04f9b7564d978c5  phi4_r14a8_run1_REFINSTR.log
+b8bee1e98005723a1b958fb615c341ac  p133_refire.log
+efa02381ac74c32bffe9b8d1f4ac9ba9  phi4_r14a8_run2_REFINSTR.log
+f1c455f55cb8f657d9f7557d458b4f71  phi4_r14a8_run2_CAP.log
