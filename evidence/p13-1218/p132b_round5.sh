@@ -70,7 +70,7 @@ echo "P132B-R5-SIZING face=phi4 card=17.09GB cap=14.53GB headroom=2.56GB window=
 echo "P132B-R5-SIZING face=l31 card=17.09GB cap=14.53GB headroom=2.56GB window=512MB per_step_need=unmeasured (the ~1.3x phi4 class, the hidden 4096 vs 3072; the l31 arm closes it) margin>=2.05GB (the cap view) / 0.57GB (the card view)" >> "$S"
 echo "P132B-R5-SIZING fix-build spec=the post-prefill arming (the floor 0 at the decode start), the 512 MB window (configurable to 2 GB), the (d) fix = the skip under g_decode_capturing + the bounded-spin assertion (the 100M spins, the throw)" >> "$S"
 run_arm() {  # $1 tag  $2 model  $3 arm
-    timeout 150 "$PY" "$TOOL" "$2" "$PROMPT" "$3" 10 > "$OUT/$1.log" 2>&1
+    MLX_PURE_DEBUG=1 timeout 150 "$PY" "$TOOL" "$2" "$PROMPT" "$3" 10 > "$OUT/$1.log" 2>&1
     rc=$?
     echo "P132B-R5-ARM $1 rc=$rc" >> "$S"
     md5sum "$VENV/lib/python3.14/site-packages/mlx/lib/libmlx.so" | awk -v a="$1" '{print "P132B-R5-ARM-MD5 " a " so_md5=" $1}' >> "$S"    grep -a "B-3-PREFILL-DONE\|B-10-WALL\|B-11-STREAM-SHA\|B-1-ARENA" "$OUT/$1.log" >> "$S"
@@ -99,13 +99,16 @@ t4=$(grep -a "B-3-PREFILL-DONE" "$OUT/l31_both.log" | awk '{print $3}')
 echo "P132B-R5-GATE g1-first-tok phi4: base=$t1 both=$t2 | l31: base=$t3 both=$t4" >> "$S"
 sp=$(grep -ac "still-spinning" "$OUT/phi4_both.log" "$OUT/l31_both.log" 2>/dev/null | awk -F: '{s+=$2} END {print s}')
 sk=$(grep -ac "evwait.*skipped" "$OUT/phi4_both.log" "$OUT/l31_both.log" 2>/dev/null | awk -F: '{s+=$2} END {print s}')
-echo "P132B-R5-GATE g4-spin still_spinning=$sp skipped_lines=$sk (g4: the C arms must not spin; the skipped line = the fix fired)" >> "$S"
+cap=$(grep -a "\[cap\]" "$OUT/phi4_both.log" "$OUT/l31_both.log" 2>/dev/null | grep -ac "failed\|nodes\|node types")
+echo "P132B-R5-GATE g4-spin still_spinning=$sp skipped_lines=$sk cap_lines=$cap (g4: the C arms must not spin; the skipped line = the fix fired; the [cap] failed line = the end_record reason)" >> "$S"
 dmed=$(grep -a "B-10-WALL" "$OUT/phi4_base.log" | awk '{print $4}')
 cmed=$(grep -a "B-10-WALL" "$OUT/phi4_both.log" | awk '{print $4}')
 amed=$(grep -a "B-10-WALL" "$OUT/phi4_arena.log" | awk '{print $4}')
 dmed2=$(grep -a "B-10-WALL" "$OUT/l31_base.log" | awk '{print $4}')
 cmed2=$(grep -a "B-10-WALL" "$OUT/l31_both.log" | awk '{print $4}')
 echo "P132B-R5-WALLS phi4: base=$dmed both=$cmed arena=$amed | l31: base=$dmed2 both=$cmed2 (ms/step, the med)" >> "$S"
+# The [cap] reason lines (the end_record failure class, the dbg prints)
+grep -ah "\[cap\]" "$OUT/phi4_both.log" "$OUT/l31_both.log" 2>/dev/null | head -20 | sed "s/^/P132B-R5-CAP-REASON /" >> "$S"
 # The net read (the pool's +6.35 ms/step class, the A arm measures it fresh):
 awk -v c="$cmed" -v d="$dmed" -v a="$amed" 'BEGIN {
     # the A arm wall net of the base = the fresh pool overhead (the +6.35 class)
