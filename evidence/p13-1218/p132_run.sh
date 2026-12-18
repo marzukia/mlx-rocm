@@ -68,12 +68,50 @@ wheelmd5() {
     ls $HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/*.so 2>/dev/null | head -3 | xargs -r md5sum | awk '{print $1}'
 }
 
+# the pre-flight control (cloudy P13.2 blocker ruling, the guard-vacuity
+# family - effective now for every flag-gated arm): before the arm's
+# clock starts, print in the arm's own log line: the venv path, the
+# wheel version + the core .so md5, the import check result, and
+# EVIDENCE THE FLAG EXISTS IN THE INSTALLED CODE (the installed .so's
+# md5 + a strings line showing the flag symbol in the installed
+# package, not the source tree). If the flag string is absent from the
+# installed code, the arm is a NULL wearing a result and the run does
+# not count.
+precheck() {
+    # $1 = tag
+    local tag="$1"
+    local SP=$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages
+    echo "P132-PRECHECK-$tag venv=$HOME/.venvs/mlx-rocm-p13"
+    local ver
+    ver=$("$PY" -c "import importlib.metadata as m; print(m.version('mlx'))" 2>/dev/null)
+    echo "P132-PRECHECK-$tag wheel_version=${ver:-NOT-INSTALLED}"
+    echo "P132-PRECHECK-$tag so_md5=$(wheelmd5)"
+    if "$PY" -c "import mlx.core" 2>/dev/null; then
+        echo "P132-PRECHECK-$tag import_check=OK"
+    else
+        echo "P132-PRECHECK-$tag import_check=FAIL - the run does not count"
+        return 1
+    fi
+    # the flag evidence: the decode-capture symbol in the installed .so
+    # (the installed package, not the source tree)
+    local sohit
+    sohit=$(ls $SP/mlx/lib/*.so 2>/dev/null | head -3 | xargs -r strings 2>/dev/null | grep -c "decode_capture_begin")
+    if [ "$sohit" -ge 1 ]; then
+        echo "P132-PRECHECK-$tag flag_in_installed_code=PRESENT (the decode_capture_begin symbol in the installed .so, $sohit hits)"
+    else
+        echo "P132-PRECHECK-$tag flag_in_installed_code=ABSENT - the arm is a NULL wearing a result, the run does not count"
+        return 1
+    fi
+    return 0
+}
+
 run() {
     # $1 = tag, $2 = model, $3 = mode
     local tag="$1" m="$2" mode="$3"
     local log="$OUT/${tag}_probe.log"
     echo "P132-RUN-CMD $tag: $PY $PROBE $m $PROMPT $mode $N_STEPS"
     echo "P132-WHEEL-MD5-$tag $(wheelmd5) (the arm-own record: the p13 wheel, the one binary - the env flag is the only difference between the arms, the pairing rule)"
+    precheck "$tag" || { echo "P132-ABORT $tag: the pre-flight control failed - the run does not count"; return 1; }
     "$PY" "$PROBE" "$m" "$PROMPT" "$mode" "$N_STEPS" > "$log" 2>&1
     local rc=$?
     echo "P132-RUN-RC $tag rc=$rc"
@@ -96,6 +134,7 @@ run l31_cap "$LLAMA31" capture
 # the kv-write class (the P13.1 ruling item 4: the missing class,
 # 5 s of card, the real cache shape)
 echo "P132-RUN-CMD kvwrite: $PY $KVPROBE"
+precheck "kvwrite" || echo "P132-ABORT kvwrite: the pre-flight control failed - the run does not count"
 "$PY" "$KVPROBE" > "$OUT/kvwrite_probe.log" 2>&1
 echo "P132-RUN-RC kvwrite rc=$?"
 bound=$(grep -c "bound HIP device" "$OUT/kvwrite_probe.log")

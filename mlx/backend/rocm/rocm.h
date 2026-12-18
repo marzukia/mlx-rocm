@@ -63,6 +63,10 @@ MLX_API void decode_arena_end();
 MLX_API size_t decode_arena_high_water();
 MLX_API bool decode_arena_overflowed();
 
+// The decode-mode flag (defined in device.cpp; declared here because
+// rocm.cpp includes rocm.h, not device.h).
+MLX_API void set_graph_decode_mode(bool v);
+
 } // namespace mlx::core::rocm
 
 namespace mlx::core {
