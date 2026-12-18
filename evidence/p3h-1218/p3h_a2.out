@@ -2901,13 +2901,13 @@ HSA exception: MemoryRegion::BlockAllocator::alloc failed.
 HSA exception: MemoryRegion::BlockAllocator::alloc failed.
 HSA exception: MemoryRegion::BlockAllocator::alloc failed.
 Traceback (most recent call last):
-  File "/home/andryo/mlx-rocm/harness/p3h_freshinstance.py", line 217, in <module>
+  File "$HOME/mlx-rocm/harness/p3h_freshinstance.py", line 217, in <module>
     model_b, _, _ = R.load_engine(model_src)  # the fresh instance
                     ~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/home/andryo/mlx-rocm/harness/run.py", line 168, in load_engine
+  File "$HOME/mlx-rocm/harness/run.py", line 168, in load_engine
     model, tokenizer = mlx_lm.utils.load(str(model_dir))
                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/home/andryo/.venvs/mlx-rocm-c2b/lib/python3.14/site-packages/mlx_lm/utils.py", line 690, in load
+  File "$HOME/.venvs/mlx-rocm-c2b/lib/python3.14/site-packages/mlx_lm/utils.py", line 690, in load
     model, config = load_model(
                     ~~~~~~~~~~^
         model_path,
@@ -2917,7 +2917,7 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     )
     ^
-  File "/home/andryo/.venvs/mlx-rocm-c2b/lib/python3.14/site-packages/mlx_lm/utils.py", line 602, in load_model
+  File "$HOME/.venvs/mlx-rocm-c2b/lib/python3.14/site-packages/mlx_lm/utils.py", line 602, in load_model
     mx.eval(model.parameters())
     ~~~~~~~^^^^^^^^^^^^^^^^^^^^
 RuntimeError: [malloc_async] Unable to allocate 15728640 bytes (HBM full after cache reclaim).
