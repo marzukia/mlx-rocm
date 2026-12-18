@@ -29,7 +29,7 @@ discriminator is a volume ladder (interleave 64 / 256 / 512-token
 generations and report whether the remainder scales with prior volume)
 - bring that design before running it."""
 import os, sys, time, functools
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

@@ -58,7 +58,7 @@
 #    thread).
 # S4 P6 round 2 (the 7-face battery, 7 runs, one directory per run,
 #    the repo driver by path, the wheel + lib digest per run, the
-#    round-1 vehicle /home/andryo/.venvs/mlx-rocm 38d408df = the
+#    round-1 vehicle ~/.venvs/mlx-rocm 38d408df = the
 #    w1bat vehicle, zero source diff, stated): GATE: any gate1
 #    identity mismatch against round 1 (the w1bat bank) marks that
 #    face PROVISIONAL in the log and the run continues. The step

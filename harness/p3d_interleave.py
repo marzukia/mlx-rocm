@@ -29,7 +29,7 @@ the named candidate becomes allocator/free-list state, and the one
 discriminator after that is a run that allocates and frees the same
 volume WITHOUT decoding. No third branch."""
 import os, sys, time, functools
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

@@ -44,10 +44,10 @@ EMPTY_MD5="d41d8cd98f00b204e9800998ecf8427e"
 # case expanded to the default and ran the full campaign (and double-booked
 # the GPU against A1; all 14 runs rc=1, one segfault, A1's data intact).
 OUT=${OUT-/tmp/b1}
-TVENV=${TVENV-/home/andryo/.venvs/mlx-rocm-g3/bin/python}
+TVENV=${TVENV-$HOME/.venvs/mlx-rocm-g3/bin/python}
 TDRIVER=${TDRIVER-/tmp/g3/work/harness/battery_driver.py}
-BVENV=${BVENV-/home/andryo/.venvs/mlx-rocm/bin/python}
-BDRIVER=${BDRIVER-/home/andryo/mlx-rocm/harness/battery_driver.py}
+BVENV=${BVENV-$HOME/.venvs/mlx-rocm/bin/python}
+BDRIVER=${BDRIVER-$HOME/mlx-rocm/harness/battery_driver.py}
 
 # tripwire 1: no empty variable (a mangled write leaves these empty).
 for v in OUT TVENV TDRIVER BVENV BDRIVER; do

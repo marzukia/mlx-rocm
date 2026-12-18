@@ -37,7 +37,7 @@ import os
 import sys
 import time
 
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

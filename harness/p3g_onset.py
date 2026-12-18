@@ -36,7 +36,7 @@ arm in the same process (clean instance = the state is per-instance)
 - that design comes before it runs. No "state" as an answer, no
 machine framing."""
 import os, sys, time, json, functools
-os.chdir(os.environ.get("P3G_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3G_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

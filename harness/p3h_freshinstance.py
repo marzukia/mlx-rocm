@@ -42,7 +42,7 @@ identification (the allocator vs the backend/hipblaslt handles),
 brought as a design before it runs.
 No "state" as an answer, no machine framing."""
 import os, sys, time, json, functools
-os.chdir(os.environ.get("P3H_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3H_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

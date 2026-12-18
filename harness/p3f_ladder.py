@@ -46,7 +46,7 @@ mechanism is the decode-shaped GEMM/plan state, and the next
 discriminator is a run that calls the decode GEMM directly without a
 generation. No "state" as an answer, no machine framing."""
 import os, sys, time, json, functools
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

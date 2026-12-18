@@ -45,7 +45,7 @@ class (the P3f branch (a) mechanism, the queue/teardown cost),
 stated as such; the hunt goes to the per-op timing (the P5c split).
 No fourth arm, and no machine framing in the root-cause line."""
 import os, sys, time, json, functools, gc
-os.chdir(os.environ.get("P3L_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3L_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

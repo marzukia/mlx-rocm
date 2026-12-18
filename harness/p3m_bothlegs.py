@@ -24,7 +24,7 @@ THE PREFILL-LEG NUMBER RIDES THE S1 a2 RECORD (the control 170.70
 generation leg only, the same fix, the same regime). NO NEW PROBES
 beyond the per-measure memory triple (the evidence rule)."""
 import os, sys, time, json, functools
-os.chdir(os.environ.get("P3M_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3M_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

@@ -36,7 +36,7 @@ wheel's atexit dumps are the counters, the P1B bank's dump the
 baseline (the dequant cache is ON: the working-set class is retained,
 as always)."""
 import os, sys, time, json, functools
-os.chdir(os.environ.get("P3J_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3J_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx

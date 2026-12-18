@@ -56,7 +56,7 @@ reset/reload, and the hunt goes to the per-op timing (the P5c
 split), not to another instance trick. No fourth arm, and no
 machine framing in the root-cause line."""
 import os, sys, time, json, functools
-os.chdir(os.environ.get("P3K_CWD", "/home/andryo/mlx-rocm"))
+os.chdir(os.environ.get("P3K_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
