@@ -30,14 +30,24 @@ set -euo pipefail
 
 # the empty-input md5 canary (a guard that matches this value on a driver
 # path is comparing empty strings - a pass launderer; the value is named).
-EMPTY_MD5="d41d8cd98f00b204e980098ecf8427e"
+# NOTE: the true md5 of empty input is d41d8cd98f00b204e9800998ecf8427e
+# (32 hex chars, verified on the box 12-18: md5sum of an empty file); the
+# 31-char value quoted in the ruling (and my first draft) is off by one
+# char - the canary check would have been dead on it (the deliberate bad
+# case caught it: it aborted with "mismatch", not "canary").
+EMPTY_MD5="d41d8cd98f00b204e9800998ecf8427e"
 
 # overridable for the tripwire self-tests; the defaults are the real paths.
-OUT=${OUT:-/tmp/b1}
-TVENV=${TVENV:-/home/andryo/.venvs/mlx-rocm-g3/bin/python}
-TDRIVER=${TDRIVER:-/tmp/g3/work/harness/battery_driver.py}
-BVENV=${BVENV:-/home/andryo/.venvs/mlx-rocm/bin/python}
-BDRIVER=${BDRIVER:-/home/andryo/mlx-rocm/harness/battery_driver.py}
+# NOTE: ${VAR-} (dash, not colon-dash) on purpose: a SET-BUT-EMPTY env
+# override must stay empty (the tripwire below catches it), not be silently
+# replaced by the default - the 04:20Z incident: with :- the empty-OUT bad
+# case expanded to the default and ran the full campaign (and double-booked
+# the GPU against A1; all 14 runs rc=1, one segfault, A1's data intact).
+OUT=${OUT-/tmp/b1}
+TVENV=${TVENV-/home/andryo/.venvs/mlx-rocm-g3/bin/python}
+TDRIVER=${TDRIVER-/tmp/g3/work/harness/battery_driver.py}
+BVENV=${BVENV-/home/andryo/.venvs/mlx-rocm/bin/python}
+BDRIVER=${BDRIVER-/home/andryo/mlx-rocm/harness/battery_driver.py}
 
 # tripwire 1: no empty variable (a mangled write leaves these empty).
 for v in OUT TVENV TDRIVER BVENV BDRIVER; do
