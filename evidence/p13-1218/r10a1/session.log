@@ -1,0 +1,60 @@
+R10-START 20:36:24 attempt=1
+R10-TOOL-MD5 ce2fa2f3d25088109cfdb29f516425a2
+R10-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R10-ARM phi4_r10a1 rc=0
+B-0-START round 10 the coverage audit (the unwrapped ops, by class, the measured dot counter + the [cap] counter, the same wheel/session), steps=5 ts=20:36:27.139
+B-3-PREFILL-DONE first_token=976 ts=20:36:27.972
+B-STREAM-SHA a7d0b5c10ff6bd35 ts=20:36:28.094
+B-STREAM-HEAD 88835 540 52186 382 261 ts=20:36:28.094
+B-DOT-TOTAL steps=5 total_ops_per_step min=973 max=973 const=yes (the r6a 973 class, the measured dot counter) ts=20:36:28.094
+B-DOT-HIST-START the per-label histogram (the raw, the measured, the median over 5 steps; count label const) ts=20:36:28.094
+B-DOT-LABEL 129 Transpose const=True ts=20:36:28.094
+B-DOT-LABEL 128 QuantizedMatmul const=True ts=20:36:28.094
+B-DOT-LABEL 128 Reshape const=True ts=20:36:28.094
+B-DOT-LABEL 65 RMSNorm const=True ts=20:36:28.094
+B-DOT-LABEL 64 Add const=True ts=20:36:28.094
+B-DOT-LABEL 64 Broadcast const=True ts=20:36:28.094
+B-DOT-LABEL 64 RoPE const=True ts=20:36:28.094
+B-DOT-LABEL 64 Slice const=True ts=20:36:28.094
+B-DOT-LABEL 64 SliceUpdate const=True ts=20:36:28.094
+B-DOT-LABEL 64 SliceUpdate Prod const=True ts=20:36:28.094
+B-DOT-LABEL 64 Split const=True ts=20:36:28.094
+B-DOT-LABEL 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply const=True ts=20:36:28.094
+B-DOT-LABEL 32 ScaledDotProductAttention const=True ts=20:36:28.094
+B-DOT-LABEL 3 Gather const=True ts=20:36:28.094
+B-DOT-LABEL 3 Squeeze const=True ts=20:36:28.094
+B-DOT-LABEL 1 AsType const=True ts=20:36:28.094
+B-DOT-LABEL 1 Flatten const=True ts=20:36:28.094
+B-DOT-LABEL 1 Matmul const=True ts=20:36:28.094
+B-DOT-LABEL 1 Quantize const=True ts=20:36:28.094
+B-DOT-LABEL 1 Unflatten const=True ts=20:36:28.094
+B-DOT-HIST-DONE distinct_labels=20 ts=20:36:28.094
+B-MAPPING-START the class mapping (the no-launch views named per label; the remainder = the launch class; the provenance: the measured dot labels, the same wheel/session) ts=20:36:28.094
+B-MAP-NOLAUNCH 129 Transpose ts=20:36:28.094
+B-MAP-LAUNCH 128 QuantizedMatmul ts=20:36:28.094
+B-MAP-NOLAUNCH 128 Reshape ts=20:36:28.094
+B-MAP-LAUNCH 65 RMSNorm ts=20:36:28.094
+B-MAP-LAUNCH 64 Add ts=20:36:28.094
+B-MAP-NOLAUNCH 64 Broadcast ts=20:36:28.094
+B-MAP-LAUNCH 64 RoPE ts=20:36:28.094
+B-MAP-LAUNCH 64 Slice ts=20:36:28.094
+B-MAP-LAUNCH 64 SliceUpdate ts=20:36:28.094
+B-MAP-LAUNCH 64 SliceUpdate Prod ts=20:36:28.094
+B-MAP-NOLAUNCH 64 Split ts=20:36:28.094
+B-MAP-LAUNCH 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply ts=20:36:28.094
+B-MAP-LAUNCH 32 ScaledDotProductAttention ts=20:36:28.094
+B-MAP-LAUNCH 3 Gather ts=20:36:28.094
+B-MAP-NOLAUNCH 3 Squeeze ts=20:36:28.094
+B-MAP-LAUNCH 1 AsType ts=20:36:28.094
+B-MAP-NOLAUNCH 1 Flatten ts=20:36:28.094
+B-MAP-LAUNCH 1 Matmul ts=20:36:28.094
+B-MAP-LAUNCH 1 Quantize ts=20:36:28.094
+B-MAP-NOLAUNCH 1 Unflatten ts=20:36:28.094
+B-MAPPING-DONE no_launch=390 launch_class=583 (vs the [cap] measured counter below; the r7a2 vacuity class: 973 - 390 = 583) ts=20:36:28.094
+B-CAPTURE-START the measured launch counter (the [cap] node count, the same wheel/session) ts=20:36:28.094
+B-CAPTURE-ARENA floor=0 high_water=0 ts=20:36:28.094
+B-CAPTURE-BEGIN ok=True ts=20:36:28.102
+B-CAPTURE-RECORD ok=True cap_nodes=583 (the [cap] value, the measured launch counter) ts=20:36:28.103
+B-GAP wrapped_total=387 (the r9a1 banked, the same wheel class) measured_launch=583 gap=196 (the unwrapped launches, by class below) ts=20:36:28.103
+B-10-DONE  ts=20:36:28.103
+R10-DONE 20:36:28
