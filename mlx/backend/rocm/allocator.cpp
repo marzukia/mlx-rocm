@@ -5,6 +5,7 @@
 // CUDA's move_to_unified_memory. No custom grow/shrink HBM pool, no multi-tier
 // slab freelist — only BufferCache + hipMallocAsync + 8-byte SmallSizePool.
 
+#include "mlx/api.h"
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/utils.h"
@@ -1115,28 +1116,31 @@ size_t set_wired_limit(size_t) {
   return 0;
 }
 
-bool decode_arena_begin(size_t capacity, int device, void* stream) {
+// MLX_API: the P13.2 python bindings reference these - the
+// default-hidden visibility would make them local symbols in
+// libmlx.so, the undefined-symbol import class.
+MLX_API bool decode_arena_begin(size_t capacity, int device, void* stream) {
   return rocm::allocator().decode_arena_begin(capacity, device, stream);
 }
-void decode_arena_reset() {
+MLX_API void decode_arena_reset() {
   rocm::allocator().decode_arena_reset();
 }
-void decode_arena_freeze_floor() {
+MLX_API void decode_arena_freeze_floor() {
   rocm::allocator().decode_arena_freeze_floor();
 }
-void decode_arena_reset_to_floor() {
+MLX_API void decode_arena_reset_to_floor() {
   rocm::allocator().decode_arena_reset_to_floor();
 }
-void decode_arena_end() {
+MLX_API void decode_arena_end() {
   rocm::allocator().decode_arena_end();
 }
 bool decode_arena_active() {
   return rocm::allocator().decode_arena_active();
 }
-size_t decode_arena_high_water() {
+MLX_API size_t decode_arena_high_water() {
   return rocm::allocator().decode_arena_high_water();
 }
-bool decode_arena_overflowed() {
+MLX_API bool decode_arena_overflowed() {
   return rocm::allocator().decode_arena_overflowed();
 }
 

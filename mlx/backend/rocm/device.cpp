@@ -1,5 +1,6 @@
 // Copyright © 2025 Apple Inc.
 
+#include "mlx/api.h"
 #include "mlx/backend/rocm/device.h"
 #include <algorithm>
 #include <atomic>
@@ -1230,20 +1231,22 @@ namespace mlx::core {
 long decode_inline_launch_count() {
   return rocm::g_inline_launches_.load(std::memory_order_relaxed);
 }
-// Full decode-step stream-capture bridge.
-bool decode_capture_begin() {
+// Full decode-step stream-capture bridge (MLX_API: the P13.2 python
+// bindings reference these - the default-hidden visibility would make
+// them local symbols in libmlx.so, the undefined-symbol import class).
+MLX_API bool decode_capture_begin() {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_begin();
 }
-bool decode_capture_end_record(int slot) {
+MLX_API bool decode_capture_end_record(int slot) {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_end_record(slot);
 }
-bool decode_capture_replay(int slot) {
+MLX_API bool decode_capture_replay(int slot) {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_replay(slot);
 }
-void decode_capture_destroy() {
+MLX_API void decode_capture_destroy() {
   rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_destroy();
 }
