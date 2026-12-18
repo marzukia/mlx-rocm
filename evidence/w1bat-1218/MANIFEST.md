@@ -1,0 +1,15 @@
+f5f42018d8c492f21afbcf13c022308b  gemma-4-e4b.json
+be8136bc731effdb3602f0e5c4ae68c6  gemma-4-e4b.log
+c7f73010902cfa7e6ae25d4129b95f60  llama31-8b.json
+88ed2ed6dd92a233f6022b9bae0b3c89  llama31-8b.log
+14a128495dafbc184d27b206fd02e0d5  llama32-3b.json
+276f5d65c3c68c605741068c03025f8b  llama32-3b.log
+1cf1e94088d3c1b33cb0b719a18102ba  mistral-7b.json
+368c8266e617d6bfd50a3d58c85f32a3  mistral-7b.log
+6b8e97f4e88f09d6330198215fb7f224  nemotron-e4b.json
+9079eaff2e3cc88fba8ca5032b5632ca  nemotron-e4b.log
+361b580ea3476478c2d1c9080e2f8686  phi4-mini.json
+d0f3a7df729b372bc46c41760c666670  phi4-mini.log
+0d8e1606b562b94c8534ca3ec3016358  qwen35-4b.json
+cbe1c8dd7bcc48d6d8bbeb25fb75cc8b  qwen35-4b.log
+8e9b1cefa1ebc9065ec648e07a6be9d1  w1bat.out
