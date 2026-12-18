@@ -17,7 +17,7 @@ removal moves the region by more than 5 ms is the named defect. The
 stream-context ablation is NOT run (it creates the second key set - the
 P1B OOM class; the context is the battery's own, not a candidate)."""
 import os, sys, time, functools
-os.chdir("/home/andryo/mlx-rocm")
+os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
