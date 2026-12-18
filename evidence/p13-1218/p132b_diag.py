@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""P13.2b (the a5 hang bisection, the A/B/C/D matrix, cloudy control C15):
+one tool, four arms, each in its own result file (one dir per attempt, the
+session START line inside). The matrix answers WHICH arm spins - the arena
+or the capture - without guessing:
+  arm A "arena"   : the arena armed AFTER the prefill (the a5 shape minus
+                   the capture), the floor = 0, the per-step reset_to_floor,
+                   the normal eval (no capture)
+  arm B "capture" : the capture only (no arena): the record step (the build,
+                   the capture_begin, the eval under capture, the end_record)
+                   + the replay steps (the token-id injection, the replay)
+  arm C "both"    : the a5 shape (the arena after the prefill + the capture)
+  arm D "base"    : neither (the base control: the normal decode)
+The B-lines mark the sub-steps (the hang point = the last B-line printed
+before the timeout). The a5 evidence: the phi4_cap arm hung after
+P132-PREFILL-DONE (no P132-RECORD-STEP, the GPU idle 3%, the 56-thread
+process at 99% CPU, 5+ min no log progress); the corrected bisection
+printed B6-CAPTURE-BEGIN ok=True then nothing (the eval under capture,
+the B7 line, never printed).
+"""
+import os, sys, time, hashlib
+os.chdir(os.path.expanduser("~/mlx-rocm"))
+sys.path.insert(0, "harness")
+import run as R
+import mlx.core as mx
+from mlx.core import rocm as mr
+from mlx_lm.generate import make_prompt_cache
+
+model_src = sys.argv[1]
+prompt_path = sys.argv[2]
+ARM = sys.argv[3]  # arena | capture | both | base
+N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 10
+USE_ARENA = ARM in ("arena", "both")
+USE_CAPTURE = ARM in ("capture", "both")
+
+def B(tag, msg):
+    print("B-%s %s" % (tag, msg), flush=True)
+
+B("0-START", "arm=%s wheel_so_md5=%s %s" % (
+    ARM,
+    "see the nohup stamp",
+    time.strftime("%H:%M:%S", time.gmtime())))
+
+model, tok, md = R.load_engine(model_src)
+text = open(prompt_path).read()
+ids = R.encode(tok, text, chat=True)
+B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
+
+cache = make_prompt_cache(model, max_kv_size=None)
+logits = model(mx.array([ids]), cache=cache)
+mx.eval(logits)
+first_token = int(mx.argmax(logits[0, -1]))
+B("3-PREFILL-DONE", "first_token=%d" % first_token)
+
+if USE_ARENA:
+    assert mr.decode_arena_begin(512 * 1024 * 1024), "the arena arm failed"
+    mr.decode_arena_freeze_floor()
+    B("1-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+
+record_logits = None
+walls = []
+stream = []
+for i in range(N_STEPS):
+    t0 = time.perf_counter()
+    cur = stream[-1] if stream else first_token
+    if USE_ARENA:
+        mr.decode_arena_reset_to_floor()
+    if i == 0 and USE_CAPTURE:
+        tid = mx.array([[cur]])
+        B("4-TID-ALLOC", "high_water=%d" % mr.decode_arena_high_water() if USE_ARENA else "no-arena")
+        logits = model(tid, cache=cache)
+        B("5-BUILD-DONE", "")
+        ok = mr.decode_capture_begin()
+        B("6-CAPTURE-BEGIN", "ok=%s" % ok)
+        if not ok:
+            B("6b-BEGIN-FAIL", "the capture begin failed")
+            sys.exit(2)
+        mx.eval(logits)
+        B("7-EVAL-DONE", "the record eval under capture")
+        ok = mr.decode_capture_end_record(0)
+        B("8-END-RECORD", "ok=%s high_water=%d" % (ok, mr.decode_arena_high_water()) if USE_ARENA else "ok=%s" % ok)
+        if not ok:
+            B("8b-END-RECORD-FAIL", "")
+            sys.exit(3)
+        record_logits = logits
+    elif i > 0 and USE_CAPTURE:
+        mx.array([[cur]])  # the token-id injection (the arena at offset 0, or the normal pool)
+        ok = mr.decode_capture_replay(0)
+        B("9-REPLAY", "step=%d ok=%s" % (i, ok))
+        if not ok:
+            sys.exit(4)
+        logits = record_logits
+    else:
+        logits = model(mx.array([[cur]]), cache=cache)
+        mx.eval(logits)
+    t1 = time.perf_counter()
+    walls.append(t1 - t0)
+    stream.append(int(mx.argmax(logits[0, -1])))
+
+wmed = sorted(walls)[len(walls) // 2]
+B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))
+B("11-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
+B("12-DONE", "")

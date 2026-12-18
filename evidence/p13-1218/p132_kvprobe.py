@@ -19,7 +19,7 @@ import mlx.core as mx
 
 NKV, D, BLOCK = 8, 128, 256
 buf = mx.zeros((1, NKV, BLOCK, D), dtype=mx.bfloat16)
-x = mx.ones((1, NKV, 1, D), dtype=mx.bfloat16)
+x = mx.ones((1, NKV, D), dtype=mx.bfloat16)  # 3D single-slot write (the slice buf[:, :, j % BLOCK, :] is 3D [1, NKV, D] in this build; the 4D source fails the broadcast)
 
 def chain(N):
     for j in range(N):

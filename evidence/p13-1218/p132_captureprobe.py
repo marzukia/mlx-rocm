@@ -57,8 +57,7 @@ N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 256
 CAP = (mode == "capture")
 mr = None
 if CAP:
-    import mlx.rocm as mr
-    assert mr.decode_arena_begin(64 * 1024 * 1024), "the arena arm failed"
+    from mlx.core import rocm as mr  # the binding is a submodule of mlx.core (init_rocm in mlx.cpp), not a top-level module
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
@@ -66,16 +65,26 @@ ids = R.encode(tok, text, chat=True)
 L = len(ids)
 print("P132-PROMPT-TOKS %d mode=%s" % (L, mode), flush=True)
 
-from mlx_lm.utils import make_cache
-cache = make_cache(model)
+from mlx_lm.generate import make_prompt_cache  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
+cache = make_prompt_cache(model, max_kv_size=None)
 
 # the prefill (outside the timed region; the KV cache + the prefill
-# intermediates allocate from the arena before the floor freeze)
-logits = model(mx.array(ids[None]), cache=cache)
+# intermediates in the NORMAL pool - the arena arms AFTER the prefill, the a4 fix)
+logits = model(mx.array([ids]), cache=cache)  # ids is a list (R.encode returns tokenizer.encode([text])[0]); [ids] = the batch dim
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 if CAP:
-    mr.decode_arena_freeze_floor()
+    # the arena protocol (the a4 fix): the arena arms AFTER the prefill. Arming it
+    # before the prefill (a3/a4) holds the prefill's cumulative working set (P >= 4 GB,
+    # the bump pool never frees), the floor freezes at P, and the per-step window is
+    # capacity - P: on the 16 GB card the arena must be >= P + D while coexisting with
+    # ~12 GB of non-arena HBM - impossible (the a3 64 MB window-0 crash, the a4 4 GB
+    # HBM-full crash). Armed after the prefill: the floor is 0, the per-step working
+    # set D (the token-id + the intermediates, ~10-32 MB) fits the 512 MB arena, and
+    # the KV stays in the normal pool (stable addresses across the steps). The record
+    # step's allocations define D (printed after the record step).
+    assert mr.decode_arena_begin(512 * 1024 * 1024), "the arena arm failed"
+    mr.decode_arena_freeze_floor()  # floor = 0 (no arena allocation yet)
     print("P132-FLOOR-FROZEN high_water=%d" % mr.decode_arena_high_water(), flush=True)
 print("P132-PREFILL-DONE first_token=%d" % first_token, flush=True)
 
@@ -96,6 +105,7 @@ for i in range(N_STEPS):
             if not ok:
                 print("P132-CAPTURE-RECORD-FAIL", flush=True)
             record_logits = logits
+            print("P132-RECORD-STEP high_water=%d (the floor + D; D = this - the FLOOR-FROZEN value)" % mr.decode_arena_high_water(), flush=True)
         else:
             mx.array([[cur]])  # the token-id (arena, the same fixed address - the injection)
             ok = mr.decode_capture_replay(0)
