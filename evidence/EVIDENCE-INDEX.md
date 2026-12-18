@@ -15,6 +15,7 @@ g3-1218 | files=17 | nested_md5=d88148021311094e414edf7eb6a69369 | SCRUB-DRIFT (
 gauntlet_k2f-1217 | files=9 | nested_md5=bf97d03f261884f22bd32fab00f59795
 l31ab-1218 | files=5 | nested_md5=c54aee8c1918efea565b55a875bb3946
 m1-1218 | files=44 | nested_md5=a1e3d2bc2a88f5d6150bd79cdd18d175 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+m2-1218 | files=63 | nested_md5=81b3fb1fdd7ffab6e8451ecba83294a7 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 neutrality-1218 | files=7 | nested_md5=ec2fc77ecc22b33c429284c971cd4e6b | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 w1bat-1218 | files=15 | nested_md5=c869b8ba08e0df3bb4b1f3871e723e40
 w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
