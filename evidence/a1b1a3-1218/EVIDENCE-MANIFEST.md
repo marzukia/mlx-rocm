@@ -166,4 +166,4 @@ ec59ac205d1b6dbacf87c563eccbfe59  ./b1c/b1c-phi4-mini-3-test.json
 24409117d5f4808f7530ba975c8d8f85  ./battery_driver.py
 a930531d016043934c157ae061028ff2  ./campaign_b1.sh
 0ccfee13125e44a7835b70f6289c680e  ./MANIFEST.md
-9ffddee037d616cde13471dca1120e84  ./SCRUB-POST.md
+38c47084cee73268ffaa14fca0e024a8  ./SCRUB-POST.md
