@@ -1,20 +1,40 @@
 #!/usr/bin/env python3
 """The canonical battery driver (the stamp order, 12-18 cloudy ruling: the
-battery driver records the wheel md5 + build fingerprint per run from now
-on - a branch item, not a PR). One face per process (the battery
-discipline, no GPU overlap): the real gauntlet entry, gate1 (both rungs)
-+ gate2 (both legs) + gate3 (the scenarios). The per-run stamp: the wheel
-version + the md5 of the installed libmlx.so (the binary that actually
-ran) + the build fingerprint (the repo commit + dirty state). The
-per-process peak memory rides the wheel's atexit dump.
+battery driver records the wheel md5 + build fingerprint per run - a branch
+item, not a PR). H1 fix (12-18, the cloudy HOLD on the G2B clobber): the
+campaigns run the repo driver by path (H2: no /tmp instrument copies -
+the stamp had landed in a file that was not the instrument); the driver
+self-locates (its own dir = the harness, the parent = the repo root), so
+the SAME file serves every arm's checkout (the live tree and the 08eb49e7
+tree); the per-run json is written to <out_dir>/<run_tag>.json (the
+per-run cp - the shared-output clobber class is closed inside the driver,
+no shell cp step); the per-run stdout line carries the stream digests +
+the gate1 identity verdict + the binary stamp (the wheel version + the
+md5 of the installed libmlx.so (the binary that actually ran) + the repo
+commit/dirty state). One face per process (the battery discipline, no GPU
+overlap): the real gauntlet entry, gate1 (both rungs) + gate2 (both legs)
++ gate3 (the scenarios). The per-process peak memory rides the wheel's
+atexit dump ([rocm-alloc-stats] active_cache_peak).
 
-argv: model_id model_src out_dir
+argv: model_id model_src out_dir [run_tag]
 """
-import json, sys, os, time, hashlib
+import hashlib
 import importlib.metadata as m
+import json
+import os
 import subprocess
+import sys
+import time
 
-def wheel_stamp(repo_dir="/home/andryo/mlx-rocm"):
+
+def _digest(ids):
+    # The banked formula: sha256 of json.dumps(ids) (default separators),
+    # first 16 hex chars - reproduces the G1/G1b digests
+    # (f9b95614dc49a2de / 78d232572582f6d6) from the banked json.
+    return hashlib.sha256(json.dumps(ids).encode()).hexdigest()[:16]
+
+
+def wheel_stamp(repo_dir):
     v = m.version("mlx")
     so = None
     try:
@@ -34,18 +54,38 @@ def wheel_stamp(repo_dir="/home/andryo/mlx-rocm"):
         d = subprocess.check_output(
             ["git", "status", "--porcelain"], cwd=repo_dir
         ).decode().strip()
-        commit = c + ("+dirty" if d else "+clean")
+        # The instrument itself (this file) is not a tree change: the g2
+        # arm places the driver into the 08eb49e7 tree.
+        lines = [l for l in d.splitlines()
+                 if not l.split()[-1] == "harness/battery_driver.py"]
+        commit = c + ("+dirty" if lines else "+clean")
     except Exception:
         pass
     return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit}
 
+
+def _g1verdict(g1, length):
+    row = next((r for r in g1 if r["length"] == length), None)
+    if row is None:
+        return "absent"
+    if row["identity"] == "match":
+        return "match"
+    div = [f for f in row["failures"]
+           if "diverged from pin at position" in f]
+    if div:
+        return "div@" + div[0].rsplit("position ", 1)[1]
+    return row["identity"]
+
+
 def main():
-    sys.path.insert(0, "/home/andryo/mlx-rocm/harness")
-    os.chdir("/home/andryo/mlx-rocm")
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, os.path.join(root, "harness"))
+    os.chdir(root)
     import run as R
 
     model_id, model_src = sys.argv[1], sys.argv[2]
     out_dir = sys.argv[3] if len(sys.argv) > 3 else "/tmp/battery"
+    run_tag = sys.argv[4] if len(sys.argv) > 4 else model_id
     os.makedirs(out_dir, exist_ok=True)
     g = json.loads((R.HERE / "gauntlet.json").read_text())
     entry = next(mm for mm in g["models"] if mm["id"] == model_id)
@@ -63,11 +103,12 @@ def main():
                  lengths={"id128": 128, "idfull": None})
     g2 = R.gate2(model, tok, model_id, full_ids, 512, 3)
     r3 = R.gate3(model, tok, entry, g.get("scenario_max_tokens", 1024), md)
+    stamp = wheel_stamp(root)
     out = {
         "model_id": model_id,
         "entry": entry,
         "load_s": round(load_s, 1),
-        "stamp": wheel_stamp(),
+        "stamp": stamp,
         "streams": streams,
         "gate1": g1,
         "gate2": {k: g2[k] for k in ("prefill_tokens", "prefill_tok_s", "decode_tok_s",
@@ -75,8 +116,21 @@ def main():
                 "baseline_state") if k in g2},
         "gate3": r3,
     }
-    json.dump(out, open(os.path.join(out_dir, model_id + ".json"), "w"), indent=1)
-    print("BATTERY-FACE-DONE " + model_id + " prefill=" + str(g2["prefill_tok_s"]) + " tok/s decode=" + str(g2["decode_tok_s"]) + " tok/s", flush=True)
+    # The per-run json (H1 i): a unique file per run - the clobber class
+    # is closed inside the driver.
+    json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
+    # The per-run stdout line (H1 ii + iii): the digests + the identity
+    # verdict + the binary stamp.
+    print("BATTERY-RUN %s wheel=%s libmlx_md5=%s commit=%s id128_sha=%s "
+          "idfull_sha=%s gate1_id128=%s gate1_idfull=%s prefill=%s tok/s "
+          "decode=%s tok/s load_s=%s" % (
+              run_tag, stamp["wheel"], stamp["wheel_md5"],
+              stamp["build_fingerprint"],
+              _digest(streams["id128"]), _digest(streams["idfull"]),
+              _g1verdict(g1, "id128"), _g1verdict(g1, "idfull"),
+              g2["prefill_tok_s"], g2["decode_tok_s"], round(load_s, 1)),
+          flush=True)
+
 
 if __name__ == "__main__":
     main()
