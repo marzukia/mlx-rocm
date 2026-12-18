@@ -63,7 +63,22 @@ def wheel_stamp(repo_dir):
         commit = c + ("+dirty" if lines else "+clean")
     except Exception:
         pass
-    return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit}
+    # P7 (cloudy 12-18, the pre-flight): the fix wheel's provenance is
+    # the libmlx digest + the generate.py md5 (the overlay is a
+    # python-level change - the libmlx is untouched; the per-run stamp
+    # carries both, so the off/on arms' provenance is on the record).
+    gen = None
+    try:
+        import mlx_lm
+        gen = os.path.join(os.path.dirname(mlx_lm.__file__), "generate.py")
+    except Exception:
+        pass
+    genmd5 = "gen-not-found"
+    if gen and os.path.exists(gen):
+        with open(gen, "rb") as f:
+            genmd5 = hashlib.md5(f.read()).hexdigest()
+    return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit,
+            "genmd5": genmd5}
 
 
 def _g1verdict(g1, length):
@@ -123,10 +138,10 @@ def main():
     json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
     # The per-run stdout line (H1 ii + iii): the digests + the identity
     # verdict + the binary stamp.
-    print("BATTERY-RUN %s wheel=%s libmlx_md5=%s commit=%s id128_sha=%s "
+    print("BATTERY-RUN %s wheel=%s libmlx_md5=%s genmd5=%s commit=%s id128_sha=%s "
           "idfull_sha=%s gate1_id128=%s gate1_idfull=%s prefill=%s tok/s "
           "decode=%s tok/s load_s=%s" % (
-              run_tag, stamp["wheel"], stamp["wheel_md5"],
+              run_tag, stamp["wheel"], stamp["wheel_md5"], stamp["genmd5"],
               stamp["build_fingerprint"],
               _digest(streams["id128"]), _digest(streams["idfull"]),
               _g1verdict(g1, "id128"), _g1verdict(g1, "idfull"),
