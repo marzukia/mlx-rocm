@@ -1,5 +1,5 @@
-import sys
-path = "/home/andryo/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu"
+import os, sys
+path = os.path.expanduser("~/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu")
 src = open(path).read()
 
 # 1. the statics (after the p5c statics, before ggml_cuda_graph_evaluate_and_capture)
