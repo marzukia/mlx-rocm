@@ -22,3 +22,4 @@ w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
 w2-1218 | files=4 | nested_md5=2c05c8926cea80a6fbe9a516bc3d2049
 w3-1218 | files=2 | nested_md5=cb283f27f58db4e670ffc943d01cb6f2
 w4-1218 | files=8 | nested_md5=c88f598f8cb07f8f73e39590f8dff6a3
+p1-1218 | files=8 | nested_md5=0415ff74c91d3ed3092f02ad7ca4f8c4 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)

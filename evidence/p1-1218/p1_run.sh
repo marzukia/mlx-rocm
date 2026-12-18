@@ -14,7 +14,7 @@ OUT=${OUT-/tmp/p1}
 [ -n "$SCRIPT" ] || { echo "P1-ABORT SCRIPT empty"; exit 1; }
 [ -n "$OUT" ] || { echo "P1-ABORT OUT empty"; exit 1; }
 mkdir -p "$OUT"
-cd /home/andryo/mlx-rocm
+cd $HOME/mlx-rocm
 echo "P1-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1)"
 "$VENV" -c "import importlib.metadata as m; print('P1-BASEWHEEL', m.version('mlx'))"
 "$VENV" "$SCRIPT" > "$OUT/p1.out" 2>&1
