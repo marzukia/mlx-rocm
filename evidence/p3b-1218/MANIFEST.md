@@ -1,0 +1,4 @@
+8d371bd3fa4cf04878f5205c7e09951d  p3b.out
+4882612830836fd47fa00a0db4f5ece6  p3b_nohup.log
+7183f738d1567a90d6cb3daaaa33ebb7  p3b-phi4-mini-1.json
+7dca3d64327c78c5521066498e00b963  p3b_run.sh
