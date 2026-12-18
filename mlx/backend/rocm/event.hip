@@ -472,6 +472,19 @@ bool Event::is_signaled() const {
   if (!event->is_created()) {
     return false;
   }
+  // The (e) fix (the r5a5 taint): the event recorded on the capturing stream
+  // can never complete while the capture is open - the hipEventQuery returns
+  // 907 (the hipErrorCapturedEvent class: 'operation not permitted on an
+  // event which was last recorded in a capturing stream') and poisons the
+  // capture (the EndCapture 901, the hipErrorStreamCaptureInvalidated class).
+  // The taint source: the array::is_available() check (array.cpp:137) runs
+  // BEFORE the wait (the (d) fix's skip is in the wait, too late). Under
+  // g_decode_capturing the work is recorded, not executed - report
+  // not-signaled (the wait's skip is the completion path, the graph
+  // execution does the work on the replay).
+  if (g_decode_capturing.load(std::memory_order_relaxed)) {
+    return false;
+  }
   if (event->hip) {
     assert(value() == 1);
     return event->hip->is_signaled();
