@@ -31,6 +31,7 @@ p3e-1218 | files=7 | nested_md5=2c86d43e9f26606506b4fcdf765cc227 | SCRUB-DRIFT (
 p3f-1218 | files=17 | nested_md5=4026f3d245d12b7691a74192ead617cc | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p3g-1218 | files=14 | nested_md5=db4e103b0510ef49d54611c3d65219c5 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p3j-1218 | files=11 | nested_md5=fdad631eae2e7211b4f493e03a7d0fb5 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+p3k-1218 | files=10 | nested_md5=48ead07cf11cd4b1b1479f4f35d77473 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p4-1218 | files=6 | nested_md5=332902941d9872ec1848cfbd029175f4 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 w1bat-1218 | files=15 | nested_md5=c869b8ba08e0df3bb4b1f3871e723e40
 w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
