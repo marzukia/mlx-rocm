@@ -35,7 +35,7 @@ import run as R
 import mlx.core as mx
 from mlx_lm.generate import (
     generate_step, greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START,
+    DEFAULT_QUANTIZED_KV_START, generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"
@@ -59,41 +59,49 @@ def region_wall():
     return time.perf_counter() - t0
 
 def instrumented_region():
-    # the exact generate_step sequence, with the sub-boundaries measured
+    # the exact generate_step sequence, with the sub-boundaries measured.
+    # The model calls run in the SAME stream context as the battery
+    # (generate.py:396 the 'with mx.stream(stream)' wrap; the
+    # generation_stream is the thread-local stream, NOT the default -
+    # the dequant-cache key carries the construction-time stream index,
+    # so a manual call outside the context creates a second key set
+    # (the P1B attempt-2 OOM class: 250 inserts, the 12.5 GB cache
+    # bytes, the 16.5 GB allocator peak)).
     prompt_cache = make_prompt_cache(model, max_kv_size=None)
-    t0 = time.perf_counter()
-    # the prefill loop (one iteration: the 977-token chunk)
-    processed = out[:CHUNK]
-    logits = model(processed[None], cache=prompt_cache)
-    quantize_cache_fn(prompt_cache)
-    mx.eval([c.state for c in prompt_cache])
-    mx.clear_cache()
-    t_chunk = time.perf_counter() - t0
-    # the 1-token step (the 978th token, the _step work)
-    t1 = time.perf_counter()
-    logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
-    quantize_cache_fn(prompt_cache)
-    logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
-    y = greedy_sampler(logprobs)
-    mx.async_eval(y, logprobs)
-    t_step = time.perf_counter() - t1
-    # the first decode step (the n=0 next_y, enqueued)
-    t2 = time.perf_counter()
-    next_logits = model(y[None], cache=prompt_cache)
-    quantize_cache_fn(prompt_cache)
-    next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-        next_logits[:, -1, :], keepdims=True)
-    next_y = greedy_sampler(next_logprobs)
-    mx.async_eval(next_y, next_logprobs)
-    t_decode1 = time.perf_counter() - t2
-    # the first token's sync
-    t3 = time.perf_counter()
-    mx.eval(y)
-    t_sync = time.perf_counter() - t3
-    # the async-eval residue (the explicit drain of the pending decode 1)
-    t4 = time.perf_counter()
-    mx.eval(next_y)
-    t_residue = time.perf_counter() - t4
+    with mx.stream(generation_stream):
+        t0 = time.perf_counter()
+        # the prefill loop (one iteration: the 977-token chunk)
+        processed = out[:CHUNK]
+        logits = model(processed[None], cache=prompt_cache)
+        quantize_cache_fn(prompt_cache)
+        mx.eval([c.state for c in prompt_cache])
+        mx.clear_cache()
+        t_chunk = time.perf_counter() - t0
+        # the 1-token step (the 978th token, the _step work)
+        t1 = time.perf_counter()
+        logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        quantize_cache_fn(prompt_cache)
+        logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
+        y = greedy_sampler(logprobs)
+        mx.async_eval(y, logprobs)
+        t_step = time.perf_counter() - t1
+        # the first decode step (the n=0 next_y, enqueued)
+        t2 = time.perf_counter()
+        next_logits = model(y[None], cache=prompt_cache)
+        quantize_cache_fn(prompt_cache)
+        next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
+            next_logits[:, -1, :], keepdims=True)
+        next_y = greedy_sampler(next_logprobs)
+        mx.async_eval(next_y, next_logprobs)
+        t_decode1 = time.perf_counter() - t2
+        # the first token's sync
+        t3 = time.perf_counter()
+        mx.eval(y)
+        t_sync = time.perf_counter() - t3
+        # the async-eval residue (the explicit drain of the pending decode 1)
+        t4 = time.perf_counter()
+        mx.eval(next_y)
+        t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
 
 # the same warmup as a normal battery run (the gate1 2x512 identity runs +
