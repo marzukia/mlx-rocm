@@ -53,6 +53,7 @@ VENV=${VENV-$HOME/.venvs/mlx-rocm-c2b/bin/python}
 SCRIPT=${SCRIPT-$HOME/mlx-rocm/harness/p3h_freshinstance.py}
 ATTEMPT=${ATTEMPT-1}
 OUT=${OUT-/tmp/p3h_a$ATTEMPT}
+DCACHE_ENV=${DCACHE_ENV-0}
 [ -n "$VENV" ] || { echo "P3H-ABORT VENV empty"; exit 1; }
 [ -n "$SCRIPT" ] || { echo "P3H-ABORT SCRIPT empty"; exit 1; }
 [ -n "$OUT" ] || { echo "P3H-ABORT OUT empty"; exit 1; }
@@ -73,14 +74,15 @@ if [ "${DRY:-0}" = "1" ]; then
     echo "P3H-DRY script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1)"
     "$VENV" -c "import importlib.metadata as m; print('P3H-DRY wheel', m.version('mlx'))"
     md5sum "$LIB" | awk '{print "P3H-DRY libmlx_md5", $1}'
-    echo "P3H-DRY resolved: P3H_OUT=$OUT $VENV $SCRIPT > $OUT/p3h.out 2>&1"
+    echo "P3H-DRY resolved: MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=$DCACHE_ENV P3H_OUT=$OUT $VENV $SCRIPT > $OUT/p3h.out 2>&1"
     exit 0
 fi
 mkdir -p "$OUT"
 echo "P3H-START $(date -u +%H:%M:%S) script_md5=$(md5sum "$SCRIPT" | cut -d" " -f1) attempt=$ATTEMPT"
+echo "P3H-DCACHE-OFF (the dcache env override = 0: the two-instance protocol on the 16 GB card - the shared 6.27 GB dcache + 2x phi4 q8full instances do not fit (attempt 1 OOM: HBM full after cache reclaim, the 15.2 GB peak); the read applies as a within-run relative comparison (the clean class = the tailN1 arm, the +12 ms class = the control arm); the dcache is exonerated (flat across P3d/P3e/P3f/P3g: inserts 125=125, 0 evictions) - turning it off removes a confound rather than adding one, stated)"
 "$VENV" -c "import importlib.metadata as m; print('P3H-BASEWHEEL', m.version('mlx'))"
 md5sum "$LIB" | awk '{print "P3H-LIBMD5", $1}'
-P3H_OUT="$OUT" "$VENV" "$SCRIPT" > "$OUT/p3h.out" 2>&1
+MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES="$DCACHE_ENV" P3H_OUT="$OUT" "$VENV" "$SCRIPT" > "$OUT/p3h.out" 2>&1
 echo "P3H-RC rc=$?"
 # the audit's free addition: the [gemm-decide] line count per measure
 # (between the P3H-MEASURE-START/END markers in the log)
