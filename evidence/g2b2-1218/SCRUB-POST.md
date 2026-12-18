@@ -1,0 +1,24 @@
+# SCRUB NOTE: digests recorded on the box pre-scrub; the committed copy is content-scrubbed, re-digest below (cloudy ruling 12-18: MANIFEST.md is the pre-scrub provenance, kept, not overwritten; this file is the post-scrub re-digest of the same file set; EVIDENCE-MANIFEST.md is the same re-digest, this pair labels the drift)
+0191718c68b979357fd2635ebab4e6f9  g2b-llama32-10.json
+9ca922699568adff22ac0c88b9cf21b8  g2b-llama32-1.json
+f0b4890457365ef340d87e7b16897246  g2b-llama32-2.json
+ffdcae10d244927ee9b03edae997f816  g2b-llama32-3.json
+f07caf3b3ab175cd42414948c22d5ea6  g2b-llama32-4.json
+a9ffbb334a17996f59825f90ebe9a2f5  g2b-llama32-5.json
+e52214a1734d14f9cdd18b02f1ba4cce  g2b-llama32-6.json
+0018c456ba244174eb2b66ab7ed6ae23  g2b-llama32-7.json
+514e47713108c4abb3b9bfc309ca8f46  g2b-llama32-8.json
+7ba98a8e8b34f25002f8cfd27df8f59b  g2b-llama32-9.json
+bd07a5c752818b0660e4a56d31a8ed72  g2b-llama32-10.log
+86e6bb988987b7fbda6df668453aae22  g2b-llama32-1.log
+328d67506d81c1f183ecb043a1a508e0  g2b-llama32-2.log
+5c9dceb9a312881d0a96b8ab8f628aef  g2b-llama32-3.log
+38c0e0e7d016a7bf7d6323057bf2c687  g2b-llama32-4.log
+ae198d0a4fe784ef7023e2a971c7ef11  g2b-llama32-5.log
+911f6afef0e70f12853345465378bbe9  g2b-llama32-6.log
+becf6d511e37e296259f9b4b828a4d0d  g2b-llama32-7.log
+36af544430112dc18bd0310b0176f9b2  g2b-llama32-8.log
+989cffe112e147b8bdc8253b5e685d2e  g2b-llama32-9.log
+5b639736358ce0d3870b9f04d3c03833  g2b2.out
+4f42e0d1eb57d461b8809c0ebf66a6ba  g2b2_run.sh
+24409117d5f4808f7530ba975c8d8f85  battery_driver.py
