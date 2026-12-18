@@ -1,0 +1,42 @@
+P11-START 14:50:16 attempt=1
+P11-GGUF-MD5 638ab78d9a60d636c768b0f0dbf9dcf7
+P11-PROMPT-SHA d28eebdebd0506d6
+P11-K8-MD5 49f3b547da31e67cad7f7a97677ed138
+P11-K1-MD5 1be671467d9404f9a392f042ea506ff8
+P11-RUN-CMD k8a1: GGML_PERF_SYNC8=1 GGML_CUDA_DISABLE_GRAPHS=1 $HOME/llama.cpp/build-rocm-p11b/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59997 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P11-k8a1 R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=5099.933 predicted_n=1 predicted_ms=0.001 cache_n=0
+P11-k8a1 R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=73.86 predicted_n=256 predicted_ms=18813.096 cache_n=974
+P11-RUN-RC k8a1 rc=0
+P11-GATE1-FAIL k8a1: the offload line is MISSING - the run does not count (the CPU-build lesson)
+P11-GATE2-FAIL k8a1: graphs did NOT turn off (0 [cap] lines, 0 per-op lines) - the run does not count, stated
+P11-RUN-CMD k8a2: GGML_PERF_SYNC8=1 GGML_CUDA_DISABLE_GRAPHS=1 $HOME/llama.cpp/build-rocm-p11b/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59998 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P11-k8a2 R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=5103.994 predicted_n=1 predicted_ms=0.001 cache_n=0
+P11-k8a2 R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=73.803 predicted_n=256 predicted_ms=18812.409 cache_n=974
+P11-RUN-RC k8a2 rc=0
+P11-GATE1-FAIL k8a2: the offload line is MISSING - the run does not count (the CPU-build lesson)
+P11-GATE2-FAIL k8a2: graphs did NOT turn off (0 [cap] lines, 0 per-op lines) - the run does not count, stated
+P11-RUN-CMD k1b1: GGML_PERF_SYNC=1 GGML_CUDA_DISABLE_GRAPHS=1 $HOME/llama.cpp/build-rocm-perf2/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59999 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P11-k1b1 R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=119.207 predicted_n=1 predicted_ms=0.001 cache_n=0
+P11-k1b1 R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=14.504 predicted_n=256 predicted_ms=3435.44 cache_n=974
+P11-RUN-RC k1b1 rc=0
+P11-GATE1 k1b1: offload line present (3)
+P11-GATE2 k1b1: graphs OFF verified ([cap] lines = 0, per-op lines = 60030)
+P11-RUN-CMD k1b2: GGML_PERF_SYNC=1 GGML_CUDA_DISABLE_GRAPHS=1 $HOME/llama.cpp/build-rocm-perf2/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 60000 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P11-k1b2 R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=119.815 predicted_n=1 predicted_ms=0.001 cache_n=0
+P11-k1b2 R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=15.229 predicted_n=256 predicted_ms=3491.974 cache_n=974
+P11-RUN-RC k1b2 rc=0
+P11-GATE1 k1b2: offload line present (3)
+P11-GATE2 k1b2: graphs OFF verified ([cap] lines = 0, per-op lines = 60030)
+============================================================
+P11-DECODE-STEP (graphs OFF; R2: the warm prefill is outside the timed region - the slot's native context reuse, the S0 finding; the R2 prefill is the cache-hit class, stated)
+P11-WALL k8a1: R2=18886.96 ms (73.78 ms/step over 256), decode 13.61 tok/s, instrument_cost=+16528.72 ms (vs the banked unpatched 2358.24)
+P11-WALL k8a2: R2=18886.21 ms (73.77 ms/step over 256), decode 13.61 tok/s, instrument_cost=+16527.97 ms (vs the banked unpatched 2358.24)
+P11-WALL k1b1: R2=3449.94 ms (13.48 ms/step over 256), decode 74.52 tok/s, instrument_cost=+1091.70 ms (vs the banked unpatched 2358.24)
+P11-WALL k1b2: R2=3507.20 ms (13.70 ms/step over 256), decode 73.31 tok/s, instrument_cost=+1148.96 ms (vs the banked unpatched 2358.24)
+Traceback (most recent call last):
+  File "<stdin>", line 70, in <module>
+  File "<stdin>", line 18, in r2wall
+AttributeError: 'str' object has no attribute 'get'
+P11-READ-RC rc=1
+P11-DONE 14:51:29 rc=1
+P11-RESULT-FILES 8
