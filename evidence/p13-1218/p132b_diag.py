@@ -58,10 +58,27 @@ ids = R.encode(tok, text, chat=True)
 B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
 
 cache = make_prompt_cache(model, max_kv_size=None)
+
+def kv_state(tag):
+    # The per-step cache state dump (the r5a6 stream-mismatch localizer): the
+    # keys buffer shape + the offset + the start_position + the keys hash
+    # (the tolist sync is fine - the base arm is already synced; the both arm
+    # syncs after the replay launch, before the argmax read).
+    c0 = cache[0]
+    if hasattr(c0, "keys") and c0.keys is not None:
+        mx.eval(c0.keys)
+        ksha = hashlib.sha256(bytes(c0.keys.flatten().astype(mx.uint8).tolist())).hexdigest()[:12]
+        B(tag, "kshape=%s offset=%d start=%d ksha=%s" % (
+            tuple(c0.keys.shape), c0.offset, getattr(c0, "start_position", -1), ksha))
+    else:
+        B(tag, "keys=None")
+
+kv_state("KV-PRE")
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 B("3-PREFILL-DONE", "first_token=%d" % first_token)
+kv_state("KV-POST-PREFILL")
 
 if USE_ARENA:
     assert mr.decode_arena_begin(ARENA_BYTES), "the arena arm failed"
@@ -108,6 +125,7 @@ for i in range(N_STEPS):
     walls.append(t1 - t0)
     tok = int(mx.argmax(logits[0, -1]))
     stream.append(tok)
+    kv_state("KV")
     if USE_ARENA:
         B("HW", "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)" % (
             i + 1, mr.decode_arena_high_water(), mr.decode_arena_overflowed(), ARENA_BYTES))
@@ -115,4 +133,5 @@ for i in range(N_STEPS):
 wmed = sorted(walls)[len(walls) // 2]
 B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))
 B("11-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
+B("11b-STREAM-HEAD", " ".join(map(str, stream[:16])))
 B("12-DONE", "")
