@@ -957,6 +957,19 @@ inline bool& dequant_cache_env_override() {
   static bool e = false;
   return e;
 }
+// G3 (the gain item, 12-18): the working-set allowance must not bind when
+// the weight set exceeds the bound. The bounded churn (the 8 GiB cap on a
+// 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
+// 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
+// The flag is set once the cumulative insert set (the working set) exceeds
+// the growth bound; while set, the active cap is 0 (the cache-off
+// behavior: the eviction loop drains the cache, no entries retained). The
+// small-set faces (the working set under the bound) never trip it: their
+// growth win is held.
+inline bool& dequant_cache_set_exceeds_bound() {
+  static bool e = false;
+  return e;
+}
 inline size_t& dequant_cache_growth_bound() {
   static size_t b = 0;
   return b;
@@ -968,6 +981,8 @@ inline size_t& dequant_cache_effective_cap() {
 inline size_t dequant_cache_cap_active(size_t initial) {
   if (dequant_cache_env_override())
     return initial;
+  if (dequant_cache_set_exceeds_bound())
+    return 0;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
     eff = initial;
@@ -976,6 +991,8 @@ inline size_t dequant_cache_cap_active(size_t initial) {
 inline void dequant_cache_cap_grow(size_t bytes, size_t initial) {
   if (dequant_cache_env_override())
     return;
+  if (dequant_cache_counters().insert_bytes > dequant_cache_growth_bound())
+    dequant_cache_set_exceeds_bound() = true;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
     eff = initial;
