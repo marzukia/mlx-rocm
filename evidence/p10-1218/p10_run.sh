@@ -145,13 +145,21 @@ PYEOF
     else
         echo "P10-GATE1-FAIL $tag: the offload line is MISSING - the run does not count (the CPU-build lesson)"
     fi
-    # the graphs-off verification (the graph_reserve line count = 0, stated)
-    local gr
-    gr=$(grep -c "graph_reserve" "$log")
-    if [ "$gr" -eq 0 ]; then
-        echo "P10-GATE2 $tag: graphs OFF verified (graph_reserve lines = 0)"
+    # the graphs-off verification (the a1 gate defect on the record:
+    # graph_reserve is the CPU-side llama-context allocation - present in
+    # EVERY run, not a discriminator: P9 24 / P10 24. The actual
+    # graph-off signals: the [cap] line count = 0 (P9: 811) + the
+    # per-op line count per step (P9: ~10, the graph-replay class;
+    # graphs off: the full per-op path, the 231.7/step class).
+    local cap
+    cap=$(grep -c "\[cap\]" "$log")
+    local nops
+    nops=$(grep -c "ggml-perf-sync\]" "$log")
+    echo "P10-GATE2 $tag: graph_reserve lines = $(grep -c 'graph_reserve' "$log") (the CPU-side allocation, NOT a discriminator), [cap] lines = $cap, per-op lines = $nops"
+    if [ "$cap" -eq 0 ] && [ "$nops" -gt 1000 ]; then
+        echo "P10-GATE2 $tag: graphs OFF verified (0 [cap] lines, the full per-op path)"
     else
-        echo "P10-GATE2-FAIL $tag: graph_reserve lines = $gr (graphs did NOT turn off - the run does not count, stated)"
+        echo "P10-GATE2-FAIL $tag: graphs did NOT turn off ($cap [cap] lines, $nops per-op lines) - the run does not count, stated"
     fi
     return 0
 }
