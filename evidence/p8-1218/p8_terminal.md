@@ -14,9 +14,9 @@ The per-op split on the reference, phi4-mini (the same gguf 638ab78d, the same p
 - form-a (prefill only): unpatched 111.84 ms vs patched 106.03 ms = instrument cost -5.81 ms (-5.19%) - the drift class (the patched ran second, the warmer state; the S2 pre-validation was -2.5%, the same sign).
 - form-b (prefill + 256 decode): unpatched 2403.89 ms vs patched 2408.47 ms = +4.58 ms (+0.19%) - the within-noise class.
 
-## The per-op table, form-a (prefill only; coverage 120.6% = VALID, the remainder -21.86 ms always printed)
+## The per-op table, form-a (prefill only; coverage 120.6% = SHAPE-ONLY per the P8 ruling, the remainder -21.86 ms always printed)
 
-n_op_lines 1405; op-sum 84.30 ms; sync tail 43.59 ms. The sum + tail exceeds the instrumented wall (127.89 > 106.03): the dispatch walls overlap the GPU completion (the async class) - the sync tail double-counts the enqueued work; the relative distribution is the read.
+n_op_lines 1405; op-sum 84.30 ms; sync tail 43.59 ms. The sum + tail exceeds the instrumented wall (127.89 > 106.03): the dispatch walls overlap the GPU completion (the async class) - the sync tail double-counts the enqueued work. P8 RULING (cloudy, the guard defect his): the one-sided floor (>= 85%) waved the 120.6% through; the band is now TWO-SIDED (85-100% = a partition; > 100% = overlap, shape only; 100% exactly = the sync did not serialize, patch defect, VOID; < 85% = unaccounted GPU work remains, VOID). This table is banked as SHAPE-ONLY (the class ordering and the rough shares) - never as a partition, never as ms that sum to the wall.
 
 | op class | ms | % of op-sum | % of wall | n |
 |---|---|---|---|---|
@@ -31,9 +31,9 @@ n_op_lines 1405; op-sum 84.30 ms; sync tail 43.59 ms. The sum + tail exceeds the
 
 The reference's prefill is GEMM + attention + the elementwise classes: MUL_MAT (the QMM/GEMM class) 31.5% of the op-sum, FLASH_ATTN_EXT 20.9%, the elementwise (ADD/GLU/ROPE/SCALE) ~38% combined. GET_ROWS/SET_ROWS (n=6/128) are the KV-cache row traffic.
 
-## The per-op table, form-b (prefill + 256 decode; coverage 3.0% = VOID as a partition, the remainder 2335.53 ms always printed)
+## The per-op table, form-b (prefill + 256 decode; coverage 3.0% = VOID as a partition per the two-sided band, the remainder 2335.53 ms always printed)
 
-n_op_lines 2317; op-sum 64.17 ms; sync tail 8.77 ms. The decode kernels execute ASYNC (the dispatch returns before the GPU completes), so the dispatch-wall instrument cannot partition the decode GPU time - the 2335.53 ms remainder is the async class, printed, not explained. The prefill portion of form-b carries the same shape as form-a (MUL_MAT n 769 = 509 prefill + 260 decode, one per token + 4).
+n_op_lines 2317; op-sum 64.17 ms; sync tail 8.77 ms. The decode kernels execute ASYNC (the dispatch returns before the GPU completes), so the dispatch-wall instrument cannot partition the decode GPU time - the 2335.53 ms remainder is the async class, printed, not explained. P8 RULING: coverage < 85% = unaccounted GPU work remains, VOID, and the kernel-tracer route (the rocprof class) is DEAD ON THIS BOX as an instrument path - it goes to the operator as a blocked-instrument item, stated as a tooling gap, never as a hardware excuse. The live route = the per-op-sync instrument (the P9 order). The prefill portion of form-b carries the same shape as form-a (MUL_MAT n 769 = 509 prefill + 260 decode, one per token + 4).
 
 | op class | ms | % of op-sum | % of wall | n |
 |---|---|---|---|---|
@@ -54,8 +54,8 @@ n_op_lines 2317; op-sum 64.17 ms; sync tail 8.77 ms. The decode kernels execute 
 
 ## The read (stated, not oversold)
 
-1. The prefill per-op shape is banked (form-a VALID): the reference's prefill cost is MUL_MAT 31.5% + FLASH_ATTN_EXT 20.9% + the elementwise classes ~38% of the op-sum.
-2. The decode per-op shape is NOT capturable by this instrument (form-b VOID at 3.0%): the decode kernels are async - the dispatch wall is the launch cost, not the GPU time. The honest negative, printed with the remainder. The decode per-op split needs a per-op-sync instrument (the per-op wait form) or a kernel-trace tool (the rocprof class - blocked on this box per the P5c tooling evidence: v1 unsupported, v2 aborts, v3 absent).
+1. The prefill per-op shape is banked (form-a SHAPE-ONLY, the P8 ruling): the reference's prefill cost ordering is MUL_MAT 31.5% + FLASH_ATTN_EXT 20.9% + the elementwise classes ~38% of the op-sum (the class ordering and the rough shares - never as a partition, never as ms that sum to the wall).
+2. The decode per-op shape is NOT capturable by this instrument (form-b VOID at 3.0% per the two-sided band): the decode kernels are async - the dispatch wall is the launch cost, not the GPU time. The honest negative, printed with the remainder. The kernel-tracer route (the rocprof class) is DEAD ON THIS BOX as an instrument path (v1 unsupported, v2 aborts, v3 absent per the P5c tooling evidence) - a blocked-instrument item for the operator, stated as a tooling gap, never as a hardware excuse. The live route = the per-op-sync instrument (the P9 order).
 3. The instrument cost is stated next to every figure (the level pair): -5.19% (form-a, the drift class) / +0.19% (form-b, the within-noise class).
 
 ## Bank
