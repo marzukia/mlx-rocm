@@ -126,7 +126,7 @@ B("0-START", "round 11 the in-band coverage run (the leaf-level wrap set, the 58
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
-first_token = int(mx.argmax(mx.squeeze(logits)))
+first_token = int(mx.argmax(logits[0, -1]))   # the prefill logits are (1, 978, V) - all prompt tokens; the [0, -1] form (the r9a1 class; the squeeze form is the decode-step shape only)
 B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)))
 
 # the dot-export segment (the measured per-label histogram, the same run,
@@ -194,6 +194,7 @@ t_instr = time.perf_counter() - t0
 _enabled[0] = False
 B("WALL-INSTR", "total=%.2f ms per_step=%.4f ms (the serialized class)" % (t_instr * 1000, t_instr * 1000 / N_STEPS))
 B("WALL-INSTR-SHA", hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16])
+B("WALL-INSTR-HEAD", " ".join(map(str, stream2[:16])))
 B("WALL-PAIR", "uninstr_per_step=%.4f instr_per_step=%.4f instrument_cost=%.4f ms (the serialized overhead, stated next to every figure)" % (
     t_uninstr * 1000 / N_STEPS, t_instr * 1000 / N_STEPS, (t_instr - t_uninstr) * 1000 / N_STEPS))
 
