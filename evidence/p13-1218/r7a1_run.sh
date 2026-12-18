@@ -33,10 +33,10 @@ echo "R7A-START $(date -u +%H:%M:%S) attempt=$ATTEMPT" > "$OUT/session.log"
 md5sum "$TOOL" | awk '{print "R7A-TOOL-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so" | awk '{print "R7A-WHEEL-SO-MD5 " $1}' >> "$OUT/session.log"
 cd "$HOME"
-MLX_PURE_DEBUG=1 timeout 300 "$PY" "$TOOL" "$MODEL" "$PROMPT" 30 > "$OUT/phi4_r7a1.log" 2>&1
+MLX_PURE_DEBUG=1 timeout 300 "$PY" "$TOOL" "$MODEL" "$PROMPT" 30 > "$OUT/phi4_r7a$ATTEMPT.log" 2>&1
 rc=$?
-echo "R7A-ARM phi4_r7a1 rc=$rc" >> "$OUT/session.log"
+echo "R7A-ARM phi4_r7a$ATTEMPT rc=$rc" >> "$OUT/session.log"
 # the [cap] node count (the vacuity test, the captured graph's node count)
-grep -a "\[cap\] captured\|\[cap\] node types" "$OUT/phi4_r7a1.log" | head -5 >> "$OUT/session.log"
-grep -a "^B-" "$OUT/phi4_r7a1.log" >> "$OUT/session.log"
+grep -a "\[cap\] captured\|\[cap\] node types" "$OUT/phi4_r7a$ATTEMPT.log" | head -5 >> "$OUT/session.log"
+grep -a "^B-" "$OUT/phi4_r7a$ATTEMPT.log" >> "$OUT/session.log"
 echo "R7A-DONE $(date -u +%H:%M:%S)" >> "$OUT/session.log"
