@@ -142,7 +142,7 @@ echo "Q-QUEUE-BOX $(date -u +%H:%M:%S) host=$(hostname) user=$(whoami)"
 md5sum "$M" | awk '{print "Q-QUEUE-GGUF-MD5", $1}'
 sha256sum "$PROMPT" | cut -c1-16 | awk '{print "Q-QUEUE-PROMPT-SHA", $1}'
 
-step_begin() { echo "Q-$1-START $(date -u +%H:%M:%S) out=${S$1OUT}"; }
+step_begin() { local var="S$1OUT"; echo "Q-$1-START $(date -u +%H:%M:%S) out=${!var}"; }
 step_end()   { echo "Q-$1-DONE $(date -u +%H:%M:%S) state=$2"; }
 blocked()    { echo "Q-$1-BLOCKED $(date -u +%H:%M:%S) reason: $2"; step_end "$1" "BLOCKED"; }
 mkdir_fresh() {
@@ -459,7 +459,8 @@ fi
 # ============================ the terminal ============================
 echo "Q-TERMINAL $(date -u +%H:%M:%S) attempt=$ATTEMPT"
 for s in S0 S1 S4 S2 S5; do
-    d=${S$sOUT}
+    var="S${s}OUT"
+    d=${!var}
     if [ -d "$d" ]; then
         n=$(find "$d" -type f | wc -l)
         echo "Q-TERMINAL $s files=$n start=$(grep -a "Q-$s-START" "$QL" 2>/dev/null | head -1 | cut -d' ' -f2) done=$(grep -a -E "Q-$s-(DONE|BLOCKED)" "$QL" 2>/dev/null | tail -1)"
