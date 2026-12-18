@@ -112,6 +112,10 @@ def install():
     _arr_cls.__setitem__ = (lambda self, key, value: _time_op("KVSET", lambda s, k, v: _os(s, k, v), self, key, value))
     _og = _arr_cls.__getitem__
     _arr_cls.__getitem__ = (lambda self, key: _time_op("KVGET", lambda s, k: _og(s, k), self, key))
+    # the residual adds (the ADD 64, the r9a1 class - the leaf-level set must
+    # carry it, the r11a1 omission named)
+    _oa = _arr_cls.__add__
+    _arr_cls.__add__ = (lambda self, other: _time_op("ADD", lambda s, o: _oa(s, o), self, other))
     # the embedding's dequantize (the Quantize 1 label)
     _dq = mx.dequantize
     mx.dequantize = (lambda *a, **k: _time_op("DEQUANT", _dq, *a, **k))
@@ -278,7 +282,7 @@ B("SHARES", "the matmul (GEMM + LMHEAD_M) / attention / rest shares of the %.4f 
 gemm_fc = max(0.0, gemm - per_op_floor * (len(class_walls.get("GEMM", [])) + len(class_walls.get("LMHEAD_M", []))) * 1000 / N_STEPS)
 attn_fc = max(0.0, attn - per_op_floor * len(class_walls.get("ATTN", [])) * 1000 / N_STEPS)
 n_rest_fc = ops_calls / N_STEPS - (len(class_walls.get("GEMM", [])) + len(class_walls.get("LMHEAD_M", [])) + len(class_walls.get("ATTN", []))) / N_STEPS
-rest_fc = max(0.0, rest_ser - per_op_floor * n_rest_fc * 1000 / N_STEPS)
+rest_fc = max(0.0, rest_ser - per_op_floor * n_rest_fc * 1000)
 tot_fc = gemm_fc + attn_fc + rest_fc
 B("SHARES-FC", "the floor-corrected shares (the denominator = the fc row-sum total %.4f ms, named; the assumption: the uniform per-op floor): GEMM+LMHEAD=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%)" % (
     tot_fc, gemm_fc, gemm_fc / tot_fc * 100 if tot_fc else 0, attn_fc, attn_fc / tot_fc * 100 if tot_fc else 0, rest_fc, rest_fc / tot_fc * 100 if tot_fc else 0))
