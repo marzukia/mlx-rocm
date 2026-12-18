@@ -31,6 +31,12 @@ model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 ARM = sys.argv[3]  # arena | capture | both | base
 N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 10
+# The arena window (the cloudy 17:43Z accepted spec: the post-prefill arming,
+# the 512 MB window, configurable to 2 GB): the env override, the 2 GB cap
+# asserted (the sizing verdict: the headroom above the 85% cap is 2.56 GB;
+# a window > 2 GB is outside the measured-safe range).
+ARENA_BYTES = int(os.environ.get("MLX_ROCM_DECODE_ARENA_BYTES", 512 * 1024 * 1024))
+assert ARENA_BYTES <= 2 * 1024 * 1024 * 1024, "the arena window is configurable to 2 GB (the sizing verdict)"
 USE_ARENA = ARM in ("arena", "both")
 USE_CAPTURE = ARM in ("capture", "both")
 
@@ -58,9 +64,9 @@ first_token = int(mx.argmax(logits[0, -1]))
 B("3-PREFILL-DONE", "first_token=%d" % first_token)
 
 if USE_ARENA:
-    assert mr.decode_arena_begin(512 * 1024 * 1024), "the arena arm failed"
+    assert mr.decode_arena_begin(ARENA_BYTES), "the arena arm failed"
     mr.decode_arena_freeze_floor()
-    B("1-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+    B("1-ARENA", "floor=0 high_water=%d window=%d" % (mr.decode_arena_high_water(), ARENA_BYTES))
 
 record_logits = None
 walls = []
@@ -103,8 +109,8 @@ for i in range(N_STEPS):
     tok = int(mx.argmax(logits[0, -1]))
     stream.append(tok)
     if USE_ARENA:
-        B("HW", "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the 512 MB window = 536870912; overflow = the normal pool)" % (
-            i + 1, mr.decode_arena_high_water(), mr.decode_arena_overflowed()))
+        B("HW", "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)" % (
+            i + 1, mr.decode_arena_high_water(), mr.decode_arena_overflowed(), ARENA_BYTES))
 
 wmed = sorted(walls)[len(walls) // 2]
 B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))

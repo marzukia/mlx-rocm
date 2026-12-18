@@ -11,6 +11,8 @@
 #include <chrono>
 #include <ctime>
 #include <cstdio>
+#include <stdexcept>
+#include <string>
 #include <thread>
 #include <vector>
 #include <immintrin.h>
@@ -94,6 +96,24 @@ void HipEvent::wait() {
     fprintf(stderr, "%d, g_decode_capturing=%d)\n", (int)blocking,
         (int)g_decode_capturing.load(std::memory_order_relaxed));
   }
+  // The (d) fix (the cloudy 17:43Z ruling, the round 5 build): under a full
+  // decode-step stream capture the Synchronizer event is recorded on the
+  // capturing stream (the hipEventRecord, deferred to graph execution), so
+  // hipEventQuery never returns hipSuccess while the capture is open and the
+  // legacy spin loops forever (the r4a1 spin site: 1.093B spins in 146 s).
+  // The eval's completion under capture is the graph execution (the replay),
+  // not this wait - skip it while g_decode_capturing (the worker's inline
+  // signal, worker.cpp:52-56, carries the completion accounting under
+  // capture; the record eval's B7 line is the gate). The skip applies to the
+  // blocking path too (the hipEventSynchronize class would block the same
+  // way under an open capture).
+  if (g_decode_capturing.load(std::memory_order_relaxed)) {
+    if (dbg) {
+      dbg_ts("[evwait] skipped (g_decode_capturing=1; the event completes at graph execution, the replay)");
+      fprintf(stderr, "\n");
+    }
+    return;
+  }
   if (blocking) {
     (void)hipEventSynchronize(event_);
     return;
@@ -106,6 +126,17 @@ void HipEvent::wait() {
   // + the periodic probe name the spin; the "returned" line is the negative.
   int spins = 0;
   for (; hipEventQuery(event_) != hipSuccess; spins++) {
+    // The bounded-spin assertion (the same round 5 build, the regression
+    // guard): the normal completion returns in < 2000 spins (the r4a1 class
+    // 690-1123); a bound of 100M spins (~13 s at the measured 7.5M/s) fails
+    // loudly with a throw instead of spinning to the run timeout.
+    if (spins >= 100000000) {
+      throw std::runtime_error(
+          "[HipEvent::wait] spin bound exceeded (100M spins; the completion "
+          "did not arrive; g_decode_capturing=" +
+          std::to_string((int)g_decode_capturing.load(std::memory_order_relaxed)) +
+          ")");
+    }
     if (dbg && spins == 0) {
       dbg_ts("[evwait] spin-start (hipEventQuery != hipSuccess; under an open capture the event never completes, this loop spins)");
       fprintf(stderr, "\n");
