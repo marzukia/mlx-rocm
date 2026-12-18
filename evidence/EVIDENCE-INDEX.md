@@ -7,6 +7,7 @@ cap-test-1218 | files=6 | nested_md5=d3cf6d2a15f48cc18d3fd2ef131b45b2
 ebar-1218 | files=29 | nested_md5=a1cdbd8b9e7dd70ecc9449025319ef23 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 ebar-d-1218 | files=10 | nested_md5=5c659bdc1dd73df9eb26e45c4312410f | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 erun-1218 | files=16 | nested_md5=6e7bf3aa561b49b3d990ff44f654a243 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+fbank-1218 | files=5 | nested_md5=85f84bf771bcb306528c2bf0b3167a6c | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 full-A-df180e6-1212 | files=9 | nested_md5=a63368b4cc1d2b73398841862a7b58e1
 g1-1218 | files=17 | nested_md5=53adc02532233ea96764468aaaa2405e | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 g1b-1218 | files=24 | nested_md5=f96b86cfae8b4156114987e37a0acea9 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
@@ -17,20 +18,20 @@ l31ab-1218 | files=5 | nested_md5=c54aee8c1918efea565b55a875bb3946
 m1-1218 | files=44 | nested_md5=a1e3d2bc2a88f5d6150bd79cdd18d175 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 m2-1218 | files=63 | nested_md5=81b3fb1fdd7ffab6e8451ecba83294a7 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 neutrality-1218 | files=7 | nested_md5=ec2fc77ecc22b33c429284c971cd4e6b | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
-w1bat-1218 | files=15 | nested_md5=c869b8ba08e0df3bb4b1f3871e723e40
-w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
-w2-1218 | files=4 | nested_md5=2c05c8926cea80a6fbe9a516bc3d2049
-w3-1218 | files=2 | nested_md5=cb283f27f58db4e670ffc943d01cb6f2
-w4-1218 | files=8 | nested_md5=c88f598f8cb07f8f73e39590f8dff6a3
 p1-1218 | files=8 | nested_md5=fb0bb54d550ccc1a7a9ef816aa532c8d | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
-p1conf-1218 | files=6 | nested_md5=970ca4f5c12f2ecb40b2306f867adadc | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
-fbank-1218 | files=5 | nested_md5=85f84bf771bcb306528c2bf0b3167a6c | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p1b-1218 | files=7 | nested_md5=10c77a1f13bd3d790c1e81cc847ccb70 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p1c-1218 | files=4 | nested_md5=5797efa60d332bd35c9ff59253b073e8 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+p1conf-1218 | files=6 | nested_md5=970ca4f5c12f2ecb40b2306f867adadc | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p2-1218 | files=4 | nested_md5=51471c4a91416d9434e18b21be29a33c
 p2b-1218 | files=6 | nested_md5=443ef686c33210c6849b28235c73403e | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p3-1218 | files=7 | nested_md5=ea9ae79f79c4b83643c9bc40305dcb8f
 p3b-1218 | files=7 | nested_md5=653cb0c1f0e835dcb627a6ab7d6d7612
 p3d-1218 | files=7 | nested_md5=048d3cdcd06bfca591f8d608e3f62c69 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
-p4-1218 | files=6 | nested_md5=332902941d9872ec1848cfbd029175f4 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
 p3e-1218 | files=7 | nested_md5=2c86d43e9f26606506b4fcdf765cc227 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+p3f-1218 | files=17 | nested_md5=4026f3d245d12b7691a74192ead617cc | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+p4-1218 | files=6 | nested_md5=332902941d9872ec1848cfbd029175f4 | SCRUB-DRIFT (pre-scrub MANIFEST.md + SCRUB-POST.md re-digest)
+w1bat-1218 | files=15 | nested_md5=c869b8ba08e0df3bb4b1f3871e723e40
+w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
+w2-1218 | files=4 | nested_md5=2c05c8926cea80a6fbe9a516bc3d2049
+w3-1218 | files=2 | nested_md5=cb283f27f58db4e670ffc943d01cb6f2
+w4-1218 | files=8 | nested_md5=c88f598f8cb07f8f73e39590f8dff6a3
