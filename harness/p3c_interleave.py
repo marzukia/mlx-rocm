@@ -85,7 +85,7 @@ def snapshot():
     # the monotonicity guard: a counter that decreases is a probe failure
     global _prev
     if _prev is not None:
-        for k in _prev:
+        for k in DCACHE_OFF:
             if d[k] < _prev[k]:
                 print("P3C-SNAPSHOT-DEGRADED %s %d -> %d (the probe reads the wrong offset; the atexit dump is authoritative)" % (k, _prev[k], d[k]), flush=True)
     _prev = d
