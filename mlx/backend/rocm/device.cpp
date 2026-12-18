@@ -832,6 +832,13 @@ bool CommandEncoder::decode_capture_end_record(int slot) {
   slot &= 1;
   static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
   hipGraph_t g = nullptr;
+  // The taint-source read (the r5a3 end_record failure): the last error on
+  // this thread before the EndCapture - the 900 class if the capture was
+  // poisoned by a non-capturable call during the record eval.
+  if (dbg) {
+    hipError_t le = hipGetLastError();
+    fprintf(stderr, "[cap] pre-end last_error=%d (%s)\n", (int)le, hipGetErrorString(le));
+  }
   hipError_t ee = hipStreamEndCapture(stream_, &g);
   g_decode_capturing.store(false, std::memory_order_relaxed);
   if (ee != hipSuccess || !g) {
@@ -839,7 +846,7 @@ bool CommandEncoder::decode_capture_end_record(int slot) {
       (void)hipGraphDestroy(g);
     (void)hipGetLastError();
     if (dbg)
-      fprintf(stderr, "[cap] EndCapture failed: %s\n", hipGetErrorString(ee));
+      fprintf(stderr, "[cap] EndCapture failed: %d (%s)\n", (int)ee, hipGetErrorString(ee));
     return false;
   }
   size_t nn = 0;

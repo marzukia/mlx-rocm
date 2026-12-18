@@ -30,6 +30,9 @@ namespace mlx::core {
 
 namespace rocm {
 
+// Defined in device.cpp. True during a full decode-step stream capture.
+extern std::atomic<bool> g_decode_capturing;
+
 constexpr int page_size = 16384;
 
 // Any allocations smaller than this will try to use the small pool (CUDA).
@@ -396,8 +399,18 @@ void RocmAllocator::free_async(RocmBuffer& buf, void* stream_v) {
       stream = static_cast<hipStream_t>(free_streams_[buf.device]);
     }
     if (stream) {
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(
+            stderr, "[free-cap] hipFreeAsync %zu bytes under capture\n", buf.size);
+      }
       (void)hipFreeAsync(buf.data, stream);
     } else {
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(
+            stderr, "[free-cap] hipFree %zu bytes under capture (no stream)\n", buf.size);
+      }
       (void)hipFree(buf.data);
     }
   } else {
@@ -532,6 +545,10 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
             data, size, is_managed, /*device=*/-1, nullptr, false, nullptr};
       }
       (void)hipSetDevice(device);
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(stderr, "[malloc-cap] hipMallocAsync %zu bytes under capture\n", size);
+      }
       hipError_t err = hipMallocAsync(&data, size, stream);
       if (err != hipSuccess || !data) {
         (void)hipGetLastError();
@@ -567,6 +584,21 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
           buffer_cache_.release_cached_buffers(static_cast<size_t>(over));
           alloc_cache_reclaimed_bytes +=
               static_cast<long>(before - get_cache_memory());
+          // The taint-source discriminator (the r5a3 end_record failure):
+          // a reclaim under an open capture fires hipFreeAsync (the free_
+          // callback) on the capturing stream - the 900 class if not
+          // capturable. The print names the taint if the EndCapture failure
+          // follows it.
+          if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+              g_decode_capturing.load(std::memory_order_relaxed)) {
+            std::fprintf(
+                stderr,
+                "[reclaim-cap] under capture: reclaimed %zu bytes "
+                "(need=%zu over=%zu)\n",
+                before - get_cache_memory(),
+                need,
+                static_cast<size_t>(over));
+          }
         }
         int64_t active_cache = get_active_memory() + get_cache_memory();
         if (active_cache > alloc_active_cache_peak.load())
