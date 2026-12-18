@@ -81,7 +81,7 @@ vehicle() {
     if [ -n "$env" ]; then cmd="$env $cmd"; fi
     echo "P9-RUN-CMD $tag: $cmd (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)"
     if [ -n "$env" ]; then
-        $env timeout 900 "$bin" -m "$M" -ngl 99 -t 8 --port "$port" -v > "$log" 2>&1 &
+        env "$env" timeout 900 "$bin" -m "$M" -ngl 99 -t 8 --port "$port" -v > "$log" 2>&1 &
     else
         timeout 900 "$bin" -m "$M" -ngl 99 -t 8 --port "$port" -v > "$log" 2>&1 &
     fi
