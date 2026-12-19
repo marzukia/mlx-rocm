@@ -1,14 +1,17 @@
-# evidence manifest (the scrubbed tracked copy; md5 of the scrubbed files; the manifest itself is excluded; scrub = the operator home prefix neutralized to $HOME, content-only. The per-dir coverage index is EVIDENCE-INDEX.md (the scheme split, cloudy hygiene ruling 12-18: a clean md5sum -c run against this file prints nothing but OK). The 5 SCRUB-DRIFT dirs (ebar-1218, ebar-d-1218, erun-1218, g1-1218, g1b-1218) carry two digest regimes: their box-side MANIFEST.md records the pre-scrub bytes (the committed copy fails its own digests by design - the labelled drift, the pair is the provenance) and their SCRUB-POST.md carries the one-line scrub note + the post-scrub re-digest (verifies clean). Verified from the commit per the C15 check step: md5sum -c against a git-archive extraction of the branch tip, never the box-side one)
+# evidence manifest (POST-CLEANUP active regime; the scrubbed tracked copy; content-only scrub = the operator home prefix neutralized to $HOME; the manifest itself is excluded)
+# REGIME PAIR: the PRE-CLEANUP digest for every entry changed by the black, isort, or clang-format waves is preserved as a comment immediately above its active line. The pre-wave manifest remains in git history. md5sum -c reads only the active lines.
 a3942621f76ca886512371e9b4574124  ./cap-test-1218/churn_a_build.log
 b9e63132b6f83dd182e19a74ea5b9706  ./cap-test-1218/churn_a_probe.out
 5a998c9c311af83887accbe3c7bff67f  ./cap-test-1218/peak_baseline.raw
 fd4d99b8a4e4abaea19e7a520fe5a9b6  ./cap-test-1218/peak_raised.raw
 d52bf3b4af794cbfba0d30e04a4c4a41  ./cap-test-1218/run_baseline.log
 57eeff9bf5e77f3a668d1cec4aa36018  ./cap-test-1218/run_raised.log
-d71ddb046c7564804064cefa0f0b58ed  ./ebar-1218/ebar_driver.py
+# PRE-CLEANUP d71ddb046c7564804064cefa0f0b58ed  ./ebar-1218/ebar_driver.py
+4adf6ae8052faa14af53b1d47064c99c  ./ebar-1218/ebar_driver.py
 f3b4276f3a7a558e5caed131b43582eb  ./ebar-1218/ebar.out
 b6a856bd4e6c8eb72b064045be863b58  ./ebar-1218/ebar_run.sh
-63f6441334d9035347994ad29a75a18e  ./ebar-1218/ebar_streams.py
+# PRE-CLEANUP 63f6441334d9035347994ad29a75a18e  ./ebar-1218/ebar_streams.py
+30858f112652a3efa41289f24c7abd9b  ./ebar-1218/ebar_streams.py
 41664e5804c727bbc6552e9d6ef4ac4d  ./ebar-1218/fa-llama31-1.log
 c95ac0f25fe38bab776cf00ca7ec6554  ./ebar-1218/fa-llama31-2.log
 57234bd08145d1413077aba85fa29875  ./ebar-1218/gemma-4-e4b.json
@@ -35,8 +38,10 @@ a1c02a993c47a66c47b6fc2847564843  ./ebar-1218/streams-phi4-mini.json
 1a83896cbf94f65626362f2c0ea6c878  ./ebar-1218/streams-qwen35-4b.json
 f8da4e902a799cf76e6a5005f43e9adc  ./ebar-1218/streams-qwen35-4b.log
 d459a5b84afb30e95adaaf723ceaf0ba  ./ebar-1218/wheel-md5.txt
-caaa3d6ad5d7a5346a1dafbc4f5cc6ad  ./ebar-d-1218/ebar_d_gemma.py
-b3946434085df88527ae5e2ae2da877f  ./ebar-d-1218/ebar_d_nemotron.py
+# PRE-CLEANUP caaa3d6ad5d7a5346a1dafbc4f5cc6ad  ./ebar-d-1218/ebar_d_gemma.py
+aa28ddb75b047198f12af60424a5a5dc  ./ebar-d-1218/ebar_d_gemma.py
+# PRE-CLEANUP b3946434085df88527ae5e2ae2da877f  ./ebar-d-1218/ebar_d_nemotron.py
+82b5cf1f38c1e24f6796539753776721  ./ebar-d-1218/ebar_d_nemotron.py
 c07ee47226a3708320d6fd9d9b2ae2aa  ./ebar-d-1218/ebar_d_run.sh
 5a9051287a08eea257665c2067fda5b6  ./ebar-d-1218/ebar_d_watcher.sh
 027272cdf7e2837f4e0b9657d8b0c37b  ./ebar-d-1218/gemma.json
@@ -46,7 +51,8 @@ c07ee47226a3708320d6fd9d9b2ae2aa  ./ebar-d-1218/ebar_d_run.sh
 4165c175e736ac0cd79fccee8bc14935  ./ebar-d-1218/nemotron.log
 5638ec11c95bbaaede83732be11dca6a  ./ebar-d-1218/watcher.out
 d459a5b84afb30e95adaaf723ceaf0ba  ./ebar-d-1218/wheel-md5.txt
-3ef832f1de020b3b43a647a4e3fbc186  ./erun-1218/bfix_e1.py
+# PRE-CLEANUP 3ef832f1de020b3b43a647a4e3fbc186  ./erun-1218/bfix_e1.py
+4014491dd1db209f3e32785876bce236  ./erun-1218/bfix_e1.py
 e4e67338e2d67f71bd9beff5c4e8528c  ./erun-1218/build.log
 ce70046dc9c12b378bfbeae7d05283ab  ./erun-1218/e1b.json
 520988567fe2cadbce11a034338fc139  ./erun-1218/e1b.log
@@ -56,9 +62,12 @@ d9c5a8c57a70282a1626d641ce8eb173  ./erun-1218/e2.json
 317ffe7cc570aa8f98cbdd7c7d764938  ./erun-1218/e2.log
 e5cc827c5a76f1a7a2e6eb2b017a2437  ./erun-1218/e3-llama31-1.log
 b925cfacabde594ee2f2724582a0d44f  ./erun-1218/e3-llama31-2.log
-062b1e4e76f8b8b5fd1380d65d000cc3  ./erun-1218/erun_e1.py
-36d1b9601a9add5684a7cfa60695d3ac  ./erun-1218/erun_e2.py
-14e2570b06863e19c2f2e542aa9b1803  ./erun-1218/erun_e3_driver.py
+# PRE-CLEANUP 062b1e4e76f8b8b5fd1380d65d000cc3  ./erun-1218/erun_e1.py
+43472bd2f056ebdad5a084b6ad088dd1  ./erun-1218/erun_e1.py
+# PRE-CLEANUP 36d1b9601a9add5684a7cfa60695d3ac  ./erun-1218/erun_e2.py
+0800244ce4ebf4dbc04e1b1dffed35da  ./erun-1218/erun_e2.py
+# PRE-CLEANUP 14e2570b06863e19c2f2e542aa9b1803  ./erun-1218/erun_e3_driver.py
+1d720b4df510f8579913820e8fccd9c4  ./erun-1218/erun_e3_driver.py
 62e46ef59bd52ae78407fc7c13d8d777  ./erun-1218/erun.out
 5c538933839d4b290b90200856d2b4e3  ./erun-1218/erun_run.sh
 6e7bf3aa561b49b3d990ff44f654a243  ./erun-1218/MANIFEST.md
@@ -72,7 +81,8 @@ fc0caee3f21531045b8353962ddda11c  ./full-A-df180e6-1212/run-manifest-llama32-3b.
 380f76c7c681bee07c58d52f395b818a  ./full-A-df180e6-1212/run-manifest-phi4-mini.json
 2ecc59f1604215ccd5c219618a7535ee  ./full-A-df180e6-1212/run-manifest-qwen35-4b.json
 676eef8d27bf2273de2192a2bd87d829  ./full-A-df180e6-1212/slices.jsonl
-2f225d8447e892ce43e1ecb266aeb4ee  ./g1-1218/g1_driver.py
+# PRE-CLEANUP 2f225d8447e892ce43e1ecb266aeb4ee  ./g1-1218/g1_driver.py
+dec8d5c55f2dbb2b5987b7f25e8aa1d7  ./g1-1218/g1_driver.py
 189280beba7bf5fbad48438b6a715b1a  ./g1-1218/g1-llama32-0.json
 23ca2b95ef7e2f2b4eddb47d5dc09755  ./g1-1218/g1-llama32-1.json
 e9e14afe41f0575ea797f2a1b8915e33  ./g1-1218/g1-llama32-1.log
@@ -135,7 +145,8 @@ aa8595045e9aa1861a42a3bf94364456  ./p3f-1218/fwd_N1.json
 206a195c69baf7377405d8c9e6d78388  ./p3f-1218/fwd_N64.json
 a8e0a0ebd965d1cd5fa51d348f8d767a  ./p3f-1218/fwd_N8.json
 4026f3d245d12b7691a74192ead617cc  ./p3f-1218/MANIFEST.md
-07f1cf6a4a3dd7f7c4321ff5042b88ac  ./p3f-1218/p3f_ladder.py
+# PRE-CLEANUP 07f1cf6a4a3dd7f7c4321ff5042b88ac  ./p3f-1218/p3f_ladder.py
+d81ac0df3bf28fb07590062c2f6c2f35  ./p3f-1218/p3f_ladder.py
 e0e597ad0f852049ad292490265a52a1  ./p3f-1218/p3f_nohup.log
 e3590bbecc9a72689bd8ece0bfaef1a2  ./p3f-1218/p3f.out
 4890386dffddd71db31225562997d781  ./p3f-1218/p3f_run.sh
@@ -148,7 +159,8 @@ e3590bbecc9a72689bd8ece0bfaef1a2  ./p3f-1218/p3f.out
 db4e103b0510ef49d54611c3d65219c5  ./p3g-1218/MANIFEST.md
 40ea3d46bd6eafcbc5f1746a0ec641aa  ./p3g-1218/p3g_gemdecide_counts.txt
 a207155faa93c07d8c7ff7d39492239a  ./p3g-1218/p3g_nohup.log
-0d492f4c7bf279e0e335f33b27ee4134  ./p3g-1218/p3g_onset.py
+# PRE-CLEANUP 0d492f4c7bf279e0e335f33b27ee4134  ./p3g-1218/p3g_onset.py
+a4d2622063d61c7add56e309a26e601e  ./p3g-1218/p3g_onset.py
 15239b8200bb6f86022a9bf532373d26  ./p3g-1218/p3g.out
 4cf9b8c8ace6ddeb3e5711834d583620  ./p3g-1218/p3g_run.sh
 fddfe8320551142ab9332e6cd62ac65e  ./p3g-1218/plain_N2.json
@@ -165,12 +177,14 @@ c26fccb0b2c8caffc04899deb09c0244  ./p3j-1218/p3j_gemdecide_counts.txt
 4ff8b821472ec337dea34bb416d5c550  ./p3j-1218/p3j_nohup.log
 480dc62051b8d9d2d07ac2ad099a42ae  ./p3j-1218/p3j.out
 7086e356788722aa2e82af7e7145b4d7  ./p3j-1218/p3j_run.sh
-03c5c75a54f8935bb25187b0762fd0d0  ./p3j-1218/p3j_singleinstance.py
+# PRE-CLEANUP 03c5c75a54f8935bb25187b0762fd0d0  ./p3j-1218/p3j_singleinstance.py
+7403cab37e5ac30d4d7a64f7172ff298  ./p3j-1218/p3j_singleinstance.py
 5f511b06391f0601d1913af0abdf80cd  ./p3j-1218/polluted_N2.json
 ec3ab6e967ae6ae3307a5090cbc4a56c  ./p3j-1218/SCRUB-POST.md
 ace2c6ccba5170c5512a814fefc3bc8c  ./p3k-1218/clear_N2.json
 48ead07cf11cd4b1b1479f4f35d77473  ./p3k-1218/MANIFEST.md
-5d22ecf424d37df950b82d78a607348c  ./p3k-1218/p3k_carrier.py
+# PRE-CLEANUP 5d22ecf424d37df950b82d78a607348c  ./p3k-1218/p3k_carrier.py
+dcc791c723391c2d6fdeb89f8dec26c5  ./p3k-1218/p3k_carrier.py
 4c16f3e924db1715b41e7df62ee12121  ./p3k-1218/p3k_gemdecide_counts.txt
 96c9bec650fbaf78d6194d048dd854bb  ./p3k-1218/p3k_nohup.log
 cf1e33abfb54c4af029b5d844709d8ee  ./p3k-1218/p3k.out
@@ -211,16 +225,21 @@ e83b46ddd91e47cbbaa23fba6cf2a6f7  ./w1val-1218/raised/phi4-mini.json
 34b6a904c1641368eff3f71f0b17a1ba  ./w1val-1218/w1val.out
 b33b3e859a4119a75fec936c6adb7ecc  ./w1val-1218/words-moved-1218.txt
 15643a2d4f15e7225939d353cf6930b3  ./w2-1218/w2gemm.out
-6b2c593819232dd4c2d8efad694f69b6  ./w2-1218/w2gemm.py
+# PRE-CLEANUP 6b2c593819232dd4c2d8efad694f69b6  ./w2-1218/w2gemm.py
+636f303da5c107c7096934cbb9c34123  ./w2-1218/w2gemm.py
 f7386bc3ffec655cfe20a371f684d8c2  ./w2-1218/w2probe.out
-9557b50d462c33ff32c9bbc999314b06  ./w2-1218/w2probe.py
+# PRE-CLEANUP 9557b50d462c33ff32c9bbc999314b06  ./w2-1218/w2probe.py
+1da6c9ad5fe9f82cdce35c2fdb338ee8  ./w2-1218/w2probe.py
 fe15074ba70cfa1a08ae732426b898a7  ./w3-1218/w3decode.out
-a74fd412ca68446ad0e59f86b5bb8534  ./w3-1218/w3decode.py
+# PRE-CLEANUP a74fd412ca68446ad0e59f86b5bb8534  ./w3-1218/w3decode.py
+2c2a549846641de304aea7f27ad18c92  ./w3-1218/w3decode.py
 a92231b8d41169d48b4c956346d9d0d5  ./w4-1218/repro_a_gemma.log
 09be8ca93d10b4786815a1559b70e205  ./w4-1218/repro_b_gemma.log
 8de9f59f5e2523a51d6f9659fd56a4e6  ./w4-1218/repro_b_nemotron.log
 26b986d39029935e8474c3ce77b2adae  ./w4-1218/repro_b_qwen35.log
-116d97fb8513f6a880f9a9da3f336d3a  ./w4-1218/w4repro_a.py
-e1526e96b9d4d484c4dff1f5da12543b  ./w4-1218/w4repro_b.py
+# PRE-CLEANUP 116d97fb8513f6a880f9a9da3f336d3a  ./w4-1218/w4repro_a.py
+7b251e31aef1d089e79b01672311454f  ./w4-1218/w4repro_a.py
+# PRE-CLEANUP e1526e96b9d4d484c4dff1f5da12543b  ./w4-1218/w4repro_b.py
+1345730cbea22fd8d5bc56a58901c868  ./w4-1218/w4repro_b.py
 6d1c77c1731d999c96d1f69506ddbdd2  ./w4-1218/w4repro.out
 70f024bc59c80f02b424c1375a51b729  ./w4-1218/w4repro_run.sh
