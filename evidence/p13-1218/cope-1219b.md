@@ -1,6 +1,16 @@
+VERDICT: BROKEN
+
 # cope-check 12-19b - the gatekeeper's 03:27Z-04:43Z rulings, round two
 
-VERDICT: BROKEN (provisional - finalised at the foot of this card, same line)
+Basis, in one line each: three load-bearing assertions are contradicted by the source I
+read - the "88% of 11.71 TFLOP/s" ratio (the recomputation gives 113%, B1), the round-18
+region objection (no source supports a demand-skipping GEMM and four contradict it, B2),
+and "the full review gate is green at the tip" (the repository records zero check runs
+for all three cleanup commits and 18 tracked evidence digests fail at the tip, B4). Two
+more are unsupported where they carry weight (B3's "both properly measured", B10's
+single-session percentage). The rest hold with named corrections: the FLOPs arithmetic,
+the round-18 statistics, the card-time and idle claims (exact), the KVSET record
+condition, the black-wave proof, and the direction of the prefill attribution.
 
 Audited SHA: 3e025d4d318772968e9cb5e8e5fb70ce77206e51 = origin/gdn-fused tip at my fetch
 (2026-12-19). The order named 3e025d4 as the tip when the gatekeeper finished; the
@@ -60,11 +70,12 @@ call's own GPU work? No, and it is not needed:
   coverage line inside 85-100% before publishing (evidence/p13-1218/r14_probe.py,
   docstring lines 7-8), and no tracked script computes it for r14a8 (no r14_analyze.py;
   no tracked file under evidence/p13-1218 names r14a8's coverage). My computation with
-  the tool family's own no-launch label tuple (evidence/p13-1218/lpxprint.py:158-167)
+  the tool family's own no-launch label tuple (evidence/p13-1218/lpxprint.py:158-166)
   gives launch-class 1135 - 454 = 681, so coverage = 583/681 = 85.6%, 0.6 points above
   the publish floor. Re-classify one label and it moves the other way: treat `Split` as
   a launch and coverage = 583/745 = 78.3% (out of band); treat `SliceUpdate Prod` as a
-  view and it is 94.5%. The op-sum matching the instrumented wall (216.31 vs 216.98,
+  view and it is 94.5%; nothing in the round decides which classification is right. The
+  op-sum matching the instrumented wall (216.31 vs 216.98,
   0.3%) constrains the sum, not the rows.
 
 FINDING B1: the arithmetic holds except the percentage that carries the argument, which
@@ -106,6 +117,13 @@ Numbers, re-derived from the tracked rep lines (pairs 1-9, the printed 0.1 ms va
   matched, nothing about the logits content. The FIX path's own acceptance claim
   ("the last-position logits are bit-identical to the full projection",
   harness/f32_logits.py:28-30) is not tested by anything in the round-18 bank.
+- provenance of the two published statistics, checked at the source line: the probe's own
+  SUMMARY prints mean -148.4 and median -87.8 over ALL 10 pairs (its median is the
+  upper-middle element, index n//2). The published mean -87.71 is therefore a manual
+  recomputation over pairs 1-9 (mine reproduces it exactly); the published median -87.80
+  equals the probe's all-10 figure, and the true middle of pairs 1-9 is also -87.8 - the
+  coincidence costs nothing, but the pair-0 exclusion (-694.6 ms, the cold start the
+  MANIFEST names) is a human decision on top of the tool's output, not a tool output.
 
 Half one - is the region objection real? NO. It is unproven in the direction claimed and
 contradicted by the sources named:
@@ -145,7 +163,8 @@ Half two - was "not admissible for the graded quantity" the right call?
 - The real defect in r18 is not the region, it is that its FIX wall (117.0 ms) cannot be
   reconciled with the three other proven-flag FIX readings on that face (160.1, 208.6,
   216.7 ms) - and its REF wall (204.7) sits with those FIX readings, not with lpxa1's REF
-  (163.4). The FIX class spans 117.0-233.1 ms, a 1.99x range. One of the two session
+  (163.4). The FIX class spans 117.0 ms (median) to 233.1 ms (single rep, lpx17a1) -
+  1.99x. One of the two session
   families is wrong about something, and nothing in the bank separates them. A candidate
   that IS in the bank and is untested: the REF arm materialises 782.7 MB per rep
   (lpx17a1/session.log:13) on a card whose peak the same session puts at 14.5 GB
@@ -356,14 +375,21 @@ The three caveats in the order, checked one by one:
    three arms by the same constant, so the arm gaps are invariant. My recomputation after
    the round adjustment returns the identical arm means (18.3640 / 18.5507 / 18.6327) and
    the identical +1.463%. An additive session drift therefore CANNOT produce this gap.
-   What the design cannot see is the interaction, and it has zero degrees of freedom for
-   it: 9 arm-by-round cells, 3 round + 3 arm + 3 slot levels = 1 + 2 + 2 + 2 = 7 plus the
-   2 arm contrasts leaves 0 df at cell level; all residual error comes from within-cell
-   reps, which assume no cell-level structure.
-3. The interaction is visible, and it is the real threat: the C-A gap per round is
-   +0.462, +0.248, +0.096 ms - monotone toward zero as the session warms. The B-A gap
-   does the same (+0.510, +0.080, -0.030; in round 3 the A/B order inverts). A gap that
-   shrinks by 79% across three rounds does not support a standing percentage.
+   What the design cannot see is the interaction, and it cannot buy the df for it: the 9
+   arm-by-round cells carry 8 df, the round (2) + slot (2) + arm (2) terms take 6, and the
+   2 that remain are exactly the interaction space. The arm contrast and the round-by-arm
+   drift are estimated out of the same two df.
+3. The interaction shows up descriptively: the C-A gap per round is +0.462, +0.248,
+   +0.096 ms - monotone toward zero as the session warms - and the B-A gap does the same
+   (+0.510, +0.080, -0.030; in round 3 the A/B order inverts). A gap that loses 79% of
+   itself across three rounds does not support a standing percentage. It is NOT
+   statistically proven either: against the within-cell error the interaction gives
+   F = 0.92 (2 and 36 df, F.05 = 3.26).
+   My own blocked (Youden-square) analysis of the same 45 numbers, which is the model the
+   design actually implies: within-cell sd 0.2804 ms (36 df); treatment F = 3.62; round
+   F = 2.33; slot F = 1.80; the C-A contrast +0.2687 ms with se 0.1322 (t = 2.03), 95% CI
+   [+0.0003, +0.5370] ms = [0.00%, +2.92%] relative. So on its own correct model the gap
+   sits on the edge of its own error, with the lower bound at zero.
 4. "the comparison crosses two installs" is contradicted by the bank: every arm prints the
    same venv, the same mlx 0.32.3.dev20261218+f9619866 and the same
    so_md5 7d405d81a21a00659cf1dc50689459d8 (session.log:5, 12, 19, 26, ...). One install.
@@ -373,7 +399,9 @@ The three caveats in the order, checked one by one:
    is carried by two low A reps in round 1 (17.35, 17.58 - lpx17b_A_r1.log). Drop those
    two and A reads 18.5023, the gap becomes +0.130 ms = +0.70%. Medians give +0.98%.
    So the same 45 numbers support "+0.70%", "+0.98%" or "+1.46%" depending on one
-   defensible choice, and the choice is not disclosed.
+   defensible choice, and the choice is not disclosed. (The +0.09% to +2.84% CI printed
+   above is the unpaired model he implicitly used; the design's own blocked model gives
+   0.00% to +2.92%.)
 6. One face is not a lane-wide cost, and the bank says so: the same change's decode leg in
    lpxa1 moved -3.8% (nemotron), -2.4% (qwen35), -1.9% (llama31), +0.4% (phi4), 0.0%
    (gemma), +2.3% (llama32) - 3 faces negative, 2 positive, and the llama31 figure there
@@ -383,11 +411,12 @@ The three caveats in the order, checked one by one:
 FINDING B6: the number is arithmetically right and its warrant is not. As a lane-wide
 cost sentence it is BROKEN; as a single-face statement it should read as unresolved
 against zero: "on llama31-8b decode the flag-on arm reads 0.7-1.5% slower depending on
-how the two low A reps in round 1 are treated, 95% CI +0.09% to +2.84%, and the gap
-shrinks monotonically across the three rounds (0.462 -> 0.248 -> 0.096 ms); the
-llama31 decode leg of the lpxa1 session reads the other way (-1.9%)". Two of his three
-caveats (drift-magnitude, two-installs) are wrong, and the one that bites (the
-round-by-arm interaction) is not stated. Denominator for any percentage here: the same
+how the two low A reps in round 1 are treated; on the design's own blocked model the
+95% CI is 0.00% to +2.92% and the gap shrinks monotonically across the three rounds
+(0.462 -> 0.248 -> 0.096 ms); the llama31 decode leg of the lpxa1 session reads the other
+way (-1.9%)". Two of his three caveats (drift-magnitude, two-installs) are wrong, and the
+one that bites (the round-by-arm interaction) is not stated - though with 2 df that
+interaction is also unprovable from this run. Denominator for any percentage here: the same
 arm's own mean decode wall, 18.364 ms per step, llama31-8b, med5/n=5 x 3 rounds.
 
 ---
@@ -608,3 +637,94 @@ figure; B9 fully holds; B10 does not hold as a quotable reading. Nine of the ten
 claims contain at least one load-bearing assertion that the source contradicts or fails
 to support - which is the same shape the round-1 card (cope-1219z.md) found, now with the
 external check lines attached.
+
+---
+
+## What I would put in front of the operator instead
+
+1. The prompt-processing work we are trying to remove is real. The language-model output
+   projection costs about 1.202 TFLOP per 978-token prompt on this face - about 16% of
+   everything the prompt step does (denominator: the step's own matmul FLOPs, 7.50 TFLOP
+   from the model's measured shapes; 7.43 TFLOP by the 2 x params x tokens form). We
+   measured that one call at 90.55 ms inside the model and 102.62 ms on its own, the same
+   operation on the same card. The patched code path shrinks exactly that call.
+2. In the one experiment where the switch state was printed on every measurement, running
+   that path saved 87.71 ms out of 204.67 ms of prompt time on phi4-mini, in a single
+   process, nine pairs, scatter 0.9 ms.
+3. That 87.7 ms has not yet been shown in the graded measurement itself. The graded number
+   we published for this face (163.4 -> 160.1 ms, 3.3 ms, 62.3% -> 63.6% of the frozen
+   reference) came from a session that did not print the switch state, and its 3.3 ms gap
+   is smaller than the run-to-run spread inside each side of that same pair (7.0 ms and
+   10.1 ms). It is not a measurement of a gain yet.
+4. So: we do not currently know whether this change helps, hurts, or does nothing on the
+   graded leg for phi4-mini. What we do know is that this face's prompt time reads
+   anywhere from 117 ms to 233 ms across sessions for configurations that should be the
+   same, so no single-session percentage for it is quotable at the operator's 5% band -
+   including the 62.3% we have already quoted. The face's standing against the reference
+   is unresolved, and the honest board entry right now is "measuring", not "63.6%".
+5. The decode-side cost we published (+1.46% on one face) should read as: on that face the
+   patched, switched-on configuration runs 0.7% to 1.5% slower depending on how two slow
+   outlier runs are treated, and the difference shrinks toward zero as the session warms
+   (0.46, 0.25, 0.10 ms across the three rounds). It is one face and it is not resolved
+   against zero; three other faces in an earlier session read the other way.
+6. Housekeeping: the formatting cleanup is real and the repo's pinned format hooks pass at
+   the tip with no files modified, but the repository has no CI record for those commits
+   (a push to this branch triggers no workflow, and there is no open pull request), and 18
+   digest entries in our own evidence manifest now fail because the reformatted files were
+   never re-stamped. Neither of those is finished work.
+
+## The single cheapest test that settles the weakest claim
+
+Weakest claim: whether the product path pays that projection in the graded region - the
+thing that decides whether the answer for phi4-mini is 3.3 ms or ~88 ms, and therefore
+whether the 62.3% number means anything (B2/B3/B10).
+
+Test: ONE process, phi4-mini, the graded region itself (`R.identity_run` -
+harness/run.py:252-257, the same generator the battery times), REF/FIX as alternating
+pairs with first-in-pair alternating, n=5 pairs, and each rep printing the flag value read
+at call time plus the returned logits shape on its own line (the lpx18a.py pattern:
+session.log:14-40, no debug env needed, so no print overhead in the timed region). Publish
+the paired deltas with those per-rep proof lines. Gate: if the FIX reps do not print
+shape (1,1,200064) the run yields nothing.
+Cost: about 1 minute of card. The measured analogues in the bank: a whole lpxa1 phi4 face
+(both legs, warmup + 3 reps) ran 7.4 s (lpxa1/session.log:20 -> :33, 01:21:52.773 ->
+01:22:00.191); lpxprinta1's four arms ran 28 s end to end; the whole r18 session
+(20 reps) ran 8 s. It needs no build, no new wheel, no new tool beyond a 20-line
+re-shape of lpx18a.py.
+
+---
+
+## CHECK LINES
+
+(i) The repo's own end-to-end format gate at the audited tip (3e025d4), run as
+`pre-commit run --all-files` in a detached worktree: 5 hooks, all Passed, rc=0
+(check-yaml, clang-format, black, isort, cmake-format). Files left modified: 0
+(`git status --porcelain` empty). Tool versions actually executed: clang-format 21.1.8,
+black 26.1.0 (compiled), isort hook env reports package metadata 0.1.dev1 against the
+config pin rev 7.0.0, cmake-format per pin v0.6.13, pre-commit 4.7.0 on the host.
+In-scope tracked paths: 2378 (219 .py, 524 .h/.cpp). The lane's own record gate at the
+same tip: `md5sum -c evidence/EVIDENCE-MANIFEST.md` = 203 OK, 18 md5 mismatches, 4
+entries whose file is absent; at dd24d59 (pre-wave) the same command = 221 OK, 0
+mismatches, the same 4 absent.
+
+(ii) CI objects the repository reports for the three cleanup commits (GitHub REST, read
+2026-12-19): aaf0dbab148a10d9896e12466fe788257d8280ac,
+7ada89c1bcc87022fcca1d9d4b33c317497ff6de, 3e025d4d318772968e9cb5e8e5fb70ce77206e51 -
+`/commits/{sha}/check-runs` total_count 0 for all three; `/commits/{sha}/status`
+state `pending`, total_count 0 for all three; `/actions/runs?head_sha=` 0 runs for all
+three. Triggers read from .github/workflows/build_and_test.yml:3-9 (`workflow_dispatch`,
+`pull_request`, `push` to `main` or `test/*`); open pull requests: 0.
+
+(iii) Tree-level identifier scan at 3e025d4 (2378 tracked paths read blob-by-blob; the
+pattern list is deliberately not written into this card):
+- personal home-path family: 0 hits, 0 files
+- box-hostname family: 0 hits, 0 files
+- tailnet-range address family: 0 hits, 0 files
+- personal-domain family (tree content): 0 hits, 0 files
+- personal-email family (tree content): 0 hits, 0 files
+Scanner control: the identical scan at e10c7f6 returns 110 hits in 42 files for the first
+family, which is the state the scrub waves were ordered against - so the zeros above are
+measurements, not a blind scanner. Commit messages of the 8 commits of rounds 16-18 and
+the cleanup waves: 0 hits in all five families. The one org-handle line in
+.github/CODEOWNERS is the exempt class given by standing order.
+
