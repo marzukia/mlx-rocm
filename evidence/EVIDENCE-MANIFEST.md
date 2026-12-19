@@ -468,3 +468,21 @@ f39203abf9272f6e9c1a46c05f20fe25  ./p13-1218/r26_root_read.md
 # FINALIZER ARGUMENT AND SCRUB CORRECTIONS
 b5be2be081ce33302329311aa52112aa  ./p13-1218/r26_finalize.py
 e393b36132029effb9e2438aeb2d9104  ./p13-1218/reading_board_finalize.py
+# ROUND 26 ATTEMPT 2 VOID BANK
+4ae8c6b310c1fa7ca2c12dfbd9846689  ./p13-1218/r26a2/MANIFEST.md
+e414558938b7c8fd33ad1d68b901777b  ./p13-1218/r26a2/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r26a2/analysis.log
+f47b0cdccdab5c1e568192548b792cc8  ./p13-1218/r26a2/class_0_smoke.json
+eb936a15d8c89a33e611d7bb50e4aab2  ./p13-1218/r26a2/class_0_timed.json
+ced794cac430c4d2822c35a886adf1c5  ./p13-1218/r26a2/class_1_smoke.json
+373278a21b5d4227fcbc78ea5abd610a  ./p13-1218/r26a2/class_1_timed.json
+67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26a2/extract.log
+91969eba42573744216df81e9a1ae580  ./p13-1218/r26a2/session.log
+d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26a2/shape_list.json
+894733fc607dfeaa9e04118427b77270  ./p13-1218/r26a2/smoke_0.log
+1439b53cf26bd0c1cf119012a7927af4  ./p13-1218/r26a2/smoke_1.log
+bb58973a16fb1eeb952ad90d38cf3bac  ./p13-1218/r26a2/smoke_2.log
+e2d5bdfd07479b792aef47fa0d0e5113  ./p13-1218/r26a2/smoke_3.log
+8cd8200286c41cd762aa3915a727a6ea  ./p13-1218/r26a2/terminal.md
+e870810956c57a63989bfbf2c63cdefd  ./p13-1218/r26a2/timed_0.log
+c25f9752d9c65f98cfb8a14d0eeb0068  ./p13-1218/r26a2/timed_2.log
