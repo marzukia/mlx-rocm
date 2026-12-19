@@ -486,3 +486,125 @@ answered by source but the allocation confound is not (no arm isolates demand fr
 782 MB buffer); and the OOM risk is avoidable in a way the bank already demonstrates.
 Estimated card cost if run in the r18 shape: 4 arms x n=5 ~ under 1 minute (the nearest
 measured analogues: lpxprinta1 4 arms in 28 s, lpx18a1 1 process in 8 s).
+
+---
+
+## B9 - machine-time and idle claims
+
+Sources: the runner's own START/DONE stamps in each session.log, and the commit clock.
+
+| round | session | START -> DONE (UTC) | span | arm processes |
+|---|---|---|---|---|
+| 16 | lpxprinta1 | 03:31:20 -> 03:31:48 | 28 s | 4 (one rc=1) |
+| 17a | lpx17a1 | 03:39:02 -> 03:39:13 | 11 s | 2 (one rc=1) |
+| 17b | lpx17b1 | 03:39:27 -> 03:40:30 | 63 s | 9 |
+| 18 | lpx18a1 | 03:51:19 -> 03:51:27 | 8 s | 1 (10 pairs / 20 reps) |
+| | total | | 110 s | 16 |
+
+- "16 runs, about 1 minute 50 seconds": CONFIRMED exactly (4+2+9+1 = 16; 28+11+63+8 =
+  110 s). Definition matters and it is the honest one: these are the runner windows
+  including python start, model load and the wheel's exit counters, and they include the
+  time burned by the two arms that died. GPU-busy time inside those windows is not
+  measurable from the bank; neither is another lane's overlap on the same card (the
+  runners take `flock` on gpu.lock.1, lpx17b_run.sh, so a lock-respecting neighbour is
+  excluded from my figure by construction and a non-respecting one is invisible from this
+  branch).
+- "no card time" for the cleanup waves: CONFIRMED. The six file commits land at 04:29:19,
+  04:32:51, 04:33:01, 04:36:19, 04:39:50 and 04:40:39, and no session in evidence/p13-1218
+  starts after 03:51:27 (the full timeline: the four sessions above are the only ones in
+  the 03:26-04:43 window; the previous ones are lpxa1 01:21:44-01:22:50, r15a1
+  01:13:42-01:13:51, xfacea1 01:04:49-01:05:16).
+- any probe during the pause: NONE. A scan of every tracked log under evidence/p13-1218
+  for a `ts=` stamp in the 04:25-04:49 band returns zero lines.
+FINDING B9: HELD, both claims reproduce from the artifacts.
+
+---
+
+## B10 - phi4-mini at 62.3% -> 63.6% of the frozen anchor
+
+Denominator named: harness/pins/llama-anchors-9070xt-1209.json:23-33, the Phi-4-mini row,
+`prefill_tok_s 9609.1` at `prompt_n 978` (frozen anchor, provenance excluded from this
+audit by standing order).
+
+Arithmetic of the published pair (evidence/p13-1218/lpxa1/session.log:24, 28, 32):
+- REF med 163.4 ms -> 978/0.1634 = 5985.3 tok/s = 62.29% of 9609.1. CONFIRMED (62.3%).
+- FIX med 160.1 ms -> 978/0.1601 = 6108.7 tok/s = 63.57%. CONFIRMED (63.6%).
+- 978 tokens on both sides, the anchor's own prompt_n - the units line up.
+
+Can a single-session percentage be quoted against a frozen anchor here? No:
+- The same unpatched configuration on this face reads 163.4 ms in lpxa1 (01:21:55) and
+  204.667 ms in lpx18a1 (03:51:23-27). That is 62.3% versus 49.7% of the same anchor -
+  12.6 percentage points of movement with nothing changed except the session. The
+  operator's band is +/- 5%; this face's session-to-session wobble on the REF side alone
+  is 2.5x the band.
+- The gatekeeper's own 35% spread understates the instability, because it compares FIX
+  readings (160.1 / 208.6 / 216.7) and leaves out the fourth proven FIX reading on the
+  same face, r18's 117.0 ms. The four FIX values span 117.0-233.1 ms (a 1.99x range, and
+  lpx17a1's own worst rep is 233.1 in session.log:25).
+- The reading is also definition-dependent, and the definition is settled in the record:
+  GATE-CHANGELOG.md:11 (the cloudy P0 order, 12-18) states the honest prefill wall = the
+  measured wall minus the 1-token step, and restates the 7-face board on that basis
+  (phi4 59.3% -> 64.3%). The 62.3% -> 63.6% pair is the RAW wall. Applying the settled
+  recipe myself with the in-session decode medians of the same session
+  (lpxa1/session.log:26, 30: 16.01 / 15.94 ms per step) gives 69.1% -> 70.6%. So the same
+  session supports 62.3/63.6 and 69.1/70.6, and a different session's bank supports
+  49.7/87.0 (r18: REF 204.7 ms, FIX 117.0 ms). Three pairs, one face.
+- What the percentage would become if the proven pair is the true one: r18's FIX wall
+  117.0 ms = 8359 tok/s = 87.0% of the anchor (raw wall), and its REF 204.7 = 49.7%. The
+  verdict on the 80% reading milestone flips depending on which session is quoted. That
+  is not a precision problem; it is a "the number does not yet exist" problem.
+- One asymmetry worth keeping: the 62.3% REF-side reading IS safe in one respect - the
+  option is default-off in the code (harness/f32_logits.py:116, the env read defaults to
+  "0"), so a REF arm that never set the variable measures the shipped default path. What
+  is unproven in lpxa1 is the FIX arm's state, hence the 63.6% figure, hence the delta.
+
+FINDING B10: BROKEN as a quotable reading (not as arithmetic). The honest sentence to put
+in front of the operator for this face is in the section below; the short form: the
+62.3% -> 63.6% pair is one session of a face whose same-configuration readings span
+49.7-69.1% of the anchor, so it cannot carry a pass/fail statement, and the delta inside
+it is smaller than the pair's own rep scatter.
+
+---
+
+## B11 - the pattern, and the cheapest check for each error
+
+Re-derived failure mode, from the artifacts rather than from the narrative: in every
+instance the number was right and the WARRANT attached to it was wrong or inverted, and
+in three instances the falsifying datum was already inside material the register treats
+as settled (his own prior ruling at 03:37Z for B3; the decode medians printed in the same
+session for B10; the 1.08 us/call line for B7). Second failure mode: caveats published
+without re-deriving them - two of the three caveats on B6 are contradicted by the bank
+(the drift is 82% of the gap, not larger; the install is one, not two).
+
+Cheapest check that would have caught each, before sending:
+- B1 (the inverted 88%): one line of arithmetic that prints both 90.55/102.62 and
+  13.28/11.71 and labels which quantity each percentage is of. Cost: 0 card, seconds.
+- B2 (the region premise): grep the engine for what may be fused -
+  `mlx/compile.cpp` is_fusable, `matmul.cpp` out.nbytes(), `transforms.cpp` eval order.
+  Four greps, 5 minutes, 0 card. The premise dies on the first one.
+- B3 (pricing the unproven-flag pair): the check line he invented for it already -
+  "name the log line that proves each arm's state" - applied to his own number. Cost:
+  0 card, and the answer is already written in his 03:37Z ruling.
+- B4 (green at the tip): two API calls, `GET /commits/{sha}/check-runs` and
+  `GET /commits/{sha}/status`, plus `md5sum -c evidence/EVIDENCE-MANIFEST.md`. Under a
+  minute, 0 card. All three say no.
+- B5 (content-free): the same `md5sum -c`. It is the one repo-level consequence the
+  AST/token proofs cannot see.
+- B6 (the +1.46%): print the 95% CI and the per-round arm gaps from the same 45 numbers
+  already in the bank, and re-derive the caveats before shipping them. 0 card.
+- B7 (the signed row): `git show 8ee236e` - one command, and it was never run.
+- B8 (the demand test): paste the pre-registered read into the tool before the run, as
+  every earlier round did. 0 card.
+- B10 (the percentage): line up the REF-side readings of the same configuration across
+  the two sessions he already had (163.4 vs 204.7) before quoting one of them as a
+  percentage. 0 card.
+
+Current published set, re-derived: B1 arithmetic holds, its ratio sentence does not; the
+B1 conclusion (the 90.55 ms row is the call's work) holds on better evidence than given;
+B2's numbers hold and its exclusion premise does not; B3 as framed does not hold; B4
+does not hold; B5 holds for the program text, not for the record layer; B6's number
+holds, its warrant and two of its caveats do not; B7 holds as a record, weakly as a
+figure; B9 fully holds; B10 does not hold as a quotable reading. Nine of the ten audited
+claims contain at least one load-bearing assertion that the source contradicts or fails
+to support - which is the same shape the round-1 card (cope-1219z.md) found, now with the
+external check lines attached.
