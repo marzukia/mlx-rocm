@@ -35,12 +35,12 @@ LOCKED=1
 cleanup() { if [ "${LOCKED:-0}" = 1 ]; then flock -u 9; LOCKED=0; fi; }
 trap cleanup EXIT
 run_rc=0
-env -u MLX_ROCM_QMM_DEQUANT_M_THRESHOLD "$PY" "$HERE/r38c_probe.py" cold "$MODEL_SRC" "$RAW" > "$RAW/cold_probe.log" 2>&1
+env -u MLX_ROCM_QMM_DEQUANT_M_THRESHOLD -u MLX_ROCM_WMMA_QMM "$PY" "$HERE/r38c_probe.py" cold "$MODEL_SRC" "$RAW" > "$RAW/cold_probe.log" 2>&1
 coldrc=$?
 echo "R38C-COLD-DONE $(date -u +%H:%M:%S) rc=$coldrc" >> "$SESSION"
 if [ "$coldrc" -ne 0 ]; then run_rc=1; fi
 if [ "$run_rc" -eq 0 ]; then
-    env MLX_ROCM_QMM_DEQUANT_M_THRESHOLD=2048 "$PY" "$HERE/r38c_probe.py" warm "$MODEL_SRC" "$RAW" > "$RAW/warm_probe.log" 2>&1
+    env MLX_ROCM_QMM_DEQUANT_M_THRESHOLD=2048 MLX_ROCM_WMMA_QMM=0 "$PY" "$HERE/r38c_probe.py" warm "$MODEL_SRC" "$RAW" > "$RAW/warm_probe.log" 2>&1
     warmrc=$?
     echo "R38C-WARM-DONE $(date -u +%H:%M:%S) rc=$warmrc" >> "$SESSION"
     if [ "$warmrc" -ne 0 ]; then run_rc=1; fi

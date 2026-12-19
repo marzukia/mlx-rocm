@@ -56,7 +56,7 @@ def main():
     (out / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
     lines = ["# ROUND 38C terminal", "", "STATUS: %s." % result["status"]]
     for mode, payload in (("COLD", cold), ("WARM", warm)):
-        lines.append("ARM %s N=%s threshold_env=%s prompt_sha256=%s." % (mode, payload.get("N"), payload.get("threshold_env"), payload.get("prompt_sha256")))
+        lines.append("ARM %s N=%s threshold_env=%s wmma_env=%s prompt_sha256=%s." % (mode, payload.get("N"), payload.get("threshold_env"), payload.get("wmma_env", "unset"), payload.get("prompt_sha256")))
         for rec in payload.get("reps", []):
             lines.append("REP %s rep=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s token_count=%s stream_sha=%s logits_sha256=%s error=%s."
                          % (mode, rec.get("rep"), rec.get("hits"), rec.get("inserts"), rec.get("evictions"), rec.get("decide_lines"), json.dumps(rec.get("path_counts", {}), sort_keys=True), rec.get("path_label"), rec.get("token_count"), rec.get("stream_sha"), rec.get("logits_sha256"), rec.get("error")))

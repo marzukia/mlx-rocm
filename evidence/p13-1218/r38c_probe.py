@@ -124,6 +124,7 @@ def main():
         "N": N,
         "prompt_sha256": prompt_sha(ids),
         "threshold_env": os.environ.get("MLX_ROCM_QMM_DEQUANT_M_THRESHOLD", "unset"),
+        "wmma_env": os.environ.get("MLX_ROCM_WMMA_QMM", "unset"),
         "warmups": warmups,
         "reps": records,
         "complete": complete and len(records) == REPS,
