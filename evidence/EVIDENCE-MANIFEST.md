@@ -324,3 +324,7 @@ e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
 1959de6de2f2a53f400187606b5fa74c  ./p13-1218/lpx23a3/lpx23_phi4-mini.log
 1e0022180b191fd51960393580111a14  ./p13-1218/lpx23a3/reference_server.log
 59b683fbdb0d1cbbb49f33bb6e76103c  ./p13-1218/lpx23a3/session.log
+# ROUND 23 sequential attempt 4 driver
+19715d6e65d0323a10924654d13210fe  ./p13-1218/briefs/r23-sequential.md
+bc6506fb0049e2191fda8ed7155cb418  ./p13-1218/r23_seq.py
+1dd0c16eb2124930b2489e8d73e0c7a6  ./p13-1218/r23_seq_run.sh
