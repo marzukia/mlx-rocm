@@ -177,7 +177,7 @@ def main():
         "rounds": rounds,
         "warmups_per_arm": warmups,
         "session_bound_s": session_bound,
-        "output_reference": "r38ca2/cold.json" if reference else None,
+        "output_reference": os.environ.get("R41_OUTPUT_REFERENCE_LABEL", "r38ca2/cold.json") if reference else None,
         "warmup": [],
         "round_records": [],
         "output_gate": None,
@@ -208,7 +208,7 @@ def main():
                 (out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))).write_text(
                     json.dumps(rec, indent=2) + "\n"
                 )
-                if reference is not None and arm == 420 and round_index == 1 and rep_index == 0:
+                if reference is not None and round_index == 1 and rep_index == 0:
                     token_match = rec["generated_token_ids"] == reference.get("generated_token_ids")
                     logits_match = rec["logits_sha256"] == reference.get("logits_sha256")
                     gate = {
