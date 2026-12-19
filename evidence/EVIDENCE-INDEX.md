@@ -52,3 +52,4 @@ r42-arbiter | files=36 | nested_md5=e94abd4a34f3735e6445c2270c5a368a
 r42-reference | files=24 | nested_md5=63591a8f3090b789600091423cf11e13
 r43-arbiter | files=20 | nested_md5=71a1cedfe0c0f4752165c218070d1f1c
 r44-c18 | files=45 | nested_md5=7eadadd6eff46d17ff93d6fc97a6039b
+r45-diagnostics | files=16 | nested_md5=d8f416f185cdef44ce172243c3a94fd5

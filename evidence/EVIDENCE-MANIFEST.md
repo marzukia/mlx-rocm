@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-a4d7ee4ad559027ac84524a2594a3451  ./p13-1218/wave-terminal.md
+21e76a051d77fb096ba196950e7e7356  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1485,3 +1485,19 @@ e95d328c14aed4200aa998d2ea078331  ./p13-1218/r44-c18/wmma-logits_arm420.npy
 897316929176464ebc9ad085f31e7284  ./p13-1218/r44-c18/wmma-rc
 5059427c46cef04327d73dcc14d25d1f  ./p13-1218/r44-c18/wmma-round1.json
 ae142d70c3ce70657d6bf66b2491f13e  ./p13-1218/r44-c18/wmma-run.log
+d8f416f185cdef44ce172243c3a94fd5  ./p13-1218/r45-diagnostics/EVIDENCE-MANIFEST.md
+61b825bcb812e6167ef4a9537a736166  ./p13-1218/r45-diagnostics/MANIFEST.md
+24e53a128e0f5f29c90182f7cc7029c0  ./p13-1218/r45-diagnostics/diagnostic-analysis.json
+d088000930ecbf5fe8af1039f2fd6e58  ./p13-1218/r45-diagnostics/m419-algorithm-read.md
+2a703be9eccb60d4ae5ce9f6b4af45a4  ./p13-1218/r45-diagnostics/op-card.md
+176981422c3aac083cb036104eaa947c  ./p13-1218/r45-diagnostics/production-evidence.json
+d9b43448d8c84ca128bbfcb21aec5340  ./p13-1218/r45-diagnostics/production-selector-read.md
+6b10090bdbb0046da50fdebb5399d96a  ./p13-1218/r45-diagnostics/qmv-screen-probe.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r45-diagnostics/qmv-screen-rc
+e2e8b314ce07426059b141667ca29c92  ./p13-1218/r45-diagnostics/qmv-screen-round1.json
+de73da4595b66f1c7f4ab25d8bf0e0c0  ./p13-1218/r45-diagnostics/qmv-screen-run.log
+7af27a1a32df94e4fff23b7718ce3eec  ./p13-1218/r45-diagnostics/r44_qmv_screen_probe.py
+03b1c1611e9dfb5c62be7cb7016e79ea  ./p13-1218/r45-diagnostics/r44_qmv_screen_run.sh
+87e00413e260ac7c6079a13c2e459bda  ./p13-1218/r45-diagnostics/run-ledger.json
+4e3b4e839dbd180eeaacac3b64e8451e  ./p13-1218/r45-diagnostics/screen-analysis.json
+ada94acb692cc0ae6ffead55d0305156  ./p13-1218/r45-diagnostics/terminal.md

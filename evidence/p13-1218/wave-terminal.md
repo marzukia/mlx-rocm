@@ -103,3 +103,15 @@
 - Top manifest: doer-verified 1414 entries, 1414 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3556 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R44 files: 45; the staged git ls-files count closes the bank.
+
+
+## R45 production selector, M-419 read, and QMV screen
+
+- Cloudy's 22:38Z follow-up accepted the C18 negative result and ordered three diagnostics without an operator tap. The production selector read and M-419 algorithm read are banked under r45-diagnostics.
+- Production 978 cold and warm records both use pipe. Cold has hits=0, inserts=125, decide_lines=125 and path_counts pin_first=4 plus pipe=121; warm has hits=125, inserts=0 and path_counts pipe=125. Prediction: the graded 978 board face equals BF16 pipe, not true-quantized arithmetic.
+- The M-419 prediction is that 419 can ride the same dequant/pipe family as mapped lengths when given the same mapped algorithm-selection policy and algorithm bucket.
+- The 419 QMV screen completed 10 reps with rc=0. Median wall is 1878.2355315 ms per 8 tokens; min 1859.371249 ms and max 1883.371443 ms. It is SCREEN_ONLY_NEVER_GRADED. QMV is the most accurate 419 path measured but is slow in this screen.
+- Operator decision card prepared at evidence/p13-1218/r45-diagnostics/op-card.md. No engine route change or merge was made.
+- Top manifest: doer-verified 1430 entries, 1430 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3572 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R45 files: 16; the staged git ls-files count closes the bank.
