@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-2860fcd83fae622c55fec3646c3ad56b  ./p13-1218/wave-terminal.md
+5270d37999134e12c5bb075296a929aa  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1158,3 +1158,34 @@ dbc56b2dce7b884c932c2f2725b26495  ./p13-1218/r35b_probe.py
 613bce290531e95f0af77efb9bfc1cac  ./p13-1218/r35b_r38_run.sh
 9f95879118c6a6c99bb3ba2985751ebc  ./p13-1218/r38_analyze.py
 b0dfdd578ef9b49c85c3fd7cad45fa33  ./p13-1218/r38_probe.py
+# P13.2b strict R38c attempts and Cloudy 13:11Z file-only records
+1e671bb298875cde38081d9cd6520755  ./p13-1218/briefs/r38c.md
+f41f47dd11246be51ffff7259d2bc022  ./p13-1218/r35a-attempt-records.md
+473a81af3feaa71a4642cda33f2fccf2  ./p13-1218/r35b-provenance.md
+6bc474c8007126f5c9590b1d560a7bfc  ./p13-1218/r35b38a2-digest-list.md
+26eca75ee2f9126d977605e850e77718  ./p13-1218/r38c_analyze.py
+3787a1af95d8e23ef1e757a845e1d9c8  ./p13-1218/r38c_probe.py
+fa0890f6d82bbf1ee5bc3726ba669bf5  ./p13-1218/r38c_run.sh
+705a86ade62afe3f08ecc348f4e27436  ./p13-1218/r38ca1/MANIFEST.md
+463c526df5a39fa283f94846c35db5ad  ./p13-1218/r38ca1/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca1/analyze.log
+c6faadcc194d5a7fdbc06356acb40566  ./p13-1218/r38ca1/cold.json
+e1938ec36ffe8b6b4080f4b9a9fce31f  ./p13-1218/r38ca1/cold_probe.log
+04005d3a4d750e826b48a1eb022363f2  ./p13-1218/r38ca1/finalize.log
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca1/runner.log
+69d109038e69188eb7af0c92159e493a  ./p13-1218/r38ca1/session.log
+f9a0e86dd2bf2e9626ca63d313d763ce  ./p13-1218/r38ca1/terminal.md
+925e5689a0f7b402ed19df687cc834d6  ./p13-1218/r38ca1/warm.json
+1be489e8fede7ca19ed67c0f6edd2f57  ./p13-1218/r38ca1/warm_probe.log
+28a20e14ce760c03169584d9fe8a5657  ./p13-1218/r38ca2/MANIFEST.md
+049cfe60660f96c8bddfb8a96b6dcd5a  ./p13-1218/r38ca2/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca2/analyze.log
+c6b2a04f09b82fa533580e4dc1a73ba3  ./p13-1218/r38ca2/cold.json
+eb217c0745654e6a49c16868891339f7  ./p13-1218/r38ca2/cold_probe.log
+04005d3a4d750e826b48a1eb022363f2  ./p13-1218/r38ca2/finalize.log
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca2/runner.log
+1812c3a2589f60a81b77215aba6eb963  ./p13-1218/r38ca2/session.log
+7fbd76d0f51de9761b572f84c80d2df3  ./p13-1218/r38ca2/terminal.md
+817c5bda8c5fcccc685249704a3b9f27  ./p13-1218/r38ca2/warm.json
+c54c1d34d9aada657d19d3d7e6c92ea1  ./p13-1218/r38ca2/warm_probe.log
+c13a44028b44262cd981949f5c1316ef  ./p13-1218/r39-reference-trace-read.md
