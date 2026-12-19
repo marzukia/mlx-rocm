@@ -23,6 +23,12 @@ and the GitHub REST API. My own runs: `pre-commit run --all-files` in a detached
 `gh api` (auth user `cloudyfromff7`). No GPU probe, no build, no box work, no commit to
 gdn-fused. Item labels C1–C10 are the order's, not mine.
 
+Where the two prior cards live: `cope-1219z.md` and `cope-1219b.md` are **not** on the
+audited tip — `git ls-tree 3e025d4 evidence/p13-1218/` shows only `cope-1218z.md`; the two
+12-19 cards are on branches `cope/1219z` (blob at 88c0cd7) and `cope/1219b`, which I read
+with `git show`. The lane's audit trail for this month is therefore off the branch history,
+and this card repeats that pattern by design (own branch, no pull request).
+
 ---
 
 ## C1 — the headline: "unchanged 50%, fixed 87%, above the 80% target, for the first time"
