@@ -166,9 +166,9 @@ def main():
         t0 = time.perf_counter()
         if release_per_launch:
             for x, y in work:
-                out = mx.matmul(x, y)
-                mx.eval([out])
-                del out
+                launched = mx.matmul(x, y)
+                mx.eval([launched])
+                del launched
             outputs = []
         else:
             outputs = [mx.matmul(x, y) for x, y in work]

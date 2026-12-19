@@ -519,6 +519,7 @@ db4245f3f20dd1c2400a5d18be909b08  ./p13-1218/briefs/mistral-confirm.md
 bb42a3bc99d466c1908b11000debb5b6  ./p13-1218/briefs/reading-board.md
 5d39a39ec46f10f96ed8f4bea1bdd4ca  ./p13-1218/mistral_confirm_finalize.py
 664713f0c8c3e795ecc594ff9f3d651f  ./p13-1218/r26_analyze.py
-4841d491ba61e62551355d38f66aa180  ./p13-1218/r26_class_replay.py
 47032140c6d872903c86c5eb696d0976  ./p13-1218/r26_final_run.sh
 a6f74f6f6cb617fa90aaa47d1c9dc8fa  ./p13-1218/reading_board_finalize.py
+# 09:27Z retention probe variable fix
+9eed4f5d756bbd4bf988538c93e8e7b1  ./p13-1218/r26_class_replay.py
