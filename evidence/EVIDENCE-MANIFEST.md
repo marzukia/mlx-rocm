@@ -385,3 +385,9 @@ f21a98355da9b3745285c34acb3b9d44  ./p13-1218/r25a1/finalize.log
 bdf9da15d935e16d3cfa4b869f68de4b  ./p13-1218/r25a1/fit.json
 0105dc619a0ccaa4a143f3163f287ba8  ./p13-1218/r25a1/session.log
 5d484d359184da111fd8c9b5391bec2d  ./p13-1218/r25a1/terminal.md
+# ROUND 26 pre-registration
+677d5c91b101e2b6ac9b18bad2ae436b  ./p13-1218/briefs/r26.md
+5febe9c400f9ee8cc166f3399bd517e0  ./p13-1218/r26_extract.py
+71e1df996d3e0dc3c1375d8cef450b8f  ./p13-1218/r26_replay.py
+b8cc22ee265473e4de296b7fd68fc6f6  ./p13-1218/r26_analyze.py
+ed4ad8b22d4ea4b2d5fc63ad9b74556c  ./p13-1218/r26_run.sh
