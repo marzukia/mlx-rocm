@@ -1,0 +1,55 @@
+R28-START 09:56:12 attempt=1 arms=A,B,C per_arm_bound=60 session_bound=240
+R28-PROBE-MD5 2b6e337ac996c5e938aa54cb6074dff7
+R28-ANALYZE-MD5 a0688a3dc72dacafbf3f37fb2a64d415
+R28-FINALIZE-MD5 16fb106c317d18b5e6e99e6a59f06b16
+R28-WHEEL-SO-MD5 7f741814096164ab1883328c11882965
+R28-CONFIG pin_arms=A:default,B:0,C:default box_name_source=environment
+R28-ARM-START 09:56:12 arm=A
+R28-ARM-DONE 09:56:18 arm=A rc=0 elapsed_s=6
+B-R28-ENV arm=A model=<HOME>/models/Phi-4-mini-instruct-q8full resolved_model=<HOME>/models/Phi-4-mini-instruct-q8full wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=978 weight_file_bytes=4076012395 pin_env=default reps=10 cold_excluded=1 ts=09:56:15.491
+B-R28-REP arm=A rep=0 cold=True wall_ms=781.752698 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:16.272
+B-R28-REP arm=A rep=1 cold=False wall_ms=162.069126 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:16.435
+B-R28-REP arm=A rep=2 cold=False wall_ms=149.121808 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:16.584
+B-R28-REP arm=A rep=3 cold=False wall_ms=151.894156 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:16.736
+B-R28-REP arm=A rep=4 cold=False wall_ms=157.831637 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:16.894
+B-R28-REP arm=A rep=5 cold=False wall_ms=169.846468 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:17.064
+B-R28-REP arm=A rep=6 cold=False wall_ms=163.696087 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:17.227
+B-R28-REP arm=A rep=7 cold=False wall_ms=156.227359 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:17.384
+B-R28-REP arm=A rep=8 cold=False wall_ms=162.685204 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:17.546
+B-R28-REP arm=A rep=9 cold=False wall_ms=155.805009 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:17.702
+B-R28-OUTPUT arm=A generated_token_ids=[976, 88835, 540, 52186, 382, 261, 9800, 3675] count=8 stream_sha=adc48af7fc0a03dc logits_sha256=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 last_logits_shape=(1, 200064) ts=09:56:18.231
+B-R28-DONE arm=A run_rc=0 valid=True steady_n=9 median_ms=157.83163695596159 spread_ms=20.724660018458962 evictions=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ts=09:56:18.231
+R28-ARM-START 09:56:18 arm=B
+R28-ARM-DONE 09:56:23 arm=B rc=0 elapsed_s=5
+B-R28-ENV arm=B model=<HOME>/models/Phi-4-mini-instruct-q8full resolved_model=<HOME>/models/Phi-4-mini-instruct-q8full wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=978 weight_file_bytes=4076012395 pin_env=0 reps=10 cold_excluded=1 ts=09:56:20.650
+B-R28-REP arm=B rep=0 cold=True wall_ms=780.858276 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:21.431
+B-R28-REP arm=B rep=1 cold=False wall_ms=148.017348 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:21.579
+B-R28-REP arm=B rep=2 cold=False wall_ms=162.911932 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:21.742
+B-R28-REP arm=B rep=3 cold=False wall_ms=159.065792 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:21.901
+B-R28-REP arm=B rep=4 cold=False wall_ms=153.439281 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.055
+B-R28-REP arm=B rep=5 cold=False wall_ms=151.502294 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.206
+B-R28-REP arm=B rep=6 cold=False wall_ms=153.336627 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.360
+B-R28-REP arm=B rep=7 cold=False wall_ms=151.932619 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.512
+B-R28-REP arm=B rep=8 cold=False wall_ms=153.713901 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.665
+B-R28-REP arm=B rep=9 cold=False wall_ms=152.138609 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:22.818
+B-R28-OUTPUT arm=B generated_token_ids=[976, 88835, 540, 52186, 382, 261, 9800, 3675] count=8 stream_sha=adc48af7fc0a03dc logits_sha256=fa9481807e1b8f01502dd875cc315c7dffeb4a11b4226c46d9aacb1017494089 last_logits_shape=(1, 200064) ts=09:56:23.231
+B-R28-DONE arm=B run_rc=0 valid=True steady_n=9 median_ms=153.33662694320083 spread_ms=14.894583960995078 evictions=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ts=09:56:23.231
+R28-ARM-START 09:56:23 arm=C
+R28-ARM-DONE 09:56:28 arm=C rc=0 elapsed_s=5
+B-R28-ENV arm=C model=<HOME>/models/Phi-4-mini-instruct-q8full resolved_model=<HOME>/models/Phi-4-mini-instruct-q8full wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=978 weight_file_bytes=4076012395 pin_env=default reps=10 cold_excluded=1 ts=09:56:25.643
+B-R28-REP arm=C rep=0 cold=True wall_ms=767.119078 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:26.410
+B-R28-REP arm=C rep=1 cold=False wall_ms=159.260159 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:26.570
+B-R28-REP arm=C rep=2 cold=False wall_ms=160.779445 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:26.731
+B-R28-REP arm=C rep=3 cold=False wall_ms=156.759976 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:26.888
+B-R28-REP arm=C rep=4 cold=False wall_ms=162.834746 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.051
+B-R28-REP arm=C rep=5 cold=False wall_ms=156.008794 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.207
+B-R28-REP arm=C rep=6 cold=False wall_ms=153.878061 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.361
+B-R28-REP arm=C rep=7 cold=False wall_ms=156.366842 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.517
+B-R28-REP arm=C rep=8 cold=False wall_ms=154.750012 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.672
+B-R28-REP arm=C rep=9 cold=False wall_ms=155.990440 evictions=0 stream_sha=3cb65cad26f0a517 error=none ts=09:56:27.828
+B-R28-OUTPUT arm=C generated_token_ids=[976, 88835, 540, 52186, 382, 261, 9800, 3675] count=8 stream_sha=adc48af7fc0a03dc logits_sha256=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 last_logits_shape=(1, 200064) ts=09:56:28.245
+B-R28-DONE arm=C run_rc=0 valid=True steady_n=9 median_ms=156.3668418675661 spread_ms=8.956684963777661 evictions=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ts=09:56:28.245
+R28-ARMS-DONE 09:56:28 rc=0
+R28-ANALYZE rc=0
+R28-DONE 09:56:28 rc=0
+R28-FINALIZE rc=0
