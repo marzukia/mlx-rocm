@@ -346,3 +346,22 @@ f2ece4a5a509f7653132c13897789c11  ./p13-1218/briefs/r24.md
 1ae3c7de5ce06acf969cfc2ffe615a7f  ./p13-1218/r24_probe.py
 20ca9fd70847f87d7dc7f367eb6e8682  ./p13-1218/r24_analyze.py
 f2d9bdd3616ff17bc29c7871d310a4c4  ./p13-1218/r24_run.sh
+# ROUND 24 attempt 1 bank
+ffc1ca5d856c373c109ecaf331fcd2f1  ./p13-1218/r24a1/MANIFEST.md
+96d65a8e0359ae97959d243aaedc6ee8  ./p13-1218/r24a1/MANIFEST.offline-correction.md
+94f80ebe01686f09eb773f0ed0746435  ./p13-1218/r24a1/MANIFEST.path-defect.md
+6205fc6df4bf6ce900130c79c1f6b156  ./p13-1218/r24a1/README.md
+3b6b94bbfde8e2881fb0b7084a1141b0  ./p13-1218/r24a1/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r24a1/analysis.log
+3b6b94bbfde8e2881fb0b7084a1141b0  ./p13-1218/r24a1/analysis.path-defect.json
+fcf01dda2d50ae12e401692418d9e9c5  ./p13-1218/r24a1/finalize.log
+fadf1aca743af8dfff250b15a8ad5abb  ./p13-1218/r24a1/offline_path_correction.analysis.json
+bb0715013b6d950db2d23ccd24e8d583  ./p13-1218/r24a1/offline_path_correction.terminal.md
+bf99cb9cd06ab56afc00d0e32e60db67  ./p13-1218/r24a1/plain.json
+b285b032bf308e399eaf1d6aca98923f  ./p13-1218/r24a1/plain.log
+6b9c9833692a2fabc359c1ecac72635b  ./p13-1218/r24a1/profile.json
+6b3028271fd61fe427962375acf06b45  ./p13-1218/r24a1/profile.log
+7ca2bfb81b7fe677a830ae663c4e4fb4  ./p13-1218/r24a1/profile_kernel_trace.csv
+4762c6fcba55c56bef25ec725cf1dbbd  ./p13-1218/r24a1/session.log
+4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.md
+4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.path-defect.md
