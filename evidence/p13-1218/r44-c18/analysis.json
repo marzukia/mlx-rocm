@@ -1,0 +1,199 @@
+{
+  "arm_path_labels": {
+    "pipe_420": "CORRECTED_PIPE",
+    "pipe_978": "CORRECTED_PIPE",
+    "pipe_cold_420": "OLD_ENGINE_FUSED_WMMA",
+    "pipe_cold_978": "OLD_ENGINE_PIPE_IDENTICAL_TO_CORRECTED",
+    "wmma_420": "DEQUANT_DISABLED_QMV_NOT_FUSED_WMMA",
+    "wmma_978": "DEQUANT_DISABLED_QMV_NOT_FUSED_WMMA"
+  },
+  "arms": {
+    "420": {
+      "pipe": {
+        "logits_sha256": "47b6b54dc97deff642cdeaf8fe674af5cc966e10b92bda88345ec82cf4f87571",
+        "path_counts": {
+          "gemm:pipe": 125,
+          "qmm:DEQUANT": 125,
+          "qmm:DEQUANT-EMM": 125,
+          "qmm:QMV": 1152
+        }
+      },
+      "pipe_cold": {
+        "logits_sha256": "6a82896d6cea7d43ffa8e185df1cb210e8cee1d27aac5d42372c8d60e9750929",
+        "path_counts": {
+          "qmm:PREFILL-SELECT": 125,
+          "qmm:QMV": 1152,
+          "qmm:WMMA": 125
+        }
+      },
+      "wmma": {
+        "logits_sha256": "8bbb174a2fe3958d9821aa54cfcbe18f00daed26d6f4a3174df0be42ad2d4d88",
+        "path_counts": {
+          "qmm:QMV": 1277
+        }
+      }
+    },
+    "978": {
+      "pipe": {
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "path_counts": {
+          "gemm:pipe": 125,
+          "qmm:DEQUANT": 125,
+          "qmm:DEQUANT-EMM": 125,
+          "qmm:PREFILL-SELECT": 125,
+          "qmm:QMV": 1152
+        }
+      },
+      "pipe_cold": {
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "path_counts": {
+          "gemm:pipe": 125,
+          "qmm:DEQUANT": 125,
+          "qmm:DEQUANT-EMM": 125,
+          "qmm:PREFILL-SELECT": 125,
+          "qmm:QMV": 1152
+        }
+      },
+      "wmma": {
+        "logits_sha256": "7292617c8f62a86aa037df2667b9776538273bd193aacfd23c358631700c6281",
+        "path_counts": {
+          "qmm:PREFILL-SELECT": 125,
+          "qmm:QMV": 1277
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "pipe_cold_vs_cpu_f64_arm420": {
+      "fraction_abs_gt_1e-2": 0.8521173224568138,
+      "max_abs": 0.563380903217876,
+      "mean_abs": 0.05660729498283299,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "pipe_cold_vs_cpu_f64_arm978": {
+      "fraction_abs_gt_1e-2": 0.963131797824696,
+      "max_abs": 0.8331600121880456,
+      "mean_abs": 0.10216368153559285,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "pipe_vs_cpu_f64_arm420": {
+      "fraction_abs_gt_1e-2": 0.9126379558541267,
+      "max_abs": 0.5803753795362354,
+      "mean_abs": 0.06546096856297538,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "pipe_vs_cpu_f64_arm978": {
+      "fraction_abs_gt_1e-2": 0.963131797824696,
+      "max_abs": 0.8331600121880456,
+      "mean_abs": 0.10216368153559285,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "pipe_vs_pipe_cold_arm420": {
+      "fraction_abs_gt_1e-2": 0.8387216090850927,
+      "max_abs": 0.18477249145507812,
+      "mean_abs": 0.028573789085548727,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "pipe_vs_pipe_cold_arm978": {
+      "fraction_abs_gt_1e-2": 0.0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "within_1e-2_max_abs": true,
+      "within_1e-2_mean_abs": true
+    },
+    "wmma_vs_cpu_f64_arm420": {
+      "fraction_abs_gt_1e-2": 0.7866482725527831,
+      "max_abs": 0.4865490855909229,
+      "mean_abs": 0.039672200351152105,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "wmma_vs_cpu_f64_arm978": {
+      "fraction_abs_gt_1e-2": 0.9176413547664747,
+      "max_abs": 0.5522965688256818,
+      "mean_abs": 0.06014170605702292,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "wmma_vs_pipe_arm420": {
+      "fraction_abs_gt_1e-2": 0.9247940658989123,
+      "max_abs": 0.2657814025878906,
+      "mean_abs": 0.04885637401926414,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "wmma_vs_pipe_arm978": {
+      "fraction_abs_gt_1e-2": 0.9362703934740882,
+      "max_abs": 0.42104530334472656,
+      "mean_abs": 0.059841673814060595,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "wmma_vs_pipe_cold_arm420": {
+      "fraction_abs_gt_1e-2": 0.8207423624440179,
+      "max_abs": 0.24727630615234375,
+      "mean_abs": 0.034547877066869404,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    },
+    "wmma_vs_pipe_cold_arm978": {
+      "fraction_abs_gt_1e-2": 0.9362703934740882,
+      "max_abs": 0.42104530334472656,
+      "mean_abs": 0.059841673814060595,
+      "within_1e-2_max_abs": false,
+      "within_1e-2_mean_abs": false
+    }
+  },
+  "cpu_f64_reference_md5": "298a21642bc50d6e0190e69598ae6b6b",
+  "path_gate": {
+    "pipe_cold_420": "FUSED_WMMA_PRESENT",
+    "pipe_cold_978": "PIPE_IDENTICAL_TO_CORRECTED",
+    "wmma_420": "QMV_ONLY_NOT_FUSED_WMMA",
+    "wmma_978": "PREFILL_SELECT_DEQUANT_THEN_QMV_NOT_FUSED_WMMA"
+  },
+  "pre_registered_reads": {
+    "read_1": "NOT_EVALUABLE_NO_TRUE_WMMA_AT_978",
+    "read_2": "PARTIAL_419_ONLY_OLD_ENGINE_WMMA_CLOSER_TO_F64_THAN_CORRECTED_PIPE",
+    "read_3": "NOT_EVALUABLE_NO_TRUE_WMMA_AT_978"
+  },
+  "quantitative_read": "C18_COMPLETED_BUT_TRUE_WMMA_NOT_REACHED_AT_EITHER_ORDERED_SHAPE; no pre-registered branch selected",
+  "reference_provenance": {
+    "420": {
+      "md5": "298a21642bc50d6e0190e69598ae6b6b",
+      "path": "<AGENT_HOME>/projects/mlx-rocm-dev/evidence/p13-1218/r43-arbiter/attempt-2-cpu-reference_f64.npy"
+    },
+    "978": {
+      "md5": "8677933b23a3fedf3bcc626718948f3b",
+      "path": "<AGENT_HOME>/projects/mlx-rocm-dev/evidence/p13-1218/r42-arbiter/final-arm978-reference_f64.npy"
+    }
+  },
+  "run_ledger": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "done": "2026-12-19T22:33:50Z",
+        "named_cause": "ModuleNotFoundError: r29a2_probe in the copied probe",
+        "rc": 1,
+        "start": "2026-12-19T22:33:49Z"
+      },
+      {
+        "attempt": 2,
+        "observed_elapsed_s": 35,
+        "pipe_cold_done": "2026-12-19T22:34:36Z",
+        "pipe_cold_rc": 0,
+        "pipe_done": "2026-12-19T22:34:29Z",
+        "pipe_rc": 0,
+        "start": "2026-12-19T22:34:01Z",
+        "wmma_done": "2026-12-19T22:34:25Z",
+        "wmma_rc": 0
+      }
+    ],
+    "successful_attempt_observed_elapsed_s": 35
+  },
+  "speed_claim": "BANNED_PER_R37_KNOB_DIGEST_ONLY"
+}

@@ -92,3 +92,14 @@
 - Top manifest: doer-verified 1369 entries, 1369 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3511 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R43 files: 20; additional R42 RC placeholders: 2; the staged git ls-files count closes the bank.
+
+
+## R44 C18 path-gate and R38 register correction
+
+- Cloudy R44 accepted the CPU arbiter and dtype read, pushed e025259 to GitHub origin, and ordered the R38 vacuity correction plus a dequant-disabled C18 test.
+- All three successful C18 arms completed with rc=0 in 35 s. The dequant-disabled arm did not reach fused WMMA at 420 or 978: 420 is QMV-only and 978 is PREFILL-SELECT plus QMV. The old 420 arm contains fused WMMA; old and corrected 978 pipe arrays are bit-identical.
+- Corrected metrics use arm-specific CPU f64 witnesses. At 420, old fused WMMA versus corrected pipe has max_abs=0.18477249145507812 and mean_abs=0.028573789085548727. At 978, corrected and old pipe have max_abs=0 and mean_abs=0.
+- No pre-registered branch is selected. The C18 path gate requires Cloudy's ruling and operator approval for any engine route change. No speed claim or multi-length board is made.
+- Top manifest: doer-verified 1414 entries, 1414 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3556 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R44 files: 45; the staged git ls-files count closes the bank.
