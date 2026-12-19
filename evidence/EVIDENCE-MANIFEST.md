@@ -447,7 +447,6 @@ f4f341f810961aad4586ba22e4a839f5  ./p13-1218/r23_run.sh
 ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
 7efa925d1fdf9e367a4c736b145b00a9  ./p13-1218/r24_run.sh
 70d299d6d8bcede5e195ea3c53718abd  ./p13-1218/r25_run.sh
-7da20a0d482cf1a637fd061a8cdaf44c  ./p13-1218/reading_board.py
 a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
 # POST-FORMAT DIGEST REFRESH
 76747093f2e0f1947fcc90a549935e2a  ./p13-1218/r25_analyze.py
@@ -461,9 +460,7 @@ d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
 4fbe21e0b24ac4d7d92938b9f71f6193  ./p13-1218/r25a1-steady/terminal.md
 # ROUND 26 CORRECTED INSTRUMENT
 480f673e6b24074c622576d98a99a2f8  ./p13-1218/briefs/r26.md
-77138a0cad2d01774da9746d9972b2b0  ./p13-1218/r26_analyze.py
 0cecda759f5d2e49070410f4ca71d14c  ./p13-1218/r26_run.sh
-05f9b9b1dbda15d7f1e7aa13c90b13ce  ./p13-1218/r26_class_replay.py
 f39203abf9272f6e9c1a46c05f20fe25  ./p13-1218/r26_root_read.md
 # FINALIZER ARGUMENT AND SCRUB CORRECTIONS
 b5be2be081ce33302329311aa52112aa  ./p13-1218/r26_finalize.py
@@ -486,3 +483,12 @@ e2d5bdfd07479b792aef47fa0d0e5113  ./p13-1218/r26a2/smoke_3.log
 8cd8200286c41cd762aa3915a727a6ea  ./p13-1218/r26a2/terminal.md
 e870810956c57a63989bfbf2c63cdefd  ./p13-1218/r26a2/timed_0.log
 c25f9752d9c65f98cfb8a14d0eeb0068  ./p13-1218/r26a2/timed_2.log
+# 09:20Z MISTRAL CONFIRMATION AND ROUND 26 FINAL PRE-REGISTRATION
+9eecee2b9e876bde32c5e17e8fe345c4  ./p13-1218/r26_analyze.py
+d90f4ec4cb92ea2ef6ee7e7b46a33135  ./p13-1218/r26_class_replay.py
+f56e07d78b28603d8cf12540ce50b597  ./p13-1218/reading_board.py
+92b57b004e423243895bf142b6d952e6  ./p13-1218/briefs/mistral-confirm.md
+d4f5d1c758fa657b169172c2391d7a6f  ./p13-1218/briefs/r26-final.md
+8831fd7369f39735587d496dbe8e5156  ./p13-1218/mistral_confirm_finalize.py
+6103417cdd2786a330b878c26068fcd9  ./p13-1218/mistral_confirm_run.sh
+89807c9fdd0d7f89eb105f17f8ca3ef1  ./p13-1218/r26_final_run.sh

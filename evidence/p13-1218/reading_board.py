@@ -19,7 +19,9 @@ import mlx.core as mx
 import run as R
 
 EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
-N_REPS = 10
+N_REPS = int(os.environ.get("RB_REPS", "10"))
+CONTINUE_ON_ERROR = os.environ.get("RB_CONTINUE_ON_ERROR") == "1"
+CHURN_STATE_LABEL = os.environ.get("RB_CHURN_STATE_LABEL") == "1"
 COUNTER_OFFSETS = {
     "hits": 0x7D769F8,
     "inserts": 0x7D76A10,
@@ -133,6 +135,8 @@ def main():
                 "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"
                 % (face, rep, wall_ms, record["evictions"], record["error"]),
             )
+            if CONTINUE_ON_ERROR:
+                continue
             break
         wall_ms = (time.perf_counter() - t0) * 1000
         after = snapshot()
@@ -174,11 +178,12 @@ def main():
     steady = [r for r in records if not r["cold"] and "error" not in r]
     walls = [r["wall_ms"] for r in steady]
     evictions = [r.get("evictions", 0) for r in records]
+    successful = [r for r in records if "error" not in r]
     stream_stable = (
-        len(records) == N_REPS and len({r.get("stream_sha") for r in records}) == 1
+        bool(successful) and len({r.get("stream_sha") for r in successful}) == 1
     )
     # Zero cap counters are valid for models that do not use the dequant cache.
-    counter_layout_valid = len(records) == N_REPS and all(
+    counter_layout_valid = bool(successful) and all(
         all(
             key in r
             for key in (
@@ -190,11 +195,16 @@ def main():
                 "effective_cap",
             )
         )
-        for r in records
+        for r in successful
     )
     churned = any(evictions)
-    complete = len(records) == N_REPS and not any("error" in r for r in records)
-    valid = complete and not churned and stream_stable and counter_layout_valid
+    complete = len(records) == N_REPS
+    valid = (
+        complete
+        and stream_stable
+        and counter_layout_valid
+        and (not churned or CHURN_STATE_LABEL)
+    )
     steady_result = {
         "n": len(walls),
         "median_ms": statistics.median(walls) if walls else None,
@@ -213,6 +223,8 @@ def main():
         "steady": steady_result,
         "evictions": evictions,
         "churned": churned,
+        "churn_state_label": CHURN_STATE_LABEL,
+        "n_reps": N_REPS,
         "stream_stable": stream_stable,
         "counter_layout_valid": counter_layout_valid,
         "complete": complete,

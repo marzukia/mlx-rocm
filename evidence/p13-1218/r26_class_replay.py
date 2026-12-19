@@ -45,6 +45,12 @@ def bytes_for(shape):
     return count * 2
 
 
+def output_path(out, class_index, mode):
+    label = os.environ.get("R26_RUN_LABEL", "")
+    suffix = "_" + label if label else ""
+    return out / ("class_%s_%s%s.json" % (class_index, mode, suffix))
+
+
 def main():
     global CURRENT_CLASS
     if len(sys.argv) != 5:
@@ -85,10 +91,16 @@ def main():
         "b_bytes": bytes_for(row["replay_B_shape"]),
         "output_bytes": bytes_for(row["replay_output_shape"]),
     }
+    alloc_mode = os.environ.get("R26_ALLOC_MODE", "zeros")
+    if alloc_mode == "dequant_owner":
+        allocations["dequant_source_bytes"] = bytes_for(row["replay_B_shape"])
+        allocations["quantized_source_bytes_estimate"] = allocations[
+            "dequant_source_bytes"
+        ]
     allocations["total_bytes"] = sum(allocations.values())
     B(
         "R26C-ENV",
-        "class_index=%d smoke_position=%d mode=%s M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s allocation_bytes=%d"
+        "class_index=%d smoke_position=%d mode=%s M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s allocation_bytes=%d allocation_mode=%s pin_env=%s"
         % (
             class_index,
             position,
@@ -105,10 +117,21 @@ def main():
             shape["shape_list_digest_sha256"],
             wheel_md5,
             allocations["total_bytes"],
+            alloc_mode,
+            os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default"),
         ),
     )
     a = mx.zeros(row["replay_A_shape"], dtype=mx.bfloat16)
-    b = mx.zeros(row["replay_B_shape"], dtype=mx.bfloat16)
+    if alloc_mode == "dequant_owner":
+        source = mx.zeros(row["replay_B_shape"], dtype=mx.bfloat16)
+        q, scales, biases = mx.quantize(source, group_size=64, bits=8)
+        refs = [source, q, scales] + ([biases] if biases is not None else [])
+        mx.eval([a] + refs)
+        b = mx.dequantize(q, scales, biases, group_size=64, bits=8).astype(mx.bfloat16)
+    elif alloc_mode == "zeros":
+        b = mx.zeros(row["replay_B_shape"], dtype=mx.bfloat16)
+    else:
+        raise RuntimeError("unsupported allocation mode %s" % alloc_mode)
     mx.eval([a, b])
     work = [(a, b)] * row["launches_per_rep"]
     rep_count = 2 if mode == "smoke" else 10
@@ -149,15 +172,15 @@ def main():
         "shape": row,
         "shape_list_digest_sha256": shape["shape_list_digest_sha256"],
         "wheel_so_md5": wheel_md5,
+        "allocation_mode": alloc_mode,
+        "pin_env": os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default"),
         "allocation_bytes": allocations,
         "reps": records,
         "steady": steady,
         "valid": valid,
         "parameter_count_definition": shape.get("parameter_count_definition", ""),
     }
-    (out / ("class_%d_%s.json" % (class_index, mode))).write_text(
-        json.dumps(payload, indent=2) + "\n"
-    )
+    output_path(out, class_index, mode).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R26C-DONE",
         "class_index=%d mode=%s run_rc=%d valid=%s median_ms=%s spread_ms=%s allocation_bytes=%d"
@@ -191,7 +214,7 @@ if __name__ == "__main__":
             ),
         )
         Path(out_dir).mkdir(parents=True, exist_ok=True)
-        (Path(out_dir) / ("class_%s_%s.json" % (CURRENT_CLASS, mode))).write_text(
+        output_path(Path(out_dir), CURRENT_CLASS, mode).write_text(
             json.dumps(
                 {
                     "class_index": CURRENT_CLASS,

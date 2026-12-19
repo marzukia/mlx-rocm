@@ -52,6 +52,11 @@ def machine_time(session):
     return {"start": start.group(1), "done": done.group(1), "seconds": elapsed}
 
 
+def class_result_path(out, class_index, mode, label):
+    suffix = "_" + label if label else ""
+    return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))
+
+
 def write_outputs(out, result, prov, session):
     result = dict(result)
     result["provenance"] = prov
@@ -171,6 +176,20 @@ def main():
             session,
         )
         return
+    if os.environ.get("R26_ROUTE_CLOSED") == "1":
+        write_outputs(
+            out,
+            {
+                "status": "ROUTE_CLOSED",
+                "read": "TOKEN_LENGTH_FIT_NEXT",
+                "action": "replay route closed; token-length scaling fit replaces it",
+                "shape_list_digest_sha256": shape["shape_list_digest_sha256"],
+                "error": "both candidate discriminators failed",
+            },
+            prov,
+            session,
+        )
+        return
     ordered = sorted(
         enumerate(shape["classes"]),
         key=lambda item: item[1]["M"] * item[1]["N"] * item[1]["K"],
@@ -179,8 +198,12 @@ def main():
     differing = []
     valid = True
     for _position, (class_index, row) in enumerate(ordered):
-        smoke_path = out / ("class_%d_smoke.json" % class_index)
-        timed_path = out / ("class_%d_timed.json" % class_index)
+        smoke_path = class_result_path(
+            out, class_index, "smoke", os.environ.get("R26_SMOKE_LABEL", "")
+        )
+        timed_path = class_result_path(
+            out, class_index, "timed", os.environ.get("R26_TIMED_LABEL", "")
+        )
         detail = {
             "class_index": class_index,
             "M": row["M"],
