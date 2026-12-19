@@ -25,3 +25,5 @@ d6ee95fa5403066ca78c12d008add779  phi4_r12a6_DUMMY.log
 d73b61751a52d68132ba1d83b86f0569  phi4_r12a6_NOATTN.log
 d840ac85fe8802d0698d3db13dee1e7a  phi4_r12a6_SWIGLU.log
 df503b168cd2f3e98cf12adb4734cf7f  phi4_r12a6_KVGET.log
+# LABEL CORRECTION (the cloudy ROUND 16 record-only item, the NORMSNORM mis-label fixed):
+# phi4_r12a6_NORMSNORM.log is NOT a distinct "NORMSNORM" class - its B-0-START reads mode=EXCLUDE cls=RMSNORM: it is the RMSNORM-class no-op placeholder (EXCLUDE) arm. The WALL-NORMSNORM tag is the runner's NO-op prefix colliding with the class name. Its stream sha 42d93de247add784 != the REF dec10da56294b833 (the a6 EXCLUDE wrapper signature defect class, named in the a6 attempt record). phi4_r12a6_RMSNORM.log is the real RMSNORM arm (mode=PERCLASS cls=RMSNORM, WALL-RMSNORM 15.4063 ms, sha = REF dec10da56294b833).
