@@ -1,7 +1,9 @@
 # ROUND 26 attempt 6 corrected run manifest
 # Tracked-copy digests:
+16fb535713c4e01b1dc136938fe0b012  ABORT-RECORD.md
 67e337b93361e7f1cc58385ccfe8754c  extract.log
-85a413cd6aafd7886207d5da422d27d5  session.log
+85a413cd6aafd7886207d5da422d27d5  session-original.log
+6f66ffe7ecd1ce74055d6d437cf2e3df  session.log
 d62b32f616ac8586ef347ee7b42d0532  shape_list.json
 8279d45b7888ea601fbe91620785a8d7  smoke_1.log
 e35a625b6291085d26a22b0f806e31b9  terminal.md

@@ -563,12 +563,6 @@ d244668576d6173dbcb85cf5427e2dd1  ./p13-1218/r26a5/timed_per_launch_timed_1.log
 10ce8bb50facca0fd2e3ec586b336d7d  ./p13-1218/r26a5/timed_per_launch_timed_2.log
 1da35c26cba1fb2f1cae108c307d1124  ./p13-1218/r26a5/timed_per_launch_timed_3.log
 # 09:40Z REVERT SMOKE AND DEGENERACY CONTROL
-18de1a9fa9c3ee29285114842395941f  ./p13-1218/r26-revert-0940/MANIFEST.md
-67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26-revert-0940/extract.log
-85a413cd6aafd7886207d5da422d27d5  ./p13-1218/r26-revert-0940/session.log
-d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26-revert-0940/shape_list.json
-8279d45b7888ea601fbe91620785a8d7  ./p13-1218/r26-revert-0940/smoke_1.log
-e35a625b6291085d26a22b0f806e31b9  ./p13-1218/r26-revert-0940/terminal.md
 a75bc76537d3c4f0801e40e32a1584eb  ./p13-1218/r26-revert-0941/MANIFEST.md
 0dea01a8adb2c7c6ca1e135f9dbb543c  ./p13-1218/r26-revert-0941/analysis.json
 d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r26-revert-0941/analysis.log
@@ -650,3 +644,12 @@ c01dde6c6493e190e0fa76dfb93b5572  ./p13-1218/r27a3/quantized_q4_1.log
 986e94df54c3f78c9756ddfc50451cf1  ./p13-1218/r27a3/session.log
 d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r27a3/shape_list.json
 ff2203fb2e6a98f64317d1fd19e9a7f3  ./p13-1218/r27a3/terminal.md
+# REVERT ABORT DONE RECORD
+16fb535713c4e01b1dc136938fe0b012  ./p13-1218/r26-revert-0940/ABORT-RECORD.md
+e5abaf832ddee56378b0b3a51ac0baf1  ./p13-1218/r26-revert-0940/MANIFEST.md
+67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26-revert-0940/extract.log
+85a413cd6aafd7886207d5da422d27d5  ./p13-1218/r26-revert-0940/session-original.log
+6f66ffe7ecd1ce74055d6d437cf2e3df  ./p13-1218/r26-revert-0940/session.log
+d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26-revert-0940/shape_list.json
+8279d45b7888ea601fbe91620785a8d7  ./p13-1218/r26-revert-0940/smoke_1.log
+e35a625b6291085d26a22b0f806e31b9  ./p13-1218/r26-revert-0940/terminal.md
