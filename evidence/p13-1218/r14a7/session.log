@@ -1,0 +1,77 @@
+R14-START 22:58:31 attempt=7
+R14-TOOL-MD5 068fce01caa59e723d827beb38057596
+R14-P133-MD5 4a3fd98879094b15bb732eb4d1c96408
+R14-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R14-ARM p133-refire rc=0
+P133-norm_prefill_975x3072: the med3 walls N=4 0.2213 ms, N=16 0.7891 ms, N=64 2.9358 ms; the slope fit = 45.09 us/call (the residuals: N=4 55.33 us / N=16 49.32 us / N=64 45.87 us)
+P133-rope_q_prefill_975x24x128: the med3 walls N=4 0.1325 ms, N=16 0.4037 ms, N=64 1.4965 ms; the slope fit = 22.74 us/call (the residuals: N=4 33.12 us / N=16 25.23 us / N=64 23.38 us)
+P133-rope_k_prefill_975x8x128: the med3 walls N=4 0.0853 ms, N=16 0.2235 ms, N=64 0.8270 ms; the slope fit = 12.42 us/call (the residuals: N=4 21.34 us / N=16 13.97 us / N=64 12.92 us)
+P133-add_prefill_975x3072: the med3 walls N=4 0.1709 ms, N=16 0.5814 ms, N=64 2.1814 ms; the slope fit = 33.46 us/call (the residuals: N=4 42.73 us / N=16 36.34 us / N=64 34.08 us)
+P133-silu_mul_prefill_975x8192: the med3 walls N=4 0.7382 ms, N=16 2.6664 ms, N=64 11.0791 ms; the slope fit = 173.18 us/call (the residuals: N=4 184.56 us / N=16 166.65 us / N=64 173.11 us)
+P133-kv_write_prefill_256x8x128 (the 256-block class): the med3 walls N=4 0.0005 ms, N=16 0.0002 ms, N=64 0.0002 ms; the slope fit = -0.00 us/write (the residuals: N=4 0.13 us / N=16 0.01 us / N=64 0.00 us)
+P133-DONE
+R14-ARM run1-CAP rc=3
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=CAP run=1, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=22:58:34.235
+B-CAPTURE-START the measured launch count per prefill step (the [cap] node count, the same wheel/session, the fresh cache, NO ARENA, the 1st prefill, the dcache build class named) ts=22:58:34.235
+B-CAPTURE-BEGIN ok=True ts=22:58:34.236
+B-CAPTURE-RECORD ok=False cap_nodes=0 (the [cap] value, the measured launch count per prefill step, the 1st-prefill class: the steady-state + the dcache build ~129 (the 128 GEMM dequantize + the f32 table, the named estimate), the steady-state [cap] = the [cap] - the build (the named subtraction, the analysis)) ts=22:58:34.236
+R14-ARM run1-REFINSTR rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=REFINSTR run=1, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=22:58:36.443
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=22:58:36.443
+B-WARMUP total=826.71 ms per_step=826.7085 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=22:58:37.271
+B-REF-START the prefill (the fresh cache, the KV state 0 -> 978) ts=22:58:37.271
+B-REF total=208.38 ms per_step=208.3793 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=22:58:37.480
+B-INSTR-START the instrumented (the serialized, the leaf-level wrap set) prefill (the fresh cache, the warm state) ts=22:58:37.483
+B-INSTR total=217.98 ms per_step=217.9810 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 (the serialized class) ts=22:58:37.701
+B-SHA-PAIR ref=fabbeb3e447963a0 instr=fabbeb3e447963a0 (the standing instrument rule: the sha pair must match before the walls are compared) ts=22:58:37.701
+B-WALL-PAIR ref_per_step=208.3793 instr_per_step=217.9810 instrument_cost=9.6017 ms (the serialized overhead, stated next to every figure) ts=22:58:37.701
+B-OPS-SEEN calls=519 (the leaf-level set, the call total published) + KVSET: the calls = 128 write launches, counted once (no extra +64 for the Prod) -> launch_equiv=583 ts=22:58:37.701
+B-OPS-EXPECTED the [cap] counter is in the CAP process log (the same wheel/session, the steady-state class); the coverage line = the launch_equiv vs the [cap], computed by the analysis ts=22:58:37.701
+B-OP-SUM total=217.30 ms (the serialized class, the sync overhead included) ts=22:58:37.701
+B-TABLE-START the per-class serialized column (the prefill context; the partition is published ONLY if the coverage gate is in band) ts=22:58:37.701
+B-TABLE LMHEAD_M n=1 serialized=90.4884 ms per_call=90488.41 us ts=22:58:37.701
+B-TABLE GEMM n=128 serialized=64.1397 ms per_call=501.09 us ts=22:58:37.701
+B-TABLE ATTN n=32 serialized=40.9380 ms per_call=1279.31 us ts=22:58:37.701
+B-TABLE ROPE n=64 serialized=6.5505 ms per_call=102.35 us ts=22:58:37.701
+B-TABLE KVGET n=67 serialized=4.1176 ms per_call=61.46 us ts=22:58:37.701
+B-TABLE RMSNORM n=65 serialized=3.8319 ms per_call=58.95 us ts=22:58:37.701
+B-TABLE SWIGLU n=32 serialized=3.5499 ms per_call=110.93 us ts=22:58:37.701
+B-TABLE ADD n=64 serialized=3.4463 ms per_call=53.85 us ts=22:58:37.701
+B-TABLE DEQUANT n=1 serialized=0.0829 ms per_call=82.87 us ts=22:58:37.701
+B-TABLE LMHEAD_C n=1 serialized=0.0768 ms per_call=76.81 us ts=22:58:37.701
+B-TABLE KVSET n=64 serialized=0.0763 ms per_call=1.19 us ts=22:58:37.701
+B-TABLE-DONE  ts=22:58:37.701
+B-14-DONE  ts=22:58:37.701
+R14-ARM run2-CAP rc=3
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=CAP run=2, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=22:58:39.952
+B-CAPTURE-START the measured launch count per prefill step (the [cap] node count, the same wheel/session, the fresh cache, NO ARENA, the 1st prefill, the dcache build class named) ts=22:58:39.952
+B-CAPTURE-BEGIN ok=True ts=22:58:39.954
+B-CAPTURE-RECORD ok=False cap_nodes=0 (the [cap] value, the measured launch count per prefill step, the 1st-prefill class: the steady-state + the dcache build ~129 (the 128 GEMM dequantize + the f32 table, the named estimate), the steady-state [cap] = the [cap] - the build (the named subtraction, the analysis)) ts=22:58:39.954
+R14-ARM run2-REFINSTR rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=REFINSTR run=2, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=22:58:42.175
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=22:58:42.175
+B-WARMUP total=799.95 ms per_step=799.9480 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=22:58:42.977
+B-REF-START the prefill (the fresh cache, the KV state 0 -> 978) ts=22:58:42.977
+B-REF total=207.87 ms per_step=207.8736 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=22:58:43.185
+B-INSTR-START the instrumented (the serialized, the leaf-level wrap set) prefill (the fresh cache, the warm state) ts=22:58:43.187
+B-INSTR total=217.27 ms per_step=217.2663 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 (the serialized class) ts=22:58:43.404
+B-SHA-PAIR ref=fabbeb3e447963a0 instr=fabbeb3e447963a0 (the standing instrument rule: the sha pair must match before the walls are compared) ts=22:58:43.404
+B-WALL-PAIR ref_per_step=207.8736 instr_per_step=217.2663 instrument_cost=9.3927 ms (the serialized overhead, stated next to every figure) ts=22:58:43.404
+B-OPS-SEEN calls=519 (the leaf-level set, the call total published) + KVSET: the calls = 128 write launches, counted once (no extra +64 for the Prod) -> launch_equiv=583 ts=22:58:43.404
+B-OPS-EXPECTED the [cap] counter is in the CAP process log (the same wheel/session, the steady-state class); the coverage line = the launch_equiv vs the [cap], computed by the analysis ts=22:58:43.404
+B-OP-SUM total=216.53 ms (the serialized class, the sync overhead included) ts=22:58:43.404
+B-TABLE-START the per-class serialized column (the prefill context; the partition is published ONLY if the coverage gate is in band) ts=22:58:43.404
+B-TABLE LMHEAD_M n=1 serialized=90.5695 ms per_call=90569.48 us ts=22:58:43.404
+B-TABLE GEMM n=128 serialized=63.3435 ms per_call=494.87 us ts=22:58:43.404
+B-TABLE ATTN n=32 serialized=40.8354 ms per_call=1276.11 us ts=22:58:43.404
+B-TABLE ROPE n=64 serialized=6.5620 ms per_call=102.53 us ts=22:58:43.404
+B-TABLE KVGET n=67 serialized=4.0768 ms per_call=60.85 us ts=22:58:43.404
+B-TABLE RMSNORM n=65 serialized=3.8388 ms per_call=59.06 us ts=22:58:43.404
+B-TABLE SWIGLU n=32 serialized=3.5664 ms per_call=111.45 us ts=22:58:43.404
+B-TABLE ADD n=64 serialized=3.4870 ms per_call=54.48 us ts=22:58:43.404
+B-TABLE DEQUANT n=1 serialized=0.0921 ms per_call=92.11 us ts=22:58:43.404
+B-TABLE KVSET n=64 serialized=0.0798 ms per_call=1.25 us ts=22:58:43.404
+B-TABLE LMHEAD_C n=1 serialized=0.0766 ms per_call=76.64 us ts=22:58:43.404
+B-TABLE-DONE  ts=22:58:43.404
+B-14-DONE  ts=22:58:43.404
+R14-DONE 22:58:43
