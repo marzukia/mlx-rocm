@@ -1,0 +1,180 @@
+{
+  "class_index": 2,
+  "smoke_position": 1,
+  "mode": "timed",
+  "arm": "quantized_q4",
+  "shape": {
+    "M": 5120,
+    "N": 977,
+    "K": 3072,
+    "dt": 14,
+    "dtype": "bfloat16",
+    "batch": 1,
+    "path": "pipe",
+    "algo": "54c20100000000000000000000000000",
+    "launches_per_rep": 32,
+    "launches_per_layer": 1.0,
+    "replay_A_shape": [
+      977,
+      3072
+    ],
+    "replay_B_shape": [
+      3072,
+      5120
+    ],
+    "replay_output_shape": [
+      977,
+      5120
+    ]
+  },
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "weight_name": "model.layers.0.self_attn.qkv_proj",
+  "weight_source": "loaded q8full model dequantized to bf16",
+  "target_quantization": "affine 4-bit group_size=64",
+  "allocation_bytes": {
+    "input_bytes": 6002688,
+    "dense_weight_bytes": 31457280,
+    "output_bytes": 10004480,
+    "packed_source_bytes_estimate": 15728640,
+    "scales_bytes_estimate": 491520,
+    "biases_bytes_estimate": 491520,
+    "quantized_weight_bytes_estimate": 7864320,
+    "quantized_scales_bytes_estimate": 491520,
+    "quantized_biases_bytes_estimate": 491520,
+    "total_bytes": 73023488
+  },
+  "weight_file_bytes": 4076012395,
+  "memory_after_load": {
+    "active_bytes": 4076150792,
+    "peak_bytes": 4076151864,
+    "cache_bytes": 6248
+  },
+  "memory_after_alloc": {
+    "active_bytes": 4091011080,
+    "peak_bytes": 4122468360,
+    "cache_bytes": 31463528
+  },
+  "pin_env": "0",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "wall_ms": 121.96327792480588,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4101021704,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 341792872
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "wall_ms": 74.94639791548252,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 2,
+      "cold": false,
+      "wall_ms": 75.04796097055078,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 3,
+      "cold": false,
+      "wall_ms": 75.02572890371084,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4101021704,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 341792872
+    },
+    {
+      "rep": 4,
+      "cold": false,
+      "wall_ms": 75.21109003573656,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 5,
+      "cold": false,
+      "wall_ms": 77.12421217001975,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4251181064,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 191633512
+    },
+    {
+      "rep": 6,
+      "cold": false,
+      "wall_ms": 76.91671792417765,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 7,
+      "cold": false,
+      "wall_ms": 76.27836987376213,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 8,
+      "cold": false,
+      "wall_ms": 76.075186021626,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    },
+    {
+      "rep": 9,
+      "cold": false,
+      "wall_ms": 75.29978803358972,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 4411351048,
+      "live_after_free_bytes": 4411351048,
+      "peak_after_free_bytes": 4411351048,
+      "cache_after_free_bytes": 31463528
+    }
+  ],
+  "steady": {
+    "n": 9,
+    "median_ms": 75.29978803358972,
+    "spread_ms": 2.1778142545372248,
+    "walls_ms": [
+      74.94639791548252,
+      75.04796097055078,
+      75.02572890371084,
+      75.21109003573656,
+      77.12421217001975,
+      76.91671792417765,
+      76.27836987376213,
+      76.075186021626,
+      75.29978803358972
+    ]
+  },
+  "valid": true
+}

@@ -1,0 +1,18 @@
+# ROUND 27 attempt 1 manifest
+# Tracked-copy digests:
+8b067e12ccea7e707973353338135942  analysis.json
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+67e337b93361e7f1cc58385ccfe8754c  extract.log
+0e96931c98fd5e3e6c37016de88051a4  quantized_q4_0.log
+0e96931c98fd5e3e6c37016de88051a4  quantized_q4_1.log
+0e96931c98fd5e3e6c37016de88051a4  quantized_q4_2.log
+0e96931c98fd5e3e6c37016de88051a4  quantized_q4_3.log
+0e96931c98fd5e3e6c37016de88051a4  quantized_q4_default_3.log
+50dceb902a240c992230cc24f0e42eb1  session.log
+d62b32f616ac8586ef347ee7b42d0532  shape_list.json
+78529d2c0a7b96980b39fca109a83962  terminal.md
+# Provenance (hashes only):
+replay_md5=4fa1186d5eb2da2b57dfee9d82b4532e
+analyze_md5=f0ad6481db9aa8994b3f15b28aec593e
+wheel_so_md5=7f741814096164ab1883328c11882965
+run_rc=1

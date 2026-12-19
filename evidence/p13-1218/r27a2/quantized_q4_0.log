@@ -1,0 +1,9 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+B-R27-ENV class_index=0 position=0 arm=quantized_q4 M=3072 N=977 K=3072 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 model=<HOME>/models/Phi-4-mini-instruct-q8full resolved_model=<HOME>/models/Phi-4-mini-instruct-q8full weight_name=model.layers.0.self_attn.o_proj source_bits=8 target_bits=4 weight_file_bytes=4076012395 allocation_bytes=46215168 active_after_load_bytes=4076150792 pin_env=0 ts=10:01:30.906
+B-R27-MEMORY class_index=0 arm=quantized_q4 active_after_alloc_bytes=4087472136 peak_after_alloc_bytes=4106346504 cache_after_alloc_bytes=18880616 ts=10:01:30.906
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+LLVM ERROR: IO failure on output stream: Disk quota exceeded
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4124817520
