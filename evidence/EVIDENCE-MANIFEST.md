@@ -328,3 +328,16 @@ e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
 58fcdafbdea9a4cb24d268fa3480dd66  ./p13-1218/briefs/r23-sequential.md
 7f26a3220276660525709c268d528588  ./p13-1218/r23_seq.py
 d2e06dd1c123feded5a793a51151e3c0  ./p13-1218/r23_seq_run.sh
+# ROUND 23 sequential attempt 4 banks
+6096daa70b958039bd8f71a0f72d9c75  ./p13-1218/lpx23a4/MANIFEST.md
+127060d4366e3c17691acd7c08cf9d1c  ./p13-1218/lpx23a4/attempt.md
+5ccb6fedfe94d6352beefa166a636272  ./p13-1218/lpx23a4/our.log
+41e4d6ffb33631cbad04c5d83c1cc767  ./p13-1218/lpx23a4/reference_client.log
+2d952eb589fabf4000195492fdc3d4a5  ./p13-1218/lpx23a4/reference_server.log
+4d69ace9ddcd448b79e45ed11876134d  ./p13-1218/lpx23a4/session.log
+8f8d57ef2b65594a971c263781e20cdd  ./p13-1218/lpx23a4b/MANIFEST.md
+adae8b820f4bc032b7619b056675d573  ./p13-1218/lpx23a4b/our.log
+9c708f7fa7999e45c3c1415b9d2a6ce6  ./p13-1218/lpx23a4b/reference_client.log
+352da8308421d079896f3c02879f6276  ./p13-1218/lpx23a4b/reference_server.log
+9ac8eab8526e259d04d156ee551d54d7  ./p13-1218/lpx23a4b/session.log
+5fab05a06a41936100425bf2b7d830d4  ./p13-1218/lpx23a4b/terminal.md
