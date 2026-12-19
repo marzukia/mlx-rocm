@@ -602,8 +602,9 @@ f3f5dd1147f525a0b2041200bbaf5883  ./p13-1218/r28a1/arm_C.json
 f8c3f2f37a146a4dfeea5fa18558fa8f  ./p13-1218/r28a1/session.log
 96512ecd0622f63199dc9563498971d8  ./p13-1218/r28a1/terminal.md
 # 10:00Z ROUND 27 FIVE-ARM AMENDMENT
-4fa1186d5eb2da2b57dfee9d82b4532e  ./p13-1218/r27_quantized_replay.py
 f0ad6481db9aa8994b3f15b28aec593e  ./p13-1218/r27_analyze.py
 d4383ab1ca3819db452c797e6bbec0a6  ./p13-1218/r27_run.sh
 63c5bcbb1213270a354bc863ba5b927b  ./p13-1218/r27_finalize.py
 0a31d69475fd6280cb6f9d8541d67f05  ./p13-1218/briefs/r27.md
+# ROUND 27 PROBE ARGUMENT FIX
+2809fa54b5e69f8340cbd518468932ef  ./p13-1218/r27_quantized_replay.py

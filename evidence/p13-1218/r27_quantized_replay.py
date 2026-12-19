@@ -71,7 +71,7 @@ def output_path(out, class_index, arm):
 
 def main():
     global CURRENT_CLASS, CURRENT_ARM
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 5:
         raise SystemExit(
             "usage: r27_quantized_replay.py SHAPE_JSON POSITION ARM OUT_DIR"
         )
