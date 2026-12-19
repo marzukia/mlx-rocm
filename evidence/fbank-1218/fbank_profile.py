@@ -9,7 +9,9 @@ cycles (0 Q+K stage, 1 S GEMM, 2 S store + flush, 3 softmax, 4 rescale,
 (0,0,0) prints. The section-7 caveat rides on the use: the phase split
 (relative) is informative, the absolute is not (the dbg buffer
 accumulation is unstable: flat stretches, non-monotonic diffs)."""
+
 import os, sys, time
+
 os.environ["FA_PROFILE"] = "1"
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
@@ -35,17 +37,23 @@ mx.eval(q, k, v)
 
 # warm (the FA_PROFILE allocation is per launch; 8 warm)
 for i in range(8):
-    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D ** 0.5))
+    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D**0.5))
     mx.eval(o)
+
 
 def attn_wall():
     t0 = time.perf_counter()
-    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D ** 0.5))
+    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D**0.5))
     mx.eval(o)
     return time.perf_counter() - t0
+
 
 for i in range(8):
     attn_wall()
 ts = sorted(attn_wall() for _ in range(3))
-print("FBANK ATTN-WALL med3=%.4f ms (the absolute carries the section-7 caveat; the phase split is the datum)" % (ts[1] * 1000), flush=True)
+print(
+    "FBANK ATTN-WALL med3=%.4f ms (the absolute carries the section-7 caveat; the phase split is the datum)"
+    % (ts[1] * 1000),
+    flush=True,
+)
 print("FBANK-DONE", flush=True)

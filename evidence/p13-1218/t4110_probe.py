@@ -24,8 +24,10 @@ Bank all three arm logs with a manifest either way. NO SPEED SENTENCE (the
 standing instrument rule).
 usage: t4110_probe.py <model> <prompt> <ARM>
 """
+
 import os, sys, time, hashlib
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -37,11 +39,20 @@ N_STEPS = 30
 arm = sys.argv[3]
 assert arm in ("A", "B", "C"), "ARM must be A | B | C"
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
 
-B("T4110-READS", "PRE-REGISTERED (printed before the run): A - B lands 3.5-4.2 ms/step -> the row is real work and the decode partition stands as shape-plus; A - B lands <= 0.6 ms -> the 3.88 ms is absorbed backlog, the 'biggest item measured' is VOID, and rounds 11-13 collapse to shape only. NO third interpretation.")
+
+B(
+    "T4110-READS",
+    "PRE-REGISTERED (printed before the run): A - B lands 3.5-4.2 ms/step -> the row is real work and the decode partition stands as shape-plus; A - B lands <= 0.6 ms -> the 3.88 ms is absorbed backlog, the 'biggest item measured' is VOID, and rounds 11-13 collapse to shape only. NO third interpretation.",
+)
 
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
@@ -57,7 +68,11 @@ holder = inner.embed_tokens if tied else getattr(lm, "lm_head")
 w_src = holder.weight
 w32 = F32._f32_weights(holder, w_src)
 mx.eval(w32)
-B("T4110-W32", "w32 shape=%s dtype=%s (the real f32 vocab table, the %s holder)" % (tuple(w32.shape), w32.dtype, "tied-embed" if tied else "lm_head"))
+B(
+    "T4110-W32",
+    "w32 shape=%s dtype=%s (the real f32 vocab table, the %s holder)"
+    % (tuple(w32.shape), w32.dtype, "tied-embed" if tied else "lm_head"),
+)
 
 # the fixed decode-shape hidden (the (1, 3072) class, the kv 978 context
 # label; the deterministic non-degenerate data, the data branch risk named:
@@ -79,11 +94,13 @@ _recs = []
 for i in range(N_STEPS):
     t0 = time.perf_counter()
     if arm in ("A", "C"):
-        out = mx.matmul(hidden_f32, w32.T)   # the projection call only
+        out = mx.matmul(hidden_f32, w32.T)  # the projection call only
     else:
-        out = hidden_f32                     # the no-op (the already-evaluated fixed array)
+        out = hidden_f32  # the no-op (the already-evaluated fixed array)
     t1 = time.perf_counter()
-    mx.eval(out)   # the OWN device-wide completion sync (the r12a5 class: the bare synchronize does not wait; the eval of the output waits)
+    mx.eval(
+        out
+    )  # the OWN device-wide completion sync (the r12a5 class: the bare synchronize does not wait; the eval of the output waits)
     t2 = time.perf_counter()
     _recs.append((t1 - t0, t2 - t1, out))
 
@@ -93,6 +110,18 @@ sync_med = sorted(s for c, s, _ in _recs)[N_STEPS // 2]
 last = _recs[-1][2]
 flat = mx.sum(mx.reshape(last, (1, -1))[:, :16])
 sha = hashlib.sha256(("%.6f" % float(flat)).encode()).hexdigest()[:16]
-B("T4110-RESULT", "arm=%s per_step=%.4f ms (total %.2f ms / %d) per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians) sha=%s (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output)" % (
-    arm, tot * 1000 / N_STEPS, tot * 1000, N_STEPS, (call_med + sync_med) * 1e6, call_med * 1e6, sync_med * 1e6, sha))
+B(
+    "T4110-RESULT",
+    "arm=%s per_step=%.4f ms (total %.2f ms / %d) per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians) sha=%s (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output)"
+    % (
+        arm,
+        tot * 1000 / N_STEPS,
+        tot * 1000,
+        N_STEPS,
+        (call_med + sync_med) * 1e6,
+        call_med * 1e6,
+        sync_med * 1e6,
+        sha,
+    ),
+)
 B("T4110-DONE", "")

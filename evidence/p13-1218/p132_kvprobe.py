@@ -13,13 +13,18 @@ Same protocol as the P13.1 arm (the chain, med3, 3 point counts, the
 residuals printed): N slice-writes into the pre-allocated buffer
 (cycling the 256 slots), the wall = the eval of the chain.
 """
+
 import os, time
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx
 
 NKV, D, BLOCK = 8, 128, 256
 buf = mx.zeros((1, NKV, BLOCK, D), dtype=mx.bfloat16)
-x = mx.ones((1, NKV, D), dtype=mx.bfloat16)  # 3D single-slot write (the slice buf[:, :, j % BLOCK, :] is 3D [1, NKV, D] in this build; the 4D source fails the broadcast)
+x = mx.ones(
+    (1, NKV, D), dtype=mx.bfloat16
+)  # 3D single-slot write (the slice buf[:, :, j % BLOCK, :] is 3D [1, NKV, D] in this build; the 4D source fails the broadcast)
+
 
 def chain(N):
     for j in range(N):
@@ -27,6 +32,7 @@ def chain(N):
     t0 = time.perf_counter()
     mx.eval(buf)
     return (time.perf_counter() - t0) * 1000.0  # ms
+
 
 # the warm (the copy kernel cache)
 for j in range(800):
@@ -47,10 +53,17 @@ sxx = sum(x * x for x in xs)
 sxy = sum(x * y for x, y in zip(xs, ys))
 slope = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0  # us/write
 perop = {N: walls[N] / N * 1000.0 for N in NS}
-print("P132KV-kv_write_%dx%dx%dx%d: the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)" % (
-    1, NKV, BLOCK, D,
-    ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
-    slope,
-    " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS)),
-    flush=True)
+print(
+    "P132KV-kv_write_%dx%dx%dx%d: the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"
+    % (
+        1,
+        NKV,
+        BLOCK,
+        D,
+        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+        slope,
+        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+    ),
+    flush=True,
+)
 print("P132KV-DONE", flush=True)

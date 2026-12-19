@@ -4,8 +4,10 @@ Both rungs (id128 closed-chat + idfull), 512 gen tokens, the harness
 identity_run path. Captures the stream on the CURRENT wheel (the fa1459c
 11:49 build when launched by ebar_run.sh) for the diff against the
 d0af30e battery streams (banked at reports/w1bat-1218/*.json)."""
+
 import json, sys, os
 import importlib.metadata as m
+
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
 import run as R
@@ -25,5 +27,11 @@ out = {
     "streams": streams,
 }
 json.dump(out, open("/tmp/ebar/streams-" + model_id + ".json", "w"), indent=1)
-print("EBAR-STREAM-DONE " + model_id + " wheel=" + m.version("mlx")
-      + " id128_n=%d idfull_n=%d" % (len(streams["id128"]), len(streams["idfull"])), flush=True)
+print(
+    "EBAR-STREAM-DONE "
+    + model_id
+    + " wheel="
+    + m.version("mlx")
+    + " id128_n=%d idfull_n=%d" % (len(streams["id128"]), len(streams["idfull"])),
+    flush=True,
+)

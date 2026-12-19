@@ -6,8 +6,10 @@ load. The stream is diffed (the no-GPU record step) against both the
 stored pin and the d0af30e battery stream - the discriminator:
 stale-pin vs our-build-moved-words (defect A), old-build-already-broke
 vs our-change-broke (defect B)."""
+
 import json, sys, os
 import importlib.metadata as m
+
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
 import run as R
@@ -19,22 +21,35 @@ id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
 stream = R.identity_run(model, tok, id128_prompt, 512)
 pin = json.loads((R.PINS / "gemma-4-e4b.id128.json").read_text())
 
+
 def first_div(a, b):
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
             return i
     return min(len(a), len(b))
 
-scen = next(s for s in json.loads((R.BATTERY / "scenarios.json").read_text()) if s["id"] == "s09")
+
+scen = next(
+    s
+    for s in json.loads((R.BATTERY / "scenarios.json").read_text())
+    if s["id"] == "s09"
+)
 ids = R.encode(tok, scen["prompt"], chat=True)
 out = mlx_lm.generate(model, tok, prompt=ids, max_tokens=1024)
 raw = out.strip()
-specials = getattr(tok, "all_special_tokens", None) or ["<end_of_turn>", "<start_of_turn>", "</s>", "<end>"]
+specials = getattr(tok, "all_special_tokens", None) or [
+    "<end_of_turn>",
+    "<start_of_turn>",
+    "</s>",
+    "<end>",
+]
+
 
 def clean(t):
     for sp in specials:
         t = t.replace(sp, " ")
     return " ".join(t.split())
+
 
 text9 = clean(raw)
 want = scen["expected"].strip().lower()
@@ -58,6 +73,11 @@ rec = {
 json.dump(rec, open("/tmp/ebar_d/gemma.json", "w"), indent=1)
 print(
     "EBAR-D-GEMMA-DONE wheel=%s id128_div_vs_pin=%s id128_bitmatch=%s s09_passed=%s"
-    % (m.version("mlx"), first_div(pin["tokens"], stream), pin["tokens"] == stream, passed),
+    % (
+        m.version("mlx"),
+        first_div(pin["tokens"], stream),
+        pin["tokens"] == stream,
+        passed,
+    ),
     flush=True,
 )

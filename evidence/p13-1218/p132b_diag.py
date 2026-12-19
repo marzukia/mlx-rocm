@@ -18,8 +18,10 @@ process at 99% CPU, 5+ min no log progress); the corrected bisection
 printed B6-CAPTURE-BEGIN ok=True then nothing (the eval under capture,
 the B7 line, never printed).
 """
+
 import os, sys, time, hashlib
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -36,21 +38,30 @@ N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 # asserted (the sizing verdict: the headroom above the 85% cap is 2.56 GB;
 # a window > 2 GB is outside the measured-safe range).
 ARENA_BYTES = int(os.environ.get("MLX_ROCM_DECODE_ARENA_BYTES", 512 * 1024 * 1024))
-assert ARENA_BYTES <= 2 * 1024 * 1024 * 1024, "the arena window is configurable to 2 GB (the sizing verdict)"
+assert (
+    ARENA_BYTES <= 2 * 1024 * 1024 * 1024
+), "the arena window is configurable to 2 GB (the sizing verdict)"
 USE_ARENA = ARM in ("arena", "both")
 USE_CAPTURE = ARM in ("capture", "both")
+
 
 def B(tag, msg):
     # the instrument fix (cloudy 17:18Z, standing from tonight): every
     # instrument line carries HH:MM:SS.mmm (at the line end, the ^B- grep
     # stays); the flush is per print.
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
 
-B("0-START", "arm=%s wheel_so_md5=%s %s" % (
-    ARM,
-    "see the nohup stamp",
-    time.strftime("%H:%M:%S", time.gmtime())))
+
+B(
+    "0-START",
+    "arm=%s wheel_so_md5=%s %s"
+    % (ARM, "see the nohup stamp", time.strftime("%H:%M:%S", time.gmtime())),
+)
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
@@ -58,6 +69,7 @@ ids = R.encode(tok, text, chat=True)
 B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
 
 cache = make_prompt_cache(model, max_kv_size=None)
+
 
 def kv_state(tag):
     # The per-step cache state dump (the r5a6 stream-mismatch localizer): the
@@ -67,11 +79,22 @@ def kv_state(tag):
     c0 = cache[0]
     if hasattr(c0, "keys") and c0.keys is not None:
         mx.eval(c0.keys)
-        ksha = hashlib.sha256(bytes(c0.keys.flatten().astype(mx.uint8).tolist())).hexdigest()[:12]
-        B(tag, "kshape=%s offset=%d start=%d ksha=%s" % (
-            tuple(c0.keys.shape), c0.offset, getattr(c0, "start_position", -1), ksha))
+        ksha = hashlib.sha256(
+            bytes(c0.keys.flatten().astype(mx.uint8).tolist())
+        ).hexdigest()[:12]
+        B(
+            tag,
+            "kshape=%s offset=%d start=%d ksha=%s"
+            % (
+                tuple(c0.keys.shape),
+                c0.offset,
+                getattr(c0, "start_position", -1),
+                ksha,
+            ),
+        )
     else:
         B(tag, "keys=None")
+
 
 kv_state("KV-PRE")
 logits = model(mx.array([ids]), cache=cache)
@@ -83,7 +106,10 @@ kv_state("KV-POST-PREFILL")
 if USE_ARENA:
     assert mr.decode_arena_begin(ARENA_BYTES), "the arena arm failed"
     mr.decode_arena_freeze_floor()
-    B("1-ARENA", "floor=0 high_water=%d window=%d" % (mr.decode_arena_high_water(), ARENA_BYTES))
+    B(
+        "1-ARENA",
+        "floor=0 high_water=%d window=%d" % (mr.decode_arena_high_water(), ARENA_BYTES),
+    )
 
 record_logits = None
 walls = []
@@ -95,7 +121,10 @@ for i in range(N_STEPS):
         mr.decode_arena_reset_to_floor()
     if i == 0 and USE_CAPTURE:
         tid = mx.array([[cur]])
-        B("4-TID-ALLOC", "high_water=%d" % mr.decode_arena_high_water() if USE_ARENA else "no-arena")
+        B(
+            "4-TID-ALLOC",
+            "high_water=%d" % mr.decode_arena_high_water() if USE_ARENA else "no-arena",
+        )
         logits = model(tid, cache=cache)
         B("5-BUILD-DONE", "")
         ok = mr.decode_capture_begin()
@@ -106,13 +135,22 @@ for i in range(N_STEPS):
         mx.eval(logits)
         B("7-EVAL-DONE", "the record eval under capture")
         ok = mr.decode_capture_end_record(0)
-        B("8-END-RECORD", "ok=%s high_water=%d" % (ok, mr.decode_arena_high_water()) if USE_ARENA else "ok=%s" % ok)
+        B(
+            "8-END-RECORD",
+            (
+                "ok=%s high_water=%d" % (ok, mr.decode_arena_high_water())
+                if USE_ARENA
+                else "ok=%s" % ok
+            ),
+        )
         if not ok:
             B("8b-END-RECORD-FAIL", "")
             sys.exit(3)
         record_logits = logits
     elif i > 0 and USE_CAPTURE:
-        mx.array([[cur]])  # the token-id injection (the arena at offset 0, or the normal pool)
+        mx.array(
+            [[cur]]
+        )  # the token-id injection (the arena at offset 0, or the normal pool)
         ok = mr.decode_capture_replay(0)
         B("9-REPLAY", "step=%d ok=%s" % (i, ok))
         if not ok:
@@ -127,8 +165,16 @@ for i in range(N_STEPS):
     stream.append(tok)
     kv_state("KV")
     if USE_ARENA:
-        B("HW", "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)" % (
-            i + 1, mr.decode_arena_high_water(), mr.decode_arena_overflowed(), ARENA_BYTES))
+        B(
+            "HW",
+            "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)"
+            % (
+                i + 1,
+                mr.decode_arena_high_water(),
+                mr.decode_arena_overflowed(),
+                ARENA_BYTES,
+            ),
+        )
 
 wmed = sorted(walls)[len(walls) // 2]
 B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))

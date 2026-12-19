@@ -62,9 +62,11 @@ no budget. NO SPEED SENTENCE (the standing instrument rule).
 usage: r12_probe.py <model> <prompt> <MODE> [CLASS]
 MODE in REF | PERCLASS | EXCLUDE | DUMMY | FULL; CLASS in the 11-class set.
 """
+
 import os, sys, time, hashlib, re
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -81,21 +83,38 @@ DOTFILE = "/tmp/p132b/r12a1/step%d.dot"
 
 mode = sys.argv[3]
 cls_arg = sys.argv[4] if len(sys.argv) > 4 else None
-CLASSES = ["GEMM", "LMHEAD_M", "LMHEAD_C", "ATTN", "ROPE", "RMSNORM",
-           "ADD", "SWIGLU", "KVSET", "KVGET", "DEQUANT"]
+CLASSES = [
+    "GEMM",
+    "LMHEAD_M",
+    "LMHEAD_C",
+    "ATTN",
+    "ROPE",
+    "RMSNORM",
+    "ADD",
+    "SWIGLU",
+    "KVSET",
+    "KVGET",
+    "DEQUANT",
+]
 if mode in ("PERCLASS", "EXCLUDE", "NOC") and cls_arg not in CLASSES:
     print("BAD-CLASS %s" % cls_arg)
     sys.exit(1)
 
-_records = []    # (class, call_s, sync_s)
+_records = []  # (class, call_s, sync_s)
 _enabled = [False]
 _dummy_recs = []  # (call_s, sync_s)
 _dummy_arr = None
-_ph_cache = {}   # the placeholder cache (the EXCLUDE mode)
+_ph_cache = {}  # the placeholder cache (the EXCLUDE mode)
+
 
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 def _time_op(cls, fn, *a, **k):
     if not _enabled[0]:
@@ -104,18 +123,24 @@ def _time_op(cls, fn, *a, **k):
     out = fn(*a, **k)
     t1 = time.perf_counter()
     try:
-        mx.eval(out)   # the sync (the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named)
+        mx.eval(
+            out
+        )  # the sync (the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named)
     except Exception:
         pass
     t2 = time.perf_counter()
     _records.append((cls, t1 - t0, t2 - t1))
     return out
 
+
 def _placeholder(shape, dtype):
     key = (tuple(shape), str(dtype))
     if key not in _ph_cache:
-        _ph_cache[key] = mx.zeros(shape, dtype=dtype)   # the one-time fill (amortized over 30 steps, named)
+        _ph_cache[key] = mx.zeros(
+            shape, dtype=dtype
+        )  # the one-time fill (amortized over 30 steps, named)
     return _ph_cache[key]
+
 
 def _excl_wrap(orig_fn, self_is_array=False, has_self=True):
     # the EXCLUDE wrap: the one-time probe per unique (self, array shape)
@@ -123,6 +148,7 @@ def _excl_wrap(orig_fn, self_is_array=False, has_self=True):
     # cached placeholder (no launch for the steady-state calls)
     _probe_cache = {}
     if has_self:
+
         def wrapper(self, *a, **k):
             arr = self if self_is_array else a[0]
             key = (id(self), tuple(arr.shape))
@@ -130,7 +156,9 @@ def _excl_wrap(orig_fn, self_is_array=False, has_self=True):
                 out = orig_fn(self, *a, **k)
                 _probe_cache[key] = (out.shape, out.dtype)
             return _placeholder(*_probe_cache[key])
+
     else:
+
         def wrapper(*a, **k):
             arr = a[0]
             key = tuple(arr.shape)
@@ -138,17 +166,23 @@ def _excl_wrap(orig_fn, self_is_array=False, has_self=True):
                 out = orig_fn(*a, **k)
                 _probe_cache[key] = (out.shape, out.dtype)
             return _placeholder(*_probe_cache[key])
+
     return wrapper
+
 
 def _wrap_mod(cls, mod):
     orig = mod.__call__
+
     def wrapper(self, *a, **k):
         return _time_op(cls, lambda *a2, **k2: orig(self, *a2, **k2), *a, **k)
+
     mod.__call__ = wrapper
+
 
 def _excl_mod(mod):
     orig = mod.__call__
     mod.__call__ = _excl_wrap(lambda self, *a, **k: orig(self, *a, **k))
+
 
 def _install_cls(cls):
     # the module __call__ methods (leaf-level, one wrap = one launch)
@@ -157,37 +191,50 @@ def _install_cls(cls):
     elif cls == "RMSNORM":
         _wrap_mod("RMSNORM", nn.RMSNorm)
     elif cls == "ROPE":
-        _wrap_mod("ROPE", _ru.SuScaledRoPE)   # the installed __call__ (the freq_call, the rope_freqs_patch)
+        _wrap_mod(
+            "ROPE", _ru.SuScaledRoPE
+        )  # the installed __call__ (the freq_call, the rope_freqs_patch)
     elif cls == "ATTN":
         _sdpa = mx.fast.scaled_dot_product_attention
-        mx.fast.scaled_dot_product_attention = (lambda *a, **k: _time_op("ATTN", _sdpa, *a, **k))
+        mx.fast.scaled_dot_product_attention = lambda *a, **k: _time_op(
+            "ATTN", _sdpa, *a, **k
+        )
     elif cls == "SWIGLU":
         _sw = _phi3.swiglu
-        _phi3.swiglu = (lambda gate, x: _time_op("SWIGLU", _sw, gate, x))
+        _phi3.swiglu = lambda gate, x: _time_op("SWIGLU", _sw, gate, x)
     elif cls == "LMHEAD_M":
         _mm = mx.matmul
-        mx.matmul = (lambda *a, **k: _time_op("LMHEAD_M", _mm, *a, **k))
+        mx.matmul = lambda *a, **k: _time_op("LMHEAD_M", _mm, *a, **k)
     elif cls == "LMHEAD_C":
         _arr_cls = type(mx.array([1.0]))
         _ast = _arr_cls.astype
-        _arr_cls.astype = (lambda self, *a, **k: _time_op("LMHEAD_C", lambda s, *a2, **k2: _ast(s, *a2, **k2), self, *a, **k))
+        _arr_cls.astype = lambda self, *a, **k: _time_op(
+            "LMHEAD_C", lambda s, *a2, **k2: _ast(s, *a2, **k2), self, *a, **k
+        )
     elif cls == "KVSET":
         _arr_cls = type(mx.array([1.0]))
         _os = _arr_cls.__setitem__
-        _arr_cls.__setitem__ = (lambda self, key, value: _time_op("KVSET", lambda s, k, v: _os(s, k, v), self, key, value))
+        _arr_cls.__setitem__ = lambda self, key, value: _time_op(
+            "KVSET", lambda s, k, v: _os(s, k, v), self, key, value
+        )
     elif cls == "KVGET":
         _arr_cls = type(mx.array([1.0]))
         _og = _arr_cls.__getitem__
-        _arr_cls.__getitem__ = (lambda self, key: _time_op("KVGET", lambda s, k: _og(s, k), self, key))
+        _arr_cls.__getitem__ = lambda self, key: _time_op(
+            "KVGET", lambda s, k: _og(s, k), self, key
+        )
     elif cls == "ADD":
         _arr_cls = type(mx.array([1.0]))
         _oa = _arr_cls.__add__
-        _arr_cls.__add__ = (lambda self, other: _time_op("ADD", lambda s, o: _oa(s, o), self, other))
+        _arr_cls.__add__ = lambda self, other: _time_op(
+            "ADD", lambda s, o: _oa(s, o), self, other
+        )
     elif cls == "DEQUANT":
         _dq = mx.dequantize
-        mx.dequantize = (lambda *a, **k: _time_op("DEQUANT", _dq, *a, **k))
+        mx.dequantize = lambda *a, **k: _time_op("DEQUANT", _dq, *a, **k)
     else:
         raise SystemExit("unknown class %s" % cls)
+
 
 def _excl_cls(cls):
     # the EXCLUDE wraps (the GPU work skipped, the placeholder returned)
@@ -210,31 +257,37 @@ def _excl_cls(cls):
     elif cls == "LMHEAD_C":
         _arr_cls = type(mx.array([1.0]))
         _ast = _arr_cls.astype
-        _ast_wrap = _excl_wrap(lambda s, *a2, **k2: _ast(s, *a2, **k2), self_is_array=True)
-        _arr_cls.astype = (lambda self, *a, **k: _ast_wrap(self, *a, **k))
+        _ast_wrap = _excl_wrap(
+            lambda s, *a2, **k2: _ast(s, *a2, **k2), self_is_array=True
+        )
+        _arr_cls.astype = lambda self, *a, **k: _ast_wrap(self, *a, **k)
     elif cls == "KVSET":
         _arr_cls = type(mx.array([1.0]))
-        _arr_cls.__setitem__ = (lambda self, key, value: None)   # the write skipped (the cache keeps the stale value, the read work unchanged)
+        _arr_cls.__setitem__ = (
+            lambda self, key, value: None
+        )  # the write skipped (the cache keeps the stale value, the read work unchanged)
     elif cls == "KVGET":
         _arr_cls = type(mx.array([1.0]))
         _og = _arr_cls.__getitem__
         _og_wrap = _excl_wrap(lambda s, k: _og(s, k), self_is_array=True)
-        _arr_cls.__getitem__ = (lambda self, key: _og_wrap(self, key))
+        _arr_cls.__getitem__ = lambda self, key: _og_wrap(self, key)
     elif cls == "ADD":
         _arr_cls = type(mx.array([1.0]))
         _oa = _arr_cls.__add__
         _oa_wrap = _excl_wrap(lambda s, o: _oa(s, o), self_is_array=True)
-        _arr_cls.__add__ = (lambda self, other: _oa_wrap(self, other))
+        _arr_cls.__add__ = lambda self, other: _oa_wrap(self, other)
     elif cls == "DEQUANT":
         _dq = mx.dequantize
         mx.dequantize = _excl_wrap(_dq, has_self=False)
     else:
         raise SystemExit("unknown class %s" % cls)
 
+
 def _install_all():
     # the full leaf-level set (the r11a3 class, the 516.9/step call count)
     for c in CLASSES:
         _install_cls(c)
+
 
 def _install_all_noc(skip):
     # the full leaf-level set minus class C (the NOC mode: C passes through,
@@ -243,19 +296,22 @@ def _install_all_noc(skip):
         if c != skip:
             _install_cls(c)
 
+
 def _dummy_install():
     global _dummy_arr
     _dummy_arr = mx.array([1.0])
-    mx.eval(_dummy_arr)   # the one-time enqueue, outside the wall
+    mx.eval(_dummy_arr)  # the one-time enqueue, outside the wall
+
 
 def _dummy_call():
-    mx.synchronize()   # the pre-drain attempt (the no-op class in this build, named - the dummy's sync is the empty latency either way)
+    mx.synchronize()  # the pre-drain attempt (the no-op class in this build, named - the dummy's sync is the empty latency either way)
     t0 = time.perf_counter()
-    out = _dummy_arr      # the no-op (no GPU work)
+    out = _dummy_arr  # the no-op (no GPU work)
     t1 = time.perf_counter()
-    mx.synchronize()      # the empty sync (the stream-level latency, the 24 us class)
+    mx.synchronize()  # the empty sync (the stream-level latency, the 24 us class)
     t2 = time.perf_counter()
     _dummy_recs.append((t1 - t0, t2 - t1))
+
 
 def _decode_wall(tag, dummy=False):
     # the 30-step wall (the warmup step is outside, per the r11a3 class);
@@ -273,12 +329,17 @@ def _decode_wall(tag, dummy=False):
         stream.append(int(mx.argmax(mx.squeeze(logits))))
     t = time.perf_counter() - t0
     B(tag, "total=%.2f ms per_step=%.4f ms" % (t * 1000, t * 1000 / N_STEPS))
-    B(tag + "-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
+    B(
+        tag + "-SHA",
+        hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16],
+    )
     B(tag + "-HEAD", " ".join(map(str, stream[:16])))
     return t, stream
 
+
 def _median(xs):
     return sorted(xs)[len(xs) // 2]
+
 
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
@@ -286,17 +347,30 @@ prompt_path = sys.argv[2]
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
 ids = R.encode(tok, text, chat=True)
-B("0-START", "round 12 v2 the re-fired coverage run, mode=%s cls=%s, steps=%d" % (mode, cls_arg, N_STEPS))
+B(
+    "0-START",
+    "round 12 v2 the re-fired coverage run, mode=%s cls=%s, steps=%d"
+    % (mode, cls_arg, N_STEPS),
+)
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
-first_token = int(mx.argmax(logits[0, -1]))   # the [0, -1] form (the r11a2 fix: the prefill logits are (1, 978, V))
-B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)))
+first_token = int(
+    mx.argmax(logits[0, -1])
+)  # the [0, -1] form (the r11a2 fix: the prefill logits are (1, 978, V))
+B(
+    "3-PREFILL-DONE",
+    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),
+)
 
 if mode == "FULL":
     # the dot-export segment (the measured per-label histogram, the same
     # run, un-timed, the arena-free real steps; the r10 audit class)
-    B("DOT-SEGMENT-START", "the measured dot histogram, %d steps (the label-to-class mapping source, the same wheel/session)" % DOT_STEPS)
+    B(
+        "DOT-SEGMENT-START",
+        "the measured dot histogram, %d steps (the label-to-class mapping source, the same wheel/session)"
+        % DOT_STEPS,
+    )
     dot_hists = []
     stream0 = []
     for i in range(DOT_STEPS):
@@ -309,7 +383,14 @@ if mode == "FULL":
         dot_hists.append(Counter(labels))
         mx.eval(logits)
         stream0.append(int(mx.argmax(mx.squeeze(logits))))
-    B("DOT-TOTAL", "total_ops_per_step min=%d max=%d (the r6a 973 class, the measured dot counter)" % (min(sum(h.values()) for h in dot_hists), max(sum(h.values()) for h in dot_hists)))
+    B(
+        "DOT-TOTAL",
+        "total_ops_per_step min=%d max=%d (the r6a 973 class, the measured dot counter)"
+        % (
+            min(sum(h.values()) for h in dot_hists),
+            max(sum(h.values()) for h in dot_hists),
+        ),
+    )
     dot_rows = []
     all_labels = set()
     for h in dot_hists:
@@ -343,16 +424,25 @@ elif mode == "PERCLASS":
     tot = _median([c + s for _, c, s in _records]) if n else 0.0
     call_med = _median([c for _, c, s in _records]) if n else 0.0
     sync_med = _median([s for _, c, s in _records]) if n else 0.0
-    B("PERCLASS-RESULT", "cls=%s calls=%d per_step=%.1f per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named)" % (
-        cls_arg, n, n / N_STEPS, tot * 1e6, call_med * 1e6, sync_med * 1e6))
+    B(
+        "PERCLASS-RESULT",
+        "cls=%s calls=%d per_step=%.1f per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians; the dedicated context: the class work + the inter-call drain + the latency, the no-pre-drain class named)"
+        % (cls_arg, n, n / N_STEPS, tot * 1e6, call_med * 1e6, sync_med * 1e6),
+    )
     B("PERCLASS-DONE", "")
 
 elif mode == "EXCLUDE":
     _excl_cls(cls_arg)
     t_wall, stream = _decode_wall("WALL-NO%s" % cls_arg)
-    B("EXCLUDE-RESULT", "cls=%s the placeholder probes: %d unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch)" % (
-        cls_arg, len(_ph_cache)))
-    B("EXCLUDE-SHA-NOT-COMPARED", "the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named)")
+    B(
+        "EXCLUDE-RESULT",
+        "cls=%s the placeholder probes: %d unique (self, input shape) one-time (the GPU work enqueued once each, named); the steady-state calls return the cached placeholder (no launch)"
+        % (cls_arg, len(_ph_cache)),
+    )
+    B(
+        "EXCLUDE-SHA-NOT-COMPARED",
+        "the stream sha is NOT comparable (the computation is broken by design - the placeholder; the wall difference is the work measurement, the kernel times shape-determined, the data branch risk named)",
+    )
     B("EXCLUDE-DONE", "")
 
 elif mode == "NOC":
@@ -365,18 +455,25 @@ elif mode == "NOC":
     _enabled[0] = True
     t_wall, stream = _decode_wall("WALL-NOC%s" % cls_arg)
     _enabled[0] = False
-    B("NOC-RESULT", "cls=%s the instrumented wall with %s un-instrumented (the pass-through, the work runs; the other 10 classes wrapped, the serialized context; the per-class record: the 10-class call count, the C calls un-wrapped)" % (cls_arg, cls_arg))
+    B(
+        "NOC-RESULT",
+        "cls=%s the instrumented wall with %s un-instrumented (the pass-through, the work runs; the other 10 classes wrapped, the serialized context; the per-class record: the 10-class call count, the C calls un-wrapped)"
+        % (cls_arg, cls_arg),
+    )
     B("NOC-DONE", "")
 
 elif mode == "DUMMY":
     _dummy_install()
-    _dummy_call()   # the dummy warmup (the one-time path cost, outside the wall)
+    _dummy_call()  # the dummy warmup (the one-time path cost, outside the wall)
     t_wall, stream = _decode_wall("WALL-DUMMY", dummy=True)
     d_med = _median([c + s for c, s in _dummy_recs])
     d_call = _median([c for c, s in _dummy_recs])
     d_sync = _median([s for c, s in _dummy_recs])
-    B("DUMMY-RESULT", "n=%d per_call_median=%.2f us (call %.2f + sync %.2f, the pure overhead: the Python wrapper + the empty sync latency, no GPU work)" % (
-        len(_dummy_recs), d_med * 1e6, d_call * 1e6, d_sync * 1e6))
+    B(
+        "DUMMY-RESULT",
+        "n=%d per_call_median=%.2f us (call %.2f + sync %.2f, the pure overhead: the Python wrapper + the empty sync latency, no GPU work)"
+        % (len(_dummy_recs), d_med * 1e6, d_call * 1e6, d_sync * 1e6),
+    )
     B("DUMMY-DONE", "")
 
 elif mode == "FULL":
@@ -388,13 +485,23 @@ elif mode == "FULL":
     _enabled[0] = True
     t_instr, stream2 = _decode_wall("WALL-INSTR")
     _enabled[0] = False
-    B("WALL-PAIR", "uninstr_per_step=%.4f instr_per_step=%.4f instrument_cost=%.4f ms (the serialized overhead, stated next to every figure)" % (
-        t_uninstr * 1000 / N_STEPS, t_instr * 1000 / N_STEPS, (t_instr - t_uninstr) * 1000 / N_STEPS))
+    B(
+        "WALL-PAIR",
+        "uninstr_per_step=%.4f instr_per_step=%.4f instrument_cost=%.4f ms (the serialized overhead, stated next to every figure)"
+        % (
+            t_uninstr * 1000 / N_STEPS,
+            t_instr * 1000 / N_STEPS,
+            (t_instr - t_uninstr) * 1000 / N_STEPS,
+        ),
+    )
 
     # the measured launch counter (the [cap] node count, the same
     # wheel/session; the capture runs AFTER the walls, the arena armed
     # for the capture only)
-    B("CAPTURE-START", "the measured launch counter (the [cap] node count, the same wheel/session)")
+    B(
+        "CAPTURE-START",
+        "the measured launch counter (the [cap] node count, the same wheel/session)",
+    )
     mr.decode_arena_begin(512 * 1024 * 1024)
     mr.decode_arena_freeze_floor()
     B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
@@ -424,7 +531,11 @@ elif mode == "FULL":
     _cap_out = b"".join(chunks).decode("utf-8", "replace")
     _m = re.search(r"\[cap\] captured (\d+) nodes", _cap_out)
     cap_nodes = int(_m.group(1)) if _m else None
-    B("CAPTURE-RECORD", "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)" % (ok, cap_nodes))
+    B(
+        "CAPTURE-RECORD",
+        "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)"
+        % (ok, cap_nodes),
+    )
     if not ok:
         sys.exit(3)
 
@@ -434,51 +545,217 @@ elif mode == "FULL":
     # of the same writes, NOT an extra +64 on top)
     ops_calls = len(_records)
     kvset_calls = sum(1 for c, _, _ in _records if c == "KVSET")
-    kvset_launches = kvset_calls * 2   # the 64 calls = 128 write launches, counted once
+    kvset_launches = kvset_calls * 2  # the 64 calls = 128 write launches, counted once
     launch_equiv = ops_calls - kvset_calls + kvset_launches
-    B("OPS-SEEN", "calls=%d per_step=%.1f (the leaf-level set, the call total published) + KVSET: the 64 __setitem__ calls = 128 write launches, counted once (the dot: 64 SliceUpdate + 64 SliceUpdate Prod; the Prod = the producer node of the same writes, not an extra launch; no 2:1 extra on top of the 128) -> launch_equiv=%d per_step=%.1f" % (
-        ops_calls, ops_calls / N_STEPS, launch_equiv, launch_equiv / N_STEPS))
-    B("OPS-EXPECTED", "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage=%.1f%% (the 583/583 steady state: the launch_equiv vs the [cap] counter; the 0.4%% shortfall = the one 1024-slot expansion step in the 30-step window, named)" % (
-        cap_nodes, launch_equiv / N_STEPS / cap_nodes * 100 if cap_nodes else 0.0))
+    B(
+        "OPS-SEEN",
+        "calls=%d per_step=%.1f (the leaf-level set, the call total published) + KVSET: the 64 __setitem__ calls = 128 write launches, counted once (the dot: 64 SliceUpdate + 64 SliceUpdate Prod; the Prod = the producer node of the same writes, not an extra launch; no 2:1 extra on top of the 128) -> launch_equiv=%d per_step=%.1f"
+        % (ops_calls, ops_calls / N_STEPS, launch_equiv, launch_equiv / N_STEPS),
+    )
+    B(
+        "OPS-EXPECTED",
+        "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage=%.1f%% (the 583/583 steady state: the launch_equiv vs the [cap] counter; the 0.4%% shortfall = the one 1024-slot expansion step in the 30-step window, named)"
+        % (cap_nodes, launch_equiv / N_STEPS / cap_nodes * 100 if cap_nodes else 0.0),
+    )
 
     # the per-class serialized column (the full context; the context
     # effect vs the dedicated per-class arms is published by the analysis)
     op_sum = sum(c + s for _, c, s in _records)
-    B("OP-SUM", "total=%.2f ms per_step=%.4f ms (the serialized class, the sync overhead included)" % (op_sum * 1000, op_sum * 1000 / N_STEPS))
+    B(
+        "OP-SUM",
+        "total=%.2f ms per_step=%.4f ms (the serialized class, the sync overhead included)"
+        % (op_sum * 1000, op_sum * 1000 / N_STEPS),
+    )
     class_walls = defaultdict(list)
     for cls, c, s in _records:
         class_walls[cls].append(c + s)
-    B("TABLE-START", "the per-class serialized column (the full context; the per-class work comes from the EXCLUDE arms, the DEFECT 2 fix)")
+    B(
+        "TABLE-START",
+        "the per-class serialized column (the full context; the per-class work comes from the EXCLUDE arms, the DEFECT 2 fix)",
+    )
     for cls in sorted(class_walls, key=lambda c: -sum(class_walls[c])):
         ws = class_walls[cls]
         n = len(ws)
         serialized_ms = sum(ws) * 1000 / N_STEPS
         per_call_us = (sum(ws) / n * 1e6) if n else 0.0
-        B("TABLE", "%s n_per_step=%.1f serialized=%.4f ms per_call_median=%.2f us" % (
-            cls, n / N_STEPS, serialized_ms, per_call_us))
+        B(
+            "TABLE",
+            "%s n_per_step=%.1f serialized=%.4f ms per_call_median=%.2f us"
+            % (cls, n / N_STEPS, serialized_ms, per_call_us),
+        )
     B("TABLE-DONE", "")
 
     # the label-to-class mapping (the same run, the totals reconciled)
-    B("MAPPING-START", "the label-to-class mapping (the same run: the per-class wrap counts vs the dot label counts; the totals reconciled)")
+    B(
+        "MAPPING-START",
+        "the label-to-class mapping (the same run: the per-class wrap counts vs the dot label counts; the totals reconciled)",
+    )
     dot_total = sum(c for c, _ in dot_rows)
-    B("MAPPING", "GEMM %.1f = QuantizedMatmul %d (the dot)" % (len(class_walls.get("GEMM", [])) / N_STEPS, [c for c, l in dot_rows if l == "QuantizedMatmul"][0] if any(l == "QuantizedMatmul" for _, l in dot_rows) else 0))
-    B("MAPPING", "LMHEAD_M %.1f = Matmul %d (the dot)" % (len(class_walls.get("LMHEAD_M", [])) / N_STEPS, [c for c, l in dot_rows if l == "Matmul"][0] if any(l == "Matmul" for _, l in dot_rows) else 0))
-    B("MAPPING", "LMHEAD_C %.1f = AsType %d (the dot)" % (len(class_walls.get("LMHEAD_C", [])) / N_STEPS, [c for c, l in dot_rows if l == "AsType"][0] if any(l == "AsType" for _, l in dot_rows) else 0))
-    B("MAPPING", "ATTN %.1f = ScaledDotProductAttention %d (the dot)" % (len(class_walls.get("ATTN", [])) / N_STEPS, [c for c, l in dot_rows if l == "ScaledDotProductAttention"][0] if any(l == "ScaledDotProductAttention" for _, l in dot_rows) else 0))
-    B("MAPPING", "ROPE %.1f = RoPE %d (the dot)" % (len(class_walls.get("ROPE", [])) / N_STEPS, [c for c, l in dot_rows if l == "RoPE"][0] if any(l == "RoPE" for _, l in dot_rows) else 0))
-    B("MAPPING", "RMSNORM %.1f = RMSNorm %d (the dot)" % (len(class_walls.get("RMSNORM", [])) / N_STEPS, [c for c, l in dot_rows if l == "RMSNorm"][0] if any(l == "RMSNorm" for _, l in dot_rows) else 0))
-    B("MAPPING", "ADD %.1f = Add %d (the dot)" % (len(class_walls.get("ADD", [])) / N_STEPS, [c for c, l in dot_rows if l == "Add"][0] if any(l == "Add" for _, l in dot_rows) else 0))
-    B("MAPPING", "SWIGLU %.1f = CompiledSigmoid... %d (the dot)" % (len(class_walls.get("SWIGLU", [])) / N_STEPS, [c for c, l in dot_rows if l.startswith("CompiledSigmoid")][0] if any(l.startswith("CompiledSigmoid") for _, l in dot_rows) else 0))
-    B("MAPPING", "KVSET %.1f calls = %d write launches, counted once (the dot: SliceUpdate %d + SliceUpdate Prod %d; the Prod = the producer node of the same writes, not an extra launch)" % (
-        len(class_walls.get("KVSET", [])) / N_STEPS, len(class_walls.get("KVSET", [])) / N_STEPS * 2,
-        [c for c, l in dot_rows if l == "SliceUpdate"][0] if any(l == "SliceUpdate" for _, l in dot_rows) else 0,
-        [c for c, l in dot_rows if l == "SliceUpdate Prod"][0] if any(l == "SliceUpdate Prod" for _, l in dot_rows) else 0))
-    B("MAPPING", "KVGET %.1f = Slice %d + Gather %d (the dot; the 3 Gathers = the embedding's weight/scales/biases lookups)" % (len(class_walls.get("KVGET", [])) / N_STEPS, [c for c, l in dot_rows if l == "Slice"][0] if any(l == "Slice" for _, l in dot_rows) else 0, [c for c, l in dot_rows if l == "Gather"][0] if any(l == "Gather" for _, l in dot_rows) else 0))
-    B("MAPPING", "DEQUANT %.1f = Quantize %d (the dot)" % (len(class_walls.get("DEQUANT", [])) / N_STEPS, [c for c, l in dot_rows if l == "Quantize"][0] if any(l == "Quantize" for _, l in dot_rows) else 0))
-    NO_LAUNCH = {"Transpose", "Reshape", "Split", "Broadcast", "Squeeze", "Flatten", "Unflatten"}
+    B(
+        "MAPPING",
+        "GEMM %.1f = QuantizedMatmul %d (the dot)"
+        % (
+            len(class_walls.get("GEMM", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "QuantizedMatmul"][0]
+                if any(l == "QuantizedMatmul" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "LMHEAD_M %.1f = Matmul %d (the dot)"
+        % (
+            len(class_walls.get("LMHEAD_M", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "Matmul"][0]
+                if any(l == "Matmul" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "LMHEAD_C %.1f = AsType %d (the dot)"
+        % (
+            len(class_walls.get("LMHEAD_C", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "AsType"][0]
+                if any(l == "AsType" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "ATTN %.1f = ScaledDotProductAttention %d (the dot)"
+        % (
+            len(class_walls.get("ATTN", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "ScaledDotProductAttention"][0]
+                if any(l == "ScaledDotProductAttention" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "ROPE %.1f = RoPE %d (the dot)"
+        % (
+            len(class_walls.get("ROPE", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "RoPE"][0]
+                if any(l == "RoPE" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "RMSNORM %.1f = RMSNorm %d (the dot)"
+        % (
+            len(class_walls.get("RMSNORM", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "RMSNorm"][0]
+                if any(l == "RMSNorm" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "ADD %.1f = Add %d (the dot)"
+        % (
+            len(class_walls.get("ADD", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "Add"][0]
+                if any(l == "Add" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "SWIGLU %.1f = CompiledSigmoid... %d (the dot)"
+        % (
+            len(class_walls.get("SWIGLU", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l.startswith("CompiledSigmoid")][0]
+                if any(l.startswith("CompiledSigmoid") for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "KVSET %.1f calls = %d write launches, counted once (the dot: SliceUpdate %d + SliceUpdate Prod %d; the Prod = the producer node of the same writes, not an extra launch)"
+        % (
+            len(class_walls.get("KVSET", [])) / N_STEPS,
+            len(class_walls.get("KVSET", [])) / N_STEPS * 2,
+            (
+                [c for c, l in dot_rows if l == "SliceUpdate"][0]
+                if any(l == "SliceUpdate" for _, l in dot_rows)
+                else 0
+            ),
+            (
+                [c for c, l in dot_rows if l == "SliceUpdate Prod"][0]
+                if any(l == "SliceUpdate Prod" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "KVGET %.1f = Slice %d + Gather %d (the dot; the 3 Gathers = the embedding's weight/scales/biases lookups)"
+        % (
+            len(class_walls.get("KVGET", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "Slice"][0]
+                if any(l == "Slice" for _, l in dot_rows)
+                else 0
+            ),
+            (
+                [c for c, l in dot_rows if l == "Gather"][0]
+                if any(l == "Gather" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    B(
+        "MAPPING",
+        "DEQUANT %.1f = Quantize %d (the dot)"
+        % (
+            len(class_walls.get("DEQUANT", [])) / N_STEPS,
+            (
+                [c for c, l in dot_rows if l == "Quantize"][0]
+                if any(l == "Quantize" for _, l in dot_rows)
+                else 0
+            ),
+        ),
+    )
+    NO_LAUNCH = {
+        "Transpose",
+        "Reshape",
+        "Split",
+        "Broadcast",
+        "Squeeze",
+        "Flatten",
+        "Unflatten",
+    }
     no_launch_total = sum(c for c, l in dot_rows if l in NO_LAUNCH)
-    B("MAPPING-DONE", "call_total=%.1f/step + the KVSET 64 calls = 128 write launches, counted once (the dot's 64+64; no extra +64 for the Prod) = launch_equiv=%.1f/step vs dot_launch_class=%d (dot_total=%d - no_launch=%d) vs [cap]=%s (the reconciliation: the 583/583 steady state)" % (
-        ops_calls / N_STEPS, launch_equiv / N_STEPS, dot_total - no_launch_total, dot_total, no_launch_total, cap_nodes))
+    B(
+        "MAPPING-DONE",
+        "call_total=%.1f/step + the KVSET 64 calls = 128 write launches, counted once (the dot's 64+64; no extra +64 for the Prod) = launch_equiv=%.1f/step vs dot_launch_class=%d (dot_total=%d - no_launch=%d) vs [cap]=%s (the reconciliation: the 583/583 steady state)"
+        % (
+            ops_calls / N_STEPS,
+            launch_equiv / N_STEPS,
+            dot_total - no_launch_total,
+            dot_total,
+            no_launch_total,
+            cap_nodes,
+        ),
+    )
     B("12-DONE", "")
 else:
     raise SystemExit("unknown mode %s" % mode)

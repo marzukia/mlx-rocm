@@ -43,7 +43,9 @@ rebuild-every-eval path being "a net loss" - that comment describes a
 different mechanism; the build-once capture/replay has never been run.
 The test answers, not the comment.
 """
+
 import os, sys, time, hashlib
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -54,10 +56,12 @@ model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 mode = sys.argv[3]  # "base" or "capture"
 N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 256
-CAP = (mode == "capture")
+CAP = mode == "capture"
 mr = None
 if CAP:
-    from mlx.core import rocm as mr  # the binding is a submodule of mlx.core (init_rocm in mlx.cpp), not a top-level module
+    from mlx.core import (
+        rocm as mr,
+    )  # the binding is a submodule of mlx.core (init_rocm in mlx.cpp), not a top-level module
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
@@ -65,12 +69,17 @@ ids = R.encode(tok, text, chat=True)
 L = len(ids)
 print("P132-PROMPT-TOKS %d mode=%s" % (L, mode), flush=True)
 
-from mlx_lm.generate import make_prompt_cache  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
+from mlx_lm.generate import (
+    make_prompt_cache,
+)  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
+
 cache = make_prompt_cache(model, max_kv_size=None)
 
 # the prefill (outside the timed region; the KV cache + the prefill
 # intermediates in the NORMAL pool - the arena arms AFTER the prefill, the a4 fix)
-logits = model(mx.array([ids]), cache=cache)  # ids is a list (R.encode returns tokenizer.encode([text])[0]); [ids] = the batch dim
+logits = model(
+    mx.array([ids]), cache=cache
+)  # ids is a list (R.encode returns tokenizer.encode([text])[0]); [ids] = the batch dim
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 if CAP:
@@ -105,9 +114,15 @@ for i in range(N_STEPS):
             if not ok:
                 print("P132-CAPTURE-RECORD-FAIL", flush=True)
             record_logits = logits
-            print("P132-RECORD-STEP high_water=%d (the floor + D; D = this - the FLOOR-FROZEN value)" % mr.decode_arena_high_water(), flush=True)
+            print(
+                "P132-RECORD-STEP high_water=%d (the floor + D; D = this - the FLOOR-FROZEN value)"
+                % mr.decode_arena_high_water(),
+                flush=True,
+            )
         else:
-            mx.array([[cur]])  # the token-id (arena, the same fixed address - the injection)
+            mx.array(
+                [[cur]]
+            )  # the token-id (arena, the same fixed address - the injection)
             ok = mr.decode_capture_replay(0)
             if not ok:
                 print("P132-CAPTURE-REPLAY-FAIL", flush=True)
@@ -125,11 +140,17 @@ for i in range(N_STEPS):
 w = walls[1:] if CAP else walls
 wmed = sorted(w)[len(w) // 2]
 wmean = sum(w) / len(w)
-print("P132-DECODE-WALL %s: med=%.4f ms/step (%.2f tok/s), mean=%.4f ms/step, n=%d" % (
-    mode, wmed * 1000, 1000 / (wmed * 1000), wmean * 1000, len(w)), flush=True)
+print(
+    "P132-DECODE-WALL %s: med=%.4f ms/step (%.2f tok/s), mean=%.4f ms/step, n=%d"
+    % (mode, wmed * 1000, 1000 / (wmed * 1000), wmean * 1000, len(w)),
+    flush=True,
+)
 if CAP:
-    print("P132-ARENA high_water=%d overflowed=%s" % (
-        mr.decode_arena_high_water(), mr.decode_arena_overflowed()), flush=True)
+    print(
+        "P132-ARENA high_water=%d overflowed=%s"
+        % (mr.decode_arena_high_water(), mr.decode_arena_overflowed()),
+        flush=True,
+    )
 s = ",".join(map(str, stream))
 print("P132-STREAM-SHA %s" % hashlib.sha256(s.encode()).hexdigest()[:16], flush=True)
 print("P132-STREAM-HEAD %s" % " ".join(map(str, stream[:32])), flush=True)

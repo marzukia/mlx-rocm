@@ -35,14 +35,20 @@ measure (the markers, the launcher's post-run count) are enough; the
 wheel's atexit dumps are the counters, the P1B bank's dump the
 baseline (the dequant cache is ON: the working-set class is retained,
 as always)."""
+
 import os, sys, time, json, functools
+
 os.chdir(os.environ.get("P3J_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
 from mlx_lm.generate import (
-    generate_step, greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START, generation_stream,
+    generate_step,
+    greedy_sampler,
+    make_prompt_cache,
+    maybe_quantize_kv_cache,
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"
@@ -54,15 +60,20 @@ CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
 print("P3J PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
 quantize_cache_fn = functools.partial(
-    maybe_quantize_kv_cache, quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
-    kv_group_size=64, kv_bits=None)
+    maybe_quantize_kv_cache,
+    quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
+    kv_group_size=64,
+    kv_bits=None,
+)
 
 out = mx.array(ids, dtype=mx.int32)
+
 
 def mem_probe():
     # the allocator state per measure (the audit's free addition; the
     # top-level, non-deprecated getters)
     return (mx.get_active_memory(), mx.get_peak_memory(), mx.get_cache_memory())
+
 
 def region_wall(m):
     # the battery's exact timed region (run.py:463-468), byte-identical
@@ -70,12 +81,14 @@ def region_wall(m):
     R.identity_run(m, tok, ids, 1)
     return time.perf_counter() - t0
 
+
 def full_n(m, n):
     # the interleaved full N-token generation (the driver's own call),
     # wall-timed - the real generation
     t0 = time.perf_counter()
     R.identity_run(m, tok, ids, n)
     return time.perf_counter() - t0
+
 
 def instrumented_region(m):
     # the P1B instrument, byte-identical (the stream-context fix: the
@@ -91,7 +104,7 @@ def instrumented_region(m):
         mx.clear_cache()
         t_chunk = time.perf_counter() - t0
         t1 = time.perf_counter()
-        logits = m(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        logits = m(out[CHUNK : CHUNK + 1][None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
         y = greedy_sampler(logprobs)
@@ -101,7 +114,8 @@ def instrumented_region(m):
         next_logits = m(y[None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-            next_logits[:, -1, :], keepdims=True)
+            next_logits[:, -1, :], keepdims=True
+        )
         next_y = greedy_sampler(next_logprobs)
         mx.async_eval(next_y, next_logprobs)
         t_decode1 = time.perf_counter() - t2
@@ -113,6 +127,7 @@ def instrumented_region(m):
         t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
 
+
 # the P1B warmup, byte-identical (the 2x512 streams + the 8x region
 # warmups + the 8x instrumented warmups)
 id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
@@ -123,12 +138,17 @@ for i in range(8):
 for i in range(8):
     instrumented_region(model)
 print("P3J-WARMUP-DONE", flush=True)
-print("P3J-POOL-RELEASE-CALL mx.clear_cache() (the allocator's cached-buffer release - the pool release; the wheel exposes it, stated)", flush=True)
+print(
+    "P3J-POOL-RELEASE-CALL mx.clear_cache() (the allocator's cached-buffer release - the pool release; the wheel exposes it, stated)",
+    flush=True,
+)
 
 OUTDIR = os.environ.get("P3J_OUT", "/tmp/p3j_a1")
 
+
 def med3(xs):
     return sorted(xs)[1]
+
 
 def record_arm(arm, n, fs, rs, rems, mems, pieces, region_only=False):
     record = {
@@ -158,9 +178,23 @@ def record_arm(arm, n, fs, rs, rems, mems, pieces, region_only=False):
     path = os.path.join(OUTDIR, "%s.json" % arm)
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
-    print("P3J-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%s file=%s" % (
-        arm, n, med3(fs) if fs else 0.0, med3(rs) * 1000,
-        ("N-A (region-only arm)" if region_only else "%.4f ms" % (med3(rems) * 1000)), path), flush=True)
+    print(
+        "P3J-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%s file=%s"
+        % (
+            arm,
+            n,
+            med3(fs) if fs else 0.0,
+            med3(rs) * 1000,
+            (
+                "N-A (region-only arm)"
+                if region_only
+                else "%.4f ms" % (med3(rems) * 1000)
+            ),
+            path,
+        ),
+        flush=True,
+    )
+
 
 # arm (1) the polluted control (the internal validity check: expect the
 # +12 ms class; if it does not reproduce the pollution, the run is void)
@@ -176,8 +210,11 @@ for i in range(3):
     rems.append(r - (c + s + sy))
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
-    print("P3J-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f" % (
-        i, act / 1e9, pk / 1e9, ch / 1e9), flush=True)
+    print(
+        "P3J-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        % (i, act / 1e9, pk / 1e9, ch / 1e9),
+        flush=True,
+    )
 record_arm("polluted_N2", 2, fs, rs, rems, mems, pieces)
 
 # arm (2) free and reload: after the prior work, delete A, load ONE
@@ -195,8 +232,11 @@ for i in range(3):
     rems.append(r - (c + s + sy))
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
-    print("P3J-MEASURE-END freereload N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f" % (
-        i, act / 1e9, pk / 1e9, ch / 1e9), flush=True)
+    print(
+        "P3J-MEASURE-END freereload N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        % (i, act / 1e9, pk / 1e9, ch / 1e9),
+        flush=True,
+    )
 record_arm("freereload_N2", 2, [fw, fw, fw], rs, rems, mems, pieces)
 
 # arm (3) free, reload, and a pool release: same as (2) plus an
@@ -207,7 +247,10 @@ model_c, _, _ = R.load_engine(model_src)  # the fresh instance (one resident)
 t0 = time.perf_counter()
 mx.clear_cache()  # the pool release (the named call, shown executing)
 release_wall = time.perf_counter() - t0
-print("P3J-POOL-RELEASE wall=%.5f s (mx.clear_cache() executed)" % release_wall, flush=True)
+print(
+    "P3J-POOL-RELEASE wall=%.5f s (mx.clear_cache() executed)" % release_wall,
+    flush=True,
+)
 fs, rs, rems, mems, pieces = [], [], [], [], []
 for i in range(3):
     print("P3J-MEASURE-START freereloadrelease N=2 i=%d" % i, flush=True)
@@ -218,7 +261,10 @@ for i in range(3):
     rems.append(r - (c + s + sy))
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
-    print("P3J-MEASURE-END freereloadrelease N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f" % (
-        i, act / 1e9, pk / 1e9, ch / 1e9), flush=True)
+    print(
+        "P3J-MEASURE-END freereloadrelease N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        % (i, act / 1e9, pk / 1e9, ch / 1e9),
+        flush=True,
+    )
 record_arm("freereloadrelease_N2", 2, [fw, fw, fw], rs, rems, mems, pieces)
 print("P3J-DONE", flush=True)

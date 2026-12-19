@@ -28,14 +28,20 @@ the remaining candidate is the generator/queue teardown and the
 discriminator is a volume ladder (interleave 64 / 256 / 512-token
 generations and report whether the remainder scales with prior volume)
 - bring that design before running it."""
+
 import os, sys, time, functools
+
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
 from mlx_lm.generate import (
-    generate_step, greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START, generation_stream,
+    generate_step,
+    greedy_sampler,
+    make_prompt_cache,
+    maybe_quantize_kv_cache,
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"
@@ -47,16 +53,21 @@ CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
 print("P3E PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
 quantize_cache_fn = functools.partial(
-    maybe_quantize_kv_cache, quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
-    kv_group_size=64, kv_bits=None)
+    maybe_quantize_kv_cache,
+    quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
+    kv_group_size=64,
+    kv_bits=None,
+)
 
 out = mx.array(ids, dtype=mx.int32)
+
 
 def region_wall():
     # the battery's exact timed region (run.py:463-468)
     t0 = time.perf_counter()
     R.identity_run(model, tok, ids, 1)
     return time.perf_counter() - t0
+
 
 def alloc_free_like_generation():
     # the allocation+free of the same volume + the same shape classes
@@ -77,6 +88,7 @@ def alloc_free_like_generation():
     mx.eval()
     return time.perf_counter() - t0
 
+
 def instrumented_region():
     # the P1B instrument, byte-identical (the stream-context fix: the
     # model calls run in the battery's generation_stream context - the
@@ -91,7 +103,7 @@ def instrumented_region():
         mx.clear_cache()
         t_chunk = time.perf_counter() - t0
         t1 = time.perf_counter()
-        logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        logits = model(out[CHUNK : CHUNK + 1][None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
         y = greedy_sampler(logprobs)
@@ -101,7 +113,8 @@ def instrumented_region():
         next_logits = model(y[None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-            next_logits[:, -1, :], keepdims=True)
+            next_logits[:, -1, :], keepdims=True
+        )
         next_y = greedy_sampler(next_logprobs)
         mx.async_eval(next_y, next_logprobs)
         t_decode1 = time.perf_counter() - t2
@@ -112,6 +125,7 @@ def instrumented_region():
         mx.eval(next_y)
         t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
+
 
 # the P1B warmup, byte-identical (the 2x512 streams + the 8x region
 # warmups + the 8x instrumented warmups)
@@ -132,7 +146,11 @@ for i in range(3):
     r = region_wall()
     rs.append(r)
     aws.append(aw)
-print("P3E-REGION (the P3d structure + the interleaved alloc/free, med3) W=%.4f ms (P1B: 148.82; P3d interleaved: 173.57; the uninstrumented driver P2: 173.1)" % (sorted(rs)[1] * 1000), flush=True)
+print(
+    "P3E-REGION (the P3d structure + the interleaved alloc/free, med3) W=%.4f ms (P1B: 148.82; P3d interleaved: 173.57; the uninstrumented driver P2: 173.1)"
+    % (sorted(rs)[1] * 1000),
+    flush=True,
+)
 print("P3E-ALLOCFREE-WALLS %s" % ["%.4f" % w for w in aws], flush=True)
 
 # the per-measure lines (the P3d lines, verbatim + the interleaved
@@ -141,10 +159,22 @@ for k in range(3):
     c, s, d1, sy, res = instrumented_region()
     aw = alloc_free_like_generation()
     r = region_wall()
-    print("P3E-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f allocfree_wall=%.4f" % (
-        k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000,
-        r * 1000, (c + s + sy) * 1000,
-        r * 1000 - (c + s + sy) * 1000, aw), flush=True)
+    print(
+        "P3E-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f allocfree_wall=%.4f"
+        % (
+            k,
+            c * 1000,
+            s * 1000,
+            d1 * 1000,
+            sy * 1000,
+            res * 1000,
+            r * 1000,
+            (c + s + sy) * 1000,
+            r * 1000 - (c + s + sy) * 1000,
+            aw,
+        ),
+        flush=True,
+    )
 
 # the med3 pieces (the P3d structure, byte-identical - no region measures)
 _c, _s, _d1, _sy, _res = [], [], [], [], []
@@ -161,7 +191,17 @@ W_decode1 = sorted(_d1)[1]
 W_sync = sorted(_sy)[1]
 W_residue = sorted(_res)[1]
 remainder = sorted(rs)[1] - (W_chunk + W_step + W_sync)
-print("P3E-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f (the P1B bank's dump is the counter baseline; the atexit dumps in this log are the P3e counters)" % (
-    W_chunk * 1000, W_step * 1000, W_decode1 * 1000, W_sync * 1000,
-    W_residue * 1000, (W_chunk + W_step + W_sync) * 1000, remainder * 1000), flush=True)
+print(
+    "P3E-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f (the P1B bank's dump is the counter baseline; the atexit dumps in this log are the P3e counters)"
+    % (
+        W_chunk * 1000,
+        W_step * 1000,
+        W_decode1 * 1000,
+        W_sync * 1000,
+        W_residue * 1000,
+        (W_chunk + W_step + W_sync) * 1000,
+        remainder * 1000,
+    ),
+    flush=True,
+)
 print("P3E-DONE", flush=True)

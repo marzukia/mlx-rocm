@@ -42,7 +42,9 @@ import weakref
 import mlx.core as mx
 import mlx.nn as nn
 
-_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+_state = (
+    {}
+)  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
 
 
 def _sweep_state():

@@ -27,6 +27,7 @@ Same discipline as always: one result file per measure (the per-run json,
 the H1 unique file), the launcher committed before the first run, the
 wheel + lib digest in the log (the driver's own wheel_stamp), nohup, and
 machine time from the launcher's own START/DONE lines."""
+
 import json
 import os
 import sys
@@ -79,8 +80,15 @@ def region_wall():
 # gate1 (set_pin=False, as the driver)
 R.identity_run(model, tok, id128_prompt, 512)
 R.identity_run(model, tok, full_ids, 512)
-R.gate1(model, tok, model_id, 512, set_pin=False, chat=True,
-        lengths={"id128": 128, "idfull": None})
+R.gate1(
+    model,
+    tok,
+    model_id,
+    512,
+    set_pin=False,
+    chat=True,
+    lengths={"id128": 128, "idfull": None},
+)
 
 # the driver's EXACT gate2 loop (run.py:461-490): the 1x8 warmup + the
 # 3x [region(1), full(512)] alternation, with ONE explicit full drain
@@ -93,33 +101,51 @@ for i in range(3):
     f0 = time.perf_counter()
     R.identity_run(model, tok, full_ids, 512)
     fw = time.perf_counter() - f0
-    measures.append({
-        "i": i,
-        "drain_ms": round(d * 1000, 4),
-        "region_ms": round(r * 1000, 4),
-        "full_wall_s": round(fw, 4),
-    })
-    print("P3B-MEASURE-%d drain=%.4f region=%.4f | full_wall=%.4f" % (
-        i, d * 1000, r * 1000, fw), flush=True)
+    measures.append(
+        {
+            "i": i,
+            "drain_ms": round(d * 1000, 4),
+            "region_ms": round(r * 1000, 4),
+            "full_wall_s": round(fw, 4),
+        }
+    )
+    print(
+        "P3B-MEASURE-%d drain=%.4f region=%.4f | full_wall=%.4f"
+        % (i, d * 1000, r * 1000, fw),
+        flush=True,
+    )
 
 W_region = sorted(m["region_ms"] for m in measures)[1]
 W_drain = sorted(m["drain_ms"] for m in measures)[1]
-print("P3B-REGION (the driver's own region, the drain explicit, med3) W=%.4f ms (the uninstrumented driver P2: 173.1; P3 in-driver with instrumentation: 149.50)" % W_region, flush=True)
-print("P3B-DRAIN med3=%.4f ms (the per-measure: %s) (the pre-registered read: (a) the region ~151-156 + the drain ~11-22 ms = the contamination; (b) the region ~173 + the drain explicit = the backlog is not the cause, the 22 ms is inside the region itself, P3's piece table carries the target)" % (
-    W_drain, [m["drain_ms"] for m in measures]), flush=True)
+print(
+    "P3B-REGION (the driver's own region, the drain explicit, med3) W=%.4f ms (the uninstrumented driver P2: 173.1; P3 in-driver with instrumentation: 149.50)"
+    % W_region,
+    flush=True,
+)
+print(
+    "P3B-DRAIN med3=%.4f ms (the per-measure: %s) (the pre-registered read: (a) the region ~151-156 + the drain ~11-22 ms = the contamination; (b) the region ~173 + the drain explicit = the backlog is not the cause, the 22 ms is inside the region itself, P3's piece table carries the target)"
+    % (W_drain, [m["drain_ms"] for m in measures]),
+    flush=True,
+)
 print("P3B-FULL-WALLS %s" % [m["full_wall_s"] for m in measures], flush=True)
 
 # the per-run json (the H1 fix: the unique file, no clobber) + the binary
 # stamp (the driver's own wheel_stamp: the wheel + the libmlx md5 + the
 # repo commit/dirty state)
 stamp = BD.wheel_stamp(root)
-json.dump({
-    "model_id": model_id, "load_s": round(load_s, 1), "stamp": stamp,
-    "measures": measures,
-    "region_med3_ms": W_region,
-    "drain_med3_ms": W_drain,
-    "pre_walls_ms": [m["region_ms"] for m in measures],
-    "drain_walls_ms": [m["drain_ms"] for m in measures],
-    "full_walls_s": [m["full_wall_s"] for m in measures],
-}, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
+json.dump(
+    {
+        "model_id": model_id,
+        "load_s": round(load_s, 1),
+        "stamp": stamp,
+        "measures": measures,
+        "region_med3_ms": W_region,
+        "drain_med3_ms": W_drain,
+        "pre_walls_ms": [m["region_ms"] for m in measures],
+        "drain_walls_ms": [m["drain_ms"] for m in measures],
+        "full_walls_s": [m["full_wall_s"] for m in measures],
+    },
+    open(os.path.join(out_dir, run_tag + ".json"), "w"),
+    indent=1,
+)
 print("P3B-DONE", flush=True)

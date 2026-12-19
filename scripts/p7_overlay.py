@@ -22,6 +22,7 @@ the _step call's input_tokens[None] form is NOT the anchor).
 Usage: p7_overlay.py <venv_python> [generate.py path override]
 Prints: P7-OVERLAY-START, the venv, the wheel version, the md5
 before/after, the anchor check, P7-OVERLAY-DONE."""
+
 import hashlib
 import importlib.metadata as m
 import os
@@ -59,8 +60,13 @@ def main():
         sys.exit(2)
     venv_py = sys.argv[1]
     venv_dir = os.path.dirname(os.path.dirname(os.path.abspath(venv_py)))
-    gen = sys.argv[2] if len(sys.argv) > 2 else os.path.join(
-        venv_dir, "lib", "python3.14", "site-packages", "mlx_lm", "generate.py")
+    gen = (
+        sys.argv[2]
+        if len(sys.argv) > 2
+        else os.path.join(
+            venv_dir, "lib", "python3.14", "site-packages", "mlx_lm", "generate.py"
+        )
+    )
     print("P7-OVERLAY-START %s" % __import__("time").strftime("%H:%M:%S"))
     print("P7-OVERLAY-VENV %s" % venv_dir)
     print("P7-OVERLAY-WHEEL %s" % m.version("mlx"))
@@ -71,18 +77,27 @@ def main():
     md5_before = _md5(gen)
     print("P7-OVERLAY-GENMD5-BEFORE %s" % md5_before)
     if MARKER in src:
-        print("P7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)")
+        print(
+            "P7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)"
+        )
         print("P7-OVERLAY-DONE")
         return
     if ANCHOR not in src:
-        print("P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is %s)" % gen)
+        print(
+            "P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is %s)"
+            % gen
+        )
         sys.exit(1)
     if "import os" not in src.split("def ")[0]:
         # the import block (the top of the file): add `import os` after `import json`
         if "import json\nimport sys" in src:
-            src = src.replace("import json\nimport sys", "import json\nimport os\nimport sys", 1)
+            src = src.replace(
+                "import json\nimport sys", "import json\nimport os\nimport sys", 1
+            )
         else:
-            print("P7-OVERLAY-ABORT no import anchor for `import os` (the top block changed)")
+            print(
+                "P7-OVERLAY-ABORT no import anchor for `import os` (the top block changed)"
+            )
             sys.exit(1)
         print("P7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)")
     src = src.replace(ANCHOR, INJECT + ANCHOR, 1)
@@ -91,6 +106,7 @@ def main():
     print("P7-OVERLAY-GENMD5-AFTER %s" % md5_after)
     # the syntax check (a broken generate.py bricks the whole venv)
     import py_compile
+
     py_compile.compile(gen, doraise=True)
     print("P7-OVERLAY-SYNTAX-OK")
     print("P7-OVERLAY-DONE")

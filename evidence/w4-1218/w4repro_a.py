@@ -4,7 +4,9 @@ battery conditions (the 128-token closed-chat vector, 512 gen tokens, the
 harness gate1 path, the battery's load_engine). Two fresh identity runs
 for the determinism check; the idfull leg is the control (it matches the
 pin on the same build). The break content: pin[7] vs got[7], decoded."""
+
 import json, sys, os
+
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
 import run as R
@@ -18,18 +20,27 @@ pin = json.loads((R.PINS / "gemma-4-e4b.id128.json").read_text())
 pint = pin["tokens"]
 pinf = json.loads((R.PINS / "gemma-4-e4b.idfull.json").read_text())
 
+
 def first_div(a, b):
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
             return i
     return min(len(a), len(b))
 
+
 for run in range(2):
     stream = R.identity_run(model, tok, id128_prompt, 512)
     d = first_div(pint, stream)
     print(
         "REPRO-A run%d: stream_n=%d pin_n=%d first_div=%d pin7=%s got7=%s"
-        % (run, len(stream), len(pint), d, pint[7], stream[7] if 7 < len(stream) else None),
+        % (
+            run,
+            len(stream),
+            len(pint),
+            d,
+            pint[7],
+            stream[7] if 7 < len(stream) else None,
+        ),
         flush=True,
     )
     try:
@@ -53,5 +64,9 @@ print(
     % (len(stream_f), len(pinf["tokens"]), d_f, pinf["tokens"] == stream_f),
     flush=True,
 )
-print("REPRO-A pin provenance: %s" % json.dumps({k: v for k, v in pin.items() if k != "tokens"}), flush=True)
+print(
+    "REPRO-A pin provenance: %s"
+    % json.dumps({k: v for k, v in pin.items() if k != "tokens"}),
+    flush=True,
+)
 print("REPRO-A-DONE", flush=True)

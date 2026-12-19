@@ -4,8 +4,10 @@ on d0af30e - one load, 10 x (id128 + idfull) identity runs; per run: the
 stream sha256 + the words-check state (match/mismatch vs the stored pin,
 the first-div position). Acceptance: 10/10 bit-identical AND matching
 the pin, else the face is UNJUDGED."""
+
 import json, sys, os, hashlib
 import importlib.metadata as m
+
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
 import run as R
@@ -17,25 +19,29 @@ id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
 pin128 = json.loads((R.PINS / "llama32-3b.id128.json").read_text())["tokens"]
 pinfull = json.loads((R.PINS / "llama32-3b.idfull.json").read_text())["tokens"]
 
+
 def first_div(a, b):
     for i, (x, y) in enumerate(zip(a, b)):
         if x != y:
             return i
     return min(len(a), len(b))
 
+
 runs = []
 for i in range(10):
     s128 = R.identity_run(model, tok, id128_prompt, 512)
     sfull = R.identity_run(model, tok, full_ids, 512)
-    runs.append({
-        "run": i,
-        "id128_sha": hashlib.sha256(json.dumps(s128).encode()).hexdigest()[:16],
-        "idfull_sha": hashlib.sha256(json.dumps(sfull).encode()).hexdigest()[:16],
-        "id128_match_pin": pin128 == s128,
-        "id128_first_div": first_div(pin128, s128),
-        "idfull_match_pin": pinfull == sfull,
-        "idfull_first_div": first_div(pinfull, sfull),
-    })
+    runs.append(
+        {
+            "run": i,
+            "id128_sha": hashlib.sha256(json.dumps(s128).encode()).hexdigest()[:16],
+            "idfull_sha": hashlib.sha256(json.dumps(sfull).encode()).hexdigest()[:16],
+            "id128_match_pin": pin128 == s128,
+            "id128_first_div": first_div(pin128, s128),
+            "idfull_match_pin": pinfull == sfull,
+            "idfull_first_div": first_div(pinfull, sfull),
+        }
+    )
     print("BFIX-E1-STATE %s" % json.dumps(runs[-1]), flush=True)
 rec = {"model_id": "llama32-3b", "wheel": m.version("mlx"), "runs": runs}
 json.dump(rec, open("/tmp/bfix/e1b.json", "w"), indent=1)

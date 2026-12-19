@@ -14,8 +14,10 @@ either wall). The med + the mean are reported per class (the build wall,
 the eval wall). The op count is expected constant per step (the same
 graph shape every decode step).
 """
+
 import os, sys, time, hashlib, re
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -27,9 +29,15 @@ prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 DOTFILE = "/tmp/r6a_graph_%d.dot" % os.getpid()
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 B("0-START", "steps=%d" % N_STEPS)
 
@@ -74,9 +82,19 @@ bmed = sorted(build_walls)[len(build_walls) // 2]
 emed = sorted(eval_walls)[len(eval_walls) // 2]
 bmean = sum(build_walls) / len(build_walls)
 emean = sum(eval_walls) / len(eval_walls)
-B("10-BUILD-WALL", "med=%.4f ms/step mean=%.4f n=%d" % (bmed * 1000, bmean * 1000, len(build_walls)))
-B("11-EVAL-WALL", "med=%.4f ms/step mean=%.4f n=%d" % (emed * 1000, emean * 1000, len(eval_walls)))
-B("12-OP-COUNT", "min=%d max=%d const=%s" % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"))
+B(
+    "10-BUILD-WALL",
+    "med=%.4f ms/step mean=%.4f n=%d" % (bmed * 1000, bmean * 1000, len(build_walls)),
+)
+B(
+    "11-EVAL-WALL",
+    "med=%.4f ms/step mean=%.4f n=%d" % (emed * 1000, emean * 1000, len(eval_walls)),
+)
+B(
+    "12-OP-COUNT",
+    "min=%d max=%d const=%s"
+    % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"),
+)
 B("13-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
 B("14-STREAM-HEAD", " ".join(map(str, stream[:16])))
 B("15-DONE", "")

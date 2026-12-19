@@ -18,6 +18,7 @@ atexit dump ([rocm-alloc-stats] active_cache_peak).
 
 argv: model_id model_src out_dir [run_tag]
 """
+
 import hashlib
 import importlib.metadata as m
 import json
@@ -39,6 +40,7 @@ def wheel_stamp(repo_dir):
     so = None
     try:
         import mlx
+
         # mlx is a namespace-style package in this build (mlx.__file__ is
         # None): the package dir is __path__[0].
         so = os.path.join(mlx.__path__[0], "lib", "libmlx.so")
@@ -50,16 +52,25 @@ def wheel_stamp(repo_dir):
             md5 = hashlib.md5(f.read()).hexdigest()
     commit = "unknown"
     try:
-        c = subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=repo_dir
-        ).decode().strip()
-        d = subprocess.check_output(
-            ["git", "status", "--porcelain"], cwd=repo_dir
-        ).decode().strip()
+        c = (
+            subprocess.check_output(
+                ["git", "rev-parse", "--short", "HEAD"], cwd=repo_dir
+            )
+            .decode()
+            .strip()
+        )
+        d = (
+            subprocess.check_output(["git", "status", "--porcelain"], cwd=repo_dir)
+            .decode()
+            .strip()
+        )
         # The instrument itself (this file) is not a tree change: the g2
         # arm places the driver into the 08eb49e7 tree.
-        lines = [l for l in d.splitlines()
-                 if not l.split()[-1] == "harness/battery_driver.py"]
+        lines = [
+            l
+            for l in d.splitlines()
+            if not l.split()[-1] == "harness/battery_driver.py"
+        ]
         commit = c + ("+dirty" if lines else "+clean")
     except Exception:
         pass
@@ -70,6 +81,7 @@ def wheel_stamp(repo_dir):
     gen = None
     try:
         import mlx_lm
+
         gen = os.path.join(os.path.dirname(mlx_lm.__file__), "generate.py")
     except Exception:
         pass
@@ -77,8 +89,7 @@ def wheel_stamp(repo_dir):
     if gen and os.path.exists(gen):
         with open(gen, "rb") as f:
             genmd5 = hashlib.md5(f.read()).hexdigest()
-    return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit,
-            "genmd5": genmd5}
+    return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit, "genmd5": genmd5}
 
 
 def _g1verdict(g1, length):
@@ -87,8 +98,7 @@ def _g1verdict(g1, length):
         return "absent"
     if row["identity"] == "match":
         return "match"
-    div = [f for f in row["failures"]
-           if "diverged from pin at position" in f]
+    div = [f for f in row["failures"] if "diverged from pin at position" in f]
     if div:
         return "div@" + div[0].rsplit("position ", 1)[1]
     return row["identity"]
@@ -116,8 +126,15 @@ def main():
         "id128": R.identity_run(model, tok, id128_prompt, 512),
         "idfull": R.identity_run(model, tok, full_ids, 512),
     }
-    g1 = R.gate1(model, tok, model_id, 512, set_pin=False, chat=True,
-                 lengths={"id128": 128, "idfull": None})
+    g1 = R.gate1(
+        model,
+        tok,
+        model_id,
+        512,
+        set_pin=False,
+        chat=True,
+        lengths={"id128": 128, "idfull": None},
+    )
     g2 = R.gate2(model, tok, model_id, full_ids, 512, 3)
     r3 = R.gate3(model, tok, entry, g.get("scenario_max_tokens", 1024), md)
     stamp = wheel_stamp(root)
@@ -128,9 +145,20 @@ def main():
         "stamp": stamp,
         "streams": streams,
         "gate1": g1,
-        "gate2": {k: g2[k] for k in ("prefill_tokens", "prefill_tok_s", "decode_tok_s",
-                "ms_per_step", "prefill_walls", "full_walls", "ok",
-                "baseline_state") if k in g2},
+        "gate2": {
+            k: g2[k]
+            for k in (
+                "prefill_tokens",
+                "prefill_tok_s",
+                "decode_tok_s",
+                "ms_per_step",
+                "prefill_walls",
+                "full_walls",
+                "ok",
+                "baseline_state",
+            )
+            if k in g2
+        },
         "gate3": r3,
     }
     # The per-run json (H1 i): a unique file per run - the clobber class
@@ -138,15 +166,26 @@ def main():
     json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
     # The per-run stdout line (H1 ii + iii): the digests + the identity
     # verdict + the binary stamp.
-    print("BATTERY-RUN %s wheel=%s libmlx_md5=%s genmd5=%s commit=%s id128_sha=%s "
-          "idfull_sha=%s gate1_id128=%s gate1_idfull=%s prefill=%s tok/s "
-          "decode=%s tok/s load_s=%s" % (
-              run_tag, stamp["wheel"], stamp["wheel_md5"], stamp["genmd5"],
-              stamp["build_fingerprint"],
-              _digest(streams["id128"]), _digest(streams["idfull"]),
-              _g1verdict(g1, "id128"), _g1verdict(g1, "idfull"),
-              g2["prefill_tok_s"], g2["decode_tok_s"], round(load_s, 1)),
-          flush=True)
+    print(
+        "BATTERY-RUN %s wheel=%s libmlx_md5=%s genmd5=%s commit=%s id128_sha=%s "
+        "idfull_sha=%s gate1_id128=%s gate1_idfull=%s prefill=%s tok/s "
+        "decode=%s tok/s load_s=%s"
+        % (
+            run_tag,
+            stamp["wheel"],
+            stamp["wheel_md5"],
+            stamp["genmd5"],
+            stamp["build_fingerprint"],
+            _digest(streams["id128"]),
+            _digest(streams["idfull"]),
+            _g1verdict(g1, "id128"),
+            _g1verdict(g1, "idfull"),
+            g2["prefill_tok_s"],
+            g2["decode_tok_s"],
+            round(load_s, 1),
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@
 # microseconds-per-launch, measured rather than inferred (kills the
 # "13 us each" arithmetic in favour of a measurement).
 import os, sys, time
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx
 
@@ -18,6 +19,7 @@ for i in range(5):
         y = y + 1.0
     mx.eval(y)
 
+
 def chain(N):
     y = x
     for j in range(N):
@@ -26,25 +28,45 @@ def chain(N):
     mx.eval(y)
     return (time.perf_counter() - t0) * 1000.0  # ms
 
+
 walls = {}
 for N in (100, 400, 1600):
     ts = sorted(chain(N) for _ in range(3))
     walls[N] = ts[1]
-    print("P121-N=%d med3_wall_ms=%.4f (the 3 runs: %s)" % (N, ts[1], ", ".join("%.4f" % t for t in ts)), flush=True)
+    print(
+        "P121-N=%d med3_wall_ms=%.4f (the 3 runs: %s)"
+        % (N, ts[1], ", ".join("%.4f" % t for t in ts)),
+        flush=True,
+    )
 
 # the slope: the endpoint (w1600 - w100)/1500 + the 3-point fit
 slope_ep = (walls[1600] - walls[100]) / 1500.0 * 1000.0  # us/op
 xs = [100, 400, 1600]
 ys = [walls[100], walls[400], walls[1600]]
 n = 3
-sx = sum(xs); sy = sum(ys)
-sxx = sum(x * x for x in xs); sxy = sum(x * y for x, y in zip(xs, ys))
+sx = sum(xs)
+sy = sum(ys)
+sxx = sum(x * x for x in xs)
+sxy = sum(x * y for x, y in zip(xs, ys))
 slope_fit = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0  # us/op
-print("P121-SLOPE endpoint=(w1600-w100)/1500 = %.2f us/op; the 3-point fit = %.2f us/op (the med3 walls: 100=%.4f ms, 400=%.4f ms, 1600=%.4f ms)" % (
-    slope_ep, slope_fit, walls[100], walls[400], walls[1600]), flush=True)
+print(
+    "P121-SLOPE endpoint=(w1600-w100)/1500 = %.2f us/op; the 3-point fit = %.2f us/op (the med3 walls: 100=%.4f ms, 400=%.4f ms, 1600=%.4f ms)"
+    % (slope_ep, slope_fit, walls[100], walls[400], walls[1600]),
+    flush=True,
+)
 # the per-candidate projection (the P12.3 design input, the decode
 # launch counts from the P11.3 enumeration): the count x the slope
-for name, cnt in (("transpose", 128), ("rope", 64), ("kv_write", 64), ("swiglu", 64), ("add", 64), ("norm", 64)):
-    print("P121-CANDIDATE %s: %d launches/token x %.2f us = %.3f ms/token (the >= 2 ms/token bar)" % (
-        name, cnt, slope_fit, cnt * slope_fit / 1000.0), flush=True)
+for name, cnt in (
+    ("transpose", 128),
+    ("rope", 64),
+    ("kv_write", 64),
+    ("swiglu", 64),
+    ("add", 64),
+    ("norm", 64),
+):
+    print(
+        "P121-CANDIDATE %s: %d launches/token x %.2f us = %.3f ms/token (the >= 2 ms/token bar)"
+        % (name, cnt, slope_fit, cnt * slope_fit / 1000.0),
+        flush=True,
+    )
 print("P121-DONE", flush=True)

@@ -5,7 +5,9 @@ rungs) + gate2 (both legs) + gate3 (the scenarios). The per-process peak
 memory rides the wheel's atexit dump ([rocm-alloc-stats] active_cache_peak).
 Serial by construction: one model load per process, the processes run one
 after another (no GPU overlap - the overlap-OOM precedent)."""
+
 import json, sys, os, time
+
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
 import run as R
@@ -23,8 +25,15 @@ streams = {
     "id128": R.identity_run(model, tok, id128_prompt, 512),
     "idfull": R.identity_run(model, tok, full_ids, 512),
 }
-g1 = R.gate1(model, tok, model_id, 512, set_pin=False, chat=True,
-             lengths={"id128": 128, "idfull": None})
+g1 = R.gate1(
+    model,
+    tok,
+    model_id,
+    512,
+    set_pin=False,
+    chat=True,
+    lengths={"id128": 128, "idfull": None},
+)
 g2 = R.gate2(model, tok, model_id, full_ids, 512, 3)
 r3 = R.gate3(model, tok, entry, g.get("scenario_max_tokens", 1024), md)
 out = {
@@ -33,10 +42,30 @@ out = {
     "load_s": round(load_s, 1),
     "streams": streams,
     "gate1": g1,
-    "gate2": {k: g2[k] for k in ("prefill_tokens", "prefill_tok_s", "decode_tok_s",
-            "ms_per_step", "prefill_walls", "full_walls", "ok",
-            "baseline_state") if k in g2},
+    "gate2": {
+        k: g2[k]
+        for k in (
+            "prefill_tokens",
+            "prefill_tok_s",
+            "decode_tok_s",
+            "ms_per_step",
+            "prefill_walls",
+            "full_walls",
+            "ok",
+            "baseline_state",
+        )
+        if k in g2
+    },
     "gate3": r3,
 }
 json.dump(out, open("/tmp/erun/" + model_id + ".json", "w"), indent=1)
-print("W1BAT-FACE-DONE " + model_id + " prefill=" + str(g2["prefill_tok_s"]) + " tok/s decode=" + str(g2["decode_tok_s"]) + " tok/s", flush=True)
+print(
+    "W1BAT-FACE-DONE "
+    + model_id
+    + " prefill="
+    + str(g2["prefill_tok_s"])
+    + " tok/s decode="
+    + str(g2["decode_tok_s"])
+    + " tok/s",
+    flush=True,
+)

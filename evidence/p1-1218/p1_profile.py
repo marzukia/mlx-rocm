@@ -19,7 +19,9 @@ The ceiling (the library-chained route, the section-9 bit-identical class):
   wall_new = W - sum(savings over the 128 projection calls per prefill);
   ceiling = W / wall_new.
 The A2 instrument is on (the standing record)."""
+
 import os, sys, time
+
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
@@ -34,11 +36,13 @@ ids = R.encode(tok, text, chat=True)
 L = len(ids)
 print("P1-RUN1 PROMPT TOKS: %d" % L, flush=True)
 
+
 def med3(fn):
     ts = []
     for i in range(3):
         ts.append(fn())
     return sorted(ts)[1]
+
 
 out = mx.array(ids, dtype=mx.int32)
 
@@ -49,6 +53,7 @@ for i in range(8):
     t2, lp2 = next(g)
     mx.eval(lp2)
 
+
 def prefill_wall():
     g = generate_step(out, model, max_tokens=2)
     t0 = time.perf_counter()
@@ -56,9 +61,12 @@ def prefill_wall():
     mx.eval(lp2)
     return time.perf_counter() - t0
 
+
 T_total = med3(prefill_wall)
-print("P1-RUN1 PREFILL-WALL total=%.4f ms tok/s=%.2f" % (
-    T_total * 1000, L / T_total), flush=True)
+print(
+    "P1-RUN1 PREFILL-WALL total=%.4f ms tok/s=%.2f" % (T_total * 1000, L / T_total),
+    flush=True,
+)
 
 layer0 = model.layers[0]
 a = layer0.self_attn
@@ -73,30 +81,38 @@ q = mx.random.normal((1, H, L, D), dtype=mx.bfloat16)
 k = mx.random.normal((1, Hk, L, D), dtype=mx.bfloat16)
 v = mx.random.normal((1, Hk, L, D), dtype=mx.bfloat16)
 mx.eval(q, k, v)
+
+
 def attn_wall():
     t0 = time.perf_counter()
-    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D ** 0.5))
+    o = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (D**0.5))
     mx.eval(o)
     return time.perf_counter() - t0
+
+
 for i in range(8):
     attn_wall()
 T_attn1 = med3(attn_wall)
 T_attn = T_attn1 * n_layers
+
 
 # the GEMM classes at the real prefill shapes: the model's own linears
 # (the real q8 weights, the M=978 dequant arm) with a [1, L, n_in] activation
 def gemm_time(linear, n_in):
     x = mx.random.normal((1, L, n_in), dtype=mx.bfloat16)
     mx.eval(x)
+
     def f():
         t0 = time.perf_counter()
         for i in range(n_layers):
             y = linear(x)
             mx.eval(y)
         return time.perf_counter() - t0
+
     for i in range(8):
         f()
     return med3(f) / n_layers
+
 
 gemm_total = 0.0
 detail = {}
@@ -121,12 +137,31 @@ for name, linear in gemm_list:
 
 T_gemm = gemm_total * n_layers
 T_rest = T_total - T_attn - T_gemm
-print("P1-RUN1 PREFILL-WALL total=%.4f ms/step attn=%.4f (%.1f%%) gemm=%.4f (%.1f%%) rest=%.4f (%.1f%%)" % (
-    T_total * 1000, T_attn * 1000, T_attn / T_total * 100, T_gemm * 1000,
-    T_gemm / T_total * 100, T_rest * 1000, T_rest / T_total * 100), flush=True)
+print(
+    "P1-RUN1 PREFILL-WALL total=%.4f ms/step attn=%.4f (%.1f%%) gemm=%.4f (%.1f%%) rest=%.4f (%.1f%%)"
+    % (
+        T_total * 1000,
+        T_attn * 1000,
+        T_attn / T_total * 100,
+        T_gemm * 1000,
+        T_gemm / T_total * 100,
+        T_rest * 1000,
+        T_rest / T_total * 100,
+    ),
+    flush=True,
+)
 for name, t1 in detail.items():
-    print("  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)" % (
-        name, t1 * 1000, n_layers, t1 * n_layers * 1000, t1 * n_layers / T_total * 100), flush=True)
+    print(
+        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"
+        % (
+            name,
+            t1 * 1000,
+            n_layers,
+            t1 * n_layers * 1000,
+            t1 * n_layers / T_total * 100,
+        ),
+        flush=True,
+    )
 print("P1-RUN1-DONE", flush=True)
 
 # ---------------------------------------------------------------- RUN 2
@@ -142,24 +177,28 @@ for name, linear in gemm_list:
     x = mx.random.normal((1, L, K), dtype=mx.bfloat16)
     # the materialize alone (the affine_dequantize_packed class, the
     # production arm's bf16 output)
-    D = mx.dequantize(w, scales, biases, group_size=GS, bits=bits,
-                     dtype=mx.bfloat16)
+    D = mx.dequantize(w, scales, biases, group_size=GS, bits=bits, dtype=mx.bfloat16)
     mx.eval(D)
+
     def tmat():
         t0 = time.perf_counter()
-        D2 = mx.dequantize(w, scales, biases, group_size=GS, bits=bits,
-                          dtype=mx.bfloat16)
+        D2 = mx.dequantize(
+            w, scales, biases, group_size=GS, bits=bits, dtype=mx.bfloat16
+        )
         mx.eval(D2)
         return time.perf_counter() - t0
+
     for i in range(8):
         tmat()
     T_mat = med3(tmat)
+
     # the full-K Cijk alone (D precomputed); x [1, L, K] @ D.T [K, N] -> [1, L, N]
     def tgemm():
         t0 = time.perf_counter()
         y = mx.matmul(x, D.T)
         mx.eval(y)
         return time.perf_counter() - t0
+
     for i in range(8):
         tgemm()
     T_gemm_full = med3(tgemm)
@@ -167,16 +206,20 @@ for name, linear in gemm_list:
     Df = D.astype(mx.float32)
     xf = x.astype(mx.float32)
     mx.eval(Df, xf)
+
     def tchain():
         t0 = time.perf_counter()
         acc = None
         for kk in range(K // 1024):
-            p = mx.matmul(xf[:, :, kk * 1024:(kk + 1) * 1024],
-                         Df[:, kk * 1024:(kk + 1) * 1024].T)
+            p = mx.matmul(
+                xf[:, :, kk * 1024 : (kk + 1) * 1024],
+                Df[:, kk * 1024 : (kk + 1) * 1024].T,
+            )
             acc = p if acc is None else acc + p
         y = acc.astype(mx.bfloat16)
         mx.eval(y)
         return time.perf_counter() - t0
+
     for i in range(8):
         tchain()
     T_chain = med3(tchain)
@@ -186,23 +229,43 @@ for name, linear in gemm_list:
     # sc = 1024/GS scale columns
     pk = 1024 // (32 // bits)
     sc = 1024 // GS
+
     def tdeqblock():
         t0 = time.perf_counter()
-        D2 = mx.dequantize(w[:, :pk], scales[:, :sc],
-                          biases, group_size=GS, bits=bits,
-                          dtype=mx.bfloat16)
+        D2 = mx.dequantize(
+            w[:, :pk],
+            scales[:, :sc],
+            biases,
+            group_size=GS,
+            bits=bits,
+            dtype=mx.bfloat16,
+        )
         mx.eval(D2)
         return time.perf_counter() - t0
+
     for i in range(8):
         tdeqblock()
     T_deq_block = med3(tdeqblock)
     nblocks = K // 1024
-    print("P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d" % (
-        name, N, K, bits, T_mat * 1000, T_gemm_full * 1000, T_chain * 1000,
-        T_deq_block * 1000, nblocks), flush=True)
+    print(
+        "P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d"
+        % (
+            name,
+            N,
+            K,
+            bits,
+            T_mat * 1000,
+            T_gemm_full * 1000,
+            T_chain * 1000,
+            T_deq_block * 1000,
+            nblocks,
+        ),
+        flush=True,
+    )
     # the ceiling arithmetic accumulates below
     globals().setdefault("P1_ROWS", []).append(
-        (name, T_mat, T_gemm_full, T_chain, T_deq_block, nblocks, n_layers))
+        (name, T_mat, T_gemm_full, T_chain, T_deq_block, nblocks, n_layers)
+    )
 
 # the ceiling (the library-chained route): the per-block dequant total is the
 # full dequant work (linear in K, the same kernel, the same bytes) = T_mat;
@@ -213,12 +276,18 @@ wall_new = W
 for name, T_mat, T_gemm_full, T_chain, T_deq_block, nblocks, nl in globals()["P1_ROWS"]:
     deq_block = T_mat / nblocks  # the linear-work value (the conservative bound)
     if T_deq_block > deq_block:
-        print("P1-CAVEAT %s: the measured block dequant %.4f ms exceeds the linear-work value %.4f ms (the strided-slice copy overhead; the ceiling uses the linear-work value)" % (
-            name, T_deq_block * 1000, deq_block * 1000), flush=True)
+        print(
+            "P1-CAVEAT %s: the measured block dequant %.4f ms exceeds the linear-work value %.4f ms (the strided-slice copy overhead; the ceiling uses the linear-work value)"
+            % (name, T_deq_block * 1000, deq_block * 1000),
+            flush=True,
+        )
     current = T_mat + T_gemm_full
     chaining = nblocks * deq_block + T_chain
     savings = (current - chaining) * nl
     wall_new -= savings
-print("P1-CEILING W=%.4f ms wall_new=%.4f ms ceiling=%.4f x required=1.37 (80%% of the reference)" % (
-    W * 1000, wall_new * 1000, W / wall_new), flush=True)
+print(
+    "P1-CEILING W=%.4f ms wall_new=%.4f ms ceiling=%.4f x required=1.37 (80%% of the reference)"
+    % (W * 1000, wall_new * 1000, W / wall_new),
+    flush=True,
+)
 print("P1-DONE", flush=True)

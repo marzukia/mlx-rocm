@@ -30,6 +30,7 @@ it; the named candidate becomes allocator/free-list state and the one
 discriminator is a run that allocates and frees the same volume WITHOUT
 decoding.
 State which branch fired, record the counters, and stop there."""
+
 import ctypes
 import functools
 import json
@@ -42,25 +43,36 @@ sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
 from mlx_lm.generate import (
-    greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START, generation_stream,
+    greedy_sampler,
+    make_prompt_cache,
+    maybe_quantize_kv_cache,
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
 )
 
 # the wheel's counter BSS offsets (the db23de31 wheel, verified against
 # nm on the installed libmlx.so; the atexit dumps in this log are the
 # cross-check - the final snapshot must equal the atexit values)
 DCACHE_OFF = {
-    "hits": 0x7d749a8, "weak_drops": 0x7d749b0,
-    "weak_drop_bytes": 0x7d749b8, "inserts": 0x7d749c0,
-    "insert_bytes": 0x7d749c8, "reinserts": 0x7d749d0,
-    "lru_evictions": 0x7d749d8, "lru_evict_bytes": 0x7d749e0,
-    "evict_freed_calls": 0x7d749e8, "evict_freed_entries": 0x7d749f0,
-    "evict_freed_bytes": 0x7d749f8, "cache_bytes_peak": 0x7d74a00,
-    "max_bytes_effective": 0x7d74a08,
+    "hits": 0x7D749A8,
+    "weak_drops": 0x7D749B0,
+    "weak_drop_bytes": 0x7D749B8,
+    "inserts": 0x7D749C0,
+    "insert_bytes": 0x7D749C8,
+    "reinserts": 0x7D749D0,
+    "lru_evictions": 0x7D749D8,
+    "lru_evict_bytes": 0x7D749E0,
+    "evict_freed_calls": 0x7D749E8,
+    "evict_freed_entries": 0x7D749F0,
+    "evict_freed_bytes": 0x7D749F8,
+    "cache_bytes_peak": 0x7D74A00,
+    "max_bytes_effective": 0x7D74A08,
 }
 ALLOC_OFF = {
-    "malloc_failures": 0x7d72c48, "active_cache_peak": 0x7d72c30,
-    "evict_freed_calls": 0x7d72c40, "cache_reclaimed_bytes": 0x7d72c38,
+    "malloc_failures": 0x7D72C48,
+    "active_cache_peak": 0x7D72C30,
+    "evict_freed_calls": 0x7D72C40,
+    "cache_reclaimed_bytes": 0x7D72C38,
 }
 
 
@@ -87,16 +99,32 @@ def snapshot():
     if _prev is not None:
         for k in DCACHE_OFF:
             if d[k] < _prev[k]:
-                print("P3C-SNAPSHOT-DEGRADED %s %d -> %d (the probe reads the wrong offset; the atexit dump is authoritative)" % (k, _prev[k], d[k]), flush=True)
+                print(
+                    "P3C-SNAPSHOT-DEGRADED %s %d -> %d (the probe reads the wrong offset; the atexit dump is authoritative)"
+                    % (k, _prev[k], d[k]),
+                    flush=True,
+                )
     _prev = d
     d["retained"] = d["inserts"] - d["lru_evictions"]
     return d, a
 
 
 def snap_line(tag, d, a, kv):
-    print("P3C-%s kv_bytes=%d dcache: inserts=%d evictions=%d retained=%d hits=%d | alloc: malloc_failures=%d active_cache_peak=%d reclaimed=%d" % (
-        tag, kv, d["inserts"], d["lru_evictions"], d["retained"], d["hits"],
-        a["malloc_failures"], a["active_cache_peak"], a["cache_reclaimed_bytes"]), flush=True)
+    print(
+        "P3C-%s kv_bytes=%d dcache: inserts=%d evictions=%d retained=%d hits=%d | alloc: malloc_failures=%d active_cache_peak=%d reclaimed=%d"
+        % (
+            tag,
+            kv,
+            d["inserts"],
+            d["lru_evictions"],
+            d["retained"],
+            d["hits"],
+            a["malloc_failures"],
+            a["active_cache_peak"],
+            a["cache_reclaimed_bytes"],
+        ),
+        flush=True,
+    )
 
 
 model_src = "models/Phi-4-mini-instruct-q8full"
@@ -108,8 +136,11 @@ CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
 print("P3C PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
 quantize_cache_fn = functools.partial(
-    maybe_quantize_kv_cache, quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
-    kv_group_size=64, kv_bits=None)
+    maybe_quantize_kv_cache,
+    quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
+    kv_group_size=64,
+    kv_bits=None,
+)
 
 out = mx.array(ids, dtype=mx.int32)
 
@@ -152,7 +183,7 @@ def instrumented_region():
         mx.clear_cache()
         t_chunk = time.perf_counter() - t0
         t1 = time.perf_counter()
-        logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        logits = model(out[CHUNK : CHUNK + 1][None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
         y = greedy_sampler(logprobs)
@@ -162,7 +193,8 @@ def instrumented_region():
         next_logits = model(y[None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-            next_logits[:, -1, :], keepdims=True)
+            next_logits[:, -1, :], keepdims=True
+        )
         next_y = greedy_sampler(next_logprobs)
         mx.async_eval(next_y, next_logprobs)
         t_decode1 = time.perf_counter() - t2
@@ -210,27 +242,44 @@ for k in range(3):
     d_after, a_after = snapshot()
     snap_line("MEASURE-%d-BEFORE" % k, d_before, a_before, 0)
     snap_line("MEASURE-%d-AFTER" % k, d_after, a_after, 0)
-    results.append({
-        "i": k,
-        "chunk_ms": round(c * 1000, 4), "step_ms": round(s * 1000, 4),
-        "decode1_ms": round(d1 * 1000, 4), "sync_ms": round(sy * 1000, 4),
-        "residue_ms": round(res * 1000, 4),
-        "full_wall_s": round(fw, 4), "region_ms": round(r * 1000, 4),
-        "dcache_before": d_before, "dcache_after": d_after,
-        "alloc_before": a_before, "alloc_after": a_after,
-    })
+    results.append(
+        {
+            "i": k,
+            "chunk_ms": round(c * 1000, 4),
+            "step_ms": round(s * 1000, 4),
+            "decode1_ms": round(d1 * 1000, 4),
+            "sync_ms": round(sy * 1000, 4),
+            "residue_ms": round(res * 1000, 4),
+            "full_wall_s": round(fw, 4),
+            "region_ms": round(r * 1000, 4),
+            "dcache_before": d_before,
+            "dcache_after": d_after,
+            "alloc_before": a_before,
+            "alloc_after": a_after,
+        }
+    )
     json.dump(results[k], open("/tmp/p3c/p3c-measure-%d.json" % k, "w"), indent=1)
-    print("P3C-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f region=%.4f full_wall=%.4f" % (
-        k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000,
-        r * 1000, fw), flush=True)
-print("P3C-REGION (the P1B structure + the interleaved full generation, med3) W=%.4f ms (P1B: 148.82; P3 in-driver: 149.50; the uninstrumented driver P2: 173.1)" % (sorted(rs)[1] * 1000), flush=True)
+    print(
+        "P3C-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f region=%.4f full_wall=%.4f"
+        % (k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000, r * 1000, fw),
+        flush=True,
+    )
+print(
+    "P3C-REGION (the P1B structure + the interleaved full generation, med3) W=%.4f ms (P1B: 148.82; P3 in-driver: 149.50; the uninstrumented driver P2: 173.1)"
+    % (sorted(rs)[1] * 1000),
+    flush=True,
+)
 
 # the med3 pieces (the P1B structure, byte-identical - no region measures,
 # no interleaved generations)
 _c, _s, _d1, _sy, _res = [], [], [], [], []
 for _ in range(3):
     c, s, d1, sy, res = instrumented_region()
-    _c.append(c); _s.append(s); _d1.append(d1); _sy.append(sy); _res.append(res)
+    _c.append(c)
+    _s.append(s)
+    _d1.append(d1)
+    _sy.append(sy)
+    _res.append(res)
 W_chunk = sorted(_c)[1] * 1000
 W_step = sorted(_s)[1] * 1000
 W_decode1 = sorted(_d1)[1] * 1000
@@ -239,12 +288,21 @@ W_residue = sorted(_res)[1] * 1000
 # the counter delta across the interleaved phase (the atexit dump
 # in this log is the cross-check for the probe)
 d_final, a_final = snapshot()
-print("P3C-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f" % (
-    W_chunk, W_step, W_decode1, W_sync, W_residue), flush=True)
-print("P3C-DELTA (the interleaved phase vs the warmup end) inserts %+d evictions %+d hits %+d | malloc_failures=%d active_cache_peak=%d reclaimed=%d" % (
-    d_final["inserts"] - d_warm["inserts"],
-    d_final["lru_evictions"] - d_warm["lru_evictions"],
-    d_final["hits"] - d_warm["hits"],
-    a_final["malloc_failures"], a_final["active_cache_peak"],
-    a_final["cache_reclaimed_bytes"]), flush=True)
+print(
+    "P3C-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f"
+    % (W_chunk, W_step, W_decode1, W_sync, W_residue),
+    flush=True,
+)
+print(
+    "P3C-DELTA (the interleaved phase vs the warmup end) inserts %+d evictions %+d hits %+d | malloc_failures=%d active_cache_peak=%d reclaimed=%d"
+    % (
+        d_final["inserts"] - d_warm["inserts"],
+        d_final["lru_evictions"] - d_warm["lru_evictions"],
+        d_final["hits"] - d_warm["hits"],
+        a_final["malloc_failures"],
+        a_final["active_cache_peak"],
+        a_final["cache_reclaimed_bytes"],
+    ),
+    flush=True,
+)
 print("P3C-DONE", flush=True)

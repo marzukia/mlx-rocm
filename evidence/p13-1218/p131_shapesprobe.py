@@ -15,12 +15,14 @@
 # Deliverable: the per-class launch+execution cost, so the two halves of
 # the rest bucket get measured rather than subtracted.
 import os, time
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx
 from mlx.nn import RMSNorm, silu
 
 H, I = 3072, 8192
 norm = RMSNorm(H, eps=1e-5)
+
 
 def chain(fn, N, init):
     y = init
@@ -30,10 +32,23 @@ def chain(fn, N, init):
     mx.eval(y)
     return (time.perf_counter() - t0) * 1000.0  # ms
 
+
 CLASSES = (
     ("norm_1x3072", lambda y: norm(y), mx.ones((1, H))),
-    ("rope_q_24x128", lambda y: mx.fast.rope(y, 128, traditional=False, base=10000.0, scale=1.0, offset=0), mx.ones((1, 24, 1, 128))),
-    ("rope_k_8x128", lambda y: mx.fast.rope(y, 128, traditional=False, base=10000.0, scale=1.0, offset=0), mx.ones((1, 8, 1, 128))),
+    (
+        "rope_q_24x128",
+        lambda y: mx.fast.rope(
+            y, 128, traditional=False, base=10000.0, scale=1.0, offset=0
+        ),
+        mx.ones((1, 24, 1, 128)),
+    ),
+    (
+        "rope_k_8x128",
+        lambda y: mx.fast.rope(
+            y, 128, traditional=False, base=10000.0, scale=1.0, offset=0
+        ),
+        mx.ones((1, 8, 1, 128)),
+    ),
     ("add_1x3072", lambda y: y + 1.0, mx.ones((1, H))),
     ("silu_mul_1x8192", lambda y: silu(y) * y, mx.ones((1, I))),
     ("transpose_24x128", lambda y: y.transpose(0, 2, 1, 3), mx.ones((1, 1, 24, 128))),
@@ -63,11 +78,15 @@ for name, fn, init in CLASSES:
     slope_ms = (n * sxy - sx * sy) / (n * sxx - sx * sx)  # ms/op
     intercept_ms = (sy - slope_ms * sx) / n  # ms
     perop = {N: walls[N] / N * 1000.0 for N in NS}  # us/op at each N
-    print("P131-%s: the med3 walls %s; the slope fit = %.2f us/op (the intercept %.1f ms); the residuals (the per-op at each N): %s" % (
-        name,
-        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
-        slope_ms * 1000.0,
-        intercept_ms,
-        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS)),
-        flush=True)
+    print(
+        "P131-%s: the med3 walls %s; the slope fit = %.2f us/op (the intercept %.1f ms); the residuals (the per-op at each N): %s"
+        % (
+            name,
+            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+            slope_ms * 1000.0,
+            intercept_ms,
+            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+        ),
+        flush=True,
+    )
 print("P131-DONE", flush=True)

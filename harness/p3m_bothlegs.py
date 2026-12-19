@@ -23,7 +23,9 @@ THE PREFILL-LEG NUMBER RIDES THE S1 a2 RECORD (the control 170.70
 -> the release 153.22, 17.48 ms recovered - this run is the
 generation leg only, the same fix, the same regime). NO NEW PROBES
 beyond the per-measure memory triple (the evidence rule)."""
+
 import os, sys, time, json, functools
+
 os.chdir(os.environ.get("P3M_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import run as R
@@ -37,27 +39,39 @@ L = len(ids)
 CHUNK = L - 1
 print("P3M PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
+
 def mem_probe():
     return (mx.get_active_memory(), mx.get_peak_memory(), mx.get_cache_memory())
+
 
 def region_wall():
     t0 = time.perf_counter()
     R.identity_run(model, tok, ids, 1)
     return time.perf_counter() - t0
 
+
 def full_n(n):
     t0 = time.perf_counter()
     R.identity_run(model, tok, ids, n)
     return time.perf_counter() - t0
 
+
 def instrumented_region():
     from mlx_lm.generate import (
-        generate_step, greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-        DEFAULT_QUANTIZED_KV_START, generation_stream,
+        generate_step,
+        greedy_sampler,
+        make_prompt_cache,
+        maybe_quantize_kv_cache,
+        DEFAULT_QUANTIZED_KV_START,
+        generation_stream,
     )
+
     quantize_cache_fn = functools.partial(
-        maybe_quantize_kv_cache, quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
-        kv_group_size=64, kv_bits=None)
+        maybe_quantize_kv_cache,
+        quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
+        kv_group_size=64,
+        kv_bits=None,
+    )
     out = mx.array(ids, dtype=mx.int32)
     prompt_cache = make_prompt_cache(model, max_kv_size=None)
     with mx.stream(generation_stream):
@@ -69,7 +83,7 @@ def instrumented_region():
         mx.clear_cache()
         t_chunk = time.perf_counter() - t0
         t1 = time.perf_counter()
-        logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        logits = model(out[CHUNK : CHUNK + 1][None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
         y = greedy_sampler(logprobs)
@@ -79,7 +93,8 @@ def instrumented_region():
         next_logits = model(y[None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-            next_logits[:, -1, :], keepdims=True)
+            next_logits[:, -1, :], keepdims=True
+        )
         next_y = greedy_sampler(next_logprobs)
         mx.async_eval(next_y, next_logprobs)
         t_decode1 = time.perf_counter() - t2
@@ -91,6 +106,7 @@ def instrumented_region():
         t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
 
+
 # the P1B warmup, byte-identical (the 2x512 streams + the 8x region
 # warmups + the 8x instrumented warmups)
 id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
@@ -101,13 +117,18 @@ for i in range(8):
 for i in range(8):
     instrumented_region()
 print("P3M-WARMUP-DONE", flush=True)
-print("P3M-FIX mx.clear_cache() (the named call, the allocator's cached-block release)", flush=True)
+print(
+    "P3M-FIX mx.clear_cache() (the named call, the allocator's cached-block release)",
+    flush=True,
+)
 
 OUTDIR = os.environ.get("P3M_OUT", "/tmp/p3m_a1")
 os.makedirs(OUTDIR, exist_ok=True)
 
+
 def med3(xs):
     return sorted(xs)[1]
+
 
 gen_poll, gen_fix = [], []
 for i in range(3):
@@ -121,8 +142,11 @@ for i in range(3):
     act, pk, ch = mem_probe()
     gen_poll.append(g1)
     gen_fix.append(g2)
-    print("P3M-MEASURE-END i=%d gen_polluted_s=%.4f gen_fixed_s=%.4f delta_ms=%+.2f before_cache_gb=%.3f after_cache_gb=%.3f" % (
-        i, g1, g2, (g2 - g1) * 1000.0, b_ch / 1e9, a_ch / 1e9), flush=True)
+    print(
+        "P3M-MEASURE-END i=%d gen_polluted_s=%.4f gen_fixed_s=%.4f delta_ms=%+.2f before_cache_gb=%.3f after_cache_gb=%.3f"
+        % (i, g1, g2, (g2 - g1) * 1000.0, b_ch / 1e9, a_ch / 1e9),
+        flush=True,
+    )
 
 record = {
     "arm": "bothlegs_N512",
@@ -142,10 +166,19 @@ d = record["med3"]["delta_ms"]
 if abs(d) <= 1.0:
     verdict = "GENERATION-NEUTRAL (the fix's generation-leg cost is within the run-to-run spread - the prefill gain does not cost the decode leg)"
 elif d > 0:
-    verdict = "THE FIX COSTS THE GENERATION LEG (%+.2f ms - the footnote-that-voids, said)" % d
+    verdict = (
+        "THE FIX COSTS THE GENERATION LEG (%+.2f ms - the footnote-that-voids, said)"
+        % d
+    )
 else:
-    verdict = "the fix is %+.2f ms FASTER on the generation leg (stated as the measurement, not a mechanism)" % d
-print("P3M-ARM bothlegs_N512 gen_polluted_med3=%.4f s gen_fixed_med3=%.4f s delta_med3=%+.2f ms file=%s" % (
-    record["med3"]["gen_polluted_s"], record["med3"]["gen_fixed_s"], d, path), flush=True)
+    verdict = (
+        "the fix is %+.2f ms FASTER on the generation leg (stated as the measurement, not a mechanism)"
+        % d
+    )
+print(
+    "P3M-ARM bothlegs_N512 gen_polluted_med3=%.4f s gen_fixed_med3=%.4f s delta_med3=%+.2f ms file=%s"
+    % (record["med3"]["gen_polluted_s"], record["med3"]["gen_fixed_s"], d, path),
+    flush=True,
+)
 print("P3M-VERDICT %s" % verdict, flush=True)
 print("P3M-DONE", flush=True)

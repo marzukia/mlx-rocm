@@ -28,14 +28,20 @@ in our own path). If it accounts for the wall completely (<= 10 ms), the
 corrected ~160 ms is the truth, the milestone needs 1.243x from attention,
 and the named surface is the value-staging phase (30.52%). No third
 interpretation."""
+
 import os, sys, time, functools
+
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
 from mlx_lm.generate import (
-    generate_step, greedy_sampler, make_prompt_cache, maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START, generation_stream,
+    generate_step,
+    greedy_sampler,
+    make_prompt_cache,
+    maybe_quantize_kv_cache,
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"
@@ -47,16 +53,21 @@ CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
 print("P1B PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
 quantize_cache_fn = functools.partial(
-    maybe_quantize_kv_cache, quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
-    kv_group_size=64, kv_bits=None)
+    maybe_quantize_kv_cache,
+    quantized_kv_start=DEFAULT_QUANTIZED_KV_START,
+    kv_group_size=64,
+    kv_bits=None,
+)
 
 out = mx.array(ids, dtype=mx.int32)
+
 
 def region_wall():
     # the battery's exact timed region (run.py:463-468)
     t0 = time.perf_counter()
     R.identity_run(model, tok, ids, 1)
     return time.perf_counter() - t0
+
 
 def instrumented_region():
     # the exact generate_step sequence, with the sub-boundaries measured.
@@ -79,7 +90,7 @@ def instrumented_region():
         t_chunk = time.perf_counter() - t0
         # the 1-token step (the 978th token, the _step work)
         t1 = time.perf_counter()
-        logits = model(out[CHUNK:CHUNK + 1][None], cache=prompt_cache)
+        logits = model(out[CHUNK : CHUNK + 1][None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         logprobs = logits[:, -1, :] - mx.logsumexp(logits[:, -1, :], keepdims=True)
         y = greedy_sampler(logprobs)
@@ -90,7 +101,8 @@ def instrumented_region():
         next_logits = model(y[None], cache=prompt_cache)
         quantize_cache_fn(prompt_cache)
         next_logprobs = next_logits[:, -1, :] - mx.logsumexp(
-            next_logits[:, -1, :], keepdims=True)
+            next_logits[:, -1, :], keepdims=True
+        )
         next_y = greedy_sampler(next_logprobs)
         mx.async_eval(next_y, next_logprobs)
         t_decode1 = time.perf_counter() - t2
@@ -103,6 +115,7 @@ def instrumented_region():
         mx.eval(next_y)
         t_residue = time.perf_counter() - t4
     return t_chunk, t_step, t_decode1, t_sync, t_residue
+
 
 # the same warmup as a normal battery run (the gate1 2x512 identity runs +
 # the 8 warmups - the P1CONF phase-B sequence), THEN the instrumented warm
@@ -118,22 +131,37 @@ for i in range(8):
 for i in range(8):
     instrumented_region()
 
+
 def med3(fn):
     ts = [fn() for _ in range(3)]
     return sorted(ts)[1]
 
+
 W_region = med3(region_wall)
-print("P1B-REGION (the battery's exact timed region, med3) W=%.4f ms" % (
-    W_region * 1000), flush=True)
+print(
+    "P1B-REGION (the battery's exact timed region, med3) W=%.4f ms" % (W_region * 1000),
+    flush=True,
+)
 
 # the per-measure lines (C15): all five pieces + the battery-exact cross-check
 for k in range(3):
     c, s, d1, sy, res = instrumented_region()
     r = region_wall()
-    print("P1B-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f" % (
-        k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000,
-        r * 1000, (c + s + sy) * 1000,
-        r * 1000 - (c + s + sy) * 1000), flush=True)
+    print(
+        "P1B-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f"
+        % (
+            k,
+            c * 1000,
+            s * 1000,
+            d1 * 1000,
+            sy * 1000,
+            res * 1000,
+            r * 1000,
+            (c + s + sy) * 1000,
+            r * 1000 - (c + s + sy) * 1000,
+        ),
+        flush=True,
+    )
 
 # the med3 pieces (each piece separately, the instrumented calls)
 _c, _s, _d1, _sy, _res = [], [], [], [], []
@@ -150,7 +178,17 @@ W_decode1 = sorted(_d1)[1]
 W_sync = sorted(_sy)[1]
 W_residue = sorted(_res)[1]
 remainder = W_region - (W_chunk + W_step + W_sync)
-print("P1B-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f (the pre-registered rule: >10 ms = the top software target; <=10 ms = the corrected ~160 ms is the truth)" % (
-    W_chunk * 1000, W_step * 1000, W_decode1 * 1000, W_sync * 1000,
-    W_residue * 1000, (W_chunk + W_step + W_sync) * 1000, remainder * 1000), flush=True)
+print(
+    "P1B-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f (the pre-registered rule: >10 ms = the top software target; <=10 ms = the corrected ~160 ms is the truth)"
+    % (
+        W_chunk * 1000,
+        W_step * 1000,
+        W_decode1 * 1000,
+        W_sync * 1000,
+        W_residue * 1000,
+        (W_chunk + W_step + W_sync) * 1000,
+        remainder * 1000,
+    ),
+    flush=True,
+)
 print("P1B-DONE", flush=True)

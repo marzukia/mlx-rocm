@@ -25,7 +25,9 @@ slope fit + the residuals printed):
     pre-allocated [1, 8, 256, 128] bf16 cache (the real prefill
     write unit: the 975-row prompt in the 256-step blocks)
 """
+
 import os, time
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx
 from mlx.nn import RMSNorm, silu
@@ -33,6 +35,7 @@ from mlx.nn import RMSNorm, silu
 H, I, L = 3072, 8192, 975
 NKV, D, BLOCK = 8, 128, 256
 norm = RMSNorm(H, eps=1e-5)
+
 
 def chain(fn, N, init):
     y = init
@@ -42,13 +45,28 @@ def chain(fn, N, init):
     mx.eval(y)
     return (time.perf_counter() - t0) * 1000.0  # ms
 
+
 kv_buf = mx.zeros((1, NKV, BLOCK, D), dtype=mx.bfloat16)
-kv_x = mx.ones((1, NKV, BLOCK, D), dtype=mx.bfloat16)  # the 256-block write unit (the cache layout [B, H, L, D])
+kv_x = mx.ones(
+    (1, NKV, BLOCK, D), dtype=mx.bfloat16
+)  # the 256-block write unit (the cache layout [B, H, L, D])
 
 CLASSES = (
     ("norm_prefill_%dx%d" % (L, H), lambda y: norm(y), mx.ones((1, L, H))),
-    ("rope_q_prefill_%dx%dx%d" % (L, 24, D), lambda y: mx.fast.rope(y, D, traditional=False, base=10000.0, scale=1.0, offset=0), mx.ones((1, L, 24, D))),
-    ("rope_k_prefill_%dx%dx%d" % (L, NKV, D), lambda y: mx.fast.rope(y, D, traditional=False, base=10000.0, scale=1.0, offset=0), mx.ones((1, L, NKV, D))),
+    (
+        "rope_q_prefill_%dx%dx%d" % (L, 24, D),
+        lambda y: mx.fast.rope(
+            y, D, traditional=False, base=10000.0, scale=1.0, offset=0
+        ),
+        mx.ones((1, L, 24, D)),
+    ),
+    (
+        "rope_k_prefill_%dx%dx%d" % (L, NKV, D),
+        lambda y: mx.fast.rope(
+            y, D, traditional=False, base=10000.0, scale=1.0, offset=0
+        ),
+        mx.ones((1, L, NKV, D)),
+    ),
     ("add_prefill_%dx%d" % (L, H), lambda y: y + 1.0, mx.ones((1, L, H))),
     ("silu_mul_prefill_%dx%d" % (L, I), lambda y: silu(y) * y, mx.ones((1, L, I))),
 )
@@ -78,12 +96,17 @@ for name, fn, init in CLASSES:
     sxy = sum(x * y for x, y in zip(xs, ys))
     slope = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0  # us/call
     perop = {N: walls[N] / N * 1000.0 for N in NS}
-    print("P133-%s: the med3 walls %s; the slope fit = %.2f us/call (the residuals: %s)" % (
-        name,
-        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
-        slope,
-        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS)),
-        flush=True)
+    print(
+        "P133-%s: the med3 walls %s; the slope fit = %.2f us/call (the residuals: %s)"
+        % (
+            name,
+            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+            slope,
+            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+        ),
+        flush=True,
+    )
+
 
 # the kv-write class (the 256-block slice-assignment, the real prefill
 # write unit)
@@ -93,6 +116,7 @@ def kvchain(N):
     t0 = time.perf_counter()
     mx.eval(kv_buf)
     return (time.perf_counter() - t0) * 1000.0
+
 
 walls = {}
 for N in NS:
@@ -107,10 +131,16 @@ sxx = sum(x * x for x in xs)
 sxy = sum(x * y for x, y in zip(xs, ys))
 slope = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0
 perop = {N: walls[N] / N * 1000.0 for N in NS}
-print("P133-kv_write_prefill_%dx%dx%d (the 256-block class): the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)" % (
-    256, NKV, D,
-    ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
-    slope,
-    " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS)),
-    flush=True)
+print(
+    "P133-kv_write_prefill_%dx%dx%d (the 256-block class): the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"
+    % (
+        256,
+        NKV,
+        D,
+        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+        slope,
+        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+    ),
+    flush=True,
+)
 print("P133-DONE", flush=True)

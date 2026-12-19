@@ -1264,8 +1264,15 @@ def main():
         for mm in json.loads((HERE / "gauntlet.json").read_text())["models"]:
             faces.append("%s %s" % (mm["id"], mm["mlx"]))
         r = subprocess.run(
-            ["bash", str(HERE / "campaign.sh"), args.out,
-             args.test_venv, args.test_driver, args.base_venv, args.base_driver]
+            [
+                "bash",
+                str(HERE / "campaign.sh"),
+                args.out,
+                args.test_venv,
+                args.test_driver,
+                args.base_venv,
+                args.base_driver,
+            ]
             + faces
         )
         sys.exit(r.returncode)

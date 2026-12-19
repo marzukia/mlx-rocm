@@ -13,6 +13,7 @@ the compare - the T=1024=0 claim, in-environment, at both the M=1 GEMV
 class (the section-9 control) and the M=978 prefill class (the
 production-relevant pair)).
 The one number = the chaining wall / the materialize wall at M=978."""
+
 import sys, time, statistics
 import mlx.core as mx
 import numpy as np
@@ -26,8 +27,10 @@ mx.eval(W, x)
 q, scales, biases = mx.quantize(W, group_size=G, bits=8)
 mx.eval(q, scales)
 
+
 def dequant():
     return mx.dequantize(q, scales, biases, group_size=G, bits=8)
+
 
 def materialize_arm():
     D = dequant()
@@ -35,23 +38,29 @@ def materialize_arm():
     mx.eval(y)
     return y
 
+
 def chaining_f32():
     D = dequant()
     Df = D.astype(mx.float32)
     xf = x.astype(mx.float32)
     acc = None
     for k in range(K // 1024):
-        p = mx.matmul(Df[:, k * 1024:(k + 1) * 1024], xf[k * 1024:(k + 1) * 1024, :])
+        p = mx.matmul(
+            Df[:, k * 1024 : (k + 1) * 1024], xf[k * 1024 : (k + 1) * 1024, :]
+        )
         acc = p if acc is None else acc + p
     return acc
+
 
 def chaining_arm():
     y = chaining_f32().astype(mx.bfloat16)
     mx.eval(y)
     return y
 
+
 def bits(a):
     return np.array(a.astype(mx.float32))
+
 
 # self-check 1: the section-9 control (the M=1 GEMV class, the banked claim)
 xm1 = mx.random.normal((1, K), dtype=mx.bfloat16)
@@ -59,7 +68,10 @@ mx.eval(xm1)
 oA = mx.matmul(W, xm1[0])
 acc1 = None
 for t0 in range(0, K, 1024):
-    pt = mx.matmul(W[:, t0:t0 + 1024].astype(mx.float32), xm1[0, t0:t0 + 1024].astype(mx.float32))
+    pt = mx.matmul(
+        W[:, t0 : t0 + 1024].astype(mx.float32),
+        xm1[0, t0 : t0 + 1024].astype(mx.float32),
+    )
     acc1 = pt if acc1 is None else acc1 + pt
 oB = acc1.astype(mx.bfloat16)
 mx.eval(oA, oB)
@@ -90,6 +102,14 @@ for _ in range(3):
 
 med_m = statistics.median(tm)
 med_c = statistics.median(tc)
-print("W2-RESULT M=978 materialize=%.1f ms chaining=%.1f ms ratio(chaining/materialize)=%.4f" % (med_m * 1000, med_c * 1000, med_c / med_m), flush=True)
-print("W2-WALLS mat(ms)=%s cha(ms)=%s" % (["%.1f" % (w * 1000) for w in tm], ["%.1f" % (w * 1000) for w in tc]), flush=True)
+print(
+    "W2-RESULT M=978 materialize=%.1f ms chaining=%.1f ms ratio(chaining/materialize)=%.4f"
+    % (med_m * 1000, med_c * 1000, med_c / med_m),
+    flush=True,
+)
+print(
+    "W2-WALLS mat(ms)=%s cha(ms)=%s"
+    % (["%.1f" % (w * 1000) for w in tm], ["%.1f" % (w * 1000) for w in tc]),
+    flush=True,
+)
 print("W2-DONE", flush=True)

@@ -24,9 +24,11 @@ is UNDERSTATED and the ROPE-class work is not the largest item; if the
 missing ops are large (matmul / attention), the shape flips and the
 attention / gemm shares move.
 """
+
 import os, sys, time, hashlib, re
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -38,9 +40,15 @@ model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 N_STEPS = 5
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 def _cap_stderr(call):
     # the [cap] line is a C fprintf(stderr) in the wheel (MLX_PURE_DEBUG=1)
@@ -66,12 +74,17 @@ def _cap_stderr(call):
     m = re.search(r"\[cap\] captured (\d+) nodes", out)
     return ret, (int(m.group(1)) if m else None)
 
+
 DOTFILE = "/tmp/p132b/r10a1/step%d.dot"
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
 ids = R.encode(tok, text, chat=True)
-B("0-START", "round 10 the coverage audit (the unwrapped ops, by class, the measured dot counter + the [cap] counter, the same wheel/session), steps=%d" % N_STEPS)
+B(
+    "0-START",
+    "round 10 the coverage audit (the unwrapped ops, by class, the measured dot counter + the [cap] counter, the same wheel/session), steps=%d"
+    % N_STEPS,
+)
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
@@ -106,16 +119,35 @@ for lab, ns in per_label.items():
 rows.sort(key=lambda r: (-r[0], r[1]))
 tot_min = min(sum(h.values()) for h in histograms)
 tot_max = max(sum(h.values()) for h in histograms)
-B("DOT-TOTAL", "steps=%d total_ops_per_step min=%d max=%d const=%s (the r6a 973 class, the measured dot counter)" % (N_STEPS, tot_min, tot_max, "yes" if tot_min == tot_max else "NO"))
-B("DOT-HIST-START", "the per-label histogram (the raw, the measured, the median over %d steps; count label const)" % N_STEPS)
+B(
+    "DOT-TOTAL",
+    "steps=%d total_ops_per_step min=%d max=%d const=%s (the r6a 973 class, the measured dot counter)"
+    % (N_STEPS, tot_min, tot_max, "yes" if tot_min == tot_max else "NO"),
+)
+B(
+    "DOT-HIST-START",
+    "the per-label histogram (the raw, the measured, the median over %d steps; count label const)"
+    % N_STEPS,
+)
 for med, lab, const in rows:
     B("DOT-LABEL", "%d %s const=%s" % (med, lab, const))
 B("DOT-HIST-DONE", "distinct_labels=%d" % len(rows))
 
 # the class mapping (printed alongside the raw histogram - both, the
 # integrity rule): the no-launch class (the views) vs the launch class
-NO_LAUNCH = {"Transpose", "Reshape", "Split", "Broadcast", "Squeeze", "Flatten", "Unflatten"}
-B("MAPPING-START", "the class mapping (the no-launch views named per label; the remainder = the launch class; the provenance: the measured dot labels, the same wheel/session)")
+NO_LAUNCH = {
+    "Transpose",
+    "Reshape",
+    "Split",
+    "Broadcast",
+    "Squeeze",
+    "Flatten",
+    "Unflatten",
+}
+B(
+    "MAPPING-START",
+    "the class mapping (the no-launch views named per label; the remainder = the launch class; the provenance: the measured dot labels, the same wheel/session)",
+)
 launch_total = 0
 no_launch_total = 0
 for med, lab, const in rows:
@@ -125,12 +157,19 @@ for med, lab, const in rows:
     else:
         launch_total += med
         B("MAP-LAUNCH", "%d %s" % (med, lab))
-B("MAPPING-DONE", "no_launch=%d launch_class=%d (vs the [cap] measured counter below; the r7a2 vacuity class: 973 - 390 = 583)" % (no_launch_total, launch_total))
+B(
+    "MAPPING-DONE",
+    "no_launch=%d launch_class=%d (vs the [cap] measured counter below; the r7a2 vacuity class: 973 - 390 = 583)"
+    % (no_launch_total, launch_total),
+)
 
 # the measured launch counter (the [cap] node count, the same wheel/session;
 # the capture runs AFTER the dot steps, the arena armed for the capture
 # only - the dot steps are arena-free)
-B("CAPTURE-START", "the measured launch counter (the [cap] node count, the same wheel/session)")
+B(
+    "CAPTURE-START",
+    "the measured launch counter (the [cap] node count, the same wheel/session)",
+)
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
 B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
@@ -142,12 +181,33 @@ if not ok:
     sys.exit(2)
 mx.eval(cap_logits)
 ok, cap_nodes = _cap_stderr(lambda: mr.decode_capture_end_record(0))
-B("CAPTURE-RECORD", "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)" % (ok, cap_nodes))
+B(
+    "CAPTURE-RECORD",
+    "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)"
+    % (ok, cap_nodes),
+)
 if not ok:
     sys.exit(3)
 
 # the gap arithmetic (the r9a1 wrapped counts, the banked, the same wheel
 # class - the provenance named: the r9a1 session, the so 7d405d81):
-WRAPPED = {"GEMM": 128, "ATTN": 32, "ROPE": 64, "RMSNORM": 65, "ADD": 64, "KVWRITE": 32, "EMBED": 1, "ARGMAX": 1}
-B("GAP", "wrapped_total=%d (the r9a1 banked, the same wheel class) measured_launch=%s gap=%s (the unwrapped launches, by class below)" % (sum(WRAPPED.values()), cap_nodes, (cap_nodes - sum(WRAPPED.values()) if cap_nodes else "?")))
+WRAPPED = {
+    "GEMM": 128,
+    "ATTN": 32,
+    "ROPE": 64,
+    "RMSNORM": 65,
+    "ADD": 64,
+    "KVWRITE": 32,
+    "EMBED": 1,
+    "ARGMAX": 1,
+}
+B(
+    "GAP",
+    "wrapped_total=%d (the r9a1 banked, the same wheel class) measured_launch=%s gap=%s (the unwrapped launches, by class below)"
+    % (
+        sum(WRAPPED.values()),
+        cap_nodes,
+        (cap_nodes - sum(WRAPPED.values()) if cap_nodes else "?"),
+    ),
+)
 B("10-DONE", "")

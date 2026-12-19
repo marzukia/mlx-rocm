@@ -21,17 +21,25 @@ sentence beyond the paired deltas and no percentage against the anchor.
 NO PR, NO battery, NO mistral re-run until the cloudy ruling.
 usage: lpx18a.py <model_id> <model_src> <pairs>
 """
+
 import os, sys, time, hashlib, subprocess, re as _re
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
 import mlx.core as mx
 import importlib.metadata as _md
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 def md5_file(path):
     h = hashlib.md5()
@@ -40,34 +48,59 @@ def md5_file(path):
             h.update(chunk)
     return h.hexdigest()
 
+
 def vram_used():
     try:
-        out = subprocess.run(["/opt/rocm/bin/rocm-smi", "--showmeminfo", "vram"],
-                             capture_output=True, text=True, timeout=20).stdout
+        out = subprocess.run(
+            ["/opt/rocm/bin/rocm-smi", "--showmeminfo", "vram"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        ).stdout
         m = _re.search(r"GPU\[0\]\s+: VRAM Total Used Memory \(B\): (\d+)", out)
         return int(m.group(1)) if m else -1
     except Exception:
         return -1
 
+
 model_id, model_src, pairs = sys.argv[1], sys.argv[2], int(sys.argv[3])
 
-B("L18A-READS", "PRE-REGISTERED: paired median |delta| <= 1 ms = the fix is prefill-NEUTRAL, it becomes a memory/capability deliverable and the speed target moves to the matrix + attention class; FIX faster by >= 15 ms = the shape reduction carries most of the row and the reading story revives; 1-15 ms = a trade the cloudy decides and reports with both numbers against the 1.46% generation cost. NO speed sentence beyond the paired deltas and no percentage against the anchor.")
+B(
+    "L18A-READS",
+    "PRE-REGISTERED: paired median |delta| <= 1 ms = the fix is prefill-NEUTRAL, it becomes a memory/capability deliverable and the speed target moves to the matrix + attention class; FIX faster by >= 15 ms = the shape reduction carries most of the row and the reading story revives; 1-15 ms = a trade the cloudy decides and reports with both numbers against the 1.46% generation cost. NO speed sentence beyond the paired deltas and no percentage against the anchor.",
+)
 
-try: mlx_v = _md.version("mlx")
-except Exception: mlx_v = "n/a"
-try: lm_v = _md.version("mlx-lm")
-except Exception: lm_v = "n/a"
+try:
+    mlx_v = _md.version("mlx")
+except Exception:
+    mlx_v = "n/a"
+try:
+    lm_v = _md.version("mlx-lm")
+except Exception:
+    lm_v = "n/a"
 B("L18A-ENV", "venv=%s mlx=%s mlx-lm=%s" % (sys.prefix, mlx_v, lm_v))
 import f32_logits
-B("L18A-FILE", "the flag file the arm imports: %s md5=%s tool_md5=%s" % (f32_logits.__file__, md5_file(f32_logits.__file__), md5_file(__file__)))
 
-os.environ.pop("MLX_ROCM_LAST_POS_DEBUG", None)   # the print overhead is off in the wall class
+B(
+    "L18A-FILE",
+    "the flag file the arm imports: %s md5=%s tool_md5=%s"
+    % (f32_logits.__file__, md5_file(f32_logits.__file__), md5_file(__file__)),
+)
+
+os.environ.pop(
+    "MLX_ROCM_LAST_POS_DEBUG", None
+)  # the print overhead is off in the wall class
 model, tok, md = R.load_engine(model_src)
-B("L18A-LOAD", "%s model loaded ONCE (%s) - %d REF/FIX pairs, the first-in-pair alternating, PREFILL only" % (model_id, md, pairs))
+B(
+    "L18A-LOAD",
+    "%s model loaded ONCE (%s) - %d REF/FIX pairs, the first-in-pair alternating, PREFILL only"
+    % (model_id, md, pairs),
+)
 text = open("harness/battery/identity_prompt.txt").read()
 prefill_ids = R.encode(tok, text, chat=True)
 ids = mx.array([prefill_ids], dtype=mx.int32)
 B("L18A-PROMPT", "prefill_tokens=%d" % len(prefill_ids))
+
 
 def one_rep(arm, pair_idx, slot):
     if arm == "REF":
@@ -80,17 +113,25 @@ def one_rep(arm, pair_idx, slot):
         logits = model(ids)
         mx.eval(logits)
     except RuntimeError as e:
-        B("L18A-REP-DIED", "pair=%d slot=%d arm=%s DIED: %s (the capability finding, not a defect - the rep index and the requested bytes recorded)" % (pair_idx, slot, arm, str(e)[:200]))
+        B(
+            "L18A-REP-DIED",
+            "pair=%d slot=%d arm=%s DIED: %s (the capability finding, not a defect - the rep index and the requested bytes recorded)"
+            % (pair_idx, slot, arm, str(e)[:200]),
+        )
         return None
     wall = time.perf_counter() - t0
     shape = tuple(logits.shape)
     tok_id = int(mx.argmax(logits[:, -1, :], axis=-1)[0])
     sha = hashlib.sha256(("%d" % tok_id).encode()).hexdigest()[:16]
     used = vram_used()
-    B("L18A-REP", "pair=%d slot=%d arm=%s flag=%s shape=%s wall_ms=%.1f vram_used_bytes=%d first_token_sha=%s" % (
-        pair_idx, slot, arm, flag_val, shape, wall * 1000, used, sha))
+    B(
+        "L18A-REP",
+        "pair=%d slot=%d arm=%s flag=%s shape=%s wall_ms=%.1f vram_used_bytes=%d first_token_sha=%s"
+        % (pair_idx, slot, arm, flag_val, shape, wall * 1000, used, sha),
+    )
     del logits
     return (wall, sha)
+
 
 deltas = []
 surviving = 0
@@ -106,16 +147,31 @@ for i in range(pairs):
         deltas.append(d)
         surviving += 1
         match = rec["REF"][1] == rec["FIX"][1]
-        B("L18A-PAIR", "pair=%d delta_ms=%.1f (FIX - REF) stream_sha_match=%s (REF %s / FIX %s)" % (
-            i, d * 1000, match, rec["REF"][1], rec["FIX"][1]))
+        B(
+            "L18A-PAIR",
+            "pair=%d delta_ms=%.1f (FIX - REF) stream_sha_match=%s (REF %s / FIX %s)"
+            % (i, d * 1000, match, rec["REF"][1], rec["FIX"][1]),
+        )
     else:
         B("L18A-PAIR", "pair=%d INCOMPLETE (a rep died - the capability finding)" % i)
 
 if deltas:
     med = sorted(deltas)[len(deltas) // 2]
     mean = sum(deltas) / len(deltas)
-    B("L18A-SUMMARY", "surviving_pairs=%d/%d delta_ms: per_pair=%s median=%.1f mean=%.1f (the paired design, one state)" % (
-        surviving, pairs, ["%.1f" % (d * 1000) for d in deltas], med * 1000, mean * 1000))
+    B(
+        "L18A-SUMMARY",
+        "surviving_pairs=%d/%d delta_ms: per_pair=%s median=%.1f mean=%.1f (the paired design, one state)"
+        % (
+            surviving,
+            pairs,
+            ["%.1f" % (d * 1000) for d in deltas],
+            med * 1000,
+            mean * 1000,
+        ),
+    )
 else:
-    B("L18A-SUMMARY", "surviving_pairs=0/%d - no pair completed (the capability finding)" % pairs)
+    B(
+        "L18A-SUMMARY",
+        "surviving_pairs=0/%d - no pair completed (the capability finding)" % pairs,
+    )
 B("L18A-DONE", "")

@@ -31,8 +31,10 @@ must match or it is a finding, not a result; NO speed sentence beyond the
 paired deltas and no percentage against the anchor.
 usage: lpxprint.py <model_id> <model_src> <ARM: REF|FIX> <dot_out>
 """
+
 import os, sys, time, hashlib
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -40,9 +42,15 @@ import mlx.core as mx
 from mlx_lm.generate import generate_step
 import importlib.metadata as _md
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 def md5_file(path):
     h = hashlib.md5()
@@ -51,32 +59,57 @@ def md5_file(path):
             h.update(chunk)
     return h.hexdigest()
 
+
 def sha_stream(toks):
     return hashlib.sha256((" ".join(map(str, toks)).encode())).hexdigest()[:16]
+
 
 model_id, model_src, arm, dot_out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 assert arm in ("REF", "FIX"), "ARM must be REF | FIX"
 
-B("LPXPRINT-READS", "PRE-REGISTERED (printed before the run): (a) FIX returns (1,1,V) and the wall stays ~160 ms = the work reduction is real but small and the 90 ms attribution is DEAD - then the prefill target moves to the GEMM/attention class (63.2 + 40.8 ms); (b) FIX still returns (1,978,V) = the flag is inert, the 3.3 ms is a NULL wearing a result, and NO battery re-runs until the wiring is proven; (c) grep count 0 in the installed file = the wheel running the arm never contained the change - an execution defect, that arm is VOID. GATES: same wheel and venv in both arms (md5 printed per arm); the streams must match or it is a finding, not a result; NO speed sentence beyond the paired deltas and no percentage against the anchor.")
+B(
+    "LPXPRINT-READS",
+    "PRE-REGISTERED (printed before the run): (a) FIX returns (1,1,V) and the wall stays ~160 ms = the work reduction is real but small and the 90 ms attribution is DEAD - then the prefill target moves to the GEMM/attention class (63.2 + 40.8 ms); (b) FIX still returns (1,978,V) = the flag is inert, the 3.3 ms is a NULL wearing a result, and NO battery re-runs until the wiring is proven; (c) grep count 0 in the installed file = the wheel running the arm never contained the change - an execution defect, that arm is VOID. GATES: same wheel and venv in both arms (md5 printed per arm); the streams must match or it is a finding, not a result; NO speed sentence beyond the paired deltas and no percentage against the anchor.",
+)
 
 # (1) the venv path + the wheel version surface
-try: mlx_v = _md.version("mlx")
-except Exception: mlx_v = "n/a"
-try: lm_v = _md.version("mlx-lm")
-except Exception: lm_v = "n/a"
-B("LPXPRINT-ENV", "(1) venv=%s mlx=%s mlx-lm=%s (the gate-2 print class)" % (sys.prefix, mlx_v, lm_v))
+try:
+    mlx_v = _md.version("mlx")
+except Exception:
+    mlx_v = "n/a"
+try:
+    lm_v = _md.version("mlx-lm")
+except Exception:
+    lm_v = "n/a"
+B(
+    "LPXPRINT-ENV",
+    "(1) venv=%s mlx=%s mlx-lm=%s (the gate-2 print class)" % (sys.prefix, mlx_v, lm_v),
+)
 
 # (2)+(3) the model-file the flag lives in: the module the battery imports,
 # plus the site-packages check (the cloudy premise)
 import f32_logits
+
 mod_file = f32_logits.__file__
-B("LPXPRINT-FILE", "(2) the flag file the arm imports: %s md5=%s" % (mod_file, md5_file(mod_file)))
+B(
+    "LPXPRINT-FILE",
+    "(2) the flag file the arm imports: %s md5=%s" % (mod_file, md5_file(mod_file)),
+)
 sp = sys.prefix + "/lib/python3.14/site-packages"
 import glob as _glob
+
 sp_hits = _glob.glob(sp + "/**/f32_logits*", recursive=True)
-B("LPXPRINT-SITEPKG", "(2b) the site-packages check: f32_logits modules in site-packages = %d %s (the cloudy premise was site-packages; the import resolves to the repo tree file)" % (len(sp_hits), sp_hits))
+B(
+    "LPXPRINT-SITEPKG",
+    "(2b) the site-packages check: f32_logits modules in site-packages = %d %s (the cloudy premise was site-packages; the import resolves to the repo tree file)"
+    % (len(sp_hits), sp_hits),
+)
 flag_count = open(mod_file).read().count("MLX_ROCM_LAST_POS_LOGITS")
-B("LPXPRINT-GREP", "(3) the grep count of the flag string inside that file = %d (read (c): count 0 = the arm never contained the change, VOID)" % flag_count)
+B(
+    "LPXPRINT-GREP",
+    "(3) the grep count of the flag string inside that file = %d (read (c): count 0 = the arm never contained the change, VOID)"
+    % flag_count,
+)
 
 # the arm flag: REF = flag absent (the flag-absent control), FIX = flag on;
 # the debug print on in both (the call-time read control)
@@ -85,33 +118,64 @@ if arm == "REF":
     os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
 else:
     os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
-B("LPXPRINT-ARM", "arm=%s face=%s flag_env=%s debug=1 (the flag value is read at call time by the wrapper, the B-LPXDBG lines)" % (arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")))
+B(
+    "LPXPRINT-ARM",
+    "arm=%s face=%s flag_env=%s debug=1 (the flag value is read at call time by the wrapper, the B-LPXDBG lines)"
+    % (arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")),
+)
 
 model, tok, md = R.load_engine(model_src)
 B("LPXPRINT-LOAD", "%s model loaded (%s)" % (model_id, md))
 text = open("harness/battery/identity_prompt.txt").read()
 prefill_ids = R.encode(tok, text, chat=True)
-B("LPXPRINT-PROMPT", "prefill_tokens=%d (the frozen 13.48 battery, the identity prompt class)" % len(prefill_ids))
+B(
+    "LPXPRINT-PROMPT",
+    "prefill_tokens=%d (the frozen 13.48 battery, the identity prompt class)"
+    % len(prefill_ids),
+)
 
 # (5) the shape probe + (7) the dot histogram of the prefill forward
 ids = mx.array([prefill_ids], dtype=mx.int32)
 logits = model(ids)
 mx.eval(logits)
-B("LPXPRINT-SHAPE", "(5) the logits SHAPE the model call returned = %s (read (a)/(b): (1,1,V) = the last-position-only path active; (1,978,V) = the flag inert)" % (tuple(logits.shape),))
+B(
+    "LPXPRINT-SHAPE",
+    "(5) the logits SHAPE the model call returned = %s (read (a)/(b): (1,1,V) = the last-position-only path active; (1,978,V) = the flag inert)"
+    % (tuple(logits.shape),),
+)
 mx.export_to_dot(dot_out, logits)
 import re as _re
 from collections import Counter as _Counter
+
 with open(dot_out) as f:
     content = f.read()
 hist = _Counter(_re.findall(r"label =\"([^\"]*)\"", content))
 total = sum(hist.values())
-no_launch_labels = ("Transpose", "Broadcast", "Reshape", "Split", "Squeeze", "Flatten", "Unflatten")
+no_launch_labels = (
+    "Transpose",
+    "Broadcast",
+    "Reshape",
+    "Split",
+    "Squeeze",
+    "Flatten",
+    "Unflatten",
+)
 no_launch = sum(v for k, v in hist.items() if k in no_launch_labels)
 matmul = hist.get("Matmul", 0) + hist.get("QuantizedMatmul", 0)
-B("LPXPRINT-DOT", "(7) the export_to_dot histogram of the prefill forward: total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d (the no-launch class: %s) labels=%s (counted not assumed)" % (total, matmul, no_launch, no_launch_labels, sorted(hist.items(), key=lambda kv: -kv[1])[:12]))
+B(
+    "LPXPRINT-DOT",
+    "(7) the export_to_dot histogram of the prefill forward: total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d (the no-launch class: %s) labels=%s (counted not assumed)"
+    % (
+        total,
+        matmul,
+        no_launch,
+        no_launch_labels,
+        sorted(hist.items(), key=lambda kv: -kv[1])[:12],
+    ),
+)
 
 # (6) the prefill wall, 3 reps, median (the epref class) + the stream sha
-R.identity_run(model, tok, prefill_ids, 8)   # the warmup, unmeasured
+R.identity_run(model, tok, prefill_ids, 8)  # the warmup, unmeasured
 walls, streams = [], []
 for i in range(3):
     t0 = time.perf_counter()
@@ -119,8 +183,16 @@ for i in range(3):
     walls.append(time.perf_counter() - t0)
     streams.append(stream)
 med = sorted(walls)[1]
-B("LPXPRINT-PREFILL", "(6) the prefill wall: walls_ms=%s median=%.1f min=%.1f (3 reps, the med3 class) stream_shas=%s (8)" % (
-    ["%.1f" % (w * 1000) for w in walls], med * 1000, min(walls) * 1000, [sha_stream(s) for s in streams]))
+B(
+    "LPXPRINT-PREFILL",
+    "(6) the prefill wall: walls_ms=%s median=%.1f min=%.1f (3 reps, the med3 class) stream_shas=%s (8)"
+    % (
+        ["%.1f" % (w * 1000) for w in walls],
+        med * 1000,
+        min(walls) * 1000,
+        [sha_stream(s) for s in streams],
+    ),
+)
 
 # (6b) the decode leg for the same pair (the w3decode class)
 out = mx.array(list(prefill_ids), dtype=mx.int32)
@@ -132,6 +204,8 @@ for i in range(8):
     mx.eval(lp2)
     if i == 7:
         stream = [int(t2)]
+
+
 def dstep():
     g = generate_step(out, model, max_tokens=2)
     next(g)
@@ -139,8 +213,18 @@ def dstep():
     t2, lp2 = next(g)
     mx.eval(lp2)
     return time.perf_counter() - t0
+
+
 dwalls = [dstep() for i in range(3)]
 dmed = sorted(dwalls)[1]
-B("LPXPRINT-DECODE", "(6b) the decode leg: walls_ms=%s median=%.2f min=%.2f (the pure decode step med3, the prefill excluded) stream_sha=%s (8)" % (
-    ["%.2f" % (w * 1000) for w in dwalls], dmed * 1000, min(dwalls) * 1000, sha_stream(stream)))
+B(
+    "LPXPRINT-DECODE",
+    "(6b) the decode leg: walls_ms=%s median=%.2f min=%.2f (the pure decode step med3, the prefill excluded) stream_sha=%s (8)"
+    % (
+        ["%.2f" % (w * 1000) for w in dwalls],
+        dmed * 1000,
+        min(dwalls) * 1000,
+        sha_stream(stream),
+    ),
+)
 B("LPXPRINT-DONE", "arm=%s face=%s" % (arm, model_id))

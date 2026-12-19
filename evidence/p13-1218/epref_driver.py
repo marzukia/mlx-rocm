@@ -13,7 +13,9 @@ prefill wall ms + the prefill_tok_s). NO SPEED SENTENCE (the standing
 instrument rule).
 usage: epref_driver.py <model_id> <model_src>
 """
+
 import sys, os, time, statistics
+
 sys.path.insert(0, os.path.expanduser("~/mlx-rocm/harness"))
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import run as R
@@ -24,8 +26,12 @@ model, tok, md = R.load_engine(model_src)
 load_s = time.time() - t0
 text = (R.BATTERY / "identity_prompt.txt").read_text()
 prefill_ids = R.encode(tok, text, chat=True)
-print("B-EPREF-START %s load=%.1f s prefill_tokens=%d (the frozen 13.48 battery, the gate2 prefill wall class)" % (model_id, load_s, len(prefill_ids)), flush=True)
-R.identity_run(model, tok, prefill_ids, 8)   # the warmup, unmeasured (the gate2 class)
+print(
+    "B-EPREF-START %s load=%.1f s prefill_tokens=%d (the frozen 13.48 battery, the gate2 prefill wall class)"
+    % (model_id, load_s, len(prefill_ids)),
+    flush=True,
+)
+R.identity_run(model, tok, prefill_ids, 8)  # the warmup, unmeasured (the gate2 class)
 pre_walls = []
 for i in range(3):
     t0 = time.perf_counter()
@@ -33,6 +39,15 @@ for i in range(3):
     pre_walls.append(time.perf_counter() - t0)
 med = statistics.median(pre_walls)
 mn = min(pre_walls)
-print("B-EPREF-RESULT %s prefill_walls_ms=%s median=%.1f min=%.1f prefill_tok_s=%.2f (the 3 replications, the gate2 class, the warmup 8 unmeasured)" % (
-    model_id, ["%.1f" % (w * 1000) for w in pre_walls], med * 1000, mn * 1000, len(prefill_ids) / med), flush=True)
+print(
+    "B-EPREF-RESULT %s prefill_walls_ms=%s median=%.1f min=%.1f prefill_tok_s=%.2f (the 3 replications, the gate2 class, the warmup 8 unmeasured)"
+    % (
+        model_id,
+        ["%.1f" % (w * 1000) for w in pre_walls],
+        med * 1000,
+        mn * 1000,
+        len(prefill_ids) / med,
+    ),
+    flush=True,
+)
 print("B-EPREF-DONE", flush=True)

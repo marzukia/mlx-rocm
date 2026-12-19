@@ -18,8 +18,10 @@ arm (the base, 30 steps, the r6a class) + the replay arm (the both: the
 arena + the capture + the (d)+(e) fixes, 30 steps, the r5a8 class). The
 MLX_PURE_DEBUG=1 for the replay arm (the [cap] node count print).
 """
+
 import os, sys, time, hashlib, re
 from datetime import datetime, timezone
+
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import run as R
@@ -32,9 +34,15 @@ prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 DOTFILE = "/tmp/r7a1_graph_%d.dot" % os.getpid()
 
+
 def B(tag, msg):
     now = datetime.now(timezone.utc)
-    print("B-%s %s ts=%s.%03d" % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000), flush=True)
+    print(
+        "B-%s %s ts=%s.%03d"
+        % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
+        flush=True,
+    )
+
 
 def op_count(logits):
     mx.export_to_dot(DOTFILE, logits)
@@ -42,9 +50,11 @@ def op_count(logits):
         content = f.read()
     return len(re.findall(r"\[label", content))
 
+
 def kv_len(cache):
     c0 = cache[0]
     return getattr(c0, "offset", -1)
+
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
@@ -84,15 +94,26 @@ bmed = sorted(build_walls)[len(build_walls) // 2]
 emed = sorted(eval_walls)[len(eval_walls) // 2]
 B("ARM1-BUILD-WALL", "med=%.4f ms/step n=%d" % (bmed * 1000, len(build_walls)))
 B("ARM1-EVAL-WALL", "med=%.4f ms/step n=%d" % (emed * 1000, len(eval_walls)))
-B("ARM1-OP-COUNT", "min=%d max=%d const=%s (the real step, vs the 973)" % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"))
+B(
+    "ARM1-OP-COUNT",
+    "min=%d max=%d const=%s (the real step, vs the 973)"
+    % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"),
+)
 B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))
-B("ARM1-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
+B(
+    "ARM1-STREAM-SHA",
+    hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16],
+)
 B("ARM1-STREAM-HEAD", " ".join(map(str, stream[:16])))
 
 # Arm 2: the replay (the both: the arena + the capture + the (d)+(e) fixes,
 # the r5a8 class, 30 steps). The MLX_PURE_DEBUG=1 prints the [cap] node
 # count (the vacuity test).
-B("ARM2-START", "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps" % N_STEPS)
+B(
+    "ARM2-START",
+    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps"
+    % N_STEPS,
+)
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
 B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
@@ -135,6 +156,9 @@ for i in range(N_STEPS):
 rmed = sorted(replay_walls)[len(replay_walls) // 2]
 B("ARM2-REPLAY-WALL", "med=%.4f ms/step n=%d" % (rmed * 1000, len(replay_walls)))
 B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (replay_kv_lens[0], replay_kv_lens[-1]))
-B("ARM2-STREAM-SHA", hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16])
+B(
+    "ARM2-STREAM-SHA",
+    hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16],
+)
 B("ARM2-STREAM-HEAD", " ".join(map(str, stream2[:16])))
 B("ARM2-DONE", "")

@@ -15,7 +15,9 @@ P2's 173.1), the cause is the battery protocol's warmup (the gate1's 2x512 +
 the 8x8-decode warmup vs the reconstruction's 2x512 + the 8x1-decode) - a
 named mechanism, not 'state'; if it stays at ~149, the delta is elsewhere
 (the next candidates: the gate1's pin comparison, the driver's overhead)."""
+
 import os, sys, time
+
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import run as R
@@ -28,10 +30,12 @@ ids = R.encode(tok, text, chat=True)
 L = len(ids)
 print("P2B PROMPT TOKS: %d" % L, flush=True)
 
+
 def region_wall():
     t0 = time.perf_counter()
     R.identity_run(model, tok, ids, 1)
     return time.perf_counter() - t0
+
 
 # the battery's EXACT pre-gate2 sequence (the battery_driver.py main()):
 # the 2x512 streams identity runs + the gate1 (the 2x512 identity runs with
@@ -39,16 +43,29 @@ def region_wall():
 id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
 R.identity_run(model, tok, id128_prompt, 512)  # the streams' id128
 R.identity_run(model, tok, ids, 512)  # the streams' idfull
-g1 = R.gate1(model, tok, "phi4-mini", 512, set_pin=False, chat=True,
-            lengths={"id128": 128, "idfull": None})
+g1 = R.gate1(
+    model,
+    tok,
+    "phi4-mini",
+    512,
+    set_pin=False,
+    chat=True,
+    lengths={"id128": 128, "idfull": None},
+)
 print("P2B-GATE1 %s" % {k: g1[k] for k in g1 if k in ("id128", "idfull")}, flush=True)
 for i in range(8):
     R.identity_run(model, tok, ids, 8)  # the gate2's 8-decode warmups
+
 
 def med3(fn):
     ts = [fn() for _ in range(3)]
     return sorted(ts)[1]
 
+
 W = med3(region_wall)
-print("P2B-REGION (the battery's exact pre-gate2 sequence, the gate2 region med3) W=%.4f ms (the P2 battery's own number: 173.1; the reconstruction: 148.8/149.4)" % (W * 1000), flush=True)
+print(
+    "P2B-REGION (the battery's exact pre-gate2 sequence, the gate2 region med3) W=%.4f ms (the P2 battery's own number: 173.1; the reconstruction: 148.8/149.4)"
+    % (W * 1000),
+    flush=True,
+)
 print("P2B-DONE", flush=True)
