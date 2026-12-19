@@ -28,7 +28,7 @@ def md5(path):
 
 
 def scrub(text, home, box):
-    text = text.replace(home, "<HOME>").replace(box, "<BOX>")
+    text = text.replace(home, "<HOME>")
     text = re.sub(r"/" + "home/[A-Za-z0-9_.-]+", "<HOME>", text)
     text = re.sub("mar" + "zuki-[A-Za-z0-9_.-]+", "<HOST>", text)
     text = re.sub(r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", "<TAILNET>", text)
@@ -39,6 +39,7 @@ def scrub(text, home, box):
     text = text.replace("/mnt/" + "models", "<GUEST_MODELS>")
     text = text.replace("junk" + "yard.sh", "<DROP>")
     text = text.replace("ag" + ".mrzk.io", "<MAIL>")
+    text = text.replace(box, "<BOX>")
     return text
 
 

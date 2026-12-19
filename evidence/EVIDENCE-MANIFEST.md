@@ -459,11 +459,12 @@ d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
 923e24f431d76241a102ed2ed5b56c85  ./p13-1218/r25a1-steady/README.md
 37c1723e26b881953cd11c6ad3ca7ca1  ./p13-1218/r25a1-steady/fit.json
 4fbe21e0b24ac4d7d92938b9f71f6193  ./p13-1218/r25a1-steady/terminal.md
-dfa4d20dacafee9111169dae9cae8e0e  ./p13-1218/reading_board_finalize.py
 # ROUND 26 CORRECTED INSTRUMENT
 480f673e6b24074c622576d98a99a2f8  ./p13-1218/briefs/r26.md
 77138a0cad2d01774da9746d9972b2b0  ./p13-1218/r26_analyze.py
 0cecda759f5d2e49070410f4ca71d14c  ./p13-1218/r26_run.sh
 05f9b9b1dbda15d7f1e7aa13c90b13ce  ./p13-1218/r26_class_replay.py
-7e6944369d0c18f61c074064350cab23  ./p13-1218/r26_finalize.py
 f39203abf9272f6e9c1a46c05f20fe25  ./p13-1218/r26_root_read.md
+# FINALIZER ARGUMENT AND SCRUB CORRECTIONS
+b5be2be081ce33302329311aa52112aa  ./p13-1218/r26_finalize.py
+e393b36132029effb9e2438aeb2d9104  ./p13-1218/reading_board_finalize.py
