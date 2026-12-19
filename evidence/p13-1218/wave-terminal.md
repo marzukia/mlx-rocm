@@ -14,11 +14,12 @@
 - Cloudy's 13:0xZ acceptance records the reference token counts explicitly: r35aa1 N=978 processed 978 tokens at 101.36 ms, N=500 processed 500 at 57.59 ms, and the later N=420 log timing was 9 tokens at 12.30 ms. R35b supplies the clean 420-token reference correction. Cloudy also accepted the R33 partition as in band and narrowed the mechanism to what selects the kernel by shape.
 - R35b's accepted bank answer is r35b38a2: N=420 returned rc=0 with exactly 420 processed tokens, 54.14 ms, and 7757.665312153676 tok/s. The separate r35b38a3 repetition measured 51.52 ms and remains preserved as a different attempt. Prompt file and application-ID hash scopes are recorded in `r35b-provenance.md`; the prompt is the same identity source text cut to 420 tokens.
 - Cloudy's 13:11Z ruling strikes R38. The r35b38a3 attempt is preserved, but its warm arm used `pipe` decisions and does not satisfy the new strict requirement for `pin_first` on every steady rep. It is not accepted as a two-kernel result. R38c attempt 1 failed the strict gate: both N=420 arms were PATH_COLD and the warm cache was not genuinely armed. R38c attempt 2 also failed: the warm arm remained PATH_COLD after WMMA was disabled, and its logits checksums differed from cold while token streams matched. The analyzer read DENSE_PATH_PRECISION_SUBSTITUTE_C13, but the strict gate remained failed. Both attempts and their raw files are preserved; no further GPU job was started after the fix round.
+- Cloudy's 13:19Z ruling strikes both R38c attempts for the same reason: N=420 never touches the dequant cache or pin, so no second kernel ran. The attempt 2 per-rep environment records are now in `r38ca2/per-rep-env.json`; every record carries threshold and WMMA provenance. R38d is file-only. The source control exists: `MLX_ROCM_QMM_DEQUANT_GEMM=0` skips the dequant block at `qmm.hip:486-496` and `:4122-4124`, while `MLX_ROCM_WMMA_QMM=0` disables WMMA at `:4029-4053`, leaving the QMV route at `:4422`. Pin-off and cache-cap-zero alone are not sufficient controls. The recorded prediction is that pinned dense N=978 will be faster and checksums will match if the kernels share arithmetic; no R38d GPU run was started.
 
 ## Did not run
 
-- Decode work and all other rounds remain parked. R37 remains VOID as executed. R38 is struck and both R38c attempts failed the strict warm-path gate; no further GPU job was started after the fix round.
-- No PR, merge, anchor change, or engine change was made by this wave. R38c's precision-substitution read is a finding, not an applied fix or a win claim.
+- Decode work and all other rounds remain parked. R37 remains VOID as executed. R38 is struck and both R38c attempts failed the strict warm-path gate; no further GPU job was started after the fix round. R38d is a file-only control read, and R39b remains queued pending Cloudy's and the operator's GO.
+- No PR, merge, anchor change, or engine change was made by this wave. R38c's precision-substitution read is unsupported by its own counters and is not an applied fix or a win claim.
 
 ## Decode-a2 provenance
 
@@ -40,14 +41,15 @@
 - Completed: Cloudy's 12:52Z ruling confirmed the authorization chain complete using operator line 1583824234499809385 and the approved R37 knob-on value 2048. R35a and amended R33 ran; R37 stopped at its named segfault gate.
 - Completed: Cloudy's 13:0xZ ruling accepted R35a/R33 and R37-as-void, registered R35b and R38, and set the combined 180-second cap. The R38 prerequisite read is recorded in `briefs/r38.md`: `qmm_prefill_use_wmma` at `mlx/backend/rocm/quantized/qmm.hip:3845-3890` selects the nearest shape-map entry within T=128, while the dequant-cache key at lines 832-858 has no M field.
 - Completed: Cloudy's 13:11Z ruling accepted R35b, struck R38, ordered strict R38c, and requested R39 file-only review. The R35a per-attempt records are in `r35a-attempt-records.md`; the R35B38A2 digest list is in `r35b38a2-digest-list.md`; R35b prompt provenance is in `r35b-provenance.md`.
-- Completed: R39's banked-trace read is in `r39-reference-trace-read.md`. Existing traces are MLX traces or timing logs, not the reference server's kernel composition. A new reference-profiled run requires Cloudy's GO; root-filesystem TMPDIR remains the proven profiler route.
+- Completed: R39's banked-trace read is in `r39-reference-trace-read.md`. Existing traces are MLX traces or timing logs, not the reference server's kernel composition. A new reference-profiled run requires Cloudy's GO; root-filesystem TMPDIR remains the proven profiler route. R39b remains queued pending Cloudy's and the operator's GO.
+- Completed: Cloudy's 13:19Z R38d file-only control read is in `r38d-control-read.md`, with prediction first and exact source lines. The R38c attempt 2 per-rep environment provenance is in `r38ca2/per-rep-env.json`.
 
 ## Final verification
 
-- Top manifest: doer-verified 1120 entries, 1120 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Top manifest: doer-verified 1122 entries, 1122 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across tracked and unignored files; cloudy-verified not claimed.
 - Decode-a2 leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
-- Preserved attempt banks: r35aa1 through r35aa6, r33a1, r33a2, r37a1, r35b38a1 through r35b38a3, and r38ca1 through r38ca2 have passing internal digest checks; raw files remain on neon.
+- Preserved attempt banks: r35aa1 through r35aa6, r33a1, r33a2, r37a1, r35b38a1 through r35b38a3, and r38ca1 through r38ca2 have passing internal digest checks, including the per-rep environment record; raw files remain on neon.
 - r31b bank: doer-verified 52/52 digest entries OK; cloudy-verified session/content review at f00a385 with md5sum pending; leak scope doer-verified 0/0.
 - r32 bank: doer-verified 28/28 digest entries OK; cloudy-verified session/content review at e8af659 with md5sum pending; leak scope doer-verified 0/0.
 - Decode-a2 bank: doer-verified 16/16 digest entries OK; cloudy-verified accepted at f1232d6; leak scope doer-verified 0/0.

@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-5270d37999134e12c5bb075296a929aa  ./p13-1218/wave-terminal.md
+08c67d06e97b0733bb3e77061acb31d2  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1177,7 +1177,7 @@ d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca1/runner.log
 f9a0e86dd2bf2e9626ca63d313d763ce  ./p13-1218/r38ca1/terminal.md
 925e5689a0f7b402ed19df687cc834d6  ./p13-1218/r38ca1/warm.json
 1be489e8fede7ca19ed67c0f6edd2f57  ./p13-1218/r38ca1/warm_probe.log
-28a20e14ce760c03169584d9fe8a5657  ./p13-1218/r38ca2/MANIFEST.md
+53f4c1541dec2d98bcc2d1cc18c9e5db  ./p13-1218/r38ca2/MANIFEST.md
 049cfe60660f96c8bddfb8a96b6dcd5a  ./p13-1218/r38ca2/analysis.json
 d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca2/analyze.log
 c6b2a04f09b82fa533580e4dc1a73ba3  ./p13-1218/r38ca2/cold.json
@@ -1188,4 +1188,7 @@ d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r38ca2/runner.log
 7fbd76d0f51de9761b572f84c80d2df3  ./p13-1218/r38ca2/terminal.md
 817c5bda8c5fcccc685249704a3b9f27  ./p13-1218/r38ca2/warm.json
 c54c1d34d9aada657d19d3d7e6c92ea1  ./p13-1218/r38ca2/warm_probe.log
-c13a44028b44262cd981949f5c1316ef  ./p13-1218/r39-reference-trace-read.md
+a50b3ecea0455ec0765a27c406b620f2  ./p13-1218/r39-reference-trace-read.md
+# P13.2b R38d file-only control read and R38c per-rep provenance
+cc756afca80ca5d0c06261c2d5bb71e5  ./p13-1218/r38d-control-read.md
+ca1f9e90db2cbd3adf03e952dafa7fea  ./p13-1218/r38ca2/per-rep-env.json
