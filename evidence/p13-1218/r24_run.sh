@@ -115,7 +115,7 @@ for name in ("plain.log", "profile.log", "plain.json", "profile.json", "analysis
         pairs.append((src, out / name))
 csv_paths = sorted(
     {path for root in (out / "profile_trace", raw / "profile_trace") for path in root.rglob("*_kernel_trace.csv")}
-}
+)
 for i, src in enumerate(csv_paths):
     name = "profile_kernel_trace.csv" if len(csv_paths) == 1 else "profile_kernel_trace_%d.csv" % i
     pairs.append((src, out / name))
