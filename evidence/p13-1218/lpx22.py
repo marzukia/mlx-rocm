@@ -25,7 +25,7 @@ import run as R
 # dequant_cache_counters layout in the accepted post-boundary wheel.
 COUNTER_OFFSETS = {
     "hits": 0x7D769F8,
-    "inserts": 0x7D76A08,
+    "inserts": 0x7D76A10,
     "evictions": 0x7D76A28,
     "cache_peak": 0x7D76A50,
     "cap": 0x7D76A58,
