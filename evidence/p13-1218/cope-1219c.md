@@ -450,8 +450,9 @@ entries): **OK 203 / md5-FAILED 18 / ABSENT 4.** `md5sum` prints all 22 as failu
 (iii) **CI check-runs for the three cleanup commits** (GitHub REST, `cloudyfromff7`, read
 against the tip I audited): `aaf0dbab…`, `7ada89c1…`, `3e025d4d…` —
 `/commits/{sha}/check-runs` **total_count 0** each; `/actions/runs?head_sha=` **0** each;
-`/commits/{sha}/status` carries **no commit_status object and total 0** each (the earlier
-"pending" wording is the same emptiness); open pull requests on the repository: **0**.
+`/commits/{sha}/status` each returns top-level `state: "pending"`, `statuses: []`,
+**total_count 0** (no context has ever reported on these three commits); open pull requests
+on the repository: **0**.
 
 (iv) **Tree-level identifier scan at 3e025d4**, `git grep` over tracked blobs only, families
 derived by me and not written into this card. Counts, hits / files:
