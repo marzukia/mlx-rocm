@@ -580,3 +580,5 @@ cb18a468b2d60496e534b9f67ac5a1bb  ./p13-1218/r26-revert-0941/smoke_1.log
 129536bfe1b27b09260904854afa2908  ./p13-1218/r26-revert-0941/smoke_3.log
 851ce1d01e112d8c1e5ad8aabdc5a1bf  ./p13-1218/r26-revert-0941/terminal.md
 3080b0e83f0a46182e63e71d657bf30f  ./p13-1218/r26_analyze.py
+# 09:55Z ROUND 28 FILE-ONLY PRECONDITION
+fd9e1faf023bb3445b223cedfc95593c  ./p13-1218/r28-precondition.md
