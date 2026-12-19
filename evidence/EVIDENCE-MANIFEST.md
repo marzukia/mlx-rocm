@@ -811,7 +811,7 @@ d468c10234bba6ab51abd4741526bcda  ./p13-1218/r30ba1/round3.json
 8a8af7c48361533d33784506ece2e9bc  ./p13-1218/r30ba1/session.log
 315d34281bfd5a102e2348af217b9dd5  ./p13-1218/r30ba1/terminal.md
 561987a76fd8a9abd272aaa47aca89ac  ./p13-1218/r30ba1/warmup.json
-557f556dd17afcdca62fb90f7c676322  ./p13-1218/briefs/r31.md
+621061206f9832b7b4bf342276184c8c  ./p13-1218/briefs/r31.md
 06c50be402a191466a23de1ce41c9318  ./p13-1218/briefs/cope-1219-file-only.md
 # DECODE-A2 post-r30b confirmation bank
 a2092ac42e7c34e83baabadbeb93f523  ./p13-1218/decode-a2/gemma-4-e4b.json
@@ -832,3 +832,6 @@ dfaab1cd2277548a8f4dd1d76cb1281f  ./p13-1218/decode-a2/phi4-mini.log
 bea52a925490164b9c33738ccacd38aa  ./p13-1218/decode-a2/session.log
 0d3ae7f2c0789ac4020766b51c09e945  ./p13-1218/decode-a2/terminal.md
 543993bbe6292e26d3bd11ee37b9da4f  ./p13-1218/briefs/r33.md
+e55c2e51f76db267e4a4ac5fb49c77c6  ./p13-1218/r31b_probe.py
+f86ed3c32f1bc860920958b68d743439  ./p13-1218/r31b_analyze.py
+4ba1570fa0740ff0ee3371cf76dc84e1  ./p13-1218/r31b_run.sh
