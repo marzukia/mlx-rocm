@@ -6,10 +6,10 @@ export ATTEMPT
 BASE=${BASE-/tmp/p132b}
 OUT=${OUT-$BASE/lpxb$ATTEMPT}
 REPO=${REPO-$HOME/mlx-rocm}
-PY=${PY-$HOME/.venvs/mlx-rocm-p13/bin/python}
+PY=${PY-$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python}
 TOOL=$REPO/evidence/p13-1218/reading_board.py
 FINALIZE=$REPO/evidence/p13-1218/reading_board_finalize.py
-SO=$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so
+SO=$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx/lib/libmlx.so
 PROMPT=$REPO/harness/battery/identity_prompt.txt
 EXPECTED_SO=7f741814096164ab1883328c11882965
 PER_FACE_BOUND=${PER_FACE_BOUND-60}
