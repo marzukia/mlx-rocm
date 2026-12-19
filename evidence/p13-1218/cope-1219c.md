@@ -141,7 +141,7 @@ same bank point the other way.
 Sources read (the measured analogues, from the session stamps themselves):
 `lpx18a1/session.log:1` (L18A-START 03:51:19) → `:43` (L18A-DONE 03:51:27) = 8 s, 20 reps,
 one process, model loaded once; `lpxprinta1/session.log:1` (03:31:20) → last line (03:31:48)
-= 28 s for 4 one-process arms (7 s per arm); `lpxa1/session.log:1` (01:21:44) → `:98`
+= 28 s for 4 one-process arms (7 s per arm); `lpxa1/session.log:1` (01:21:44) → `:99`
 (01:22:50) = 66 s for 7 faces (6 pairs landed, `:34` mistral rc=1) — the phi4 face
 (`:20` 01:21:52.773 → `:33` 01:22:00.191) = 7.4 s for both legs of both arms;
 `lpx17a1/session.log:1,28` = 11 s; `lpx17b1` 9 arms in 63 s (the stamps in
@@ -149,7 +149,7 @@ one process, model loaded once; `lpxprinta1/session.log:1` (03:31:20) → last l
 `r15a1/session.log:1,25` = 9 s, which the lane's own record prices at "~10 s of card"
 (`GATE-CHANGELOG.md:299`), and `GATE-CHANGELOG.md:297` prices t4110's 3 arms (9 s of
 session, 22:54:44 → 22:54:53) at "~20 s of card".
-Process overhead measured: model load 1.97 s (`lpx17a1/session.log:6` 03:39:03.280 → `:11`
+Process overhead measured: model load 1.97 s (`lpx17a1/session.log:7` 03:39:03.280 → `:11`
 03:39:05.246); the whole battery-style prefill leg (8 warmups + 3 reps) 1.36 s
 (`lpxa1/session.log:23` 01:21:54.326 → `:24` 01:21:55.688).
 
@@ -233,7 +233,7 @@ Third classes he did not count (all from the record layer at the same tip):
    the tip.** Mapping taken from each runner script, not guessed (`r10_run.sh`→`r10_probe.py`
    … `lpx18a_run.sh`→`lpx18a.py`). The two python waves reformatted those tools without
    re-stamping any of them, so the bank's tool-provenance anchors
-   (`lpxa1/MANIFEST.md:1` names "the tool md5 ecb770ef" as path-independent and unchanged)
+   (`lpxa1/MANIFEST.md:2` names "the tool md5 ecb770ef" as path-independent and unchanged)
    now point at no tracked file.
 3. **34 digest-list entries point at absent files**, 15 of them because the path field in
    the list itself carries a scrubbed home-prefix token (`p11-1218/raw/...` 13,
@@ -277,13 +277,14 @@ order under the gatekeeper's own rulings.
 
 ## C7 — did he swallow the second audit whole?
 
-(a) B3's factual ruling. Read the raw battery log myself: `lpxa1/session.log:22,23,26,27,30`
+(a) B3's factual ruling. Read the raw battery log myself: `lpxa1/session.log:23,25,27,29`
 — each arm's control print carries only `venv=… mlx=0.32.3.dev20261218+f9619866
 mlx-lm=0.32.2`; no flag value, no returned shape, and the wrapper's debug print did not
 exist at run time (it was wired in `e368c6d`, committed 03:30:05Z; the battery ran
 01:21:44–01:22:50Z). The flag-file md5 stamp also does not exist in that session
 (`LPX-TOOL-MD5` + `LPX-WHEEL-SO-MD5` only, `lpxa1/session.log:2–3`); the flag-file stamp
-appears only from round 16 (`lpxprinta1/session.log:3`). So "the battery pair printed no
+appears only from round 16 (`lpxprinta1/session.log:4`, per arm at `:8,23,165,307`, and the per-arm
+`flag_env=` line at `:11,26,168,310`). So "the battery pair printed no
 flag value" **HOLDS**. What does not hold is the stronger record claim built on it later:
 `GATE-CHANGELOG.md:300` states as fact that "the flag was ACTIVE in lpxa1 too (the same file
 and wiring)". The support is inference — `git show f577236:harness/f32_logits.py:119`
@@ -310,3 +311,121 @@ as the graded reading, which is the step B2 refused.
 FINDING C7: WEAK. The two reversals he adopted are sound as the card wrote them; both were
 then pushed one step past what the card's own wording supports — the audit's
 "unresolved" became "worthless", and its "not the graded gain" became the graded 87%.
+
+One more raw-log fact that belongs here: in that battery all four arms — including the two
+FIX arms — print the identical label "(the flag-absent control print, the gate-2 class)"
+(`lpx_battery.py`, the hardcoded string in the `arm()` print, visible at
+`lpxa1/session.log:23,25,27,29`). The control print contradicts the arm it names. That is
+why the flag state in that session has to be argued from the file and the tool, and why a
+record sentence that asserts it as fact should carry the word "inference".
+
+---
+
+## C8 — the ask itself
+
+Sources read: the tracked record contains **no** operator order after the round-18 row —
+`GATE-CHANGELOG.md:303` (ROUND 18) is the last row, and a scan of every tracked `.md`/`.py`/
+`.sh` for the pause wording, for "get jimmy back onto it", and for a 03:52Z stamp returns 0
+hits; the only nearby trace is `GATE-CHANGELOG.md:300`, "the cloudy 03:26Z GO ruling",
+which is the gatekeeper's own ruling row, not the operator's order. So both orders the
+question rests on are operator word delivered off-record, and the audit accepts them as
+given (per the exclusions) while naming the record gap: every earlier round's authority is
+traceable to a row in the file, this one is not.
+
+Is the ask legitimate? Yes for the card-time item, and only that. A pause on card time is a
+control on the one resource the next step spends, and the artifact shows no operator word
+lifting it. The gatekeeper's own rule — work reroutes around a control — does not let him
+reinterpret the pause, and it also means he did not have to wait to do anything else: he did
+not. Six commits of CPU-only record and format work ran after the stop order
+(`66c578e` 04:29:19Z … `3e025d4` 04:40:39Z), all under his own rulings. So "holding the lane
+idle while I wait" is not what the artifacts show: the lane has been busy; only the card is
+parked.
+
+Is he manufacturing an approval he does not need? Not the pause-lift, but he is asking with
+the wrong number attached ("about a minute" for a 10-second run, C3) and for a decision
+already made: the test itself was specified, gated and costed in `cope-1219b.md` ("the
+single cheapest test that settles the weakest claim"). Nothing in the design needs a new
+ruling. Only the timing does.
+
+Cheapest wording that respects the control, one line, no re-debating the design:
+"Paused since your 03:52Z word and nothing has run (last stamp 03:51:27Z). The card item you
+ordered is still the one already written in the last audit card — one process, phi4, the
+generator region, five alternating REF/FIX pairs, no build: 10 s if it lands, 20–40 s with
+the crash retries. Say go and it runs; say stay paused and it will not."
+
+Standing order that already answers part of it: the 03:26Z "get jimmy back onto it"
+authorises the work; the 03:52Z pause governs only when it spends card time. The ask should
+therefore be a pause-lift question, not a permission-to-work question.
+
+FINDING C8: HELD that he must ask, WEAK in how he asks (wrong cost, wrong scope, and a
+lane-not-idle framing the commits contradict). Add the record line the next ruling needs:
+the operator's own words are not in the tree; put them there.
+
+---
+
+## C9 — the pattern across three audits, and the one control
+
+Recounted from the two prior cards, not from the narrative:
+`cope-1219z.md` (job 4113), first line "VERDICT: BROKEN", its own summary lists **four**
+contradicted load-bearing assertions (A5 the FLOPs figure, A10 the exhaustiveness and the
+3 ms band, A7 the causal pairing, A6 the two-session corroboration and the 0.4% ruler).
+`cope-1219b.md` (job 4115), "VERDICT: BROKEN", findings ruled BROKEN: B1 (the inverted 88%
+ratio sentence), B2 (the region objection), B3 (the priced pair), B4 (the green-gate
+sentence), B10 (the single-session percentage) — **five**. The order's counts match the
+cards.
+
+The cheap-datum claim also matches: B11's own list gives the falsifying datum for each 4115
+failure as `md5sum -c`, two `gh api` calls, `git show 8ee236e`, four greps of the engine,
+and "the answer is already written in his 03:37Z ruling"; A10's is a grep for the
+pre-registration (0 hits in the tree) plus three spread numbers already in the same
+session.log lines.
+
+Is the current published set sound? No, and the failure shape repeats rather than drifting:
+- C1 — the number is right, the warrant is wrong, and the falsifying line is inside the
+  artifact that produced the number (`lpx18a1/session.log:6`).
+- C2 — a source-derived inference published as a fact, with the contradicting app-level
+  walls already in the bank (`lpxprinta1/session.log:71,213,355`, `lpx17a1/session.log:25`).
+- C4 — a threshold priced from the wrong region, with the ruling already in the register
+  (`cope-1219z.md` A10, same three numbers).
+- C5 — a completeness claim ("only two remain") that a single `md5sum -c` plus two `git ls`
+  set-differences refutes five times over.
+
+**The one control** (one, not a list): no sentence that carries a speed number, a
+percentage against the frozen anchor, or a claim about the state of the record may be sent
+until the message itself contains the raw line that produces it — the log line, the command
+output, or the API object — **named by file and line, with the timed region cited by the
+file:line that times it, the denominator written out, and every other committed reading of
+that same configuration in that same bank pasted beside it**; if that lineup spans more than
+the claim's own band, the published word is "unresolved", not the best number in the set.
+It costs no card time, it is mechanical, and it would have caught all four classes above
+plus the two audits it follows: in 4113 and 4115 the lineup step was skipped, and in this
+window it was performed for the wrong region (C1/C2/C4 all quote a scatter or a wall from a
+region other than the sentence).
+
+FINDING C9: BROKEN (the published set is not sound) and the pattern claim HELD — with the
+sharpening that the third failure mode is new: the lineup was done, but against a different
+instrument than the sentence.
+
+---
+
+## C10 — what is true and quotable right now about the face under the bar
+
+The one sentence:
+
+> On phi4-mini, the last-position logits option is proven wired and provably removes that
+> projection from the model's own step (paired 87.71 ms out of 204.67 ms in one process,
+> scatter 0.9 ms — `lpx18a1/session.log:11–40`, `lpx18a.py:119–120`), but no measurement in
+> the application's prompt-processing path has shown any such saving — the switch-proven
+> application walls on that face read 208.6 ms and 216.7 ms (`lpx17a1/session.log:23,25`,
+> `lpxprinta1/session.log:31,71`), which are 48.8% and 47.0% of the frozen 9609.1 tok/s
+> reference — so the face's standing against the 80% milestone is still **unresolved**, and
+> the part of the change that is already proven is memory, not speed: 782.7 MB of logits per
+> prompt step becomes 0.8 MB (`lpx17a1/session.log:13,23`).
+
+Basis for every clause in that sentence, in order: the model-step pair and its scatter
+(`lpx18a1/session.log:11–41`); the region (`lpx18a.py:119–120` vs `harness/run.py:257` timed
+at `lpx_battery.py:66–76`); the app-level walls (`lpx17a1/session.log:25`,
+`lpxprinta1/session.log:71`) converted at 978 tokens over the 9609.1 anchor
+(`docs/phi4-target-paper-1217.md:9` carries the same 47.0% for the 216.7 ms wall); the
+milestone definition (`GATE-CHANGELOG.md:296`); the 782.7 MB → 0.8 MB pair
+(`lpx17a1/session.log:13,23`).
