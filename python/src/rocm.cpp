@@ -53,14 +53,15 @@ void init_rocm(nb::module_& m) {
       )pbdoc");
   rocm.def("decode_arena_reset", &mx::decode_arena_reset);
   rocm.def("decode_arena_freeze_floor", &mx::decode_arena_freeze_floor);
-  rocm.def(
-      "decode_arena_reset_to_floor", &mx::decode_arena_reset_to_floor);
+  rocm.def("decode_arena_reset_to_floor", &mx::decode_arena_reset_to_floor);
   rocm.def("decode_arena_end", &mx::decode_arena_end);
   rocm.def("decode_arena_high_water", &mx::decode_arena_high_water);
   rocm.def("decode_arena_overflowed", &mx::decode_arena_overflowed);
   rocm.def("decode_capture_begin", &mx::decode_capture_begin);
   rocm.def(
-      "decode_capture_end_record", &mx::decode_capture_end_record, nb::arg("slot"));
+      "decode_capture_end_record",
+      &mx::decode_capture_end_record,
+      nb::arg("slot"));
   rocm.def(
       "decode_capture_replay", &mx::decode_capture_replay, nb::arg("slot"));
   rocm.def("decode_capture_destroy", &mx::decode_capture_destroy);

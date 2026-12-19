@@ -5,8 +5,8 @@
 // CUDA's move_to_unified_memory. No custom grow/shrink HBM pool, no multi-tier
 // slab freelist — only BufferCache + hipMallocAsync + 8-byte SmallSizePool.
 
-#include "mlx/api.h"
 #include "mlx/backend/rocm/allocator.h"
+#include "mlx/api.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/device.h"
@@ -402,14 +402,18 @@ void RocmAllocator::free_async(RocmBuffer& buf, void* stream_v) {
       if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
           g_decode_capturing.load(std::memory_order_relaxed)) {
         std::fprintf(
-            stderr, "[free-cap] hipFreeAsync %zu bytes under capture\n", buf.size);
+            stderr,
+            "[free-cap] hipFreeAsync %zu bytes under capture\n",
+            buf.size);
       }
       (void)hipFreeAsync(buf.data, stream);
     } else {
       if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
           g_decode_capturing.load(std::memory_order_relaxed)) {
         std::fprintf(
-            stderr, "[free-cap] hipFree %zu bytes under capture (no stream)\n", buf.size);
+            stderr,
+            "[free-cap] hipFree %zu bytes under capture (no stream)\n",
+            buf.size);
       }
       (void)hipFree(buf.data);
     }
@@ -449,7 +453,8 @@ static std::atomic<long> alloc_evict_freed_calls{0};
 static std::atomic<long> alloc_cache_reclaimed_bytes{0};
 static std::atomic<long> alloc_active_cache_peak{0};
 static void alloc_stats_dump() {
-  std::fprintf(stderr,
+  std::fprintf(
+      stderr,
       "[rocm-alloc-stats] malloc_failures=%ld evict_freed_calls=%ld "
       "cache_reclaimed_bytes=%ld active_cache_peak=%ld\n",
       (long)alloc_malloc_failures.load(),
@@ -547,7 +552,10 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
       (void)hipSetDevice(device);
       if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
           g_decode_capturing.load(std::memory_order_relaxed)) {
-        std::fprintf(stderr, "[malloc-cap] hipMallocAsync %zu bytes under capture\n", size);
+        std::fprintf(
+            stderr,
+            "[malloc-cap] hipMallocAsync %zu bytes under capture\n",
+            size);
       }
       hipError_t err = hipMallocAsync(&data, size, stream);
       if (err != hipSuccess || !data) {

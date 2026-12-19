@@ -1,11 +1,11 @@
 // Copyright © 2025 Apple Inc.
 
 #include "mlx/distributed/primitives.h"
+#include "mlx/backend/gpu/copy.h"
+#include "mlx/backend/rocm/allocator.h"
+#include "mlx/backend/rocm/device.h"
 #include "mlx/fast_primitives.h"
 #include "mlx/primitives.h"
-#include "mlx/backend/gpu/copy.h"
-#include "mlx/backend/rocm/device.h"
-#include "mlx/backend/rocm/allocator.h"
 
 namespace mlx::core {
 
@@ -126,8 +126,7 @@ void GatedDeltaUpdate::eval_gpu(
   auto gc = g.flags().row_contiguous ? g : contiguous_copy_gpu(g, s);
   auto bc = beta.flags().row_contiguous ? beta : contiguous_copy_gpu(beta, s);
   auto hc = h0.flags().row_contiguous ? h0 : contiguous_copy_gpu(h0, s);
-  for (auto& a :
-       {qc, kc, vc, gc, bc, hc}) {
+  for (auto& a : {qc, kc, vc, gc, bc, hc}) {
     encoder.add_temporary(a);
   }
 

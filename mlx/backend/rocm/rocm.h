@@ -65,7 +65,8 @@ namespace mlx::core {
 // The deterministic decode arena (defined in backend/rocm/allocator.cpp,
 // the free functions in namespace mlx::core, NOT mlx::core::rocm - the
 // rocm namespace closes before them).
-MLX_API bool decode_arena_begin(size_t capacity_bytes, int device, void* stream);
+MLX_API bool
+decode_arena_begin(size_t capacity_bytes, int device, void* stream);
 MLX_API void decode_arena_reset();
 MLX_API void decode_arena_freeze_floor();
 MLX_API void decode_arena_reset_to_floor();

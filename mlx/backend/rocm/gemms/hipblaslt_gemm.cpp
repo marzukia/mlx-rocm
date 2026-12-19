@@ -109,8 +109,11 @@ void init_handle(HipblasltState& state, int device_id) {
     // A2 transition: the pre-allocation failed (the 10-15 GiB pressure
     // point, the silent path) - the workspace falls back to the per-call
     // ensure_workspace; the candidate-1 reroute starts here.
-    std::fprintf(stderr, "[gemm-ws] PREALLOC-FAIL dev=%d size=%zu\n",
-                 device_id, (size_t)kMaxWorkspaceBytes);
+    std::fprintf(
+        stderr,
+        "[gemm-ws] PREALLOC-FAIL dev=%d size=%zu\n",
+        device_id,
+        (size_t)kMaxWorkspaceBytes);
   }
   (void)hipSetDevice(prev_dev);
 }
@@ -152,8 +155,11 @@ std::pair<void*, size_t> ensure_workspace(int device_id, size_t required) {
     state.workspace_size = 0;
     // A2 transition: the silent {nullptr, 0} return (the candidate-1
     // mechanism point) - now visible.
-    std::fprintf(stderr, "[gemm-ws] hipMalloc FAIL dev=%d required=%zu\n",
-                 device_id, required);
+    std::fprintf(
+        stderr,
+        "[gemm-ws] hipMalloc FAIL dev=%d required=%zu\n",
+        device_id,
+        required);
     return {nullptr, 0};
   }
   state.workspace_size = required;
@@ -641,8 +647,15 @@ void hipblaslt_gemm_impl(
               stderr,
               "[gemm-decide] M=%d N=%d K=%d dt=%d batch=%d path=pipe "
               "algo=%s ws_needed=%zu ws_granted=%zu ws_ptr=%s\n",
-              M, N, K, (int)data_type, batch_count, ah, (size_t)ws_needed,
-              ws_actual, ws_ptr ? "ok" : "null");
+              M,
+              N,
+              K,
+              (int)data_type,
+              batch_count,
+              ah,
+              (size_t)ws_needed,
+              ws_actual,
+              ws_ptr ? "ok" : "null");
         }
         if (std::getenv("MLX_ROCM_DEQUANT_F32_PIN_DEBUG") != nullptr)
           std::cerr << "[pin-debug] PIPE-HIT M=" << M << " N=" << N
@@ -651,9 +664,14 @@ void hipblaslt_gemm_impl(
       }
       // A2 transition: the stale pipe entry is dropped and rebuilt below
       // (the pipe erase/rebuild).
-      std::fprintf(stderr,
-                   "[gemm-pipe] STALE-ERASE M=%d N=%d K=%d dt=%d status=%d\n",
-                   M, N, K, (int)data_type, (int)status);
+      std::fprintf(
+          stderr,
+          "[gemm-pipe] STALE-ERASE M=%d N=%d K=%d dt=%d status=%d\n",
+          M,
+          N,
+          K,
+          (int)data_type,
+          (int)status);
       // Stale/incompatible algo (common when bucketed NN algos were reused for
       // TN, or dims changed). Drop the pipe entry and rebuild below.
       {
@@ -1205,8 +1223,13 @@ void hipblaslt_gemm_impl(
     auto [it, inserted] = g_pipe_cache.emplace(pkey, entry);
     if (inserted) {
       // A2 transition: the pipe entry is rebuilt (the pipe fill).
-      std::fprintf(stderr, "[gemm-pipe] FILL M=%d N=%d K=%d dt=%d\n", M, N,
-                   K, (int)data_type);
+      std::fprintf(
+          stderr,
+          "[gemm-pipe] FILL M=%d N=%d K=%d dt=%d\n",
+          M,
+          N,
+          K,
+          (int)data_type);
     }
     if (!inserted) {
       (void)hipblasLtMatrixLayoutDestroy(entry.layout_a);
@@ -1237,8 +1260,16 @@ void hipblaslt_gemm_impl(
         stderr,
         "[gemm-decide] M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s "
         "ws_needed=%zu ws_granted=%zu ws_ptr=%s\n",
-        M, N, K, (int)data_type, batch_count, path, ah, (size_t)ws_needed,
-        ws_actual, ws_ptr ? "ok" : "null");
+        M,
+        N,
+        K,
+        (int)data_type,
+        batch_count,
+        path,
+        ah,
+        (size_t)ws_needed,
+        ws_actual,
+        ws_ptr ? "ok" : "null");
   }
 
   // --- Execute the matmul ---
@@ -1278,8 +1309,14 @@ void hipblaslt_gemm_impl(
           stderr,
           "[gemm-retry] MATMUL-FAIL status=%d M=%d N=%d K=%d dt=%d "
           "pin_used=%d pin_first=%d cache_hit=%d -> PIN-INVALID-INSERT\n",
-          (int)status, M, N, K, (int)data_type, (int)pin_used,
-          (int)pin_first, (int)cache_hit);
+          (int)status,
+          M,
+          N,
+          K,
+          (int)data_type,
+          (int)pin_used,
+          (int)pin_first,
+          (int)cache_hit);
       // The pin was injected over a queried per-shape pick - retry with the
       // per-shape pick (heuristic_orig). The pin_first case has no per-shape
       // pick (the query was skipped) - it falls through to the fresh-exact
@@ -1335,7 +1372,12 @@ void hipblaslt_gemm_impl(
             stderr,
             "[gemm-retry] FRESH-HEURISTIC M=%d N=%d K=%d dt=%d algo=%s "
             "ws=%zu\n",
-            M, N, K, (int)data_type, ah, (size_t)heuristic.workspaceSize);
+            M,
+            N,
+            K,
+            (int)data_type,
+            ah,
+            (size_t)heuristic.workspaceSize);
       }
       {
         std::lock_guard<std::mutex> lock(algo_mutex);
