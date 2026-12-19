@@ -87,8 +87,15 @@ for name in sys.argv[1:]:
     for number, line in enumerate(Path(name).read_text(errors="replace").splitlines(), 1):
         if any(re.search(pattern, line) for pattern in patterns):
             hits.append(f"{name}:{number}:{line}")
-if hits:
-    print("\n".join(hits))
+broad_home = r"/home/[A-Za-z0-9_.-]+"
+broad_hits = []
+for name in sys.argv[1:]:
+    for number, line in enumerate(Path(name).read_text(errors="replace").splitlines(), 1):
+        if re.search(broad_home, line):
+            broad_hits.append(f"{name}:{number}:{line}")
+print("L20-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d" % (len(hits), len(broad_hits)))
+if hits or broad_hits:
+    print("\n".join(hits + broad_hits))
     sys.exit(2)
 print("L20-PATH-CLEAN 0 hits")
 PY

@@ -13,3 +13,14 @@ The terminal reports each attempt's START/DONE machine time and total spent, per
 ## Instrument correction before attempt 4B
 
 The first sequential pass returned rc=0, but its reference summary multiplied an already-millisecond field by 1000 and its shell VRAM read raced server teardown. The correction converts `prompt_ms` to seconds internally and waits one second after server stop before the shell VRAM print. The timed protocol, reference request, wheel, cache configuration, and reads are unchanged. The original bank is preserved separately.
+
+## Decision and instrument provenance
+
+- The sequential design and attempt-4 order: Cloudy fleet say 2026-12-19T08:15:11.510Z, https://junkyard.sh/h/m/uaI9J8hPNRJz.
+- The accepted attempt-4 reproduction and Round 24 order: Cloudy fleet say 2026-12-19T08:22:22.901Z, https://junkyard.sh/h/m/wACSY4dGSndm.
+- The teardown correction and amended controls: Cloudy cope-check ruling 2026-12-19T08:52Z, https://junkyard.sh/h/m/5z-0HfoAVIFF.
+- The halved `DCACHE_CAP=1073741824` proposal: Jimmy fleet message 2026-12-19T08:13:21Z; it was a proposal, not an operator or Cloudy ruling.
+
+## Teardown instrument correction
+
+Cloudy's 08:52Z cope-check ruling requires a pre-stop sample, a bounded post-stop poll to a settled value, and a printed settled value with sample count and pre-stop value. `r23_vram_poll.py` implements that instrument. `r23_seq_run.sh` samples before `stop_server`, polls after the stop for both phase-boundary reads, and fails the phase if the bounded poll does not settle. `r23_vram_poll_test.sh` is the required bad-case dry run: one sample fails, while a bounded sequence settles at sample 3. No timed protocol, wheel, cache configuration, or anchor setting changes.

@@ -8,6 +8,7 @@ REPO=${REPO-$HOME/mlx-rocm}
 PY=${PY-$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python}
 MODEL_SRC=${MODEL_SRC-$HOME/models/Phi-4-mini-instruct-q8full}
 TOOL=$REPO/evidence/p13-1218/r23_seq.py
+VRAM_POLL=$REPO/evidence/p13-1218/r23_vram_poll.py
 SERVER=${SERVER-$HOME/llama.cpp/build-rocm/bin/llama-server}
 GGUF=${GGUF-$HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf}
 SO=$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx/lib/libmlx.so
@@ -21,6 +22,7 @@ if [ "${DRY:-0}" = "1" ]; then
     echo "L23S-DRY py=$PY tool=$TOOL out=$OUT repo=$REPO model=$MODEL_SRC overrides=none"
     echo "L23S-DRY server=$SERVER gguf=$GGUF port=$PORT"
     md5sum "$TOOL" 2>/dev/null | awk '{print "L23S-DRY tool_md5", $1}'
+    md5sum "$VRAM_POLL" 2>/dev/null | awk '{print "L23S-DRY vram_poll_md5", $1}'
     md5sum "$SO" 2>/dev/null | awk '{print "L23S-DRY wheel_so_md5", $1}'
     md5sum "$SERVER" 2>/dev/null | awk '{print "L23S-DRY reference_server_md5", $1}'
     md5sum "$GGUF" 2>/dev/null | awk '{print "L23S-DRY gguf_md5", $1}'
@@ -74,7 +76,8 @@ vram_print() {
     local phase=$1 total used
     total=$(cat /sys/class/drm/card0/device/mem_info_vram_total)
     used=$(cat /sys/class/drm/card0/device/mem_info_vram_used)
-    echo "L23S-VRAM phase=$phase total=$total used=$used free=$((total-used))" >> "$SESSION_RAW"
+    VRAM_FREE=$((total-used))
+    echo "L23S-VRAM phase=$phase total=$total used=$used free=$VRAM_FREE" >> "$SESSION_RAW"
 }
 
 # PHASE R: default reference server, exact token IDs, then stop it.
@@ -99,16 +102,25 @@ else
     timeout 300 "$PY" "$TOOL" R "$MODEL_SRC" "http://127.0.0.1:$PORT" > "$REF_CLIENT_RAW" 2>&1
     rc=$?
 fi
+vram_print before_stop
+PRE_STOP_FREE=$VRAM_FREE
 stop_server
-sleep 1
-vram_print after_reference
+POLL_MAX="${POLL_MAX-50}" POLL_INTERVAL="${POLL_INTERVAL-0.2}" \
+    python3 "$VRAM_POLL" /sys/class/drm/card0/device/mem_info_vram_total /sys/class/drm/card0/device/mem_info_vram_used after_reference "$PRE_STOP_FREE" >> "$SESSION_RAW" 2>&1
+vram_rc=$?
+if [ "$vram_rc" -ne 0 ]; then rc=1; fi
 if [ "$rc" -eq 0 ]; then
     unset MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES MLX_ROCM_LAST_POS_LOGITS MLX_ROCM_LAST_POS_DEBUG
-    vram_print before_our_phase
+    POLL_MAX="${POLL_MAX-50}" POLL_INTERVAL="${POLL_INTERVAL-0.2}" \
+        python3 "$VRAM_POLL" /sys/class/drm/card0/device/mem_info_vram_total /sys/class/drm/card0/device/mem_info_vram_used before_our_phase "$PRE_STOP_FREE" >> "$SESSION_RAW" 2>&1
+    vram_rc=$?
+    if [ "$vram_rc" -ne 0 ]; then rc=1; fi
+fi
+if [ "$rc" -eq 0 ]; then
     timeout 300 "$PY" "$TOOL" O "$MODEL_SRC" > "$OUR_RAW" 2>&1
     rc=$?
 else
-    echo "L23S-PHASE-O-SKIP reference phase rc=$rc" >> "$SESSION_RAW"
+    echo "L23S-PHASE-O-SKIP reference or VRAM phase rc=$rc" >> "$SESSION_RAW"
 fi
 cleanup
 trap - EXIT
@@ -191,8 +203,15 @@ for path in [out / name for name in names] + [manifest]:
     for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
         if any(re.search(pattern, line) for pattern in patterns):
             hits.append(f"{path}:{number}:{line}")
-if hits:
-    print("\n".join(hits))
+broad_home = r"/home/[A-Za-z0-9_.-]+"
+broad_hits = []
+for path in [out / name for name in names] + [manifest]:
+    for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        if re.search(broad_home, line):
+            broad_hits.append(f"{path}:{number}:{line}")
+print("L23S-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d" % (len(hits), len(broad_hits)))
+if hits or broad_hits:
+    print("\n".join(hits + broad_hits))
     sys.exit(2)
 print("L23S-PATH-CLEAN 0 hits")
 PY

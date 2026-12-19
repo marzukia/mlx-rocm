@@ -1,5 +1,7 @@
 # ROUND 23 attempt 4B sequential terminal
 
+Attempt label: 4B; own START stamp 08:19:14; original session label attempt=4 corrected by Cloudy cope-check 4120 at 08:52Z.
+
 Provenance: clean worktree tip b954f78; tool md5 7f26a3220276660525709c268d528588; wheel .so md5 7f741814096164ab1883328c11882965; reference server md5 3c1f5c632b780f3ec521526ed8a96f6b; GGUF md5 638ab78d9a60d636c768b0f0dbf9dcf7. Configuration overrides=none; BOX_NAME came from the environment. The reference server was stopped before the application phase started.
 
 Machine time from the session logs: attempt 1 = 10 s, attempt 2 = 11 s, attempt 3 = 10 s, original sequential pass = 13 s, corrected pass = 14 s. Total across the five processes = 58 s. Attempts 1–3 were failures; the original sequential pass had the two instrument defects named in its attempt record; the corrected pass returned rc=0.

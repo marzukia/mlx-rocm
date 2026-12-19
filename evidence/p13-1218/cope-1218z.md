@@ -16,8 +16,8 @@ SOURCES I READ THIS RUN (nothing else was relied on):
 - evidence/p13-1218/r8a1/session.log (29 lines, all B- lines read), r8a1/phi4_r8a1.log
   (grepped for wheel/precheck lines: none), r8_probe.py, r8_run.sh, r6a/session.log,
   r7a2/session.log, p131_shapesprobe.py, GATE-CHANGELOG.md rows 280-288.
-- /home/cloudy/AGENTS.md section 4 lines 290-306 (the 12-18 register).
-- /home/cloudy/tmp/say_jimmy_1218z{,a..j}.txt (zi = the ROUND 7 ruling + the tree; zj =
+- <HOME>/AGENTS.md section 4 lines 290-306 (the 12-18 register).
+- <HOME>/tmp/say_jimmy_1218z{,a..j}.txt (zi = the ROUND 7 ruling + the tree; zj =
   the ROUND 8 ruling sent after the run).
 - Commit stamps: 2b4a58a 2026-12-19T06:32:00+11:00 (=19:32:00Z, ROUND 8 prep, carries
   the tree) -> run R8-START 19:32:11Z (log, `date -u`) -> d306b3f 06:35:58+11:00

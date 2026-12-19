@@ -102,8 +102,15 @@ for path in tracked_files + [manifest]:
     for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
         if any(re.search(pattern, line) for pattern in patterns):
             hits.append(f"{path}:{number}:{line}")
-if hits:
-    print("\n".join(hits))
+broad_home = r"/home/[A-Za-z0-9_.-]+"
+broad_hits = []
+for path in tracked_files + [manifest]:
+    for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        if re.search(broad_home, line):
+            broad_hits.append(f"{path}:{number}:{line}")
+print("L22-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d" % (len(hits), len(broad_hits)))
+if hits or broad_hits:
+    print("\n".join(hits + broad_hits))
     sys.exit(2)
 print("L22-PATH-CLEAN 0 hits")
 PY

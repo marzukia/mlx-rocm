@@ -296,7 +296,6 @@ b434efbc4f1ee1c6e9fd039a8bdcd470  ./p13-1218/r8_run.sh
 2c6df9becddd0a975ef1b711f9a1236d  ./p13-1218/xface_probe.py
 d944a1372109672c5fd6eeaca0cd06dc  ./p13-1218/xface_run.sh
 064f6e89310c0c72a7477766f2bdee7a  ./p13-1218/arenasize-1218.md
-81f7e7a17a1b41ca8423fa227d94f9ce  ./p13-1218/cope-1218z.md
 2fcab519a9e73b518a17bd194fa56ae2  ./p13-1218/lpx18b_code_read.md
 7b7216b80de60d69b170b27179ca85f1  ./p13-1218/r10-terminal.md
 52c459a79fa2b3983e4468b0c4af6eb1  ./p13-1218/r5-terminal.md
@@ -307,17 +306,14 @@ f46d316c58d4667aa89b98498946d04e  ./p13-1218/r7a1-terminal.md
 # ROUND 23 driver and attempt records
 f203a1e249ae64846ad3c3ec77542be7  ./p13-1218/briefs/r23.md
 7091b37f478f33935dc632a905dfffa2  ./p13-1218/r23.py
-b89e4e28fba1b438157d5c93ef8ef343  ./p13-1218/r23_run.sh
 8dff7c5875a8715c3e2b2a7b4d066ce7  ./p13-1218/lpx23a1/MANIFEST.md
 8a071c78c7eaf6e7c3f80bbbd5d5d98b  ./p13-1218/lpx23a1/attempt.md
 1304f3e3373581d9fb56825ff6dd69b3  ./p13-1218/lpx23a1/lpx23_phi4-mini.log
 f45b6054c05c80bd1100182dbe2e54a1  ./p13-1218/lpx23a1/reference_server.log
 5262cdeed1f58476e64e0cf0264d5939  ./p13-1218/lpx23a1/session.log
 5a1b3939a8b99acf722b82762a998465  ./p13-1218/lpx23a2/MANIFEST.md
-7a7b81e8a0c86ce90746644247317f2d  ./p13-1218/lpx23a2/attempt.md
 e551e970d68d45f9013314a181e3bb24  ./p13-1218/lpx23a2/lpx23_phi4-mini.log
 81d9495b5298d8732db86a14aa6c9c1b  ./p13-1218/lpx23a2/reference_server.log
-14ae29280dcd2f46682c2acf37466b65  ./p13-1218/lpx23a2/session.log
 # ROUND 23 attempt 3 record
 363a98c82e3b568e2721933aa7a2c111  ./p13-1218/lpx23a3/MANIFEST.md
 e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
@@ -325,9 +321,7 @@ e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
 1e0022180b191fd51960393580111a14  ./p13-1218/lpx23a3/reference_server.log
 59b683fbdb0d1cbbb49f33bb6e76103c  ./p13-1218/lpx23a3/session.log
 # ROUND 23 sequential attempt 4 driver
-58fcdafbdea9a4cb24d268fa3480dd66  ./p13-1218/briefs/r23-sequential.md
 7f26a3220276660525709c268d528588  ./p13-1218/r23_seq.py
-d2e06dd1c123feded5a793a51151e3c0  ./p13-1218/r23_seq_run.sh
 # ROUND 23 sequential attempt 4 banks
 6096daa70b958039bd8f71a0f72d9c75  ./p13-1218/lpx23a4/MANIFEST.md
 127060d4366e3c17691acd7c08cf9d1c  ./p13-1218/lpx23a4/attempt.md
@@ -339,13 +333,10 @@ d2e06dd1c123feded5a793a51151e3c0  ./p13-1218/r23_seq_run.sh
 adae8b820f4bc032b7619b056675d573  ./p13-1218/lpx23a4b/our.log
 9c708f7fa7999e45c3c1415b9d2a6ce6  ./p13-1218/lpx23a4b/reference_client.log
 352da8308421d079896f3c02879f6276  ./p13-1218/lpx23a4b/reference_server.log
-9ac8eab8526e259d04d156ee551d54d7  ./p13-1218/lpx23a4b/session.log
-5fab05a06a41936100425bf2b7d830d4  ./p13-1218/lpx23a4b/terminal.md
 # ROUND 24 pre-registration
 f2ece4a5a509f7653132c13897789c11  ./p13-1218/briefs/r24.md
 1ae3c7de5ce06acf969cfc2ffe615a7f  ./p13-1218/r24_probe.py
 20ca9fd70847f87d7dc7f367eb6e8682  ./p13-1218/r24_analyze.py
-f2d9bdd3616ff17bc29c7871d310a4c4  ./p13-1218/r24_run.sh
 # ROUND 24 attempt 1 bank
 ffc1ca5d856c373c109ecaf331fcd2f1  ./p13-1218/r24a1/MANIFEST.md
 96d65a8e0359ae97959d243aaedc6ee8  ./p13-1218/r24a1/MANIFEST.offline-correction.md
@@ -369,7 +360,6 @@ b285b032bf308e399eaf1d6aca98923f  ./p13-1218/r24a1/plain.log
 20cdd447642d8ed37f68d85047c3db6d  ./p13-1218/briefs/r25.md
 089d2d9796790ffe35c9996b1dce3b2a  ./p13-1218/r25_probe.py
 028149e9dfaff770aabbb519ddf5be21  ./p13-1218/r25_analyze.py
-c3ff912080797e305570e8abca421463  ./p13-1218/r25_run.sh
 # ROUND 25 attempt 1 bank
 f60ed2ac863f1783b2913a4164a9d0b6  ./p13-1218/r25a1/L1.json
 4c62e4db08b04bc3728a46d556cd2516  ./p13-1218/r25a1/L1.log
@@ -386,11 +376,9 @@ bdf9da15d935e16d3cfa4b869f68de4b  ./p13-1218/r25a1/fit.json
 0105dc619a0ccaa4a143f3163f287ba8  ./p13-1218/r25a1/session.log
 5d484d359184da111fd8c9b5391bec2d  ./p13-1218/r25a1/terminal.md
 # ROUND 26 pre-registration
-677d5c91b101e2b6ac9b18bad2ae436b  ./p13-1218/briefs/r26.md
 5febe9c400f9ee8cc166f3399bd517e0  ./p13-1218/r26_extract.py
 71e1df996d3e0dc3c1375d8cef450b8f  ./p13-1218/r26_replay.py
 b8cc22ee265473e4de296b7fd68fc6f6  ./p13-1218/r26_analyze.py
-ed4ad8b22d4ea4b2d5fc63ad9b74556c  ./p13-1218/r26_run.sh
 # ROUND 26 attempt 1 failure bank
 837cc9c06e6c7645f1be46713d94ddeb  ./p13-1218/r26a1/MANIFEST.md
 c04ed9b63e0108a9623864d74e3b9fd8  ./p13-1218/r26a1/README.md
@@ -402,3 +390,71 @@ d48a22841fb08aee599a137fdff354d9  ./p13-1218/r26a1/replay.log
 084f2666d1996431d0124c6e34410914  ./p13-1218/r26a1/session.log
 d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26a1/shape_list.json
 a87f97fdc0ed7f8652ab8c785a796394  ./p13-1218/r26a1/terminal.md
+# READING-LEG BOARD attempts 1-3 bank
+# CURRENT FILE-ONLY AND READING-LEG BOARD ENTRIES
+3672d45fde6cd070c3276c8366074cbf  ./p13-1218/briefs/r23-sequential.md
+242455623cc27f9a833e75ab9ca28f7e  ./p13-1218/briefs/r26.md
+fae7cc004544a1d375249a258c8964a9  ./p13-1218/briefs/reading-board.md
+67ad0b57ecee2dc1a935c5de1bdd3353  ./p13-1218/cope-1218z.md
+46437dab00919251555693108014797c  ./p13-1218/lpx20_run.sh
+055ef5e16b848f4242071263ecab0bb2  ./p13-1218/lpx21_run.sh
+8dba6964042e7b1be7cfd4fab8fd8f09  ./p13-1218/lpx22_run.sh
+48cf76d786944428c017c8104dddc07e  ./p13-1218/lpx23a2/attempt.md
+c9acb8ce7aeb46c335fbfa495a938e41  ./p13-1218/lpx23a2/session.log
+c680f75977bb1b1a29c66f7b72762962  ./p13-1218/lpx23a4b/session.log
+f344df536f7ca0f0b30f086402b568aa  ./p13-1218/lpx23a4b/terminal.md
+0bd74617c337e359e2c1f52298b7aa16  ./p13-1218/lpxb1/MANIFEST.md
+72a658c20cff00a7ed47bf7e500677c1  ./p13-1218/lpxb1/gemma-4-e4b.json
+76dce085ff86c82c8feaaa340d5aa993  ./p13-1218/lpxb1/gemma-4-e4b.log
+836989a1db527952a15f69f1b84e3bbe  ./p13-1218/lpxb1/llama31-8b.json
+3882261829a84fbedb9c2a6f104918f7  ./p13-1218/lpxb1/llama31-8b.log
+3d33117e8d3b51b1ec743c0ec0840f0b  ./p13-1218/lpxb1/llama32-3b.json
+5ae6ffa283e5f41f47427e6051d82213  ./p13-1218/lpxb1/llama32-3b.log
+f9f71b3d8432f19027e69c73095455b9  ./p13-1218/lpxb1/mistral-7b.json
+2665a1ff5a3e1e4571da5520bb8a758f  ./p13-1218/lpxb1/mistral-7b.log
+9ff8301ddf9949bdf060ee7cb975fa17  ./p13-1218/lpxb1/nemotron-e4b.json
+64c20e8bc2bdbbb87577bcd7151592d2  ./p13-1218/lpxb1/nemotron-e4b.log
+f8c7b351132f3baab33d6726e279a29b  ./p13-1218/lpxb1/qwen35-4b.json
+55c26033d091c9271c3db5a33f9e60e5  ./p13-1218/lpxb1/qwen35-4b.log
+4d34f12b96cdef5f21b6943521fe2297  ./p13-1218/lpxb1/session.log
+596790fe0a20557cba98d61ffaf718c7  ./p13-1218/lpxb1/terminal.md
+d508b54e3817b30994d0b46f9973c179  ./p13-1218/lpxb2/MANIFEST.md
+920aa91e0a96b0262ddd6c7883f57cd7  ./p13-1218/lpxb2/gemma-4-e4b.json
+3c3fdff7917dd89f2261e8320b768a8f  ./p13-1218/lpxb2/gemma-4-e4b.log
+f5f07bdc2496dcc22aa6e637d8219fd3  ./p13-1218/lpxb2/llama31-8b.json
+15190de30f63f13d69b2b998f4304f6c  ./p13-1218/lpxb2/llama31-8b.log
+7a5faaf6c80623b8c6523d29f5498340  ./p13-1218/lpxb2/llama32-3b.json
+fe0d9c6faab2cbfc2fb7326578592b11  ./p13-1218/lpxb2/llama32-3b.log
+798fd0cfcab892dba80d8d0b6d75e824  ./p13-1218/lpxb2/mistral-7b.json
+82f89b336be9316638072591f62f93ae  ./p13-1218/lpxb2/mistral-7b.log
+ae2d035813b5eb505505a706d68f16ac  ./p13-1218/lpxb2/nemotron-e4b.json
+080b7e1d6858724df397e8cecc62646f  ./p13-1218/lpxb2/nemotron-e4b.log
+8ea31dc0f4efa5e553eb017bfcfd71c6  ./p13-1218/lpxb2/qwen35-4b.json
+73ef20b07e2764c6c1e473d85d7f5dcd  ./p13-1218/lpxb2/qwen35-4b.log
+a2370e8e24af1a0d2e89d18ba26298cf  ./p13-1218/lpxb2/session.log
+9fa3a668f527ef34604c2ce27af70737  ./p13-1218/lpxb2/terminal.md
+1939be93a71817faece2c66614335275  ./p13-1218/lpxb3/MANIFEST.md
+e8f96ffbc57c3e5cf924c95d7f0a9805  ./p13-1218/lpxb3/gemma-4-e4b.json
+84c9b789c64422ccbfa8402f494658d8  ./p13-1218/lpxb3/gemma-4-e4b.log
+c7968f870c541b04d9a36c21a2e30167  ./p13-1218/lpxb3/llama31-8b.json
+54d1de30be0f7f01a0a1f23ca743f107  ./p13-1218/lpxb3/llama31-8b.log
+8f774f2c299d4d4a15097ed1269c3eab  ./p13-1218/lpxb3/llama32-3b.json
+b0e1fff680591b92e14314541a77423b  ./p13-1218/lpxb3/llama32-3b.log
+4df37caeeec9a8019b4a49fa804e5259  ./p13-1218/lpxb3/mistral-7b.json
+ba60169c2873a70f055f40df6f3c792f  ./p13-1218/lpxb3/mistral-7b.log
+0321428527f0eadcb0dfeebbfc8be24d  ./p13-1218/lpxb3/nemotron-e4b.json
+fa312e92a8f43e8a066733fab970b8f0  ./p13-1218/lpxb3/nemotron-e4b.log
+6c9cdfd5bbb5388907dcc9f4976ba2d3  ./p13-1218/lpxb3/qwen35-4b.json
+1d98fae2acb9f939980b4acef86d0385  ./p13-1218/lpxb3/qwen35-4b.log
+87b8dba4af460af3b490791b7b2e9849  ./p13-1218/lpxb3/session.log
+a1751b0a0d53680774382342cfdc501d  ./p13-1218/lpxb3/terminal.md
+f4f341f810961aad4586ba22e4a839f5  ./p13-1218/r23_run.sh
+947a3a46338e69142cf73708fc393b05  ./p13-1218/r23_seq_run.sh
+975a24a20f1228954161018c211625ce  ./p13-1218/r23_vram_poll.py
+ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
+7efa925d1fdf9e367a4c736b145b00a9  ./p13-1218/r24_run.sh
+70d299d6d8bcede5e195ea3c53718abd  ./p13-1218/r25_run.sh
+174d9315249d4b50b83f42d944fb9aeb  ./p13-1218/r26_run.sh
+7da20a0d482cf1a637fd061a8cdaf44c  ./p13-1218/reading_board.py
+9b749e7b9db34e9da429dbafe49c43c3  ./p13-1218/reading_board_finalize.py
+a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
