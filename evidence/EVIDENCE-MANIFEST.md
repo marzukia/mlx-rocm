@@ -929,6 +929,12 @@ d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
-52396274e149d4efdbc32f01fe54058c  ./p13-1218/briefs/r37.md
+7bee94488978ec75a9d6a59fb8c21db1  ./p13-1218/briefs/r37.md
 # P13.2b R35A reference gate
 0b1bdcefb15415eda87f0151f4c4a64b  ./p13-1218/briefs/r35a.md
+# P13.2b R33/R37 registered runner
+02924e67df7148d27473056794ecc276  ./p13-1218/r33_r37_probe.py
+# P13.2b R33/R37 registered runner
+5e0c43d3ddbfcdff14b9cddbc8585612  ./p13-1218/r33_r37_analyze.py
+# P13.2b R33/R37 registered runner
+201cadff2a82c06eda5cc0382886d486  ./p13-1218/r33_r37_run.sh
