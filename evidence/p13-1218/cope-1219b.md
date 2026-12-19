@@ -1,5 +1,7 @@
 VERDICT: BROKEN
 
+Provenance correction 2026-12-19: producing fleet job 4115; card branch cope/1219b.
+
 # cope-check 12-19b - the gatekeeper's 03:27Z-04:43Z rulings, round two
 
 Basis, in one line each: three load-bearing assertions are contradicted by the source I
