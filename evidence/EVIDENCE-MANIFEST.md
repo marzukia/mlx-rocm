@@ -357,9 +357,7 @@ b285b032bf308e399eaf1d6aca98923f  ./p13-1218/r24a1/plain.log
 4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.md
 4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.path-defect.md
 # ROUND 25 pre-registration
-20cdd447642d8ed37f68d85047c3db6d  ./p13-1218/briefs/r25.md
 089d2d9796790ffe35c9996b1dce3b2a  ./p13-1218/r25_probe.py
-028149e9dfaff770aabbb519ddf5be21  ./p13-1218/r25_analyze.py
 # ROUND 25 attempt 1 bank
 f60ed2ac863f1783b2913a4164a9d0b6  ./p13-1218/r25a1/L1.json
 4c62e4db08b04bc3728a46d556cd2516  ./p13-1218/r25a1/L1.log
@@ -450,7 +448,6 @@ fa312e92a8f43e8a066733fab970b8f0  ./p13-1218/lpxb3/nemotron-e4b.log
 a1751b0a0d53680774382342cfdc501d  ./p13-1218/lpxb3/terminal.md
 f4f341f810961aad4586ba22e4a839f5  ./p13-1218/r23_run.sh
 947a3a46338e69142cf73708fc393b05  ./p13-1218/r23_seq_run.sh
-975a24a20f1228954161018c211625ce  ./p13-1218/r23_vram_poll.py
 ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
 7efa925d1fdf9e367a4c736b145b00a9  ./p13-1218/r24_run.sh
 70d299d6d8bcede5e195ea3c53718abd  ./p13-1218/r25_run.sh
@@ -458,3 +455,7 @@ ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
 7da20a0d482cf1a637fd061a8cdaf44c  ./p13-1218/reading_board.py
 9b749e7b9db34e9da429dbafe49c43c3  ./p13-1218/reading_board_finalize.py
 a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
+# POST-FORMAT DIGEST REFRESH
+a3973988799d4b86bef89f002540f8ca  ./p13-1218/briefs/r25.md
+76747093f2e0f1947fcc90a549935e2a  ./p13-1218/r25_analyze.py
+46f1853af83a6a39a3bc3f8c149d1c71  ./p13-1218/r23_vram_poll.py
