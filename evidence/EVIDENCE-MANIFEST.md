@@ -713,3 +713,25 @@ a82f6e3ab39b33b9c115e93187ece77f  ./p13-1218/r29a2a1/round3_T122.json
 a13e07db141b1b762da24939de5a1476  ./p13-1218/r29a2a1/session.log
 6f93fb070487eec977f241dcd913981e  ./p13-1218/r29a2a1/terminal.md
 44342398f48c808f3bc462500599559c  ./p13-1218/r29a2a1/warmup.json
+# SEVEN-FACE DECODE BATTERY PRE-REGISTRATION AND BANK
+901b629558b8817121df6ea9416dcfe1  ./p13-1218/briefs/decode-battery.md
+09d97293f9d114f7fa88461e69fd9cc8  ./p13-1218/decode_battery.py
+1da5d40339bb4115993a6206a961b77e  ./p13-1218/decode_battery_finalize.py
+8331a263a97de36ae191ed1413e142e8  ./p13-1218/decode_battery_run.sh
+847f78e0fbec7860ee708e554b14d33f  ./p13-1218/decode-a1/MANIFEST.md
+421a7bde2edee701c3733a632d13ab32  ./p13-1218/decode-a1/gemma-4-e4b.json
+788512baea5e883324754cbd10e49c2d  ./p13-1218/decode-a1/gemma-4-e4b.log
+4bd2fc67166005d771c7539b206688e7  ./p13-1218/decode-a1/llama31-8b.json
+33458abc60c942d839ff71d4170eb79f  ./p13-1218/decode-a1/llama31-8b.log
+4c6c62847ed124923e240a5ac1f5c135  ./p13-1218/decode-a1/llama32-3b.json
+1f1ee01ef979ea4a679f95e243bae115  ./p13-1218/decode-a1/llama32-3b.log
+cd6fe9b2d8ea5d40a523957fd3836aeb  ./p13-1218/decode-a1/mistral-7b.json
+f3132932f6d46226311ed6aead7f3509  ./p13-1218/decode-a1/mistral-7b.log
+0789e955b02c4b9e17bc949129b36e25  ./p13-1218/decode-a1/nemotron-e4b.json
+a34309323103acf7d6654d40d202de7d  ./p13-1218/decode-a1/nemotron-e4b.log
+ec7f832236c74b348918ca421c77df66  ./p13-1218/decode-a1/phi4-mini.json
+1c8e35f2eef546022fcf03e7e9e0a7b7  ./p13-1218/decode-a1/phi4-mini.log
+7fe0b10975475e30cde97dce67f8b45a  ./p13-1218/decode-a1/qwen35-4b.json
+a0323d291a31cfccc324724b95024181  ./p13-1218/decode-a1/qwen35-4b.log
+bfa8004ae680fb9db0095065d26f46e7  ./p13-1218/decode-a1/session.log
+a3b31b84cde8df62eaf74a70abf42838  ./p13-1218/decode-a1/terminal.md
