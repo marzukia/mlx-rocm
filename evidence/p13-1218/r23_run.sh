@@ -16,6 +16,11 @@ PORT=${PORT-59999}
 CTX_SIZE=${CTX_SIZE-2048}
 CACHE_RAM=${CACHE_RAM-512}
 DCACHE_CAP=${DCACHE_CAP-2147483648}
+if [ -z "${BOX_NAME:-}" ]; then
+    echo "L23-ABORT BOX_NAME must come from the environment"
+    exit 1
+fi
+export BOX_NAME
 if [ "${DRY:-0}" = "1" ]; then
     echo "L23-DRY py=$PY tool=$TOOL out=$OUT repo=$REPO model=$MODEL_SRC"
     echo "L23-DRY server=$SERVER gguf=$GGUF port=$PORT ctx_size=$CTX_SIZE cache_ram_mib=$CACHE_RAM dcache_cap=$DCACHE_CAP"
@@ -43,6 +48,7 @@ echo "L23-START $(date -u +%H:%M:%S) attempt=$ATTEMPT pairs=5" > "$SESSION_RAW"
     echo "L23-REFERENCE-SERVER-MD5 $(md5sum "$SERVER" | awk '{print $1}')"
     echo "L23-GGUF-MD5 $(md5sum "$GGUF" | awk '{print $1}')"
     echo "L23-CONFIG ctx_size=$CTX_SIZE cache_ram_mib=$CACHE_RAM dcache_cap=$DCACHE_CAP"
+    echo "L23-BOX-NAME-SOURCE environment"
     "$SERVER" --version 2>&1 | head -3
 } >> "$SESSION_RAW"
 cd "$REPO" || exit 1
@@ -97,6 +103,7 @@ echo "L23-DONE $(date -u +%H:%M:%S) rc=$rc" >> "$SESSION_RAW"
 # Path and fleet-identifier scrub for tracked copies; raws remain on the box.
 python3 - "$HOME" "$LOG_RAW" "$OUT/lpx23_phi4-mini.log" "$SESSION_RAW" "$OUT/session.log" "$REF_RAW" "$OUT/reference_server.log" <<'PY'
 from pathlib import Path
+import os
 import re
 import sys
 
@@ -106,7 +113,7 @@ for i in range(0, len(pairs), 2):
     src, dst = pairs[i], pairs[i + 1]
     text = Path(src).read_text(errors="replace")
     text = text.replace(home, "<HOME>")
-    text = text.replace("mar" + "zuki-neon", "<BOX>")
+    text = text.replace(os.environ["BOX_NAME"], "<BOX>")
     text = re.sub(r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", "<TAILNET>", text)
     text = re.sub(r"192\.168\.122\.[0-9]{1,3}", "<LAN>", text)
     text = text.replace("and" + "ryo@", "<OPERATOR>@")

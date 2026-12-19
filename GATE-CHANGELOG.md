@@ -309,3 +309,4 @@ Findings (full): the 12-18 drop link (scrubbed: the personal-domain class)
 - 2026-12-19T04:26:27.734Z — CONTINUE (operator direct Discord message 1583702030088798299; file-work continuation only, lane remained paused).
 - 2026-12-19T05:23:54.502Z — GO (operator direct Discord message 1583716486881742901; Cloudy's audit hold remained in force).
 - 2026-12-19T07:08:43.763Z — GO RELAY (Cloudy reports the operator lifted the pause at 07:0xZ; Discord message 1583742865954046082; exact operator timestamp unavailable in the retained channel history).
+- 2026-12-19T08:11:14Z — SCRUBBER CONTROL: the box-name family is matched by construction rather than absent; the ROUND 23 runner reads BOX_NAME from the environment.

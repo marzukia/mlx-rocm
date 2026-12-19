@@ -3,6 +3,7 @@
 
 import ctypes
 import hashlib
+import importlib.metadata as _md
 import json
 import os
 import statistics
@@ -87,12 +88,16 @@ def ref_request(server_url, prompt_ids, tag):
         }
     ).encode()
     t0 = time.perf_counter()
-    with urllib.request.urlopen(server_url + "/completions", data=body, timeout=120) as response:
+    with urllib.request.urlopen(
+        server_url + "/completions", data=body, timeout=120
+    ) as response:
         payload = json.loads(response.read())
     http_wall = time.perf_counter() - t0
     timings = payload.get("timings", {})
     if int(timings.get("prompt_n", -1)) != 978:
-        raise RuntimeError("reference prompt_n is not 978: %r" % timings.get("prompt_n"))
+        raise RuntimeError(
+            "reference prompt_n is not 978: %r" % timings.get("prompt_n")
+        )
     if timings.get("prompt_ms") is None:
         raise RuntimeError("reference prompt_ms missing: %r" % timings)
     B(
@@ -153,16 +158,28 @@ def main():
     os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
     os.environ.pop("MLX_ROCM_LAST_POS_DEBUG", None)
     model, tok, md = R.load_engine(model_src)
+    try:
+        mlx_v = _md.version("mlx")
+    except Exception:
+        mlx_v = "n/a"
+    try:
+        lm_v = _md.version("mlx-lm")
+    except Exception:
+        lm_v = "n/a"
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
         raise RuntimeError("application prompt length is not 978: %d" % len(ids))
     B(
         "L23-ENV",
-        "venv=%s so_md5=%s wheel=%s model=%s reference=%s"
-        % (sys.prefix, md5_file(so_path()), md, model_src, server_url),
+        "venv=%s so_md5=%s wheel=%s mlx-lm=%s model=%s reference=%s"
+        % (sys.prefix, md5_file(so_path()), mlx_v, lm_v, model_src, server_url),
     )
-    B("L23-PROMPT", "application_prompt_tokens=%d reference_prompt_tokens=978 pairs=%d" % (len(ids), PAIRS))
+    B(
+        "L23-PROMPT",
+        "application_prompt_tokens=%d reference_prompt_tokens=978 pairs=%d"
+        % (len(ids), PAIRS),
+    )
 
     # One unmeasured warmup, then the existing eight-token full-sequence gate.
     R.identity_run(model, tok, ids, 8)
@@ -218,5 +235,8 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        B("L23-ERROR", "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]))
+        B(
+            "L23-ERROR",
+            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+        )
         sys.exit(1)
