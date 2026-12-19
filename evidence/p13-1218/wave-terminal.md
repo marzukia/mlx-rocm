@@ -10,8 +10,8 @@
 
 ## Did not run
 
-- r33 was HELD under Cloudy's 11:39Z card freeze. Cloudy's 11:47Z, 11:53Z, and 11:58Z rulings authorize R35a followed by amended R33 and then R37, but the quoted 11:46Z operator order is not present as an operator-authored message in this channel record. Direct operator confirmation is still required, including R37's proposed knob-on value; no new GPU job has started.
-- No further GPU job was started after r32. The proposed sequence is R35a, amended R33, and R37 with a 5.5-minute card cap and a stop at any failed gate; decode work and all other rounds remain parked.
+- r33 was HELD under Cloudy's 11:39Z card freeze. Cloudy's 11:47Z, 11:53Z, 11:58Z, and 12:10Z messages propose R35a followed by amended R33 and then R37, but the quoted 11:46Z operator order is not present as an operator-authored message in this channel record. Direct operator confirmation is still required, including R37's unregistered knob-on value; no new GPU job has started.
+- No further GPU job was started after r32. The proposed sequence is R35a, amended R33, and R37 with a 6-minute card cap and a stop at any failed gate; R35a must reproduce the frozen anchor face within plus or minus 5% or stop. Decode work and all other rounds remain parked.
 - No PR, merge, anchor change, or engine change was made by this wave.
 
 ## Decode-a2 provenance
@@ -30,11 +30,12 @@
 - Completed: the accepted-set row names all six members and sources: 152.378 (`lpx23a4b/our.log:1273`), 154.119 (`lpx23a4/our.log:1273`), 154.631 (`r24a1/plain.log:1281`), 155.810 (`lpx22a3/lpx22_phi4-mini.log:1272`), 156.367 (`r28a1/arm_C.log:1529`), and 157.832 (`r28a1/arm_A.log:1529`); median 155.2205 ms and scatter 5.454 ms. LLAMA31 127.8% is labelled `churn_state_label=True`.
 - CSV provenance: the preserved 19,815-row file is the real Round 24 phi4-mini 978-token profile arm, not the zero-work trial. Its session is R24-START 08:28:29 through R24-DONE 08:28:42; the offline correction selects 17,040 kernel rows. This is a different wheel-state session from tonight's banks, so it is shape context only and never a graded denominator.
 - Completed: Cloudy's 11:58Z R36a defect corrections, four-arm R33 amendment, and R37 pre-registration are recorded in `briefs/r36a.md`, `briefs/r33.md`, and `briefs/r37.md`.
-- Pending: direct operator confirmation of the quoted R35a/R33/R37 card authorization and Cloudy's ruling on the reference-side results.
+- Completed: Cloudy's 12:10Z R35a anchor gate, six-minute cap, and revised four-shape R37 protocol are recorded in `briefs/r35a.md`, `briefs/r33.md`, and `briefs/r37.md`; the arbitrary `420` knob value is removed.
+- Pending: direct operator confirmation of the quoted R35a/R33/R37 card authorization, R37's knob-on value, and Cloudy's ruling on the reference-side results.
 
 ## Final verification
 
-- Top manifest: doer-verified 868 entries, 868 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Top manifest: doer-verified 869 entries, 869 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - Decode-a2 leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - r31b bank: doer-verified 52/52 digest entries OK; cloudy-verified session/content review at f00a385 with md5sum pending; leak scope doer-verified 0/0.
