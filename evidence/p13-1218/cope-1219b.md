@@ -161,3 +161,169 @@ and it functions to keep the smaller number alive. The honest label for the r18 
 "paired, wiring proven per rep, scatter 0.90 ms, NOT reconciled with three other
 sessions' single-arm walls on the same face" - usable as an upper-bound signal, not
 usable as the graded gain.
+
+---
+
+## B3 - the "26x disagreement" and the lpxa1 side of it
+
+Sources I read: evidence/p13-1218/lpxa1/session.log:1-4 (START + tool/so md5) and the
+phi4 block lines 19-33 (START, LOAD, PROMPT, the two `B-LPX-ENV` control prints, the two
+RESULT lines, the DELTA line); evidence/p13-1218/lpx_battery.py:66-76 (the prefill leg =
+8 warmup `R.identity_run` + 3 measured `R.identity_run`), :104-121 (the ENV print
+content and the delta print), :88-96 (the ARM ORDER); harness/run.py:252-257
+(`identity_run` = a full `generate_step` generator run).
+
+What lpxa1 prints per arm: `venv=... mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2`.
+That is all. No flag value read at call time, no returned logits shape, no
+`B-LPXDBG` line (the debug print did not exist until e368c6d, committed 03:30:05, after
+lpxa1 ran at 01:21:44-01:22:50). So the per-arm flag state is not in the lpxa1 bank:
+confirmed by reading the raw lines, not by the ruling.
+
+The pair itself (lpxa1/session.log:24-25, 28-29, 32): REF med 163.4 (reps 158.7 / 165.7 /
+163.4, spread 7.0 ms), FIX med 160.1 (163.1 / 160.1 / 153.0, spread 10.1 ms), published
+delta 3.3 ms. My statistics on those six numbers: mean delta 3.87 ms, pooled se 3.64 ms,
+t = 1.06 on 4 df - the pair is unresolved at n=3 even if the flag is granted. Worse, the
+order is fixed: lpx_battery.py:88-96 runs PREFILL-REF, DECODE-REF, then sets the env and
+runs PREFILL-FIX, DECODE-FIX - no alternation, no rotation. Any drift across that window
+lands entirely in the delta, and the reps show a drift-shaped pattern: the REF arm's reps
+go 158.7 -> 165.7 -> 163.4 while the FIX arm's go 163.1 -> 160.1 -> 153.0 (monotone
+down). The first rep of the FIX arm (163.1) is slower than the first rep of the REF arm
+(158.7).
+
+Is the disagreement real? Not as "two valid measurements of the same thing". One side
+(r18) is a paired alternating design with the flag value and the returned shape printed
+on every rep. The other side (lpxa1) is a fixed-order 3-rep median whose delta is 1/3 of
+its own arm scatter and whose flag state the same register calls unproven. A 26x gap
+between those two instruments is not a paradox about the machine; it is the expected
+result of comparing a proven pair with an unproven one.
+
+What that does to "the graded gain is 3.3 ms": the sentence cannot stand as a graded
+gain. The defensible version is: on phi4 the graded battery pair moved 3.3 ms, which is
+inside that pair's own rep scatter, with no arm-order rotation and with the flag state
+unproven; nothing in the bank establishes a graded gain for this change on that face.
+
+FINDING B3: BROKEN as framed. The gatekeeper ruled the flag state unproven at 03:37Z and
+then priced the pair at 03:49Z and 03:56Z; the arithmetic of his own instrument
+(3.3 ms against a 7.0-10.1 ms scatter) forbids the reading either way. Calling both
+"properly measured" puts the unproven pair on the same footing as the proven one.
+
+---
+
+## B4 - "the repo's full review gate is green at the tip for the first time"
+
+Local half - I reproduced it and it holds: `pre-commit run --all-files` at 3e025d4 in a
+detached worktree printed 5 hooks Passed (check yaml, clang-format, black, isort,
+cmake-format), rc=0, and `git status --porcelain` was empty afterwards (zero files
+modified). Hook-tool versions from the pinned revs in .pre-commit-config.yaml
+(pre-commit-hooks v6.0.0, mirrors-clang-format v21.1.8, black-pre-commit-mirror 26.1.0,
+isort 7.0.0, cmake-format v0.6.13): clang-format 21.1.8, black 26.1.0,
+isort package 0.1.dev1 (the wheel metadata in the hook env reports that string; the pin
+is rev 7.0.0). Scope of the run: 2378 tracked paths, of which 219 .py and 524 .h/.cpp.
+
+CI half - it does not exist for these commits. API objects I read (GitHub REST,
+account cloudyfromff7):
+- GET /repos/marzukia/mlx-rocm/commits/{sha}/check-runs -> `total_count 0` for
+  aaf0dbab148a10d9896e12466fe788257d8280ac, for 7ada89c1bcc87022fcca1d9d4b33c317497ff6de
+  and for 3e025d4d318772968e9cb5e8e5fb70ce77206e51.
+- GET /repos/marzukia/mlx-rocm/commits/{sha}/status -> `state: pending`,
+  `total_count: 0`, no contexts, same three SHAs.
+- GET /repos/marzukia/mlx-rocm/actions/runs?head_sha={sha} -> `total_count 0`, same three.
+- The repository's newest workflow runs are dated 2026-12-18T06:42Z on an older head, and
+  GET /pulls?state=open returned an empty list.
+The reason is in the tracked file: .github/workflows/build_and_test.yml:3-9 triggers on
+`workflow_dispatch`, `pull_request`, and `push` to `main` or `test/*`. A push to
+gdn-fused matches none of them, and there is no open PR. So no check run can exist for
+these SHAs until the branch is opened as a PR or pushed under a triggering ref.
+
+"Full review gate" is also bigger than the five hooks: build_and_test.yml defines
+check_lint (:20) plus build_and_test (:27), mac_build (:80), mac_test (:118),
+build_documentation (:142), linux_sanitizer_build_and_test (:151), linux_fedora_build_cpp
+(:184) and a "Check generated Python stubs with ty" step (:72). None of those ran -
+correctly, builds were forbidden - but then the sentence describes a lint job only.
+
+And the lane's own record gate is red at the tip, which the sentence's second half
+("removes a whole class of late-round churn") contradicts: `md5sum -c` on
+evidence/EVIDENCE-MANIFEST.md at 3e025d4 gives 203 OK, 18 md5 mismatches, 4 entries
+whose file is absent. The same command at dd24d59 (before the black wave) gives 221 OK,
+0 mismatches, the same 4 absent. So the two python waves broke 18 digest bindings that
+the manifest's own header declares must verify ("a clean md5sum -c run against this file
+prints nothing but OK"). All 18 are inside the waved file set. The 4 absent entries are
+pre-existing.
+
+FINDING B4: the local half HELD; the sentence as published is BROKEN. He established a
+local reproduction of one CI job's hook set, not a green gate at the tip - the
+repository reports zero check runs for all three commits, and the tip carries 18 broken
+evidence digests. What he needed to read: the two API objects above (both zero), the
+workflow trigger block, and one `md5sum -c` against the tracked evidence manifest.
+
+---
+
+## B5 - the three cleanup-wave proofs, re-derived with my own tools
+
+black wave, aaf0dba, 82 files (my own tokenize/ast pass over the blob pairs):
+- parsed-program equality 82/82 CONFIRMED.
+- comment-token sequences identical 82/82 (so no comment text moved or changed class).
+- pragma-class comments (`# noqa`, `# type:`, `# fmt:`, `# isort:`, `# doctest:`,
+  `# pragma`, `# ruff:`) in the waved files at the tip: 0 - so the real AST blind spot
+  (a lint/type suppression relocating to a different physical line) is empty here, by
+  inspection, not by luck.
+- import statements untouched (0 files with an order change), so the isort hazard is
+  absent from this wave.
+- string-concatenation layout: my AST comparison covers every constant, and it is equal,
+  so no literal's value changed (stable black does not split string literals).
+What parse-tree equality cannot see, and did change here: physical line positions and
+file bytes. That matters twice in this repo - the 18 stale evidence digests (B4), and any
+tool that keys on source lines. Verdict: content-free PROVEN for the program text; the
+wave is NOT content-free for the record layer.
+
+isort wave, 7ada89c, 69 files:
+- import-binding sets identical 69/69 CONFIRMED (my own extraction: every bound name
+  plus every (module, symbol) pair).
+- AST equality FAILS 69/69 - as it must, the import order and statement merges live in
+  the tree. So the proof he chose was the weaker one, correctly.
+- import STATEMENT count changed in 63/69 files (merges/splits), order changed in 69/69.
+- the two order hazards I can decide statically: (i) no import crossed an executable
+  statement - the top-level non-import statement skeleton is identical 69/69; (ii) the
+  `sys.path.insert` / `os.chdir` anchor that the probes need before importing
+  `run` / `f32_logits` still precedes those imports in every waved file (0 breaks).
+- pragma comments that isort relocates: 0 (same scan as above).
+- the class that is NOT closed: import-vs-import order among modules with import-time
+  side effects (registration, monkey-patching, circular imports). Nothing in the bank
+  settles it and I could not run the venv here. One `python -c "import <module>"` pass
+  over the 69 files (or one probe run per changed tool) closes it.
+Verdict: PARTIALLY PROVEN. Binding set and code-position invariance are proven;
+order-independence is unproven but cheap to close.
+
+clang-format wave, 3e025d4, 6 files - my own lexer (raw strings with delimiters parsed
+properly, backslash continuations joined before tokenizing so multi-line macro splicing
+survives, directives kept apart from code, comments kept apart from both):
+- code token streams identical 6/6 (507-8807 tokens per file).
+- comment lists identical 6/6 (10-264 comments per file) - so `// clang-format off/on`,
+  `NOLINT` and pragma-comment classes are preserved verbatim.
+- raw-string bodies identical, 5 raw strings in python/src/rocm.cpp (this is where a
+  naive stripper breaks: my first attempt's greedy raw-string match produced a false
+  "tokens differ" on exactly that file).
+- #include sets identical 6/6; include ORDER changed in 3/6 (allocator.cpp, device.cpp,
+  primitives.cpp) - matches his own note that 3 differ only by include order.
+- hazard census in the pre-wave sources: 0 line continuations, 0 clang-format guards,
+  0 NOLINT, 0 multi-line `#define`, 1 `#pragma` (rocm.h), 6 raw-string sites. So the
+  stripper-bug classes the order asked about are empty in these files, and my run agrees
+  with his result anyway.
+- what his proof format does NOT cover: include-order independence. A set-equality proof
+  cannot say that moving `mlx/api.h` (device.cpp:2 -> :5-6 region) is compile-neutral.
+  Only a compile can, and the wave deliberately did not rebuild ("the wheel md5 boundary
+  stands: no rebuild, the .so stays 7d405d81"), so at the tip there is no build evidence
+  for the three reordered files.
+Verdict: body-identity PROVEN (my own lexer, stronger construction than a
+whitespace strip); include-set identity PROVEN; content-free for the BUILD is UNPROVEN
+for the 3 files whose include order moved.
+
+Common hole in all three proofs: every proof is stated against the program text, and
+none against the record layer the lane itself uses as a gate. The waves changed 18 files
+whose digests are pinned in evidence/EVIDENCE-MANIFEST.md and the manifests were not
+re-stamped - which is exactly the "late-round churn" class B4 claims was removed.
+
+FINDING B5: python/black HELD (with the named blind spot empty by inspection); python/
+isort PARTIALLY PROVEN; C++ body proof HELD but its build claim UNPROVEN; and the
+content-free framing as a whole is WEAK because it excluded the one repo-level check
+(md5sum -c on the evidence manifest) that actually fails.
