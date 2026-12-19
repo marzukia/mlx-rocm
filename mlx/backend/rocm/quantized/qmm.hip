@@ -3845,9 +3845,10 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
-  // R41: exact 420-token prefill uses dequant+rocBLAS. The dequant
-  // condition below also names this shape so a map miss cannot fall to QMV.
-  if (Mrun == 420)
+  // R41: generate_step prefills N-1 rows for an N-token prompt. The
+  // 420-token prompt therefore reaches QMM as Mrun=419; route that shape
+  // to dequant+rocBLAS and name it in the dequant condition below.
+  if (Mrun == 419)
     return false;
   // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
   // exact-match on M is a design fragility - any prompt-length shift (979,
@@ -4125,7 +4126,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // Disable with MLX_ROCM_QMM_DEQUANT_GEMM=0 if needed
   if (dequant_gemm_supported_mode && d.is_rocblas_available() &&
       use_rocblas_dequant_path() &&
-      (force_dequant_gemm || should_prefer_dequant || Mrun == 420)) {
+      (force_dequant_gemm || should_prefer_dequant || Mrun == 419)) {
     if (!((x_batch_count == 1) || (x_batch_count == batch_count))) {
       throw std::runtime_error(
           "Unsupported x batch shape for dequant GEMM fallback");
