@@ -11,5 +11,6 @@ ARM_REPS L=8 walls_ms=[788.3607218973339, 42.143842205405235, 43.189160991460085
 ARM L=1 median_ms=11.203 spread_ms=778.885 readback_layers=1 loaded_config_layers=1 parameter_count=201176064 evictions=[0, 0, 0, 0, 0] stream_stable=True gate_match=None valid=True.
 ARM_REPS L=1 walls_ms=[784.4202138949186, 15.812706900760531, 11.20254211127758, 5.535386968404055, 9.812662145122886].
 L32_REPRODUCTION: accepted_ms=154.119 floor_ms=20.26 reproduction=True.
-FIT: status=FIT; a_ms=5.602865; b_ms_per_layer=4.629642; monotonic=True; read=PER_LAYER_TARGET; depth_32_work_ms=148.148553; eighty_line_gap_ms=26.9.
+FIT: status=SUPERSEDED_REJECTED_ALL_FIVE; a_ms=5.602865; b_ms_per_layer=4.629642; monotonic=True; read=PER_LAYER_TARGET; depth_32_work_ms=148.148553; eighty_line_gap_ms=26.9.
+SUPERSEDED FIT ANNOTATION 2026-12-19: the FIT line above is the rejected all-five cross-check, not the current fit. Use the accepted steady line wall(L) = 5.811665 + 4.541287*L from r25a1-steady (relative slope SE 0.1885%). Do not quote the retired slope 4.629642 or retired gap 26.9.
 No percentage against the anchor is reported. No PR, no battery, no mistral re-run, and no answer-key rows.

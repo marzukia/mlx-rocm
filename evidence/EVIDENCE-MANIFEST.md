@@ -367,12 +367,12 @@ c34acab14fedddff849fad7ae6713340  ./p13-1218/r25a1/L32.json
 e10b3728e5dc8a545a0e1b243a90875e  ./p13-1218/r25a1/L32.log
 c0b32d9df5f6d2ef4cad71d18c68c7b4  ./p13-1218/r25a1/L8.json
 cf1d88e0cac62141104333179e177bff  ./p13-1218/r25a1/L8.log
-260d208d8633094a5a7d9431bcbdfd7c  ./p13-1218/r25a1/MANIFEST.md
+09f8b0499c313bfc1ac0bdc62754a554  ./p13-1218/r25a1/MANIFEST.md
 d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r25a1/analysis.log
 f21a98355da9b3745285c34acb3b9d44  ./p13-1218/r25a1/finalize.log
 bdf9da15d935e16d3cfa4b869f68de4b  ./p13-1218/r25a1/fit.json
 0105dc619a0ccaa4a143f3163f287ba8  ./p13-1218/r25a1/session.log
-5d484d359184da111fd8c9b5391bec2d  ./p13-1218/r25a1/terminal.md
+5a4207a62e7f5fa7b2d49c41ef2bb5a8  ./p13-1218/r25a1/terminal.md
 # ROUND 26 pre-registration
 5febe9c400f9ee8cc166f3399bd517e0  ./p13-1218/r26_extract.py
 71e1df996d3e0dc3c1375d8cef450b8f  ./p13-1218/r26_replay.py
