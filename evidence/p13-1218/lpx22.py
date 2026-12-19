@@ -29,6 +29,7 @@ COUNTER_OFFSETS = {
     "evictions": 0x7D76A28,
     "cache_peak": 0x7D76A50,
     "cap": 0x7D76A58,
+    "effective_cap": 0x7D76B98,
 }
 
 
@@ -100,7 +101,7 @@ for rep in range(10):
         died.append(rep)
         B(
             "L22-REP-DIED",
-            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d active_before_bytes=%d active_after_bytes=%d error=%s"
+            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d error=%s"
             % (
                 rep,
                 rep == 0,
@@ -109,6 +110,7 @@ for rep in range(10):
                 after["inserts"] - before["inserts"],
                 after["evictions"] - before["evictions"],
                 after["cache_peak"],
+                after["effective_cap"],
                 after["cap"],
                 active_before,
                 active_after,
@@ -130,7 +132,8 @@ for rep in range(10):
         "inserts_total": after["inserts"],
         "evictions_total": after["evictions"],
         "cache_peak": after["cache_peak"],
-        "cap": after["cap"],
+        "cap": after["effective_cap"],
+        "max_bytes_effective": after["cap"],
         "active_before": active_before,
         "active_after": active_after,
         "stream_sha": sha_stream(tokens),
@@ -138,7 +141,7 @@ for rep in range(10):
     records.append(rec)
     B(
         "L22-REP",
-        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"
+        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"
         % (
             rep,
             rec["cold"],
@@ -151,6 +154,7 @@ for rep in range(10):
             rec["evictions_total"],
             rec["cache_peak"],
             rec["cap"],
+            rec["max_bytes_effective"],
             active_before,
             active_after,
             active_after - active_before,
