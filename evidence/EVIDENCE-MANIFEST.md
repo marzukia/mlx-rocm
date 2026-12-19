@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-08c67d06e97b0733bb3e77061acb31d2  ./p13-1218/wave-terminal.md
+4f99d44818867ab7ca22f700965de371  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1192,3 +1192,9 @@ a50b3ecea0455ec0765a27c406b620f2  ./p13-1218/r39-reference-trace-read.md
 # P13.2b R38d file-only control read and R38c per-rep provenance
 cc756afca80ca5d0c06261c2d5bb71e5  ./p13-1218/r38d-control-read.md
 ca1f9e90db2cbd3adf03e952dafa7fea  ./p13-1218/r38ca2/per-rep-env.json
+# P13.2b R39c/R40 and governance records
+5e1238d7a0a264dff1cfba14f3e164ab  ./p13-1218/r39c_join.py
+281da7ee9e595faa31b7a2c1ea5b1ce4  ./p13-1218/r39c-join.json
+1df8a9a6efa1a7a2f86c9255e7b44ea4  ./p13-1218/r39c-join.md
+3cad479a13270e7ba4d9bd8e03a04dca  ./p13-1218/r40-fix-design.md
+29384ace42c5128cdf410461e25fa535  ./p13-1218/r35-r40-governance.md
