@@ -14,7 +14,6 @@ if [ -z "${BOX_NAME:-}" ]; then echo "R35B38-ABORT BOX_NAME must come from the e
 if [ -z "$MODEL_SRC" ] || [ ! -d "$MODEL_SRC" ]; then echo "R35B38-ABORT model directory missing"; exit 2; fi
 if [ -z "$GGUF" ] || [ ! -f "$GGUF" ]; then echo "R35B38-ABORT GGUF missing"; exit 2; fi
 if [ -d "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ]; then echo "R35B38-ABORT $OUT exists and is non-empty"; exit 2; fi
-mkdir -p "$RAW" "$BASE/tmp"
 export TMPDIR=$BASE/tmp
 ulimit -c 0
 if [ "${DRY:-0}" = 1 ]; then
@@ -24,6 +23,7 @@ if [ "${DRY:-0}" = 1 ]; then
     echo "R35B38-DRY-DONE $(date -u +%H:%M:%S)"
     exit 0
 fi
+mkdir -p "$RAW" "$BASE/tmp"
 SESSION=$RAW/session.log
 echo "R35B38-START $(date -u +%H:%M:%S) out=$OUT box=$BOX_NAME cap_s=180" > "$SESSION"
 {
