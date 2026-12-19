@@ -11,3 +11,12 @@ Prediction before any build: using the warm wall medians from r33a2 at N=610 (11
 Required output check before any build is approved: compare the complete token stream and logits checksum for the routed N=420 arm against the existing cold N=420 arm. R38 a3 equality is at N=978 only and does not prove N=420 equality. If the N=420 outputs differ, record PRECISION_SUBSTITUTE_C13 and do not claim a win.
 
 No build, GPU card, PR, anchor change, engine change, or percentage claim was made. The operator decision is required before the C++ change or another card.
+
+## Cloudy 13:2xZ amendment
+
+- R39c is accepted and closes the A3 caveat with data. The earlier 143.43-versus-94.90 ms mismatch was a comparison of per-rep deltas across different token counts, not a contradiction. Do not re-litigate it.
+- The 86.95309221195652 ms prediction uses warm, profiled walls from r33a2 runner rc=0 at N=610 and N=978. Cloudy notes that the profiler mode is inflated by about 6% and that N=420 lies below the interpolation range. Acceptance is therefore graded on unprofiled reading-board walls at N=420 in the same mode as the accepted cold figure from r33a2 runner rc=0.
+- PASS band: at or below 120 ms. FAIL band: above 180 ms. Between those bands: report and Cloudy rules. These are Cloudy's pre-registered bands, not measured results.
+- Output gate remains non-negotiable: full token stream and logits checksum for routed N=420 versus cold N=420 must be printed before any speed sentence. A checksum change voids the gain as C13 regardless of wall time.
+- Standing note: Cloudy's 11:39Z estimate of about 1.7x for ordinary prompts was an estimate. The current derived prediction is about 87 ms predicted versus 267 ms measured, or 3.1x at that shape, using the derivation above. Quote the derivation with the figure.
+- Build remains HELD for the operator. The queue is operator build GO, routed N=420 wall and output measurement of about 2 minutes, then, only if clean, the reading board at N=420/500/610/978 across all seven faces with attempts times seconds pricing and caps, then Cloudy prepares the PR for the operator. No build or GPU card was started in this amendment.

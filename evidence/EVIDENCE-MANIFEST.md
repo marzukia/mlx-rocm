@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-4f99d44818867ab7ca22f700965de371  ./p13-1218/wave-terminal.md
+762e6354d2bdf3e45707edce292e22ea  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1196,5 +1196,5 @@ ca1f9e90db2cbd3adf03e952dafa7fea  ./p13-1218/r38ca2/per-rep-env.json
 5e1238d7a0a264dff1cfba14f3e164ab  ./p13-1218/r39c_join.py
 281da7ee9e595faa31b7a2c1ea5b1ce4  ./p13-1218/r39c-join.json
 1df8a9a6efa1a7a2f86c9255e7b44ea4  ./p13-1218/r39c-join.md
-3cad479a13270e7ba4d9bd8e03a04dca  ./p13-1218/r40-fix-design.md
+fdefd7a6fe441ef06c4460bd6ef0200e  ./p13-1218/r40-fix-design.md
 29384ace42c5128cdf410461e25fa535  ./p13-1218/r35-r40-governance.md
