@@ -1,0 +1,5 @@
+ARBITER_ARM 978 status=COMPLETE_WITH_MISSING_BANKED_ARTIFACTS read=MISSING_BANKED_LOGITS
+REFERENCE_OP mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64) dtype=float64 chunk=8192
+CPU_LOGITS_VS_F64 978 {"fraction_abs_gt_1e-2": 0.0, "max_abs": 1.8220634132148916e-05, "mean_abs": 1.6835882252598786e-06, "within_1e-2_max_abs": true, "within_1e-2_mean_abs": true}
+MISSING_ARTIFACT <HOME>/tmp-r29/r41a1-control/raw/logits_arm978.npy
+MISSING_ARTIFACT <HOME>/tmp-r29/r41b-control-978/raw/logits_arm978.npy

@@ -1,0 +1,27 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Traceback (most recent call last):
+  File "/var/tmp/r41_arbiter_proto.py", line 138, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/r41_arbiter_proto.py", line 77, in main
+    generated = list(generate_step(prompt, model, max_tokens=1))
+  File "<HOME>/.venvs/mlx-rocm-r41b/lib/python3.14/site-packages/mlx_lm/generate.py", line 452, in generate_step
+    _model_call(
+    ~~~~~~~~~~~^
+        input_tokens=processed[None],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "<HOME>/.venvs/mlx-rocm-r41b/lib/python3.14/site-packages/mlx_lm/generate.py", line 402, in _model_call
+    return model(input_tokens, cache=prompt_cache)
+  File "<HOME>/r41b-worktree/harness/f32_logits.py", line 105, in f32_call
+    hidden = st["inner"](inputs, cache=cache, **kw)
+  File "/var/tmp/r41_arbiter_proto.py", line 63, in capture_call
+    mx.eval(output)
+    ~~~~~~~^^^^^^^^
+RuntimeError: NYI
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4431326808

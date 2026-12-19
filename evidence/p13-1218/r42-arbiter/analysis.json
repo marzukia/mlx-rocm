@@ -1,0 +1,1208 @@
+{
+  "arbiter": {
+    "device": "Device(cpu, 0)",
+    "dlpack_device": "(1, 0)",
+    "final_summary": [
+      {
+        "arm": 420,
+        "arm_prompt_sha256": "5ac4b1b2f7a79fb4a321ae4818d56e729b7ff47c9c9a171f715e14a5d6904ac3",
+        "banked": {
+          "cold": {
+            "md5": "fc8cda7af0fa0886a97845b5701a1cfc",
+            "metrics_vs_f64": {
+              "fraction_abs_gt_1e-2": 0.8521173224568138,
+              "max_abs": 0.563380903217876,
+              "mean_abs": 0.05660729498283299,
+              "within_1e-2_max_abs": false,
+              "within_1e-2_mean_abs": false
+            },
+            "path": "<HOME>/tmp-r29/r41b-quant-cold/raw/logits_arm420.npy"
+          },
+          "routed": {
+            "md5": "7eff809f8295f18e0dcbeac511afa2be",
+            "metrics_vs_f64": {
+              "fraction_abs_gt_1e-2": 0.9126379558541267,
+              "max_abs": 0.5803753795362354,
+              "mean_abs": 0.06546096856297538,
+              "within_1e-2_max_abs": false,
+              "within_1e-2_mean_abs": false
+            },
+            "path": "<HOME>/tmp-r29/r41b-quant-routed/raw/logits_arm420.npy"
+          }
+        },
+        "capture": {
+          "calls": 3,
+          "records": [
+            {
+              "cache_offsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "input_shape": [
+                1,
+                419
+              ]
+            },
+            {
+              "cache_offsets": [
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "cache_offsets": [
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "selected_cache_offsets": [
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419
+          ],
+          "selected_input_shape": [
+            1,
+            1
+          ]
+        },
+        "cpu_logits_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.0,
+          "max_abs": 2.8190828516017064e-05,
+          "mean_abs": 1.6825059084270683e-06,
+          "within_1e-2_max_abs": true,
+          "within_1e-2_mean_abs": true
+        },
+        "device": "Device(cpu, 0)",
+        "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "generated_tokens": [
+          382
+        ],
+        "missing_artifacts": [],
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "read": "F64_RECONSTRUCTION_NOT_SAME_JOB",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+          "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+          "vocab_shape": [
+            200064
+          ]
+        },
+        "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+        "status": "COMPLETE",
+        "target_cache_offset": 419,
+        "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+      },
+      {
+        "arm": 978,
+        "arm_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "banked": {},
+        "capture": {
+          "calls": 3,
+          "records": [
+            {
+              "cache_offsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "input_shape": [
+                1,
+                977
+              ]
+            },
+            {
+              "cache_offsets": [
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "cache_offsets": [
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "selected_cache_offsets": [
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977
+          ],
+          "selected_input_shape": [
+            1,
+            1
+          ]
+        },
+        "cpu_logits_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.0,
+          "max_abs": 1.8220634132148916e-05,
+          "mean_abs": 1.6835882252598786e-06,
+          "within_1e-2_max_abs": true,
+          "within_1e-2_mean_abs": true
+        },
+        "device": "Device(cpu, 0)",
+        "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "generated_tokens": [
+          976
+        ],
+        "missing_artifacts": [
+          "<HOME>/tmp-r29/r41a1-control/raw/logits_arm978.npy",
+          "<HOME>/tmp-r29/r41b-control-978/raw/logits_arm978.npy"
+        ],
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "read": "MISSING_BANKED_LOGITS",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+          "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+          "vocab_shape": [
+            200064
+          ]
+        },
+        "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+        "status": "COMPLETE_WITH_MISSING_BANKED_ARTIFACTS",
+        "target_cache_offset": 977,
+        "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+      }
+    ],
+    "instrumented_python_call_summary": [
+      {
+        "call_examples": [
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.bfloat16"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          }
+        ],
+        "default_device": "Device(cpu, 0)",
+        "dequantize_devices": [
+          "(1, 0)"
+        ],
+        "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+        "engine_qmm_python_dequantize_call_count": 0,
+        "matmul_devices": [
+          "(1, 0)"
+        ],
+        "python_dequantize_call_count": 413,
+        "python_matmul_call_count": 604,
+        "scope": "after R.load_engine through generation and f64 reference"
+      },
+      {
+        "call_examples": [
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.bfloat16"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float32"
+          }
+        ],
+        "default_device": "Device(cpu, 0)",
+        "dequantize_devices": [
+          "(1, 0)"
+        ],
+        "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+        "engine_qmm_python_dequantize_call_count": 0,
+        "matmul_devices": [
+          "(1, 0)"
+        ],
+        "python_dequantize_call_count": 413,
+        "python_matmul_call_count": 604,
+        "scope": "after R.load_engine through generation and f64 reference"
+      }
+    ],
+    "instrumented_summary": [
+      {
+        "arm": 420,
+        "arm_prompt_sha256": "5ac4b1b2f7a79fb4a321ae4818d56e729b7ff47c9c9a171f715e14a5d6904ac3",
+        "banked": {
+          "cold": {
+            "md5": "fc8cda7af0fa0886a97845b5701a1cfc",
+            "metrics_vs_f64": {
+              "fraction_abs_gt_1e-2": 0.8521173224568138,
+              "max_abs": 0.563380903217876,
+              "mean_abs": 0.05660729498283299,
+              "within_1e-2_max_abs": false,
+              "within_1e-2_mean_abs": false
+            },
+            "path": "<HOME>/tmp-r29/r41b-quant-cold/raw/logits_arm420.npy"
+          },
+          "routed": {
+            "md5": "7eff809f8295f18e0dcbeac511afa2be",
+            "metrics_vs_f64": {
+              "fraction_abs_gt_1e-2": 0.9126379558541267,
+              "max_abs": 0.5803753795362354,
+              "mean_abs": 0.06546096856297538,
+              "within_1e-2_max_abs": false,
+              "within_1e-2_mean_abs": false
+            },
+            "path": "<HOME>/tmp-r29/r41b-quant-routed/raw/logits_arm420.npy"
+          }
+        },
+        "capture": {
+          "calls": 3,
+          "records": [
+            {
+              "cache_offsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "input_shape": [
+                1,
+                419
+              ]
+            },
+            {
+              "cache_offsets": [
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419,
+                419
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "cache_offsets": [
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420,
+                420
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "selected_cache_offsets": [
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419
+          ],
+          "selected_input_shape": [
+            1,
+            1
+          ]
+        },
+        "cpu_logits_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.0,
+          "max_abs": 2.8190828516017064e-05,
+          "mean_abs": 1.6825059084270683e-06,
+          "within_1e-2_max_abs": true,
+          "within_1e-2_mean_abs": true
+        },
+        "device": "Device(cpu, 0)",
+        "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "generated_tokens": [
+          382
+        ],
+        "missing_artifacts": [],
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "python_call_summary": {
+          "call_examples": [
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.dequantize",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.bfloat16"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.dequantize",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.matmul",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.matmul",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            }
+          ],
+          "default_device": "Device(cpu, 0)",
+          "dequantize_devices": [
+            "(1, 0)"
+          ],
+          "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+          "engine_qmm_python_dequantize_call_count": 0,
+          "matmul_devices": [
+            "(1, 0)"
+          ],
+          "python_dequantize_call_count": 413,
+          "python_matmul_call_count": 604,
+          "scope": "after R.load_engine through generation and f64 reference"
+        },
+        "read": "F64_RECONSTRUCTION_NOT_SAME_JOB",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+          "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+          "vocab_shape": [
+            200064
+          ]
+        },
+        "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+        "status": "COMPLETE",
+        "target_cache_offset": 419,
+        "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+      },
+      {
+        "arm": 978,
+        "arm_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "banked": {},
+        "capture": {
+          "calls": 3,
+          "records": [
+            {
+              "cache_offsets": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "input_shape": [
+                1,
+                977
+              ]
+            },
+            {
+              "cache_offsets": [
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977,
+                977
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "cache_offsets": [
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978,
+                978
+              ],
+              "input_shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "selected_cache_offsets": [
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977
+          ],
+          "selected_input_shape": [
+            1,
+            1
+          ]
+        },
+        "cpu_logits_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.0,
+          "max_abs": 1.8220634132148916e-05,
+          "mean_abs": 1.6835882252598786e-06,
+          "within_1e-2_max_abs": true,
+          "within_1e-2_mean_abs": true
+        },
+        "device": "Device(cpu, 0)",
+        "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "generated_tokens": [
+          976
+        ],
+        "missing_artifacts": [
+          "<HOME>/tmp-r29/r41a1-control/raw/logits_arm978.npy",
+          "<HOME>/tmp-r29/r41b-control-978/raw/logits_arm978.npy"
+        ],
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "python_call_summary": {
+          "call_examples": [
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.dequantize",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.bfloat16"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.dequantize",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.matmul",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            },
+            {
+              "default_device": "Device(cpu, 0)",
+              "input_device": "(1, 0)",
+              "op": "mx.matmul",
+              "output_device": "(1, 0)",
+              "output_dtype": "mlx.core.float32"
+            }
+          ],
+          "default_device": "Device(cpu, 0)",
+          "dequantize_devices": [
+            "(1, 0)"
+          ],
+          "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+          "engine_qmm_python_dequantize_call_count": 0,
+          "matmul_devices": [
+            "(1, 0)"
+          ],
+          "python_dequantize_call_count": 413,
+          "python_matmul_call_count": 604,
+          "scope": "after R.load_engine through generation and f64 reference"
+        },
+        "read": "MISSING_BANKED_LOGITS",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+          "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+          "vocab_shape": [
+            200064
+          ]
+        },
+        "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+        "status": "COMPLETE_WITH_MISSING_BANKED_ARTIFACTS",
+        "target_cache_offset": 977,
+        "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+      }
+    ],
+    "multi_length_board": "HELD",
+    "read": "F64_RECONSTRUCTION_NOT_SAME_JOB_AT_420; MISSING_BANKED_LOGITS_AT_978",
+    "speed_claim": "NONE"
+  },
+  "reference_text": {
+    "cold_routed_first_word_divergence_0based": 12,
+    "device": "Device(cpu, 0)",
+    "full_text": {
+      "cold": " is measured, and everything is counted.\n\nThe harbor is a place of business, and the men who work here are the men who know that the sea is a business partner. They know that the sea is a partner who will not be cheated. They know that the sea will not be cheated. They know that the sea will not cheat them.\n\nThe harbor is a place of business, and the men who work here are the men who know that the sea is a business partner. They know that the sea is a partner who will not be cheated. They know that the sea will not be cheated. They know that the sea will not cheat",
+      "reference": "The harbor at dawn is a place of quiet contemplation and patience, where the natural world and human activity blend seamlessly. The boats are moored, engines silent, and the light changes from gray to gold, signaling the start of a new day. Fishermen, with their nets folded over their arms, walk the docks, observing the sky and the water, knowing that the tide will come in its own time. The sea, with its ever-present presence, demands respect and understanding. The old hands know that the sea keeps its own records, and those who respect it and listen to its rhythms are the ones who succeed.\n\nIn the chandlery\n",
+      "routed": " is measured, and everything is counted.\n\nThe harbor is a place of commerce, but it is also a place of memory. The old men who work here remember the wars, the storms, the fires, the floods. They remember the ships that came and went, the cargoes that were loaded and unloaded, the lives that were touched. They remember the ships that never came, the cargoes that never arrived, the lives that were lost. They remember the ships that were lost, the cargoes that were lost, the lives that were lost. They remember the ships that were lost, the cargoes that were lost, the lives that"
+    },
+    "pair_comparisons": {
+      "reference_vs_cold": {
+        "cold_words": 117,
+        "first_word_divergence_0based": 0,
+        "reference_words": 108
+      },
+      "reference_vs_routed": {
+        "first_word_divergence_0based": 0,
+        "reference_words": 108,
+        "routed_words": 105
+      }
+    },
+    "punctuation_anchor": {
+      "cold": "business, and the",
+      "reference_at_same_window": "place of quiet contemplation and patience, where the natural world and human activity blend seamlessly. The boats are moored, engines",
+      "routed": "commerce, but it"
+    },
+    "read": "REFERENCE_MATCHES_NEITHER_NEW_DEFECT_ITEM",
+    "reference_source": "stdout.jsonl generated text extracted after the truncated prompt marker",
+    "window_end_word_exclusive": 26,
+    "window_start_word_0based": 6,
+    "windows": {
+      "cold": [
+        "The",
+        "harbor",
+        "is",
+        "a",
+        "place",
+        "of",
+        "business,",
+        "and",
+        "the",
+        "men",
+        "who",
+        "work",
+        "here",
+        "are",
+        "the",
+        "men",
+        "who",
+        "know",
+        "that",
+        "the"
+      ],
+      "reference": [
+        "place",
+        "of",
+        "quiet",
+        "contemplation",
+        "and",
+        "patience,",
+        "where",
+        "the",
+        "natural",
+        "world",
+        "and",
+        "human",
+        "activity",
+        "blend",
+        "seamlessly.",
+        "The",
+        "boats",
+        "are",
+        "moored,",
+        "engines"
+      ],
+      "routed": [
+        "The",
+        "harbor",
+        "is",
+        "a",
+        "place",
+        "of",
+        "commerce,",
+        "but",
+        "it",
+        "is",
+        "also",
+        "a",
+        "place",
+        "of",
+        "memory.",
+        "The",
+        "old",
+        "men",
+        "who",
+        "work"
+      ]
+    }
+  },
+  "run_ledger": {
+    "all_arbiter_attempts_observed_elapsed_s": 461.375587,
+    "attempts": [
+      {
+        "attempt": "1",
+        "named_cause_or_terminal": "RuntimeError: NYI in the quantized adapter path",
+        "observed_elapsed_s": 29.708175,
+        "observed_end": "2026-12-19T21:55:47.467464+00:00",
+        "observed_start": "2026-12-19T21:55:17.759289+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-run.pWEDM7",
+        "start_record": null
+      },
+      {
+        "attempt": "2",
+        "named_cause_or_terminal": "RuntimeError: NYI in the quantized adapter path",
+        "observed_elapsed_s": 1.601297,
+        "observed_end": "2026-12-19T21:56:49.657257+00:00",
+        "observed_start": "2026-12-19T21:56:48.055960+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-run2.Pb8ntN",
+        "start_record": null
+      },
+      {
+        "attempt": "3",
+        "named_cause_or_terminal": "HBM full after cache reclaim: unable to allocate 4916772864 bytes",
+        "observed_elapsed_s": 47.171158,
+        "observed_end": "2026-12-19T21:59:27.886275+00:00",
+        "observed_start": "2026-12-19T21:58:40.715117+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-run3.qGztWj",
+        "start_record": null
+      },
+      {
+        "attempt": "4",
+        "named_cause_or_terminal": "shape mismatch: cold (1, 200064) versus reference (200064,)",
+        "observed_elapsed_s": 53.30254,
+        "observed_end": "2026-12-19T22:01:14.870639+00:00",
+        "observed_start": "2026-12-19T22:00:21.568099+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-run4.l93nti",
+        "start_record": null
+      },
+      {
+        "attempt": "5",
+        "named_cause_or_terminal": "prototype completed; no session RC was recorded",
+        "observed_elapsed_s": 51.77866,
+        "observed_end": "2026-12-19T22:02:40.481731+00:00",
+        "observed_start": "2026-12-19T22:01:48.703071+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-run5.fGtArB",
+        "start_record": null
+      },
+      {
+        "attempt": "final",
+        "named_cause_or_terminal": "both arms completed; 978-row banked arrays are missing",
+        "observed_elapsed_s": 150.952477,
+        "observed_end": "2026-12-19T22:06:49.191903+00:00",
+        "observed_start": "2026-12-19T22:04:18.239426+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r41-arbiter-final.nYFjjm",
+        "start_record": null
+      },
+      {
+        "attempt": "instrumented",
+        "named_cause_or_terminal": "both arms completed with CPU device and call-count stamps",
+        "observed_elapsed_s": 126.86128,
+        "observed_end": "2026-12-19T22:15:37.559646+00:00",
+        "observed_start": "2026-12-19T22:13:30.698366+00:00",
+        "rc_record": null,
+        "run_dir": "/var/tmp/r42-arbiter-instrumented.fXwGn2",
+        "start_record": null
+      }
+    ],
+    "ordered_attempts_1_to_5_plus_instrumented_observed_elapsed_s": 310.42311,
+    "reference_jsonl": {
+      "done": "2026-12-19T22:08:22Z",
+      "rc": 0,
+      "source": "r42-reference-jsonl.XU9oDs/session.log",
+      "start": "2026-12-19T22:08:19Z"
+    },
+    "timing_method": "observed directory mtime to run.log mtime; these are spans, not substitutes for missing START/DONE records"
+  }
+}

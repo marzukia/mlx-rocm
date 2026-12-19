@@ -66,3 +66,18 @@
 - r31b bank: doer-verified 52/52 digest entries OK; cloudy-verified session/content review at f00a385 with md5sum pending; leak scope doer-verified 0/0.
 - r32 bank: doer-verified 28/28 digest entries OK; cloudy-verified session/content review at e8af659 with md5sum pending; leak scope doer-verified 0/0.
 - Decode-a2 bank: doer-verified 16/16 digest entries OK; cloudy-verified accepted at f1232d6; leak scope doer-verified 0/0.
+
+## R42 CPU arbiter and reference witness terminal
+
+- The saved final and instrumented CPU arbiters completed both arms. The instrumented device stamp is Device(cpu, 0), with DLPack (1, 0) for dequantize and matmul; Python call counts are 413 dequantize and 604 matmul.
+- Arm 420 remains F64_RECONSTRUCTION_NOT_SAME_JOB. Arm 978 remains COMPLETE_WITH_MISSING_BANKED_ARTIFACTS because the control and corrected banked logits arrays are absent. No speed claim or multi-length board is made.
+- The interactive reference text matches neither MLX stream. The ordered read is REFERENCE_MATCHES_NEITHER_NEW_DEFECT_ITEM. The raw witnesses, CPU tokenizer decode, run ledger, tools, provenance, and terminals are banked under r42-arbiter and r42-reference.
+- The run ledger preserves attempts 1-5, final, and instrumented. Missing START and RC fields are marked NOT_RECORDED; observed total across all arbiter attempts is 461.375587 s.
+
+## R42 final verification
+
+- Top manifest: doer-verified 1347 entries, 1347 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3489 tracked and unignored files; cloudy-verified not claimed.
+- R42 arbiter leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
+- R42 reference leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
+- New tracked bank files: 59; the staged git ls-files count closes the bank.
