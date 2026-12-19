@@ -71,7 +71,7 @@
 
 - The saved final and instrumented CPU arbiters completed both arms. The instrumented device stamp is Device(cpu, 0), with DLPack (1, 0) for dequantize and matmul; Python call counts are 413 dequantize and 604 matmul.
 - Arm 420 remains F64_RECONSTRUCTION_NOT_SAME_JOB. Arm 978 remains COMPLETE_WITH_MISSING_BANKED_ARTIFACTS because the control and corrected banked logits arrays are absent. No speed claim or multi-length board is made.
-- The interactive reference text matches neither MLX stream. The ordered read is REFERENCE_MATCHES_NEITHER_NEW_DEFECT_ITEM. The raw witnesses, CPU tokenizer decode, run ledger, tools, provenance, and terminals are banked under r42-arbiter and r42-reference.
+- Cloudy R43 strikes Witness-A as a criterion. The earlier REFERENCE_MATCHES_NEITHER_NEW_DEFECT_ITEM label is superseded and does not decide. The raw witnesses, CPU tokenizer decode, run ledger, tools, provenance, and terminals are banked under r42-arbiter and r42-reference.
 - The run ledger preserves attempts 1-5, final, and instrumented. Missing START and RC fields are marked NOT_RECORDED; observed total across all arbiter attempts is 461.375587 s.
 
 ## R42 final verification
@@ -81,3 +81,14 @@
 - R42 arbiter leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - R42 reference leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - New tracked bank files: 59; the staged git ls-files count closes the bank.
+
+
+## R43 witness strike and dual-device arbiter
+
+- Cloudy R43 strikes Witness-A as a criterion and strikes the re-tokenize route. The R42 artifacts remain banked but do not decide.
+- The R43 GPU f64 instance failed with rc=1 because float64 is unsupported on the GPU. The CPU instance completed with rc=0 and produced a bit-identical reference to the prior CPU bank.
+- CPU-reference errors: cold max_abs=0.563380903217876, mean_abs=0.05660729498283299; routed max_abs=0.5803753795362354, mean_abs=0.06546096856297538. Routed mean_abs is 15.640516973699947% higher than cold. The dual-device gate is NOT_EVALUABLE_GPU_INSTANCE_FAILED.
+- Source read: WMMA accumulates in float; the dequant/hipBLASLt path has BF16 storage and BF16 data-type hints. No speed claim or multi-length board is made.
+- Top manifest: doer-verified 1369 entries, 1369 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3511 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R43 files: 20; additional R42 RC placeholders: 2; the staged git ls-files count closes the bank.

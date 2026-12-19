@@ -1,0 +1,13 @@
+Secondary CUID not available: AMDCUID support not enabled.
+R43_DEVICE_STAMP {"requested": "gpu", "default_device": "Device(gpu, 0)"}
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Traceback (most recent call last):
+  File "/var/tmp/r43_f64_probe.py", line 62, in <module>
+    hidden = mx.array(np.load(hidden_path), dtype=mx.float64)
+                      ~~~~~~~^^^^^^^^^^^^^
+  File "<HOME>/.venvs/mlx-rocm-r41b/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<HOME>/tmp-r29/r41-arbiter-final.nYFjjm/out/arm420/hidden_first_decode.npy'
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4076156784

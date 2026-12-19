@@ -1,0 +1,113 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "cpu_rc": 1,
+      "done": "2026-12-19T22:27:39Z",
+      "gpu_rc": 1,
+      "named_cause": "hidden-state path not found",
+      "start": "2026-12-19T22:27:34Z"
+    },
+    {
+      "attempt": 2,
+      "cpu_done": "2026-12-19T22:27:57Z",
+      "cpu_rc": 0,
+      "gpu_done": "2026-12-19T22:27:51Z",
+      "gpu_rc": 1,
+      "named_cause": "GPU f64 unsupported; CPU completed",
+      "start": "2026-12-19T22:27:48Z"
+    }
+  ],
+  "cold_vs_cpu_f64": {
+    "fraction_abs_gt_1e-2": 0.8521173224568138,
+    "max_abs": 0.563380903217876,
+    "mean_abs": 0.05660729498283299,
+    "within_1e-2_max_abs": false,
+    "within_1e-2_mean_abs": false
+  },
+  "cpu_f64_status": "COMPLETE_RC_0",
+  "cpu_reference_matches_prior": true,
+  "cpu_reference_md5": "298a21642bc50d6e0190e69598ae6b6b",
+  "device_stamps": {
+    "attempt_1": {
+      "cause": "hidden-state path not found",
+      "cpu": "Device(cpu, 0)",
+      "gpu": "Device(gpu, 0)"
+    },
+    "attempt_2": {
+      "cpu": {
+        "call_examples": [
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float64"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float64"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.dequantize",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float64"
+          },
+          {
+            "default_device": "Device(cpu, 0)",
+            "input_device": "(1, 0)",
+            "op": "mx.matmul",
+            "output_device": "(1, 0)",
+            "output_dtype": "mlx.core.float64"
+          }
+        ],
+        "default_device": "Device(cpu, 0)",
+        "dequantize_devices": [
+          "(1, 0)"
+        ],
+        "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; this probe instruments the Python reference projection.",
+        "engine_qmm_python_dequantize_call_count": 0,
+        "matmul_devices": [
+          "(1, 0)"
+        ],
+        "python_dequantize_call_count": 25,
+        "python_matmul_call_count": 25,
+        "requested_device": "cpu"
+      },
+      "gpu": "Device(gpu, 0)"
+    }
+  },
+  "direct_cold_vs_routed": {
+    "fraction_abs_gt_1e-2": 0.8387216090850927,
+    "max_abs": 0.18477249145507812,
+    "mean_abs": 0.028573789085548727,
+    "within_1e-2_max_abs": false,
+    "within_1e-2_mean_abs": false
+  },
+  "dual_device_gate": "NOT_EVALUABLE_GPU_INSTANCE_FAILED",
+  "gpu_error": "ValueError: float64 is not supported on the GPU",
+  "gpu_f64_status": "GPU_F64_UNSUPPORTED",
+  "prior_cpu_reference_md5": "298a21642bc50d6e0190e69598ae6b6b",
+  "quantitative_read": "CPU_REFERENCE_ONLY; routed mean_abs is approximately 15.6 percent higher than cold; both are bf16-class error, but the dual-device gate is not met.",
+  "retokenize_route": "STRUCK_BY_CLOUDY_R43",
+  "routed_mean_abs_percent_over_cold": 15.640516973699947,
+  "routed_vs_cpu_f64": {
+    "fraction_abs_gt_1e-2": 0.9126379558541267,
+    "max_abs": 0.5803753795362354,
+    "mean_abs": 0.06546096856297538,
+    "within_1e-2_max_abs": false,
+    "within_1e-2_mean_abs": false
+  },
+  "source_read": {
+    "dequant_call_dtype": "xrun.dtype() (qmm.hip:4366-4381)",
+    "dequant_weight_dtype": "x.dtype() (qmm.hip:4210)",
+    "hipblaslt_hint": "dt_hint=2 for bfloat16 (qmm.hip:1425-1429); HIP_R_16BF (hipblaslt_gemm.cpp:1803-1812)",
+    "wmma_accumulator": "float (qmm_wmma_kernel.hip:67-70)"
+  },
+  "witness_a_criterion": "STRUCK_BY_CLOUDY_R43"
+}

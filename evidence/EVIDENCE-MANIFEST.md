@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-27bafae62c2fc71d07733c7177b628af  ./p13-1218/wave-terminal.md
+eb1c8bbbc5c049da7a419bfb2f5da722  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1359,9 +1359,9 @@ b09373e8fd1efc8b388374dffd32046c  ./p13-1218/r41b-diverge-result.json
 ff86c3b859be30d3d5e9eb780f48c4d2  ./p13-1218/r41b-terminal.md
 5cc0379cb32abe0c3c02ae14bd51853b  ./p13-1218/r41b-harness-provenance.md
 8b82d3391bfd9989cd7e15b296e5c382  ./p13-1218/r41-algorithm-read.md
-42f95489caa17624a761e92bbff3ce1b  ./p13-1218/r42-arbiter/EVIDENCE-MANIFEST.md
-11a831c0670455502452a070839d2655  ./p13-1218/r42-arbiter/MANIFEST.md
-916412eef783667db9af30ae8eb8c7e9  ./p13-1218/r42-arbiter/analysis.json
+e94abd4a34f3735e6445c2270c5a368a  ./p13-1218/r42-arbiter/EVIDENCE-MANIFEST.md
+546b9f20c2fe5728d0c93cb7ee2365d5  ./p13-1218/r42-arbiter/MANIFEST.md
+05862ac47f8e6497b7bfe48918ea3546  ./p13-1218/r42-arbiter/analysis.json
 6c5dfafe7990009b6158fbeb0e603fc5  ./p13-1218/r42-arbiter/attempt-1.log
 a2cda9239efe0effe107840f9fb6e222  ./p13-1218/r42-arbiter/attempt-2.log
 c4dbd2cef537f2fc47d19f68849c4c21  ./p13-1218/r42-arbiter/attempt-3.log
@@ -1392,9 +1392,9 @@ c2d8c3f4fd6b2010ec225d1370af9a40  ./p13-1218/r42-arbiter/instrumented-run.log
 39fe5163718619a92bacdee090948a90  ./p13-1218/r42-arbiter/r41_numerical_arbiter.py
 c131ac7b45fd22f922235aa430752783  ./p13-1218/r42-arbiter/r42_arbiter_instrumented.py
 b159c0b730418608b04da903f701f095  ./p13-1218/r42-arbiter/run-ledger.json
-37b8dafeac6859df8b14667aba53c8cd  ./p13-1218/r42-arbiter/terminal.md
-d6b13076b458a0740aa7590829036ea3  ./p13-1218/r42-reference/EVIDENCE-MANIFEST.md
-572fdbf8b1d684b6e97946aab6470315  ./p13-1218/r42-reference/MANIFEST.md
+2049b081f67e263aed1a75c32abd693f  ./p13-1218/r42-arbiter/terminal.md
+63591a8f3090b789600091423cf11e13  ./p13-1218/r42-reference/EVIDENCE-MANIFEST.md
+cdd970fee02ac098659ba9f0075920f2  ./p13-1218/r42-reference/MANIFEST.md
 f2b44ca90bcb405e159856b0325be967  ./p13-1218/r42-reference/decode-witness.json
 1f1d02a04bae9a8afa9819fad135695a  ./p13-1218/r42-reference/decode-witness.log
 a6e7887cb28331c7f6868fe720ca5337  ./p13-1218/r42-reference/decode-witness.py
@@ -1416,5 +1416,27 @@ d13b77f74e9b4bd6c62d5572e1fbe4fe  ./p13-1218/r42-reference/reference-stamps.json
 533d6adf7b9333c1ad27baa27fa5db6e  ./p13-1218/r42-reference/remote-stamps.txt
 23708e579b083b8b47ca414dd0d2d009  ./p13-1218/r42-reference/stdout.jsonl
 cb1e1760d553c41f077b82bc942f0cb9  ./p13-1218/r42-reference/terminal.md
-2d13a3a326b440dffe0dee2a807d40bf  ./p13-1218/r42-reference/text-comparison.json
+86e8fe54881645b2d3f96a4a9f66a719  ./p13-1218/r42-reference/text-comparison.json
 39fe5163718619a92bacdee090948a90  ./p13-1218/r41_numerical_arbiter.py
+71a1cedfe0c0f4752165c218070d1f1c  ./p13-1218/r43-arbiter/EVIDENCE-MANIFEST.md
+7fbac22ec9dd19615256cb85cbed78c9  ./p13-1218/r43-arbiter/MANIFEST.md
+c8c3ce0bc511670a824c0b28237358d8  ./p13-1218/r43-arbiter/analysis.json
+b026324c6904b2a9cb4b88d6d61c81d1  ./p13-1218/r43-arbiter/attempt-1-cpu-rc
+814d2e85eefd13aad4c30fe8ea47346d  ./p13-1218/r43-arbiter/attempt-1-cpu-run.log
+b026324c6904b2a9cb4b88d6d61c81d1  ./p13-1218/r43-arbiter/attempt-1-gpu-rc
+454b480c1c0be0e312adf1e029ce171c  ./p13-1218/r43-arbiter/attempt-1-gpu-run.log
+234722420d3d12f2af0e5dc87aaca0ed  ./p13-1218/r43-arbiter/attempt-1-session.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r43-arbiter/attempt-2-cpu-rc
+298a21642bc50d6e0190e69598ae6b6b  ./p13-1218/r43-arbiter/attempt-2-cpu-reference_f64.npy
+0ddc59b6345bb9b1d4f7cda0604c340c  ./p13-1218/r43-arbiter/attempt-2-cpu-result.json
+1b0d9263010f997f4b778eecf359ba81  ./p13-1218/r43-arbiter/attempt-2-cpu-run.log
+b026324c6904b2a9cb4b88d6d61c81d1  ./p13-1218/r43-arbiter/attempt-2-gpu-rc
+b52dbc43afe4d454ed6e48e6ed4eb9b1  ./p13-1218/r43-arbiter/attempt-2-gpu-run.log
+b9ddd29a741b6fb5862b80a2146184c9  ./p13-1218/r43-arbiter/attempt-2-session.log
+ddd24ed0d5d27b71eb346c9069353e9a  ./p13-1218/r43-arbiter/r43_f64_probe.py
+34b21a5fe6743e395efe83685b8ee620  ./p13-1218/r43-arbiter/r43_f64_run.sh
+87dc00968ba7a2985cd4ba997ff1cc0c  ./p13-1218/r43-arbiter/run-ledger.json
+5d07a07f623355820ca9a8d8c43968bb  ./p13-1218/r43-arbiter/source-read.md
+bf95ccfe849ef62aa3897cfa270dc7a7  ./p13-1218/r43-arbiter/terminal.md
+efdb3820a4c369c003e72c55a03aa5dc  ./p13-1218/r42-arbiter/attempt-5-rc
+efdb3820a4c369c003e72c55a03aa5dc  ./p13-1218/r42-arbiter/instrumented-rc

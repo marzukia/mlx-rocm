@@ -2,7 +2,7 @@
 
 # Content-only scrub; raw remote witnesses remain on neon.
 
-916412eef783667db9af30ae8eb8c7e9  analysis.json
+05862ac47f8e6497b7bfe48918ea3546  analysis.json
 
 6c5dfafe7990009b6158fbeb0e603fc5  attempt-1.log
 
@@ -11,6 +11,8 @@ a2cda9239efe0effe107840f9fb6e222  attempt-2.log
 c4dbd2cef537f2fc47d19f68849c4c21  attempt-3.log
 
 7f206567cd8aef742c1d9a509917511f  attempt-4.log
+
+efdb3820a4c369c003e72c55a03aa5dc  attempt-5-rc
 
 f7e2f6e6cbf30585705537b56fa0c57b  attempt-5.log
 
@@ -52,6 +54,8 @@ e92dba842771fabce90f84782e8f197c  final-arm978-hidden_first_decode.npy
 
 2e307101b797d9d6c0c795944f0bbaa3  instrumented-arm978-session.log
 
+efdb3820a4c369c003e72c55a03aa5dc  instrumented-rc
+
 c2d8c3f4fd6b2010ec225d1370af9a40  instrumented-run.log
 
 079215a3b7fe90a23716a53274c05119  instrumented-summary.json
@@ -64,4 +68,4 @@ c131ac7b45fd22f922235aa430752783  r42_arbiter_instrumented.py
 
 b159c0b730418608b04da903f701f095  run-ledger.json
 
-37b8dafeac6859df8b14667aba53c8cd  terminal.md
+2049b081f67e263aed1a75c32abd693f  terminal.md

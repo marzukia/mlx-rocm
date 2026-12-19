@@ -48,5 +48,6 @@ r41b-quant-cold | files=20 | nested_md5=18cb17592d8efd18a9ca2fc924cf9066
 r41b-quant-routed | files=20 | nested_md5=c8eeca35fa37ab607264ce9b333e3c81
 r41b-diverge-cold | files=9 | nested_md5=45928c6f4d04d40abd21853aa00f158b
 r41b-diverge-routed | files=9 | nested_md5=d0f30f9b776d55f6d2e23bdfe516e3c4
-r42-arbiter | files=34 | nested_md5=42f95489caa17624a761e92bbff3ce1b
-r42-reference | files=24 | nested_md5=d6b13076b458a0740aa7590829036ea3
+r42-arbiter | files=36 | nested_md5=e94abd4a34f3735e6445c2270c5a368a
+r42-reference | files=24 | nested_md5=63591a8f3090b789600091423cf11e13
+r43-arbiter | files=20 | nested_md5=71a1cedfe0c0f4752165c218070d1f1c

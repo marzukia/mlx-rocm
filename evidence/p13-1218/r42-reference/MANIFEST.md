@@ -44,4 +44,4 @@ d13b77f74e9b4bd6c62d5572e1fbe4fe  reference-stamps.json
 
 cb1e1760d553c41f077b82bc942f0cb9  terminal.md
 
-2d13a3a326b440dffe0dee2a807d40bf  text-comparison.json
+86e8fe54881645b2d3f96a4a9f66a719  text-comparison.json

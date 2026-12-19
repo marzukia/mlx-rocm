@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-572fdbf8b1d684b6e97946aab6470315  ./MANIFEST.md
+cdd970fee02ac098659ba9f0075920f2  ./MANIFEST.md
 
 f2b44ca90bcb405e159856b0325be967  ./decode-witness.json
 
@@ -44,4 +44,4 @@ d13b77f74e9b4bd6c62d5572e1fbe4fe  ./reference-stamps.json
 
 cb1e1760d553c41f077b82bc942f0cb9  ./terminal.md
 
-2d13a3a326b440dffe0dee2a807d40bf  ./text-comparison.json
+86e8fe54881645b2d3f96a4a9f66a719  ./text-comparison.json

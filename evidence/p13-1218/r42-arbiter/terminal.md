@@ -28,9 +28,9 @@
 
 ## Reference text read
 
-- CPU MLX tokenizer decode read=REFERENCE_MATCHES_NEITHER_NEW_DEFECT_ITEM. The reference CLI text differs from cold and routed at word index 0; the cold/routed word divergence is index 12.
+- CPU MLX tokenizer decode read=WITNESS_A_STRUCK_NOT_A_CRITERION. The reference CLI text differs from cold and routed at word index 0; the cold/routed word divergence is index 12.
 - Cold punctuation anchor: business, and the. Routed punctuation anchor: commerce, but it. Reference at the same window: place of quiet contemplation and patience, where the natural world and human activity blend seamlessly. The boats are moored, engines.
-- The later raw-token reference capture is a separate witness and is not substituted for the interactive stdout.jsonl text. The reference matches neither MLX stream, so the ordered branch is a new defect item.
+- The later raw-token reference capture is a separate witness and is not substituted for the interactive stdout.jsonl text. Cloudy R43 strikes Witness-A as a criterion; the artifacts are banked but do not decide.
 
 ## M-419 code read and prediction
 
