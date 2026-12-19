@@ -656,7 +656,7 @@ e35a625b6291085d26a22b0f806e31b9  ./p13-1218/r26-revert-0940/terminal.md
 # LLAMA31 CONFIRMATION PRE-REGISTRATION AND BANKS
 57d1f3171e62a8e76ceeaec842d318f3  ./p13-1218/briefs/llama31-confirm.md
 d63c993ef39209035260cec9512905b7  ./p13-1218/llama31_confirm_finalize.py
-bdabf0a430462db7d7267f6648c161ae  ./p13-1218/llama31_confirm_run.sh
+b45964382bfc10f929b4dd9e6e2474b1  ./p13-1218/llama31_confirm_run.sh
 f4966df404b566b4cd44bdd6e7db9a6d  ./p13-1218/llama31-a1/MANIFEST.md
 53b27d2c9786feef2c96789362b70923  ./p13-1218/llama31-a1/llama31-8b.log
 197036d9577d9b24e899b54f448c86eb  ./p13-1218/llama31-a1/session.log

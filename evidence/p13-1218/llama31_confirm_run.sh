@@ -3,7 +3,7 @@
 set -u
 ATTEMPT=${ATTEMPT-1}
 export ATTEMPT
-BASE=${BASE-/home/andryo/tmp-r29}
+BASE=${BASE-$HOME/tmp-r29}
 OUT=${OUT-$BASE/llama31-a$ATTEMPT}
 REPO=${REPO-$HOME/mlx-rocm}
 PY=${PY-$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python}
