@@ -42,7 +42,9 @@ slices `hidden` to the last row before the matmul); `harness/run.py:252–257` (
 = a `generate_step` run — the application path); `evidence/p13-1218/lpx_battery.py:66–76`
 (the graded prefill leg times `identity_run`, 8 warmups + 3 reps); the committed board at
 `GATE-CHANGELOG.md:23` and `:40`; `docs/phi4-target-paper-1217.md:9`;
-`harness/pins/llama-anchors-9070xt-1209.json` via the board lines (anchor 9609.1 tok/s).
+`harness/pins/llama-anchors-9070xt-1209.json:30,32` (`prompt_n: 978`,
+`prefill_tok_s: 9609.1` — the anchor's own token count, so the units on both sides of the
+ratio match; its provenance is a standing order and is not re-litigated here).
 
 Arithmetic, recomputed from the tracked rep lines (my own python):
 - REF pairs 1–9 mean 204.6667 ms → 978 / 0.2046667 = 4778.5 tok/s → 49.73% of 9609.1. CONFIRMED.
@@ -50,7 +52,7 @@ Arithmetic, recomputed from the tracked rep lines (my own python):
 - Inputs reproduce: the printed reps give those two means exactly; the pair deltas mean
   −87.7111 ms, median −87.8, sd 0.896, sem 0.299 (matches the banked −87.71 / −87.8 / 0.30).
 
-The arithmetic is not the problem. Three things about the presentation are:
+The arithmetic is not the problem. Four things about the presentation are:
 
 1. The region. That pair timed `model(ids)` plus `mx.eval(logits)` over the whole
    `(1, 978, 200064)` output (`lpx18a.py:119–120`). The operator's 80% milestone is the
