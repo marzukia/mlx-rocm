@@ -110,13 +110,20 @@ def wrap_f32_logits(model):
             if w32 is None:
                 w32 = _f32_weights(holder, w_src)
                 st["cache"][key] = w32
+            # the debug print (the cloudy ordered control: the flag value read
+            # at call time + the returned logits shape per arm, the wiring
+            # proof): gated on MLX_ROCM_LAST_POS_DEBUG=1, off by default.
+            flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
+            dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
+            if dbg:
+                print("B-LPXDBG-CALL flag=%s hidden_shape=%s" % (flag_val, tuple(hidden.shape)), flush=True)
             # the last-position-only logits option (the docstring above):
             # the prefill shape (n > 1) projects ONLY the last row; the
             # consumer's [:, -1, :] slice is transparent to the (1, 1, V)
             # shape, and the last-position logits are bit-identical to the
             # full projection. The n == 1 (decode) step is unchanged.
             if (
-                os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0") == "1"
+                flag_val == "1"
                 and hidden.ndim == 3
                 and hidden.shape[1] > 1
             ):
@@ -128,6 +135,8 @@ def wrap_f32_logits(model):
             cap = st["softcap"]
             if cap is not None:
                 out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
+            if dbg:
+                print("B-LPXDBG-RETURN flag=%s out_shape=%s" % (flag_val, tuple(out.shape)), flush=True)
             return out
 
         cls.__call__ = f32_call
