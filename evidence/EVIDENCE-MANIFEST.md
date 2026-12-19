@@ -365,3 +365,8 @@ b285b032bf308e399eaf1d6aca98923f  ./p13-1218/r24a1/plain.log
 4762c6fcba55c56bef25ec725cf1dbbd  ./p13-1218/r24a1/session.log
 4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.md
 4a6deed1450b33842d5ab6b1925405e5  ./p13-1218/r24a1/terminal.path-defect.md
+# ROUND 25 pre-registration
+20cdd447642d8ed37f68d85047c3db6d  ./p13-1218/briefs/r25.md
+089d2d9796790ffe35c9996b1dce3b2a  ./p13-1218/r25_probe.py
+028149e9dfaff770aabbb519ddf5be21  ./p13-1218/r25_analyze.py
+c3ff912080797e305570e8abca421463  ./p13-1218/r25_run.sh
