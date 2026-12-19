@@ -327,3 +327,162 @@ FINDING B5: python/black HELD (with the named blind spot empty by inspection); p
 isort PARTIALLY PROVEN; C++ body proof HELD but its build claim UNPROVEN; and the
 content-free framing as a whole is WEAK because it excluded the one repo-level check
 (md5sum -c on the evidence manifest) that actually fails.
+
+---
+
+## B6 - "+1.46% for the patched module as a whole" (llama31-8b, decode)
+
+Sources I read: evidence/p13-1218/lpx17b1/session.log:11, 18, 25, 32, 39, 46, 53, 60, 67
+(the nine RESULT lines, the raw rep walls); evidence/p13-1218/lpx17b.py docstring (the
+arm definitions, the rotation, n=5) and evidence/p13-1218/lpx17b_run.sh (one process per
+arm, three rotated rounds).
+
+Re-derived from the 45 printed rep walls:
+- A (unpatched) n=15 mean 18.3640, sd 0.4207, median 18.39, min 17.35, max 18.98
+- B (patched, flag off) mean 18.5507, sd 0.1976, median 18.46
+- C (patched, flag on) mean 18.6327, sd 0.2071, median 18.57
+- C-A = +0.2687 ms; se(diff) 0.1211; t = 2.22 (df 28). His means and se and t CONFIRM.
+- (18.6327 - 18.3640)/18.3640 = +1.463%. CONFIRMED as the unpaired mean ratio.
+- what he did not publish: the 95% CI on that relative gap is +0.09% to +2.84%. The
+  sentence carries a point estimate with a bar that almost touches zero.
+
+The three caveats in the order, checked one by one:
+1. "the round means rose 18.400 -> 18.620, a drift larger than the arm gap". The round
+   means CONFIRM (18.400 / 18.527 / 18.620) but the comparison is wrong: 0.220 ms of
+   drift against a 0.269 ms arm gap - the drift is 82% of the gap, not larger than it.
+2. "the rotation gives each arm each position once in only three rounds". True, and it
+   is the answer to caveat 1, not an additional problem: with each arm appearing exactly
+   once per round and once per slot, subtracting a round mean (or a slot mean) shifts all
+   three arms by the same constant, so the arm gaps are invariant. My recomputation after
+   the round adjustment returns the identical arm means (18.3640 / 18.5507 / 18.6327) and
+   the identical +1.463%. An additive session drift therefore CANNOT produce this gap.
+   What the design cannot see is the interaction, and it has zero degrees of freedom for
+   it: 9 arm-by-round cells, 3 round + 3 arm + 3 slot levels = 1 + 2 + 2 + 2 = 7 plus the
+   2 arm contrasts leaves 0 df at cell level; all residual error comes from within-cell
+   reps, which assume no cell-level structure.
+3. The interaction is visible, and it is the real threat: the C-A gap per round is
+   +0.462, +0.248, +0.096 ms - monotone toward zero as the session warms. The B-A gap
+   does the same (+0.510, +0.080, -0.030; in round 3 the A/B order inverts). A gap that
+   shrinks by 79% across three rounds does not support a standing percentage.
+4. "the comparison crosses two installs" is contradicted by the bank: every arm prints the
+   same venv, the same mlx 0.32.3.dev20261218+f9619866 and the same
+   so_md5 7d405d81a21a00659cf1dc50689459d8 (session.log:5, 12, 19, 26, ...). One install.
+   What differs is the wrapper module file (A loads module_md5 0464d7bb..., B/C load
+   7d57c584...) - that is the manipulation, not an install difference.
+5. Outlier sensitivity, not stated: A's sd (0.42) is twice B's and C's, and the whole gap
+   is carried by two low A reps in round 1 (17.35, 17.58 - lpx17b_A_r1.log). Drop those
+   two and A reads 18.5023, the gap becomes +0.130 ms = +0.70%. Medians give +0.98%.
+   So the same 45 numbers support "+0.70%", "+0.98%" or "+1.46%" depending on one
+   defensible choice, and the choice is not disclosed.
+6. One face is not a lane-wide cost, and the bank says so: the same change's decode leg in
+   lpxa1 moved -3.8% (nemotron), -2.4% (qwen35), -1.9% (llama31), +0.4% (phi4), 0.0%
+   (gemma), +2.3% (llama32) - 3 faces negative, 2 positive, and the llama31 figure there
+   (-1.9%) is the opposite sign to this session's (+1.46%) on the same face and the same
+   wheel md5.
+
+FINDING B6: the number is arithmetically right and its warrant is not. As a lane-wide
+cost sentence it is BROKEN; as a single-face statement it should read as unresolved
+against zero: "on llama31-8b decode the flag-on arm reads 0.7-1.5% slower depending on
+how the two low A reps in round 1 are treated, 95% CI +0.09% to +2.84%, and the gap
+shrinks monotonically across the three rounds (0.462 -> 0.248 -> 0.096 ms); the
+llama31 decode leg of the lpxa1 session reads the other way (-1.9%)". Two of his three
+caveats (drift-magnitude, two-installs) are wrong, and the one that bites (the
+round-by-arm interaction) is not stated. Denominator for any percentage here: the same
+arm's own mean decode wall, 18.364 ms per step, llama31-8b, med5/n=5 x 3 rounds.
+
+---
+
+## B7 - the signed -1.7030 KVSET row: is it actually in the tracked tree?
+
+Sources I read: `git show 8ee236e` (two files touched, one line each:
+evidence/p13-1218/r11a3/MANIFEST.md and GATE-CHANGELOG.md); the file at the tip
+(evidence/p13-1218/r11a3/MANIFEST.md:4); the raw it cites
+(evidence/p13-1218/r11a3/session.log:58 `B-TABLE KVSET n_per_step=64.0 serialized=0.0669
+ms floor_corrected=0.0000`, and :48 the floor derivation `per_op_floor=27.65 us`,
+27.7845-13.4910 ms over 516.9 calls, "the assumption: the uniform per-call sync floor");
+the later measurement of that same class
+(evidence/p13-1218/r12a7/session.log:207 `cls=KVSET calls=1920 per_step=64.0
+per_call_median=1.08 us (call 0.94 + sync 0.14)`).
+
+Verification:
+- the signed value IS in the tracked tree at the tip, in the file the commit touched.
+  Record condition MET.
+- the arithmetic reproduces: 27.6541 us x 64 = 1.76986 ms; 0.0669 - 1.76986 = -1.70296,
+  published -1.7030. CONFIRMED.
+- the subtraction is real but its ruler is the one the same branch later measured off:
+  the dedicated per-class arm puts that class at 1.08 us per call, so against the live
+  per-call cost the row is 0.0669 - (1.08 us x 64 = 0.0691 ms) = -0.0022 ms, and against
+  the 1.31 us upper value seen in that family it is about -0.017 ms. The published line
+  carries no pointer to that supersession, so the tracked record now holds a signed row
+  two orders of magnitude away from the class's measured cost, printed with no caveat on
+  the line that carries it.
+
+FINDING B7: HELD as a record condition (the value is in the tree, arithmetic exact),
+WEAK as a published figure: the line publishes the value computed off the superseded
+27.6541 us uniform floor while the same bank contains the 1.08 us/call measurement that
+voids that floor for this class. The cheapest fix is a second labelled line in the same
+manifest, not a re-run.
+
+---
+
+## B8 - the pre-registered demand test (four arms, one process, n=5, 20/7 ms)
+
+Source problem first: nothing in the tracked tree contains this pre-registration. I
+grepped every tracked .md in the repo for it (no hit) and the p13-1218 dirs carry no new
+tool for it. Every earlier round printed its pre-registered reads inside the tool itself
+before the run (lpx18a.py, lpx17b.py, lpxprint.py, r15_probe.py all do). So I can only
+audit the design from the order's restatement, and the read as it stands is
+retrospective-ready: it is not in the record.
+
+1. Is the 7 ms threshold derived from the right spread? No, and it is the wrong shape of
+   spread either way. The 3-rep set behind it on that face is lpx17a1/session.log:25
+   (205.3 / 208.6 / 233.1 - a 27.8 ms span INSIDE one session), and lpxprinta1's phi4 FIX
+   set spans 20.9 ms (session.log:71: 207.9/228.8/216.7). Against a 20.9-27.8 ms in-session
+   scatter, a "pays it" band at 7 ms and a "dodges it" band at 20 ms put the whole live
+   evidence (the 1.4-9.4 ms battery moves, the 9.9 ms llama31 move that went the wrong
+   way) inside the dead band, so the design's modal answer is pre-baked as "incomplete
+   model". Against the instrument that actually resolves this face - the r18 alternating
+   pair, scatter 0.90 ms, sem 0.30 - 7 ms is 7.8 sd, which is fine but is a different
+   instrument than the battery-shaped arms the test uses. Rule he should have applied,
+   and did apply to others: a threshold is priced from the paired scatter of the design
+   that will run, not from a cross-session wall range.
+2. Does the design separate the hypotheses, given the engine might fuse the slice anyway?
+   The fusion worry is closed by source and needs no card: mlx/compile.cpp:78-80 fuses
+   only unary/binary/Select/Broadcast (the unary whitelist at :25-46 is elementwise
+   maths), so neither Matmul nor Slice can enter a fused kernel; Matmul::eval_gpu
+   (mlx/backend/rocm/matmul.cpp:1067-1088) allocates and computes its whole output with
+   M/N/K from the input shapes; and mlx/transforms.cpp:80-132 evaluates a node's inputs
+   before the node. A last-row demand therefore cannot dodge the projection. So if the
+   four arms show a separation, it is not an engine-fusion artefact.
+   But a ≥20 ms separation will still not prove "the product path dodges the work",
+   because the arms as described move TWO things at once: the GEMM size and the 782.65 MB
+   buffer (lpx17a1/session.log:13 prints 782,650,368 B for the full array vs 800,256 B
+   for the last row). The demand hypothesis and the allocation-churn hypothesis predict
+   the same wall move. To separate them, one arm must hold the full 978-row matmul and
+   vary only the demand (eval `logits[:, -1, :]` instead of `logits`), and one arm must
+   hold the demand and vary the GEMM. Name those two arms in the spec before the run or
+   the test cannot answer the question it is for.
+3. Does the "off + full array" arm walk into the failure that killed that face's REF arm
+   twice? The two deaths are lpxprinta1 (session.log: `LPXPRINT-ARM phi4-mini REF rc=1`)
+   and lpx17a1 (`L17A-ARM REF rc=1`, HBM full at the warmup). The bank also holds the
+   exculpatory control: r18 ran 10 full-array REF reps plus 10 FIX reps in ONE process,
+   all 20 reps landed, and the wheel's exit counters read `malloc_failures=0`
+   (lpx18a_phi4-mini.log:2608, `active_cache_peak=14529000968`). lpx18a1/MANIFEST.md
+   attributes the 17A/16A crashes to the identity_run warmup prefix with cache states
+   accumulating, not to the full-array demand. Escape, evidenced: run the demand arms in
+   the pure model-call shape (the r18 shape: model loaded once, `del logits` per rep, no
+   8-warmup identity_run prefix), alternating REF/FIX pairs rather than sequential arms -
+   which also answers the standing rule that arms sharing a process are not independent
+   (the alternation is the mitigation r18 used). If it dies anyway, the fallback is the
+   4-arms-one-process-per-arm shape at the cost of losing the paired scatter: then the
+   thresholds in item 1 must be re-priced from the single-arm scatter (>= 30 ms), not 20.
+4. Also name, in the spec, the units of "separation": medians of which pair of arms, over
+   how many reps, with which in-session scatter printed per arm. n=5 medians of a
+   battery-shaped region on this face have shown 20.9-27.8 ms spans.
+
+FINDING B8: WEAK. The design is not in the record; the 7 ms band is priced off a spread
+that is 3-4x larger than the bands it is meant to discriminate; the fusion worry is
+answered by source but the allocation confound is not (no arm isolates demand from the
+782 MB buffer); and the OOM risk is avoidable in a way the bank already demonstrates.
+Estimated card cost if run in the r18 shape: 4 arms x n=5 ~ under 1 minute (the nearest
+measured analogues: lpxprinta1 4 arms in 28 s, lpx18a1 1 process in 8 s).
