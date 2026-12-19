@@ -177,7 +177,21 @@ def main():
     stream_stable = (
         len(records) == N_REPS and len({r.get("stream_sha") for r in records}) == 1
     )
-    counter_layout_valid = bool(records) and all(r.get("cap", 0) > 0 for r in records)
+    # Zero cap counters are valid for models that do not use the dequant cache.
+    counter_layout_valid = len(records) == N_REPS and all(
+        all(
+            key in r
+            for key in (
+                "hits",
+                "inserts",
+                "evictions",
+                "cache_peak",
+                "cap",
+                "effective_cap",
+            )
+        )
+        for r in records
+    )
     churned = any(evictions)
     complete = len(records) == N_REPS and not any("error" in r for r in records)
     valid = complete and not churned and stream_stable and counter_layout_valid
