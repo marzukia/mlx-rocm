@@ -391,3 +391,14 @@ bdf9da15d935e16d3cfa4b869f68de4b  ./p13-1218/r25a1/fit.json
 71e1df996d3e0dc3c1375d8cef450b8f  ./p13-1218/r26_replay.py
 b8cc22ee265473e4de296b7fd68fc6f6  ./p13-1218/r26_analyze.py
 ed4ad8b22d4ea4b2d5fc63ad9b74556c  ./p13-1218/r26_run.sh
+# ROUND 26 attempt 1 failure bank
+837cc9c06e6c7645f1be46713d94ddeb  ./p13-1218/r26a1/MANIFEST.md
+c04ed9b63e0108a9623864d74e3b9fd8  ./p13-1218/r26a1/README.md
+40042b501bb5280d36dd423250d17058  ./p13-1218/r26a1/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r26a1/analysis.log
+67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26a1/extract.log
+ea2666737bc7a31cdc297dfcba79a6b2  ./p13-1218/r26a1/finalize.log
+d48a22841fb08aee599a137fdff354d9  ./p13-1218/r26a1/replay.log
+084f2666d1996431d0124c6e34410914  ./p13-1218/r26a1/session.log
+d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26a1/shape_list.json
+a87f97fdc0ed7f8652ab8c785a796394  ./p13-1218/r26a1/terminal.md
