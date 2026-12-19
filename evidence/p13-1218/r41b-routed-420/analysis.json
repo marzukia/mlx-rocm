@@ -1,0 +1,80 @@
+{
+  "actual_records": 1,
+  "attempt": "r41b-routed-420",
+  "board": "NOT_RUN_OUTPUT_GATE_FAIL",
+  "complete": false,
+  "counters": {
+    "evictions": [
+      0
+    ],
+    "hits": [
+      125
+    ],
+    "inserts": [
+      0
+    ]
+  },
+  "engine_commit": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+  "engine_so_md5": "948ec28b6eb0874422b52f65b7909d60",
+  "expected_records": 10,
+  "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "measured_reps": 1,
+  "output_gate": {
+    "logits_checksum_match": false,
+    "reference_logits_sha256": "6a82896d6cea7d43ffa8e185df1cb210e8cee1d27aac5d42372c8d60e9750929",
+    "reference_stream_sha": "87f56e4c31fa3147",
+    "reference_token_ids": [
+      382,
+      26489,
+      11,
+      326,
+      5519,
+      382,
+      60500,
+      364
+    ],
+    "routed_logits_sha256": "47b6b54dc97deff642cdeaf8fe674af5cc966e10b92bda88345ec82cf4f87571",
+    "routed_stream_sha": "87f56e4c31fa3147",
+    "routed_token_ids": [
+      382,
+      26489,
+      11,
+      326,
+      5519,
+      382,
+      60500,
+      364
+    ],
+    "status": "FAIL",
+    "token_stream_match": true
+  },
+  "output_reference": "r38ca2/cold.json",
+  "path_counts_first_rep": {
+    "gemm:pipe": 125,
+    "qmm:DEQUANT": 125,
+    "qmm:DEQUANT-EMM": 125,
+    "qmm:QMV": 1152
+  },
+  "probe_md5": "e56dbc962c4a42e8c3a533c33535039b",
+  "probe_source_commit": "2662b54bfdc1a48a6fc081c4bb28ca926e8c8db8",
+  "session": {
+    "done": "2026-12-19T21:37:50Z",
+    "elapsed_s": 4.0,
+    "rc": 3,
+    "start": "2026-12-19T21:37:46Z"
+  },
+  "source_tree_commit": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+  "speed_claim": "VOID_LOGITS_CHECKSUM_MISMATCH",
+  "status": "OUTPUT_GATE_FAIL_INCOMPLETE",
+  "stop_reason": "OUTPUT_GATE",
+  "wall_ms": {
+    "max": 165.711409,
+    "median_all": 165.711409,
+    "median_reps_1_8": null,
+    "min": 165.711409,
+    "values": [
+      165.711409
+    ]
+  },
+  "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+}

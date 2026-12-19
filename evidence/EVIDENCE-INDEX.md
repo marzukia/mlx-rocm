@@ -38,3 +38,13 @@ w1val-1218 | files=18 | nested_md5=817b095ecaf536a99bd94b06770cde22
 w2-1218 | files=4 | nested_md5=2c05c8926cea80a6fbe9a516bc3d2049
 w3-1218 | files=2 | nested_md5=cb283f27f58db4e670ffc943d01cb6f2
 w4-1218 | files=8 | nested_md5=c88f598f8cb07f8f73e39590f8dff6a3
+r41a1 | files=19 | nested_md5=a9e7c3add4aecd3c6e04e0c2783d6866
+r41a1-control | files=19 | nested_md5=7de5169d9868528f11cb5d0b0e652df3
+r41a1-pre31474ba-978 | files=19 | nested_md5=46add8c05f810a16eb6949e326a55ee5
+r41b-control-978 | files=19 | nested_md5=2ee2623f8385aa09447a525600c19e35
+r41b-routed-420 | files=10 | nested_md5=c7e907918a359b876040987159df4ac3
+r41-build-provenance | files=7 | nested_md5=018334d82a72046799cc3d33d04f36fe
+r41b-quant-cold | files=20 | nested_md5=18cb17592d8efd18a9ca2fc924cf9066
+r41b-quant-routed | files=20 | nested_md5=c8eeca35fa37ab607264ce9b333e3c81
+r41b-diverge-cold | files=9 | nested_md5=45928c6f4d04d40abd21853aa00f158b
+r41b-diverge-routed | files=9 | nested_md5=d0f30f9b776d55f6d2e23bdfe516e3c4

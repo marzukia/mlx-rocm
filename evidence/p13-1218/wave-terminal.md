@@ -48,10 +48,19 @@
 - Completed: Cloudy's 13:19Z R38d file-only control read is in `r38d-control-read.md`, with prediction first and exact source lines. The R38c attempt 2 per-rep environment provenance is in `r38ca2/per-rep-env.json`.
 - Completed: Cloudy's 13:2xZ re-issued ruling, arithmetic correction, R40 amendment, and governance rows are recorded in `GATE-CHANGELOG.md` and `r35-r40-governance.md`. R39c join outputs are `r39c-join.json` and `r39c-join.md`; R40 design and amendment are `r40-fix-design.md`. R39b remains queued pending Cloudy's and the operator's GO.
 
+## R41/R41b ordered diagnostic terminal
+
+- Cloudy's 21:32Z control re-specification was executed. The old and ordered pre-31474ba N=978 controls passed their output gates; the corrected 31b6741 N=978 control also passed within the plus-minus-3-percent in-family band. The old routed N=420 arm failed the speed band with bit-exact outputs.
+- Cloudy's 21:41Z harness ruling was implemented in commit 70ff5ebf63fc3f860d12f5c9c569b8edd96f700d with probe MD5 028b15d0c7ae70d85161bc50e5701bbb. Both quantification states completed ten reps with rc=0; the routed output gate remains FAIL while measurement completion is true.
+- Direct N=420 logits comparison measured max_abs 0.18477249145507812, mean_abs 0.028573789085548727, and fraction_abs_gt_1e-3 0.9844949616122841, so the pre-registered read is SHAPE_ROUTE_CHANGED_MATH. No speed claim is made from the output-gate-failed arm.
+- Both 128-token divergence generations completed with rc=0, but the streams diverge at position 15: cold token 2413 versus routed token 41881. The result is DIVERGENCE_OBSERVED. The multi-length board remains held pending Cloudy's ruling.
+- The algorithm-by-M read and prediction are in `r41-algorithm-read.md`; build, harness, baseline-conflict, per-rep, and manifest records are banked under `evidence/p13-1218/r41*`.
+
 ## Final verification
 
-- Top manifest: doer-verified 1127 entries, 1127 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
-- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across tracked and unignored files; cloudy-verified not claimed.
+- Top manifest: doer-verified 1288 entries, 1288 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3430 tracked and unignored files; cloudy-verified not claimed.
+- R41/R41b leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - Decode-a2 leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
 - Preserved attempt banks: r35aa1 through r35aa6, r33a1, r33a2, r37a1, r35b38a1 through r35b38a3, and r38ca1 through r38ca2 have passing internal digest checks, including the per-rep environment record; raw files remain on neon.
 - r31b bank: doer-verified 52/52 digest entries OK; cloudy-verified session/content review at f00a385 with md5sum pending; leak scope doer-verified 0/0.

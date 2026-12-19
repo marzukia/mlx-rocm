@@ -1,0 +1,7 @@
+# r41b-routed-420 terminal
+ATTEMPT status=OUTPUT_GATE_FAIL_INCOMPLETE rc=3 start=2026-12-19T21:37:46Z done=2026-12-19T21:37:50Z elapsed_s=4.0
+PROVENANCE engine_commit=31b6741fec369e0e740138a47d4689c8bc979e2e so_md5=948ec28b6eb0874422b52f65b7909d60 probe_source_commit=2662b54bfdc1a48a6fc081c4bb28ca926e8c8db8 probe_md5=e56dbc962c4a42e8c3a533c33535039b wheel_so_md5=948ec28b6eb0874422b52f65b7909d60 prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da
+OUTPUT_GATE status=FAIL token_stream_match=True logits_checksum_match=False routed_stream_sha=87f56e4c31fa3147 reference_stream_sha=87f56e4c31fa3147 routed_logits_sha256=47b6b54dc97deff642cdeaf8fe674af5cc966e10b92bda88345ec82cf4f87571 reference_logits_sha256=6a82896d6cea7d43ffa8e185df1cb210e8cee1d27aac5d42372c8d60e9750929
+MEASURED actual=1 expected=10 complete=False stop_reason=OUTPUT_GATE median_all_ms=165.711409 median_reps_1_8_ms=None min_ms=165.711409 max_ms=165.711409
+BOARD NOT_RUN_OUTPUT_GATE_FAIL speed_claim=VOID_LOGITS_CHECKSUM_MISMATCH
+REP rep=0 wall_ms=165.711409 hits=125 inserts=0 evictions=0 path_counts={"gemm:pipe": 125, "qmm:DEQUANT": 125, "qmm:DEQUANT-EMM": 125, "qmm:QMV": 1152} stream_sha=87f56e4c31fa3147 logits_sha256=47b6b54dc97deff642cdeaf8fe674af5cc966e10b92bda88345ec82cf4f87571 token_count=8 error=None
