@@ -1,0 +1,10 @@
+Secondary CUID not available: AMDCUID support not enabled.
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:12.909
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 3390.71it/s]
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+B-XFACE-LOAD arm=B face=mistral-7b model loaded ts=01:05:14.370
+B-XFACE-W32 arm=B w32 shape=(32768, 4096) dtype=mlx.core.float32 (the real f32 vocab table, the lm_head holder) table_GB=0.54 byte_floor_ms=0.300 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:14.476
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:14.482
+B-XFACE-RESULT arm=B face=mistral-7b per_step=0.0004 ms (total 0.01 ms / 30) per_call_median=0.23 us (call 0.08 + sync 0.15, the decomposition, the medians) sha=3ed2adc666f23dd9 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:14.485
+B-XFACE-DONE  ts=01:05:14.485
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4882726544
