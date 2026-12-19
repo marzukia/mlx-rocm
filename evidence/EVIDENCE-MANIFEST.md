@@ -735,3 +735,9 @@ ec7f832236c74b348918ca421c77df66  ./p13-1218/decode-a1/phi4-mini.json
 a0323d291a31cfccc324724b95024181  ./p13-1218/decode-a1/qwen35-4b.log
 bfa8004ae680fb9db0095065d26f46e7  ./p13-1218/decode-a1/session.log
 a3b31b84cde8df62eaf74a70abf42838  ./p13-1218/decode-a1/terminal.md
+# PROFILER USABILITY FINDING AND ZERO-WORK BANK
+ebb25ff8f9dbf735619bad0b4534cec6  ./p13-1218/profiler-usability.md
+114820469b9fabd1fe1f7d9ea5b98e2b  ./p13-1218/profiler-zero-a1/zero.log
+f118f2387ce6b5d999004e3642e2b6a3  ./p13-1218/profiler-zero-a2/zero.log
+0492fdf952e2e15e8f41055fa238495b  ./p13-1218/profiler-zero-a2/kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  ./p13-1218/profiler-zero-a2/agent_info.csv
