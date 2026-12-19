@@ -653,3 +653,16 @@ e5abaf832ddee56378b0b3a51ac0baf1  ./p13-1218/r26-revert-0940/MANIFEST.md
 d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26-revert-0940/shape_list.json
 8279d45b7888ea601fbe91620785a8d7  ./p13-1218/r26-revert-0940/smoke_1.log
 e35a625b6291085d26a22b0f806e31b9  ./p13-1218/r26-revert-0940/terminal.md
+# LLAMA31 CONFIRMATION PRE-REGISTRATION AND BANKS
+57d1f3171e62a8e76ceeaec842d318f3  ./p13-1218/briefs/llama31-confirm.md
+d63c993ef39209035260cec9512905b7  ./p13-1218/llama31_confirm_finalize.py
+bdabf0a430462db7d7267f6648c161ae  ./p13-1218/llama31_confirm_run.sh
+f4966df404b566b4cd44bdd6e7db9a6d  ./p13-1218/llama31-a1/MANIFEST.md
+53b27d2c9786feef2c96789362b70923  ./p13-1218/llama31-a1/llama31-8b.log
+197036d9577d9b24e899b54f448c86eb  ./p13-1218/llama31-a1/session.log
+1f55625ef613dd91b1fe1ac312eda51d  ./p13-1218/llama31-a1/terminal.md
+b994cefa3c119a15350142bd5d5fa795  ./p13-1218/llama31-a2/MANIFEST.md
+789141e636defcda3beff7dfa636aaf1  ./p13-1218/llama31-a2/llama31-8b.json
+1775e8667417a2dd3d568655accb6136  ./p13-1218/llama31-a2/llama31-8b.log
+ac09e349bb2652cf72b168e9789532ed  ./p13-1218/llama31-a2/session.log
+34c566ddcd1234dd004c5ab480b3fcc7  ./p13-1218/llama31-a2/terminal.md
