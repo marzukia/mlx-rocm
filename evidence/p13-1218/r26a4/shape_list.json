@@ -1,0 +1,109 @@
+{
+  "source_log": "evidence/p13-1218/r25a1/L32.log",
+  "source_log_sha256": "56a3079b6c5c78b8729edfd64a8f8fa834aff6a484429a6b514d25e8698e1acc",
+  "selection": "steady reps 1-4; rep 0 cold excluded",
+  "layer_count": 32,
+  "class_count": 4,
+  "launches_per_rep": 125,
+  "classes": [
+    {
+      "M": 3072,
+      "N": 977,
+      "K": 3072,
+      "dt": 14,
+      "dtype": "bfloat16",
+      "batch": 1,
+      "path": "pipe",
+      "algo": "54c20100000000000000000000000000",
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "replay_A_shape": [
+        977,
+        3072
+      ],
+      "replay_B_shape": [
+        3072,
+        3072
+      ],
+      "replay_output_shape": [
+        977,
+        3072
+      ]
+    },
+    {
+      "M": 3072,
+      "N": 977,
+      "K": 8192,
+      "dt": 14,
+      "dtype": "bfloat16",
+      "batch": 1,
+      "path": "pipe",
+      "algo": "54c20100000000000000000000000000",
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "replay_A_shape": [
+        977,
+        8192
+      ],
+      "replay_B_shape": [
+        8192,
+        3072
+      ],
+      "replay_output_shape": [
+        977,
+        3072
+      ]
+    },
+    {
+      "M": 5120,
+      "N": 977,
+      "K": 3072,
+      "dt": 14,
+      "dtype": "bfloat16",
+      "batch": 1,
+      "path": "pipe",
+      "algo": "54c20100000000000000000000000000",
+      "launches_per_rep": 32,
+      "launches_per_layer": 1.0,
+      "replay_A_shape": [
+        977,
+        3072
+      ],
+      "replay_B_shape": [
+        3072,
+        5120
+      ],
+      "replay_output_shape": [
+        977,
+        5120
+      ]
+    },
+    {
+      "M": 16384,
+      "N": 977,
+      "K": 3072,
+      "dt": 14,
+      "dtype": "bfloat16",
+      "batch": 1,
+      "path": "pipe",
+      "algo": "54c20100000000000000000000000000",
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "replay_A_shape": [
+        977,
+        3072
+      ],
+      "replay_B_shape": [
+        3072,
+        16384
+      ],
+      "replay_output_shape": [
+        977,
+        16384
+      ]
+    }
+  ],
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "replay_orientation": "backend M/N are column-major swapped; standalone A=[N,K], B=[K,M]",
+  "parameter_count_definition": "sum of array.size over tree_flatten(model.parameters()) after depth truncation; loaded parameter-tree element count, not a config model-size metric"
+}

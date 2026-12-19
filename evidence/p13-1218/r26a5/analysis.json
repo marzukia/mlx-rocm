@@ -1,0 +1,196 @@
+{
+  "status": "READ_C",
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "classes": [
+    {
+      "class_index": 0,
+      "M": 3072,
+      "N": 977,
+      "K": 3072,
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "status": "OK",
+      "error": "none",
+      "allocation_bytes": 30879744,
+      "median_full_list_ms": 4.814252955839038,
+      "spread_full_list_ms": 0.7845750078558922,
+      "per_launch_ms": 0.15529848244642058,
+      "weighted_per_layer_ms": 0.15044540486996993,
+      "walls_ms": [
+        5.57245803065598,
+        5.048405844718218,
+        4.809163976460695,
+        4.814252955839038,
+        4.814913962036371,
+        4.787883022800088,
+        4.820684902369976,
+        4.800467053428292,
+        4.807570017874241
+      ],
+      "release_per_launch": true,
+      "launch_limit": 0,
+      "live_with_outputs_bytes": 24887296,
+      "live_after_free_bytes": 24887296
+    },
+    {
+      "class_index": 2,
+      "M": 5120,
+      "N": 977,
+      "K": 3072,
+      "launches_per_rep": 32,
+      "launches_per_layer": 1.0,
+      "status": "OK",
+      "error": "none",
+      "allocation_bytes": 47464448,
+      "median_full_list_ms": 8.670683018863201,
+      "spread_full_list_ms": 0.5350629799067974,
+      "per_launch_ms": 0.27095884433947504,
+      "weighted_per_layer_ms": 0.27095884433947504,
+      "walls_ms": [
+        9.17970691807568,
+        8.670683018863201,
+        8.664109976962209,
+        8.680151076987386,
+        8.677416015416384,
+        8.657627971842885,
+        8.644643938168883,
+        8.693186100572348,
+        8.664901833981276
+      ],
+      "release_per_launch": true,
+      "launch_limit": 0,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208
+    },
+    {
+      "class_index": 1,
+      "M": 3072,
+      "N": 977,
+      "K": 8192,
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "status": "OK",
+      "error": "none",
+      "allocation_bytes": 72341504,
+      "median_full_list_ms": 10.207812068983912,
+      "spread_full_list_ms": 0.2172212116420269,
+      "per_launch_ms": 0.3292842602898036,
+      "weighted_per_layer_ms": 0.31899412715574726,
+      "walls_ms": [
+        10.414454154670238,
+        10.203194105997682,
+        10.210606968030334,
+        10.21008682437241,
+        10.207812068983912,
+        10.198986157774925,
+        10.207752930000424,
+        10.223543038591743,
+        10.197232943028212
+      ],
+      "release_per_launch": true,
+      "launch_limit": 0,
+      "live_with_outputs_bytes": 66338816,
+      "live_after_free_bytes": 66338816
+    },
+    {
+      "class_index": 3,
+      "M": 16384,
+      "N": 977,
+      "K": 3072,
+      "launches_per_rep": 31,
+      "launches_per_layer": 0.96875,
+      "status": "OK",
+      "error": "none",
+      "allocation_bytes": 138680320,
+      "median_full_list_ms": 21.262708120048046,
+      "spread_full_list_ms": 0.12401421554386616,
+      "per_launch_ms": 0.6858938103241305,
+      "weighted_per_layer_ms": 0.6644596287515014,
+      "walls_ms": [
+        21.273819031193852,
+        21.27854898571968,
+        21.249283105134964,
+        21.23281196691096,
+        21.262708120048046,
+        21.244595060124993,
+        21.310710115358233,
+        21.25425194390118,
+        21.356826182454824
+      ],
+      "release_per_launch": true,
+      "launch_limit": 0,
+      "live_with_outputs_bytes": 106676224,
+      "live_after_free_bytes": 106676224
+    }
+  ],
+  "weighted_per_layer_ms": 1.4048580051166937,
+  "full_list_sum_ms": 44.9554561637342,
+  "full_list_sum_div_32_ms": 1.4048580051166937,
+  "unit_crosscheck_ok": true,
+  "ratio": 0.3093515084043542,
+  "layer_cost_ms": 4.5413,
+  "layer_cost_relative_se": 0.001885,
+  "coverage_percent": 94.4,
+  "closure": "31+31+32+31=125",
+  "parameter_count_definition": "sum of array.size over tree_flatten(model.parameters()) after depth truncation; loaded parameter-tree element count, not a config model-size metric",
+  "differing_fields": [],
+  "read": "READ_C_NOT_MATMUL_BOUND",
+  "action": "next instrument is a layer-substitution run at fixed L; no third profiler attempt",
+  "retention_arms": {
+    "candidate_ip_single": {
+      "status": "OK",
+      "release_per_launch": true,
+      "launch_limit": 1,
+      "reps": [
+        {
+          "rep": 0,
+          "cold": false,
+          "wall_ms": 265.8459930680692,
+          "matmul_launches": 1,
+          "live_with_outputs_bytes": 106676224,
+          "live_after_free_bytes": 106676224,
+          "peak_after_free_bytes": 138690560,
+          "cache_after_free_bytes": 32014352
+        }
+      ]
+    },
+    "candidate_ip_per_launch": {
+      "status": "OK",
+      "release_per_launch": true,
+      "launch_limit": 0,
+      "reps": [
+        {
+          "rep": 0,
+          "cold": true,
+          "wall_ms": 302.23908205516636,
+          "matmul_launches": 31,
+          "live_with_outputs_bytes": 106676224,
+          "live_after_free_bytes": 106676224,
+          "peak_after_free_bytes": 170704896,
+          "cache_after_free_bytes": 64028688
+        },
+        {
+          "rep": 1,
+          "cold": false,
+          "wall_ms": 21.60936500877142,
+          "matmul_launches": 31,
+          "live_with_outputs_bytes": 106676224,
+          "live_after_free_bytes": 106676224,
+          "peak_after_free_bytes": 170704896,
+          "cache_after_free_bytes": 64028688
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "extract_md5": "5febe9c400f9ee8cc166f3399bd517e0",
+    "replay_md5": "9eed4f5d756bbd4bf988538c93e8e7b1",
+    "analyze_md5": "664713f0c8c3e795ecc594ff9f3d651f",
+    "wheel_so_md5": "7f741814096164ab1883328c11882965"
+  },
+  "machine_time": {
+    "start": "09:35:25",
+    "done": "09:35:32",
+    "seconds": 7
+  }
+}

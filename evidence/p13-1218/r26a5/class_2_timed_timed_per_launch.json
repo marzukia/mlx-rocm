@@ -1,0 +1,166 @@
+{
+  "class_index": 2,
+  "smoke_position": 1,
+  "mode": "timed",
+  "shape": {
+    "M": 5120,
+    "N": 977,
+    "K": 3072,
+    "dt": 14,
+    "dtype": "bfloat16",
+    "batch": 1,
+    "path": "pipe",
+    "algo": "54c20100000000000000000000000000",
+    "launches_per_rep": 32,
+    "launches_per_layer": 1.0,
+    "replay_A_shape": [
+      977,
+      3072
+    ],
+    "replay_B_shape": [
+      3072,
+      5120
+    ],
+    "replay_output_shape": [
+      977,
+      5120
+    ]
+  },
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "allocation_mode": "zeros",
+  "release_per_launch": true,
+  "launch_limit": 0,
+  "pin_env": "0",
+  "allocation_bytes": {
+    "a_bytes": 6002688,
+    "b_bytes": 31457280,
+    "output_bytes": 10004480,
+    "total_bytes": 47464448
+  },
+  "memory_after_alloc": {
+    "active_bytes": 37470208,
+    "peak_bytes": 37470224,
+    "cache_bytes": 16
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "wall_ms": 270.50313795916736,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "wall_ms": 9.17970691807568,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 2,
+      "cold": false,
+      "wall_ms": 8.670683018863201,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 3,
+      "cold": false,
+      "wall_ms": 8.664109976962209,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 4,
+      "cold": false,
+      "wall_ms": 8.680151076987386,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 5,
+      "cold": false,
+      "wall_ms": 8.677416015416384,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 6,
+      "cold": false,
+      "wall_ms": 8.657627971842885,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 7,
+      "cold": false,
+      "wall_ms": 8.644643938168883,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 8,
+      "cold": false,
+      "wall_ms": 8.693186100572348,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    },
+    {
+      "rep": 9,
+      "cold": false,
+      "wall_ms": 8.664901833981276,
+      "matmul_launches": 32,
+      "live_with_outputs_bytes": 37470208,
+      "live_after_free_bytes": 37470208,
+      "peak_after_free_bytes": 47480832,
+      "cache_after_free_bytes": 20021264
+    }
+  ],
+  "steady": {
+    "n": 9,
+    "median_ms": 8.670683018863201,
+    "spread_ms": 0.5350629799067974,
+    "walls_ms": [
+      9.17970691807568,
+      8.670683018863201,
+      8.664109976962209,
+      8.680151076987386,
+      8.677416015416384,
+      8.657627971842885,
+      8.644643938168883,
+      8.693186100572348,
+      8.664901833981276
+    ]
+  },
+  "valid": true,
+  "parameter_count_definition": "sum of array.size over tree_flatten(model.parameters()) after depth truncation; loaded parameter-tree element count, not a config model-size metric"
+}
