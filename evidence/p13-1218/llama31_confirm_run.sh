@@ -17,13 +17,15 @@ SRC=mlx-community/Llama-3.1-8B-Instruct-4bit
 PER_FACE_BOUND=120
 SESSION_BOUND=120
 DRY_BUDGET_BYTES=12000000000
+TMPDIR=${R29_TMPDIR-$BASE/tmp}
+export TMPDIR
 if [ -z "${BOX_NAME:-}" ]; then echo "LLAMA31-ABORT BOX_NAME must come from the environment"; exit 1; fi
 export BOX_NAME
 if [ "${DRY:-0}" = "1" ]; then
     cache=$HOME/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit
     dir=$(find "$cache/snapshots" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -1)
     bytes=$(find -L "$dir" -name '*.safetensors' -printf '%s\n' 2>/dev/null | awk '{s+=$1} END {print s+0}')
-    echo "LLAMA31-DRY py=$PY tool=$TOOL finalize=$FINALIZE out=$OUT repo=$REPO reps=20 continue_on_error=1 churn_state_label=1 per_face_bound=$PER_FACE_BOUND session_bound=$SESSION_BOUND"
+    echo "LLAMA31-DRY py=$PY tool=$TOOL finalize=$FINALIZE out=$OUT repo=$REPO tmpdir=$TMPDIR reps=20 continue_on_error=1 churn_state_label=1 per_face_bound=$PER_FACE_BOUND session_bound=$SESSION_BOUND"
     md5sum "$TOOL" 2>/dev/null | awk '{print "LLAMA31-DRY tool_md5", $1}'
     md5sum "$FINALIZE" 2>/dev/null | awk '{print "LLAMA31-DRY finalize_md5", $1}'
     md5sum "$SO" 2>/dev/null | awk '{print "LLAMA31-DRY wheel_so_md5", $1}'
@@ -34,7 +36,7 @@ if [ "${DRY:-0}" = "1" ]; then
     exit 0
 fi
 if [ -d "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ] && [ "${FRESH:-0}" != "1" ]; then echo "LLAMA31-ABORT $OUT exists and is non-empty"; exit 1; fi
-mkdir -p "$OUT/raw"
+mkdir -p "$OUT/raw" "$TMPDIR"
 SESSION_RAW=$OUT/raw/session.log
 echo "LLAMA31-START $(date -u +%H:%M:%S) attempt=$ATTEMPT face=$FACE reps=20 per_face_bound=$PER_FACE_BOUND session_bound=$SESSION_BOUND" > "$SESSION_RAW"
 {
