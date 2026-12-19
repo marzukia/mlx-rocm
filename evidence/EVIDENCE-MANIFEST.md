@@ -831,7 +831,7 @@ dfaab1cd2277548a8f4dd1d76cb1281f  ./p13-1218/decode-a2/phi4-mini.log
 2dfebe891fbd1aed0b809e058a285b98  ./p13-1218/decode-a2/qwen35-4b.log
 bea52a925490164b9c33738ccacd38aa  ./p13-1218/decode-a2/session.log
 0d3ae7f2c0789ac4020766b51c09e945  ./p13-1218/decode-a2/terminal.md
-543993bbe6292e26d3bd11ee37b9da4f  ./p13-1218/briefs/r33.md
+055bd5795db1e9a563390ea364b87516  ./p13-1218/briefs/r33.md
 e55c2e51f76db267e4a4ac5fb49c77c6  ./p13-1218/r31b_probe.py
 f86ed3c32f1bc860920958b68d743439  ./p13-1218/r31b_analyze.py
 4ba1570fa0740ff0ee3371cf76dc84e1  ./p13-1218/r31b_run.sh
@@ -894,3 +894,35 @@ fb9d42e810f8840c211bde7217829570  ./p13-1218/r32_probe.py
 f1a1ad8c27c172641af51dc6096526f0  ./p13-1218/r32_analyze.py
 9e3a142265df29555da47862b1125cf1  ./p13-1218/r32_finalize.py
 ce3e8218cdc0b497d48c1447230a508a  ./p13-1218/r32_run.sh
+# P13.2b r32 result bank
+8c83642f278ab38cd8d5afafc0bf307b  ./p13-1218/r32a1/MANIFEST.md
+49464fc81007ace1a842cce1144ea6e4  ./p13-1218/r32a1/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r32a1/analysis.log
+566807fe673a2089079eb7bcc38ee8de  ./p13-1218/r32a1/arm0_round1_rep0.json
+0476b8108944d331b4be84e11919ac77  ./p13-1218/r32a1/arm0_round1_rep1.json
+c848d83b756927b98f7195e28a7ec6ba  ./p13-1218/r32a1/arm0_round2_rep0.json
+740f70fde5fc34d4f9f98332e91149f2  ./p13-1218/r32a1/arm0_round2_rep1.json
+be8dfaf6ad4c5d33c59f3a2534ee957c  ./p13-1218/r32a1/arm0_round3_rep0.json
+2d5c0da79102735a5d5ec5bd4a4a8c2b  ./p13-1218/r32a1/arm0_round3_rep1.json
+7879d6a1cb44d7db9eaaa691531048d6  ./p13-1218/r32a1/arm1_round1_rep0.json
+9dae1dbefb113e89cd35fb90988a58e7  ./p13-1218/r32a1/arm1_round1_rep1.json
+d291eee7f7d4cb70cded2ba89f86c60f  ./p13-1218/r32a1/arm1_round2_rep0.json
+f4eeece65f9bb3b641a929dd4a48a247  ./p13-1218/r32a1/arm1_round2_rep1.json
+82d7e4c62929d1e35b823f9db36ed3e6  ./p13-1218/r32a1/arm1_round3_rep0.json
+976de21ec2d988c83329cfbadfd0895e  ./p13-1218/r32a1/arm1_round3_rep1.json
+cfe1dd66ae6451b6c27cb66a78f0ba72  ./p13-1218/r32a1/arm2_round1_rep0.json
+383f86c3b44581bf1aca24001f1f1aa8  ./p13-1218/r32a1/arm2_round1_rep1.json
+1ca229f06adf98ca53c9aca1725f231b  ./p13-1218/r32a1/arm2_round2_rep0.json
+f3229b1e1b95ffbb18eacad271fbac56  ./p13-1218/r32a1/arm2_round2_rep1.json
+282a3a580df74e22ad715a2e6394115d  ./p13-1218/r32a1/arm2_round3_rep0.json
+b81240e44cb6ad9cccb7abb085fa796b  ./p13-1218/r32a1/arm2_round3_rep1.json
+659f70468e91ea49f0d07be66b15c444  ./p13-1218/r32a1/probe.json
+51273f8e4e5e545fbbde06de6fc6fbf7  ./p13-1218/r32a1/probe.log
+89fbf650f556731d1f97b27b71b73de3  ./p13-1218/r32a1/round1.json
+9a770df07c5bf39ec71f440fef449774  ./p13-1218/r32a1/round2.json
+a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
+9b514a3304a811622775018cd757550d  ./p13-1218/r32a1/session.log
+36c42c60a81c6b63e93557c0fd4a5d75  ./p13-1218/r32a1/terminal.md
+d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
+# P13.2b final wave terminal
+f0180a259b35d1f252e48f21427bb1ee  ./p13-1218/wave-terminal.md
