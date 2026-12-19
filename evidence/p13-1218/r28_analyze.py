@@ -33,7 +33,7 @@ def provenance():
 
 def machine_time(session):
     start = re.search(r"R28-START (\d{2}:\d{2}:\d{2})", session)
-    done = re.search(r"R28-DONE (\d{2}:\d{2}:\d{2})", session)
+    done = re.search(r"R28-ARMS-DONE (\d{2}:\d{2}:\d{2})", session)
     if not start or not done:
         return {"start": "missing", "done": "missing", "seconds": None}
 
@@ -123,6 +123,8 @@ def write_outputs(out, result, prov, session):
             result.get("action", "none"),
         )
     )
+    if result.get("configuration_caveat"):
+        lines.append("CONFIGURATION CAVEAT: %s." % result["configuration_caveat"])
     if result.get("error"):
         lines.append("INSTRUMENT ERROR: %s." % result["error"])
     lines.append(
@@ -258,6 +260,11 @@ def main():
             read="NONE",
             action="B/A delta is in an unruled band",
             error="B/A delta is between 10 ms and 20 ms",
+        )
+    if not ba_streams or not ba_logits:
+        result["configuration_caveat"] = (
+            "B output differs from A; the wall comparison is configuration-limited "
+            "and is not a like-for-like numerical claim"
         )
     write_outputs(out, result, prov, session)
 

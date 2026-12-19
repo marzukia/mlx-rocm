@@ -584,7 +584,8 @@ cb18a468b2d60496e534b9f67ac5a1bb  ./p13-1218/r26-revert-0941/smoke_1.log
 fd9e1faf023bb3445b223cedfc95593c  ./p13-1218/r28-precondition.md
 # 09:55Z ROUND 28 PIN PAIRED PRE-REGISTRATION
 2b6e337ac996c5e938aa54cb6074dff7  ./p13-1218/r28_pin_probe.py
-a0688a3dc72dacafbf3f37fb2a64d415  ./p13-1218/r28_analyze.py
 c8fdd3570dec92eaaa89825a12d60e70  ./p13-1218/r28_run.sh
 16fb106c317d18b5e6e99e6a59f06b16  ./p13-1218/r28_finalize.py
 9047a31975b66ff4987651f4192383d3  ./p13-1218/briefs/r28.md
+# ROUND 28 ANALYZER TIME AND CONFIGURATION CAVEAT FIX
+bdcbfa73282bafb633904b1a75121ff5  ./p13-1218/r28_analyze.py
