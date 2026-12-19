@@ -38,7 +38,7 @@ md5sum "$TOOL" | awk '{print "LPXPRINT-TOOL-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so" | awk '{print "LPXPRINT-WHEEL-SO-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/mlx-rocm/harness/f32_logits.py" | awk '{print "LPXPRINT-FLAGFILE-MD5 " $1}' >> "$OUT/session.log"
 cd "$HOME"
-exec 9>/home/andryo/gpu.lock.1
+exec 9>"$HOME/gpu.lock.1"
 if ! flock -n 9; then
     echo "LPXPRINT-ABORT gpu.lock.1 held by another job" >> "$OUT/session.log"
     exit 1

@@ -44,7 +44,7 @@ echo "R13-START $(date -u +%H:%M:%S) attempt=$ATTEMPT" > "$OUT/session.log"
 md5sum "$TOOL" | awk '{print "R13-TOOL-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so" | awk '{print "R13-WHEEL-SO-MD5 " $1}' >> "$OUT/session.log"
 cd "$HOME"
-exec 9>/home/andryo/gpu.lock.1
+exec 9>"$HOME/gpu.lock.1"
 if ! flock -n 9; then
     echo "R13-ABORT gpu.lock.1 held by another job" >> "$OUT/session.log"
     exit 1

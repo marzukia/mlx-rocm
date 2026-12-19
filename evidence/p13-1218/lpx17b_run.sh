@@ -40,7 +40,7 @@ md5sum "$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so
 md5sum "$UNPATCHED" | awk '{print "L17B-UNPATCHED-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/mlx-rocm/harness/f32_logits.py" | awk '{print "L17B-FLAGFILE-MD5 " $1}' >> "$OUT/session.log"
 cd "$HOME"
-exec 9>/home/andryo/gpu.lock.1
+exec 9>"$HOME/gpu.lock.1"
 if ! flock -n 9; then
     echo "L17B-ABORT gpu.lock.1 held by another job" >> "$OUT/session.log"
     exit 1

@@ -40,7 +40,7 @@ echo "T4110-START $(date -u +%H:%M:%S) attempt=$ATTEMPT" > "$OUT/session.log"
 md5sum "$TOOL" | awk '{print "T4110-TOOL-MD5 " $1}' >> "$OUT/session.log"
 md5sum "$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so" | awk '{print "T4110-WHEEL-SO-MD5 " $1}' >> "$OUT/session.log"
 cd "$HOME"
-exec 9>/home/andryo/gpu.lock.1
+exec 9>"$HOME/gpu.lock.1"
 if ! flock -n 9; then
     echo "T4110-ABORT gpu.lock.1 held by another job" >> "$OUT/session.log"
     exit 1

@@ -140,10 +140,10 @@ B-3-PREFILL-DONE first_token=976 kv_len=978 ts=21:42:52.006
 B-WARMUP the first decode step (the cache growth, outside the timed region) ts=21:42:52.006
 B-WARMUP-DONE warm_token=88835 ts=21:42:52.065
 Traceback (most recent call last):
-  File "/home/andryo/llama.cpp/evidence/p13-1218/r12_probe.py", line 247, in <module>
+  File "<HOME>/llama.cpp/evidence/p13-1218/r12_probe.py", line 247, in <module>
     t_wall, stream = _decode_wall("WALL-%s" % cls_arg)
                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/home/andryo/llama.cpp/evidence/p13-1218/r12_probe.py", line 171, in _decode_wall
+  File "<HOME>/llama.cpp/evidence/p13-1218/r12_probe.py", line 171, in _decode_wall
     B("%s-START %d steps" % (tag, N_STEPS))
     ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: B() missing 1 required positional argument: 'msg'
