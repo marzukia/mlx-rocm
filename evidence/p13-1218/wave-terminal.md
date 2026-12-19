@@ -144,7 +144,7 @@
 
 - Cloudy’s 23:06Z order was executed as one measurement attempt. Applied commit d757a28 adds the early Mrun == 977 WMMA guard; the measurement wheel is 0.32.3.dev20261219+d757a28b with libmlx.so MD5 b11939180c1bb2d06d285c6b4093c60c.
 - The 978 probe completed three warmups and ten measured reps with rc=0. PATH GATE PASS: every rep has qmm:WMMA=125. Median wall is 632.818591 ms per eight tokens, 2.620777240387896x the 241.462182 ms pipe denominator.
-- Pre-registered read: OPTION_1_PRICED_WITH_MEASURED_NUMBER. Probe-family speed is 1545.4666059265635 tok/s, 16.08336478886226% of the frozen 9609.1 anchor; PROBE_FAMILY_NOT_GRADED.
+- Pre-registered read: OPTION_1_PRICED_WITH_MEASURED_NUMBER. Probe-family speed is 1545.4666059265635 tok/s, 16.08336478886226% of the frozen 9609.1 anchor; pipe-side context is 4050.3237065918665 tok/s, 42.150916387506285% of the anchor; PROBE_FAMILY_NOT_GRADED.
 - Token streams match the banked pipe and answer-key prefix. Logits differ from pipe; direct max_abs=0.3729743957519531 and mean_abs=0.05940672787417606. Output-gate FAIL is recorded, not gating.
 - No board, PR, merge, or additional engine route change is made.
 - Top manifest: doer-verified 1483 entries; final md5sum verification is recorded after this commit.

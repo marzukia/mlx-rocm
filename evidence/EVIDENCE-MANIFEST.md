@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-b571e0ef2262c95095634b9b35a83c3e  ./p13-1218/wave-terminal.md
+614b43a7c741a0be1edc59d3c5b95319  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1526,9 +1526,9 @@ ce993d1fd6cbcf592c836e7eae8ff441  ./p13-1218/r45-witness/witness-run.log
 7721cb97de62d662ac3ac4d567c8e52c  ./p13-1218/r46-correction/analysis.json
 ad1ea87898d190d31a8c898722d24cb4  ./p13-1218/r46-correction/cloudy-ruling.txt
 1de630f2d2fefa1d7088083f96d894ab  ./p13-1218/r46-correction/correction.md
-cd7608147de06212a0b788e48796c5b2  ./p13-1218/r46-measurement/EVIDENCE-MANIFEST.md
-da18235788483170d9eb1c965b47e01d  ./p13-1218/r46-measurement/MANIFEST.md
-520a8035122f7d3937c4c47c44dcf2de  ./p13-1218/r46-measurement/analysis.json
+3df883679e414c936568a77958979d6d  ./p13-1218/r46-measurement/EVIDENCE-MANIFEST.md
+eae1215ebef0870d7cc4575e302f2e3a  ./p13-1218/r46-measurement/MANIFEST.md
+34b90f31a11b0aaa6c57deea760bd7f3  ./p13-1218/r46-measurement/analysis.json
 2f24075db4dd8e8412c412a0722b92c0  ./p13-1218/r46-measurement/arm978_round1_rep0.json
 669543d57ae29305bc7b6b28f244aa56  ./p13-1218/r46-measurement/arm978_round1_rep1.json
 1835901b96560546de5e3d73ccc3b472  ./p13-1218/r46-measurement/arm978_round1_rep2.json
@@ -1553,4 +1553,4 @@ d1d7494f1c813661a9a83850ffd86e30  ./p13-1218/r46-measurement/r46_measurement_run
 d2afb9e92393d0f7f18c3b130f9051ab  ./p13-1218/r46-measurement/run-ledger.json
 ebc029f6a75865f3e6527ca2dc374233  ./p13-1218/r46-measurement/run.log
 4970c9578e06c0fb8c9343244633e733  ./p13-1218/r46-measurement/session.log
-adec4e268f95302d4a57f79adf1561ed  ./p13-1218/r46-measurement/terminal.md
+f343ca6f427d668ffc1aaac8c04eb610  ./p13-1218/r46-measurement/terminal.md
