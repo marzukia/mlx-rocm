@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO / "evidence/p13-1218"))
 import mlx.core as mx
 import numpy as np
 import run as R
+from mlx_lm.generate import generate_step
 from r29a2_probe import B, md5_file, prompt_sha, sha_stream, snapshot, so_path, weight_file_bytes
 
 EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
@@ -49,21 +50,32 @@ def main():
         for rep in range(3):
             R.identity_run(model, tok, full_ids, 1)
             B("R38-WARMUP", "rep=%d" % rep)
-    os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
+    captured_logits = {}
+
+    def capture_logits(_tokens, logits):
+        if "logits_sha256" not in captured_logits:
+            array = np.array(logits)
+            captured_logits["logits_sha256"] = hashlib.sha256(array.tobytes()).hexdigest()
+            captured_logits["last_logits_shape"] = list(array.shape)
+        return logits
+
     before = snapshot()
     active_before = mx.get_active_memory()
     start_ns = time.monotonic_ns()
     error = None
-    tokens = None
-    arr = None
+    tokens = []
     saved_fd = os.dup(2)
     with tempfile.TemporaryFile() as capture:
         os.dup2(capture.fileno(), 2)
         try:
-            logits = model(mx.array([full_ids], dtype=mx.int32))
-            last = logits[:, -1, :]
-            mx.eval(last)
-            arr = np.array(last)
+            prompt = mx.array(list(full_ids), dtype=mx.int32)
+            for token, _logprobs in generate_step(
+                prompt,
+                model,
+                max_tokens=8,
+                logits_processors=[capture_logits],
+            ):
+                tokens.append(int(token))
         except Exception as exc:
             error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
         finally:
@@ -78,12 +90,6 @@ def main():
         if "[gemm-decide]" in line and "path=" in line:
             path = line.split("path=", 1)[1].split()[0]
             path_counts[path] = path_counts.get(path, 0) + 1
-    try:
-        tokens = R.identity_run(model, tok, full_ids, 8)
-    except Exception as exc:
-        error = (error + "; " if error else "") + "%s: %s" % (type(exc).__name__, str(exc)[:300])
-    finally:
-        os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
     hits = after["hits"] - before["hits"]
     record = {
         "arm": "978-" + mode,
@@ -101,10 +107,11 @@ def main():
         "active_before_bytes": active_before,
         "active_after_bytes": mx.get_active_memory(),
         "generated_token_ids": tokens,
-        "token_count": len(tokens) if tokens is not None else 0,
-        "stream_sha": sha_stream(tokens) if tokens is not None else None,
-        "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest() if arr is not None else None,
-        "last_logits_shape": list(arr.shape) if arr is not None else None,
+        "token_count": len(tokens),
+        "stream_sha": sha_stream(tokens),
+        "logits_sha256": captured_logits.get("logits_sha256"),
+        "last_logits_shape": captured_logits.get("last_logits_shape"),
+        "last_pos_logits_setting": "absent",
         "error": error,
     }
     payload = {
@@ -115,7 +122,7 @@ def main():
         "weight_file_bytes": weight_file_bytes(model_dir),
         "full_prompt_sha256": prompt_sha(full_ids),
         "arm": record,
-        "complete": error is None and tokens is not None and len(tokens) == 8 and arr is not None,
+        "complete": error is None and len(tokens) == 8 and captured_logits.get("logits_sha256") is not None,
     }
     (out / (mode + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B("R38-ARM", json.dumps(record, sort_keys=True))
