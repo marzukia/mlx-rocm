@@ -9,3 +9,7 @@ PHASE O uses the accepted post-boundary wheel, .so md5 7f741814096164ab1883328c1
 PRE-REGISTERED READS: our steady median within plus or minus 20.26 ms of 155.81 ms = CONFIRMED, and the session-wobble chapter closes. Outside that band, publish the cache counters first and mark the wall UNRESOLVED. The reference steady median within plus or minus 5% of the frozen anchor face 101.778 ms = the session reproduces the anchor vehicle. Outside that band, Cloudy publishes both percentages: the graded percentage on the frozen anchor and the same-session ratio labelled session state. The two numbers are never blended, and the anchor is not re-pointed.
 
 The terminal reports each attempt's START/DONE machine time and total spent, per-rep walls, phase medians and spreads, cache/allocator counters, free-memory evidence, and answer-equality evidence. No percentage is computed in the terminal. No PR, no battery, and no mistral re-run.
+
+## Instrument correction before attempt 4B
+
+The first sequential pass returned rc=0, but its reference summary multiplied an already-millisecond field by 1000 and its shell VRAM read raced server teardown. The correction converts `prompt_ms` to seconds internally and waits one second after server stop before the shell VRAM print. The timed protocol, reference request, wheel, cache configuration, and reads are unchanged. The original bank is preserved separately.

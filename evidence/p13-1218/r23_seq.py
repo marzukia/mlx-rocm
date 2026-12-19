@@ -128,7 +128,7 @@ def ref_request(server_url, ids, tag):
             http_wall * 1000,
         ),
     )
-    return float(timings["prompt_ms"])
+    return float(timings["prompt_ms"]) / 1000.0
 
 
 def phase_r(model_src, server_url):

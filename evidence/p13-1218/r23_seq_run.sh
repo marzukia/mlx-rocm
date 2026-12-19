@@ -100,6 +100,7 @@ else
     rc=$?
 fi
 stop_server
+sleep 1
 vram_print after_reference
 if [ "$rc" -eq 0 ]; then
     unset MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES MLX_ROCM_LAST_POS_LOGITS MLX_ROCM_LAST_POS_DEBUG

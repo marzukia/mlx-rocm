@@ -306,7 +306,7 @@ f46d316c58d4667aa89b98498946d04e  ./p13-1218/r7a1-terminal.md
 13841ba855c990e9b0166d5055493c38  ./p13-1218/TOOL-MD5-PAIRS.json
 # ROUND 23 driver and attempt records
 f203a1e249ae64846ad3c3ec77542be7  ./p13-1218/briefs/r23.md
-e763a79a576b9e151c1581ef263565a3  ./p13-1218/r23.py
+7091b37f478f33935dc632a905dfffa2  ./p13-1218/r23.py
 b89e4e28fba1b438157d5c93ef8ef343  ./p13-1218/r23_run.sh
 8dff7c5875a8715c3e2b2a7b4d066ce7  ./p13-1218/lpx23a1/MANIFEST.md
 8a071c78c7eaf6e7c3f80bbbd5d5d98b  ./p13-1218/lpx23a1/attempt.md
@@ -325,6 +325,6 @@ e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
 1e0022180b191fd51960393580111a14  ./p13-1218/lpx23a3/reference_server.log
 59b683fbdb0d1cbbb49f33bb6e76103c  ./p13-1218/lpx23a3/session.log
 # ROUND 23 sequential attempt 4 driver
-19715d6e65d0323a10924654d13210fe  ./p13-1218/briefs/r23-sequential.md
-bc6506fb0049e2191fda8ed7155cb418  ./p13-1218/r23_seq.py
-1dd0c16eb2124930b2489e8d73e0c7a6  ./p13-1218/r23_seq_run.sh
+58fcdafbdea9a4cb24d268fa3480dd66  ./p13-1218/briefs/r23-sequential.md
+7f26a3220276660525709c268d528588  ./p13-1218/r23_seq.py
+d2e06dd1c123feded5a793a51151e3c0  ./p13-1218/r23_seq_run.sh

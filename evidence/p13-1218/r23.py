@@ -114,7 +114,7 @@ def ref_request(server_url, prompt_ids, tag):
         ),
     )
     return {
-        "wall": float(timings["prompt_ms"]),
+        "wall": float(timings["prompt_ms"]) / 1000.0,
         "prompt_n": int(timings["prompt_n"]),
         "prompt_ms": float(timings["prompt_ms"]),
         "predicted_ms": timings.get("predicted_ms"),
