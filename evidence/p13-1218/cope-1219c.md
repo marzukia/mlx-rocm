@@ -1,5 +1,7 @@
 VERDICT: BROKEN
 
+Provenance correction 2026-12-19: producing fleet job 4118; card branch cope/1219c. The original card omitted this stamp.
+
 # cope-check 12-19c — round three, the gatekeeper's 05:54Z–06:05Z rulings (mlx-rocm, gdn-fused)
 
 Headline of this card: the direction the gatekeeper now holds is the direction the record
