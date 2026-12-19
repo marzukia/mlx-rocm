@@ -1,5 +1,7 @@
 VERDICT: BROKEN
 
+Provenance correction 2026-12-19: producing fleet job 4113; card branch cope/1219z.
+
 # cope-1219z — read-only judgement audit, gatekeeper rulings, P13.2b LPX (lpxa1 / lpxprinta1)
 
 Six claims re-derive clean from the artifacts (A1, A2 at hash level, A3, A8 at pointer level, A9, and the direction of A4). Four load-bearing assertions are contradicted by the source I read: the FLOPs figure under A5 (10x low, and the ratio it feeds runs the wrong way), the exhaustiveness and the 3 ms threshold under A10, the causal pairing under A7, and the two-session corroboration plus the 0.4% ruler under A6. A4's stated reason does not support A4's stated handling, and A4 (void that session's whole timing column) contradicts A6 (which keeps that session's decode pair).
