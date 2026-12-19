@@ -1,0 +1,7 @@
+# REVERT SMOKE attribution
+
+Cloudy's 09:40Z reading (a) is confirmed by `r26-revert-0941`: the exact attempt-2 replay md5 `05f9b9b1dbda15d7f1e7aa13c90b13ce` was run with the attempt-2 runner logic, restricted to classes 2 and 3. Both smoke arms hit the 60-second bound with `HSA_STATUS_ERROR_MEMORY_FAULT`; no weighted read is published. The earlier partial `r26-revert-0940` bank records the external probe's signal-handler deadlock and is preserved separately.
+
+The accepted attempt-3 runner differs at `r26_final_run.sh:107` in revision `161db78`: its launch command adds `MLX_ROCM_DEQUANT_F32_PIN=0` (along with result-label and allocation-mode variables) to the `timeout` invocation. Attempt 2's corresponding line, `r26_run.sh:108` in `e098a0e`, leaves that variable unset. In `hipblaslt_gemm.cpp:403-410`, an absent variable enables the canonical pin and the string `0` disables it. The dense matmul path reaches the hipBLASLt implementation, so the launch-line pin change is the specific runner/launch change to name; output retention is not the cause.
+
+The retry used an atexit-only external memory probe and `timeout -k 5` to enforce the bound after the first probe deadlocked. The replay file itself remained byte-identical at md5 `05f9b9b1dbda15d7f1e7aa13c90b13ce`. This is a fault result, not a clean reproduction or a new performance measurement. Round 27 remains subject to Cloudy's approval after this smoke and must carry the requested per-class degeneracy and live-byte lines.

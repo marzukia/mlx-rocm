@@ -158,6 +158,14 @@ def write_outputs(out, result, prov, session):
                 row.get("live_after_free_bytes"),
             )
         )
+        lines.append(
+            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f implied_dense_tflops_per_s=%.3f."
+            % (
+                row["class_index"],
+                row["flops_per_launch_gflops"],
+                row["implied_dense_tflops_per_s"],
+            )
+        )
     if "weighted_per_layer_ms" in result:
         lines.append(
             "WEIGHTED SUM: X_ms_per_layer=%.6f; full_list_sum_ms=%.6f; full_list_sum_div_32_ms=%.6f; unit_crosscheck_ok=%s; units=ms/layer-equivalent."
@@ -324,6 +332,8 @@ def main():
         launches = row["launches_per_rep"]
         per_launch = median / launches
         weighted = per_launch * row["launches_per_layer"]
+        flops_per_launch = 2 * row["M"] * row["N"] * row["K"]
+        implied_dense_tflops_per_s = flops_per_launch / (per_launch * 1e-3) / 1e12
         detail.update(
             {
                 "status": "OK",
@@ -339,6 +349,8 @@ def main():
                     "live_with_outputs_bytes"
                 ),
                 "live_after_free_bytes": timed["reps"][-1].get("live_after_free_bytes"),
+                "flops_per_launch_gflops": flops_per_launch / 1e9,
+                "implied_dense_tflops_per_s": implied_dense_tflops_per_s,
             }
         )
         classes.append(detail)

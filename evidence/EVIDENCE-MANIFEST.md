@@ -518,7 +518,6 @@ db4245f3f20dd1c2400a5d18be909b08  ./p13-1218/briefs/mistral-confirm.md
 879228441950e69d4b1aad41bd1c57e9  ./p13-1218/briefs/r26-final.md
 bb42a3bc99d466c1908b11000debb5b6  ./p13-1218/briefs/reading-board.md
 5d39a39ec46f10f96ed8f4bea1bdd4ca  ./p13-1218/mistral_confirm_finalize.py
-664713f0c8c3e795ecc594ff9f3d651f  ./p13-1218/r26_analyze.py
 47032140c6d872903c86c5eb696d0976  ./p13-1218/r26_final_run.sh
 a6f74f6f6cb617fa90aaa47d1c9dc8fa  ./p13-1218/reading_board_finalize.py
 # 09:27Z retention probe variable fix
@@ -563,3 +562,21 @@ b00188133a72faaec82781af256dd837  ./p13-1218/r26a5/timed_per_launch_timed_0.log
 d244668576d6173dbcb85cf5427e2dd1  ./p13-1218/r26a5/timed_per_launch_timed_1.log
 10ce8bb50facca0fd2e3ec586b336d7d  ./p13-1218/r26a5/timed_per_launch_timed_2.log
 1da35c26cba1fb2f1cae108c307d1124  ./p13-1218/r26a5/timed_per_launch_timed_3.log
+# 09:40Z REVERT SMOKE AND DEGENERACY CONTROL
+18de1a9fa9c3ee29285114842395941f  ./p13-1218/r26-revert-0940/MANIFEST.md
+67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26-revert-0940/extract.log
+85a413cd6aafd7886207d5da422d27d5  ./p13-1218/r26-revert-0940/session.log
+d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26-revert-0940/shape_list.json
+8279d45b7888ea601fbe91620785a8d7  ./p13-1218/r26-revert-0940/smoke_1.log
+e35a625b6291085d26a22b0f806e31b9  ./p13-1218/r26-revert-0940/terminal.md
+a75bc76537d3c4f0801e40e32a1584eb  ./p13-1218/r26-revert-0941/MANIFEST.md
+0dea01a8adb2c7c6ca1e135f9dbb543c  ./p13-1218/r26-revert-0941/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r26-revert-0941/analysis.log
+0357e50fd5e33dfb4cbaf162bf775e7b  ./p13-1218/r26-revert-0941/attribution.md
+67e337b93361e7f1cc58385ccfe8754c  ./p13-1218/r26-revert-0941/extract.log
+0653235ba50dd6c7965e7a82346f1f0f  ./p13-1218/r26-revert-0941/session.log
+d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26-revert-0941/shape_list.json
+cb18a468b2d60496e534b9f67ac5a1bb  ./p13-1218/r26-revert-0941/smoke_1.log
+129536bfe1b27b09260904854afa2908  ./p13-1218/r26-revert-0941/smoke_3.log
+851ce1d01e112d8c1e5ad8aabdc5a1bf  ./p13-1218/r26-revert-0941/terminal.md
+3080b0e83f0a46182e63e71d657bf30f  ./p13-1218/r26_analyze.py
