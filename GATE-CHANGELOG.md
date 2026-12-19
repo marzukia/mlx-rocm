@@ -310,3 +310,12 @@ Findings (full): the 12-18 drop link (scrubbed: the personal-domain class)
 - 2026-12-19T05:23:54.502Z — GO (operator direct Discord message 1583716486881742901; Cloudy's audit hold remained in force).
 - 2026-12-19T07:08:43.763Z — GO RELAY (Cloudy reports the operator lifted the pause at 07:0xZ; Discord message 1583742865954046082; exact operator timestamp unavailable in the retained channel history).
 - 2026-12-19T08:11:14Z — SCRUBBER CONTROL: the box-name family is matched by construction rather than absent; the ROUND 23 runner reads BOX_NAME from the environment.
+
+## P13.2b rounds 29-30 rulings and orders (2026-12-19)
+
+| change | cause |
+|---|---|
+| **P13.2b ROUND 29A1 RULING: the execution and null are accepted, but the four-point fit is inadmissible; the state-divergence cause is recorded as a design defect, not a validated cause. Bank 961095d; no PR or merge.** | Cloudy 11:01Z ruling on r29a1; the T=978 reproduction gate passes while the pooled and per-round slope controls fail. |
+| **P13.2b ROUND 29A2 ORDER + BANK: one warm process with three discarded warmups and three rotated rounds; the inversion reproduces, active-before bytes are identical, and the earlier state-divergence cause is refuted rather than silently edited. Pre-registration 00c65e3; bank da6a268; position P=1.705026 ms; read LENGTH_DEPENDENT_978_CLASSES_NEXT with NON_MONOTONIC_WARM_STATE also printed.** | Cloudy 11:01Z order and 11:14Z retraction; the T=978 gate passes and the output pin matches. |
+| **P13.2b ROUND 30A/30B/C ORDERS: the no-card code read identifies canonical per-dtype algorithm reuse rather than fixed row buckets; r30b pre-registration d64a9b9 covers nine prompt arms and rotated rounds; the decode battery is confirmed GO after r30b with a 720-second hard stop.** | Cloudy 11:14Z ruling; r30a prediction is recorded in evidence/p13-1218/briefs/r30a.md and the decode pre-registration is d022001. |
+| **P13.2b FILE-ONLY CORRECTIONS: the phi4 percentage is 65.57% and the shortfall is 14.43 points; the dense share is labelled pin=0 versus default-pin with the 4.495 ms bound below one point; the retired all-five fit points to the accepted steady line; card job provenance is z=4113, b=4115, c=4118, d=4120, e=4126.** | Cloudy 10:35Z, 10:52Z, and 11:14Z file-only orders; stale-fit correction 15f77d8 and card corrections 13696c0, b5e8673, 9af803e, and 3d363d8 are content commits with no PR.
