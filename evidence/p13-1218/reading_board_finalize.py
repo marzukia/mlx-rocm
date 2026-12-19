@@ -77,10 +77,8 @@ def main():
                 % (face, data.get("evictions", []))
             )
         else:
-            lines.append(
-                "FACE %s status=ERROR error=%s."
-                % (face, data.get("error", "invalid or incomplete"))
-            )
+            error = str(data.get("error", "invalid or incomplete")).replace("\n", " ")
+            lines.append("FACE %s status=ERROR error=%s." % (face, error))
     lines.append(
         "BOARD PASS_FACES=%d/6 run_rc=%s; no anchor percentage is computed here."
         % (passed, run_rc)

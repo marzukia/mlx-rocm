@@ -240,7 +240,7 @@ if __name__ == "__main__":
                     "face": face,
                     "valid": False,
                     "status": "ERROR",
-                    "error": str(exc)[:500],
+                    "error": str(exc).replace("\n", " ")[:500],
                 },
                 indent=2,
             )

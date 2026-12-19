@@ -15,10 +15,10 @@ EXPECTED_SO=7f741814096164ab1883328c11882965
 PER_FACE_BOUND=${PER_FACE_BOUND-60}
 SESSION_BOUND=${SESSION_BOUND-240}
 DRY_BUDGET_BYTES=${DRY_BUDGET_BYTES-12000000000}
-FACES="gemma-4-e4b:models/gemma-4-e4b-it-4bit
+FACES="gemma-4-e4b:$HOME/models/gemma-4-e4b-it-4bit
 llama31-8b:mlx-community/Llama-3.1-8B-Instruct-4bit
-nemotron-e4b:models/Nemotron-3.5-Bolt-E4B-4bit
-qwen35-4b:models/Qwen3.5-4B-4bit
+nemotron-e4b:$HOME/models/Nemotron-3.5-Bolt-E4B-4bit
+qwen35-4b:$HOME/models/Qwen3.5-4B-4bit
 llama32-3b:mlx-community/Llama-3.2-3B-Instruct-4bit
 mistral-7b:mlx-community/Mistral-7B-Instruct-v0.3-4bit"
 if [ -z "${BOX_NAME:-}" ]; then
