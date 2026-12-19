@@ -4,7 +4,7 @@ B-LPX-START phi4-mini the before/after pair (the one session, the same wheel, th
 [transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
 B-LPX-LOAD phi4-mini model loaded (models/Phi-4-mini-instruct-q8full) ts=01:21:54.321
 B-LPX-PROMPT prefill_tokens=978 (the frozen 13.48 battery, the identity prompt class) ts=01:21:54.326
-B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:54.326
+B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:54.326
 [mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
 [hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
 [gemm-pipe] FILL M=5120 N=977 K=3072 dt=14
@@ -512,7 +512,7 @@ B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=/h
 [gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-PREFILL-REF-RESULT walls_ms=['158.7', '165.7', '163.4'] median=163.4 min=158.7 (the 3 reps, the med3 class) stream_shas=['3cb65cad26f0a517', '3cb65cad26f0a517', '3cb65cad26f0a517'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:21:55.688
-B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:55.689
+B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:55.689
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
@@ -1889,7 +1889,7 @@ B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=/ho
 [gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-DECODE-REF-RESULT walls_ms=['15.9', '16.2', '16.0'] median=16.0 min=15.9 (the 3 reps, the med3 class) stream_shas=['f615b071b8926fe8'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:21:57.570
-B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:57.570
+B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:57.570
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
@@ -2391,7 +2391,7 @@ B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=/h
 [gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-PREFILL-FIX-RESULT walls_ms=['163.1', '160.1', '153.0'] median=160.1 min=153.0 (the 3 reps, the med3 class) stream_shas=['3cb65cad26f0a517', '3cb65cad26f0a517', '3cb65cad26f0a517'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:21:58.386
-B-LPX-ENV DECODE-FIX (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:58.387
+B-LPX-ENV DECODE-FIX (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:21:58.387
 [gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null

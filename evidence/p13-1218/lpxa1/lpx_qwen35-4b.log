@@ -3,7 +3,7 @@ B-LPX-START qwen35-4b the before/after pair (the one session, the same wheel, th
 [mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
 B-LPX-LOAD qwen35-4b model loaded (models/Qwen3.5-4B-4bit) ts=01:22:40.521
 B-LPX-PROMPT prefill_tokens=1005 (the frozen 13.48 battery, the identity prompt class) ts=01:22:40.534
-B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:40.534
+B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:40.534
 [hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
 [gemm-pipe] FILL M=12352 N=1004 K=2560 dt=14
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
@@ -104,7 +104,7 @@ B-LPX-ENV PREFILL-REF (the flag-absent control print, the gate-2 class): venv=/h
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-PREFILL-REF-RESULT walls_ms=['276.6', '262.6', '264.3'] median=264.3 min=262.6 (the 3 reps, the med3 class) stream_shas=['fde7e47b93799b62', 'fde7e47b93799b62', 'fde7e47b93799b62'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:22:42.777
-B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:42.777
+B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:42.777
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
@@ -370,7 +370,7 @@ B-LPX-ENV DECODE-REF (the flag-absent control print, the gate-2 class): venv=/ho
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-DECODE-REF-RESULT walls_ms=['18.2', '18.0', '18.0'] median=18.0 min=18.0 (the 3 reps, the med3 class) stream_shas=['1ec6907caa76e926'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:22:45.794
-B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:45.795
+B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:45.795
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
@@ -468,7 +468,7 @@ B-LPX-ENV PREFILL-FIX (the flag-absent control print, the gate-2 class): venv=/h
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 B-LPX-PREFILL-FIX-RESULT walls_ms=['276.4', '264.1', '263.9'] median=264.1 min=263.9 (the 3 reps, the med3 class) stream_shas=['fde7e47b93799b62', 'fde7e47b93799b62', 'fde7e47b93799b62'] (the sha gate: the REF vs FIX pair must match per leg, gate 3) ts=01:22:46.960
-B-LPX-ENV DECODE-FIX (the flag-absent control print, the gate-2 class): venv=/home/andryo/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:46.960
+B-LPX-ENV DECODE-FIX (the flag-absent control print, the gate-2 class): venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 ts=01:22:46.960
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
 [gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null

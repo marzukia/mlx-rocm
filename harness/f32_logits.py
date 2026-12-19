@@ -42,9 +42,7 @@ import weakref
 import mlx.core as mx
 import mlx.nn as nn
 
-_state = (
-    {}
-)  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
 
 
 def _sweep_state():
@@ -116,17 +114,17 @@ def wrap_f32_logits(model):
             flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
             dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
             if dbg:
-                print("B-LPXDBG-CALL flag=%s hidden_shape=%s" % (flag_val, tuple(hidden.shape)), flush=True)
+                print(
+                    "B-LPXDBG-CALL flag=%s hidden_shape=%s"
+                    % (flag_val, tuple(hidden.shape)),
+                    flush=True,
+                )
             # the last-position-only logits option (the docstring above):
             # the prefill shape (n > 1) projects ONLY the last row; the
             # consumer's [:, -1, :] slice is transparent to the (1, 1, V)
             # shape, and the last-position logits are bit-identical to the
             # full projection. The n == 1 (decode) step is unchanged.
-            if (
-                flag_val == "1"
-                and hidden.ndim == 3
-                and hidden.shape[1] > 1
-            ):
+            if flag_val == "1" and hidden.ndim == 3 and hidden.shape[1] > 1:
                 hidden = hidden[:, -1:, :]
             out = mx.matmul(hidden.astype(mx.float32), w32.T)
             b = getattr(holder, "bias", None)
@@ -136,7 +134,11 @@ def wrap_f32_logits(model):
             if cap is not None:
                 out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
             if dbg:
-                print("B-LPXDBG-RETURN flag=%s out_shape=%s" % (flag_val, tuple(out.shape)), flush=True)
+                print(
+                    "B-LPXDBG-RETURN flag=%s out_shape=%s"
+                    % (flag_val, tuple(out.shape)),
+                    flush=True,
+                )
             return out
 
         cls.__call__ = f32_call
