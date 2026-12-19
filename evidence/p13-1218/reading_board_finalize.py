@@ -17,6 +17,14 @@ FACES = [
     "mistral-7b",
 ]
 REPO = Path(__file__).resolve().parents[2]
+ANCHOR_MODELS = {
+    "gemma-4-e4b": "Gemma 4 E4B it",
+    "llama31-8b": "Llama-3.1-8B-Instruct",
+    "nemotron-e4b": "NVIDIA Nemotron 3.5 Bolt E4B",
+    "qwen35-4b": "Qwen3.5-4B",
+    "llama32-3b": "Llama-3.2-3B-Instruct",
+    "mistral-7b": "Mistral-7B-Instruct-v0.3",
+}
 
 
 def md5(path):
@@ -66,13 +74,20 @@ def face_timing(session):
 
 
 def denominator_missing(face):
-    path = REPO / "evidence/ebar-1218" / (face + ".json")
+    path = REPO / "harness/pins/llama-anchors-9070xt-1209.json"
     try:
         data = json.loads(path.read_text())
     except (OSError, ValueError):
         return True
-    gate2 = data.get("gate2", {})
-    return not gate2.get("prefill_tok_s") or not gate2.get("prefill_tokens")
+    row = next(
+        (
+            row
+            for row in data.get("rows", [])
+            if row.get("model") == ANCHOR_MODELS[face]
+        ),
+        {},
+    )
+    return not row.get("prefill_tok_s") or not row.get("prompt_n")
 
 
 def main():
@@ -92,7 +107,13 @@ def main():
     for face in FACES:
         if denominator_missing(face):
             lines.append(
-                "DENOMINATOR %s status=MISSING source=evidence/ebar-1218." % face
+                "DENOMINATOR %s status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
+                % face
+            )
+        else:
+            lines.append(
+                "DENOMINATOR %s status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; percentage computed by Cloudy."
+                % face
             )
         face_time = timing.get(face, {})
         rc = face_time.get("rc", "missing")

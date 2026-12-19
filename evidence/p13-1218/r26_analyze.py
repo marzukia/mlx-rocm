@@ -57,8 +57,29 @@ def class_result_path(out, class_index, mode, label):
     return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))
 
 
+def retention_evidence(out):
+    evidence = {}
+    for label in ("candidate_ip_single", "candidate_ip_per_launch"):
+        path = out / ("class_3_smoke_%s.json" % label)
+        if not path.exists():
+            continue
+        try:
+            data = json.loads(path.read_text())
+        except (OSError, ValueError) as exc:
+            evidence[label] = {"status": "ERROR", "error": str(exc)}
+            continue
+        evidence[label] = {
+            "status": "OK" if data.get("valid") is True else "VOID",
+            "release_per_launch": data.get("release_per_launch"),
+            "launch_limit": data.get("launch_limit"),
+            "reps": data.get("reps", []),
+        }
+    return evidence
+
+
 def write_outputs(out, result, prov, session):
     result = dict(result)
+    result["retention_arms"] = retention_evidence(out)
     result["provenance"] = prov
     result["machine_time"] = machine_time(session)
     (out / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -78,6 +99,28 @@ def write_outputs(out, result, prov, session):
         "SHAPE DIGEST: %s. Closure: 31+31+32+31=125 launches per rep; layer count=32."
         % result.get("shape_list_digest_sha256", "missing"),
     ]
+    for label, arm in result.get("retention_arms", {}).items():
+        lines.append(
+            "RETENTION ARM label=%s status=%s release_per_launch=%s launch_limit=%s."
+            % (
+                label,
+                arm.get("status"),
+                arm.get("release_per_launch"),
+                arm.get("launch_limit"),
+            )
+        )
+        for rep in arm.get("reps", []):
+            lines.append(
+                "RETENTION SAMPLE label=%s rep=%d live_with_outputs_bytes=%s live_after_free_bytes=%s peak_after_free_bytes=%s cache_after_free_bytes=%s."
+                % (
+                    label,
+                    rep.get("rep"),
+                    rep.get("live_with_outputs_bytes"),
+                    rep.get("live_after_free_bytes"),
+                    rep.get("peak_after_free_bytes"),
+                    rep.get("cache_after_free_bytes"),
+                )
+            )
     for row in result.get("classes", []):
         if row.get("status") != "OK":
             lines.append(
@@ -103,6 +146,16 @@ def write_outputs(out, result, prov, session):
                 row["spread_full_list_ms"],
                 row["per_launch_ms"],
                 row["weighted_per_layer_ms"],
+            )
+        )
+        lines.append(
+            "RETENTION class_index=%d release_per_launch=%s launch_limit=%s live_with_outputs_bytes=%s live_after_free_bytes=%s."
+            % (
+                row["class_index"],
+                row.get("release_per_launch"),
+                row.get("launch_limit"),
+                row.get("live_with_outputs_bytes"),
+                row.get("live_after_free_bytes"),
             )
         )
     if "weighted_per_layer_ms" in result:
@@ -236,6 +289,28 @@ def main():
             and smoke.get("steady", {}).get("n") == 1,
             "timed validity": timed.get("valid") is True
             and timed.get("steady", {}).get("n") == 9,
+            "release mode": smoke.get("release_per_launch")
+            == (os.environ.get("R26_SMOKE_LABEL") == "candidate_ip")
+            and timed.get("release_per_launch")
+            == (os.environ.get("R26_TIMED_LABEL") == "timed_per_launch"),
+            "memory probes": all(
+                all(
+                    key in rep
+                    for key in (
+                        "live_with_outputs_bytes",
+                        "live_after_free_bytes",
+                        "peak_after_free_bytes",
+                        "cache_after_free_bytes",
+                    )
+                )
+                for result in (smoke, timed)
+                for rep in result.get("reps", [])
+            )
+            and all(
+                key in result.get("memory_after_alloc", {})
+                for result in (smoke, timed)
+                for key in ("active_bytes", "peak_bytes", "cache_bytes")
+            ),
         }
         failed = [name for name, ok in checks.items() if not ok]
         if failed:
@@ -258,6 +333,12 @@ def main():
                 "per_launch_ms": per_launch,
                 "weighted_per_layer_ms": weighted,
                 "walls_ms": timed["steady"]["walls_ms"],
+                "release_per_launch": timed.get("release_per_launch"),
+                "launch_limit": timed.get("launch_limit"),
+                "live_with_outputs_bytes": timed["reps"][-1].get(
+                    "live_with_outputs_bytes"
+                ),
+                "live_after_free_bytes": timed["reps"][-1].get("live_after_free_bytes"),
             }
         )
         classes.append(detail)

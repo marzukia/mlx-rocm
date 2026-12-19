@@ -57,13 +57,20 @@ def face_timing(session):
 
 
 def denominator_missing():
-    path = REPO / "evidence/ebar-1218/mistral-7b.json"
+    path = REPO / "harness/pins/llama-anchors-9070xt-1209.json"
     try:
         data = json.loads(path.read_text())
     except (OSError, ValueError):
         return True
-    gate2 = data.get("gate2", {})
-    return not gate2.get("prefill_tok_s") or not gate2.get("prefill_tokens")
+    row = next(
+        (
+            row
+            for row in data.get("rows", [])
+            if row.get("model") == "Mistral-7B-Instruct-v0.3"
+        ),
+        {},
+    )
+    return not row.get("prefill_tok_s") or not row.get("prompt_n")
 
 
 def main():
@@ -112,10 +119,13 @@ def main():
             )
         )
     if denominator_missing():
-        lines.append("DENOMINATOR %s status=MISSING source=evidence/ebar-1218." % FACE)
+        lines.append(
+            "DENOMINATOR %s status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
+            % FACE
+        )
     else:
         lines.append(
-            "DENOMINATOR %s status=PRESENT source=evidence/ebar-1218; percentage computed by Cloudy."
+            "DENOMINATOR %s status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; mistral 4,197.9 tok/s, prompt_n 1077; percentage computed by Cloudy."
             % FACE
         )
     lines.append(

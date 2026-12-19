@@ -134,29 +134,82 @@ def main():
         raise RuntimeError("unsupported allocation mode %s" % alloc_mode)
     mx.eval([a, b])
     work = [(a, b)] * row["launches_per_rep"]
-    rep_count = 2 if mode == "smoke" else 10
+    release_per_launch = os.environ.get("R26_RELEASE_PER_LAUNCH") == "1"
+    launch_limit = int(os.environ.get("R26_LAUNCH_LIMIT", "0"))
+    if launch_limit > 0:
+        work = work[:launch_limit]
+    memory_after_alloc = {
+        "active_bytes": mx.get_active_memory(),
+        "peak_bytes": mx.get_peak_memory(),
+        "cache_bytes": mx.get_cache_memory(),
+    }
+    B(
+        "R26C-MEMORY",
+        "class_index=%d mode=%s alloc_mode=%s release_per_launch=%d launch_limit=%d active_after_alloc_bytes=%d peak_after_alloc_bytes=%d cache_after_alloc_bytes=%d"
+        % (
+            class_index,
+            mode,
+            alloc_mode,
+            release_per_launch,
+            launch_limit,
+            memory_after_alloc["active_bytes"],
+            memory_after_alloc["peak_bytes"],
+            memory_after_alloc["cache_bytes"],
+        ),
+    )
+    smoke_reps = int(os.environ.get("R26_SMOKE_REPS", "2"))
+    smoke_warmup = int(os.environ.get("R26_SMOKE_WARMUP", "1"))
+    rep_count = smoke_reps if mode == "smoke" else 10
     records = []
     for rep in range(rep_count):
         B("R26C-REP-START", "class_index=%d rep=%d" % (class_index, rep))
         t0 = time.perf_counter()
-        outputs = [mx.matmul(x, y) for x, y in work]
-        mx.eval(outputs)
+        if release_per_launch:
+            for x, y in work:
+                out = mx.matmul(x, y)
+                mx.eval([out])
+                del out
+            outputs = []
+        else:
+            outputs = [mx.matmul(x, y) for x, y in work]
+            mx.eval(outputs)
+        live_with_outputs = mx.get_active_memory()
         wall_ms = (time.perf_counter() - t0) * 1000
+        del outputs
+        live_after_free = mx.get_active_memory()
+        peak_after_free = mx.get_peak_memory()
+        cache_after_free = mx.get_cache_memory()
         records.append(
             {
                 "rep": rep,
-                "cold": rep == 0,
+                "cold": rep == 0 and not (mode == "smoke" and smoke_warmup == 0),
                 "wall_ms": wall_ms,
                 "matmul_launches": len(work),
+                "live_with_outputs_bytes": live_with_outputs,
+                "live_after_free_bytes": live_after_free,
+                "peak_after_free_bytes": peak_after_free,
+                "cache_after_free_bytes": cache_after_free,
             }
         )
         B(
             "R26C-REP-END",
-            "class_index=%d rep=%d wall_ms=%.6f matmul_launches=%d"
-            % (class_index, rep, wall_ms, len(work)),
+            "class_index=%d rep=%d wall_ms=%.6f matmul_launches=%d live_with_outputs_bytes=%d live_after_free_bytes=%d peak_after_free_bytes=%d cache_after_free_bytes=%d"
+            % (
+                class_index,
+                rep,
+                wall_ms,
+                len(work),
+                live_with_outputs,
+                live_after_free,
+                peak_after_free,
+                cache_after_free,
+            ),
         )
-        del outputs
-    measured = records[1:] if mode == "smoke" else [r for r in records if not r["cold"]]
+    measured = (
+        records[smoke_warmup:]
+        if mode == "smoke"
+        else [r for r in records if not r["cold"]]
+    )
     walls = [r["wall_ms"] for r in measured]
     steady = {
         "n": len(walls),
@@ -173,8 +226,11 @@ def main():
         "shape_list_digest_sha256": shape["shape_list_digest_sha256"],
         "wheel_so_md5": wheel_md5,
         "allocation_mode": alloc_mode,
+        "release_per_launch": release_per_launch,
+        "launch_limit": launch_limit,
         "pin_env": os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default"),
         "allocation_bytes": allocations,
+        "memory_after_alloc": memory_after_alloc,
         "reps": records,
         "steady": steady,
         "valid": valid,

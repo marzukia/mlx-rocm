@@ -454,7 +454,6 @@ a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
 # STEADY-FIT CORRECTION AND LEAK-SCrub REFRESH
 d4feff54ff0177d2a40343fb1e9b2c2d  ./p13-1218/briefs/r23-sequential.md
 b8c60f5947859e3e498f5c8a5a31db7b  ./p13-1218/briefs/r25.md
-d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
 923e24f431d76241a102ed2ed5b56c85  ./p13-1218/r25a1-steady/README.md
 37c1723e26b881953cd11c6ad3ca7ca1  ./p13-1218/r25a1-steady/fit.json
 4fbe21e0b24ac4d7d92938b9f71f6193  ./p13-1218/r25a1-steady/terminal.md
@@ -464,7 +463,6 @@ d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
 f39203abf9272f6e9c1a46c05f20fe25  ./p13-1218/r26_root_read.md
 # FINALIZER ARGUMENT AND SCRUB CORRECTIONS
 b5be2be081ce33302329311aa52112aa  ./p13-1218/r26_finalize.py
-e393b36132029effb9e2438aeb2d9104  ./p13-1218/reading_board_finalize.py
 # ROUND 26 ATTEMPT 2 VOID BANK
 4ae8c6b310c1fa7ca2c12dfbd9846689  ./p13-1218/r26a2/MANIFEST.md
 e414558938b7c8fd33ad1d68b901777b  ./p13-1218/r26a2/analysis.json
@@ -484,14 +482,8 @@ e2d5bdfd07479b792aef47fa0d0e5113  ./p13-1218/r26a2/smoke_3.log
 e870810956c57a63989bfbf2c63cdefd  ./p13-1218/r26a2/timed_0.log
 c25f9752d9c65f98cfb8a14d0eeb0068  ./p13-1218/r26a2/timed_2.log
 # 09:20Z MISTRAL CONFIRMATION AND ROUND 26 FINAL PRE-REGISTRATION
-9eecee2b9e876bde32c5e17e8fe345c4  ./p13-1218/r26_analyze.py
-d90f4ec4cb92ea2ef6ee7e7b46a33135  ./p13-1218/r26_class_replay.py
 f56e07d78b28603d8cf12540ce50b597  ./p13-1218/reading_board.py
-92b57b004e423243895bf142b6d952e6  ./p13-1218/briefs/mistral-confirm.md
-d4f5d1c758fa657b169172c2391d7a6f  ./p13-1218/briefs/r26-final.md
-8831fd7369f39735587d496dbe8e5156  ./p13-1218/mistral_confirm_finalize.py
 6103417cdd2786a330b878c26068fcd9  ./p13-1218/mistral_confirm_run.sh
-89807c9fdd0d7f89eb105f17f8ca3ef1  ./p13-1218/r26_final_run.sh
 # 09:20Z MISTRAL CONFIRMATION AND ROUND 26 FINAL BANK
 2d6635b1fc89ab74eb680f044c3998c4  ./p13-1218/mistral-a1/MANIFEST.md
 dcfbdeb5ab322dd7a90467e31ae98fc8  ./p13-1218/mistral-a1/mistral-7b.json
@@ -521,3 +513,12 @@ a32d2051c61264c9105a4e82fa5d823b  ./p13-1218/r26a3/timed_unpinned_timed_0.log
 e835aa57495e22727cb4e6caf1c94bf5  ./p13-1218/r26a3/timed_unpinned_timed_1.log
 6269dc14e9880c591eddf6921325b5ab  ./p13-1218/r26a3/timed_unpinned_timed_2.log
 0d1de2c97f94079425ba7857e142df9b  ./p13-1218/r26a3/timed_unpinned_timed_3.log
+# 09:27Z DENOMINATOR AND MEMORY-RETENTION CORRECTIONS
+db4245f3f20dd1c2400a5d18be909b08  ./p13-1218/briefs/mistral-confirm.md
+879228441950e69d4b1aad41bd1c57e9  ./p13-1218/briefs/r26-final.md
+bb42a3bc99d466c1908b11000debb5b6  ./p13-1218/briefs/reading-board.md
+5d39a39ec46f10f96ed8f4bea1bdd4ca  ./p13-1218/mistral_confirm_finalize.py
+664713f0c8c3e795ecc594ff9f3d651f  ./p13-1218/r26_analyze.py
+4841d491ba61e62551355d38f66aa180  ./p13-1218/r26_class_replay.py
+47032140c6d872903c86c5eb696d0976  ./p13-1218/r26_final_run.sh
+a6f74f6f6cb617fa90aaa47d1c9dc8fa  ./p13-1218/reading_board_finalize.py
