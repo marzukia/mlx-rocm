@@ -831,7 +831,7 @@ dfaab1cd2277548a8f4dd1d76cb1281f  ./p13-1218/decode-a2/phi4-mini.log
 2dfebe891fbd1aed0b809e058a285b98  ./p13-1218/decode-a2/qwen35-4b.log
 bea52a925490164b9c33738ccacd38aa  ./p13-1218/decode-a2/session.log
 0d3ae7f2c0789ac4020766b51c09e945  ./p13-1218/decode-a2/terminal.md
-c1c1f556637ce99573a15e21b68ec324  ./p13-1218/briefs/r33.md
+b9f1d6ece4675a4454011cc880be8893  ./p13-1218/briefs/r33.md
 e55c2e51f76db267e4a4ac5fb49c77c6  ./p13-1218/r31b_probe.py
 f86ed3c32f1bc860920958b68d743439  ./p13-1218/r31b_analyze.py
 4ba1570fa0740ff0ee3371cf76dc84e1  ./p13-1218/r31b_run.sh
@@ -925,4 +925,6 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-54b815a45f28470b86a3f71827b7eb49  ./p13-1218/wave-terminal.md
+ee2fbbf170a0cbe4b01d834fdf216a94  ./p13-1218/wave-terminal.md
+# P13.2b R36A pre-registration
+a0797f49ae7526cb6013b0f1e5f51be8  ./p13-1218/briefs/r36a.md
