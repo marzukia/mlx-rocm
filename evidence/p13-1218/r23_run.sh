@@ -13,9 +13,12 @@ GGUF=${GGUF-$HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GG
 PROMPT=$REPO/harness/battery/identity_prompt.txt
 SO=$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx/lib/libmlx.so
 PORT=${PORT-59999}
+CTX_SIZE=${CTX_SIZE-2048}
+CACHE_RAM=${CACHE_RAM-512}
+DCACHE_CAP=${DCACHE_CAP-2147483648}
 if [ "${DRY:-0}" = "1" ]; then
     echo "L23-DRY py=$PY tool=$TOOL out=$OUT repo=$REPO model=$MODEL_SRC"
-    echo "L23-DRY server=$SERVER gguf=$GGUF port=$PORT"
+    echo "L23-DRY server=$SERVER gguf=$GGUF port=$PORT ctx_size=$CTX_SIZE cache_ram_mib=$CACHE_RAM dcache_cap=$DCACHE_CAP"
     md5sum "$TOOL" 2>/dev/null | awk '{print "L23-DRY tool_md5", $1}'
     md5sum "$SO" 2>/dev/null | awk '{print "L23-DRY wheel_so_md5", $1}'
     md5sum "$SERVER" 2>/dev/null | awk '{print "L23-DRY reference_server_md5", $1}'
@@ -39,6 +42,7 @@ echo "L23-START $(date -u +%H:%M:%S) attempt=$ATTEMPT pairs=5" > "$SESSION_RAW"
     echo "L23-WHEEL-SO-MD5 $(md5sum "$SO" | awk '{print $1}')"
     echo "L23-REFERENCE-SERVER-MD5 $(md5sum "$SERVER" | awk '{print $1}')"
     echo "L23-GGUF-MD5 $(md5sum "$GGUF" | awk '{print $1}')"
+    echo "L23-CONFIG ctx_size=$CTX_SIZE cache_ram_mib=$CACHE_RAM dcache_cap=$DCACHE_CAP"
     "$SERVER" --version 2>&1 | head -3
 } >> "$SESSION_RAW"
 cd "$REPO" || exit 1
@@ -62,7 +66,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-timeout 600 "$SERVER" -m "$GGUF" -ngl 99 -t 8 --port "$PORT" -v > "$REF_RAW" 2>&1 &
+export MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES="$DCACHE_CAP"
+timeout 600 "$SERVER" -m "$GGUF" -ngl 99 -t 8 --port "$PORT" --ctx-size "$CTX_SIZE" -cram "$CACHE_RAM" -v > "$REF_RAW" 2>&1 &
 SRVPID=$!
 ready=0
 for i in $(seq 1 90); do
