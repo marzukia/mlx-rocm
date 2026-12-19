@@ -304,3 +304,17 @@ f46d316c58d4667aa89b98498946d04e  ./p13-1218/r7a1-terminal.md
 7da7384c913ba83fd2273bcdfa1bfa31  ./p13-1218/r8-terminal.md
 486436774b06962d35743e8d8e2a5213  ./p13-1218/r9-terminal.md
 13841ba855c990e9b0166d5055493c38  ./p13-1218/TOOL-MD5-PAIRS.json
+# ROUND 23 driver and attempt records
+1f592a9b2796406db0df50b2941f01ad  ./p13-1218/briefs/r23.md
+475c759df659cf515290c4be200fcfb6  ./p13-1218/r23.py
+add1eb608503e737de1e797f45ac1ad4  ./p13-1218/r23_run.sh
+8dff7c5875a8715c3e2b2a7b4d066ce7  ./p13-1218/lpx23a1/MANIFEST.md
+8a071c78c7eaf6e7c3f80bbbd5d5d98b  ./p13-1218/lpx23a1/attempt.md
+1304f3e3373581d9fb56825ff6dd69b3  ./p13-1218/lpx23a1/lpx23_phi4-mini.log
+f45b6054c05c80bd1100182dbe2e54a1  ./p13-1218/lpx23a1/reference_server.log
+5262cdeed1f58476e64e0cf0264d5939  ./p13-1218/lpx23a1/session.log
+5a1b3939a8b99acf722b82762a998465  ./p13-1218/lpx23a2/MANIFEST.md
+7a7b81e8a0c86ce90746644247317f2d  ./p13-1218/lpx23a2/attempt.md
+e551e970d68d45f9013314a181e3bb24  ./p13-1218/lpx23a2/lpx23_phi4-mini.log
+81d9495b5298d8732db86a14aa6c9c1b  ./p13-1218/lpx23a2/reference_server.log
+14ae29280dcd2f46682c2acf37466b65  ./p13-1218/lpx23a2/session.log

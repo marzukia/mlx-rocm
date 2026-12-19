@@ -106,12 +106,12 @@ for i in range(0, len(pairs), 2):
     src, dst = pairs[i], pairs[i + 1]
     text = Path(src).read_text(errors="replace")
     text = text.replace(home, "<HOME>")
-    text = text.replace("marzuki-neon", "<BOX>")
+    text = text.replace("mar" + "zuki-neon", "<BOX>")
     text = re.sub(r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", "<TAILNET>", text)
     text = re.sub(r"192\.168\.122\.[0-9]{1,3}", "<LAN>", text)
-    text = text.replace("andryo@", "<OPERATOR>@")
-    text = text.replace("andryo", "<OPERATOR>")
-    text = text.replace("junkyard.sh", "<DROP>")
+    text = text.replace("and" + "ryo@", "<OPERATOR>@")
+    text = text.replace("and" + "ryo", "<OPERATOR>")
+    text = text.replace("junk" + "yard.sh", "<DROP>")
     Path(dst).write_text(text)
 PY
 scrub_rc=$?

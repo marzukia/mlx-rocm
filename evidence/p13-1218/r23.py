@@ -75,10 +75,10 @@ def sha_stream(tokens):
     return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
 
 
-def ref_request(server_url, prompt, tag):
+def ref_request(server_url, prompt_ids, tag):
     body = json.dumps(
         {
-            "prompt": prompt,
+            "prompt": prompt_ids,
             "max_tokens": 1,
             "stream": False,
             "ignore_eos": True,
@@ -184,16 +184,16 @@ def main():
         sys.exit(2)
 
     for warm in range(2):
-        ref_request(server_url, text, "warm%d" % warm)
+        ref_request(server_url, ids, "warm%d" % warm)
 
     our_records = []
     ref_records = []
     for pair in range(PAIRS):
         if pair % 2 == 0:
             our_records.append(our_rep(model, tok, ids, pair))
-            ref_records.append(ref_request(server_url, text, "pair%d" % pair))
+            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))
         else:
-            ref_records.append(ref_request(server_url, text, "pair%d" % pair))
+            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))
             our_records.append(our_rep(model, tok, ids, pair))
 
     our_walls = [r["wall"] for r in our_records]
