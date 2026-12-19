@@ -127,3 +127,14 @@
 - Top manifest: doer-verified 1450 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3592 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R45 follow-up files: 20; the staged git ls-files count closes the bank.
+
+
+## R46 corrections and mapped-978 policy read
+
+- Cloudy’s 23:00Z R46 ruling accepts the R45 bank and records two self-corrections: the approximately-27% launch claim is withdrawn, and f13f953 is a same-wave parent rather than an older engine era.
+- Cloudy’s profiled-units re-derivation is banked: cijk/pipe is approximately 1,700 rows/ms and qmm_wmma approximately 250 rows/ms, making the exact kernel approximately 6.9x slower per row than BF16 pipe. The WMMA kernel is the defect home; option 1 exact-fast is a kernel-efficiency campaign.
+- The no-card read identifies an early Mrun == 977 WMMA guard as the minimal robust policy change for the 978-token prompt. Predictions are SLOW_EXACT_WMMA_GE_1_5X_PIPE, bit-identical answer-key tokens at eight tokens, and non-bit-identical logits requiring full output-gate verification.
+- No card run, engine change, multi-length board, PR, merge, or additional percentage is made.
+- Top manifest: doer-verified 1455 entries; final md5sum verification is recorded after this commit.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3597 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R46 files: 5; the staged git ls-files count closes the bank.

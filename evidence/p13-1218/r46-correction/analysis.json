@@ -1,0 +1,59 @@
+{
+  "ruling": {
+    "id": "R46",
+    "sent_datetime": "2026-12-19T23:00:35.587Z",
+    "at": "9cd69e6",
+    "status": "ACCEPTED_WITH_TWO_SELF_CORRECTIONS"
+  },
+  "corrections": {
+    "launch_arithmetic": {
+      "previous_claim": "APPROXIMATELY_27_PERCENT_SLOWER_PER_LAUNCH",
+      "status": "WITHDRAWN_BY_CLOUDY",
+      "reason": "411.8 and 203.6 ms were two measures of the same warm arm, not pipe versus WMMA",
+      "profiled_units": {
+        "cijk_pipe_rows_per_ms": {"approximate": 1700, "978": 1737.7, "610": 1683.7},
+        "qmm_wmma_rows_per_ms": {"approximate": 250, "420": 252.4, "366": 246.8},
+        "exact_kernel_vs_pipe": "APPROXIMATELY_6_9X_SLOWER_PER_ROW"
+      },
+      "ordinary_length_wall_deficit_vs_r35aa6": "5.9x",
+      "defect_home": "OUR_WMMA_KERNEL"
+    },
+    "pre_guard_label": {
+      "previous_claim": "PRE_GUARD_BUILD",
+      "status": "WITHDRAWN_BY_CLOUDY",
+      "commit": "f13f9537b2bd58cb8bf9b22db2ebf9019da9e749",
+      "reason": "Parent commit of the same wave, not an older engine era",
+      "978_path_gate": "PIPE_125_NO_QMM_WMMA_LOGITS_BIT_IDENTICAL_MAX_ABS_0",
+      "true_arithmetic_978_witness": "NOT_MEASURABLE_WITHOUT_ENGINE_CHANGE"
+    }
+  },
+  "lane_state": {
+    "420_pair": "2.0x_STANDS_359.22_TO_179.63_STEADY",
+    "419_gap": "+15.6%_STANDS_CPU_F64_WITNESS",
+    "option_1_exact_fast": "PRICED_APPROXIMATELY_6_9X_QMM_WMMA_KERNEL_THROUGHPUT_LIFT",
+    "option_3": "DEAD_AS_FRAMED_30_S_WITNESS_CANNOT_LAND"
+  },
+  "policy_read": {
+    "prompt_tokens": 978,
+    "model_level_Mrun": 977,
+    "generate_step_evidence": "installed mlx_lm/generate.py:433-466",
+    "selector_evidence": "qmm.hip:3845-3885; explicit 419 guard :3851-3852; nearest-M T=128 :3863-3885",
+    "map_evidence": "qmm.hip:3722-3759; lm-head entry :3750",
+    "minimal_change": "Add early if (Mrun == 977) return true; before qmm.hip:3851",
+    "why_not_single_map_entry": "Flipping only the lm-head entry leaves other layer projections on DEQUANT/pipe",
+    "wmma_branch": "qmm.hip:4021-4123; qmm_wmma_kernel.hip:44-168",
+    "measurement_build": "Cloudy optional one-map-entry route, approximately two minutes of card; not started"
+  },
+  "predictions": {
+    "wall_class": "SLOW_EXACT_WMMA_GE_1_5X_PIPE",
+    "token_stream": "BIT_IDENTICAL_TO_ANSWER_KEY_AT_8_TOKENS",
+    "logits": "NOT_BIT_IDENTICAL_EXPECTED_FULL_OUTPUT_GATE_REQUIRED"
+  },
+  "scope": {
+    "card_run": "NONE",
+    "engine_change": "NONE",
+    "board": "NOT_RUN",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}
