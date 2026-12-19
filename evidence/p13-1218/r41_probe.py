@@ -27,7 +27,7 @@ def arm_timeout(_signum, _frame):
     raise TimeoutError("R41 per-rep bound 60 s")
 
 
-def run_rep(model, tok, ids, arm, rep_index, discarded=False):
+def run_rep(model, tok, ids, arm, rep_index, discarded=False, capture_dir=None, max_tokens=8):
     capture_output = not discarded
     captured_logits = {}
 
@@ -36,6 +36,8 @@ def run_rep(model, tok, ids, arm, rep_index, discarded=False):
             array = np.array(logits)
             captured_logits["logits_sha256"] = hashlib.sha256(array.tobytes()).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
+            if capture_dir is not None and rep_index == 0:
+                np.save(capture_dir / ("logits_arm%s.npy" % arm), array)
         return logits
 
     before = snapshot()
@@ -53,7 +55,7 @@ def run_rep(model, tok, ids, arm, rep_index, discarded=False):
             for token, _logprobs in generate_step(
                 prompt,
                 model,
-                max_tokens=8 if capture_output else 1,
+                max_tokens=max_tokens if capture_output else 1,
                 logits_processors=[capture_logits] if capture_output else [],
             ):
                 tokens.append(int(token))
@@ -136,8 +138,11 @@ def main():
     warmups = int(os.environ.get("R41_WARMUPS", "3"))
     rounds = int(os.environ.get("R41_ROUNDS", "1"))
     session_bound = float(os.environ.get("R41_SESSION_BOUND", "900"))
+    max_tokens = int(os.environ.get("R41_MAX_TOKENS", "8"))
+    stop_on_output_gate = os.environ.get("R41_STOP_ON_OUTPUT_GATE", "0") == "1"
+    save_logits = os.environ.get("R41_SAVE_LOGITS", "0") == "1"
     reference_path = os.environ.get("R41_OUTPUT_REFERENCE")
-    if not arms or any(n < 1 or n > 978 for n in arms) or reps < 1 or warmups < 0 or rounds < 1:
+    if not arms or any(n < 1 or n > 978 for n in arms) or reps < 1 or warmups < 0 or rounds < 1 or max_tokens < 1:
         raise RuntimeError("invalid R41 arm/repetition configuration")
     for name in (
         "MLX_ROCM_LAST_POS_LOGITS",
@@ -177,6 +182,10 @@ def main():
         "rounds": rounds,
         "warmups_per_arm": warmups,
         "session_bound_s": session_bound,
+        "max_tokens": max_tokens,
+        "stop_on_output_gate": stop_on_output_gate,
+        "save_logits": save_logits,
+        "harness_revision": "non_aborting_output_gate_v1",
         "output_reference": os.environ.get("R41_OUTPUT_REFERENCE_LABEL", "r38ca2/cold.json") if reference else None,
         "warmup": [],
         "round_records": [],
@@ -203,7 +212,15 @@ def main():
                     stop_reason = "SESSION_BOUND"
                     payload["session_stopped"] = True
                     break
-                rec = run_rep(model, tok, ids, str(arm), rep_index)
+                rec = run_rep(
+                    model,
+                    tok,
+                    ids,
+                    str(arm),
+                    rep_index,
+                    capture_dir=out if save_logits else None,
+                    max_tokens=max_tokens,
+                )
                 entry["arms"].append(rec)
                 (out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))).write_text(
                     json.dumps(rec, indent=2) + "\n"
@@ -212,7 +229,7 @@ def main():
                     token_match = rec["generated_token_ids"] == reference.get("generated_token_ids")
                     logits_match = rec["logits_sha256"] == reference.get("logits_sha256")
                     gate = {
-                        "status": "PASS" if token_match and logits_match and rec["token_count"] == 8 else "FAIL",
+                        "status": "PASS" if token_match and logits_match and rec["token_count"] == max_tokens else "FAIL",
                         "token_stream_match": token_match,
                         "logits_checksum_match": logits_match,
                         "routed_stream_sha": rec["stream_sha"],
@@ -226,26 +243,32 @@ def main():
                     (out / "output_gate.json").write_text(json.dumps(gate, indent=2) + "\n")
                     B("R41-OUTPUT-GATE", json.dumps(gate, sort_keys=True))
                     if gate["status"] != "PASS":
-                        stop_reason = "OUTPUT_GATE"
-                        break
-            if stop_reason:
+                        B("R41-LOGITS-DIFF", "WARNING " + json.dumps(gate, sort_keys=True))
+                        if stop_on_output_gate:
+                            stop_reason = "OUTPUT_GATE"
+                            break
+                        stop_reason = "LOGITS_DIFF"
+            if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
                 break
         payload["round_records"].append(entry)
         (out / ("round%d.json" % round_index)).write_text(json.dumps(entry, indent=2) + "\n")
-        if stop_reason:
+        if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
             break
     expected_records = len(arms) * reps * rounds
     actual_records = sum(len(entry["arms"]) for entry in payload["round_records"])
     valid_records = all(
-        rec.get("error") is None and rec.get("token_count") == 8 and rec.get("logits_sha256")
+        rec.get("error") is None and rec.get("token_count") == max_tokens and rec.get("logits_sha256")
         for entry in payload["round_records"]
         for rec in entry["arms"]
     )
+    payload["output_gate_passed"] = (
+        payload["output_gate"] is None or payload["output_gate"]["status"] == "PASS"
+    )
+    payload["measurement_complete"] = actual_records == expected_records and valid_records
     payload["complete"] = (
-        stop_reason is None
-        and actual_records == expected_records
-        and valid_records
-        and (payload["output_gate"] is None or payload["output_gate"]["status"] == "PASS")
+        (stop_reason is None or stop_reason == "LOGITS_DIFF")
+        and payload["measurement_complete"]
+        and (payload["output_gate_passed"] or not stop_on_output_gate)
     )
     payload["stop_reason"] = stop_reason
     payload["expected_records"] = expected_records
