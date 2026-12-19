@@ -8,10 +8,13 @@
 - r32 completed N=420, N=500, and N=978 with six measured reps per arm in three rotated rounds with rc=0. Its same-session N=978 median is 157.215001 ms, +1.994501 ms from the frozen reference and inside the 5.45 ms gate. The original BAND_CLAIM_DROPPED label is superseded by Cloudy's 11:47Z read: INVERSION CONFIRMED IN ONE PROCESS, with the anomaly at the 978 shape. The bank is r32a1.
 - R36a was a no-card source read and a subsequent bank-consistency correction. The earlier T=128 mechanism claim is superseded by UNNAMED; the tracked banks show N=122, 244, and 978 warm and N=420, 489, and 500 cold. The corrected prediction and four-arm path gate are committed in `briefs/r36a.md` before R33.
 
+- R35a attempt 6 passed at 12:45:14Z. Arms N=420, N=500, and N=978 returned rc=0; the N=978 face measured 101.61 ms and 9625.036905816356 tok/s against the frozen 101.778 ms and 9609.1 tok/s gate. The anchor gate passed within plus or minus 5%. Attempts r35aa1 through r35aa5 remain preserved on neon; the later abort was traced to tmpfs disk quota, and attempt 6 disabled core dumps and used root-filesystem TMPDIR. No anchor change or percentage claim was made.
+- Amended R33 attempt 1 passed its measurement and coverage gates but failed finalization with rc=2 because three residual host paths remained. Attempt 2 started at 12:51:32Z and returned rc=0 with finalization rc=0. It produced 58,319 CSV rows and 45,405 selected kernel rows; coverage was 0.8984842994394786, inside the 85-100% gate. Status was PARTITION. Medians were N=978 164.6802405 ms PATH_WARM, N=610 113.4193255 ms PATH_WARM, N=420 266.942618 ms PATH_COLD, and N=366 242.0305485 ms PATH_COLD. Both attempt directories are preserved.
+- R37 attempt 1 started at 12:53:07Z and stopped at 12:53:48Z. The probe segfaulted with rc=139 during output-gate collection after all 32 measured reps; probe.json was absent, the analyzer returned INSTRUMENT_VOID, and the runner returned rc=1. The failed terminal and all raw files are preserved. No R37 result or causal read is claimed, and no second R37 run was started without operator approval.
+
 ## Did not run
 
-- r33 was HELD under Cloudy's 11:39Z card freeze. Cloudy's 11:47Z, 11:53Z, 11:58Z, and 12:10Z messages propose R35a followed by amended R33 and then R37, but the quoted 11:46Z operator order is not present as an operator-authored message in this channel record. Direct operator confirmation is still required, including R37's unregistered knob-on value; no new GPU job has started.
-- No further GPU job was started after r32. The proposed sequence is R35a, amended R33, and R37 with a 6-minute card cap and a stop at any failed gate; R35a must reproduce the frozen anchor face within plus or minus 5% or stop. Decode work and all other rounds remain parked.
+- Decode work and all other rounds remain parked. R37 stopped at its failed gate; the next run requires a new operator-approved fix round.
 - No PR, merge, anchor change, or engine change was made by this wave.
 
 ## Decode-a2 provenance
@@ -31,13 +34,14 @@
 - CSV provenance: the preserved 19,815-row file is the real Round 24 phi4-mini 978-token profile arm, not the zero-work trial. Its session is R24-START 08:28:29 through R24-DONE 08:28:42; the offline correction selects 17,040 kernel rows. This is a different wheel-state session from tonight's banks, so it is shape context only and never a graded denominator.
 - Completed: Cloudy's 11:58Z R36a defect corrections, four-arm R33 amendment, and R37 pre-registration are recorded in `briefs/r36a.md`, `briefs/r33.md`, and `briefs/r37.md`.
 - Completed: Cloudy's 12:10Z R35a anchor gate, six-minute cap, and revised four-shape R37 protocol are recorded in `briefs/r35a.md`, `briefs/r33.md`, and `briefs/r37.md`; the arbitrary `420` knob value is removed.
-- Pending: direct operator confirmation of the quoted R35a/R33/R37 card authorization, R37's knob-on value, and Cloudy's ruling on the reference-side results.
+- Completed: Cloudy's 12:52Z ruling confirmed the authorization chain complete using operator line 1583824234499809385 and the approved R37 knob-on value 2048. R35a and amended R33 ran; R37 stopped at its named segfault gate.
 
 ## Final verification
 
-- Top manifest: doer-verified 869 entries, 869 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
-- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
+- Top manifest: doer-verified 1051 entries, 1051 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across tracked and unignored files; cloudy-verified not claimed.
 - Decode-a2 leak scope: doer-verified 0 operator-six hits and 0 broad-home hits; cloudy-verified not claimed.
+- Preserved attempt banks: r35aa1 through r35aa6, r33a1, r33a2, and r37a1 have passing internal digest checks; raw files remain on neon.
 - r31b bank: doer-verified 52/52 digest entries OK; cloudy-verified session/content review at f00a385 with md5sum pending; leak scope doer-verified 0/0.
 - r32 bank: doer-verified 28/28 digest entries OK; cloudy-verified session/content review at e8af659 with md5sum pending; leak scope doer-verified 0/0.
 - Decode-a2 bank: doer-verified 16/16 digest entries OK; cloudy-verified accepted at f1232d6; leak scope doer-verified 0/0.
