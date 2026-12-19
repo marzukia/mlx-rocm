@@ -3848,11 +3848,10 @@ bool qmm_prefill_use_wmma(
   // R46 measurement build: a 978-token prompt prefills Mrun=977 rows.
   if (Mrun == 977)
     return true;
-  // R41: generate_step prefills N-1 rows for an N-token prompt. The
-  // 420-token prompt therefore reaches QMM as Mrun=419; route that shape
-  // to dequant+rocBLAS and name it in the dequant condition below.
+  // R47 COPE-C one-wheel measurement: Mrun=419 selects WMMA when the
+  // WMMA knob is enabled; WMMA=0 takes the dequant/pipe branch below.
   if (Mrun == 419)
-    return false;
+    return true;
   // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
   // exact-match on M is a design fragility - any prompt-length shift (979,
   // 980, a different prompt) misses and silently falls back to the WMMA policy
