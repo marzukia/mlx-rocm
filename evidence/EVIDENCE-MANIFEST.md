@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-b2b535630704dd86a49664ab5292dbc2  ./p13-1218/wave-terminal.md
+b571e0ef2262c95095634b9b35a83c3e  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1526,3 +1526,31 @@ ce993d1fd6cbcf592c836e7eae8ff441  ./p13-1218/r45-witness/witness-run.log
 7721cb97de62d662ac3ac4d567c8e52c  ./p13-1218/r46-correction/analysis.json
 ad1ea87898d190d31a8c898722d24cb4  ./p13-1218/r46-correction/cloudy-ruling.txt
 1de630f2d2fefa1d7088083f96d894ab  ./p13-1218/r46-correction/correction.md
+cd7608147de06212a0b788e48796c5b2  ./p13-1218/r46-measurement/EVIDENCE-MANIFEST.md
+da18235788483170d9eb1c965b47e01d  ./p13-1218/r46-measurement/MANIFEST.md
+520a8035122f7d3937c4c47c44dcf2de  ./p13-1218/r46-measurement/analysis.json
+2f24075db4dd8e8412c412a0722b92c0  ./p13-1218/r46-measurement/arm978_round1_rep0.json
+669543d57ae29305bc7b6b28f244aa56  ./p13-1218/r46-measurement/arm978_round1_rep1.json
+1835901b96560546de5e3d73ccc3b472  ./p13-1218/r46-measurement/arm978_round1_rep2.json
+259b79e5293f88d3c8a25482e1d09812  ./p13-1218/r46-measurement/arm978_round1_rep3.json
+771f86799f35e263a188573e45576c76  ./p13-1218/r46-measurement/arm978_round1_rep4.json
+e2f2832b62d52f8618958f4d7629b439  ./p13-1218/r46-measurement/arm978_round1_rep5.json
+fe0e9ac165e3b8564aed116613faf640  ./p13-1218/r46-measurement/arm978_round1_rep6.json
+124d98dfe61e32dc90e29fb1689cb2a2  ./p13-1218/r46-measurement/arm978_round1_rep7.json
+bb78ae2f3effdc4d8e79ec8f06403566  ./p13-1218/r46-measurement/arm978_round1_rep8.json
+b5c5af3a78fba272e654960de8d1e22c  ./p13-1218/r46-measurement/arm978_round1_rep9.json
+aa85b80f9eabceec214ed9df3b98a52a  ./p13-1218/r46-measurement/build.log
+64dd94eb7ebc60f56487018be6f938bd  ./p13-1218/r46-measurement/cloudy-order.txt
+e9ada264ed4580081274795559cafbec  ./p13-1218/r46-measurement/logits_arm978.npy
+ccd2e2fb1ec020d6ef59df6660a26cb2  ./p13-1218/r46-measurement/output_gate.json
+5399dd3926665392f9d7ace74ac0fcef  ./p13-1218/r46-measurement/probe.json
+2cf5f3bec20f7a18e760abedee74d3c3  ./p13-1218/r46-measurement/r46-pipe-reference.json
+0a232439805f2a498a760db8e9ecfdb6  ./p13-1218/r46-measurement/r46_measurement_probe.py
+d1d7494f1c813661a9a83850ffd86e30  ./p13-1218/r46-measurement/r46_measurement_run.sh
+833e706cd346193d4f0b4f10dd10ae29  ./p13-1218/r46-measurement/raw-md5s.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r46-measurement/rc
+02d91d6631572cddc548a12a5a4e3f1c  ./p13-1218/r46-measurement/round1.json
+d2afb9e92393d0f7f18c3b130f9051ab  ./p13-1218/r46-measurement/run-ledger.json
+ebc029f6a75865f3e6527ca2dc374233  ./p13-1218/r46-measurement/run.log
+4970c9578e06c0fb8c9343244633e733  ./p13-1218/r46-measurement/session.log
+adec4e268f95302d4a57f79adf1561ed  ./p13-1218/r46-measurement/terminal.md
