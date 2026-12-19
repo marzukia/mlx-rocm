@@ -138,7 +138,7 @@ Finding: HELD on the line and the arithmetic. BROKEN as worded on "never publish
 
 ## A9 — the bank counts and every checksum line
 
-Counts, recounted by me: `git show --name-only --pretty=format: e10c7f6 | grep -c .` = **14** files; `f577236` = **12** files (GATE-CHANGELOG.md excluded? no: f577236's 12 = the 7 face logs + session.log + MANIFEST + lpx_battery.py + lpx_run.sh + harness/f32_logits.py; e10c7f6's 14 = GATE-CHANGELOG.md + lpxprint.py + lpxprint_run.sh + lpxprinta1's MANIFEST + 4 logs + 4 dots + session.log + r12a6/MANIFEST.md). Both counts confirmed.
+Counts, recounted by me: `git show --name-only --pretty=format: e10c7f6 | grep -c .` = **14** files; `f577236` = **12** files (7 face logs + `lpxa1/session.log` + `lpxa1/MANIFEST.md` + `lpx_battery.py` + `lpx_run.sh` + `harness/f32_logits.py` — no `GATE-CHANGELOG.md` in that commit); `e10c7f6` = **14** files (`GATE-CHANGELOG.md` + `lpxprint.py` + `lpxprint_run.sh` + `lpxprinta1/MANIFEST.md` + 4 arm logs + 4 `.dot` + `lpxprinta1/session.log` + `r12a6/MANIFEST.md`). Both counts confirmed, and the `GATE-CHANGELOG.md` absence from `f577236` is the record gap noted at the end of this card.
 
 Checksums, recomputed by me over the tip blobs (md5, the MANIFEST itself excluded, script kept off-repo):
 
@@ -181,5 +181,5 @@ Finding: **BROKEN on both properties** — not exhaustive (two dead zones, both 
 (ii) **Identifier scan of the tracked tree at the tip** (all blobs at `e10c7f6`, five families, hit counts only per the public-repo rule):
 - personal-path family: **112 hits in 43 files**.
 - hostname family: **0**. tailnet-address family: **0**. personal-domain family: **0**. personal-email family: **0**.
-- Concentration: **58** of the 112 are inside the `lpxa1` bank (8 files); the `lpxprinta1` bank is **0** (its MANIFEST declares the scrub, and the artifacts honour it); **2** are in the previous card `evidence/p13-1218/cope-1218z.md`; the other **52** sit in 33 older evidence files (the r12/r13/r14/r15/t4110/xface arm logs and their runners).
+- Concentration (recounted): **62** hits in 8 files inside the `lpxa1` bank; **50** hits in 35 files in the rest of `evidence/p13-1218` (the r12/r14/r15/t4110/xface arm logs and their runners, plus **2** hits in the previous card `evidence/p13-1218/cope-1218z.md`); **0** hits outside `evidence/p13-1218`; the `lpxprinta1` bank is **0** (its MANIFEST declares the scrub and the artifacts honour it).
 - So the banks' repeated claim "the leak scan 0 hits" holds for four of the five families and **fails** for the personal-path family, and the failure is largest in the bank the audited claims rest on (`lpxa1`).
