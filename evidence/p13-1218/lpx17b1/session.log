@@ -1,0 +1,69 @@
+L17B-START 03:39:27 attempt=1
+L17B-TOOL-MD5 75a3458e19f35c9bbfd700dd9e17c7a2
+L17B-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+L17B-UNPATCHED-MD5 0464d7bb690b6ccaf7135c7cccc19623
+L17B-FLAGFILE-MD5 7d57c5848b5677ec188607204fffc7c4
+L17B-ARM A round=1 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:39:28.463
+B-L17B-ENV variant=A round=1 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=0464d7bb690b6ccaf7135c7cccc19623 (unpatched module (git history f577236^)) ts=03:39:28.590
+B-L17B-LOAD llama31-8b model loaded + the A wrapper applied manually ts=03:39:30.081
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:39:30.089
+B-L17B-RESULT variant=A round=1 walls_ms=['18.39', '17.58', '18.77', '17.35', '18.29'] median=18.29 min=17.35 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:39:34.637
+B-L17B-DONE variant=A round=1 ts=03:39:34.637
+L17B-ARM B round=1 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:39:35.460
+B-L17B-ENV variant=B round=1 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=<absent>) ts=03:39:35.610
+B-L17B-LOAD llama31-8b model loaded + the B wrapper applied manually ts=03:39:37.051
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:39:37.060
+B-L17B-RESULT variant=B round=1 walls_ms=['18.37', '18.86', '18.84', '18.46', '18.40'] median=18.46 min=18.37 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:39:41.548
+B-L17B-DONE variant=B round=1 ts=03:39:41.548
+L17B-ARM C round=1 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:39:42.386
+B-L17B-ENV variant=C round=1 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=1) ts=03:39:42.535
+B-L17B-LOAD llama31-8b model loaded + the C wrapper applied manually ts=03:39:43.944
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:39:43.953
+B-L17B-RESULT variant=C round=1 walls_ms=['18.57', '18.46', '18.47', '18.60', '18.59'] median=18.57 min=18.46 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:39:48.449
+B-L17B-DONE variant=C round=1 ts=03:39:48.449
+L17B-ARM B round=2 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:39:49.286
+B-L17B-ENV variant=B round=2 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=<absent>) ts=03:39:49.413
+B-L17B-LOAD llama31-8b model loaded + the B wrapper applied manually ts=03:39:50.843
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:39:50.852
+B-L17B-RESULT variant=B round=2 walls_ms=['18.39', '18.51', '18.52', '18.38', '18.69'] median=18.51 min=18.38 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:39:55.354
+B-L17B-DONE variant=B round=2 ts=03:39:55.354
+L17B-ARM C round=2 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:39:56.189
+B-L17B-ENV variant=C round=2 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=1) ts=03:39:56.316
+B-L17B-LOAD llama31-8b model loaded + the C wrapper applied manually ts=03:39:57.755
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:39:57.764
+B-L17B-RESULT variant=C round=2 walls_ms=['19.00', '18.44', '18.94', '18.45', '18.50'] median=18.50 min=18.44 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:40:02.268
+B-L17B-DONE variant=C round=2 ts=03:40:02.268
+L17B-ARM A round=2 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:40:03.098
+B-L17B-ENV variant=A round=2 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=0464d7bb690b6ccaf7135c7cccc19623 (unpatched module (git history f577236^)) ts=03:40:03.225
+B-L17B-LOAD llama31-8b model loaded + the A wrapper applied manually ts=03:40:04.633
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:40:04.642
+B-L17B-RESULT variant=A round=2 walls_ms=['18.38', '18.36', '18.35', '18.40', '18.60'] median=18.38 min=18.35 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:40:09.157
+B-L17B-DONE variant=A round=2 ts=03:40:09.157
+L17B-ARM C round=3 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:40:09.999
+B-L17B-ENV variant=C round=3 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=1) ts=03:40:10.140
+B-L17B-LOAD llama31-8b model loaded + the C wrapper applied manually ts=03:40:11.522
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:40:11.530
+B-L17B-RESULT variant=C round=3 walls_ms=['18.47', '18.49', '18.66', '18.95', '18.90'] median=18.66 min=18.47 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:40:16.049
+B-L17B-DONE variant=C round=3 ts=03:40:16.049
+L17B-ARM A round=3 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:40:16.876
+B-L17B-ENV variant=A round=3 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=0464d7bb690b6ccaf7135c7cccc19623 (unpatched module (git history f577236^)) ts=03:40:17.003
+B-L17B-LOAD llama31-8b model loaded + the A wrapper applied manually ts=03:40:18.449
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:40:18.457
+B-L17B-RESULT variant=A round=3 walls_ms=['18.83', '18.33', '18.98', '18.45', '18.40'] median=18.45 min=18.33 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:40:22.986
+B-L17B-DONE variant=A round=3 ts=03:40:22.987
+L17B-ARM B round=3 rc=0
+B-L17B-READS PRE-REGISTERED: flag-on slower than BOTH other arms by more than that round's own spread = the flag branch itself is the cost and the fix must come out of the per-call path (a code read at the wrapper first); flag-off differs from unpatched = the install carries a cost independent of the flag, and the read moves to the patch site. NO speed sentence beyond the paired deltas and no percentage against the anchor. ts=03:40:23.825
+B-L17B-ENV variant=B round=3 venv=<HOME>/.venvs/mlx-rocm-p13 mlx=0.32.3.dev20261218+f9619866 mlx-lm=0.32.2 so_md5=7d405d81a21a00659cf1dc50689459d8 tool_md5=75a3458e19f35c9bbfd700dd9e17c7a2 module_md5=7d57c5848b5677ec188607204fffc7c4 (patched module, flag=<absent>) ts=03:40:23.953
+B-L17B-LOAD llama31-8b model loaded + the B wrapper applied manually ts=03:40:25.368
+B-L17B-PROMPT prefill_tokens=1022 (the decode leg only; the prefill builds the cache, outside the timed region) ts=03:40:25.376
+B-L17B-RESULT variant=B round=3 walls_ms=['18.42', '18.46', '18.42', '18.98', '18.56'] median=18.46 min=18.42 (n=5, the med5 class) stream_sha=cdf16f3eb80dcb59 (all three arms must match) ts=03:40:29.914
+B-L17B-DONE variant=B round=3 ts=03:40:29.914
+L17B-DONE 03:40:30
