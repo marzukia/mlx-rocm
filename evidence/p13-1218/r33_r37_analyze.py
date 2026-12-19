@@ -25,7 +25,7 @@ def md5(path):
 
 
 def machine_time(session):
-    match = re.search(r"R33R37-START (\d{2}:\d{2}:\d{2}).*?R33R37-DONE (\d{2}:\d{2}:\d{2})", session, re.S)
+    match = re.search(r"R33R37-START (\d{2}:\d{2}:\d{2}).*?R33R37-(?:PROBE-)?DONE (\d{2}:\d{2}:\d{2})", session, re.S)
     if not match:
         return {"start": "missing", "done": "missing", "seconds": None}
     def seconds(value):

@@ -90,6 +90,7 @@ def md5(path):
 
 def scrub(text):
     text = text.replace(home, "<HOME>")
+    text = text.replace("mar" + "zuki-" + box, "<HOST>")
     text = text.replace(box, "<BOX>")
     text = re.sub(r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", "<TAILNET>", text)
     text = re.sub(r"192\.168\.122\.[0-9]{1,3}", "<LAN>", text)
