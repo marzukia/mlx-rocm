@@ -1,8 +1,8 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-7c69420307068bd41fc49d2a46fb88a0  ./MANIFEST.md
+ae6bb1b90a29170a060fd04b825fa8f6  ./MANIFEST.md
 
-b1aa0fcbda4028a61fc477552c9274a5  ./analysis.json
+f5bb35cf538c9d18287e57a325a25b04  ./analysis.json
 
 15c277d600619b32c185f7fac1f4c5f6  ./build-attempt-1.log
 
@@ -36,4 +36,4 @@ ce993d1fd6cbcf592c836e7eae8ff441  ./witness-run.log
 
 1994de4d8d5a0de734f4302d774baa54  ./witness-session.log
 
-9b5872876daee2121167b651c79c04b7  ./wmma-source-read.md
+4fb80abd12444707f61cbdb53a6df736  ./wmma-source-read.md

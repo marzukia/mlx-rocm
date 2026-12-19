@@ -21,7 +21,7 @@
 
 ## Cloudy’s launch arithmetic
 
-Cloudy’s 22:43Z ruling states: pipe runs 1.54 GF/s per launch-row versus the exact WMMA kernel at 1.12 at 420 (411.8 ms / 203.6 ms per 125 launches from r39c). The exact kernel is only approximately 27% slower per launch, not 2.3x. This arithmetic is carried verbatim from the ruling; no new profiled arm was run for this read.
+SUPERSEDED BY R46 23:00Z; see evidence/p13-1218/r46-correction/analysis.json. The earlier arithmetic is retained only as history in the changelog.
 
 ## Disposition
 

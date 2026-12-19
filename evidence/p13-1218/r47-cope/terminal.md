@@ -1,0 +1,9 @@
+# R47 and COPE-CHECK terminal
+
+- R47 leg A completed four prefill-only arms with rc=0 in 27 s. Every arm has token_count=0 and path_gate=PASS. Same-form cross-build ratios are exact420/pipe420=3.507369371293889 and exact978/pipe978=3.721071225028674; they are not route-only ratios.
+- R47 WMMA efficiency inventory is banked. The static LDS estimate is 56 KiB per 64x128 block, one block per 64 KiB CU. Eliminating shared output staging gives 24 KiB and a predicted 2x occupancy multiplier; it is PREDICTED_2X_NOT_MEASURED.
+- COPE leg B used the production 948ec28b wheel with the accepted harness/run.py protocol. It completed rc=0 with GATES PASS, gate1 2/2, and gate3 10/10 with five image skips. Gate2 prefill is 5596.66 tok/s and decode is 72.68 tok/s. Parsed route counters show cold pin_first=4 plus pipe=121 and warm pipe=125, with WMMA=0 at M=977. The graded production face is BF16 pipe; the prediction closes.
+- COPE leg C used one wheel, 94b01932, libmlx MD5 c23b6b484fece64dff1b337cc622a796. Exact 419 completed rc=0 with median 251.7409085 ms. The first pipe 419 attempt stopped at PATH_GATE with rc=2 because the probe popped R47_WMMA_KNOB=0 and left WMMA enabled. The corrected retry completed rc=0 with median 72.4955615 ms. Exact/pipe ratio is 3.472500982008395 on the same wheel.
+- COPE leg D completed the cache-zero cold-pipe arm with rc=0. Median wall is 130.825204 ms versus 72.4955615 ms warm pipe, ratio 1.8045960510285861. Hits=0, inserts=0, evictions=0, effective_cap=0. Profiled rows/ms is NOT_MEASURED, so the wall result does not by itself decide the profiler-artifact read.
+- COPE leg E file fixes are applied: the R45 27% cells point to the R46 correction, the R45 WMMA and old R38 rows carry supersession pointers, the R41 pair names both wheels, and the changelog records engine-vs-own-pin stream gates and lane-instrumentation bands.
+- No board or PR was made. Raw records, logs, analyses, scripts, and manifests are in this bank.

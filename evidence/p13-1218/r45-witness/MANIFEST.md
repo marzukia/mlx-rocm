@@ -2,7 +2,7 @@
 
 # Content-only scrub; raw remote witnesses remain on the lane box.
 
-b1aa0fcbda4028a61fc477552c9274a5  analysis.json
+f5bb35cf538c9d18287e57a325a25b04  analysis.json
 
 15c277d600619b32c185f7fac1f4c5f6  build-attempt-1.log
 
@@ -36,4 +36,4 @@ ce993d1fd6cbcf592c836e7eae8ff441  witness-run.log
 
 1994de4d8d5a0de734f4302d774baa54  witness-session.log
 
-9b5872876daee2121167b651c79c04b7  wmma-source-read.md
+4fb80abd12444707f61cbdb53a6df736  wmma-source-read.md

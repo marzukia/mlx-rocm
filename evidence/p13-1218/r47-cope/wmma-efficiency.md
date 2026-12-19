@@ -1,0 +1,8 @@
+# WMMA efficiency inventory
+
+- Source: `qmm_wmma_kernel.hip:44-168` and the launch site at `qmm.hip:4021-4123` in the current branch.
+- Tile shape: WM=16, WN=16, WK=16, MT=4, NT=2, NWARP=4. Each block covers BM=64 token rows and BN=128 columns; BK=64 is one quantization group. The launch uses 128 threads (four warps) and grid `((Mrun+63)/64, (N+127)/128, 1)`.
+- The 64-wide group loop gathers activation rows into shared `sX`, dequantizes packed weights into shared `sB`, synchronizes, performs float WMMA accumulation, stages output in shared `sC`, and copies to global memory. Tail rows are zero-filled and output-guarded.
+- Static shared-memory estimate per block with BF16/FP16 data: `sX=8 KiB`, `sB=16 KiB`, `sC=32 KiB`, total 56 KiB. The lane build reports 32 CUs and 64 KiB LDS per CU. LDS alone therefore permits one 128-thread block per CU: 32 resident blocks, 4096 threads, 128 warps across the card. This is a static estimate, not a profiler occupancy measurement; register limits can reduce it.
+- Cheapest single structural lever for the option-1 price list: eliminate shared output staging `sC` and store WMMA fragments directly to global memory. The remaining `sX+sB` estimate is 24 KiB, allowing two blocks per 64 KiB CU instead of one. Predicted multiplier: 2x from LDS occupancy, with the same 32-CU assumption. This is `PREDICTED_2X_NOT_MEASURED`; register pressure and the actual kernel schedule must be measured before it becomes a campaign claim.
+- No engine change or card run was made for this inventory. Rocprofv2 is unsupported on this NAVI4x class, so no occupancy claim is presented as profiler-verified.

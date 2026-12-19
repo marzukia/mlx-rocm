@@ -150,3 +150,15 @@
 - Top manifest: doer-verified 1483 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3625 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R46 measurement files: 28; the staged git ls-files count closes the bank.
+
+
+## R47 and COPE-CHECK bank
+
+- R47 leg A completed four prefill-only arms with rc=0 in 27 s. Same-form cross-build ratios are 3.507369371293889 at 420 and 3.721071225028674 at 978; path gates pass and token_count=0.
+- COPE leg B used production wheel 948ec28b with harness/run.py. GATES PASS; parsed graded route counters are cold pin_first=4 plus pipe=121 and warm pipe=125, WMMA=0 at M=977. The graded production face is BF16 pipe.
+- COPE legs C/D used one wheel 94b01932. The first pipe 419 attempt stopped at PATH_GATE with rc=2 because the probe popped R47_WMMA_KNOB=0; the corrected retry and cold-pipe arm completed rc=0. Exact/pipe ratio=3.472500982008395; cold/warm pipe ratio=1.8045960510285861. Profiled rows/ms is NOT_MEASURED.
+- The WMMA efficiency inventory predicts a 2x LDS-occupancy multiplier from eliminating shared output staging; it is PREDICTED_2X_NOT_MEASURED.
+- COPE leg E file fixes and governance labels are applied. No board or PR was made.
+- Top manifest: doer-verified 1657 entries; final md5sum verification is recorded after this commit.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3761 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R47/COPE files: 174; the staged git ls-files count closes the bank.
