@@ -1,12 +1,12 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-61b825bcb812e6167ef4a9537a736166  ./MANIFEST.md
+134b0ec6f342e67e60562607562e3617  ./MANIFEST.md
 
 24e53a128e0f5f29c90182f7cc7029c0  ./diagnostic-analysis.json
 
 d088000930ecbf5fe8af1039f2fd6e58  ./m419-algorithm-read.md
 
-2a703be9eccb60d4ae5ce9f6b4af45a4  ./op-card.md
+003d83adfae0f1a6c6d1ced74f3052a4  ./op-card.md
 
 176981422c3aac083cb036104eaa947c  ./production-evidence.json
 

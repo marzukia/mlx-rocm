@@ -1,5 +1,6 @@
 # Operator decision card — R45 diagnostics
 
+- Status: SUPERSEDED BY CLOUDY R45 RULING 22:43Z; Cloudy delivers the decision.
 - Decision requested: choose the next structural lane; no engine change has been made.
 - The graded 978 face is predicted to ride BF16 pipe, not true-quantized arithmetic. A true-quantized witness at 978 is still absent.
 - At 419, old fused WMMA has CPU-f64 mean_abs 0.05660729498283299; corrected pipe has 0.06546096856297538, a 15.6405% higher error. Dequant-disabled QMV has 0.039672200351152105 and is the most accurate 419 path measured.

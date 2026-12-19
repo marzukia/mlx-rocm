@@ -1,0 +1,92 @@
+{
+  "board": "NOT_RUN",
+  "build": {
+    "attempt_1": {
+      "cause": "DISK_QUOTA_EXCEEDED_IN_TMP",
+      "done": "2026-12-19T22:49:07Z",
+      "rc": 1,
+      "start": "2026-12-19T22:49:05Z"
+    },
+    "attempt_2": {
+      "done": "2026-12-19T22:52:19Z",
+      "rc": 0,
+      "start": "2026-12-19T22:49:18Z",
+      "tmpdir": "/var/tmp"
+    },
+    "engine_commit": "f13f9537b2bd58cb8bf9b22db2ebf9019da9e749",
+    "libmlx_so_md5": "f295518bf378d017a73df1bf51e6d547",
+    "parent_of": "874711fc10fcac9c7cafbfee86ac9c91ce610a3a",
+    "wheel_version": "0.32.3.dev20261219+f13f9537"
+  },
+  "cloudy_labels": {
+    "launch_arithmetic": "PIPE 1.54 GF/s PER LAUNCH-ROW; EXACT WMMA 1.12 AT 420; 411.8 ms / 203.6 ms PER 125 LAUNCHES; EXACT KERNEL APPROXIMATELY 27% SLOWER PER LAUNCH, NOT 2.3x",
+    "memory_constraint": "9-12 GB VERSUS 8.11 GiB CACHE CAP",
+    "pipe_dtype": "BF16_BECAUSE_ACTIVATIONS_ARE_BF16",
+    "production_978": "BF16_PIPE",
+    "qmv": "CLOSED_AS_A_SPEED_ROUTE_ACCURACY_ONLY_CURIOSITY_PARKED"
+  },
+  "engine_change": "NONE",
+  "numerical_comparison": {
+    "banked_pipe_vs_f64": {
+      "fraction_abs_gt_1e-2": 0.963131797824696,
+      "max_abs": 0.8331600121880456,
+      "mean_abs": 0.10216368153559285
+    },
+    "reference": {
+      "md5": "8677933b23a3fedf3bcc626718948f3b",
+      "path": "evidence/p13-1218/r42-arbiter/final-arm978-reference_f64.npy"
+    },
+    "witness_vs_banked_pipe": {
+      "fraction_abs_gt_1e-2": 0.0,
+      "max_abs": 0.0,
+      "mean_abs": 0.0
+    },
+    "witness_vs_f64": {
+      "fraction_abs_gt_1e-2": 0.963131797824696,
+      "max_abs": 0.8331600121880456,
+      "mean_abs": 0.10216368153559285
+    }
+  },
+  "op_card_status": "SUPERSEDED_BY_CLOUDY_R45_RULING",
+  "path_gate": "TRUE_ARITHMETIC_978_NOT_REACHED",
+  "pre_registered_reads": {
+    "at_least_1_5x_slower": "NOT_EVALUABLE_NO_TRUE_ARITHMETIC_AT_978",
+    "same_class": "NOT_EVALUABLE_NO_TRUE_ARITHMETIC_AT_978"
+  },
+  "ruling": {
+    "at": "9888100",
+    "id": "R45",
+    "sent_datetime": "2026-12-19T22:43:28.902Z",
+    "status": "ACCEPTED_WITH_ORDERED_FOLLOW_UP"
+  },
+  "witness": {
+    "complete": true,
+    "done": "2026-12-19T22:53:06Z",
+    "label": "R45_TRUE_ARITHMETIC_978_WITNESS",
+    "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "max_tokens": 8,
+    "measured_reps": 3,
+    "measurement_complete": true,
+    "path_counts": {
+      "gemm:pipe": 125,
+      "qmm:DEQUANT": 125,
+      "qmm:DEQUANT-EMM": 125,
+      "qmm:PREFILL-SELECT": 125,
+      "qmm:QMV": 1152
+    },
+    "rc": 0,
+    "speed_claim": "DIAGNOSTIC_ONLY_NOT_GRADED",
+    "stream_sha": "adc48af7fc0a03dc",
+    "wall_ms": {
+      "max": 245.296927,
+      "median": 241.462182,
+      "min": 231.237745,
+      "values": [
+        231.237745,
+        241.462182,
+        245.296927
+      ]
+    },
+    "warmups": 2
+  }
+}

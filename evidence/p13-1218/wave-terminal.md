@@ -115,3 +115,15 @@
 - Top manifest: doer-verified 1430 entries, 1430 OK, 0 failed, 0 absent; cloudy-verified not claimed for this wave.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3572 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R45 files: 16; the staged git ls-files count closes the bank.
+
+
+## R45 follow-up 978 witness and WMMA source read
+
+- Cloudy’s 22:43Z R45 ruling accepted the diagnostics and ordered the pre-guard f13f953 witness, the WMMA source read, and supersession of the R45 op card.
+- The parent build completed on the TMPDIR=/var/tmp retry. The 978 run completed three measured reps with rc=0, but PATH GATE is TRUE_ARITHMETIC_978_NOT_REACHED: the parent still selects PREFILL-SELECT plus BF16 pipe.
+- Median diagnostic wall is 241.462182 ms per eight tokens. The witness is bit-identical to the banked pipe arm; CPU-f64 mean_abs=0.10216368153559285 and max_abs=0.8331600121880456. Both pre-registered reads are NOT_EVALUABLE_NO_TRUE_ARITHMETIC_AT_978.
+- Cloudy’s launch arithmetic is banked verbatim in the changelog and wmma-source-read.md: pipe 1.54 GF/s per launch-row versus exact WMMA 1.12 at 420, approximately 27% slower per launch rather than 2.3x.
+- The R45 op card remains banked and is marked SUPERSEDED BY CLOUDY’S RULING. No engine change, multi-length board, PR, merge, or additional percentage is made.
+- Top manifest: doer-verified 1450 entries; final md5sum verification is recorded after this commit.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3592 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R45 follow-up files: 20; the staged git ls-files count closes the bank.

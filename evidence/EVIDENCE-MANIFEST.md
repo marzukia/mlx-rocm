@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-21e76a051d77fb096ba196950e7e7356  ./p13-1218/wave-terminal.md
+e9a76a2d46769f4a5350f105f1bffb79  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1485,11 +1485,11 @@ e95d328c14aed4200aa998d2ea078331  ./p13-1218/r44-c18/wmma-logits_arm420.npy
 897316929176464ebc9ad085f31e7284  ./p13-1218/r44-c18/wmma-rc
 5059427c46cef04327d73dcc14d25d1f  ./p13-1218/r44-c18/wmma-round1.json
 ae142d70c3ce70657d6bf66b2491f13e  ./p13-1218/r44-c18/wmma-run.log
-d8f416f185cdef44ce172243c3a94fd5  ./p13-1218/r45-diagnostics/EVIDENCE-MANIFEST.md
-61b825bcb812e6167ef4a9537a736166  ./p13-1218/r45-diagnostics/MANIFEST.md
+f1b33f45842a71e5ba3e0d46dd65d53d  ./p13-1218/r45-diagnostics/EVIDENCE-MANIFEST.md
+134b0ec6f342e67e60562607562e3617  ./p13-1218/r45-diagnostics/MANIFEST.md
 24e53a128e0f5f29c90182f7cc7029c0  ./p13-1218/r45-diagnostics/diagnostic-analysis.json
 d088000930ecbf5fe8af1039f2fd6e58  ./p13-1218/r45-diagnostics/m419-algorithm-read.md
-2a703be9eccb60d4ae5ce9f6b4af45a4  ./p13-1218/r45-diagnostics/op-card.md
+003d83adfae0f1a6c6d1ced74f3052a4  ./p13-1218/r45-diagnostics/op-card.md
 176981422c3aac083cb036104eaa947c  ./p13-1218/r45-diagnostics/production-evidence.json
 d9b43448d8c84ca128bbfcb21aec5340  ./p13-1218/r45-diagnostics/production-selector-read.md
 6b10090bdbb0046da50fdebb5399d96a  ./p13-1218/r45-diagnostics/qmv-screen-probe.json
@@ -1501,3 +1501,23 @@ de73da4595b66f1c7f4ab25d8bf0e0c0  ./p13-1218/r45-diagnostics/qmv-screen-run.log
 87e00413e260ac7c6079a13c2e459bda  ./p13-1218/r45-diagnostics/run-ledger.json
 4e3b4e839dbd180eeaacac3b64e8451e  ./p13-1218/r45-diagnostics/screen-analysis.json
 ada94acb692cc0ae6ffead55d0305156  ./p13-1218/r45-diagnostics/terminal.md
+cb1fafa819a02cb393ebcaf2dfe03401  ./p13-1218/r45-witness/EVIDENCE-MANIFEST.md
+7c69420307068bd41fc49d2a46fb88a0  ./p13-1218/r45-witness/MANIFEST.md
+b1aa0fcbda4028a61fc477552c9274a5  ./p13-1218/r45-witness/analysis.json
+15c277d600619b32c185f7fac1f4c5f6  ./p13-1218/r45-witness/build-attempt-1.log
+015393dccf71ff0a09c0ad7326dbd069  ./p13-1218/r45-witness/build-attempt-2.log
+cab3a3053b9e79c8f3f2afca29ee5312  ./p13-1218/r45-witness/cloudy-ruling.txt
+017fb0821f57baed6956b25127189e0e  ./p13-1218/r45-witness/r45_witness_probe.py
+70e0ef4cdca3c2e4748cc5267ad00997  ./p13-1218/r45-witness/r45_witness_run.sh
+5c06b6b8e956eeb2e5228d95a65732f9  ./p13-1218/r45-witness/run-ledger.json
+51709ce7687b0607c05eb37f72c4f5f9  ./p13-1218/r45-witness/terminal.md
+c92678fa167b38a6e8cf18bead68ee79  ./p13-1218/r45-witness/witness-arm978-rep0.json
+57d33b0125092005ee556507874f04c1  ./p13-1218/r45-witness/witness-arm978-rep1.json
+76eee96befcb99baaa00c288aa69515c  ./p13-1218/r45-witness/witness-arm978-rep2.json
+bc81b215cbec7ce10a3247659214f48d  ./p13-1218/r45-witness/witness-logits_arm978.npy
+b486dbffdab78d44b7864c26a3644d71  ./p13-1218/r45-witness/witness-probe.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r45-witness/witness-rc
+799b786b243abf655e12d636277a8eb5  ./p13-1218/r45-witness/witness-round1.json
+ce993d1fd6cbcf592c836e7eae8ff441  ./p13-1218/r45-witness/witness-run.log
+1994de4d8d5a0de734f4302d774baa54  ./p13-1218/r45-witness/witness-session.log
+9b5872876daee2121167b651c79c04b7  ./p13-1218/r45-witness/wmma-source-read.md
