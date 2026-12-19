@@ -32,15 +32,19 @@ paired deltas and no percentage against the anchor.
 usage: lpxprint.py <model_id> <model_src> <ARM: REF|FIX> <dot_out>
 """
 
-import os, sys, time, hashlib
+import hashlib
+import os
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import mlx.core as mx
-from mlx_lm.generate import generate_step
 import importlib.metadata as _md
+
+import mlx.core as mx
+import run as R
+from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):

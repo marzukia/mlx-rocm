@@ -7,13 +7,15 @@ stored pin and the d0af30e battery stream - the discriminator:
 stale-pin vs our-build-moved-words (defect A), old-build-already-broke
 vs our-change-broke (defect B)."""
 
-import json, sys, os
 import importlib.metadata as m
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
-import run as R
 import mlx_lm
+import run as R
 
 model, tok, md = R.load_engine("models/gemma-4-e4b-it-4bit")
 text = (R.BATTERY / "identity_prompt.txt").read_text()

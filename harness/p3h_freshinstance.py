@@ -42,19 +42,23 @@ identification (the allocator vs the backend/hipblaslt handles),
 brought as a design before it runs.
 No "state" as an answer, no machine framing."""
 
-import os, sys, time, json, functools
+import functools
+import json
+import os
+import sys
+import time
 
 os.chdir(os.environ.get("P3H_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import (
+    DEFAULT_QUANTIZED_KV_START,
     generate_step,
+    generation_stream,
     greedy_sampler,
     make_prompt_cache,
     maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START,
-    generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"

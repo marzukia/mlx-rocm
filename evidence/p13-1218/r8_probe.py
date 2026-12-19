@@ -41,13 +41,16 @@ ARM2 comparison cadence excludes the record iteration (i=0, a different
 workload: the capture + the record eval + the end_record).
 """
 
-import os, sys, time, hashlib
+import hashlib
+import os
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx.core import rocm as mr
 from mlx_lm.generate import make_prompt_cache
 

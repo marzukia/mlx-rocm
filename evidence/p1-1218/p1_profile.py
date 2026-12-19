@@ -20,13 +20,15 @@ The ceiling (the library-chained route, the section-9 bit-identical class):
   ceiling = W / wall_new.
 The A2 instrument is on (the standing record)."""
 
-import os, sys, time
+import os
+import sys
+import time
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
 import numpy as np
+import run as R
 from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"

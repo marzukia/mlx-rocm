@@ -6,7 +6,10 @@ the dequant and the casts pre-computed and evaluated (both arms pay the
 same zero dequant cost - the steady-state production state, the W1 cache).
 3 warm + 3 timed, interleaved."""
 
-import sys, time, statistics
+import statistics
+import sys
+import time
+
 import mlx.core as mx
 
 N, K, G = 3072, 8192, 64

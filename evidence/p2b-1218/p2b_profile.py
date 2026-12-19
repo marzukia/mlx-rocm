@@ -16,12 +16,14 @@ the 8x8-decode warmup vs the reconstruction's 2x512 + the 8x1-decode) - a
 named mechanism, not 'state'; if it stays at ~149, the delta is elsewhere
 (the next candidates: the gate1's pin comparison, the driver's overhead)."""
 
-import os, sys, time
+import os
+import sys
+import time
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)

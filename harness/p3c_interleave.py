@@ -40,14 +40,14 @@ import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import (
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
     greedy_sampler,
     make_prompt_cache,
     maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START,
-    generation_stream,
 )
 
 # the wheel's counter BSS offsets (the db23de31 wheel, verified against

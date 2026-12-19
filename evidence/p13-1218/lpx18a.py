@@ -22,14 +22,20 @@ NO PR, NO battery, NO mistral re-run until the cloudy ruling.
 usage: lpx18a.py <model_id> <model_src> <pairs>
 """
 
-import os, sys, time, hashlib, subprocess, re as _re
+import hashlib
+import os
+import re as _re
+import subprocess
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import mlx.core as mx
 import importlib.metadata as _md
+
+import mlx.core as mx
+import run as R
 
 
 def B(tag, msg):

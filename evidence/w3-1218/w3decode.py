@@ -11,13 +11,15 @@ softmax, copies, elementwise). All medians of 3 clean runs, no profiler.
 The probe total vs the battery decode wall (the offset named, the 12-17
 discipline)."""
 
-import os, sys, time
+import os
+import sys
+import time
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
 import numpy as np
+import run as R
 from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"

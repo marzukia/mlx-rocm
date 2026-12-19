@@ -9,7 +9,9 @@ dedicated per-call), the coverage (the FULL arm, the DEFECT 1 fix).
 usage: r12_analyze.py <arm-dir> [attempt]
 """
 
-import os, re, sys
+import os
+import re
+import sys
 
 D = sys.argv[1]
 ATT = sys.argv[2] if len(sys.argv) > 2 else "1"

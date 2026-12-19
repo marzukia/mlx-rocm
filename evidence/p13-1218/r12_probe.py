@@ -63,19 +63,23 @@ usage: r12_probe.py <model> <prompt> <MODE> [CLASS]
 MODE in REF | PERCLASS | EXCLUDE | DUMMY | FULL; CLASS in the 11-class set.
 """
 
-import os, sys, time, hashlib, re
-from datetime import datetime, timezone
+import hashlib
+import os
+import re
+import sys
+import time
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
 import mlx.nn as nn
-from mlx.core import rocm as mr
-from mlx_lm.generate import make_prompt_cache
 import mlx_lm.models.phi3 as _phi3
 import mlx_lm.models.rope_utils as _ru
+import run as R
+from mlx.core import rocm as mr
+from mlx_lm.generate import make_prompt_cache
 
 N_STEPS = 30
 DOT_STEPS = 5

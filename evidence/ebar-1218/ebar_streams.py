@@ -5,8 +5,10 @@ identity_run path. Captures the stream on the CURRENT wheel (the fa1459c
 11:49 build when launched by ebar_run.sh) for the diff against the
 d0af30e battery streams (banked at reports/w1bat-1218/*.json)."""
 
-import json, sys, os
 import importlib.metadata as m
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")

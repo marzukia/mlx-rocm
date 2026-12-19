@@ -4,8 +4,11 @@
 discriminator: the streams are diffed (the no-GPU record step) against
 the d0af30e round-1 + round-2 streams and the stored pin."""
 
-import json, sys, os, hashlib
+import hashlib
 import importlib.metadata as m
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")

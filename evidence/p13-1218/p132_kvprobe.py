@@ -14,7 +14,8 @@ residuals printed): N slice-writes into the pre-allocated buffer
 (cycling the 256 slots), the wall = the eval of the chain.
 """
 
-import os, time
+import os
+import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx

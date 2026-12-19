@@ -15,13 +15,17 @@ the eval wall). The op count is expected constant per step (the same
 graph shape every decode step).
 """
 
-import os, sys, time, hashlib, re
+import hashlib
+import os
+import re
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import make_prompt_cache
 
 model_src = sys.argv[1]

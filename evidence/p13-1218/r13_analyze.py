@@ -12,7 +12,9 @@ are compared).
 usage: r13_analyze.py <noc-arm-dir> <a7-dir> [a7-attempt] [noc-attempt]
 """
 
-import os, re, sys
+import os
+import re
+import sys
 
 NOC_D = sys.argv[1]
 A7_D = sys.argv[2]

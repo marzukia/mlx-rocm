@@ -27,17 +27,22 @@ the cloudy ruling.
 usage: lpx17a.py <model_id> <model_src> <ARM: REF|FIX> <dot_out>
 """
 
-import os, sys, time, hashlib, subprocess
+import hashlib
+import os
+import subprocess
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import mlx.core as mx
-from mlx_lm.generate import generate_step
 import importlib.metadata as _md
 import re as _re
 from collections import Counter as _Counter
+
+import mlx.core as mx
+import run as R
+from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):

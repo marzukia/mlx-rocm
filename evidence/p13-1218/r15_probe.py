@@ -23,15 +23,18 @@ manifest either way. NO SPEED SENTENCE (the standing instrument rule).
 usage: r15_probe.py <model> <prompt> <ARM>
 """
 
-import os, sys, time, hashlib
+import hashlib
+import os
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import numpy as np
-import mlx.core as mx
 import f32_logits as F32
+import mlx.core as mx
+import numpy as np
+import run as R
 
 N_PREFILL = 10
 N_DECODE = 30

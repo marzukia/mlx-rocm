@@ -6,7 +6,10 @@ memory rides the wheel's atexit dump ([rocm-alloc-stats] active_cache_peak).
 Serial by construction: one model load per process, the processes run one
 after another (no GPU overlap - the overlap-OOM precedent)."""
 
-import json, sys, os, time
+import json
+import os
+import sys
+import time
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")

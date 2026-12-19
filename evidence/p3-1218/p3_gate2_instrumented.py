@@ -35,15 +35,15 @@ import time
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, "harness"))
 os.chdir(root)
-import run as R
 import battery_driver as BD
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import (
+    DEFAULT_QUANTIZED_KV_START,
+    generation_stream,
     greedy_sampler,
     make_prompt_cache,
     maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START,
-    generation_stream,
 )
 
 model_id, model_src = "phi4-mini", "models/Phi-4-mini-instruct-q8full"

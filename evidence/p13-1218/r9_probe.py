@@ -54,19 +54,23 @@ THE EXPECTED (his item 5): the matmul / attention / rest shares of our
 bucket that failed to reconcile twice tonight).
 """
 
-import os, sys, time, hashlib, re
+import hashlib
+import os
+import re
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
-from mlx.core import rocm as mr
 import mlx.nn as nn
-from mlx_lm.generate import make_prompt_cache
+import mlx_lm.models.activations as _act
 import mlx_lm.models.base as _base
 import mlx_lm.models.cache as _cache
-import mlx_lm.models.activations as _act
+import run as R
+from mlx.core import rocm as mr
+from mlx_lm.generate import make_prompt_cache
 
 _records = []  # (class, wall_s)
 _enabled = [False]

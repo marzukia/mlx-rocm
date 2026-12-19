@@ -24,12 +24,16 @@ THE PREFILL-LEG NUMBER RIDES THE S1 a2 RECORD (the control 170.70
 generation leg only, the same fix, the same regime). NO NEW PROBES
 beyond the per-measure memory triple (the evidence rule)."""
 
-import os, sys, time, json, functools
+import functools
+import json
+import os
+import sys
+import time
 
 os.chdir(os.environ.get("P3M_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
@@ -58,12 +62,12 @@ def full_n(n):
 
 def instrumented_region():
     from mlx_lm.generate import (
+        DEFAULT_QUANTIZED_KV_START,
         generate_step,
+        generation_stream,
         greedy_sampler,
         make_prompt_cache,
         maybe_quantize_kv_cache,
-        DEFAULT_QUANTIZED_KV_START,
-        generation_stream,
     )
 
     quantize_cache_fn = functools.partial(

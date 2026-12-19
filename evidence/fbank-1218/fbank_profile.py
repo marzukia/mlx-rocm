@@ -10,13 +10,15 @@ cycles (0 Q+K stage, 1 S GEMM, 2 S store + flush, 3 softmax, 4 rescale,
 (relative) is informative, the absolute is not (the dbg buffer
 accumulation is unstable: flat stretches, non-monotonic diffs)."""
 
-import os, sys, time
+import os
+import sys
+import time
 
 os.environ["FA_PROFILE"] = "1"
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)

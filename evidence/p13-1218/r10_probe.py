@@ -25,14 +25,18 @@ missing ops are large (matmul / attention), the shape flips and the
 attention / gemm shares move.
 """
 
-import os, sys, time, hashlib, re
-from datetime import datetime, timezone
+import hashlib
+import os
+import re
+import sys
+import time
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx.core import rocm as mr
 from mlx_lm.generate import make_prompt_cache
 

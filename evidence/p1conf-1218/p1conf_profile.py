@@ -9,12 +9,14 @@ warmups) move the wall from the profiled 143.8 toward the banked battery
 173.8 (the warmup-sequence state) or stay at 143.8 (the clock/thermal state,
 named from the samples)?"""
 
-import os, sys, time
+import os
+import sys
+import time
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"

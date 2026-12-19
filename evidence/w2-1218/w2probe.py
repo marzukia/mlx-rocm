@@ -14,7 +14,10 @@ class (the section-9 control) and the M=978 prefill class (the
 production-relevant pair)).
 The one number = the chaining wall / the materialize wall at M=978."""
 
-import sys, time, statistics
+import statistics
+import sys
+import time
+
 import mlx.core as mx
 import numpy as np
 

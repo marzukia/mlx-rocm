@@ -26,7 +26,8 @@ slope fit + the residuals printed):
     write unit: the 975-row prompt in the 256-step blocks)
 """
 
-import os, time
+import os
+import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx

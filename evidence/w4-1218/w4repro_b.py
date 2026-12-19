@@ -5,12 +5,14 @@ max_tokens=1024, the gate3 clean + answer_segment grading with the
 gauntlet's thinking cfg). One model per process (the battery discipline).
 argv: model_id model_src thinking_cfg"""
 
-import json, sys, os
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
-import run as R
 import mlx_lm
+import run as R
 
 model_id, model_src, thinking = sys.argv[1], sys.argv[2], sys.argv[3]
 scen = next(

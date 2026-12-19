@@ -44,13 +44,16 @@ different mechanism; the build-once capture/replay has never been run.
 The test answers, not the comment.
 """
 
-import os, sys, time, hashlib
+import hashlib
+import os
+import sys
+import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
 import mlx_lm
+import run as R
 
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
@@ -60,8 +63,8 @@ CAP = mode == "capture"
 mr = None
 if CAP:
     from mlx.core import (
-        rocm as mr,
-    )  # the binding is a submodule of mlx.core (init_rocm in mlx.cpp), not a top-level module
+        rocm as mr,  # the binding is a submodule of mlx.core (init_rocm in mlx.cpp), not a top-level module
+    )
 
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()
@@ -69,9 +72,9 @@ ids = R.encode(tok, text, chat=True)
 L = len(ids)
 print("P132-PROMPT-TOKS %d mode=%s" % (L, mode), flush=True)
 
-from mlx_lm.generate import (
+from mlx_lm.generate import (  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
     make_prompt_cache,
-)  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
+)
 
 cache = make_prompt_cache(model, max_kv_size=None)
 

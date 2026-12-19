@@ -31,19 +31,23 @@ usage: r14_probe.py <model> <prompt> <MODE> <run>
 MODE in CAP | REFINSTR
 """
 
-import os, sys, time, hashlib, re
+import hashlib
+import os
+import re
+import sys
+import time
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
-from collections import defaultdict, Counter
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
 import mlx.nn as nn
-from mlx.core import rocm as mr
-from mlx_lm.generate import make_prompt_cache
 import mlx_lm.models.phi3 as _phi3
 import mlx_lm.models.rope_utils as _ru
+import run as R
+from mlx.core import rocm as mr
+from mlx_lm.generate import make_prompt_cache
 
 N_PREFILL = 1
 mode = sys.argv[3]

@@ -14,7 +14,10 @@ instrument rule).
 usage: epref_driver.py <model_id> <model_src>
 """
 
-import sys, os, time, statistics
+import os
+import statistics
+import sys
+import time
 
 sys.path.insert(0, os.path.expanduser("~/mlx-rocm/harness"))
 os.chdir(os.path.expanduser("~/mlx-rocm"))

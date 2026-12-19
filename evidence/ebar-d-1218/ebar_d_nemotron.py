@@ -5,13 +5,15 @@ stream is diffed (the no-GPU record step) against the d0af30e battery
 s09 output (the banked gate3 row) - the discriminator:
 old-build-already-broke vs our-change-broke (defect B)."""
 
-import json, sys, os
 import importlib.metadata as m
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")
-import run as R
 import mlx_lm
+import run as R
 
 model, tok, md = R.load_engine("models/Nemotron-3.5-Bolt-E4B-4bit")
 scen = next(

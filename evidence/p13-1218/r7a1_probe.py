@@ -19,13 +19,17 @@ arena + the capture + the (d)+(e) fixes, 30 steps, the r5a8 class). The
 MLX_PURE_DEBUG=1 for the replay arm (the [cap] node count print).
 """
 
-import os, sys, time, hashlib, re
+import hashlib
+import os
+import re
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx.core import rocm as mr
 from mlx_lm.generate import make_prompt_cache
 

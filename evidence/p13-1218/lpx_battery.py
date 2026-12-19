@@ -23,15 +23,19 @@ NO SPEED SENTENCE (the standing instrument rule).
 usage: lpx_battery.py <model_id> <model_src>
 """
 
-import os, sys, time, hashlib
+import hashlib
+import os
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import mlx.core as mx
-from mlx_lm.generate import generate_step
 import importlib.metadata as _md
+
+import mlx.core as mx
+import run as R
+from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):

@@ -11,12 +11,15 @@ then subtracted per phase to republish our split with both columns
 (the reference-table class). No profiler, functional measurement,
 med3 of 3 clean runs for the wall, the count from the med run."""
 
-import os, sys, time, types
+import os
+import sys
+import time
+import types
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import generate_step
 
 # --- the op-creation counter (wrap the array-returning mx functions) ---

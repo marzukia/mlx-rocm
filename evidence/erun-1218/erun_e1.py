@@ -5,8 +5,11 @@ stream sha256 + the words-check state (match/mismatch vs the stored pin,
 the first-div position). Acceptance: 10/10 bit-identical AND matching
 the pin, else the face is UNJUDGED."""
 
-import json, sys, os, hashlib
+import hashlib
 import importlib.metadata as m
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")

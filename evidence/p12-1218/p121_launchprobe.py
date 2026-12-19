@@ -6,7 +6,9 @@
 # the same tensor, med3 each, wall time vs N. The slope = our
 # microseconds-per-launch, measured rather than inferred (kills the
 # "13 us each" arithmetic in favour of a measurement).
-import os, sys, time
+import os
+import sys
+import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx

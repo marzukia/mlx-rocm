@@ -5,7 +5,9 @@ harness gate1 path, the battery's load_engine). Two fresh identity runs
 for the determinism check; the idfull leg is the control (it matches the
 pin on the same build). The break content: pin[7] vs got[7], decoded."""
 
-import json, sys, os
+import json
+import os
+import sys
 
 sys.path.insert(0, "$HOME/mlx-rocm/harness")
 os.chdir("$HOME/mlx-rocm")

@@ -45,19 +45,24 @@ class (the P3f branch (a) mechanism, the queue/teardown cost),
 stated as such; the hunt goes to the per-op timing (the P5c split).
 No fourth arm, and no machine framing in the root-cause line."""
 
-import os, sys, time, json, functools, gc
+import functools
+import gc
+import json
+import os
+import sys
+import time
 
 os.chdir(os.environ.get("P3L_CWD", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
-import run as R
 import mlx.core as mx
+import run as R
 from mlx_lm.generate import (
+    DEFAULT_QUANTIZED_KV_START,
     generate_step,
+    generation_stream,
     greedy_sampler,
     make_prompt_cache,
     maybe_quantize_kv_cache,
-    DEFAULT_QUANTIZED_KV_START,
-    generation_stream,
 )
 
 model_src = "models/Phi-4-mini-instruct-q8full"

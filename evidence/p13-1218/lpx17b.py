@@ -25,15 +25,20 @@ anchor. NO PR, NO battery, NO mistral re-run until the cloudy ruling.
 usage: lpx17b.py <model_id> <model_src> <VARIANT: A|B|C> <ROUND: 1|2|3> <unpatched_module_path>
 """
 
-import os, sys, time, hashlib, importlib.util
+import hashlib
+import importlib.util
+import os
+import sys
+import time
 from datetime import datetime, timezone
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
-import run as R
-import mlx.core as mx
-from mlx_lm.generate import generate_step
 import importlib.metadata as _md
+
+import mlx.core as mx
+import run as R
+from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):

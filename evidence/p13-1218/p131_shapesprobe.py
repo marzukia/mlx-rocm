@@ -14,7 +14,8 @@
 # the slope fit + the residuals printed (the per-op at each N).
 # Deliverable: the per-class launch+execution cost, so the two halves of
 # the rest bucket get measured rather than subtracted.
-import os, time
+import os
+import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 import mlx.core as mx
