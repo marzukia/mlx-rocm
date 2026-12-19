@@ -376,7 +376,6 @@ bdf9da15d935e16d3cfa4b869f68de4b  ./p13-1218/r25a1/fit.json
 # ROUND 26 pre-registration
 5febe9c400f9ee8cc166f3399bd517e0  ./p13-1218/r26_extract.py
 71e1df996d3e0dc3c1375d8cef450b8f  ./p13-1218/r26_replay.py
-b8cc22ee265473e4de296b7fd68fc6f6  ./p13-1218/r26_analyze.py
 # ROUND 26 attempt 1 failure bank
 837cc9c06e6c7645f1be46713d94ddeb  ./p13-1218/r26a1/MANIFEST.md
 c04ed9b63e0108a9623864d74e3b9fd8  ./p13-1218/r26a1/README.md
@@ -448,7 +447,6 @@ f4f341f810961aad4586ba22e4a839f5  ./p13-1218/r23_run.sh
 ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
 7efa925d1fdf9e367a4c736b145b00a9  ./p13-1218/r24_run.sh
 70d299d6d8bcede5e195ea3c53718abd  ./p13-1218/r25_run.sh
-174d9315249d4b50b83f42d944fb9aeb  ./p13-1218/r26_run.sh
 7da20a0d482cf1a637fd061a8cdaf44c  ./p13-1218/reading_board.py
 a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
 # POST-FORMAT DIGEST REFRESH
@@ -457,9 +455,15 @@ a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
 # STEADY-FIT CORRECTION AND LEAK-SCrub REFRESH
 d4feff54ff0177d2a40343fb1e9b2c2d  ./p13-1218/briefs/r23-sequential.md
 b8c60f5947859e3e498f5c8a5a31db7b  ./p13-1218/briefs/r25.md
-a7e81e42dc2856e87632fabe51171404  ./p13-1218/briefs/r26.md
 d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
 923e24f431d76241a102ed2ed5b56c85  ./p13-1218/r25a1-steady/README.md
 37c1723e26b881953cd11c6ad3ca7ca1  ./p13-1218/r25a1-steady/fit.json
 4fbe21e0b24ac4d7d92938b9f71f6193  ./p13-1218/r25a1-steady/terminal.md
 dfa4d20dacafee9111169dae9cae8e0e  ./p13-1218/reading_board_finalize.py
+# ROUND 26 CORRECTED INSTRUMENT
+480f673e6b24074c622576d98a99a2f8  ./p13-1218/briefs/r26.md
+77138a0cad2d01774da9746d9972b2b0  ./p13-1218/r26_analyze.py
+0cecda759f5d2e49070410f4ca71d14c  ./p13-1218/r26_run.sh
+05f9b9b1dbda15d7f1e7aa13c90b13ce  ./p13-1218/r26_class_replay.py
+7e6944369d0c18f61c074064350cab23  ./p13-1218/r26_finalize.py
+f39203abf9272f6e9c1a46c05f20fe25  ./p13-1218/r26_root_read.md

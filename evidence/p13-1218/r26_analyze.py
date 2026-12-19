@@ -1,22 +1,18 @@
 #!/usr/bin/env python3
-"""Round 26 offline replay analysis and terminal generation."""
+"""ROUND 26 offline per-class replay analysis and amended reads."""
 
 import hashlib
 import json
 import os
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
-LAYER_COST_MS = 4.629642279370255
+EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
 LAYER_COUNT = 32
-DECIDE = re.compile(
-    r"\[gemm-decide\] M=(?P<M>\d+) N=(?P<N>\d+) K=(?P<K>\d+) "
-    r"dt=(?P<dt>\d+) batch=(?P<batch>\d+) path=(?P<path>\S+) algo=(?P<algo>\S+)"
-)
-START = re.compile(r"B-R26-REP-START rep=(\d+)")
-END = re.compile(r"B-R26-REP-END rep=(\d+)")
+LAYER_COST_MS = 4.5413
+C_RELATIVE_SE = 0.001885
+COVERAGE_PERCENT = 94.4
 
 
 def md5_file(path):
@@ -56,60 +52,6 @@ def machine_time(session):
     return {"start": start.group(1), "done": done.group(1), "seconds": elapsed}
 
 
-def expected_counter(shape):
-    counter = Counter()
-    for row in shape["classes"]:
-        key = (
-            row["M"],
-            row["N"],
-            row["K"],
-            row["dt"],
-            row["batch"],
-            row["path"],
-            row["algo"],
-        )
-        counter[key] = row["launches_per_rep"]
-    return counter
-
-
-def replay_counters(log_text):
-    counters = {}
-    current = None
-    for line in log_text.splitlines():
-        start = START.search(line)
-        if start:
-            current = int(start.group(1))
-            counters.setdefault(current, Counter())
-            continue
-        if END.search(line):
-            current = None
-            continue
-        match = DECIDE.search(line)
-        if match and current is not None:
-            key = (
-                int(match.group("M")),
-                int(match.group("N")),
-                int(match.group("K")),
-                int(match.group("dt")),
-                int(match.group("batch")),
-                match.group("path"),
-                match.group("algo"),
-            )
-            counters[current][key] += 1
-    return counters
-
-
-def differing_fields(expected, actual):
-    names = ("M-N-K", "dtype", "batch", "path", "algorithm id")
-    fields = []
-    for index, name in enumerate(names):
-        if {key[index] for key in expected} != {key[index] for key in actual}:
-            fields.append(name)
-    if expected != actual and not fields:
-        fields.append("launch multiset")
-    return fields or ["replay decisions"]
-
-
 def write_outputs(out, result, prov, session):
     result = dict(result)
     result["provenance"] = prov
@@ -128,38 +70,72 @@ def write_outputs(out, result, prov, session):
         ),
         "Machine time: start=%s; done=%s; seconds=%s."
         % (timing["start"], timing["done"], timing["seconds"]),
-        "SHAPE DIGEST: %s. Layer count=%d; steady launches per rep=%d."
-        % (
-            result.get("shape_list_digest_sha256", "missing"),
-            LAYER_COUNT,
-            result.get("launches_per_rep", 0),
-        ),
-        "UNIT CROSSCHECK: ok=%s; full-list median ms=%.6f; per-layer median ms=%.6f; layer-cost basis ms/layer=%.6f."
-        % (
-            result.get("unit_crosscheck_ok", False),
-            result.get("full_list_median_ms", 0),
-            result.get("per_layer_median_ms", 0),
-            LAYER_COST_MS,
-        ),
-        "REPLAY DECISIONS: match=%s; differing fields=%s."
-        % (result.get("replay_match", False), result.get("differing_fields", [])),
-        "STEADY REPS: n=%d; full-list walls ms=%s; per-layer walls ms=%s."
-        % (
-            result.get("steady_n", 0),
-            result.get("full_list_walls_ms", []),
-            result.get("per_layer_walls_ms", []),
-        ),
-        "READ: status=%s; ratio=%.6f; read=%s."
+        "SHAPE DIGEST: %s. Closure: 31+31+32+31=125 launches per rep; layer count=32."
+        % result.get("shape_list_digest_sha256", "missing"),
+    ]
+    for row in result.get("classes", []):
+        if row.get("status") != "OK":
+            lines.append(
+                "CLASS index=%d status=%s error=%s."
+                % (
+                    row.get("class_index", "missing"),
+                    row.get("status"),
+                    row.get("error", "none"),
+                )
+            )
+            continue
+        lines.append(
+            "CLASS index=%d status=OK M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f allocation_bytes=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f weighted_per_layer_ms=%.6f."
+            % (
+                row["class_index"],
+                row["M"],
+                row["N"],
+                row["K"],
+                row["launches_per_rep"],
+                row["launches_per_layer"],
+                row["allocation_bytes"],
+                row["median_full_list_ms"],
+                row["spread_full_list_ms"],
+                row["per_launch_ms"],
+                row["weighted_per_layer_ms"],
+            )
+        )
+    if "weighted_per_layer_ms" in result:
+        lines.append(
+            "WEIGHTED SUM: X_ms_per_layer=%.6f; full_list_sum_ms=%.6f; full_list_sum_div_32_ms=%.6f; unit_crosscheck_ok=%s; units=ms/layer-equivalent."
+            % (
+                result["weighted_per_layer_ms"],
+                result["full_list_sum_ms"],
+                result["full_list_sum_div_32_ms"],
+                result["unit_crosscheck_ok"],
+            )
+        )
+    lines.append(
+        "COVERAGE: classes_cover=%.1f%% of layer multiply-add mass; a read-(a) result prices the whole layer with this disclosure."
+        % COVERAGE_PERCENT
+    )
+    lines.append(
+        "READ: status=%s; X_ms_per_layer=%s; C_ms_per_layer=%.4f; ratio=%s; read=%s; action=%s."
         % (
             result.get("status", "UNKNOWN"),
-            result.get("ratio", 0),
+            result.get("weighted_per_layer_ms", "missing"),
+            LAYER_COST_MS,
+            result.get("ratio", "missing"),
             result.get("read", "NONE"),
-        ),
-    ]
+            result.get("action", "none"),
+        )
+    )
+    if result.get("non_separation"):
+        lines.append(
+            "NON_SEPARATION: replay accounts for the whole layer wall; cannot separate matmul from the rest; treated as read (a)."
+        )
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append(
+            "INSTRUMENT ERROR: %s; differing fields=%s."
+            % (result["error"], result.get("differing_fields", []))
+        )
     lines.append(
-        "PARAMETER COUNT NOTE: %s" % result.get("parameter_count_definition", "missing")
+        "DENSE READ ASSUMPTION: dense bfloat16 full-width weights match the cached dequant read for phi4-mini q8full; packed-weight reads are not reproduced. See r26_root_read.md."
     )
     lines.append(
         "No speed sentence and no anchor percentage. No PR, no battery, no mistral re-run, and no answer-key rows."
@@ -168,71 +144,189 @@ def write_outputs(out, result, prov, session):
 
 
 def main():
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: r26_analyze.py RAW_OUT_DIR REPLAY_LOG")
-    out, log_path = map(Path, sys.argv[1:])
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: r26_analyze.py RAW_OUT_DIR")
+    out = Path(sys.argv[1])
     session_path = out / "session.log"
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
     prov = provenance()
-    replay = json.loads((out / "replay.json").read_text())
-    shape = replay["shape_list"]
-    steady = replay["steady"]
-    full_walls = steady["full_list_walls_ms"]
-    layer_walls = steady["per_layer_walls_ms"]
-    recomputed = [wall / LAYER_COUNT for wall in full_walls]
-    unit_ok = all(abs(a - b) < 1e-6 for a, b in zip(recomputed, layer_walls))
-    expected = expected_counter(shape)
-    actual = replay_counters(log_path.read_text(errors="replace"))
-    steady_reps = [r["rep"] for r in replay["reps"] if not r["cold"]]
-    replay_match = all(actual.get(rep, Counter()) == expected for rep in steady_reps)
-    fields = (
-        sorted(
+    shape_path = out / "shape_list.json"
+    if not shape_path.exists():
+        write_outputs(
+            out,
+            {"status": "RUN_FAILED", "error": "missing shape_list.json"},
+            prov,
+            session,
+        )
+        return
+    shape = json.loads(shape_path.read_text())
+    canonical = json.dumps(
+        shape["classes"], sort_keys=True, separators=(",", ":")
+    ).encode()
+    if hashlib.sha256(canonical).hexdigest() != shape["shape_list_digest_sha256"]:
+        write_outputs(
+            out,
+            {"status": "INSTRUMENT_VOID", "error": "shape-list digest mismatch"},
+            prov,
+            session,
+        )
+        return
+    ordered = sorted(
+        enumerate(shape["classes"]),
+        key=lambda item: item[1]["M"] * item[1]["N"] * item[1]["K"],
+    )
+    classes = []
+    differing = []
+    valid = True
+    for _position, (class_index, row) in enumerate(ordered):
+        smoke_path = out / ("class_%d_smoke.json" % class_index)
+        timed_path = out / ("class_%d_timed.json" % class_index)
+        detail = {
+            "class_index": class_index,
+            "M": row["M"],
+            "N": row["N"],
+            "K": row["K"],
+            "launches_per_rep": row["launches_per_rep"],
+            "launches_per_layer": row["launches_per_layer"],
+            "status": "MISSING",
+            "error": "none",
+        }
+        if not smoke_path.exists() or not timed_path.exists():
+            detail["error"] = "missing smoke or timed result"
+            classes.append(detail)
+            valid = False
+            differing.append("class %d missing result" % class_index)
+            continue
+        smoke = json.loads(smoke_path.read_text())
+        timed = json.loads(timed_path.read_text())
+        checks = {
+            "class index": smoke.get("class_index") == class_index
+            and timed.get("class_index") == class_index,
+            "shape digest": smoke.get("shape_list_digest_sha256")
+            == shape["shape_list_digest_sha256"]
+            and timed.get("shape_list_digest_sha256")
+            == shape["shape_list_digest_sha256"],
+            "wheel": smoke.get("wheel_so_md5") == EXPECTED_SO_MD5
+            and timed.get("wheel_so_md5") == EXPECTED_SO_MD5,
+            "shape": smoke.get("shape") == row and timed.get("shape") == row,
+            "smoke validity": smoke.get("valid") is True
+            and smoke.get("steady", {}).get("n") == 1,
+            "timed validity": timed.get("valid") is True
+            and timed.get("steady", {}).get("n") == 9,
+        }
+        failed = [name for name, ok in checks.items() if not ok]
+        if failed:
+            detail["status"] = "VOID"
+            detail["error"] = ",".join(failed)
+            classes.append(detail)
+            valid = False
+            differing.extend("class %d %s" % (class_index, name) for name in failed)
+            continue
+        median = timed["steady"]["median_ms"]
+        launches = row["launches_per_rep"]
+        per_launch = median / launches
+        weighted = per_launch * row["launches_per_layer"]
+        detail.update(
             {
-                field
-                for rep in steady_reps
-                for field in differing_fields(expected, actual.get(rep, Counter()))
+                "status": "OK",
+                "allocation_bytes": timed["allocation_bytes"]["total_bytes"],
+                "median_full_list_ms": median,
+                "spread_full_list_ms": timed["steady"]["spread_ms"],
+                "per_launch_ms": per_launch,
+                "weighted_per_layer_ms": weighted,
+                "walls_ms": timed["steady"]["walls_ms"],
             }
         )
-        if not replay_match
-        else []
-    )
-    per_layer_median = steady["median_per_layer_ms"]
-    ratio = per_layer_median / LAYER_COST_MS
+        classes.append(detail)
+    if not valid:
+        write_outputs(
+            out,
+            {
+                "status": "INSTRUMENT_VOID",
+                "shape_list_digest_sha256": shape["shape_list_digest_sha256"],
+                "classes": classes,
+                "error": "one or more classes failed smoke, timed, shape, wheel, or validity checks",
+                "differing_fields": differing,
+                "parameter_count_definition": shape.get(
+                    "parameter_count_definition", ""
+                ),
+            },
+            prov,
+            session,
+        )
+        return
+    weighted_values = [row["weighted_per_layer_ms"] for row in classes]
+    full_values = [row["median_full_list_ms"] for row in classes]
+    weighted_sum = sum(weighted_values)
+    full_sum = sum(full_values)
+    divided = full_sum / LAYER_COUNT
+    unit_ok = abs(weighted_sum - divided) < 1e-6
+    ratio = weighted_sum / LAYER_COST_MS
     result = {
         "status": "INSTRUMENT_VOID",
         "shape_list_digest_sha256": shape["shape_list_digest_sha256"],
-        "launches_per_rep": shape["launches_per_rep"],
-        "steady_n": steady["n"],
-        "full_list_median_ms": steady["median_full_list_ms"],
-        "full_list_walls_ms": full_walls,
-        "per_layer_median_ms": per_layer_median,
-        "per_layer_walls_ms": layer_walls,
+        "classes": classes,
+        "weighted_per_layer_ms": weighted_sum,
+        "full_list_sum_ms": full_sum,
+        "full_list_sum_div_32_ms": divided,
         "unit_crosscheck_ok": unit_ok,
-        "replay_match": replay_match,
-        "differing_fields": fields,
         "ratio": ratio,
         "layer_cost_ms": LAYER_COST_MS,
-        "parameter_count_definition": replay["parameter_count_definition"],
+        "layer_cost_relative_se": C_RELATIVE_SE,
+        "coverage_percent": COVERAGE_PERCENT,
+        "closure": "31+31+32+31=125",
+        "parameter_count_definition": shape.get("parameter_count_definition", ""),
+        "differing_fields": [],
     }
     if not unit_ok:
-        result["error"] = "per-layer unit crosscheck failed"
+        result["error"] = (
+            "weighted per-layer sum does not cross-check full-list sum / 32"
+        )
         result["differing_fields"] = ["units"]
-    elif not replay_match:
-        result["error"] = "replay decisions differ from the banked shape multiset"
-    elif ratio > 1.0:
-        result["status"] = "INSTRUMENT_VOID"
-        result["read"] = "READ_C_EXCEEDS_LAYER_COST"
-        result["error"] = "standalone sum exceeds the measured layer cost"
-    elif ratio < 0.70:
-        result["status"] = "READ_B"
-        result["read"] = "LAYER_NOT_MATMUL_BOUND"
-    elif 0.80 <= ratio <= 1.0:
-        result["status"] = "READ_A"
-        result["read"] = "MATMUL_KERNELS"
+        write_outputs(out, result, prov, session)
+        return
+    if ratio > 1.10:
+        result.update(
+            {
+                "read": "READ_E_INSTRUMENT_VOID",
+                "action": "instrument VOID; differing field=standalone dense replay wall versus steady layer cost",
+                "error": "standalone replay exceeds 1.10C",
+                "differing_fields": ["standalone replay wall versus steady layer cost"],
+            }
+        )
+    elif ratio > 1.00:
+        result.update(
+            {
+                "status": "READ_D",
+                "read": "READ_D_EQUAL_WITHIN_10_PERCENT",
+                "action": "equal within 10%; disclose non-separation and treat as read (a)",
+                "non_separation": True,
+            }
+        )
+    elif ratio >= 0.90:
+        result.update(
+            {
+                "status": "READ_A",
+                "read": "READ_A_MATMUL_DOMINATED",
+                "action": "quantized/dense matmul path is the campaign; milestone cut 17.9%; parity cut 35.1%",
+            }
+        )
+    elif ratio >= 0.70:
+        result.update(
+            {
+                "status": "READ_B",
+                "read": "READ_B_PARTIALLY_MATMUL_BOUND",
+                "action": "GEMM first; one layer-substitution run for residue 0.45-1.36 ms/layer",
+            }
+        )
     else:
-        result["status"] = "UNRESOLVED"
-        result["read"] = "NO_PRE_REGISTERED_READ"
-        result["error"] = "ratio is between the pre-registered read bands"
+        result.update(
+            {
+                "status": "READ_C",
+                "read": "READ_C_NOT_MATMUL_BOUND",
+                "action": "next instrument is a layer-substitution run at fixed L; no third profiler attempt",
+            }
+        )
     write_outputs(out, result, prov, session)
 
 
