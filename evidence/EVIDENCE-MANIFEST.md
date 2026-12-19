@@ -390,9 +390,6 @@ d62b32f616ac8586ef347ee7b42d0532  ./p13-1218/r26a1/shape_list.json
 a87f97fdc0ed7f8652ab8c785a796394  ./p13-1218/r26a1/terminal.md
 # READING-LEG BOARD attempts 1-3 bank
 # CURRENT FILE-ONLY AND READING-LEG BOARD ENTRIES
-3672d45fde6cd070c3276c8366074cbf  ./p13-1218/briefs/r23-sequential.md
-242455623cc27f9a833e75ab9ca28f7e  ./p13-1218/briefs/r26.md
-fae7cc004544a1d375249a258c8964a9  ./p13-1218/briefs/reading-board.md
 67ad0b57ecee2dc1a935c5de1bdd3353  ./p13-1218/cope-1218z.md
 46437dab00919251555693108014797c  ./p13-1218/lpx20_run.sh
 055ef5e16b848f4242071263ecab0bb2  ./p13-1218/lpx21_run.sh
@@ -453,9 +450,16 @@ ddac6abfef67b9df9fde42f63e8b0019  ./p13-1218/r23_vram_poll_test.sh
 70d299d6d8bcede5e195ea3c53718abd  ./p13-1218/r25_run.sh
 174d9315249d4b50b83f42d944fb9aeb  ./p13-1218/r26_run.sh
 7da20a0d482cf1a637fd061a8cdaf44c  ./p13-1218/reading_board.py
-9b749e7b9db34e9da429dbafe49c43c3  ./p13-1218/reading_board_finalize.py
 a844cb8f6e11eecf575ae647bdbc46f5  ./p13-1218/reading_board_run.sh
 # POST-FORMAT DIGEST REFRESH
-a3973988799d4b86bef89f002540f8ca  ./p13-1218/briefs/r25.md
 76747093f2e0f1947fcc90a549935e2a  ./p13-1218/r25_analyze.py
 46f1853af83a6a39a3bc3f8c149d1c71  ./p13-1218/r23_vram_poll.py
+# STEADY-FIT CORRECTION AND LEAK-SCrub REFRESH
+d4feff54ff0177d2a40343fb1e9b2c2d  ./p13-1218/briefs/r23-sequential.md
+b8c60f5947859e3e498f5c8a5a31db7b  ./p13-1218/briefs/r25.md
+a7e81e42dc2856e87632fabe51171404  ./p13-1218/briefs/r26.md
+d3c39ed3d581876e57bf4575b6656eca  ./p13-1218/briefs/reading-board.md
+923e24f431d76241a102ed2ed5b56c85  ./p13-1218/r25a1-steady/README.md
+37c1723e26b881953cd11c6ad3ca7ca1  ./p13-1218/r25a1-steady/fit.json
+4fbe21e0b24ac4d7d92938b9f71f6193  ./p13-1218/r25a1-steady/terminal.md
+dfa4d20dacafee9111169dae9cae8e0e  ./p13-1218/reading_board_finalize.py

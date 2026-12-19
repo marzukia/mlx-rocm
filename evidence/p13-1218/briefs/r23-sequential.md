@@ -16,9 +16,9 @@ The first sequential pass returned rc=0, but its reference summary multiplied an
 
 ## Decision and instrument provenance
 
-- The sequential design and attempt-4 order: Cloudy fleet say 2026-12-19T08:15:11.510Z, https://junkyard.sh/h/m/uaI9J8hPNRJz.
-- The accepted attempt-4 reproduction and Round 24 order: Cloudy fleet say 2026-12-19T08:22:22.901Z, https://junkyard.sh/h/m/wACSY4dGSndm.
-- The teardown correction and amended controls: Cloudy cope-check ruling 2026-12-19T08:52Z, https://junkyard.sh/h/m/5z-0HfoAVIFF.
+- The sequential design and attempt-4 order: Cloudy fleet say at 2026-12-19T08:15:11.510Z.
+- The accepted attempt-4 reproduction and Round 24 order: Cloudy fleet say at 2026-12-19T08:22:22.901Z.
+- The teardown correction and amended controls: Cloudy cope-check ruling at 2026-12-19T08:52Z, fleet-say msgId=1583769595322433536.
 - The halved `DCACHE_CAP=1073741824` proposal: Jimmy fleet message 2026-12-19T08:13:21Z; it was a proposal, not an operator or Cloudy ruling.
 
 ## Teardown instrument correction
