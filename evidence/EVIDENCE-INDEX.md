@@ -56,4 +56,4 @@ r45-diagnostics | files=16 | nested_md5=f1b33f45842a71e5ba3e0d46dd65d53d
 r45-witness | files=20 | nested_md5=642ec7803094cbd3a20ed6b6aa9ebbef
 r46-correction | files=5 | nested_md5=9b1694906621158abae600410435a420
 r46-measurement | files=28 | nested_md5=3df883679e414c936568a77958979d6d
-r47-cope | files=174 | nested_md5=00825f60b532070d2c1b92ab0f15dc49
+r47-cope | files=136 | nested_md5=72c46eb4efc162133ff5ea4d8ee4c88e

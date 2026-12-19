@@ -159,6 +159,6 @@
 - COPE legs C/D used one wheel 94b01932. The first pipe 419 attempt stopped at PATH_GATE with rc=2 because the probe popped R47_WMMA_KNOB=0; the corrected retry and cold-pipe arm completed rc=0. Exact/pipe ratio=3.472500982008395; cold/warm pipe ratio=1.8045960510285861. Profiled rows/ms is NOT_MEASURED.
 - The WMMA efficiency inventory predicts a 2x LDS-occupancy multiplier from eliminating shared output staging; it is PREDICTED_2X_NOT_MEASURED.
 - COPE leg E file fixes and governance labels are applied. No board or PR was made.
-- Top manifest: doer-verified 1657 entries; final md5sum verification is recorded after this commit.
+- Top manifest: doer-verified 1619 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3761 tracked and unignored files; cloudy-verified not claimed.
-- New tracked R47/COPE files: 174; the staged git ls-files count closes the bank.
+- New tracked R47/COPE files: 136; the staged git ls-files count closes the bank.
