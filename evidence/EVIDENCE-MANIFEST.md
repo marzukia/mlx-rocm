@@ -811,3 +811,24 @@ d468c10234bba6ab51abd4741526bcda  ./p13-1218/r30ba1/round3.json
 8a8af7c48361533d33784506ece2e9bc  ./p13-1218/r30ba1/session.log
 315d34281bfd5a102e2348af217b9dd5  ./p13-1218/r30ba1/terminal.md
 561987a76fd8a9abd272aaa47aca89ac  ./p13-1218/r30ba1/warmup.json
+557f556dd17afcdca62fb90f7c676322  ./p13-1218/briefs/r31.md
+06c50be402a191466a23de1ce41c9318  ./p13-1218/briefs/cope-1219-file-only.md
+# DECODE-A2 post-r30b confirmation bank
+a2092ac42e7c34e83baabadbeb93f523  ./p13-1218/decode-a2/gemma-4-e4b.json
+d108c6403e22c5341b4dc21e2ced284c  ./p13-1218/decode-a2/gemma-4-e4b.log
+c4d1b75e848e339b19afd0d17dedd10a  ./p13-1218/decode-a2/llama31-8b.json
+5d87861955aa9f804de41d0d0b52172f  ./p13-1218/decode-a2/llama31-8b.log
+25e2b2885fd548f7039fc4d544816156  ./p13-1218/decode-a2/llama32-3b.json
+1f630d87fceeb49f8b02cc0e256b8d66  ./p13-1218/decode-a2/llama32-3b.log
+50f9c8f86386703c3234cc5f88b9c2aa  ./p13-1218/decode-a2/MANIFEST.md
+acd032848ec9aa3ba086e501d0a0fca5  ./p13-1218/decode-a2/mistral-7b.json
+23fabfb040e98c40fadeefe8feb5efa5  ./p13-1218/decode-a2/mistral-7b.log
+617f11d80eeab214c89dcfb973c2bf43  ./p13-1218/decode-a2/nemotron-e4b.json
+f8a5889d1813d1ec0e81001e2d449799  ./p13-1218/decode-a2/nemotron-e4b.log
+4cacfa321355900ce4e45af963e2e110  ./p13-1218/decode-a2/phi4-mini.json
+dfaab1cd2277548a8f4dd1d76cb1281f  ./p13-1218/decode-a2/phi4-mini.log
+1f9df63c3e23ba2a7005a95a8d782cb8  ./p13-1218/decode-a2/qwen35-4b.json
+2dfebe891fbd1aed0b809e058a285b98  ./p13-1218/decode-a2/qwen35-4b.log
+bea52a925490164b9c33738ccacd38aa  ./p13-1218/decode-a2/session.log
+0d3ae7f2c0789ac4020766b51c09e945  ./p13-1218/decode-a2/terminal.md
+543993bbe6292e26d3bd11ee37b9da4f  ./p13-1218/briefs/r33.md
