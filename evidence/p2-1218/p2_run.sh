@@ -9,7 +9,7 @@
 # the reconstruction's machinery and NOT the battery's, and the hunt becomes
 # "what does the real run do that the reconstruction does not". No third
 # reading, no "state" as an answer. One run, the db23de31 build (the c2b
-# venv, the A2 instrument on), the repo driver by path (the neon tree, the
+# venv, the A2 instrument on), the repo driver by path (the lane-box tree, the
 # current commit), nohup so a dropped ssh cannot stall it.
 set -u
 VENV=${VENV-$HOME/.venvs/mlx-rocm-c2b/bin/python}

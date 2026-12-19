@@ -34,7 +34,7 @@
 
 ## P11.3 (the launch enumeration for our decode step, the code read, no GPU)
 
-- THE CALL SITES (quoted file:line, the neon installed mlx_lm, the venv site-packages path, the phi3 model file - the phi4 class, 32 layers, n_heads 24 / n_kv_heads 8 / head_dim 128):
+- THE CALL SITES (quoted file:line, the lane-box installed mlx_lm, the venv site-packages path, the phi3 model file - the phi4 class, 32 layers, n_heads 24 / n_kv_heads 8 / head_dim 128):
   - GEMM: phi3.py:95 (qkv_proj, the fused q/k/v Linear), phi3.py:118 (o_proj), phi3.py:128 (gate_up_proj), phi3.py:130 (down_proj), phi3.py:208 (lm_head)
   - attention (the softmax fused inside the kernel): phi3.py:114 -> base.py:110-133 -> mx.fast.scaled_dot_product_attention (base.py:129-132)
   - rope: phi3.py:107-108 -> positional_encoding.py:44-50 -> mx.fast.rope (positional_encoding.py:45)

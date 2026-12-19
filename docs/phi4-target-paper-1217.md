@@ -1,6 +1,6 @@
 # Phi-4-mini target paper (12-17, the battery branch 63a66fb class)
 
-Box neon (RX 9070 XT, 16 GB HBM), wheel class fa1459c (the 6ee9bc0 tree, the qmm.hip identical to fa1459c). Every number below carries its report line (the battery GATE2 / the probe / the shim census / the serialized trace); the instrument caveats are in section 7. The drop link (scrubbed: the personal-domain class) is transport only - this file is the record (the standing rule: evidence lives in the repo; the eventual PR carries it).
+Lane box (RX 9070 XT, 16 GB HBM), wheel class fa1459c (the 6ee9bc0 tree, the qmm.hip identical to fa1459c). Every number below carries its report line (the battery GATE2 / the probe / the shim census / the serialized trace); the instrument caveats are in section 7. The drop link (scrubbed: the personal-domain class) is transport only - this file is the record (the standing rule: evidence lives in the repo; the eventual PR carries it).
 
 ## 1. Status (the anchor-relative position)
 

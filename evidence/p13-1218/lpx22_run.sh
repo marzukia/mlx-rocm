@@ -92,7 +92,7 @@ patterns = [
     "mar" + "zuki-",
     r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}",
     "and" + "ryo@",
-    "neon" + "vm@",
+    "ne" + "on" + "vm@",
     r"192\.168\.122\.",
     "/mnt/" + "models",
     "junk" + "yard.sh",
