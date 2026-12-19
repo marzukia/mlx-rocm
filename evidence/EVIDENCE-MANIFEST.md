@@ -342,7 +342,7 @@ adae8b820f4bc032b7619b056675d573  ./p13-1218/lpx23a4b/our.log
 9ac8eab8526e259d04d156ee551d54d7  ./p13-1218/lpx23a4b/session.log
 5fab05a06a41936100425bf2b7d830d4  ./p13-1218/lpx23a4b/terminal.md
 # ROUND 24 pre-registration
-2257fb6cd3157980145b77e6831315e3  ./p13-1218/briefs/r24.md
+f2ece4a5a509f7653132c13897789c11  ./p13-1218/briefs/r24.md
 1ae3c7de5ce06acf969cfc2ffe615a7f  ./p13-1218/r24_probe.py
-f07215cfa4ea6df3431971eecef6c5b2  ./p13-1218/r24_analyze.py
-c2b4f2f16f47d5fcc6ea4df999f44bc3  ./p13-1218/r24_run.sh
+20ca9fd70847f87d7dc7f367eb6e8682  ./p13-1218/r24_analyze.py
+ab91e4fe2703c6d304a02cdac81f13de  ./p13-1218/r24_run.sh

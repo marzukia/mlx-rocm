@@ -198,7 +198,10 @@ def main():
         "coverage": {},
     }
     try:
-        csv_paths = sorted((out / "profile_trace").rglob("*_kernel_trace.csv"))
+        trace_roots = (out.parent / "profile_trace", out / "profile_trace")
+        csv_paths = sorted(
+            {path for root in trace_roots for path in root.rglob("*_kernel_trace.csv")}
+        )
         if len(csv_paths) != 1:
             result["status"] = "PROFILER_UNSUPPORTED"
             result["error"] = "expected one kernel trace CSV, found %d" % len(csv_paths)
