@@ -16,6 +16,7 @@ FACES = [
     "llama32-3b",
     "mistral-7b",
 ]
+REPO = Path(__file__).resolve().parents[2]
 
 
 def md5(path):
@@ -41,6 +42,38 @@ def scrub(text, home, box):
     return text
 
 
+def seconds(value):
+    h, m, s = (int(x) for x in value.split(":"))
+    return h * 3600 + m * 60 + s
+
+
+def face_timing(session):
+    starts = {}
+    timing = {}
+    for line in session.splitlines():
+        start = re.match(r"RB-FACE-START (\d{2}:\d{2}:\d{2}) face=(\S+)", line)
+        if start:
+            starts[start.group(2)] = start.group(1)
+            continue
+        done = re.match(r"RB-FACE-DONE (\d{2}:\d{2}:\d{2}) face=(\S+) rc=(\d+)", line)
+        if done and done.group(2) in starts:
+            elapsed = seconds(done.group(1)) - seconds(starts[done.group(2)])
+            if elapsed < 0:
+                elapsed += 24 * 3600
+            timing[done.group(2)] = {"rc": int(done.group(3)), "elapsed_s": elapsed}
+    return timing
+
+
+def denominator_missing(face):
+    path = REPO / "evidence/ebar-1218" / (face + ".json")
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return True
+    gate2 = data.get("gate2", {})
+    return not gate2.get("prefill_tok_s") or not gate2.get("prefill_tokens")
+
+
 def main():
     if len(sys.argv) != 8:
         raise SystemExit(
@@ -50,18 +83,30 @@ def main():
     out = Path(out)
     raw = out / "raw"
     attempt = os.environ.get("ATTEMPT", "1")
+    session_path = raw / "session.log"
+    session = session_path.read_text(errors="replace") if session_path.exists() else ""
+    timing = face_timing(session)
     lines = ["# READING-LEG BOARD terminal", ""]
     passed = 0
     for face in FACES:
+        if denominator_missing(face):
+            lines.append(
+                "DENOMINATOR %s status=MISSING source=evidence/ebar-1218." % face
+            )
+        face_time = timing.get(face, {})
+        rc = face_time.get("rc", "missing")
+        elapsed = face_time.get("elapsed_s", "missing")
         path = raw / (face + ".json")
         if not path.exists():
-            lines.append("FACE %s status=MISSING." % face)
+            lines.append(
+                "FACE %s status=MISSING rc=%s elapsed_s=%s." % (face, rc, elapsed)
+            )
             continue
         data = json.loads(path.read_text())
         if data.get("valid") and data.get("steady", {}).get("n") == 9:
             passed += 1
             lines.append(
-                "FACE %s status=PASS median_ms=%.3f spread_ms=%.3f evictions=%s wheel_so_md5=%s model=%s."
+                "FACE %s status=PASS median_ms=%.3f spread_ms=%.3f evictions=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."
                 % (
                     face,
                     data["steady"]["median_ms"],
@@ -69,16 +114,21 @@ def main():
                     data.get("evictions", []),
                     data.get("wheel_so_md5", "missing"),
                     data.get("model_src", "missing"),
+                    rc,
+                    elapsed,
                 )
             )
         elif data.get("churned"):
             lines.append(
-                "FACE %s status=DIFFERENT_STATE evictions=%s."
-                % (face, data.get("evictions", []))
+                "FACE %s status=DIFFERENT_STATE evictions=%s rc=%s elapsed_s=%s."
+                % (face, data.get("evictions", []), rc, elapsed)
             )
         else:
             error = str(data.get("error", "invalid or incomplete")).replace("\n", " ")
-            lines.append("FACE %s status=ERROR error=%s." % (face, error))
+            lines.append(
+                "FACE %s status=ERROR error=%s rc=%s elapsed_s=%s."
+                % (face, error, rc, elapsed)
+            )
     lines.append(
         "BOARD PASS_FACES=%d/6 run_rc=%s; no anchor percentage is computed here."
         % (passed, run_rc)
