@@ -1,0 +1,21 @@
+# ROUND 25 attempt 1 run manifest
+# Tracked-copy digests:
+f60ed2ac863f1783b2913a4164a9d0b6  L1.json
+4c62e4db08b04bc3728a46d556cd2516  L1.log
+27a149a56d1340bd217c93ea992e8eb5  L16.json
+ca574f66cd6d638b0c412843bd3ada01  L16.log
+c34acab14fedddff849fad7ae6713340  L32.json
+e10b3728e5dc8a545a0e1b243a90875e  L32.log
+c0b32d9df5f6d2ef4cad71d18c68c7b4  L8.json
+cf1d88e0cac62141104333179e177bff  L8.log
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+f21a98355da9b3745285c34acb3b9d44  finalize.log
+bdf9da15d935e16d3cfa4b869f68de4b  fit.json
+0105dc619a0ccaa4a143f3163f287ba8  session.log
+5d484d359184da111fd8c9b5391bec2d  terminal.md
+# Provenance (hashes only):
+tool_md5=089d2d9796790ffe35c9996b1dce3b2a
+analyze_md5=028149e9dfaff770aabbb519ddf5be21
+flagfile_md5=d671a0cee1edbd6e3c4f79e594760ac2
+wheel_so_md5=7f741814096164ab1883328c11882965
+prompt_md5=ebcf931fa66a1a86b4c1e444d4fd968c
