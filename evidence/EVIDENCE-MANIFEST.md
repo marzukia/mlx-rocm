@@ -318,3 +318,9 @@ f45b6054c05c80bd1100182dbe2e54a1  ./p13-1218/lpx23a1/reference_server.log
 e551e970d68d45f9013314a181e3bb24  ./p13-1218/lpx23a2/lpx23_phi4-mini.log
 81d9495b5298d8732db86a14aa6c9c1b  ./p13-1218/lpx23a2/reference_server.log
 14ae29280dcd2f46682c2acf37466b65  ./p13-1218/lpx23a2/session.log
+# ROUND 23 attempt 3 record
+363a98c82e3b568e2721933aa7a2c111  ./p13-1218/lpx23a3/MANIFEST.md
+e34f88027308c6fc687e50a015477cd7  ./p13-1218/lpx23a3/attempt.md
+1959de6de2f2a53f400187606b5fa74c  ./p13-1218/lpx23a3/lpx23_phi4-mini.log
+1e0022180b191fd51960393580111a14  ./p13-1218/lpx23a3/reference_server.log
+59b683fbdb0d1cbbb49f33bb6e76103c  ./p13-1218/lpx23a3/session.log
