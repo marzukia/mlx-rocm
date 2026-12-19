@@ -429,3 +429,103 @@ at `lpx_battery.py:66–76`); the app-level walls (`lpx17a1/session.log:25`,
 (`docs/phi4-target-paper-1217.md:9` carries the same 47.0% for the 216.7 ms wall); the
 milestone definition (`GATE-CHANGELOG.md:296`); the 782.7 MB → 0.8 MB pair
 (`lpx17a1/session.log:13,23`).
+
+---
+
+## CHECK LINES (counts only)
+
+(i) **The repo's own end-to-end format gate at the audited tip.** Run as
+`pre-commit run --all-files` in a detached worktree at 3e025d4: 5 hooks, **5 Passed**, rc=0
+(check-yaml, clang-format, black, isort, cmake-format). **Files left modified: 0**
+(`git status --porcelain` empty after the run). Tracked paths in scope: 2378. Tool versions
+measured in the hook environments the run used: black 26.1.0, clang-format 21.1.8, cmakelang
+0.6.13, the isort hook env reports package metadata 0.1.dev1 against the config pin rev
+7.0.0 (`pre-commit` host 4.7.0).
+
+(ii) **`md5sum -c evidence/EVIDENCE-MANIFEST.md` at 3e025d4** (run in `evidence/`, 225
+entries): **OK 203 / md5-FAILED 18 / ABSENT 4.** `md5sum` prints all 22 as failure lines, so
+"203 OK / 22 FAILED" is the same measurement with the classes merged. Control at dd24d59
+(the commit before the python waves): **OK 221 / FAILED 0 / ABSENT 4.**
+
+(iii) **CI check-runs for the three cleanup commits** (GitHub REST, `cloudyfromff7`, read
+against the tip I audited): `aaf0dbab…`, `7ada89c1…`, `3e025d4d…` —
+`/commits/{sha}/check-runs` **total_count 0** each; `/actions/runs?head_sha=` **0** each;
+`/commits/{sha}/status` carries **no commit_status object and total 0** each (the earlier
+"pending" wording is the same emptiness); open pull requests on the repository: **0**.
+
+(iv) **Tree-level identifier scan at 3e025d4**, `git grep` over tracked blobs only, families
+derived by me and not written into this card. Counts, hits / files:
+- personal home-path family: **0 / 0** (scanner control at e10c7f6: **110 / 42**)
+- box-hostname family: **8 / 5** at the tip and **8 / 5** at e10c7f6 — one hit is the upstream
+  CPU-instruction class in `mlx/backend/cpu/`, so **7 / 6** in lane-authored files. This
+  family is not zero on my scanner, and the register has it at 0 (memory entry 816); the
+  divergence is a question for the operator, not a claim from me.
+- tailnet address family: **0 / 0** at both tips
+- personal-domain family: **0 / 0** at both tips
+- personal-email family: **0 / 0** at both tips
+
+---
+
+## What I would put in front of the operator instead
+
+1. The wasted work is real and it is measured: on phi4-mini the language-model output
+   projection costs 90.55 ms inside the model and 102.62 ms on its own, the same operation
+   on the same card (`r14a8/session.log:58`, `r15a1/session.log:9`), which is about 16% of
+   the prompt step's own matmul work (denominator: 7.50 TFLOP from the measured shapes).
+2. The option removes it from the model's own step, cleanly: in one process, nine alternating
+   pairs, the switch value and the returned shape printed on every rep, it took 87.71 ms off
+   204.67 ms with a scatter of 0.9 ms (`lpx18a1/session.log:6,11–41`).
+3. That saving has not appeared in the measurement you grade. In your prompt-processing path
+   the same option, with the state proven, reads 208.6 ms and 216.7 ms on this face
+   (`lpx17a1/session.log:25`, `lpxprinta1/session.log:71`) — 48.8% and 47.0% of the frozen
+   9609.1 tok/s reference, not 87%. The only application-level pairs we have move by +3.3 ms
+   and −9.9 ms, and one of them went the wrong way.
+4. So 87% is not a milestone cleared; it is a different denominator. The 87.02% is the
+   model's step with its whole output evaluated; and that same run printed, before it ran,
+   "no percentage against the anchor" (`lpx18a1/session.log:6`). We did not hear it.
+5. The face's standing is unresolved, not 62% and not 87%: this face's prompt wall reads
+   163.4 ms, 204.7 ms, 208.6 ms and 216.7 ms across four sessions of the same nominal
+   configuration — a 33% span, five times your ±5% band (`lpxa1/session.log:24`,
+   `lpx18a1/session.log:11–40`, `lpx17a1/session.log:25`, `lpxprinta1/session.log:71`).
+   Until the paired run in your region lands, the honest board entry for phi4 prefill is
+   "measuring".
+6. What the change is worth today, proven: 782.7 MB of logits per prompt step becomes
+   0.8 MB, and that same allocation is what has been killing the unpatched arm
+   (`lpx17a1/session.log:13,23`; `lpxprinta1/session.log:5`, `lpx17a1/session.log:5`). If
+   the graded leg turns out flat, it is still a memory and robustness fix, not a speed one.
+7. Housekeeping, corrected count: the format state at the tip is genuinely clean (5 hooks
+   pass, 0 files modified), but the repository has **no CI record** for the three cleanup
+   commits (a push to this branch triggers no workflow, 0 check-runs, 0 open PRs), and our
+   own evidence layer now fails in at least five classes — 18 stale manifest digests, 297
+   tracked evidence files with no digest at all, 13 sessions whose printed tool md5 no
+   longer matches any tracked copy, 34 digest entries pointing at absent files, and a
+   coverage index missing 15 directories including our active one.
+
+---
+
+## The single cheapest test that settles the weakest claim
+
+Weakest claim: C2, the bridge the whole headline rests on — whether your prompt-processing
+path actually carries the 88 ms. Nothing in the bank answers it; the four app-level arms in
+the bank contradict it and the one pair that supports it is a different region.
+
+Test (one session, one process, phi4-mini):
+- timed region = `identity_run(model, tok, ids, 1)` (`harness/run.py:252–257`), the same
+  generator the battery times (`lpx_battery.py:73`);
+- 5 REF/FIX pairs, first-in-pair alternating, flag toggled between reps
+  (`lpx_battery.py:143,151` does it in-process; `harness/f32_logits.py:116` re-reads it per
+  call, so one process is valid);
+- **warmup capped at 2 with a fresh cache per rep, not the 8-warmup prefix** — that prefix is
+  what killed the REF arm twice (`lpx18a1/MANIFEST.md`, `lpxprinta1/session.log:5`,
+  `lpx17a1/session.log:5`);
+- every rep prints its own flag value and returned shape (the `lpx18a.py:129` pattern), so
+  no debug env and no print overhead inside the timed call;
+- the decision bands are set by that run, not by wish, and printed before the numbers:
+  `win` = paired median beyond 3×(that session's paired-delta sd), `no effect` = within it,
+  everything between = unresolved — the form `cope-1219z.md` A10 ordered.
+
+Cost: **8–12 s of card if it lands** (the measured analogues: an 8 s 20-rep session
+`lpx18a1/session.log:1,43`, a 7.4 s face `lpxa1/session.log:20,33`, a 9 s 3-arm session
+priced "~10 s of card" at `GATE-CHANGELOG.md:299`), **20–40 s of card** as the honest budget
+for 2–3 attempts given the crash class. No build, no new wheel (the .so stays 7d405d81), one
+20-line re-shape of `lpx18a.py`.
