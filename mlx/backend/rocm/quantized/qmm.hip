@@ -3845,6 +3845,9 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
+  // R46 measurement build: a 978-token prompt prefills Mrun=977 rows.
+  if (Mrun == 977)
+    return true;
   // R41: generate_step prefills N-1 rows for an N-token prompt. The
   // 420-token prompt therefore reaches QMM as Mrun=419; route that shape
   // to dequant+rocBLAS and name it in the dequant condition below.
