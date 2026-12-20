@@ -3309,3 +3309,23 @@ f8048c2094bb200563d67060b1b1b3a1  ./p13-1218/r72-g3-attempt1/r72_g3.sh
 ba9afb45ab99290dd114e436000e4fa8  ./p13-1218/r72-g3-attempt1/session.log
 
 7c58f978f4f8ef333a0e5f5979c3183c  ./p13-1218/r72-g3-attempt1/terminal.md
+
+065499c0a49e5e4ddfd48fa2934fd18d  ./p13-1218/r72-g3-analyzer-fix/EVIDENCE-MANIFEST.md
+
+3e82f555464c6d86422bb33927d96690  ./p13-1218/r72-g3-analyzer-fix/MANIFEST.md
+
+bed561bbb928c3aedeab369033848449  ./p13-1218/r72-g3-analyzer-fix/dry-null.json
+
+ae07e89b351f1224219924876b21cbfb  ./p13-1218/r72-g3-analyzer-fix/dry-value-mismatch.json
+
+18a846bcc7a32ec01e4358b3e95a8f30  ./p13-1218/r72-g3-analyzer-fix/null-skip-full-test.json
+
+02cc131acbc29d218c2acdd3f2d69136  ./p13-1218/r72-g3-analyzer-fix/provenance.json
+
+80c9153e923fdd5d989a2462a6fbd91b  ./p13-1218/r72-g3-analyzer-fix/r72_g3.sh
+
+eeee53d08ac35ebef9e4215f603696bf  ./p13-1218/r72-g3-analyzer-fix/r72_g3_analyze.py
+
+44abfc4dd6ce8a9e297ae88d5344c46e  ./p13-1218/r72-g3-analyzer-fix/ruling-note.md
+
+2e6fe4fe54673cfc0918656529c822e5  ./p13-1218/r72-g3-analyzer-fix/terminal.md

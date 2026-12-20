@@ -1,0 +1,3 @@
+# R72 G3 analyzer ruling note
+
+Cloudy corrected the process-2 interpretation at bank `d9e17405e24c86ed9d30adb6dffa3a381d60d6a5`. The prior attempt remains banked as-is. A dead arm is an abstention, not a value mismatch. The analyzer now yields `NO_BOARD_BASELINE` for the null case and skips that pair when a complete pair for the same face exists. A value-vs-value mismatch still fires `FAIL_G1_EXTENDED`. Cloudy ordered a fresh full battery with four fresh processes per arm, ten reps, three faces, and two wheels, with identity-first probing and unchanged caps. No wall sentence or PR is authorized before Cloudy rules G4.
