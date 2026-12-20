@@ -140,6 +140,12 @@ afa21c04ac677e61b6d843a1ca77c4c4  ./l31ab-1218/default.log
 bbdcc28b65626bb51a1a56d6cd279e4d  ./l31ab-1218/llama31-8b.default.json
 b0eda0fcdab8aeed3c3f8adad30a2e72  ./l31ab-1218/llama31-8b.nocache.json
 58680f435f5e0899f72d57dbab0574b8  ./l31ab-1218/nocache.log
+4eb1a22a2f3bc8192daaafe67d82d1b2  ./p13-1218/r72-reauthor-spec/EVIDENCE-MANIFEST.md
+
+a7fddec27a0293b93a9e281f5e60c025  ./p13-1218/r72-reauthor-spec/MANIFEST.md
+
+1b2dcaba234484b152d9b82aa54a6102  ./p13-1218/r72-reauthor-spec/spec.md
+
 aa8595045e9aa1861a42a3bf94364456  ./p3f-1218/fwd_N1.json
 36a9061bb3c41a8cbfd55e1a0af40a64  ./p3f-1218/fwd_N256.json
 698748f97d5bdd715824b38375f20c6a  ./p3f-1218/fwd_N512.json
