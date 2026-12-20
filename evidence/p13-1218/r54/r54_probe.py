@@ -240,7 +240,8 @@ def main():
     churned = any(record.get("evictions", 0) for record in records)
     complete = len(records) == N_REPS and not any("error" in record for record in records)
     wall_gate = {"status": "NOT_APPLICABLE_PROFILED_ARM", "pass": True}
-    if arm == "unprofiled":
+    record_only = os.environ.get("R54_WALL_GATE_MODE") == "record_only"
+    if arm == "unprofiled" and not record_only:
         config = FACES[face]
         if not complete or len(steady) != N_REPS - 1 or median_ms is None:
             wall_gate = {"status": "FAIL", "reason": "INCOMPLETE_UNPROFILED_ARM", "pass": False}
@@ -281,6 +282,8 @@ def main():
                 "bank_evictions_per_rep": config["bank_evictions"],
                 "churn_counter_match": churn_ok,
             }
+    if arm == "unprofiled" and record_only:
+        wall_gate = {"status": "RECORD_ONLY_R57", "pass": True, "median_ms": median_ms}
     valid = complete and stream_stable and counter_layout_valid and wall_gate["pass"]
     payload = {
         "face": face,

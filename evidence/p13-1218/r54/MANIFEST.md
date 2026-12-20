@@ -10,7 +10,7 @@ c5541b1060ff71f925b9dea2ce768e85  pre-registered.md
 
 ffcec1529df501b576bb0a2b20de5dc9  r54_analyze.py
 
-5980e987db473dfabde918daa1f09197  r54_probe.py
+57655ac601c157c2c94ae41b1d48c467  r54_probe.py
 
 1f3e020447db5aebfccc0a4d1f65caf8  r54_run.sh
 
@@ -21,3 +21,7 @@ ed0a941906735877cd139dd8929139cd  r55_run.sh
 044a154e0fdf09477cf323102713c483  r55b_run.sh
 
 7f3ba5b376671937b91ce95d0627026f  r55c_guard.py
+
+eb81046b3eb27f3fbf98e91ec882a317  r57_analyze.py
+
+171757ca132c5889559da0e78ef15474  r57_run.py
