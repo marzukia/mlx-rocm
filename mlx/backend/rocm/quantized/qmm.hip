@@ -919,6 +919,8 @@ struct dequant_cache_counter {
   long evict_freed_bytes = 0;
   long cache_bytes_peak = 0;
   size_t max_bytes_effective = 0;
+  long resident_entries = 0;
+  long resident_bytes = 0;
 };
 inline dequant_cache_counter& dequant_cache_counters() {
   static dequant_cache_counter c;
@@ -934,11 +936,12 @@ inline void dequant_cache_stats_dump() {
       "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
       "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
       "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu "
-      "effective_cap=%zu\n",
+      "effective_cap=%zu resident_entries=%ld resident_bytes=%ld\n",
       c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
       c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
       c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
-      c.max_bytes_effective, dequant_cache_effective_cap());
+      c.max_bytes_effective, dequant_cache_effective_cap(), c.resident_entries,
+      c.resident_bytes);
 }
 
 // W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
@@ -962,8 +965,8 @@ inline bool& dequant_cache_env_override() {
 // 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
 // 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
 // The flag is set once the cumulative insert set (the working set) exceeds
-// the growth bound; while set, the active cap is 0 (the cache-off
-// behavior: the eviction loop drains the cache, no entries retained). The
+// the growth bound. While set, byte overflow uses the largest-entry
+// residency policy below instead of forcing the active cap to zero. The
 // small-set faces (the working set under the bound) never trip it: their
 // growth win is held.
 inline bool& dequant_cache_set_exceeds_bound() {
@@ -981,8 +984,6 @@ inline size_t& dequant_cache_effective_cap() {
 inline size_t dequant_cache_cap_active(size_t initial) {
   if (dequant_cache_env_override())
     return initial;
-  if (dequant_cache_set_exceeds_bound())
-    return 0;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
     eff = initial;
@@ -1067,6 +1068,55 @@ dequant_cache_map() {
       m;
   return m;
 }
+// R65: an over-bound set keeps a maximal resident subset. Byte overflow
+// evicts the largest entries first instead of draining the whole LRU set;
+// the effective cap remains the headroom-bounded residency limit.
+inline void dequant_cache_sync_residency_counters() {
+  auto& c = dequant_cache_counters();
+  c.resident_entries = static_cast<long>(dequant_cache_map().size());
+  c.resident_bytes = static_cast<long>(dequant_cached_bytes());
+}
+
+inline bool dequant_cache_evict_one(bool largest_first) {
+  auto& cache = dequant_cache_map();
+  auto& lru = dequant_cache_lru();
+  if (cache.empty()) {
+    return false;
+  }
+  auto evict_it = cache.end();
+  if (largest_first) {
+    evict_it = std::max_element(
+        cache.begin(), cache.end(), [](const auto& a, const auto& b) {
+          return a.second.bytes < b.second.bytes;
+        });
+  } else if (!lru.empty()) {
+    evict_it = cache.find(lru.back());
+  }
+  if (evict_it == cache.end()) {
+    return false;
+  }
+  dequant_cached_bytes() -= evict_it->second.bytes;
+  lru.erase(evict_it->second.lru_it);
+  dequant_cache_counters().lru_evictions++;
+  dequant_cache_counters().lru_evict_bytes += evict_it->second.bytes;
+  cache.erase(evict_it);
+  return true;
+}
+
+inline void dequant_cache_enforce_cap(int cache_cap, size_t cache_max_bytes) {
+  auto& cache = dequant_cache_map();
+  auto& bytes = dequant_cached_bytes();
+  while (static_cast<int>(cache.size()) > cache_cap ||
+         bytes > dequant_cache_cap_active(cache_max_bytes)) {
+    const bool largest_first = dequant_cache_set_exceeds_bound() &&
+        bytes > dequant_cache_cap_active(cache_max_bytes);
+    if (!dequant_cache_evict_one(largest_first)) {
+      break;
+    }
+  }
+  dequant_cache_sync_residency_counters();
+}
+
 inline bool dequant_entry_sources_live(const DequantCacheEntry& e) {
   if (!e.w_weak.lock() || !e.scales_weak.lock()) {
     return false;
@@ -1876,6 +1926,7 @@ void dequant_cache_evict_freed() {
     std::fprintf(stderr, "[qmm-dcache] evict_freed called: %zu entries\n",
                  cache.size());
   if (cache.empty()) {
+    dequant_cache_sync_residency_counters();
     return;
   }
   std::unordered_set<std::uintptr_t> freed_snapshot;
@@ -1904,6 +1955,7 @@ void dequant_cache_evict_freed() {
       ++it;
     }
   }
+  dequant_cache_sync_residency_counters();
   if (dbg)
     std::fprintf(stderr, "[qmm-dcache] evicted %zu bytes, %zu remain\n", evicted,
                  cache.size());
@@ -4243,6 +4295,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             cache.erase(it);
           }
         }
+        dequant_cache_sync_residency_counters();
       }
 
       if (!cache_hit) {
@@ -4287,19 +4340,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             if (bytes > dequant_cache_counters().cache_bytes_peak)
               dequant_cache_counters().cache_bytes_peak = bytes;
 
-            while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
-              auto evict = lru.back();
-              auto evict_it = cache.find(evict);
-              if (evict_it != cache.end()) {
-                bytes -= evict_it->second.bytes;
-                cache.erase(evict_it);
-                dequant_cache_counters().lru_evictions++;
-                dequant_cache_counters().lru_evict_bytes +=
-                    evict_it->second.bytes;
-              }
-              lru.pop_back();
-            }
+            dequant_cache_enforce_cap(cache_cap, cache_max_bytes);
           }
         } else {
           size_t entry_bytes = w_dequant.nbytes();
@@ -4326,21 +4367,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               dequant_cache_counters().cache_bytes_peak = bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
-            while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
-              auto evict = lru.back();
-              auto evict_it = cache.find(evict);
-              if (evict_it != cache.end()) {
-                bytes -= evict_it->second.bytes;
-                cache.erase(evict_it);
-                dequant_cache_counters().lru_evictions++;
-                dequant_cache_counters().lru_evict_bytes +=
-                    evict_it->second.bytes;
-              }
-              lru.pop_back();
-            }
+            dequant_cache_enforce_cap(cache_cap, cache_max_bytes);
           }
         }
+        dequant_cache_sync_residency_counters();
         }
       }
     } else {
