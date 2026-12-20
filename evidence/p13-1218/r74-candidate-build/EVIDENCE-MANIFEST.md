@@ -1,7 +1,7 @@
 # r74-candidate-build tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-a4861982f43c880e4d77d65f8160094f  ./MANIFEST.md
+d104b68c64412c112b9256af69c855e5  ./MANIFEST.md
 
 acb293f8f940081f868cbe9917f84165  ./attempt1/candidate-build.log
 
@@ -32,6 +32,8 @@ cdb18c0fb585a6f67d70df8aa0332d65  ./attempt2/session.log
 a27b19c7b75591f3fcc1935795814387  ./attempt2/wheel.so.md5
 
 b8477202146392b7062dab1ff7e03890  ./attempt2/wheel.version
+
+1492020d617c412c00511d74af7a586e  ./code-read.md
 
 f2d0982632476fe2608ae6885d3d4343  ./gpu-attempt1/gates-only.json
 

@@ -2543,7 +2543,7 @@ e8e47a1a741fe923dd66dca62a3c04e6  ./p13-1218/r71-compact-lds/terminal.md
 43eb0dbddb64751b22429b2be39bed04  ./p13-1218/r73-rollback-verification/r73_build.sh
 b4aff995c6d5e867ed1595627f8c466f  ./p13-1218/r73-rollback-verification/session.log
 9c84026145094c477b1d89052b149ef5  ./p13-1218/r73-rollback-verification/terminal.md
-8dc1920a506ce0947483bfbd128d38c7  ./p13-1218/wave-terminal.md
+fe8c03ed803355dc7003339ffc1448e2  ./p13-1218/wave-terminal.md
 
 ff04d663fe8ecec422afea57dd1c5834  ./p13-1218/r73b-board-equivalent/EVIDENCE-MANIFEST.md
 
@@ -2843,9 +2843,9 @@ d508daa9964084f86f7484b1a8e7fa13  ./p13-1218/r73c-paired-session/cloudy-order.md
 
 8328a1b0dd95259bbd957890c977b3c7  ./p13-1218/r73c-paired-session/r73c_analyze.py
 
-8e07c26049bd0a1d0686d757d64a95cb  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
+24e68c5c47ca4f2945649912222004f3  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
 
-a4861982f43c880e4d77d65f8160094f  ./p13-1218/r74-candidate-build/MANIFEST.md
+d104b68c64412c112b9256af69c855e5  ./p13-1218/r74-candidate-build/MANIFEST.md
 
 acb293f8f940081f868cbe9917f84165  ./p13-1218/r74-candidate-build/attempt1/candidate-build.log
 
@@ -2912,3 +2912,31 @@ ef0f0e253cea97e567ab5d4f3389ec84  ./p13-1218/r74-candidate-build/gpu-attempt1/pr
 3470b8abb41f6be366f2624beb216da1  ./p13-1218/r74-candidate-build/gpu-attempt1/r74_gpu.sh
 
 f342b492e1ff3de68b51febb00499a3b  ./p13-1218/r74-candidate-build/gpu-attempt1/terminal.md
+
+1492020d617c412c00511d74af7a586e  ./p13-1218/r74-candidate-build/code-read.md
+
+8552f1a4dc9c89ac618f812998895f32  ./p13-1218/r75-confirmation/EVIDENCE-MANIFEST.md
+
+cd44d7a83629f3981054ec0f440464de  ./p13-1218/r75-confirmation/MANIFEST.md
+
+64e32577f9434651b7cadfadeacae316  ./p13-1218/r75-confirmation/attempt1/driver.log
+
+2b26042f45d534670a902be747a28b52  ./p13-1218/r75-confirmation/attempt1/mistral-7b-board-process1-raw/mistral-7b-unprofiled.json
+
+1928ce2d32d3f2cca3bcc055eb531b29  ./p13-1218/r75-confirmation/attempt1/mistral-7b-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r75-confirmation/attempt1/mistral-7b-board-process1-run.rc
+
+c275c269d470654086cc8983b44f96cd  ./p13-1218/r75-confirmation/attempt1/r75_confirm.sh
+
+cf720223db0301341feccc1722a27a26  ./p13-1218/r75-confirmation/attempt1/r75_probe.py
+
+64e32577f9434651b7cadfadeacae316  ./p13-1218/r75-confirmation/attempt1/session.log
+
+f2eb9082f7c57947842a8d84135af2d5  ./p13-1218/r75-confirmation/peak-table.md
+
+86c5da1abab394f1864d5cbd7ce723e1  ./p13-1218/r75-confirmation/provenance.json
+
+77c05cf83d31ff300d46c470a3a4f5d4  ./p13-1218/r75-confirmation/terminal.md
+
+6663ccfdb3e115d18b6430ced1c547fb  ./p13-1218/r75-confirmation/zero-card-table.md
