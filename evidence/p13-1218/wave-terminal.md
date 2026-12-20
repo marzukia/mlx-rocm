@@ -293,3 +293,13 @@
 - The paired steady medians are control `152.76363457087427 ms` with spread `11.47400587797165 ms` and candidate `208.85328494478017 ms`; delta `56.0896503739059 ms`. Pre-registered read (c) fires because the state reproduces while the wall differs by more than the control spread, so no verdict is given.
 - Candidate current-environment speed is `4682.713035893013 tok/s = 48.732066852181916%` of the anchor; paired-control current-environment speed is `6402.047206766736 tok/s = 66.62483694380053%`; accepted-set context is `6300.714145360955 tok/s = 65.57028384927781%` at `155.2205 ms`. All remain below the 80% bar and the figures are labelled, not blended.
 - Status: `READ_C_WALL_SCATTER_NO_VERDICT`. GQA retest, PR, answer-key change, and merge are not run. Bank: `evidence/p13-1218/r60-paired-control`.
+
+
+## R62 GQA rollback
+
+- Cloudy ruled R60 and banked three conclusions in `r60-ruling.md`: the 977 guard was the cache bypass, the GQA attention change is a measured loss, and R59 session scatter is not an environment law.
+- Applied commit `bac9bd0` reverts GQA commits `3686d69` and `55a7c41` only; the R58 evidence and R60 977 revert remain.
+- R62A paired clean proof passes. Control median `151.43375261686742 ms`; rollback median `150.22040694020689 ms`; absolute paired delta `1.2133456766605377 ms`. Both arms print hits `[0,125,125,125,125]`, inserts `[125,0,0,0,0]`, and `cache_bytes_peak=6272581632` with stream `3cb65cad26f0a517`.
+- Rollback current-environment speed is `6510.43370152285 tok/s = 67.75279372181421%` of the anchor; paired control is `67.20993218716002%`; accepted-set context is `65.57028384927781%`. The 80% face bar remains unmet.
+- R62B zero-card trace mining gives attention 49152 blocks per launch versus dense Cijk 98304, 163840, and 524288. Doubling attention Grid_Size_X to 6144 predicts attention launch time `194.0596895 ms/step`, a saving of `194.0596895 ms/step`; the mechanism remains a hypothesis.
+- R62C holds the 419-guard/route-extension work. No PR and no answer-key change. Bank: `evidence/p13-1218/r62-gqa-rollback`.

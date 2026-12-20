@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-7bda34b475df7cb706f0317e2999f7d1  ./p13-1218/wave-terminal.md
+a5484dfa31151e9a3c197121d63d09a9  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2242,3 +2242,29 @@ f39e7cb9e4b59a4b5e5dd3367dcdff51  ./p13-1218/r60-paired-control/r60_attempt1.sh
 9bc0434a46104f353f72ab8f903e5b71  ./p13-1218/r60-paired-control/r60_probe_dynamic.py
 9927494124b7e7b7397541b48df002d4  ./p13-1218/r60-paired-control/sitecustomize.py
 083c1d9ed40a5cb8d5006679de877d5f  ./p13-1218/r60-paired-control/terminal.md
+bbe3c39447e0e761b9be4b542ac6eb74  ./p13-1218/r62-gqa-rollback/EVIDENCE-MANIFEST.md
+a1abf57c4380c62aa872c4109a3a17b3  ./p13-1218/r62-gqa-rollback/MANIFEST.md
+2b24e49d0135aa0ea00adfa83b1b4afa  ./p13-1218/r62-gqa-rollback/analysis.json
+ac9d0aad5ac3c27d87c95eec28155674  ./p13-1218/r62-gqa-rollback/attempt1/board-build.log
+f2127a54ee5a7e27c80b6bb86589917d  ./p13-1218/r62-gqa-rollback/attempt1/board.so.md5
+811be579841983d2e05361085298a13e  ./p13-1218/r62-gqa-rollback/attempt1/candidate-build.log
+72fa1cbc0e97b09862ef5664d3816633  ./p13-1218/r62-gqa-rollback/attempt1/candidate-raw/phi4-mini-unprofiled.json
+66b0abc54f7787a476025a6cc128789f  ./p13-1218/r62-gqa-rollback/attempt1/candidate-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r62-gqa-rollback/attempt1/candidate-run.rc
+fc29325921bd684041f6eed527157254  ./p13-1218/r62-gqa-rollback/attempt1/candidate.so.md5
+058eba8e30cfefcbf8023864271b80e0  ./p13-1218/r62-gqa-rollback/attempt1/checkout-board.log
+7049f9e2d3c98e94d28c1ca4587bdb0d  ./p13-1218/r62-gqa-rollback/attempt1/checkout-candidate.log
+f45cfb0e0130735994a2431d7f47c336  ./p13-1218/r62-gqa-rollback/attempt1/control-raw/phi4-mini-unprofiled.json
+1e9e06c8c5b1c079ebf74de634359811  ./p13-1218/r62-gqa-rollback/attempt1/control-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r62-gqa-rollback/attempt1/control-run.rc
+379fec5db7383dc1ad216339c2b380dd  ./p13-1218/r62-gqa-rollback/attempt1/session.log
+ff04c9347f1ba256f0dc618ac14eddd2  ./p13-1218/r62-gqa-rollback/mine_trace.py
+0c6d4ade23d76160d52aa6dd5608321c  ./p13-1218/r62-gqa-rollback/order.md
+b840896d9f052f019d24ac51f3aafa8d  ./p13-1218/r62-gqa-rollback/provenance.json
+c3599b41175ecb8c317d744c07119703  ./p13-1218/r62-gqa-rollback/r60-ruling.md
+9f366340b6352e76d546e7519cd504b2  ./p13-1218/r62-gqa-rollback/r62_attempt1.sh
+1cddec2d714e1c8dad4d41d92e0ac559  ./p13-1218/r62-gqa-rollback/r62_probe.py
+9927494124b7e7b7397541b48df002d4  ./p13-1218/r62-gqa-rollback/sitecustomize.py
+76676b3a9958563fe1f6f2dd27be4e76  ./p13-1218/r62-gqa-rollback/terminal.md
+b88b7b55b736b73d64d3ff674a239878  ./p13-1218/r62-gqa-rollback/trace-geometry.json
+02f7433e836533ac832e7ee60ab17cb7  ./p13-1218/r62-gqa-rollback/trace-prediction.txt
