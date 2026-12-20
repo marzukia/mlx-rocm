@@ -3709,8 +3709,8 @@ __global__ void qmm_canonical_pad_kernel(const T* __restrict__ x,
 // Prefill (Mrun >= 64) static choice map (round 5, 12-11): the per-shape
 // WMMA-vs-dequant winners measured on this card (the 26a2eb0a trace gauntlet
 // - the round-1 build with the bench in the MAIN lib, no dlopen, selection
-// guaranteed active; the 12-11 re-harvest window: 129/129 keys dequant
-// across four independent clean benchings, the trace saved to disk) as
+// guaranteed active; the 12-11 re-harvest window: the map entries are
+// DEQUANT across four independent clean benchings, the trace saved to disk) as
 // compile-time constants. No bench, no dlopen, no plugin: the 8B-decode
 // -10% (rounds 1-4) was the shim host code (the per-eval guard + dlopen
 // machinery executed on every QMM call), not the mapped plugin (ctypes probe
@@ -4196,8 +4196,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         Mrun >= 1 &&
         (N % 16 == 0) && group_size_ == 64 && (K % 64 == 0) &&
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma() &&
-        // M >= 64 (prefill): the WMMA-vs-dequant choice is per-shape on this
-        // card (auto-selected by first-call benchmark, see the block above).
+        // M >= 64 (prefill): the WMMA-vs-dequant choice is a nearest-M
+        // lookup in kQmmPrefillChoiceMap, not a first-call benchmark.
         (Mrun < 64 || fused_unpack_env ||
          qmm_prefill_use_wmma(
              Mrun, N, K, bits_, biases.has_value(),
