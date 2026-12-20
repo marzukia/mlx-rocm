@@ -1,3 +1,7 @@
+# R116 tracked-copy manifest
+
+# Self-entries are excluded; verify with md5sum -c from this directory.
+
 a536987c9b711b793468815470d74ccc  PROVENANCE.md
 4ac0909036541c8d23bf394525b485f8  build.env
 11585c3f7ee49e4c3e2060e2442ccf0a  candidate-build.log
