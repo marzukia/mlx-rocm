@@ -905,6 +905,8 @@ inline int dequant_cache_capacity() {
 // are incremented under the existing dequant_cache_mutex (the hot path) and
 // dumped once at process exit; no value path is touched (bit-exact by
 // construction).
+static constexpr size_t R67_RESIDENCY_HEADROOM_BYTES = 1ULL << 30;
+
 struct dequant_cache_counter {
   long hits = 0;
   long weak_drops = 0;
@@ -936,12 +938,13 @@ inline void dequant_cache_stats_dump() {
       "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
       "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
       "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu "
-      "effective_cap=%zu resident_entries=%ld resident_bytes=%ld\n",
+      "effective_cap=%zu resident_entries=%ld resident_bytes=%ld "
+      "residency_headroom_target=%zu\n",
       c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
       c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
       c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
       c.max_bytes_effective, dequant_cache_effective_cap(), c.resident_entries,
-      c.resident_bytes);
+      c.resident_bytes, R67_RESIDENCY_HEADROOM_BYTES);
 }
 
 // W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
@@ -966,7 +969,7 @@ inline bool& dequant_cache_env_override() {
 // 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
 // The flag is set once the resident set exceeds the growth bound. While
 // set, byte overflow uses the largest-entry residency policy below and
-// reserves the largest observed entry as allocation headroom. The small-set
+// reserves at least 1 GiB as allocation headroom. The small-set
 // faces (the working set under the bound) never trip it: their growth win
 // is held.
 inline bool& dequant_cache_set_exceeds_bound() {
@@ -1072,9 +1075,9 @@ dequant_cache_map() {
       m;
   return m;
 }
-// R65: an over-bound set keeps a maximal resident subset. Byte overflow
-// evicts the largest entries first instead of draining the whole LRU set;
-// the effective cap remains the headroom-bounded residency limit.
+// R65/R67: an over-bound set keeps a maximal resident subset. Byte overflow
+// evicts the largest entries first instead of draining the whole LRU set.
+// R67 reserves at least 1 GiB of device memory below the effective cap.
 inline void dequant_cache_sync_residency_counters() {
   auto& c = dequant_cache_counters();
   c.resident_entries = static_cast<long>(dequant_cache_map().size());
@@ -1118,10 +1121,9 @@ inline void dequant_cache_enforce_cap(int cache_cap, size_t cache_max_bytes) {
   auto& cache = dequant_cache_map();
   auto& bytes = dequant_cached_bytes();
   auto& headroom = dequant_cache_residency_headroom();
-  if (dequant_cache_set_exceeds_bound() && headroom == 0) {
-    for (const auto& item : cache) {
-      headroom = std::max(headroom, item.second.bytes);
-    }
+  if (dequant_cache_set_exceeds_bound() &&
+      headroom < R67_RESIDENCY_HEADROOM_BYTES) {
+    headroom = R67_RESIDENCY_HEADROOM_BYTES;
   }
   const size_t cap = dequant_cache_cap_active(cache_max_bytes);
   while (static_cast<int>(cache.size()) > cache_cap ||
