@@ -1,0 +1,392 @@
+{
+  "battery": "R72_G3",
+  "candidate_allocation_failures": 0,
+  "errors": [
+    "mistral-7b_board_process3: RuntimeError: missing payload for mistral-7b board process 3",
+    "mistral-7b_board_process4: RuntimeError: missing payload for mistral-7b board process 4",
+    "mistral-7b_candidate_process3: RuntimeError: missing payload for mistral-7b candidate process 3",
+    "mistral-7b_candidate_process4: RuntimeError: missing payload for mistral-7b candidate process 4",
+    "llama31-8b_board_process2: RuntimeError: missing payload for llama31-8b board process 2",
+    "llama31-8b_board_process3: RuntimeError: missing payload for llama31-8b board process 3",
+    "llama31-8b_board_process4: RuntimeError: missing payload for llama31-8b board process 4",
+    "llama31-8b_candidate_process2: RuntimeError: missing payload for llama31-8b candidate process 2",
+    "llama31-8b_candidate_process3: RuntimeError: missing payload for llama31-8b candidate process 3",
+    "llama31-8b_candidate_process4: RuntimeError: missing payload for llama31-8b candidate process 4",
+    "phi4-mini_board_process2: RuntimeError: missing payload for phi4-mini board process 2",
+    "phi4-mini_board_process3: RuntimeError: missing payload for phi4-mini board process 3",
+    "phi4-mini_board_process4: RuntimeError: missing payload for phi4-mini board process 4",
+    "phi4-mini_candidate_process2: RuntimeError: missing payload for phi4-mini candidate process 2",
+    "phi4-mini_candidate_process3: RuntimeError: missing payload for phi4-mini candidate process 3",
+    "phi4-mini_candidate_process4: RuntimeError: missing payload for phi4-mini candidate process 4"
+  ],
+  "face_verdicts": {
+    "llama31-8b": "PACKED_READ_CLASS_DELETE",
+    "mistral-7b": "PACKED_READ_CLASS_DELETE"
+  },
+  "faces": {
+    "llama31-8b": {
+      "arms": {
+        "board": {
+          "failed_processes": 1,
+          "failed_processes_over_processes": "1/1",
+          "failed_reps": 1,
+          "failed_reps_over_total_reps": "1/4",
+          "nonzero_rc_processes": 1,
+          "output_digests": [
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 2,
+              "stream": "96a3c4857b25f1d2"
+            }
+          ],
+          "planned_reps": 10,
+          "process_count": 1,
+          "processes": [
+            {
+              "allocation_failure": true,
+              "attempted_reps": 4,
+              "complete": false,
+              "errors": [
+                "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+              ],
+              "failed_reps": 1,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 2,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": false
+            }
+          ],
+          "total_reps": 4
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/1",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/10",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            }
+          ],
+          "planned_reps": 10,
+          "process_count": 1,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 10
+        }
+      },
+      "identity_mismatches": [
+        "process2: missing payload for llama31-8b board process 2",
+        "process3: missing payload for llama31-8b board process 3",
+        "process4: missing payload for llama31-8b board process 4"
+      ],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "mistral-7b": {
+      "arms": {
+        "board": {
+          "failed_processes": 1,
+          "failed_processes_over_processes": "1/2",
+          "failed_reps": 1,
+          "failed_reps_over_total_reps": "1/11",
+          "nonzero_rc_processes": 1,
+          "output_digests": [
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 2,
+              "stream": null
+            }
+          ],
+          "planned_reps": 20,
+          "process_count": 2,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 1,
+              "complete": false,
+              "errors": [
+                "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+              ],
+              "failed_reps": 1,
+              "identity_error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 2,
+              "stream": null,
+              "tokens": null,
+              "valid": false
+            }
+          ],
+          "total_reps": 11
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/2",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/20",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            }
+          ],
+          "planned_reps": 20,
+          "process_count": 2,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 20
+        }
+      },
+      "identity_mismatches": [
+        "process2: stream",
+        "process2: logits",
+        "process2: tokens",
+        "process3: missing payload for mistral-7b board process 3",
+        "process4: missing payload for mistral-7b board process 4"
+      ],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "phi4-mini": {
+      "arms": {
+        "board": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/1",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/10",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            }
+          ],
+          "planned_reps": 10,
+          "process_count": 1,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 10
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/1",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/10",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            }
+          ],
+          "planned_reps": 10,
+          "process_count": 1,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 10
+        }
+      },
+      "identity_mismatches": [
+        "process2: missing payload for phi4-mini board process 2",
+        "process3: missing payload for phi4-mini board process 3",
+        "process4: missing payload for phi4-mini board process 4"
+      ],
+      "verdict": "CONTROL"
+    }
+  },
+  "processes_per_arm": 4,
+  "reps_per_process": 10,
+  "speed_sentence": "NONE",
+  "status": "INCOMPLETE_OR_G1_EXTENDED_FAIL",
+  "wall_scored": false
+}

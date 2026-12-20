@@ -94,3 +94,4 @@ r72-proof-attempt1 | files=15 | nested_md5=944c79dfed115b3afa554e2c3bdb08d7
 r72-proof-attempt2 | files=23 | nested_md5=5abdf5f263465129dd307a00dadfabfc
 r75-confirmation | files=13 | nested_md5=8552f1a4dc9c89ac618f812998895f32
 r74-round5-candidate-build | files=24 | nested_md5=ebb19cbe2d7432866646657d90685524
+r72-g3-attempt1 | files=39 | nested_md5=c42778ff3555efb9497874b3ebe5e53e

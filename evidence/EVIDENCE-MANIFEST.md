@@ -3231,3 +3231,81 @@ fc998a26af16e38c900cb13c88366888  ./p13-1218/r74-round5-candidate-build/provenan
 34c61cca104c0d7af503119e70ed8b52  ./p13-1218/r74-round5-candidate-build/wheel.so.md5
 
 cf0c62dae294168fdc102484faf7ce3d  ./p13-1218/r74-round5-candidate-build/wheel.version
+
+c42778ff3555efb9497874b3ebe5e53e  ./p13-1218/r72-g3-attempt1/EVIDENCE-MANIFEST.md
+
+d41d47cec3ee73188589f9fb47964c0e  ./p13-1218/r72-g3-attempt1/MANIFEST.md
+
+ba9afb45ab99290dd114e436000e4fa8  ./p13-1218/r72-g3-attempt1/driver.log
+
+39cfce833486b9ced765e985f5b3b3a5  ./p13-1218/r72-g3-attempt1/driver.pid
+
+a1ae615b1f1231273697904392f6d0a0  ./p13-1218/r72-g3-attempt1/llama31-8b-board-process1-raw/llama31-8b-unprofiled.json
+
+fb1ae5e1938ab6fd2090739df9003b1e  ./p13-1218/r72-g3-attempt1/llama31-8b-board-process1-run.log
+
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r72-g3-attempt1/llama31-8b-board-process1-run.rc
+
+68836a5eef38a3ed4628fa4322d1c0c3  ./p13-1218/r72-g3-attempt1/llama31-8b-candidate-process1-raw/llama31-8b-unprofiled.json
+
+9143d2d9772b0dfe4fde4d63b3ed8097  ./p13-1218/r72-g3-attempt1/llama31-8b-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/llama31-8b-candidate-process1-run.rc
+
+8a72b14c1f3568b7b3bc6e925d37a385  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process1-raw/mistral-7b-unprofiled.json
+
+b37f7c5d85901dc8081a2cbf88acbc88  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process1-run.rc
+
+b545915f71fba154542611be34e58444  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process2-raw/mistral-7b-unprofiled.json
+
+a01354d467d5ad376c5cd497bf530b9b  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process2-run.log
+
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r72-g3-attempt1/mistral-7b-board-process2-run.rc
+
+52121ebaffd102d779592e9d4b7cec6a  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process1-raw/mistral-7b-unprofiled.json
+
+9ee80dd2496081f53ad1631d07f749cd  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process1-run.rc
+
+94e27ad2d1072e59273b8fbb6069aa94  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process2-raw/mistral-7b-unprofiled.json
+
+ab6fa135bb3f863992d574d4c46eed2e  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process2-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/mistral-7b-candidate-process2-run.rc
+
+79f96e54b7b5a3f5e6fcc35390e0c10a  ./p13-1218/r72-g3-attempt1/pair-check-llama31-8b-process1.json
+
+349e367b6911d4e16b4165c1a6b0cad1  ./p13-1218/r72-g3-attempt1/pair-check-mistral-7b-process1.json
+
+2b4ce8ace066e1bd5b0aa9142d08a87c  ./p13-1218/r72-g3-attempt1/pair-check-mistral-7b-process2.json
+
+8693e9f30d993a96b74f7cdfe497e4c6  ./p13-1218/r72-g3-attempt1/pair-check-phi4-mini-process1.json
+
+1aa2c03a52b36b2d439ae81bdeac9c33  ./p13-1218/r72-g3-attempt1/partial-results.json
+
+37f96c20d7ce9de0d8eaf72f7860c25d  ./p13-1218/r72-g3-attempt1/phi4-mini-board-process1-raw/phi4-mini-unprofiled.json
+
+f2f4cfb6bf7e0471e8313f762ab03bfb  ./p13-1218/r72-g3-attempt1/phi4-mini-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/phi4-mini-board-process1-run.rc
+
+07512de971242c1c1e1c676ce7af1858  ./p13-1218/r72-g3-attempt1/phi4-mini-candidate-process1-raw/phi4-mini-unprofiled.json
+
+c3459a421c66fad7805c6711c0954c28  ./p13-1218/r72-g3-attempt1/phi4-mini-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-g3-attempt1/phi4-mini-candidate-process1-run.rc
+
+4b610f339443b99a10d4adf663021a09  ./p13-1218/r72-g3-attempt1/provenance.json
+
+3010e85fcfe41342709ef9dc41924d85  ./p13-1218/r72-g3-attempt1/r70_probe.py
+
+f8048c2094bb200563d67060b1b1b3a1  ./p13-1218/r72-g3-attempt1/r72_g3.sh
+
+59ed800f1eb986e902f2cf6f74963ebf  ./p13-1218/r72-g3-attempt1/r72_g3_analyze.py
+
+ba9afb45ab99290dd114e436000e4fa8  ./p13-1218/r72-g3-attempt1/session.log
+
+7c58f978f4f8ef333a0e5f5979c3183c  ./p13-1218/r72-g3-attempt1/terminal.md
