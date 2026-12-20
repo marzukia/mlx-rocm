@@ -590,7 +590,7 @@ bool supports_sdpa_flash_wmma(
 // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
 // the footprint is capped at the D=128 layout regardless of D. Callers compare
 // this against the running device's LDS budget before selecting the kernel.
-int sdpa_flash_wmma_smem(int D, int BM = 64, int BN = 64, int DW_MAX = 128) {
+int sdpa_flash_wmma_smem(int D, int BM, int BN, int DW_MAX) {
   const int DW = (D < DW_MAX) ? D : DW_MAX;
   // Q and K/P are unpadded. Scores, V, and all online-softmax state are outside
   // LDS, so the D=128 workgroup requests exactly 32,768 B at the default tile.
