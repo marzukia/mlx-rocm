@@ -1099,6 +1099,13 @@ inline bool dequant_cache_evict_one(bool largest_first) {
   if (evict_it == cache.end()) {
     return false;
   }
+  static const bool dbg = std::getenv("MLX_ROCM_DEQUANT_CACHE_DEBUG") != nullptr;
+  if (dbg) {
+    std::fprintf(stderr,
+                 "[qmm-dcache-evict] bytes=%zu largest_first=%d entries=%zu cached_bytes=%zu\n",
+                 evict_it->second.bytes, static_cast<int>(largest_first), cache.size(),
+                 dequant_cached_bytes());
+  }
   dequant_cached_bytes() -= evict_it->second.bytes;
   lru.erase(evict_it->second.lru_it);
   dequant_cache_counters().lru_evictions++;
@@ -4330,6 +4337,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         if (it == cache.end()) {
           size_t entry_bytes = w_dequant.nbytes();
           if (entry_bytes <= cache_max_bytes) {
+            static const bool dbg =
+                std::getenv("MLX_ROCM_DEQUANT_CACHE_DEBUG") != nullptr;
+            if (dbg) {
+              std::fprintf(stderr, "[qmm-dcache-insert] bytes=%zu shape=", entry_bytes);
+              for (auto dim : w_dequant.shape()) {
+                std::fprintf(stderr, "%d,", dim);
+              }
+              std::fprintf(stderr, "\n");
+            }
             lru.push_front(key);
             cache.emplace(
                 key,
