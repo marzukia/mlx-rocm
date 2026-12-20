@@ -512,7 +512,8 @@ __global__ void __launch_bounds__(256)
     }
     pend(6);
     pbegin();
-    __syncthreads();
+    __threadfence();
+    rocwmma::synchronize_workgroup();
     pend(7);
   } // end K/V loop
 
