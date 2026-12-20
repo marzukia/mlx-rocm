@@ -6,7 +6,8 @@
 
 878e80ce02fc4538da2642baf799afe6  ./FILE-COUNT.txt
 
-02414b4e9de7a9c12d6de3e1aa9bfae6  ./MANIFEST.md
+# PRE-CLEANUP 02414b4e9de7a9c12d6de3e1aa9bfae6  ./MANIFEST.md
+de07b7c7ffbb92c601bf2539e897b785  ./MANIFEST.md
 
 07d8a09d76c06665dda849d7e353dd83  ./RECORD-NOTES.md
 
@@ -34,9 +35,11 @@ e938cff45cfd870d375a9834153487f6  ./off-measured.log
 
 f487631877e282356ced126c56fe9ce6  ./r83-results.json
 
-c293069b1e3f1599a3014947025e82df  ./r83_analyze.py
+# PRE-CLEANUP c293069b1e3f1599a3014947025e82df  ./r83_analyze.py
+55eb859279bcc2ed0ee8e426246cbb6c  ./r83_analyze.py
 
-b545913989c3d4d6c634b027f9c70fa5  ./r83_probe.py
+# PRE-CLEANUP b545913989c3d4d6c634b027f9c70fa5  ./r83_probe.py
+138de67c803dc0ee0fe384b82800831d  ./r83_probe.py
 
 851315f4bce08495691c696a65400222  ./r83_run.sh
 

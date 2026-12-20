@@ -32,9 +32,11 @@ e938cff45cfd870d375a9834153487f6  off-measured.log
 
 f487631877e282356ced126c56fe9ce6  r83-results.json
 
-c293069b1e3f1599a3014947025e82df  r83_analyze.py
+# PRE-CLEANUP c293069b1e3f1599a3014947025e82df  r83_analyze.py
+55eb859279bcc2ed0ee8e426246cbb6c  r83_analyze.py
 
-b545913989c3d4d6c634b027f9c70fa5  r83_probe.py
+# PRE-CLEANUP b545913989c3d4d6c634b027f9c70fa5  r83_probe.py
+138de67c803dc0ee0fe384b82800831d  r83_probe.py
 
 851315f4bce08495691c696a65400222  r83_run.sh
 

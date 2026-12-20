@@ -1,0 +1,159 @@
+{
+  "fix": {
+    "broad_classes": [
+      {
+        "class": "attention",
+        "gpu_ms_per_rep": 39.498442999999966,
+        "launches_per_rep": 97
+      },
+      {
+        "class": "dequant_staging",
+        "gpu_ms_per_rep": 7.727145999999997,
+        "launches_per_rep": 739
+      },
+      {
+        "class": "matrix_dense",
+        "gpu_ms_per_rep": 13.318053999999995,
+        "launches_per_rep": 125
+      },
+      {
+        "class": "other",
+        "gpu_ms_per_rep": 7.378744000000008,
+        "launches_per_rep": 675
+      }
+    ],
+    "families": [
+      {
+        "family": "attention",
+        "gpu_ms_per_rep": 39.498442999999966,
+        "launches_per_rep": 97
+      },
+      {
+        "family": "cijk_dequant_rocblas",
+        "gpu_ms_per_rep": 66.54124100000003,
+        "launches_per_rep": 125
+      },
+      {
+        "family": "dequant_staging",
+        "gpu_ms_per_rep": 7.727145999999997,
+        "launches_per_rep": 739
+      },
+      {
+        "family": "gemv_single_decode",
+        "gpu_ms_per_rep": 7.6980319999999995,
+        "launches_per_rep": 2
+      },
+      {
+        "family": "other",
+        "gpu_ms_per_rep": 7.378744000000008,
+        "launches_per_rep": 675
+      },
+      {
+        "family": "qmv_wide_decode",
+        "gpu_ms_per_rep": 13.318053999999995,
+        "launches_per_rep": 256
+      }
+    ]
+  },
+  "fix_gate": {
+    "checks": {
+      "coverage_ok": true,
+      "fix_wheel_md5": true,
+      "gguf_md5": true,
+      "nonzero_kernel_rows": true,
+      "profiler_md5": true,
+      "reference_server_md5": true,
+      "resolved_profiler_path": "$HOME/models/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3",
+      "support_banner": true,
+      "unprofiled_wall_pair_present": true
+    },
+    "coverage_ratio_median": 0.8786528145092442,
+    "raw_kernel_rows": 26825,
+    "status": "PASS"
+  },
+  "partition_withheld": false,
+  "reads": {
+    "i_fix_partition_within_15_percent": {
+      "action": "BOARD_NOT_SETTLED",
+      "relative_share_deltas": {
+        "attention": 39.02388402653887,
+        "dequant_staging": 57.466473634164736,
+        "matrix_dense": 0.0276468737072106,
+        "other": 11.66267136180926
+      },
+      "status": "NOT_FIRED"
+    },
+    "iii_reference_attention_at_most_10_ms": {
+      "action": "ATTENTION_TARGET_ONE_CONFIRMED",
+      "status": "FIRED"
+    }
+  },
+  "reference": {
+    "broad_classes": [
+      {
+        "class": "attention",
+        "gpu_ms_per_rep": 9.445884,
+        "launches_per_rep": 64
+      },
+      {
+        "class": "dequant_staging",
+        "gpu_ms_per_rep": 0.016200000000000003,
+        "launches_per_rep": 7
+      },
+      {
+        "class": "matrix_dense",
+        "gpu_ms_per_rep": 62.18029200000004,
+        "launches_per_rep": 255
+      },
+      {
+        "class": "other",
+        "gpu_ms_per_rep": 15.104108000000016,
+        "launches_per_rep": 829
+      }
+    ],
+    "families": [
+      {
+        "family": "attention",
+        "gpu_ms_per_rep": 9.445884,
+        "launches_per_rep": 64
+      },
+      {
+        "family": "dequant_staging",
+        "gpu_ms_per_rep": 0.016200000000000003,
+        "launches_per_rep": 7
+      },
+      {
+        "family": "matrix_other",
+        "gpu_ms_per_rep": 62.18029200000004,
+        "launches_per_rep": 255
+      },
+      {
+        "family": "other",
+        "gpu_ms_per_rep": 15.104108000000016,
+        "launches_per_rep": 829
+      }
+    ]
+  },
+  "reference_attention_gpu_ms_per_rep": 9.445884,
+  "reference_gate": {
+    "checks": {
+      "coverage_ok": true,
+      "fix_wheel_md5": true,
+      "gguf_md5": true,
+      "nonzero_kernel_rows": true,
+      "profiler_md5": true,
+      "reference_server_md5": true,
+      "resolved_profiler_path": "$HOME/models/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3",
+      "support_banner": true,
+      "unprofiled_wall_pair_present": true
+    },
+    "coverage_ratio_median": 0.9310630133125571,
+    "raw_kernel_rows": 12855,
+    "status": "PASS"
+  },
+  "status": "R87_PROFILED_LEGS_COMPLETE",
+  "unprofiled_wall_pairs": {
+    "fix": true,
+    "reference": true
+  }
+}

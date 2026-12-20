@@ -1,0 +1,88 @@
+# R87 attempt 1 tracked-copy evidence manifest
+
+# Post-scrub digests. Pre-scrub digests are preserved in SCRUB-PRE.md.
+
+# Self-entry is excluded; verify with md5sum -c from this directory.
+
+655b53e3b30cf2abe252c88761c31815  ./FILE-COUNT.txt
+
+# PRE-CLEANUP a81a51ab075f34afd645a47b0b40b99c  ./MANIFEST.md
+# PRE-CLEANUP e76ee46c64cc0f33dfa5a8dcb62e333f  ./MANIFEST.md
+2cec290fef3de6d0fec08a6a8c4fd5b3  ./MANIFEST.md
+
+e910f4021e1ea96b9c3c74fc95dffed4  ./RECORD-NOTES.md
+
+# PRE-CLEANUP b81d31015e9c311ca7a79c4c43ff8df5  ./SCRUB-PRE.md
+e32be9b5894059045c77d5bb4401aad4  ./SCRUB-PRE.md
+
+1011ef5de730822a03c97e0ba7e70ae7  ./board-r55-analysis.json
+
+439c20a8d495cee853506c32fa50b536  ./logs/abort.log
+
+81694cd7b3bac1e7642390822b93856a  ./logs/analyze-corrected.log
+
+81694cd7b3bac1e7642390822b93856a  ./logs/analyze-final.log
+
+a339c58a73892e98c9f128e8f6166ff9  ./logs/analyze-manual.log
+
+295c296b64af7ca7264bbc577746e021  ./logs/fix-profiled.log
+
+897316929176464ebc9ad085f31e7284  ./logs/fix-profiled.rc
+
+b6245d97e2a350cb8494e227f62a92fa  ./logs/fix-unprofiled.log
+
+897316929176464ebc9ad085f31e7284  ./logs/fix-unprofiled.rc
+
+cce840539177f838abe78ee5eac00a00  ./logs/prompt.log
+
+7e0f448f5ef53eaef815a19aac06ea2b  ./logs/reference-profiled-client.log
+
+897316929176464ebc9ad085f31e7284  ./logs/reference-profiled-client.rc
+
+d4e4eb62f18ce06e48b040ad9c3ad1a2  ./logs/reference-profiled-server.log
+
+72619cc1eff7b976923a9126d6d9944b  ./logs/reference-unprofiled-client.log
+
+897316929176464ebc9ad085f31e7284  ./logs/reference-unprofiled-client.rc
+
+758f8099c27a7e22c27712388a551907  ./logs/reference-unprofiled-server.log
+
+003a5af2e8ce59b5329a4bf0ad8e878e  ./prompt.json
+
+ffbacd4cf0fad1f61c8a13bfecb73510  ./provenance.json
+
+5d146fba2cac726ffa50c913740d6821  ./r70_probe.py
+
+# PRE-CLEANUP de6676540bbf571e2f3e79297f671313  ./r87_analyze.py
+349d4bc4fc186c7e6c27242ed4164389  ./r87_analyze.py
+
+e6b831172da5e0fc2dbf11089e97e4d2  ./r87_make_prompt.py
+
+# PRE-CLEANUP 0fd54374cbf4d0690ebebd9e6b7e964f  ./r87_reference_client.py
+4e62edd13aa131ce513c2a16e2738213  ./r87_reference_client.py
+
+04025fd0bea2cdc8b651449ece47ae39  ./r87_run.sh
+
+a64481321e8af166e261b163d9f0d9e1  ./raw/fix-profiled/phi4-mini-unprofiled.json
+
+7f1b3f2e5a425d58d79c596fc7aca0e7  ./raw/fix-unprofiled/phi4-mini-unprofiled.json
+
+118f5ccca9aa6b939b7c3100f17ee79d  ./raw/reference-profiled.json
+
+2f350c1a52f12108035c9b4a517ebedd  ./raw/reference-unprofiled.json
+
+1ac5bc3f9f306ab2b5265a22bb55599f  ./results.json
+
+5ca4abb78c02190a469b9e0f4afdec92  ./session.env
+
+6bcb1614492fbe7579a31a35ca8ec1c0  ./session.log
+
+3dc2308e2ce68a2f0c248e7b7fd88594  ./terminal.md
+
+3812ca847abf072631b1eaedb51a7887  ./trace-fix/gpu/2082501_agent_info.csv
+
+489694624d041fc8267f9e0ad7a7e5e6  ./trace-fix/gpu/2082501_kernel_trace.csv
+
+3812ca847abf072631b1eaedb51a7887  ./trace-reference/gpu/2082629_agent_info.csv
+
+fd34c7ee834b0a68f9055c3cbd66f617  ./trace-reference/gpu/2082629_kernel_trace.csv

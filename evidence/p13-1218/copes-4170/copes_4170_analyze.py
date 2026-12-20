@@ -21,6 +21,7 @@ def load(path):
 
 def md5(path):
     import hashlib
+
     return hashlib.md5(Path(path).read_bytes()).hexdigest()
 
 
@@ -33,21 +34,27 @@ def median(values):
 
 
 def sem(values):
-    return statistics.stdev(values) / math.sqrt(len(values)) if len(values) > 1 else None
+    return (
+        statistics.stdev(values) / math.sqrt(len(values)) if len(values) > 1 else None
+    )
 
 
 def iso_seconds(start, done):
     fmt = "%Y-%m-%dT%H:%M:%SZ"
-    return int((datetime.strptime(done, fmt) - datetime.strptime(start, fmt)).total_seconds())
+    return int(
+        (datetime.strptime(done, fmt) - datetime.strptime(start, fmt)).total_seconds()
+    )
 
 
 def clean_path(value):
     if value is None:
         return None
     text = str(value)
-    return (text.replace("/home/" + "and" + "ryo", "$HOME")
-                .replace("/mnt/" + "models", "$HOME/models")
-                .replace("marz" + "uki-neon", "gpu"))
+    return (
+        text.replace("/home/" + "and" + "ryo", "$HOME")
+        .replace("/mnt/" + "models", "$HOME/models")
+        .replace("marz" + "uki-neon", "gpu")
+    )
 
 
 def runid(process_key, arm):
@@ -61,7 +68,9 @@ def r86_attempt(label, path, expected_excluded):
         raise RuntimeError(f"{label}: expected R80_CONTESTED, got {data.get('status')}")
     if len(data.get("arms", {})) != 12:
         raise RuntimeError(f"{label}: expected 12 arms")
-    by_process = {arm: data["paired"][arm]["by_process"] for arm in ("board", "attention")}
+    by_process = {
+        arm: data["paired"][arm]["by_process"] for arm in ("board", "attention")
+    }
     for arm, processes in by_process.items():
         if len(processes) != 6:
             raise RuntimeError(f"{label} {arm}: expected six processes")
@@ -80,7 +89,8 @@ def r86_attempt(label, path, expected_excluded):
     def basis(excluded):
         selected = {
             arm: {
-                key: walls for key, walls in processes.items()
+                key: walls
+                for key, walls in processes.items()
                 if runid(key, arm) not in excluded
             }
             for arm, processes in by_process.items()
@@ -90,12 +100,14 @@ def r86_attempt(label, path, expected_excluded):
             arm_values = {}
             for arm, processes in selected.items():
                 if statistic == "pooled_median":
-                    values = [wall for walls in processes.values() for wall in walls.values()]
+                    values = [
+                        wall for walls in processes.values() for wall in walls.values()
+                    ]
                     arm_values[arm] = median(values)
                 else:
-                    arm_values[arm] = median([
-                        median(list(walls.values())) for walls in processes.values()
-                    ])
+                    arm_values[arm] = median(
+                        [median(list(walls.values())) for walls in processes.values()]
+                    )
             common = sorted(set(selected["board"]) & set(selected["attention"]))
             deltas = [
                 median(list(selected["board"][key].values()))
@@ -114,7 +126,9 @@ def r86_attempt(label, path, expected_excluded):
                 "paired_deltas_ms": deltas,
             }
         return {
-            "selected_processes": {arm: len(processes) for arm, processes in selected.items()},
+            "selected_processes": {
+                arm: len(processes) for arm, processes in selected.items()
+            },
             "statistics": result,
         }
 
@@ -135,10 +149,18 @@ def r86_attempt(label, path, expected_excluded):
         "all_arms": all_basis,
         "excluded": excluded_basis,
         "required_gain_figures": {
-            "all_arms_pooled_median_gain_ms": all_basis["statistics"]["pooled_median"]["gain_ms"],
-            "all_arms_pooled_median_paired_sem_ms": all_basis["statistics"]["pooled_median"]["paired_process_median_sem_ms"],
-            "excluded_medians_of_process_medians_gain_ms": excluded_basis["statistics"]["median_of_process_medians"]["gain_ms"],
-            "excluded_medians_of_process_medians_paired_sem_ms": excluded_basis["statistics"]["median_of_process_medians"]["paired_process_median_sem_ms"],
+            "all_arms_pooled_median_gain_ms": all_basis["statistics"]["pooled_median"][
+                "gain_ms"
+            ],
+            "all_arms_pooled_median_paired_sem_ms": all_basis["statistics"][
+                "pooled_median"
+            ]["paired_process_median_sem_ms"],
+            "excluded_medians_of_process_medians_gain_ms": excluded_basis["statistics"][
+                "median_of_process_medians"
+            ]["gain_ms"],
+            "excluded_medians_of_process_medians_paired_sem_ms": excluded_basis[
+                "statistics"
+            ]["median_of_process_medians"]["paired_process_median_sem_ms"],
         },
     }
 
@@ -148,22 +170,41 @@ def raw_steady_walls(path):
     return {
         rep["rep"]: rep["wall_ms"]
         for rep in payload.get("reps", [])
-        if not rep.get("cold") and not rep.get("error")
+        if not rep.get("cold")
+        and not rep.get("error")
         and isinstance(rep.get("wall_ms"), (int, float))
     }
 
 
 def r79_statistic_correction():
     root = EVIDENCE / "r79-attempt1"
-    board = {p: raw_steady_walls(root / f"phi4-mini-board-process{p}-raw" / "phi4-mini-unprofiled.json") for p in (1, 2)}
-    attention = {p: raw_steady_walls(root / f"phi4-mini-candidate-process{p}-raw" / "phi4-mini-unprofiled.json") for p in (1, 2)}
-    positions = sorted(set.intersection(*(set(walls) for walls in list(board.values()) + list(attention.values()))))
+    board = {
+        p: raw_steady_walls(
+            root / f"phi4-mini-board-process{p}-raw" / "phi4-mini-unprofiled.json"
+        )
+        for p in (1, 2)
+    }
+    attention = {
+        p: raw_steady_walls(
+            root / f"phi4-mini-candidate-process{p}-raw" / "phi4-mini-unprofiled.json"
+        )
+        for p in (1, 2)
+    }
+    positions = sorted(
+        set.intersection(
+            *(set(walls) for walls in list(board.values()) + list(attention.values()))
+        )
+    )
     if positions != list(range(1, 10)):
         raise RuntimeError(f"R79 matched positions are {positions}")
     arm_stats = {}
     for name, processes in (("board", board), ("attention", attention)):
-        position_means = [mean([processes[p][position] for p in processes]) for position in positions]
-        all_walls = [wall for process in processes.values() for wall in process.values()]
+        position_means = [
+            mean([processes[p][position] for p in processes]) for position in positions
+        ]
+        all_walls = [
+            wall for process in processes.values() for wall in process.values()
+        ]
         arm_stats[name] = {
             "mean_over_matched_positions_ms": mean(all_walls),
             "median_of_position_means_ms": median(position_means),
@@ -176,7 +217,8 @@ def r79_statistic_correction():
         }
     paired_deltas = [
         attention[p][position] - board[p][position]
-        for p in (1, 2) for position in positions
+        for p in (1, 2)
+        for position in positions
     ]
     position_deltas = [
         mean([attention[p][position] for p in (1, 2)])
@@ -217,17 +259,35 @@ def packet_statistic_corrections():
     g5 = load(EVIDENCE / "r72-g5-attempt2" / "g5-results.json")
     for face in ("mistral-7b", "llama31-8b", "phi4-mini"):
         wall = g5["faces"][face]["arms"]["candidate"]["wall"]
-        rows.append(packet_wall_row(face, "fixed_candidate", wall, "evidence/p13-1218/r72-g5-attempt2/g5-results.json"))
+        rows.append(
+            packet_wall_row(
+                face,
+                "fixed_candidate",
+                wall,
+                "evidence/p13-1218/r72-g5-attempt2/g5-results.json",
+            )
+        )
     r77 = load(EVIDENCE / "r77-attempt1" / "r77-results.json")
     for face in ("gemma-4-e4b", "nemotron-e4b", "qwen35-4b", "llama32-3b"):
         wall = r77["faces"][face]["arm"]["wall"]
-        rows.append(packet_wall_row(face, "candidate", wall, "evidence/p13-1218/r77-attempt1/r77-results.json"))
+        rows.append(
+            packet_wall_row(
+                face,
+                "candidate",
+                wall,
+                "evidence/p13-1218/r77-attempt1/r77-results.json",
+            )
+        )
     return rows
 
 
 def multiply_class(family, kind):
     if family == "cijk_dequant_rocblas":
-        return "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE" if kind == "r55b-mistral" else "HIPBLASLT_BF16_DENSE_SUBSTITUTE"
+        return (
+            "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE"
+            if kind == "r55b-mistral"
+            else "HIPBLASLT_BF16_DENSE_SUBSTITUTE"
+        )
     if family == "qmm_wmma_dense":
         return "FUSED_QUANTIZED_WMMA"
     if family == "qmv_wide_decode":
@@ -258,9 +318,20 @@ def r85_provenance():
             prompt_counts = sorted({row["prompt_token_count"] for row in arm_stamps})
             prompt_basis = "recorded arm N values; no separate prompt_tokens field"
         else:
-            raw_name = "phi4-mini-profiled.json" if kind == "r55-phi4" else "mistral-7b-profiled.json"
+            raw_name = (
+                "phi4-mini-profiled.json"
+                if kind == "r55-phi4"
+                else "mistral-7b-profiled.json"
+            )
             raw = load(EVIDENCE / kind / "raw" / raw_name)
-            arm_stamps = [{"arm": kind, "prompt_token_count": raw["prompt_tokens"], "prompt_token_basis": "raw profile payload prompt_tokens", "cache_state_label": "see matmul rows"}]
+            arm_stamps = [
+                {
+                    "arm": kind,
+                    "prompt_token_count": raw["prompt_tokens"],
+                    "prompt_token_basis": "raw profile payload prompt_tokens",
+                    "cache_state_label": "see matmul rows",
+                }
+            ]
             prompt_counts = [raw["prompt_tokens"]]
             prompt_basis = "raw profile payload prompt_tokens"
         rows = []
@@ -271,39 +342,53 @@ def r85_provenance():
             multiply = multiply_class(family_name, kind)
             path_label = row.get("path")
             shape = row.get("shape")
-            shape_key = json.dumps(shape, sort_keys=True) if isinstance(shape, list) else str(shape)
+            shape_key = (
+                json.dumps(shape, sort_keys=True)
+                if isinstance(shape, list)
+                else str(shape)
+            )
             if shape_key not in seen_shapes:
                 seen_shapes.add(shape_key)
                 shape_list.append(shape if isinstance(shape, list) else "NOT_RECORDED")
-            rows.append({
-                "family": family_name,
-                "shape": shape if shape is not None else "NOT_RECORDED",
-                "cache_state_label": path_label,
-                "multiply_class": multiply,
-                "graded_warm_quantized_path": path_label in ("PATH_WARM", "WARM_QUANTIZED") and multiply in ("FUSED_QUANTIZED_WMMA", "QUANTIZED_DECODE_QMV"),
-                "rate_tflops_per_s": row.get("rate_tflops_per_s"),
-                "branch": row.get("branch"),
-                "shape_basis": row.get("shape_basis") or row.get("shape_arithmetic"),
-            })
-        result.append({
-            "trace_set": kind,
-            "wheel_md5": provenance.get("wheel_md5") or provenance.get("wheel_so_md5"),
-            "repo_head": provenance.get("repo_head"),
-            "repo_head_basis": provenance.get("repo_head_basis"),
-            "pre_rollback": provenance.get("pre_rollback"),
-            "csv": clean_path(bank.get("csv")),
-            "prompt_token_counts": prompt_counts,
-            "prompt_token_basis": prompt_basis,
-            "arm_stamps": arm_stamps,
-            "shape_list": shape_list,
-            "matmul_rows": rows,
-            "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
-            "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
-        })
+            rows.append(
+                {
+                    "family": family_name,
+                    "shape": shape if shape is not None else "NOT_RECORDED",
+                    "cache_state_label": path_label,
+                    "multiply_class": multiply,
+                    "graded_warm_quantized_path": path_label
+                    in ("PATH_WARM", "WARM_QUANTIZED")
+                    and multiply in ("FUSED_QUANTIZED_WMMA", "QUANTIZED_DECODE_QMV"),
+                    "rate_tflops_per_s": row.get("rate_tflops_per_s"),
+                    "branch": row.get("branch"),
+                    "shape_basis": row.get("shape_basis")
+                    or row.get("shape_arithmetic"),
+                }
+            )
+        result.append(
+            {
+                "trace_set": kind,
+                "wheel_md5": provenance.get("wheel_md5")
+                or provenance.get("wheel_so_md5"),
+                "repo_head": provenance.get("repo_head"),
+                "repo_head_basis": provenance.get("repo_head_basis"),
+                "pre_rollback": provenance.get("pre_rollback"),
+                "csv": clean_path(bank.get("csv")),
+                "prompt_token_counts": prompt_counts,
+                "prompt_token_basis": prompt_basis,
+                "arm_stamps": arm_stamps,
+                "shape_list": shape_list,
+                "matmul_rows": rows,
+                "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
+                "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
+            }
+        )
     return {"status": "R85_PROVENANCE_STAMPS_ONLY", "banks": result}
 
 
-def time_row(round_name, kind, start, done, machine_time, basis, measured_arms, dry_arms, source):
+def time_row(
+    round_name, kind, start, done, machine_time, basis, measured_arms, dry_arms, source
+):
     window = iso_seconds(start, done)
     return {
         "round": round_name,
@@ -328,8 +413,22 @@ def machine_time_ledger():
     done = re.search(r"R77-SESSION-DONE (\S+)", text).group(1)
     machine = int(re.search(r"R77-SESSION-DONE .*elapsed_s=(\d+)", text).group(1))
     preflight = EVIDENCE / "r77-attempt1" / "preflight-card.log"
-    dry_count = text.count("R77-PREFLIGHT-DRY-DONE") + preflight.read_text(errors="replace").count("R77-PREFLIGHT-DRY-DONE")
-    rows.append(time_row("R77", "measured session", start, done, machine, "logged elapsed_s; session window agrees", text.count("R77-ARM-START"), dry_count, str(r77.relative_to(ROOT))))
+    dry_count = text.count("R77-PREFLIGHT-DRY-DONE") + preflight.read_text(
+        errors="replace"
+    ).count("R77-PREFLIGHT-DRY-DONE")
+    rows.append(
+        time_row(
+            "R77",
+            "measured session",
+            start,
+            done,
+            machine,
+            "logged elapsed_s; session window agrees",
+            text.count("R77-ARM-START"),
+            dry_count,
+            str(r77.relative_to(ROOT)),
+        )
+    )
 
     r79 = EVIDENCE / "r79-attempt1" / "session.log"
     build_start = None
@@ -341,7 +440,19 @@ def machine_time_ledger():
         match = re.search(r"R79-BUILD-DONE (\S+)", line)
         if match and build_start:
             done = match.group(1)
-            rows.append(time_row("R79", "build window", build_start, done, iso_seconds(build_start, done), "build window", 0, 0, str(r79.relative_to(ROOT))))
+            rows.append(
+                time_row(
+                    "R79",
+                    "build window",
+                    build_start,
+                    done,
+                    iso_seconds(build_start, done),
+                    "build window",
+                    0,
+                    0,
+                    str(r79.relative_to(ROOT)),
+                )
+            )
             build_start = None
         match = re.search(r"R79-SESSION-START (\S+)", line)
         if match:
@@ -356,8 +467,24 @@ def machine_time_ledger():
             window = iso_seconds(session["start"], done)
             elapsed = re.search(r"elapsed_s=(\d+)", line)
             machine = int(elapsed.group(1)) if elapsed else window
-            basis = "logged timed-loop elapsed_s" if elapsed else "session window; no timed-loop elapsed field"
-            rows.append(time_row("R79", "measured session" if session["arms"] else "dry/preflight session", session["start"], done, machine, basis, session["arms"], session["dry"], str(r79.relative_to(ROOT))))
+            basis = (
+                "logged timed-loop elapsed_s"
+                if elapsed
+                else "session window; no timed-loop elapsed field"
+            )
+            rows.append(
+                time_row(
+                    "R79",
+                    "measured session" if session["arms"] else "dry/preflight session",
+                    session["start"],
+                    done,
+                    machine,
+                    basis,
+                    session["arms"],
+                    session["dry"],
+                    str(r79.relative_to(ROOT)),
+                )
+            )
             session = None
 
     r80 = EVIDENCE / "r80-attempt1" / "session.log"
@@ -372,7 +499,19 @@ def machine_time_ledger():
         if match and session is not None:
             done = match.group(2)
             machine = int(re.search(r"machine_time_s=(\d+)", line).group(1))
-            rows.append(time_row("R80", f"measured session {session['label']}", session["start"], done, machine, "logged machine_time_s; session window agrees", session["arms"], 2, str(r80.relative_to(ROOT))))
+            rows.append(
+                time_row(
+                    "R80",
+                    f"measured session {session['label']}",
+                    session["start"],
+                    done,
+                    machine,
+                    "logged machine_time_s; session window agrees",
+                    session["arms"],
+                    2,
+                    str(r80.relative_to(ROOT)),
+                )
+            )
             session = None
 
     r83 = EVIDENCE / "r83-attempt1" / "session.log"
@@ -390,7 +529,19 @@ def machine_time_ledger():
         if match and session is not None:
             done = match.group(1)
             machine = int(re.search(r"machine_time_s=(\d+)", line).group(1))
-            rows.append(time_row("R83", "measured session", session["start"], done, machine, "logged machine_time_s; session window agrees", session["arms"], session["dry"], str(r83.relative_to(ROOT))))
+            rows.append(
+                time_row(
+                    "R83",
+                    "measured session",
+                    session["start"],
+                    done,
+                    machine,
+                    "logged machine_time_s; session window agrees",
+                    session["arms"],
+                    session["dry"],
+                    str(r83.relative_to(ROOT)),
+                )
+            )
             session = None
     return rows
 
@@ -410,11 +561,20 @@ def terminal_text(results):
     ]
     for attempt in results["r86"]["attempts"]:
         gains = attempt["required_gain_figures"]
-        lines.append(f"R86 {attempt['label']} PRIMARY_GAIN all_arms_pooled_median={gains['all_arms_pooled_median_gain_ms']} ms paired_sem={gains['all_arms_pooled_median_paired_sem_ms']} ms; excluded_medians_of_process_medians={gains['excluded_medians_of_process_medians_gain_ms']} ms paired_sem={gains['excluded_medians_of_process_medians_paired_sem_ms']} ms.")
-        lines.append(f"R86 {attempt['label']} EXCLUSIONS {attempt['excluded_arms']}; original_status={attempt['original_status']} wall_scored={attempt['original_wall_scored']}.")
-        for basis_name, basis in (("ALL_ARMS", attempt["all_arms"]), ("EXCLUDED", attempt["excluded"])):
+        lines.append(
+            f"R86 {attempt['label']} PRIMARY_GAIN all_arms_pooled_median={gains['all_arms_pooled_median_gain_ms']} ms paired_sem={gains['all_arms_pooled_median_paired_sem_ms']} ms; excluded_medians_of_process_medians={gains['excluded_medians_of_process_medians_gain_ms']} ms paired_sem={gains['excluded_medians_of_process_medians_paired_sem_ms']} ms."
+        )
+        lines.append(
+            f"R86 {attempt['label']} EXCLUSIONS {attempt['excluded_arms']}; original_status={attempt['original_status']} wall_scored={attempt['original_wall_scored']}."
+        )
+        for basis_name, basis in (
+            ("ALL_ARMS", attempt["all_arms"]),
+            ("EXCLUDED", attempt["excluded"]),
+        ):
             for statistic, row in basis["statistics"].items():
-                lines.append(f"R86 {attempt['label']} {basis_name} {statistic} board={row['board_ms']} attention={row['attention_ms']} gain={row['gain_ms']} paired_sem={row['paired_process_median_sem_ms']} paired_processes={row['paired_process_count']}.")
+                lines.append(
+                    f"R86 {attempt['label']} {basis_name} {statistic} board={row['board_ms']} attention={row['attention_ms']} gain={row['gain_ms']} paired_sem={row['paired_process_median_sem_ms']} paired_processes={row['paired_process_count']}."
+                )
     instrument = results["r86"]["instrument_distribution"]
     lines += [
         "",
@@ -426,10 +586,16 @@ def terminal_text(results):
         "DEFINITION: mean over matched positions, both arms, positions listed. The paired SEM is computed over the 18 per-rep deltas. A median of nine position means is not a cross-arm counterpart.",
     ]
     pair = results["statistic_corrections"]["r79_pair"]
-    lines.append(f"R79_PAIR board_mean={pair['arms']['board']['mean_over_matched_positions_ms']} attention_mean={pair['arms']['attention']['mean_over_matched_positions_ms']} paired_delta={pair['paired_delta_ms']} paired_steady_rep_sem={pair['paired_steady_rep_sem_ms']} positions={pair['positions']} paired_reps={pair['paired_steady_rep_count']}.")
-    lines.append(f"R79_OLD_LABEL board_median_of_position_means={pair['arms']['board']['median_of_position_means_ms']} at_position={pair['arms']['board']['median_position']}; attention_median_of_position_means={pair['arms']['attention']['median_of_position_means_ms']} at_position={pair['arms']['attention']['median_position']}; these are not the like-for-like pair.")
+    lines.append(
+        f"R79_PAIR board_mean={pair['arms']['board']['mean_over_matched_positions_ms']} attention_mean={pair['arms']['attention']['mean_over_matched_positions_ms']} paired_delta={pair['paired_delta_ms']} paired_steady_rep_sem={pair['paired_steady_rep_sem_ms']} positions={pair['positions']} paired_reps={pair['paired_steady_rep_count']}."
+    )
+    lines.append(
+        f"R79_OLD_LABEL board_median_of_position_means={pair['arms']['board']['median_of_position_means_ms']} at_position={pair['arms']['board']['median_position']}; attention_median_of_position_means={pair['arms']['attention']['median_of_position_means_ms']} at_position={pair['arms']['attention']['median_position']}; these are not the like-for-like pair."
+    )
     for row in results["statistic_corrections"]["packet_rows"]:
-        lines.append(f"PACKET_STAT face={row['face']} pooled_median={row['pooled_median_ms']} mean_over_matched_positions={row['mean_over_matched_positions_ms']} median_of_position_means_context={row['median_of_position_means_ms']} positions={row['positions']}.")
+        lines.append(
+            f"PACKET_STAT face={row['face']} pooled_median={row['pooled_median_ms']} mean_over_matched_positions={row['mean_over_matched_positions_ms']} median_of_position_means_context={row['median_of_position_means_ms']} positions={row['positions']}."
+        )
     lines += [
         "",
         "## R85 per-trace provenance stamps",
@@ -437,10 +603,16 @@ def terminal_text(results):
         "These stamps do not change the pending R85 ruling. Cache-state labels and multiply classes are separate fields.",
     ]
     for bank in results["r85_provenance"]["banks"]:
-        lines.append(f"R85_STAMP kind={bank['trace_set']} wheel_md5={bank['wheel_md5']} repo_head={bank['repo_head']} repo_head_basis={bank['repo_head_basis']} prompt_token_counts={bank['prompt_token_counts']} prompt_basis={bank['prompt_token_basis']} pre_rollback={bank['pre_rollback']}.")
-        lines.append(f"R85_SHAPES kind={bank['trace_set']} shapes={bank['shape_list']}.")
+        lines.append(
+            f"R85_STAMP kind={bank['trace_set']} wheel_md5={bank['wheel_md5']} repo_head={bank['repo_head']} repo_head_basis={bank['repo_head_basis']} prompt_token_counts={bank['prompt_token_counts']} prompt_basis={bank['prompt_token_basis']} pre_rollback={bank['pre_rollback']}."
+        )
+        lines.append(
+            f"R85_SHAPES kind={bank['trace_set']} shapes={bank['shape_list']}."
+        )
         for row in bank["matmul_rows"]:
-            lines.append(f"R85_MATMUL kind={bank['trace_set']} family={row['family']} shape={row['shape']} cache_state={row['cache_state_label']} multiply_class={row['multiply_class']} graded_warm_quantized_path={row['graded_warm_quantized_path']}.")
+            lines.append(
+                f"R85_MATMUL kind={bank['trace_set']} family={row['family']} shape={row['shape']} cache_state={row['cache_state_label']} multiply_class={row['multiply_class']} graded_warm_quantized_path={row['graded_warm_quantized_path']}."
+            )
     lines += [
         "",
         "## Per-session machine-time ledger",
@@ -448,17 +620,31 @@ def terminal_text(results):
         "Session windows and timed-loop elapsed fields are separate. R79's 220 s and 257 s values are logged timed-loop elapsed fields, not its 20 s and 12 s OS session windows.",
     ]
     for row in results["machine_time"]:
-        lines.append(f"TIME {row['round']} {row['kind']} START={row['start']} DONE={row['done']} session_window_s={row['session_window_s']} machine_time_s={row['machine_time_s']} basis={row['machine_time_basis']} measured_arms={row['measured_arms']} dry_arms={row['dry_arms']} conflict={row['conflict']}.")
-    lines.append("R83_LAUNCHER_ABORT: launcher-head-mismatch.log is preserved; it has no session timestamp and is not counted as a measured session.")
-    lines.append("PR remains closed. R80 remains refused as a scored session. No new run was started.")
+        lines.append(
+            f"TIME {row['round']} {row['kind']} START={row['start']} DONE={row['done']} session_window_s={row['session_window_s']} machine_time_s={row['machine_time_s']} basis={row['machine_time_basis']} measured_arms={row['measured_arms']} dry_arms={row['dry_arms']} conflict={row['conflict']}."
+        )
+    lines.append(
+        "R83_LAUNCHER_ABORT: launcher-head-mismatch.log is preserved; it has no session timestamp and is not counted as a measured session."
+    )
+    lines.append(
+        "PR remains closed. R80 remains refused as a scored session. No new run was started."
+    )
     return "\n".join(lines) + "\n"
 
 
 def main():
     r80 = EVIDENCE / "r80-attempt1"
     attempts = [
-        r86_attempt("attempt1", r80 / "attempt1-original" / "attempt1-results.json", {"r1-board-p1": 22.324485704302788}),
-        r86_attempt("attempt2", r80 / "attempt2-results.json", {"r3-attention-p2": 24.50307086110115}),
+        r86_attempt(
+            "attempt1",
+            r80 / "attempt1-original" / "attempt1-results.json",
+            {"r1-board-p1": 22.324485704302788},
+        ),
+        r86_attempt(
+            "attempt2",
+            r80 / "attempt2-results.json",
+            {"r3-attention-p2": 24.50307086110115},
+        ),
     ]
     spreads = []
     for attempt in attempts:
@@ -472,7 +658,8 @@ def main():
         "spread_limit_ms": SPREAD_LIMIT_MS,
         "trip_count": trip_count,
         "observed_trip_rate_per_arm": trip_count / len(spreads),
-        "expected_trips_per_12_arm_session": len(spreads) and 12 * trip_count / len(spreads),
+        "expected_trips_per_12_arm_session": len(spreads)
+        and 12 * trip_count / len(spreads),
         "corrected_rate": "one per twelve",
         "previous_rate": "one per six",
     }
@@ -486,16 +673,28 @@ def main():
         "r85_provenance": r85_provenance(),
         "machine_time": machine_time_ledger(),
     }
-    (OUT / "results.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")
+    (OUT / "results.json").write_text(
+        json.dumps(results, indent=2, sort_keys=True) + "\n"
+    )
     (OUT / "terminal.md").write_text(terminal_text(results))
-    print(json.dumps({
-        "status": results["status"],
-        "r86_gains": [attempt["required_gain_figures"] for attempt in attempts],
-        "r79_paired_delta_ms": results["statistic_corrections"]["r79_pair"]["paired_delta_ms"],
-        "r79_paired_sem_ms": results["statistic_corrections"]["r79_pair"]["paired_steady_rep_sem_ms"],
-        "machine_time_rows": len(results["machine_time"]),
-        "r85_trace_sets": len(results["r85_provenance"]["banks"]),
-    }, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": results["status"],
+                "r86_gains": [attempt["required_gain_figures"] for attempt in attempts],
+                "r79_paired_delta_ms": results["statistic_corrections"]["r79_pair"][
+                    "paired_delta_ms"
+                ],
+                "r79_paired_sem_ms": results["statistic_corrections"]["r79_pair"][
+                    "paired_steady_rep_sem_ms"
+                ],
+                "machine_time_rows": len(results["machine_time"]),
+                "r85_trace_sets": len(results["r85_provenance"]["banks"]),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 

@@ -244,6 +244,7 @@ def main():
     if wheel_md5 != EXPECTED_SO_MD5:
         raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     import importlib.metadata
+
     print(
         "R83-CALL-TIME "
         + json.dumps(
