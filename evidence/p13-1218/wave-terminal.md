@@ -283,3 +283,13 @@
 - The first board build failed the required MD5 gate. A date-corrected board build reproduced `7f741814096164ab1883328c11882965` exactly; configure flags are identical and the generated wheel-date difference is recorded in `configure-diff.txt`.
 - Both exact-MD5 five-rep runs fail the wall gate: medians `149.26792599726468 ms` and `148.6712759360671 ms` versus `155.2205 ms +/- 5.45 ms`. Hits, inserts, dcache stats, and stream SHA are present and valid.
 - Status: `BUILD_ENVIRONMENT_DRIFT`. The R41 bisect and GQA retest are not run. No PR, answer-key change, or merge. Bank: `evidence/p13-1218/r59-board-control`.
+
+
+## R60 paired control
+
+- Cloudy accepted the R59 build-environment drift and ordered a revert-only R60 experiment with a same-session board-binary control. Applied commit `74a8196` removes only the `Mrun == 977` guard and keeps the `Mrun == 419` guard.
+- Attempt 1 completed both builds and runs but exposed fixed board counter offsets as invalid for the candidate binary; its exit stats dump still showed the expected state. The attempt is banked as an instrument finding.
+- Attempt 2 repeated the full paired build/run with nm-resolved counters. Both binaries printed hits `[0,125,125,125,125]`, inserts `[125,0,0,0,0]`, and `cache_bytes_peak=6272581632`; the reverted build reproduces the graded state.
+- The paired steady medians are control `152.76363457087427 ms` with spread `11.47400587797165 ms` and candidate `208.85328494478017 ms`; delta `56.0896503739059 ms`. Pre-registered read (c) fires because the state reproduces while the wall differs by more than the control spread, so no verdict is given.
+- Candidate current-environment speed is `4682.713035893013 tok/s = 48.732066852181916%` of the anchor; paired-control current-environment speed is `6402.047206766736 tok/s = 66.62483694380053%`; accepted-set context is `6300.714145360955 tok/s = 65.57028384927781%` at `155.2205 ms`. All remain below the 80% bar and the figures are labelled, not blended.
+- Status: `READ_C_WALL_SCATTER_NO_VERDICT`. GQA retest, PR, answer-key change, and merge are not run. Bank: `evidence/p13-1218/r60-paired-control`.

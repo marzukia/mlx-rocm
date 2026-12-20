@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-17461711ce4ccdff6c9dc3ae3a0e421e  ./p13-1218/wave-terminal.md
+7bda34b475df7cb706f0317e2999f7d1  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2205,3 +2205,40 @@ db9b142e362c04eb83d91a7e9636a274  ./p13-1218/r59-board-control/r59_wall_probe2.p
 9927494124b7e7b7397541b48df002d4  ./p13-1218/r59-board-control/sitecustomize.py
 74e870ae0a77f92af818f7f00dd13363  ./p13-1218/r59-board-control/terminal.md
 5adf5f08acde1c7d598906eafd27a426  ./p13-1218/r59-qmm-code-read.md
+3f70ad757c7680c40d0c1b6501ec295c  ./p13-1218/r60-paired-control/EVIDENCE-MANIFEST.md
+2986612ed13ffb31edca04aec0b2f28a  ./p13-1218/r60-paired-control/MANIFEST.md
+e8b08efe8e6ab2165abd6af44ca43039  ./p13-1218/r60-paired-control/analysis.json
+6d79840da4b7cd7b13d4223bd7fe5a00  ./p13-1218/r60-paired-control/attempt1/board-build.log
+51c8b88392280c4687001049814d7fc9  ./p13-1218/r60-paired-control/attempt1/board.so.md5
+0537a4d7173379704004a040bc442d97  ./p13-1218/r60-paired-control/attempt1/candidate-build.log
+d86c61da2949b59654a907b699c807ae  ./p13-1218/r60-paired-control/attempt1/candidate-raw/phi4-mini-unprofiled.json
+9e9700206bcde2e0c37dc162442cdbc7  ./p13-1218/r60-paired-control/attempt1/candidate-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r60-paired-control/attempt1/candidate-run.rc
+22bef3b8a97de8654efa8a7c3f7a722c  ./p13-1218/r60-paired-control/attempt1/candidate.so.md5
+0d184417bd5a93eac23240bb3b183fa1  ./p13-1218/r60-paired-control/attempt1/checkout-board.log
+50e939c836ac923e4799c3bc04a87285  ./p13-1218/r60-paired-control/attempt1/checkout-candidate.log
+a2271aa8007d7e74ff3563f6240210ad  ./p13-1218/r60-paired-control/attempt1/control-raw/phi4-mini-unprofiled.json
+6c47fc213e61fa945e01e9f18666b7ed  ./p13-1218/r60-paired-control/attempt1/control-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r60-paired-control/attempt1/control-run.rc
+b4c8fd0a633b24a971cf57c1dd57fd71  ./p13-1218/r60-paired-control/attempt1/session.log
+ab1bd5fefdb3565cfed9b11bcf44ddf9  ./p13-1218/r60-paired-control/attempt2/board-build.log
+b58411e3ee351d924e38514cbc0902bb  ./p13-1218/r60-paired-control/attempt2/board.so.md5
+08f932c97a3be2a36061b21d5c0efbd4  ./p13-1218/r60-paired-control/attempt2/candidate-build.log
+9a201f2b19d5c4cad9ded7d50ddcb9c4  ./p13-1218/r60-paired-control/attempt2/candidate-raw/phi4-mini-unprofiled.json
+13ef63870f0e8f88267f31522330da96  ./p13-1218/r60-paired-control/attempt2/candidate-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r60-paired-control/attempt2/candidate-run.rc
+e95476ecf27a9a964f65318c2d9758ea  ./p13-1218/r60-paired-control/attempt2/candidate.so.md5
+058eba8e30cfefcbf8023864271b80e0  ./p13-1218/r60-paired-control/attempt2/checkout-board.log
+50e939c836ac923e4799c3bc04a87285  ./p13-1218/r60-paired-control/attempt2/checkout-candidate.log
+f6417fa98947be102c8bb346f626317a  ./p13-1218/r60-paired-control/attempt2/control-raw/phi4-mini-unprofiled.json
+62d1f8aa8da921515ee02138b58923f6  ./p13-1218/r60-paired-control/attempt2/control-run.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r60-paired-control/attempt2/control-run.rc
+b9ee235adc5ff46b022cf70234985659  ./p13-1218/r60-paired-control/attempt2/session.log
+e6171ca6e3ca87acc9e2722efe228e0d  ./p13-1218/r60-paired-control/order.md
+314f5a81e843f0f8c8b0c17e708b5a11  ./p13-1218/r60-paired-control/provenance.json
+f39e7cb9e4b59a4b5e5dd3367dcdff51  ./p13-1218/r60-paired-control/r60_attempt1.sh
+06eef6faf80b6787ab6c746fc01c77bd  ./p13-1218/r60-paired-control/r60_attempt2.sh
+10d3a741513081e7394238b2f76b7220  ./p13-1218/r60-paired-control/r60_probe.py
+9bc0434a46104f353f72ab8f903e5b71  ./p13-1218/r60-paired-control/r60_probe_dynamic.py
+9927494124b7e7b7397541b48df002d4  ./p13-1218/r60-paired-control/sitecustomize.py
+083c1d9ed40a5cb8d5006679de877d5f  ./p13-1218/r60-paired-control/terminal.md

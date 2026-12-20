@@ -1,0 +1,17 @@
+{
+  "lane_head": "74a819659e8f842e8866e8f4655c20dee3bdd2c5",
+  "board_source": "6312ad6caa61cd0ac3103a50b44f91c49a9c48e5",
+  "code_change": "remove the R46 Mrun==977 comment and early return; keep the Mrun==419 guard unchanged",
+  "board_so_md5": "7f741814096164ab1883328c11882965",
+  "candidate_so_md5": "7c026e2057b4f1c858abfb54aa34cf60",
+  "prompt_file_md5": "ebcf931fa66a1a86b4c1e444d4fd968c",
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "model_src_scrubbed": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "weight_file_bytes": 4076012395,
+  "tmpdir": "/var/tmp",
+  "cmake_args": "-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm",
+  "date_override": "sitecustomize.py fixes datetime.date to 2026-12-19 for builds only",
+  "build_recipe": "same r20 worktree path and corrected recipe for both binaries",
+  "paired_run": "same venv per attempt; control first; attempt 2 resolves counter addresses with nm",
+  "raw_artifacts_on_lane_box": ["<HOME>/r60-attempt1", "<HOME>/r60-attempt2"]
+}

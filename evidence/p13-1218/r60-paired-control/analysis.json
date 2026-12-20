@@ -1,0 +1,78 @@
+{
+  "status": "READ_C_WALL_SCATTER_NO_VERDICT",
+  "authoritative_attempt": "attempt2",
+  "attempt1_status": "INSTRUMENT_FINDING_FIXED_OFFSETS",
+  "lane_head": "74a819659e8f842e8866e8f4655c20dee3bdd2c5",
+  "board_source": "6312ad6caa61cd0ac3103a50b44f91c49a9c48e5",
+  "board_so_md5": "7f741814096164ab1883328c11882965",
+  "candidate_so_md5": "7c026e2057b4f1c858abfb54aa34cf60",
+  "prompt_file_md5": "ebcf931fa66a1a86b4c1e444d4fd968c",
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "tmpdir": "/var/tmp",
+  "harness_diff_rc": 0,
+  "attempt1": {
+    "session_window": "2026-12-20T02:31:07Z/2026-12-20T02:32:43Z",
+    "control_median_ms": 167.19545505475253,
+    "candidate_median_ms": 209.08652700018138,
+    "delta_ms": 41.89107194542885,
+    "control_spread_ms": 56.32007122039795,
+    "candidate_hits_fixed_offsets": [0, 0, 0, 0, 0],
+    "candidate_exit_stats": "hits=500 inserts=125 cache_bytes_peak=6272581632",
+    "finding": "fixed board counter offsets were invalid for the candidate binary; attempt 1 is preserved but not used for the verdict"
+  },
+  "attempt2": {
+    "session_window": "2026-12-20T02:35:09Z/2026-12-20T02:37:13Z",
+    "control": {
+      "median_ms": 152.76363457087427,
+      "spread_ms": 11.47400587797165,
+      "walls_ms": [161.13046486862004, 149.6564589906484, 149.8085460625589, 155.71872307918966],
+      "hits": [0, 125, 125, 125, 125],
+      "inserts": [125, 0, 0, 0, 0],
+      "cache_bytes_peak": 6272581632,
+      "tok_s": 6402.047206766736,
+      "pct_anchor": 66.62483694380053
+    },
+    "candidate": {
+      "median_ms": 208.85328494478017,
+      "spread_ms": 13.36176902987063,
+      "walls_ms": [209.76382796652615, 201.11243380233645, 214.47420283220708, 207.9427419230342],
+      "hits": [0, 125, 125, 125, 125],
+      "inserts": [125, 0, 0, 0, 0],
+      "cache_bytes_peak": 6272581632,
+      "tok_s": 4682.713035893013,
+      "pct_anchor": 48.732066852181916
+    },
+    "delta_ms": 56.0896503739059,
+    "candidate_within_control_observed_range": false,
+    "delta_within_control_spread": false
+  },
+  "pre_registered_reads": {
+    "a": {
+      "state_reproduced": true,
+      "wall_within_paired_control_scatter": false,
+      "result": "NOT_FIRED_WALL"
+    },
+    "b": {
+      "hits_stays_zero": false,
+      "qmm_cache_bytes_peak_about_1_23GB": false,
+      "result": "NOT_FIRED_ON_DCACHE_COUNTERS",
+      "allocator_cache_after_bytes_cold": 1231059512
+    },
+    "c": {
+      "state_reproduced": true,
+      "wall_delta_exceeds_control_scatter": true,
+      "result": "FIRED_NO_VERDICT"
+    }
+  },
+  "accepted_set_context": {
+    "median_ms": 155.2205,
+    "tok_s": 6300.714145360955,
+    "pct_anchor": 65.57028384927781
+  },
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "gqa_retest": "NOT_RUN",
+    "merge": "NONE"
+  }
+}
