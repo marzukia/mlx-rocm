@@ -195,7 +195,7 @@ def main():
         },
         "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7394772014 TFLOP/s class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
         "cheapest_test": {
-            "form": "No-build existing-wheel paired phi4-mini A/B with MLX_SDPA_NO_WMMA=0 and =1; 10 reps; cold excluded; profiler gate before analysis; identity digests required",
+            "form": "No-build existing-wheel paired phi4-mini A/B with MLX_SDPA_NO_WMMA unset and =1; 10 reps; cold excluded; profiler gate before analysis; identity digests required",
             "card_minutes": 1,
             "scope": "Dispatch necessity only; not proof of the compact-KV candidate.",
         },

@@ -41,7 +41,7 @@ SELECTED MECHANISM: head/sequence decomposition plus KV layout staging. The prop
 
 PREDICTION: if this mechanism is dominant, the candidate reduces dynamic LDS to at most 32,768 B and raises prefill attention rate above the FIX `8.7394772014 TFLOP/s` class with bit-exact outputs. If tile/accumulate width alone were the cause, retaining those settings with the same 60,420 B layout would not produce the predicted improvement. The 32.27 ms prize remains a ceiling until a serialised wall measurement exists.
 
-CHEAPEST TEST: a no-build existing-wheel paired phi4-mini A/B with `MLX_SDPA_NO_WMMA=0` and `=1`, 10 reps, cold excluded, the profiler gate before analysis, and identity digests required. Budget: 1 card minute. This tests dispatch necessity only; it does not prove the compact-KV candidate.
+CHEAPEST TEST: a no-build existing-wheel paired phi4-mini A/B with `MLX_SDPA_NO_WMMA` unset and `=1`, 10 reps, cold excluded, the profiler gate before analysis, and identity digests required. Budget: 1 card minute. This tests dispatch necessity only; it does not prove the compact-KV candidate.
 
 PROPOSED CANDIDATE TEST AFTER CLOUDY RULES: one compact-KV build plus one same-session paired phi4-mini run with the same gates. Budget: 4 card minutes, using the R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s. No build or card run was started for R88.
 
