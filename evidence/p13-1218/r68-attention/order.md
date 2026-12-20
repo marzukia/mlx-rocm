@@ -1,0 +1,11 @@
+# R68 BM=32 attention order
+
+Source: Cloudy fleet say at 2026-12-20T03:53Z, Discord wake msgId 1584055244889784511. R68 was queued behind R67 and released when the R67 terminal landed. R67 bank head cb47612.
+
+The ordered candidate is the phi4-mini attention M-tile split from the R64 bank: BM=32 changes 384 blocks per launch to 744, threads per block from 128 to 64, and threads per launch from 49152 to 47616. The predicted attention class is 20.0413 ms/step with median launch 0.6285 ms against the measured 38.83 ms/step class, 31 launches per rep, and median launch 1.217765 ms.
+
+Gates in order: G0 requires build START/DONE stamps, the resulting libmlx .so md5, one directory per attempt, and a manifest per bank. G1 requires route counters per rep before any wall: phi4 steady hits=125, cold inserts=125, and cache_bytes_peak=6272581632; missing counters mean FLAG_ABSENT and no wall score. G2 requires token stream and logits checksum byte-identical to the banked phi4 class 3cb65cad26f0a517; either move stops the run as an operator question. G3 requires the measured partition or launch census with attention total ms/step and median launch ms, plus the named falsification. The block-splitting hypothesis is falsified if candidate attention class total exceeds 38.83 ms/step or median launch does not fall below 1.217765 ms; a result above 20.0413 but below 38.83 is PARTIAL SCALING, reported as a share, not a win. G4 requires 10 reps in 2 fresh processes, one arm per process, a same-session paired board control, steady n=9, matched rep positions only, and the one-sided rule against 127.2232 ms with percentage of the 9609.1 tok/s anchor and MET, NOT_MET, or PENDING. G5 requires no regression elsewhere, with phi4 compared to its own pre-work reference at 153.0566 ms and every run face reported against its own baseline.
+
+Cap 4 attempts x 120 s. The tile size is a config-driven choice with no per-model or per-shape branch, no precision move, no dtype change, no answer-key change, and no PR.
+
+The companion zero-card CPU item names the full-width dequant cache materialisation and prices packed 64x64 tiles without a resident full-width copy. It is banked in the R67 packed-read design; no GPU or model load was used for that item.

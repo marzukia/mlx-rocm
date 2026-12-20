@@ -335,3 +335,10 @@
 - Cloudy's correction voids the R65 sub-200 G1 condition. The corrected R67 candidate at `48ce3df` uses an explicit 1 GiB headroom target and reproduces the predicted 167-entry cold route, but both candidate mistral processes die before a steady rep. G1 and G3 are not graded and G4 fails; packed-read is mandatory.
 - Phi4 G5 passes with complete paired arms and a maximum absolute paired delta of 1.7251695971935987 ms inside the 5.45 ms band. Candidate post speed is 6433.82434995051 tok/s, 66.95553537740797% of the 9609.1 tok/s anchor; the same-session pre-control is 66.93023984256959%.
 - The packed-read and tiled-dequantisation design is banked with exact tensor-data, container, tile, and transient byte counts. R68 remains queued behind the R67 terminal; its CPU zero-card item is complete. No PR, answer-key change, precision move, or candidate merge. Bank: `evidence/p13-1218/r67-headroom`.
+
+
+## R68 BM=32 attention
+
+- R68 was released after the R67 terminal. G0 build and G1 route gates pass at source `7e44aa2` with `.so` md5 `cc416e73`; the candidate prints `MLX_ROCM_WMMA_BLOCK_M=32`, cold inserts=125, steady hits=125, and cache_bytes_peak=6272581632.
+- G2 fails as an operator question. Candidate tokens are `[976, 2201, 5181, 14518, 316, 413, 261, 7526]` with logits sha256 `3d198579ac37a90b906d403c298543ce7645d00dae165df1f60293a89f053575`; board tokens are `[976, 88835, 540, 52186, 382, 261, 9800, 3675]` with logits sha256 `db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4`. Token stream and logits checksum both differ, so G3, G4, and G5 are not run and no wall is scored.
+- No precision move, dtype change, answer-key change, or PR. Bank: `evidence/p13-1218/r68-attention`.

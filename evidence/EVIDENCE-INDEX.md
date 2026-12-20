@@ -78,3 +78,4 @@ r63-cope-4157 | files=62 | nested_md5=5225282cccaf21438faaabb51b6ae493
 r64-zero-card-reads | files=12 | nested_md5=ef7478eb454822268a4dc8db037b6c7b
 r65-cache-residency | files=34 | nested_md5=0248d2fc6ed44389ae501fb7677cbd37
 r67-headroom | files=49 | nested_md5=15eab44c8ef2536701b37062d96f5ac3
+r68-attention | files=22 | nested_md5=c2acb521d0e09bc6c6945320e5f13330
