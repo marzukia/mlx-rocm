@@ -1,0 +1,113 @@
+{
+  "basis": "R102 shipped-wheel unprofiled raws; R103 is demoted context and is not used as the PR binary.",
+  "phi4_shortfall": {
+    "note": "The requirement moved because the build wall changed, not the ruler.",
+    "old_80_line_ms": 127.223153,
+    "requirement_moved_ms": 3.6431359862685895,
+    "shipped_median_ms": 151.13775001373142,
+    "shortfall_ms": 23.914597013731424
+  },
+  "r103_context": {
+    "attention_candidate_ms_per_pass": 34.95321688888888,
+    "attention_control_ms_per_pass": 38.51935788888889,
+    "head": "ad68af9ff436161a419f2438e5823c3e5a9dc344",
+    "source": "evidence/p13-1218/r103-register-attention/r103-analysis.json",
+    "status": "DEMOTED_TO_UNJUDGED",
+    "wheel_md5": "6f67866e9dd1345dddc0412b82afd469"
+  },
+  "rows": [
+    {
+      "face": "gemma-4-e4b",
+      "frozen_rate_tok_s": 3907.8,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 183.14358382485807,
+      "percent_of_frozen_reference": 137.21053283567068,
+      "run_rate_tok_s": 5361.913202152339,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/gemma-4-e4b-shipped.json",
+      "tokens": 982,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "BEATS",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "nemotron-e4b",
+      "frozen_rate_tok_s": 4534.2,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 183.36901115253568,
+      "percent_of_frozen_reference": 118.109511206862,
+      "run_rate_tok_s": 5355.3214571415365,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/nemotron-e4b-shipped.json",
+      "tokens": 982,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "BEATS",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "qwen35-4b",
+      "frozen_rate_tok_s": 3968.2,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 260.6707001104951,
+      "percent_of_frozen_reference": 97.15838576237698,
+      "run_rate_tok_s": 3855.4390638226428,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/qwen35-4b-shipped.json",
+      "tokens": 1005,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "DOES-NOT-BEAT",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "llama32-3b",
+      "frozen_rate_tok_s": 8448.6,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 124.85336698591709,
+      "percent_of_frozen_reference": 96.88708467940073,
+      "run_rate_tok_s": 8185.60223622385,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/llama32-3b-shipped.json",
+      "tokens": 1022,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "DOES-NOT-BEAT",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "mistral-7b",
+      "frozen_rate_tok_s": 4197.9,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 266.2054270040244,
+      "percent_of_frozen_reference": 96.55448479649073,
+      "run_rate_tok_s": 4053.260717271884,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/mistral-7b-shipped.json",
+      "tokens": 1079,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "DOES-NOT-BEAT",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "llama31-8b",
+      "frozen_rate_tok_s": 2879.7,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 249.38376201316714,
+      "percent_of_frozen_reference": 142.31001922343992,
+      "run_rate_tok_s": 4098.1016235774,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/llama31-8b-shipped.json",
+      "tokens": 1022,
+      "verdict_80_gate": "MET",
+      "verdict_parity": "BEATS",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    },
+    {
+      "face": "phi4-mini",
+      "frozen_rate_tok_s": 9609.1,
+      "head": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "median_ms": 151.13775001373142,
+      "percent_of_frozen_reference": 67.34156253683895,
+      "run_rate_tok_s": 6470.918085727391,
+      "source": "evidence/p13-1218/r102-shipped-grade/results/phi4-shipped.json",
+      "tokens": 978,
+      "verdict_80_gate": "NOT_MET",
+      "verdict_parity": "DOES-NOT-BEAT",
+      "wheel_md5": "23039c8fa8777db8ec83763fef442fc0"
+    }
+  ],
+  "status": "R105_SHIPPED_WHEEL_TABLE",
+  "superseded_not_deleted": "The prior R77/G5 rows remain in PR body section 3A and are not the PR binary."
+}

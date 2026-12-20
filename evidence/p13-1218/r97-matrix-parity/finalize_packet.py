@@ -22,6 +22,7 @@ TARGETS = [
     "p13-1218/r102-shipped-grade",
     "p13-1218/r103-register-attention",
     "p13-1218/r104-copes-4172",
+    "p13-1218/r105-shipped-table",
     "p13-1218/r72-pr",
 ]
 ACTIVE = re.compile(r"^([0-9a-f]{32})  (\./)?(.+)$")

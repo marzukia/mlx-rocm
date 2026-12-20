@@ -12,7 +12,27 @@ End-goal msgId 1584079288196407328, verbatim: "You don't need to compare against
 
 Operator decision msgId 1584146057908985859, verbatim: "Crash fix but I'm not merging pr til everything is 80% min then cope check go". PR opens now; merge remains withheld until every face is at or above 80 percent prefill, then cope check go.
 
-## 3. Improvement table
+## 3. Shipped-wheel merge table (R105)
+
+The main rows use the R102 shipped-wheel unprofiled raws. R103 is demoted context and is not the PR binary.
+
+| model | shipped median ms | tokens | run rate tok/s | percent of frozen reference | 80 gate | parity | head | wheel md5 |
+|---|---:|---:|---:|---:|---|---|---|---|
+| gemma-4-e4b | 183.143584 | 982 | 5361.913 | 137.21% | MET | BEATS | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| nemotron-e4b | 183.369011 | 982 | 5355.321 | 118.11% | MET | BEATS | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| qwen35-4b | 260.670700 | 1005 | 3855.439 | 97.16% | MET | DOES-NOT-BEAT | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| llama32-3b | 124.853367 | 1022 | 8185.602 | 96.89% | MET | DOES-NOT-BEAT | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| mistral-7b | 266.205427 | 1079 | 4053.261 | 96.55% | MET | DOES-NOT-BEAT | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| llama31-8b | 249.383762 | 1022 | 4098.102 | 142.31% | MET | BEATS | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+| phi4-mini | 151.137750 | 978 | 6470.918 | 67.34% | NOT_MET | DOES-NOT-BEAT | d4428f7d9473a36ad9015d6aa018ed0bcfb541ca | 23039c8fa8777db8ec83763fef442fc0 |
+
+PHI4 SHORTFALL: 151.137750 - 127.223153 = 23.914597 ms. The requirement moved 3.643136 ms because the build wall changed, not the ruler.
+
+R103 context remains stamped with head ad68af9ff436161a419f2438e5823c3e5a9dc344 and wheel md5 6f67866e9dd1345dddc0412b82afd469; it is not used as the PR binary. Evidence: `evidence/p13-1218/r105-shipped-table/`.
+
+## 3A. Superseded-not-deleted R77/G5 table
+
+The rows below are superseded-not-deleted. They are not the PR binary; the R105 table above is authoritative for the shipped wheel.
 
 | model | reference wall ms (frozen rate; run tokens) | token pair (run/pin) | known-good build wall ms (run tokens) | fixed build wall ms (run tokens) | percent of reference (run-token rate) | verdict at the 80 gate | verdict against parity | crashes known-good over processes | crashes fixed over processes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -107,7 +127,7 @@ R79 is a separate candidate branch and is not a product row in this PR. Cloudy a
 
 - Attention adjudication: OUTCOME_A_MASKED is confirmed; R89 attempt 2 remains NO FASTER EXISTING ATTENTION PATH. On the causal-work basis, WMMA 38.2 ms/pass = 4.92 TFLOP/s versus reference prefill 3.5688 ms/pass = 52.69 TFLOP/s, a 10.7x gap. The 34.63 ms/pass ceiling is against the 27.557733 ms requirement (154.780886 - 127.223153; wheel 6552c32444b5a7a4edced958511af1e9). The 62.447 ms measured-reference comparison remains context. For parity against the frozen pin, 154.780886 - 101.7785 = 53.0024 ms; live-session reference readings of 89.30-111.45 ms are CONTEXT ONLY, and the frozen pin is unchanged. The old 21.95 ms requirement, 41.72 ms/pass fix average, 9.45 ms/pass mixed reference label, and 1.85 full-square flash_opt rate are superseded.
 - Coverage replacement: 25,318/26,825 fix rows and 12,784/12,855 reference rows share one queue/stream pair; complete-prefill busy/span is 116.885/124.5 = 93.88 percent. The 154.78 ms wall versus 124.5 ms in-pass span is the conversion limit.
-- Scope declaration: the product surface is FOUR files (GATE-CHANGELOG.md, mlx/backend/rocm/flash_attention_wmma.hip, mlx/backend/rocm/quantized/qmm.hip, scripts/line_wrap_check.py). The R98 head 725877f457fa44983845b72357367ebe99271dee had 715 changed files; the pre-R104 head 43d6cea64c9c5253c4add99bfcc01751f3d5805b had 721. The final committed head changed-file count is 892 and the machine record is evidence/p13-1218/r104-copes-4172/final-verification.json. The branch has 0 patch files. Historical scope records remain in evidence/p13-1218/r93-scope.json, r94-scope.json, and r96-r97-scope.json.
+- Scope declaration: the product surface is FOUR files (GATE-CHANGELOG.md, mlx/backend/rocm/flash_attention_wmma.hip, mlx/backend/rocm/quantized/qmm.hip, scripts/line_wrap_check.py). The R98 head 725877f457fa44983845b72357367ebe99271dee had 715 changed files; the pre-R104 head 43d6cea64c9c5253c4add99bfcc01751f3d5805b had 721. The final committed head changed-file count is 897 and the machine record is evidence/p13-1218/r104-copes-4172/final-verification.json. The branch has 0 patch files. Historical scope records remain in evidence/p13-1218/r93-scope.json, r94-scope.json, and r96-r97-scope.json.
 - Identifier scan: the class-only register is evidence/p13-1218/r91-identifier-families.txt, the environment-driven scanner is evidence/p13-1218/r93-identifier-scan.py, and results are evidence/p13-1218/r91-identifier-scan.json. Direct actionable occurrences=0; register self-reference direct=0 and constructed=0; constructed counted-not-actionable instances in copes_4170_analyze.py=3 (operator-name, operator-home-path, and guest-models-path classes; 2 unique lines). Expected peer and upstream counts are reported in the JSON without printing a literal pattern set in the register.
 - Detector and wrap: the digest-row exemption is exactly 32-64 hex characters + two spaces + a path, nothing wider. Prose wrap fires with rc=1, clean prose and digest rows pass, and the shipped dry case still fails with rc=1. Final PR-body and changed-document wrap hits=0.
 
