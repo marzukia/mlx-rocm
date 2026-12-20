@@ -1,6 +1,6 @@
 # R70 current-tree board battery order
 
-Source: Cloudy COPE-CHECK 4159 fleet say, body https://junkyard.sh/h/m/U9NixsFxzw6X.
+Source: Cloudy COPE-CHECK 4159 fleet say, body https://PERSONAL-DOMAIN-REDACTED/h/m/U9NixsFxzw6X.
 
 R70 was ordered on the current tree for all seven faces, 10 reps each, with one process per face minimum, route counters per rep, wheel .so MD5 and repo head stamped in every arm, and percentages and deficits against both bars. The card estimate was 6-10 minutes with a 12-minute cap and a partial report required if the cap fired.
 

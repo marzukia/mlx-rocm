@@ -1,5 +1,6 @@
 # evidence manifest (POST-CLEANUP active regime; the scrubbed tracked copy; content-only scrub = the operator home prefix neutralized to $HOME; the manifest itself is excluded)
 # REGIME PAIR: the PRE-CLEANUP digest for every entry changed by the black, isort, or clang-format waves is preserved as a comment immediately above its active line. The pre-wave manifest remains in git history. md5sum -c reads only the active lines.
+# SCRUB WAVE 2026-12-20 REGIME PAIR: each PRE-SCRUB digest is preserved as a comment immediately above its active POST-SCRUB line; content-only substitutions, git authorship unchanged.
 a3942621f76ca886512371e9b4574124  ./cap-test-1218/churn_a_build.log
 b9e63132b6f83dd182e19a74ea5b9706  ./cap-test-1218/churn_a_probe.out
 5a998c9c311af83887accbe3c7bff67f  ./cap-test-1218/peak_baseline.raw
@@ -2448,96 +2449,148 @@ cd715b88016092c5f64086afecb76e3d  ./p13-1218/r68-attention/r68_build.sh
 d8176fea146398d820e25686fc96af1f  ./p13-1218/r68-attention/r68_probe.py
 b7edf6c5fb8f0f343566563806b2e8cc  ./p13-1218/r68-attention/terminal.md
 a6a6c0b3ec2902ff80838700994950d9  ./p13-1218/cope-1220g.md
-c9f71a9bb51e366c75586fd736db88c4  ./p13-1218/r69-occupancy-read/EVIDENCE-MANIFEST.md
-f717dab77082041f35692d065a5cbb20  ./p13-1218/r69-occupancy-read/MANIFEST.md
+# PRE-SCRUB c9f71a9bb51e366c75586fd736db88c4  ./p13-1218/r69-occupancy-read/EVIDENCE-MANIFEST.md
+0a0e7dce2ae6a7f36677eff5ffdd19f9  ./p13-1218/r69-occupancy-read/EVIDENCE-MANIFEST.md
+# PRE-SCRUB f717dab77082041f35692d065a5cbb20  ./p13-1218/r69-occupancy-read/MANIFEST.md
+cc8cad39cfdbc132fb5b5dcbb3533d48  ./p13-1218/r69-occupancy-read/MANIFEST.md
 585159634d1baf19b3ebba951227504b  ./p13-1218/r69-occupancy-read/analyze_occupancy.py
-b895b0a5a775d0794d4f1ecd245c4515  ./p13-1218/r69-occupancy-read/cloudy-ruling.md
-0e32c7c872ed6e2802887b994baef86d  ./p13-1218/r69-occupancy-read/cope-4159.md
+# PRE-SCRUB b895b0a5a775d0794d4f1ecd245c4515  ./p13-1218/r69-occupancy-read/cloudy-ruling.md
+296bd3b0ec79761759d3c445be8c6216  ./p13-1218/r69-occupancy-read/cloudy-ruling.md
+# PRE-SCRUB 0e32c7c872ed6e2802887b994baef86d  ./p13-1218/r69-occupancy-read/cope-4159.md
+1db0e00cd92f5bcf287fc654cb3ec721  ./p13-1218/r69-occupancy-read/cope-4159.md
 0480a6e090f9f41e264601e9e78baa02  ./p13-1218/r69-occupancy-read/identity-leg-change.md
 95ca9e574d99c7c0a870c986d3e4ad0f  ./p13-1218/r69-occupancy-read/occupancy-read.json
-b9b4cc2bb23026a85128e395530a2e73  ./p13-1218/r69-occupancy-read/order.md
-a1724e19f08be77ded7bc72629948645  ./p13-1218/r69-occupancy-read/provenance.json
+# PRE-SCRUB b9b4cc2bb23026a85128e395530a2e73  ./p13-1218/r69-occupancy-read/order.md
+2caf69fa1e1b61950bc8b1f11ab55710  ./p13-1218/r69-occupancy-read/order.md
+# PRE-SCRUB a1724e19f08be77ded7bc72629948645  ./p13-1218/r69-occupancy-read/provenance.json
+7238a8691ae61b0e3ece563a22fa9acf  ./p13-1218/r69-occupancy-read/provenance.json
 a2fc70e6c33f36fd37cbb2e9938c3b84  ./p13-1218/r69-occupancy-read/r70_analyze.py
 038bee42c4591d008aa3210735c0a360  ./p13-1218/r69-occupancy-read/r70_probe.py
 8ce267bc9027cb45611b0cd263d9dab8  ./p13-1218/r69-occupancy-read/r70_run.sh
-8694497b35d02737f9d4664cbe05f699  ./p13-1218/r69-occupancy-read/r71-r72-ruling.md
+# PRE-SCRUB 8694497b35d02737f9d4664cbe05f699  ./p13-1218/r69-occupancy-read/r71-r72-ruling.md
+bf2894aaf9e91dd4b1b27c6552350e98  ./p13-1218/r69-occupancy-read/r71-r72-ruling.md
 2926e4923cad152027e03ef9a4d54fd5  ./p13-1218/r69-occupancy-read/terminal.md
-a1f55a2fa87a8f02e8c317eb858e4a9e  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
-b34fb7582679d80def24b68a942db7cc  ./p13-1218/r70-board-battery/MANIFEST.md
+# PRE-SCRUB a1f55a2fa87a8f02e8c317eb858e4a9e  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
+df37e8d81b6c81176a0f48c097bb8fec  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
+# PRE-SCRUB b34fb7582679d80def24b68a942db7cc  ./p13-1218/r70-board-battery/MANIFEST.md
+84f5d5d5cf49b847687de375215d718c  ./p13-1218/r70-board-battery/MANIFEST.md
 6ce47f2ba13bea70958c875bd26b53fb  ./p13-1218/r70-board-battery/attempt1/analysis.json
 27ccb1d9d93227a56bdc574120fff0df  ./p13-1218/r70-board-battery/attempt1/analyze.out
-ac19cc2d735fe1670e9f497de1adae2c  ./p13-1218/r70-board-battery/attempt1/current-tree-build.log
+# PRE-SCRUB ac19cc2d735fe1670e9f497de1adae2c  ./p13-1218/r70-board-battery/attempt1/current-tree-build.log
+723b98c3d52be64b2695692a2d1e0bee  ./p13-1218/r70-board-battery/attempt1/current-tree-build.log
 bbde7df93cf47ec497a0a112179ee090  ./p13-1218/r70-board-battery/attempt1/current-tree.so.md5
-ba61c39b17afc0332e7d84ae3fde2ef7  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json
-4e194c4dbf3eb35c27af737cfac04e73  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-run.log
+# PRE-SCRUB ba61c39b17afc0332e7d84ae3fde2ef7  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json
+a35cfc5ddbe1a1f31e98b75669d8c27a  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json
+# PRE-SCRUB 4e194c4dbf3eb35c27af737cfac04e73  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-run.log
+0f5bd2964fb6b828a42447a075a4814e  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-run.rc
-cde470269af4c039adb7970a0a2832bb  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json
-80063648f9e663d3d7e9ff11ccc16e1d  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-run.log
+# PRE-SCRUB cde470269af4c039adb7970a0a2832bb  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json
+774950c9ff9ee17ffe5dd8f8b2259501  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json
+# PRE-SCRUB 80063648f9e663d3d7e9ff11ccc16e1d  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-run.log
+fc72923b3b98332527fec0d5d3c89c3f  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-run.rc
 9ce4cd00b18f8f00146c4b16a0bab029  ./p13-1218/r70-board-battery/attempt1/launcher.log
-fda8403a60b8fa345f91906047914719  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json
-7d3bf3151f4ece563f6140cc44e1ee59  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-run.log
+# PRE-SCRUB fda8403a60b8fa345f91906047914719  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json
+017076c7e63a3bc33c01e12ec4f30240  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json
+# PRE-SCRUB 7d3bf3151f4ece563f6140cc44e1ee59  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-run.log
+85b701e527ac7238f6fe1deff8715b78  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-run.log
 26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process1-run.rc
-c1c8c00bf677cbb73f2cf7cdbf2bbb1b  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json
-c1716b9d27536687ecda899d5b47de2e  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-run.log
+# PRE-SCRUB c1c8c00bf677cbb73f2cf7cdbf2bbb1b  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json
+d65f11b47af63f7dd8acc01c7a56a39f  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json
+# PRE-SCRUB c1716b9d27536687ecda899d5b47de2e  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-run.log
+03b59106035113fca4d69e11bc54edbd  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-run.log
 26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r70-board-battery/attempt1/llama31-8b-process2-run.rc
-63e720a0ca1f77503eff3d8aef777f72  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json
-bb8ebd02cb82591da437f571010b8809  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-run.log
+# PRE-SCRUB 63e720a0ca1f77503eff3d8aef777f72  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json
+38bdd5a6e0e98f87a43978cd767efc03  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json
+# PRE-SCRUB bb8ebd02cb82591da437f571010b8809  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-run.log
+654ea6ba9b0a0dff02f426b02e73b58c  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process1-run.rc
-fb8666d5e6f562cb6b8dadb38db89259  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json
-a802ac5d35927e5f1a5aa507e1de8057  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-run.log
+# PRE-SCRUB fb8666d5e6f562cb6b8dadb38db89259  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json
+ea4d5541277da519c1559109dbd3b433  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json
+# PRE-SCRUB a802ac5d35927e5f1a5aa507e1de8057  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-run.log
+8a04aea4b472e81635b5ba11438ca212  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/llama32-3b-process2-run.rc
-ba453b63fb88af91b4f7beacd749389e  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json
-e62adb09c26ef62dd1058beef6b36467  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-run.log
+# PRE-SCRUB ba453b63fb88af91b4f7beacd749389e  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json
+b9b6a8a937b9ef6599f26b099fbcd88d  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json
+# PRE-SCRUB e62adb09c26ef62dd1058beef6b36467  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-run.log
+533a58ad17c355d36defaa8308c3d394  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-run.log
 26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process1-run.rc
-d7e1cb099a2f02e0220434ad37926d32  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json
-63942b286903041bfcbb685edc559fbd  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-run.log
+# PRE-SCRUB d7e1cb099a2f02e0220434ad37926d32  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json
+068ddd94e7b13e5c745243bcd30934e4  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json
+# PRE-SCRUB 63942b286903041bfcbb685edc559fbd  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-run.log
+5ba5b3b88e5791a6dbb728cc8e0cd453  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-run.log
 26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r70-board-battery/attempt1/mistral-7b-process2-run.rc
-75bdd5798c1cbeca6719f895043fa3da  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json
-29e06a5ece118a82373c4afd00ee8047  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-run.log
+# PRE-SCRUB 75bdd5798c1cbeca6719f895043fa3da  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json
+14201954b0164935a69db4283af19752  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json
+# PRE-SCRUB 29e06a5ece118a82373c4afd00ee8047  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-run.log
+a429e34a485fc6b6f19916285582f46b  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-run.rc
-75d12c84667d248d9777b031dfd6e747  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json
-09042e84c9a985f746761b0e933443d1  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-run.log
+# PRE-SCRUB 75d12c84667d248d9777b031dfd6e747  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json
+b92818ef76f44dfd761165d31df27b76  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json
+# PRE-SCRUB 09042e84c9a985f746761b0e933443d1  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-run.log
+9c833f604d38dff8ccb29c15615eb5fe  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-run.rc
-49a7ba5fac7701c11b92d68d365a1464  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json
-0e23e7f6c561b88686d355bea1be7a1c  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-run.log
+# PRE-SCRUB 49a7ba5fac7701c11b92d68d365a1464  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json
+8b82a64d17c21e37ff59aba10f2284cf  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json
+# PRE-SCRUB 0e23e7f6c561b88686d355bea1be7a1c  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-run.log
+8a9d3a052cda57bf7e21981a568feb0f  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process1-run.rc
-bfe188aed8661aa197ab64f0746abaf0  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json
-e7ef35195262b997c839a70bd0296fbf  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-run.log
+# PRE-SCRUB bfe188aed8661aa197ab64f0746abaf0  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json
+1741da31ddb20570af3c1888e35d7f0d  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json
+# PRE-SCRUB e7ef35195262b997c839a70bd0296fbf  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-run.log
+8cb81cf815f0f176d04f9a6c4980a9ff  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/phi4-mini-process2-run.rc
-ba0f9b1c669888d42a1e7bb372f458e2  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json
-7f86bc2dbb522d33f8f260d5b39f06a2  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-run.log
+# PRE-SCRUB ba0f9b1c669888d42a1e7bb372f458e2  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json
+67791a551ff0b76ba12413d7d53f9fd1  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json
+# PRE-SCRUB 7f86bc2dbb522d33f8f260d5b39f06a2  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-run.log
+d0d3f8220307c4c558245a13930f4182  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-run.rc
-00650c8adb918b66894b85c59810f04c  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json
-a5fa8b65408736c4f605b467401233dc  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-run.log
+# PRE-SCRUB 00650c8adb918b66894b85c59810f04c  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json
+2f268354a14ca89edf23618feb91f8ad  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json
+# PRE-SCRUB a5fa8b65408736c4f605b467401233dc  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-run.log
+4cf3ab3e99cf9d4a6268ac861981d262  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-run.rc
 a2fc70e6c33f36fd37cbb2e9938c3b84  ./p13-1218/r70-board-battery/attempt1/r70_analyze.py
 00e60f3a584d03fa710dff9fcf39b012  ./p13-1218/r70-board-battery/attempt1/r70_probe.py
 60152be8d49314f688633cfcc16f2f18  ./p13-1218/r70-board-battery/attempt1/r70_run.sh
 9ce4cd00b18f8f00146c4b16a0bab029  ./p13-1218/r70-board-battery/attempt1/session.log
 ea2993f3b261d9f1857e83f8768857af  ./p13-1218/r70-board-battery/attempt1/terminal.md
-c2d8803e919c6ce09c591513c8db8002  ./p13-1218/r70-board-battery/order.md
+# PRE-SCRUB c2d8803e919c6ce09c591513c8db8002  ./p13-1218/r70-board-battery/order.md
+8ea8ef035fa01a1f0cbd630be6b09a04  ./p13-1218/r70-board-battery/order.md
 92187b45d909ffb7fd85a1bbf64f6b81  ./p13-1218/r70-board-battery/provenance.json
-483e48351e204aa0510151d7c743c70c  ./p13-1218/r71-compact-lds/EVIDENCE-MANIFEST.md
-fcdd9b9d1f1e1257f3836788a7004d5c  ./p13-1218/r71-compact-lds/MANIFEST.md
-fc42aeb0e7e46b280782063821a2fa29  ./p13-1218/r71-compact-lds/attempt1/board-output-raw/phi4-mini-unprofiled.json
-808d0ddf7a0c3bfbb36415f61c456f03  ./p13-1218/r71-compact-lds/attempt1/board-output-run.log
+# PRE-SCRUB 483e48351e204aa0510151d7c743c70c  ./p13-1218/r71-compact-lds/EVIDENCE-MANIFEST.md
+1c07dc1c079d6b0906a1c844a47eebc0  ./p13-1218/r71-compact-lds/EVIDENCE-MANIFEST.md
+# PRE-SCRUB fcdd9b9d1f1e1257f3836788a7004d5c  ./p13-1218/r71-compact-lds/MANIFEST.md
+8420c454daebf18ff387b7c556cf7e2f  ./p13-1218/r71-compact-lds/MANIFEST.md
+# PRE-SCRUB fc42aeb0e7e46b280782063821a2fa29  ./p13-1218/r71-compact-lds/attempt1/board-output-raw/phi4-mini-unprofiled.json
+272e9e53e6403cab1a7900d2232499ee  ./p13-1218/r71-compact-lds/attempt1/board-output-raw/phi4-mini-unprofiled.json
+# PRE-SCRUB 808d0ddf7a0c3bfbb36415f61c456f03  ./p13-1218/r71-compact-lds/attempt1/board-output-run.log
+01b988cafe7ee445203142bca47a5cb7  ./p13-1218/r71-compact-lds/attempt1/board-output-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r71-compact-lds/attempt1/board-output-run.rc
-1e41a6300e22c0ca330c7f73a49af8be  ./p13-1218/r71-compact-lds/attempt1/candidate-build.log
-e9e7172e77d4858085aaed5cd72ef53f  ./p13-1218/r71-compact-lds/attempt1/candidate-output-raw/phi4-mini-unprofiled.json
-83a67de5ff5c16849ec0e5f7b1bf53fe  ./p13-1218/r71-compact-lds/attempt1/candidate-output-run.log
+# PRE-SCRUB 1e41a6300e22c0ca330c7f73a49af8be  ./p13-1218/r71-compact-lds/attempt1/candidate-build.log
+6d55a85612587fae03d0b0d7763b9c2a  ./p13-1218/r71-compact-lds/attempt1/candidate-build.log
+# PRE-SCRUB e9e7172e77d4858085aaed5cd72ef53f  ./p13-1218/r71-compact-lds/attempt1/candidate-output-raw/phi4-mini-unprofiled.json
+4619e1e19792dbd12d5e548e946ff54f  ./p13-1218/r71-compact-lds/attempt1/candidate-output-raw/phi4-mini-unprofiled.json
+# PRE-SCRUB 83a67de5ff5c16849ec0e5f7b1bf53fe  ./p13-1218/r71-compact-lds/attempt1/candidate-output-run.log
+ceab914c6d10d6dff50ed26e9e4b11f0  ./p13-1218/r71-compact-lds/attempt1/candidate-output-run.log
 897316929176464ebc9ad085f31e7284  ./p13-1218/r71-compact-lds/attempt1/candidate-output-run.rc
-22e96811b73ffc13d7af1fd9ed4e74c1  ./p13-1218/r71-compact-lds/attempt1/candidate.so.md5
+# PRE-SCRUB 22e96811b73ffc13d7af1fd9ed4e74c1  ./p13-1218/r71-compact-lds/attempt1/candidate.so.md5
+003a7ad49afc8d40fdf5fc8a7a675af1  ./p13-1218/r71-compact-lds/attempt1/candidate.so.md5
 d8176fea146398d820e25686fc96af1f  ./p13-1218/r71-compact-lds/attempt1/r68_probe.py
 a7c593fef5355922159077e60c4e1ebf  ./p13-1218/r71-compact-lds/attempt1/r71_build.sh
 6cf6e1781b964a4233048f3c97deffa0  ./p13-1218/r71-compact-lds/attempt1/r71_output.sh
-12dca115ee7872bb19cb39079df7a9b3  ./p13-1218/r71-compact-lds/attempt1/session.log
-9e68f946426075059f88ae3d63ed15ce  ./p13-1218/r71-compact-lds/order.md
+# PRE-SCRUB 12dca115ee7872bb19cb39079df7a9b3  ./p13-1218/r71-compact-lds/attempt1/session.log
+d6d45926f316855cfa37285ae422c846  ./p13-1218/r71-compact-lds/attempt1/session.log
+# PRE-SCRUB 9e68f946426075059f88ae3d63ed15ce  ./p13-1218/r71-compact-lds/order.md
+c771fb07208ff4813d4a34c56c06299b  ./p13-1218/r71-compact-lds/order.md
 9347d2622c9aca8bc365380b2e00bcaf  ./p13-1218/r71-compact-lds/provenance.json
 e8e47a1a741fe923dd66dca62a3c04e6  ./p13-1218/r71-compact-lds/terminal.md
-4e1b6f6f448661c66c1f5eb2341bb2ff  ./p13-1218/r73-rollback-verification/EVIDENCE-MANIFEST.md
-870d0a05299b68a473312d5f2b3d582e  ./p13-1218/r73-rollback-verification/MANIFEST.md
-9ae6960d89a31ba5e9901f4eb525f887  ./p13-1218/r73-rollback-verification/candidate-build.log
+# PRE-SCRUB 4e1b6f6f448661c66c1f5eb2341bb2ff  ./p13-1218/r73-rollback-verification/EVIDENCE-MANIFEST.md
+00225132c9a5a8ca56696d86258298f7  ./p13-1218/r73-rollback-verification/EVIDENCE-MANIFEST.md
+# PRE-SCRUB 870d0a05299b68a473312d5f2b3d582e  ./p13-1218/r73-rollback-verification/MANIFEST.md
+86967f2984bd83251bf15bfa8aeafa2d  ./p13-1218/r73-rollback-verification/MANIFEST.md
+# PRE-SCRUB 9ae6960d89a31ba5e9901f4eb525f887  ./p13-1218/r73-rollback-verification/candidate-build.log
+a6d2cfeb829fe9fa052683bc2dd58748  ./p13-1218/r73-rollback-verification/candidate-build.log
 43161fcd72ac1e76d71b9ac5d3c00bbe  ./p13-1218/r73-rollback-verification/order.md
 8d1cc05d00a9783acf959ee3037ba23c  ./p13-1218/r73-rollback-verification/provenance.json
 43eb0dbddb64751b22429b2be39bed04  ./p13-1218/r73-rollback-verification/r73_build.sh
@@ -2843,7 +2896,8 @@ d508daa9964084f86f7484b1a8e7fa13  ./p13-1218/r73c-paired-session/cloudy-order.md
 
 8328a1b0dd95259bbd957890c977b3c7  ./p13-1218/r73c-paired-session/r73c_analyze.py
 
-24e68c5c47ca4f2945649912222004f3  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
+# PRE-SCRUB 24e68c5c47ca4f2945649912222004f3  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
+d886c31bd1f1ab18ffe55cd7cd6bc531  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
 
 d104b68c64412c112b9256af69c855e5  ./p13-1218/r74-candidate-build/MANIFEST.md
 
@@ -2857,7 +2911,8 @@ ec457dae96a3b65e92f7958bce4e1504  ./p13-1218/r74-candidate-build/attempt1/r74_bu
 
 13d8813ad1e72ef606e8eedd65d7cc7a  ./p13-1218/r74-candidate-build/attempt1/venv.log
 
-806a9ae4fa35f304f65d46f30dffe126  ./p13-1218/r74-candidate-build/attempt2/MANIFEST.md
+# PRE-SCRUB 806a9ae4fa35f304f65d46f30dffe126  ./p13-1218/r74-candidate-build/attempt2/MANIFEST.md
+24a3735705f3afcedf6c5076f78a33bd  ./p13-1218/r74-candidate-build/attempt2/MANIFEST.md
 
 7b077da001e47b2d7bcbad31e45f749d  ./p13-1218/r74-candidate-build/attempt2/candidate-build.log
 

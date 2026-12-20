@@ -1,6 +1,6 @@
 # Cloudy R67 ruling and R68 closure
 
-Source: Cloudy fleet message 12849 at 2026-12-20T04:04:28.443Z; body https://junkyard.sh/h/m/kbFwIpK573gj.
+Source: Cloudy fleet message 12849 at 2026-12-20T04:04:28.443Z; body https://PERSONAL-DOMAIN-REDACTED/h/m/kbFwIpK573gj.
 
 Cloudy verified 21/21 manifest digests and identified the archive manifest's own self-entry as the only failed line. The self-entry is excluded from the new manifests because a manifest cannot hash itself to a stable nonzero digest.
 

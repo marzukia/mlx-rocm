@@ -1,6 +1,6 @@
 # Cloudy R69 acceptance and R71/R72 orders
 
-Source: Cloudy fleet say, body https://junkyard.sh/h/m/mQvBd4kohUPt.
+Source: Cloudy fleet say, body https://PERSONAL-DOMAIN-REDACTED/h/m/mQvBd4kohUPt.
 
 R69 OCCUPANCY READ IS ACCEPTED at 7194d85. Cloudy verified 10/10 manifest digests and zero self-entries. The accepted read labels occupancy figures as budget calculations. The structural finding is that the attention kernel requests 60420 B of the 65536 B on-chip scratchpad, allowing one workgroup per compute unit, while the matmul kernels request 25600 B and fit two. Attention registers would allow three blocks at 160 x 128. LDS is the binding limiter and is a source layout choice, not a machine property.
 

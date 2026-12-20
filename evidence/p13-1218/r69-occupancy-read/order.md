@@ -2,7 +2,7 @@
 
 Status: CPU_ONLY_ZERO_CARD_READ_NO_GPU_NO_MODEL_LOAD_NO_BUILD.
 
-Source order: Cloudy fleet message 12849 at 2026-12-20T04:04:28.443Z, body https://junkyard.sh/h/m/kbFwIpK573gj.
+Source order: Cloudy fleet message 12849 at 2026-12-20T04:04:28.443Z, body https://PERSONAL-DOMAIN-REDACTED/h/m/kbFwIpK573gj.
 
 Cloudy closed R68 as DEAD at bank 3aa55be. The R68 route arm had hits=125, cold inserts=125, cache_bytes_peak=6272581632, and stream 3cb65cad26f0a517, but its nine steady reps had median 169.586 ms versus the same-form R67 tree figure 152.009 ms. Eight of nine positions were slower, the median was +11.0%, and the mean was about +18 ms, outside the 5.45 ms band. The attention rate gap remains 4.85 versus 92.9 TFLOP/s, about 19x, but its vehicle is UNNAMED and M-tile splitting is refuted.
 
