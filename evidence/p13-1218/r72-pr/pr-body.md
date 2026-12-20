@@ -6,6 +6,16 @@ R72 packed-read scratch staging for over-cap dequant sets.
 
 Operator goal ruling msgId 1584079288196407328: goal = beat the reference; above 100 percent is the bar. Percentage versus the reference remains printed context.
 
+## Operator 80% gate line
+
+Operator msgId 1584104826504085579, verbatim: "80% is solely for this pr, not the end goal" and "If everything has hit 80% prefill send me the pr".
+
+## OPEN-HOLD conditions
+
+- (a) phi4-mini must reach at least 80 percent prefill on the fix build: 154.7809 ms versus the 127.223 ms line, a 27.56 ms gap.
+- (b) R77 fits-face re-measure rows on the fix build must be inserted when banked.
+- The PR opens only with the 80-gate green on all seven faces.
+
 ## Gate rows
 
 - mistral-7b: DOES-NOT-BEAT - candidate 272.8041 ms = 3,954.9 tok/s = 94.2 percent of the frozen pin; 15.77 ms / 4.95 points short of parity wall 257.033 ms; clears the 80-line 321.29 ms by 48.5 ms. Same-session board 326.5870 ms, n=10, one process died, spread 182.6 ms; the board row is single-survivor-process; candidate -53.8 ms. The cross-session caveat applies.
@@ -40,4 +50,4 @@ Gemma, nemotron, qwen35, and llama32 carry their pre-existing rows. Their counte
 
 ## Evidence
 
-See the full evidence manifest comment and evidence/p13-1218/r72-pr/cloudy-verdict-card.md. Answer key untouched. Merge is the operator's act.
+See the full evidence manifest comment and evidence/p13-1218/r72-pr/cloudy-verdict-card.md. Answer key untouched. The PR remains OPEN-HOLD until the 80-gate is green on all seven faces. Merge is the operator's act.

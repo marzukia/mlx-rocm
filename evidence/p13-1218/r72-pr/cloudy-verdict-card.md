@@ -9,6 +9,10 @@ Cloudy ruling: GRADED-SHAPE PASS ACCEPTED; ACCEPTANCE CHAIN COMPLETE; PR PREP GO
 - Prepared PR branch: candidate/r72-packed-read-v2-pr. The two product commits are cherry-picked onto the scrubbed base. The exact PR head is stamped after the card commit.
 - One PR, squash-merge-ready. Merge is the operator's act.
 
+## Operator 80% gate line
+
+Operator msgId 1584104826504085579, verbatim: "80% is solely for this pr, not the end goal" and "If everything has hit 80% prefill send me the pr".
+
 ## Cloudy-recomputed rows
 
 - Shape gate met: phi4 board median 154.5657 ms inside 152.4-157.8 ms; the session is graded shape.
@@ -34,6 +38,12 @@ Board and candidate match for each face:
 - Identity digest triples per face.
 - Leak scopes as counts only; no identifier literals and no pattern lists in the PR body.
 - Post-PR note: gemma, nemotron, qwen35, and llama32 carry their pre-existing rows; their counters were inert on the R70 head run; the fix is scoped to over-cap sets.
+
+## OPEN-HOLD conditions
+
+- (a) phi4-mini must reach at least 80 percent prefill on the fix build: 154.7809 ms versus the 127.223 ms line, a 27.56 ms gap.
+- (b) R77 fits-face re-measure rows on the fix build must be inserted when banked.
+- The PR opens only with the 80-gate green on all seven faces.
 
 ## Verification before PR open
 
