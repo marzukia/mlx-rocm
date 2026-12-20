@@ -1,0 +1,26 @@
+R94-PREFLIGHT current_md5=6552c32444b5a7a4edced958511af1e9 candidate_md5=23039c8fa8777db8ec83763fef442fc0 current_head=8f68671939cc51b19cc868ba5c9e446c1154cfc8 candidate_head=d4428f7d9473a36ad9015d6aa018ed0bcfb541ca profiler=$HOME/models/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3 profiler_md5=132cb6a860aa84f0457251da97f6aa73 tmpdir=/var/tmp
+R94-OCCUPANCY-BEGIN arm=current wheel_md5=6552c32444b5a7a4edced958511af1e9 requested_new_smem=60420
+Secondary CUID not available: AMDCUID support not enabled.
+MODULE_LOAD error=0 message=no error
+KERNEL_ATTRIBUTES num_regs=159 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error
+OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error
+OCCUPANCY config=new smem_bytes=60420 blocks=1 hip_error=0 message=no error
+R94-OCCUPANCY-END arm=current
+R94-OCCUPANCY-BEGIN arm=candidate wheel_md5=23039c8fa8777db8ec83763fef442fc0 requested_new_smem=32768
+Secondary CUID not available: AMDCUID support not enabled.
+MODULE_LOAD error=0 message=no error
+KERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error
+OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error
+OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error
+R94-OCCUPANCY-END arm=candidate
+R94-SESSION-START iso=2026-12-20T11:46:39Z epoch=1797767199 cap_s=300 arms=current,candidate order=current-a,candidate-a,current-b,candidate-b reps=6 cold_excluded=1
+R94-ARM-START run=current-a arm=current mode=profiled iso=2026-12-20T11:46:39Z epoch=1797767199 timeout_s=300 reps=6 cold_excluded=1 wheel_md5=6552c32444b5a7a4edced958511af1e9
+R94-ARM-DONE run=current-a arm=current mode=profiled iso=2026-12-20T11:46:45Z epoch=1797767205 rc=0 os_elapsed_s=6 shell_elapsed_s=6 machine_time_s=6 conflict=0
+R94-ARM-START run=candidate-a arm=candidate mode=profiled iso=2026-12-20T11:46:45Z epoch=1797767205 timeout_s=294 reps=6 cold_excluded=1 wheel_md5=23039c8fa8777db8ec83763fef442fc0
+R94-ARM-DONE run=candidate-a arm=candidate mode=profiled iso=2026-12-20T11:46:51Z epoch=1797767211 rc=0 os_elapsed_s=6 shell_elapsed_s=6 machine_time_s=6 conflict=0
+R94-ARM-START run=current-b arm=current mode=profiled iso=2026-12-20T11:46:51Z epoch=1797767211 timeout_s=288 reps=6 cold_excluded=1 wheel_md5=6552c32444b5a7a4edced958511af1e9
+R94-ARM-DONE run=current-b arm=current mode=profiled iso=2026-12-20T11:46:56Z epoch=1797767216 rc=0 os_elapsed_s=5 shell_elapsed_s=5 machine_time_s=5 conflict=0
+R94-ARM-START run=candidate-b arm=candidate mode=profiled iso=2026-12-20T11:46:56Z epoch=1797767216 timeout_s=283 reps=6 cold_excluded=1 wheel_md5=23039c8fa8777db8ec83763fef442fc0
+R94-ARM-DONE run=candidate-b arm=candidate mode=profiled iso=2026-12-20T11:47:02Z epoch=1797767222 rc=0 os_elapsed_s=6 shell_elapsed_s=6 machine_time_s=6 conflict=0
+R94-SESSION-DONE iso=2026-12-20T11:47:03Z rc=1 failed=0
+R94-ANALYSIS-FINAL iso=2026-12-20T11:48:12Z rc=0

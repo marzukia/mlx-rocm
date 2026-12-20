@@ -1,0 +1,42 @@
+# R94 attempt 1 pre-scrub digests
+
+# Content-only path and identifier scrub; git authorship unchanged.
+88b7393c61c0b4391b2a5cd12c50aa85  analyze-debug.log
+88b7393c61c0b4391b2a5cd12c50aa85  analyze-final.log
+8505fee737c55e05083074ba8ddb6bf4  analyze.log
+c48e141e8900b208091793d0c7df86d3  logs/candidate-a.log
+df14acae7850c6345647e6aad3193f53  logs/candidate-b.log
+ebdd6e63d7f0ea99f02b3d0269b60309  logs/current-a.log
+0a98772be4ff77343b5790e89daa4f57  logs/current-b.log
+cd0f48a6a8f3273448de7dbd79b5f9f5  r94-results.json
+1f7a1e5201a81b3048cd9adec09656a9  r94_analyze.py
+364b62c423ddf999e35206c67461e27b  r94_occupancy_probe.cpp
+c72e0612fcf226f58094b038c389c81e  r94_probe.py
+70cd0da2a6fdef56c1835ba64b6da26f  r94_run.sh
+191cf386c0b61da8a1c4956942c22744  raw/candidate-a/phi4-mini-unprofiled.json
+6617a9a3066cf246a2b482c696c34593  raw/candidate-b/phi4-mini-unprofiled.json
+ea6183adbd94f58bd683b619734b2dcc  raw/current-a/phi4-mini-unprofiled.json
+5a74189a016bcc37cc435fd1c3bd29cc  raw/current-b/phi4-mini-unprofiled.json
+30909f7cc0f5e77f4861d0fbbf4ad9e4  results/candidate-a.env
+191cf386c0b61da8a1c4956942c22744  results/candidate-a.json
+897316929176464ebc9ad085f31e7284  results/candidate-a.rc
+73fa63f8205f2d869755ae9525cf8d02  results/candidate-b.env
+6617a9a3066cf246a2b482c696c34593  results/candidate-b.json
+897316929176464ebc9ad085f31e7284  results/candidate-b.rc
+089fa2b793fdd8e660ce1a7cd1ff11ef  results/current-a.env
+ea6183adbd94f58bd683b619734b2dcc  results/current-a.json
+897316929176464ebc9ad085f31e7284  results/current-a.rc
+8754b07dd6ec2633274355ecaa71e547  results/current-b.env
+5a74189a016bcc37cc435fd1c3bd29cc  results/current-b.json
+897316929176464ebc9ad085f31e7284  results/current-b.rc
+29552578ba69d8c342ecf7d5b5a32a23  session.env
+54c3884dceecf2cd85b7e24193590762  session.log
+aa2f25d0bebb8f28657120a6df77ebb2  terminal.md
+3812ca847abf072631b1eaedb51a7887  trace-candidate-a/gpu/2110146_agent_info.csv
+87aac1051824bd9f44873950d7be01d2  trace-candidate-a/gpu/2110146_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  trace-candidate-b/gpu/2110339_agent_info.csv
+333f76d1ead92136c7260d62af5cd3f3  trace-candidate-b/gpu/2110339_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  trace-current-a/gpu/2110049_agent_info.csv
+27f1084c7b27e3862e962296c1b50da7  trace-current-a/gpu/2110049_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  trace-current-b/gpu/2110243_agent_info.csv
+1a8d792431a7bd28afb92b11a650da8e  trace-current-b/gpu/2110243_kernel_trace.csv

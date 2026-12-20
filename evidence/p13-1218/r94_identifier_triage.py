@@ -24,7 +24,16 @@ def main():
     if not os.environ.get("PERSONA_PATTERN_SOURCE"):
         raise RuntimeError("PERSONA_PATTERN_SOURCE is required")
     raw = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard", "-z"]
+        [
+            "git",
+            "-C",
+            str(ROOT),
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+        ]
     ).decode()
     documents = []
     for name in raw.split("\0"):
@@ -76,9 +85,7 @@ def main():
             "lines": len({(x["file"], x["line"]) for x in items}),
             "files": len({x["file"] for x in items}),
             "occurrences": len(items),
-            "samples": [
-                {"file": x["file"], "line": x["line"]} for x in items[:3]
-            ],
+            "samples": [{"file": x["file"], "line": x["line"]} for x in items[:3]],
         }
 
     known = patterns["counted_not_actionable"]
@@ -93,14 +100,22 @@ def main():
     result = {
         "status": "R94_IDENTIFIER_TRIAGE",
         "classification": "operator-name matches nested in a constructed operator-home-path match are concatenation false positives for the operator-name class; the home-path match itself remains real",
-        "true_constructed_identifiers": summary(classes["true_constructed_identifiers"]),
-        "concatenation_false_positives": summary(classes["concatenation_false_positives"]),
+        "true_constructed_identifiers": summary(
+            classes["true_constructed_identifiers"]
+        ),
+        "concatenation_false_positives": summary(
+            classes["concatenation_false_positives"]
+        ),
         "counted_not_actionable": {
             "instances": len(known_matches),
-            "lines": len({known_doc.count("\n", 0, x.start()) + 1 for x in known_matches}),
+            "lines": len(
+                {known_doc.count("\n", 0, x.start()) + 1 for x in known_matches}
+            ),
             "classes": known["classes"],
         },
-        "body_triaged_number": summary(classes["true_constructed_identifiers"])["lines"],
+        "body_triaged_number": summary(classes["true_constructed_identifiers"])[
+            "lines"
+        ],
         "pattern_source": "environment: PERSONA_PATTERNS_JSON; private source selected by PERSONA_PATTERN_SOURCE",
     }
     OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
