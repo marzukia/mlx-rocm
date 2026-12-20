@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-9636fc8393f1faab768838893af33f88  ./p13-1218/wave-terminal.md
+db12a9a60e192b1d77a0b4c4739cf8a1  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2053,3 +2053,47 @@ cc2a2aee35467292c02d87d1b8bbad1c  ./p13-1218/r54b-llama31/MANIFEST.md
 ed0a941906735877cd139dd8929139cd  ./p13-1218/r54/r55_run.sh
 044a154e0fdf09477cf323102713c483  ./p13-1218/r54/r55b_run.sh
 7f3ba5b376671937b91ce95d0627026f  ./p13-1218/r54/r55c_guard.py
+b75163694270ab6be894a73fee43a32e  ./p13-1218/r55-phi4/EVIDENCE-MANIFEST.md
+f12161c4e901ecf4a3d944bb16820121  ./p13-1218/r55-phi4/MANIFEST.md
+1011ef5de730822a03c97e0ba7e70ae7  ./p13-1218/r55-phi4/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r55-phi4/analyze.log
+bcd6276a13cef8595d66158705ac3088  ./p13-1218/r55-phi4/provenance.json
+a911b2df7a0b11a7c5f9f1e24e86145e  ./p13-1218/r55-phi4/raw/phi4-mini-profiled.json
+49a6a701af504e74d34e773213078df8  ./p13-1218/r55-phi4/raw/phi4-mini-profiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r55-phi4/raw/phi4-mini-profiled.rc
+6aa712406c817e7c42172bc783dea369  ./p13-1218/r55-phi4/raw/phi4-mini-unprofiled.json
+fd94fb0141a0e38c50a71f13688e6e77  ./p13-1218/r55-phi4/raw/phi4-mini-unprofiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r55-phi4/raw/phi4-mini-unprofiled.rc
+5d330210541038449603ea92f14c3a95  ./p13-1218/r55-phi4/session.log
+5d7f9c083cf6646b3ef4fc373e6a399f  ./p13-1218/r55-phi4/terminal-raw.md
+e7f12017598100dc6e5140b59f3c8e9e  ./p13-1218/r55-phi4/terminal.md
+8a4d2e0f5da0804443ad993dd6e04f62  ./p13-1218/r55b-mistral/EVIDENCE-MANIFEST.md
+47ea59a6e49816a38fa966c9e44c9269  ./p13-1218/r55b-mistral/MANIFEST.md
+ee531d3e1d16d4b0f2cd57994d720dff  ./p13-1218/r55b-mistral/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r55b-mistral/analyze.log
+4e194a62aabaf46578e7de926ad9a568  ./p13-1218/r55b-mistral/dry-run/dry.log
+e91a75d522b832ce8d2d0bb7e0273e38  ./p13-1218/r55b-mistral/dry-run/mistral-7b-unprofiled-dry.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r55b-mistral/dry-run/rc
+9eb01a01a8e14c5ed6a796ab56456db1  ./p13-1218/r55b-mistral/dry-run/session.log
+4710aa891a98e3ddc4c53548a3a5b04e  ./p13-1218/r55b-mistral/provenance.json
+6835d14d63ff1524fce3e24bb1c82188  ./p13-1218/r55b-mistral/raw/mistral-7b-profiled.json
+fb1a5300bdb5f3b99b1d6295894a442a  ./p13-1218/r55b-mistral/raw/mistral-7b-profiled.log
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r55b-mistral/raw/mistral-7b-profiled.rc
+c8fd658166418214e237c3103b95997f  ./p13-1218/r55b-mistral/raw/mistral-7b-unprofiled.json
+75d6c2c03ab62f5c38e49027eac2f9b1  ./p13-1218/r55b-mistral/raw/mistral-7b-unprofiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r55b-mistral/raw/mistral-7b-unprofiled.rc
+6d16e688ca32ffc3c945ede1e92dfaba  ./p13-1218/r55b-mistral/session.log
+00a4b0617e2d67b2c326534535e353dd  ./p13-1218/r55b-mistral/terminal-raw.md
+0223df9dd2a8211448b5305683ad6dd7  ./p13-1218/r55b-mistral/terminal.md
+3379c87f7b521d0f707c4cbf645e872f  ./p13-1218/r55c-llama31/EVIDENCE-MANIFEST.md
+d893ed950b47d41a94931c4f59856cd7  ./p13-1218/r55c-llama31/MANIFEST.md
+44fce3f11f044a25ff5aa8cbed11bd20  ./p13-1218/r55c-llama31/provenance.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r55c-llama31/rc
+b65d41e7e11acec630c877fdaef705f7  ./p13-1218/r55c-llama31/result.json
+55cd116dc1c81df89ebfb806dcd20922  ./p13-1218/r55c-llama31/run.log
+66ff7fce5801456f3bf7961f847fa98e  ./p13-1218/r55c-llama31/session.log
+8aa9c49d6c2e6e098a386469210ed7ab  ./p13-1218/r55c-llama31/terminal.md
+3812ca847abf072631b1eaedb51a7887  ./p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_agent_info.csv
+816d99e1ef31b6eea3b0dc6a37445cdb  ./p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  ./p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_agent_info.csv
+97d956549e92efc4ef63127eb3277db3  ./p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_kernel_trace.csv

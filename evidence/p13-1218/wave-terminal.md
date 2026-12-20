@@ -251,6 +251,13 @@
 - R54b changed>0 is CONFOUNDED. Cloudy’s sample read shows llama31 f64 values are float16-exact and phi4 values are BF16-exact. The engine-wide instrument property and arithmetic-path scope hold; the phi4-checkpoint-provenance branch does not fire. Until R55c lands, the scope is measured-on-samples-by-cloudy, not measured-on-counts. No PR, answer-key change, or engine change.
 
 
+## R55 / R55b / R55c terminal
+
+- R55 phi4-only completed cleanly in 11 seconds. Unprofiled steady n=9 median 154.31129606440663 ms, delta -0.9092039355933537 ms versus 155.2205 ms, wall PASS. Profiler coverage 0.8801411397809795 with 19821 CSV/kernel rows, coverage PASS; partition published. Matrix/dense share 0.5792990006016459 is below 60%, so read (a) did not fire. Attention share 0.25096602120324446 is at least 20%, so read (c) fired.
+- R55b dry run printed requested and actual allocation bytes 117440512 with DRY_RUN_OK. Mistral unprofiled median 309.00123715400696 ms passed the bank-envelope gate with 219 evictions, but profiled rep 2 died with the 117440512-byte HBM allocation failure and an output-stream mismatch. The mistral partition stands down; the memory class is the named finding.
+- R55c CPU-only returned rc=0. Float16 changed 0 of 525336576 elements with max relative change 0; BF16 changed 102843547 elements with max relative change 0.0038910505836575876. All eight samples are float16-exact and four are BF16-exact. Cloudy’s engine-wide instrument property and arithmetic-path scope hold; the phi4-checkpoint-provenance branch does not fire. No PR, answer-key change, or engine change. Scopes 0.
+
+
 ## COPE 4153 audit card lane record
 
 - cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4087 tracked and unignored files; cloudy-verified not claimed.

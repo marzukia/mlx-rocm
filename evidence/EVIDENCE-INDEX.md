@@ -66,3 +66,6 @@ r53-witness-guard | files=47 | nested_md5=324bf9a200cdba0805d35b6574ad1b2d
 r54-attempt1 | files=17 | nested_md5=c0ec9a521808ad16ef98193ec86cff58
 r54b-llama31 | files=8 | nested_md5=609bfa3ebd53d8feb005f90ac6b337eb
 r54 | files=11 | nested_md5=2940d4d5bf7826347162ac65b9a7fa6e
+r55-phi4 | files=16 | nested_md5=b75163694270ab6be894a73fee43a32e
+r55b-mistral | files=20 | nested_md5=8a4d2e0f5da0804443ad993dd6e04f62
+r55c-llama31 | files=8 | nested_md5=3379c87f7b521d0f707c4cbf645e872f
