@@ -26,6 +26,10 @@ RUNS = (
 )
 
 
+def scrub_path(path):
+    return str(path).replace(str(Path.home()), "$HOME")
+
+
 def load_run(root, name):
     result = root / "results" / f"{name}.json"
     rc_path = root / "results" / f"{name}.rc"
@@ -185,7 +189,7 @@ def profiler_gate(root, item):
         "checks": checks,
         "coverage_ratio_median": coverage,
         "raw_kernel_rows": len(rows),
-        "trace_csv": str(paths[0]),
+        "trace_csv": scrub_path(paths[0]),
         "errors": [] if all(checks.values()) else ["profiler_gate"],
     }
 

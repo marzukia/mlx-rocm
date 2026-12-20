@@ -3,18 +3,21 @@
     "The old FIX table is VOID on normalisation: it divided by 10 instead of the trace's 12 prefill passes and merged prefill and decode attention kernels.",
     "Cloudy's grouped reference matrix figure includes mul_mat_vec_q rows; the exact-name table keeps every kernel separate.",
     "The tracked FIX CSV exact-name kernel_sdpav_1pass row is 928 launches and 14.313228 ms total; Cloudy's ruling figure is 1,301 launches and 33.44 ms total. Both populations are retained for review.",
-    "Cloudy's 9.45 ms REFERENCE attention figure is the corrected median basis; the whole-trace sum divided by 10 is reported separately in the exact-name table."
+    "The pre-4171 9.45 ms REFERENCE attention figure is retained only as superseded mixture context; current PREFILL uses 3.5688 ms/pass at grid_x=8192 and DECODE uses 5.8305 ms/pass at grid_x=7680.",
+    "COPES-CHECK 4171 supersedes the retired gate and mixed attention cells; pre_4171 values are preserved beside the corrected cells."
   ],
   "cloudy_ruling_figures": {
     "fix_decode_attention_gpu_ms_total": 33.44,
     "fix_decode_attention_launches": 1301,
     "fix_decode_attention_ms_per_pass": 2.79,
     "fix_matrix_ms_per_pass": 67.72,
-    "fix_prefill_attention_ms_per_pass": 41.72,
-    "gate_requirement_ms": 21.95,
-    "prize_ceiling_ms": 32.27,
-    "reference_attention_launches_per_pass": 70.4,
-    "reference_attention_ms_per_pass": 9.45,
+    "fix_prefill_attention_ms_per_pass": 38.2,
+    "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
+    "gate_requirement_ms": 27.557733,
+    "prize_ceiling_ms": 34.63,
+    "reference_attention_launches_per_pass": 32,
+    "reference_attention_ms_per_pass": 3.5688,
+    "reference_decode_ms_per_pass": 5.8305,
     "reference_matrix_ms_per_pass": 66.01
   },
   "comparison": [
@@ -31,9 +34,10 @@
     },
     {
       "class": "prefill attention",
-      "cloudy": "41.72 ms/pass; 373 launches / 12 passes",
+      "cloudy": "38.2 ms/pass; 373 launches / 12 passes",
       "leg": "FIX",
       "old_void": "39.498442999999966 ms/rep; 97 launches/rep",
+      "pre_4171_cloudy": "41.72 ms/pass; 373 launches / 12 passes",
       "tracked_csv": {
         "gpu_ms_per_pass": 41.71703516666669,
         "gpu_ms_total": 500.6044220000003,
@@ -64,9 +68,10 @@
     },
     {
       "class": "attention",
-      "cloudy": "9.45 ms/pass; 70.4 launches/pass",
+      "cloudy": "3.5688 ms/pass PREFILL grid_x=8192; 5.8305 ms/pass DECODE grid_x=7680",
       "leg": "REFERENCE",
       "old_void": "9.445884 ms/rep; 64 launches/rep",
+      "pre_4171_cloudy": "9.45 ms/pass; 70.4 launches/pass",
       "tracked_csv": {
         "gpu_ms_per_pass": 9.499569800000007,
         "gpu_ms_total": 94.99569800000008,
@@ -1073,6 +1078,18 @@
   "pass_counts": {
     "fix": 12,
     "reference": 10
+  },
+  "pre_4171_cloudy_ruling_figures": {
+    "fix_decode_attention_gpu_ms_total": 33.44,
+    "fix_decode_attention_launches": 1301,
+    "fix_decode_attention_ms_per_pass": 2.79,
+    "fix_matrix_ms_per_pass": 67.72,
+    "fix_prefill_attention_ms_per_pass": 41.72,
+    "gate_requirement_ms": 21.95,
+    "prize_ceiling_ms": 32.27,
+    "reference_attention_launches_per_pass": 70.4,
+    "reference_attention_ms_per_pass": 9.45,
+    "reference_matrix_ms_per_pass": 66.01
   },
   "source": "Cloudy R87 ruling 2026-12-20; no card, build, PR change, decode, or vLLM change",
   "status": "R87_CORRECTED_FILE_ONLY"

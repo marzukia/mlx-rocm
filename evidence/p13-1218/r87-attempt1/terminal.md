@@ -1,3 +1,4 @@
+COPES-CHECK 4171 SUPERSESSION: the derived cells in this file are corrected by evidence/p13-1218/copes-4171/apply_corrections.py; prior values are preserved in pre_4171 keys. Current requirement=27.557733 ms on fix wheel 6552c32444b5a7a4edced958511af1e9; steady prefill=38.2 ms/pass; reference PREFILL=3.5688 ms/pass; ceiling=34.63 ms/pass.
 # R87 corrected file-only terminal
 
 STATUS: R87_CORRECTED_FILE_ONLY. Cloudy accepted the REFERENCE leg and ruled the FIX table VOID on normalisation. No card run, build, PR change, decode, answer-key change, precision move, anchor change, or vLLM touch.

@@ -1,0 +1,16 @@
+# R91 identifier-family register
+
+Scope: tracked tree content, direct literals, and constructed/split literals. The register file is a scan definition and is excluded from actionable tree counts. Counts report occurrences and files; constructed scope reports matching lines and files.
+
+- Operator family: andryo, andryo@, /home/andryo; constructed forms include "and" + "ryo" and "/home/" + "and" + "ryo".
+- Hostname family: marzuki-*; constructed form includes "marz" + "uki-".
+- Bare box-name family: neon; constructed form includes "ne" + "on".
+- Tailnet family: 100.64.0.0/10. Private guest LAN family: 192.168.122.0/24; the audit also scans 192.168/16.
+- Guest family: neonvm@ and /mnt/models; constructed forms include "ne" + "onvm" and "/mnt/" + "models".
+- Personal domain family: junkyard.sh; constructed form includes "junk" + "yard".
+- Personal mail family: ag.mrzk.io; constructed form includes "ag" + ".mrzk".
+- Agent-name family 1 requested by COPES-CHECK 4171: cloudy; constructed form includes "cloud" + "y".
+- Agent-name family 2 requested by COPES-CHECK 4171: jimmy; constructed form includes "jim" + "my".
+- Additional roster families scanned for completeness: piboy, monky, franky, frank, polly, warden; constructed forms include "pibo" + "y".
+
+Constructed-literal rule: remove adjacent quote-plus-quote separators before matching, while retaining the raw-literal count separately. The known username split at evidence/p13-1218/copes-4170/copes_4170_analyze.py:54 is checked explicitly. Git author fields are excluded from content-leak failure counts.

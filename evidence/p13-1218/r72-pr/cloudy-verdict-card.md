@@ -54,6 +54,13 @@ Board and candidate match for each face:
 - Tree counts at the new tip: hostname=0; box-name lane=0; box-name upstream=1 in the CPU SIMD header. Counts only; no pattern list is reproduced here.
 - Cloudy calls the PR merge-ready only after those checks. The operator performs the merge.
 
+## R89 and COPES-CHECK 4171 update
+
+- Cloudy accepted R89 attempt 2 and voided attempt 1 on controls. The accepted verdict is NO FASTER EXISTING ATTENTION PATH; the moved logits license "no free swap exists" and nothing else. R90 is a zero-card file read and R91 is a same-branch file correction. No build, PR merge, decode, answer-key, vLLM, or anchor change.
+- The corrected phi4 requirement is 27.557733 ms on fix wheel 6552c32444b5a7a4edced958511af1e9. The attention ceiling is 34.63 ms/pass from 38.2 versus 3.5688 ms/pass; the old 21.95 ms requirement and mixed 9.45 ms reference label are superseded.
+- R90 records OUTCOME_A_MASKED from the causal source, the WMMA Scratch_Size=288 B versus flash_opt LDS_Block_Size=32768 B reconciliation, and the independent reference grid split. R91 banks the PR-body addendum and the identifier-family register and scan at evidence/p13-1218/r91-identifier-families.txt and evidence/p13-1218/r91-identifier-scan.json.
+- The three non-evidence paths remain qmm.hip, scripts/line_wrap_check.py, and GATE-CHANGELOG.md; 0 .patch files. Final scope and wrap results are banked with the R91 artifacts.
+
 ## R80 and R81 status
 
 - R80 is CONTESTED twice with no speed sentence and no third attempt. Cloudy's instrument fact is that per-arm spreads of 6.23 to 24.50 ms put the 20.26 ms screen at the tail of this face's distribution; a 12-process session trips it about once per six arms. This is not a doer failure.

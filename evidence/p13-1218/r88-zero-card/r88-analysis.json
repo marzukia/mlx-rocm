@@ -49,10 +49,12 @@
     "scope": "Dispatch necessity only; not proof of the compact-KV candidate."
   },
   "cloudy_ruling_figures": {
-    "fix_prefill_attention_ms_per_pass": 41.72,
-    "gate_requirement_ms": 21.95,
-    "prize_ceiling_ms": 32.27,
-    "reference_attention_ms_per_pass": 9.45,
+    "fix_prefill_attention_ms_per_pass": 38.2,
+    "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
+    "gate_requirement_ms": 27.557733,
+    "prize_ceiling_ms": 34.63,
+    "reference_attention_ms_per_pass": 3.5688,
+    "reference_decode_ms_per_pass": 5.8305,
     "reference_lds_5632_launches": 64,
     "reference_vgpr_reported": [
       24,
@@ -73,15 +75,18 @@
     "head/sequence decomposition plus KV layout staging: grid decomposition, workgroup shape, K2 prefetch, and S/V staging"
   ],
   "no_build_until_cloudy_rules": true,
-  "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7152444871 TFLOP/s per-pass class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
-  "proposed_candidate_test_after_ruling": {
-    "basis": "R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s",
-    "card_minutes": 4,
-    "form": "One compact-KV build plus one same-session paired phi4-mini run with the same gates"
+  "pre_4171_cloudy_ruling_figures": {
+    "fix_prefill_attention_ms_per_pass": 41.72,
+    "gate_requirement_ms": 21.95,
+    "prize_ceiling_ms": 32.27,
+    "reference_attention_ms_per_pass": 9.45,
+    "reference_lds_5632_launches": 64,
+    "reference_vgpr_reported": [
+      24,
+      256
+    ]
   },
-  "r89_ordered": true,
-  "r90_contingent": true,
-  "rate_arithmetic": {
+  "pre_4171_rate_arithmetic": {
     "causal_mask_half_work": {
       "fix_tflops_per_s": 4.357622243528284,
       "gap_ratio": 4.4148148148148145,
@@ -94,6 +99,39 @@
     "gap_ratio": 4.4148148148148145,
     "reference_attention_ms_per_pass": 9.45,
     "reference_tflops_per_s": 38.476190476190474,
+    "ruler": "per-pass like-for-like; cross-implementation per-launch rates are invalid",
+    "superseded_per_launch_comparison": {
+      "fix_ms_per_launch": 1.3421,
+      "fix_tflops_per_s": 8.739477201400788,
+      "reference_ms_per_launch": 0.134,
+      "reference_tflops_per_s": 87.53173397014925
+    },
+    "work_formula": "0.011729252352 * 31 = 0.363606822912, rounded to Cloudy's 0.3636",
+    "work_per_pass_tflops": 0.3636
+  },
+  "prediction": "A compact-KV candidate must state how its inner loop differs from flash_opt at file:line; fitting 32768 B dynamic LDS alone does not buy speed.",
+  "proposed_candidate_test_after_ruling": {
+    "basis": "R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s",
+    "card_minutes": 4,
+    "form": "One compact-KV build plus one same-session paired phi4-mini run with the same gates"
+  },
+  "r89_ordered": true,
+  "r90_contingent": false,
+  "r90_status": "ZERO_CARD_FILE_READ_COMPLETE",
+  "r91_status": "FILE_WORK_COMPLETE",
+  "rate_arithmetic": {
+    "causal_mask_half_work": {
+      "fix_tflops_per_s": 4.759162303664921,
+      "gap_ratio": 10.703878054247928,
+      "reference_tflops_per_s": 50.94149293880296,
+      "work_per_pass_tflops": 0.1818
+    },
+    "caveat": "COPES-CHECK 4171 steady prefill basis; host-tail conversion limit remains 154.78 ms wall versus 124.5 ms in-pass span.",
+    "fix_attention_ms_per_pass": 38.2,
+    "fix_tflops_per_s": 9.518324607329841,
+    "gap_ratio": 10.703878054247928,
+    "reference_attention_ms_per_pass": 3.5688,
+    "reference_tflops_per_s": 101.88298587760592,
     "ruler": "per-pass like-for-like; cross-implementation per-launch rates are invalid",
     "superseded_per_launch_comparison": {
       "fix_ms_per_launch": 1.3421,

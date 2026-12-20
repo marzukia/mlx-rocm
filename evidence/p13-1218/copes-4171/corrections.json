@@ -1,0 +1,59 @@
+{
+  "status": "CORRECTIONS_BANKED",
+  "source": "Cloudy fleet message 13007, COPES-CHECK 4171",
+  "r89": {
+    "attempt1": "VOID_ON_CONTROLS",
+    "attempt1_machine_time_s": 29,
+    "attempt2": "ACCEPTED",
+    "verdict": "NO_FASTER_EXISTING_ATTENTION_PATH",
+    "alternative_wall_delta_ms": 157.4879,
+    "alternative_attention_ms_per_pass": 203.1959,
+    "default_attention_ms_per_pass": 38.2052,
+    "same_launches": 373,
+    "identity_caveat": "logits moved with the same token stream; licenses no free swap exists and nothing else"
+  },
+  "gate_requirement": {
+    "fix_wall_ms": 154.780886,
+    "80_percent_line_ms": 127.223153,
+    "required_ms": 27.557733,
+    "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
+    "r79_residual_ms": 21.946047,
+    "r79_candidate_wall_ms": 149.169200
+  },
+  "attention": {
+    "fix_steady_prefill_ms_per_pass": 38.2,
+    "reference_prefill_ms_per_pass": 3.5688,
+    "reference_prefill_grid_x": 8192,
+    "reference_prefill_launches": 320,
+    "reference_prefill_total_ms_over_10_passes": 35.6884,
+    "reference_decode_ms_per_pass": 5.8305,
+    "reference_decode_grid_x": 7680,
+    "ceiling_ms_per_pass": 34.63,
+    "superseded_mixture_label": "reference attention 9.45"
+  },
+  "coverage_census": {
+    "fix_rows": 26825,
+    "fix_rows_on_one_queue_stream_pair": 25318,
+    "reference_rows": 12855,
+    "reference_rows_on_one_queue_stream_pair": 12784,
+    "complete_prefill_busy_ms": 116.885,
+    "complete_prefill_span_ms": 124.5,
+    "busy_span_ratio": 0.9388,
+    "host_tail_caveat": "154.78 ms wall versus 124.5 ms in-pass span; conversion limit"
+  },
+  "machine_time": {
+    "R87_seconds": 304,
+    "cap_seconds": 180,
+    "cap_breach_seconds": 124,
+    "runner_timeout": 1,
+    "required_wording": "304 s of card, cap exceeded"
+  },
+  "detector": {
+    "accepted": true,
+    "digest_row_exemption": "32-64 hex characters + two spaces + a path, nothing wider",
+    "prose_wrap_rc": 1,
+    "clean_prose_rc": 0,
+    "digest_rows_rc": 0,
+    "shipped_dry_case_rc": 1
+  }
+}

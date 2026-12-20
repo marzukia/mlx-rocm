@@ -6439,16 +6439,21 @@ fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 # PRE-CLEANUP bfd13c1088b1acd4f8cb6fd2cbd3125b  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP 666c98fdd2279d1175033c602afa97ba  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-R89 ec4c4c1b3c40333a8039c7b0dd9fc11b  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
-dec8e7430e32d0e86ddcf4b3d05c5956  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+# PRE-R91 dec8e7430e32d0e86ddcf4b3d05c5956  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+# PRE-R91-COUNT 1cfbb8500c1be68cbbb7f3ef5a7a60da  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+70f6d4fa6a15d5168d08cb67ffc16fb2  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 
 # PRE-COPES-4170 4277b95ee23a489ab3c6eb9b4bc293d2  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-CLEANUP 6b38e71ab73410e8853fa501f619e1b0  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-CLEANUP 361546185be64f310e1ec219f3eee95b  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-R89 ad3e192992bb83a3da86ae924da23844  ./p13-1218/r72-pr/MANIFEST.md
-d329d024d881842eff8b9632547c662b  ./p13-1218/r72-pr/MANIFEST.md
+# PRE-R91 d329d024d881842eff8b9632547c662b  ./p13-1218/r72-pr/MANIFEST.md
+# PRE-R91-COUNT 809d5b83c7aa911f5804e34e07225af2  ./p13-1218/r72-pr/MANIFEST.md
+11203035492bed85d6398897f60ad339  ./p13-1218/r72-pr/MANIFEST.md
 
 # PRE-CLEANUP 418672dd81417007f1e585b2d5329dff  ./p13-1218/r72-pr/cloudy-verdict-card.md
-5eb6f66ea314f572327962e75e47d237  ./p13-1218/r72-pr/cloudy-verdict-card.md
+# PRE-R91 5eb6f66ea314f572327962e75e47d237  ./p13-1218/r72-pr/cloudy-verdict-card.md
+74f266f60139251fe6978e135d191202  ./p13-1218/r72-pr/cloudy-verdict-card.md
 
 bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
 
@@ -6456,7 +6461,9 @@ bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
 # PRE-CLEANUP c3287d1bbd7731f8d4408e1de1c72e47  ./p13-1218/r72-pr/pr-body.md
 # PRE-CLEANUP 548729d6b3f26d225414ffc71e457a9e  ./p13-1218/r72-pr/pr-body.md
 # PRE-R89 034129fead6dbf3470948e5681fa30c8  ./p13-1218/r72-pr/pr-body.md
-480e09db9fa408d3fc875346f2daef32  ./p13-1218/r72-pr/pr-body.md
+# PRE-R91 480e09db9fa408d3fc875346f2daef32  ./p13-1218/r72-pr/pr-body.md
+# PRE-R91-COUNT a86b22904b4afddd6fdbc1e384b51efd  ./p13-1218/r72-pr/pr-body.md
+9e35fc033232170ef8256a03d642f912  ./p13-1218/r72-pr/pr-body.md
 
 5a884e7d203cae65dd30fcf9a58af5f1  ./p13-1218/r72-pr/r81-file-list-verification.md
 
@@ -7019,7 +7026,8 @@ e952fe6588a6210fc90fd2c48f7fcf00  ./p13-1218/r83-attempt1/trace-off/gpu/2079965_
 # PRE-CLEANUP 7650febfdca5e4997ee870fa4bc9a281  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP 0b059c85a072c409c22d2d80acc2f4c5  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP bedbefc2dd0d54eef3e5ccc9d848c15e  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
-261565d858a76d4cb5c2f850af038b7d  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
+# PRE-R91 261565d858a76d4cb5c2f850af038b7d  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
+07238a2859ed598393d30806e9fc40e4  ./p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md
 
 # PRE-CLEANUP 655b53e3b30cf2abe252c88761c31815  ./p13-1218/r87-attempt1/FILE-COUNT.txt
 820707997c0f8a88e78d79545e621ec4  ./p13-1218/r87-attempt1/FILE-COUNT.txt
@@ -7029,7 +7037,8 @@ e952fe6588a6210fc90fd2c48f7fcf00  ./p13-1218/r83-attempt1/trace-off/gpu/2079965_
 # PRE-CLEANUP 2cec290fef3de6d0fec08a6a8c4fd5b3  ./p13-1218/r87-attempt1/MANIFEST.md
 # PRE-CLEANUP 48e08edda77199cdfee479dc0154e1c5  ./p13-1218/r87-attempt1/MANIFEST.md
 # PRE-CLEANUP f69eeb63fae631f7edd78308fbae1264  ./p13-1218/r87-attempt1/MANIFEST.md
-4b4b0725cf40354e106175ef691fc803  ./p13-1218/r87-attempt1/MANIFEST.md
+# PRE-R91 4b4b0725cf40354e106175ef691fc803  ./p13-1218/r87-attempt1/MANIFEST.md
+5e1bc4c86e48f6aa0288b85452dc0b0d  ./p13-1218/r87-attempt1/MANIFEST.md
 
 # PRE-CLEANUP e910f4021e1ea96b9c3c74fc95dffed4  ./p13-1218/r87-attempt1/RECORD-NOTES.md
 05508b32336932e380a61032de870b4c  ./p13-1218/r87-attempt1/RECORD-NOTES.md
@@ -7104,7 +7113,8 @@ a64481321e8af166e261b163d9f0d9e1  ./p13-1218/r87-attempt1/raw/fix-profiled/phi4-
 
 # PRE-SCRUB 24e8d26c19d52ede14bc1bebad0137db  ./p13-1218/r87-attempt1/results.json
 # PRE-CLEANUP 1ac5bc3f9f306ab2b5265a22bb55599f  ./p13-1218/r87-attempt1/results.json
-56b76f1925b86be924d3d18cbdb5770e  ./p13-1218/r87-attempt1/results.json
+# PRE-R91 56b76f1925b86be924d3d18cbdb5770e  ./p13-1218/r87-attempt1/results.json
+7e583219e464a080aa8426e557248687  ./p13-1218/r87-attempt1/results.json
 
 5ca4abb78c02190a469b9e0f4afdec92  ./p13-1218/r87-attempt1/session.env
 
@@ -7112,7 +7122,8 @@ a64481321e8af166e261b163d9f0d9e1  ./p13-1218/r87-attempt1/raw/fix-profiled/phi4-
 6bcb1614492fbe7579a31a35ca8ec1c0  ./p13-1218/r87-attempt1/session.log
 
 # PRE-CLEANUP 3dc2308e2ce68a2f0c248e7b7fd88594  ./p13-1218/r87-attempt1/terminal.md
-4b7c146464e9cfbc759467d3988cca56  ./p13-1218/r87-attempt1/terminal.md
+# PRE-R91 4b7c146464e9cfbc759467d3988cca56  ./p13-1218/r87-attempt1/terminal.md
+5a85689c9fb67ed76816664b24041e6f  ./p13-1218/r87-attempt1/terminal.md
 
 3812ca847abf072631b1eaedb51a7887  ./p13-1218/r87-attempt1/trace-fix/gpu/2082501_agent_info.csv
 
@@ -7122,7 +7133,8 @@ a64481321e8af166e261b163d9f0d9e1  ./p13-1218/r87-attempt1/raw/fix-profiled/phi4-
 
 fd34c7ee834b0a68f9055c3cbd66f617  ./p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv
 
-57e832d26312609b34fef18b049bda96  ./p13-1218/r87-attempt1/kernel-table.json
+# PRE-R91 57e832d26312609b34fef18b049bda96  ./p13-1218/r87-attempt1/kernel-table.json
+fb15bee9cf06d5e107770e652d12d7d7  ./p13-1218/r87-attempt1/kernel-table.json
 
 # PRE-CLEANUP 37fa31330b742757a9720307298ff0b7  ./p13-1218/r87-attempt1/r87_correct.py
 # PRE-CLEANUP 88bbb9e6eeca1febd7a405849c7891e4  ./p13-1218/r87-attempt1/r87_correct.py
@@ -7135,18 +7147,21 @@ fd34c7ee834b0a68f9055c3cbd66f617  ./p13-1218/r87-attempt1/trace-reference/gpu/20
 # PRE-CLEANUP eae1c0fb65f737dbfcdf7b8a1d63be19  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP 22ab7657420f20631973b9e28bbb86fb  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP 6121759298ef5d8d4070e5db32153e45  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
-0d8db8cb2e9e304904d0d2b6b7054b49  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
+# PRE-R91 0d8db8cb2e9e304904d0d2b6b7054b49  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
+20d9d7403fd06072317c2761192ccd1f  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
 
 8a929ab730da1fb8710f9664fd8ac83c  ./p13-1218/r88-zero-card/FILE-COUNT.txt
 
 # PRE-CLEANUP 373579456728da8f69e9ed7c62cf6c81  ./p13-1218/r88-zero-card/MANIFEST.md
 # PRE-CLEANUP 10f50037360dcb2547b32b8a9b1b8db2  ./p13-1218/r88-zero-card/MANIFEST.md
 # PRE-CLEANUP 17fee4557b157dc4dcffe8f5b5dd1bfc  ./p13-1218/r88-zero-card/MANIFEST.md
-84d9571e4031f2543a89df32cbe58186  ./p13-1218/r88-zero-card/MANIFEST.md
+# PRE-R91 84d9571e4031f2543a89df32cbe58186  ./p13-1218/r88-zero-card/MANIFEST.md
+24b23fc89b7340bab4d24d42a827e3d1  ./p13-1218/r88-zero-card/MANIFEST.md
 
 # PRE-CLEANUP d01fdd75f71d36eb32f8afe348addaa2  ./p13-1218/r88-zero-card/r88-analysis.json
 # PRE-CLEANUP 7e6b6d8871178932528c92d0466b40ea  ./p13-1218/r88-zero-card/r88-analysis.json
-70bd9b981630f959622f4a969f2bdefa  ./p13-1218/r88-zero-card/r88-analysis.json
+# PRE-R91 70bd9b981630f959622f4a969f2bdefa  ./p13-1218/r88-zero-card/r88-analysis.json
+070c6ac433ee19cd1cae282e1eb12dd0  ./p13-1218/r88-zero-card/r88-analysis.json
 
 # PRE-CLEANUP 611cfd46d015b2057cd1eff99cd5e770  ./p13-1218/r88-zero-card/r88_analyze.py
 # PRE-CLEANUP 2fc950f714dce0092978c0541ba52823  ./p13-1218/r88-zero-card/r88_analyze.py
@@ -7155,16 +7170,19 @@ fd34c7ee834b0a68f9055c3cbd66f617  ./p13-1218/r87-attempt1/trace-reference/gpu/20
 
 # PRE-CLEANUP a1c50391f87223cc80f3d43bc1db8412  ./p13-1218/r88-zero-card/terminal.md
 # PRE-CLEANUP fb7870d00a575a62056b9183d55ff843  ./p13-1218/r88-zero-card/terminal.md
-2344fbd0390137ee3395e11f603f768c  ./p13-1218/r88-zero-card/terminal.md
+# PRE-R91 2344fbd0390137ee3395e11f603f768c  ./p13-1218/r88-zero-card/terminal.md
+5de807bbd48fdc54c2d56bbc09b541df  ./p13-1218/r88-zero-card/terminal.md
 
 # PRE-CLEANUP b90ed6cb2a78bb350f15d2ea6517a130  ./p13-1218/r89-attempt1/EVIDENCE-MANIFEST.md
-61407df82064fb77261e028c3762c015  ./p13-1218/r89-attempt1/EVIDENCE-MANIFEST.md
+# PRE-R91 61407df82064fb77261e028c3762c015  ./p13-1218/r89-attempt1/EVIDENCE-MANIFEST.md
+5d06f3ffd421e21b94528466aeb85eb0  ./p13-1218/r89-attempt1/EVIDENCE-MANIFEST.md
 
 # PRE-CLEANUP 75d49be5b701e938df3ff30fe0c82a6c  ./p13-1218/r89-attempt1/FILE-COUNT.txt
 a16c1946e8ea11171303046e501762c9  ./p13-1218/r89-attempt1/FILE-COUNT.txt
 
 # PRE-CLEANUP 8ddb70508185bf17fd6f8248e9ff9745  ./p13-1218/r89-attempt1/MANIFEST.md
-96109708595750b8f2c1dbabef7e647e  ./p13-1218/r89-attempt1/MANIFEST.md
+# PRE-R91 96109708595750b8f2c1dbabef7e647e  ./p13-1218/r89-attempt1/MANIFEST.md
+bc082eb91eb69f75aa5d82b2241812ed  ./p13-1218/r89-attempt1/MANIFEST.md
 
 # PRE-CLEANUP 9e6bffd096884e8d677b5ad121da0b1e  ./p13-1218/r89-attempt1/RECORD-NOTES.md
 5c9a5c89f4ce8c3632c4069ce52cb8a6  ./p13-1218/r89-attempt1/RECORD-NOTES.md
@@ -7183,10 +7201,12 @@ cf1ccb2b4981b187ad652244353fd63d  ./p13-1218/r89-attempt1/logs/default-profiled.
 
 573b42244e120a58a93cbbf676db6e98  ./p13-1218/r89-attempt1/logs/default-unprofiled.log
 
-65587004a879cde1a97d0c8d63accfb2  ./p13-1218/r89-attempt1/r89-results.json
+# PRE-R91 65587004a879cde1a97d0c8d63accfb2  ./p13-1218/r89-attempt1/r89-results.json
+ba712b85a587d2a7eb120a3b3d1a211c  ./p13-1218/r89-attempt1/r89-results.json
 
 # PRE-CLEANUP 522e7f801a3bc32ad7277cf0c9ce5114  ./p13-1218/r89-attempt1/r89_analyze.py
-87f022b28e35525e0502eba010e43736  ./p13-1218/r89-attempt1/r89_analyze.py
+# PRE-R91 87f022b28e35525e0502eba010e43736  ./p13-1218/r89-attempt1/r89_analyze.py
+54c1ba1c7a2100fb6fb6e4985b8bb3ca  ./p13-1218/r89-attempt1/r89_analyze.py
 
 cd747a8c55889f1e57d41d59c3e2a19a  ./p13-1218/r89-attempt1/r89_probe.py
 
@@ -7220,7 +7240,8 @@ fe449d0155d782559ffc6e68c48b7011  ./p13-1218/r89-attempt1/session.env
 
 6b836e7f9747b39ea84f5c908ef73bb0  ./p13-1218/r89-attempt1/session.log
 
-778d2a556ca40107e0b744f24b284792  ./p13-1218/r89-attempt1/terminal.md
+# PRE-R91 778d2a556ca40107e0b744f24b284792  ./p13-1218/r89-attempt1/terminal.md
+92bf3f6973e8b8fda8151d8d183b1f09  ./p13-1218/r89-attempt1/terminal.md
 
 3812ca847abf072631b1eaedb51a7887  ./p13-1218/r89-attempt1/trace-alternative/gpu/2084888_agent_info.csv
 
@@ -7231,13 +7252,15 @@ fe449d0155d782559ffc6e68c48b7011  ./p13-1218/r89-attempt1/session.env
 c9b07f7e1c02fddba410b326ef1187da  ./p13-1218/r89-attempt1/trace-default/gpu/2084792_kernel_trace.csv
 
 # PRE-CLEANUP 4074219eb8efbbe13ecb94c05e717936  ./p13-1218/r89-attempt2/EVIDENCE-MANIFEST.md
-0ca5ea00326b8763fb6c02498e6947f4  ./p13-1218/r89-attempt2/EVIDENCE-MANIFEST.md
+# PRE-R91 0ca5ea00326b8763fb6c02498e6947f4  ./p13-1218/r89-attempt2/EVIDENCE-MANIFEST.md
+81624bcffd1b6ceb03220548146df21a  ./p13-1218/r89-attempt2/EVIDENCE-MANIFEST.md
 
 # PRE-CLEANUP 4e3120169843f62e586f216ceadcf236  ./p13-1218/r89-attempt2/FILE-COUNT.txt
 aeffe2f40158617fed4b4854ac11c3ae  ./p13-1218/r89-attempt2/FILE-COUNT.txt
 
 # PRE-CLEANUP 798b05e2ce237fb395687dd3211a2269  ./p13-1218/r89-attempt2/MANIFEST.md
-5bcae9a6ea510ee0acf8094b4582a07f  ./p13-1218/r89-attempt2/MANIFEST.md
+# PRE-R91 5bcae9a6ea510ee0acf8094b4582a07f  ./p13-1218/r89-attempt2/MANIFEST.md
+7f3f0d690e50c1dba494e4857a2111dc  ./p13-1218/r89-attempt2/MANIFEST.md
 
 # PRE-CLEANUP c89fa53aa89b0f9975e87647f7af2969  ./p13-1218/r89-attempt2/RECORD-NOTES.md
 c09012383a0e170ee78c6f7e73d2b2e8  ./p13-1218/r89-attempt2/RECORD-NOTES.md
@@ -7258,13 +7281,15 @@ b0fc9bb5fa77df5def08b390d647e182  ./p13-1218/r89-attempt2/analyze.log
 
 41697148ee257590ab21d969bb4de969  ./p13-1218/r89-attempt2/r89-results-pre-status-fix.json
 
-db89267149bf8ba0dec506dfeaaacb8d  ./p13-1218/r89-attempt2/r89-results.json
+# PRE-R91 db89267149bf8ba0dec506dfeaaacb8d  ./p13-1218/r89-attempt2/r89-results.json
+e877791fdea7a7dbee6157f83d72d3e0  ./p13-1218/r89-attempt2/r89-results.json
 
 # PRE-CLEANUP 522e7f801a3bc32ad7277cf0c9ce5114  ./p13-1218/r89-attempt2/r89_analyze-pre-status-fix.py
 87f022b28e35525e0502eba010e43736  ./p13-1218/r89-attempt2/r89_analyze-pre-status-fix.py
 
 # PRE-CLEANUP 027fb9ceeb27448d588cd56b134d775b  ./p13-1218/r89-attempt2/r89_analyze.py
-a633d7fbbb44bd7f2135e7f69051ed52  ./p13-1218/r89-attempt2/r89_analyze.py
+# PRE-R91 a633d7fbbb44bd7f2135e7f69051ed52  ./p13-1218/r89-attempt2/r89_analyze.py
+dc947a4ca13dcabb4df4658b4673e6e5  ./p13-1218/r89-attempt2/r89_analyze.py
 
 c72e0612fcf226f58094b038c389c81e  ./p13-1218/r89-attempt2/r89_probe.py
 
@@ -7300,7 +7325,8 @@ bd24ef77928db554cd18d1161493eeb1  ./p13-1218/r89-attempt2/session.env
 
 a0da015c9b0941b7d5384eff298312a3  ./p13-1218/r89-attempt2/terminal-pre-status-fix.md
 
-bf21cd2e62a1a2590d638b06c9552cbc  ./p13-1218/r89-attempt2/terminal.md
+# PRE-R91 bf21cd2e62a1a2590d638b06c9552cbc  ./p13-1218/r89-attempt2/terminal.md
+ec4d2e85e0250fc022ae5095778b9cc3  ./p13-1218/r89-attempt2/terminal.md
 
 3812ca847abf072631b1eaedb51a7887  ./p13-1218/r89-attempt2/trace-alternative/gpu/2086214_agent_info.csv
 
@@ -7313,3 +7339,23 @@ eedc38cd25e04735c7001cdaabda6740  ./p13-1218/r89-attempt2/trace-alternative/gpu/
 a9f0b678f7193dcdfb4ef57e4eb6c4a2  ./p13-1218/r89-attempt1/analyze-format.log
 
 80e39331716710a85114ca246b28a472  ./p13-1218/r89-attempt2/analyze-format.log
+# PRE-R91-FORMAT 204111b7025b258be2dc0a3d8e8512b4  ./p13-1218/copes-4171/EVIDENCE-MANIFEST.md
+e8acd471b5e5da51d1f5c8f5410476d4  ./p13-1218/copes-4171/EVIDENCE-MANIFEST.md
+8a929ab730da1fb8710f9664fd8ac83c  ./p13-1218/copes-4171/FILE-COUNT.txt
+# PRE-R91-FORMAT cf4d0399ee6dd4bac1fa918ff8a6fba6  ./p13-1218/copes-4171/MANIFEST.md
+6692aff2beeddb6194146049cb668257  ./p13-1218/copes-4171/MANIFEST.md
+# PRE-R91-FORMAT e83c98f95744b7ba3a27eb101f7703c2  ./p13-1218/copes-4171/apply_corrections.py
+1e74d4d9fc75a01b8f293070045b181f  ./p13-1218/copes-4171/apply_corrections.py
+81eca07e3a3db5b00c66e5b758bcb504  ./p13-1218/copes-4171/corrections.json
+518a45262e93d9c80d25f84b72ef1d0b  ./p13-1218/copes-4171/terminal.md
+776f204c8991368e5acd583761e1efdf  ./p13-1218/r90-zero-card/EVIDENCE-MANIFEST.md
+8a929ab730da1fb8710f9664fd8ac83c  ./p13-1218/r90-zero-card/FILE-COUNT.txt
+b7d0732257ca8b1309762f124954493a  ./p13-1218/r90-zero-card/MANIFEST.md
+58afb34e39bcf5484bebe931b073b4d9  ./p13-1218/r90-zero-card/r90-analysis.json
+efccf1869dbc460824c7a74c6f82fe8d  ./p13-1218/r90-zero-card/r90_analyze.py
+cac136093d6faba6ad4ae4cdfac93d91  ./p13-1218/r90-zero-card/terminal.md
+14307909ccedae837679c60aff9e0069  ./p13-1218/r91-identifier-families.txt
+# PRE-R91-COUNT 00133d9bde4d276eda2f226fa5be23ea  ./p13-1218/r91-identifier-scan.json
+0667e9d13b1897025928c27864cd9a19  ./p13-1218/r91-identifier-scan.json
+# PRE-R91-SCOPE 7863705e8cca24dfa7123ab445fcf1be  ./p13-1218/r91-scope.json
+ad777559a3b6841ec96685c8fa8d4e10  ./p13-1218/r91-scope.json

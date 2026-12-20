@@ -1,0 +1,215 @@
+{
+  "causal": {
+    "ceiling_ms_per_pass": 34.6312,
+    "fix_causal_rate_tflops": 4.771727748691099,
+    "fix_full_square_rate_tflops": 9.543455497382197,
+    "fix_ms_per_launch": 1.2322580645161292,
+    "normalized_work_gflop_per_launch": 5.88,
+    "outcome_b_if_full_square": "roughly half the 34.63 ms/pass prize is a masking defect reachable without a new kernel; the 4-minute build waits",
+    "reference_ms_per_launch": 0.111525,
+    "reference_rate_tflops": 52.723604572965705,
+    "source_verdict": "OUTCOME_A_MASKED"
+  },
+  "census": {
+    "fix": {
+      "dominant_queue_stream_pair": [
+        "3",
+        "2"
+      ],
+      "other_pair_counts": {
+        "1/0": 348,
+        "2/1": 1159,
+        "3/2": 25318
+      },
+      "rows": 26825,
+      "rows_on_pair": 25318
+    },
+    "reference": {
+      "dominant_queue_stream_pair": [
+        "4",
+        "4"
+      ],
+      "other_pair_counts": {
+        "3/3": 71,
+        "4/4": 12784
+      },
+      "rows": 12855,
+      "rows_on_pair": 12784
+    }
+  },
+  "cloudy_census_inputs": {
+    "busy_span_ratio": 0.9388,
+    "complete_prefill_busy_ms": 116.885,
+    "complete_prefill_span_ms": 124.5,
+    "fix_rows": 26825,
+    "fix_rows_on_one_pair": 25318,
+    "host_tail_caveat": "154.78 ms wall versus 124.5 ms in-pass span",
+    "reference_rows": 12855,
+    "reference_rows_on_one_pair": 12784
+  },
+  "pre_build_constraint": {
+    "flash_opt_dynamic_lds_bytes": 32768,
+    "flash_opt_ms_per_pass": 203.1959,
+    "flash_opt_rate_tflops": 1.85,
+    "flash_opt_vgpr": 248,
+    "requirement": "any compact-KV candidate must state how its inner loop differs from flash_opt at file:line"
+  },
+  "reference_grid_split": [
+    {
+      "Grid_Size_X": "7680",
+      "Kernel_Name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "launches": 320,
+      "max_ms": 0.188801,
+      "mean_ms": 0.1822045125,
+      "median_ms": 0.184581,
+      "min_ms": 0.159161,
+      "ms_per_10_passes": 5.8305444,
+      "ms_per_launch": 0.1822045125,
+      "total_ms": 58.305444
+    },
+    {
+      "Grid_Size_X": "8192",
+      "Kernel_Name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "launches": 320,
+      "max_ms": 0.1222,
+      "mean_ms": 0.111526278125,
+      "median_ms": 0.1116805,
+      "min_ms": 0.10504,
+      "ms_per_10_passes": 3.5688409,
+      "ms_per_launch": 0.111526278125,
+      "total_ms": 35.688409
+    }
+  ],
+  "source_scope_note": "kernels/scaled_dot_product_attention.cpp is absent at this head; in-tree mask construction is mlx/fast.cpp:836-850 and kernel use is mlx/backend/rocm/flash_attention_wmma.hip:236-242,357-388,643-766.",
+  "status": "R90_ZERO_CARD_FILE_READ",
+  "store_rows": [
+    {
+      "Grid_Size_X": "163840",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "default",
+      "class": "Cijk",
+      "launches": 384,
+      "max_ms": 0.358202,
+      "mean_ms": 0.32761918229166664,
+      "median_ms": 0.328842,
+      "min_ms": 0.274841,
+      "total_ms": 125.805766
+    },
+    {
+      "Grid_Size_X": "524288",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "default",
+      "class": "Cijk",
+      "launches": 373,
+      "max_ms": 5.261963,
+      "mean_ms": 1.031000565683646,
+      "median_ms": 1.027287,
+      "min_ms": 0.737285,
+      "total_ms": 384.563211
+    },
+    {
+      "Grid_Size_X": "98304",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "default",
+      "class": "Cijk",
+      "launches": 746,
+      "max_ms": 5.386594,
+      "mean_ms": 0.44459097184986596,
+      "median_ms": 0.615544,
+      "min_ms": 0.176081,
+      "total_ms": 331.664865
+    },
+    {
+      "Grid_Size_X": "3072",
+      "Kernel_Name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+      "LDS_Block_Size": "0",
+      "Scratch_Size": "288",
+      "VGPR_Count": "160",
+      "Workgroup_Size_X": "128",
+      "arm": "default",
+      "class": "WMMA",
+      "launches": 373,
+      "max_ms": 6.28868,
+      "mean_ms": 1.2291206434316353,
+      "median_ms": 1.208848,
+      "min_ms": 1.145207,
+      "total_ms": 458.462
+    },
+    {
+      "Grid_Size_X": "163840",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "alternative",
+      "class": "Cijk",
+      "launches": 384,
+      "max_ms": 0.348962,
+      "mean_ms": 0.32892522916666667,
+      "median_ms": 0.329662,
+      "min_ms": 0.274642,
+      "total_ms": 126.307288
+    },
+    {
+      "Grid_Size_X": "524288",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "alternative",
+      "class": "Cijk",
+      "launches": 373,
+      "max_ms": 1.098967,
+      "mean_ms": 1.0395468873994638,
+      "median_ms": 1.049007,
+      "min_ms": 0.776045,
+      "total_ms": 387.750989
+    },
+    {
+      "Grid_Size_X": "98304",
+      "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "LDS_Block_Size": "25600",
+      "Scratch_Size": "0",
+      "VGPR_Count": "256",
+      "Workgroup_Size_X": "128",
+      "arm": "alternative",
+      "class": "Cijk",
+      "launches": 746,
+      "max_ms": 0.789805,
+      "mean_ms": 0.4242665268096515,
+      "median_ms": 0.4079625,
+      "min_ms": 0.178801,
+      "total_ms": 316.502829
+    },
+    {
+      "Grid_Size_X": "3072",
+      "Kernel_Name": "void mlx::core::rocm::kernel_sdpa_flash_opt<hip_bfloat16, true, 128, 128, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+      "LDS_Block_Size": "32768",
+      "Scratch_Size": "2064",
+      "VGPR_Count": "248",
+      "Workgroup_Size_X": "128",
+      "arm": "alternative",
+      "class": "flash_opt",
+      "launches": 373,
+      "max_ms": 20.209855,
+      "mean_ms": 6.537133008042895,
+      "median_ms": 6.472804,
+      "min_ms": 6.107001,
+      "total_ms": 2438.350612
+    }
+  ]
+}
