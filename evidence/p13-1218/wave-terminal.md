@@ -228,6 +228,7 @@
 
 ## R53 witness guard
 
+- Cloudy accepted R53 at `a33ef84`: 45/45 digest lines OK, 0 FAILED, 0 ABSENT; changed_elements=0 of 614596608; max_abs/max_rel=0; the final one-ULP bad case moved the reference MD5 to `d807cb3ea83e55f7948acf2f78f9936f` with one changed value and rc=0. Every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype, so the witness is not true arithmetic and the accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast. No f16-cache build or precision card was ordered.
 - CPU-only guard completed with changed_elements=0 of 614596608 and max_abs_change=0; verdict DTYPE_STORY_LEGITIMATELY_DEAD_AND_CHECKPOINT_WEIGHTS_LE_8_SIGNIFICAND_BITS. Eight f64/BF16 sample round-trips are banked. The final one-ULP bad case moved reference MD5 from 298a21642bc50d6e0190e69598ae6b6b to d807cb3ea83e55f7948acf2f78f9936f, changed one value, and passed the MD5 gate with rc=0. Earlier non-moving controls and the row-wise search are preserved. No engine change, GPU run, board, PR, or build. Scopes 0. Top manifest: doer-verified 1943 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4085 tracked and unignored files; cloudy-verified not claimed.
 
 

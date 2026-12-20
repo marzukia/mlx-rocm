@@ -9,3 +9,5 @@
 - WMMA path: qmm_wmma_kernel.hip:94-126 also casts scales to float, while sB remains T. Lines 70 and 158-164 retain a float accumulator and float output staging before the final T store.
 - Discriminating prediction: the BF16 group-scale/weight cast at qmm.hip:4212 and dequant_packed_kernel.hip:29 is the lead defect. An F16 dequant path should reduce phi4 pipe mean_abs at 419 from the 0.06-class toward the cross-face 0.0006-0.0008 class while preserving the measured pipe route, making the speed/accuracy trade disappear. PREDICTION_NO_CARD_NOT_MEASURED.
 - No engine change or card run was made for this read. Scopes 0; no board, PR, or merge.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.

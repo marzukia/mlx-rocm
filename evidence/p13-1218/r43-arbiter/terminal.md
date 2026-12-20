@@ -21,3 +21,5 @@
 - Attempt 1: START=2026-12-19T22:27:34Z; GPU RC=1 and CPU RC=1; named cause=hidden-state path not found.
 - Attempt 2: START=2026-12-19T22:27:48Z; GPU DONE=2026-12-19T22:27:51Z RC=1; CPU DONE=2026-12-19T22:27:57Z RC=0.
 - Total observed R43 elapsed time: 14 s. The earlier R42 attempt ledger remains in r42-arbiter/run-ledger.json.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.

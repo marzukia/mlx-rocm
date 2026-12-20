@@ -37,3 +37,5 @@
 - The existing algorithm-by-M read remains in r41-algorithm-read.md: the corrected Mrun == 419 guard forces dequant+rocBLAS, while exact-M NN and pipe-cache keys can select different algorithms.
 - Prediction remains: mapped dequant rows are bit-exact across warm cache states; unmapped true-quantized WMMA rows are bit-exact to that path; M=419 is the predicted bit-difference boundary. The observed output-gate failure and token divergence are consistent with, but do not prove, that prediction.
 - The multi-length board remains held. No PR, merge, anchor change, or engine change is claimed by this evidence bank.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.

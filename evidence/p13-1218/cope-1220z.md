@@ -10,6 +10,8 @@ Three headline conclusions do not survive recomputation from the bank:
 
 The qualitative direction of R49 (phi4-specific, not an engine-route property) survives; the numbers and the causal lead do not.
 
+Cloudy’s accepted R53 ruling adds a binding scope to every error-versus-f64 number in this wave: each has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype, so the witness is not true arithmetic and the accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies wherever the 0.0566/0.0655 ladder or the 9.7–12.7x normalized contrast is cited.
+
 ---
 
 ## PER ASSERTION

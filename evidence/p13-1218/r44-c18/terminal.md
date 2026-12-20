@@ -28,3 +28,5 @@
 
 - See register-correction.md. R38 was warm-pipe versus cold-pipe, not pipe versus WMMA; its bit-identical result is path identity by construction.
 - The R41 read remains M-dependent algorithm/bucket behaviour inside the pipe family. The 15.64% gap does not rank the true-quantized path.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.

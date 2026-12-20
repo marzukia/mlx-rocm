@@ -7,3 +7,5 @@
 - The float16 cache-format build hard gate is NOT_RUN. No cache_bytes_peak or before/after model-size equality is claimed without the build arms.
 - Source logits: the exact and pipe probe records both have max_tokens=0 and token_count=0; their logits SHA-256 values match the witness accuracy records. Source paths are recorded in provenance.json.
 - Scope: no engine change, GPU run, board, PR, or merge. Scopes 0.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.

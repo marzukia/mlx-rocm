@@ -9,3 +9,5 @@
 - Every cross-face pair has fraction_abs_gt_1e-2=0.0. Cloudy R49 verdict: PHI4_SPECIFIC_NOT_ENGINE_PROPERTY; the pre-registered llama31 reversal branch fired and the operator ask is re-scoped per face.
 - Phi4 context remains route-dependent: 419 exact/pipe mean_abs 0.05660729498283299/0.06546096856297538; 977 exact/pipe 0.1407482516579201/0.10216368153559285. Cloudy's contrast label is 17x.
 - The no-card scale-path read and discriminating prediction are in scale-path-read.md. No speed claim, engine change, board, PR, merge, or option-1 build was made. Scopes 0.
+
+Scope (Cloudy R53 acceptance): every error-versus-f64 number in this wave has a BF16-weight reference. MLX float64 dequantize returns values already rounded to the scale dtype; the witness is not true arithmetic. The accuracy ladder compares arithmetic paths, not distance from exact math. This scope applies to the 0.0566/0.0655 ladder and the 9.7–12.7x normalized contrast.
