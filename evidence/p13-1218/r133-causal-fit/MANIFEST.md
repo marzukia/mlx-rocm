@@ -26,4 +26,5 @@ f43d4bf1f940531183ed455659468b92  reread/session.env
 dba293c25a570220719d27d4dec8c8e8  scripts/r133_inspect.py
 738de5d74a36f94fd35f70b7607d1966  scripts/r133_refined.py
 3d84c8b0ade815af75ead1eb8106b0aa  scripts/r133_reread.py
+9ad52f3b37fe8f3697edaf6ec169b26e  session.env
 e85052b66ee6d1ee1b660c701e71dec8  terminal.md
