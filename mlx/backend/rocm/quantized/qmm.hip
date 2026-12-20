@@ -905,8 +905,6 @@ inline int dequant_cache_capacity() {
 // are incremented under the existing dequant_cache_mutex (the hot path) and
 // dumped once at process exit; no value path is touched (bit-exact by
 // construction).
-static constexpr size_t R67_RESIDENCY_HEADROOM_BYTES = 1ULL << 30;
-
 struct dequant_cache_counter {
   long hits = 0;
   long weak_drops = 0;
@@ -921,12 +919,6 @@ struct dequant_cache_counter {
   long evict_freed_bytes = 0;
   long cache_bytes_peak = 0;
   size_t max_bytes_effective = 0;
-  long resident_entries = 0;
-  long resident_bytes = 0;
-  long residency_headroom_target = 0;
-  size_t scratch_pool_bytes = 0;
-  long scratch_uses = 0;
-  long scratch_bytes_peak = 0;
 };
 inline dequant_cache_counter& dequant_cache_counters() {
   static dequant_cache_counter c;
@@ -942,15 +934,11 @@ inline void dequant_cache_stats_dump() {
       "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
       "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
       "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu "
-      "effective_cap=%zu resident_entries=%ld resident_bytes=%ld "
-      "residency_headroom_target=%zu scratch_pool_bytes=%zu scratch_uses=%ld "
-      "scratch_bytes_peak=%ld\n",
+      "effective_cap=%zu\n",
       c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
       c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
       c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
-      c.max_bytes_effective, dequant_cache_effective_cap(), c.resident_entries,
-      c.resident_bytes, c.residency_headroom_target, c.scratch_pool_bytes,
-      c.scratch_uses, c.scratch_bytes_peak);
+      c.max_bytes_effective, dequant_cache_effective_cap());
 }
 
 // W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
@@ -973,11 +961,11 @@ inline bool& dequant_cache_env_override() {
 // the weight set exceeds the bound. The bounded churn (the 8 GiB cap on a
 // 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
 // 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
-// The flag is set once the resident set exceeds the growth bound. While
-// set, byte overflow uses the largest-entry residency policy below and
-// reserves at least 1 GiB as allocation headroom. The small-set
-// faces (the working set under the bound) never trip it: their growth win
-// is held.
+// The flag is set once the cumulative insert set (the working set) exceeds
+// the growth bound; while set, the active cap is 0 (the cache-off
+// behavior: the eviction loop drains the cache, no entries retained). The
+// small-set faces (the working set under the bound) never trip it: their
+// growth win is held.
 inline bool& dequant_cache_set_exceeds_bound() {
   static bool e = false;
   return e;
@@ -986,10 +974,6 @@ inline size_t& dequant_cache_growth_bound() {
   static size_t b = 0;
   return b;
 }
-inline size_t& dequant_cache_residency_headroom() {
-  static size_t h = 0;
-  return h;
-}
 inline size_t& dequant_cache_effective_cap() {
   static size_t c = 0;
   return c;
@@ -997,6 +981,8 @@ inline size_t& dequant_cache_effective_cap() {
 inline size_t dequant_cache_cap_active(size_t initial) {
   if (dequant_cache_env_override())
     return initial;
+  if (dequant_cache_set_exceeds_bound())
+    return 0;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
     eff = initial;
@@ -1005,7 +991,7 @@ inline size_t dequant_cache_cap_active(size_t initial) {
 inline void dequant_cache_cap_grow(size_t bytes, size_t initial) {
   if (dequant_cache_env_override())
     return;
-  if (bytes > dequant_cache_growth_bound())
+  if (dequant_cache_counters().insert_bytes > dequant_cache_growth_bound())
     dequant_cache_set_exceeds_bound() = true;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
@@ -1081,146 +1067,6 @@ dequant_cache_map() {
       m;
   return m;
 }
-// R65/R67: an over-bound set keeps a maximal resident subset. Byte overflow
-// evicts the largest entries first instead of draining the whole LRU set.
-// R67 reserves at least 1 GiB of device memory below the effective cap.
-inline void dequant_cache_sync_residency_counters() {
-  auto& c = dequant_cache_counters();
-  c.resident_entries = static_cast<long>(dequant_cache_map().size());
-  c.resident_bytes = static_cast<long>(dequant_cached_bytes());
-  c.residency_headroom_target =
-      static_cast<long>(dequant_cache_residency_headroom());
-}
-
-inline bool dequant_cache_evict_one(bool largest_first) {
-  auto& cache = dequant_cache_map();
-  auto& lru = dequant_cache_lru();
-  if (cache.empty()) {
-    return false;
-  }
-  auto evict_it = cache.end();
-  if (largest_first) {
-    evict_it = std::max_element(
-        cache.begin(), cache.end(), [](const auto& a, const auto& b) {
-          return a.second.bytes < b.second.bytes;
-        });
-  } else if (!lru.empty()) {
-    evict_it = cache.find(lru.back());
-  }
-  if (evict_it == cache.end()) {
-    return false;
-  }
-  static const bool dbg = std::getenv("MLX_ROCM_DEQUANT_CACHE_DEBUG") != nullptr;
-  if (dbg) {
-    std::fprintf(stderr,
-                 "[qmm-dcache-evict] bytes=%zu largest_first=%d entries=%zu cached_bytes=%zu\n",
-                 evict_it->second.bytes, static_cast<int>(largest_first), cache.size(),
-                 dequant_cached_bytes());
-  }
-  dequant_cached_bytes() -= evict_it->second.bytes;
-  lru.erase(evict_it->second.lru_it);
-  dequant_cache_counters().lru_evictions++;
-  dequant_cache_counters().lru_evict_bytes += evict_it->second.bytes;
-  cache.erase(evict_it);
-  return true;
-}
-
-// R72: one fixed reusable scratch pool for the over-bound set. The pool is
-// deliberately outside dequant_cache_map(), so it never becomes a per-tensor
-// resident cache entry. The default covers the largest observed projection;
-// an environment override can price a different fixed budget.
-inline size_t dequant_cache_scratch_capacity() {
-  static size_t capacity = []() -> size_t {
-    const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_SCRATCH_BYTES");
-    if (raw != nullptr && *raw != '\0') {
-      return parse_non_negative_size_t_env(
-          "MLX_ROCM_QMM_DEQUANT_SCRATCH_BYTES", 256ULL * 1024 * 1024);
-    }
-    return 256ULL * 1024 * 1024;
-  }();
-  return capacity;
-}
-
-inline array& dequant_cache_scratch_array() {
-  static array scratch(0, uint8);
-  return scratch;
-}
-
-inline bool& dequant_cache_scratch_ready() {
-  static bool ready = false;
-  return ready;
-}
-
-inline array& dequant_cache_scratch_prepare(rocm::CommandEncoder& enc) {
-  auto& scratch = dequant_cache_scratch_array();
-  if (!dequant_cache_scratch_ready()) {
-    const size_t capacity = dequant_cache_scratch_capacity();
-    dequant_cache_counters().scratch_pool_bytes = capacity;
-    std::fprintf(stderr, "[qmm-scratch] pool_bytes=%zu\n", capacity);
-    if (capacity > 0) {
-      array next(Shape{(int)capacity}, uint8, nullptr, {});
-      next.set_data(mlx::core::rocm::malloc_async(capacity, enc));
-      scratch = next;
-    }
-    dequant_cache_scratch_ready() = true;
-  }
-  return scratch;
-}
-
-inline bool dequant_cache_scratch_needed(size_t entry_bytes) {
-  if (dequant_cache_env_override()) {
-    return false;
-  }
-  if (dequant_cache_set_exceeds_bound()) {
-    return true;
-  }
-  const size_t bound = dequant_cache_growth_bound();
-  return bound > 0 && dequant_cached_bytes() + entry_bytes > bound;
-}
-
-inline bool dequant_cache_use_scratch(
-    size_t entry_bytes, rocm::CommandEncoder& enc, array& out) {
-  const size_t capacity = dequant_cache_scratch_capacity();
-  if (capacity == 0 || entry_bytes > capacity) {
-    return false;
-  }
-  auto& scratch = dequant_cache_scratch_prepare(enc);
-  out.copy_shared_buffer(
-      scratch, out.strides(), out.flags(), out.size(), 0);
-  dequant_cache_counters().scratch_uses++;
-  if ((long)entry_bytes > dequant_cache_counters().scratch_bytes_peak) {
-    dequant_cache_counters().scratch_bytes_peak = entry_bytes;
-  }
-  return true;
-}
-
-inline void dequant_cache_enforce_cap(int cache_cap, size_t cache_max_bytes) {
-  auto& cache = dequant_cache_map();
-  auto& bytes = dequant_cached_bytes();
-  auto& headroom = dequant_cache_residency_headroom();
-  if (dequant_cache_set_exceeds_bound() &&
-      headroom < R67_RESIDENCY_HEADROOM_BYTES) {
-    headroom = R67_RESIDENCY_HEADROOM_BYTES;
-  }
-  if (dequant_cache_set_exceeds_bound() && dequant_cache_scratch_capacity() > 0) {
-    while (!cache.empty()) {
-      dequant_cache_evict_one(true);
-    }
-    dequant_cache_sync_residency_counters();
-    return;
-  }
-  const size_t cap = dequant_cache_cap_active(cache_max_bytes);
-  while (static_cast<int>(cache.size()) > cache_cap ||
-         bytes + headroom > cap) {
-    const bool largest_first = dequant_cache_set_exceeds_bound() &&
-        bytes + headroom > cap;
-    if (!dequant_cache_evict_one(largest_first)) {
-      break;
-    }
-  }
-  dequant_cache_sync_residency_counters();
-}
-
 inline bool dequant_entry_sources_live(const DequantCacheEntry& e) {
   if (!e.w_weak.lock() || !e.scales_weak.lock()) {
     return false;
@@ -2030,7 +1876,6 @@ void dequant_cache_evict_freed() {
     std::fprintf(stderr, "[qmm-dcache] evict_freed called: %zu entries\n",
                  cache.size());
   if (cache.empty()) {
-    dequant_cache_sync_residency_counters();
     return;
   }
   std::unordered_set<std::uintptr_t> freed_snapshot;
@@ -2059,7 +1904,6 @@ void dequant_cache_evict_freed() {
       ++it;
     }
   }
-  dequant_cache_sync_residency_counters();
   if (dbg)
     std::fprintf(stderr, "[qmm-dcache] evicted %zu bytes, %zu remain\n", evicted,
                  cache.size());
@@ -4001,10 +3845,6 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
-  // R47 COPE-C one-wheel measurement: Mrun=419 selects WMMA when the
-  // WMMA knob is enabled; WMMA=0 takes the dequant/pipe branch below.
-  if (Mrun == 419)
-    return true;
   // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
   // exact-match on M is a design fragility - any prompt-length shift (979,
   // 980, a different prompt) misses and silently falls back to the WMMA policy
@@ -4281,7 +4121,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // Disable with MLX_ROCM_QMM_DEQUANT_GEMM=0 if needed
   if (dequant_gemm_supported_mode && d.is_rocblas_available() &&
       use_rocblas_dequant_path() &&
-      (force_dequant_gemm || should_prefer_dequant || Mrun == 419)) {
+      (force_dequant_gemm || should_prefer_dequant)) {
     if (!((x_batch_count == 1) || (x_batch_count == batch_count))) {
       throw std::runtime_error(
           "Unsupported x batch shape for dequant GEMM fallback");
@@ -4364,7 +4204,6 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
 
     array w_dequant(w_dequant_shape, x.dtype(), nullptr, {});
     bool cache_hit = false;
-    bool scratch_mode = false;
     int cache_cap = dequant_cache_capacity();
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
@@ -4400,21 +4239,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             cache.erase(it);
           }
         }
-        dequant_cache_sync_residency_counters();
       }
 
       if (!cache_hit) {
-        const size_t projected_bytes = w_dequant.nbytes();
-        scratch_mode = dequant_cache_scratch_needed(projected_bytes);
-        if (scratch_mode) {
-          dequant_cache_set_exceeds_bound() = true;
-          dequant_cache_enforce_cap(cache_cap, cache_max_bytes);
-        }
-        const bool use_scratch = scratch_mode &&
-            dequant_cache_use_scratch(projected_bytes, enc, w_dequant);
-        if (!use_scratch) {
-          w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));
-        }
+        w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));
 
         if (mode_ == QuantizationMode::Affine) {
           affine_dequantize(
@@ -4424,8 +4252,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         }
 
         // Cache only when the sources have a trackable owner (the weak ref
-        // is the invalidation signal). R72 scratch-mode tensors are not stored.
-        if (!scratch_mode && dequant_cacheable(w, scales, biases, has_bias)) {
+        // is the invalidation signal).
+        if (dequant_cacheable(w, scales, biases, has_bias)) {
         std::lock_guard<std::mutex> lock(dequant_cache_mutex());
         auto& cache = dequant_cache_map();
         auto& lru = dequant_cache_lru();
@@ -4434,15 +4262,6 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         if (it == cache.end()) {
           size_t entry_bytes = w_dequant.nbytes();
           if (entry_bytes <= cache_max_bytes) {
-            static const bool dbg =
-                std::getenv("MLX_ROCM_DEQUANT_CACHE_DEBUG") != nullptr;
-            if (dbg) {
-              std::fprintf(stderr, "[qmm-dcache-insert] bytes=%zu shape=", entry_bytes);
-              for (auto dim : w_dequant.shape()) {
-                std::fprintf(stderr, "%d,", dim);
-              }
-              std::fprintf(stderr, "\n");
-            }
             lru.push_front(key);
             cache.emplace(
                 key,
@@ -4464,7 +4283,19 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             if (bytes > dequant_cache_counters().cache_bytes_peak)
               dequant_cache_counters().cache_bytes_peak = bytes;
 
-            dequant_cache_enforce_cap(cache_cap, cache_max_bytes);
+            while (static_cast<int>(cache.size()) > cache_cap ||
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
+              auto evict = lru.back();
+              auto evict_it = cache.find(evict);
+              if (evict_it != cache.end()) {
+                bytes -= evict_it->second.bytes;
+                cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
+              }
+              lru.pop_back();
+            }
           }
         } else {
           size_t entry_bytes = w_dequant.nbytes();
@@ -4491,10 +4322,21 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               dequant_cache_counters().cache_bytes_peak = bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
-            dequant_cache_enforce_cap(cache_cap, cache_max_bytes);
+            while (static_cast<int>(cache.size()) > cache_cap ||
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
+              auto evict = lru.back();
+              auto evict_it = cache.find(evict);
+              if (evict_it != cache.end()) {
+                bytes -= evict_it->second.bytes;
+                cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
+              }
+              lru.pop_back();
+            }
           }
         }
-        dequant_cache_sync_residency_counters();
         }
       }
     } else {
@@ -4508,7 +4350,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       }
     }
 
-    if (!cache_hit && !scratch_mode) {
+    if (!cache_hit) {
       enc.add_temporary(w_dequant);
     }
 
