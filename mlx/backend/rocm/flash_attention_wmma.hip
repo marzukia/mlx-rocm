@@ -118,7 +118,6 @@ __global__ void __launch_bounds__(256)
         // Optional logsumexp output (float32), shape [B,H,qL,1]. Null → skip.
         // Written as LSE_i = m_i + log(l_i) for FlashAttention-2 VJP.
         float* __restrict__ LSE,
-        float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
   constexpr int WT = 16; // WMMA tile size
@@ -171,18 +170,12 @@ __global__ void __launch_bounds__(256)
   if (q_start >= params.qL) return;
 
   // ---- Shared memory layout ----
-  // Q and K/P use unpadded LDS tiles. Scores and V use the temporary global
-  // scratch buffer. The online-softmax state stays in per-lane registers.
+  // Q, K/P, scores, and V use LDS tiles. The score tile is reused for V
+  // after the P conversion, so no global scratch allocation is required.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
-  constexpr int V_FLOATS = (BLOCK_N * DW * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
-  constexpr int STAGING_FLOATS = (BLOCK_M * BLOCK_N > V_FLOATS) ? BLOCK_M * BLOCK_N : V_FLOATS;
-  const size_t block_linear =
-      (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
-      static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
-  float* S_global = scratch + block_linear * STAGING_FLOATS;
-  T* V_global = reinterpret_cast<T*>(S_global);
+  float* S_sh = reinterpret_cast<float*>(KV_sh + BLOCK_N * KV_PAD);
 
   // Fragment types
   using frag_a     = rocwmma::fragment<rocwmma::matrix_a,   WT, WT, WT, T, rocwmma::row_major>;
@@ -295,7 +288,7 @@ __global__ void __launch_bounds__(256)
         for (int e = 0; e < s_acc[n].num_elements; e++)
           s_acc[n].x[e] *= params.scale;
         rocwmma::store_matrix_sync(
-            S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+            S_sh + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
             rocwmma::mem_row_major);
       }
     }
@@ -328,7 +321,7 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use)
-          local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
+          local_max = fmaxf(local_max, S_sh[row * S_PAD + j]);
       }
       local_max = fmaxf(local_max, __shfl_xor(local_max, 1));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 2));
@@ -351,11 +344,11 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use) {
-          float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
-          S_global[row * S_PAD + j] = p;
+          float p = exp2f((S_sh[row * S_PAD + j] - new_m) * LOG2E);
+          S_sh[row * S_PAD + j] = p;
           local_sum += p;
         } else {
-          S_global[row * S_PAD + j] = 0.0f;
+          S_sh[row * S_PAD + j] = 0.0f;
         }
       }
       local_sum += __shfl_xor(local_sum, 1);
@@ -451,7 +444,7 @@ __global__ void __launch_bounds__(256)
         if (idx < total) {
           int r = idx / BLOCK_N;
           int c = idx % BLOCK_N;
-          KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
+          KV_sh[r * P_PAD + c] = static_cast<T>(S_sh[r * S_PAD + c]);
         }
       }
     }
@@ -469,7 +462,7 @@ __global__ void __launch_bounds__(256)
     // a full D=256 V tile never has to coexist with P in LDS.
     {
       T* P_sh = KV_sh;
-      T* V_sh = V_global;
+      T* V_sh = reinterpret_cast<T*>(S_sh);
       const T* V_base = V + bid_b * params.V_strides[0]
                           + bid_kv_h * params.V_strides[1]
                           + k_start * params.V_strides[2];
@@ -590,9 +583,8 @@ bool supports_sdpa_flash_wmma(
 int sdpa_flash_wmma_smem(int D) {
   constexpr int BM = 64, BN = 64;
   const int DW = (D < 128) ? D : 128;
-  // Q and K/P are unpadded. Scores, V, and all online-softmax state are outside
-  // LDS, so the D=128 workgroup requests exactly 32,768 B.
-  return (BM + BN) * DW * (int)sizeof(uint16_t);
+  // Q, K/P, scores, and V use LDS tiles. The score tile is reused for V.
+  return (BM + BN) * DW * (int)sizeof(uint16_t) + BM * BN * (int)sizeof(float);
 }
 
 void sdpa_flash_wmma(
@@ -638,20 +630,11 @@ void sdpa_flash_wmma(
   // wavefront, so the launched block width must track the device warp size.
   dim3 block((BM / WT) * d.warp_size());
 
-  // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
+  // Q, K/P, scores, and V use LDS tiles. The score tile is reused for V.
   int smem = sdpa_flash_wmma_smem(D);
-  const int DW = D < 128 ? D : 128;
-  const size_t score_floats = (size_t)BM * BN;
-  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
-  const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
-  const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
-  const size_t scratch_floats = workgroups * staging_floats;
-  array scratch({(int)scratch_floats}, float32, nullptr, {});
-  scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
-  enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes());
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=0 global_scratch_bytes=0 state_lds_bytes=%zu score_store=lds\n", smem, smem, (size_t)BM * BN * sizeof(float));
     layout_printed = true;
   }
 
@@ -684,7 +667,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
   };
 
   auto dispatch_dim = [&](auto tt, auto ct) {
