@@ -1,0 +1,58 @@
+R129 STEP1 mechanical candidate list; source tip 94f12aa08d118b66c53d2262b2abbe940b3a7137
+Pattern: blockIdx.y|q_start|q_valid|q_idx|grid.y|gridDim.y
+
+162:  const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+170:  const int q_start = blockIdx.y * BLOCK_M;
+175:  if (q_start >= params.qL) return;
+188:      (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
+189:      static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
+212:                      + q_start * params.Q_strides[2];
+213:  const int q_valid = min(BLOCK_M, params.qL - q_start);
+222:        params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
+236:      int last_q = q_start + min(BLOCK_M, params.qL - q_start) - 1;
+328:      int q_idx = q_start + row;
+329:      bool valid = q_idx < params.qL;
+336:          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+359:          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+533:        int q_idx = q_start + row;
+534:        if (q_idx < params.qL) {
+538:                     + q_idx * params.O_strides[2]
+552:      int q_idx = q_start + row;
+553:      if (q_idx < params.qL) {
+558:            q_idx * params.LSE_strides[2]] = lse;
+671:  const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
+
+Shared/global offset and K-block handoff sites:
+183:  T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
+190:  float* S_global = scratch + block_linear * STAGING_FLOATS;
+191:  T* V_global = reinterpret_cast<T*>(S_global);
+210:  const T* Q_base = Q + bid_b * params.Q_strides[0]
+221:        Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+228:  rocwmma::synchronize_workgroup();
+270:            KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid,
+275:        rocwmma::synchronize_workgroup();
+295:        __syncthreads();
+305:            S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+310:    // waves (or even to scalar loads) with a plain __syncthreads(). Flush the
+317:    __threadfence();
+318:    rocwmma::synchronize_workgroup();
+380:    __threadfence();
+381:    rocwmma::synchronize_workgroup();
+403:      float* o_tmp = reinterpret_cast<float*>(KV_sh);
+416:          rocwmma::synchronize_workgroup();
+427:          // WMMA-unit read. A plain __syncthreads() does not flush the
+432:          rocwmma::synchronize_workgroup();
+441:          __syncthreads();
+468:    __threadfence();
+469:    rocwmma::synchronize_workgroup();
+479:      T* V_sh = V_global;
+488:            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+493:        __threadfence();
+494:        rocwmma::synchronize_workgroup();
+509:          __syncthreads();
+515:    __syncthreads();
+516:    pend(7);
+517:  } // end K/V loop
+522:    float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
+529:      rocwmma::synchronize_workgroup();
+545:      __syncthreads();

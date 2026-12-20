@@ -514,6 +514,8 @@ __global__ void __launch_bounds__(256)
     pbegin();
     __syncthreads();
     pend(7);
+    __threadfence();
+    __syncthreads();
   } // end K/V loop
 
   // ---- Finalize: normalize O and write to global ----
