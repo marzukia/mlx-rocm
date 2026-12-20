@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-79a52bb579354c2b48566ecde000037f  ./p13-1218/wave-terminal.md
+f49e1518440ff7df3254528051643bd2  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -1819,3 +1819,4 @@ f39f374c8cebb18cab17274d3845c4c0  ./p13-1218/r48-c18/provenance.json
 085365651dc2fe826a6788d2e6e3d2e4  ./p13-1218/r48-c18/r43_f64_probe.py
 062ed5ceeb4f649234f58f2a3ff4758f  ./p13-1218/r48-c18/scale-path-read.md
 812f7939776f075fc3bf1a38f89e33ab  ./p13-1218/r48-c18/terminal.md
+d9cb792383412b9ecdb7e7845751720d  ./p13-1218/reference-dequant-read.md

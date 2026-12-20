@@ -175,3 +175,12 @@
 - Top manifest: doer-verified 1748 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3890 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R48 C18 files: 129; the staged git ls-files count closes the bank.
+
+
+## R50 reference-dequant read
+
+- Vendored ggml tree is ABSENT: zero tracked ggml paths, zero ggml directories, zero submodule entries, and no .gitmodules.
+- Q1, Q2, and Q3 are NOT_EVALUABLE_VENDORED_TREE_ABSENT; Cloudy's sentence must be corrected at the op line. The MLX GGUF reader contrast is quoted at mlx/io/gguf_quants.cpp:75-87 without treating it as reference evidence.
+- No card, engine change, GPU, or PR was made. Scopes 0.
+- Top manifest: doer-verified 1749 entries; final md5sum verification is recorded after this commit.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3891 tracked and unignored files; cloudy-verified not claimed.
