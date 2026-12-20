@@ -691,7 +691,6 @@ void sdpa_flash_wmma(
   array scratch({static_cast<int>(scratch_floats)}, float32, nullptr, {});
   scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
   enc.add_temporary(scratch);
-  p.scratch = gpu_ptr<float>(scratch);
   if (std::getenv("R94_PRINT_LAUNCH") != nullptr) {
     std::printf("R94_LAUNCH D=%d grid=%u,%u,%u block=%u,%u,%u requested_dynamic_lds_bytes=%d scratch_bytes=%zu\n",
                 D, grid.x, grid.y, grid.z, block.x, block.y, block.z, smem,
