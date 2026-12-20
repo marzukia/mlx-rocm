@@ -4198,7 +4198,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma() &&
         // M >= 64 (prefill): the WMMA-vs-dequant choice is per-shape on this
         // card (auto-selected by first-call benchmark, see the block above).
-        (Mrun < 64 ||
+        (Mrun < 64 || fused_unpack_env ||
          qmm_prefill_use_wmma(
              Mrun, N, K, bits_, biases.has_value(),
              xrun.dtype() == float16))) {
