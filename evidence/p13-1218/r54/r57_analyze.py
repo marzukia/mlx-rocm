@@ -23,17 +23,17 @@ def md5_file(path):
 
 
 def session_time(session):
-    start = re.search(r"R57-START (\S+)", session)
-    done = re.search(r"R57-DONE (\S+)", session)
-    if not start or not done:
-        return {"start": start.group(1) if start else "missing", "done": done.group(1) if done else "missing", "seconds": None}
+    starts = re.findall(r"R57-START (\S+)", session)
+    dones = re.findall(r"R57-DONE (\S+)", session)
+    if not starts or not dones:
+        return {"start": starts[0] if starts else "missing", "done": dones[-1] if dones else "missing", "seconds": None}
     def parse(value):
         return datetime.fromisoformat(value.replace("Z", "+00:00"))
     try:
-        seconds = (parse(done.group(1)) - parse(start.group(1))).total_seconds()
+        seconds = (parse(dones[-1]) - parse(starts[0])).total_seconds()
     except ValueError:
         seconds = None
-    return {"start": start.group(1), "done": done.group(1), "seconds": seconds}
+    return {"start": starts[0], "done": dones[-1], "seconds": seconds}
 
 
 def main():
@@ -50,6 +50,7 @@ def main():
         "face": "mistral-7b",
         "processes": [],
         "errors": [],
+        "process_failures": [],
         "machine_time": session_time(session),
         "provenance": {
             "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
@@ -66,24 +67,26 @@ def main():
     }
     if result["provenance"]["wheel_so_md5"] != EXPECTED_SO:
         result["errors"].append("WHEEL_MD5_MISMATCH")
-    for index in range(1, 4):
+    for index in range(1, 5):
         directory = attempt / f"process-{index}"
         result_path = directory / "raw/mistral-7b-unprofiled.json"
         dry_path = directory / "raw/mistral-7b-unprofiled-dry.json"
         if not result_path.exists() or not dry_path.exists():
-            result["errors"].append(f"PROCESS_{index}:RESULT_OR_DRY_RUN_MISSING")
+            result["process_failures"].append(f"PROCESS_{index}:RESULT_OR_DRY_RUN_MISSING")
             continue
         payload = json.loads(result_path.read_text())
         dry = json.loads(dry_path.read_text())
         if not payload.get("complete") or not payload.get("valid") or not payload.get("stream_stable") or not payload.get("counter_layout_valid"):
-            result["errors"].append(f"PROCESS_{index}:ARM_VALIDITY_FAIL")
+            result["process_failures"].append(f"PROCESS_{index}:ARM_VALIDITY_FAIL")
         if payload.get("wheel_so_md5") != EXPECTED_SO or payload.get("prompt_sha256") != "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e":
-            result["errors"].append(f"PROCESS_{index}:PROVENANCE_MISMATCH")
+            result["process_failures"].append(f"PROCESS_{index}:PROVENANCE_MISMATCH")
         if dry.get("status") != "DRY_RUN_OK" or dry.get("requested_allocation_bytes") != 117440512 or dry.get("actual_allocation_nbytes") != 117440512:
-            result["errors"].append(f"PROCESS_{index}:DRY_RUN_FAIL")
+            result["process_failures"].append(f"PROCESS_{index}:DRY_RUN_FAIL")
         steady = payload.get("steady", {})
         if steady.get("n") != 9 or steady.get("median_ms") is None:
-            result["errors"].append(f"PROCESS_{index}:STEADY_MEDIAN_MISSING")
+            result["process_failures"].append(f"PROCESS_{index}:STEADY_MEDIAN_MISSING")
+            continue
+        if any(failure.startswith(f"PROCESS_{index}:") for failure in result["process_failures"]):
             continue
         result["processes"].append({
             "process": index,
@@ -104,7 +107,9 @@ def main():
                 "active_loaded_bytes": dry.get("active_loaded_bytes"),
             },
         })
-    if len(result["processes"]) == 3 and not result["errors"]:
+    if len(result["processes"]) >= 3 and not result["errors"]:
+        result["additional_processes"] = result["processes"][3:]
+        result["processes"] = result["processes"][:3]
         medians = [process["median_ms"] for process in result["processes"]]
         face_median = statistics.median(medians)
         sem = statistics.stdev(medians) / math.sqrt(3)
@@ -140,6 +145,7 @@ def main():
             },
         })
     else:
+        result["errors"].extend(result["process_failures"])
         result["face_figure"] = {"verdict": "NOT_EVALUABLE", "board_row": "NOT_PUBLISHED_INSTRUMENT_FINDING"}
     (attempt / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
     lines = [
@@ -150,6 +156,8 @@ def main():
         f"PROVENANCE: {json.dumps(result['provenance'], sort_keys=True)}.",
         f"ERRORS: {json.dumps(result['errors'])}.",
     ]
+    if result.get("process_failures"):
+        lines.append(f"PROCESS FAILURES: {json.dumps(result['process_failures'])}.")
     for process in result["processes"]:
         lines.append(f"PROCESS {json.dumps(process, sort_keys=True)}")
     if "process_medians_ms" in result["face_figure"]:

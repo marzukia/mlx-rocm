@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-9a0a3de4a4d7760db053e29aed1e3400  ./MANIFEST.md
+4d861f5cd4d09b743a98041efc75ffa0  ./MANIFEST.md
 
 3dcf5d35c9beb98bd4bb8f0e9c8ced66  ./cloudy-r54-ruling.md
 
@@ -20,6 +20,6 @@ ed0a941906735877cd139dd8929139cd  ./r55_run.sh
 
 7f3ba5b376671937b91ce95d0627026f  ./r55c_guard.py
 
-eb81046b3eb27f3fbf98e91ec882a317  ./r57_analyze.py
+542fa4f0cf49dc61c9a4ad28bc80e513  ./r57_analyze.py
 
 171757ca132c5889559da0e78ef15474  ./r57_run.py
