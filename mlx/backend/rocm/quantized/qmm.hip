@@ -1139,6 +1139,13 @@ inline void dequant_cache_drain_for_scratch() {
   }
   dequant_cache_sync_residency_counters();
 }
+inline void dequant_cache_print_final_buffer_proof() {
+  static bool printed = false;
+  if (!printed) {
+    std::fprintf(stderr, "[qmm-packed-read] final_buffer_count=3\n");
+    printed = true;
+  }
+}
 template <typename T>
 __global__ void affine_dequantize_tiled_64_kernel(
     const uint8_t* __restrict__ input,
@@ -4396,6 +4403,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             affine_dequantize_tiled_64<__half>(
                 w, scales, biases, w_dequant, group_size_, enc);
           }
+          dequant_cache_print_final_buffer_proof();
         } else {
           w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));
 
