@@ -1,0 +1,7 @@
+R131-ENV venv=<HOME>/r131-attempt1/venv
+R131-ENV-DIST-INFO before=
+R131-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R131-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r131-attempt1/venv/bin/python --no-deps --reinstall <HOME>/r131-retile
+R131-BUILD-START iso=2026-12-20T23:38:37Z epoch=1797809917 head=176f37480ddf59fc6a8a5a957d3dd7f70ed14beb
+R131-ENV-DIST-INFO after=mlx==0.32.3.dev20261220+176f3748 <HOME>/r131-attempt1/venv/lib/python3.14/site-packages,
+R131-BUILD-DONE iso=2026-12-20T23:41:38Z epoch=1797810098 elapsed_s=181 library_md5=1a4cffdc90c9574ce6be4c7b20af750e rc=0
