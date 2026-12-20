@@ -75,21 +75,26 @@ def main():
     if smallest_175 != 8371830784:
         raise RuntimeError(f"trace bound mismatch: {smallest_175}")
     analysis = {
-        "verdict": "G1_FAIL",
-        "first_failure": "G1",
+        "verdict": "G1_VOID_SUPERSEDED",
+        "first_failure": "G1_VOID_SUPERSEDED",
+        "gate_correction": {
+            "status": "VOID_SUPERSEDED",
+            "source_msgId": "1584054197039398965",
+            "note": "Cloudy voided the sub-200 G1 condition; the memory-pressure evidence remains banked.",
+        },
         "gate_status": {
             "G1": {
-                "status": "FAIL",
-                "reason": "STEADY_HITS_BELOW_200_AND_INCOMPLETE",
+                "status": "VOID_SUPERSEDED",
+                "reason": "R65_SUB_200_GATE_VOID_SUPERSEDED",
                 "evidence_attempt": 2,
                 "required": "steady hits >=200 per rep; inserts approximately 1-2; evictions approximately 0",
                 "observed_steady": attempts[1]["steady"],
                 "observed_rep1": attempts[1]["reps"][1] if len(attempts[1]["reps"]) > 1 else None,
             },
-            "G2": {"status": "NOT_RUN_AFTER_G1_FAILURE"},
-            "G3": {"status": "NOT_RUN_AFTER_G1_FAILURE"},
-            "G4": {"status": "NOT_RUN_AFTER_G1_FAILURE", "observed_allocation_failures": True},
-            "G5": {"status": "NOT_RUN_AFTER_G1_FAILURE"},
+            "G2": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
+            "G3": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
+            "G4": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP", "observed_allocation_failures": True},
+            "G5": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
         },
         "trace_bound": {
             "first_rep_insert_count": len(insert_bytes),
@@ -99,7 +104,7 @@ def main():
             "smallest_200_entries_bytes": smallest_200,
             "effective_cap_bytes": CAP,
             "smallest_200_over_cap_bytes": smallest_200 - CAP,
-            "conclusion": "The frozen byte cap cannot retain 200 of the 219 first-rep entries; G1 fails without changing the gate or precision.",
+            "conclusion": "The frozen byte cap cannot retain 200 of the 219 first-rep entries; the sub-200 G1 condition is VOID_SUPERSEDED and memory pressure remains open.",
         },
         "attempts": attempts,
         "prize_arithmetic": {

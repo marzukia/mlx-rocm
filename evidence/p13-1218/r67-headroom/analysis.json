@@ -1,0 +1,195 @@
+{
+  "verdict": "R67_G4_FAIL_PACKED_READ_MANDATORY",
+  "r65_g1_disposition": "VOID_SUPERSEDED_BY_CLOUDY_CORRECTION",
+  "gates": {
+    "G1": {
+      "status": "NOT_GRADED_INCOMPLETE",
+      "amended_rule": "steady hits within 5 of 167; inserts and evictions within 5 of 52; resident_bytes <= 7516192768; target 1073741824",
+      "cold_route": [
+        {
+          "rep": 0,
+          "cold": true,
+          "active_before_bytes": 4077395976,
+          "wall_ms": 1039.8477360140532,
+          "hits": 0,
+          "inserts": 219,
+          "evictions": 52,
+          "cache_peak": 8606711808,
+          "cap": 3165126656,
+          "effective_cap": 8589934592,
+          "resident_entries": 167,
+          "resident_bytes": 7432306688,
+          "residency_headroom_target": 1073741824,
+          "residency_headroom_bytes": 1157627904,
+          "active_after_bytes": 12127281920,
+          "peak_after_bytes": 14499037664,
+          "allocator_cache_after_bytes": 96375032,
+          "generated_token_ids": [
+            1619
+          ],
+          "stream_sha": "48af26beb80f0b14",
+          "packed_model_file_bytes": 4077395968
+        },
+        {
+          "rep": 0,
+          "cold": true,
+          "active_before_bytes": 4077395976,
+          "wall_ms": 1007.5689409859478,
+          "hits": 0,
+          "inserts": 219,
+          "evictions": 52,
+          "cache_peak": 8606711808,
+          "cap": 3165126656,
+          "effective_cap": 8589934592,
+          "resident_entries": 167,
+          "resident_bytes": 7432306688,
+          "residency_headroom_target": 1073741824,
+          "residency_headroom_bytes": 1157627904,
+          "active_after_bytes": 12153479928,
+          "peak_after_bytes": 15573812224,
+          "allocator_cache_after_bytes": 96668200,
+          "generated_token_ids": [
+            1619
+          ],
+          "stream_sha": "48af26beb80f0b14",
+          "packed_model_file_bytes": 4077395968
+        }
+      ],
+      "cold_route_prediction_match": true,
+      "predicted_steady": {
+        "hits": 167,
+        "inserts": 52,
+        "evictions": 52
+      },
+      "flag_absent": false,
+      "whole_set_drain": null,
+      "reason": "Both candidate processes died before a steady rep; no sub-200 R65 gate is filed."
+    },
+    "G2": {
+      "status": "NOT_GRADED_ALLOCATION_FAILURE",
+      "stream_digest_match": true,
+      "logits_checksum_match": null,
+      "candidate_output_gate": {
+        "error": "RuntimeError: [malloc_async] Unable to allocate 30916608 bytes (HBM full after cache reclaim)."
+      },
+      "board_output_gate": {
+        "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      }
+    },
+    "G3": {
+      "status": "NOT_GRADED_INCOMPLETE",
+      "frozen_line_ms": 321.2916,
+      "candidate_steady_n": [
+        0,
+        0
+      ],
+      "board_steady_n": [
+        0,
+        0
+      ],
+      "median_ms": null,
+      "sem_ms": null,
+      "percentage": null,
+      "reason": "A full 9-rep steady median from two fresh processes is unavailable."
+    },
+    "G4": {
+      "status": "FAIL",
+      "zero_allocation_failures": false,
+      "allocation_failures": [
+        {
+          "arm": "candidate",
+          "process": 1,
+          "rep": 1,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+        },
+        {
+          "arm": "candidate",
+          "process": 2,
+          "rep": 1,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 8830976 bytes (HBM full after cache reclaim)."
+        },
+        {
+          "arm": "board",
+          "process": 1,
+          "rep": 1,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+        },
+        {
+          "arm": "board",
+          "process": 2,
+          "rep": 1,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+        }
+      ]
+    },
+    "G5": {
+      "status": "PASS",
+      "complete_and_valid": true,
+      "stream_digest_match": true,
+      "candidate_position_means_ms": [
+        150.4963660845533,
+        164.55848154146224,
+        148.197575006634,
+        150.5753203528002,
+        149.85216199420393,
+        153.50059245247394,
+        152.00912347063422,
+        154.51285848394036,
+        152.50814461614937
+      ],
+      "board_position_means_ms": [
+        152.06657361704856,
+        162.83331194426864,
+        147.2202999284491,
+        152.18717302195728,
+        148.40836904477328,
+        153.68408849462867,
+        150.59479302726686,
+        156.18856449145824,
+        152.0369874779135
+      ],
+      "paired_deltas_ms": [
+        -1.5702075324952602,
+        1.7251695971935987,
+        0.9772750781849027,
+        -1.6118526691570878,
+        1.4437929494306445,
+        -0.18349604215472937,
+        1.414330443367362,
+        -1.6757060075178742,
+        0.471157138235867
+      ],
+      "candidate_median_position_mean_ms": 152.00912347063422,
+      "board_median_position_mean_ms": 152.06657361704856,
+      "paired_median_delta_ms": 0.471157138235867,
+      "paired_mean_delta_ms": 0.11005143945415814,
+      "paired_sem_ms": 0.4719112251680606,
+      "max_abs_paired_delta_ms": 1.7251695971935987,
+      "band_ms": 5.45,
+      "frozen_accepted_ms": 155.2205,
+      "candidate_within_frozen_band": true,
+      "board_within_frozen_band": true,
+      "speed": {
+        "post_tok_s": 6433.82434995051,
+        "post_percent_of_anchor": 66.95553537740797,
+        "pre_control_tok_s": 6431.393676712355,
+        "pre_control_percent_of_anchor": 66.93023984256959,
+        "anchor_tok_s": 9609.1
+      }
+    }
+  },
+  "packed_model_bytes": {
+    "mistral_tensor_data_bytes": 4077395968,
+    "mistral_container_file_bytes": 4077480215,
+    "phi4_tensor_data_bytes": 4075960320,
+    "phi4_container_file_bytes": 4076012395
+  },
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "precision_move": "NONE",
+    "candidate_merged": "NONE",
+    "attempt": 2,
+    "cap": "4 attempts x 120 s"
+  }
+}

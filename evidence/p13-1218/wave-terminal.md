@@ -324,7 +324,14 @@
 
 ## R65 cache residency
 
-- Cloudy ruled R64 at `cfddbc1` and ordered one general cache-residency fix. Three candidate attempts were used within the four-attempt cap, plus one preserved probe-launch error. The first failure is G1; G2, G3, G4, and G5 are not run after that failure.
-- Attempt 2 retained 175 tensors and recorded steady hits=175, inserts=44, evictions=44 before an 8830976 B allocation death. Attempt 3's trace shows the first rep inserts 219 entries totaling 13539213312 B; the smallest 200 entries require 11307843584 B, exceeding the frozen 8589934592 B cap by 2717908992 B. G1 therefore fails without changing the gate or precision.
+- Cloudy ruled R64 at `cfddbc1` and ordered one general cache-residency fix. Three candidate attempts were used within the four-attempt cap, plus one preserved probe-launch error. Cloudy's later correction voids the sub-200 G1 condition; the current label is G1_VOID_SUPERSEDED and G2, G3, G4, and G5 were not run after the original G1 stop.
+- Attempt 2 retained 175 tensors and recorded steady hits=175, inserts=44, evictions=44 before an 8830976 B allocation death. Attempt 3's trace shows the first rep inserts 219 entries totaling 13539213312 B; the smallest 200 entries require 11307843584 B, exceeding the frozen 8589934592 B cap by 2717908992 B. The byte bound remains valid, but the sub-200 G1 condition is void and memory pressure remains open.
 - Allocation failures were observed in all three attempts, so the death class is not closed. The separate attempt-3 output gate produced eight tokens and a logits checksum, but no paired board control was run and no G2 pass is claimed.
 - Prize arithmetic remains phi4-mini 25.83 ms remaining, attention candidate 18.79 ms, necessary but not sufficient, with the 23.2 ms other class or staging path still to find. No PR and no answer-key change. Bank: `evidence/p13-1218/r65-cache-residency`.
+
+
+## R67 cache headroom and packed-read mandate
+
+- Cloudy's correction voids the R65 sub-200 G1 condition. The corrected R67 candidate at `48ce3df` uses an explicit 1 GiB headroom target and reproduces the predicted 167-entry cold route, but both candidate mistral processes die before a steady rep. G1 and G3 are not graded and G4 fails; packed-read is mandatory.
+- Phi4 G5 passes with complete paired arms and a maximum absolute paired delta of 1.7251695971935987 ms inside the 5.45 ms band. Candidate post speed is 6433.82434995051 tok/s, 66.95553537740797% of the 9609.1 tok/s anchor; the same-session pre-control is 66.93023984256959%.
+- The packed-read and tiled-dequantisation design is banked with exact tensor-data, container, tile, and transient byte counts. R68 remains queued behind the R67 terminal; its CPU zero-card item is complete. No PR, answer-key change, precision move, or candidate merge. Bank: `evidence/p13-1218/r67-headroom`.

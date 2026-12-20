@@ -1,0 +1,79 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "48ce3df12baf6f7297cba79c423dabc381544b49",
+  "model_src": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "48ce3df12baf6f7297cba79c423dabc381544b49",
+  "wheel_so_md5": "02c34441603f26f3571a1cbf6cb34b91",
+  "counter_offsets": {
+    "hits": 131557904,
+    "inserts": 131557928,
+    "evictions": 131557952,
+    "cache_peak": 131557992,
+    "cap": 131558000,
+    "resident_entries": 131558008,
+    "resident_bytes": 131558016,
+    "residency_headroom_target": 131558024,
+    "effective_cap": 131558352
+  },
+  "packed_model_file_bytes": 4077395968,
+  "packed_container_file_bytes": 4077480215,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4077395976,
+      "wall_ms": 1039.8477360140532,
+      "hits": 0,
+      "inserts": 219,
+      "evictions": 52,
+      "cache_peak": 8606711808,
+      "cap": 3165126656,
+      "effective_cap": 8589934592,
+      "resident_entries": 167,
+      "resident_bytes": 7432306688,
+      "residency_headroom_target": 1073741824,
+      "residency_headroom_bytes": 1157627904,
+      "active_after_bytes": 12127281920,
+      "peak_after_bytes": 14499037664,
+      "allocator_cache_after_bytes": 96375032,
+      "generated_token_ids": [
+        1619
+      ],
+      "stream_sha": "48af26beb80f0b14",
+      "packed_model_file_bytes": 4077395968
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 12046573576,
+      "wall_ms": 115.42352591641247,
+      "evictions": 19,
+      "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": []
+  },
+  "stream_stable": true,
+  "stream_bank_match": true,
+  "counter_layout_valid": true,
+  "complete": false,
+  "output_gate": {
+    "status": "DISABLED"
+  },
+  "valid": false,
+  "scope": {
+    "engine_change": "R67_1GiB_HEADROOM",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

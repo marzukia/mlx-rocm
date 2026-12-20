@@ -76,4 +76,5 @@ r60-paired-control | files=37 | nested_md5=3f70ad757c7680c40d0c1b6501ec295c
 r62-gqa-rollback | files=26 | nested_md5=bbe3c39447e0e761b9be4b542ac6eb74
 r63-cope-4157 | files=62 | nested_md5=5225282cccaf21438faaabb51b6ae493
 r64-zero-card-reads | files=12 | nested_md5=ef7478eb454822268a4dc8db037b6c7b
-r65-cache-residency | files=32 | nested_md5=7c3e86e5858fa5b14ec3e3006725b2e2
+r65-cache-residency | files=34 | nested_md5=0248d2fc6ed44389ae501fb7677cbd37
+r67-headroom | files=49 | nested_md5=15eab44c8ef2536701b37062d96f5ac3
