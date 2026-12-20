@@ -16,10 +16,10 @@ Operator msgId 1584104826504085579, verbatim: "80% is solely for this pr, not th
 ## Cloudy-recomputed rows
 
 - Shape gate met: phi4 board median 154.5657 ms inside 152.4-157.8 ms; the session is graded shape.
-- Phi4 NEUTRAL: candidate 154.7809 ms; paired +0.2152 ms inside the 5.45 ms band.
-- Mistral DOES-NOT-BEAT: candidate 272.8041 ms, spread 12.57 ms, 0 deaths, 18/18 steady reps; 3,954.9 tok/s = 94.2 percent of the frozen pin; 15.77 ms / 4.95 points short of parity wall 257.033 ms; clears the 80-line 321.29 ms by 48.5 ms. Same-session board 326.5870 ms, n=10, one process died, spread 182.6 ms; the board row is single-survivor-process; candidate -53.8 ms. The cross-session caveat travels with the row.
-- Llama31 BEATS: candidate 253.9664 ms = 4,024.1 tok/s = 139.7 percent of the frozen pin; +39.7 points / +100.9 ms over parity; paired -23.0 ms same-session against zero-death board 276.9776 ms.
-- Death rates across the three G batteries: candidate 0/40 over-cap processes; board 10/20 over-cap processes. Phi4 unaffected. No face is below the pre-work baseline.
+- Phi4 NEUTRAL under the lane-derived 5.454 ms cross-process band, the span of six banked medians at GATE-CHANGELOG.md line 341; this is not an external bar and not the operator's standing plus-minus 5 percent rule: candidate 154.7809 ms; paired +0.2152 ms inside that lane band.
+- Mistral DOES-NOT-BEAT: candidate 272.8041 ms at run tokens 1079 versus pin tokens 1077, spread 12.57 ms, 0 deaths, 18/18 steady reps; 3,954.9 tok/s = 94.2 percent of the frozen rate; 15.77 ms / 5.8 points short of parity wall 257.033 ms at the run-token basis; clears the 80-line 321.29 ms by 48.5 ms. Same-session board 326.5870 ms, n=10, one process died, spread 182.6 ms; the board row is single-survivor-process; candidate -53.8 ms. The cross-session caveat travels with the row.
+- Llama31 BEATS: candidate 253.9664 ms at run tokens 1022 versus pin tokens 1021 = 4,024.1 tok/s = 139.7 percent of the frozen rate; +39.7 points / +100.9 ms over parity on the run-token basis; paired -23.0 ms same-session against zero-death board 276.9776 ms.
+- Crash populations are published per bank in crash-populations.md; the legacy 10/20 and 8/20 aggregates are not used. The canonical rc-file total is 7/48 failed processes, with a separate malloc_positive count of 8/48; candidate rc failures are 0/24. The paired-baseline statement is restricted to mistral-7b, llama31-8b, and phi4-mini, which have paired G5 rows. Gemma-4-e4b, nemotron-e4b, qwen35-4b, and llama32-3b are pin-graded only because R77 ran no known-good arms for those faces.
 
 ## Identity digest triples
 
@@ -37,7 +37,7 @@ Board and candidate match for each face:
 - Memory proof in bytes: full-width cache 8,707,375,104 B to 0 B with per-rep prints; packed model bytes 4,077,395,968 B identical; predicted peak 6.71 GB conditional.
 - Identity digest triples per face.
 - Leak scopes as counts only; no identifier literals and no pattern lists in the PR body.
-- Post-PR note: gemma, nemotron, qwen35, and llama32 carry their pre-existing rows; their counters were inert on the R70 head run; the fix is scoped to over-cap sets.
+- Post-PR note: gemma, nemotron, qwen35, and llama32 carry their pre-existing rows. For gemma, nemotron, and qwen35, cache counters do not instrument this route on either build; phi4-mini and llama32-3b retain their counter-verified inertness proofs. The fix is scoped to over-cap sets.
 
 ## OPEN-HOLD conditions
 
@@ -50,3 +50,8 @@ Board and candidate match for each face:
 - Cloudy verifies this card before PR creation.
 - Cloudy re-runs four fetches at the exact PR head SHA: CI every check, tree scan, files at tip, and diff.
 - Cloudy calls the PR merge-ready only after those checks. The operator performs the merge.
+
+## R80 and R81 status
+
+- R80 is CONTESTED twice with no speed sentence and no third attempt. Cloudy's instrument fact is that per-arm spreads of 6.23 to 24.50 ms put the 20.26 ms screen at the tail of this face's distribution; a 12-process session trips it about once per six arms. This is not a doer failure.
+- R81 applies all eight packet corrections in the same branch. The audit card is evidence/p13-1218/cope-1220j.md. R79's 149 ms value stays out of the PR body until the operator answers the gate question.

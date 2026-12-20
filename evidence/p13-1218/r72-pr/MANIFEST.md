@@ -2,8 +2,10 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-fb2fac4142eba50b7037ae2d30fdaf22  cloudy-verdict-card.md
+418672dd81417007f1e585b2d5329dff  cloudy-verdict-card.md
+
+9a643b8e839669dee6562579bf4e6f9c  crash-populations.md
 
 bafa3c3b95a96ff58f3dd4471f2b896a  evidence-manifest-comment.md
 
-6e1afd2a3a859d7d8546e523275478fa  pr-body.md
+f76116284bf75feadd9acd8ad7f36c5d  pr-body.md

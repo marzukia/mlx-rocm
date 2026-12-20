@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R80 clean paired-session analyzer. No percentage is emitted."""
+
 import json
 import math
 import statistics
@@ -29,12 +30,24 @@ def load_run(root, round_no, arm, process):
     rc = int(rc_path.read_text().strip()) if rc_path.exists() else None
     log_path = root / f"phi4-mini-{arm}-r{round_no}-p{process}-run.log"
     log = log_path.read_text(errors="replace") if log_path.exists() else ""
-    return {"runid": runid, "round": round_no, "arm": arm, "process": process, "payload": payload, "rc": rc, "log": log}
+    return {
+        "runid": runid,
+        "round": round_no,
+        "arm": arm,
+        "process": process,
+        "payload": payload,
+        "rc": rc,
+        "log": log,
+    }
 
 
 def identity(payload):
     gate = payload.get("output_gate", {})
-    return {"tokens": gate.get("generated_token_ids"), "full_stream": gate.get("stream_sha"), "logits": gate.get("logits_sha256")}
+    return {
+        "tokens": gate.get("generated_token_ids"),
+        "full_stream": gate.get("stream_sha"),
+        "logits": gate.get("logits_sha256"),
+    }
 
 
 def common_errors(item):
@@ -70,7 +83,9 @@ def steady_walls(item):
     return {
         rep.get("rep"): rep.get("wall_ms")
         for rep in item["payload"].get("reps", [])
-        if not rep.get("cold") and not rep.get("error") and isinstance(rep.get("wall_ms"), (int, float))
+        if not rep.get("cold")
+        and not rep.get("error")
+        and isinstance(rep.get("wall_ms"), (int, float))
     }
 
 
@@ -91,14 +106,30 @@ def arm_stats(item):
 
 
 def matched_stats(items):
-    by_process = {f"r{item['round']}-p{item['process']}": steady_walls(item) for item in items}
+    by_process = {
+        f"r{item['round']}-p{item['process']}": steady_walls(item) for item in items
+    }
     if len(by_process) != 6:
-        return {"errors": [f"process_count={len(by_process)}"], "matched_positions": [], "position_means_ms": [], "matched_median_ms": None, "pooled_median_ms": None, "steady_n": 0}
+        return {
+            "errors": [f"process_count={len(by_process)}"],
+            "matched_positions": [],
+            "position_means_ms": [],
+            "matched_median_ms": None,
+            "pooled_median_ms": None,
+            "steady_n": 0,
+        }
     positions = sorted(set.intersection(*(set(walls) for walls in by_process.values())))
-    means = [statistics.mean(walls[rep] for walls in by_process.values()) for rep in positions]
+    means = [
+        statistics.mean(walls[rep] for walls in by_process.values())
+        for rep in positions
+    ]
     pooled = [wall for walls in by_process.values() for wall in walls.values()]
     return {
-        "errors": [] if positions == list(range(1, 10)) else [f"matched_positions={positions}"],
+        "errors": (
+            []
+            if positions == list(range(1, 10))
+            else [f"matched_positions={positions}"]
+        ),
         "matched_positions": positions,
         "position_means_ms": means,
         "matched_median_ms": statistics.median(means) if means else None,
@@ -112,14 +143,26 @@ def paired_stats(board_items, attention_items):
     board = matched_stats(board_items)
     attention = matched_stats(attention_items)
     if board["matched_median_ms"] is None or attention["matched_median_ms"] is None:
-        return {"errors": ["missing matched wall"], "board": board, "attention": attention}
+        return {
+            "errors": ["missing matched wall"],
+            "board": board,
+            "attention": attention,
+        }
     positions = board["matched_positions"]
     if positions != attention["matched_positions"] or positions != list(range(1, 10)):
-        return {"errors": ["matched position mismatch"], "board": board, "attention": attention}
+        return {
+            "errors": ["matched position mismatch"],
+            "board": board,
+            "attention": attention,
+        }
     board_means = board["position_means_ms"]
     attention_means = attention["position_means_ms"]
     delta_list = [a - b for a, b in zip(attention_means, board_means)]
-    sem_matched = statistics.stdev(delta_list) / math.sqrt(len(delta_list)) if len(delta_list) > 1 else None
+    sem_matched = (
+        statistics.stdev(delta_list) / math.sqrt(len(delta_list))
+        if len(delta_list) > 1
+        else None
+    )
     process_deltas = []
     for round_no in ROUNDS:
         for process in PROCESSES:
@@ -127,8 +170,14 @@ def paired_stats(board_items, attention_items):
             bvals = list(board["by_process"][key].values())
             avals = list(attention["by_process"][key].values())
             if bvals and avals:
-                process_deltas.append(statistics.median(avals) - statistics.median(bvals))
-    sem_pooled = statistics.stdev(process_deltas) / math.sqrt(len(process_deltas)) if len(process_deltas) > 1 else None
+                process_deltas.append(
+                    statistics.median(avals) - statistics.median(bvals)
+                )
+    sem_pooled = (
+        statistics.stdev(process_deltas) / math.sqrt(len(process_deltas))
+        if len(process_deltas) > 1
+        else None
+    )
     gain_matched = board["matched_median_ms"] - attention["matched_median_ms"]
     gain_pooled = board["pooled_median_ms"] - attention["pooled_median_ms"]
     return {
@@ -157,20 +206,53 @@ def session_metrics(root, label):
 
 
 def full(root, label):
-    items = {(round_no, arm, process): load_run(root, round_no, arm, process) for round_no in ROUNDS for arm in ARMS for process in PROCESSES}
+    items = {
+        (round_no, arm, process): load_run(root, round_no, arm, process)
+        for round_no in ROUNDS
+        for arm in ARMS
+        for process in PROCESSES
+    }
     stats = {key: arm_stats(item) for key, item in items.items()}
-    errors = [f"{key[1]}_r{key[0]}_p{key[2]}:{error}" for key, row in stats.items() for error in row["errors"]]
-    contested = [key for key, row in stats.items() if row["spread_ms"] is not None and row["spread_ms"] > SPREAD_LIMIT_MS]
-    board_items = [items[(round_no, "board", process)] for round_no in ROUNDS for process in PROCESSES]
-    attention_items = [items[(round_no, "attention", process)] for round_no in ROUNDS for process in PROCESSES]
+    errors = [
+        f"{key[1]}_r{key[0]}_p{key[2]}:{error}"
+        for key, row in stats.items()
+        for error in row["errors"]
+    ]
+    contested = [
+        key
+        for key, row in stats.items()
+        if row["spread_ms"] is not None and row["spread_ms"] > SPREAD_LIMIT_MS
+    ]
+    board_items = [
+        items[(round_no, "board", process)]
+        for round_no in ROUNDS
+        for process in PROCESSES
+    ]
+    attention_items = [
+        items[(round_no, "attention", process)]
+        for round_no in ROUNDS
+        for process in PROCESSES
+    ]
     paired = paired_stats(board_items, attention_items)
     errors.extend(paired.get("errors", []))
     board = paired.get("board", {})
     attention = paired.get("attention", {})
-    shape_pass = not board.get("errors") and board.get("matched_median_ms") is not None and board.get("pooled_median_ms") is not None
-    shape_pass = shape_pass and SHAPE_MIN_MS <= board["matched_median_ms"] <= SHAPE_MAX_MS
-    shape_pass = shape_pass and SHAPE_MIN_MS <= board["pooled_median_ms"] <= SHAPE_MAX_MS
-    if errors or len(stats) != 12 or any(row["steady_n"] != 9 for row in stats.values()):
+    shape_pass = (
+        not board.get("errors")
+        and board.get("matched_median_ms") is not None
+        and board.get("pooled_median_ms") is not None
+    )
+    shape_pass = (
+        shape_pass and SHAPE_MIN_MS <= board["matched_median_ms"] <= SHAPE_MAX_MS
+    )
+    shape_pass = (
+        shape_pass and SHAPE_MIN_MS <= board["pooled_median_ms"] <= SHAPE_MAX_MS
+    )
+    if (
+        errors
+        or len(stats) != 12
+        or any(row["steady_n"] != 9 for row in stats.values())
+    ):
         status = "R80_PARTIAL"
     elif contested:
         status = "R80_CONTESTED"
@@ -185,7 +267,12 @@ def full(root, label):
             status = "R80_PARTIAL"
         elif gain_m >= 3 and gain_p >= 3 and gain_m > 3 * sem_m and gain_p > 3 * sem_p:
             status = "R80_PRICED"
-        elif gain_m < 0 and gain_p < 0 and abs(gain_m) > 3 * sem_m and abs(gain_p) > 3 * sem_p:
+        elif (
+            gain_m < 0
+            and gain_p < 0
+            and abs(gain_m) > 3 * sem_m
+            and abs(gain_p) > 3 * sem_p
+        ):
             status = "R80_REGRESSION"
         else:
             status = "R80_UNRESOLVED"
@@ -205,19 +292,59 @@ def full(root, label):
             "board_matched_median_ms": board.get("matched_median_ms"),
         },
         "paired": paired,
-        "arms": {f"r{key[0]}-{key[1]}-p{key[2]}": {k: v for k, v in row.items() if k != "walls"} for key, row in stats.items()},
+        "arms": {
+            f"r{key[0]}-{key[1]}-p{key[2]}": {
+                k: v for k, v in row.items() if k != "walls"
+            }
+            for key, row in stats.items()
+        },
         "session": session_metrics(root, label),
-        "acceptance": {"processes": 12, "rounds": 3, "processes_per_arm_per_round": 2, "reps_per_process": 10, "cold_excluded": True, "spread_limit_ms": SPREAD_LIMIT_MS, "gain_sem_multiplier": 3, "minimum_gain_ms": 3},
+        "acceptance": {
+            "processes": 12,
+            "rounds": 3,
+            "processes_per_arm_per_round": 2,
+            "reps_per_process": 10,
+            "cold_excluded": True,
+            "spread_limit_ms": SPREAD_LIMIT_MS,
+            "gain_sem_multiplier": 3,
+            "minimum_gain_ms": 3,
+        },
     }
-    (root / f"{label}-results.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    lines = [f"# R80 clean paired-session terminal ({label})", "", f"STATUS: {status}.", f"SESSION: {result['session']}"]
+    (root / f"{label}-results.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
+    lines = [
+        f"# R80 clean paired-session terminal ({label})",
+        "",
+        f"STATUS: {status}.",
+        f"SESSION: {result['session']}",
+    ]
     lines.append(f"SHAPE: {result['shape_gate']}")
     for key, row in result["arms"].items():
-        lines.append(f"ARM {key} rc={row['rc']} spread_ms={row['spread_ms']} steady_n={row['steady_n']} wheel_md5={row['wheel_md5']} repo_head={row['repo_head']} identity={row['identity']} errors={row['errors']}")
+        lines.append(
+            f"ARM {key} rc={row['rc']} spread_ms={row['spread_ms']} steady_n={row['steady_n']} wheel_md5={row['wheel_md5']} repo_head={row['repo_head']} identity={row['identity']} errors={row['errors']}"
+        )
     lines.append(f"PAIRED: {json.dumps(paired, sort_keys=True)}")
-    lines.extend(["", f"WALL_SCORED={wall_scored}", "No percentage. No decode, PR, merge, answer-key, precision, anchor, or vLLM claim."])
+    lines.extend(
+        [
+            "",
+            f"WALL_SCORED={wall_scored}",
+            "No percentage. No decode, PR, merge, answer-key, precision, anchor, or vLLM claim.",
+        ]
+    )
     (root / f"{label}-terminal.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"status": status, "wall_scored": wall_scored, "errors": errors, "contested_runs": result["contested_runs"]}, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "wall_scored": wall_scored,
+                "errors": errors,
+                "contested_runs": result["contested_runs"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0 if wall_scored else 1
 
 
@@ -229,7 +356,15 @@ def main():
     try:
         return full(root, label)
     except Exception as exc:
-        print(json.dumps({"status": "ANALYZER_ERROR", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "ANALYZER_ERROR",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         return 1
 
 

@@ -4,7 +4,7 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-0e98dae5de021455b254249ad87b890a  ./MANIFEST.md
+f9247ef2a29872e79bae11f67cb2360b  ./MANIFEST.md
 
 ca3795e2396d29e416d2e9c3aac63a7e  ./RECORD-NOTES.md
 
@@ -132,7 +132,7 @@ a87613a2dd2623adc3ca7ebe4de93ef2  ./r80-results.json
 
 cfb35f419428d4347990ccf96323e2b7  ./r80-status.txt
 
-09647ddb7a23cbdfd3e4bedfe6bd2d15  ./r80_analyze.py
+67d1f5ffe85d06da8c448b7b5266595a  ./r80_analyze.py
 
 b65c72713a9d18544fdda766e61f0967  ./r80_run.sh
 
@@ -187,4 +187,3 @@ b3925aaf274acbcf017b137de3a19edb  ./results/r1-attention-p2.json
 8e8b9542ecc0c3442ab4a26cc8cd1ec1  ./session.log
 
 277d327c819c7b9c7796a54bfe96a23f  ./terminal.md
-

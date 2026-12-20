@@ -2,6 +2,8 @@
 
 STATUS: R79_GATE_PASS.
 SHAPE: status=SHAPE_PASS matched_median_ms=199.16664448101074 pooled_median_ms=155.35797248594463 band_ms=152.4-157.8
+SESSION_CONFLICT: R79-SESSION-DONE 2026-12-20T07:38:24Z gate_stop=1 reason=SHAPE_NON_GRADED elapsed_s=220; candidate-only resume at 2026-12-20T07:38:49Z; final R79_GATE_PASS wall_scored=True does not erase the stop line.
+SHAPE_TWO_STATISTICS: pooled_median_ms=155.35797248594463 is inside 152.4-157.8; matched_median_ms=199.16664448101074 is outside the band; spread_ms=120.36566704045981.
 ARM board_process1 rc=0 wheel_md5=7f741814096164ab1883328c11882965 repo_head=6312ad6caa61cd0ac3103a50b44f91c49a9c48e5 identity={'tokens': [976, 88835, 540, 52186, 382, 261, 9800, 3675], 'full_stream': 'adc48af7fc0a03dc', 'logits': 'db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4'} errors=[]
 ARM board_process2 rc=0 wheel_md5=7f741814096164ab1883328c11882965 repo_head=6312ad6caa61cd0ac3103a50b44f91c49a9c48e5 identity={'tokens': [976, 88835, 540, 52186, 382, 261, 9800, 3675], 'full_stream': 'adc48af7fc0a03dc', 'logits': 'db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4'} errors=[]
 ARM candidate_process1 rc=0 wheel_md5=6f67866e9dd1345dddc0412b82afd469 repo_head=ad68af9ff436161a419f2438e5823c3e5a9dc344 identity={'tokens': [976, 88835, 540, 52186, 382, 261, 9800, 3675], 'full_stream': 'adc48af7fc0a03dc', 'logits': 'db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4'} errors=[]

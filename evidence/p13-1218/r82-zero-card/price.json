@@ -1,0 +1,21 @@
+{
+  "status": "R82_ZERO_CARD_READ",
+  "flops_per_rep_tflops": 6.128312254464,
+  "current_matrix_rate_tflops_per_s": 66.77381410637882,
+  "reference_band_tflops_per_s": [77.0, 87.0],
+  "rate_gap_tflops_per_s": [10.226185893621178, 20.226185893621178],
+  "current_matrix_wall_ms": 91.77773450000001,
+  "fix_wall_ms": 154.780886,
+  "gap_to_80_line_ms": 27.557746947164688,
+  "reference_wall_ms": [79.5884708371948, 70.44037074096553],
+  "saving_ms": [12.189263662805203, 21.337363759034474],
+  "saving_percent_of_fix_wall": [7.875173723198098, 13.78552889213625],
+  "residual_gap_ms": [15.368483284359485, 6.220383188130214],
+  "denominators": {
+    "rate": "TFLOP per rep divided by TFLOP per second; multiplied by 1000 for milliseconds",
+    "wall": "current matrix median wall, not the full fix wall",
+    "percent": "saving milliseconds divided by the 154.780886 ms fix wall"
+  },
+  "card_minutes_for_cheapest_prediction_test": 1,
+  "prediction": "One existing-wheel warm run with MLX_ROCM_WMMA_QMM=0 moves matrix wall to <=79.5884708371948 ms and rate into 77-87 TFLOP/s if algorithm selection is dominant; no movement rejects selection alone."
+}

@@ -4,7 +4,7 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-5cb5aa5a91307b8f3d3124ee55e30484  ./MANIFEST.md
+701abfff991bd9ae7834f8b8e89d8765  ./MANIFEST.md
 
 e1cf3fe21d9d47c54a62e846f86cdfff  ./SCRUB-PRE.md
 
@@ -88,7 +88,7 @@ eb8a3bb5957f4917b0daa9c862693a09  ./session.start.epoch
 
 1e7a2770132075426c31064b176d41aa  ./shape-control.json
 
-2915401064a778dc67b40b431e31b2a1  ./terminal.md
+c6bdfeed1d89ee7b40f4f4abf1f70e9d  ./terminal.md
 
 13d8813ad1e72ef606e8eedd65d7cc7a  ./venv.log
 
