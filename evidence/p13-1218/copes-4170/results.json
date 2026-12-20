@@ -1,0 +1,1610 @@
+{
+  "machine_time": [
+    {
+      "conflict": false,
+      "done": "2026-12-20T07:16:42Z",
+      "dry_arms": 5,
+      "kind": "measured session",
+      "machine_time_basis": "logged elapsed_s; session window agrees",
+      "machine_time_s": 58,
+      "measured_arms": 10,
+      "round": "R77",
+      "session_window_s": 58,
+      "source": "evidence/p13-1218/r77-attempt1/session.log",
+      "start": "2026-12-20T07:15:44Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T07:34:30Z",
+      "dry_arms": 0,
+      "kind": "build window",
+      "machine_time_basis": "build window",
+      "machine_time_s": 7,
+      "measured_arms": 0,
+      "round": "R79",
+      "session_window_s": 7,
+      "source": "evidence/p13-1218/r79-attempt1/session.log",
+      "start": "2026-12-20T07:34:23Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T07:37:43Z",
+      "dry_arms": 0,
+      "kind": "build window",
+      "machine_time_basis": "build window",
+      "machine_time_s": 179,
+      "measured_arms": 0,
+      "round": "R79",
+      "session_window_s": 179,
+      "source": "evidence/p13-1218/r79-attempt1/session.log",
+      "start": "2026-12-20T07:34:44Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T07:37:50Z",
+      "dry_arms": 1,
+      "kind": "dry/preflight session",
+      "machine_time_basis": "session window; no timed-loop elapsed field",
+      "machine_time_s": 0,
+      "measured_arms": 0,
+      "round": "R79",
+      "session_window_s": 0,
+      "source": "evidence/p13-1218/r79-attempt1/session.log",
+      "start": "2026-12-20T07:37:50Z"
+    },
+    {
+      "conflict": true,
+      "done": "2026-12-20T07:38:24Z",
+      "dry_arms": 2,
+      "kind": "measured session",
+      "machine_time_basis": "logged timed-loop elapsed_s",
+      "machine_time_s": 220,
+      "measured_arms": 2,
+      "round": "R79",
+      "session_window_s": 20,
+      "source": "evidence/p13-1218/r79-attempt1/session.log",
+      "start": "2026-12-20T07:38:04Z"
+    },
+    {
+      "conflict": true,
+      "done": "2026-12-20T07:39:01Z",
+      "dry_arms": 0,
+      "kind": "measured session",
+      "machine_time_basis": "logged timed-loop elapsed_s",
+      "machine_time_s": 257,
+      "measured_arms": 2,
+      "round": "R79",
+      "session_window_s": 12,
+      "source": "evidence/p13-1218/r79-attempt1/session.log",
+      "start": "2026-12-20T07:38:49Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T08:02:40Z",
+      "dry_arms": 2,
+      "kind": "measured session attempt1",
+      "machine_time_basis": "logged machine_time_s; session window agrees",
+      "machine_time_s": 66,
+      "measured_arms": 12,
+      "round": "R80",
+      "session_window_s": 66,
+      "source": "evidence/p13-1218/r80-attempt1/session.log",
+      "start": "2026-12-20T08:01:34Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T08:03:46Z",
+      "dry_arms": 2,
+      "kind": "measured session attempt2",
+      "machine_time_basis": "logged machine_time_s; session window agrees",
+      "machine_time_s": 66,
+      "measured_arms": 12,
+      "round": "R80",
+      "session_window_s": 66,
+      "source": "evidence/p13-1218/r80-attempt1/session.log",
+      "start": "2026-12-20T08:02:40Z"
+    },
+    {
+      "conflict": false,
+      "done": "2026-12-20T08:27:02Z",
+      "dry_arms": 2,
+      "kind": "measured session",
+      "machine_time_basis": "logged machine_time_s; session window agrees",
+      "machine_time_s": 22,
+      "measured_arms": 2,
+      "round": "R83",
+      "session_window_s": 22,
+      "source": "evidence/p13-1218/r83-attempt1/session.log",
+      "start": "2026-12-20T08:26:40Z"
+    }
+  ],
+  "r85_provenance": {
+    "banks": [
+      {
+        "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
+        "arm_stamps": [
+          {
+            "arm": "978",
+            "cache_state_label": "PATH_WARM",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 978
+          },
+          {
+            "arm": "610",
+            "cache_state_label": "PATH_WARM",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 610
+          },
+          {
+            "arm": "420",
+            "cache_state_label": "PATH_COLD",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 420
+          },
+          {
+            "arm": "366",
+            "cache_state_label": "PATH_COLD",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 366
+          }
+        ],
+        "csv": "evidence/p13-1218/r33a1/profile_kernel_trace.csv",
+        "matmul_rows": [
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 86.45070994050758,
+            "shape": [
+              3072,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 77.83396696423029,
+            "shape": [
+              3072,
+              609,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 78.9284085512129,
+            "shape": [
+              3072,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 74.4115103637008,
+            "shape": [
+              3072,
+              977,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 91.10618038451715,
+            "shape": [
+              5120,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 95.64101220062298,
+            "shape": [
+              5120,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 86.06512602039511,
+            "shape": [
+              16384,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 80.95068408283151,
+            "shape": [
+              16384,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 10.784184113063633,
+            "shape": [
+              3072,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 10.582922138365278,
+            "shape": [
+              3072,
+              365,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 11.674492551878421,
+            "shape": [
+              3072,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 11.763074187265584,
+            "shape": [
+              3072,
+              419,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 10.341241736979237,
+            "shape": [
+              5120,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 12.17329028473574,
+            "shape": [
+              5120,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 13.613224234150474,
+            "shape": [
+              16384,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 12.617496684856917,
+            "shape": [
+              16384,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "qmv_wide_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "QUANTIZED_DECODE_QMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "gemv_single_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "DECODE_GEMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          }
+        ],
+        "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
+        "pre_rollback": true,
+        "prompt_token_basis": "recorded arm N values; no separate prompt_tokens field",
+        "prompt_token_counts": [
+          366,
+          420,
+          610,
+          978
+        ],
+        "repo_head": "94043d56478fba55464d2645d5f76d5f87f68bd4",
+        "repo_head_basis": "timestamp-bound registered-probe/finalization commits; no repo_head field in the tracked payload",
+        "shape_list": [
+          [
+            3072,
+            609,
+            3072
+          ],
+          [
+            3072,
+            609,
+            8192
+          ],
+          [
+            3072,
+            977,
+            3072
+          ],
+          [
+            3072,
+            977,
+            8192
+          ],
+          [
+            5120,
+            609,
+            3072
+          ],
+          [
+            5120,
+            977,
+            3072
+          ],
+          [
+            16384,
+            609,
+            3072
+          ],
+          [
+            16384,
+            977,
+            3072
+          ],
+          [
+            3072,
+            365,
+            3072
+          ],
+          [
+            3072,
+            365,
+            8192
+          ],
+          [
+            3072,
+            419,
+            3072
+          ],
+          [
+            3072,
+            419,
+            8192
+          ],
+          [
+            5120,
+            365,
+            3072
+          ],
+          [
+            5120,
+            419,
+            3072
+          ],
+          [
+            16384,
+            365,
+            3072
+          ],
+          [
+            16384,
+            419,
+            3072
+          ],
+          "NOT_RECORDED"
+        ],
+        "trace_set": "r33a1",
+        "wheel_md5": "7f741814096164ab1883328c11882965"
+      },
+      {
+        "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
+        "arm_stamps": [
+          {
+            "arm": "978",
+            "cache_state_label": "PATH_WARM",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 978
+          },
+          {
+            "arm": "610",
+            "cache_state_label": "PATH_WARM",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 610
+          },
+          {
+            "arm": "420",
+            "cache_state_label": "PATH_COLD",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 420
+          },
+          {
+            "arm": "366",
+            "cache_state_label": "PATH_COLD",
+            "prompt_token_basis": "recorded arm N; no separate prompt_tokens field",
+            "prompt_token_count": 366
+          }
+        ],
+        "csv": "evidence/p13-1218/r33a2/profile_kernel_trace.csv",
+        "matmul_rows": [
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 86.51557239039926,
+            "shape": [
+              3072,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 77.92499832535393,
+            "shape": [
+              3072,
+              609,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 89.44549366036303,
+            "shape": [
+              3072,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 72.6833973728845,
+            "shape": [
+              3072,
+              977,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 91.08484464694563,
+            "shape": [
+              5120,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 93.84095007291619,
+            "shape": [
+              5120,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_1_SELECTION_OR_STAGING",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 85.71692660251291,
+            "shape": [
+              16384,
+              609,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "PATH_WARM",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 93.78549005522592,
+            "shape": [
+              16384,
+              977,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 10.873151501777862,
+            "shape": [
+              3072,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 10.6622083052002,
+            "shape": [
+              3072,
+              365,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 11.767332885377028,
+            "shape": [
+              3072,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 11.830280175347852,
+            "shape": [
+              3072,
+              419,
+              8192
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 12.814534044574833,
+            "shape": [
+              5120,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 12.264338490095382,
+            "shape": [
+              5120,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 13.704235784981794,
+            "shape": [
+              16384,
+              365,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "PATH_COLD",
+            "family": "qmm_wmma_dense",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FUSED_QUANTIZED_WMMA",
+            "rate_tflops_per_s": 13.476293312369274,
+            "shape": [
+              16384,
+              419,
+              3072
+            ],
+            "shape_basis": "phi4 shape template generalized to arm N-1; scrubbed log contains only the N=977 decision set"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "qmv_wide_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "QUANTIZED_DECODE_QMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "gemv_single_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "DECODE_GEMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          }
+        ],
+        "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
+        "pre_rollback": true,
+        "prompt_token_basis": "recorded arm N values; no separate prompt_tokens field",
+        "prompt_token_counts": [
+          366,
+          420,
+          610,
+          978
+        ],
+        "repo_head": "c2102e7b5db0ff3d6c08c4b643e4456b57db7dcd",
+        "repo_head_basis": "timestamp-bound registered-probe/finalization commits; no repo_head field in the tracked payload",
+        "shape_list": [
+          [
+            3072,
+            609,
+            3072
+          ],
+          [
+            3072,
+            609,
+            8192
+          ],
+          [
+            3072,
+            977,
+            3072
+          ],
+          [
+            3072,
+            977,
+            8192
+          ],
+          [
+            5120,
+            609,
+            3072
+          ],
+          [
+            5120,
+            977,
+            3072
+          ],
+          [
+            16384,
+            609,
+            3072
+          ],
+          [
+            16384,
+            977,
+            3072
+          ],
+          [
+            3072,
+            365,
+            3072
+          ],
+          [
+            3072,
+            365,
+            8192
+          ],
+          [
+            3072,
+            419,
+            3072
+          ],
+          [
+            3072,
+            419,
+            8192
+          ],
+          [
+            5120,
+            365,
+            3072
+          ],
+          [
+            5120,
+            419,
+            3072
+          ],
+          [
+            16384,
+            365,
+            3072
+          ],
+          [
+            16384,
+            419,
+            3072
+          ],
+          "NOT_RECORDED"
+        ],
+        "trace_set": "r33a2",
+        "wheel_md5": "7f741814096164ab1883328c11882965"
+      },
+      {
+        "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
+        "arm_stamps": [
+          {
+            "arm": "r55-phi4",
+            "cache_state_label": "see matmul rows",
+            "prompt_token_basis": "raw profile payload prompt_tokens",
+            "prompt_token_count": 978
+          }
+        ],
+        "csv": "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv",
+        "matmul_rows": [
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "WARM_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 91.72399905645102,
+            "shape": [
+              3072,
+              977,
+              3072
+            ],
+            "shape_basis": "exact per-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "MECHANISM_2_PACKED_ROWS",
+            "cache_state_label": "WARM_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 72.24436952599828,
+            "shape": [
+              3072,
+              977,
+              8192
+            ],
+            "shape_basis": "exact per-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "WARM_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 97.6011818505313,
+            "shape": [
+              5120,
+              977,
+              3072
+            ],
+            "shape_basis": "exact per-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "WARM_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "HIPBLASLT_BF16_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 99.16090226984845,
+            "shape": [
+              16384,
+              977,
+              3072
+            ],
+            "shape_basis": "exact per-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "qmv_wide_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "QUANTIZED_DECODE_QMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "gemv_single_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "DECODE_GEMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          }
+        ],
+        "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
+        "pre_rollback": true,
+        "prompt_token_basis": "raw profile payload prompt_tokens",
+        "prompt_token_counts": [
+          978
+        ],
+        "repo_head": "d3a97051a34be597917e078ae1734c7ae816497e",
+        "repo_head_basis": null,
+        "shape_list": [
+          [
+            3072,
+            977,
+            3072
+          ],
+          [
+            3072,
+            977,
+            8192
+          ],
+          [
+            5120,
+            977,
+            3072
+          ],
+          [
+            16384,
+            977,
+            3072
+          ],
+          "NOT_RECORDED"
+        ],
+        "trace_set": "r55-phi4",
+        "wheel_md5": "7f741814096164ab1883328c11882965"
+      },
+      {
+        "adjudication_scope": "provenance stamps only; Cloudy's R85 ruling remains pending",
+        "arm_stamps": [
+          {
+            "arm": "r55b-mistral",
+            "cache_state_label": "see matmul rows",
+            "prompt_token_basis": "raw profile payload prompt_tokens",
+            "prompt_token_count": 1079
+          }
+        ],
+        "csv": "evidence/p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_kernel_trace.csv",
+        "matmul_rows": [
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "CHURNED_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 91.61684922372602,
+            "shape": [
+              1024,
+              1078,
+              4096
+            ],
+            "shape_basis": "exact valid-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "CHURNED_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 90.57148276984664,
+            "shape": [
+              4096,
+              1078,
+              4096
+            ],
+            "shape_basis": "exact valid-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "CHURNED_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 108.37635929340628,
+            "shape": [
+              4096,
+              1078,
+              14336
+            ],
+            "shape_basis": "exact valid-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "ABOVE_REFERENCE_BAND",
+            "cache_state_label": "CHURNED_QUANTIZED",
+            "family": "cijk_dequant_rocblas",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "FP16_DEQUANT_ROCBLAS_DENSE_SUBSTITUTE",
+            "rate_tflops_per_s": 108.32460940688118,
+            "shape": [
+              14336,
+              1078,
+              4096
+            ],
+            "shape_basis": "exact valid-rep [gemm-decide] shape set in the tracked profile log"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "qmv_wide_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "QUANTIZED_DECODE_QMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          },
+          {
+            "branch": "NOT_EVALUABLE_SHAPE_NOT_RECORDED",
+            "cache_state_label": "DECODE",
+            "family": "gemv_single_decode",
+            "graded_warm_quantized_path": false,
+            "multiply_class": "DECODE_GEMV",
+            "rate_tflops_per_s": null,
+            "shape": "NOT_RECORDED",
+            "shape_basis": "decode shape is not recorded in the tracked CSV or decision log; no rate claimed"
+          }
+        ],
+        "multiply_class_basis": "tracked kernel names and qmm.hip packed-weight WMMA versus dequant+rocBLAS source; cache-state labels are not multiply labels",
+        "pre_rollback": true,
+        "prompt_token_basis": "raw profile payload prompt_tokens",
+        "prompt_token_counts": [
+          1079
+        ],
+        "repo_head": "d3a97051a34be597917e078ae1734c7ae816497e",
+        "repo_head_basis": null,
+        "shape_list": [
+          [
+            1024,
+            1078,
+            4096
+          ],
+          [
+            4096,
+            1078,
+            4096
+          ],
+          [
+            4096,
+            1078,
+            14336
+          ],
+          [
+            14336,
+            1078,
+            4096
+          ],
+          "NOT_RECORDED"
+        ],
+        "trace_set": "r55b-mistral",
+        "wheel_md5": "7f741814096164ab1883328c11882965"
+      }
+    ],
+    "status": "R85_PROVENANCE_STAMPS_ONLY"
+  },
+  "r86": {
+    "attempts": [
+      {
+        "all_arms": {
+          "selected_processes": {
+            "attention": 6,
+            "board": 6
+          },
+          "statistics": {
+            "median_of_process_medians": {
+              "attention_ms": 150.9547915775329,
+              "attention_process_count": 6,
+              "board_ms": 153.77366240136325,
+              "board_process_count": 6,
+              "gain_ms": 2.818870823830366,
+              "paired_deltas_ms": [
+                3.2269908115267754,
+                3.737666178494692,
+                3.4049469977617264,
+                1.7395131289958954,
+                2.5646339636296034,
+                3.0608847737312317
+              ],
+              "paired_process_count": 6,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.29040199888516605
+            },
+            "pooled_median": {
+              "attention_ms": 150.67916549742222,
+              "attention_process_count": 6,
+              "board_ms": 153.41080713551491,
+              "board_process_count": 6,
+              "gain_ms": 2.7316416380926967,
+              "paired_deltas_ms": [
+                3.2269908115267754,
+                3.737666178494692,
+                3.4049469977617264,
+                1.7395131289958954,
+                2.5646339636296034,
+                3.0608847737312317
+              ],
+              "paired_process_count": 6,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.29040199888516605
+            }
+          }
+        },
+        "analysis_label": "POST_HOC_ZERO_CARD_REANALYSIS",
+        "arm_count": 12,
+        "excluded": {
+          "selected_processes": {
+            "attention": 6,
+            "board": 5
+          },
+          "statistics": {
+            "median_of_process_medians": {
+              "attention_ms": 150.9547915775329,
+              "attention_process_count": 6,
+              "board_ms": 153.29905389808118,
+              "board_process_count": 5,
+              "gain_ms": 2.344262320548296,
+              "paired_deltas_ms": [
+                3.737666178494692,
+                3.4049469977617264,
+                1.7395131289958954,
+                2.5646339636296034,
+                3.0608847737312317
+              ],
+              "paired_process_count": 5,
+              "paired_process_keys": [
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.34940867722120234
+            },
+            "pooled_median": {
+              "attention_ms": 150.67916549742222,
+              "attention_process_count": 6,
+              "board_ms": 153.37527100928128,
+              "board_process_count": 5,
+              "gain_ms": 2.6961055118590593,
+              "paired_deltas_ms": [
+                3.737666178494692,
+                3.4049469977617264,
+                1.7395131289958954,
+                2.5646339636296034,
+                3.0608847737312317
+              ],
+              "paired_process_count": 5,
+              "paired_process_keys": [
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.34940867722120234
+            }
+          }
+        },
+        "excluded_arms": [
+          {
+            "runid": "r1-board-p1",
+            "steady_spread_ms": 22.324485704302788
+          }
+        ],
+        "label": "attempt1",
+        "original_status": "R80_CONTESTED",
+        "original_wall_scored": false,
+        "required_gain_figures": {
+          "all_arms_pooled_median_gain_ms": 2.7316416380926967,
+          "all_arms_pooled_median_paired_sem_ms": 0.29040199888516605,
+          "excluded_medians_of_process_medians_gain_ms": 2.344262320548296,
+          "excluded_medians_of_process_medians_paired_sem_ms": 0.34940867722120234
+        },
+        "source": "evidence/p13-1218/r80-attempt1/attempt1-original/attempt1-results.json",
+        "source_md5": "83e09f48ebb56b62a8ab16997bec49b6"
+      },
+      {
+        "all_arms": {
+          "selected_processes": {
+            "attention": 6,
+            "board": 6
+          },
+          "statistics": {
+            "median_of_process_medians": {
+              "attention_ms": 152.84712496213615,
+              "attention_process_count": 6,
+              "board_ms": 155.14803095720708,
+              "board_process_count": 6,
+              "gain_ms": 2.3009059950709343,
+              "paired_deltas_ms": [
+                3.2519958913326263,
+                3.5392430145293474,
+                1.8416051752865314,
+                2.5203521363437176,
+                2.1597498562186956,
+                1.8575380090624094
+              ],
+              "paired_process_count": 6,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.2945677766692117
+            },
+            "pooled_median": {
+              "attention_ms": 152.81544043682516,
+              "attention_process_count": 6,
+              "board_ms": 155.053666443564,
+              "board_process_count": 6,
+              "gain_ms": 2.2382260067388415,
+              "paired_deltas_ms": [
+                3.2519958913326263,
+                3.5392430145293474,
+                1.8416051752865314,
+                2.5203521363437176,
+                2.1597498562186956,
+                1.8575380090624094
+              ],
+              "paired_process_count": 6,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1",
+                "r3-p2"
+              ],
+              "paired_process_median_sem_ms": 0.2945677766692117
+            }
+          }
+        },
+        "analysis_label": "POST_HOC_ZERO_CARD_REANALYSIS",
+        "arm_count": 12,
+        "excluded": {
+          "selected_processes": {
+            "attention": 5,
+            "board": 6
+          },
+          "statistics": {
+            "median_of_process_medians": {
+              "attention_ms": 152.787528000772,
+              "attention_process_count": 5,
+              "board_ms": 155.14803095720708,
+              "board_process_count": 6,
+              "gain_ms": 2.3605029564350843,
+              "paired_deltas_ms": [
+                3.2519958913326263,
+                3.5392430145293474,
+                1.8416051752865314,
+                2.5203521363437176,
+                2.1597498562186956
+              ],
+              "paired_process_count": 5,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1"
+              ],
+              "paired_process_median_sem_ms": 0.3211709603220088
+            },
+            "pooled_median": {
+              "attention_ms": 152.80363894999027,
+              "attention_process_count": 5,
+              "board_ms": 155.053666443564,
+              "board_process_count": 6,
+              "gain_ms": 2.2500274935737252,
+              "paired_deltas_ms": [
+                3.2519958913326263,
+                3.5392430145293474,
+                1.8416051752865314,
+                2.5203521363437176,
+                2.1597498562186956
+              ],
+              "paired_process_count": 5,
+              "paired_process_keys": [
+                "r1-p1",
+                "r1-p2",
+                "r2-p1",
+                "r2-p2",
+                "r3-p1"
+              ],
+              "paired_process_median_sem_ms": 0.3211709603220088
+            }
+          }
+        },
+        "excluded_arms": [
+          {
+            "runid": "r3-attention-p2",
+            "steady_spread_ms": 24.50307086110115
+          }
+        ],
+        "label": "attempt2",
+        "original_status": "R80_CONTESTED",
+        "original_wall_scored": false,
+        "required_gain_figures": {
+          "all_arms_pooled_median_gain_ms": 2.2382260067388415,
+          "all_arms_pooled_median_paired_sem_ms": 0.2945677766692117,
+          "excluded_medians_of_process_medians_gain_ms": 2.3605029564350843,
+          "excluded_medians_of_process_medians_paired_sem_ms": 0.3211709603220088
+        },
+        "source": "evidence/p13-1218/r80-attempt1/attempt2-results.json",
+        "source_md5": "a87613a2dd2623adc3ca7ebe4de93ef2"
+      }
+    ],
+    "instrument_distribution": {
+      "arm_count": 24,
+      "corrected_rate": "one per twelve",
+      "expected_trips_per_12_arm_session": 1.0,
+      "observed_trip_rate_per_arm": 0.08333333333333333,
+      "previous_rate": "one per six",
+      "spread_limit_ms": 20.26,
+      "spread_max_ms": 24.50307086110115,
+      "spread_min_ms": 6.230075843632221,
+      "trip_count": 2
+    }
+  },
+  "statistic_corrections": {
+    "packet_rows": [
+      {
+        "arm": "fixed_candidate",
+        "face": "mistral-7b",
+        "mean_over_matched_positions_ms": 273.36047417742924,
+        "median_of_position_means_ms": 272.2390430280939,
+        "pooled_median_ms": 272.8040525689721,
+        "position_mean_spread_ms": 9.716319269500673,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 272.2390430280939,
+        "source": "evidence/p13-1218/r72-g5-attempt2/g5-results.json"
+      },
+      {
+        "arm": "fixed_candidate",
+        "face": "llama31-8b",
+        "mean_over_matched_positions_ms": 253.8354442998146,
+        "median_of_position_means_ms": 255.00645046122372,
+        "pooled_median_ms": 253.9664370706305,
+        "position_mean_spread_ms": 7.214773911982775,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 255.00645046122372,
+        "source": "evidence/p13-1218/r72-g5-attempt2/g5-results.json"
+      },
+      {
+        "arm": "fixed_candidate",
+        "face": "phi4-mini",
+        "mean_over_matched_positions_ms": 156.3926241878006,
+        "median_of_position_means_ms": 156.04524000082165,
+        "pooled_median_ms": 154.78088601958007,
+        "position_mean_spread_ms": 14.716189005412161,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 156.04524000082165,
+        "source": "evidence/p13-1218/r72-g5-attempt2/g5-results.json"
+      },
+      {
+        "arm": "candidate",
+        "face": "gemma-4-e4b",
+        "mean_over_matched_positions_ms": 183.7972494928787,
+        "median_of_position_means_ms": 183.50716354325414,
+        "pooled_median_ms": 183.82175348233432,
+        "position_mean_spread_ms": 2.537052961997688,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 183.50716354325414,
+        "source": "evidence/p13-1218/r77-attempt1/r77-results.json"
+      },
+      {
+        "arm": "candidate",
+        "face": "nemotron-e4b",
+        "mean_over_matched_positions_ms": 193.0884022731334,
+        "median_of_position_means_ms": 184.08177595119923,
+        "pooled_median_ms": 183.87610698118806,
+        "position_mean_spread_ms": 52.500665886327624,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 184.08177595119923,
+        "source": "evidence/p13-1218/r77-attempt1/r77-results.json"
+      },
+      {
+        "arm": "candidate",
+        "face": "qwen35-4b",
+        "mean_over_matched_positions_ms": 262.7878036841543,
+        "median_of_position_means_ms": 262.5385309802368,
+        "pooled_median_ms": 262.78350001666695,
+        "position_mean_spread_ms": 4.007620387710631,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 262.5385309802368,
+        "source": "evidence/p13-1218/r77-attempt1/r77-results.json"
+      },
+      {
+        "arm": "candidate",
+        "face": "llama32-3b",
+        "mean_over_matched_positions_ms": 125.656797679969,
+        "median_of_position_means_ms": 127.4285449180752,
+        "pooled_median_ms": 127.2555774776265,
+        "position_mean_spread_ms": 7.438146509230137,
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "previous_packet_position_median_ms": 127.4285449180752,
+        "source": "evidence/p13-1218/r77-attempt1/r77-results.json"
+      }
+    ],
+    "r79_pair": {
+      "arms": {
+        "attention": {
+          "mean_over_matched_positions_ms": 152.54522867811224,
+          "median_of_position_means_ms": 149.55748710781336,
+          "median_position": 9,
+          "pooled_median_ms": 149.16920044925064,
+          "position_mean_spread_ms": 36.560669424943626,
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "process_count": 2,
+          "steady_rep_count": 18
+        },
+        "board": {
+          "mean_over_matched_positions_ms": 194.35819529462606,
+          "median_of_position_means_ms": 199.16664448101074,
+          "median_position": 7,
+          "pooled_median_ms": 155.35797248594463,
+          "position_mean_spread_ms": 120.36566704045981,
+          "positions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "process_count": 2,
+          "steady_rep_count": 18
+        }
+      },
+      "definition": "mean over matched positions, both arms, positions listed; paired SEM over the 18 per-rep deltas",
+      "paired_delta_ms": -41.812966616513826,
+      "paired_steady_rep_count": 18,
+      "paired_steady_rep_sem_ms": 16.07550865231472,
+      "positions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sem_over_nine_position_mean_deltas_ms": 13.377089640627773,
+      "source": "evidence/p13-1218/r79-attempt1 raw per-process JSON"
+    }
+  },
+  "status": "COPES_4170_FILE_ONLY_CORRECTIONS"
+}

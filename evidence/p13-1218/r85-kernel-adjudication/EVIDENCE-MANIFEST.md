@@ -2,8 +2,10 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-2e090a1c47f6735987d47cc90bca8a89  ./r85_analyze.py
-
-953261c2fbda9d279db1d71d4ea5e393  ./terminal.md
+08f33997184a3f6bdd3375da7fb00d31  ./MANIFEST.md
 
 5d8b473b0a74bef3f29f80e1efcc391c  ./kernel-adjudication.json
+
+43f120a69708121144a1b0282c9c6545  ./r85_analyze.py
+
+2b1179306b00c62629c60a9a4d4332de  ./terminal.md

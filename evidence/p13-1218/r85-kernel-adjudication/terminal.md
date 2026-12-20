@@ -100,3 +100,5 @@ CAVEAT: all quoted trace sets are pre-rollback. Wheel md5 and repo head are stam
 WINNING_BRANCH: MECHANISM_1_SELECTION_OR_STAGING. Per-kernel branch rows above are authoritative; no blended average substitutes for them.
 CHEAPEST_TEST: one existing-wheel paired selection test at phi4-mini N=978 using the R38D controls: default warm arm and MLX_ROCM_QMM_DEQUANT_GEMM=0 plus MLX_ROCM_WMMA_QMM=0 QMV arm, 10 reps with cold excluded and one default control in the same session. Identity digest leg is mandatory; any move voids the arm and no automatic re-run follows. No build; budget 1 card minute.
 PR remains closed and the PR packet is unchanged this round.
+
+COPES-CHECK 4170 PROVENANCE ADDENDUM: per-trace wheel, repo-head, token, shape, cache-state, and multiply-class stamps are banked in evidence/p13-1218/copes-4170/results.json. The original PATH_WARM, WARM_QUANTIZED, and CHURNED_QUANTIZED labels are cache-state labels, not multiply labels. The tracked kernel names and qmm.hip source distinguish packed-weight qmm_wmma_dense quantized WMMA from dequant-plus-rocBLAS Cijk dense substitutes. This addendum supplies provenance only and asserts no new R85 verdict.

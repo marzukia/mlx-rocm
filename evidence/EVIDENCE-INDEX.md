@@ -101,12 +101,14 @@ r72-g3-attempt3 | files=115 | nested_md5=b42092b61db5146e70e68852703ffd5d
 r72-g4-attempt1 | files=75 | nested_md5=634cc50bb3a70ad4f63d9b755d3329e4
 r72-g4-correction | files=10 | nested_md5=4f900345bb0eab945f1bcbb162169932
 r72-g5-attempt2 | files=80 | nested_md5=ff22a996e096d698cb9d3bd9ddca31b3
-r72-pr | files=7 | nested_md5=9ca8cf29c4855254d0221018b447f3b8
+r72-pr | files=7 | nested_md5=bfd13c1088b1acd4f8cb6fd2cbd3125b
 r77-attempt1 | files=62 | nested_md5=ee559fe50893a72f6bd877e11d30d8b5
 r76-zero-card | files=6 | nested_md5=00308f230eeab0b382456d43df337472
-r79-attempt1 | files=47 | nested_md5=3b398b8b1488e26fa638acc01ef450cc
+r79-attempt1 | files=47 | nested_md5=03c2e512d238850c6914a783bcb00c96
 r78-addendum | files=6 | nested_md5=b1b1092280cff0132bb32415a589604e
 r80-attempt1 | files=93 | nested_md5=c018a29b7f66da6befde410c03eea478
 r82-zero-card | files=4 | nested_md5=f4ba617319d46320deb5beba071239d0
 r84-profiler-mechanism | files=4 | nested_md5=a59f0915ce98870146024d4c66f6ad56
-r85-kernel-adjudication | files=5 | nested_md5=5421f4658880c7f3b9059f98bfee6ce6
+r85-kernel-adjudication | files=5 | nested_md5=b452cbade4933c611d24822f9cfc159e
+r83-attempt1 | files=32 | nested_md5=cd5f94ea950bb4594a0d6725e24b4dcb
+copes-4170 | files=5 | nested_md5=f3bc317c8b1052a08f8ce037add39f3f
