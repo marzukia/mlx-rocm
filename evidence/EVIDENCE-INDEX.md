@@ -87,4 +87,5 @@ r73-rollback-verification | files=8 | nested_md5=4e1b6f6f448661c66c1f5eb2341bb2f
 r73b-board-equivalent | files=72 | nested_md5=ff04d663fe8ecec422afea57dd1c5834
 r73c-paired-session | files=77 | nested_md5=333501c1767d02f1d521cb125b29aaf1
 r74-candidate-build | files=36 | nested_md5=24e68c5c47ca4f2945649912222004f3
+r74b-candidate-build | files=25 | nested_md5=2dcd83a6cee20f034e4048df9e88cefb
 r75-confirmation | files=13 | nested_md5=8552f1a4dc9c89ac618f812998895f32

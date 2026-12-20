@@ -146,6 +146,56 @@ a7fddec27a0293b93a9e281f5e60c025  ./p13-1218/r72-reauthor-spec/MANIFEST.md
 
 1b2dcaba234484b152d9b82aa54a6102  ./p13-1218/r72-reauthor-spec/spec.md
 
+2dcd83a6cee20f034e4048df9e88cefb  ./p13-1218/r74b-candidate-build/EVIDENCE-MANIFEST.md
+
+e32c8fd702b38de581b01a4c0da649c0  ./p13-1218/r74b-candidate-build/MANIFEST.md
+
+b9826c9a4c29c742265d250f70d752f7  ./p13-1218/r74b-candidate-build/candidate-build.log
+
+38f51267d5f14bb277ac209a280e69cd  ./p13-1218/r74b-candidate-build/driver.log
+
+8c9fec26b8ca4f0d2218ac7941bbe422  ./p13-1218/r74b-candidate-build/driver.sh
+
+f2d0982632476fe2608ae6885d3d4343  ./p13-1218/r74b-candidate-build/gates-only.json
+
+5bd2a87889b9adfed52a4dbd14cc878d  ./p13-1218/r74b-candidate-build/phi4-mini-board-process1-raw/pair-provenance.env
+
+edf767beaff3380b852bb223efb5a1e1  ./p13-1218/r74b-candidate-build/phi4-mini-board-process1-raw/phi4-mini-unprofiled.json
+
+a7a290b9f5c49178f31df37a89175de9  ./p13-1218/r74b-candidate-build/phi4-mini-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r74b-candidate-build/phi4-mini-board-process1-run.rc
+
+a9ff0dc161d6fbac5c5aee1f4909a082  ./p13-1218/r74b-candidate-build/phi4-mini-candidate-process1-raw/pair-provenance.env
+
+c88a6c64dbe1c528b2abf4280bbf4678  ./p13-1218/r74b-candidate-build/phi4-mini-candidate-process1-raw/phi4-mini-unprofiled.json
+
+285424d5b3545d9639b9de8ef3f0f4a3  ./p13-1218/r74b-candidate-build/phi4-mini-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r74b-candidate-build/phi4-mini-candidate-process1-run.rc
+
+0257d0c9d05a05dcdb2ceb8b9fce5188  ./p13-1218/r74b-candidate-build/provenance.json
+
+038bee42c4591d008aa3210735c0a360  ./p13-1218/r74b-candidate-build/r70_probe.py
+
+e218b3583ca52776f3c030f934709f1b  ./p13-1218/r74b-candidate-build/r74_analyze.py
+
+5b67a512710c6a54575becb80c102a0a  ./p13-1218/r74b-candidate-build/r74_build.sh
+
+ff7ba6313cfa30861fdb58fc28698c0c  ./p13-1218/r74b-candidate-build/r74_gpu.sh
+
+a7fae4d90a51bb69bf2c62cc6956f6d3  ./p13-1218/r74b-candidate-build/s-global-read.md
+
+38f51267d5f14bb277ac209a280e69cd  ./p13-1218/r74b-candidate-build/session.log
+
+0c6ff967e89ac441116efc9fcd203501  ./p13-1218/r74b-candidate-build/terminal.md
+
+ed52b9d5ae00b5b91418456b28eacf40  ./p13-1218/r74b-candidate-build/venv.log
+
+7c9f9a4d4a648c194b7ef464d8d3e735  ./p13-1218/r74b-candidate-build/wheel.so.md5
+
+1acaff7a0d7c4db325f6171a1d34777e  ./p13-1218/r74b-candidate-build/wheel.version
+
 aa8595045e9aa1861a42a3bf94364456  ./p3f-1218/fwd_N1.json
 36a9061bb3c41a8cbfd55e1a0af40a64  ./p3f-1218/fwd_N256.json
 698748f97d5bdd715824b38375f20c6a  ./p3f-1218/fwd_N512.json
