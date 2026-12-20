@@ -1,0 +1,51 @@
+{
+  "status": "ZERO_CARD_BENEFIT_UNPROVEN_NOT_WORTH_IT_ON_CURRENT_EVIDENCE",
+  "same_arm_basis": {
+    "canonical_attempt": "R111 attempt3 control",
+    "unprofiled_wall_median_ms": 151.48340887390077,
+    "clean_kernel_time_sum_ms_per_pass": 115.47081644444445,
+    "outside_kernel_ms_per_pass": 36.01259242945632,
+    "divisor": 9,
+    "pass_windows": "nine steady prefill passes",
+    "boundary": "largest inter-kernel gap",
+    "prefill_rows": 666,
+    "matrix_launches_per_pass": 125,
+    "cold_and_decode_excluded": true
+  },
+  "r102_cross_session_context": {
+    "shipped_wall_median_ms": 151.13775001373142,
+    "outside_kernel_ms_per_pass": 35.66693356928697,
+    "used_for_adjudication": false
+  },
+  "r101_mixed_basis_context_ms_per_pass": 25.206519,
+  "buckets": [
+    {"name": "outside_kernel_total", "status": "MEASURED_ARITHMETIC", "value_ms_per_pass": 36.01259242945632},
+    {"name": "launch_gaps", "status": "UNMEASURED"},
+    {"name": "host_dispatch", "status": "UNMEASURED"},
+    {"name": "sync_points", "status": "UNMEASURED"},
+    {"name": "allocator_cache_work", "status": "UNMEASURED"},
+    {"name": "unassigned_remainder", "status": "UNMEASURED"}
+  ],
+  "candidate_sites": [
+    {
+      "file_line": "harness/run.py:252-258",
+      "name": "token derivation and first-decode enqueue/sync",
+      "status": "UNMEASURED",
+      "cheapest_test_card_minutes_max": 2,
+      "bar_6ms_wall_ms": 145.13775001373142,
+      "bar_full_requirement_wall_ms": 127.22315301373142
+    },
+    {
+      "file_line": "evidence/p13-1218/r87-attempt1/r70_probe.py:328-380 and :164",
+      "name": "allocator and cache snapshot bookkeeping",
+      "status": "UNMEASURED",
+      "cheapest_test_card_minutes_max": 2,
+      "bar_6ms_wall_ms": 145.13775001373142,
+      "bar_full_requirement_wall_ms": 127.22315301373142
+    }
+  ],
+  "baseline_for_bars_ms": 151.13775001373142,
+  "requirement_ms": 23.914597,
+  "build_count": 0,
+  "card_minutes": 0
+}
