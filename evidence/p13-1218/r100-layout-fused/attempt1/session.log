@@ -1,0 +1,12 @@
+R100-BUILD-START iso=2026-12-20T12:47:14Z epoch=1797770834 head=51aa44ef6e071c60ea73db082cb4640bb6f7be1f
+R100-BUILD-DONE iso=2026-12-20T12:50:13Z epoch=1797771013 elapsed_s=179 so_md5=2c7cd7d327a771f4b314bac70ec3d9bd rc=0
+R100-SESSION-START iso=2026-12-20T12:50:52Z epoch=1797771052 cap_s=60 arms=control-unprofiled,candidate-unprofiled,control-profiled,candidate-profiled reps=10 cold_excluded=1
+R100-ARM-START run=control-unprofiled arm=control mode=unprofiled iso=2026-12-20T12:50:52Z epoch=1797771052 timeout_s=60 reps=10 wheel_md5=6552c32444b5a7a4edced958511af1e9 layout=env -u MLX_ROCM_LAYOUT_FUSED_STAGING
+R100-ARM-DONE run=control-unprofiled arm=control mode=unprofiled iso=2026-12-20T12:50:58Z epoch=1797771058 elapsed_s=6 rc=0
+R100-ARM-START run=candidate-unprofiled arm=candidate mode=unprofiled iso=2026-12-20T12:50:58Z epoch=1797771058 timeout_s=54 reps=10 wheel_md5=2c7cd7d327a771f4b314bac70ec3d9bd layout=env MLX_ROCM_LAYOUT_FUSED_STAGING=1
+R100-ARM-DONE run=candidate-unprofiled arm=candidate mode=unprofiled iso=2026-12-20T12:51:03Z epoch=1797771063 elapsed_s=5 rc=0
+R100-ARM-START run=control-profiled arm=control mode=profiled iso=2026-12-20T12:51:03Z epoch=1797771063 timeout_s=49 reps=10 wheel_md5=6552c32444b5a7a4edced958511af1e9 layout=env -u MLX_ROCM_LAYOUT_FUSED_STAGING
+R100-ARM-DONE run=control-profiled arm=control mode=profiled iso=2026-12-20T12:51:09Z epoch=1797771069 elapsed_s=6 rc=0
+R100-ARM-START run=candidate-profiled arm=candidate mode=profiled iso=2026-12-20T12:51:09Z epoch=1797771069 timeout_s=43 reps=10 wheel_md5=2c7cd7d327a771f4b314bac70ec3d9bd layout=env MLX_ROCM_LAYOUT_FUSED_STAGING=1
+R100-ARM-DONE run=candidate-profiled arm=candidate mode=profiled iso=2026-12-20T12:51:15Z epoch=1797771075 elapsed_s=6 rc=0
+R100-SESSION-DONE iso=2026-12-20T12:51:15Z failed=0

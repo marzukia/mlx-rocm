@@ -1,0 +1,11 @@
+R100-PREFLIGHT profiler=$MODELS/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3 profiler_md5=132cb6a860aa84f0457251da97f6aa73
+R100-SESSION-START iso=2026-12-20T12:52:05Z epoch=1797771125 cap_s=37 arms=control-unprofiled,candidate-unprofiled,control-profiled,candidate-profiled reps=10 cold_excluded=1
+R100-ARM-START run=control-unprofiled arm=control mode=unprofiled iso=2026-12-20T12:52:05Z epoch=1797771125 timeout_s=37 reps=10 wheel_md5=6552c32444b5a7a4edced958511af1e9 layout=env -u MLX_ROCM_LAYOUT_FUSED_STAGING
+R100-ARM-DONE run=control-unprofiled arm=control mode=unprofiled iso=2026-12-20T12:52:11Z epoch=1797771131 elapsed_s=6 rc=0
+R100-ARM-START run=candidate-unprofiled arm=candidate mode=unprofiled iso=2026-12-20T12:52:11Z epoch=1797771131 timeout_s=31 reps=10 wheel_md5=2c7cd7d327a771f4b314bac70ec3d9bd layout=env MLX_ROCM_LAYOUT_FUSED_STAGING=1
+R100-ARM-DONE run=candidate-unprofiled arm=candidate mode=unprofiled iso=2026-12-20T12:52:16Z epoch=1797771136 elapsed_s=5 rc=0
+R100-ARM-START run=control-profiled arm=control mode=profiled iso=2026-12-20T12:52:16Z epoch=1797771136 timeout_s=26 reps=10 wheel_md5=6552c32444b5a7a4edced958511af1e9 layout=env -u MLX_ROCM_LAYOUT_FUSED_STAGING
+R100-ARM-DONE run=control-profiled arm=control mode=profiled iso=2026-12-20T12:52:23Z epoch=1797771143 elapsed_s=7 rc=0
+R100-ARM-START run=candidate-profiled arm=candidate mode=profiled iso=2026-12-20T12:52:23Z epoch=1797771143 timeout_s=19 reps=10 wheel_md5=2c7cd7d327a771f4b314bac70ec3d9bd layout=env MLX_ROCM_LAYOUT_FUSED_STAGING=1
+R100-ARM-DONE run=candidate-profiled arm=candidate mode=profiled iso=2026-12-20T12:52:29Z epoch=1797771149 elapsed_s=6 rc=0
+R100-SESSION-DONE iso=2026-12-20T12:52:29Z failed=0

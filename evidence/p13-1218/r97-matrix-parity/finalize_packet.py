@@ -17,6 +17,11 @@ TARGETS = [
     "p13-1218/r96-control",
     "p13-1218/r97-matrix-parity",
     "p13-1218/r99-matrix-clean-basis",
+    "p13-1218/r100-layout-fused",
+    "p13-1218/r101-host-tail",
+    "p13-1218/r102-shipped-grade",
+    "p13-1218/r103-register-attention",
+    "p13-1218/r104-copes-4172",
     "p13-1218/r72-pr",
 ]
 ACTIVE = re.compile(r"^([0-9a-f]{32})  (\./)?(.+)$")
@@ -61,6 +66,11 @@ def update_manifest(path, files, evidence_form):
             continue
         allowed.add(rel)
     lines = text.splitlines()
+    lines = [
+        line
+        for line in lines
+        if not (ACTIVE.match(line) and ACTIVE.match(line).group(3) not in allowed)
+    ]
     seen = set()
     for index, line in enumerate(lines):
         match = ACTIVE.match(line)
@@ -94,6 +104,11 @@ def update_global_manifest():
     ]
     allowed = {str(file.relative_to(EVIDENCE)) for file in files}
     lines = path.read_text().splitlines()
+    lines = [
+        line
+        for line in lines
+        if not (ACTIVE.match(line) and ACTIVE.match(line).group(3) not in allowed)
+    ]
     seen = set()
     for index, line in enumerate(lines):
         match = ACTIVE.match(line)

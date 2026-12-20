@@ -1,0 +1,116 @@
+{
+  "basis": {
+    "fix_busy_ms_per_pass": 122.375297,
+    "fix_outside_kernel_ms_per_pass": 32.405589000000006,
+    "fix_wall_ms": 154.780886,
+    "host_between_kernel_gap_ms_per_pass": {
+      "frozen_pin": 15.728018666666685,
+      "session_92_3": 25.206518666666682
+    },
+    "reference_busy_ms_per_pass": 85.10092966666667,
+    "reference_frozen_pin_ms": 101.7785,
+    "reference_outside_kernel_ms_per_pass": {
+      "frozen_pin": 16.67757033333332,
+      "session_92_3": 7.199070333333324
+    },
+    "reference_session_wall_ms": 92.3,
+    "source_r99": "evidence/p13-1218/r99-matrix-clean-basis/r99-analysis.json",
+    "source_r99_sha256": "c13969af1a185b15e8653e6c426a16b383ec7c2b8819bd4d0fb33087b258ad51"
+  },
+  "busy_gap_ms_per_pass": 37.27436733333333,
+  "checks": {
+    "clean_basis_or_nothing": true,
+    "no_hardware_framing": true,
+    "output_gate_outside_timed_reps": true,
+    "profiler_not_in_unprofiled_wall": true,
+    "zero_card": true
+  },
+  "components": [
+    {
+      "component": "identity/output-gate work",
+      "cost_status": "UNPRICED",
+      "evidence": "evidence/p13-1218/r87-attempt1/r70_probe.py output_gate block; R.identity_run(..., 8) and the extra model call occur after timed reps.",
+      "printed_cost_ms": null,
+      "timed_region": "Outside per-rep wall and outside the clean nine-pass trace windows."
+    },
+    {
+      "component": "token derivation",
+      "cost_status": "UNPRICED; included in the residual, not separately timed.",
+      "evidence": "harness/run.py identity_run; banked per-rep wall records contain no host-phase timer.",
+      "printed_cost_ms": null,
+      "timed_region": "Inside the per-rep wall through R.identity_run/generate_step."
+    },
+    {
+      "component": "first-decode enqueue and sync",
+      "cost_status": "UNPRICED; host enqueue/sync has no separate printed duration.",
+      "evidence": "harness/run.py identity_run and the R87 trace boundary rule.",
+      "printed_cost_ms": null,
+      "timed_region": "Inside the per-rep wall; decode kernel rows are after the clean prefill boundary and are excluded from R99 busy time."
+    },
+    {
+      "component": "allocator and cache bookkeeping",
+      "cost_status": "UNPRICED; counters and byte fields are printed, durations are not.",
+      "evidence": "evidence/p13-1218/r87-attempt1/r70_probe.py snapshot and per-rep record fields.",
+      "printed_cost_ms": null,
+      "timed_region": "Inside the per-rep wall because snapshot() and counter reads precede end_ns."
+    },
+    {
+      "component": "profiler cost",
+      "cost_status": "OBSERVED_WALL_DIFFERENCE_NOT_PROFILER_ONLY",
+      "evidence": "R87 raw unprofiled/profiled wall pairs; R94 results explicitly mark wall_pair=PROFILED_DIRECTIONAL_ONLY.",
+      "printed_cost_ms": {
+        "fix": {
+          "interpretation": "Observed profiled-minus-unprofiled wall difference, not a profiler-only cost.",
+          "max_ms": 30.570135917514563,
+          "median_ms": 9.654208784922957,
+          "min_ms": -63.5514862369746,
+          "paired_wall_difference_ms": [
+            9.743263944983482,
+            30.570135917514563,
+            14.642820926383138,
+            9.650568710640073,
+            27.07735518924892,
+            1.9769819919019938,
+            9.654208784922957,
+            7.645102916285396,
+            -63.5514862369746
+          ]
+        },
+        "reference": {
+          "interpretation": "Observed profiled-minus-unprofiled wall difference, not a profiler-only cost.",
+          "max_ms": 3.2606141176074743,
+          "median_ms": 1.400211127474904,
+          "min_ms": 0.9705380070954561,
+          "paired_wall_difference_ms": [
+            3.2606141176074743,
+            1.584890065714717,
+            2.045503119006753,
+            1.7092761117964983,
+            1.400211127474904,
+            1.2874372769147158,
+            1.2427929323166609,
+            0.9705380070954561,
+            1.2788709718734026
+          ]
+        }
+      },
+      "timed_region": "Profiled legs only; unprofiled wall remains the gate basis."
+    }
+  ],
+  "decomposition_ms_per_pass": {
+    "attention": 33.413139,
+    "copies_staging": 5.7143175555555565,
+    "matrix": 6.7786253333333235,
+    "normalisation_rope_small": -5.77320366666666,
+    "weight_unpack_dequant": -2.8585108888888895
+  },
+  "decomposition_sum_ms_per_pass": 37.27436733333333,
+  "first_line": "R101 HOST TAIL: the unpriced host/between-kernel gap is 15.728019 to 25.206519 ms/pass, depending on whether REFERENCE is paired with the frozen pin or the 92.3 ms session wall; no single host cost is claimed.",
+  "one_measurement": {
+    "card_minutes_max": 2,
+    "design": "One unprofiled one-rep phase-timer control on the unchanged wheel, with the same prompt and no profiler. Time token derivation, first-decode enqueue/sync, allocator/cache snapshots, and output-gate work separately; print phase milliseconds and total wall.",
+    "executed": false,
+    "purpose": "Price the remaining host/between-kernel residual without changing model, weights, answer key, or the clean kernel basis."
+  },
+  "status": "R101_ZERO_CARD_HOST_TAIL_PAPER"
+}

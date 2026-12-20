@@ -2,7 +2,9 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-8a929ab730da1fb8710f9664fd8ac83c  FILE-COUNT.txt
+092f0d845e6ba75530a31ac5a1e47e3f  FILE-COUNT.txt
 a46ab59f9fda6062eeda4afe2dc65796  r99-analysis.json
 8df45dea4faaa42fc8700723efc42c55  r99_analyze.py
 729607704ff95988052d702d76e83b65  terminal.md
+
+19c2c977c89c44ee64369faf876464db  COPES-4172-ADDENDUM.md

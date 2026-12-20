@@ -4,7 +4,7 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-73d95d67cd5bcb8e6ae5ec8ac8c46121  ./FILE-COUNT.txt
+c53561ae58888e8673a4eb1a766bdc69  ./FILE-COUNT.txt
 edaa8754e9bf89a8c1100eff3df58046  ./RECORD-NOTES.md
 ff65618f85b0be686ff0daab565fe26d  ./SCRUB-PRE.md
 88b7393c61c0b4391b2a5cd12c50aa85  ./analyze-debug.log
@@ -49,3 +49,5 @@ b60537f40cb22bb314c6c367063db262  ./results/current-b.json
 1a8d792431a7bd28afb92b11a650da8e  ./trace-current-b/gpu/2110243_kernel_trace.csv
 
 4a1875037950f375e3bcb8d90187500c  r94_build.sh
+
+a25d4611df74efb6a651dc179b0939ba  COPES-4172-ADDENDUM.md

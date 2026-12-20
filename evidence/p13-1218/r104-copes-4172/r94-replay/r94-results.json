@@ -1,0 +1,609 @@
+{
+  "arm_totals": {
+    "candidate": {
+      "attention_mean_gpu_ms_per_pass": 36.7742514,
+      "attention_median_gpu_ms_per_pass": 35.297547,
+      "attention_steady_n": 10,
+      "steady_n": 10,
+      "wall_median_ms": 158.2356943981722,
+      "wall_spread_ms": 15.13168471865356
+    },
+    "current": {
+      "attention_mean_gpu_ms_per_pass": 39.9791109,
+      "attention_median_gpu_ms_per_pass": 39.4585365,
+      "attention_steady_n": 10,
+      "steady_n": 10,
+      "wall_median_ms": 162.31098398566246,
+      "wall_spread_ms": 20.52611904218793
+    }
+  },
+  "arms": {
+    "candidate-a": {
+      "attention": {
+        "attribution": "direct trace by kernel name; one identity_run replication is one pass; cold and output-gate work excluded",
+        "family": {
+          "gpu_ms_per_pass": 36.5053238,
+          "gpu_ms_total": 182.526619,
+          "launches": 485,
+          "median_gpu_ms_per_pass": 35.147356,
+          "passes": 5
+        },
+        "kernels": [
+          {
+            "gpu_ms_per_pass": 35.269462600000004,
+            "gpu_ms_total": 176.347313,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+            "launches": 155,
+            "lds_block_size": [
+              "0"
+            ],
+            "vgpr": [
+              "168"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.9780361999999995,
+            "gpu_ms_total": 4.8901809999999974,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+            "launches": 320,
+            "lds_block_size": [
+              "4608"
+            ],
+            "vgpr": [
+              "32"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.25782499999999997,
+            "gpu_ms_total": 1.2891249999999999,
+            "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+            "launches": 10,
+            "lds_block_size": [
+              "512"
+            ],
+            "vgpr": [
+              "16"
+            ]
+          }
+        ],
+        "per_pass": [
+          {
+            "gpu_ms": 35.147356,
+            "launches": 97,
+            "rep": 1
+          },
+          {
+            "gpu_ms": 41.720226000000004,
+            "launches": 97,
+            "rep": 2
+          },
+          {
+            "gpu_ms": 35.505442,
+            "launches": 97,
+            "rep": 3
+          },
+          {
+            "gpu_ms": 35.123836,
+            "launches": 97,
+            "rep": 4
+          },
+          {
+            "gpu_ms": 35.029759,
+            "launches": 97,
+            "rep": 5
+          }
+        ]
+      },
+      "call_time": {
+        "import_check": "OK",
+        "installed_package_grep_count": 1,
+        "qmm_path_trace": "1",
+        "sdpa_flag_presence": false,
+        "sdpa_flag_value": "<absent>",
+        "so_md5": "23039c8fa8777db8ec83763fef442fc0",
+        "wheel_version": "0.32.3.dev20261220+d4428f7d"
+      },
+      "identity": {
+        "full_stream": "adc48af7fc0a03dc",
+        "logits": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+        "tokens": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ]
+      },
+      "identity_matches_banked": false,
+      "profiler_gate": {
+        "checks": {
+          "coverage_ok": true,
+          "nonzero_kernel_rows": true,
+          "profiler_md5": true,
+          "resolved_profiler_path": true,
+          "support_banner": true
+        },
+        "coverage_ratio_median": 0.874424658813567,
+        "errors": [],
+        "raw_kernel_rows": 19260,
+        "status": "PASS",
+        "trace_csv": "trace-candidate-a/gpu/2110146_kernel_trace.csv"
+      },
+      "wall": {
+        "median_ms": 158.17424282431602,
+        "spread_ms": 15.117037110030651,
+        "steady_n": 5
+      }
+    },
+    "candidate-b": {
+      "attention": {
+        "attribution": "direct trace by kernel name; one identity_run replication is one pass; cold and output-gate work excluded",
+        "family": {
+          "gpu_ms_per_pass": 37.043178999999995,
+          "gpu_ms_total": 185.215895,
+          "launches": 485,
+          "median_gpu_ms_per_pass": 35.447738,
+          "passes": 5
+        },
+        "kernels": [
+          {
+            "gpu_ms_per_pass": 35.79866919999999,
+            "gpu_ms_total": 178.99334599999997,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+            "launches": 155,
+            "lds_block_size": [
+              "0"
+            ],
+            "vgpr": [
+              "168"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.9852604000000003,
+            "gpu_ms_total": 4.9263020000000015,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+            "launches": 320,
+            "lds_block_size": [
+              "4608"
+            ],
+            "vgpr": [
+              "32"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.25924939999999996,
+            "gpu_ms_total": 1.296247,
+            "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+            "launches": 10,
+            "lds_block_size": [
+              "512"
+            ],
+            "vgpr": [
+              "16"
+            ]
+          }
+        ],
+        "per_pass": [
+          {
+            "gpu_ms": 39.74677,
+            "launches": 97,
+            "rep": 1
+          },
+          {
+            "gpu_ms": 39.895922,
+            "launches": 97,
+            "rep": 2
+          },
+          {
+            "gpu_ms": 35.447738,
+            "launches": 97,
+            "rep": 3
+          },
+          {
+            "gpu_ms": 35.138452,
+            "launches": 97,
+            "rep": 4
+          },
+          {
+            "gpu_ms": 34.987013,
+            "launches": 97,
+            "rep": 5
+          }
+        ]
+      },
+      "call_time": {
+        "import_check": "OK",
+        "installed_package_grep_count": 1,
+        "qmm_path_trace": "1",
+        "sdpa_flag_presence": false,
+        "sdpa_flag_value": "<absent>",
+        "so_md5": "23039c8fa8777db8ec83763fef442fc0",
+        "wheel_version": "0.32.3.dev20261220+d4428f7d"
+      },
+      "identity": {
+        "full_stream": "adc48af7fc0a03dc",
+        "logits": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+        "tokens": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ]
+      },
+      "identity_matches_banked": false,
+      "profiler_gate": {
+        "checks": {
+          "coverage_ok": true,
+          "nonzero_kernel_rows": true,
+          "profiler_md5": true,
+          "resolved_profiler_path": true,
+          "support_banner": true
+        },
+        "coverage_ratio_median": 0.8747950793279069,
+        "errors": [],
+        "raw_kernel_rows": 19277,
+        "status": "PASS",
+        "trace_csv": "trace-candidate-b/gpu/2110339_kernel_trace.csv"
+      },
+      "wall": {
+        "median_ms": 158.29714597202837,
+        "spread_ms": 14.602834824472666,
+        "steady_n": 5
+      }
+    },
+    "current-a": {
+      "attention": {
+        "attribution": "direct trace by kernel name; one identity_run replication is one pass; cold and output-gate work excluded",
+        "family": {
+          "gpu_ms_per_pass": 39.338783,
+          "gpu_ms_total": 196.693915,
+          "launches": 485,
+          "median_gpu_ms_per_pass": 39.452254,
+          "passes": 5
+        },
+        "kernels": [
+          {
+            "gpu_ms_per_pass": 38.113919599999996,
+            "gpu_ms_total": 190.56959799999998,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+            "launches": 155,
+            "lds_block_size": [
+              "0"
+            ],
+            "vgpr": [
+              "160"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.9669826000000004,
+            "gpu_ms_total": 4.834913000000002,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+            "launches": 320,
+            "lds_block_size": [
+              "4608"
+            ],
+            "vgpr": [
+              "32"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.2578808,
+            "gpu_ms_total": 1.2894040000000002,
+            "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+            "launches": 10,
+            "lds_block_size": [
+              "512"
+            ],
+            "vgpr": [
+              "16"
+            ]
+          }
+        ],
+        "per_pass": [
+          {
+            "gpu_ms": 39.464819,
+            "launches": 97,
+            "rep": 1
+          },
+          {
+            "gpu_ms": 39.532849,
+            "launches": 97,
+            "rep": 2
+          },
+          {
+            "gpu_ms": 39.452254,
+            "launches": 97,
+            "rep": 3
+          },
+          {
+            "gpu_ms": 39.213855,
+            "launches": 97,
+            "rep": 4
+          },
+          {
+            "gpu_ms": 39.030138,
+            "launches": 97,
+            "rep": 5
+          }
+        ]
+      },
+      "call_time": {
+        "import_check": "OK",
+        "installed_package_grep_count": 1,
+        "qmm_path_trace": "1",
+        "sdpa_flag_presence": false,
+        "sdpa_flag_value": "<absent>",
+        "so_md5": "6552c32444b5a7a4edced958511af1e9",
+        "wheel_version": "0.32.3.dev20261220+8f686719"
+      },
+      "identity": {
+        "full_stream": "adc48af7fc0a03dc",
+        "logits": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+        "tokens": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ]
+      },
+      "identity_matches_banked": false,
+      "profiler_gate": {
+        "checks": {
+          "coverage_ok": true,
+          "nonzero_kernel_rows": true,
+          "profiler_md5": true,
+          "resolved_profiler_path": true,
+          "support_banner": true
+        },
+        "coverage_ratio_median": 0.8699800691634584,
+        "errors": [],
+        "raw_kernel_rows": 19267,
+        "status": "PASS",
+        "trace_csv": "trace-current-a/gpu/2110049_kernel_trace.csv"
+      },
+      "wall": {
+        "median_ms": 161.71907493844628,
+        "spread_ms": 19.68212006613612,
+        "steady_n": 5
+      }
+    },
+    "current-b": {
+      "attention": {
+        "attribution": "direct trace by kernel name; one identity_run replication is one pass; cold and output-gate work excluded",
+        "family": {
+          "gpu_ms_per_pass": 40.6194388,
+          "gpu_ms_total": 203.097194,
+          "launches": 485,
+          "median_gpu_ms_per_pass": 39.50075,
+          "passes": 5
+        },
+        "kernels": [
+          {
+            "gpu_ms_per_pass": 39.35400939999998,
+            "gpu_ms_total": 196.7700469999999,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+            "launches": 155,
+            "lds_block_size": [
+              "0"
+            ],
+            "vgpr": [
+              "160"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 1.006404199999999,
+            "gpu_ms_total": 5.032020999999996,
+            "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+            "launches": 320,
+            "lds_block_size": [
+              "4608"
+            ],
+            "vgpr": [
+              "32"
+            ]
+          },
+          {
+            "gpu_ms_per_pass": 0.2590252,
+            "gpu_ms_total": 1.295126,
+            "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+            "launches": 10,
+            "lds_block_size": [
+              "512"
+            ],
+            "vgpr": [
+              "16"
+            ]
+          }
+        ],
+        "per_pass": [
+          {
+            "gpu_ms": 39.50075,
+            "launches": 97,
+            "rep": 1
+          },
+          {
+            "gpu_ms": 45.535767,
+            "launches": 97,
+            "rep": 2
+          },
+          {
+            "gpu_ms": 39.519107,
+            "launches": 97,
+            "rep": 3
+          },
+          {
+            "gpu_ms": 39.343027,
+            "launches": 97,
+            "rep": 4
+          },
+          {
+            "gpu_ms": 39.198543,
+            "launches": 97,
+            "rep": 5
+          }
+        ]
+      },
+      "call_time": {
+        "import_check": "OK",
+        "installed_package_grep_count": 1,
+        "qmm_path_trace": "1",
+        "sdpa_flag_presence": false,
+        "sdpa_flag_value": "<absent>",
+        "so_md5": "6552c32444b5a7a4edced958511af1e9",
+        "wheel_version": "0.32.3.dev20261220+8f686719"
+      },
+      "identity": {
+        "full_stream": "adc48af7fc0a03dc",
+        "logits": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+        "tokens": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ]
+      },
+      "identity_matches_banked": false,
+      "profiler_gate": {
+        "checks": {
+          "coverage_ok": true,
+          "nonzero_kernel_rows": true,
+          "profiler_md5": true,
+          "resolved_profiler_path": true,
+          "support_banner": true
+        },
+        "coverage_ratio_median": 0.8791553599249602,
+        "errors": [],
+        "raw_kernel_rows": 19283,
+        "status": "PASS",
+        "trace_csv": "trace-current-b/gpu/2110243_kernel_trace.csv"
+      },
+      "wall": {
+        "median_ms": 162.44748188182712,
+        "spread_ms": 15.117711154744029,
+        "steady_n": 5
+      }
+    }
+  },
+  "attention_change_percent_context": -10.545220043830057,
+  "attention_ratio_context": 1.1178832483741716,
+  "bit_exact_logits": null,
+  "build": {
+    "reason": "R94 bank has no BUILD START/DONE stamp; duration is unknown, not zero",
+    "status": "UNKNOWN"
+  },
+  "control_rule": {
+    "gate": "unprofiled",
+    "profiled_digests": "context",
+    "same_session": true,
+    "status": "NOT_EVALUABLE_CONTROL_GATE_ABSENT",
+    "unchanged_code_arm": "current"
+  },
+  "digest_moved": null,
+  "digest_verdict": "NOT_FIRED_CONTROL_RULE",
+  "errors": [],
+  "identity_basis": "unprofiled control gate; profiled digests are context",
+  "occupancy": {
+    "kernel_attributes": [
+      {
+        "hip_error": "0",
+        "local_size_bytes": "288",
+        "max_dynamic_shared_size_bytes": "65536",
+        "max_threads_per_block": "256",
+        "message": "no",
+        "num_regs": "159",
+        "shared_size_bytes": "0"
+      },
+      {
+        "hip_error": "0",
+        "local_size_bytes": "288",
+        "max_dynamic_shared_size_bytes": "65536",
+        "max_threads_per_block": "256",
+        "message": "no",
+        "num_regs": "164",
+        "shared_size_bytes": "0"
+      }
+    ],
+    "launcher_layout": [
+      "[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0"
+    ],
+    "occupancy": [
+      {
+        "blocks": "1",
+        "config": "current",
+        "hip_error": "0",
+        "message": "no",
+        "smem_bytes": "60420"
+      },
+      {
+        "blocks": "1",
+        "config": "new",
+        "hip_error": "0",
+        "message": "no",
+        "smem_bytes": "60420"
+      },
+      {
+        "blocks": "1",
+        "config": "current",
+        "hip_error": "0",
+        "message": "no",
+        "smem_bytes": "60420"
+      },
+      {
+        "blocks": "2",
+        "config": "new",
+        "hip_error": "0",
+        "message": "no",
+        "smem_bytes": "32768"
+      }
+    ]
+  },
+  "occupancy_premise": true,
+  "percentage": "NONE",
+  "pre_registered_reads": {
+    "any_logits_digest_move": "NOT_FIRED_CONTROL_RULE",
+    "current_occupancy_already_at_least_two": "NOT_FIRED",
+    "occupancy_binding": "NOT_EVALUABLE_CONTROL_RULE",
+    "occupancy_not_binding_under_20_percent": "NOT_EVALUABLE_CONTROL_RULE"
+  },
+  "profiled_digest_sharing": true,
+  "profiler_gate_pass": true,
+  "semantics_question_for_operator": false,
+  "session": {
+    "analyze_rc": "0",
+    "cap_s": "300",
+    "conflict": "0",
+    "done_epoch": "1797767222",
+    "done_iso": "2026-12-20T11:47:02Z",
+    "elapsed_s": "23",
+    "failed": "0",
+    "initial_analyze_rc": "1",
+    "machine_time_s": "23",
+    "os_elapsed_s": "23",
+    "shell_elapsed_s": "23",
+    "start_epoch": "1797767199",
+    "start_iso": "2026-12-20T11:46:39Z"
+  },
+  "speed_claim": "NONE",
+  "status": "R94_CONTROL_GATE_ABSENT",
+  "unprofiled_control": {
+    "checks": {},
+    "identity": null,
+    "status": "ABSENT"
+  },
+  "wall_sentence": "NONE"
+}
