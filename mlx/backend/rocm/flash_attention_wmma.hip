@@ -745,7 +745,7 @@ void sdpa_flash_wmma(
   }
 
   if (D == 128 && p.gqa_factor == 3 && d.warp_size() == 32) {
-    const int gqa_smem = sdpa_flash_wmma_gqa3_smem();
+    const int gqa_smem = rocm::sdpa_flash_wmma_gqa3_smem();
     if (gqa_smem <= d.max_shared_memory_per_block()) {
       dim3 gqa_grid(k.shape(1), (qL + 15) / 16, B);
       dim3 gqa_block(3 * d.warp_size());
