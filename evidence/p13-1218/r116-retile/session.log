@@ -1,0 +1,32 @@
+R116-CHAIN-START iso=2026-12-20T22:22:46Z epoch=1797805366 build_cap=420 sequence=build,load-smoke,s1,s2,flag-off-timer
+R116-ENV venv=<HOME>/r116-attempt5/venv
+R116-ENV-DIST-INFO before=
+R116-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R116-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r116-attempt5/venv/bin/python --no-deps --reinstall <HOME>/r116-retile
+R116-BUILD-START iso=2026-12-20T22:22:46Z epoch=1797805366 head=0cbec298809bf7b83394a88c99fb605111480433
+R116-ENV-DIST-INFO after=mlx==0.32.3.dev20261220+0cbec298 <HOME>/r116-attempt5/venv/lib/python3.14/site-packages,
+R116-BUILD-DONE iso=2026-12-20T22:22:49Z epoch=1797805369 elapsed_s=3 library_md5=a892e1b192434cd4e81e19e71dbdb027 rc=0
+R116-RUN-START cap_s=240 sessions=s1,s2 timer=flag-off
+R116-ARM-START run=s1-control-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=unprofiled timer=0 timeout_s=240 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s1-control-unprofiled flag_value=0 mode=unprofiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R116-ARM-START run=s1-candidate-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=unprofiled timer=0 timeout_s=235 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s1-candidate-unprofiled flag_value=1 mode=unprofiled rc=0 requested_lds_bytes=8192 blocks_per_CU=8 source=device_query_or_unavailable
+R116-ARM-START run=s1-control-profiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=profiled timer=0 timeout_s=229 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s1-control-profiled flag_value=0 mode=profiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R116-PROFILER-METRICS {"actual_vgpr": "unavailable", "blocks_per_CU": "2", "profiler_lds_bytes": "unavailable", "requested_lds_bytes": "32768", "run": "s1-control-profiled"}
+R116-ARM-START run=s1-candidate-profiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=profiled timer=0 timeout_s=224 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s1-candidate-profiled flag_value=1 mode=profiled rc=0 requested_lds_bytes=8192 blocks_per_CU=8 source=device_query_or_unavailable
+R116-PROFILER-METRICS {"actual_vgpr": "unavailable", "blocks_per_CU": "8", "profiler_lds_bytes": "unavailable", "requested_lds_bytes": "8192", "run": "s1-candidate-profiled"}
+R116-ARM-START run=s2-control-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=unprofiled timer=0 timeout_s=218 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s2-control-unprofiled flag_value=0 mode=unprofiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R116-ARM-START run=s2-candidate-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=unprofiled timer=0 timeout_s=213 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s2-candidate-unprofiled flag_value=1 mode=unprofiled rc=0 requested_lds_bytes=8192 blocks_per_CU=8 source=device_query_or_unavailable
+R116-ARM-START run=s2-control-profiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=profiled timer=0 timeout_s=207 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s2-control-profiled flag_value=0 mode=profiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R116-PROFILER-METRICS {"actual_vgpr": "unavailable", "blocks_per_CU": "2", "profiler_lds_bytes": "unavailable", "requested_lds_bytes": "32768", "run": "s2-control-profiled"}
+R116-ARM-START run=s2-candidate-profiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=profiled timer=0 timeout_s=202 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s2-candidate-profiled flag_value=1 mode=profiled rc=0 requested_lds_bytes=8192 blocks_per_CU=8 source=device_query_or_unavailable
+R116-PROFILER-METRICS {"actual_vgpr": "unavailable", "blocks_per_CU": "8", "profiler_lds_bytes": "unavailable", "requested_lds_bytes": "8192", "run": "s2-candidate-profiled"}
+R116-ARM-START run=s1-flag-off-timer flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=unprofiled timer=1 timeout_s=196 reps=10 cold_excluded=1 wheel_md5=a892e1b192434cd4e81e19e71dbdb027
+R116-ARM-DONE run=s1-flag-off-timer flag_value=0 mode=unprofiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R116-SESSION-DONE iso=2026-12-20T22:23:42Z epoch=1797805422 elapsed_s=56 failed=0 rc=0
