@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-9fc52dca20fda36a1646d039a6e4dbf7  ./p13-1218/wave-terminal.md
+ffb3037dd2cc01b0c7a0edf4e0a06502  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2343,3 +2343,35 @@ e67efe09ce545692d94f1b7aa07858b9  ./p13-1218/r64-zero-card-reads/order.md
 327102fba508cd11c2b1c5fdc72f409d  ./p13-1218/r64-zero-card-reads/provenance.json
 80e0224ffed5731b1a115b7be00330a6  ./p13-1218/r64-zero-card-reads/r63-ruling.md
 8b3c424fbc022c794c9c314e10feba61  ./p13-1218/r64-zero-card-reads/terminal.md
+7c3e86e5858fa5b14ec3e3006725b2e2  ./p13-1218/r65-cache-residency/EVIDENCE-MANIFEST.md
+36fcf74c21c2a8902736f6f4ed2567c2  ./p13-1218/r65-cache-residency/MANIFEST.md
+1446bb629df4805622f7ceaf8da0ba89  ./p13-1218/r65-cache-residency/analysis.json
+f374417ef48f870d0e62ba824f707337  ./p13-1218/r65-cache-residency/analyze_r65.py
+9428561da429f27aa61d571fa73f4a28  ./p13-1218/r65-cache-residency/attempt1/candidate-build.log
+4fff1d1d2d89690b88326fe3e36c5e9b  ./p13-1218/r65-cache-residency/attempt1/candidate-counters.txt
+9794d9c8bd644c8d4103203102a253ec  ./p13-1218/r65-cache-residency/attempt1/candidate.so.md5
+8ac0112f6b8f0b9d73013af9f8c7104b  ./p13-1218/r65-cache-residency/attempt1/mistral-candidate-process1-raw/mistral-7b-unprofiled.json
+8f4701f1d512ca2b7ef6828b7b5e0572  ./p13-1218/r65-cache-residency/attempt1/mistral-candidate-process1-run.log
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r65-cache-residency/attempt1/mistral-candidate-process1-run.rc
+4a07a77192d8401a389590f2ce966ea4  ./p13-1218/r65-cache-residency/attempt1/probe-launch-error/mistral-7b-unprofiled.json
+7afae3d0c701aa6e8ead816b1b095a77  ./p13-1218/r65-cache-residency/attempt1/session.log
+9d2738445f6c4af8020214f3a4029573  ./p13-1218/r65-cache-residency/attempt2/all_tensors.json
+42ae7e58565666a204da94aa6ae93c88  ./p13-1218/r65-cache-residency/attempt2/candidate-build.log
+4fff1d1d2d89690b88326fe3e36c5e9b  ./p13-1218/r65-cache-residency/attempt2/candidate-counters.txt
+0e2b80e2d34397b687d4946a917f77ea  ./p13-1218/r65-cache-residency/attempt2/candidate.so.md5
+4e316fb467a5a95534d5e81277d3f97e  ./p13-1218/r65-cache-residency/attempt2/mistral-candidate-process1-raw/mistral-7b-unprofiled.json
+4d76a1a597492231e17259a91a56f6da  ./p13-1218/r65-cache-residency/attempt2/mistral-candidate-process1-run.log
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r65-cache-residency/attempt2/mistral-candidate-process1-run.rc
+9acb98e4215ea828bdeee621bd50468b  ./p13-1218/r65-cache-residency/attempt2/session.log
+26d5017cd72b57729cb5070050204157  ./p13-1218/r65-cache-residency/attempt3/candidate-build.log
+d45e4e8dac72d17c3a33634851e77ad7  ./p13-1218/r65-cache-residency/attempt3/candidate-counters.txt
+c667602f3ce7282736eb2c29cb1621f7  ./p13-1218/r65-cache-residency/attempt3/candidate.so.md5
+05cc8928294f5908a5fba6c19b776281  ./p13-1218/r65-cache-residency/attempt3/mistral-candidate-process1-raw/mistral-7b-unprofiled.json
+5bf1c9a58f3f4c6813bad86c6fd516cb  ./p13-1218/r65-cache-residency/attempt3/mistral-candidate-process1-run.log
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r65-cache-residency/attempt3/mistral-candidate-process1-run.rc
+9ad85f8eab805a9c1f0043887bbeb786  ./p13-1218/r65-cache-residency/attempt3/session.log
+0e0567169d4f954b979ee1313914bd60  ./p13-1218/r65-cache-residency/order.md
+0ade8ce50178a9d75cf44fffccae17da  ./p13-1218/r65-cache-residency/provenance.json
+154f8d04c9746200f25f7df2cdcbf092  ./p13-1218/r65-cache-residency/r65_build.sh
+4ed0ccd49d054e653e0d86bc5e4a6542  ./p13-1218/r65-cache-residency/r65_probe.py
+0fe17694524126cb3016497f70a22203  ./p13-1218/r65-cache-residency/terminal.md

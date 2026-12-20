@@ -320,3 +320,11 @@
 - R64A prices the cap in `qmm.hip:991-1043` and `:4212-4336`. The over-cap is exactly one `117440512 B` MLP projection tensor. Holding fewer full-width tensors moves `8707375104 B` to `8589934592 B`; tiled packed reads use `2048 B` input and `8192 B` F16 output per 64x64 tile against `14495514624 B` full-width U32 materialisation.
 - R64B corrects the profiler grid mapping: attention has 384 actual blocks and 49152 threads per launch, not 49152 blocks. The BM=32 M-tile split raises blocks from 384 to 744 and predicts `20.041290322580643 ms/step`, below the hard `38.83 ms/step` bound, with falsification named in the bank.
 - Zero card, no build, no PR, and no answer-key change. Bank: `evidence/p13-1218/r64-zero-card-reads`.
+
+
+## R65 cache residency
+
+- Cloudy ruled R64 at `cfddbc1` and ordered one general cache-residency fix. Three candidate attempts were used within the four-attempt cap, plus one preserved probe-launch error. The first failure is G1; G2, G3, G4, and G5 are not run after that failure.
+- Attempt 2 retained 175 tensors and recorded steady hits=175, inserts=44, evictions=44 before an 8830976 B allocation death. Attempt 3's trace shows the first rep inserts 219 entries totaling 13539213312 B; the smallest 200 entries require 11307843584 B, exceeding the frozen 8589934592 B cap by 2717908992 B. G1 therefore fails without changing the gate or precision.
+- Allocation failures were observed in all three attempts, so the death class is not closed. The separate attempt-3 output gate produced eight tokens and a logits checksum, but no paired board control was run and no G2 pass is claimed.
+- Prize arithmetic remains phi4-mini 25.83 ms remaining, attention candidate 18.79 ms, necessary but not sufficient, with the 23.2 ms other class or staging path still to find. No PR and no answer-key change. Bank: `evidence/p13-1218/r65-cache-residency`.

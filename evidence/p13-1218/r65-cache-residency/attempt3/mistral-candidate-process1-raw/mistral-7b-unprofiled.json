@@ -1,0 +1,92 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "efbec9d324277cc707668d173afdff501f4b575b",
+  "model_src": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "efbec9d324277cc707668d173afdff501f4b575b",
+  "wheel_so_md5": "854328900ba869b308b25ebf8b541a50",
+  "counter_offsets": {
+    "hits": 131557904,
+    "inserts": 131557928,
+    "evictions": 131557952,
+    "cache_peak": 131557992,
+    "cap": 131558000,
+    "resident_entries": 131558008,
+    "resident_bytes": 131558016,
+    "effective_cap": 131558336
+  },
+  "packed_model_file_bytes": 4077480215,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4077395976,
+      "wall_ms": 1054.9223739653826,
+      "hits": 0,
+      "inserts": 219,
+      "evictions": 44,
+      "cache_peak": 8606711808,
+      "cap": 3165126656,
+      "effective_cap": 8589934592,
+      "resident_entries": 175,
+      "resident_bytes": 8371830784,
+      "residency_headroom_bytes": 218103808,
+      "active_after_bytes": 13061456632,
+      "peak_after_bytes": 14462370272,
+      "allocator_cache_after_bytes": 101753096,
+      "generated_token_ids": [
+        1619
+      ],
+      "stream_sha": "48af26beb80f0b14",
+      "packed_model_file_bytes": 4077480215
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 12986097672,
+      "wall_ms": 130.20547293126583,
+      "evictions": 13,
+      "error": "RuntimeError: [malloc_async] Unable to allocate 30916608 bytes (HBM full after cache reclaim)."
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": []
+  },
+  "stream_stable": true,
+  "stream_bank_match": true,
+  "counter_layout_valid": true,
+  "complete": false,
+  "output_gate": {
+    "generated_token_ids": [
+      1619,
+      13048,
+      27856,
+      5054,
+      2006,
+      1040,
+      20602,
+      1072
+    ],
+    "count": 8,
+    "stream_sha": "1f9c64a3064d39df",
+    "logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+    "last_logits_shape": [
+      1,
+      32768
+    ]
+  },
+  "valid": false,
+  "scope": {
+    "engine_change": "R65_TRACE",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

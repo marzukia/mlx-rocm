@@ -1,0 +1,75 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "18cf330658f464154654bed71059cf62e8521f92",
+  "model_src": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "18cf330658f464154654bed71059cf62e8521f92",
+  "wheel_so_md5": "db8937bf52a64f4cbbf8a11e5caaa74a",
+  "counter_offsets": {
+    "hits": 131557888,
+    "inserts": 131557912,
+    "evictions": 131557936,
+    "cache_peak": 131557976,
+    "cap": 131557984,
+    "resident_entries": 131557992,
+    "resident_bytes": 131558000,
+    "effective_cap": 131558320
+  },
+  "packed_model_file_bytes": 4077480215,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4077395976,
+      "wall_ms": 1048.7443909514695,
+      "hits": 0,
+      "inserts": 219,
+      "evictions": 44,
+      "cache_peak": 8707375104,
+      "cap": 3165126656,
+      "effective_cap": 8589934592,
+      "resident_entries": 175,
+      "resident_bytes": 8589934592,
+      "active_after_bytes": 13322433384,
+      "peak_after_bytes": 14339228128,
+      "allocator_cache_after_bytes": 58777736,
+      "generated_token_ids": [
+        1619
+      ],
+      "stream_sha": "48af26beb80f0b14",
+      "packed_model_file_bytes": 4077480215
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 13204201480,
+      "wall_ms": 198.91906483098865,
+      "evictions": 28,
+      "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": []
+  },
+  "stream_stable": true,
+  "stream_bank_match": true,
+  "counter_layout_valid": true,
+  "complete": false,
+  "output_gate": {
+    "error": "RuntimeError: [malloc_async] Unable to allocate 2211840 bytes (HBM full after cache reclaim)."
+  },
+  "valid": false,
+  "scope": {
+    "engine_change": "R65_GENERAL_RESIDENCY",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}
