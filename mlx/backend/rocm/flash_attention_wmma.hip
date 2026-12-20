@@ -108,7 +108,8 @@ template <
     bool do_causal,
     int D,
     int BLOCK_M = 64,
-    int BLOCK_N = 64>
+    int BLOCK_N = 64,
+    int BLOCK_DW = 128>
 __global__ void __launch_bounds__(256)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
@@ -125,7 +126,7 @@ __global__ void __launch_bounds__(256)
   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
-  constexpr int DW = (D < 128) ? D : 128;
+  constexpr int DW = (BLOCK_DW < D) ? BLOCK_DW : D;
   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
   constexpr int Q_PAD = DW;
   constexpr int KV_PAD = DW;
@@ -587,11 +588,10 @@ bool supports_sdpa_flash_wmma(
 // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
 // the footprint is capped at the D=128 layout regardless of D. Callers compare
 // this against the running device's LDS budget before selecting the kernel.
-int sdpa_flash_wmma_smem(int D) {
-  constexpr int BM = 64, BN = 64;
-  const int DW = (D < 128) ? D : 128;
+int sdpa_flash_wmma_smem(int D, int BM = 64, int BN = 64, int DW_MAX = 128) {
+  const int DW = (D < DW_MAX) ? D : DW_MAX;
   // Q and K/P are unpadded. Scores, V, and all online-softmax state are outside
-  // LDS, so the D=128 workgroup requests exactly 32,768 B.
+  // LDS, so the D=128 workgroup requests exactly 32,768 B at the default tile.
   return (BM + BN) * DW * (int)sizeof(uint16_t);
 }
 
@@ -632,17 +632,22 @@ void sdpa_flash_wmma(
 
   constexpr int BM = 64, BN = 64;
   constexpr int WT = 16;
-  dim3 grid(H, (qL + BM - 1) / BM, B);
+  const char* retile_env = std::getenv("MLX_ROCM_RETILE_ATTENTION");
+  const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
+  const int grid_bm = retile ? 32 : BM;
+  const int grid_bn = retile ? 32 : BN;
+  const int dw_max = retile ? 64 : 128;
+  dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
   // wavefront, so the launched block width must track the device warp size.
-  dim3 block((BM / WT) * d.warp_size());
+  dim3 block((grid_bm / WT) * d.warp_size());
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
-  int smem = sdpa_flash_wmma_smem(D);
-  const int DW = D < 128 ? D : 128;
-  const size_t score_floats = (size_t)BM * BN;
-  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+  int smem = sdpa_flash_wmma_smem(D, grid_bm, grid_bn, dw_max);
+  const int DW = D < dw_max ? D : dw_max;
+  const size_t score_floats = (size_t)grid_bm * grid_bn;
+  const size_t v_floats = ((size_t)grid_bn * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
   const size_t scratch_floats = workgroups * staging_floats;
@@ -651,7 +656,7 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes());
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0);
     layout_printed = true;
   }
 
@@ -676,10 +681,22 @@ void sdpa_flash_wmma(
     p.dbg = fa_dbg;
   }
 
+  auto print_occupancy = [&](const void* kernel, int block_size, uint32_t dynamic_smem) {
+    int blocks = 0;
+    hipError_t status = hipOccupancyMaxActiveBlocksPerMultiprocessor(
+        &blocks, kernel, block_size, dynamic_smem);
+    if (status == hipSuccess) {
+      std::fprintf(stderr, "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor\n", blocks);
+    } else {
+      std::fprintf(stderr, "[wmma-layout] blocks_per_CU=unavailable hip_error=%d\n", static_cast<int>(status));
+    }
+  };
+
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
     constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
     enc.add_kernel_node_ex(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
         grid, block, static_cast<uint32_t>(smem),
@@ -687,7 +704,25 @@ void sdpa_flash_wmma(
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
+  auto launch_retile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+  };
+
   auto dispatch_dim = [&](auto tt, auto ct) {
+    if (retile) {
+      if (D == 64)  launch_retile(tt, ct, std::integral_constant<int, 64>());
+      else if (D == 128) launch_retile(tt, ct, std::integral_constant<int, 128>());
+      else if (D == 256) launch_retile(tt, ct, std::integral_constant<int, 256>());
+      return;
+    }
     if (D == 64)  launch(tt, ct, std::integral_constant<int, 64>());
     else if (D == 128) launch(tt, ct, std::integral_constant<int, 128>());
     else if (D == 256) launch(tt, ct, std::integral_constant<int, 256>());
