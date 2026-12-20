@@ -14,7 +14,7 @@ STATUS: R82_ZERO_CARD_READ. No build, GPU run, decode, PR, merge, answer-key cha
 
 ## One discriminating prediction
 
-With the existing wheel and prompt, one warm run with MLX_ROCM_WMMA_QMM=0 will move the matrix class from 91.77773450000001 ms to <=79.5884708371948 ms and the rate into 77-87 TFLOP/s if algorithm selection is dominant. If the matrix wall remains above 79.5884708371948 ms or the rate remains below 77 TFLOP/s, selection alone is rejected and the packed-read/dequant mechanism remains the candidate. The cheapest test is one existing-wheel process with 10 reps and cold excluded; banked R80 arms took 5-6 s, so the budget is one card minute including launch. No build is required for this prediction.
+The original prediction was that one existing-wheel warm run with MLX_ROCM_WMMA_QMM=0 would move the matrix class from 91.77773450000001 ms to <=79.5884708371948 ms and the rate into 77-87 TFLOP/s if algorithm selection were dominant. Cloudy's R82 ruling supersedes the two-way rejection rule. WMMA_QMM=0 selects a different fallback kernel family, not the reference design, so an off-arm slower wall does not refute selection dominance. The registered read is three-way: (a) off-arm matrix wall <=79.5884708371948 ms, rate in 77-87 TFLOP/s, and identical digests confirms selection as a live route; (b) an off-arm slower wall with identical digests leaves the mechanism UNJUDGED and makes packed rows decoded inside the tile the build candidate; (c) moved digests make the arm a different job, with no rate sentence and the knob route dead as a discriminator. The test is one existing-wheel process with 10 reps, cold excluded, phi4-mini at the graded shape, an off-arm and its own default-route control in the same session, one result file per run, OS START/DONE stamps with epoch, TMPDIR on the root filesystem, and the identity triple printed for both arms. Budget one card minute. If the control median is outside 152.4-157.8 ms, the session is SHAPE_NON_GRADED and yields nothing. No percentage is printed in the terminal. No build is required before Cloudy's R83 ruling.
 
 ## Price arithmetic and denominators
 
@@ -22,6 +22,10 @@ With the existing wheel and prompt, one warm run with MLX_ROCM_WMMA_QMM=0 will m
 - Current matrix wall = 91.77773450000001 ms. Reference time at 77 TFLOP/s = 6.128312254464 TFLOP/rep / 77 TFLOP/s * 1000 ms/s = 79.5884708371948 ms. Reference time at 87 TFLOP/s = 6.128312254464 / 87 * 1000 = 70.44037074096553 ms.
 - Saving at the 77 TFLOP/s end = 91.77773450000001 - 79.5884708371948 = 12.189263662805203 ms. Saving at the 87 TFLOP/s end = 91.77773450000001 - 70.44037074096553 = 21.337363759034474 ms. The wall denominator is the current matrix median, not the full fix wall.
 - As a share of the 154.780886 ms fix wall, those savings are 12.189263662805203 / 154.780886 * 100 = 7.875173723198098 percent and 21.337363759034474 / 154.780886 * 100 = 13.78552889213625 percent. The 27.557746947164688 ms gap to the 80 line leaves 15.368483284359485-6.220383188130214 ms after those savings.
+
+## Missing controls required by the R82 ruling
+
+The flag-absent null is mandatory. Each arm must print the venv path, wheel version, .so md5, import check, grep count for the flag string in the installed package, the flag value read at call time, and the route actually taken. The contrary source is recorded on the card: the 2026-12-19 route-flip knob experience cost 5x and moved scores. The digest leg is mandatory and this knob is not exempt.
 
 ## Standing instrument pre-registration
 

@@ -2,7 +2,7 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-fb2089565678b4649e1ebc245c2e60a3  ./MANIFEST.md
+325ef2e78af4e9b0ef7f54af7d55e848  ./MANIFEST.md
 
 418672dd81417007f1e585b2d5329dff  ./cloudy-verdict-card.md
 
@@ -10,4 +10,6 @@ fb2089565678b4649e1ebc245c2e60a3  ./MANIFEST.md
 
 bafa3c3b95a96ff58f3dd4471f2b896a  ./evidence-manifest-comment.md
 
-7f3c1f2bac84aa56ba3d6de204127446  ./pr-body.md
+fc550280aef07ea8a041d111334574e5  ./pr-body.md
+
+5a884e7d203cae65dd30fcf9a58af5f1  ./r81-file-list-verification.md

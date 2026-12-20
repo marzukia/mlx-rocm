@@ -6,4 +6,4 @@
 
 19ca9bf73bade080f756cbacc94e78c0  ./price.json
 
-67845a1c3623a531d970ea40a6a8d340  ./terminal.md
+1cc6d02f20778466b9b45f9fdd60e01f  ./terminal.md

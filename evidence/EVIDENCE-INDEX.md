@@ -101,10 +101,10 @@ r72-g3-attempt3 | files=115 | nested_md5=b42092b61db5146e70e68852703ffd5d
 r72-g4-attempt1 | files=75 | nested_md5=634cc50bb3a70ad4f63d9b755d3329e4
 r72-g4-correction | files=10 | nested_md5=4f900345bb0eab945f1bcbb162169932
 r72-g5-attempt2 | files=80 | nested_md5=ff22a996e096d698cb9d3bd9ddca31b3
-r72-pr | files=6 | nested_md5=af97970e808bb0f0adf165318bbf6470
+r72-pr | files=7 | nested_md5=9ca8cf29c4855254d0221018b447f3b8
 r77-attempt1 | files=62 | nested_md5=ee559fe50893a72f6bd877e11d30d8b5
 r76-zero-card | files=6 | nested_md5=00308f230eeab0b382456d43df337472
 r79-attempt1 | files=47 | nested_md5=3b398b8b1488e26fa638acc01ef450cc
 r78-addendum | files=6 | nested_md5=b1b1092280cff0132bb32415a589604e
 r80-attempt1 | files=93 | nested_md5=c018a29b7f66da6befde410c03eea478
-r82-zero-card | files=4 | nested_md5=64b24bfad29db96152fd087299070832
+r82-zero-card | files=4 | nested_md5=f4ba617319d46320deb5beba071239d0
