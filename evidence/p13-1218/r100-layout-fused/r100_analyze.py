@@ -58,7 +58,9 @@ def trace_rows(path):
 def select_passes(arm):
     payload = load(raw_path(arm, "profiled"))
     records = [
-        row for row in payload.get("reps", []) if not row.get("cold") and not row.get("error")
+        row
+        for row in payload.get("reps", [])
+        if not row.get("cold") and not row.get("error")
     ]
     rows = trace_rows(trace_path(arm))
     passes = []
@@ -80,8 +82,7 @@ def select_passes(arm):
         )
         prefill = selected[: index + 1]
         matrix_launches = sum(
-            COMMON.classify(row.get("Kernel_Name") or "") == "matrix"
-            for row in prefill
+            COMMON.classify(row.get("Kernel_Name") or "") == "matrix" for row in prefill
         )
         if len(prefill) != 666 or matrix_launches != 125:
             raise RuntimeError(
@@ -112,7 +113,11 @@ def identity(payload):
         "output_logits_sha256": gate.get("logits_sha256"),
         "identity_1token_stream_sha": gate.get("identity_1token", {}).get("stream_sha"),
         "rep_stream_sha": sorted(
-            {row.get("stream_sha") for row in payload.get("reps", []) if not row.get("error")}
+            {
+                row.get("stream_sha")
+                for row in payload.get("reps", [])
+                if not row.get("error")
+            }
         ),
     }
 
@@ -180,7 +185,8 @@ def main():
         for arm in ARMS
     }
     identity_pass = all(
-        identities[arm]["unprofiled"]["valid"] and identities[arm]["unprofiled"]["complete"]
+        identities[arm]["unprofiled"]["valid"]
+        and identities[arm]["unprofiled"]["complete"]
         for arm in ARMS
     ) and all(
         identities["control"]["unprofiled"][key]
@@ -193,9 +199,7 @@ def main():
         )
     )
     walls = {
-        arm: {
-            mode: wall_median(load(result_path(arm, mode))) for mode in MODES
-        }
+        arm: {mode: wall_median(load(result_path(arm, mode))) for mode in MODES}
         for arm in ARMS
     }
     control_copies = classes["control"]["copies_staging"]["gpu_ms_per_pass"]
@@ -209,8 +213,7 @@ def main():
     session = env_values(OUT / "session.env")
     attempt1_session = env_values(OUT / "attempt1/session.env")
     total_card_seconds = sum(
-        int(values.get("elapsed_s", 0))
-        for values in (build, attempt1_session, session)
+        int(values.get("elapsed_s", 0)) for values in (build, attempt1_session, session)
     )
     trace_files = [
         {
@@ -222,7 +225,9 @@ def main():
         for path in [trace_path(arm)]
     ]
     payload = {
-        "status": "R100_INERT_ON_THIS_PATH" if not prediction_pass else "R100_PREDICTION_PASS",
+        "status": (
+            "R100_INERT_ON_THIS_PATH" if not prediction_pass else "R100_PREDICTION_PASS"
+        ),
         "identity_gate": {
             "status": "PASS" if identity_pass else "FAIL",
             "basis": "Unprofiled same-session control and candidate output gates; token stream and logits digest must match.",
@@ -241,7 +246,11 @@ def main():
             "boundary_rule": "Largest inter-kernel gap in each non-cold record window; every selected pass has 666 prefill rows and 125 matrix launches.",
             "passes": {
                 arm: [
-                    {key: value for key, value in item.items() if key not in ("classes", "exact")}
+                    {
+                        key: value
+                        for key, value in item.items()
+                        if key not in ("classes", "exact")
+                    }
                     for item in items
                 ]
                 for arm, items in passes.items()
@@ -254,9 +263,11 @@ def main():
             "copies_removed_ms_per_pass": copies_removed,
             "matrix_rise_ms_per_pass": matrix_rise,
             "prediction_pass": prediction_pass,
-            "finding": "INERT_ON_THIS_PATH: no general-copy reduction; no speed sentence."
-            if not prediction_pass
-            else "PREDICTION_PASS",
+            "finding": (
+                "INERT_ON_THIS_PATH: no general-copy reduction; no speed sentence."
+                if not prediction_pass
+                else "PREDICTION_PASS"
+            ),
             "required": "Copies/staging must fall toward 0.032 ms/pass and matrix must not rise by more than the copies removed.",
         },
         "copy_histogram": {arm: copy_histogram(arm) for arm in ARMS},
@@ -289,7 +300,9 @@ def main():
             "no_vllm": True,
         },
     }
-    (OUT / "r100-analysis.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "r100-analysis.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R100 layout-fused staging terminal",
         "",

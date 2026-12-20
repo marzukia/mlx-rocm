@@ -14,7 +14,7 @@ faea75c8e3caffbdd3339756abbe8964  ./logs/candidate-profiled.log
 a1bf70f42ed940e7adbb1056d387e9b1  ./logs/control-profiled.log
 6b3019f08d49e5780271c00452310f72  ./logs/control-unprofiled.log
 1959ad38a6fb35f3a2556f92615c6205  ./r103-analysis.json
-74d785b0816d400b742e36faad58c64c  ./r103_analyze.py
+fa6c505a0b0807f504f84c8cf4d88946  ./r103_analyze.py
 415e3e511c8d54077681b2138d23f3c0  ./r103_build.sh
 6a7ae4533ac80cdf6ae2a13e66897a0a  ./r103_run.sh
 1970244191d3331c99d5c8a6e333c151  ./raw/candidate-profiled/phi4-mini-unprofiled.json
@@ -44,4 +44,4 @@ a70b46f4868c4a95adbb36fb1c9e870e  ./terminal.md
 d50e7a64f86aad015b14e547194f8d9f  ./wheel.so.md5
 b8eda3d43204fec0496cf240cf8d52bb  ./wheel.version
 
-97e06bd1f67caf61e87ce46dfd9eb7bb  ./MANIFEST.md
+ed84b7fc4e8849d8f8a75dd017643764  ./MANIFEST.md

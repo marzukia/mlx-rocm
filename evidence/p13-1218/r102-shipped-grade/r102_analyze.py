@@ -25,7 +25,9 @@ def load(path):
 def env_values(path):
     if not path.exists():
         return {}
-    return dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+    return dict(
+        line.split("=", 1) for line in path.read_text().splitlines() if "=" in line
+    )
 
 
 def result(label):
@@ -44,7 +46,11 @@ def result(label):
         "output_stream_sha": gate.get("stream_sha"),
         "output_logits_sha256": gate.get("logits_sha256"),
         "rep_stream_sha": sorted(
-            {row.get("stream_sha") for row in payload.get("reps", []) if not row.get("error")}
+            {
+                row.get("stream_sha")
+                for row in payload.get("reps", [])
+                if not row.get("error")
+            }
         ),
         "per_rep_walls_ms": [row.get("wall_ms") for row in payload.get("reps", [])],
         "per_rep_counters": [
@@ -71,7 +77,9 @@ def main():
     phi4 = {label: result(label) for label in PHI4}
     board = {label: result(label) for label in BOARD}
     identity_keys = ("output_stream_sha", "output_logits_sha256", "rep_stream_sha")
-    identity_pass = all(phi4[label]["valid"] and phi4[label]["complete"] for label in PHI4) and all(
+    identity_pass = all(
+        phi4[label]["valid"] and phi4[label]["complete"] for label in PHI4
+    ) and all(
         phi4[PHI4[0]][key] == phi4[label][key]
         for label in PHI4[1:]
         for key in identity_keys
@@ -82,13 +90,13 @@ def main():
     semantics_finding = not identity_pass
     build = env_values(OUT / "build.env")
     run_session = env_values(OUT / "run-session.env")
-    total_card_seconds = int(build.get("elapsed_s", 0)) + int(run_session.get("elapsed_s", 0))
+    total_card_seconds = int(build.get("elapsed_s", 0)) + int(
+        run_session.get("elapsed_s", 0)
+    )
     status = (
         "R102_SEMANTICS_FINDING"
         if semantics_finding
-        else "R102_STALE_BOARD"
-        if not board_carries
-        else "R102_BOARD_CARRIES"
+        else "R102_STALE_BOARD" if not board_carries else "R102_BOARD_CARRIES"
     )
     payload = {
         "status": status,
@@ -129,7 +137,9 @@ def main():
             "no_vllm": True,
         },
     }
-    (OUT / "r102-analysis.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "r102-analysis.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R102 shipped-wheel gradeability terminal",
         "",
@@ -143,7 +153,7 @@ def main():
     ]
     for label in BOARD:
         row = board[label]
-        face = label.removesuffix('-shipped')
+        face = label.removesuffix("-shipped")
         lines.append(
             f"- {face}: median_ms={row['median_ms']:.6f} spread_ms={row['spread_ms']:.6f} valid={str(row['valid']).lower()} rc={row['rc']} output_gate={row['output_gate_status']}."
         )
@@ -157,7 +167,17 @@ def main():
         ]
     )
     (OUT / "terminal.md").write_text("\n".join(lines))
-    print(json.dumps({"status": status, "identity_pass": identity_pass, "board_carries": board_carries, "total_card_seconds": total_card_seconds}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "identity_pass": identity_pass,
+                "board_carries": board_carries,
+                "total_card_seconds": total_card_seconds,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ e8dc160b35b0b0148583f0f7dbf868db  ./logs/candidate-profiled.log
 254cfdd3c1090758b9ff828eae40e5c8  ./logs/control-profiled.log
 4ab90262581fb8bd78f1a063e14007ff  ./logs/control-unprofiled.log
 a62fe7b21cf6836526e0240f2fc81e6f  ./r100-analysis.json
-4ef4a45c30a4c1e49c1e7aad48e7a045  ./r100_analyze.py
+fbf1b2e6d85572f687f6472a458aa080  ./r100_analyze.py
 0abca3094d8a56c9c1311846148fb377  ./r100_build.sh
 9be447fbe096e3ecb959e11def7f3c1e  ./r100_run.sh
 f9a1ca2c18af21b8fb70eeb2da6de142  ./raw/candidate-profiled/phi4-mini-unprofiled.json
@@ -41,7 +41,7 @@ e825e9fa26ff2152b71ff6d5a0aa85fb  ./terminal.md
 d439cd7161f32aaaf28d7a1b805e2005  ./wheel.so.md5
 b9b9c682628baff0f9a20134725bd60f  ./wheel.version
 
-a1d21c60ebf6390dcd4ad0763294781c  ./MANIFEST.md
+1745b8462bb174b9b0fcdf3d448178d2  ./MANIFEST.md
 
 3812ca847abf072631b1eaedb51a7887  ./trace-candidate-profiled/gpu-host/2117321_agent_info.csv
 15475d67b9bd8e4e4327d6609a80b49b  ./trace-candidate-profiled/gpu-host/2117321_kernel_trace.csv

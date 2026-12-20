@@ -17,7 +17,7 @@ bf989bdcbba3421d2fdce2ecc477df40  ./logs/nemotron-e4b-shipped.log
 b815a493e3503fcc5e0928d06d8a0fbd  ./logs/phi4-shipped.log
 c55532bccfe01905644005ff912f6567  ./logs/qwen35-4b-shipped.log
 8c6509aad618fd6abba9bf0b87b267e5  ./r102-analysis.json
-7fb1a3736b10c8704b4ce178fbca9154  ./r102_analyze.py
+303da3cff7f3c1c2c0f121528000860d  ./r102_analyze.py
 23fc31e82eecffe4d897edde8ebc3613  ./r102_build.sh
 68f09851183a072cbd5cecb0da757940  ./r102_run.sh
 9e3ba406273b714e35aa10531c2f903f  ./raw/gemma-4-e4b-shipped/gemma-4-e4b-unprofiled.json
@@ -64,4 +64,4 @@ eb14ede542eece143ce4857e2e6680e1  ./venv.log
 c03717dccb3687c563f9b3c3708ba0c3  ./wheel.so.md5
 fc6f03a73fc9b9d4585da3f619252dab  ./wheel.version
 
-e0404fc3eb7b398e4e60c8bda0888479  ./MANIFEST.md
+a6a80bf52e8515200e2d0590f8254a6f  ./MANIFEST.md

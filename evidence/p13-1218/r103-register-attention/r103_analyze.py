@@ -70,21 +70,39 @@ def main():
     }
     pairs = [
         BASE.COMMON.pair_row(name, classes["control"][name], classes["candidate"][name])
-        for name in ("matrix", "weight_unpack_dequant", "copies_staging", "normalisation_rope_small")
+        for name in (
+            "matrix",
+            "weight_unpack_dequant",
+            "copies_staging",
+            "normalisation_rope_small",
+        )
     ]
     identities = {
-        arm: {mode: BASE.identity(BASE.load(BASE.result_path(arm, mode))) for mode in MODES}
+        arm: {
+            mode: BASE.identity(BASE.load(BASE.result_path(arm, mode)))
+            for mode in MODES
+        }
         for arm in ARMS
     }
     identity_pass = all(
-        identities[arm]["unprofiled"]["valid"] and identities[arm]["unprofiled"]["complete"]
+        identities[arm]["unprofiled"]["valid"]
+        and identities[arm]["unprofiled"]["complete"]
         for arm in ARMS
     ) and all(
-        identities["control"]["unprofiled"][key] == identities["candidate"]["unprofiled"][key]
-        for key in ("output_stream_sha", "output_logits_sha256", "identity_1token_stream_sha", "rep_stream_sha")
+        identities["control"]["unprofiled"][key]
+        == identities["candidate"]["unprofiled"][key]
+        for key in (
+            "output_stream_sha",
+            "output_logits_sha256",
+            "identity_1token_stream_sha",
+            "rep_stream_sha",
+        )
     )
     walls = {
-        arm: {mode: BASE.wall_median(BASE.load(BASE.result_path(arm, mode))) for mode in MODES}
+        arm: {
+            mode: BASE.wall_median(BASE.load(BASE.result_path(arm, mode)))
+            for mode in MODES
+        }
         for arm in ARMS
     }
     control_attention = classes["control"]["attention_parked"]["gpu_ms_per_pass"]
@@ -97,7 +115,11 @@ def main():
     total_card_seconds = sum(
         int(values.get("elapsed_s", 0)) for values in (build, attempt1_session, session)
     )
-    status = "R103_ATTENTION_BAR_MET" if bar_met and identity_pass else "R103_ATTENTION_BAR_NOT_MET"
+    status = (
+        "R103_ATTENTION_BAR_MET"
+        if bar_met and identity_pass
+        else "R103_ATTENTION_BAR_NOT_MET"
+    )
     payload = {
         "status": status,
         "identity_gate": {
@@ -118,7 +140,11 @@ def main():
             "boundary_rule": "Largest inter-kernel gap; every selected pass has 666 prefill rows and 125 matrix launches.",
             "passes": {
                 arm: [
-                    {key: value for key, value in item.items() if key not in ("classes", "exact")}
+                    {
+                        key: value
+                        for key, value in item.items()
+                        if key not in ("classes", "exact")
+                    }
                     for item in items
                 ]
                 for arm, items in passes.items()
@@ -135,7 +161,10 @@ def main():
         },
         "layout_and_vgpr": layout,
         "per_rep_counters": {
-            arm: {mode: BASE.per_rep(BASE.load(BASE.result_path(arm, mode))) for mode in MODES}
+            arm: {
+                mode: BASE.per_rep(BASE.load(BASE.result_path(arm, mode)))
+                for mode in MODES
+            }
             for arm in ARMS
         },
         "copy_histogram": {arm: BASE.copy_histogram(arm) for arm in ARMS},
@@ -145,7 +174,10 @@ def main():
             "attempt1_session": attempt1_session,
             "total_card_seconds": total_card_seconds,
             "trace_files": [
-                {"path": str(BASE.trace_path(arm).relative_to(OUT)), "sha256": sha(BASE.trace_path(arm))}
+                {
+                    "path": str(BASE.trace_path(arm).relative_to(OUT)),
+                    "sha256": sha(BASE.trace_path(arm)),
+                }
                 for arm in ARMS
             ],
             "attempt1_note": "Attempt1 stopped because the older board wheel lacked residency counters under REQUIRE_RESIDENCY=1. Attempt2 used board REQUIRE_RESIDENCY=0 and candidate REQUIRE_RESIDENCY=1; all four arms passed and both traces were produced.",
@@ -153,7 +185,10 @@ def main():
         "checks": {
             "identity_pass": identity_pass,
             "attention_bar_met": bar_met,
-            "requested_shared_memory_printed": layout["candidate"].get("dynamic_smem_bytes") == 32768,
+            "requested_shared_memory_printed": layout["candidate"].get(
+                "dynamic_smem_bytes"
+            )
+            == 32768,
             "vgpr_printed": bool(layout["candidate"]["attention_wmma"]["vgpr_values"]),
             "no_percentage": True,
             "no_pr_merge": True,
@@ -163,7 +198,9 @@ def main():
             "no_vllm": True,
         },
     }
-    (OUT / "r103-analysis.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "r103-analysis.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R103 register-resident attention terminal",
         "",
@@ -200,7 +237,18 @@ def main():
         ]
     )
     (OUT / "terminal.md").write_text("\n".join(lines))
-    print(json.dumps({"status": status, "identity_gate": payload["identity_gate"]["status"], "candidate_attention_ms_per_pass": candidate_attention, "bar_met": bar_met, "total_card_seconds": total_card_seconds}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "identity_gate": payload["identity_gate"]["status"],
+                "candidate_attention_ms_per_pass": candidate_attention,
+                "bar_met": bar_met,
+                "total_card_seconds": total_card_seconds,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

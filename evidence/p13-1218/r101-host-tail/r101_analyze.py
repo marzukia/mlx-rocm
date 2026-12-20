@@ -60,9 +60,7 @@ def main():
         "frozen_pin": REFERENCE_FROZEN_PIN_MS - busy["reference"],
         "session_92_3": REFERENCE_SESSION_WALL_MS - busy["reference"],
     }
-    host_gap = {
-        name: fix_outside - value for name, value in reference_outside.items()
-    }
+    host_gap = {name: fix_outside - value for name, value in reference_outside.items()}
     attention_delta = (
         classes["fix"]["attention_parked"]["gpu_ms_per_pass"]
         - classes["reference"]["attention_parked"]["gpu_ms_per_pass"]
@@ -175,7 +173,9 @@ def main():
             "profiler_not_in_unprofiled_wall": True,
         },
     }
-    (OUT / "r101-analysis.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "r101-analysis.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R101 zero-card host-tail paper",
         "",
@@ -203,7 +203,11 @@ def main():
         ]
     )
     (OUT / "terminal.md").write_text("\n".join(lines))
-    print(json.dumps({"status": payload["status"], "first_line": first_line}, sort_keys=True))
+    print(
+        json.dumps(
+            {"status": payload["status"], "first_line": first_line}, sort_keys=True
+        )
+    )
 
 
 if __name__ == "__main__":
