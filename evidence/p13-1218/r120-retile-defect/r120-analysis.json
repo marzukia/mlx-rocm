@@ -1,0 +1,56 @@
+{
+  "status": "DEFECT_NAMED_ZERO_CARD_R121_PENDING",
+  "product_head": "58616f7daef962a940bfa5b5ede7fa4eef38b8c3",
+  "wheel_so_md5": "a892e1b192434cd4e81e19e71dbdb027",
+  "defect": {
+    "file": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "q_staging_lines": "212-218",
+    "s_gemm_lines": "252-278",
+    "online_softmax_lines": "324-388",
+    "o_rescale_lines": "388-446",
+    "mechanism": "DW=64 makes N_DCHUNKS=2 at D=128; both Q chunks are staged into the same Q_sh allocation and the second overwrites the first"
+  },
+  "shipped_path": {
+    "bm": 64,
+    "bn": 64,
+    "dw": 128,
+    "n_dchunks": 1,
+    "k_blocks_at_978": 16
+  },
+  "retiled_path": {
+    "bm": 32,
+    "bn": 32,
+    "dw": 64,
+    "n_dchunks": 2,
+    "k_blocks_at_978": 31
+  },
+  "running_max_sum_rescale": {
+    "new_m": "max(old_m, local_max)",
+    "scale_old": "exp2f((old_m-new_m)*LOG2E) when old_m>-1e29, otherwise 0",
+    "sum_recurrence": "l_reg=old_l*scale_old+local_sum",
+    "o_rescale": "O accumulators multiplied by scale_reg before P@V",
+    "first_block_factor": 0,
+    "later_factors": "data-dependent and not printed"
+  },
+  "work_skipped": "YES_AT_THE_MATH_LEVEL: intended Q D-chunk-0 contribution is overwritten; K-block loop is not skipped",
+  "identity": {
+    "token_stream_sha": "3cb65cad26f0a517",
+    "max_abs_logit_delta": 42.14625930786133,
+    "max_relative_logit_delta": 2.7780310771702927,
+    "status": "FAIL"
+  },
+  "profiler_gap": {
+    "trace_file_count": 0,
+    "actual_vgpr": "UNAVAILABLE",
+    "profiler_lds": "UNAVAILABLE",
+    "measured_blocks_per_cu": "UNAVAILABLE",
+    "untouched_class_ratios": "UNAVAILABLE"
+  },
+  "discriminating_prediction": {
+    "token_stream_sha": "3cb65cad26f0a517",
+    "logits_max_abs_max": 0.001,
+    "control": "same-wheel flag-off"
+  },
+  "build_count": 0,
+  "card_minutes": 0
+}
