@@ -13,6 +13,8 @@ Cloudy ruling: GRADED-SHAPE PASS ACCEPTED; ACCEPTANCE CHAIN COMPLETE; PR PREP GO
 
 Operator msgId 1584104826504085579, verbatim: "80% is solely for this pr, not the end goal" and "If everything has hit 80% prefill send me the pr".
 
+Operator decision msgId 1584146057908985859, verbatim: "Crash fix but I'm not merging pr til everything is 80% min then cope check go". PR opens now; merge remains withheld until every face is at or above 80 percent prefill, then cope check go.
+
 ## Cloudy-recomputed rows
 
 - Shape gate met: phi4 board median 154.5657 ms inside 152.4-157.8 ms; the session is graded shape.
@@ -43,12 +45,13 @@ Board and candidate match for each face:
 
 - (a) phi4-mini must reach at least 80 percent prefill on the fix build: 154.7809 ms versus the 127.223 ms line, a 27.56 ms gap.
 - (b) R77 fits-face re-measure rows on the fix build must be inserted when banked.
-- The PR opens only with the 80-gate green on all seven faces.
+- The PR opens now on the operator's new head. Merge remains withheld until every face is at or above 80 percent prefill, then cope check go.
 
 ## Verification before PR open
 
 - Cloudy verifies this card before PR creation.
 - Cloudy re-runs four fetches at the exact PR head SHA: CI every check, tree scan, files at tip, and diff.
+- Tree counts at the new tip: hostname=0; box-name lane=0; box-name upstream=1 in the CPU SIMD header. Counts only; no pattern list is reproduced here.
 - Cloudy calls the PR merge-ready only after those checks. The operator performs the merge.
 
 ## R80 and R81 status

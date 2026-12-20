@@ -90,7 +90,8 @@ fd34c7ee834b0a68f9055c3cbd66f617  trace-reference/gpu/2082629_kernel_trace.csv
 57e832d26312609b34fef18b049bda96  kernel-table.json
 
 # PRE-CLEANUP 37fa31330b742757a9720307298ff0b7  r87_correct.py
-88bbb9e6eeca1febd7a405849c7891e4  r87_correct.py
+# PRE-CLEANUP 88bbb9e6eeca1febd7a405849c7891e4  r87_correct.py
+972030b303949876e414179eb8707c71  r87_correct.py
 
 1ac5bc3f9f306ab2b5265a22bb55599f  results-original.json
 

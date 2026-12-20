@@ -3,7 +3,9 @@
 
 import json
 import math
+import os
 import re
+import socket
 import statistics
 import sys
 from datetime import datetime
@@ -50,10 +52,15 @@ def clean_path(value):
     if value is None:
         return None
     text = str(value)
-    return (
-        text.replace("/home/" + "and" + "ryo", "$HOME")
-        .replace("/mnt/" + "models", "$HOME/models")
-        .replace("marz" + "uki-neon", "gpu")
+    box = (
+        os.environ.get("SCRUB_BOX_NAME")
+        or os.environ.get("HOSTNAME")
+        or socket.gethostname()
+    )
+    if box:
+        text = text.replace(box, "gpu")
+    return text.replace("/home/" + "and" + "ryo", "$HOME").replace(
+        "/mnt/" + "models", "$HOME/models"
     )
 
 

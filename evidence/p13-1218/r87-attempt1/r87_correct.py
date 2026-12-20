@@ -14,7 +14,7 @@ ROOT = (
     else Path(__file__).resolve().parent
 )
 PASSES = {"fix": 12, "reference": 10}
-# Preserved Neon epoch-to-monotonic offset from the corrected R87 analysis.
+# Preserved epoch-to-monotonic offset from the corrected R87 analysis.
 EPOCH_TO_MONOTONIC_OFFSET_NS = 1796278342890111012
 
 

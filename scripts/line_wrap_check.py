@@ -18,7 +18,7 @@ The rule (deterministic, no inference): a hard-wrapped prose line pair is one li
 No region is exempt, per the 2026-11-01 no-exemption wording (the layout-is-content exemption is gone — the incident was a <pre> block the author misread as exempt, so wrapped prose inside <pre> is exactly what must fire). What IS exempt is CODE: the prose-signature filter skips a
 line that carries a code signature (`;`, `=`, backtick, `{`, `}`, or a
 leading `//` comment) — aligned layout and real code never trip the
-scan, wrapped prose never carries a signature. Non-prose line shapes
+scan, wrapped prose never carries a signature. MD5/SHA digest rows are also code/layout: adjacent hash-and-path rows are not prose wraps. Non-prose line shapes
 (blank, markdown headings, table rows starting with |) never start or end a wrap pair. List-item markers (- * + N.) are stripped before the test so wrapped list text is still caught, while two separate single-line bullets never are (the continuation line carrying a list marker identifies it as a new list item, not a wrap tail — the 2026-11-06 pair false-positive fix, issue #556). An indented continuation WITHOUT a marker is still a wrap (the t1106 shape, never under-counted).
 
 Stdlib only — runs on the host's system python3, no venv (same as the other deploy siblings).
@@ -54,6 +54,8 @@ _TAG_RE = re.compile(r"<[^>]*>")
 _CODE_SIG = re.compile(r"[;=`{}]|^//")
 _LIST_PREFIX_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 _TABLE_ROW_RE = re.compile(r"^\s*\|")
+# MD5/SHA checksum rows are aligned layout, not prose.
+_DIGEST_ROW_RE = re.compile(r"^\s*[0-9a-fA-F]{32,64}\s{2,}\S")
 _HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
 
 
@@ -66,13 +68,17 @@ def _visible(line: str) -> str:
 
 def _prose(line: str, min_len: int = 1) -> str | None:
     """The line's visible text when it is a prose candidate of at least
-    min_len chars; None when the line is blank, a heading, a table row,
-    too short, or carries a code signature. The wrap's FIRST line needs
+    min_len chars; None when the line is blank, a heading, a table or digest
+    row, too short, or carries a code signature. The wrap's FIRST line needs
     WRAP_MIN_LEN (the command false-positive screen); its CONTINUATION
     may be short (a wrap's tail line is often a few words)."""
     if not line.strip():
         return None
-    if _HEADING_RE.match(line) or _TABLE_ROW_RE.match(line):
+    if (
+        _HEADING_RE.match(line)
+        or _TABLE_ROW_RE.match(line)
+        or _DIGEST_ROW_RE.match(line)
+    ):
         return None
     vis = _visible(_LIST_PREFIX_RE.sub("", line))
     if not vis or len(vis) < min_len or _CODE_SIG.search(vis):
