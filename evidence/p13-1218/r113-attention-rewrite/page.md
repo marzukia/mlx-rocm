@@ -1,0 +1,26 @@
+not worth it
+# R113 re-tiled attention price page
+
+STATUS: ZERO_CARD_BENEFIT_UNPROVEN. No build, no card run, no PR merge, no decode, no answer-key change, no anchor change, and no vLLM change. The attention family is not closed.
+
+PRICE VERDICT: the proposed smaller-tile re-write has no admissible price of at least 6 ms of the 23.914597 ms requirement because its accumulation order is intrinsically different. The occupancy arithmetic below is a sensitivity model, not a measured deliverable or a reason to bypass the identity gate.
+
+MEASURED REFERENCE STRUCTURE: the banked reference trace has 70.4 launches per pass across the attention decomposition. The `flash_attn_ext_f16` row has 64 launches per pass, VGPR=256 and profiler LDS=0; the `flash_attn_tile` row has 6.4 launches per pass, VGPR=128 and LDS=5632 B; the related `k_set_rows` row has VGPR=24. Sources are `evidence/p13-1218/r87-attempt1/results.json` and `evidence/p13-1218/r92-zero-card/terminal.md`, with reference source landmarks `ref-src/fattn-mma-f16.cuh:151-154`, `:673-716`, `:1028-1064`, and `:1510-1780` as recorded in R95.
+
+OUR MEASURED STRUCTURE: the canonical R111 trace has 373 attention launches over 12 windows, or 31.083333 launches per pass, VGPR=160 and profiler LDS=0. The control has VGPR=168, and the R106 member has VGPR=160 with an LDS score store. The current source keeps BM=64, BN=64, WT=16 at `mlx/backend/rocm/flash_attention_wmma.hip:141-168`, computes the requested footprint at `:673-680`, forms the grid and block at `:715-725`, and launches at `:762-768`. The R114 bank preserves the exact rows in `evidence/p13-1218/r114-r111-primaries/r114-analysis.json`.
+
+WORKGROUP ARITHMETIC: the measured current grid is 3072x16x1, so one launch contains 49,152 workgroups of 128 threads. At qL=978 and kL=978, BM=64/BN=64/DW=128 gives grid_y=16, 16 K blocks, and one D chunk. BM=32/BN=32/DW=64 gives grid_y=31, 31 K blocks, two D chunks, and 95,232 workgroups per launch at 64 threads. BM=32/BN=32/DW=128 gives the same 95,232 workgroups, 31 K blocks, and one D chunk. BM=16/BN=16/DW=32 gives grid_y=62, 62 K blocks, four D chunks, and 190,464 workgroups per launch at 32 threads. These are launch-count calculations, not measured throughput.
+
+REGISTER AND LDS BUDGET: the planning model uses the banked device line of 65,536 registers and 65,536 B LDS and labels it illustrative, not a hardware query. Current R111 at 128 threads and VGPR=160 needs 20,480 registers per workgroup, giving three register-limited blocks; its requested 32,768 B footprint gives two LDS-limited blocks, while the profiler's LDS=0 is not a dynamic-footprint measurement. A 64-thread candidate at a conservative VGPR=192 needs 12,288 registers per workgroup, giving five register-limited blocks. Using the current aliasing formula, BM=32/BN=32/DW=64 needs `(32+32)*64*2 = 8,192 B`, giving eight LDS-limited blocks; BM=32/BN=32/DW=128 needs 16,384 B, giving four; BM=16/BN=16/DW=32 needs 2,048 B, giving 32. Any additional double buffer must be added before a build, and the compiler must print actual VGPR and requested LDS.
+
+ACCUMULATION ORDER: the proposed re-tile is intrinsically a numeric change. BM=32/BN=32 changes K-block boundaries and the online-softmax reduction sequence, while DW=64 changes the head-dimension reduction sequence. A bit-exact variant must preserve the original BM/BN/DW schedule and fragment accumulation order; simply claiming the same mathematics is not enough after the R110 and R111 logits moves.
+
+DELIVERABLE SIZE: the ordered measured baseline is 34.350711 ms/pass. A minimum useful result must be at most 28.350711 ms/pass to price 6 ms, and the full 23.914597 ms requirement corresponds to at most 10.436114 ms/pass. The 9.40 ms reference figure is context only and is not the deliverable bar.
+
+CONDITIONAL SENSITIVITY, NOT A PRICE: if the conservative 64-thread/VGPR=192/DW=64 candidate realized five blocks against the current requested-LDS two-block model, the occupancy-scaled time would be 13.740284 ms/pass and the saving 20.610427 ms/pass. Against the current profiler/register three-block model, the same ratio gives 20.610427 ms/pass and a 13.740284 ms/pass saving. The DW=128 variant gives 17.175356 ms/pass against two blocks and 25.763033 ms/pass against three. These models clear 6 ms in some cases, but they do not supply a bit-exact deliverable and do not include the extra workgroup and K-block overhead.
+
+BUILD COUNT AND CARD MINUTES: BUILD_COUNT=0 and CARD_MINUTES=0 for this page. If Cloudy orders a build, the budget is one stamped build and one paired unprofiled control/candidate session, five card minutes total, with no speed sentence before the identity and untouched-class gates pass.
+
+DISCRIMINATING PREDICTION: a same-order re-tile must print requested LDS within the 64 KB budget, final VGPR within the 256-per-thread cap, untouched same-kernel grid movement ratios no greater than 0.03 in absolute value, identical unprofiled logits digests, and attention no greater than 28.350711 ms/pass. A moved digest, an untouched movement above 0.03, or attention above that line rejects the re-tile price claim; the proposed smaller-tile numeric-change variant remains unbuilt.
+
+R113-SESSION-DONE failed=0 card_minutes=0

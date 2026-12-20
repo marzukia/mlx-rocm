@@ -1,0 +1,61 @@
+{
+  "status": "ZERO_CARD_BENEFIT_UNPROVEN_NOT_WORTH_IT_ON_CURRENT_EVIDENCE",
+  "baseline_ms_per_pass": 34.350711,
+  "minimum_required_saving_ms": 6.0,
+  "full_requirement_ms": 23.914597,
+  "minimum_acceptable_attention_ms_per_pass": 28.350711,
+  "full_requirement_attention_ms_per_pass": 10.436114,
+  "reference_not_used_as_deliverable_bar_ms_per_pass": 9.40,
+  "workgroup_model": {
+    "illustrative_register_capacity": 65536,
+    "illustrative_lds_capacity_bytes": 65536,
+    "current": {
+      "bm": 64,
+      "bn": 64,
+      "dw": 128,
+      "grid": [3072, 16, 1],
+      "workgroups_per_launch": 49152,
+      "threads": 128,
+      "vgpr": 160,
+      "requested_lds_bytes": 32768,
+      "register_limited_blocks": 3,
+      "lds_limited_blocks": 2
+    },
+    "candidate_dw64": {
+      "bm": 32,
+      "bn": 32,
+      "dw": 64,
+      "grid_y": 31,
+      "k_blocks": 31,
+      "d_chunks": 2,
+      "workgroups_per_launch": 95232,
+      "threads": 64,
+      "planning_vgpr": 192,
+      "requested_lds_bytes": 8192,
+      "register_limited_blocks": 5,
+      "lds_limited_blocks": 8,
+      "occupancy_scaled_time_against_two_blocks_ms_per_pass": 13.7402844,
+      "occupancy_scaled_time_against_three_blocks_ms_per_pass": 20.6104266
+    },
+    "candidate_dw128": {
+      "bm": 32,
+      "bn": 32,
+      "dw": 128,
+      "grid_y": 31,
+      "k_blocks": 31,
+      "d_chunks": 1,
+      "workgroups_per_launch": 95232,
+      "threads": 64,
+      "planning_vgpr": 192,
+      "requested_lds_bytes": 16384,
+      "register_limited_blocks": 5,
+      "lds_limited_blocks": 4,
+      "occupancy_scaled_time_against_two_blocks_ms_per_pass": 17.1753555,
+      "occupancy_scaled_time_against_three_blocks_ms_per_pass": 25.76303325
+    }
+  },
+  "accumulation_order": "intrinsic numeric change for the proposed smaller-tile re-tile",
+  "build_count": 0,
+  "card_minutes": 0,
+  "proposed_if_ordered": "one stamped build and one paired unprofiled session, five card minutes"
+}
