@@ -8,9 +8,16 @@ from collections import defaultdict
 from pathlib import Path
 
 FIELDS = [
-    "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z",
-    "Workgroup_Size_X", "Workgroup_Size_Y", "Workgroup_Size_Z",
-    "LDS_Block_Size", "Scratch_Size", "VGPR_Count", "Accum_VGPR_Count",
+    "Grid_Size_X",
+    "Grid_Size_Y",
+    "Grid_Size_Z",
+    "Workgroup_Size_X",
+    "Workgroup_Size_Y",
+    "Workgroup_Size_Z",
+    "LDS_Block_Size",
+    "Scratch_Size",
+    "VGPR_Count",
+    "Accum_VGPR_Count",
 ]
 
 
@@ -43,7 +50,11 @@ def duration_stats(values):
 def geometry_record(row):
     geometry = {name: int(row[name]) for name in FIELDS}
     blocks = geometry["Grid_Size_X"] * geometry["Grid_Size_Y"] * geometry["Grid_Size_Z"]
-    work_per_block = geometry["Workgroup_Size_X"] * geometry["Workgroup_Size_Y"] * geometry["Workgroup_Size_Z"]
+    work_per_block = (
+        geometry["Workgroup_Size_X"]
+        * geometry["Workgroup_Size_Y"]
+        * geometry["Workgroup_Size_Z"]
+    )
     geometry["blocks_per_launch"] = blocks
     geometry["work_per_block_threads"] = work_per_block
     geometry["threads_per_launch"] = blocks * work_per_block
@@ -63,7 +74,9 @@ def main():
                 family = "dense_cijk"
             else:
                 continue
-            duration_ms = (int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+            duration_ms = (
+                int(row["End_Timestamp"]) - int(row["Start_Timestamp"])
+            ) / 1e6
             grouped[(family, "ALL")].append(duration_ms)
             grouped[(family, tuple(row[name] for name in FIELDS))].append(duration_ms)
     result = {
@@ -77,7 +90,9 @@ def main():
         },
         "families": {},
     }
-    for (family, geometry_key), durations in sorted(grouped.items(), key=lambda item: (item[0][0], str(item[0][1]))):
+    for (family, geometry_key), durations in sorted(
+        grouped.items(), key=lambda item: (item[0][0], str(item[0][1]))
+    ):
         entry = result["families"].setdefault(family, {"all": None, "geometries": []})
         if geometry_key == "ALL":
             entry["all"] = duration_stats(durations)
@@ -96,8 +111,12 @@ def main():
         "current_blocks_per_launch": current_blocks,
         "target_blocks_per_launch": target_blocks,
         "predicted_attention_launch_total_ms_per_step": attention["total_ms"] / scale,
-        "predicted_saving_ms_per_step": attention["total_ms"] - attention["total_ms"] / scale,
-        "predicted_attention_median_launch_ms": attention_geometry["duration"]["median_ms"] / scale,
+        "predicted_saving_ms_per_step": attention["total_ms"]
+        - attention["total_ms"] / scale,
+        "predicted_attention_median_launch_ms": attention_geometry["duration"][
+            "median_ms"
+        ]
+        / scale,
         "basis": "linear block-count scaling of the 310 traced attention launches; this is a hypothesis, not a proven mechanism",
         "falsification": "the block-count prediction is falsified if the next candidate attention launch total differs from the prediction by more than 10 percent",
     }

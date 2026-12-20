@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R76 zero-card pricing read from banked R25/R26/R33 artifacts."""
+
 import csv
 import json
 import statistics
@@ -25,10 +26,15 @@ def main():
     output = Path(sys.argv[2]).resolve()
     sys.path.insert(0, str(evidence_root / "evidence/p13-1218"))
     from r24_analyze import class_for
-    analysis = json.loads((evidence_root / "evidence/p13-1218/r33a2/analysis.json").read_text())
+
+    analysis = json.loads(
+        (evidence_root / "evidence/p13-1218/r33a2/analysis.json").read_text()
+    )
     records = next(arm for arm in analysis["arms"] if arm["name"] == "978")["records"]
     per_rep = {id(rec): defaultdict(lambda: [0, 0]) for rec in records}
-    with (evidence_root / "evidence/p13-1218/r33a2/profile_kernel_trace.csv").open(errors="replace", newline="") as handle:
+    with (evidence_root / "evidence/p13-1218/r33a2/profile_kernel_trace.csv").open(
+        errors="replace", newline=""
+    ) as handle:
         for row in csv.DictReader(handle):
             if row.get("Kind") != "KERNEL_DISPATCH":
                 continue
@@ -36,7 +42,9 @@ def main():
             for rec in records:
                 if rec["start_ns"] <= start <= rec["end_ns"]:
                     cls = class_for(row.get("Kernel_Name") or "")
-                    per_rep[id(rec)][cls][0] += max(0, int(row["End_Timestamp"]) - start)
+                    per_rep[id(rec)][cls][0] += max(
+                        0, int(row["End_Timestamp"]) - start
+                    )
                     per_rep[id(rec)][cls][1] += 1
                     break
     shapes = {
@@ -45,7 +53,9 @@ def main():
         2: (5120, 977, 3072, 32),
         3: (16384, 977, 3072, 31),
     }
-    flops_per_rep = sum(2 * M * N * K * launches for M, N, K, launches in shapes.values())
+    flops_per_rep = sum(
+        2 * M * N * K * launches for M, N, K, launches in shapes.values()
+    )
     flops_tflops = flops_per_rep / 1e12
     class_medians = {}
     per_rep_rows = []
@@ -125,7 +135,11 @@ def main():
     ]
     result = {
         "status": "R76_ZERO_CARD_READ",
-        "fix_build": {"wall_ms": FIX_WALL_MS, "minimum_80_ms": MINIMUM_80_MS, "gap_ms": GAP_MS},
+        "fix_build": {
+            "wall_ms": FIX_WALL_MS,
+            "minimum_80_ms": MINIMUM_80_MS,
+            "gap_ms": GAP_MS,
+        },
         "r25_r26_restatement": {
             "r25_fit": "wall(L)=5.8116652376308195+4.54128743548135*L ms",
             "r25_depth_32_work_ms": r25_depth_work,
@@ -148,7 +162,10 @@ def main():
             "flops_per_rep_tflops": flops_tflops,
             "median_tflops_per_s": median_rate,
             "reference_band_tflops_per_s": list(REFERENCE_BAND_TFLOPS),
-            "gap_below_band_tflops_per_s": [REFERENCE_BAND_TFLOPS[0] - median_rate, REFERENCE_BAND_TFLOPS[1] - median_rate],
+            "gap_below_band_tflops_per_s": [
+                REFERENCE_BAND_TFLOPS[0] - median_rate,
+                REFERENCE_BAND_TFLOPS[1] - median_rate,
+            ],
             "reference_band_time_ms": reference_times,
             "current_median_ms": matrix_median,
             "predicted_saving_ms": matrix_savings,
@@ -166,15 +183,35 @@ def main():
         "scope": "No build, GPU run, decode, PR, merge, answer-key change, precision move, anchor change, or vLLM touch. No phi4 candidate run before Cloudy's ruling.",
     }
     output.mkdir(parents=True, exist_ok=True)
-    (output / "r76-partition.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({
-        "status": result["status"],
-        "gap_ms": GAP_MS,
-        "matrix_median_rate": median_rate,
-        "matrix_gap_below_band": result["matrix_rate"]["gap_below_band_tflops_per_s"],
-        "attention_residual_gap_ms": result["attention_live_member"]["residual_gap_ms"],
-        "ranked_candidates": [{"rank": c["rank"], "name": c["name"], "predicted_saving_ms": c["predicted_saving_ms"], "residual_gap_ms": c["residual_gap_ms"]} for c in candidates],
-    }, indent=2, sort_keys=True))
+    (output / "r76-partition.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "status": result["status"],
+                "gap_ms": GAP_MS,
+                "matrix_median_rate": median_rate,
+                "matrix_gap_below_band": result["matrix_rate"][
+                    "gap_below_band_tflops_per_s"
+                ],
+                "attention_residual_gap_ms": result["attention_live_member"][
+                    "residual_gap_ms"
+                ],
+                "ranked_candidates": [
+                    {
+                        "rank": c["rank"],
+                        "name": c["name"],
+                        "predicted_saving_ms": c["predicted_saving_ms"],
+                        "residual_gap_ms": c["residual_gap_ms"],
+                    }
+                    for c in candidates
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

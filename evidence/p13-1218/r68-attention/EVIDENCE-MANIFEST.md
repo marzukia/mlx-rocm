@@ -1,10 +1,10 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-ec095901bc529c972922aee438f6ce6f  ./MANIFEST.md
+25a3a9ffda3159508b8f0ee7d4e8bc97  ./MANIFEST.md
 
 0d7a46ce2b3c829ff2c32ae79e6f0dad  ./analysis.json
 
-dda2f776daa83118e0d98e773057185d  ./analyze_r68.py
+513a6ad167ee91f26d313f303104a154  ./analyze_r68.py
 
 3a7d45ecb801618856c4520eb43e54cc  ./attempt1/candidate-build.log
 
@@ -38,6 +38,6 @@ ce38df6a7ceb1b19bff9c781bd6829fc  ./order.md
 
 cd715b88016092c5f64086afecb76e3d  ./r68_build.sh
 
-d8176fea146398d820e25686fc96af1f  ./r68_probe.py
+42a57faef9809e3469f26401afcd53f1  ./r68_probe.py
 
 b7edf6c5fb8f0f343566563806b2e8cc  ./terminal.md

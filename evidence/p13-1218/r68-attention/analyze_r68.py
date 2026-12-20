@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce R68 G0-G2 and the stop-at-G2 disposition."""
+
 import json
 from pathlib import Path
 
@@ -12,7 +13,9 @@ def load(name):
 
 def main():
     route = load("phi4-mini-candidate-process1-raw/phi4-mini-unprofiled.json")
-    candidate_output = load("phi4-mini-candidate-output-process1-raw/phi4-mini-unprofiled.json")
+    candidate_output = load(
+        "phi4-mini-candidate-output-process1-raw/phi4-mini-unprofiled.json"
+    )
     board_output = load("phi4-mini-board-output-process1-raw/phi4-mini-unprofiled.json")
     run_log = (ROOT / "phi4-mini-candidate-process1-run.log").read_text()
     build_log = (ROOT / "candidate-build.log").read_text()
@@ -20,7 +23,11 @@ def main():
     reps = route.get("reps", [])
     cold = reps[0] if reps else {}
     steady = reps[1:]
-    g0_pass = "R68-BUILD-DONE" in (ROOT / "session.log").read_text() and "R68-SMOKE 12" in build_log and md5 == "cc416e73da8901f89c5cf23ae3395d8f"
+    g0_pass = (
+        "R68-BUILD-DONE" in (ROOT / "session.log").read_text()
+        and "R68-SMOKE 12" in build_log
+        and md5 == "cc416e73da8901f89c5cf23ae3395d8f"
+    )
     g1_pass = bool(
         route.get("complete")
         and route.get("valid")
@@ -32,8 +39,12 @@ def main():
     )
     candidate_gate = candidate_output.get("output_gate", {})
     board_gate = board_output.get("output_gate", {})
-    token_match = candidate_gate.get("generated_token_ids") == board_gate.get("generated_token_ids")
-    logits_match = candidate_gate.get("logits_sha256") == board_gate.get("logits_sha256")
+    token_match = candidate_gate.get("generated_token_ids") == board_gate.get(
+        "generated_token_ids"
+    )
+    logits_match = candidate_gate.get("logits_sha256") == board_gate.get(
+        "logits_sha256"
+    )
     analysis = {
         "verdict": "R68_G2_FAIL_OPERATOR_QUESTION",
         "gates": {
@@ -42,13 +53,19 @@ def main():
                 "status": "PASS" if g1_pass else "FAIL",
                 "cold_inserts": cold.get("inserts"),
                 "steady_hits": sorted({record.get("hits") for record in steady}),
-                "cache_bytes_peak": sorted({record.get("cache_peak") for record in reps}),
+                "cache_bytes_peak": sorted(
+                    {record.get("cache_peak") for record in reps}
+                ),
                 "wmma_config_printed": "[wmma-config] block_m=32" in run_log,
                 "complete": route.get("complete"),
                 "valid": route.get("valid"),
             },
             "G2": {
-                "status": "FAIL_OPERATOR_QUESTION" if not (token_match and logits_match) else "PASS",
+                "status": (
+                    "FAIL_OPERATOR_QUESTION"
+                    if not (token_match and logits_match)
+                    else "PASS"
+                ),
                 "token_stream_match": token_match,
                 "logits_checksum_match": logits_match,
                 "candidate": candidate_gate,

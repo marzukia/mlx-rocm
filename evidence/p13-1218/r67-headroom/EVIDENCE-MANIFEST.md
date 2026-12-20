@@ -1,10 +1,10 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-e313fbee5a13318339e36d59e7b4f9e9  ./MANIFEST.md
+64c67c5a482048c52dd31458da598fa2  ./MANIFEST.md
 
 ecf830b7f18e9c214d8efe56ba7e207c  ./analysis.json
 
-b89e29d6174ef47eda3aeafbda5663e8  ./analyze_r67.py
+cd8fe016bfd69d0d59fdcbd207435251  ./analyze_r67.py
 
 ff049b7adeb1e1300ebc61935c68ff17  ./attempt2/build-recovery.log
 
@@ -84,13 +84,13 @@ b9b2f50fe24b3ac9ffcab0ef0bdbc066  ./packed-read-analysis.json
 
 bbc68bd3789d3107a204e8cc4d2a49c0  ./packed-read-design.md
 
-a5a4a97ae122cbf8278703dea420a9fd  ./price_packed_read.py
+4ca246808dca70dda674e00516a7675c  ./price_packed_read.py
 
 4facac7f3305a23cef6d75e26d390f51  ./provenance.json
 
 74473668e2592b3177714f2a20a136fa  ./r67_build.sh
 
-fdfdcfd5ec87428114d13906af02bb0e  ./r67_probe.py
+f1a8d2273703ba6c03b5bcfebe4fca01  ./r67_probe.py
 
 95dcc776ed78c8ad369cc043f187cd26  ./r67_run.sh
 

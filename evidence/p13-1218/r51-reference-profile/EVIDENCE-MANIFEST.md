@@ -2,11 +2,11 @@
 
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-27f9da71946fa3bd4d178e1be3e14b7f  ./MANIFEST.md
+8388f3009b10d907f116c1252f9617ba  ./MANIFEST.md
 
 b0fefe9c5644b5829a1bf9b3de731d7e  ./analysis.json
 
-aafb25181be140ff10342f1d4328d20c  ./analyze_r51.py
+a389e4efee2b7acee3bcf03e027b8b0e  ./analyze_r51.py
 
 d41d8cd98f00b204e9800998ecf8427e  ./attempt1/attempts.log
 

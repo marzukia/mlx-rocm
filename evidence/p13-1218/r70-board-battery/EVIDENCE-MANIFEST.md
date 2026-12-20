@@ -5,103 +5,103 @@
 # PRE-SCRUB digests:
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-6ce47f2ba13bea70958c875bd26b53fb  ./attempt1/analysis.json
+12f285922993d690e740fdb1d35c228f  ./attempt1/analysis.json
 
 27ccb1d9d93227a56bdc574120fff0df  ./attempt1/analyze.out
 
-ac19cc2d735fe1670e9f497de1adae2c  ./attempt1/current-tree-build.log
+723b98c3d52be64b2695692a2d1e0bee  ./attempt1/current-tree-build.log
 
 bbde7df93cf47ec497a0a112179ee090  ./attempt1/current-tree.so.md5
 
-ba61c39b17afc0332e7d84ae3fde2ef7  ./attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json
+a35cfc5ddbe1a1f31e98b75669d8c27a  ./attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json
 
-4e194c4dbf3eb35c27af737cfac04e73  ./attempt1/gemma-4-e4b-process1-run.log
+0f5bd2964fb6b828a42447a075a4814e  ./attempt1/gemma-4-e4b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/gemma-4-e4b-process1-run.rc
 
-cde470269af4c039adb7970a0a2832bb  ./attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json
+774950c9ff9ee17ffe5dd8f8b2259501  ./attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json
 
-80063648f9e663d3d7e9ff11ccc16e1d  ./attempt1/gemma-4-e4b-process2-run.log
+fc72923b3b98332527fec0d5d3c89c3f  ./attempt1/gemma-4-e4b-process2-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/gemma-4-e4b-process2-run.rc
 
 9ce4cd00b18f8f00146c4b16a0bab029  ./attempt1/launcher.log
 
-fda8403a60b8fa345f91906047914719  ./attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json
+017076c7e63a3bc33c01e12ec4f30240  ./attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json
 
-7d3bf3151f4ece563f6140cc44e1ee59  ./attempt1/llama31-8b-process1-run.log
+85b701e527ac7238f6fe1deff8715b78  ./attempt1/llama31-8b-process1-run.log
 
 26ab0db90d72e28ad0ba1e22ee510510  ./attempt1/llama31-8b-process1-run.rc
 
-c1c8c00bf677cbb73f2cf7cdbf2bbb1b  ./attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json
+d65f11b47af63f7dd8acc01c7a56a39f  ./attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json
 
-c1716b9d27536687ecda899d5b47de2e  ./attempt1/llama31-8b-process2-run.log
+03b59106035113fca4d69e11bc54edbd  ./attempt1/llama31-8b-process2-run.log
 
 26ab0db90d72e28ad0ba1e22ee510510  ./attempt1/llama31-8b-process2-run.rc
 
-63e720a0ca1f77503eff3d8aef777f72  ./attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json
+38bdd5a6e0e98f87a43978cd767efc03  ./attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json
 
-bb8ebd02cb82591da437f571010b8809  ./attempt1/llama32-3b-process1-run.log
+654ea6ba9b0a0dff02f426b02e73b58c  ./attempt1/llama32-3b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/llama32-3b-process1-run.rc
 
-fb8666d5e6f562cb6b8dadb38db89259  ./attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json
+ea4d5541277da519c1559109dbd3b433  ./attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json
 
-a802ac5d35927e5f1a5aa507e1de8057  ./attempt1/llama32-3b-process2-run.log
+8a04aea4b472e81635b5ba11438ca212  ./attempt1/llama32-3b-process2-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/llama32-3b-process2-run.rc
 
-ba453b63fb88af91b4f7beacd749389e  ./attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json
+b9b6a8a937b9ef6599f26b099fbcd88d  ./attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json
 
-e62adb09c26ef62dd1058beef6b36467  ./attempt1/mistral-7b-process1-run.log
+533a58ad17c355d36defaa8308c3d394  ./attempt1/mistral-7b-process1-run.log
 
 26ab0db90d72e28ad0ba1e22ee510510  ./attempt1/mistral-7b-process1-run.rc
 
-d7e1cb099a2f02e0220434ad37926d32  ./attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json
+068ddd94e7b13e5c745243bcd30934e4  ./attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json
 
-63942b286903041bfcbb685edc559fbd  ./attempt1/mistral-7b-process2-run.log
+5ba5b3b88e5791a6dbb728cc8e0cd453  ./attempt1/mistral-7b-process2-run.log
 
 26ab0db90d72e28ad0ba1e22ee510510  ./attempt1/mistral-7b-process2-run.rc
 
-75bdd5798c1cbeca6719f895043fa3da  ./attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json
+14201954b0164935a69db4283af19752  ./attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json
 
-29e06a5ece118a82373c4afd00ee8047  ./attempt1/nemotron-e4b-process1-run.log
+a429e34a485fc6b6f19916285582f46b  ./attempt1/nemotron-e4b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/nemotron-e4b-process1-run.rc
 
-75d12c84667d248d9777b031dfd6e747  ./attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json
+b92818ef76f44dfd761165d31df27b76  ./attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json
 
-09042e84c9a985f746761b0e933443d1  ./attempt1/nemotron-e4b-process2-run.log
+9c833f604d38dff8ccb29c15615eb5fe  ./attempt1/nemotron-e4b-process2-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/nemotron-e4b-process2-run.rc
 
-49a7ba5fac7701c11b92d68d365a1464  ./attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json
+8b82a64d17c21e37ff59aba10f2284cf  ./attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json
 
-0e23e7f6c561b88686d355bea1be7a1c  ./attempt1/phi4-mini-process1-run.log
+8a9d3a052cda57bf7e21981a568feb0f  ./attempt1/phi4-mini-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/phi4-mini-process1-run.rc
 
-bfe188aed8661aa197ab64f0746abaf0  ./attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json
+1741da31ddb20570af3c1888e35d7f0d  ./attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json
 
-e7ef35195262b997c839a70bd0296fbf  ./attempt1/phi4-mini-process2-run.log
+8cb81cf815f0f176d04f9a6c4980a9ff  ./attempt1/phi4-mini-process2-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/phi4-mini-process2-run.rc
 
-ba0f9b1c669888d42a1e7bb372f458e2  ./attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json
+67791a551ff0b76ba12413d7d53f9fd1  ./attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json
 
-7f86bc2dbb522d33f8f260d5b39f06a2  ./attempt1/qwen35-4b-process1-run.log
+d0d3f8220307c4c558245a13930f4182  ./attempt1/qwen35-4b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/qwen35-4b-process1-run.rc
 
-00650c8adb918b66894b85c59810f04c  ./attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json
+2f268354a14ca89edf23618feb91f8ad  ./attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json
 
-a5fa8b65408736c4f605b467401233dc  ./attempt1/qwen35-4b-process2-run.log
+4cf3ab3e99cf9d4a6268ac861981d262  ./attempt1/qwen35-4b-process2-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/qwen35-4b-process2-run.rc
 
-a2fc70e6c33f36fd37cbb2e9938c3b84  ./attempt1/r70_analyze.py
+bb39e283d78f39e78e36ca70ab86e495  ./attempt1/r70_analyze.py
 
-00e60f3a584d03fa710dff9fcf39b012  ./attempt1/r70_probe.py
+32becb118639ad4909ab8420b8c5d31e  ./attempt1/r70_probe.py
 
 60152be8d49314f688633cfcc16f2f18  ./attempt1/r70_run.sh
 
@@ -109,13 +109,13 @@ a2fc70e6c33f36fd37cbb2e9938c3b84  ./attempt1/r70_analyze.py
 
 ea2993f3b261d9f1857e83f8768857af  ./attempt1/terminal.md
 
-c2d8803e919c6ce09c591513c8db8002  ./order.md
+8ea8ef035fa01a1f0cbd630be6b09a04  ./order.md
 
 92187b45d909ffb7fd85a1bbf64f6b81  ./provenance.json
 
-b34fb7582679d80def24b68a942db7cc  ./MANIFEST.md
+11259908b4fece5ae72d0f8442d70f81  ./MANIFEST.md
 # POST-SCRUB digests:
-25b4e327236a57eb5220378328baf825  ./MANIFEST.md
+11259908b4fece5ae72d0f8442d70f81  ./MANIFEST.md
 
 12f285922993d690e740fdb1d35c228f  ./attempt1/analysis.json
 
@@ -211,9 +211,9 @@ d0d3f8220307c4c558245a13930f4182  ./attempt1/qwen35-4b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/qwen35-4b-process2-run.rc
 
-a2fc70e6c33f36fd37cbb2e9938c3b84  ./attempt1/r70_analyze.py
+bb39e283d78f39e78e36ca70ab86e495  ./attempt1/r70_analyze.py
 
-00e60f3a584d03fa710dff9fcf39b012  ./attempt1/r70_probe.py
+32becb118639ad4909ab8420b8c5d31e  ./attempt1/r70_probe.py
 
 60152be8d49314f688633cfcc16f2f18  ./attempt1/r70_run.sh
 

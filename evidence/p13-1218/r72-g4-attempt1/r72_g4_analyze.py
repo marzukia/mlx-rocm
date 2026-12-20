@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """R72 G4 matched-position wall and death-rate analyzer."""
+
 import json
 import statistics
 import sys
 from pathlib import Path
 
-from r72_g3_analyze import ARMS, FACES, IDENTITY_FIELDS, allocation_error, identity_dead, load_process, output_summary
+from r72_g3_analyze import (
+    ARMS,
+    FACES,
+    IDENTITY_FIELDS,
+    allocation_error,
+    identity_dead,
+    load_process,
+    output_summary,
+)
 
 PROCESSES = range(1, 3)
 PHI4_BAND_MS = 5.45
@@ -27,16 +36,20 @@ def read_arm(root, face, arm, process):
     walls = [
         (rep.get("rep"), rep.get("wall_ms"))
         for rep in reps
-        if not rep.get("cold") and not rep.get("error") and isinstance(rep.get("wall_ms"), (int, float))
+        if not rep.get("cold")
+        and not rep.get("error")
+        and isinstance(rep.get("wall_ms"), (int, float))
     ]
     summary = output_summary(payload, rc)
-    summary.update({
-        "process": process,
-        "allocation_failure": process_allocation,
-        "attempted_reps": len(reps),
-        "failed_reps": len(allocation_reps),
-        "errors": [rep.get("error") for rep in reps if rep.get("error")],
-    })
+    summary.update(
+        {
+            "process": process,
+            "allocation_failure": process_allocation,
+            "attempted_reps": len(reps),
+            "failed_reps": len(allocation_reps),
+            "errors": [rep.get("error") for rep in reps if rep.get("error")],
+        }
+    )
     return {
         "payload": payload,
         "log": log,
@@ -66,7 +79,9 @@ def matched_wall_stats(records):
         "matched_positions": matched_positions,
         "position_means_ms": position_means,
         "median_ms": statistics.median(position_means) if position_means else None,
-        "spread_ms": (max(position_means) - min(position_means)) if position_means else None,
+        "spread_ms": (
+            (max(position_means) - min(position_means)) if position_means else None
+        ),
         "pooled_median_ms": statistics.median(pooled) if pooled else None,
         "pooled_spread_ms": (max(pooled) - min(pooled)) if pooled else None,
         "surviving_reps": len(pooled),
@@ -91,7 +106,9 @@ def bars_for(arm, face):
         "parity_100_percent_ms": parity_ms,
         "gap_to_minimum_ms": median - minimum_ms,
         "gap_to_reference_ms": median - parity_ms,
-        "minimum_verdict": "MEETS_MINIMUM" if median <= minimum_ms else "DOES-NOT-MEET_MINIMUM",
+        "minimum_verdict": (
+            "MEETS_MINIMUM" if median <= minimum_ms else "DOES-NOT-MEET_MINIMUM"
+        ),
         "reference_verdict": "BEATS" if median < parity_ms else "DOES-NOT-BEAT",
     }
 
@@ -114,7 +131,9 @@ def analyze_arm(root, face, arm):
         "planned_processes": 2,
         "failed_processes": allocation_processes,
         "failed_processes_over_processes": f"{allocation_processes}/{len(records)}",
-        "nonzero_rc_processes": sum(record["rc"] not in (0, None) for record in records),
+        "nonzero_rc_processes": sum(
+            record["rc"] not in (0, None) for record in records
+        ),
         "failed_reps": failed_reps,
         "total_reps": total_reps,
         "failed_reps_over_total_reps": f"{failed_reps}/{total_reps}",
@@ -123,7 +142,10 @@ def analyze_arm(root, face, arm):
         "wheel_md5": first_payload.get("wheel_so_md5"),
         "repo_head": first_payload.get("repo_head"),
         "output_digests": [
-            {key: record["summary"].get(key) for key in ("process", "rc", "one_stream", "stream", "logits")}
+            {
+                key: record["summary"].get(key)
+                for key in ("process", "rc", "one_stream", "stream", "logits")
+            }
             for record in records
         ],
         "errors": errors,
@@ -157,13 +179,19 @@ def full_analysis(root):
         for arm in ARMS:
             arm_result = analyze_arm(root, face, arm)
             face_result["arms"][arm] = arm_result
-            result["errors"].extend(f"{face}_{arm}_{error}" for error in arm_result["errors"])
+            result["errors"].extend(
+                f"{face}_{arm}_{error}" for error in arm_result["errors"]
+            )
             if arm == "candidate":
-                candidate_allocation_failures += arm_result["failed_reps"] + arm_result["failed_processes"]
+                candidate_allocation_failures += (
+                    arm_result["failed_reps"] + arm_result["failed_processes"]
+                )
         for process in PROCESSES:
             try:
                 board, _, board_rc = load_process(root, face, "board", process)
-                candidate, _, candidate_rc = load_process(root, face, "candidate", process)
+                candidate, _, candidate_rc = load_process(
+                    root, face, "candidate", process
+                )
             except Exception as exc:
                 face_result["identity_load_errors"].append(f"process{process}: {exc}")
                 continue
@@ -178,21 +206,32 @@ def full_analysis(root):
             face_result["complete_identity_pairs"] += 1
             for field in IDENTITY_FIELDS:
                 if bo[field] != co[field]:
-                    face_result["identity_mismatches"].append(f"process{process}: {field}")
+                    face_result["identity_mismatches"].append(
+                        f"process{process}: {field}"
+                    )
         if face_result["complete_identity_pairs"] == 0:
             result["errors"].append(f"{face}: no complete identity pair")
         board_wall = face_result["arms"]["board"]["wall"]
         candidate_wall = face_result["arms"]["candidate"]["wall"]
-        if board_wall["median_ms"] is not None and candidate_wall["median_ms"] is not None:
+        if (
+            board_wall["median_ms"] is not None
+            and candidate_wall["median_ms"] is not None
+        ):
             delta = candidate_wall["median_ms"] - board_wall["median_ms"]
             face_result["phi4_paired_delta_ms"] = delta if face == "phi4-mini" else None
-            face_result["phi4_abs_delta_ms"] = abs(delta) if face == "phi4-mini" else None
-            face_result["phi4_band_pass"] = abs(delta) <= PHI4_BAND_MS if face == "phi4-mini" else None
+            face_result["phi4_abs_delta_ms"] = (
+                abs(delta) if face == "phi4-mini" else None
+            )
+            face_result["phi4_band_pass"] = (
+                abs(delta) <= PHI4_BAND_MS if face == "phi4-mini" else None
+            )
         else:
             face_result["phi4_paired_delta_ms"] = None
             face_result["phi4_abs_delta_ms"] = None
             face_result["phi4_band_pass"] = None
-        face_result["candidate_wall_present"] = candidate_wall["median_ms"] is not None and bool(candidate_wall["matched_positions"])
+        face_result["candidate_wall_present"] = candidate_wall[
+            "median_ms"
+        ] is not None and bool(candidate_wall["matched_positions"])
         result["faces"][face] = face_result
     incomplete = bool(result["errors"]) or any(
         face["identity_load_errors"]
@@ -203,7 +242,10 @@ def full_analysis(root):
     mismatched = any(face["identity_mismatches"] for face in result["faces"].values())
     phi4 = result["faces"]["phi4-mini"]
     phi4_band_pass = phi4["phi4_band_pass"] is True
-    overcap_walls_present = all(result["faces"][face]["candidate_wall_present"] for face in ("mistral-7b", "llama31-8b"))
+    overcap_walls_present = all(
+        result["faces"][face]["candidate_wall_present"]
+        for face in ("mistral-7b", "llama31-8b")
+    )
     if mismatched:
         status = "FAIL_G1_EXTENDED"
     elif candidate_allocation_failures:
@@ -236,7 +278,15 @@ def main():
     try:
         return full_analysis(Path(sys.argv[1]))
     except Exception as exc:
-        print(json.dumps({"status": "ANALYZER_ERROR", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "ANALYZER_ERROR",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         return 1
 
 

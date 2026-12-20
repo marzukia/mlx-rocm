@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """R72 G5 graded-shape wall, identity, death-rate, and bar analyzer."""
+
 import json
 import statistics
 import sys
 from pathlib import Path
 
 from r72_g4_analyze import analyze_arm, read_arm
-from r72_g5_pair_analyze import ARMS, FACES, IDENTITY_FIELDS, identity_dead, load_process, output_summary
+from r72_g5_pair_analyze import (
+    ARMS,
+    FACES,
+    IDENTITY_FIELDS,
+    identity_dead,
+    load_process,
+    output_summary,
+)
 
 PROCESSES = range(1, 3)
 PHI4_BAND_MS = 5.45
@@ -21,7 +29,11 @@ def process_wall_medians(root, face, arm):
     for process in PROCESSES:
         try:
             record = read_arm(root, face, arm, process)
-            walls = [wall for _, wall in record.get("surviving_walls", []) if isinstance(wall, (int, float))]
+            walls = [
+                wall
+                for _, wall in record.get("surviving_walls", [])
+                if isinstance(wall, (int, float))
+            ]
             values.append(statistics.median(walls) if walls else None)
         except Exception as exc:
             values.append(None)
@@ -59,13 +71,19 @@ def full_analysis(root):
         for arm in ARMS:
             arm_result = analyze_arm(root, face, arm)
             face_result["arms"][arm] = arm_result
-            result["errors"].extend(f"{face}_{arm}_{error}" for error in arm_result["errors"])
+            result["errors"].extend(
+                f"{face}_{arm}_{error}" for error in arm_result["errors"]
+            )
             if arm == "candidate":
-                candidate_allocation_failures += arm_result["failed_reps"] + arm_result["failed_processes"]
+                candidate_allocation_failures += (
+                    arm_result["failed_reps"] + arm_result["failed_processes"]
+                )
         for process in PROCESSES:
             try:
                 board, _, board_rc = load_process(root, face, "board", process)
-                candidate, _, candidate_rc = load_process(root, face, "candidate", process)
+                candidate, _, candidate_rc = load_process(
+                    root, face, "candidate", process
+                )
             except Exception as exc:
                 face_result["identity_load_errors"].append(f"process{process}: {exc}")
                 continue
@@ -80,25 +98,40 @@ def full_analysis(root):
             face_result["complete_identity_pairs"] += 1
             for field in IDENTITY_FIELDS:
                 if bo[field] != co[field]:
-                    face_result["identity_mismatches"].append(f"process{process}: {field}")
+                    face_result["identity_mismatches"].append(
+                        f"process{process}: {field}"
+                    )
         if face_result["complete_identity_pairs"] == 0:
             result["errors"].append(f"{face}: no complete identity pair")
         board_wall = face_result["arms"]["board"]["wall"]
         candidate_wall = face_result["arms"]["candidate"]["wall"]
-        if board_wall["median_ms"] is not None and candidate_wall["median_ms"] is not None:
+        if (
+            board_wall["median_ms"] is not None
+            and candidate_wall["median_ms"] is not None
+        ):
             delta = candidate_wall["median_ms"] - board_wall["median_ms"]
             face_result["phi4_paired_delta_ms"] = delta if face == "phi4-mini" else None
-            face_result["phi4_abs_delta_ms"] = abs(delta) if face == "phi4-mini" else None
-            face_result["phi4_band_pass"] = abs(delta) <= PHI4_BAND_MS if face == "phi4-mini" else None
+            face_result["phi4_abs_delta_ms"] = (
+                abs(delta) if face == "phi4-mini" else None
+            )
+            face_result["phi4_band_pass"] = (
+                abs(delta) <= PHI4_BAND_MS if face == "phi4-mini" else None
+            )
         else:
             face_result["phi4_paired_delta_ms"] = None
             face_result["phi4_abs_delta_ms"] = None
             face_result["phi4_band_pass"] = None
-        face_result["candidate_wall_present"] = candidate_wall["median_ms"] is not None and bool(candidate_wall["matched_positions"])
+        face_result["candidate_wall_present"] = candidate_wall[
+            "median_ms"
+        ] is not None and bool(candidate_wall["matched_positions"])
         if face == "phi4-mini":
             process_medians, shape_errors = process_wall_medians(root, face, "board")
             median = board_wall["median_ms"]
-            scatter = max(process_medians) - min(process_medians) if all(value is not None for value in process_medians) else None
+            scatter = (
+                max(process_medians) - min(process_medians)
+                if all(value is not None for value in process_medians)
+                else None
+            )
             shape_pass = bool(
                 median is not None
                 and scatter is not None
@@ -127,7 +160,10 @@ def full_analysis(root):
     phi4 = result["faces"]["phi4-mini"]
     phi4_band_pass = phi4["phi4_band_pass"] is True
     shape_pass = result["shape_gate"].get("status") == "PASS"
-    overcap_walls_present = all(result["faces"][face]["candidate_wall_present"] for face in ("mistral-7b", "llama31-8b"))
+    overcap_walls_present = all(
+        result["faces"][face]["candidate_wall_present"]
+        for face in ("mistral-7b", "llama31-8b")
+    )
     if mismatched:
         status = "FAIL_G1_EXTENDED"
     elif candidate_allocation_failures:
@@ -154,10 +190,14 @@ def full_analysis(root):
         "pass": phi4_band_pass,
     }
     result["overcap_walls_present"] = overcap_walls_present
-    result["board_rows"] = {} if result["no_board_rows"] else {
-        face: {arm: face_result["arms"][arm]["bars"] for arm in ARMS}
-        for face, face_result in result["faces"].items()
-    }
+    result["board_rows"] = (
+        {}
+        if result["no_board_rows"]
+        else {
+            face: {arm: face_result["arms"][arm]["bars"] for arm in ARMS}
+            for face, face_result in result["faces"].items()
+        }
+    )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if status == "G5_GRADED_SHAPE_PASS" else 1
 
@@ -168,7 +208,15 @@ def main():
     try:
         return full_analysis(Path(sys.argv[1]))
     except Exception as exc:
-        print(json.dumps({"status": "ANALYZER_ERROR", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "ANALYZER_ERROR",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         return 1
 
 

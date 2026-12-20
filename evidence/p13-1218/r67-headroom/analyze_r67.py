@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the corrected R67 gate analysis from raw arm records."""
+
 import json
 import math
 import statistics
@@ -53,11 +54,18 @@ def main():
     phi_c_tok_s = 978 / (phi_c_median / 1000)
     phi_b_tok_s = 978 / (phi_b_median / 1000)
     phi_max_abs = max(abs(value) for value in phi_deltas)
-    phi_complete = all(p.get("complete") and p.get("valid") for p in phi_candidate + phi_board)
+    phi_complete = all(
+        p.get("complete") and p.get("valid") for p in phi_candidate + phi_board
+    )
     phi_stream = all(stream_match(p, PHI4_STREAM) for p in phi_candidate + phi_board)
     phi_pass = phi_complete and phi_stream and phi_max_abs <= PHI4_BAND_MS
     allocation_failures = []
-    for arm, payloads in (("candidate", candidate), ("board", board), ("candidate-output", [candidate_output]), ("board-output", [board_output])):
+    for arm, payloads in (
+        ("candidate", candidate),
+        ("board", board),
+        ("candidate-output", [candidate_output]),
+        ("board-output", [board_output]),
+    ):
         for process, payload in enumerate(payloads, 1):
             for error in errors(payload):
                 allocation_failures.append({"arm": arm, "process": process, **error})
@@ -88,7 +96,10 @@ def main():
             },
             "G2": {
                 "status": "NOT_GRADED_ALLOCATION_FAILURE",
-                "stream_digest_match": all(stream_match(p, MISTRAL_STREAM) for p in candidate + board + [candidate_output, board_output]),
+                "stream_digest_match": all(
+                    stream_match(p, MISTRAL_STREAM)
+                    for p in candidate + board + [candidate_output, board_output]
+                ),
                 "logits_checksum_match": None,
                 "candidate_output_gate": candidate_output.get("output_gate"),
                 "board_output_gate": board_output.get("output_gate"),
@@ -119,26 +130,35 @@ def main():
                 "board_median_position_mean_ms": phi_b_median,
                 "paired_median_delta_ms": statistics.median(phi_deltas),
                 "paired_mean_delta_ms": statistics.mean(phi_deltas),
-                "paired_sem_ms": statistics.stdev(phi_deltas) / math.sqrt(len(phi_deltas)),
+                "paired_sem_ms": statistics.stdev(phi_deltas)
+                / math.sqrt(len(phi_deltas)),
                 "max_abs_paired_delta_ms": phi_max_abs,
                 "band_ms": PHI4_BAND_MS,
                 "frozen_accepted_ms": PHI4_ACCEPTED_MS,
-                "candidate_within_frozen_band": abs(phi_c_median - PHI4_ACCEPTED_MS) <= PHI4_BAND_MS,
-                "board_within_frozen_band": abs(phi_b_median - PHI4_ACCEPTED_MS) <= PHI4_BAND_MS,
+                "candidate_within_frozen_band": abs(phi_c_median - PHI4_ACCEPTED_MS)
+                <= PHI4_BAND_MS,
+                "board_within_frozen_band": abs(phi_b_median - PHI4_ACCEPTED_MS)
+                <= PHI4_BAND_MS,
                 "speed": {
                     "post_tok_s": phi_c_tok_s,
                     "post_percent_of_anchor": phi_c_tok_s / PHI4_ANCHOR_TOK_S * 100,
                     "pre_control_tok_s": phi_b_tok_s,
-                    "pre_control_percent_of_anchor": phi_b_tok_s / PHI4_ANCHOR_TOK_S * 100,
+                    "pre_control_percent_of_anchor": phi_b_tok_s
+                    / PHI4_ANCHOR_TOK_S
+                    * 100,
                     "anchor_tok_s": PHI4_ANCHOR_TOK_S,
                 },
             },
         },
         "packed_model_bytes": {
             "mistral_tensor_data_bytes": candidate[0].get("packed_model_file_bytes"),
-            "mistral_container_file_bytes": candidate[0].get("packed_container_file_bytes"),
+            "mistral_container_file_bytes": candidate[0].get(
+                "packed_container_file_bytes"
+            ),
             "phi4_tensor_data_bytes": phi_candidate[0].get("packed_model_file_bytes"),
-            "phi4_container_file_bytes": phi_candidate[0].get("packed_container_file_bytes"),
+            "phi4_container_file_bytes": phi_candidate[0].get(
+                "packed_container_file_bytes"
+            ),
         },
         "scope": {
             "pr": "NONE",
@@ -150,7 +170,16 @@ def main():
         },
     }
     (ROOT.parent / "analysis.json").write_text(json.dumps(analysis, indent=2) + "\n")
-    print(json.dumps({"verdict": analysis["verdict"], "G4": analysis["gates"]["G4"], "G5": analysis["gates"]["G5"]}, indent=2))
+    print(
+        json.dumps(
+            {
+                "verdict": analysis["verdict"],
+                "G4": analysis["gates"]["G4"],
+                "G5": analysis["gates"]["G5"],
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

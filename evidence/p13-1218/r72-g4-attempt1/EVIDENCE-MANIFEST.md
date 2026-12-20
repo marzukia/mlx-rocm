@@ -1,7 +1,7 @@
 # R72 G4 attempt 1 tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-16d04aa47c6fad5b8ad9c9e2bbc247e9  ./MANIFEST.md
+51b47bb943d4885c5f5c7756e58f818a  ./MANIFEST.md
 
 ae3fa851c9b813d034f9797d0037bb7c  ./driver.log
 
@@ -133,13 +133,13 @@ d1359faa041eadf5315577210f9bc05f  ./phi4-mini-candidate-process2-raw/phi4-mini-u
 
 6d2e0eaf1895e2e0bd38d5683400685e  ./provenance.json
 
-c4bdaf076961e64d3c359eaa7e611f37  ./r70_probe.py
+1010dac27778999e3d9c1b733fcd0025  ./r70_probe.py
 
-eeee53d08ac35ebef9e4215f603696bf  ./r72_g3_analyze.py
+bd4b97985a2e2588b22dec62a923b3a5  ./r72_g3_analyze.py
 
 e5a6737d12b88b3e7c3f763757a908f1  ./r72_g4.sh
 
-c1784f27b433f345083e98ef59adeaf8  ./r72_g4_analyze.py
+77be0a1f4b92e1077546bdcb0ff0bb02  ./r72_g4_analyze.py
 
 0349835f3ea966cef5ff097c275c3f53  ./r72_g4_preflight.sh
 

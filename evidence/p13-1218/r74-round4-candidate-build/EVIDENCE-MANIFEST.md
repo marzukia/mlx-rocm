@@ -1,7 +1,7 @@
 # R74b candidate tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-02ddaa3e9d7833d982e063b105bfb043  ./MANIFEST.md
+11e5037e8498921c2e8cb11494387ba9  ./MANIFEST.md
 
 b8ed5b37114bfcf8ccd948f4bf455530  ./build_driver.sh
 
@@ -33,9 +33,9 @@ cf754348645d4967390dfbf7f8080ce3  ./phi4-mini-candidate-process1-raw/pair-proven
 
 6ca98f4ea8f435f3d3b3f57f7757c287  ./provenance.json
 
-038bee42c4591d008aa3210735c0a360  ./r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./r70_probe.py
 
-dc5fd63cc185ed50a687aa1201ee6bad  ./r74_analyze.py
+91abee356f3f2004169b586ad3ce8b61  ./r74_analyze.py
 
 42cf9bbd87434fe1cb9127010a6f6b90  ./r74_build.sh
 

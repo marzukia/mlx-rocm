@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the R69 CPU-only trace and occupancy-budget read."""
+
 import csv
 import hashlib
 import json
@@ -10,9 +11,20 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-TRACE_REL = Path("evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv")
+TRACE_REL = Path(
+    "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv"
+)
 TRACE = ROOT / TRACE_REL
-FIELDS = ("Kernel_Name", "LDS_Block_Size", "VGPR_Count", "Accum_VGPR_Count", "Workgroup_Size_X", "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z")
+FIELDS = (
+    "Kernel_Name",
+    "LDS_Block_Size",
+    "VGPR_Count",
+    "Accum_VGPR_Count",
+    "Workgroup_Size_X",
+    "Grid_Size_X",
+    "Grid_Size_Y",
+    "Grid_Size_Z",
+)
 
 
 def sha256(path):
@@ -27,8 +39,14 @@ def geometry(row):
     values = {field: row[field] for field in FIELDS}
     for field in FIELDS[1:]:
         values[field] = int(values[field])
-    values["actual_blocks"] = (values["Grid_Size_X"] // values["Workgroup_Size_X"]) * values["Grid_Size_Y"] * values["Grid_Size_Z"]
-    values["threads_per_launch"] = values["Grid_Size_X"] * values["Grid_Size_Y"] * values["Grid_Size_Z"]
+    values["actual_blocks"] = (
+        (values["Grid_Size_X"] // values["Workgroup_Size_X"])
+        * values["Grid_Size_Y"]
+        * values["Grid_Size_Z"]
+    )
+    values["threads_per_launch"] = (
+        values["Grid_Size_X"] * values["Grid_Size_Y"] * values["Grid_Size_Z"]
+    )
     values["registers_per_block"] = values["VGPR_Count"] * values["Workgroup_Size_X"]
     return values
 
@@ -52,20 +70,43 @@ def main():
                 attention[tuple(row[field] for field in FIELDS)] += 1
             elif "Cijk_" in name:
                 dense[tuple(row[field] for field in FIELDS)] += 1
-    attention_rows = [geometry(dict(zip(FIELDS, key))) | {"dispatches": count} for key, count in attention.items()]
-    dense_rows = [geometry(dict(zip(FIELDS, key))) | {"dispatches": count} for key, count in dense.items()]
+    attention_rows = [
+        geometry(dict(zip(FIELDS, key))) | {"dispatches": count}
+        for key, count in attention.items()
+    ]
+    dense_rows = [
+        geometry(dict(zip(FIELDS, key))) | {"dispatches": count}
+        for key, count in dense.items()
+    ]
     if len(attention_rows) != 1 or len(dense_rows) != 3:
-        raise RuntimeError(f"unexpected trace geometry counts: attention={len(attention_rows)} dense={len(dense_rows)}")
+        raise RuntimeError(
+            f"unexpected trace geometry counts: attention={len(attention_rows)} dense={len(dense_rows)}"
+        )
     attention_row = attention_rows[0]
     dense_rows.sort(key=lambda row: row["actual_blocks"])
     bm, bn, dw = 64, 64, 128
-    current_lds = 2 * bm * 4 + bm * (dw + 4) * 2 + bn * (dw + 4) * 2 + bm * (bn + 4) * 4 + 32 * (dw + 4) * 2 + bm * 4 + 4
+    current_lds = (
+        2 * bm * 4
+        + bm * (dw + 4) * 2
+        + bn * (dw + 4) * 2
+        + bm * (bn + 4) * 4
+        + 32 * (dw + 4) * 2
+        + bm * 4
+        + 4
+    )
     k2_bytes = 32 * (dw + 4) * 2
     shared_s_bytes = bm * (bn + 4) * 4
     q_padding_bytes = bm * 4 * 2
     kv_padding_bytes = bn * 4 * 2
     relocated_state_bytes = 2 * bm * 4 + bm * 4 + 4
-    compact_lds = current_lds - k2_bytes - shared_s_bytes - q_padding_bytes - kv_padding_bytes - relocated_state_bytes
+    compact_lds = (
+        current_lds
+        - k2_bytes
+        - shared_s_bytes
+        - q_padding_bytes
+        - kv_padding_bytes
+        - relocated_state_bytes
+    )
     current_registers = attention_row["registers_per_block"]
     target_vgpr = 128
     target_registers = target_vgpr * attention_row["Workgroup_Size_X"]
@@ -73,7 +114,9 @@ def main():
         "status": "CPU_ONLY_ZERO_CARD_READ_NO_GPU_NO_MODEL_LOAD_NO_BUILD",
         "source_trace": str(TRACE_REL),
         "source_trace_sha256": sha256(TRACE),
-        "repo_head": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+        "repo_head": subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+        ).strip(),
         "trace_geometry": {"attention": attention_row, "dense": dense_rows},
         "grid_mapping": "actual_blocks=(Grid_Size_X/Workgroup_Size_X)*Grid_Size_Y*Grid_Size_Z; profiler Grid_Size_X is total threads along X, not a block count",
         "occupancy_budget_model": {
@@ -81,8 +124,12 @@ def main():
             "assumption": "LDS capacity 65536 B is banked from evidence/p13-1218/r67-headroom/attempt2/candidate-build.log device line (cus=32, lds=64KB); register capacity 65536 is illustrative; the trace does not measure blocks-per-SM and no new hardware query was made",
             "attention_lds_blocks": lds_blocks(current_lds),
             "attention_register_blocks": register_blocks(current_registers),
-            "dense_lds_blocks": [lds_blocks(row["LDS_Block_Size"]) for row in dense_rows],
-            "dense_register_blocks": [register_blocks(row["registers_per_block"]) for row in dense_rows],
+            "dense_lds_blocks": [
+                lds_blocks(row["LDS_Block_Size"]) for row in dense_rows
+            ],
+            "dense_register_blocks": [
+                register_blocks(row["registers_per_block"]) for row in dense_rows
+            ],
         },
         "lds_layout": {
             "current_dynamic_bytes": current_lds,
@@ -123,7 +170,19 @@ def main():
         "scope": "No GPU, model load, build, PR, answer-key change, precision move, or anchor change. No build until Cloudy rules.",
     }
     output.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps({"attention": attention_row, "dense_blocks": [row["actual_blocks"] for row in dense_rows], "current_lds": current_lds, "compact_lds": compact_lds, "current_vgpr": attention_row["VGPR_Count"], "target_vgpr": target_vgpr}, indent=2))
+    print(
+        json.dumps(
+            {
+                "attention": attention_row,
+                "dense_blocks": [row["actual_blocks"] for row in dense_rows],
+                "current_lds": current_lds,
+                "compact_lds": compact_lds,
+                "current_vgpr": attention_row["VGPR_Count"],
+                "target_vgpr": target_vgpr,
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

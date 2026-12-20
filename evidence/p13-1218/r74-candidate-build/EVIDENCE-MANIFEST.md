@@ -5,7 +5,7 @@
 # PRE-SCRUB digests:
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-d104b68c64412c112b9256af69c855e5  ./MANIFEST.md
+3561f02c64ea2e42773c956ffc47a262  ./MANIFEST.md
 
 acb293f8f940081f868cbe9917f84165  ./attempt1/candidate-build.log
 
@@ -17,15 +17,15 @@ ec457dae96a3b65e92f7958bce4e1504  ./attempt1/r74_build.sh
 
 13d8813ad1e72ef606e8eedd65d7cc7a  ./attempt1/venv.log
 
-806a9ae4fa35f304f65d46f30dffe126  ./attempt2/MANIFEST.md
+b51e8274101afd39b5b776d568a316a5  ./attempt2/MANIFEST.md
 
 7b077da001e47b2d7bcbad31e45f749d  ./attempt2/candidate-build.log
 
 cdb18c0fb585a6f67d70df8aa0332d65  ./attempt2/driver.log
 
-038bee42c4591d008aa3210735c0a360  ./attempt2/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./attempt2/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  ./attempt2/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  ./attempt2/r74_analyze.py
 
 3604cf41372788eabd1037dc4f03237b  ./attempt2/r74_build.sh
 
@@ -63,9 +63,9 @@ f7fdb57c8974d235b4eec15125aa83ef  ./gpu-attempt1/phi4-mini-candidate-process1-ru
 
 ef0f0e253cea97e567ab5d4f3389ec84  ./gpu-attempt1/provenance.json
 
-038bee42c4591d008aa3210735c0a360  ./gpu-attempt1/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./gpu-attempt1/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  ./gpu-attempt1/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  ./gpu-attempt1/r74_analyze.py
 
 3470b8abb41f6be366f2624beb216da1  ./gpu-attempt1/r74_gpu.sh
 
@@ -75,7 +75,7 @@ f342b492e1ff3de68b51febb00499a3b  ./gpu-attempt1/terminal.md
 
 99e9193f5da12e0ecf0a36c1b934a117  ./r74-order.md
 # POST-SCRUB digests:
-d104b68c64412c112b9256af69c855e5  ./MANIFEST.md
+3561f02c64ea2e42773c956ffc47a262  ./MANIFEST.md
 
 acb293f8f940081f868cbe9917f84165  ./attempt1/candidate-build.log
 
@@ -87,15 +87,15 @@ ec457dae96a3b65e92f7958bce4e1504  ./attempt1/r74_build.sh
 
 13d8813ad1e72ef606e8eedd65d7cc7a  ./attempt1/venv.log
 
-24a3735705f3afcedf6c5076f78a33bd  ./attempt2/MANIFEST.md
+b51e8274101afd39b5b776d568a316a5  ./attempt2/MANIFEST.md
 
 7b077da001e47b2d7bcbad31e45f749d  ./attempt2/candidate-build.log
 
 cdb18c0fb585a6f67d70df8aa0332d65  ./attempt2/driver.log
 
-038bee42c4591d008aa3210735c0a360  ./attempt2/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./attempt2/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  ./attempt2/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  ./attempt2/r74_analyze.py
 
 3604cf41372788eabd1037dc4f03237b  ./attempt2/r74_build.sh
 
@@ -133,9 +133,9 @@ f7fdb57c8974d235b4eec15125aa83ef  ./gpu-attempt1/phi4-mini-candidate-process1-ru
 
 ef0f0e253cea97e567ab5d4f3389ec84  ./gpu-attempt1/provenance.json
 
-038bee42c4591d008aa3210735c0a360  ./gpu-attempt1/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./gpu-attempt1/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  ./gpu-attempt1/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  ./gpu-attempt1/r74_analyze.py
 
 3470b8abb41f6be366f2624beb216da1  ./gpu-attempt1/r74_gpu.sh
 

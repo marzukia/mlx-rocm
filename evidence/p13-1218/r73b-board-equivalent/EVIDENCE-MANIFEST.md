@@ -1,7 +1,7 @@
 # r73b-board-equivalent tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-2c57fb917d55ab106ce3a6b42b68efe2  ./MANIFEST.md
+d21df5c542d6f11610863fcbe8e408fb  ./MANIFEST.md
 
 b2df134ce96d931cb726022de3cdff41  ./SCRUB-POST.md
 
@@ -123,9 +123,9 @@ fd2ee79adab3a6b13ea8540e769cddfb  ./attempt1/qwen35-4b-process1-run.log
 
 897316929176464ebc9ad085f31e7284  ./attempt1/qwen35-4b-process2-run.rc
 
-a2fc70e6c33f36fd37cbb2e9938c3b84  ./attempt1/r70_analyze.py
+bb39e283d78f39e78e36ca70ab86e495  ./attempt1/r70_analyze.py
 
-038bee42c4591d008aa3210735c0a360  ./attempt1/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./attempt1/r70_probe.py
 
 7adee70a124dfd8482b7600cad0f4809  ./attempt1/r73b.sh
 

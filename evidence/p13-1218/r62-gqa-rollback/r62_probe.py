@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R54 one-face, one-arm wall and counter probe."""
+
 import ctypes
 import hashlib
 import json
@@ -12,7 +13,9 @@ from pathlib import Path
 
 import mlx.core as mx
 
-EXPECTED_SO_MD5 = os.environ.get("R62_EXPECTED_SO_MD5", "7f741814096164ab1883328c11882965")
+EXPECTED_SO_MD5 = os.environ.get(
+    "R62_EXPECTED_SO_MD5", "7f741814096164ab1883328c11882965"
+)
 BINARY_SOURCE = os.environ.get("R62_BINARY_SOURCE", "unknown")
 N_REPS = 5
 FACES = {
@@ -72,7 +75,9 @@ def load_counter_offsets():
             except ValueError:
                 continue
             symbols[parts[2]] = address
-    missing = [name for name, symbol in COUNTER_SYMBOLS.items() if symbol not in symbols]
+    missing = [
+        name for name, symbol in COUNTER_SYMBOLS.items() if symbol not in symbols
+    ]
     if missing:
         raise RuntimeError(f"counter symbols missing: {missing}")
     return {name: symbols[symbol] for name, symbol in COUNTER_SYMBOLS.items()}
@@ -111,12 +116,20 @@ def write_payload(out, face, arm, payload):
 
 
 def main():
-    if len(sys.argv) != 5 or sys.argv[1] not in FACES or sys.argv[4] not in {"unprofiled", "profiled"}:
-        raise SystemExit("usage: r54_probe.py FACE MODEL_SRC OUT_DIR unprofiled|profiled")
+    if (
+        len(sys.argv) != 5
+        or sys.argv[1] not in FACES
+        or sys.argv[4] not in {"unprofiled", "profiled"}
+    ):
+        raise SystemExit(
+            "usage: r54_probe.py FACE MODEL_SRC OUT_DIR unprofiled|profiled"
+        )
     face, model_src, out_dir, arm = sys.argv[1:]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    repo = Path(os.environ.get("R54_REPO", str(Path(__file__).resolve().parents[3]))).resolve()
+    repo = Path(
+        os.environ.get("R54_REPO", str(Path(__file__).resolve().parents[3]))
+    ).resolve()
     os.chdir(repo)
     sys.path.insert(0, str(repo / "harness"))
 
@@ -151,7 +164,9 @@ def main():
                 "binary_source": BINARY_SOURCE,
                 "model_src": model_src,
                 "resolved_model": str(model_dir),
-                "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+                "repo_head": subprocess.check_output(
+                    ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+                ).strip(),
                 "wheel_so_md5": wheel_md5,
                 "prompt_tokens": len(ids),
                 "prompt_sha256": prompt_sha(ids),
@@ -167,14 +182,20 @@ def main():
     )
     if os.environ.get("R54_DRY_RUN") == "1":
         requested_bytes = int(os.environ.get("R54_DRY_ALLOCATION_BYTES", "117440512"))
-        allocation = mx.array(__import__("numpy").zeros((requested_bytes,), dtype=__import__("numpy").uint8))
+        allocation = mx.array(
+            __import__("numpy").zeros(
+                (requested_bytes,), dtype=__import__("numpy").uint8
+            )
+        )
         mx.eval(allocation)
         dry = {
             "face": face,
             "arm": arm,
             "status": "DRY_RUN_OK",
             "requested_allocation_bytes": requested_bytes,
-            "actual_allocation_nbytes": int(getattr(allocation, "nbytes", requested_bytes)),
+            "actual_allocation_nbytes": int(
+                getattr(allocation, "nbytes", requested_bytes)
+            ),
             "weight_file_bytes": weight_file_bytes(model_dir),
             "active_loaded_bytes": mx.get_active_memory(),
             "cache_bytes": mx.get_cache_memory(),
@@ -250,23 +271,44 @@ def main():
         )
         if "error" in record:
             break
-    steady = [record for record in records if not record["cold"] and "error" not in record]
+    steady = [
+        record for record in records if not record["cold"] and "error" not in record
+    ]
     successful = [record for record in records if "error" not in record]
     walls = [record["wall_ms"] for record in steady]
     median_ms = statistics.median(walls) if walls else None
-    stream_stable = bool(successful) and len({record.get("stream_sha") for record in successful}) == 1
+    stream_stable = (
+        bool(successful)
+        and len({record.get("stream_sha") for record in successful}) == 1
+    )
     counter_layout_valid = bool(successful) and all(
-        all(key in record for key in ("hits", "inserts", "evictions", "cache_peak", "cap", "effective_cap"))
+        all(
+            key in record
+            for key in (
+                "hits",
+                "inserts",
+                "evictions",
+                "cache_peak",
+                "cap",
+                "effective_cap",
+            )
+        )
         for record in successful
     )
     churned = any(record.get("evictions", 0) for record in records)
-    complete = len(records) == N_REPS and not any("error" in record for record in records)
+    complete = len(records) == N_REPS and not any(
+        "error" in record for record in records
+    )
     wall_gate = {"status": "NOT_APPLICABLE_PROFILED_ARM", "pass": True}
     record_only = os.environ.get("R54_WALL_GATE_MODE") == "record_only"
     if arm == "unprofiled" and not record_only:
         config = FACES[face]
         if not complete or len(steady) != N_REPS - 1 or median_ms is None:
-            wall_gate = {"status": "FAIL", "reason": "INCOMPLETE_UNPROFILED_ARM", "pass": False}
+            wall_gate = {
+                "status": "FAIL",
+                "reason": "INCOMPLETE_UNPROFILED_ARM",
+                "pass": False,
+            }
         elif face == "phi4-mini":
             delta = median_ms - config["accepted_ms"]
             warm_path = all(record.get("hits", 0) > 0 for record in steady)
@@ -283,8 +325,12 @@ def main():
             }
         else:
             delta = median_ms - config["accepted_ms"]
-            in_bank_envelope = config["bank_min_ms"] <= median_ms <= config["bank_max_ms"]
-            churn_ok = all(record.get("evictions") == config["bank_evictions"] for record in steady)
+            in_bank_envelope = (
+                config["bank_min_ms"] <= median_ms <= config["bank_max_ms"]
+            )
+            churn_ok = all(
+                record.get("evictions") == config["bank_evictions"] for record in steady
+            )
             passed = in_bank_envelope and churn_ok
             reason = None
             if not in_bank_envelope:
@@ -313,7 +359,9 @@ def main():
         "binary_source": BINARY_SOURCE,
         "model_src": model_src,
         "resolved_model": str(model_dir),
-        "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+        "repo_head": subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ).strip(),
         "wheel_so_md5": wheel_md5,
         "counter_offsets": COUNTER_OFFSETS,
         "weight_file_bytes": weight_file_bytes(model_dir),
@@ -321,7 +369,12 @@ def main():
         "prompt_sha256": prompt_sha(ids),
         "job_form": "identity_run_gen_tokens_1",
         "reps": records,
-        "steady": {"n": len(walls), "median_ms": median_ms, "spread_ms": max(walls) - min(walls) if walls else None, "walls_ms": walls},
+        "steady": {
+            "n": len(walls),
+            "median_ms": median_ms,
+            "spread_ms": max(walls) - min(walls) if walls else None,
+            "walls_ms": walls,
+        },
         "churned": churned,
         "churn_state_label": True,
         "stream_stable": stream_stable,
@@ -329,10 +382,18 @@ def main():
         "complete": complete,
         "valid": valid,
         "wall_gate": wall_gate,
-        "scope": {"engine_change": os.environ.get("R62_ENGINE_CHANGE", "NONE"), "answer_key_change": "NONE", "pr": "NONE", "merge": "NONE"},
+        "scope": {
+            "engine_change": os.environ.get("R62_ENGINE_CHANGE", "NONE"),
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE",
+        },
     }
     write_payload(out, face, arm, payload)
-    print(f"R54-ARM-DONE face={face} arm={arm} rc={0 if valid else 2} valid={valid}", flush=True)
+    print(
+        f"R54-ARM-DONE face={face} arm={arm} rc={0 if valid else 2} valid={valid}",
+        flush=True,
+    )
     return 0 if valid else 2
 
 

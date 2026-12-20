@@ -25,12 +25,18 @@ def md5(path):
 
 
 def machine_time(session):
-    match = re.search(r"R33R37-START (\d{2}:\d{2}:\d{2}).*?R33R37-(?:PROBE-)?DONE (\d{2}:\d{2}:\d{2})", session, re.S)
+    match = re.search(
+        r"R33R37-START (\d{2}:\d{2}:\d{2}).*?R33R37-(?:PROBE-)?DONE (\d{2}:\d{2}:\d{2})",
+        session,
+        re.S,
+    )
     if not match:
         return {"start": "missing", "done": "missing", "seconds": None}
+
     def seconds(value):
         h, m, s = (int(x) for x in value.split(":"))
         return h * 3600 + m * 60 + s
+
     elapsed = seconds(match.group(2)) - seconds(match.group(1))
     if elapsed < 0:
         elapsed += 86400
@@ -41,8 +47,12 @@ def write_terminal(raw, mode, payload, result, session):
     lines = [
         "# ROUND %s terminal" % ("33" if mode == "r33" else "37"),
         "",
-        "Provenance: wheel_so_md5=%s; pin=default; full_prompt_sha256=%s; mode=%s; complete=%s." % (
-            payload.get("wheel_so_md5"), payload.get("full_prompt_sha256"), mode, payload.get("complete")
+        "Provenance: wheel_so_md5=%s; pin=default; full_prompt_sha256=%s; mode=%s; complete=%s."
+        % (
+            payload.get("wheel_so_md5"),
+            payload.get("full_prompt_sha256"),
+            mode,
+            payload.get("complete"),
         ),
         "MACHINE TIME: %s." % json.dumps(machine_time(session), sort_keys=True),
         "STATUS: %s." % result.get("status"),
@@ -54,30 +64,61 @@ def write_terminal(raw, mode, payload, result, session):
         coverage = result.get("coverage", {})
         lines += [
             "PROFILER: path=%s; md5=%s; support_banner=session.log; csv_rows=%s; selected_kernel_rows=%s."
-            % (profiler.get("path"), profiler.get("md5"), profiler.get("csv_rows", 0), profiler.get("selected_kernel_rows", 0)),
+            % (
+                profiler.get("path"),
+                profiler.get("md5"),
+                profiler.get("csv_rows", 0),
+                profiler.get("selected_kernel_rows", 0),
+            ),
             "COVERAGE: ratio=%s; band=0.85-1.0; ok=%s; gpu_total_ms=%s; profile_wall_total_ms=%s."
-            % (coverage.get("ratio"), coverage.get("ok"), coverage.get("gpu_total_ms"), coverage.get("profile_wall_total_ms")),
+            % (
+                coverage.get("ratio"),
+                coverage.get("ok"),
+                coverage.get("gpu_total_ms"),
+                coverage.get("profile_wall_total_ms"),
+            ),
         ]
     for arm in result.get("arms", []):
         lines.append(
             "ARM %s N=%s state=%s n=%s median_ms=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s."
             % (
-                arm.get("name"), arm.get("N"), arm.get("state"), arm.get("n"), arm.get("median_ms"),
-                arm.get("hits"), arm.get("inserts"), arm.get("evictions"), arm.get("decide_lines"),
-                json.dumps(arm.get("path_counts", {}), sort_keys=True), arm.get("path_label"),
+                arm.get("name"),
+                arm.get("N"),
+                arm.get("state"),
+                arm.get("n"),
+                arm.get("median_ms"),
+                arm.get("hits"),
+                arm.get("inserts"),
+                arm.get("evictions"),
+                arm.get("decide_lines"),
+                json.dumps(arm.get("path_counts", {}), sort_keys=True),
+                arm.get("path_label"),
             )
         )
         for rec in arm.get("records", []):
             lines.append(
                 "REP arm=%s round=%s rep=%s wall_ms=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s stream_sha=%s."
-                % (arm.get("name"), rec.get("round"), rec.get("rep"), rec.get("wall_ms"), rec.get("hits"), rec.get("inserts"), rec.get("evictions"), rec.get("decide_lines"), json.dumps(rec.get("path_counts", {}), sort_keys=True), rec.get("stream_sha"))
+                % (
+                    arm.get("name"),
+                    rec.get("round"),
+                    rec.get("rep"),
+                    rec.get("wall_ms"),
+                    rec.get("hits"),
+                    rec.get("inserts"),
+                    rec.get("evictions"),
+                    rec.get("decide_lines"),
+                    json.dumps(rec.get("path_counts", {}), sort_keys=True),
+                    rec.get("stream_sha"),
+                )
             )
     if result.get("read"):
         lines.append("READ: %s." % result["read"])
     if result.get("comparisons"):
         for comparison in result["comparisons"]:
             lines.append("COMPARISON: %s." % json.dumps(comparison, sort_keys=True))
-    lines.append("No PR, no anchor change, no engine change; raw logs and JSON remain on <BOX>.")
+    lines.append(
+        "No PR, no anchor change, no engine change; raw logs and JSON remain on <BOX>."
+    )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
 
 
@@ -90,7 +131,14 @@ def failure(raw, mode, payload, errors, session):
 
 def profiler_result(raw, records):
     trace_roots = (raw.parent / "profile_trace", raw / "profile_trace")
-    csv_paths = sorted({p for root in trace_roots if root.exists() for p in root.rglob("*_kernel_trace.csv")})
+    csv_paths = sorted(
+        {
+            p
+            for root in trace_roots
+            if root.exists()
+            for p in root.rglob("*_kernel_trace.csv")
+        }
+    )
     if len(csv_paths) != 1:
         return {
             "status": "PROFILER_UNSUPPORTED",
@@ -131,23 +179,49 @@ def profiler_result(raw, records):
             rep_launches += 1
             selected += 1
             total_gpu_ns += duration
-        rep_rows.append({"rep": rec.get("rep"), "wall_ms": rec.get("wall_ms"), "gpu_ms": rep_gpu_ns / 1e6, "launches": rep_launches})
+        rep_rows.append(
+            {
+                "rep": rec.get("rep"),
+                "wall_ms": rec.get("wall_ms"),
+                "gpu_ms": rep_gpu_ns / 1e6,
+                "launches": rep_launches,
+            }
+        )
     wall_total_ms = sum(rec["wall_ms"] for rec in records)
     gpu_total_ms = total_gpu_ns / 1e6
     ratio = gpu_total_ms / wall_total_ms if wall_total_ms else None
     coverage_ok = ratio is not None and 0.85 <= ratio <= 1.0
     class_rows = {
-        name: {"gpu_ms": row["gpu_ns"] / 1e6, "launches": row["launches"], "share_ratio": row["gpu_ns"] / 1e6 / wall_total_ms if wall_total_ms else None}
+        name: {
+            "gpu_ms": row["gpu_ns"] / 1e6,
+            "launches": row["launches"],
+            "share_ratio": (
+                row["gpu_ns"] / 1e6 / wall_total_ms if wall_total_ms else None
+            ),
+        }
         for name, row in classes.items()
     }
     kernel_rows = [
         {"kernel": name, "launches": row["launches"], "gpu_ms": row["gpu_ns"] / 1e6}
-        for name, row in sorted(kernels.items(), key=lambda item: (-item[1]["gpu_ns"], item[0]))
+        for name, row in sorted(
+            kernels.items(), key=lambda item: (-item[1]["gpu_ns"], item[0])
+        )
     ]
     return {
         "status": "PARTITION" if coverage_ok else "INSTRUMENT_FINDING",
-        "profiler": {"path": str(csv_path), "csv": str(csv_path), "csv_rows": csv_rows, "selected_kernel_rows": selected},
-        "coverage": {"ratio": ratio, "ok": coverage_ok, "gpu_total_ms": gpu_total_ms, "profile_wall_total_ms": wall_total_ms, "rep_rows": rep_rows},
+        "profiler": {
+            "path": str(csv_path),
+            "csv": str(csv_path),
+            "csv_rows": csv_rows,
+            "selected_kernel_rows": selected,
+        },
+        "coverage": {
+            "ratio": ratio,
+            "ok": coverage_ok,
+            "gpu_total_ms": gpu_total_ms,
+            "profile_wall_total_ms": wall_total_ms,
+            "rep_rows": rep_rows,
+        },
         "classes": class_rows if coverage_ok else {},
         "kernels": kernel_rows if coverage_ok else [],
     }
@@ -178,7 +252,15 @@ def main():
         problems.append("wheel mismatch")
     if payload.get("full_prompt_sha256") != EXPECTED_FULL_SHA:
         problems.append("full prompt SHA mismatch")
-    expected_arms = [str(n) for n in (978, 610, 420, 366)] if mode == "r33" else ["%d-%s" % (n, state) for n in (420, 489, 610, 978) for state in ("off", "on")]
+    expected_arms = (
+        [str(n) for n in (978, 610, 420, 366)]
+        if mode == "r33"
+        else [
+            "%d-%s" % (n, state)
+            for n in (420, 489, 610, 978)
+            for state in ("off", "on")
+        ]
+    )
     prompts = payload.get("arm_prompts", [])
     if [p.get("arm") for p in prompts] != expected_arms:
         problems.append("arm list mismatch")
@@ -202,7 +284,16 @@ def main():
                 problems.append("arm %s round %d has an error" % (name, round_index))
             if rec.get("prompt_sha256") != expected_sha.get(name):
                 problems.append("prompt SHA mismatch at arm %s" % name)
-            for field in ("wall_ms", "hits", "inserts", "evictions", "decide_lines", "path_counts", "start_ns", "end_ns"):
+            for field in (
+                "wall_ms",
+                "hits",
+                "inserts",
+                "evictions",
+                "decide_lines",
+                "path_counts",
+                "start_ns",
+                "end_ns",
+            ):
                 if field not in rec:
                     problems.append("missing %s at arm %s" % (field, name))
             if mode == "r37":
@@ -218,7 +309,9 @@ def main():
         problems.append("output pin mismatch")
     if mode == "r37":
         for name in expected_arms:
-            if "error" in output_gates.get(name, {}) or not output_gates.get(name, {}).get("logits_sha256"):
+            if "error" in output_gates.get(name, {}) or not output_gates.get(
+                name, {}
+            ).get("logits_sha256"):
                 problems.append("output gate missing at arm %s" % name)
     if problems:
         return failure(raw, mode, payload, problems, session)
@@ -235,7 +328,11 @@ def main():
         for rec in records:
             for path, count in rec["path_counts"].items():
                 path_counts[path] += count
-        path_label = "PATH_COLD" if hits and all(h == 0 for h in hits) else ("PATH_MIXED" if any(h == 0 for h in hits) else "PATH_WARM")
+        path_label = (
+            "PATH_COLD"
+            if hits and all(h == 0 for h in hits)
+            else ("PATH_MIXED" if any(h == 0 for h in hits) else "PATH_WARM")
+        )
         arm = {
             "name": name,
             "N": records[0]["N"],
@@ -254,12 +351,19 @@ def main():
         }
         arms.append(arm)
         (raw / ("arm_%s.json" % name)).write_text(json.dumps(arm, indent=2) + "\n")
-    result = {"status": "PARTITION" if mode == "r37" else "INSTRUMENT_FINDING", "arms": arms}
+    result = {
+        "status": "PARTITION" if mode == "r37" else "INSTRUMENT_FINDING",
+        "arms": arms,
+    }
     if mode == "r33":
         profile = profiler_result(raw, all_records)
         result.update(profile)
         result["profiler"]["path"] = str(profiler_path) if profiler_path else "missing"
-        result["profiler"]["md5"] = md5(profiler_path) if profiler_path and profiler_path.exists() else "missing"
+        result["profiler"]["md5"] = (
+            md5(profiler_path)
+            if profiler_path and profiler_path.exists()
+            else "missing"
+        )
         if result["status"] == "PARTITION" and not output_gates["pin"]["match"]:
             result["status"] = "DIFFERENT_STATE"
     else:
@@ -273,14 +377,26 @@ def main():
             on = by_name["%d-on" % n]
             off_gate = output_gates["%d-off" % n]
             on_gate = output_gates["%d-on" % n]
-            token_match = off_gate.get("generated_token_ids") == on_gate.get("generated_token_ids")
+            token_match = off_gate.get("generated_token_ids") == on_gate.get(
+                "generated_token_ids"
+            )
             logits_match = off_gate.get("logits_sha256") == on_gate.get("logits_sha256")
             warmed = any(h == 0 for h in off["hits"]) and any(h > 0 for h in on["hits"])
             changed = off["median_ms"] != on["median_ms"]
             path_warmed = path_warmed or warmed
             outputs_differ = outputs_differ or not (token_match and logits_match)
             wall_changed = wall_changed or changed
-            comparisons.append({"N": n, "token_stream_match": token_match, "logits_checksum_match": logits_match, "path_warmed": warmed, "wall_changed": changed, "off_median_ms": off["median_ms"], "on_median_ms": on["median_ms"]})
+            comparisons.append(
+                {
+                    "N": n,
+                    "token_stream_match": token_match,
+                    "logits_checksum_match": logits_match,
+                    "path_warmed": warmed,
+                    "wall_changed": changed,
+                    "off_median_ms": off["median_ms"],
+                    "on_median_ms": on["median_ms"],
+                }
+            )
         if path_warmed and not outputs_differ:
             read = "PATH_CHOICE_CAUSAL_FIX_CANDIDATE"
         elif wall_changed and outputs_differ:

@@ -18,13 +18,23 @@ import mlx.core as mx
 
 device = mx.gpu if device_name == "gpu" else mx.cpu
 mx.set_default_device(device)
-print("R43_DEVICE_STAMP " + json.dumps({"requested": device_name, "default_device": str(mx.default_device())}), flush=True)
+print(
+    "R43_DEVICE_STAMP "
+    + json.dumps(
+        {"requested": device_name, "default_device": str(mx.default_device())}
+    ),
+    flush=True,
+)
 
-import run as R
 import f32_logits
+import run as R
 
 model, tok, model_dir = R.load_engine(model_src)
-states = [state for state in f32_logits._state.values() if state.get("ref") is not None and state["ref"]() is not None]
+states = [
+    state
+    for state in f32_logits._state.values()
+    if state.get("ref") is not None and state["ref"]() is not None
+]
 if len(states) != 1:
     raise RuntimeError(f"expected one f32-logits state, got {len(states)}")
 state = states[0]
@@ -47,13 +57,29 @@ def device_of(value):
 
 def counted_dequantize(*args, **kwargs):
     output = original_dequantize(*args, **kwargs)
-    calls.append({"op": "mx.dequantize", "default_device": str(mx.default_device()), "input_device": device_of(args[0]), "output_device": device_of(output), "output_dtype": str(output.dtype)})
+    calls.append(
+        {
+            "op": "mx.dequantize",
+            "default_device": str(mx.default_device()),
+            "input_device": device_of(args[0]),
+            "output_device": device_of(output),
+            "output_dtype": str(output.dtype),
+        }
+    )
     return output
 
 
 def counted_matmul(*args, **kwargs):
     output = original_matmul(*args, **kwargs)
-    calls.append({"op": "mx.matmul", "default_device": str(mx.default_device()), "input_device": device_of(args[0]), "output_device": device_of(output), "output_dtype": str(output.dtype)})
+    calls.append(
+        {
+            "op": "mx.matmul",
+            "default_device": str(mx.default_device()),
+            "input_device": device_of(args[0]),
+            "output_device": device_of(output),
+            "output_dtype": str(output.dtype),
+        }
+    )
     return output
 
 
@@ -74,7 +100,15 @@ chunk_size = 8192
 for start in range(0, vocab_size, chunk_size):
     end = min(start + chunk_size, vocab_size)
     if weight.dtype == mx.uint32:
-        weight_chunk = mx.dequantize(weight[start:end], scales[start:end], biases[start:end] if biases is not None else None, group_size=group_size, bits=bits, mode=mode, dtype=mx.float64)
+        weight_chunk = mx.dequantize(
+            weight[start:end],
+            scales[start:end],
+            biases[start:end] if biases is not None else None,
+            group_size=group_size,
+            bits=bits,
+            mode=mode,
+            dtype=mx.float64,
+        )
     else:
         weight_chunk = weight[start:end].astype(mx.float64)
     reference_chunk = mx.matmul(hidden, weight_chunk.T)
@@ -114,10 +148,19 @@ def md5(path):
 result = {
     "device_summary": summary,
     "model_src": str(model_dir),
-    "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+    "repo_head": subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip(),
     "wheel_so_md5": md5(Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"),
     "hidden_md5": md5(hidden_path),
-    "reference": {"dtype": "float64", "vocab_shape": [vocab_size], "chunk_size": chunk_size, "op": "mx.dequantize + chunked mx.matmul"},
+    "reference": {
+        "dtype": "float64",
+        "vocab_shape": [vocab_size],
+        "chunk_size": chunk_size,
+        "op": "mx.dequantize + chunked mx.matmul",
+    },
 }
-(out_dir / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+(out_dir / "result.json").write_text(
+    json.dumps(result, indent=2, sort_keys=True) + "\n"
+)
 print("R43_REFERENCE_SAVED " + str(out_dir / "reference_f64.npy"), flush=True)

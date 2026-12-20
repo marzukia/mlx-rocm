@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R72 G3 identity-pair and multi-process death-rate analyzer."""
+
 import json
 import sys
 from pathlib import Path
@@ -56,7 +57,9 @@ def output_summary(payload, rc):
 
 
 def identity_dead(summary):
-    return bool(summary.get("identity_error")) or any(summary.get(field) is None for field in IDENTITY_FIELDS)
+    return bool(summary.get("identity_error")) or any(
+        summary.get(field) is None for field in IDENTITY_FIELDS
+    )
 
 
 def pair_check(root, face, process=1, mode="PAIR"):
@@ -73,11 +76,25 @@ def pair_check(root, face, process=1, mode="PAIR"):
         "wall_scored": False,
     }
     if identity_dead(bo):
-        result.update({"status": "NO_BOARD_BASELINE", "pair_skipped": True, "gate_fired": False, "errors": []})
+        result.update(
+            {
+                "status": "NO_BOARD_BASELINE",
+                "pair_skipped": True,
+                "gate_fired": False,
+                "errors": [],
+            }
+        )
         print(json.dumps(result, indent=2, sort_keys=True))
         return 3
     if identity_dead(co):
-        result.update({"status": "NO_CANDIDATE_BASELINE", "pair_skipped": True, "gate_fired": False, "errors": []})
+        result.update(
+            {
+                "status": "NO_CANDIDATE_BASELINE",
+                "pair_skipped": True,
+                "gate_fired": False,
+                "errors": [],
+            }
+        )
         print(json.dumps(result, indent=2, sort_keys=True))
         return 3
     errors = []
@@ -87,12 +104,14 @@ def pair_check(root, face, process=1, mode="PAIR"):
     for field, expected in EXPECTED.get(face, {}).items():
         if co[field] != expected:
             errors.append(f"candidate_expected_mismatch_{field}")
-    result.update({
-        "status": "PASS" if not errors else "FAIL_G1_EXTENDED",
-        "pair_skipped": False,
-        "gate_fired": bool(errors),
-        "errors": errors,
-    })
+    result.update(
+        {
+            "status": "PASS" if not errors else "FAIL_G1_EXTENDED",
+            "pair_skipped": False,
+            "gate_fired": bool(errors),
+            "errors": errors,
+        }
+    )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if not errors else 1
 
@@ -106,13 +125,15 @@ def process_record(root, face, arm, process):
     if rc not in (0, None) and not reps and allocation_error(log):
         process_allocation = True
     summary = output_summary(payload, rc)
-    summary.update({
-        "process": process,
-        "allocation_failure": process_allocation,
-        "attempted_reps": len(reps),
-        "failed_reps": len(allocation_reps),
-        "errors": [rep.get("error") for rep in reps if rep.get("error")],
-    })
+    summary.update(
+        {
+            "process": process,
+            "allocation_failure": process_allocation,
+            "attempted_reps": len(reps),
+            "failed_reps": len(allocation_reps),
+            "errors": [rep.get("error") for rep in reps if rep.get("error")],
+        }
+    )
     return summary, len(reps), len(allocation_reps), int(process_allocation)
 
 
@@ -145,9 +166,13 @@ def full_analysis(root):
             nonzero_rc = 0
             for process in PROCESSES:
                 try:
-                    record, attempted, failed, allocation = process_record(root, face, arm, process)
+                    record, attempted, failed, allocation = process_record(
+                        root, face, arm, process
+                    )
                 except Exception as exc:
-                    result["errors"].append(f"{face}_{arm}_process{process}: {type(exc).__name__}: {exc}")
+                    result["errors"].append(
+                        f"{face}_{arm}_process{process}: {type(exc).__name__}: {exc}"
+                    )
                     continue
                 records.append(record)
                 total_reps += attempted
@@ -165,7 +190,10 @@ def full_analysis(root):
                 "failed_reps_over_total_reps": f"{failed_reps}/{total_reps}",
                 "planned_reps": len(records) * 10,
                 "output_digests": [
-                    {key: record[key] for key in ("process", "rc", "one_stream", "stream", "logits")}
+                    {
+                        key: record[key]
+                        for key in ("process", "rc", "one_stream", "stream", "logits")
+                    }
                     for record in records
                 ],
             }
@@ -174,7 +202,9 @@ def full_analysis(root):
         for process in PROCESSES:
             try:
                 board, _, board_rc = load_process(root, face, "board", process)
-                candidate, _, candidate_rc = load_process(root, face, "candidate", process)
+                candidate, _, candidate_rc = load_process(
+                    root, face, "candidate", process
+                )
             except Exception as exc:
                 face_result["identity_load_errors"].append(f"process{process}: {exc}")
                 continue
@@ -189,7 +219,9 @@ def full_analysis(root):
             face_result["complete_identity_pairs"] += 1
             for field in IDENTITY_FIELDS:
                 if bo[field] != co[field]:
-                    face_result["identity_mismatches"].append(f"process{process}: {field}")
+                    face_result["identity_mismatches"].append(
+                        f"process{process}: {field}"
+                    )
         if face_result["complete_identity_pairs"] == 0:
             result["errors"].append(f"{face}: no complete identity pair")
         if face in ("mistral-7b", "llama31-8b"):
@@ -217,14 +249,25 @@ def full_analysis(root):
         result["status"] = "FAIL_G1_EXTENDED"
     elif candidate_allocation_failures:
         result["status"] = "FAIL_DEATH_RATE_GATE"
-    elif face_verdicts and all(value == "PACKED_READ_CLASS_DELETE" for value in face_verdicts.values()):
+    elif face_verdicts and all(
+        value == "PACKED_READ_CLASS_DELETE" for value in face_verdicts.values()
+    ):
         result["status"] = "PACKED_READ_CLASS_DELETE"
     else:
         result["status"] = "NO_MEASURED_DEATH_RATE_WIN"
     result["face_verdicts"] = face_verdicts
     result["candidate_allocation_failures"] = candidate_allocation_failures
     print(json.dumps(result, indent=2, sort_keys=True))
-    return 1 if result["status"] in ("INCOMPLETE_OR_G1_EXTENDED_FAIL", "FAIL_G1_EXTENDED", "FAIL_DEATH_RATE_GATE") else 0
+    return (
+        1
+        if result["status"]
+        in (
+            "INCOMPLETE_OR_G1_EXTENDED_FAIL",
+            "FAIL_G1_EXTENDED",
+            "FAIL_DEATH_RATE_GATE",
+        )
+        else 0
+    )
 
 
 def main():
@@ -233,12 +276,22 @@ def main():
         return pair_check(Path(sys.argv[2]), sys.argv[3], process, sys.argv[1])
     if len(sys.argv) == 2:
         return full_analysis(Path(sys.argv[1]))
-    raise SystemExit("usage: r72_g3_analyze.py ROOT | PAIR ROOT FACE [PROCESS] | DRY ROOT FACE [PROCESS]")
+    raise SystemExit(
+        "usage: r72_g3_analyze.py ROOT | PAIR ROOT FACE [PROCESS] | DRY ROOT FACE [PROCESS]"
+    )
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        print(json.dumps({"status": "ANALYZER_ERROR", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "ANALYZER_ERROR",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         sys.exit(1)

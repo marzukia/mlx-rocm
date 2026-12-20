@@ -28,10 +28,10 @@ os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 sys.path.insert(0, str(REPO / "evidence/p13-1218"))
 
+import f32_logits
 import mlx.core as mx
 import numpy as np
 import run as R
-import f32_logits
 from mlx_lm.generate import generate_step
 
 HIDDEN_RECORDS = []

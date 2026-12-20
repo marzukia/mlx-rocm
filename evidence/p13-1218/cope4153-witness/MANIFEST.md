@@ -90,10 +90,10 @@ cd4d6237b05105102c8d95de687cb9ee  original-f64/result.json
 
 95fbcf642e39b76948d10fb08126a695  scripts/c18_compare.py
 
-982056ae4f988d2f10c4d5f4b601dcb8  scripts/cope4153_bf16_probe.py
+d51cc8075e80445b2b823b850643d098  scripts/cope4153_bf16_probe.py
 
 62167477a40339cf2f0b036024eeb7c0  scripts/cope4153_bf16_run.sh
 
-726ef4af4b44f2a472da9342072f333f  scripts/r43_f64_probe_original.py
+ddd24ed0d5d27b71eb346c9069353e9a  scripts/r43_f64_probe_original.py
 
 50b84d45a9e8b1c12f508493e3390556  terminal.md

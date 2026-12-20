@@ -18,7 +18,15 @@ import mlx.core as mx
 import numpy as np
 import run as R
 from mlx_lm.generate import generate_step
-from r29a2_probe import B, md5_file, prompt_sha, sha_stream, snapshot, so_path, weight_file_bytes
+from r29a2_probe import (
+    B,
+    md5_file,
+    prompt_sha,
+    sha_stream,
+    snapshot,
+    so_path,
+    weight_file_bytes,
+)
 
 EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
 
@@ -55,7 +63,9 @@ def main():
     def capture_logits(_tokens, logits):
         if "logits_sha256" not in captured_logits:
             array = np.array(logits)
-            captured_logits["logits_sha256"] = hashlib.sha256(array.tobytes()).hexdigest()
+            captured_logits["logits_sha256"] = hashlib.sha256(
+                array.tobytes()
+            ).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
         return logits
 
@@ -122,7 +132,9 @@ def main():
         "weight_file_bytes": weight_file_bytes(model_dir),
         "full_prompt_sha256": prompt_sha(full_ids),
         "arm": record,
-        "complete": error is None and len(tokens) == 8 and captured_logits.get("logits_sha256") is not None,
+        "complete": error is None
+        and len(tokens) == 8
+        and captured_logits.get("logits_sha256") is not None,
     }
     (out / (mode + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B("R38-ARM", json.dumps(record, sort_keys=True))

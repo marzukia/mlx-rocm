@@ -26,8 +26,8 @@ print(
     flush=True,
 )
 
-import run as R
 import f32_logits
+import run as R
 
 model, tok, model_dir = R.load_engine(model_src)
 states = [

@@ -150,7 +150,13 @@ def output_gate(model, tok, ids, arm):
         B(
             "R33R37-OUTPUT",
             "arm=%s generated_ids=%s stream_sha=%s logits_sha256=%s shape=%s"
-            % (arm["name"], tokens, result["stream_sha"], result["logits_sha256"], result["last_logits_shape"]),
+            % (
+                arm["name"],
+                tokens,
+                result["stream_sha"],
+                result["logits_sha256"],
+                result["last_logits_shape"],
+            ),
         )
         return result
     except Exception as exc:
@@ -195,19 +201,37 @@ def main():
         ]
         rounds_count, reps_per_round = 4, 1
     arm_prompts = [
-        {"arm": a["name"], "N": a["N"], "state": a["state"], "prompt_sha256": prompt_sha(full_ids[: a["N"]])}
+        {
+            "arm": a["name"],
+            "N": a["N"],
+            "state": a["state"],
+            "prompt_sha256": prompt_sha(full_ids[: a["N"]]),
+        }
         for a in arms
     ]
     B(
         "R33R37-ENV",
         "mode=%s model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d full_prompt_sha256=%s pin_env=default knob_on=2048 arms=%d rounds=%d reps_per_arm=%d"
-        % (mode, model_src, model_dir, wheel_md5, weight_file_bytes(model_dir), prompt_sha(full_ids), len(arms), rounds_count, rounds_count * reps_per_round),
+        % (
+            mode,
+            model_src,
+            model_dir,
+            wheel_md5,
+            weight_file_bytes(model_dir),
+            prompt_sha(full_ids),
+            len(arms),
+            rounds_count,
+            rounds_count * reps_per_round,
+        ),
     )
     for prompt in arm_prompts:
         B("R33R37-ARM-PROMPT", json.dumps(prompt, sort_keys=True))
     start = time.monotonic()
     warmup_arm = {"name": "warmup-978-off", "N": 978, "state": "off"}
-    warmup = [run_rep(model, tok, full_ids, warmup_arm, 0, rep, discarded=True) for rep in range(3)]
+    warmup = [
+        run_rep(model, tok, full_ids, warmup_arm, 0, rep, discarded=True)
+        for rep in range(3)
+    ]
     (out / "warmup.json").write_text(json.dumps(warmup, indent=2) + "\n")
     rounds = []
     stopped = False
@@ -221,15 +245,29 @@ def main():
             for rep_in_round in range(reps_per_round):
                 if time.monotonic() - start >= session_bound - 10:
                     stopped = True
-                    B("R33R37-SESSION-STOP", "arm=%s round=%d reason=session_bound" % (arm["name"], round_index))
+                    B(
+                        "R33R37-SESSION-STOP",
+                        "arm=%s round=%d reason=session_bound"
+                        % (arm["name"], round_index),
+                    )
                     break
-                record = run_rep(model, tok, full_ids[: arm["N"]], arm, round_index, rep_in_round)
+                record = run_rep(
+                    model, tok, full_ids[: arm["N"]], arm, round_index, rep_in_round
+                )
                 entry["arms"].append(record)
-                (out / ("arm%d_round%d_rep%d.json" % (arm_index, round_index, rep_in_round))).write_text(json.dumps(record, indent=2) + "\n")
+                (
+                    out
+                    / (
+                        "arm%d_round%d_rep%d.json"
+                        % (arm_index, round_index, rep_in_round)
+                    )
+                ).write_text(json.dumps(record, indent=2) + "\n")
             if stopped:
                 break
         rounds.append(entry)
-        (out / ("round%d.json" % round_index)).write_text(json.dumps(entry, indent=2) + "\n")
+        (out / ("round%d.json" % round_index)).write_text(
+            json.dumps(entry, indent=2) + "\n"
+        )
         if stopped:
             break
     output_gates = {}
@@ -238,12 +276,20 @@ def main():
             tokens = R.identity_run(model, tok, full_ids, 8)
             pin = json.loads((REPO / "harness/pins/phi4-mini.idfull.json").read_text())
             expected = pin["tokens"][: len(tokens)]
-            output_gates["pin"] = {"generated_token_ids": tokens, "stream_sha": sha_stream(tokens), "match": tokens == expected}
+            output_gates["pin"] = {
+                "generated_token_ids": tokens,
+                "stream_sha": sha_stream(tokens),
+                "match": tokens == expected,
+            }
         except Exception as exc:
-            output_gates["pin"] = {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+            output_gates["pin"] = {
+                "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])
+            }
     else:
         for arm in arms:
-            output_gates[arm["name"]] = output_gate(model, tok, full_ids[: arm["N"]], arm)
+            output_gates[arm["name"]] = output_gate(
+                model, tok, full_ids[: arm["N"]], arm
+            )
     complete = (
         not stopped
         and len(rounds) == rounds_count
@@ -268,7 +314,10 @@ def main():
         "session_stopped": stopped,
     }
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
-    B("R33R37-DONE", "mode=%s complete=%s session_stopped=%s" % (mode, complete, stopped))
+    B(
+        "R33R37-DONE",
+        "mode=%s complete=%s session_stopped=%s" % (mode, complete, stopped),
+    )
     return 0 if complete else 2
 
 
@@ -276,8 +325,13 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        B("R33R37-ERROR", "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]))
+        B(
+            "R33R37-ERROR",
+            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+        )
         out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out.mkdir(parents=True, exist_ok=True)
-        (out / "probe-error.json").write_text(json.dumps({"status": "ERROR", "error": str(exc)}, indent=2) + "\n")
+        (out / "probe-error.json").write_text(
+            json.dumps({"status": "ERROR", "error": str(exc)}, indent=2) + "\n"
+        )
         sys.exit(1)

@@ -23,11 +23,16 @@ def main():
     except Exception as exc:
         result = {"status": "GATE_FAIL", "problems": [str(exc)]}
         (out / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
-        (out / "terminal.md").write_text("# ROUND 35B/38 terminal\n\nSTATUS: GATE_FAIL.\nERRORS: %s.\n" % exc)
+        (out / "terminal.md").write_text(
+            "# ROUND 35B/38 terminal\n\nSTATUS: GATE_FAIL.\nERRORS: %s.\n" % exc
+        )
         return 2
     if r35.get("status") != "PASS" or r35.get("prompt_n") != 420 or r35.get("rc") != 0:
         problems.append("R35B exact 420-token gate failed")
-    for label, arm, expected in (("cold", cold, "PATH_COLD"), ("warm", warm, "PATH_WARM")):
+    for label, arm, expected in (
+        ("cold", cold, "PATH_COLD"),
+        ("warm", warm, "PATH_WARM"),
+    ):
         if arm.get("prompt_n") != 978:
             problems.append(label + " prompt token count mismatch")
         if arm.get("error") is not None or arm.get("token_count") != 8:
@@ -38,7 +43,11 @@ def main():
             problems.append(label + " path gate failed")
     token_match = cold.get("generated_token_ids") == warm.get("generated_token_ids")
     logits_match = cold.get("logits_sha256") == warm.get("logits_sha256")
-    read = "FAST_PATH_SAME_ARITHMETIC_STRUCTURAL_FIX_CANDIDATE" if token_match and logits_match else "PRECISION_PATH_C13_BOUGHT_BY_SUBSTITUTION"
+    read = (
+        "FAST_PATH_SAME_ARITHMETIC_STRUCTURAL_FIX_CANDIDATE"
+        if token_match and logits_match
+        else "PRECISION_PATH_C13_BOUGHT_BY_SUBSTITUTION"
+    )
     result = {
         "status": "PASS" if not problems else "GATE_FAIL",
         "problems": problems,
@@ -61,19 +70,46 @@ def main():
         "",
         "STATUS: %s." % result["status"],
         "R35B: rc=%s requested_n=%s prompt_n=%s wall_ms=%s tok_s=%s path_label=%s counters=%s logits_sha256=%s."
-        % (r35.get("rc"), r35.get("requested_n"), r35.get("prompt_n"), r35.get("wall_ms"), r35.get("tok_s"), r35.get("path_label"), r35.get("counters"), r35.get("logits_sha256")),
+        % (
+            r35.get("rc"),
+            r35.get("requested_n"),
+            r35.get("prompt_n"),
+            r35.get("wall_ms"),
+            r35.get("tok_s"),
+            r35.get("path_label"),
+            r35.get("counters"),
+            r35.get("logits_sha256"),
+        ),
     ]
     for label, arm in (("COLD", cold), ("WARM", warm)):
         lines.append(
             "R38 %s: N=%s prompt_n=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s token_count=%s stream_sha=%s logits_sha256=%s error=%s."
-            % (label, arm.get("N"), arm.get("prompt_n"), arm.get("hits"), arm.get("inserts"), arm.get("evictions"), arm.get("decide_lines"), json.dumps(arm.get("path_counts", {}), sort_keys=True), arm.get("path_label"), arm.get("token_count"), arm.get("stream_sha"), arm.get("logits_sha256"), arm.get("error"))
+            % (
+                label,
+                arm.get("N"),
+                arm.get("prompt_n"),
+                arm.get("hits"),
+                arm.get("inserts"),
+                arm.get("evictions"),
+                arm.get("decide_lines"),
+                json.dumps(arm.get("path_counts", {}), sort_keys=True),
+                arm.get("path_label"),
+                arm.get("token_count"),
+                arm.get("stream_sha"),
+                arm.get("logits_sha256"),
+                arm.get("error"),
+            )
         )
-        lines.append("R38 %s TOKENS: %s." % (label, json.dumps(arm.get("generated_token_ids"))))
+        lines.append(
+            "R38 %s TOKENS: %s." % (label, json.dumps(arm.get("generated_token_ids")))
+        )
     lines.append("COMPARISON: %s." % json.dumps(result["comparison"], sort_keys=True))
     lines.append("READ: %s." % read)
     if problems:
         lines.append("ERRORS: %s." % "; ".join(problems))
-    lines.append("No percentages, PR, anchor change, or engine change; actual elapsed time remains in session.log.")
+    lines.append(
+        "No percentages, PR, anchor change, or engine change; actual elapsed time remains in session.log."
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     return 0 if not problems else 2
 

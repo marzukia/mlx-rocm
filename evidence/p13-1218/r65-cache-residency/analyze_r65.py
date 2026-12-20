@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the R65 gate verdict and the first-rep byte bound."""
+
 import json
 import re
 from collections import Counter
@@ -15,7 +16,9 @@ def load(path):
 
 def attempt_summary(number):
     directory = ROOT / f"attempt{number}"
-    raw_path = directory / "mistral-candidate-process1-raw" / "mistral-7b-unprofiled.json"
+    raw_path = (
+        directory / "mistral-candidate-process1-raw" / "mistral-7b-unprofiled.json"
+    )
     raw = load(raw_path)
     md5_line = (directory / "candidate.so.md5").read_text().split()
     rc_path = directory / "mistral-candidate-process1-run.rc"
@@ -59,7 +62,11 @@ def attempt_summary(number):
 
 def main():
     attempts = [attempt_summary(number) for number in (1, 2, 3)]
-    trace_lines = (ROOT / "attempt3" / "mistral-candidate-process1-run.log").read_text().splitlines()
+    trace_lines = (
+        (ROOT / "attempt3" / "mistral-candidate-process1-run.log")
+        .read_text()
+        .splitlines()
+    )
     insert_bytes = []
     for line in trace_lines:
         match = re.search(r"\[qmm-dcache-insert\] bytes=(\d+)", line)
@@ -89,17 +96,24 @@ def main():
                 "evidence_attempt": 2,
                 "required": "steady hits >=200 per rep; inserts approximately 1-2; evictions approximately 0",
                 "observed_steady": attempts[1]["steady"],
-                "observed_rep1": attempts[1]["reps"][1] if len(attempts[1]["reps"]) > 1 else None,
+                "observed_rep1": (
+                    attempts[1]["reps"][1] if len(attempts[1]["reps"]) > 1 else None
+                ),
             },
             "G2": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
             "G3": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
-            "G4": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP", "observed_allocation_failures": True},
+            "G4": {
+                "status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP",
+                "observed_allocation_failures": True,
+            },
             "G5": {"status": "NOT_RUN_AFTER_ORIGINAL_G1_STOP"},
         },
         "trace_bound": {
             "first_rep_insert_count": len(insert_bytes),
             "first_rep_insert_bytes": sum(insert_bytes),
-            "size_counts": {str(key): value for key, value in sorted(Counter(insert_bytes).items())},
+            "size_counts": {
+                str(key): value for key, value in sorted(Counter(insert_bytes).items())
+            },
             "smallest_175_entries_bytes": smallest_175,
             "smallest_200_entries_bytes": smallest_200,
             "effective_cap_bytes": CAP,
@@ -128,7 +142,12 @@ def main():
         },
     }
     (ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2) + "\n")
-    print(json.dumps({"verdict": analysis["verdict"], "trace_bound": analysis["trace_bound"]}, indent=2))
+    print(
+        json.dumps(
+            {"verdict": analysis["verdict"], "trace_bound": analysis["trace_bound"]},
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

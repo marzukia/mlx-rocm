@@ -10,7 +10,16 @@ import tempfile
 import time
 from pathlib import Path
 
-from r29a2_probe import B, COUNTER_OFFSETS, md5_file, prompt_sha, sha_stream, snapshot, so_path, weight_file_bytes
+from r29a2_probe import (
+    COUNTER_OFFSETS,
+    B,
+    md5_file,
+    prompt_sha,
+    sha_stream,
+    snapshot,
+    so_path,
+    weight_file_bytes,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 os.chdir(REPO)
@@ -27,14 +36,18 @@ def arm_timeout(_signum, _frame):
     raise TimeoutError("R41 per-rep bound 60 s")
 
 
-def run_rep(model, tok, ids, arm, rep_index, discarded=False, capture_dir=None, max_tokens=8):
+def run_rep(
+    model, tok, ids, arm, rep_index, discarded=False, capture_dir=None, max_tokens=8
+):
     capture_output = not discarded
     captured_logits = {}
 
     def capture_logits(_tokens, logits):
         if capture_output and "logits_sha256" not in captured_logits:
             array = np.array(logits)
-            captured_logits["logits_sha256"] = hashlib.sha256(array.tobytes()).hexdigest()
+            captured_logits["logits_sha256"] = hashlib.sha256(
+                array.tobytes()
+            ).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
             if capture_dir is not None and rep_index == 0:
                 np.save(capture_dir / ("logits_arm%s.npy" % arm), array)
@@ -142,7 +155,14 @@ def main():
     stop_on_output_gate = os.environ.get("R41_STOP_ON_OUTPUT_GATE", "0") == "1"
     save_logits = os.environ.get("R41_SAVE_LOGITS", "0") == "1"
     reference_path = os.environ.get("R41_OUTPUT_REFERENCE")
-    if not arms or any(n < 1 or n > 978 for n in arms) or reps < 1 or warmups < 0 or rounds < 1 or max_tokens < 1:
+    if (
+        not arms
+        or any(n < 1 or n > 978 for n in arms)
+        or reps < 1
+        or warmups < 0
+        or rounds < 1
+        or max_tokens < 1
+    ):
         raise RuntimeError("invalid R41 arm/repetition configuration")
     for name in (
         "MLX_ROCM_LAST_POS_LOGITS",
@@ -186,7 +206,11 @@ def main():
         "stop_on_output_gate": stop_on_output_gate,
         "save_logits": save_logits,
         "harness_revision": "non_aborting_output_gate_v1",
-        "output_reference": os.environ.get("R41_OUTPUT_REFERENCE_LABEL", "r38ca2/cold.json") if reference else None,
+        "output_reference": (
+            os.environ.get("R41_OUTPUT_REFERENCE_LABEL", "r38ca2/cold.json")
+            if reference
+            else None
+        ),
         "warmup": [],
         "round_records": [],
         "output_gate": None,
@@ -222,14 +246,24 @@ def main():
                     max_tokens=max_tokens,
                 )
                 entry["arms"].append(rec)
-                (out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))).write_text(
-                    json.dumps(rec, indent=2) + "\n"
-                )
+                (
+                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))
+                ).write_text(json.dumps(rec, indent=2) + "\n")
                 if reference is not None and round_index == 1 and rep_index == 0:
-                    token_match = rec["generated_token_ids"] == reference.get("generated_token_ids")
-                    logits_match = rec["logits_sha256"] == reference.get("logits_sha256")
+                    token_match = rec["generated_token_ids"] == reference.get(
+                        "generated_token_ids"
+                    )
+                    logits_match = rec["logits_sha256"] == reference.get(
+                        "logits_sha256"
+                    )
                     gate = {
-                        "status": "PASS" if token_match and logits_match and rec["token_count"] == max_tokens else "FAIL",
+                        "status": (
+                            "PASS"
+                            if token_match
+                            and logits_match
+                            and rec["token_count"] == max_tokens
+                            else "FAIL"
+                        ),
                         "token_stream_match": token_match,
                         "logits_checksum_match": logits_match,
                         "routed_stream_sha": rec["stream_sha"],
@@ -240,10 +274,15 @@ def main():
                         "reference_token_ids": reference.get("generated_token_ids"),
                     }
                     payload["output_gate"] = gate
-                    (out / "output_gate.json").write_text(json.dumps(gate, indent=2) + "\n")
+                    (out / "output_gate.json").write_text(
+                        json.dumps(gate, indent=2) + "\n"
+                    )
                     B("R41-OUTPUT-GATE", json.dumps(gate, sort_keys=True))
                     if gate["status"] != "PASS":
-                        B("R41-LOGITS-DIFF", "WARNING " + json.dumps(gate, sort_keys=True))
+                        B(
+                            "R41-LOGITS-DIFF",
+                            "WARNING " + json.dumps(gate, sort_keys=True),
+                        )
                         if stop_on_output_gate:
                             stop_reason = "OUTPUT_GATE"
                             break
@@ -251,20 +290,26 @@ def main():
             if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
                 break
         payload["round_records"].append(entry)
-        (out / ("round%d.json" % round_index)).write_text(json.dumps(entry, indent=2) + "\n")
+        (out / ("round%d.json" % round_index)).write_text(
+            json.dumps(entry, indent=2) + "\n"
+        )
         if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
             break
     expected_records = len(arms) * reps * rounds
     actual_records = sum(len(entry["arms"]) for entry in payload["round_records"])
     valid_records = all(
-        rec.get("error") is None and rec.get("token_count") == max_tokens and rec.get("logits_sha256")
+        rec.get("error") is None
+        and rec.get("token_count") == max_tokens
+        and rec.get("logits_sha256")
         for entry in payload["round_records"]
         for rec in entry["arms"]
     )
     payload["output_gate_passed"] = (
         payload["output_gate"] is None or payload["output_gate"]["status"] == "PASS"
     )
-    payload["measurement_complete"] = actual_records == expected_records and valid_records
+    payload["measurement_complete"] = (
+        actual_records == expected_records and valid_records
+    )
     payload["complete"] = (
         (stop_reason is None or stop_reason == "LOGITS_DIFF")
         and payload["measurement_complete"]
@@ -274,7 +319,11 @@ def main():
     payload["expected_records"] = expected_records
     payload["actual_records"] = actual_records
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
-    B("R41-DONE", "complete=%s stop_reason=%s actual=%d expected=%d" % (payload["complete"], stop_reason, actual_records, expected_records))
+    B(
+        "R41-DONE",
+        "complete=%s stop_reason=%s actual=%d expected=%d"
+        % (payload["complete"], stop_reason, actual_records, expected_records),
+    )
     return 0 if payload["complete"] else (3 if stop_reason == "OUTPUT_GATE" else 2)
 
 
@@ -282,8 +331,17 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        B("R41-ERROR", "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]))
+        B(
+            "R41-ERROR",
+            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+        )
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.mkdir(parents=True, exist_ok=True)
-        (out / "probe-error.json").write_text(json.dumps({"status": "ERROR", "error": str(exc).replace("\n", " ")[:500]}, indent=2) + "\n")
+        (out / "probe-error.json").write_text(
+            json.dumps(
+                {"status": "ERROR", "error": str(exc).replace("\n", " ")[:500]},
+                indent=2,
+            )
+            + "\n"
+        )
         sys.exit(1)

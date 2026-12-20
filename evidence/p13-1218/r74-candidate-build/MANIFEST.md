@@ -15,9 +15,9 @@ ec457dae96a3b65e92f7958bce4e1504  attempt1/r74_build.sh
 
 cdb18c0fb585a6f67d70df8aa0332d65  attempt2/driver.log
 
-038bee42c4591d008aa3210735c0a360  attempt2/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  attempt2/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  attempt2/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  attempt2/r74_analyze.py
 
 3604cf41372788eabd1037dc4f03237b  attempt2/r74_build.sh
 
@@ -55,9 +55,9 @@ f7fdb57c8974d235b4eec15125aa83ef  gpu-attempt1/phi4-mini-candidate-process1-run.
 
 ef0f0e253cea97e567ab5d4f3389ec84  gpu-attempt1/provenance.json
 
-038bee42c4591d008aa3210735c0a360  gpu-attempt1/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  gpu-attempt1/r70_probe.py
 
-35c2784d745fe76053e96614319f0082  gpu-attempt1/r74_analyze.py
+8e3eed2ac7e7d89640023adb9e1f3956  gpu-attempt1/r74_analyze.py
 
 3470b8abb41f6be366f2624beb216da1  gpu-attempt1/r74_gpu.sh
 

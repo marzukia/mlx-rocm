@@ -4,7 +4,7 @@
 
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
-8ba436ec2cc350cb92e7dadb5090a8ff  ./MANIFEST.md
+5cb5aa5a91307b8f3d3124ee55e30484  ./MANIFEST.md
 
 e1cf3fe21d9d47c54a62e846f86cdfff  ./SCRUB-PRE.md
 
@@ -66,11 +66,11 @@ b748f4a24716db0ff9d91846d42b3c8b  ./phi4-mini-candidate-process2-raw/phi4-mini-u
 
 22b9917b96bee1cdaf5ce8e3fd72cb47  ./provenance.json
 
-68bc140bae6c3702708409f5af6cf42f  ./r70_probe.py
+5d146fba2cac726ffa50c913740d6821  ./r70_probe.py
 
 7e36d15310f6f5c73c2caae3aeef85a3  ./r79-results.json
 
-bb6c3e3fc626613dcb66c8df718c02dc  ./r79_analyze.py
+d256ec259dd1b88cf63e446716cfc75b  ./r79_analyze.py
 
 3fe153cfcde95022679b0f8442749ca2  ./r79_build.sh
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """CPU-only packed-read and tiled-dequantisation pricing."""
+
 import json
 from pathlib import Path
 
@@ -34,13 +35,15 @@ result = {
     "packed_file": {
         "tensor_data_bytes": packed_tensor_data_bytes,
         "container_file_bytes": packed_container_file_bytes,
-        "header_and_length_prefix_bytes": packed_container_file_bytes - packed_tensor_data_bytes,
+        "header_and_length_prefix_bytes": packed_container_file_bytes
+        - packed_tensor_data_bytes,
     },
     "tile_geometry": {
         "elements_per_tile": 64 * 64,
         "packed_input_bytes": tile_packed_input_bytes,
         "f16_output_bytes": tile_f16_output_bytes,
-        "transient_input_plus_output_bytes": tile_packed_input_bytes + tile_f16_output_bytes,
+        "transient_input_plus_output_bytes": tile_packed_input_bytes
+        + tile_f16_output_bytes,
         "mlp_tiles": mlp_tiles,
         "lm_head_tiles": lm_head_tiles,
         "total_tiles": total_tiles,

@@ -38,7 +38,9 @@ def main():
     model_src, out_dir, gguf = sys.argv[1:]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    cli = os.environ.get("LLAMA_CLI", str(Path.home() / "llama.cpp/build-rocm/bin/llama-cli"))
+    cli = os.environ.get(
+        "LLAMA_CLI", str(Path.home() / "llama.cpp/build-rocm/bin/llama-cli")
+    )
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     tok = AutoTokenizer.from_pretrained(model_src)
 

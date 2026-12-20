@@ -18,7 +18,15 @@ import mlx.core as mx
 import numpy as np
 import run as R
 from mlx_lm.generate import generate_step
-from r29a2_probe import B, md5_file, prompt_sha, sha_stream, snapshot, so_path, weight_file_bytes
+from r29a2_probe import (
+    B,
+    md5_file,
+    prompt_sha,
+    sha_stream,
+    snapshot,
+    so_path,
+    weight_file_bytes,
+)
 
 EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
 N = 420
@@ -32,7 +40,9 @@ def run_rep(model, tok, ids, mode, rep_index, discarded=False):
     def capture_logits(_tokens, logits):
         if capture_output and "logits_sha256" not in captured_logits:
             array = np.array(logits)
-            captured_logits["logits_sha256"] = hashlib.sha256(array.tobytes()).hexdigest()
+            captured_logits["logits_sha256"] = hashlib.sha256(
+                array.tobytes()
+            ).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
         return logits
 
@@ -86,7 +96,10 @@ def run_rep(model, tok, ids, mode, rep_index, discarded=False):
         "last_logits_shape": captured_logits.get("last_logits_shape"),
         "error": error,
     }
-    B("R38C-REP" if not discarded else "R38C-WARMUP", json.dumps(record, sort_keys=True))
+    B(
+        "R38C-REP" if not discarded else "R38C-WARMUP",
+        json.dumps(record, sort_keys=True),
+    )
     return record
 
 
@@ -96,7 +109,11 @@ def main():
     mode, model_src, out_dir = sys.argv[1:]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for name in ("MLX_ROCM_LAST_POS_LOGITS", "MLX_ROCM_LAST_POS_DEBUG", "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES"):
+    for name in (
+        "MLX_ROCM_LAST_POS_LOGITS",
+        "MLX_ROCM_LAST_POS_DEBUG",
+        "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
+    ):
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
@@ -114,7 +131,10 @@ def main():
         for rep in range(3):
             warmups.append(run_rep(model, tok, ids, mode, rep, discarded=True))
     records = [run_rep(model, tok, ids, mode, rep) for rep in range(REPS)]
-    complete = all(rec["error"] is None and rec["token_count"] == 8 and rec["logits_sha256"] for rec in records)
+    complete = all(
+        rec["error"] is None and rec["token_count"] == 8 and rec["logits_sha256"]
+        for rec in records
+    )
     payload = {
         "mode": mode,
         "model_src": model_src,

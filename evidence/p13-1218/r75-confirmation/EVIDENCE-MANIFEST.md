@@ -1,7 +1,7 @@
 # r75-confirmation tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-cd44d7a83629f3981054ec0f440464de  ./MANIFEST.md
+03f4b1f5445b3a7356861d34a70dbf3d  ./MANIFEST.md
 
 64e32577f9434651b7cadfadeacae316  ./attempt1/driver.log
 
@@ -13,7 +13,7 @@ cd44d7a83629f3981054ec0f440464de  ./MANIFEST.md
 
 c275c269d470654086cc8983b44f96cd  ./attempt1/r75_confirm.sh
 
-cf720223db0301341feccc1722a27a26  ./attempt1/r75_probe.py
+864596f3cf00f276acb1b04169f9b221  ./attempt1/r75_probe.py
 
 64e32577f9434651b7cadfadeacae316  ./attempt1/session.log
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R67 one-face arm with route, residency, wall, and output records."""
+
 import ctypes
 import hashlib
 import json
@@ -39,7 +40,14 @@ COUNTER_SYMBOLS = {
     "residency_headroom_target": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.15",
     "effective_cap": "mlx::core::(anonymous namespace)::dequant_cache_effective_cap()::c",
 }
-REQUIRED_COUNTERS = {"hits", "inserts", "evictions", "cache_peak", "cap", "effective_cap"}
+REQUIRED_COUNTERS = {
+    "hits",
+    "inserts",
+    "evictions",
+    "cache_peak",
+    "cap",
+    "effective_cap",
+}
 
 
 def md5_file(path):
@@ -76,7 +84,9 @@ def load_counter_offsets():
         except ValueError:
             continue
         symbols[parts[2]] = address
-    missing = [name for name in REQUIRED_COUNTERS if COUNTER_SYMBOLS[name] not in symbols]
+    missing = [
+        name for name in REQUIRED_COUNTERS if COUNTER_SYMBOLS[name] not in symbols
+    ]
     if missing:
         raise RuntimeError(f"required counter symbols missing: {missing}")
     return {name: symbols.get(symbol) for name, symbol in COUNTER_SYMBOLS.items()}
@@ -230,7 +240,8 @@ def main():
                     "residency_headroom_target": after["residency_headroom_target"],
                     "residency_headroom_bytes": (
                         after["effective_cap"] - after["resident_bytes"]
-                        if after["effective_cap"] is not None and after["resident_bytes"] is not None
+                        if after["effective_cap"] is not None
+                        and after["resident_bytes"] is not None
                         else None
                     ),
                     "active_after_bytes": mx.get_active_memory(),
@@ -245,7 +256,8 @@ def main():
             record.update(
                 {
                     "wall_ms": (time.perf_counter() - started) * 1000,
-                    "evictions": (snapshot()["evictions"] or 0) - (before["evictions"] or 0),
+                    "evictions": (snapshot()["evictions"] or 0)
+                    - (before["evictions"] or 0),
                     "error": f"{type(exc).__name__}: {str(exc)[:300]}",
                 }
             )
@@ -265,7 +277,9 @@ def main():
                     "effective_cap": record.get("effective_cap"),
                     "resident_entries": record.get("resident_entries"),
                     "resident_bytes": record.get("resident_bytes"),
-                    "residency_headroom_target": record.get("residency_headroom_target"),
+                    "residency_headroom_target": record.get(
+                        "residency_headroom_target"
+                    ),
                     "residency_headroom_bytes": record.get("residency_headroom_bytes"),
                     "packed_model_file_bytes": packed_bytes,
                     "stream_sha": record.get("stream_sha"),
@@ -277,20 +291,34 @@ def main():
         )
         if "error" in record:
             break
-    steady = [record for record in records if not record["cold"] and "error" not in record]
+    steady = [
+        record for record in records if not record["cold"] and "error" not in record
+    ]
     successful = [record for record in records if "error" not in record]
     walls = [record["wall_ms"] for record in steady]
     median_ms = statistics.median(walls) if walls else None
-    stream_stable = bool(successful) and len({record.get("stream_sha") for record in successful}) == 1
+    stream_stable = (
+        bool(successful)
+        and len({record.get("stream_sha") for record in successful}) == 1
+    )
     stream_bank_match = bool(successful) and all(
-        record.get("stream_sha") == FACES[face]["banked_stream_sha"] for record in successful
+        record.get("stream_sha") == FACES[face]["banked_stream_sha"]
+        for record in successful
     )
     counter_layout_valid = bool(successful) and all(
         all(key in record for key in REQUIRED_COUNTERS)
-        and (not REQUIRE_RESIDENCY or all(record.get(key) is not None for key in ("resident_entries", "resident_bytes")))
+        and (
+            not REQUIRE_RESIDENCY
+            or all(
+                record.get(key) is not None
+                for key in ("resident_entries", "resident_bytes")
+            )
+        )
         for record in successful
     )
-    complete = len(records) == N_REPS and not any("error" in record for record in records)
+    complete = len(records) == N_REPS and not any(
+        "error" in record for record in records
+    )
     output_gate = {"status": "DISABLED"}
     if os.environ.get("R67_OUTPUT_GATE", "0") == "1":
         try:
@@ -313,8 +341,11 @@ def main():
             print("R67-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
             os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
-    valid = complete and stream_stable and counter_layout_valid and (
-        output_gate.get("count") == 8 or output_gate.get("status") == "DISABLED"
+    valid = (
+        complete
+        and stream_stable
+        and counter_layout_valid
+        and (output_gate.get("count") == 8 or output_gate.get("status") == "DISABLED")
     )
     payload = {
         "face": face,
@@ -322,7 +353,9 @@ def main():
         "binary_source": BINARY_SOURCE,
         "model_src": model_src,
         "resolved_model": str(model_dir),
-        "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+        "repo_head": subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+        ).strip(),
         "wheel_so_md5": wheel_md5,
         "counter_offsets": COUNTER_OFFSETS,
         "packed_model_file_bytes": packed_bytes,
@@ -351,7 +384,10 @@ def main():
         },
     }
     write_payload(out, face, arm, payload)
-    print(f"R67-ARM-DONE face={face} arm={arm} rc={0 if valid else 2} valid={valid} stream_bank_match={stream_bank_match}", flush=True)
+    print(
+        f"R67-ARM-DONE face={face} arm={arm} rc={0 if valid else 2} valid={valid} stream_bank_match={stream_bank_match}",
+        flush=True,
+    )
     return 0 if valid else 2
 
 

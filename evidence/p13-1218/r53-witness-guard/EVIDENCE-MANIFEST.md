@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-0abb0e3429a7c728143c15495e04f83a  ./MANIFEST.md
+1122da788bb494c7be2ec703b7cf5f79  ./MANIFEST.md
 
 0e11bc0c9b895c3d5f77882fe79fcdd6  ./analysis.json
 
@@ -52,7 +52,7 @@ b522839740577c778fef77b9282fd89a  ./attempt4/session.log
 
 26e1520908511f3bb371212fe5558f8d  ./bad-search/bad-search.log
 
-86af625ec77e6043676a61364358021a  ./bad-search/r53_bad_search.py
+24ed013287f4db4d14301298161db86a  ./bad-search/r53_bad_search.py
 
 5a4a04ff50ab6ba22020dc3bb52fa3db  ./cloudy-acceptance.md
 
@@ -82,12 +82,12 @@ cea0f6c04a165dee4a1a1d7d2e416ca6  ./final/run.log
 
 f77d58c1d58ae124a8c0a4919eae5a5e  ./provenance.json
 
-86af625ec77e6043676a61364358021a  ./scripts/r53_bad_search.py
+24ed013287f4db4d14301298161db86a  ./scripts/r53_bad_search.py
 
 349a98746f978dcd06aa7fefc42e57c9  ./scripts/r53_run.sh
 
-eaee242a9dafe7ec72ae0b513f11b46b  ./scripts/r53_witness_guard.py
+3b43f9f824251fd8b1c5411b9e9ff025  ./scripts/r53_witness_guard.py
 
-cfa77d7a54cc1cfc9687f7cb0d8f271f  ./scripts/r53_witness_guard_attempt1.py
+9346692214454c166a5fb6238d61fb2f  ./scripts/r53_witness_guard_attempt1.py
 
 75ea58f2a79be0196b8f3025055adc83  ./terminal.md

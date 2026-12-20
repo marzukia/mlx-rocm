@@ -43,7 +43,10 @@ def main():
         if path.exists():
             path.write_text(scrub(path.read_text(errors="replace")))
     files = sorted(p for p in out.iterdir() if p.is_file() and p.name != "MANIFEST.md")
-    lines = ["# R35B/R38 tracked-copy manifest", "# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>."]
+    lines = [
+        "# R35B/R38 tracked-copy manifest",
+        "# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.",
+    ]
     lines += ["%s  %s" % (md5(p), p.name) for p in files]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")
@@ -67,7 +70,10 @@ def main():
                 hits.append(f"{path}:{number}")
             if broad.search(line):
                 homes.append(f"{path}:{number}")
-    print("R35B38-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d" % (len(hits), len(homes)))
+    print(
+        "R35B38-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        % (len(hits), len(homes))
+    )
     if hits or homes:
         print("\n".join((hits + homes)[:30]))
         return 2

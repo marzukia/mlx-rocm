@@ -1,7 +1,7 @@
 # r73c-paired-session tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-ceaa4653b7d63e747b4c1f21c08366db  ./MANIFEST.md
+eded935ef11255cb0acffa92eb3682ed  ./MANIFEST.md
 
 b2df134ce96d931cb726022de3cdff41  ./SCRUB-POST.md
 
@@ -137,7 +137,7 @@ b7c6c0f0f6c5526cc6c7b8b8cd2f258b  ./attempt1/phi4-mini-rollback-process1-raw/phi
 
 897316929176464ebc9ad085f31e7284  ./attempt1/phi4-mini-rollback-process2-run.rc
 
-038bee42c4591d008aa3210735c0a360  ./attempt1/r70_probe.py
+03330a5a0a7273e79fda217bf74e2d8b  ./attempt1/r70_probe.py
 
 827359959ec07817f9618eb68667977c  ./attempt1/r73c.sh
 
@@ -151,4 +151,4 @@ fb46a8508d7b9dc0962ad234378858b6  ./cloudy-ruling.md
 
 5b616388135c0a20bfa490f809239526  ./provenance.json
 
-8328a1b0dd95259bbd957890c977b3c7  ./r73c_analyze.py
+dfd4652fa1661d510c1cbbfb28ec1096  ./r73c_analyze.py

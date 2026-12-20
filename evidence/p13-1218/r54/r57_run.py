@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R57 three fresh mistral processes with per-process allocation dry runs."""
+
 import fcntl
 import hashlib
 import json
@@ -71,21 +72,36 @@ def main():
             with (directory / "session.log").open("w") as process_session:
                 process_session.write(f"R57-PROCESS-START {stamp()} process={index}\n")
             base_env = os.environ.copy()
-            base_env.update({
-                "R54_REPO": str(repo),
-                "R54_WALL_GATE_MODE": "record_only",
-                "HF_HUB_OFFLINE": "1",
-                "TRANSFORMERS_OFFLINE": "1",
-                "PYTHONDONTWRITEBYTECODE": "1",
-                "TMPDIR": "/var/tmp",
-                "XDG_CACHE_HOME": str(directory / "cache"),
-            })
+            base_env.update(
+                {
+                    "R54_REPO": str(repo),
+                    "R54_WALL_GATE_MODE": "record_only",
+                    "HF_HUB_OFFLINE": "1",
+                    "TRANSFORMERS_OFFLINE": "1",
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                    "TMPDIR": "/var/tmp",
+                    "XDG_CACHE_HOME": str(directory / "cache"),
+                }
+            )
             dry_env = base_env.copy()
-            dry_env.update({"R54_DRY_RUN": "1", "R54_DRY_ALLOCATION_BYTES": "117440512"})
+            dry_env.update(
+                {"R54_DRY_RUN": "1", "R54_DRY_ALLOCATION_BYTES": "117440512"}
+            )
             remaining = max(1, int(ATTEMPT_BOUND - (time.monotonic() - process_start)))
-            dry_command = ["timeout", str(remaining), python, str(probe), "mistral-7b", model, str(raw), "unprofiled"]
+            dry_command = [
+                "timeout",
+                str(remaining),
+                python,
+                str(probe),
+                "mistral-7b",
+                model,
+                str(raw),
+                "unprofiled",
+            ]
             with (directory / "dry.log").open("w") as log:
-                dry_rc = subprocess.run(dry_command, env=dry_env, stdout=log, stderr=subprocess.STDOUT).returncode
+                dry_rc = subprocess.run(
+                    dry_command, env=dry_env, stdout=log, stderr=subprocess.STDOUT
+                ).returncode
             (directory / "dry.rc").write_text(f"{dry_rc}\n")
             with (directory / "session.log").open("a") as process_session:
                 process_session.write(f"R57-DRY-DONE {stamp()} rc={dry_rc}\n")
@@ -95,26 +111,47 @@ def main():
             remaining = max(1, int(ATTEMPT_BOUND - (time.monotonic() - process_start)))
             actual_env = base_env.copy()
             actual_env.pop("R54_DRY_RUN", None)
-            actual_command = ["timeout", str(remaining), python, str(probe), "mistral-7b", model, str(raw), "unprofiled"]
+            actual_command = [
+                "timeout",
+                str(remaining),
+                python,
+                str(probe),
+                "mistral-7b",
+                model,
+                str(raw),
+                "unprofiled",
+            ]
             with (directory / "unprofiled.log").open("w") as log:
-                actual_rc = subprocess.run(actual_command, env=actual_env, stdout=log, stderr=subprocess.STDOUT).returncode
+                actual_rc = subprocess.run(
+                    actual_command, env=actual_env, stdout=log, stderr=subprocess.STDOUT
+                ).returncode
             (directory / "unprofiled.rc").write_text(f"{actual_rc}\n")
             with (directory / "session.log").open("a") as process_session:
-                process_session.write(f"R57-PROCESS-DONE {stamp()} rc={actual_rc} elapsed_s={time.monotonic() - process_start:.3f}\n")
+                process_session.write(
+                    f"R57-PROCESS-DONE {stamp()} rc={actual_rc} elapsed_s={time.monotonic() - process_start:.3f}\n"
+                )
             if actual_rc != 0:
                 arm_rc = actual_rc
                 break
             completed += 1
         with session_path.open("a") as session:
-            session.write(f"R57-PROCESSES-DONE {stamp()} completed={completed} rc={arm_rc}\n")
+            session.write(
+                f"R57-PROCESSES-DONE {stamp()} completed={completed} rc={arm_rc}\n"
+            )
         analyze_rc = 0
         with (root / "analyze.log").open("w") as log:
-            analyze_rc = subprocess.run([python, str(analyzer), str(root), str(repo), str(so), str(prompt)], stdout=log, stderr=subprocess.STDOUT).returncode
+            analyze_rc = subprocess.run(
+                [python, str(analyzer), str(root), str(repo), str(so), str(prompt)],
+                stdout=log,
+                stderr=subprocess.STDOUT,
+            ).returncode
         with session_path.open("a") as session:
             session.write(f"R57-ANALYZE-DONE {stamp()} rc={analyze_rc}\n")
         rc = arm_rc if arm_rc != 0 else analyze_rc
         with session_path.open("a") as session:
-            session.write(f"R57-DONE {stamp()} rc={rc} elapsed_s={time.monotonic() - started:.3f}\n")
+            session.write(
+                f"R57-DONE {stamp()} rc={rc} elapsed_s={time.monotonic() - started:.3f}\n"
+            )
         print(f"R57-LATEST {root} RC={rc} COMPLETED={completed}")
         return rc
 

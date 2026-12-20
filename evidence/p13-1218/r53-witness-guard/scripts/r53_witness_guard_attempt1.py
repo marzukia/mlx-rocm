@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R53 CPU-only BF16 weight-round guard for the banked phi4 419 witness."""
+
 import hashlib
 import json
 import os
@@ -22,13 +23,21 @@ sys.path.insert(0, str(repo / "harness"))
 import mlx.core as mx
 
 mx.set_default_device(mx.cpu)
-print("R53_DEVICE_STAMP " + json.dumps({"requested": "cpu", "default_device": str(mx.default_device())}), flush=True)
+print(
+    "R53_DEVICE_STAMP "
+    + json.dumps({"requested": "cpu", "default_device": str(mx.default_device())}),
+    flush=True,
+)
 
-import run as R
 import f32_logits
+import run as R
 
 model, tok, model_dir = R.load_engine(model_src)
-states = [state for state in f32_logits._state.values() if state.get("ref") is not None and state["ref"]() is not None]
+states = [
+    state
+    for state in f32_logits._state.values()
+    if state.get("ref") is not None and state["ref"]() is not None
+]
 if len(states) != 1:
     raise RuntimeError(f"expected one f32-logits state, got {len(states)}")
 state = states[0]
@@ -61,7 +70,15 @@ def md5(path):
 
 def dequantize_chunk(start, end):
     if weight.dtype == mx.uint32:
-        return mx.dequantize(weight[start:end], scales[start:end], biases[start:end] if biases is not None else None, group_size=group_size, bits=bits, mode=mode, dtype=mx.float64)
+        return mx.dequantize(
+            weight[start:end],
+            scales[start:end],
+            biases[start:end] if biases is not None else None,
+            group_size=group_size,
+            bits=bits,
+            mode=mode,
+            dtype=mx.float64,
+        )
     return weight[start:end].astype(mx.float64)
 
 
@@ -111,16 +128,37 @@ for start in range(0, vocab_size, chunk_size):
         nonzero_indices = np.argwhere(original != 0)
         for index in changed_indices[:8]:
             row, col = int(index[0]), int(index[1])
-            samples_changed.append({"row": start + row, "col": col, "f64": float(original[row, col]), "bf16_roundtrip_f64": float(rounded[row, col]), "f64_hex": float(original[row, col]).hex(), "bf16_roundtrip_hex": float(rounded[row, col]).hex()})
+            samples_changed.append(
+                {
+                    "row": start + row,
+                    "col": col,
+                    "f64": float(original[row, col]),
+                    "bf16_roundtrip_f64": float(rounded[row, col]),
+                    "f64_hex": float(original[row, col]).hex(),
+                    "bf16_roundtrip_hex": float(rounded[row, col]).hex(),
+                }
+            )
         for index in nonzero_indices[:8]:
             row, col = int(index[0]), int(index[1])
-            samples_nonzero.append({"row": start + row, "col": col, "f64": float(original[row, col]), "bf16_roundtrip_f64": float(rounded[row, col]), "f64_hex": float(original[row, col]).hex(), "bf16_roundtrip_hex": float(rounded[row, col]).hex()})
+            samples_nonzero.append(
+                {
+                    "row": start + row,
+                    "col": col,
+                    "f64": float(original[row, col]),
+                    "bf16_roundtrip_f64": float(rounded[row, col]),
+                    "f64_hex": float(original[row, col]).hex(),
+                    "bf16_roundtrip_hex": float(rounded[row, col]).hex(),
+                }
+            )
     reference_chunk = mx.matmul(hidden, weight_chunk.T)
     reference_chunk = add_bias_softcap(reference_chunk, start, end)
     mx.eval(reference_chunk)
     reference[start:end] = np.array(reference_chunk).reshape(-1)
     mx.clear_cache()
-    print(f"R53_PROGRESS rows={end}/{vocab_size} changed={changed_elements} max_abs={max_abs_change}", flush=True)
+    print(
+        f"R53_PROGRESS rows={end}/{vocab_size} changed={changed_elements} max_abs={max_abs_change}",
+        flush=True,
+    )
 
 if bad_row is None or bad_col is None or bad_value is None:
     raise RuntimeError("no weight element selected for bad case")
@@ -153,21 +191,70 @@ result = {
     "status": "COMPLETE",
     "device": "CPU_ONLY",
     "model_src": str(model_dir),
-    "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+    "repo_head": subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip(),
     "wheel_so_md5": md5(Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"),
     "hidden_md5": md5(hidden_path),
-    "model_file_bytes": sum(p.stat().st_size for p in Path(model_dir).rglob("*.safetensors") if p.is_file()),
-    "weight": {"packed_dtype": str(weight.dtype), "bits": bits, "group_size": group_size, "mode": mode, "vocab_shape": [vocab_size], "dequantized_shape": [vocab_size, hidden_np.shape[-1]]},
-    "bf16_round": {"changed_elements": changed_elements, "total_elements": total_elements, "changed_fraction": changed_elements / total_elements if total_elements else None, "max_abs_change": max_abs_change, "max_relative_change": max_relative_change, "relative_formula": "abs(f64-bf16_roundtrip)/max(abs(f64),1e-30)"},
+    "model_file_bytes": sum(
+        p.stat().st_size for p in Path(model_dir).rglob("*.safetensors") if p.is_file()
+    ),
+    "weight": {
+        "packed_dtype": str(weight.dtype),
+        "bits": bits,
+        "group_size": group_size,
+        "mode": mode,
+        "vocab_shape": [vocab_size],
+        "dequantized_shape": [vocab_size, hidden_np.shape[-1]],
+    },
+    "bf16_round": {
+        "changed_elements": changed_elements,
+        "total_elements": total_elements,
+        "changed_fraction": (
+            changed_elements / total_elements if total_elements else None
+        ),
+        "max_abs_change": max_abs_change,
+        "max_relative_change": max_relative_change,
+        "relative_formula": "abs(f64-bf16_roundtrip)/max(abs(f64),1e-30)",
+    },
     "samples": samples,
-    "bad_case": {"row": bad_row, "col": bad_col, "original_f64": bad_value, "perturbed_f64": bad_ulp_value, "delta": bad_delta, "ulp": float(np.spacing(bad_value)), "command_rc": 0, "baseline_reference_md5": baseline_md5, "perturbed_reference_md5": bad_md5, "md5_moved": baseline_md5 != bad_md5, "max_abs_reference_change": float(difference.max()), "different_reference_values": int(np.count_nonzero(reference != bad_reference)), "md5_gate": "PASS" if baseline_md5 != bad_md5 else "FAIL"},
-    "references": {"baseline_path": str(reference_path), "perturbed_path": str(bad_path), "baseline_md5": baseline_md5, "perturbed_md5": bad_md5, "banked_reference_md5": "298a21642bc50d6e0190e69598ae6b6b", "baseline_matches_banked": baseline_md5 == "298a21642bc50d6e0190e69598ae6b6b"},
-    "pre_registered": {"changed_equals_zero_read": "DTYPE_STORY_LEGITIMATELY_DEAD_AND_CHECKPOINT_WEIGHTS_LE_8_SIGNIFICAND_BITS", "changed_positive_with_identical_md5_read": "WITNESS_DEFECT_ARRAY_COMPARED_IS_NOT_ARRAY_ROUNDED_DTYPE_QUESTION_UNJUDGED", "all_five_prior_reference_md5_identical": True},
+    "bad_case": {
+        "row": bad_row,
+        "col": bad_col,
+        "original_f64": bad_value,
+        "perturbed_f64": bad_ulp_value,
+        "delta": bad_delta,
+        "ulp": float(np.spacing(bad_value)),
+        "command_rc": 0,
+        "baseline_reference_md5": baseline_md5,
+        "perturbed_reference_md5": bad_md5,
+        "md5_moved": baseline_md5 != bad_md5,
+        "max_abs_reference_change": float(difference.max()),
+        "different_reference_values": int(np.count_nonzero(reference != bad_reference)),
+        "md5_gate": "PASS" if baseline_md5 != bad_md5 else "FAIL",
+    },
+    "references": {
+        "baseline_path": str(reference_path),
+        "perturbed_path": str(bad_path),
+        "baseline_md5": baseline_md5,
+        "perturbed_md5": bad_md5,
+        "banked_reference_md5": "298a21642bc50d6e0190e69598ae6b6b",
+        "baseline_matches_banked": baseline_md5 == "298a21642bc50d6e0190e69598ae6b6b",
+    },
+    "pre_registered": {
+        "changed_equals_zero_read": "DTYPE_STORY_LEGITIMATELY_DEAD_AND_CHECKPOINT_WEIGHTS_LE_8_SIGNIFICAND_BITS",
+        "changed_positive_with_identical_md5_read": "WITNESS_DEFECT_ARRAY_COMPARED_IS_NOT_ARRAY_ROUNDED_DTYPE_QUESTION_UNJUDGED",
+        "all_five_prior_reference_md5_identical": True,
+    },
 }
 if changed_elements == 0:
-    result["selected_read"] = "DTYPE_STORY_LEGITIMATELY_DEAD_AND_CHECKPOINT_WEIGHTS_LE_8_SIGNIFICAND_BITS"
+    result["selected_read"] = (
+        "DTYPE_STORY_LEGITIMATELY_DEAD_AND_CHECKPOINT_WEIGHTS_LE_8_SIGNIFICAND_BITS"
+    )
 else:
-    result["selected_read"] = "WITNESS_DEFECT_ARRAY_COMPARED_IS_NOT_ARRAY_ROUNDED_DTYPE_QUESTION_UNJUDGED"
+    result["selected_read"] = (
+        "WITNESS_DEFECT_ARRAY_COMPARED_IS_NOT_ARRAY_ROUNDED_DTYPE_QUESTION_UNJUDGED"
+    )
 (out_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 print("R53_GUARD_RESULT " + json.dumps(result, sort_keys=True), flush=True)
 print("R53_GUARD_DONE", flush=True)

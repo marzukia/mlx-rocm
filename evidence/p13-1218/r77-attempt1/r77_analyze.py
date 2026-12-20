@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R77 fits-face fix-build gate analyzer."""
+
 import json
 import sys
 from pathlib import Path
@@ -22,7 +23,9 @@ def shape_control(root):
     try:
         arm = g4.analyze_arm(root, "phi4-mini", "board")
         median = arm["wall"]["median_ms"]
-        complete = arm["process_count"] == 2 and not arm["errors"] and median is not None
+        complete = (
+            arm["process_count"] == 2 and not arm["errors"] and median is not None
+        )
         passed = complete and SHAPE_MIN_MS <= median <= SHAPE_MAX_MS
         result = {
             "status": "SHAPE_PASS" if passed else "SHAPE_NON_GRADED",
@@ -35,7 +38,15 @@ def shape_control(root):
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if passed else 1
     except Exception as exc:
-        print(json.dumps({"status": "SHAPE_NON_GRADED", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "SHAPE_NON_GRADED",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         return 1
 
 
@@ -58,12 +69,14 @@ def full(root):
         and shape_median is not None
         and SHAPE_MIN_MS <= shape_median <= SHAPE_MAX_MS
     )
-    result["shape_gate"].update({
-        "status": "PASS" if shape_pass else "FAIL",
-        "median_ms": shape_median,
-        "process_count": shape_arm["process_count"],
-        "errors": shape_arm["errors"],
-    })
+    result["shape_gate"].update(
+        {
+            "status": "PASS" if shape_pass else "FAIL",
+            "median_ms": shape_median,
+            "process_count": shape_arm["process_count"],
+            "errors": shape_arm["errors"],
+        }
+    )
     candidate_allocation_failures = 0
     complete = shape_pass
     fits_80_green = True
@@ -79,14 +92,24 @@ def full(root):
         median = arm["wall"]["median_ms"]
         prompt_tokens = arm.get("prompt_tokens")
         reference = REFERENCE_TOK_S[face]
-        tok_s = prompt_tokens / median * 1000 if isinstance(prompt_tokens, int) and median else None
+        tok_s = (
+            prompt_tokens / median * 1000
+            if isinstance(prompt_tokens, int) and median
+            else None
+        )
         percent = tok_s / reference * 100 if tok_s else None
-        arm["gate_80_verdict"] = "MET_80" if bars.get("minimum_verdict") == "MEETS_MINIMUM" else "DOES-NOT-MEET_80"
+        arm["gate_80_verdict"] = (
+            "MET_80"
+            if bars.get("minimum_verdict") == "MEETS_MINIMUM"
+            else "DOES-NOT-MEET_80"
+        )
         arm["tok_s"] = tok_s
         arm["percent_of_reference_pin"] = percent
         result["faces"][face] = {"arm": arm}
         candidate_allocation_failures += arm["failed_reps"] + arm["failed_processes"]
-        arm_complete = arm["process_count"] == 2 and not arm["errors"] and median is not None
+        arm_complete = (
+            arm["process_count"] == 2 and not arm["errors"] and median is not None
+        )
         complete = complete and arm_complete
         fits_80_green = fits_80_green and arm["gate_80_verdict"] == "MET_80"
     result["candidate_allocation_failures"] = candidate_allocation_failures
@@ -98,8 +121,14 @@ def full(root):
     else:
         status = "R77_PARTIAL"
     result["status"] = status
-    (root / "r77-results.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    lines = ["# R77 fits-face fix-build terminal", "", f"STATUS: {status}. Shape control median={shape_median} ms; gate={SHAPE_MIN_MS}-{SHAPE_MAX_MS} ms."]
+    (root / "r77-results.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
+    lines = [
+        "# R77 fits-face fix-build terminal",
+        "",
+        f"STATUS: {status}. Shape control median={shape_median} ms; gate={SHAPE_MIN_MS}-{SHAPE_MAX_MS} ms.",
+    ]
     for face, face_result in result["faces"].items():
         arm = face_result["arm"]
         bars = arm["bars"]
@@ -110,13 +139,25 @@ def full(root):
             f"failed reps {arm['failed_reps_over_total_reps']}, tok/s {arm['tok_s']}, "
             f"percent of reference {arm['percent_of_reference_pin']}."
         )
-    lines.extend([
-        "",
-        "Pooled steady-wall median is the gate reduction. Matched-position means remain in r77-results.json as context.",
-        "No decode, PR, merge, answer-key, precision, or anchor claim.",
-    ])
+    lines.extend(
+        [
+            "",
+            "Pooled steady-wall median is the gate reduction. Matched-position means remain in r77-results.json as context.",
+            "No decode, PR, merge, answer-key, precision, or anchor claim.",
+        ]
+    )
     (root / "terminal.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"status": status, "shape_gate": result["shape_gate"], "fits_faces_80_gate_green": fits_80_green}, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "shape_gate": result["shape_gate"],
+                "fits_faces_80_gate_green": fits_80_green,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0 if status == "R77_BATTERY_COMPLETE" else 1
 
 
@@ -127,7 +168,15 @@ def main():
     try:
         return shape_control(root) if sys.argv[1] == "shape" else full(root)
     except Exception as exc:
-        print(json.dumps({"status": "ANALYZER_ERROR", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "ANALYZER_ERROR",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         return 1
 
 

@@ -1,7 +1,7 @@
 # R72 G3 attempt 2 tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-914690afae11b144130d924e305ceb99  ./MANIFEST.md
+9c0a485316a74e20c40f49c3044cf5a5  ./MANIFEST.md
 
 2731f963bcb544f42719a94a54997cb7  ./driver.log
 
@@ -181,11 +181,11 @@ c01ee2c7a5d25913a3740c103674f0d3  ./phi4-mini-candidate-process4-run.log
 
 7862c48e31c9bb398e3e9577bf7556c9  ./provenance.json
 
-3010e85fcfe41342709ef9dc41924d85  ./r70_probe.py
+703ee86393c1940b53342b7e855ed7b7  ./r70_probe.py
 
 80c9153e923fdd5d989a2462a6fbd91b  ./r72_g3.sh
 
-eeee53d08ac35ebef9e4215f603696bf  ./r72_g3_analyze.py
+bd4b97985a2e2588b22dec62a923b3a5  ./r72_g3_analyze.py
 
 2731f963bcb544f42719a94a54997cb7  ./session.log
 

@@ -31,7 +31,9 @@ def output(payload):
 
 
 def steady(payload):
-    return [r for r in payload.get("reps", []) if not r.get("cold") and not r.get("error")]
+    return [
+        r for r in payload.get("reps", []) if not r.get("cold") and not r.get("error")
+    ]
 
 
 def main():
@@ -63,13 +65,19 @@ def main():
         "wall_scored": False,
         "errors": errors,
         "board": {"rc": board["rc"], "output": bo, "wheel_md5": bp.get("wheel_so_md5")},
-        "candidate": {"rc": candidate["rc"], "output": co, "wheel_md5": cp.get("wheel_so_md5")},
+        "candidate": {
+            "rc": candidate["rc"],
+            "output": co,
+            "wheel_md5": cp.get("wheel_so_md5"),
+        },
     }
     if face == "phi4-mini":
         for arm, payload in (("board", bp), ("candidate", cp)):
             records = steady(payload)
             good = bool(records) and all(
-                r.get("hits") == 125 and r.get("inserts") == 0 and r.get("cache_peak") == 6272581632
+                r.get("hits") == 125
+                and r.get("inserts") == 0
+                and r.get("cache_peak") == 6272581632
                 for r in records
             )
             result[f"{arm}_phi4_counters"] = {
@@ -84,13 +92,16 @@ def main():
     elif face == "mistral-7b":
         records = steady(cp)
         resident_zero = bool(records) and all(
-            r.get("resident_entries") == 0 and r.get("resident_bytes") == 0 for r in records
+            r.get("resident_entries") == 0 and r.get("resident_bytes") == 0
+            for r in records
         )
         tile = re.search(
             r"\[qmm-packed-read\] tile=64x64 bits=4 packed_input_bytes=2048 f16_output_bytes=8192",
             candidate["log"],
         )
-        final_buffer = re.search(r"\[qmm-packed-read\] final_buffer_count=(\d+)", candidate["log"])
+        final_buffer = re.search(
+            r"\[qmm-packed-read\] final_buffer_count=(\d+)", candidate["log"]
+        )
         tiles = re.search(r"packed_read_tiles=(\d+)", candidate["log"])
         packed_bytes = cp.get("packed_model_file_bytes")
         result["over_cap_proof"] = {
@@ -100,8 +111,12 @@ def main():
             "resident_bytes": sorted({r.get("resident_bytes") for r in records}),
             "cache_peak_historical": sorted({r.get("cache_peak") for r in records}),
             "scratch_uses": sorted({r.get("scratch_uses") for r in records}),
-            "scratch_pool_bytes": sorted({r.get("scratch_pool_bytes") for r in records}),
-            "scratch_bytes_peak": sorted({r.get("scratch_bytes_peak") for r in records}),
+            "scratch_pool_bytes": sorted(
+                {r.get("scratch_pool_bytes") for r in records}
+            ),
+            "scratch_bytes_peak": sorted(
+                {r.get("scratch_bytes_peak") for r in records}
+            ),
             "tile_proof": bool(tile),
             "final_buffer_count": int(final_buffer.group(1)) if final_buffer else None,
             "packed_read_tiles": int(tiles.group(1)) if tiles else None,
@@ -129,5 +144,13 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        print(json.dumps({"status": "R72_G1_G2_FAIL", "errors": [f"{type(exc).__name__}: {exc}"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "status": "R72_G1_G2_FAIL",
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                },
+                indent=2,
+            )
+        )
         sys.exit(1)

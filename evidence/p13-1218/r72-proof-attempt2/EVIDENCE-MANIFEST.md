@@ -1,7 +1,7 @@
 # R74b candidate tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-68502766f54a0893d4d1b68b9b52e440  ./MANIFEST.md
+945c7f99a1e7ad852af71a702a9c538b  ./MANIFEST.md
 
 73ee7ada1e144a65a75c9d807979dd78  ./cloudy-ruling.md
 
@@ -37,11 +37,11 @@ a7def635d21f90013410fa1d99712a23  ./mistral-7b-board-process1-raw/mistral-7b-unp
 
 f2779009730b8960d2e2d4a75f6c21be  ./provenance.json
 
-89afd938b2708972c7a4d5285e72270c  ./r70_probe.py
+511128bc569766542bb787fc6900607c  ./r70_probe.py
 
 639821dfc18f838f68be538a6aea91c6  ./r72_proof.sh
 
-891fc161b83efc8c1a24662721912f2b  ./r72_proof_analyze.py
+70360739b066fed39bead8304fef1ff6  ./r72_proof_analyze.py
 
 e27e005b21961113d8191cacbc9ba5a2  ./session.log
 

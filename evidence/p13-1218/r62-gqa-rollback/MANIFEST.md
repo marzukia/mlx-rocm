@@ -31,7 +31,7 @@ f45cfb0e0130735994a2431d7f47c336  attempt1/control-raw/phi4-mini-unprofiled.json
 
 379fec5db7383dc1ad216339c2b380dd  attempt1/session.log
 
-ff04c9347f1ba256f0dc618ac14eddd2  mine_trace.py
+507a98efb30e6579e63f62953fce6609  mine_trace.py
 
 0c6d4ade23d76160d52aa6dd5608321c  order.md
 
@@ -41,9 +41,9 @@ c3599b41175ecb8c317d744c07119703  r60-ruling.md
 
 9f366340b6352e76d546e7519cd504b2  r62_attempt1.sh
 
-1cddec2d714e1c8dad4d41d92e0ac559  r62_probe.py
+de7861a9520446889e606475e87965fc  r62_probe.py
 
-9927494124b7e7b7397541b48df002d4  sitecustomize.py
+b33ac4d295d49c140d47eece8ea78722  sitecustomize.py
 
 76676b3a9958563fe1f6f2dd27be4e76  terminal.md
 

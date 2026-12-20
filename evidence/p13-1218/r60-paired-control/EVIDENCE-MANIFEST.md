@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-2986612ed13ffb31edca04aec0b2f28a  ./MANIFEST.md
+16812751d1e782e268395ee79069f56a  ./MANIFEST.md
 
 e8b08efe8e6ab2165abd6af44ca43039  ./analysis.json
 
@@ -64,10 +64,10 @@ f39e7cb9e4b59a4b5e5dd3367dcdff51  ./r60_attempt1.sh
 
 06eef6faf80b6787ab6c746fc01c77bd  ./r60_attempt2.sh
 
-10d3a741513081e7394238b2f76b7220  ./r60_probe.py
+df854c65136fe1023d3426313738ee73  ./r60_probe.py
 
-9bc0434a46104f353f72ab8f903e5b71  ./r60_probe_dynamic.py
+c548b941134a33e854521191289a3931  ./r60_probe_dynamic.py
 
-9927494124b7e7b7397541b48df002d4  ./sitecustomize.py
+b33ac4d295d49c140d47eece8ea78722  ./sitecustomize.py
 
 083c1d9ed40a5cb8d5006679de877d5f  ./terminal.md

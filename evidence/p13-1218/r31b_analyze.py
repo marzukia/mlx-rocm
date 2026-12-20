@@ -57,7 +57,9 @@ def main():
     if problems:
         result = {"status": "INSTRUMENT_VOID", "errors": problems}
         (raw / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
-        (raw / "terminal.md").write_text("# ROUND 31b terminal\n\nINSTRUMENT_VOID: " + "; ".join(problems) + "\n")
+        (raw / "terminal.md").write_text(
+            "# ROUND 31b terminal\n\nINSTRUMENT_VOID: " + "; ".join(problems) + "\n"
+        )
         return 2
     arms = []
     for n in EXPECTED_ARMS:
@@ -83,9 +85,16 @@ def main():
         anchor_data = load(anchor_path)
         for arm in anchor_data.get("arms", []):
             if arm.get("N") in (366, 488, 490, 610, 732, 977, 978):
-                anchors.append({"N": arm["N"], "median_ms": arm["median_ms"], "source": "banked r30b"})
+                anchors.append(
+                    {
+                        "N": arm["N"],
+                        "median_ms": arm["median_ms"],
+                        "source": "banked r30b",
+                    }
+                )
     combined = sorted(
-        [{"N": a["N"], "median_ms": a["median_ms"], "source": "r31b"} for a in arms] + anchors,
+        [{"N": a["N"], "median_ms": a["median_ms"], "source": "r31b"} for a in arms]
+        + anchors,
         key=lambda a: a["N"],
     )
     slow = [a for a in combined if a["median_ms"] >= SLOW_MS]
@@ -93,12 +102,22 @@ def main():
     transitions = []
     for left, right in zip(combined, combined[1:]):
         if (left["median_ms"] < SLOW_MS) != (right["median_ms"] < SLOW_MS):
-            transitions.append({"from_N": left["N"], "to_N": right["N"], "from_ms": left["median_ms"], "to_ms": right["median_ms"]})
+            transitions.append(
+                {
+                    "from_N": left["N"],
+                    "to_N": right["N"],
+                    "from_ms": left["median_ms"],
+                    "to_ms": right["median_ms"],
+                }
+            )
     prediction_match = False
     if slow and fast and len(slow) >= 2:
         first_slow = slow[0]["N"]
         last_slow = slow[-1]["N"]
-        prediction_match = abs(first_slow - 367) <= ARM_TOLERANCE and abs(last_slow - 490) <= ARM_TOLERANCE
+        prediction_match = (
+            abs(first_slow - 367) <= ARM_TOLERANCE
+            and abs(last_slow - 490) <= ARM_TOLERANCE
+        )
         prediction_match = prediction_match and all(367 <= a["N"] <= 490 for a in slow)
     status = "MECHANISM_CONFIRMED" if prediction_match else "UNNAMED"
     result = {
@@ -129,10 +148,19 @@ def main():
     for arm in arms:
         lines.append(
             "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."
-            % (arm["N"], arm["n"], arm["median_ms"], arm["spread_ms"], arm["evictions"], arm["state_diverged"])
+            % (
+                arm["N"],
+                arm["n"],
+                arm["median_ms"],
+                arm["spread_ms"],
+                arm["evictions"],
+                arm["state_diverged"],
+            )
         )
     lines.append("TRANSITIONS " + json.dumps(transitions, separators=(",", ":")))
-    lines.append("No anchor percentage is computed here; Cloudy computes percentages against the frozen pins.")
+    lines.append(
+        "No anchor percentage is computed here; Cloudy computes percentages against the frozen pins."
+    )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
     return 0
 
