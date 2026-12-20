@@ -1,0 +1,53 @@
+# r124-fullwidth-layout tracked-copy manifest
+
+# Self-entries are excluded; verify with md5sum -c from this directory.
+
+f18a19a01ad870ed7459a6dc6946c521  build-session.log
+d46a72de105347056478dd2929dfdf7e  build.env
+bf08630fcc9209996a25e2dc2102acc5  candidate-build.log
+7646655bdc211f7513a309b6aacece2f  candidate.head
+267d603b3ed5099fa70eeee6106cbeb9  chain-session.env
+abac9a1fd48292510bb04e6a524f0ef9  chain-session.log
+c5639d6404bf0b857079ceaf6c3a0b83  dist-info-after.txt
+d41d8cd98f00b204e9800998ecf8427e  dist-info-before.txt
+43d59dc172eed83dd591fb0f9bcc806c  identifier-scan.txt
+cd86e4ea8a18ce91d9ded0e8897fd1ca  load-smoke.json
+725ab1a9cb843ce729e17d89c479c8c5  load-smoke.log
+5d633795cefa3da4ee7eeeb9fd067187  r124-analysis.json
+237d37bb73691f437cc9c8294f3bc224  sweep/compare.log
+61522a93121778d4d77cd7fe7281a620  sweep/flag0/d128.json
+f0ce9dab553f49418e13c583226fafd0  sweep/flag0/d32.json
+51eaa7545225c15a6e1279aa0c29eda9  sweep/flag0/d64.json
+81bba64d6c7d74463e4920cdcc29222f  sweep/flag0/d96.json
+a9650ac7b5ba368a9a9996dc613c94b5  sweep/flag0/heads_grouped.json
+4dd1f743e0d7f66acedbac0a67033bf2  sweep/flag0/heads_single.json
+bf929db48c5452d3f113ad78f4f46e12  sweep/flag0/rows128.json
+18e414db17eeb4678fb7266c49265241  sweep/flag0/rows32.json
+0b9a5fbb4604e17c21b655da042270c8  sweep/flag0/rows512.json
+8fe26fcf0a90ab6bc536a188c9e9cc24  sweep/flag0/rows64.json
+7c3981d94d67ea9bd06b274a8f3ea6b8  sweep/flag0/rows978.json
+0e619b1d1df46ef92308850f2047ea75  sweep/flag0.log
+897316929176464ebc9ad085f31e7284  sweep/flag0.rc
+f5117be2f47f7d54d8960e6f20e500ea  sweep/flag1/d128.json
+60a4656c4dbfbb69174cf8409b7cfc0c  sweep/flag1/d32.json
+a2c8d8097a1e2015cb57e6abdd7459ab  sweep/flag1/d64.json
+467ef86f190f901c5dab28fd3e4947ac  sweep/flag1/d96.json
+7768195e417c05e25a82efe00e47d473  sweep/flag1/heads_grouped.json
+c787d56a55c4c7c7877163f70115d248  sweep/flag1/heads_single.json
+2ef5df4b3c37c8f44c6cc39d7bdfba1e  sweep/flag1/rows128.json
+d3aed7f75b24c1f2b4c4147d17b7184e  sweep/flag1/rows32.json
+21e1c7c1b7e07ce019b981100bc60d16  sweep/flag1/rows512.json
+52c94931ea4fe225b0e31ed61fbfaa71  sweep/flag1/rows64.json
+9f4e06e3eee935b1be8b669ce0a12cac  sweep/flag1/rows978.json
+9876ae2fb4a30db0d474a50f1b904892  sweep/flag1.log
+897316929176464ebc9ad085f31e7284  sweep/flag1.rc
+f73a4073724d1ee64c6c2e512b927638  sweep/r123_sweep.py
+c02d49f38615dce9ed78784d2821902f  sweep/r123_sweep_compare.py
+0a32dda5201783e0d042add41553d598  sweep/r124-sweep-analysis.json
+69ff84448fb3b2c90b9a3ac6508e17f2  sweep/r124_sweep_run.sh
+4ebd9fa0060d86918c6d323d16183938  sweep/sweep-session.env
+3dd7088c8aea22c52f5cfabad04055e1  sweep/sweep-session.log
+66478b3f6abb5abe3267a35846d27a21  terminal.md
+26d075a26f2a80c02bc82dd31f6f4d32  venv.log
+b51c91a9c6242b79dbbf73d3f8eed516  wheel.so.md5
+454f6a8ad875cb54f734403c1dabb1a7  wheel.version

@@ -1,0 +1,7 @@
+R124-ENV venv=<HOME>/r124-attempt1/venv
+R124-ENV-DIST-INFO before=
+R124-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R124-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r124-attempt1/venv/bin/python --no-deps --reinstall <HOME>/r116-retile
+R124-BUILD-START iso=2026-12-20T22:55:55Z epoch=1797807355 head=be75e0a26fa0d036a5c188467ae22f17a36f58e7
+R124-ENV-DIST-INFO after=mlx==0.32.3.dev20261220+be75e0a2 <HOME>/r124-attempt1/venv/lib/python3.14/site-packages,
+R124-BUILD-DONE iso=2026-12-20T22:56:14Z epoch=1797807374 elapsed_s=19 library_md5=92d30c5aa731f1cd54611553350c25b8 rc=0
