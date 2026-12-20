@@ -1,0 +1,11 @@
+# R76 zero-card tracked-copy manifest
+
+# Self-entries are excluded; verify with md5sum -c from this directory.
+
+20ca9fd70847f87d7dc7f367eb6e8682  r24_analyze.py
+
+c36920654a0a0625bb55586b0cbcd9e6  r76-partition.json
+
+51b6c96feb883196ef6ac91923f7bb9e  r76_analyze.py
+
+08bf8fe42b02fd7760750fb2d73145ee  terminal.md

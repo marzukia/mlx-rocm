@@ -1,0 +1,189 @@
+{
+  "attention_live_member": {
+    "conditional_two_workgroup_ms": 19.176551,
+    "final_vgpr_max": 256,
+    "lds_budget_bytes": 32768,
+    "median_ms": 38.353102,
+    "residual_gap_ms": 8.381195947164688,
+    "saving_ms": 19.176551
+  },
+  "fix_build": {
+    "gap_ms": 27.557746947164688,
+    "minimum_80_ms": 127.22315305283531,
+    "wall_ms": 154.7809
+  },
+  "matrix_rate": {
+    "current_median_ms": 91.77773450000001,
+    "flops_per_rep_tflops": 6.128312254464,
+    "gap_below_band_tflops_per_s": [
+      10.226185893621178,
+      20.226185893621178
+    ],
+    "hardware_framing": "REFUSED",
+    "median_tflops_per_s": 66.77381410637882,
+    "predicted_saving_ms": [
+      12.189263662805203,
+      21.337363759034474
+    ],
+    "reference_band_tflops_per_s": [
+      77.0,
+      87.0
+    ],
+    "reference_band_time_ms": [
+      79.5884708371948,
+      70.44037074096553
+    ]
+  },
+  "r25_r26_restatement": {
+    "fix_overhead_ms": 9.459300000000013,
+    "r25_depth_32_work_ms": 145.3211979354032,
+    "r25_fit": "wall(L)=5.8116652376308195+4.54128743548135*L ms",
+    "r26_c_ms_per_layer": 4.5413,
+    "r26_non_x_32_total_ms": 100.36614383626579,
+    "r26_read": "READ_C_NOT_MATMUL_BOUND",
+    "r26_x_32_total_ms": 44.9554561637342,
+    "r26_x_c_ratio": 0.3093515084043542,
+    "r26_x_ms_per_layer": 1.4048580051166937
+  },
+  "r33_warm_partition": {
+    "class_medians_ms": {
+      "attention": 38.353102,
+      "cache_write": 3.4724975000000002,
+      "matrix_quant": 91.77773450000001,
+      "other": 11.558679000000001
+    },
+    "coverage_ratio": 0.8733528893351913,
+    "fix_wall_equivalents_ms": {
+      "attention": 36.48447593622846,
+      "cache_write": 3.219060700136237,
+      "matrix_quant": 84.74455057369032,
+      "other": 10.730259018846287
+    },
+    "per_rep": [
+      {
+        "attention_ms": 39.029486,
+        "cache_write_ms": 3.504976,
+        "coverage_ratio": 0.8650344066037222,
+        "gpu_ms": 141.370279,
+        "matrix_quant_ms": 87.085215,
+        "matrix_rate_tflops_per_s": 70.37144312572461,
+        "other_ms": 11.750602,
+        "rep": 0,
+        "round": 1,
+        "wall_ms": 163.427348
+      },
+      {
+        "attention_ms": 38.908564,
+        "cache_write_ms": 3.466376,
+        "coverage_ratio": 0.8670113596491695,
+        "gpu_ms": 142.021381,
+        "matrix_quant_ms": 87.936749,
+        "matrix_rate_tflops_per_s": 69.69000246374812,
+        "other_ms": 11.709692,
+        "rep": 1,
+        "round": 1,
+        "wall_ms": 163.805675
+      },
+      {
+        "attention_ms": 37.097243,
+        "cache_write_ms": 3.390539,
+        "coverage_ratio": 0.8831920741653557,
+        "gpu_ms": 147.10993,
+        "matrix_quant_ms": 95.210736,
+        "matrix_rate_tflops_per_s": 64.36576915510874,
+        "other_ms": 11.411412,
+        "rep": 0,
+        "round": 2,
+        "wall_ms": 166.56618
+      },
+      {
+        "attention_ms": 46.199609,
+        "cache_write_ms": 3.469176,
+        "coverage_ratio": 0.8670453694857231,
+        "gpu_ms": 155.599486,
+        "matrix_quant_ms": 94.381005,
+        "matrix_rate_tflops_per_s": 64.93162744414515,
+        "other_ms": 11.549696,
+        "rep": 1,
+        "round": 2,
+        "wall_ms": 179.459451
+      },
+      {
+        "attention_ms": 36.966881,
+        "cache_write_ms": 3.475819,
+        "coverage_ratio": 0.8831725978919217,
+        "gpu_ms": 143.41403,
+        "matrix_quant_ms": 91.551834,
+        "matrix_rate_tflops_per_s": 66.93817028792674,
+        "other_ms": 11.419496,
+        "rep": 0,
+        "round": 3,
+        "wall_ms": 162.385054
+      },
+      {
+        "attention_ms": 37.79764,
+        "cache_write_ms": 3.515572,
+        "coverage_ratio": 0.8751452917651934,
+        "gpu_ms": 144.884509,
+        "matrix_quant_ms": 92.003635,
+        "matrix_rate_tflops_per_s": 66.6094579248309,
+        "other_ms": 11.567662,
+        "rep": 1,
+        "round": 3,
+        "wall_ms": 165.554806
+      }
+    ],
+    "unprofiled_fix_ms": 19.60255377109869
+  },
+  "ranked_candidates": [
+    {
+      "discriminating_prediction": "Next profiler shows dynamic LDS <=32768 B, VGPR <=256, attention blocks-per-SM=2, and attention class <=19.176551 ms/step; any larger LDS, larger VGPR, one block, or arithmetic reorder fails the hypothesis.",
+      "file_line_backing": [
+        "evidence/p13-1218/cope-1220i.md:111",
+        "evidence/p13-1218/r69-occupancy-read/terminal.md:11",
+        "mlx/backend/rocm/flash_attention_wmma.hip:177-190,264-342,492-575,681-700"
+      ],
+      "name": "register-only softmax state attention",
+      "one_variable": "softmax state in registers with dynamic LDS <=32768 B and final VGPR <=256; no arithmetic-order change",
+      "predicted_saving_ms": 19.176551,
+      "rank": 1,
+      "residual_gap_ms": 8.381195947164688,
+      "saving_midpoint_ms": 19.176551
+    },
+    {
+      "discriminating_prediction": "Next warm-path profile shows matrix rate within 77-87 TFLOP/s and matrix class <=79.5884708371948 ms with attention unchanged; rate below 77 or matrix median above 91.7777345 ms fails.",
+      "file_line_backing": [
+        "evidence/p13-1218/r26a5/analysis.json:1-120",
+        "evidence/p13-1218/r33a2/analysis.json:1098-1119",
+        "mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "name": "matrix/quant rate path",
+      "one_variable": "matrix/quant kernel rate only; attention and memory unchanged",
+      "predicted_saving_ms": [
+        12.189263662805203,
+        21.337363759034474
+      ],
+      "rank": 2,
+      "residual_gap_ms": [
+        15.368483284359485,
+        6.220383188130214
+      ],
+      "saving_midpoint_ms": 16.76331371091984
+    },
+    {
+      "discriminating_prediction": "Next profile shows other+cache_write fix-equivalent <=13.949319718982524 ms with matrix and attention unchanged; no fall or a wall rise fails the upper-bound case.",
+      "file_line_backing": [
+        "evidence/p13-1218/r33a2/analysis.json:1098-1119",
+        "evidence/p13-1218/r33a2/profile_kernel_trace.csv"
+      ],
+      "name": "small-op/staging bucket",
+      "one_variable": "small-op/staging launch overhead only; matrix and attention unchanged",
+      "predicted_saving_ms": 13.949319718982522,
+      "rank": 3,
+      "residual_gap_ms": 13.608427228182165,
+      "saving_midpoint_ms": 13.949319718982522
+    }
+  ],
+  "scope": "No build, GPU run, decode, PR, merge, answer-key change, precision move, anchor change, or vLLM touch. No phi4 candidate run before Cloudy's ruling.",
+  "status": "R76_ZERO_CARD_READ"
+}

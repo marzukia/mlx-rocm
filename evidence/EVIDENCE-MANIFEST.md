@@ -4217,3 +4217,15 @@ c39d69756ec7aab7c2072e48a51291d9  ./p13-1218/r77-attempt1/r77-results.json
 1bec71543c73a9596f153f7189d718c1  ./p13-1218/r77-attempt1/shape-control.json
 
 e4bafe9b2cc6de648fc7c746e63425ed  ./p13-1218/r77-attempt1/terminal.md
+
+3118ba7566edf479f721f6ad118a92cf  ./p13-1218/r76-zero-card/EVIDENCE-MANIFEST.md
+
+3ca44a5d7f19c42365b95ec63f64b581  ./p13-1218/r76-zero-card/MANIFEST.md
+
+20ca9fd70847f87d7dc7f367eb6e8682  ./p13-1218/r76-zero-card/r24_analyze.py
+
+c36920654a0a0625bb55586b0cbcd9e6  ./p13-1218/r76-zero-card/r76-partition.json
+
+51b6c96feb883196ef6ac91923f7bb9e  ./p13-1218/r76-zero-card/r76_analyze.py
+
+08bf8fe42b02fd7760750fb2d73145ee  ./p13-1218/r76-zero-card/terminal.md
