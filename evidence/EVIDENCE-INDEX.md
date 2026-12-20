@@ -120,6 +120,6 @@ copes-4171 | files=6 | nested_md5=e8acd471b5e5da51d1f5c8f5410476d4
 r90-zero-card | files=6 | nested_md5=ad930c367fc54c5947a67e96a291daf2
 r92-zero-card | files=6 | nested_md5=1369e9d8ca57b4addc5fc0e800dda3ea
 r94-attempt1 | files=46 | nested_md5=da5fd415e206c238e3756cebf41e0971
-r95-zero-card | files=6 | nested_md5=58128c6f51ce64c801ab05b25b444ade
-r96-control | files=11 | nested_md5=9c7c2ccbb2e96f2d8cc2242980a76267
-r97-matrix-parity | files=16 | nested_md5=23e9bc736597480637c71655bdf4bb46
+r95-zero-card | files=6 | nested_md5=f7c2e60995bde4049f4390b735cf7c0f
+r96-control | files=11 | nested_md5=11b69f08fb7887da2548dd22dd5e2285
+r97-matrix-parity | files=16 | nested_md5=d162c898bf260a968d0b59c5c22180bd

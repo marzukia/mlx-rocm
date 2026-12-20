@@ -23,7 +23,18 @@ ACTIVE = re.compile(r"^([0-9a-f]{32})  (\./)?(.+)$")
 
 def git_files(relative):
     raw = subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", relative]
+        [
+            "git",
+            "-C",
+            str(ROOT),
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+            "--",
+            relative,
+        ]
     )
     return [ROOT / name for name in raw.decode().split("\0") if name]
 
@@ -75,7 +86,11 @@ def update_manifest(path, files, evidence_form):
 
 def update_global_manifest():
     path = EVIDENCE / "EVIDENCE-MANIFEST.md"
-    files = [file for file in git_files("evidence") if file != path and file.name != "EVIDENCE-INDEX.md"]
+    files = [
+        file
+        for file in git_files("evidence")
+        if file != path and file.name != "EVIDENCE-INDEX.md"
+    ]
     allowed = {str(file.relative_to(EVIDENCE)) for file in files}
     lines = path.read_text().splitlines()
     seen = set()
@@ -114,31 +129,52 @@ def update_index(counts):
             if line.startswith(prefix):
                 suffix = line.split("nested_md5=", 1)[1]
                 suffix = suffix.split(" ", 1)[1] if " " in suffix else ""
-                lines[index] = f"{relative.rsplit('/', 1)[-1]} | files={count} | nested_md5={nested}" + ((" " + suffix) if suffix else "")
+                lines[index] = (
+                    f"{relative.rsplit('/', 1)[-1]} | files={count} | nested_md5={nested}"
+                    + ((" " + suffix) if suffix else "")
+                )
                 seen.add(relative)
     missing = sorted(set(counts) - seen)
     if missing:
-        lines.extend(f"{relative.rsplit('/', 1)[-1]} | files={counts[relative][0]} | nested_md5={counts[relative][1]}" for relative in missing)
+        lines.extend(
+            f"{relative.rsplit('/', 1)[-1]} | files={counts[relative][0]} | nested_md5={counts[relative][1]}"
+            for relative in missing
+        )
     path.write_text("\n".join(lines).rstrip() + "\n")
 
 
 def write_scope():
-    changed = set(subprocess.check_output(["git", "-C", str(ROOT), "diff", "--name-only", "gdn-fused"], text=True).splitlines())
-    changed.update(subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"], text=True).splitlines())
+    changed = set(
+        subprocess.check_output(
+            ["git", "-C", str(ROOT), "diff", "--name-only", "gdn-fused"], text=True
+        ).splitlines()
+    )
+    changed.update(
+        subprocess.check_output(
+            ["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
+            text=True,
+        ).splitlines()
+    )
     changed.add("evidence/p13-1218/r96-r97-scope.json")
     changed = sorted(name for name in changed if name)
     non_evidence = [name for name in changed if not name.startswith("evidence/")]
-    numstat = subprocess.check_output(["git", "-C", str(ROOT), "diff", "--numstat", "gdn-fused"], text=True).splitlines()
+    numstat = subprocess.check_output(
+        ["git", "-C", str(ROOT), "diff", "--numstat", "gdn-fused"], text=True
+    ).splitlines()
     patch_files = [name for name in changed if name.endswith(".patch")]
     payload = {
         "base": "gdn-fused",
         "total_changed_files": len(changed),
         "non_evidence_files": non_evidence,
-        "non_evidence_numstat": [line for line in numstat if line.split("\t")[-1] in non_evidence],
+        "non_evidence_numstat": [
+            line for line in numstat if line.split("\t")[-1] in non_evidence
+        ],
         "patch_files": patch_files,
         "note": "Current working-tree scope; historical R94 scope remains in r94-scope.json.",
     }
-    (EVIDENCE / "p13-1218/r96-r97-scope.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (EVIDENCE / "p13-1218/r96-r97-scope.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
 
 
 def main():
@@ -147,14 +183,21 @@ def main():
         directory = EVIDENCE / relative
         (directory / "FILE-COUNT.txt").write_text("Tracked files at tip: 0\n")
         files = git_files("evidence/" + relative)
-        (directory / "FILE-COUNT.txt").write_text(f"Tracked files at tip: {len(files)}\n")
+        (directory / "FILE-COUNT.txt").write_text(
+            f"Tracked files at tip: {len(files)}\n"
+        )
         update_manifest(directory / "MANIFEST.md", files, evidence_form=False)
         update_manifest(directory / "EVIDENCE-MANIFEST.md", files, evidence_form=True)
         counts[relative] = (len(files), md5(directory / "EVIDENCE-MANIFEST.md"))
     write_scope()
     update_global_manifest()
     update_index(counts)
-    print(json.dumps({"status": "PACKET_MANIFESTS_REFRESHED", "directories": len(counts)}, sort_keys=True))
+    print(
+        json.dumps(
+            {"status": "PACKET_MANIFESTS_REFRESHED", "directories": len(counts)},
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

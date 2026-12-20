@@ -3,7 +3,7 @@
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
 415aaf4aa614b7cfcda278ece64a0c66  FILE-COUNT.txt
-2fe94e3bc05d10ad31248ebf68547e73  apply_corrections.py
+8b7cc095997e266a3d9a386bd4106ff8  apply_corrections.py
 b0e583f87e66840ac9da5ad8569faf56  corrections.json
 35f59ce70daa9fdd306d38133696c7e2  pre-r96/RECORD-NOTES.md
 cd0f48a6a8f3273448de7dbd79b5f9f5  pre-r96/r94-results.json

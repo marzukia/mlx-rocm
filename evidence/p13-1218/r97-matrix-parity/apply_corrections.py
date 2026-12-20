@@ -44,7 +44,9 @@ def correction_payload():
 def correct_kernel_table():
     path = R87 / "kernel-table.json"
     data = load(path)
-    data.setdefault("pre_r97_cloudy_ruling_figures", copy.deepcopy(data["cloudy_ruling_figures"]))
+    data.setdefault(
+        "pre_r97_cloudy_ruling_figures", copy.deepcopy(data["cloudy_ruling_figures"])
+    )
     data["cloudy_ruling_figures"].update(
         {
             "fix_matrix_prefill_ms_per_pass": FIX_PREFILL,
@@ -58,12 +60,18 @@ def correct_kernel_table():
     for row in data["comparison"]:
         if row["leg"] == "FIX" and row["class"] == "matrix":
             row.setdefault("pre_r97_cloudy", row["cloudy"])
-            row["cloudy"] = "67.72 ms/pass prefill Cijk; reference prefill=60.7487 ms/pass; FIX ~6-7 ms slower, not level"
+            row["cloudy"] = (
+                "67.72 ms/pass prefill Cijk; reference prefill=60.7487 ms/pass; FIX ~6-7 ms slower, not level"
+            )
             row["population"] = "prefill matrix only"
         if row["leg"] == "REFERENCE" and row["class"] == "matrix":
             row.setdefault("pre_r97_cloudy", row["cloudy"])
-            row["cloudy"] = "60.7487 ms/pass prefill mul_mat_q + 5.2582 ms/pass one-token decode matvec = 66.0069 ms/pass mixed; not a parity cell"
-            row["population"] = "mixed prefill plus one-token decode; prefill-only value is the first term"
+            row["cloudy"] = (
+                "60.7487 ms/pass prefill mul_mat_q + 5.2582 ms/pass one-token decode matvec = 66.0069 ms/pass mixed; not a parity cell"
+            )
+            row["population"] = (
+                "mixed prefill plus one-token decode; prefill-only value is the first term"
+            )
     note = "R97: the former 67.72 versus 66.01 level comparison mixed populations. Prefill-only comparison is FIX slower by about 6-7 ms, not level."
     if note not in data["audit_notes"]:
         data["audit_notes"].append(note)
@@ -93,7 +101,10 @@ def correct_r88():
     path = R88 / "r88-analysis.json"
     data = load(path)
     data["matrix_parity_correction"] = correction_payload()
-    data.setdefault("pre_r97_matrix_parity", {"note": "prior mixed-population cells preserved in pre-r97/"})
+    data.setdefault(
+        "pre_r97_matrix_parity",
+        {"note": "prior mixed-population cells preserved in pre-r97/"},
+    )
     data["cloudy_ruling_figures"].update(
         {
             "fix_matrix_prefill_ms_per_pass": FIX_PREFILL,
@@ -107,7 +118,10 @@ def correct_r88():
     text = terminal.read_text()
     marker = "R97 MATRIX PARITY CORRECTION:"
     if marker not in text:
-        header = marker + " the former ours 67.72 versus reference 66.01 level line compared mixed populations. Reference = 60.7487212 ms prefill mul_mat_q + 5.2581838 ms one-token decode matvec = 66.006905 ms mixed. Like-for-like prefill matrix work is FIX ~6-7 ms slower, not level. The tracked FIX re-read is 67.722449417 ms versus reference prefill 60.748721200 ms. Raw exact-kernel rows are unchanged.\n"
+        header = (
+            marker
+            + " the former ours 67.72 versus reference 66.01 level line compared mixed populations. Reference = 60.7487212 ms prefill mul_mat_q + 5.2581838 ms one-token decode matvec = 66.006905 ms mixed. Like-for-like prefill matrix work is FIX ~6-7 ms slower, not level. The tracked FIX re-read is 67.722449417 ms versus reference prefill 60.748721200 ms. Raw exact-kernel rows are unchanged.\n"
+        )
         terminal.write_text(header + text)
 
 

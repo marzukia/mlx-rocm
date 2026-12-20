@@ -22,7 +22,11 @@ def causal_tiles(query_length, kv_length, query_tile, kv_tile, head_groups):
     for q0 in range(0, query_length, query_tile):
         last_q = q0 + min(query_tile, query_length - q0) - 1
         max_k = (kv_length - query_length) + last_q
-        count = 0 if max_k < 0 else min(math.ceil(kv_length / kv_tile), max_k // kv_tile + 1)
+        count = (
+            0
+            if max_k < 0
+            else min(math.ceil(kv_length / kv_tile), max_k // kv_tile + 1)
+        )
         total += count
     return LAYERS * head_groups * total
 
@@ -40,8 +44,12 @@ def main():
     reference_raw_tiles = LAYERS * 8 * math.ceil(Q_L / 16) * math.ceil(K_L / 64)
     reference_valid_tiles = reference_raw_tiles * 3 // 4
     ours_gflop = ours_tiles * 2 * OPS_PER_TILE_STAGE * FLOPS_PER_OP / 1e9
-    reference_raw_gflop = reference_raw_tiles * 2 * OPS_PER_TILE_STAGE * FLOPS_PER_OP / 1e9
-    reference_valid_gflop = reference_valid_tiles * 2 * OPS_PER_TILE_STAGE * FLOPS_PER_OP / 1e9
+    reference_raw_gflop = (
+        reference_raw_tiles * 2 * OPS_PER_TILE_STAGE * FLOPS_PER_OP / 1e9
+    )
+    reference_valid_gflop = (
+        reference_valid_tiles * 2 * OPS_PER_TILE_STAGE * FLOPS_PER_OP / 1e9
+    )
     data = {
         "status": "R95_ZERO_CARD_FILE_READ",
         "ceiling": "UNCERTAIN",
@@ -81,8 +89,12 @@ def main():
                 "full_square_tiles_valid_3of4_per_stage_32_layers": reference_valid_tiles,
                 "scheduled_gflop_raw_both_stages": reference_raw_gflop,
                 "scheduled_gflop_valid_both_stages": reference_valid_gflop,
-                "scheduled_rate_raw_at_prefill_ms": rate(reference_raw_gflop, REFERENCE_MS),
-                "scheduled_rate_valid_at_prefill_ms": rate(reference_valid_gflop, REFERENCE_MS),
+                "scheduled_rate_raw_at_prefill_ms": rate(
+                    reference_raw_gflop, REFERENCE_MS
+                ),
+                "scheduled_rate_valid_at_prefill_ms": rate(
+                    reference_valid_gflop, REFERENCE_MS
+                ),
                 "banked_rate_at_prefill_ms": rate(BANKED_CAUSAL_GFLOP, REFERENCE_MS),
                 "measured_ms_per_pass": REFERENCE_MS,
             },
@@ -97,7 +109,9 @@ def main():
             "trace_basis": "evidence/p13-1218/r92-zero-card/terminal.md and evidence/p13-1218/r94-attempt1/r94-results.json",
         },
     }
-    (OUT / "r95-analysis.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    (OUT / "r95-analysis.json").write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n"
+    )
     ours = data["schedule"]["ours"]
     ref = data["schedule"]["reference"]
     text = f"""# R95 zero-card kernel-schedule comparison
@@ -131,7 +145,16 @@ The per-tile instruction counts are comparable; total scheduled work and rates a
 {data['cheapest_test']} No fourth attention round follows this paper; the matrix leg is the next campaign item if Cloudy accepts the uncertain ceiling.
 """
     (OUT / "terminal.md").write_text(text)
-    print(json.dumps({"status": data["status"], "ours_tiles": ours_tiles, "reference_raw_tiles": reference_raw_tiles}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": data["status"],
+                "ours_tiles": ours_tiles,
+                "reference_raw_tiles": reference_raw_tiles,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

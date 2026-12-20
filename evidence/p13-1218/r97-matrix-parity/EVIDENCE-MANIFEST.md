@@ -3,10 +3,10 @@
 # Self-entry is excluded; verify with md5sum -c from this directory.
 
 6d513733f2bbb589ba464e9e201fc7cc  ./FILE-COUNT.txt
-78f0143ba76085bff72181210eb2ad11  ./MANIFEST.md
-023c4de4c822de503747c2eafac53fe6  ./apply_corrections.py
+381178d095662984cd9e0b3e6c006eda  ./MANIFEST.md
+243d112e55efd2a61800b469f624c2bb  ./apply_corrections.py
 ba91b91cfd9a001dd4a03a0d2608cb6e  ./corrections.json
-695cbe05a149bd5cdb7daa1438cde60d  ./finalize_packet.py
+f569e2206f557d2427c4466b4cba0e10  ./finalize_packet.py
 8d0ce04276b54fd20e0c32cc3c3464ba  ./pre-r97/GATE-CHANGELOG.md
 fb15bee9cf06d5e107770e652d12d7d7  ./pre-r97/kernel-table.json
 c050ed82379f1f344ca6a817904ba1b0  ./pre-r97/pr-body.md

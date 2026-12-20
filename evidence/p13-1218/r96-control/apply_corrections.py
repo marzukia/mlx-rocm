@@ -132,7 +132,12 @@ def main():
         "PRESERVATION: pre-r96/ contains the original analyzer, launcher, terminal, notes, and results. Raw measurements are unchanged.\n\n"
         "CHECKS: Python compilation and shell syntax checks pass. The preserved bank analyzes as R94_CONTROL_GATE_ABSENT before the ruling overlay; the corrected record carries Cloudy's accepted-execution ruling.\n"
     )
-    print(json.dumps({"status": corrections["status"], "r94_status": result["status"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {"status": corrections["status"], "r94_status": result["status"]},
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":
