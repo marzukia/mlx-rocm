@@ -2543,7 +2543,7 @@ e8e47a1a741fe923dd66dca62a3c04e6  ./p13-1218/r71-compact-lds/terminal.md
 43eb0dbddb64751b22429b2be39bed04  ./p13-1218/r73-rollback-verification/r73_build.sh
 b4aff995c6d5e867ed1595627f8c466f  ./p13-1218/r73-rollback-verification/session.log
 9c84026145094c477b1d89052b149ef5  ./p13-1218/r73-rollback-verification/terminal.md
-b9721918412b3524e2dcc2912b1db573  ./p13-1218/wave-terminal.md
+8dc1920a506ce0947483bfbd128d38c7  ./p13-1218/wave-terminal.md
 
 ff04d663fe8ecec422afea57dd1c5834  ./p13-1218/r73b-board-equivalent/EVIDENCE-MANIFEST.md
 
@@ -2843,9 +2843,9 @@ d508daa9964084f86f7484b1a8e7fa13  ./p13-1218/r73c-paired-session/cloudy-order.md
 
 8328a1b0dd95259bbd957890c977b3c7  ./p13-1218/r73c-paired-session/r73c_analyze.py
 
-cf4ca15eee69a6b8fab0f5ecf41df43e  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
+8e07c26049bd0a1d0686d757d64a95cb  ./p13-1218/r74-candidate-build/EVIDENCE-MANIFEST.md
 
-140d22e551e2cbc4ea66021a4eb6c5e0  ./p13-1218/r74-candidate-build/MANIFEST.md
+a4861982f43c880e4d77d65f8160094f  ./p13-1218/r74-candidate-build/MANIFEST.md
 
 acb293f8f940081f868cbe9917f84165  ./p13-1218/r74-candidate-build/attempt1/candidate-build.log
 
@@ -2877,6 +2877,38 @@ a27b19c7b75591f3fcc1935795814387  ./p13-1218/r74-candidate-build/attempt2/wheel.
 
 b8477202146392b7062dab1ff7e03890  ./p13-1218/r74-candidate-build/attempt2/wheel.version
 
-c89cd11679e4fca9c81502f685103a7f  ./p13-1218/r74-candidate-build/provenance.json
+690abed274c8fcea1157dfc803e7b369  ./p13-1218/r74-candidate-build/provenance.json
 
 99e9193f5da12e0ecf0a36c1b934a117  ./p13-1218/r74-candidate-build/r74-order.md
+
+f2d0982632476fe2608ae6885d3d4343  ./p13-1218/r74-candidate-build/gpu-attempt1/gates-only.json
+
+34fcdd73df95bda320f1fe7ae3ba28cc  ./p13-1218/r74-candidate-build/gpu-attempt1/gpu-driver.log
+
+c3b40df001fa72c35ef258e191e8f03b  ./p13-1218/r74-candidate-build/gpu-attempt1/gpu-session.log
+
+f0a55442d68141052e160a851b62276c  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-board-process1-raw/pair-provenance.env
+
+8b84667e95d19bb1c2b6ba812f364f78  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-board-process1-raw/phi4-mini-unprofiled.json
+
+06e86ade911a4dfe156c5c29ee6675b7  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-board-process1-run.rc
+
+372605e143490f13a98a1b513e589622  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-candidate-process1-raw/pair-provenance.env
+
+b91cfa144c44a96ee5a5933be3bb1e3a  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-candidate-process1-raw/phi4-mini-unprofiled.json
+
+f7fdb57c8974d235b4eec15125aa83ef  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r74-candidate-build/gpu-attempt1/phi4-mini-candidate-process1-run.rc
+
+ef0f0e253cea97e567ab5d4f3389ec84  ./p13-1218/r74-candidate-build/gpu-attempt1/provenance.json
+
+038bee42c4591d008aa3210735c0a360  ./p13-1218/r74-candidate-build/gpu-attempt1/r70_probe.py
+
+35c2784d745fe76053e96614319f0082  ./p13-1218/r74-candidate-build/gpu-attempt1/r74_analyze.py
+
+3470b8abb41f6be366f2624beb216da1  ./p13-1218/r74-candidate-build/gpu-attempt1/r74_gpu.sh
+
+f342b492e1ff3de68b51febb00499a3b  ./p13-1218/r74-candidate-build/gpu-attempt1/terminal.md

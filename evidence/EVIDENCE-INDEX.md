@@ -85,4 +85,4 @@ r71-compact-lds | files=17 | nested_md5=483e48351e204aa0510151d7c743c70c
 r73-rollback-verification | files=8 | nested_md5=4e1b6f6f448661c66c1f5eb2341bb2ff
 r73b-board-equivalent | files=72 | nested_md5=ff04d663fe8ecec422afea57dd1c5834
 r73c-paired-session | files=77 | nested_md5=333501c1767d02f1d521cb125b29aaf1
-r74-candidate-build | files=19 | nested_md5=cf4ca15eee69a6b8fab0f5ecf41df43e
+r74-candidate-build | files=35 | nested_md5=8e07c26049bd0a1d0686d757d64a95cb
