@@ -1,8 +1,11 @@
 # R94 paired phi4-mini terminal
 
-STATUS: R94_SEMANTICS_FINDING.
+STATUS: R94_ACCEPTED_ON_EXECUTION. R94_SEMANTICS_FINDING is WITHDRAWN by Cloudy's ruling.
 SESSION: {'start_iso': '2026-12-20T11:46:39Z', 'start_epoch': '1797767199', 'done_iso': '2026-12-20T11:47:02Z', 'done_epoch': '1797767222', 'elapsed_s': '23', 'os_elapsed_s': '23', 'shell_elapsed_s': '23', 'machine_time_s': '23', 'conflict': '0', 'cap_s': '300', 'failed': '0', 'initial_analyze_rc': '1', 'analyze_rc': '0'}
-PROFILER_GATE_PASS=True DIGEST_MOVED=True BIT_EXACT_LOGITS=False
+IDENTITY_BASIS=unprofiled control gate; profiled digests are context
+CONTROL_RULE={'status': 'NOT_EVALUABLE_CONTROL_GATE_ABSENT', 'unchanged_code_arm': 'current', 'same_session': True, 'gate': 'unprofiled', 'profiled_digests': 'context'}
+BUILD={'status': 'UNKNOWN', 'reason': 'R94 bank has no BUILD START/DONE stamp; duration is unknown, not zero'}
+PROFILER_GATE_PASS=True DIGEST_MOVED=None BIT_EXACT_LOGITS=False
 OCCUPANCY=[{'config': 'current', 'smem_bytes': '60420', 'blocks': '1', 'hip_error': '0', 'message': 'no'}, {'config': 'new', 'smem_bytes': '60420', 'blocks': '1', 'hip_error': '0', 'message': 'no'}, {'config': 'current', 'smem_bytes': '60420', 'blocks': '1', 'hip_error': '0', 'message': 'no'}, {'config': 'new', 'smem_bytes': '32768', 'blocks': '2', 'hip_error': '0', 'message': 'no'}]
 KERNEL_ATTRIBUTES=[{'num_regs': '159', 'shared_size_bytes': '0', 'local_size_bytes': '288', 'max_threads_per_block': '256', 'max_dynamic_shared_size_bytes': '65536', 'hip_error': '0', 'message': 'no'}, {'num_regs': '164', 'shared_size_bytes': '0', 'local_size_bytes': '288', 'max_threads_per_block': '256', 'max_dynamic_shared_size_bytes': '65536', 'hip_error': '0', 'message': 'no'}]
 LAUNCHER_LAYOUT=['[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0']
@@ -18,10 +21,11 @@ PROFILER run=candidate-b gate={'status': 'PASS', 'checks': {'support_banner': Tr
 ARM_TOTAL arm=current attention_steady_n=10 attention_median_gpu_ms_per_pass=39.4585365 attention_mean_gpu_ms_per_pass=39.9791109
 ARM_TOTAL arm=candidate attention_steady_n=10 attention_median_gpu_ms_per_pass=35.297547 attention_mean_gpu_ms_per_pass=36.7742514
 
-READ_OCCUPANCY_BINDING=NOT_FIRED_SEMANTICS_FINDING
-READ_OCCUPANCY_NOT_BINDING=NOT_EVALUABLE_SEMANTICS_FINDING
+READ_OCCUPANCY_BINDING=NOT_EVALUABLE_CONTROL_RULE
+READ_OCCUPANCY_NOT_BINDING=NOT_EVALUABLE_CONTROL_RULE
 READ_CURRENT_OCCUPANCY=NOT_FIRED
-READ_ANY_LOGITS_DIGEST_MOVE=FIRED
-SEMANTICS_QUESTION_FOR_OPERATOR=True SPEED_CLAIM=NONE PERCENTAGE=NONE WALL_SENTENCE=NONE
-ERRORS=['current-a:logits_mismatch', 'candidate-a:logits_mismatch', 'current-b:logits_mismatch', 'candidate-b:logits_mismatch']
+READ_ANY_LOGITS_DIGEST_MOVE=NOT_FIRED_CONTROL_RULE
+SEMANTICS_QUESTION_FOR_OPERATOR=False SPEED_CLAIM=NONE PERCENTAGE=NONE WALL_SENTENCE=NONE
+ERRORS=[]
 No PR merge, decode, answer-key, precision, anchor, or vLLM claim.
+R96 CORRECTION: Cloudy accepted R94 on execution and withdrew R94_SEMANTICS_FINDING. The unprofiled leg is the gate; profiled digests are context. No digest-based verdict fires unless the unchanged-code arm passes the same gate in the same session. This bank has no unprofiled control record, so its old profiled-only digest verdict is not reused. BUILD_DURATION=UNKNOWN; the 23 s session is not a build duration. Every rebuild now has evidence/p13-1218/r94_build.sh, which writes build.env with START, DONE, and the resulting libmlx.so MD5. Cloudy's verified occupancy and attention reads remain ruling context, not a new run.

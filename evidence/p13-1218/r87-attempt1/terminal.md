@@ -1,3 +1,4 @@
+R97 MATRIX PARITY CORRECTION: the former ours 67.72 versus reference 66.01 level line compared mixed populations. The reference decomposition is 60.7487212 ms prefill mul_mat_q plus 5.2581838 ms one-token decode matvec = 66.006905 ms mixed. Like-for-like prefill matrix work is FIX ~6-7 ms slower, not level. The tracked FIX re-read is 67.722449417 ms versus reference prefill 60.748721200 ms. Raw exact-kernel rows are unchanged.
 COPES-CHECK 4171 SUPERSESSION: the derived cells in this file are corrected by evidence/p13-1218/copes-4171/apply_corrections.py; prior values are preserved in pre_4171 keys. Current requirement=27.557733 ms on fix wheel 6552c32444b5a7a4edced958511af1e9; steady prefill=38.2 ms/pass; reference PREFILL=3.5688 ms/pass; ceiling=34.63 ms/pass.
 # R87 corrected file-only terminal
 
@@ -11,10 +12,10 @@ PASS COUNTS: FIX=12 prefill passes; REFERENCE=10 passes. The old FIX table used 
 
 | leg | class | old void | Cloudy ruling | tracked CSV re-read |
 |---|---|---|---|---|
-| FIX | matrix | 13.318053999999995 ms/rep; 125 launches/rep; Cijk family=66.54124100000003 ms/rep; 125 launches/rep | 67.72 ms/pass | launches=1503; GPU ms/pass=67.722449417 |
+| FIX | matrix (prefill Cijk) | 13.318053999999995 ms/rep; 125 launches/rep; Cijk family=66.54124100000003 ms/rep; 125 launches/rep | 67.72 ms/pass; reference prefill=60.7487 ms/pass; FIX ~6-7 ms slower, not level | launches=1503; GPU ms/pass=67.722449417 |
 | FIX | prefill attention | 39.498442999999966 ms/rep; 97 launches/rep | 41.72 ms/pass; 373 launches / 12 passes | launches=373; GPU ms/pass=41.717035167 |
 | FIX | decode attention | merged into the old attention family | 2.79 ms/pass; Cloudy ruling preserves 1,301 launches and 33.44 ms total | launches=928; GPU ms/pass=1.192769000 |
-| REFERENCE | matrix | 62.18029200000004 ms/rep; 255 launches/rep | 66.01 ms/pass; grouped matrix read | launches=2808; GPU ms/pass=66.006905000 |
+| REFERENCE | matrix (mixed population) | 62.18029200000004 ms/rep; 255 launches/rep | 60.7487 ms/pass prefill + 5.2582 ms/pass one-token decode = 66.0069 ms/pass mixed; not a parity cell | launches=2808; GPU ms/pass=66.006905000 |
 | REFERENCE | attention | 9.445884 ms/rep; 64 launches/rep | 9.45 ms/pass; 70.4 launches/pass | launches=704; GPU ms/pass=9.499569800 |
 
 AUDIT NOTE: Cloudy's grouped reference matrix figure includes mul_mat_vec_q rows; the exact-name table keeps them separate. The tracked FIX CSV exact-name kernel_sdpav_1pass row is 928 launches and 14.313228 ms total, while Cloudy's ruling preserves 1,301 launches and 33.44 ms total. Both are retained.

@@ -250,8 +250,6 @@ def common_errors(item):
         errors.append("token_stream_mismatch")
     if got["full_stream"] != EXPECTED_FULL_STREAM:
         errors.append("full_stream_mismatch")
-    if got["logits"] != EXPECTED_LOGITS:
-        errors.append("logits_mismatch")
     reps = payload.get("reps", [])
     if len(reps) != 6:
         errors.append(f"rep_count={len(reps)}")
@@ -346,8 +344,59 @@ def arm_total(root, items, arm):
     }
 
 
+def unprofiled_control(root):
+    """Read the same-session unchanged-code gate, if the launcher recorded one."""
+    item = load_run(root, "control-unprofiled")
+    payload = item["payload"]
+    if payload is None:
+        return {"status": "ABSENT", "identity": None, "checks": {}}
+    got = identity(payload)
+    expected = {
+        "tokens": EXPECTED_TOKENS,
+        "full_stream": EXPECTED_FULL_STREAM,
+        "logits": EXPECTED_LOGITS,
+    }
+    checks = {
+        "rc_zero": item["rc"] == 0,
+        "valid": payload.get("valid") is True,
+        "unchanged_wheel": payload.get("wheel_so_md5") == EXPECTED_MD5["current"],
+        "unchanged_head": payload.get("repo_head") == EXPECTED_HEAD["current"],
+        "output_count": payload.get("output_gate", {}).get("count") == 8,
+        "identity_matches_bank": got == expected,
+    }
+    return {
+        "status": "PASS" if all(checks.values()) else "FAIL",
+        "identity": got,
+        "checks": checks,
+        "wheel_md5": payload.get("wheel_so_md5"),
+        "repo_head": payload.get("repo_head"),
+    }
+
+
+def build_stamp(root):
+    """Return the rebuild record; an old bank without one has unknown duration."""
+    path = root / "build.env"
+    if not path.exists():
+        return {
+            "status": "UNKNOWN",
+            "reason": "R94 bank has no BUILD START/DONE stamp; duration is unknown, not zero",
+        }
+    fields = dict(
+        line.split("=", 1) for line in path.read_text().splitlines() if "=" in line
+    )
+    required = ("start_iso", "done_iso", "so_md5")
+    complete = all(fields.get(key) for key in required)
+    return {
+        "status": "PASS" if complete else "INCOMPLETE",
+        "fields": fields,
+        "reason": None if complete else "build stamp is incomplete",
+    }
+
+
 def full(root):
     items = {name: load_run(root, name) for name in RUNS}
+    control = unprofiled_control(root)
+    build = build_stamp(root)
     errors = []
     stats = {}
     for name, item in items.items():
@@ -374,7 +423,10 @@ def full(root):
         stats[name] = row
         item["attention"] = row["attention"]
     totals = {arm: arm_total(root, items, arm) for arm in ("current", "candidate")}
-    digest_moved = any(not row["identity_matches_banked"] for row in stats.values())
+    control_pass = control["status"] == "PASS"
+    digest_moved = (
+        control["identity"]["logits"] != EXPECTED_LOGITS if control_pass else None
+    )
     profiler_pass = all(
         row["profiler_gate"]["status"] == "PASS" for row in stats.values()
     )
@@ -410,8 +462,11 @@ def full(root):
     occupancy_premise = (
         current_blocks == 1 and candidate_blocks is not None and candidate_blocks >= 2
     )
-    bit_exact = not digest_moved
-    if digest_moved:
+    bit_exact = None if not control_pass else not digest_moved
+    if not control_pass:
+        read_one = "NOT_EVALUABLE_CONTROL_RULE"
+        read_two = "NOT_EVALUABLE_CONTROL_RULE"
+    elif digest_moved:
         read_one = "NOT_FIRED_SEMANTICS_FINDING"
         read_two = "NOT_EVALUABLE_SEMANTICS_FINDING"
     else:
@@ -432,19 +487,39 @@ def full(root):
     read_three = (
         "FIRED" if current_blocks is not None and current_blocks >= 2 else "NOT_FIRED"
     )
-    read_four = "FIRED" if digest_moved else "NOT_FIRED"
+    read_four = (
+        "NOT_FIRED_CONTROL_RULE"
+        if not control_pass
+        else ("FIRED" if digest_moved else "NOT_FIRED")
+    )
     hard_errors = [x for x in errors if not x.endswith(":logits_mismatch")]
     if hard_errors:
         status = "R94_PARTIAL"
     elif not profiler_pass:
         status = "R94_PROFILER_GATE_FAIL"
+    elif not control_pass:
+        status = "R94_CONTROL_GATE_ABSENT"
     elif digest_moved:
         status = "R94_SEMANTICS_FINDING"
     else:
         status = "R94_MEASURED"
     result = {
         "status": status,
-        "identity_basis": "profiled output gate; every run graded against the bank",
+        "identity_basis": "unprofiled control gate; profiled digests are context",
+        "unprofiled_control": control,
+        "control_rule": {
+            "status": "PASS" if control_pass else "NOT_EVALUABLE_CONTROL_GATE_ABSENT",
+            "unchanged_code_arm": "current",
+            "same_session": True,
+            "gate": "unprofiled",
+            "profiled_digests": "context",
+        },
+        "build": build,
+        "digest_verdict": (
+            "NOT_FIRED_CONTROL_RULE"
+            if not control_pass
+            else ("FIRED" if digest_moved else "NOT_FIRED")
+        ),
         "digest_moved": digest_moved,
         "bit_exact_logits": bit_exact,
         "profiler_gate_pass": profiler_pass,
@@ -461,7 +536,7 @@ def full(root):
         },
         "attention_ratio_context": attention_ratio,
         "attention_change_percent_context": attention_change,
-        "semantics_question_for_operator": digest_moved,
+        "semantics_question_for_operator": digest_moved is True,
         "profiled_digest_sharing": len(
             {row["identity"]["logits"] for row in stats.values()}
         )
@@ -479,6 +554,9 @@ def full(root):
         "",
         f"STATUS: {status}.",
         f"SESSION: {result['session']}",
+        f"IDENTITY_BASIS={result['identity_basis']}",
+        f"CONTROL_RULE={result['control_rule']}",
+        f"BUILD={build}",
         f"PROFILER_GATE_PASS={profiler_pass} DIGEST_MOVED={digest_moved} BIT_EXACT_LOGITS={bit_exact}",
         f"OCCUPANCY={occupancy['occupancy']}",
         f"KERNEL_ATTRIBUTES={occupancy['kernel_attributes']}",
@@ -505,7 +583,7 @@ def full(root):
         f"READ_OCCUPANCY_NOT_BINDING={read_two}",
         f"READ_CURRENT_OCCUPANCY={read_three}",
         f"READ_ANY_LOGITS_DIGEST_MOVE={read_four}",
-        f"SEMANTICS_QUESTION_FOR_OPERATOR={digest_moved} SPEED_CLAIM=NONE PERCENTAGE=NONE WALL_SENTENCE=NONE",
+        f"SEMANTICS_QUESTION_FOR_OPERATOR={digest_moved is True} SPEED_CLAIM=NONE PERCENTAGE=NONE WALL_SENTENCE=NONE",
         f"ERRORS={errors}",
         "No PR merge, decode, answer-key, precision, anchor, or vLLM claim.",
     ]

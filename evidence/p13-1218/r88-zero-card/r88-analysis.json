@@ -49,13 +49,17 @@
     "scope": "Dispatch necessity only; not proof of the compact-KV candidate."
   },
   "cloudy_ruling_figures": {
+    "fix_matrix_prefill_ms_per_pass": 67.72244941666668,
     "fix_prefill_attention_ms_per_pass": 38.2,
     "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
     "gate_requirement_ms": 27.557733,
     "prize_ceiling_ms": 34.63,
     "reference_attention_ms_per_pass": 3.5688,
+    "reference_decode_matvec_ms_per_pass": 5.258183799999999,
     "reference_decode_ms_per_pass": 5.8305,
     "reference_lds_5632_launches": 64,
+    "reference_matrix_mixed_ms_per_pass": 66.00690499999986,
+    "reference_matrix_prefill_matmul_ms_per_pass": 60.74872119999986,
     "reference_vgpr_reported": [
       24,
       256
@@ -68,6 +72,20 @@
     "heads": 24,
     "sequence": 977,
     "tflops_per_layer": 0.011729252352
+  },
+  "matrix_parity_correction": {
+    "decompositions": {
+      "fix": "prefill Cijk matrix only; no decode matvec added",
+      "reference": "60.7487212 ms prefill mul_mat_q + 5.2581838 ms one-token decode mul_mat_vec_q = 66.006905 ms mixed"
+    },
+    "fix_prefill_cijk_ms_per_pass": 67.72244941666668,
+    "history": "pre-r97/ preserves the prior derived cells; raw trace rows are unchanged",
+    "like_for_like": "Cloudy's ruling range is ours ~66.5-67.4 ms versus reference 60.7487 ms, about 6-7 ms slower; the tracked R87 re-read is 67.722449417 versus 60.748721200 ms.",
+    "reference_mixed_total_ms_per_pass": 66.00690499999986,
+    "reference_one_token_decode_matvec_ms_per_pass": 5.258183799999999,
+    "reference_prefill_mul_mat_q_ms_per_pass": 60.74872119999986,
+    "status": "R97_FILE_ONLY_MATRIX_PARITY_CORRECTION",
+    "verdict": "FIX_IS_APPROX_6_TO_7_MS_SLOWER_ON_PREFILL_MATRIX_WORK_NOT_LEVEL"
   },
   "mechanism_status": "LEAD_NOT_FINDING; no datum yet separates it from tile/accumulate width",
   "mechanisms_considered": [
@@ -108,6 +126,9 @@
     },
     "work_formula": "0.011729252352 * 31 = 0.363606822912, rounded to Cloudy's 0.3636",
     "work_per_pass_tflops": 0.3636
+  },
+  "pre_r97_matrix_parity": {
+    "note": "prior mixed-population cells preserved in pre-r97/"
   },
   "prediction": "A compact-KV candidate must state how its inner loop differs from flash_opt at file:line; fitting 32768 B dynamic LDS alone does not buy speed.",
   "proposed_candidate_test_after_ruling": {

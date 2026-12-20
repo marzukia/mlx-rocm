@@ -13,7 +13,7 @@
 # PRE-CLEANUP 48e08edda77199cdfee479dc0154e1c5  ./MANIFEST.md
 # PRE-CLEANUP f69eeb63fae631f7edd78308fbae1264  ./MANIFEST.md
 # PRE-R91 4b4b0725cf40354e106175ef691fc803  ./MANIFEST.md
-5e1bc4c86e48f6aa0288b85452dc0b0d  ./MANIFEST.md
+17b240369aabe06833dde5f6c1cd14a8  ./MANIFEST.md
 
 # PRE-CLEANUP e910f4021e1ea96b9c3c74fc95dffed4  ./RECORD-NOTES.md
 05508b32336932e380a61032de870b4c  ./RECORD-NOTES.md
@@ -79,7 +79,7 @@ a64481321e8af166e261b163d9f0d9e1  ./raw/fix-profiled/phi4-mini-unprofiled.json
 
 # PRE-CLEANUP 1ac5bc3f9f306ab2b5265a22bb55599f  ./results.json
 # PRE-R91 56b76f1925b86be924d3d18cbdb5770e  ./results.json
-7e583219e464a080aa8426e557248687  ./results.json
+543bec239e8d520c14ce65bdf1fae0a1  ./results.json
 
 5ca4abb78c02190a469b9e0f4afdec92  ./session.env
 
@@ -87,7 +87,7 @@ a64481321e8af166e261b163d9f0d9e1  ./raw/fix-profiled/phi4-mini-unprofiled.json
 
 # PRE-CLEANUP 3dc2308e2ce68a2f0c248e7b7fd88594  ./terminal.md
 # PRE-R91 4b7c146464e9cfbc759467d3988cca56  ./terminal.md
-5a85689c9fb67ed76816664b24041e6f  ./terminal.md
+8097c2537679751e88ecd960c1658be7  ./terminal.md
 
 3812ca847abf072631b1eaedb51a7887  ./trace-fix/gpu/2082501_agent_info.csv
 
@@ -98,7 +98,7 @@ a64481321e8af166e261b163d9f0d9e1  ./raw/fix-profiled/phi4-mini-unprofiled.json
 fd34c7ee834b0a68f9055c3cbd66f617  ./trace-reference/gpu/2082629_kernel_trace.csv
 
 # PRE-R91 57e832d26312609b34fef18b049bda96  ./kernel-table.json
-fb15bee9cf06d5e107770e652d12d7d7  ./kernel-table.json
+584c72f101bc0a165e032fb129ca0444  ./kernel-table.json
 
 # PRE-CLEANUP 37fa31330b742757a9720307298ff0b7  ./r87_correct.py
 # PRE-CLEANUP 88bbb9e6eeca1febd7a405849c7891e4  ./r87_correct.py

@@ -1,0 +1,55 @@
+{
+  "basis": {
+    "banked_causal_work_gflop_per_pass": 188.0512,
+    "flops_per_wmma": 8192,
+    "kv_length": 978,
+    "layers": 32,
+    "ops_per_tile_per_stage": 128,
+    "ours_mask": "causal block skip at flash_attention_wmma.hip:236-242",
+    "query_length": 978,
+    "rate_unit_note": "GFLOP/ms = TFLOP/s.",
+    "reference_causal_tiles_context": 131072,
+    "reference_mask_scan": "NOT_ACTIVE: qL=978, one sequence, kv_rows=null; fattn-common.cuh:1123 requires a larger query or another sequence/list",
+    "tile_count_note": "Counts are source-loop tile iterations across 32 layers, not kernel launches; raw counts include boundary and GQA padding.",
+    "wmma_shape": "16x16x16"
+  },
+  "ceiling": "UNCERTAIN",
+  "cheapest_test": "0 card minutes for this paper; if ordered, budget 5 card minutes (4 build + 1 paired phi4 run), with actual build duration unknown until the R96 stamp exists.",
+  "first_line": "CEILING UNCERTAIN: per-tile matrix-core op counts are already comparable (128 WMMA ops per stage), but total scheduled work is not; the 5.30 vs 52.69 TFLOP/s gap is scheduling, pipelining, and mask/tile decomposition, not a proven instruction-count ceiling.",
+  "prediction": "With the same 128 ops/tile and causal schedule, a register-resident S/P candidate reaches below 28.24 ms/pass with a bit-exact unprofiled gate; at or above that line the scheduling-only hypothesis is rejected.",
+  "schedule": {
+    "ours": {
+      "banked_rate_at_profiled_ms": 5.327599677110706,
+      "causal_tiles_per_stage_32_layers": 104448,
+      "measured_ms_per_pass": 35.297547,
+      "ops_per_tile_per_stage": 128,
+      "scheduled_gflop_both_stages": 219.043332096,
+      "scheduled_rate_at_profiled_ms": 6.205624773188913,
+      "threads": 128,
+      "tile": "64 queries x 64 KV rows per query head, D=128",
+      "warps": 4
+    },
+    "reference": {
+      "banked_rate_at_prefill_ms": 52.69251425581902,
+      "full_square_tiles_raw_per_stage_32_layers": 253952,
+      "full_square_tiles_valid_3of4_per_stage_32_layers": 190464,
+      "measured_ms_per_pass": 3.5688409,
+      "ops_per_tile_per_stage": 128,
+      "scheduled_gflop_raw_both_stages": 532.575944704,
+      "scheduled_gflop_valid_both_stages": 399.431958528,
+      "scheduled_rate_raw_at_prefill_ms": 149.22938837200616,
+      "scheduled_rate_valid_at_prefill_ms": 111.92204127900462,
+      "threads": 128,
+      "tile": "16 queries x 4 GQA columns x 64 KV rows, D=128; 3 valid query heads per group",
+      "warps": 4
+    }
+  },
+  "source_provenance": {
+    "ours": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "reference": "$HOME/projects/attport/ref-src/",
+    "reference_primitives": "$HOME/work/b97/src/mmq/mma.cuh",
+    "trace_basis": "evidence/p13-1218/r92-zero-card/terminal.md and evidence/p13-1218/r94-attempt1/r94-results.json"
+  },
+  "status": "R95_ZERO_CARD_FILE_READ",
+  "structural_difference": "Keep S/P in registers across softmax and P@V, eliminating the global-scratch S store and scalar P conversion round trip."
+}

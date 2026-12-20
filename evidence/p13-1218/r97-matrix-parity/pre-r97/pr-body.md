@@ -1,0 +1,130 @@
+## 1. What this change does
+
+The two biggest models ran out of memory and died part-way through a run. The fix stops holding a full-width copy of the compressed weights in memory and instead unpacks each weight block into one small reused buffer. The smaller models that already fit are untouched, and the change proves that by switching itself off for them.
+
+The evidence packet also corrects the line-wrap detector's treatment of adjacent MD5/SHA checksum rows as code/layout. The intentional prose-wrap dry case still fails as required.
+
+## 2. Operator gate line
+
+Operator msgId 1584104826504085579, verbatim: "80% is solely for this pr, not the end goal" and "If everything has hit 80% prefill send me the pr".
+
+End-goal msgId 1584079288196407328, verbatim: "You don't need to compare against the reference, you need to beat the reference. Compare to the reference for context but the goal is to beat it".
+
+Operator decision msgId 1584146057908985859, verbatim: "Crash fix but I'm not merging pr til everything is 80% min then cope check go". PR opens now; merge remains withheld until every face is at or above 80 percent prefill, then cope check go.
+
+## 3. Improvement table
+
+| model | reference wall ms (frozen rate; run tokens) | token pair (run/pin) | known-good build wall ms (run tokens) | fixed build wall ms (run tokens) | percent of reference (run-token rate) | verdict at the 80 gate | verdict against parity | crashes known-good over processes | crashes fixed over processes |
+|---|---|---|---|---|---|---|---|---|---|
+| mistral-7b | 257.0333 (frozen rate 4,197.9 tok/s) | 1079/1077 | 326.5870 (G5; single survivor) | 272.8041 (G5) | 94.2% (G5) | MET | DOES-NOT-BEAT | 1/2 (G5; process 2 NO_BOARD_BASELINE) | 0/2 (G5) |
+| llama31-8b | 354.8981 (frozen rate 2,879.7 tok/s) | 1022/1021 | 276.9776 (G5) | 253.9664 (G5) | 139.7% (G5) | MET | BEATS | 0/2 (G5) | 0/2 (G5) |
+| phi4-mini | 101.7785 (frozen rate 9,609.1 tok/s) | 978/978 | 154.5657 (G5) | 154.7809 (G5) | 65.8% (G5) | NOT_MET | DOES-NOT-BEAT | 0/2 (G5) | 0/2 (G5) |
+| gemma-4-e4b | 251.2923 (frozen rate 3,907.8 tok/s) | 982/982 | no row (R77 candidate-only fits battery) | 183.8218 (R77) | 136.70% (R77) | MET | BEATS | no row (R77) | 0/2 (R77) |
+| nemotron-e4b | 216.5762 (frozen rate 4,534.2 tok/s) | 982/982 | no row (R77 candidate-only fits battery) | 183.8761 (R77) | 117.78% (R77) | MET | BEATS | no row (R77) | 0/2 (R77) |
+| qwen35-4b | 253.2634 (frozen rate 3,968.2 tok/s) | 1005/1005 | no row (R77 candidate-only fits battery) | 262.7835 (R77) | 96.38% (R77) | MET | DOES-NOT-BEAT | no row (R77) | 0/2 (R77) |
+| llama32-3b | 120.9668 (frozen rate 8,448.6 tok/s) | 1022/1021 | no row (R77 candidate-only fits battery) | 127.2556 (R77) | 95.06% (R77) | MET | DOES-NOT-BEAT | no row (R77) | 0/2 (R77) |
+
+After R77, six faces MET at 80 percent on the fixed build; phi4-mini is NOT_MET at 65.8 percent, 27.557733 ms short of the 127.223153 ms line on fix wheel 6552c32444b5a7a4edced958511af1e9. The paired-baseline statement is limited to mistral-7b, llama31-8b, and phi4-mini, which have paired rows in the G5 bank. Gemma-4-e4b, nemotron-e4b, qwen35-4b, and llama32-3b are pin-graded only because R77 ran no known-good arms for those faces.
+
+Mistral correction: 272.8041 ms at 1079 tokens = 3,955.2 tok/s against the frozen 4,197.9 = 94.2 percent; parity shortfall = 100 - 94.2 = 5.8 points; 15.7708 ms / 257.0333 ms = 6.1 percent of the parity wall.
+
+Candidate-1 plus candidate-2 additivity is UNMEASURED as a combined run. The lever size is UNPRICED and the price sheet is predictions, not measurements. The R79 cross-wheel/cross-session difference of 5.611686 ms is context only and is not divided by the 19.176551 ms scaled-share prediction to claim a realisation ratio. The prediction-only ceiling 19.176551+21.337364=40.513915 ms exceeds the 27.557733 ms gap on fix wheel 6552c32444b5a7a4edced958511af1e9, so the gate is not proven unreachable.
+
+## 4. Per-face evidence rows
+
+Gate statistic is the pooled median of steady reps. Context statistic is the mean over matched positions: for each row, the arithmetic mean of the two processes' steady walls at positions 1-9 (18 values), cold excluded. For the R79 cross-arm pair, the same mean is computed independently for board and attention before the paired delta. The former median of position means is context only and is not a cross-arm counterpart. Steady n is 18 for every complete row; deaths are fixed-build processes and reps.
+
+- mistral-7b: tokens=1079; pooled=272.8041 ms; rate=3,955.2 tok/s; mean over matched positions=273.3605 ms; steady n=18; pooled spread=12.5726 ms; position-mean spread=9.7163 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r72-g5-attempt2/.
+- llama31-8b: tokens=1022; pooled=253.9664 ms; rate=4,024.2 tok/s; mean over matched positions=253.8354 ms; steady n=18; pooled spread=10.2805 ms; position-mean spread=7.2148 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r72-g5-attempt2/.
+- phi4-mini: tokens=978; pooled=154.7809 ms; rate=6,318.6 tok/s; mean over matched positions=156.3926 ms; steady n=18; pooled spread=17.2273 ms; position-mean spread=14.7162 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r72-g5-attempt2/.
+- gemma-4-e4b: tokens=982; pooled=183.8218 ms; rate=5,342.1 tok/s; mean over matched positions=183.7972 ms; steady n=18; pooled spread=3.0420 ms; position-mean spread=2.5371 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r77-attempt1/.
+- nemotron-e4b: tokens=982; pooled=183.8761 ms; rate=5,340.6 tok/s; mean over matched positions=193.0884 ms; steady n=18; pooled spread=104.9474 ms; position-mean spread=52.5007 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r77-attempt1/. The 52.5 ms position-mean spread does not change the verdict, which is 37 points clear.
+- qwen35-4b: tokens=1005; pooled=262.7835 ms; rate=3,824.4 tok/s; mean over matched positions=262.7878 ms; steady n=18; pooled spread=4.4430 ms; position-mean spread=4.0076 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r77-attempt1/.
+- llama32-3b: tokens=1022; pooled=127.2556 ms; rate=8,031.1 tok/s; mean over matched positions=125.6568 ms; steady n=18; pooled spread=7.7910 ms; position-mean spread=7.4381 ms; deaths=0/2 processes, 0/20 reps; wheel md5=6552c32444b5a7a4edced958511af1e9; bank=evidence/p13-1218/r77-attempt1/.
+
+## 5. Route proof table
+
+Steady values are from the fixed candidate; cold reps are excluded.
+
+| model | hits | inserts | evictions | resident_entries | resident_bytes | scratch_pool_bytes | scratch_uses | cache_peak | note |
+|---|---|---|---|---|---|---|---|---|---|
+| mistral-7b | 0 | 0 | 0 | 0 | 0 | 117440512 | 219 | 8489271296 | over-cap scratch route |
+| llama31-8b | 0 | 0 | 0 | 0 | 0 | 117440512 | 219 | 8489271296 | over-cap scratch route |
+| phi4-mini | 125 | 0 | 0 | 125 | 6272581632 | 0 | 0 | 6272581632 | counter-verified; NEUTRAL under the lane-derived 5.454 ms band, not the operator +/- 5 percent rule |
+| gemma-4-e4b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | cache counters do not instrument this route on either build |
+| nemotron-e4b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | cache counters do not instrument this route on either build |
+| qwen35-4b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | cache counters do not instrument this route on either build |
+| llama32-3b | 191 | 0 | 0 | 191 | 5448400896 | 0 | 0 | 5448400896 | counter-verified; fix inert on this face |
+
+Cold-rep context: mistral-7b and llama31-8b have inserts=138, evictions=138, and scratch_uses=81; phi4-mini has inserts=125; llama32-3b has inserts=191. These cold values are not included in the steady table.
+
+## 6. Memory proof
+
+- mistral-7b: measured peak_after_bytes 15,412,675,584 B to 15,277,097,984 B; cache_peak 8,707,375,104 B to 8,489,271,296 B (-218,103,808 B); resident_entries=0 and resident_bytes=0; scratch_pool_bytes=117,440,512 B and scratch_uses=81 cold to 219 steady per rep; packed model bytes=4,077,395,968 B (G5). The two-rep death is mistral-7b board process 2 (rc=2, complete=false), so a max-to-max comparison is not admissible on this face.
+- llama31-8b: both known-good processes ran 10 reps with rc=0; known-good process 1 printed malloc_failures=1 and process 2 printed 0. The fixed processes both printed malloc_failures=0. Per-process peak_after_bytes maxima are known-good 16,539,620,352 B and 16,290,059,200 B, fixed 14,520,094,208 B in both processes. The floor-to-floor reduction is 1,769,964,992 B; the max-to-max reduction is 2,019,526,144 B, or 2.02 GB decimal = 1.88 GiB. The max-to-max figure includes the known-good process-to-process spread of 249,561,152 B. The top-peak known-good process still printed 556,362,752 B of headroom, so headroom-full is a story; the measured crash signal is malloc_failures, with known-good llama31 process 1=1 and mistral board process 2=6 versus fixed 0 in all four processes. The two-rep death is mistral-7b board process 2 (rc=2, complete=false), not a llama31 process. cache_peak 8,707,375,104 B to 8,489,271,296 B (-218,103,808 B); resident_entries=0 and resident_bytes=0; scratch_pool_bytes=117,440,512 B and scratch_uses=81 cold to 219 steady per rep; packed model bytes=4,517,404,672 B (G5).
+- phi4-mini: fixed build prints resident_entries=125, resident_bytes=6,272,581,632 B, scratch_uses=0, scratch_pool_bytes=0, with byte-identical cache_peak=6,272,581,632 B to the known-good arm; packed model bytes=4,075,960,320 B (G5). The fix is provably inert on this face: both builds print identical residency and scratch counters.
+- gemma-4-e4b, nemotron-e4b, and qwen35-4b: cache counters do not instrument this route on either build. The known-good and fixed raws both print cache_peak=0, hits=0, inserts=0; verified in evidence/p13-1218/r70-board-battery/attempt1/ and evidence/p13-1218/r73b-board-equivalent/attempt1/ (wheels adecf60f and 713b00eb; same-source different-build evidence, not counter proof of the fix).
+- llama32-3b: cold inserts=191; steady hits=191, inserts=0, evictions=0, resident_entries=191, resident_bytes=5,448,400,896 B, scratch_pool_bytes=0, scratch_uses=0, cache_peak=5,448,400,896 B (R77; counter-verified and inert on this face).
+
+## 7. Identity digest triples
+
+- mistral-7b: one-token=48af26beb80f0b14; full stream=1f9c64a3064d39df; logits=99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64; board=candidate (G5).
+- llama31-8b: one-token=6ae9e4d22c4670b9; full stream=96a3c4857b25f1d2; logits=61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5; board=candidate (G5).
+- phi4-mini: one-token=3cb65cad26f0a517; full stream=adc48af7fc0a03dc; logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4; board=candidate (G5 and R79).
+- gemma-4-e4b: one-token=ad57366865126e55 (R77 candidate and board-equivalent); full stream=983936ba9bae06ec; logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe; board-equivalent=R73B, candidate R77 output gate disabled, full stream and logits carried from the board-equivalent bank rather than re-measured.
+- nemotron-e4b: one-token=ad57366865126e55 (R77 candidate and board-equivalent); full stream=983936ba9bae06ec; logits=c5d04a6cbd603b16c84a72487ccb94503f43eaacbd262d7e972e3c7b7b840ecd; board-equivalent=R73B, candidate R77 output gate disabled, full stream and logits carried from the board-equivalent bank rather than re-measured.
+- qwen35-4b: one-token=fde7e47b93799b62 (R77 candidate and board-equivalent); full stream=692de18e769cf318; logits=64507d17e818d1e05ece675e2e32131e77a2b95d5fa235f70d904b8ba7bcf02c; board-equivalent=R73B, candidate R77 output gate disabled, full stream and logits carried from the board-equivalent bank rather than re-measured.
+- llama32-3b: one-token=6ae9e4d22c4670b9 (R77 candidate and board-equivalent); full stream=203d43225919e3bd; logits=13ac2147159dddcd74f985e862e83d409b6cf29cc7d0c2fb5be7600f2ac7c278; board-equivalent=R73B, candidate R77 output gate disabled, full stream and logits carried from the board-equivalent bank rather than re-measured.
+
+## 8. Artefact summaries
+
+- evidence/p13-1218/r72-g5-attempt2/: 80 files; raw G5 arms, pair checks, analyzer, and manifests; supports the mistral, llama31, and phi4 improvement, memory, and identity rows; post-scrub active manifest 723942cf5310c032c3375e49bfe01e33 with pre-scrub digests in SCRUB-PRE.md.
+- evidence/p13-1218/r77-attempt1/: 62 files; raw fits-face battery, shape control, analyzer, and manifests; supports the four fits-face rows and route counters; post-scrub active manifest c42ccde014b5f6ef327b525bb252949e with pre-scrub digests in SCRUB-PRE.md.
+- evidence/p13-1218/r76-zero-card/: 6 files; pricing read and ranked candidates; supports the UNMEASURED additivity statement; post-scrub active manifest 3118ba7566edf479f721f6ad118a92cf.
+- evidence/p13-1218/r79-attempt1/: 47 files; R79 build logs, dry runs, four measured arms, state print, analyzer, stop/resume conflict record, and manifests; supports the separate R79 candidate read and its struck speed sentence; post-scrub active manifest 03c2e512d238850c6914a783bcb00c96 with pre-scrub digests in SCRUB-PRE.md.
+- evidence/p13-1218/r80-attempt1/: 93 files; two contested R80 sessions, raw attempt-two runs, original overwrite records, corrected session metadata, analyzer, launcher, and manifests; supports no speed sentence; post-scrub active manifest c018a29b7f66da6befde410c03eea478 with pre-scrub digests in SCRUB-PRE.md.
+- evidence/p13-1218/r82-zero-card/: 4 files; zero-card source read, price arithmetic, and Cloudy's three-way R82 ruling corrections; supports the registered R83 discriminating test and standing instrument rule; post-scrub active manifest f4ba617319d46320deb5beba071239d0.
+- evidence/p13-1218/r84-profiler-mechanism/: 4 files; file-only profiler inventory and mechanism-2 design arithmetic; supports Cloudy's R84 order with no card, build, or rate claim; post-scrub active manifest a59f0915ce98870146024d4c66f6ad56.
+- evidence/p13-1218/r83-attempt1/: 32 files; per-run logs, rc files, results JSON, raw outputs, both trace sets, provenance, driver and launcher snapshots, and manifests; supports the R83 record-defect correction; FILE-COUNT.txt records the tip count; post-scrub active manifest cd5f94ea950bb4594a0d6725e24b4dcb.
+- evidence/p13-1218/r85-kernel-adjudication/: 5 files; zero-card kernel-family and matmul-rate adjudication; supports the pending R85 read without changing its verdict; post-scrub active manifest b452cbade4933c611d24822f9cfc159e.
+- evidence/p13-1218/copes-4170/: 5 files; reproducible zero-card R86 re-analysis, matched-position corrections, R85 provenance stamps, and machine-time ledger; supports Cloudy COPES-CHECK 4170 with no card or build; post-scrub active manifest f3bc317c8b1052a08f8ce037add39f3f.
+- evidence/p13-1218/r72-pr/crash-populations.md: per-bank rc-file populations and separate malloc-signal counts; supports the R81 crash correction without the legacy aggregate.
+- evidence/p13-1218/r72-pr/r81-file-list-verification.md: per-changed-file git ls-files counts and numstat lists for the R81 correction and restamp commits; supports file-list verification without a prose-only claim.
+- evidence/p13-1218/cope-1220j.md: independent audit card for the R81 packet corrections.
+- evidence/p13-1218/r78-addendum/: 6 files; identifier triage and the intentional wrap-failure dry case; supports the addendum corrections; post-scrub active manifest b1b1092280cff0132bb32415a589604e.
+- evidence/p13-1218/r73b-board-equivalent/: 72 files; board-source-equivalent identity records; supports the labeled board-equivalent triples for the four fits faces; post-scrub active manifest ff04d663fe8ecec422afea57dd1c5834.
+- evidence/p13-1218/r73c-paired-session/: 77 files; paired board and rollback records; supports the known-good death disclosure and llama32 identity context; post-scrub active manifest a065de7341fedb29089714bd85db65e5.
+
+- evidence/p13-1218/r87-attempt1/: 44 files; corrected FIX/REFERENCE profiled bank with original artifacts, exact kernel-name table, and machine-time record; supports Cloudy's R87 ruling.
+- evidence/p13-1218/r88-zero-card/: 6 files; zero-card attention source read with the per-pass rate correction and lead-only mechanism; supports R88.
+- evidence/p13-1218/r89-attempt1/: 35 files; first no-build A/B, R89_PARTIAL, with original metadata preserved.
+- evidence/p13-1218/r89-attempt2/: 38 files; corrected no-build A/B, R89_DIGEST_MOVED, shape and profiler gates PASS, no speed sentence, build question OPEN.
+- evidence/p13-1218/r92-zero-card/: 6 files; zero-card reference launch-config, WMMA launcher reconciliation, corrected causal-work basis, and register-resident S/P candidate budget; supports R92 with no build, no percentage, and no wall sentence.
+
+R79 is a separate candidate branch and is not a product row in this PR. Cloudy accepted its capability and struck its speed sentence. R80 ended R80_CONTESTED after the permitted repeat, so no R79 or R80 speed sentence enters the improvement table.
+
+## 9A. R91 addendum - COPES-CHECK 4171
+
+- Attention adjudication: OUTCOME_A_MASKED is confirmed; R89 attempt 2 remains NO FASTER EXISTING ATTENTION PATH. On the causal-work basis, WMMA 38.2 ms/pass = 4.92 TFLOP/s versus reference prefill 3.5688 ms/pass = 52.69 TFLOP/s, a 10.7x gap. The 34.63 ms/pass ceiling is against the 27.557733 ms requirement (154.780886 - 127.223153; wheel 6552c32444b5a7a4edced958511af1e9). The 62.447 ms measured-reference comparison remains context. For parity against the frozen pin, 154.780886 - 101.7785 = 53.0024 ms; live-session reference readings of 89.30-111.45 ms are CONTEXT ONLY, and the frozen pin is unchanged. The old 21.95 ms requirement, 41.72 ms/pass fix average, 9.45 ms/pass mixed reference label, and 1.85 full-square flash_opt rate are superseded.
+- Coverage replacement: 25,318/26,825 fix rows and 12,784/12,855 reference rows share one queue/stream pair; complete-prefill busy/span is 116.885/124.5 = 93.88 percent. The 154.78 ms wall versus 124.5 ms in-pass span is the conversion limit.
+- Scope declaration: the branch ships four non-evidence files (the WMMA candidate, the quantized kernel fix, the format-check tool, and the record row), 678 files total at the final read, and 0 patch files. The non-evidence paths are flash_attention_wmma.hip, qmm.hip, scripts/line_wrap_check.py, and GATE-CHANGELOG.md; the verified 602-file read and R92/R93/R94 scope records are preserved in evidence/p13-1218/r93-scope.json and evidence/p13-1218/r94-scope.json.
+- Identifier scan: the class-only register is evidence/p13-1218/r91-identifier-families.txt, the environment-driven scanner is evidence/p13-1218/r93-identifier-scan.py, and results are evidence/p13-1218/r91-identifier-scan.json. Direct actionable occurrences=0; register self-reference direct=0 and constructed=0; constructed counted-not-actionable instances in copes_4170_analyze.py=3 (operator-name, operator-home-path, and guest-models-path classes; 2 unique lines). Expected peer and upstream counts are reported in the JSON without printing a literal pattern set in the register.
+- Detector and wrap: the digest-row exemption is exactly 32-64 hex characters + two spaces + a path, nothing wider. Prose wrap fires with rc=1, clean prose and digest rows pass, and the shipped dry case still fails with rc=1. Final PR-body and changed-document wrap hits=0.
+
+## 9B. R94 paired result
+
+- Build and occupancy: candidate head `d4428f7d9473a36ad9015d6aa018ed0bcfb541ca`, wheel MD5 `23039c8fa8777db8ec83763fef442fc0`; launcher requested 32,768 B; measured occupancy current=1/new=2; built VGPR current=159/candidate=164.
+- Paired session: four profiled phi4-mini runs alternated current/candidate in one 23 s session, with ten steady reps per arm. All profiler gates passed. Attention GPU time is banked by kernel name in `evidence/p13-1218/r94-attempt1/r94-results.json`; no wall subtraction or speed claim is made.
+- Semantics finding: every profiled arm produced logits digest `4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7`, not the banked `db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4`. Status is `R94_SEMANTICS_FINDING`; no speed claim, merge, decode, answer-key, vLLM, or anchor change.
+- Identifier triage: true constructed identifiers=15 lines in 15 files; concatenation false positives=20 nested home-path lines in 19 files; counted-not-actionable=3 instances in 2 lines. Evidence: `evidence/p13-1218/r94-identifier-triage.json`.
+- Raw bank and scope: `evidence/p13-1218/r94-attempt1/` and `evidence/p13-1218/r94-scope.json`.
+
+## 9. Check lines
+
+- Open PR count at live API read: 1 (PR #14; GitHub API).
+- Leak counts at the final tip: tree hostnames=0, tailnet=0, operator=0, guest=0, personal-domain=0, personal-email=0, box-name lane=0, box-name upstream=1; private-LAN upstream=5 occurrences in 3 files; agent-family-1=1503 occurrences in 441 files (expected peer references); agent-family-2=2 occurrences in 2 prose files; agent path occurrences=0; constructed operator triage=true constructed identifiers=15 lines in 15 files; concatenation false positives=20 nested home-path lines in 19 files; counted-not-actionable=3 instances in 2 lines. Counts only; no pattern list is reproduced here.
+- Wrap count: 0 hits in the PR body and changed markdown documents at the final tree. The digest-row exemption is exactly 32-64 hex characters + two spaces + a path, nothing wider. Digest-row dry cases pass, and the intentional hand-wrapped dry case still fails with 1 expected hit in evidence/p13-1218/r78-addendum/.
+- Format gate at the final working tree: `pre-commit run --all-files` returned PASS; `check yaml...............................................................Passed`, `clang-format.............................................................Passed`, `black....................................................................Passed`, `isort....................................................................Passed`, and `cmake-format.............................................................Passed`. The first run reformatted the R94 analyzer, triage, and occupancy-probe files; the final rerun passed all hooks.
+- Live CI at API read for head 74932543252c10cec0c5be3ed85ca226139cd98f: PR #14 is open; GitHub check-run verdict PASS (5 success, 4 skipped; gh pr checks rc=0). The status API remains pending with no status contexts; checks must be green before merge.
+- R80/R81/R82/R83/R84/R85/COPES-CHECK 4170 status: R80 is CONTESTED twice with no speed sentence or third attempt; R86 is a POST-HOC zero-card re-analysis that preserves that verdict and publishes both required gain bases. All eight R81 packet corrections are applied and file-list verification is banked; R82 is banked as a zero-card source read with Cloudy's ruling corrections and no build or GPU run. R83 is VOID as a discriminator and accepted as one negative; its 32-file raw attempt directory is now banked. R84 is banked as a zero-card file-only profiler and mechanism-2 read with no card, build, PR, decode, answer-key, or vLLM change. R85 provenance stamps are banked for Cloudy's pending read. COPES-CHECK 4170 corrections are file-only. R87/R88/R89 are banked as described above. PR #14 is open on base gdn-fused; merge remains withheld until every face is at or above 80 percent prefill, then cope check go. R92 is a zero-card paper read with no build; R93 applies the PR-body and identifier-register corrections on the same branch.
+- Card time: R77 ran 10 measured arms plus 5 dry preflight arms from 2026-12-20T07:15:44Z to 2026-12-20T07:16:42Z; the 58 s session window and logged elapsed field agree. R79 build windows were 7 s and 179 s. Its board session ran 2026-12-20T07:38:04Z to 2026-12-20T07:38:24Z with 2 measured arms: the OS window is 20 s while the logged timed-loop elapsed field is 220 s. The candidate-only resume ran 2026-12-20T07:38:49Z to 2026-12-20T07:39:01Z with 2 measured arms: the OS window is 12 s while the logged timed-loop elapsed field is 257 s. R80 attempt 1 ran 2026-12-20T08:01:34Z to 2026-12-20T08:02:40Z with 12 measured arms and attempt 2 ran 2026-12-20T08:02:40Z to 2026-12-20T08:03:46Z with 12 measured arms; each has a 66 s session window and machine_time_s=66, totaling 132 s, with conflict=0. Both R80 sessions are CONTESTED and no speed sentence is approved. R83 ran 2026-12-20T08:26:40Z to 2026-12-20T08:27:02Z with 2 measured arms and 2 dry arms; its 22 s session window and machine_time_s=22 agree, and the launcher-head-mismatch abort is preserved separately. R82 is a zero-card source read with no build or GPU run. The full per-session ledger is in evidence/p13-1218/copes-4170/.

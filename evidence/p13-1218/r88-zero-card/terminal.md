@@ -1,3 +1,4 @@
+R97 MATRIX PARITY CORRECTION: the former ours 67.72 versus reference 66.01 level line compared mixed populations. Reference = 60.7487212 ms prefill mul_mat_q + 5.2581838 ms one-token decode matvec = 66.006905 ms mixed. Like-for-like prefill matrix work is FIX ~6-7 ms slower, not level. The tracked FIX re-read is 67.722449417 ms versus reference prefill 60.748721200 ms. Raw exact-kernel rows are unchanged.
 COPES-CHECK 4171 SUPERSESSION: the derived cells in this file are corrected by evidence/p13-1218/copes-4171/apply_corrections.py; prior values are preserved in pre_4171 keys. Current requirement=27.557733 ms on fix wheel 6552c32444b5a7a4edced958511af1e9; steady prefill=38.2 ms/pass; reference PREFILL=3.5688 ms/pass; ceiling=34.63 ms/pass.
 # R88 zero-card attention adjudication
 

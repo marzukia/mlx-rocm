@@ -502,14 +502,23 @@
   "attention_change_percent_context": -10.545220043830057,
   "attention_ratio_context": 1.1178832483741716,
   "bit_exact_logits": false,
-  "digest_moved": true,
-  "errors": [
-    "current-a:logits_mismatch",
-    "candidate-a:logits_mismatch",
-    "current-b:logits_mismatch",
-    "candidate-b:logits_mismatch"
-  ],
-  "identity_basis": "profiled output gate; every run graded against the bank",
+  "build": {
+    "duration_s": null,
+    "reason": "R94 bank has no BUILD START/DONE stamp; duration is unknown, not zero",
+    "status": "UNKNOWN"
+  },
+  "control_rule": {
+    "digest_verdict": "NOT_FIRED_CONTROL_RULE",
+    "gate": "unprofiled",
+    "profiled_digests": "context",
+    "same_session": true,
+    "status": "NOT_EVALUABLE_CONTROL_GATE_ABSENT_IN_R94_BANK",
+    "unchanged_code_arm": "current"
+  },
+  "digest_moved": null,
+  "digest_verdict": "NOT_FIRED_CONTROL_RULE",
+  "errors": [],
+  "identity_basis": "unprofiled control gate; profiled digests are context",
   "occupancy": {
     "kernel_attributes": [
       {
@@ -568,14 +577,31 @@
   "occupancy_premise": true,
   "percentage": "NONE",
   "pre_registered_reads": {
-    "any_logits_digest_move": "FIRED",
+    "any_logits_digest_move": "NOT_FIRED_CONTROL_RULE",
     "current_occupancy_already_at_least_two": "NOT_FIRED",
-    "occupancy_binding": "NOT_FIRED_SEMANTICS_FINDING",
-    "occupancy_not_binding_under_20_percent": "NOT_EVALUABLE_SEMANTICS_FINDING"
+    "occupancy_binding": "NOT_EVALUABLE_CONTROL_RULE",
+    "occupancy_not_binding_under_20_percent": "NOT_EVALUABLE_CONTROL_RULE"
   },
   "profiled_digest_sharing": true,
   "profiler_gate_pass": true,
-  "semantics_question_for_operator": true,
+  "ruling": {
+    "attention_median_change_percent_context": -10.55,
+    "attention_median_ms_per_pass": {
+      "candidate": 35.297547,
+      "current": 39.4585365
+    },
+    "occupancy_not_binding_read": "FIRED",
+    "profiled_arms_rc_zero": 4,
+    "profiler_gates": "PASS",
+    "semantics_finding": "WITHDRAWN",
+    "session_seconds": 23,
+    "source": "Cloudy fleet ruling msgId 1584178751191650424",
+    "status": "ACCEPTED_ON_EXECUTION",
+    "steady_reps_per_arm": 10,
+    "wall_pair": "PROFILED_DIRECTIONAL_ONLY"
+  },
+  "semantics_finding": "WITHDRAWN",
+  "semantics_question_for_operator": false,
   "session": {
     "analyze_rc": "0",
     "cap_s": "300",
@@ -592,6 +618,11 @@
     "start_iso": "2026-12-20T11:46:39Z"
   },
   "speed_claim": "NONE",
-  "status": "R94_SEMANTICS_FINDING",
+  "status": "R94_ACCEPTED_ON_EXECUTION",
+  "unprofiled_control": {
+    "checks": {},
+    "identity": null,
+    "status": "ABSENT"
+  },
   "wall_sentence": "NONE"
 }

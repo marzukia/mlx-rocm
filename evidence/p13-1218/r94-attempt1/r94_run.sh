@@ -85,6 +85,46 @@ write_env() {
 }
 log "R94-SESSION-START iso=$START_ISO epoch=$START_EPOCH cap_s=$CAP_S arms=current,candidate order=current-a,candidate-a,current-b,candidate-b reps=6 cold_excluded=1"
 write_env
+run_unprofiled_control() {
+  local run_name=control-unprofiled remaining out start_iso start_epoch shell_start rc done_iso done_epoch os_elapsed shell_elapsed machine_time conflict
+  remaining=$((CAP_S - ($(date +%s) - START_EPOCH)))
+  if test "$remaining" -le 0; then
+    log "R94-CAP-STOP run=$run_name remaining_s=$remaining"
+    FAILED=1
+    return 124
+  fi
+  out="$A/raw/$run_name"
+  mkdir -p "$out"
+  start_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  start_epoch=$(date +%s)
+  shell_start=$SECONDS
+  log "R94-CONTROL-START run=$run_name arm=current mode=unprofiled iso=$start_iso epoch=$start_epoch wheel_md5=$CURRENT_MD5"
+  (
+    cd "$CURRENT_REPO" || exit 1
+    env PYTHONPATH="$CURRENT_PYROOT" R89_PYROOT="$CURRENT_PYROOT" R70_REPO="$CURRENT_REPO" R70_EXPECTED_SO_MD5="$CURRENT_MD5" R70_BINARY_SOURCE="R94_${run_name}" R70_REQUIRE_RESIDENCY=1 R70_REPS=1 R70_OUTPUT_GATE=1 \
+      timeout "$remaining" "$V" "$PROBE" phi4-mini "$MODEL" "$out" unprofiled
+  ) >"$A/logs/$run_name.log" 2>&1
+  rc=$?
+  printf '%s\n' "$rc" >"$A/results/$run_name.rc"
+  if test -f "$out/phi4-mini-unprofiled.json"; then
+    cp "$out/phi4-mini-unprofiled.json" "$A/results/$run_name.json"
+  fi
+  done_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  done_epoch=$(date +%s)
+  os_elapsed=$((done_epoch - start_epoch))
+  shell_elapsed=$((SECONDS - shell_start))
+  machine_time=$os_elapsed
+  if test "$shell_elapsed" -gt "$machine_time"; then machine_time=$shell_elapsed; fi
+  conflict=0
+  if test "$os_elapsed" -ne "$shell_elapsed"; then conflict=1; fi
+  {
+    printf 'start_iso=%s\nstart_epoch=%s\ndone_iso=%s\ndone_epoch=%s\n' "$start_iso" "$start_epoch" "$done_iso" "$done_epoch"
+    printf 'elapsed_s=%s\nos_elapsed_s=%s\nshell_elapsed_s=%s\nmachine_time_s=%s\nconflict=%s\nrc=%s\n' "$os_elapsed" "$os_elapsed" "$shell_elapsed" "$machine_time" "$conflict" "$rc"
+  } >"$A/results/$run_name.env"
+  log "R94-CONTROL-DONE run=$run_name arm=current mode=unprofiled iso=$done_iso epoch=$done_epoch rc=$rc machine_time_s=$machine_time conflict=$conflict"
+  if test "$rc" -ne 0; then FAILED=1; fi
+  return 0
+}
 run_arm() {
   local run_name=$1 arm=$2 pyroot=$3 repo=$4 expected_md5=$5
   local remaining out trace start_iso start_epoch shell_start rc done_iso done_epoch os_elapsed shell_elapsed machine_time conflict
@@ -128,6 +168,7 @@ run_arm() {
   if test "$rc" -ne 0; then FAILED=1; fi
   return 0
 }
+run_unprofiled_control
 run_arm current-a current "$CURRENT_PYROOT" "$CURRENT_REPO" "$CURRENT_MD5"
 run_arm candidate-a candidate "$CANDIDATE_PYROOT" "$CANDIDATE_REPO" "$CANDIDATE_MD5"
 run_arm current-b current "$CURRENT_PYROOT" "$CURRENT_REPO" "$CURRENT_MD5"

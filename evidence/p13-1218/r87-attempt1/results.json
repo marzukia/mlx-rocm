@@ -82,6 +82,20 @@
     "status": "PASS"
   },
   "fix_table_void_normalisation": true,
+  "matrix_parity_correction": {
+    "decompositions": {
+      "fix": "prefill Cijk matrix only; no decode matvec added",
+      "reference": "60.7487212 ms prefill mul_mat_q + 5.2581838 ms one-token decode mul_mat_vec_q = 66.006905 ms mixed"
+    },
+    "fix_prefill_cijk_ms_per_pass": 67.72244941666668,
+    "history": "pre-r97/ preserves the prior derived cells; raw trace rows are unchanged",
+    "like_for_like": "Cloudy's ruling range is ours ~66.5-67.4 ms versus reference 60.7487 ms, about 6-7 ms slower; the tracked R87 re-read is 67.722449417 versus 60.748721200 ms.",
+    "reference_mixed_total_ms_per_pass": 66.00690499999986,
+    "reference_one_token_decode_matvec_ms_per_pass": 5.258183799999999,
+    "reference_prefill_mul_mat_q_ms_per_pass": 60.74872119999986,
+    "status": "R97_FILE_ONLY_MATRIX_PARITY_CORRECTION",
+    "verdict": "FIX_IS_APPROX_6_TO_7_MS_SLOWER_ON_PREFILL_MATRIX_WORK_NOT_LEVEL"
+  },
   "partition_withheld": false,
   "pre_4171_correction": {
     "attention_target_one": true,
