@@ -1,6 +1,8 @@
 # r43-arbiter tracked-copy manifest
 
-# Content-only scrub; raw remote witnesses remain on neon.
+
+
+
 
 c8c3ce0bc511670a824c0b28237358d8  analysis.json
 
@@ -36,4 +38,4 @@ ddd24ed0d5d27b71eb346c9069353e9a  r43_f64_probe.py
 
 5d07a07f623355820ca9a8d8c43968bb  source-read.md
 
-bf95ccfe849ef62aa3897cfa270dc7a7  terminal.md
+4fdbe661d075b8f069c9a856104e378f  terminal.md

@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-9eb95232249658ca94e3c2734635d2b8  ./MANIFEST.md
+0abb0e3429a7c728143c15495e04f83a  ./MANIFEST.md
 
 0e11bc0c9b895c3d5f77882fe79fcdd6  ./analysis.json
 
@@ -53,6 +53,8 @@ b522839740577c778fef77b9282fd89a  ./attempt4/session.log
 26e1520908511f3bb371212fe5558f8d  ./bad-search/bad-search.log
 
 86af625ec77e6043676a61364358021a  ./bad-search/r53_bad_search.py
+
+5a4a04ff50ab6ba22020dc3bb52fa3db  ./cloudy-acceptance.md
 
 8ae2755aeb799947d0b0a36c34816071  ./drivers/driver-attempt2.log
 

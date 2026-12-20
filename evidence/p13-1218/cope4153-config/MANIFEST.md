@@ -1,8 +1,10 @@
 # cope4153-config tracked-copy manifest
 
-# Content-only scrub; raw source artifacts remain on the lane box.
 
-e64bf9c5b13aaf7f60e8ce18cc5caf23  corrections.md
+
+
+
+6e409b4ddbcc13469608967972c4eed4  corrections.md
 
 5daf74a36ee4bc6c0b74e94aa0782a03  metadata/phi4-README.md
 

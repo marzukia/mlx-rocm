@@ -1,12 +1,14 @@
 # r45-diagnostics tracked-copy manifest
 
-# Content-only scrub; raw remote witnesses remain on the lane box.
+
+
+
 
 24e53a128e0f5f29c90182f7cc7029c0  diagnostic-analysis.json
 
 d088000930ecbf5fe8af1039f2fd6e58  m419-algorithm-read.md
 
-003d83adfae0f1a6c6d1ced74f3052a4  op-card.md
+5b1a7a4204e1ef1fa119142fb3b47bed  op-card.md
 
 176981422c3aac083cb036104eaa947c  production-evidence.json
 

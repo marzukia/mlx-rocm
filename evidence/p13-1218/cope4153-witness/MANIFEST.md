@@ -1,6 +1,8 @@
 # cope4153-witness tracked-copy manifest
 
-# Content-only scrub; raw source artifacts remain on the lane box.
+
+
+
 
 78881cc2d9c41fbf2a68dd72c1dd8b29  analysis.json
 
@@ -94,4 +96,4 @@ cd4d6237b05105102c8d95de687cb9ee  original-f64/result.json
 
 726ef4af4b44f2a472da9342072f333f  scripts/r43_f64_probe_original.py
 
-befbe98bfcc57e8342660c23dac9134d  terminal.md
+50b84d45a9e8b1c12f508493e3390556  terminal.md

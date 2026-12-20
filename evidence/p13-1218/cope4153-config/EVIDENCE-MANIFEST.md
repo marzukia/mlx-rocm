@@ -1,8 +1,8 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-8f7a4b5e2862555b6f9217bb8d62fbaf  ./MANIFEST.md
+e1f084be35807921e205b5816bf64d2e  ./MANIFEST.md
 
-e64bf9c5b13aaf7f60e8ce18cc5caf23  ./corrections.md
+6e409b4ddbcc13469608967972c4eed4  ./corrections.md
 
 5daf74a36ee4bc6c0b74e94aa0782a03  ./metadata/phi4-README.md
 

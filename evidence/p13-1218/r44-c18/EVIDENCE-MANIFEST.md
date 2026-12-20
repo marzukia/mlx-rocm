@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-1d508da75c4b282c719766c2b9f83001  ./MANIFEST.md
+1b7e10e57b245f3ad8a939b1a4a5248a  ./MANIFEST.md
 
 595a5401b327855204d55195ba98fa33  ./analysis.json
 
@@ -70,7 +70,7 @@ df2fa410509353ecf754eeba29f9ea86  ./r44_pipe_cold_probe.py
 
 b88de16606d2850c69686e5d4268c899  ./run-ledger.json
 
-e220a333a4fbe01fef8c198db07f8ebc  ./terminal.md
+03aba802d7f701800549d5043bd82f85  ./terminal.md
 
 8c059357681f844a9f91b37cd28ffa1b  ./wmma-arm420-rep0.json
 

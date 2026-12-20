@@ -1,6 +1,8 @@
 # r53-witness-guard tracked-copy manifest
 
-# Content-only scrub; raw source artifacts remain on the lane box.
+
+
+
 
 0e11bc0c9b895c3d5f77882fe79fcdd6  analysis.json
 
@@ -53,6 +55,8 @@ b522839740577c778fef77b9282fd89a  attempt4/session.log
 26e1520908511f3bb371212fe5558f8d  bad-search/bad-search.log
 
 86af625ec77e6043676a61364358021a  bad-search/r53_bad_search.py
+
+5a4a04ff50ab6ba22020dc3bb52fa3db  cloudy-acceptance.md
 
 8ae2755aeb799947d0b0a36c34816071  drivers/driver-attempt2.log
 

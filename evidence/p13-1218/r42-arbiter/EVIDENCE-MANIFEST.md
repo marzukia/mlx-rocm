@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-546b9f20c2fe5728d0c93cb7ee2365d5  ./MANIFEST.md
+c24b7166de39eba3e9540167948a52c9  ./MANIFEST.md
 
 05862ac47f8e6497b7bfe48918ea3546  ./analysis.json
 
@@ -68,4 +68,4 @@ c131ac7b45fd22f922235aa430752783  ./r42_arbiter_instrumented.py
 
 b159c0b730418608b04da903f701f095  ./run-ledger.json
 
-2049b081f67e263aed1a75c32abd693f  ./terminal.md
+bd44c6f47cf3a5387e1c2af5d015f0d0  ./terminal.md

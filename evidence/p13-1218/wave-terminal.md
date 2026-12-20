@@ -239,6 +239,12 @@
 - The 19-rep bank has median 328.681010985747 ms, mean 336.88983941254645 ms, and 17/19 reps slower than the line. The current median differs by 0.3394881782045944% in a different job form. No direct speed ratio, engine change, board, PR, or merge. Scopes 0. Top manifest: doer-verified 1944 entries; final md5sum verification is recorded after this commit. Tree leak scope: TREE_LEAK_SCAN_PENDING.
 
 
+## R54 / R54b diagnostic terminal
+
+- R54 attempt 1 stopped after 11 seconds with INSTRUMENT_FINDING and no partition. Phi4 unprofiled steady n=9 median 154.69810809008777 ms, delta -0.5223919099122156 ms versus 155.2205 ms, within the 5.45 ms band with warm path PASS. Mistral rep 1 failed with `RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)`; the profiler arms were not run. The original and corrected offline reports are banked; no GPU attempt was rerun.
+- R54b CPU-only completed rc=0 on production wheel `7f741814096164ab1883328c11882965`. The llama31 packed uint32 table has float16 scales, 4 bits, group size 64, affine mode. It changed 102843547 of 525336576 elements; max_abs_change=0.000244140625 and max_relative_change=0.0038910505836575876. Eight hex samples are banked. The pre-registered changed>0 read fired: `ZERO_IS_SPECIFIC_TO_8_BIT_BF16_COMBINATION_AND_PHI4_CHECKPOINT_PATH_IS_NAMED_PROVENANCE_ITEM`. No speed sentence, anchor percentage, PR, answer-key change, or engine change. Scopes 0.
+
+
 ## COPE 4153 audit card lane record
 
 - cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4087 tracked and unignored files; cloudy-verified not claimed.

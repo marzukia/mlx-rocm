@@ -1,6 +1,8 @@
 # r44-c18 tracked-copy manifest
 
-# Content-only scrub; raw remote witnesses remain on neon.
+
+
+
 
 595a5401b327855204d55195ba98fa33  analysis.json
 
@@ -70,7 +72,7 @@ df2fa410509353ecf754eeba29f9ea86  r44_pipe_cold_probe.py
 
 b88de16606d2850c69686e5d4268c899  run-ledger.json
 
-e220a333a4fbe01fef8c198db07f8ebc  terminal.md
+03aba802d7f701800549d5043bd82f85  terminal.md
 
 8c059357681f844a9f91b37cd28ffa1b  wmma-arm420-rep0.json
 
