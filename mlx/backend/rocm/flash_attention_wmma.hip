@@ -656,12 +656,30 @@ bool supports_sdpa_flash_wmma(
   return (D == 64 || D == 128 || D == 256);
 }
 
+int sdpa_flash_wmma_block_m() {
+  static const int block_m = []() {
+    const char* raw = std::getenv("MLX_ROCM_WMMA_BLOCK_M");
+    if (raw == nullptr || *raw == '\0') {
+      std::fprintf(stderr, "[wmma-config] block_m=64\n");
+      return 64;
+    }
+    char* end = nullptr;
+    long value = std::strtol(raw, &end, 10);
+    if (end == raw || *end != '\0' || (value != 32 && value != 64)) {
+      return 64;
+    }
+    std::fprintf(stderr, "[wmma-config] block_m=%ld\n", value);
+    return static_cast<int>(value);
+  }();
+  return block_m;
+}
+
 // Shared-memory (LDS) bytes the WMMA flash kernel needs for a given head dim.
 // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
 // the footprint is capped at the D=128 layout regardless of D. Callers compare
 // this against the running device's LDS budget before selecting the kernel.
-int sdpa_flash_wmma_smem(int D) {
-  constexpr int BM = 64, BN = 64;
+int sdpa_flash_wmma_smem(int D, int BM) {
+  constexpr int BN = 64;
   const int DW = (D < 128) ? D : 128;
   // Layout: m[BM] l[BM] | Q[BM,DW+4] | KV[BN,DW+4] | S[BM,BN+4] | K2[32,DW+4] | wave_scale[BM]
   // wave_scale is dynamic (not static __shared__) so it is accounted here.
@@ -710,7 +728,8 @@ void sdpa_flash_wmma(
   p.LSE_strides[1] = qL;
   p.LSE_strides[2] = 1;
 
-  constexpr int BM = 64, BN = 64;
+  constexpr int BN = 64;
+  const int BM = sdpa_flash_wmma_block_m();
   constexpr int WT = 16;
   dim3 grid(H, (qL + BM - 1) / BM, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
@@ -719,7 +738,7 @@ void sdpa_flash_wmma(
   dim3 block((BM / WT) * d.warp_size());
 
   // Shared memory: m/l + Q + KV + S, with Q/KV sized to one DW-wide slice.
-  int smem = sdpa_flash_wmma_smem(D);
+  int smem = sdpa_flash_wmma_smem(D, BM);
 
   enc.set_input_array(q);
   enc.set_input_array(k);
@@ -746,11 +765,19 @@ void sdpa_flash_wmma(
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
     constexpr int DD = decltype(dim_tag)::value;
-    enc.add_kernel_node_ex(
-        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
-        grid, block, static_cast<uint32_t>(smem),
-        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
+    auto launch_tile = [&](auto tile_tag) {
+      constexpr int TILE_M = decltype(tile_tag)::value;
+      enc.add_kernel_node_ex(
+          &rocm::kernel_sdpa_flash_wmma<DT, C, DD, TILE_M, BN>,
+          grid, block, static_cast<uint32_t>(smem),
+          gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+          gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
+    };
+    if (BM == 32) {
+      launch_tile(std::integral_constant<int, 32>());
+    } else {
+      launch_tile(std::integral_constant<int, 64>());
+    }
   };
 
   auto dispatch_dim = [&](auto tt, auto ct) {

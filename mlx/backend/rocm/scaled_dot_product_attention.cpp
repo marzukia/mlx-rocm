@@ -39,7 +39,8 @@ bool supports_sdpa_flash_wmma(
     bool output_logsumexp);
 
 // LDS bytes the WMMA flash kernel needs for a given head dim.
-int sdpa_flash_wmma_smem(int D);
+int sdpa_flash_wmma_smem(int D, int BM = 64);
+int sdpa_flash_wmma_block_m();
 
 // lse: optional float32 [B,H,qL,1] for training VJP (null when not requested).
 void sdpa_flash_wmma(
@@ -166,7 +167,7 @@ bool ScaledDotProductAttention::use_fallback(
   bool wmma_ok = !wmma_disabled &&
       supports_sdpa_flash_wmma(q, k, v, has_arr_mask, output_logsumexp) &&
       s.device == Device::gpu && rocm::device(s.device).has_native_wmma() &&
-      sdpa_flash_wmma_smem(q.shape(-1)) <=
+      sdpa_flash_wmma_smem(q.shape(-1), sdpa_flash_wmma_block_m()) <=
           rocm::device(s.device).max_shared_memory_per_block();
   // LSE train path needs qL > 4 so eval_gpu takes WMMA (vector is decode-only).
   if (output_logsumexp) {
@@ -213,7 +214,7 @@ void ScaledDotProductAttention::eval_gpu(
   bool wmma_supported = !wmma_disabled &&
       supports_sdpa_flash_wmma(q, k, v, has_arr_mask, output_logsumexp_) &&
       !has_sinks_ && rocm::device(s.device).has_native_wmma() &&
-      sdpa_flash_wmma_smem(q.shape(-1)) <=
+      sdpa_flash_wmma_smem(q.shape(-1), sdpa_flash_wmma_block_m()) <=
           rocm::device(s.device).max_shared_memory_per_block();
 #else
   bool wmma_supported = false;
