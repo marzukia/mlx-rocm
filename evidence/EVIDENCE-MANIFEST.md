@@ -6886,3 +6886,13 @@ a59f0915ce98870146024d4c66f6ad56  ./p13-1218/r84-profiler-mechanism/EVIDENCE-MAN
 ee1506b4162d4d264fb79edd8d73ac63  ./p13-1218/r84-profiler-mechanism/MANIFEST.md
 ee4fb3bf88e76801dc2b8d2d944c8e26  ./p13-1218/r84-profiler-mechanism/terminal.md
 35d5a1fcf1413c7d0cad93124ec973aa  ./p13-1218/r84-profiler-mechanism/profiler-inventory.json
+
+5421f4658880c7f3b9059f98bfee6ce6  ./p13-1218/r85-kernel-adjudication/EVIDENCE-MANIFEST.md
+
+ba38a931fa255445fb59d2102951fa36  ./p13-1218/r85-kernel-adjudication/MANIFEST.md
+
+2e090a1c47f6735987d47cc90bca8a89  ./p13-1218/r85-kernel-adjudication/r85_analyze.py
+
+953261c2fbda9d279db1d71d4ea5e393  ./p13-1218/r85-kernel-adjudication/terminal.md
+
+5d8b473b0a74bef3f29f80e1efcc391c  ./p13-1218/r85-kernel-adjudication/kernel-adjudication.json
