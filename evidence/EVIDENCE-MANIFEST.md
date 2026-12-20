@@ -8712,3 +8712,4 @@ adc47be8fe6c389ce4648c7f4b98c89a  ./p13-1218/r107-candidate-defect/r107-candidat
 96d4186c7c000a5d1c3b057b544ef3bc  ./p13-1218/register-resident-zero-card/MANIFEST.md
 722250a32cd15d964f6acd921f26ab03  ./p13-1218/register-resident-zero-card/analysis.json
 2b6bee2322248d86502b10f0918118f5  ./p13-1218/register-resident-zero-card/terminal.md
+555ab923a019179e3dd774fcc402bb96  ./p13-1218/cope-1220o.md
