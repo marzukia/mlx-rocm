@@ -258,6 +258,12 @@
 - R55c CPU-only returned rc=0. Float16 changed 0 of 525336576 elements with max relative change 0; BF16 changed 102843547 elements with max relative change 0.0038910505836575876. All eight samples are float16-exact and four are BF16-exact. Cloudy’s engine-wide instrument property and arithmetic-path scope hold; the phi4-checkpoint-provenance branch does not fire. No PR, answer-key change, or engine change. Scopes 0.
 
 
+## R56 / R57 terminal
+
+- R56 zero-card code read names the per-query-head GQA K/V re-streaming site in `flash_attention_wmma.hip`: the launch grid is indexed by query head while K/V staging uses the shared KV head. The traffic-only discriminating prediction is 12.94 ms/step of attention from Cloudy’s 38.81 ms measurement, a 25.87 ms/step reduction. No build, dtype move, precision ask, PR, answer-key change, or engine change.
+- R57 used three valid fresh processes (1, 2, 4) after preserving process 3’s rep-1 HBM failure. Face figure median 308.94353799521923 ms; standard error 5.140463235491071 ms; three SEM 15.421389706473212 ms; absolute delta from 321.2916 ms is 12.348062004780786 ms, below the band. Verdict: `UNRESOLVED_STATE_CONTROLLED_FOLLOW_UP`; board row not published. Cross-process measurement floor 6.729942960608715 percent is registered with reading-wall, cross-session, and churn labels. R57 terminal is percentage-free; actual elapsed 89.550195 seconds from session stamps. Scopes 0.
+
+
 ## COPE 4153 audit card lane record
 
 - cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4087 tracked and unignored files; cloudy-verified not claimed.

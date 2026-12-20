@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-db12a9a60e192b1d77a0b4c4739cf8a1  ./p13-1218/wave-terminal.md
+42e8a0732300467afad07de65f92e90d  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2100,3 +2100,39 @@ b65d41e7e11acec630c877fdaef705f7  ./p13-1218/r55c-llama31/result.json
 e83159620bca6011bca59ea75e27b662  ./p13-1218/r54/r57_analyze.py
 171757ca132c5889559da0e78ef15474  ./p13-1218/r54/r57_run.py
 51cfcc0f2d91a2a84793fb1638033bbf  ./p13-1218/r57-pre-registered.md
+dc3297931d3110ebfb0916a2bc451e3c  ./p13-1218/r57-mistral/EVIDENCE-MANIFEST.md
+e3ac6549e31c4aa5490f150d6427e258  ./p13-1218/r57-mistral/MANIFEST.md
+4b22033003ae44dead0a59c633d62e5a  ./p13-1218/r57-mistral/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r57-mistral/analyze-final.log
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r57-mistral/analyze.log
+3b67bce2cb8aa047522e2c5f51e64a81  ./p13-1218/r57-mistral/process-1/dry.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-1/dry.rc
+e91a75d522b832ce8d2d0bb7e0273e38  ./p13-1218/r57-mistral/process-1/raw/mistral-7b-unprofiled-dry.json
+4e24d3f50eb810d3e2f36d0ff627e18f  ./p13-1218/r57-mistral/process-1/raw/mistral-7b-unprofiled.json
+51702c23d3013b8ff107062f04a5b723  ./p13-1218/r57-mistral/process-1/session.log
+cabba0260a87233c8f67d7806ae7c53b  ./p13-1218/r57-mistral/process-1/unprofiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-1/unprofiled.rc
+3b67bce2cb8aa047522e2c5f51e64a81  ./p13-1218/r57-mistral/process-2/dry.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-2/dry.rc
+e91a75d522b832ce8d2d0bb7e0273e38  ./p13-1218/r57-mistral/process-2/raw/mistral-7b-unprofiled-dry.json
+a7ad2ac371bfae54bd9ddd7dc0c3300b  ./p13-1218/r57-mistral/process-2/raw/mistral-7b-unprofiled.json
+fef97b0d69c518c61c48963fa9261e42  ./p13-1218/r57-mistral/process-2/session.log
+7bdb1f97661f537743a4c49a1cff7a17  ./p13-1218/r57-mistral/process-2/unprofiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-2/unprofiled.rc
+3b67bce2cb8aa047522e2c5f51e64a81  ./p13-1218/r57-mistral/process-3/dry.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-3/dry.rc
+e91a75d522b832ce8d2d0bb7e0273e38  ./p13-1218/r57-mistral/process-3/raw/mistral-7b-unprofiled-dry.json
+7f355d2651923cd16a4d2b5be45af175  ./p13-1218/r57-mistral/process-3/raw/mistral-7b-unprofiled.json
+9e83890f10ea01dd561ebef68520ba2d  ./p13-1218/r57-mistral/process-3/session.log
+42c2cabe68ed2c6186d80583f6e65bd8  ./p13-1218/r57-mistral/process-3/unprofiled.log
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r57-mistral/process-3/unprofiled.rc
+3b67bce2cb8aa047522e2c5f51e64a81  ./p13-1218/r57-mistral/process-4/dry.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-4/dry.rc
+e91a75d522b832ce8d2d0bb7e0273e38  ./p13-1218/r57-mistral/process-4/raw/mistral-7b-unprofiled-dry.json
+fc3a75efb5af3add50e9120d3811277a  ./p13-1218/r57-mistral/process-4/raw/mistral-7b-unprofiled.json
+bfdcd47d61c5a28c5a92cd23d31f1ea2  ./p13-1218/r57-mistral/process-4/session.log
+bc2ca9b7c2b4f074fd305f74ed09246a  ./p13-1218/r57-mistral/process-4/unprofiled.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r57-mistral/process-4/unprofiled.rc
+4e7df7031e70a2e2e39bb48437007e8c  ./p13-1218/r57-mistral/provenance.json
+04ce687172e27c25ce15ba51d853caed  ./p13-1218/r57-mistral/session.log
+3a0bbda7fc91500771a7e014a34e7327  ./p13-1218/r57-mistral/terminal.md

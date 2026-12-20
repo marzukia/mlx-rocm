@@ -69,3 +69,4 @@ r54 | files=13 | nested_md5=f825245dc8d18475a818eda073842f38
 r55-phi4 | files=16 | nested_md5=b75163694270ab6be894a73fee43a32e
 r55b-mistral | files=20 | nested_md5=8a4d2e0f5da0804443ad993dd6e04f62
 r55c-llama31 | files=8 | nested_md5=3379c87f7b521d0f707c4cbf645e872f
+r57-mistral | files=36 | nested_md5=dc3297931d3110ebfb0916a2bc451e3c
