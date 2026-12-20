@@ -595,6 +595,8 @@ int sdpa_flash_wmma_smem(int D, int BM = 64, int BN = 64, int DW_MAX = 128) {
   return (BM + BN) * DW * (int)sizeof(uint16_t);
 }
 
+int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
+
 void sdpa_flash_wmma(
     const array& q,
     const array& k,
