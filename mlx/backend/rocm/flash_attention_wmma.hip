@@ -173,8 +173,8 @@ __global__ void __launch_bounds__(256)
   if (q_start >= params.qL) return;
 
   // ---- Shared memory layout ----
-  // m/l, Q, KV, and K2 remain in dynamic LDS. S and V use per-block global
-  // scratch so the requested dynamic LDS is 26,628 B at D=128.
+  // m/l, Q, KV, and K2 remain in dynamic LDS. Q, S, and V use per-block
+  // global scratch so repeated K blocks do not restage Q into LDS.
   extern __shared__ char smem[];
   float* m_arr = reinterpret_cast<float*>(smem);
   float* l_arr = m_arr + BLOCK_M;
@@ -184,7 +184,11 @@ __global__ void __launch_bounds__(256)
   const size_t block_linear =
       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
-  float* S_sh = params.scratch + block_linear * (BLOCK_M * S_PAD);
+  constexpr int Q_GLOBAL_PAD = D + 4;
+  constexpr int SCRATCH_FLOATS = BLOCK_M * (Q_GLOBAL_PAD + S_PAD);
+  T* Q_global = reinterpret_cast<T*>(
+      params.scratch + block_linear * SCRATCH_FLOATS);
+  float* S_sh = reinterpret_cast<float*>(Q_global + BLOCK_M * Q_GLOBAL_PAD);
   // Rescale-skip flags: 4 bytes (one per wave), published per K block in the
   // softmax section, read before the conditional batched rescale.
   float* wave_scale = reinterpret_cast<float*>(K2_sh + 32 * K2_PAD);
@@ -214,8 +218,17 @@ __global__ void __launch_bounds__(256)
                       + q_start * params.Q_strides[2];
   const int q_valid = min(BLOCK_M, params.qL - q_start);
 
-  // Q is staged per head-dim chunk inside the K loop. A single Q_sh buffer
-  // cannot hold multiple DW slices without exceeding the requested LDS budget.
+  // Stage the full Q tile once into global scratch. WMMA reads it directly
+  // during the K loop, avoiding a global-to-LDS Q pass for every K block.
+  for (int dc = 0; dc < N_DCHUNKS; dc++) {
+    const int d0 = dc * DW;
+    const int dwid = min(DW, D - d0);
+    load_tile<T, Q_GLOBAL_PAD>(
+        Q_global + d0, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid,
+        q_valid, tid, NTHREADS);
+  }
+  __threadfence();
+  rocwmma::synchronize_workgroup();
 
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
@@ -247,10 +260,6 @@ __global__ void __launch_bounds__(256)
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
-        load_tile<T, Q_PAD>(
-            Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
-            NTHREADS);
-        rocwmma::synchronize_workgroup();
         // K2 (the partial K double buffer): the first block stages all 64 rows
         // into KV_sh; every later block stages only rows 32-63 (rows 0-31
         // were prefetched into K2_sh by the previous block, hidden behind the
@@ -278,8 +287,9 @@ __global__ void __launch_bounds__(256)
 
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
-          rocwmma::load_matrix_sync(
-              q_frag, Q_sh + wave * WT * Q_PAD + d * WT, Q_PAD);
+          const int dglobal = dc * DW_TILES + d;
+          const T* q_row = Q_global + wave * WT * Q_GLOBAL_PAD + dglobal * WT;
+          rocwmma::load_matrix_sync(q_frag, q_row, Q_GLOBAL_PAD);
 
           for (int n = 0; n < N_TILES; n++) {
             frag_b_col k_frag;
@@ -581,13 +591,14 @@ __global__ void __launch_bounds__(256)
   // ---- Finalize: normalize O and write to global ----
   pbegin();
   {
-    float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
+    float* o_tmp = S_sh; // Reuse global scratch after the K/V loop
     constexpr int OT_PAD = WT + 4;
 
     for (int d = 0; d < D_TILES; d++) {
       rocwmma::store_matrix_sync(
           o_tmp + wave * WT * OT_PAD, o_acc[d], OT_PAD,
           rocwmma::mem_row_major);
+      __threadfence();
       rocwmma::synchronize_workgroup();
 
       if (lane < WT) {
@@ -715,7 +726,7 @@ void sdpa_flash_wmma(
 
   // Shared memory: m/l + Q + KV + K2, with Q/KV sized to one DW-wide slice.
   int smem = sdpa_flash_wmma_smem(D);
-  const size_t scratch_floats = static_cast<size_t>(BM) * (BN + 4);
+  const size_t scratch_floats = static_cast<size_t>(BM) * (D + 4 + BN + 4);
   const size_t scratch_bytes = static_cast<size_t>(grid.x) * grid.y * grid.z *
                                scratch_floats * sizeof(float);
   auto scratch_alloc = rocm::malloc_async(scratch_bytes, enc);
