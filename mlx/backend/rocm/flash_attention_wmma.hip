@@ -136,6 +136,7 @@ __global__ void __launch_bounds__(256)
   constexpr int N_TILES = BLOCK_N / WT;
   constexpr int DW_TILES = DW / WT;
   constexpr int D_TILES = (D + WT - 1) / WT;
+  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
   // Wavefront-size-aware threading. A rocWMMA 16x16x16 fragment op is executed
   // collectively by one full hardware wavefront: 64 lanes on CDNA (gfx9xx,
   // MFMA) and 32 lanes on RDNA (gfx10/11/12, incl. gfx1151/1152 WMMA). The
@@ -213,8 +214,8 @@ __global__ void __launch_bounds__(256)
     const int d0 = dc * DW;
     const int dwid = min(DW, D - d0);
     load_tile<T, Q_PAD>(
-        Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
-        NTHREADS);
+        Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+        params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
   }
   // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
   // S-GEMM load_matrix_sync (a WMMA-unit read); the workgroup sync carries the
@@ -272,7 +273,8 @@ __global__ void __launch_bounds__(256)
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
           rocwmma::load_matrix_sync(
-              q_frag, Q_sh + wave * WT * Q_PAD + d * WT, Q_PAD);
+              q_frag, Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0) +
+                  wave * WT * Q_PAD + d * WT, Q_PAD);
 
           for (int n = 0; n < N_TILES; n++) {
             frag_b_col k_frag;
@@ -597,6 +599,11 @@ int sdpa_flash_wmma_smem(int D, int BM = 64, int BN = 64, int DW_MAX = 128) {
 
 int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
 
+int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
+  const int N_DCHUNKS = (D + DW_MAX - 1) / DW_MAX;
+  return (BM * DW_MAX * N_DCHUNKS + BN * DW_MAX) * (int)sizeof(uint16_t);
+}
+
 void sdpa_flash_wmma(
     const array& q,
     const array& k,
@@ -646,7 +653,8 @@ void sdpa_flash_wmma(
   dim3 block((grid_bm / WT) * d.warp_size());
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
-  int smem = sdpa_flash_wmma_smem(D, grid_bm, grid_bn, dw_max);
+  int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
+                    : sdpa_flash_wmma_smem(D);
   const int DW = D < dw_max ? D : dw_max;
   const size_t score_floats = (size_t)grid_bm * grid_bn;
   const size_t v_floats = ((size_t)grid_bn * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
