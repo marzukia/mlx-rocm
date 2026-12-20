@@ -127,10 +127,10 @@ __global__ void __launch_bounds__(256)
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
   constexpr int DW = (D < 128) ? D : 128;
   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
-  constexpr int Q_PAD = DW;
-  constexpr int KV_PAD = DW;
-  constexpr int S_PAD = BLOCK_N;
-  constexpr int P_PAD = BLOCK_N;
+  constexpr int Q_PAD = DW + 4;
+  constexpr int KV_PAD = DW + 4;
+  constexpr int S_PAD = BLOCK_N + 4;
+  constexpr int P_PAD = BLOCK_N + 4;
   constexpr int M_TILES = BLOCK_M / WT;
   constexpr int N_TILES = BLOCK_N / WT;
   constexpr int DW_TILES = DW / WT;
@@ -178,7 +178,7 @@ __global__ void __launch_bounds__(256)
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
-  constexpr int V_FLOATS = (BLOCK_N * DW * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
+  constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
   constexpr int S_FLOATS = (BLOCK_M * BLOCK_N > V_FLOATS) ? BLOCK_M * BLOCK_N : V_FLOATS;
   float* V_global = scratch;
   float* S_sh = reinterpret_cast<float*>(KV_sh + BLOCK_N * KV_PAD);
@@ -620,7 +620,7 @@ int sdpa_flash_wmma_smem(int D) {
   const int DW = (D < 128) ? D : 128;
   // Q and K/P use unpadded LDS tiles. Scores, V, and softmax state live in
   // the temporary global scratch buffer allocated by the host.
-  return (BM + BN) * DW * (int)sizeof(uint16_t) + BM * BN * (int)sizeof(float);
+  return BM * (DW + 4) * (int)sizeof(uint16_t) + BN * (DW + 4) * (int)sizeof(uint16_t) + BM * (BN + 4) * (int)sizeof(float);
 }
 
 void sdpa_flash_wmma(
@@ -670,7 +670,7 @@ void sdpa_flash_wmma(
   int smem = sdpa_flash_wmma_smem(D);
   const int DW = D < 128 ? D : 128;
   const size_t score_floats = (size_t)BM * BN;
-  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+  const size_t v_floats = ((size_t)BN * (DW + 4) * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t scratch_floats = staging_floats + 2 * BM + BM + 1;
   array scratch({(int)scratch_floats}, float32, nullptr, {});
