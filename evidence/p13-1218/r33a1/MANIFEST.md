@@ -1,43 +1,81 @@
 # r33a1 tracked-copy manifest
-# Source: neon raw attempt; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.
 b820da245f5a91b4d30b651ac0920e93  analysis.json
+
 d41d8cd98f00b204e9800998ecf8427e  analysis.log
+
 4bdf75523059a3af9dbb2758734bfe65  arm0_round1_rep0.json
+
 bb6d08eb1a0a09ed55f9bc5dd35da8f7  arm0_round1_rep1.json
+
 90f1ae31ee33269b156a27c51d223069  arm0_round2_rep0.json
+
 4d04ac5a4f7842688a359f5fa8330cf1  arm0_round2_rep1.json
+
 eb0d4ba57923020a7b12dd62e4018e8d  arm0_round3_rep0.json
+
 af9336ad5d637aff7c7903a9e4fe1611  arm0_round3_rep1.json
+
 df3d436a3c2e5d5193deaceb3c0ae5bc  arm1_round1_rep0.json
+
 f1388a65542806f91b3354d6145a97b6  arm1_round1_rep1.json
+
 f76714263fb9e379ee290da3749eae3f  arm1_round2_rep0.json
+
 5b08ba2288d65e335ddfcbf22f8f09ff  arm1_round2_rep1.json
+
 dd6d715166e67df00e3777743f2e967a  arm1_round3_rep0.json
+
 437b450ffae21049398b6b3f650a4c4b  arm1_round3_rep1.json
+
 a9aef3d82bce6f7839f566f926b566ff  arm2_round1_rep0.json
+
 2c55ee867214e21170b10f54b08caadb  arm2_round1_rep1.json
+
 4815acb01dc7f6066a14cd61b6785771  arm2_round2_rep0.json
+
 d0177997b1df86d5cdd3f58c73382524  arm2_round2_rep1.json
+
 5d074d027e8cd01fd9691867f6d82fe6  arm2_round3_rep0.json
+
 391f4e4c8c437980dab9be8bc9946b05  arm2_round3_rep1.json
+
 894d7deaf89cc6efe100e3b6efe4919e  arm3_round1_rep0.json
+
 3d25745342509bb4c2c9189c927de01b  arm3_round1_rep1.json
+
 85595131252dec5bffb81c428a2acc86  arm3_round2_rep0.json
+
 53b16e0ed58c4e27f735e3d5876c35ea  arm3_round2_rep1.json
+
 79e8a88c241006f945475241992b41ca  arm3_round3_rep0.json
+
 3b29b529e2a4c1c4406ce07838cdb29a  arm3_round3_rep1.json
+
 527953f0a25dd426e54993624c973c0c  arm_366.json
+
 3999e7f5bd99c933a46dca687ae2df22  arm_420.json
+
 a5abd7e20536209648126768ad3a2fd7  arm_610.json
+
 caaa9b5edf9f71f73cea34d61911dfab  arm_978.json
+
 0162c49fd15ceb804d7e29a6ca7862e0  probe.json
+
 74d8fd4975e3531f581471245c4a3c78  profile.log
+
 e2f2ba690494f964c7654cfb591a851d  profile_kernel_trace.csv
+
 aa85587cd252ddfdcb8faefbdc4071f7  round1.json
+
 b175f67db68102a959f3d9ce4057256d  round2.json
+
 2b3361689935e1247ae3f00a36da13d8  round3.json
+
 f45d0e7b26eb33d92e1ffd3947fce450  session.log
+
 b0e6b58252cbd2a1b2db1eeea8ba640c  terminal.md
+
 ecf16babc50dc5cb42fcda24a0ae02f0  warmup.json
 probe_md5=02924e67df7148d27473056794ecc276
 analyze_md5=5e0c43d3ddbfcdff14b9cddbc8585612

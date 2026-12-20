@@ -1,6 +1,6 @@
 # r42-reference tracked-copy manifest
 
-# Content-only scrub; raw remote witnesses remain on neon.
+# Content-only scrub; raw remote witnesses remain on <BOX>.
 
 f2b44ca90bcb405e159856b0325be967  decode-witness.json
 

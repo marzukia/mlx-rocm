@@ -77,7 +77,7 @@ def write_terminal(raw, mode, payload, result, session):
     if result.get("comparisons"):
         for comparison in result["comparisons"]:
             lines.append("COMPARISON: %s." % json.dumps(comparison, sort_keys=True))
-    lines.append("No PR, no anchor change, no engine change; raw logs and JSON remain on neon.")
+    lines.append("No PR, no anchor change, no engine change; raw logs and JSON remain on <BOX>.")
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
 
 

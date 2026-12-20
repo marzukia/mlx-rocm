@@ -1,6 +1,6 @@
 # r41b-diverge-routed tracked-copy manifest
 
-# Source: neon raw attempt; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.
 
 47133981faa1649dbbacc4c625a1d062  analysis.json
 

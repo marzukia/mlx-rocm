@@ -1,6 +1,6 @@
 # r41-build-provenance tracked-copy manifest
 
-# Source: neon raw build logs; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw build logs; content-only scrub; raw files remain on <BOX>.
 
 d23e5fad535f1c1072712ec3ad726207  build-provenance.md
 

@@ -1,6 +1,6 @@
 # r41a1 tracked-copy manifest
 
-# Source: neon raw attempt; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.
 
 354fbce2c1d0a0b0dc359161ed575e9b  analysis.json
 

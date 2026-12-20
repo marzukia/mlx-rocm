@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-ae236040880d6a970c1fd30656c9209f  ./MANIFEST.md
+30d06f452be6a1bf566f98f9f86f7c35  ./MANIFEST.md
 
 d89bbeb8d232fc8a191bf7740915111c  ./analyze_attention.py
 
@@ -16,7 +16,7 @@ e67efe09ce545692d94f1b7aa07858b9  ./order.md
 
 9f6676a3a15f45680e75a825155b83a4  ./price_memory.py
 
-327102fba508cd11c2b1c5fdc72f409d  ./provenance.json
+8afe56debdd2ef2150fc2cd3a575c1ad  ./provenance.json
 
 80e0224ffed5731b1a115b7be00330a6  ./r63-ruling.md
 

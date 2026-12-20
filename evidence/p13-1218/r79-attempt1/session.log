@@ -1,0 +1,40 @@
+R79-BUILD-START 2026-12-20T07:34:23Z head=ad68af9ff436161a419f2438e5823c3e5a9dc344
+R79-BUILD-DONE 2026-12-20T07:34:30Z rc=1
+R79-BUILD-START 2026-12-20T07:34:44Z head=ad68af9ff436161a419f2438e5823c3e5a9dc344
+R79-BUILD-DONE 2026-12-20T07:37:43Z rc=0
+R79-WHEEL-VERSION 0.32.3.dev20261220+ad68af9f
+R79-WHEEL-MD5 6f67866e9dd1345dddc0412b82afd469
+R79-BUILD-PREPARATION-DONE
+R79-SESSION-START 2026-12-20T07:37:50Z cap=720s processes=4 reps=10
+R79-WHEEL board md5=7f741814096164ab1883328c11882965 version=0.32.3.dev20261219+6312ad6c candidate md5=6f67866e9dd1345dddc0412b82afd469 version=0.32.3.dev20261220+ad68af9f
+R79-PREFLIGHT-WHEEL board_md5=7f741814096164ab1883328c11882965 candidate_md5=6f67866e9dd1345dddc0412b82afd469
+R79-PREFLIGHT-PLAN measured_processes=4 arms=board,candidate processes_per_arm=2 reps_per_process=10 shape_gate=152.4-157.8_ms caps=720s
+R79-PREFLIGHT-COMMAND arm=board process=1 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/board-python R70_REPO=$HOME/r73b-board-6312ad6 R70_EXPECTED_SO_MD5=7f741814096164ab1883328c11882965 R70_BINARY_SOURCE=R79_board_0.32.3.dev20261219+6312ad6c R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r79-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-board-process1-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=board process=2 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/board-python R70_REPO=$HOME/r73b-board-6312ad6 R70_EXPECTED_SO_MD5=7f741814096164ab1883328c11882965 R70_BINARY_SOURCE=R79_board_0.32.3.dev20261219+6312ad6c R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r79-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-board-process2-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=candidate process=1 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/candidate-python R70_REPO=$HOME/r79-register-attention R70_EXPECTED_SO_MD5=6f67866e9dd1345dddc0412b82afd469 R70_BINARY_SOURCE=R79_candidate_0.32.3.dev20261220+ad68af9f R70_REQUIRE_RESIDENCY=1 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r79-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-candidate-process1-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=candidate process=2 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/candidate-python R70_REPO=$HOME/r79-register-attention R70_EXPECTED_SO_MD5=6f67866e9dd1345dddc0412b82afd469 R70_BINARY_SOURCE=R79_candidate_0.32.3.dev20261220+ad68af9f R70_REQUIRE_RESIDENCY=1 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r79-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-candidate-process2-raw unprofiled"
+R79-PREFLIGHT-DRY-DONE arm=board rc=1 requested_allocation_bytes=117440512
+R79-SESSION-DONE 2026-12-20T07:37:50Z dry_stop=1
+R79-SESSION-START 2026-12-20T07:38:04Z cap=720s processes=4 reps=10
+R79-WHEEL board md5=7f741814096164ab1883328c11882965 version=0.32.3.dev20261219+6312ad6c candidate md5=6f67866e9dd1345dddc0412b82afd469 version=0.32.3.dev20261220+ad68af9f
+R79-PREFLIGHT-WHEEL board_md5=7f741814096164ab1883328c11882965 candidate_md5=6f67866e9dd1345dddc0412b82afd469
+R79-PREFLIGHT-PLAN measured_processes=4 arms=board,candidate processes_per_arm=2 reps_per_process=10 shape_gate=152.4-157.8_ms caps=720s
+R79-PREFLIGHT-COMMAND arm=board process=1 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/board-python R70_REPO=$HOME/r73b-board-6312ad6 R70_EXPECTED_SO_MD5=7f741814096164ab1883328c11882965 R70_BINARY_SOURCE=R79_board_0.32.3.dev20261219+6312ad6c R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r62-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-board-process1-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=board process=2 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/board-python R70_REPO=$HOME/r73b-board-6312ad6 R70_EXPECTED_SO_MD5=7f741814096164ab1883328c11882965 R70_BINARY_SOURCE=R79_board_0.32.3.dev20261219+6312ad6c R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r62-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-board-process2-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=candidate process=1 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/candidate-python R70_REPO=$HOME/r79-register-attention R70_EXPECTED_SO_MD5=6f67866e9dd1345dddc0412b82afd469 R70_BINARY_SOURCE=R79_candidate_0.32.3.dev20261220+ad68af9f R70_REQUIRE_RESIDENCY=1 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r62-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-candidate-process1-raw unprofiled"
+R79-PREFLIGHT-COMMAND arm=candidate process=2 requested_allocation_bytes=117440512 attention_scratch_per_workgroup_bytes=16384 command="env PYTHONPATH=$HOME/r79-attempt1/candidate-python R70_REPO=$HOME/r79-register-attention R70_EXPECTED_SO_MD5=6f67866e9dd1345dddc0412b82afd469 R70_BINARY_SOURCE=R79_candidate_0.32.3.dev20261220+ad68af9f R70_REQUIRE_RESIDENCY=1 R70_REPS=10 R70_OUTPUT_GATE=1 timeout 90s $HOME/r62-attempt1/venv/bin/python $HOME/r79-attempt1/r70_probe.py phi4-mini $HOME/models/Phi-4-mini-instruct-q8full $HOME/r79-attempt1/phi4-mini-candidate-process2-raw unprofiled"
+R79-PREFLIGHT-DRY-DONE arm=board rc=0 requested_allocation_bytes=117440512
+R79-PREFLIGHT-DRY-DONE arm=candidate rc=0 requested_allocation_bytes=117440512
+R79-ARM-START face=phi4-mini arm=board process=1 repo_head=6312ad6caa61cd0ac3103a50b44f91c49a9c48e5 wheel_md5=7f741814096164ab1883328c11882965 wheel_version=0.32.3.dev20261219+6312ad6c
+R79-ARM-DONE face=phi4-mini arm=board process=1 rc=0 elapsed_s=214
+R79-ARM-START face=phi4-mini arm=board process=2 repo_head=6312ad6caa61cd0ac3103a50b44f91c49a9c48e5 wheel_md5=7f741814096164ab1883328c11882965 wheel_version=0.32.3.dev20261219+6312ad6c
+R79-ARM-DONE face=phi4-mini arm=board process=2 rc=0 elapsed_s=220
+R79-SESSION-DONE 2026-12-20T07:38:24Z gate_stop=1 reason=SHAPE_NON_GRADED elapsed_s=220
+R79-SESSION-START 2026-12-20T07:38:49Z cap=720s processes=4 reps=10
+R79-WHEEL board md5=7f741814096164ab1883328c11882965 version=0.32.3.dev20261219+6312ad6c candidate md5=6f67866e9dd1345dddc0412b82afd469 version=0.32.3.dev20261220+ad68af9f
+R79-ARM-START face=phi4-mini arm=candidate process=1 repo_head=ad68af9ff436161a419f2438e5823c3e5a9dc344 wheel_md5=6f67866e9dd1345dddc0412b82afd469 wheel_version=0.32.3.dev20261220+ad68af9f
+R79-ARM-DONE face=phi4-mini arm=candidate process=1 rc=0 elapsed_s=251
+R79-ARM-START face=phi4-mini arm=candidate process=2 repo_head=ad68af9ff436161a419f2438e5823c3e5a9dc344 wheel_md5=6f67866e9dd1345dddc0412b82afd469 wheel_version=0.32.3.dev20261220+ad68af9f
+R79-ARM-DONE face=phi4-mini arm=candidate process=2 rc=0 elapsed_s=257
+R79-GATE-DONE rc=0 elapsed_s=257
+R79-SESSION-DONE 2026-12-20T07:39:01Z gate_stop=0 elapsed_s=257

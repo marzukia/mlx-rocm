@@ -1,46 +1,87 @@
 # r37a1 tracked-copy manifest
-# Source: neon raw attempt; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.
 c7e78903cc69b6a34c8938a076b0c7bc  analysis.json
+
 d41d8cd98f00b204e9800998ecf8427e  analysis.log
+
 4ba6a69905189e91615ef0f66e151e5e  arm0_round1_rep0.json
+
 7ab8fe1b59cf23570787171cee43b61f  arm0_round2_rep0.json
+
 763d36473591df00aa0868fd8580fffe  arm0_round3_rep0.json
+
 8861aeab9fa3712c7bd40e86c114fa25  arm0_round4_rep0.json
+
 0ee0576d00a76bfb1e5e9359982169c3  arm1_round1_rep0.json
+
 7d7f26168c0346422bf17aee923854c6  arm1_round2_rep0.json
+
 ca982921173e8583f0e599831573856c  arm1_round3_rep0.json
+
 97a5855fabb52b5e988feee0d1187e34  arm1_round4_rep0.json
+
 e2efd924fb668a91d24a7162bcd8a2a6  arm2_round1_rep0.json
+
 dc1cd1663527f80a4c173fccd61be583  arm2_round2_rep0.json
+
 3790913e797d960274b54bcb47e649d5  arm2_round3_rep0.json
+
 a96e4b8ef4a82a50db20b19e4707e310  arm2_round4_rep0.json
+
 7e322fb456781a727e6a723d5d160587  arm3_round1_rep0.json
+
 4eb729abdef2a7e6449dce313ce60b94  arm3_round2_rep0.json
+
 27868492fccf5afa49809c8674adc7b9  arm3_round3_rep0.json
+
 c3a42d3ca03b97739584593eab737238  arm3_round4_rep0.json
+
 42067d13e62480be219cfed6e5e54a18  arm4_round1_rep0.json
+
 3eab4bca16053889dfdc114a4d19c26a  arm4_round2_rep0.json
+
 197d141d2311e485637dd896c07cfe78  arm4_round3_rep0.json
+
 eff9e128b9f0cfc8e26c7daa40b7a3f5  arm4_round4_rep0.json
+
 1e8058ba910e57cbfbf0431e681803de  arm5_round1_rep0.json
+
 90dc5df416b71d7aa2015d42a4b22212  arm5_round2_rep0.json
+
 bb92158500907947b80e89b848e26851  arm5_round3_rep0.json
+
 3c76a374c6ef7ea0baa1ba9e4e1e80f5  arm5_round4_rep0.json
+
 bdadf49dedb3e43e38a0d5b429fe5de8  arm6_round1_rep0.json
+
 e3454de14a3f5e1ac8619e501c07d486  arm6_round2_rep0.json
+
 72bf8662cb9fc12d7bee363f25546cbb  arm6_round3_rep0.json
+
 0beb821a21cd4bde66cbd441aebe5a50  arm6_round4_rep0.json
+
 4c48acfe40b695fd53fc03244eb3e4ae  arm7_round1_rep0.json
+
 3679d92ff94092b500d9a7954dcc019c  arm7_round2_rep0.json
+
 d133fb469be44d2c7f1c77009452d033  arm7_round3_rep0.json
+
 684cd54843f3026090de0b0c8f04e8db  arm7_round4_rep0.json
+
 e7fba52282603ee05dd45be49e865b28  probe.log
+
 670af81db7d3ced387dba5f29e2c3306  round1.json
+
 64a5c4bb51fad54b63500c14873d485d  round2.json
+
 38b8750007c1c90931f3dce6c435407a  round3.json
+
 6526bb60084d3e0b2a9598aefbe5e18c  round4.json
+
 f04fec5093605ae9245c6dab84911f29  session.log
+
 556753546ca42635ef1cb528a509c9ae  terminal.md
+
 c2cec87814c87c8d7733264f3deaa164  warmup.json
 probe_md5=02924e67df7148d27473056794ecc276
 analyze_md5=424cc1b640f6779ac94f14a4aab9ad86

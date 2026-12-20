@@ -17,8 +17,8 @@ def md5(path):
 
 def scrub(text):
     text = text.replace("/home/" + "and" + "ryo", "<HOME>")
-    text = re.sub(r"mar" + "zuki-(?:<BOX>|neon)", "<HOST>", text)
-    text = text.replace("neon", "<BOX>")
+    text = re.sub(r"mar" + "zuki-(?:<BOX>|<BOX>)", "<HOST>", text)
+    text = text.replace("<BOX>", "<BOX>")
     text = re.sub(r"100\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}", "<TAILNET>", text)
     text = re.sub(r"192\.168\.122\.[0-9]{1,3}", "<LAN>", text)
     text = text.replace("and" + "ryo@", "<OPERATOR>@")
@@ -43,7 +43,7 @@ def main():
         if path.exists():
             path.write_text(scrub(path.read_text(errors="replace")))
     files = sorted(p for p in out.iterdir() if p.is_file() and p.name != "MANIFEST.md")
-    lines = ["# R35B/R38 tracked-copy manifest", "# Source: neon raw attempt; content-only scrub; raw files remain on neon."]
+    lines = ["# R35B/R38 tracked-copy manifest", "# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>."]
     lines += ["%s  %s" % (md5(p), p.name) for p in files]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")

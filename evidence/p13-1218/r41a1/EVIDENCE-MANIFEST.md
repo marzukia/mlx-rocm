@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-8d5c7e86584cb2f2b382c232c99f4203  ./MANIFEST.md
+c4cbfac3692bdd491b2dcec1d383ce8f  ./MANIFEST.md
 
 354fbce2c1d0a0b0dc359161ed575e9b  ./analysis.json
 

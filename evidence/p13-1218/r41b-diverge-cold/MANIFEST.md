@@ -1,6 +1,6 @@
 # r41b-diverge-cold tracked-copy manifest
 
-# Source: neon raw attempt; content-only scrub; raw files remain on neon.
+# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.
 
 8ab0623a6042b56172dbdfeccbc1b49c  analysis.json
 
