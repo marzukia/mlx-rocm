@@ -1,0 +1,29 @@
+{
+  "standing_control": {
+    "name": "UNTOUCHED_CLASS_CONTAMINATION",
+    "applies_to": "every class-bar session",
+    "required_print": "per untouched class: kernel name, launch count, and per-shape control-versus-candidate duration ratio",
+    "contamination_threshold_ratio": 0.03,
+    "label": "CONTAMINATED_FOR_CLASS_PRICING",
+    "verdict_rule": "a contaminated session may support a verdict only when the margin exceeds three times its own contamination",
+    "pricing_rule": "a contaminated session may never price a small margin"
+  },
+  "sessions": [
+    {
+      "session": "R111",
+      "canonical_attempt": "attempt3",
+      "label": "CONTAMINATED_FOR_CLASS_PRICING",
+      "untouched_kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1",
+      "launches_per_arm": 1503,
+      "grid_ratios": {
+        "163840": 0.9665303033113309,
+        "524288": 1.0376766363022267,
+        "98304": 1.0096386573521536
+      },
+      "max_untouched_delta_ms_per_pass": 1.157877416666646,
+      "attention_bar_margin_ms_per_pass": 7.8984807777777775,
+      "margin_exceeds_3x_contamination": true,
+      "small_margin_pricing_allowed": false
+    }
+  ]
+}
