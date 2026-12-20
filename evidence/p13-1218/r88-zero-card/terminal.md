@@ -6,11 +6,15 @@ STATUS: R88_ZERO_CARD_FILE_READ. Cloudy's R87 ruling is the input. No card run, 
 
 FLOP FORMULA: QK^T and PV each cost `2 * 977 * 977 * 128` FLOP per head; 24 heads gives `2 * 2 * 977 * 977 * 128 * 24 = 11,729,252,352 FLOP = 0.011729252352 TFLOP per layer`.
 
-FIX DIVISION: `0.011729252352 TFLOP / (1.3421 ms / 1000) = 8.7394772014 TFLOP/s`.
+PER-PASS RULER: Cloudy's normalized work is `0.011729252352 * 31 = 0.363606822912 TFLOP/pass`, rounded to `0.3636 TFLOP/pass`. Cross-implementation per-launch rates are not valid because the decompositions differ.
 
-REFERENCE DIVISION: `0.011729252352 TFLOP / (0.134 ms / 1000) = 87.5317339701 TFLOP/s`, which is Cloudy's rounded `87.6 TFLOP/s` class.
+FIX DIVISION: `0.3636 TFLOP / (41.72 ms / 1000) = 8.7152444871 TFLOP/s`.
 
-CAVEAT: this is a per-launch rate comparison, not an end-to-end wall or a percentage. Cloudy's corrected R87 ruling puts FIX prefill attention at `41.72 ms/pass` and REFERENCE attention at `9.45 ms/pass`; the `32.27 ms` prize is a ceiling against Cloudy's stated `21.95 ms` requirement, and it becomes wall savings only if the work is serialised.
+REFERENCE DIVISION: `0.3636 TFLOP / (9.45 ms / 1000) = 38.4761904762 TFLOP/s`. The ratio is `4.4148148148x`, identical to the time ratio.
+
+CAUSAL-MASK HALF-WORK: `0.1818 TFLOP/pass` gives `4.3576222435 TFLOP/s` for FIX and `19.2380952381 TFLOP/s` for REFERENCE; the ratio is unchanged.
+
+CAVEAT: these are per-pass kernel-time rates, not an end-to-end wall or a percentage. Cloudy's corrected R87 ruling puts FIX prefill attention at `41.72 ms/pass` and REFERENCE attention at `9.45 ms/pass`; the `32.27 ms` prize is a ceiling against Cloudy's stated `21.95 ms` requirement, and it becomes wall savings only if the work is serialised. The earlier per-launch `8.7394772014` versus `87.5317339701 TFLOP/s` comparison is preserved only as superseded audit context.
 
 ## File:line difference
 
@@ -23,7 +27,7 @@ CAVEAT: this is a per-launch rate comparison, not an end-to-end wall or a percen
 ## Two mechanisms considered
 
 1. Tile/accumulate width: BM=BN=64, DW=128, f32 accumulators, and the resulting register and LDS pressure can explain a slower kernel, but a tile-only explanation does not account for the different launch decomposition.
-2. Head/sequence decomposition plus KV layout staging: the FIX grid assigns 64 query rows and 64 keys per WMMA block with K2 prefetch and shared S/V staging, while the REFERENCE uses different flash variants and workgroup shapes. The FIX has about 31 prefill attention launches/pass against the REFERENCE's 70.4, so this is the lead mechanism, not merely a tile-width difference.
+2. Head/sequence decomposition plus KV layout staging: the FIX grid assigns 64 query rows and 64 keys per WMMA block with K2 prefetch and shared S/V staging, while the REFERENCE uses different flash variants and workgroup shapes. The FIX has about 31 prefill attention launches/pass against the REFERENCE's 70.4. Cloudy accepts this as the lead mechanism, not as a finding; no datum yet separates it from tile/accumulate width, and the budget figures are calculations, not measured occupancy.
 
 ## Register and shared-memory budget arithmetic before a change
 
@@ -37,12 +41,12 @@ DEVICE MODEL: the banked device line reports gfx1201, 32 CUs, warp=32, and 64 KB
 
 ## Proposed change and discriminating prediction
 
-SELECTED MECHANISM: head/sequence decomposition plus KV layout staging. The proposed change is at `flash_attention_wmma.hip:177-190`, `:264-342`, and `:492-575`: use smaller direct fragment/global KV and S/V staging while preserving BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics. The host launch at `:713-753` must print actual dynamic bytes and final VGPR before any candidate run.
+LEAD MECHANISM, NOT A FINDING: head/sequence decomposition plus KV layout staging. The proposed change is at `flash_attention_wmma.hip:177-190`, `:264-342`, and `:492-575`: use smaller direct fragment/global KV and S/V staging while preserving BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics. The host launch at `:713-753` must print actual dynamic bytes and final VGPR before any candidate run.
 
-PREDICTION: if this mechanism is dominant, the candidate reduces dynamic LDS to at most 32,768 B and raises prefill attention rate above the FIX `8.7394772014 TFLOP/s` class with bit-exact outputs. If tile/accumulate width alone were the cause, retaining those settings with the same 60,420 B layout would not produce the predicted improvement. The 32.27 ms prize remains a ceiling until a serialised wall measurement exists.
+PREDICTION: if this lead mechanism is dominant, the candidate reduces dynamic LDS to at most 32,768 B and raises prefill attention rate above the FIX `8.7152444871 TFLOP/s` per-pass class with bit-exact outputs. If tile/accumulate width alone were the cause, retaining those settings with the same 60,420 B layout would not produce the predicted improvement. The 32.27 ms prize remains a ceiling until a serialised wall measurement exists.
 
-CHEAPEST TEST: a no-build existing-wheel paired phi4-mini A/B with `MLX_SDPA_NO_WMMA` unset and `=1`, 10 reps, cold excluded, the profiler gate before analysis, and identity digests required. Budget: 1 card minute. This tests dispatch necessity only; it does not prove the compact-KV candidate.
+R89 ORDERED: a no-build existing-wheel paired phi4-mini A/B with `MLX_SDPA_NO_WMMA` unset and `=1`, 10 reps, cold excluded, the phi4 shape control inside 152.4-157.8 ms, the profiler gate before analysis, and three identity legs required. Budget: 1 card minute. Reads are three-way: faster with identical digests measures the design swap; faster with any digest moved is non-equivalence with no speed sentence; slower or neutral leaves the compact-KV build as the only route.
 
-PROPOSED CANDIDATE TEST AFTER CLOUDY RULES: one compact-KV build plus one same-session paired phi4-mini run with the same gates. Budget: 4 card minutes, using the R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s. No build or card run was started for R88.
+R90 CONTINGENT, NOT YET ORDERED: one compact-KV build plus one same-session paired phi4-mini run after R89 lands. Budget: 4 card minutes, using the R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s. The build must print measured dynamic LDS at or below 32,768 B, final VGPR at or below 256 at 128 threads, and bit-exact outputs before any wall is quoted. No build or card run was started for R88.
 
 PERCENTAGE=NONE WALL_SENTENCE=NONE PR_CHANGE=NONE BUILD=NONE DECODE_FROZEN=true

@@ -67,23 +67,42 @@
     "sequence": 977,
     "tflops_per_layer": 0.011729252352
   },
+  "mechanism_status": "LEAD_NOT_FINDING; no datum yet separates it from tile/accumulate width",
   "mechanisms_considered": [
     "tile/accumulate width: BM=BN=64, DW=128, f32 accumulators, and the resulting register/LDS pressure",
     "head/sequence decomposition plus KV layout staging: grid decomposition, workgroup shape, K2 prefetch, and S/V staging"
   ],
   "no_build_until_cloudy_rules": true,
-  "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7394772014 TFLOP/s class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
+  "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7152444871 TFLOP/s per-pass class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
   "proposed_candidate_test_after_ruling": {
     "basis": "R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s",
     "card_minutes": 4,
     "form": "One compact-KV build plus one same-session paired phi4-mini run with the same gates"
   },
+  "r89_ordered": true,
+  "r90_contingent": true,
   "rate_arithmetic": {
-    "caveat": "Per-launch rate comparison, not an end-to-end wall or percentage.",
-    "fix_ms_per_launch": 1.3421,
-    "fix_tflops_per_s": 8.739477201400788,
-    "reference_ms_per_launch": 0.134,
-    "reference_tflops_per_s": 87.53173397014925
+    "causal_mask_half_work": {
+      "fix_tflops_per_s": 4.357622243528284,
+      "gap_ratio": 4.4148148148148145,
+      "reference_tflops_per_s": 19.238095238095237,
+      "work_per_pass_tflops": 0.1818
+    },
+    "caveat": "Per-pass kernel-time rates, not an end-to-end wall or percentage; wall savings require serialisation.",
+    "fix_attention_ms_per_pass": 41.72,
+    "fix_tflops_per_s": 8.715244487056568,
+    "gap_ratio": 4.4148148148148145,
+    "reference_attention_ms_per_pass": 9.45,
+    "reference_tflops_per_s": 38.476190476190474,
+    "ruler": "per-pass like-for-like; cross-implementation per-launch rates are invalid",
+    "superseded_per_launch_comparison": {
+      "fix_ms_per_launch": 1.3421,
+      "fix_tflops_per_s": 8.739477201400788,
+      "reference_ms_per_launch": 0.134,
+      "reference_tflops_per_s": 87.53173397014925
+    },
+    "work_formula": "0.011729252352 * 31 = 0.363606822912, rounded to Cloudy's 0.3636",
+    "work_per_pass_tflops": 0.3636
   },
   "selected_mechanism": "head/sequence decomposition plus KV layout staging",
   "source_basis": {

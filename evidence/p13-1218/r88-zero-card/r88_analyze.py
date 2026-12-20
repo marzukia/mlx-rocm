@@ -61,8 +61,15 @@ def main():
     ref_matrix = group("reference", lambda name: "mul_mat" in name)
     flops_per_layer = 2 * 2 * 977 * 977 * 128 * 24
     flops_tflops = flops_per_layer / 10**12
-    fix_rate = flops_tflops / (1.3421 / 1000)
-    reference_rate = flops_tflops / (0.134 / 1000)
+    work_per_pass_tflops = 0.3636
+    fix_rate = work_per_pass_tflops / (41.72 / 1000)
+    reference_rate = work_per_pass_tflops / (9.45 / 1000)
+    half_work_tflops = work_per_pass_tflops / 2
+    fix_half_rate = half_work_tflops / (41.72 / 1000)
+    reference_half_rate = half_work_tflops / (9.45 / 1000)
+    gap_ratio = reference_rate / fix_rate
+    superseded_fix_rate = flops_tflops / (1.3421 / 1000)
+    superseded_reference_rate = flops_tflops / (0.134 / 1000)
     lds_formula = (
         2 * 64 * 4
         + 64 * 132 * 2
@@ -90,11 +97,27 @@ def main():
             "head_dim": 128,
         },
         "rate_arithmetic": {
-            "fix_ms_per_launch": 1.3421,
+            "ruler": "per-pass like-for-like; cross-implementation per-launch rates are invalid",
+            "work_per_pass_tflops": work_per_pass_tflops,
+            "work_formula": "0.011729252352 * 31 = 0.363606822912, rounded to Cloudy's 0.3636",
+            "fix_attention_ms_per_pass": 41.72,
             "fix_tflops_per_s": fix_rate,
-            "reference_ms_per_launch": 0.134,
+            "reference_attention_ms_per_pass": 9.45,
             "reference_tflops_per_s": reference_rate,
-            "caveat": "Per-launch rate comparison, not an end-to-end wall or percentage.",
+            "gap_ratio": gap_ratio,
+            "causal_mask_half_work": {
+                "work_per_pass_tflops": half_work_tflops,
+                "fix_tflops_per_s": fix_half_rate,
+                "reference_tflops_per_s": reference_half_rate,
+                "gap_ratio": gap_ratio,
+            },
+            "superseded_per_launch_comparison": {
+                "fix_ms_per_launch": 1.3421,
+                "fix_tflops_per_s": superseded_fix_rate,
+                "reference_ms_per_launch": 0.134,
+                "reference_tflops_per_s": superseded_reference_rate,
+            },
+            "caveat": "Per-pass kernel-time rates, not an end-to-end wall or percentage; wall savings require serialisation.",
         },
         "tracked_csv": {
             "fix_prefill_attention": {
@@ -149,6 +172,7 @@ def main():
             "head/sequence decomposition plus KV layout staging: grid decomposition, workgroup shape, K2 prefetch, and S/V staging",
         ],
         "selected_mechanism": "head/sequence decomposition plus KV layout staging",
+        "mechanism_status": "LEAD_NOT_FINDING; no datum yet separates it from tile/accumulate width",
         "budget_arithmetic": {
             "device_model": "gfx1201; 32 CUs; warp=32; 65536 B LDS from the banked device line; 65536 registers is an illustrative assumption, not a hardware query",
             "fix_wmma": {
@@ -193,7 +217,7 @@ def main():
             },
             "caveat": "Budget calculations, not measured occupancy.",
         },
-        "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7394772014 TFLOP/s class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
+        "prediction": "A compact-KV candidate that preserves BM=BN=64, DW=128, f32 accumulators, GQA, and causal semantics will reduce dynamic LDS to at most 32768 B and raise prefill attention rate above the FIX 8.7152444871 TFLOP/s per-pass class with bit-exact outputs; failure of that prediction leaves tile/accumulate width or another defect as the dominant cause.",
         "cheapest_test": {
             "form": "No-build existing-wheel paired phi4-mini A/B with MLX_SDPA_NO_WMMA unset and =1; 10 reps; cold excluded; profiler gate before analysis; identity digests required",
             "card_minutes": 1,
@@ -204,6 +228,8 @@ def main():
             "card_minutes": 4,
             "basis": "R79 179 s build plus R83 22 s session = 201 s, rounded up to 240 s",
         },
+        "r89_ordered": True,
+        "r90_contingent": True,
         "no_build_until_cloudy_rules": True,
     }
     (ROOT / "r88-analysis.json").write_text(

@@ -7118,20 +7118,25 @@ fd34c7ee834b0a68f9055c3cbd66f617  ./p13-1218/r87-attempt1/trace-reference/gpu/20
 
 # PRE-CLEANUP eae1c0fb65f737dbfcdf7b8a1d63be19  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
 # PRE-CLEANUP 22ab7657420f20631973b9e28bbb86fb  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
-6121759298ef5d8d4070e5db32153e45  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
+# PRE-CLEANUP 6121759298ef5d8d4070e5db32153e45  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
+0d8db8cb2e9e304904d0d2b6b7054b49  ./p13-1218/r88-zero-card/EVIDENCE-MANIFEST.md
 
 8a929ab730da1fb8710f9664fd8ac83c  ./p13-1218/r88-zero-card/FILE-COUNT.txt
 
 # PRE-CLEANUP 373579456728da8f69e9ed7c62cf6c81  ./p13-1218/r88-zero-card/MANIFEST.md
 # PRE-CLEANUP 10f50037360dcb2547b32b8a9b1b8db2  ./p13-1218/r88-zero-card/MANIFEST.md
-17fee4557b157dc4dcffe8f5b5dd1bfc  ./p13-1218/r88-zero-card/MANIFEST.md
+# PRE-CLEANUP 17fee4557b157dc4dcffe8f5b5dd1bfc  ./p13-1218/r88-zero-card/MANIFEST.md
+84d9571e4031f2543a89df32cbe58186  ./p13-1218/r88-zero-card/MANIFEST.md
 
 # PRE-CLEANUP d01fdd75f71d36eb32f8afe348addaa2  ./p13-1218/r88-zero-card/r88-analysis.json
-7e6b6d8871178932528c92d0466b40ea  ./p13-1218/r88-zero-card/r88-analysis.json
+# PRE-CLEANUP 7e6b6d8871178932528c92d0466b40ea  ./p13-1218/r88-zero-card/r88-analysis.json
+70bd9b981630f959622f4a969f2bdefa  ./p13-1218/r88-zero-card/r88-analysis.json
 
 # PRE-CLEANUP 611cfd46d015b2057cd1eff99cd5e770  ./p13-1218/r88-zero-card/r88_analyze.py
 # PRE-CLEANUP 2fc950f714dce0092978c0541ba52823  ./p13-1218/r88-zero-card/r88_analyze.py
-02eee792b4cdd1fbe1b976a483c60396  ./p13-1218/r88-zero-card/r88_analyze.py
+# PRE-CLEANUP 02eee792b4cdd1fbe1b976a483c60396  ./p13-1218/r88-zero-card/r88_analyze.py
+0c0b5fc8ed64941213989dbd97566e73  ./p13-1218/r88-zero-card/r88_analyze.py
 
 # PRE-CLEANUP a1c50391f87223cc80f3d43bc1db8412  ./p13-1218/r88-zero-card/terminal.md
-fb7870d00a575a62056b9183d55ff843  ./p13-1218/r88-zero-card/terminal.md
+# PRE-CLEANUP fb7870d00a575a62056b9183d55ff843  ./p13-1218/r88-zero-card/terminal.md
+2344fbd0390137ee3395e11f603f768c  ./p13-1218/r88-zero-card/terminal.md
