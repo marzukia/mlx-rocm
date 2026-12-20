@@ -99,19 +99,37 @@ def main():
                 f"{queue}/{stream}": count for (queue, stream), count in pairs.items()
             },
         }
-    fix_launch_ms = 38.2 / 31
-    reference_launch_ms = 3.5688 / 32
-    work_gflop = 5.88
+    fix_ms_per_pass = 38.2
+    reference_ms_per_pass = 3.5688
+    flash_opt_ms_per_pass = 203.1959
+    causal_work_gflop_per_layer = 5.8766
+    layers = 32
+    causal_work_gflop = causal_work_gflop_per_layer * layers
     causal = {
-        "normalized_work_gflop_per_launch": work_gflop,
-        "fix_ms_per_launch": fix_launch_ms,
-        "fix_causal_rate_tflops": work_gflop / fix_launch_ms,
-        "fix_full_square_rate_tflops": (2 * work_gflop) / fix_launch_ms,
-        "reference_ms_per_launch": reference_launch_ms,
-        "reference_rate_tflops": work_gflop / reference_launch_ms,
-        "ceiling_ms_per_pass": 38.2 - 3.5688,
+        "causal_work_gflop_per_layer_attention": causal_work_gflop_per_layer,
+        "layers": layers,
+        "causal_work_gflop_per_pass": causal_work_gflop,
+        "fix_ms_per_pass": fix_ms_per_pass,
+        "fix_causal_rate_tflops": causal_work_gflop / fix_ms_per_pass,
+        "fix_full_square_rate_tflops_context_only": (2 * causal_work_gflop)
+        / fix_ms_per_pass,
+        "reference_ms_per_pass": reference_ms_per_pass,
+        "reference_rate_tflops": causal_work_gflop / reference_ms_per_pass,
+        "flash_opt_ms_per_pass": flash_opt_ms_per_pass,
+        "flash_opt_rate_tflops": causal_work_gflop / flash_opt_ms_per_pass,
+        "reference_wmma_gap_x": (causal_work_gflop / reference_ms_per_pass)
+        / (causal_work_gflop / fix_ms_per_pass),
+        "reference_flash_opt_gap_x": (causal_work_gflop / reference_ms_per_pass)
+        / (causal_work_gflop / flash_opt_ms_per_pass),
+        "ceiling_ms_per_pass": fix_ms_per_pass - reference_ms_per_pass,
         "source_verdict": "OUTCOME_A_MASKED",
         "outcome_b_if_full_square": "roughly half the 34.63 ms/pass prize is a masking defect reachable without a new kernel; the 4-minute build waits",
+        "pre_r92_basis": {
+            "normalized_work_gflop_per_launch": 5.88,
+            "fix_causal_rate_tflops": 4.771727748691099,
+            "reference_rate_tflops": 52.723604572965705,
+            "flash_opt_rate_tflops": 1.85,
+        },
     }
     result = {
         "status": "R90_ZERO_CARD_FILE_READ",
@@ -129,12 +147,13 @@ def main():
             "host_tail_caveat": "154.78 ms wall versus 124.5 ms in-pass span",
         },
         "causal": causal,
-        "source_scope_note": "kernels/scaled_dot_product_attention.cpp is absent at this head; in-tree mask construction is mlx/fast.cpp:836-850 and kernel use is mlx/backend/rocm/flash_attention_wmma.hip:236-242,357-388,643-766.",
+        "source_scope_note": "kernels/scaled_dot_product_attention.cpp is absent at this head; the WMMA call is mlx/backend/rocm/scaled_dot_product_attention.cpp:256 (line 257 is #endif), mask construction is mlx/fast.cpp:836-850, and kernel use is mlx/backend/rocm/flash_attention_wmma.hip:236-242,357-388,643-766.",
         "pre_build_constraint": {
             "flash_opt_dynamic_lds_bytes": 32768,
             "flash_opt_vgpr": 248,
-            "flash_opt_rate_tflops": 1.85,
-            "flash_opt_ms_per_pass": 203.1959,
+            "flash_opt_rate_tflops": causal["flash_opt_rate_tflops"],
+            "flash_opt_rate_basis": "causal work; the prior 1.85 full-square value is context only",
+            "flash_opt_ms_per_pass": flash_opt_ms_per_pass,
             "requirement": "any compact-KV candidate must state how its inner loop differs from flash_opt at file:line",
         },
     }
@@ -148,13 +167,13 @@ def main():
         "",
         "## Causal masking fork",
         "",
-        "SOURCE VERDICT: OUTCOME_A_MASKED. The graded path passes do_causal_ at mlx/backend/rocm/scaled_dot_product_attention.cpp:246-256. The host accepts do_causal and dispatches the true causal template at mlx/backend/rocm/flash_attention_wmma.hip:678-766. The device breaks whole K blocks at :236-242 and applies causal limits while forming and reducing scores at :357-388. This is causal banding, not a full 978x978 square with half discarded.",
+        "SOURCE VERDICT: OUTCOME_A_MASKED. The graded path passes do_causal_ at mlx/backend/rocm/scaled_dot_product_attention.cpp:256; line 257 is #endif. The host accepts do_causal and dispatches the true causal template at mlx/backend/rocm/flash_attention_wmma.hip:678-766. The device breaks whole K blocks at :236-242 and applies causal limits while forming and reducing scores at :357-388. This is causal banding, not a full 978x978 square with half discarded.",
         "",
         "MASK CONSTRUCTION: mlx/fast.cpp:836-850 constructs the causal mask with arange, expand_dims, and greater_equal; :745-747 sets do_causal for mask_mode=causal. The requested kernels/scaled_dot_product_attention.cpp path is absent at this head, so no missing file was inferred.",
         "",
         "REFERENCE: the traced flash_attn_ext_f16 family carries a mask pointer at $HOME/projects/attport/ref-src/fattn-mma-f16.cuh:1928-1929 and passes it into the tile at :1948-1954. The mask scan can skip KV tiles at $HOME/projects/attport/ref-src/fattn-common.cuh:1120-1137. The banked reference log prints causal attn = 1 at evidence/p13-1218/r51-reference-profile/attempt2/plain-rep0/run.log:120. The traced template has no literal causal flag; the mask pointer and run flag are the evidence.",
         "",
-        f"ARITHMETIC: normalized work = {work_gflop} GFLOP per launch. FIX causal = {work_gflop} / ({fix_launch_ms:.9f} ms) = {causal['fix_causal_rate_tflops']:.2f} TFLOP/s. FIX full-square hypothesis = {2 * work_gflop} / ({fix_launch_ms:.9f} ms) = {causal['fix_full_square_rate_tflops']:.2f} TFLOP/s. REFERENCE prefill = {work_gflop} / ({reference_launch_ms:.9f} ms) = {causal['reference_rate_tflops']:.2f} TFLOP/s. The honest ceiling is {causal['ceiling_ms_per_pass']:.4f} ms/pass, rounded to 34.63.",
+        f"ARITHMETIC: causal work = {causal_work_gflop_per_layer} GFLOP per layer-attention x {layers} layers = {causal_work_gflop} GFLOP per pass. WMMA = {causal_work_gflop} / {fix_ms_per_pass} ms = {causal['fix_causal_rate_tflops']:.2f} TFLOP/s; flash_opt = {causal_work_gflop} / {flash_opt_ms_per_pass} ms = {causal['flash_opt_rate_tflops']:.2f} TFLOP/s; REFERENCE prefill = {causal_work_gflop} / {reference_ms_per_pass} ms = {causal['reference_rate_tflops']:.2f} TFLOP/s. Reference/WMMA gap = {causal['reference_wmma_gap_x']:.1f}x; reference/flash_opt gap = {causal['reference_flash_opt_gap_x']:.0f}x. The prior 4.77 and 1.85 values are superseded basis context. The honest ceiling is {causal['ceiling_ms_per_pass']:.4f} ms/pass, rounded to 34.63.",
         "",
         "OUTCOME A = masked: the rate gap is real and a compaction/structure build is the lever. OUTCOME B = full square: roughly half the 34.63 ms/pass prize is a masking defect reachable without a new kernel, and the 4-minute build waits. The source read selects A.",
         "",
@@ -193,9 +212,9 @@ def main():
         "",
         "## Pre-build constraint and test",
         "",
-        "flash_opt already reports exactly 32768 B dynamic LDS, 248 VGPR, and 203.1959 ms/pass at Cloudy's 1.85 TFLOP/s normalized rate. Fitting the memory budget demonstrably does not buy speed. Any compact-KV candidate must state how its inner loop differs from flash_opt at file:line, using mlx/backend/rocm/flash_attention.hip:35-80 and :480-545 as the launch-site reference, or it is the same kernel with a smaller buffer.",
+        f"flash_opt already reports exactly 32768 B dynamic LDS, 248 VGPR, and 203.1959 ms/pass at {causal['flash_opt_rate_tflops']:.2f} TFLOP/s on the corrected causal-work basis. Fitting the memory budget demonstrably does not buy speed. Any compact-KV candidate must state how its inner loop differs from flash_opt at file:line, using mlx/backend/rocm/flash_attention.hip:35-80 and :480-545 as the launch-site reference, or it is the same kernel with a smaller buffer.",
         "",
-        "PREDICTION: a candidate that only shrinks LDS while preserving the existing causal inner loop will remain in the flash_opt 1.85 TFLOP/s class and will not close the 34.63 ms/pass ceiling; a different inner loop is required.",
+        "PREDICTION: a candidate that only shrinks LDS while preserving the existing causal inner loop will remain in the flash_opt 0.93 TFLOP/s causal-basis class and will not close the 34.63 ms/pass ceiling; a different inner loop is required.",
         "",
         "CHEAPEST TEST: 0 card minutes for this paper read. If Cloudy orders a runtime discriminator, one 4-minute build plus one 1-minute paired phi4 run = 5 card minutes; not started.",
         "",

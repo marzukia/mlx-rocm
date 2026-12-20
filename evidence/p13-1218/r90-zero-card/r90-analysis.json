@@ -1,13 +1,25 @@
 {
   "causal": {
+    "causal_work_gflop_per_layer_attention": 5.8766,
+    "causal_work_gflop_per_pass": 188.0512,
     "ceiling_ms_per_pass": 34.6312,
-    "fix_causal_rate_tflops": 4.771727748691099,
-    "fix_full_square_rate_tflops": 9.543455497382197,
-    "fix_ms_per_launch": 1.2322580645161292,
-    "normalized_work_gflop_per_launch": 5.88,
+    "fix_causal_rate_tflops": 4.9228062827225125,
+    "fix_full_square_rate_tflops_context_only": 9.845612565445025,
+    "fix_ms_per_pass": 38.2,
+    "flash_opt_ms_per_pass": 203.1959,
+    "flash_opt_rate_tflops": 0.9254674922082582,
+    "layers": 32,
     "outcome_b_if_full_square": "roughly half the 34.63 ms/pass prize is a masking defect reachable without a new kernel; the 4-minute build waits",
-    "reference_ms_per_launch": 0.111525,
-    "reference_rate_tflops": 52.723604572965705,
+    "pre_r92_basis": {
+      "fix_causal_rate_tflops": 4.771727748691099,
+      "flash_opt_rate_tflops": 1.85,
+      "normalized_work_gflop_per_launch": 5.88,
+      "reference_rate_tflops": 52.723604572965705
+    },
+    "reference_flash_opt_gap_x": 56.93675745348576,
+    "reference_ms_per_pass": 3.5688,
+    "reference_rate_tflops": 52.69311813494732,
+    "reference_wmma_gap_x": 10.703878054247927,
     "source_verdict": "OUTCOME_A_MASKED"
   },
   "census": {
@@ -50,7 +62,8 @@
   "pre_build_constraint": {
     "flash_opt_dynamic_lds_bytes": 32768,
     "flash_opt_ms_per_pass": 203.1959,
-    "flash_opt_rate_tflops": 1.85,
+    "flash_opt_rate_basis": "causal work; the prior 1.85 full-square value is context only",
+    "flash_opt_rate_tflops": 0.9254674922082582,
     "flash_opt_vgpr": 248,
     "requirement": "any compact-KV candidate must state how its inner loop differs from flash_opt at file:line"
   },
@@ -80,7 +93,7 @@
       "total_ms": 35.688409
     }
   ],
-  "source_scope_note": "kernels/scaled_dot_product_attention.cpp is absent at this head; in-tree mask construction is mlx/fast.cpp:836-850 and kernel use is mlx/backend/rocm/flash_attention_wmma.hip:236-242,357-388,643-766.",
+  "source_scope_note": "kernels/scaled_dot_product_attention.cpp is absent at this head; the WMMA call is mlx/backend/rocm/scaled_dot_product_attention.cpp:256 (line 257 is #endif), mask construction is mlx/fast.cpp:836-850, and kernel use is mlx/backend/rocm/flash_attention_wmma.hip:236-242,357-388,643-766.",
   "status": "R90_ZERO_CARD_FILE_READ",
   "store_rows": [
     {

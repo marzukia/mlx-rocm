@@ -1,16 +1,21 @@
-# R91 identifier-family register
+# R93 identifier-family register
 
-Scope: tracked tree content, direct literals, and constructed/split literals. The register file is a scan definition and is excluded from actionable tree counts. Counts report occurrences and files; constructed scope reports matching lines and files.
+Scope: tracked tree content, direct literals, constructed/split literals, and register self-reference. The register and scan output are excluded from the direct and constructed tree scans and are checked separately. Counts report occurrences, lines, and files without printing matched literals.
 
-- Operator family: andryo, andryo@, /home/andryo; constructed forms include "and" + "ryo" and "/home/" + "and" + "ryo".
-- Hostname family: marzuki-*; constructed form includes "marz" + "uki-".
-- Bare box-name family: neon; constructed form includes "ne" + "on".
-- Tailnet family: 100.64.0.0/10. Private guest LAN family: 192.168.122.0/24; the audit also scans 192.168/16.
-- Guest family: neonvm@ and /mnt/models; constructed forms include "ne" + "onvm" and "/mnt/" + "models".
-- Personal domain family: junkyard.sh; constructed form includes "junk" + "yard".
-- Personal mail family: ag.mrzk.io; constructed form includes "ag" + ".mrzk".
-- Agent-name family 1 requested by COPES-CHECK 4171: cloudy; constructed form includes "cloud" + "y".
-- Agent-name family 2 requested by COPES-CHECK 4171: jimmy; constructed form includes "jim" + "my".
-- Additional roster families scanned for completeness: piboy, monky, franky, frank, polly, warden; constructed forms include "pibo" + "y".
+- Operator class: direct operator identifiers and operator-home paths.
+- Hostname class: direct hostname forms.
+- Bare box-name class: direct box-name words.
+- Tailnet class: direct tailnet range and addresses.
+- Private guest LAN class: direct private guest LAN ranges.
+- Guest class: direct guest account and guest path forms.
+- Personal domain class: direct personal domain forms.
+- Personal mail class: direct personal mail forms.
+- Agent-name class: direct peer-agent names; these are reported as expected peer references, not actionable leaks.
 
-Constructed-literal rule: remove adjacent quote-plus-quote separators before matching, while retaining the raw-literal count separately. The known username split at evidence/p13-1218/copes-4170/copes_4170_analyze.py:54 is checked explicitly. Git author fields are excluded from content-leak failure counts.
+Constructed-literal rule: remove adjacent quote-plus-quote separators before matching, while retaining the raw direct count separately. The scanner reads every literal and every constructed fragment list from the environment at run time; no literal pattern set is stored in this public register.
+
+Private on-box pattern source: the file selected by PERSONA_PATTERN_SOURCE, outside the public tree. Its JSON contents are passed to the scanner through PERSONA_PATTERNS_JSON.
+
+Counted-not-actionable constructed instances in evidence/p13-1218/copes-4170/copes_4170_analyze.py: operator-name class, operator-home-path class, and guest-models-path class. The exact instance count is recorded in GATE-CHANGELOG.md and verified by the scanner.
+
+Git author fields are excluded from content-leak failure counts. Register self-reference reports direct and constructed hits independently.
