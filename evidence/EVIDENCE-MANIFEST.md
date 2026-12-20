@@ -8641,3 +8641,5 @@ a25d4611df74efb6a651dc179b0939ba  ./p13-1218/r94-attempt1/COPES-4172-ADDENDUM.md
 5294aa5e22da93185b82cf9f25144ec8  ./p13-1218/r100-layout-fused/trace-control-profiled/gpu-host/2117228_kernel_trace.csv
 
 709a84b0974bd745ef79c2df0ab77d6e  ./p13-1218/r104-copes-4172/final-verification.json
+
+e8e213d5697b7e0808b92a5f228769c8  ./p13-1218/cope-1220n.md
