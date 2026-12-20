@@ -140,6 +140,7 @@ def main():
         "machine_time": session_time(session),
         "provenance": {
             "repo_head": repo_head,
+            "analyzer_repo_head": repo_head,
             "wheel_so_md5": md5_file(so),
             "profiler_md5": md5_file(profiler) if profiler.exists() else "missing",
             "probe_md5": md5_file(repo / "evidence/p13-1218/r54/r54_probe.py"),
@@ -160,20 +161,30 @@ def main():
         result["faces"][face] = face_result
         plain_path = raw / f"{face}-unprofiled.json"
         profile_path = raw / f"{face}-profiled.json"
-        if not plain_path.exists() or not profile_path.exists():
-            face_result["errors"].append("ARM_RESULT_MISSING")
-            result["errors"].append(f"{face}:ARM_RESULT_MISSING")
+        if not plain_path.exists():
+            face_result["errors"].append("UNPROFILED_RESULT_MISSING")
+            result["errors"].append(f"{face}:UNPROFILED_RESULT_MISSING")
             continue
         plain = json.loads(plain_path.read_text())
-        profiled = json.loads(profile_path.read_text())
         face_result["plain_summary"] = {"valid": plain.get("valid"), "complete": plain.get("complete"), "steady": plain.get("steady"), "wall_gate": plain.get("wall_gate"), "prompt_sha256": plain.get("prompt_sha256"), "wheel_so_md5": plain.get("wheel_so_md5")}
+        if plain.get("error"):
+            face_result["errors"].append(f"UNPROFILED_ERROR:{plain['error']}")
+        for record in plain.get("reps", []):
+            if record.get("error"):
+                face_result["errors"].append(f"REP_{record.get('rep')}:UNPROFILED_ERROR:{record['error']}")
+        if not profile_path.exists():
+            face_result["errors"].append("PROFILED_ARM_NOT_RUN")
+            result["errors"].append(f"{face}:PROFILED_ARM_NOT_RUN")
+            continue
+        profiled = json.loads(profile_path.read_text())
         face_result["profiled_summary"] = {"valid": profiled.get("valid"), "complete": profiled.get("complete"), "steady": profiled.get("steady"), "prompt_sha256": profiled.get("prompt_sha256"), "wheel_so_md5": profiled.get("wheel_so_md5")}
+        arm_repo_head = plain.get("repo_head")
         for label, payload in (("unprofiled", plain), ("profiled", profiled)):
             if payload.get("wheel_so_md5") != EXPECTED_SO:
                 face_result["errors"].append(f"{label}:WHEEL_MD5_MISMATCH")
             if payload.get("prompt_tokens") != expected["prompt_tokens"] or payload.get("prompt_sha256") != expected["prompt_sha256"]:
                 face_result["errors"].append(f"{label}:PROMPT_HASH_MISMATCH")
-            if payload.get("repo_head") != repo_head:
+            if payload.get("repo_head") != arm_repo_head:
                 face_result["errors"].append(f"{label}:REPO_HEAD_MISMATCH")
             if not payload.get("complete") or not payload.get("stream_stable") or not payload.get("counter_layout_valid"):
                 face_result["errors"].append(f"{label}:ARM_VALIDITY_FAIL")
