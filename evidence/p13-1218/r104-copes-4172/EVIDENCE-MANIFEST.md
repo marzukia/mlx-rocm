@@ -10,6 +10,6 @@ e2b753749926f99d887b54065f09ba7e  ./r94-replay/replay.log
 a381e7ee78d75548476b23e0e1d861e3  ./r94-replay/terminal.md
 8be44e8b9116e0a04ada9cc263425870  ./terminal.md
 
-479232c8bc77c554daed3eb1f2ea907b  ./MANIFEST.md
+eff2ebd0c841db7711dbe16ac865737e  ./MANIFEST.md
 
-709a84b0974bd745ef79c2df0ab77d6e  ./final-verification.json
+2c0ee95cdf40e9742e98cdeb1e5be2e7  ./final-verification.json

@@ -6441,7 +6441,7 @@ fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 # PRE-R89 ec4c4c1b3c40333a8039c7b0dd9fc11b  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-R91 dec8e7430e32d0e86ddcf4b3d05c5956  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-R91-COUNT 1cfbb8500c1be68cbbb7f3ef5a7a60da  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
-58ae434a3462817438ebbeb1f6c31cae  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+e72b47d2b1d1249102ab478fbd71473b  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 
 # PRE-COPES-4170 4277b95ee23a489ab3c6eb9b4bc293d2  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-CLEANUP 6b38e71ab73410e8853fa501f619e1b0  ./p13-1218/r72-pr/MANIFEST.md
@@ -6449,7 +6449,7 @@ fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 # PRE-R89 ad3e192992bb83a3da86ae924da23844  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-R91 d329d024d881842eff8b9632547c662b  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-R91-COUNT 809d5b83c7aa911f5804e34e07225af2  ./p13-1218/r72-pr/MANIFEST.md
-3580d45edb1272ee7aaee3496c1af864  ./p13-1218/r72-pr/MANIFEST.md
+aacc3df5b045df0f2a639d1b7e18a3c1  ./p13-1218/r72-pr/MANIFEST.md
 
 # PRE-CLEANUP 418672dd81417007f1e585b2d5329dff  ./p13-1218/r72-pr/cloudy-verdict-card.md
 # PRE-R91 5eb6f66ea314f572327962e75e47d237  ./p13-1218/r72-pr/cloudy-verdict-card.md
@@ -6463,7 +6463,7 @@ bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
 # PRE-R89 034129fead6dbf3470948e5681fa30c8  ./p13-1218/r72-pr/pr-body.md
 # PRE-R91 480e09db9fa408d3fc875346f2daef32  ./p13-1218/r72-pr/pr-body.md
 # PRE-R91-COUNT a86b22904b4afddd6fdbc1e384b51efd  ./p13-1218/r72-pr/pr-body.md
-dd7ac13e9cdbf3d10d3202f7f30ae13c  ./p13-1218/r72-pr/pr-body.md
+496ba3d482845bc9d2249238b46a375f  ./p13-1218/r72-pr/pr-body.md
 
 5a884e7d203cae65dd30fcf9a58af5f1  ./p13-1218/r72-pr/r81-file-list-verification.md
 
@@ -7355,7 +7355,7 @@ eacebf65c960ffc39c7e3991f4c21c83  ./p13-1218/r90-zero-card/r90_analyze.py
 f49117f768ca00197aa5ffb3e9ef42e8  ./p13-1218/r90-zero-card/terminal.md
 a15bce9b31a46c96c913e33df39a794c  ./p13-1218/r91-identifier-families.txt
 # PRE-R91-COUNT 00133d9bde4d276eda2f226fa5be23ea  ./p13-1218/r91-identifier-scan.json
-7f624e1c2abfec81e4035c8b858f8938  ./p13-1218/r91-identifier-scan.json
+e1e4823a6d9fdfe069df444714220a43  ./p13-1218/r91-identifier-scan.json
 # PRE-R91-SCOPE 7863705e8cca24dfa7123ab445fcf1be  ./p13-1218/r91-scope.json
 ad777559a3b6841ec96685c8fa8d4e10  ./p13-1218/r91-scope.json
 1369e9d8ca57b4addc5fc0e800dda3ea  ./p13-1218/r92-zero-card/EVIDENCE-MANIFEST.md
@@ -8240,12 +8240,12 @@ d3c76a8ca2f21128dc6bcdd1399c7d40  ./p13-1218/r96-control/pre-r96/r94_analyze.py
 70cd0da2a6fdef56c1835ba64b6da26f  ./p13-1218/r96-control/pre-r96/r94_run.sh
 aa2f25d0bebb8f28657120a6df77ebb2  ./p13-1218/r96-control/pre-r96/terminal.md
 31ca7c1f96b9e2f14006194f8332650a  ./p13-1218/r96-control/terminal.md
-20541287416d0eadadb4a33d741db087  ./p13-1218/r96-r97-scope.json
+c1e2fe047ff91da7122f841994d3d9c1  ./p13-1218/r96-r97-scope.json
 6d513733f2bbb589ba464e9e201fc7cc  ./p13-1218/r97-matrix-parity/FILE-COUNT.txt
-750316fd79c1d17fc40be26a28faf5ae  ./p13-1218/r97-matrix-parity/MANIFEST.md
+0225fc99c9393c4f5196469d89a55d1d  ./p13-1218/r97-matrix-parity/MANIFEST.md
 243d112e55efd2a61800b469f624c2bb  ./p13-1218/r97-matrix-parity/apply_corrections.py
 ba91b91cfd9a001dd4a03a0d2608cb6e  ./p13-1218/r97-matrix-parity/corrections.json
-6806550b68fb7b85f36e6ab2d67e20c7  ./p13-1218/r97-matrix-parity/finalize_packet.py
+a97965d1d2e219e702878d2bbbf4f48b  ./p13-1218/r97-matrix-parity/finalize_packet.py
 8d0ce04276b54fd20e0c32cc3c3464ba  ./p13-1218/r97-matrix-parity/pre-r97/GATE-CHANGELOG.md
 fb15bee9cf06d5e107770e652d12d7d7  ./p13-1218/r97-matrix-parity/pre-r97/kernel-table.json
 c050ed82379f1f344ca6a817904ba1b0  ./p13-1218/r97-matrix-parity/pre-r97/pr-body.md
@@ -8445,7 +8445,7 @@ ec2fc77ecc22b33c429284c971cd4e6b  ./neutrality-1218/EVIDENCE-MANIFEST.md
 fb0bb54d550ccc1a7a9ef816aa532c8d  ./p1-1218/EVIDENCE-MANIFEST.md
 885699fc1fd141d986f8e5f10edefa9b  ./p13-1218/r95-zero-card/EVIDENCE-MANIFEST.md
 11b69f08fb7887da2548dd22dd5e2285  ./p13-1218/r96-control/EVIDENCE-MANIFEST.md
-b2ac76d2ed275a4165bde300fc46f435  ./p13-1218/r97-matrix-parity/EVIDENCE-MANIFEST.md
+09ef4b7c81c850361ffc13c1e126afc1  ./p13-1218/r97-matrix-parity/EVIDENCE-MANIFEST.md
 10c77a1f13bd3d790c1e81cc847ccb70  ./p1b-1218/EVIDENCE-MANIFEST.md
 5797efa60d332bd35c9ff59253b073e8  ./p1c-1218/EVIDENCE-MANIFEST.md
 970ca4f5c12f2ecb40b2306f867adadc  ./p1conf-1218/EVIDENCE-MANIFEST.md
@@ -8468,9 +8468,9 @@ a46ab59f9fda6062eeda4afe2dc65796  ./p13-1218/r99-matrix-clean-basis/r99-analysis
 8df45dea4faaa42fc8700723efc42c55  ./p13-1218/r99-matrix-clean-basis/r99_analyze.py
 729607704ff95988052d702d76e83b65  ./p13-1218/r99-matrix-clean-basis/terminal.md
 
-9c51764500f3b34ea2ed28268283026e  ./p13-1218/r100-layout-fused/EVIDENCE-MANIFEST.md
-820707997c0f8a88e78d79545e621ec4  ./p13-1218/r100-layout-fused/FILE-COUNT.txt
-1745b8462bb174b9b0fcdf3d448178d2  ./p13-1218/r100-layout-fused/MANIFEST.md
+60602e8b0e293dfb9fb27ed274579748  ./p13-1218/r100-layout-fused/EVIDENCE-MANIFEST.md
+92a415308649493d4326934d2553234c  ./p13-1218/r100-layout-fused/FILE-COUNT.txt
+ccc71760b4edaba8a05dc845d521bae4  ./p13-1218/r100-layout-fused/MANIFEST.md
 6cbf1fc29908929b600a7bca0c31d72c  ./p13-1218/r100-layout-fused/SCRUB-PRE.md
 4ef2ed2839ac8aa5c7bcd66f4a702388  ./p13-1218/r100-layout-fused/attempt1/candidate-profiled.log
 37db7567df972d5e11e1bc9a95c75e69  ./p13-1218/r100-layout-fused/attempt1/control-profiled.log
@@ -8622,9 +8622,9 @@ a70b46f4868c4a95adbb36fb1c9e870e  ./p13-1218/r103-register-attention/terminal.md
 51f7dcb47304717a4206855dfe9a8231  ./p13-1218/r103-register-attention/trace-control-profiled/gpu-host/2122533_kernel_trace.csv
 d50e7a64f86aad015b14e547194f8d9f  ./p13-1218/r103-register-attention/wheel.so.md5
 b8eda3d43204fec0496cf240cf8d52bb  ./p13-1218/r103-register-attention/wheel.version
-6f166b54ead41574d70e503781ec24fb  ./p13-1218/r104-copes-4172/EVIDENCE-MANIFEST.md
+22f7b3edabdaab1968e18952848844f7  ./p13-1218/r104-copes-4172/EVIDENCE-MANIFEST.md
 96078b7e783984500112a16a46675021  ./p13-1218/r104-copes-4172/FILE-COUNT.txt
-479232c8bc77c554daed3eb1f2ea907b  ./p13-1218/r104-copes-4172/MANIFEST.md
+eff2ebd0c841db7711dbe16ac865737e  ./p13-1218/r104-copes-4172/MANIFEST.md
 abaa31aa8119c8c0925d05b53b6aa74c  ./p13-1218/r104-copes-4172/copes-4172-corrections.json
 d9318f4b13c0671dbafef77fe87448c6  ./p13-1218/r104-copes-4172/r94-replay/r94-results.json
 43ec05739753ae4fe97fb42df8ff9a0b  ./p13-1218/r104-copes-4172/r94-replay/replay-command.txt
@@ -8640,10 +8640,64 @@ a25d4611df74efb6a651dc179b0939ba  ./p13-1218/r94-attempt1/COPES-4172-ADDENDUM.md
 3812ca847abf072631b1eaedb51a7887  ./p13-1218/r100-layout-fused/trace-control-profiled/gpu-host/2117228_agent_info.csv
 5294aa5e22da93185b82cf9f25144ec8  ./p13-1218/r100-layout-fused/trace-control-profiled/gpu-host/2117228_kernel_trace.csv
 
-709a84b0974bd745ef79c2df0ab77d6e  ./p13-1218/r104-copes-4172/final-verification.json
+2c0ee95cdf40e9742e98cdeb1e5be2e7  ./p13-1218/r104-copes-4172/final-verification.json
 
 67c693a137b4760ea667ea657d517ea9  ./p13-1218/r105-shipped-table/EVIDENCE-MANIFEST.md
 681763f797cd9272f4519473c7aa5df1  ./p13-1218/r105-shipped-table/FILE-COUNT.txt
 1f1aa0067ee54c82ddf2ec41c86a1bed  ./p13-1218/r105-shipped-table/MANIFEST.md
 ce6b01f1e5b2eabb8effdb542f794954  ./p13-1218/r105-shipped-table/r105-shipped-table.json
 d35d29fc4ea22d688b3875ba3dbde07e  ./p13-1218/r105-shipped-table/terminal.md
+
+1b09da6744e970b0481f53cba5036405  ./p13-1218/r100-layout-fused/COPES-4173-ADDENDUM.md
+225b1046a2f2fdd2831268dad75ef500  ./p13-1218/r106-register-resident/EVIDENCE-MANIFEST.md
+c53561ae58888e8673a4eb1a766bdc69  ./p13-1218/r106-register-resident/FILE-COUNT.txt
+66c119f6bea8c9481cbc234d6b843a8e  ./p13-1218/r106-register-resident/MANIFEST.md
+6cbf1fc29908929b600a7bca0c31d72c  ./p13-1218/r106-register-resident/SCRUB-PRE.md
+9b433ce7a689487288d374798f450c20  ./p13-1218/r106-register-resident/attempt1/build.env
+a87126cbf2d55ebdc210000bb4f085b6  ./p13-1218/r106-register-resident/attempt1/candidate-build.log
+045adde8a62cbb8be0cc9b097cfc7616  ./p13-1218/r106-register-resident/attempt1/r106_build.sh
+b62724152e316092136600be9c60e748  ./p13-1218/r106-register-resident/attempt1/session.log
+a02d5e303459dd93013ed470ae4ca98b  ./p13-1218/r106-register-resident/attempt1/venv.log
+7b03c008d8e6bf170f88a81645f98268  ./p13-1218/r106-register-resident/build-session.log
+f628a3eb385c85c4fb73b833c86b82d9  ./p13-1218/r106-register-resident/build.env
+ac90c5e91a3d22458df04251af4bc18b  ./p13-1218/r106-register-resident/candidate-build.log
+74a5411ee484b8e81f774565209eb1ec  ./p13-1218/r106-register-resident/candidate.head
+5290b7b66d5469706a998b89059b3b51  ./p13-1218/r106-register-resident/logs/candidate-profiled.log
+d15ebfdcd846c14b7f58fc841f4e4a2b  ./p13-1218/r106-register-resident/logs/candidate-unprofiled.log
+dc912adaf9305bfd65893645c80fa6cb  ./p13-1218/r106-register-resident/logs/control-profiled.log
+8a78ee5ccad3c25c78acba1730ad6c40  ./p13-1218/r106-register-resident/logs/control-unprofiled.log
+5698239d2237598e0ef3ece09e7d0a15  ./p13-1218/r106-register-resident/r106-analysis.json
+8f359bf015119ebe397dc3c4b3d882ed  ./p13-1218/r106-register-resident/r106_analyze.py
+083df2a5fde13e799af8b629fb546bda  ./p13-1218/r106-register-resident/r106_build.sh
+2c337c6216e841c9abdf91d08e19c061  ./p13-1218/r106-register-resident/r106_run.sh
+23e8cf5fe9cbe19179e24586d6ec2c80  ./p13-1218/r106-register-resident/raw/candidate-profiled/phi4-mini-unprofiled.json
+d303138e55824ebeae05aaf3a0511c20  ./p13-1218/r106-register-resident/raw/candidate-unprofiled/phi4-mini-unprofiled.json
+b4f8527f0cc7e221c9819f1f9bff819b  ./p13-1218/r106-register-resident/raw/control-profiled/phi4-mini-unprofiled.json
+8e1f401d0d93076b9603772770a994ae  ./p13-1218/r106-register-resident/raw/control-unprofiled/phi4-mini-unprofiled.json
+40f667471f6bbc7b77cfa76553123ed7  ./p13-1218/r106-register-resident/results/candidate-profiled.env
+23e8cf5fe9cbe19179e24586d6ec2c80  ./p13-1218/r106-register-resident/results/candidate-profiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r106-register-resident/results/candidate-profiled.rc
+e971f6190f2920a005b5bd9ae7edea12  ./p13-1218/r106-register-resident/results/candidate-unprofiled.env
+d303138e55824ebeae05aaf3a0511c20  ./p13-1218/r106-register-resident/results/candidate-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r106-register-resident/results/candidate-unprofiled.rc
+88d14f95f9c056a7df1dbba882712404  ./p13-1218/r106-register-resident/results/control-profiled.env
+b4f8527f0cc7e221c9819f1f9bff819b  ./p13-1218/r106-register-resident/results/control-profiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r106-register-resident/results/control-profiled.rc
+63b6593abdc5ecbfc5f7f8b9aa0ec0e7  ./p13-1218/r106-register-resident/results/control-unprofiled.env
+8e1f401d0d93076b9603772770a994ae  ./p13-1218/r106-register-resident/results/control-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r106-register-resident/results/control-unprofiled.rc
+8bcf45bf9e878a9b3ea8fe51443d772f  ./p13-1218/r106-register-resident/scrub-manifest.json
+2944bed802eea82d56ee5dbfa99e57f9  ./p13-1218/r106-register-resident/session.env
+8275d10a3f0c11276af31f7f4e006dc1  ./p13-1218/r106-register-resident/session.log
+5e179efe1b5c757f9cfb97803fd98cd5  ./p13-1218/r106-register-resident/terminal.md
+3812ca847abf072631b1eaedb51a7887  ./p13-1218/r106-register-resident/trace-candidate-profiled/gpu-host/2127988_agent_info.csv
+937670f0ccb8b0f9c19dbd518b8c8789  ./p13-1218/r106-register-resident/trace-candidate-profiled/gpu-host/2127988_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  ./p13-1218/r106-register-resident/trace-control-profiled/gpu-host/2127894_agent_info.csv
+6821f58d3b87e9e50ffdca8aeab337e6  ./p13-1218/r106-register-resident/trace-control-profiled/gpu-host/2127894_kernel_trace.csv
+ed9b15286277b87ef756407d67bdee77  ./p13-1218/r106-register-resident/wheel.so.md5
+576dd6d0283240c78ecf56d7c972d183  ./p13-1218/r106-register-resident/wheel.version
+f4752b6952b6bca759ff429933ff7df8  ./p13-1218/r107-candidate-defect/EVIDENCE-MANIFEST.md
+681763f797cd9272f4519473c7aa5df1  ./p13-1218/r107-candidate-defect/FILE-COUNT.txt
+16ac421a57e2e282844f31165b392cbb  ./p13-1218/r107-candidate-defect/MANIFEST.md
+adc47be8fe6c389ce4648c7f4b98c89a  ./p13-1218/r107-candidate-defect/r107-candidate-defect.json
+9a6863e952d33b9375060ee535e9f28e  ./p13-1218/r107-candidate-defect/terminal.md

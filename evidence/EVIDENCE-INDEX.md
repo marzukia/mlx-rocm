@@ -101,7 +101,7 @@ r72-g3-attempt3 | files=115 | nested_md5=b42092b61db5146e70e68852703ffd5d
 r72-g4-attempt1 | files=75 | nested_md5=634cc50bb3a70ad4f63d9b755d3329e4
 r72-g4-correction | files=10 | nested_md5=4f900345bb0eab945f1bcbb162169932
 r72-g5-attempt2 | files=80 | nested_md5=ff22a996e096d698cb9d3bd9ddca31b3
-r72-pr | files=8 | nested_md5=58ae434a3462817438ebbeb1f6c31cae
+r72-pr | files=8 | nested_md5=e72b47d2b1d1249102ab478fbd71473b
 r77-attempt1 | files=62 | nested_md5=ee559fe50893a72f6bd877e11d30d8b5
 r76-zero-card | files=6 | nested_md5=00308f230eeab0b382456d43df337472
 r79-attempt1 | files=47 | nested_md5=03c2e512d238850c6914a783bcb00c96
@@ -122,11 +122,13 @@ r92-zero-card | files=6 | nested_md5=1369e9d8ca57b4addc5fc0e800dda3ea
 r94-attempt1 | files=47 | nested_md5=4d72138d6b16fb823566d1cc8c4754ed
 r95-zero-card | files=7 | nested_md5=885699fc1fd141d986f8e5f10edefa9b
 r96-control | files=11 | nested_md5=11b69f08fb7887da2548dd22dd5e2285
-r97-matrix-parity | files=16 | nested_md5=b2ac76d2ed275a4165bde300fc46f435
+r97-matrix-parity | files=16 | nested_md5=09ef4b7c81c850361ffc13c1e126afc1
 r99-matrix-clean-basis | files=7 | nested_md5=6ebf56c30bfea04f5b8ca8bca01fe9a0
-r100-layout-fused | files=44 | nested_md5=9c51764500f3b34ea2ed28268283026e
+r100-layout-fused | files=45 | nested_md5=60602e8b0e293dfb9fb27ed274579748
 r101-host-tail | files=8 | nested_md5=ef8c43e7f2846568f068efbc5d3147a3
 r102-shipped-grade | files=63 | nested_md5=161d81ce8f5234f0c21fda585c379408
 r103-register-attention | files=43 | nested_md5=da25086617da283222a4049977072d15
-r104-copes-4172 | files=10 | nested_md5=6f166b54ead41574d70e503781ec24fb
+r104-copes-4172 | files=10 | nested_md5=22f7b3edabdaab1968e18952848844f7
 r105-shipped-table | files=5 | nested_md5=67c693a137b4760ea667ea657d517ea9
+r106-register-resident | files=47 | nested_md5=225b1046a2f2fdd2831268dad75ef500
+r107-candidate-defect | files=5 | nested_md5=f4752b6952b6bca759ff429933ff7df8

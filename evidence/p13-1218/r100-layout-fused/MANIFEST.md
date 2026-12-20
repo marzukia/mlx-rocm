@@ -2,7 +2,7 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-820707997c0f8a88e78d79545e621ec4  FILE-COUNT.txt
+92a415308649493d4326934d2553234c  FILE-COUNT.txt
 6cbf1fc29908929b600a7bca0c31d72c  SCRUB-PRE.md
 4ef2ed2839ac8aa5c7bcd66f4a702388  attempt1/candidate-profiled.log
 37db7567df972d5e11e1bc9a95c75e69  attempt1/control-profiled.log
@@ -45,3 +45,5 @@ b9b9c682628baff0f9a20134725bd60f  wheel.version
 15475d67b9bd8e4e4327d6609a80b49b  trace-candidate-profiled/gpu-host/2117321_kernel_trace.csv
 3812ca847abf072631b1eaedb51a7887  trace-control-profiled/gpu-host/2117228_agent_info.csv
 5294aa5e22da93185b82cf9f25144ec8  trace-control-profiled/gpu-host/2117228_kernel_trace.csv
+
+1b09da6744e970b0481f53cba5036405  COPES-4173-ADDENDUM.md
