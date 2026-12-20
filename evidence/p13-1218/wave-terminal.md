@@ -342,3 +342,12 @@
 - R68 was released after the R67 terminal. G0 build and G1 route gates pass at source `7e44aa2` with `.so` md5 `cc416e73`; the candidate prints `MLX_ROCM_WMMA_BLOCK_M=32`, cold inserts=125, steady hits=125, and cache_bytes_peak=6272581632.
 - G2 fails as an operator question. Candidate tokens are `[976, 2201, 5181, 14518, 316, 413, 261, 7526]` with logits sha256 `3d198579ac37a90b906d403c298543ce7645d00dae165df1f60293a89f053575`; board tokens are `[976, 88835, 540, 52186, 382, 261, 9800, 3675]` with logits sha256 `db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4`. Token stream and logits checksum both differ, so G3, G4, and G5 are not run and no wall is scored.
 - No precision move, dtype change, answer-key change, or PR. Bank: `evidence/p13-1218/r68-attention`.
+
+
+## R67 ruling, R68 closure, R69 occupancy read, and COPE-CHECK 4159
+
+- Cloudy's R67 ruling kills the headroom premise and adopts the packed-read design as R69. R68 is CLOSED DEAD at `3aa55be`; do not rerun it or put it to the operator. Its nine steady reps had median 169.586 ms versus 152.009 ms, 8/9 positions slower, +11.0%, mean about +18 ms, outside the 5.45 ms band. The attention rate gap remains real, but its vehicle is UNNAMED and M-tile splitting is refuted.
+- The R69 CPU-only occupancy read is banked at `evidence/p13-1218/r69-occupancy-read/`. It uses no GPU, model load, or build. The trace inventory is attention VGPR 160, dynamic LDS 60420 B, and 384 actual blocks per launch versus dense VGPR 256, LDS 25600 B, and 768/1280/4096 blocks. The compact-LDS candidate predicts 32768 B and the launch-bounds candidate targets 128 VGPR; both carry falsification gates and no arithmetic-order change is claimed without a build.
+- COPE-CHECK 4159 retires median-of-process-medians. Corrected mistral board is 339.9523 ms, 18.66 ms short of the 80% line and 75.61% of reference. Four of the previously claimed five passing faces are counter-UNVERIFIED and stale-wheel. The 8589934592 B value is the 8 GiB growth bound at `qmm.hip:1050`, not a frozen cap.
+- R70 attempt 1 started 2026-12-20T04:12:23Z on Neon with a 720 s cap at current head `3aa55be`, 10 reps and two fresh processes per face. The generalized probe and matched-position analyzer are prepared; the result is pending in this bank.
+- Cloudy-verified audit head `2954267cd835876d005482ec7e6e98bb0cc8561d` on `cope/1220g` passes diff-check, wrap, and persona checks. Its merge into `gdn-fused` as `evidence/p13-1218/cope-1220g.md` is PENDING explicit operator approval; no merge is claimed.
