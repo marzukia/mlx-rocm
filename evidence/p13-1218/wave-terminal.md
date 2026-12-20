@@ -240,4 +240,4 @@
 
 ## COPE 4153 audit card lane record
 
-- cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: TREE_LEAK_SCAN_PENDING.
+- cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4087 tracked and unignored files; cloudy-verified not claimed.
