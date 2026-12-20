@@ -108,9 +108,13 @@ Exact sequence (from the tip, `mlx/` and `python/` only):
 
 ```
 git checkout -b rollback/board-6312ad6 origin/gdn-fused
+
 git checkout 6312ad6 -- mlx/ python/
+
 git commit -m "P13.2b restore board product code at 6312ad6 (R41-R72 delta reverted; banks kept)"
+
 git diff --stat 6312ad6..HEAD -- mlx/ python/     # expected: empty output
+
 git diff --stat origin/gdn-fused..HEAD -- evidence/ harness/ GATE-CHANGELOG.md   # expected: empty output
 ```
 
