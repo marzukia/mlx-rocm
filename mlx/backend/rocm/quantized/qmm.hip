@@ -3845,9 +3845,6 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
-  // R46 measurement build: a 978-token prompt prefills Mrun=977 rows.
-  if (Mrun == 977)
-    return true;
   // R47 COPE-C one-wheel measurement: Mrun=419 selects WMMA when the
   // WMMA knob is enabled; WMMA=0 takes the dequant/pipe branch below.
   if (Mrun == 419)
