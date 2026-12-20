@@ -4083,3 +4083,13 @@ ce30056ac51ca37aef4b5ddfe7d2d2f4  ./p13-1218/r72-g5-attempt2/r72_g5_pair_analyze
 5b5dc7e7bfa5628884a0124c409c96b6  ./p13-1218/r72-g5-attempt2/session.log
 
 fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
+
+817abf2c8401c9464b2a8cb1ce93580d  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+
+bbfa7c9d7f891ee7dcada8acef86a991  ./p13-1218/r72-pr/MANIFEST.md
+
+f7cafeb5598681e0856b2e63437ed4d8  ./p13-1218/r72-pr/cloudy-verdict-card.md
+
+bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
+
+77606761991b976e6765c65b42db39c5  ./p13-1218/r72-pr/pr-body.md
