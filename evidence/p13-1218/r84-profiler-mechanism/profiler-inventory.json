@@ -1,0 +1,51 @@
+{
+  "status": "PROFILED_ROWS_PRESENT",
+  "profiler_md5": "132cb6a860aa84f0457251da97f6aa73",
+  "recorded_resolved_path": "<GUEST_MODELS>/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3",
+  "count_method": "awk -F, 'NR>1 && $1==\"\\\"KERNEL_DISPATCH\\\"\" {n++} END {print n+0}'",
+  "banks": [
+    {
+      "bank": "r24a1",
+      "file": "evidence/p13-1218/r24a1/profile_kernel_trace.csv",
+      "lines_including_header": 19816,
+      "kernel_dispatch_rows": 19815,
+      "terminal_reported_csv_rows": 0,
+      "interpretation": "analyzer_path_failure_not_tool_zero"
+    },
+    {
+      "bank": "r55-phi4",
+      "file": "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv",
+      "lines_including_header": 19822,
+      "kernel_dispatch_rows": 19821,
+      "coverage_ratio": 0.8801411397809795,
+      "coverage_ok": true,
+      "profile_arm_valid": true,
+      "profiler_gate": "PASS"
+    },
+    {
+      "bank": "r55b-mistral",
+      "file": "evidence/p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_kernel_trace.csv",
+      "lines_including_header": 4662,
+      "kernel_dispatch_rows": 4661,
+      "coverage_ratio": 0.9301664284149007,
+      "coverage_ok": true,
+      "profile_arm_valid": false,
+      "profiler_gate": "PASS",
+      "partition_withheld": "OUTPUT_STREAM_MISMATCH_AND_PROFILED_ARM_VALIDITY_FAIL"
+    }
+  ],
+  "future_gate": [
+    "support_banner_printed",
+    "resolved_path_and_md5_recorded",
+    "nonzero_rows_from_tools_own_output_directory",
+    "coverage_85_to_100_percent_before_analysis"
+  ],
+  "scope": {
+    "card_runs": 0,
+    "builds": 0,
+    "pr": "CLOSED",
+    "decode": "FROZEN",
+    "answer_key": "UNTOUCHED",
+    "vllm": "UNTOUCHED"
+  }
+}

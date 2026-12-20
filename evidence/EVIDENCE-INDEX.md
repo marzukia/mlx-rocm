@@ -108,3 +108,4 @@ r79-attempt1 | files=47 | nested_md5=3b398b8b1488e26fa638acc01ef450cc
 r78-addendum | files=6 | nested_md5=b1b1092280cff0132bb32415a589604e
 r80-attempt1 | files=93 | nested_md5=c018a29b7f66da6befde410c03eea478
 r82-zero-card | files=4 | nested_md5=f4ba617319d46320deb5beba071239d0
+r84-profiler-mechanism | files=4 | nested_md5=a59f0915ce98870146024d4c66f6ad56

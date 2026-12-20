@@ -8,6 +8,6 @@
 
 bafa3c3b95a96ff58f3dd4471f2b896a  evidence-manifest-comment.md
 
-fc550280aef07ea8a041d111334574e5  pr-body.md
+963020c211c45e193a6daffa46412b02  pr-body.md
 
 5a884e7d203cae65dd30fcf9a58af5f1  r81-file-list-verification.md
