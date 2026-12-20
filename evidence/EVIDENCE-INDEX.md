@@ -106,3 +106,4 @@ r77-attempt1 | files=62 | nested_md5=ee559fe50893a72f6bd877e11d30d8b5
 r76-zero-card | files=6 | nested_md5=00308f230eeab0b382456d43df337472
 r79-attempt1 | files=47 | nested_md5=ed20407f30b2b55ed6b04671d5c984e0
 r78-addendum | files=6 | nested_md5=b1b1092280cff0132bb32415a589604e
+r80-attempt1 | files=93 | nested_md5=0d03dda95e17ca7c66803901281a1551
