@@ -6435,15 +6435,15 @@ c7af00a77f4e19a9d65127760c9e45ee  ./p13-1218/r72-g5-attempt2/r72_g5_pair_analyze
 
 fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 
-2033a8e3c677070987ddde0bd8404443  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+af97970e808bb0f0adf165318bbf6470  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 
-8189f9388223d298b8fb0c6dc5a260c5  ./p13-1218/r72-pr/MANIFEST.md
+fb2089565678b4649e1ebc245c2e60a3  ./p13-1218/r72-pr/MANIFEST.md
 
 418672dd81417007f1e585b2d5329dff  ./p13-1218/r72-pr/cloudy-verdict-card.md
 
 bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
 
-f76116284bf75feadd9acd8ad7f36c5d  ./p13-1218/r72-pr/pr-body.md
+7f3c1f2bac84aa56ba3d6de204127446  ./p13-1218/r72-pr/pr-body.md
 
 ee559fe50893a72f6bd877e11d30d8b5  ./p13-1218/r77-attempt1/EVIDENCE-MANIFEST.md
 
