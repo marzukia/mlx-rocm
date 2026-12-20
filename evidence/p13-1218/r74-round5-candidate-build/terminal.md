@@ -10,3 +10,9 @@ STATUS: DEAD_BROKEN_KERNEL. The first gate stopped the session; no wall was scor
 - Pre-registered stop rule: with the stream still all-zero at 51,200 B, only state placement survives as the surviving suspect. The compact-attention class is PARKED; the board base stands. No further attention build is made unless the operator orders one or a <=32 KB correct configuration is evidenced. Round-5 PRIZE=ZERO remains pre-registered; no speed claim attaches.
 
 No PR, answer-key change, precision move, anchor change, vLLM touch, or decode.
+
+## COPES-CHECK 4164 NOTE re-stamp
+
+- State term: 772 B = 256 + 256 + 256 + 4. Round-5 lineage floor: 51,972 B. Minimum surviving configuration, unpadded plus LDS state: 33,540 B. The earlier 51,988 B figure is not used.
+- Suspect renamed GLOBAL-SCRATCH DATA PATH: V_global, sizing, lifetime, plumbing, and placement. Softmax-state-in-registers remains the untested <= 32,768 B family.
+- Budget versus occupancy: the capacities are budget models per `r69-occupancy-read`, not measured occupancy. Unscored walls are class context only: candidates 138.52-144.28 ms versus same-session boards 151.38-154.21 ms; never a win sentence. `DEAD_BROKEN_KERNEL` and the stop rule are unchanged.

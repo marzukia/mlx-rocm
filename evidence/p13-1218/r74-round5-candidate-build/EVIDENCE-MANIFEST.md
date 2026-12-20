@@ -1,7 +1,7 @@
 # R74 round-5 candidate tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-473169ef5c95e66ed61cfed5d5f87b37  ./MANIFEST.md
+100f4b9875c503bc36e81e660ddc77af  ./MANIFEST.md
 
 5f03a935bdf6049ccb90948b7dfe0539  ./build_driver.sh
 
@@ -41,9 +41,8 @@ fc998a26af16e38c900cb13c88366888  ./provenance.json
 
 0989826f4312435786550eb6867b94e1  ./session.log
 
-8e61f6cbeb7b0cfe994cf180f78a4362  ./terminal.md
+f4b2039abed1b9cb61ea24e2a3f35317  ./terminal.md
 
 34c61cca104c0d7af503119e70ed8b52  ./wheel.so.md5
 
 cf0c62dae294168fdc102484faf7ce3d  ./wheel.version
-

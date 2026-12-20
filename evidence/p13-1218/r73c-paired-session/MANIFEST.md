@@ -145,7 +145,7 @@ b7c6c0f0f6c5526cc6c7b8b8cd2f258b  attempt1/phi4-mini-rollback-process1-raw/phi4-
 
 d508daa9964084f86f7484b1a8e7fa13  cloudy-order.md
 
-934de6bf36897e8daf5f6d9ee9c2ede8  cloudy-ruling.md
+fb46a8508d7b9dc0962ad234378858b6  cloudy-ruling.md
 
 5b616388135c0a20bfa490f809239526  provenance.json
 

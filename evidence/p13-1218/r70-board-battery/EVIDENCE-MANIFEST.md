@@ -115,7 +115,9 @@ c2d8803e919c6ce09c591513c8db8002  ./order.md
 
 b34fb7582679d80def24b68a942db7cc  ./MANIFEST.md
 # POST-SCRUB digests:
-6ce47f2ba13bea70958c875bd26b53fb  ./attempt1/analysis.json
+25b4e327236a57eb5220378328baf825  ./MANIFEST.md
+
+12f285922993d690e740fdb1d35c228f  ./attempt1/analysis.json
 
 27ccb1d9d93227a56bdc574120fff0df  ./attempt1/analyze.out
 
@@ -222,5 +224,3 @@ ea2993f3b261d9f1857e83f8768857af  ./attempt1/terminal.md
 8ea8ef035fa01a1f0cbd630be6b09a04  ./order.md
 
 92187b45d909ffb7fd85a1bbf64f6b81  ./provenance.json
-
-84f5d5d5cf49b847687de375215d718c  ./MANIFEST.md

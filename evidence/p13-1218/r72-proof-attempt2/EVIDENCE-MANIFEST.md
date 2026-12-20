@@ -1,7 +1,9 @@
 # R74b candidate tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-f21c8b6a67413d1c9cf6c8831fbfd7b5  ./MANIFEST.md
+68502766f54a0893d4d1b68b9b52e440  ./MANIFEST.md
+
+73ee7ada1e144a65a75c9d807979dd78  ./cloudy-ruling.md
 
 e27e005b21961113d8191cacbc9ba5a2  ./driver.log
 
@@ -44,4 +46,3 @@ f2779009730b8960d2e2d4a75f6c21be  ./provenance.json
 e27e005b21961113d8191cacbc9ba5a2  ./session.log
 
 87e83564fa90be02547e3886468c9a18  ./terminal.md
-

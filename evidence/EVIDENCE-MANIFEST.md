@@ -170,10 +170,11 @@ cd816c7964a2b356e2b4aa2f07b9704e  ./p13-1218/r72-proof-attempt1/proof-phi4-mini.
 
 4d7b18d38f9b625972dd2995f331d1eb  ./p13-1218/r72-proof-attempt1/terminal.md
 
-5abdf5f263465129dd307a00dadfabfc  ./p13-1218/r72-proof-attempt2/EVIDENCE-MANIFEST.md
+fdffd383b97afd3e545b018e82af7c40  ./p13-1218/r72-proof-attempt2/EVIDENCE-MANIFEST.md
 
-f21c8b6a67413d1c9cf6c8831fbfd7b5  ./p13-1218/r72-proof-attempt2/MANIFEST.md
+68502766f54a0893d4d1b68b9b52e440  ./p13-1218/r72-proof-attempt2/MANIFEST.md
 
+73ee7ada1e144a65a75c9d807979dd78  ./p13-1218/r72-proof-attempt2/cloudy-ruling.md
 e27e005b21961113d8191cacbc9ba5a2  ./p13-1218/r72-proof-attempt2/driver.log
 
 a7def635d21f90013410fa1d99712a23  ./p13-1218/r72-proof-attempt2/mistral-7b-board-process1-raw/mistral-7b-unprofiled.json
@@ -2659,10 +2660,11 @@ a2fc70e6c33f36fd37cbb2e9938c3b84  ./p13-1218/r69-occupancy-read/r70_analyze.py
 bf2894aaf9e91dd4b1b27c6552350e98  ./p13-1218/r69-occupancy-read/r71-r72-ruling.md
 2926e4923cad152027e03ef9a4d54fd5  ./p13-1218/r69-occupancy-read/terminal.md
 # PRE-SCRUB a1f55a2fa87a8f02e8c317eb858e4a9e  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
-df37e8d81b6c81176a0f48c097bb8fec  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
+03f32e7bca672caf205d97cdb146e34b  ./p13-1218/r70-board-battery/EVIDENCE-MANIFEST.md
 # PRE-SCRUB b34fb7582679d80def24b68a942db7cc  ./p13-1218/r70-board-battery/MANIFEST.md
-84f5d5d5cf49b847687de375215d718c  ./p13-1218/r70-board-battery/MANIFEST.md
-6ce47f2ba13bea70958c875bd26b53fb  ./p13-1218/r70-board-battery/attempt1/analysis.json
+25b4e327236a57eb5220378328baf825  ./p13-1218/r70-board-battery/MANIFEST.md
+# PRE-SCRUB 6ce47f2ba13bea70958c875bd26b53fb  ./p13-1218/r70-board-battery/attempt1/analysis.json
+12f285922993d690e740fdb1d35c228f  ./p13-1218/r70-board-battery/attempt1/analysis.json
 27ccb1d9d93227a56bdc574120fff0df  ./p13-1218/r70-board-battery/attempt1/analyze.out
 # PRE-SCRUB ac19cc2d735fe1670e9f497de1adae2c  ./p13-1218/r70-board-battery/attempt1/current-tree-build.log
 723b98c3d52be64b2695692a2d1e0bee  ./p13-1218/r70-board-battery/attempt1/current-tree-build.log
@@ -2930,9 +2932,9 @@ b124ee07dc0eff6e20779de698a7a338  ./p13-1218/r73b-board-equivalent/provenance.js
 
 bf6fdcd7aeb2382f5d99bd13e0b614b8  ./p13-1218/r73b-board-equivalent/terminal.md
 
-333501c1767d02f1d521cb125b29aaf1  ./p13-1218/r73c-paired-session/EVIDENCE-MANIFEST.md
+a065de7341fedb29089714bd85db65e5  ./p13-1218/r73c-paired-session/EVIDENCE-MANIFEST.md
 
-68e64bba076cd9b1c906e36586f46dfc  ./p13-1218/r73c-paired-session/MANIFEST.md
+ceaa4653b7d63e747b4c1f21c08366db  ./p13-1218/r73c-paired-session/MANIFEST.md
 
 b2df134ce96d931cb726022de3cdff41  ./p13-1218/r73c-paired-session/SCRUB-POST.md
 
@@ -3078,7 +3080,7 @@ b7c6c0f0f6c5526cc6c7b8b8cd2f258b  ./p13-1218/r73c-paired-session/attempt1/phi4-m
 
 d508daa9964084f86f7484b1a8e7fa13  ./p13-1218/r73c-paired-session/cloudy-order.md
 
-934de6bf36897e8daf5f6d9ee9c2ede8  ./p13-1218/r73c-paired-session/cloudy-ruling.md
+fb46a8508d7b9dc0962ad234378858b6  ./p13-1218/r73c-paired-session/cloudy-ruling.md
 
 5b616388135c0a20bfa490f809239526  ./p13-1218/r73c-paired-session/provenance.json
 
@@ -3184,9 +3186,9 @@ f2eb9082f7c57947842a8d84135af2d5  ./p13-1218/r75-confirmation/peak-table.md
 
 6663ccfdb3e115d18b6430ced1c547fb  ./p13-1218/r75-confirmation/zero-card-table.md
 
-ebb19cbe2d7432866646657d90685524  ./p13-1218/r74-round5-candidate-build/EVIDENCE-MANIFEST.md
+f2d96cdf301405ec6a36a32fe8fd1823  ./p13-1218/r74-round5-candidate-build/EVIDENCE-MANIFEST.md
 
-473169ef5c95e66ed61cfed5d5f87b37  ./p13-1218/r74-round5-candidate-build/MANIFEST.md
+100f4b9875c503bc36e81e660ddc77af  ./p13-1218/r74-round5-candidate-build/MANIFEST.md
 
 5f03a935bdf6049ccb90948b7dfe0539  ./p13-1218/r74-round5-candidate-build/build_driver.sh
 
@@ -3226,7 +3228,7 @@ fc998a26af16e38c900cb13c88366888  ./p13-1218/r74-round5-candidate-build/provenan
 
 0989826f4312435786550eb6867b94e1  ./p13-1218/r74-round5-candidate-build/session.log
 
-8e61f6cbeb7b0cfe994cf180f78a4362  ./p13-1218/r74-round5-candidate-build/terminal.md
+f4b2039abed1b9cb61ea24e2a3f35317  ./p13-1218/r74-round5-candidate-build/terminal.md
 
 34c61cca104c0d7af503119e70ed8b52  ./p13-1218/r74-round5-candidate-build/wheel.so.md5
 
@@ -3901,3 +3903,23 @@ c1784f27b433f345083e98ef59adeaf8  ./p13-1218/r72-g4-attempt1/r72_g4_analyze.py
 ae3fa851c9b813d034f9797d0037bb7c  ./p13-1218/r72-g4-attempt1/session.log
 
 6dd0fe3637659c31c63d9724ba071d4e  ./p13-1218/r72-g4-attempt1/terminal.md
+
+9949973d8a1b0ff0696919fad6e11281  ./p13-1218/r72-g4-correction/EVIDENCE-MANIFEST.md
+
+89e73bef923aa65014a593e3c254c81b  ./p13-1218/r72-g4-correction/MANIFEST.md
+
+74795b9e3ccef3709d9aa5105f5dbb3b  ./p13-1218/r72-g4-correction/corrected-terminal.md
+
+8af5b6df72d11ca85fa67af106e13563  ./p13-1218/r72-g4-correction/correction-row.md
+
+bed561bbb928c3aedeab369033848449  ./p13-1218/r72-g4-correction/dry-null.json
+
+ae07e89b351f1224219924876b21cbfb  ./p13-1218/r72-g4-correction/dry-value-mismatch.json
+
+c87671f05a82c3cd9d1fcadb5ae57e26  ./p13-1218/r72-g4-correction/g4-corrected-results.json
+
+868bdcf79d6dc76d31b4e63637120e1a  ./p13-1218/r72-g4-correction/provenance.json
+
+eeee53d08ac35ebef9e4215f603696bf  ./p13-1218/r72-g4-correction/r72_g3_analyze.py
+
+194a04ad77e0392ad228de70c9bed48d  ./p13-1218/r72-g4-correction/r72_g4_analyze.py

@@ -1,6 +1,8 @@
 # R74b candidate tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
+73ee7ada1e144a65a75c9d807979dd78  cloudy-ruling.md
+
 e27e005b21961113d8191cacbc9ba5a2  driver.log
 
 a7def635d21f90013410fa1d99712a23  mistral-7b-board-process1-raw/mistral-7b-unprofiled.json
@@ -42,4 +44,3 @@ f2779009730b8960d2e2d4a75f6c21be  provenance.json
 e27e005b21961113d8191cacbc9ba5a2  session.log
 
 87e83564fa90be02547e3886468c9a18  terminal.md
-

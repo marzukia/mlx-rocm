@@ -1,0 +1,12 @@
+# R72 G4 corrected terminal — SHAPE-LABELLED CONTEXT
+
+Original terminal retained at `evidence/p13-1218/r72-g4-attempt1/terminal.md`. The correction uses Cloudy's pooled medians over all non-cold wall records, including errored reps, while retaining matched-position diagnostics. STATUS: G4_WALL_GATE_PASS; paired neutrality survives. This session is NOT the graded shape and yields shape-labelled context, not board acceptance rows.
+
+- mistral-7b board: median 305.8686089935 ms, spread 64.2337761819 ms; failed processes 1/2, failed reps 0/20 attempted; minimum 321.2915981800 ms, gap -15.4229891866 ms (MEETS_MINIMUM); reference 257.0332785440 ms, gap +48.8353304494 ms (DOES-NOT-BEAT).
+- mistral-7b candidate: median 275.3708414966 ms, spread 6.3124692533 ms; failed processes 0/2, failed reps 0/20 attempted; minimum 321.2915981800 ms, gap -45.9207566834 ms (MEETS_MINIMUM); reference 257.0332785440 ms, gap +18.3375629526 ms (DOES-NOT-BEAT).
+- llama31-8b board: median 282.0805185474 ms, spread 152.0334221423 ms; failed processes 1/2, failed reps 1/16 attempted; minimum 443.6225995763 ms, gap -161.5420810289 ms (MEETS_MINIMUM); reference 354.8980796611 ms, gap -72.8175611136 ms (BEATS).
+- llama31-8b candidate: median 257.7239505481 ms, spread 10.7500790618 ms; failed processes 0/2, failed reps 0/20 attempted; minimum 443.6225995763 ms, gap -185.8986490282 ms (MEETS_MINIMUM); reference 354.8980796611 ms, gap -97.1741291130 ms (BEATS).
+- phi4-mini board: median 204.9430754269 ms, spread 20.1621970627 ms; failed processes 0/2, failed reps 0/20 attempted; minimum 127.2231530528 ms, gap +77.7199223740 ms (DOES-NOT-MEET_MINIMUM); reference 101.7785224423 ms, gap +103.1645529846 ms (DOES-NOT-BEAT).
+- phi4-mini candidate: median 206.5292979823 ms, spread 23.6699979287 ms; failed processes 0/2, failed reps 0/20 attempted; minimum 127.2231530528 ms, gap +79.3061449295 ms (DOES-NOT-MEET_MINIMUM); reference 101.7785224423 ms, gap +104.7507755401 ms (DOES-NOT-BEAT).
+
+Phi4 paired delta +1.5862225555 ms; absolute delta 1.5862225555 ms inside the 5.45 ms band. The candidate speed-ups at this shape are paired observations only: approximately -30 ms for mistral and -24 ms for llama31, with spread collapsing. Cloudy requires them to be priced at the graded shape before any board line moves. No percentages, PR before Cloudy PR prep, merge, answer-key change, decode, vLLM touch, or sixth attention build.
