@@ -66,6 +66,21 @@
     "status": "MEASURED"
   },
   "r115_order": "no-build phase timer, two card minutes",
+  "region_correction": {
+    "host_side_non_gpu_share_ms": 1.8880032002925873,
+    "label": "REGION_MISMATCH: prefill-only kernel sum subtracted from an eight-token wall",
+    "outside_kernel_family": "CLOSED_MEASURED_NEGATIVE",
+    "phase_boundaries": {
+      "allocator_cache_snapshot_ms": "r115_probe.py:186-188; counter around snapshot call",
+      "first_decode_enqueue_ms": "r115_probe.py:298-305; host enqueue only",
+      "first_token_sync_ms": "r115_probe.py:307-310; includes mx.eval(y)",
+      "prompt_build_ms": "r115_probe.py:279-296; includes mx.eval over prompt-cache states"
+    },
+    "retired_figures_ms": [
+      36.01259242945632,
+      43.51461556011161
+    ]
+  },
   "requirement_ms": 23.914597,
   "same_arm_basis": {
     "boundary": "largest inter-kernel gap",
@@ -81,5 +96,5 @@
     "session_label": "root session control",
     "unprofiled_wall_median_ms": 151.48340887390077
   },
-  "status": "OPEN_R115_PHASE_TIMER_ORDERED"
+  "status": "CLOSED_MEASURED_NEGATIVE_REGION_MISMATCH_CORRECTED"
 }

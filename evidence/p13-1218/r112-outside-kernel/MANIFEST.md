@@ -2,5 +2,5 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-89fea8142b0ee24fe27ace9480930dea  page.md
-9f680c2ebad82f51097c749a69152ee5  r112-analysis.json
+97fc0b55d0cb1cc6611d1e07a12780f3  page.md
+8a51f18a46c4e79c36cebe6188b823c8  r112-analysis.json

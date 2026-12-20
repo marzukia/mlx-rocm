@@ -1,7 +1,7 @@
 OPEN: R115 phase timer ordered
 # R112 outside-kernel price page
 
-STATUS: OPEN_WITH_R115_MEASURED; PROFILER_TRACE_GAP. Both the outside-kernel and attention families remain open. No build was started for this page; R115 is the ordered no-build phase-timer measurement.
+STATUS: CLOSED_MEASURED_NEGATIVE; REGION_MISMATCH_CORRECTED. The outside-kernel family is CLOSED on the R115 measurement. The attention family remains open for R120/R121. No build was started for this page.
 
 SAME-ARM BASIS: the root session control has an unprofiled steady median of 151.48340887390077 ms over nine non-cold reps. Its banked clean kernel-time sum is 115.47081644444445 ms/pass over nine steady prefill passes. Divisor=9, boundary=largest inter-kernel gap, prefill rows=666, matrix launches=125; cold records and decode rows are excluded.
 
@@ -30,3 +30,7 @@ BUILD COUNT AND CARD MINUTES: this page has BUILD_COUNT=0 and CARD_MINUTES=0. R1
 R112-RECORD-CORRECTION failed=0 card_minutes=0
 
 R115 MEASURED ADDENDUM: the attempt5 flag-off timer completed with rc=0 and nine steady reps. Median prompt_build_ms=114.904198, first_decode_enqueue_ms=1.880138, first_token_sync_ms=13.949748, allocator_cache_snapshot_ms=0.007865. The same-wheel identity capture and the profiler trace gap are preserved in evidence/p13-1218/r116-retile/. Untouched-class ratios remain UNAVAILABLE_NO_PROFILER_TRACES.
+
+R115 PHASE-BOUNDARY READ: r115_probe.py:279-296 prompt_build_ms includes mx.eval over prompt-cache states and is a device-wide completion wait. Lines 298-305 first_decode_enqueue_ms are host enqueue only. Lines 307-310 first_token_sync_ms include mx.eval(y), the first decode step GPU work. Lines 186-188 allocator_cache_snapshot_ms time the counter around the snapshot call.
+R115 PARTITION: arm wall median=130.740446 ms; phase medians 114.904198 + 1.880138 + 13.949748 + 0.007865 = 130.741949 ms, closing to 0.0015 ms. Stream=3cb65cad26f0a517 and first token=976, the shipped class.
+R112 CLOSURE: the 36.01259242945632 and 43.51461556011161 figures are RETIRED with label REGION_MISMATCH. A prefill-only kernel sum was subtracted from a wall that also generates eight tokens. The real host-side non-GPU share is about 1.89 ms. The remaining generated-token and digest work is GPU work, not a 36-44 ms host pool.
