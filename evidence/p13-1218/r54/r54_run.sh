@@ -9,12 +9,14 @@ set -u
 : "${GPU_LOCK:?GPU_LOCK required}"
 ATTEMPT_BOUND=${ATTEMPT_BOUND:-90}
 MAX_ATTEMPTS=${MAX_ATTEMPTS:-4}
+R54_FACES=${R54_FACES:-"phi4-mini mistral-7b"}
+export R54_FACES
 TMPDIR=${R54_TMPDIR:-/var/tmp}
 PROBE=$R54_REPO/evidence/p13-1218/r54/r54_probe.py
 ANALYZE=$R54_REPO/evidence/p13-1218/r54/r54_analyze.py
 PHI4_MODEL=${R54_PHI4_MODEL:-$HOME/models/Phi-4-mini-instruct-q8full}
 MISTRAL_MODEL=${R54_MISTRAL_MODEL:-$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5}
-BASE=/var/tmp/r54-$$
+BASE=${R54_BASE_PREFIX:-/var/tmp/r54}-$$
 export TMPDIR HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
 ulimit -c 0
 mkdir -p "$BASE"
@@ -73,12 +75,12 @@ run_attempt() {
         "$R54_PROFILER" --version 2>&1 | head -20
     } >> "$root/session.log"
     arm_rc=0
-    for face in phi4-mini mistral-7b; do
+    for face in $R54_FACES; do
         if [ "$face" = phi4-mini ]; then model=$PHI4_MODEL; else model=$MISTRAL_MODEL; fi
         if run_arm "$face" unprofiled "$model" "$root"; then :; else arm_rc=$?; break; fi
     done
     if [ "$arm_rc" -eq 0 ]; then
-        for face in phi4-mini mistral-7b; do
+        for face in $R54_FACES; do
             if [ "$face" = phi4-mini ]; then model=$PHI4_MODEL; else model=$MISTRAL_MODEL; fi
             if run_arm "$face" profiled "$model" "$root"; then :; else arm_rc=$?; break; fi
         done

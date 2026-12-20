@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import os
 import re
 import statistics
 import subprocess
@@ -16,6 +17,9 @@ FACES = {
     "phi4-mini": {"prompt_tokens": 978, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"},
     "mistral-7b": {"prompt_tokens": 1079, "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e"},
 }
+SELECTED_FACES = os.environ.get("R54_FACES", "").split()
+if SELECTED_FACES:
+    FACES = {name: FACES[name] for name in SELECTED_FACES}
 
 
 def md5_file(path):
@@ -263,11 +267,14 @@ def main():
         result["status"] = "PARTITION"
         result["partition_published"] = True
         reads = {}
-        phi4_classes = {row["class"]: row for row in result["faces"]["phi4-mini"]["class_rollup"]}
-        reads["a_matrix_dense_60_percent_phi4"] = {
-            "status": "FIRED" if phi4_classes.get("matrix_dense", {}).get("median_share_of_unprofiled_C", 0) >= 0.60 else "NOT_FIRED",
-            "target": "GEMM rate at M=977; price against 28.0 ms phi4 needs",
-        }
+        if "phi4-mini" in result["faces"]:
+            phi4_classes = {row["class"]: row for row in result["faces"]["phi4-mini"]["class_rollup"]}
+            reads["a_matrix_dense_60_percent_phi4"] = {
+                "status": "FIRED" if phi4_classes.get("matrix_dense", {}).get("median_share_of_unprofiled_C", 0) >= 0.60 else "NOT_FIRED",
+                "target": "GEMM rate at M=977; price against 28.0 ms phi4 needs",
+            }
+        else:
+            reads["a_matrix_dense_60_percent_phi4"] = {"status": "NOT_EVALUABLE", "reason": "phi4 face not selected"}
         dequant_hits = [face for face in FACES if any(row["class"] == "dequant_staging" and row["median_share_of_unprofiled_C"] >= 0.20 for row in result["faces"][face]["class_rollup"])]
         reads["b_dequant_staging_20_percent"] = {"status": "FIRED" if dequant_hits else "NOT_FIRED", "faces": dequant_hits, "target": "full-width materialization / cache policy; price against 8.5 ms mistral needs"}
         attention_hits = [face for face in FACES if any(row["class"] == "attention" and row["median_share_of_unprofiled_C"] >= 0.20 for row in result["faces"][face]["class_rollup"])]

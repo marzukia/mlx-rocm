@@ -245,6 +245,12 @@
 - R54b CPU-only completed rc=0 on production wheel `7f741814096164ab1883328c11882965`. The llama31 packed uint32 table has float16 scales, 4 bits, group size 64, affine mode. It changed 102843547 of 525336576 elements; max_abs_change=0.000244140625 and max_relative_change=0.0038910505836575876. Eight hex samples are banked. The pre-registered changed>0 read fired: `ZERO_IS_SPECIFIC_TO_8_BIT_BF16_COMBINATION_AND_PHI4_CHECKPOINT_PATH_IS_NAMED_PROVENANCE_ITEM`. No speed sentence, anchor percentage, PR, answer-key change, or engine change. Scopes 0.
 
 
+## Cloudy R54/R54b ruling and R55 order
+
+- Cloudy accepted R54 as executed; the instrument finding stands and no partition was published. The design defect was the session-level abort: mistral’s rep-1 `malloc_async` death for 117440512 B crossed faces and killed phi4’s profiled arm. R55 re-fires phi4-mini only, one face per session with paired arms and a 3 x 90 s cap. R55b is conditional on a clean R55 and uses mistral alone with an allocation dry run. R55c is a free CPU float16/BF16 side-by-side guard with a mantissa-bit census.
+- R54b changed>0 is CONFOUNDED. Cloudy’s sample read shows llama31 f64 values are float16-exact and phi4 values are BF16-exact. The engine-wide instrument property and arithmetic-path scope hold; the phi4-checkpoint-provenance branch does not fire. Until R55c lands, the scope is measured-on-samples-by-cloudy, not measured-on-counts. No PR, answer-key change, or engine change.
+
+
 ## COPE 4153 audit card lane record
 
 - cope/1220z at 253b210 is cherry-picked into the gdn-fused lane record as evidence/p13-1218/cope-1220z.md. The four approved correction rows are recorded in GATE-CHANGELOG.md and evidence/p13-1218/cope4153-config/corrections.md. No PR; builds wait for the R53 ruling. Top manifest: doer-verified 1945 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4087 tracked and unignored files; cloudy-verified not claimed.

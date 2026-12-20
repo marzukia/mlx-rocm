@@ -13,4 +13,5 @@
   - row=0 col=16 f64_hex=0x1.5640000000000p-6 bf16_roundtrip_hex=0x1.5600000000000p-6
   - row=0 col=18 f64_hex=0x1.11c0000000000p-6 bf16_roundtrip_hex=0x1.1200000000000p-6
 - Pre-registered read: ZERO_IS_SPECIFIC_TO_8_BIT_BF16_COMBINATION_AND_PHI4_CHECKPOINT_PATH_IS_NAMED_PROVENANCE_ITEM.
+- Cloudy R54/R54b ruling: the R54b changed>0 read is CONFOUNDED because BF16 is coarser than llama31’s own float16 scale dtype. Cloudy’s sample read shows float16-exact llama31 values and BF16-exact phi4 values. The engine-wide instrument property and arithmetic-path scope hold; the phi4-checkpoint-provenance branch does not fire. Until R55c lands, the scope is measured-on-samples-by-cloudy, not measured-on-counts.
 - Scope: no engine change, answer-key change, PR, or merge. Scopes 0.

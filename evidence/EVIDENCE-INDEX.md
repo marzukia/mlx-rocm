@@ -64,5 +64,5 @@ cope4153-witness | files=49 | nested_md5=9a3879b36af25deef4889897eeb9dd1b
 r52-mistral-prefill | files=13 | nested_md5=fde78f4b6509667f62ac9b4aa942975b
 r53-witness-guard | files=47 | nested_md5=324bf9a200cdba0805d35b6574ad1b2d
 r54-attempt1 | files=17 | nested_md5=c0ec9a521808ad16ef98193ec86cff58
-r54b-llama31 | files=8 | nested_md5=252bc543ce05a2b5a80da4dda09ad53e
-r54 | files=7 | nested_md5=7faad9ccc8a1ded1cf95b1135ec03842
+r54b-llama31 | files=8 | nested_md5=609bfa3ebd53d8feb005f90ac6b337eb
+r54 | files=11 | nested_md5=2940d4d5bf7826347162ac65b9a7fa6e

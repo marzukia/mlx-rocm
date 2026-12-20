@@ -4,12 +4,20 @@
 
 
 
+3dcf5d35c9beb98bd4bb8f0e9c8ced66  cloudy-r54-ruling.md
+
 c5541b1060ff71f925b9dea2ce768e85  pre-registered.md
 
-240c6e2fc6ba4075531c0abf0217047c  r54_analyze.py
+ffcec1529df501b576bb0a2b20de5dc9  r54_analyze.py
 
-10cc3f1f1765e54d93adeba4f6a999ab  r54_probe.py
+5980e987db473dfabde918daa1f09197  r54_probe.py
 
-f55be9d50299539a42e810e857182163  r54_run.sh
+1f3e020447db5aebfccc0a4d1f65caf8  r54_run.sh
 
 59ffc462c0db9feb096a11ae168016df  r54b_guard.py
+
+ed0a941906735877cd139dd8929139cd  r55_run.sh
+
+044a154e0fdf09477cf323102713c483  r55b_run.sh
+
+7f3ba5b376671937b91ce95d0627026f  r55c_guard.py

@@ -143,6 +143,28 @@ def main():
         ),
         flush=True,
     )
+    if os.environ.get("R54_DRY_RUN") == "1":
+        requested_bytes = int(os.environ.get("R54_DRY_ALLOCATION_BYTES", "117440512"))
+        allocation = mx.array(__import__("numpy").zeros((requested_bytes,), dtype=__import__("numpy").uint8))
+        mx.eval(allocation)
+        dry = {
+            "face": face,
+            "arm": arm,
+            "status": "DRY_RUN_OK",
+            "requested_allocation_bytes": requested_bytes,
+            "actual_allocation_nbytes": int(getattr(allocation, "nbytes", requested_bytes)),
+            "weight_file_bytes": weight_file_bytes(model_dir),
+            "active_loaded_bytes": mx.get_active_memory(),
+            "cache_bytes": mx.get_cache_memory(),
+            "peak_bytes": mx.get_peak_memory(),
+            "wheel_so_md5": wheel_md5,
+            "prompt_sha256": prompt_sha(ids),
+        }
+        print("R54-DRY-ALLOC " + json.dumps(dry, sort_keys=True), flush=True)
+        (out / f"{face}-{arm}-dry.json").write_text(json.dumps(dry, indent=2) + "\n")
+        del allocation
+        mx.clear_cache()
+        return 0
     records = []
     for rep in range(N_REPS):
         before = snapshot()

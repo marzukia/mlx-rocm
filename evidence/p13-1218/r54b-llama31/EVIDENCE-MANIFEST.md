@@ -1,6 +1,6 @@
 d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
-93a5a4d31207b156bd8d5784cbe7f517  ./MANIFEST.md
+cc2a2aee35467292c02d87d1b8bbad1c  ./MANIFEST.md
 
 60ed5146f6128dcc19859136d5c9519b  ./provenance.json
 
@@ -12,4 +12,4 @@ d41d8cd98f00b204e9800998ecf8427e  ./EVIDENCE-MANIFEST.md
 
 3cf81bc0eb4ad5f7896a55506e336c22  ./session.log
 
-4d78957710125232580e32bffd2a3442  ./terminal.md
+35c644a6bba5baddd01f4872c4181172  ./terminal.md
