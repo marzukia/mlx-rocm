@@ -1,14 +1,14 @@
 #!/bin/bash
 set -u
-A="${R110_ATTEMPT_DIR:-/home/andryo/r110-attempt1}"
-CONTROL_REPO="${R110_CONTROL_REPO:-/home/andryo/r94-candidate}"
-CANDIDATE_REPO="${R110_CANDIDATE_REPO:-/home/andryo/r110-fused-unpack}"
-CONTROL_PYROOT="${R110_CONTROL_PYROOT:-/home/andryo/r94-venv/lib/python3.14/site-packages}"
-CANDIDATE_PYROOT="${R110_CANDIDATE_PYROOT:-/home/andryo/r110-venv/lib/python3.14/site-packages}"
-PY="${R110_PYTHON:-/home/andryo/r62-attempt1/venv/bin/python}"
-PROBE="${R110_PROBE:-/home/andryo/r87-attempt1/r70_probe.py}"
-PROFILER="${R110_PROFILER:-/home/andryo/r94-rocm/core-7.14/bin/rocprofv3}"
-MODEL="${R110_MODEL:-/home/andryo/models/Phi-4-mini-instruct-q8full}"
+A="${R110_ATTEMPT_DIR:-$HOME/r110-attempt1}"
+CONTROL_REPO="${R110_CONTROL_REPO:-$HOME/r94-candidate}"
+CANDIDATE_REPO="${R110_CANDIDATE_REPO:-$HOME/r110-fused-unpack}"
+CONTROL_PYROOT="${R110_CONTROL_PYROOT:-$HOME/r94-venv/lib/python3.14/site-packages}"
+CANDIDATE_PYROOT="${R110_CANDIDATE_PYROOT:-$HOME/r110-venv/lib/python3.14/site-packages}"
+PY="${R110_PYTHON:-$HOME/r62-attempt1/venv/bin/python}"
+PROBE="${R110_PROBE:-$HOME/r87-attempt1/r70_probe.py}"
+PROFILER="${R110_PROFILER:-$HOME/r94-rocm/core-7.14/bin/rocprofv3}"
+MODEL="${R110_MODEL:-$HOME/models/Phi-4-mini-instruct-q8full}"
 CONTROL_MD5=23039c8fa8777db8ec83763fef442fc0
 CONTROL_HEAD=d4428f7d9473a36ad9015d6aa018ed0bcfb541ca
 CANDIDATE_HEAD=$(cat "$A/candidate.head")
@@ -31,7 +31,7 @@ done
 [ "$(md5sum "$CANDIDATE_PYROOT/mlx/lib/libmlx.so" | cut -d' ' -f1)" = "$CANDIDATE_MD5" ] || fail 'candidate wheel mismatch'
 PROFILER_MD5=$(md5sum "$PROFILER" | cut -d' ' -f1)
 log "R110-PREFLIGHT profiler_md5=$PROFILER_MD5 control_head=$CONTROL_HEAD candidate_head=$CANDIDATE_HEAD candidate_md5=$CANDIDATE_MD5"
-exec 9>/home/andryo/gpu.lock.1
+exec 9>$HOME/gpu.lock.1
 if ! flock -n 9; then fail 'gpu.lock.1 held by another job'; fi
 START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 START_EPOCH=$(date +%s)

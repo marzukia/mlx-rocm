@@ -1,10 +1,10 @@
 #!/bin/bash
 set -u
-W="${R110_CANDIDATE_REPO:-/home/andryo/r110-fused-unpack}"
-A="${R110_ATTEMPT_DIR:-/home/andryo/r110-attempt1}"
-UV="${R110_UV:-/home/andryo/.local/bin/uv}"
-BASE_PYTHON="${R110_BASE_PYTHON:-/home/andryo/r62-attempt1/venv/bin/python}"
-V="${R110_BUILD_VENV:-/home/andryo/r110-venv}"
+W="${R110_CANDIDATE_REPO:-$HOME/r110-fused-unpack}"
+A="${R110_ATTEMPT_DIR:-$HOME/r110-attempt1}"
+UV="${R110_UV:-$HOME/.local/bin/uv}"
+BASE_PYTHON="${R110_BASE_PYTHON:-$HOME/r62-attempt1/venv/bin/python}"
+V="${R110_BUILD_VENV:-$HOME/r110-venv}"
 EXPECTED_HEAD="${R110_EXPECTED_HEAD:-}"
 export TMPDIR=/var/tmp
 mkdir -p "$A"
