@@ -964,11 +964,11 @@ inline bool& dequant_cache_env_override() {
 // the weight set exceeds the bound. The bounded churn (the 8 GiB cap on a
 // 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
 // 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
-// The flag is set once the cumulative insert set (the working set) exceeds
-// the growth bound. While set, byte overflow uses the largest-entry
-// residency policy below instead of forcing the active cap to zero. The
-// small-set faces (the working set under the bound) never trip it: their
-// growth win is held.
+// The flag is set once the resident set exceeds the growth bound. While
+// set, byte overflow uses the largest-entry residency policy below and
+// reserves the largest observed entry as allocation headroom. The small-set
+// faces (the working set under the bound) never trip it: their growth win
+// is held.
 inline bool& dequant_cache_set_exceeds_bound() {
   static bool e = false;
   return e;
@@ -976,6 +976,10 @@ inline bool& dequant_cache_set_exceeds_bound() {
 inline size_t& dequant_cache_growth_bound() {
   static size_t b = 0;
   return b;
+}
+inline size_t& dequant_cache_residency_headroom() {
+  static size_t h = 0;
+  return h;
 }
 inline size_t& dequant_cache_effective_cap() {
   static size_t c = 0;
@@ -992,7 +996,7 @@ inline size_t dequant_cache_cap_active(size_t initial) {
 inline void dequant_cache_cap_grow(size_t bytes, size_t initial) {
   if (dequant_cache_env_override())
     return;
-  if (dequant_cache_counters().insert_bytes > dequant_cache_growth_bound())
+  if (bytes > dequant_cache_growth_bound())
     dequant_cache_set_exceeds_bound() = true;
   auto& eff = dequant_cache_effective_cap();
   if (eff == 0)
@@ -1106,10 +1110,17 @@ inline bool dequant_cache_evict_one(bool largest_first) {
 inline void dequant_cache_enforce_cap(int cache_cap, size_t cache_max_bytes) {
   auto& cache = dequant_cache_map();
   auto& bytes = dequant_cached_bytes();
+  auto& headroom = dequant_cache_residency_headroom();
+  if (dequant_cache_set_exceeds_bound() && headroom == 0) {
+    for (const auto& item : cache) {
+      headroom = std::max(headroom, item.second.bytes);
+    }
+  }
+  const size_t cap = dequant_cache_cap_active(cache_max_bytes);
   while (static_cast<int>(cache.size()) > cache_cap ||
-         bytes > dequant_cache_cap_active(cache_max_bytes)) {
+         bytes + headroom > cap) {
     const bool largest_first = dequant_cache_set_exceeds_bound() &&
-        bytes > dequant_cache_cap_active(cache_max_bytes);
+        bytes + headroom > cap;
     if (!dequant_cache_evict_one(largest_first)) {
       break;
     }
