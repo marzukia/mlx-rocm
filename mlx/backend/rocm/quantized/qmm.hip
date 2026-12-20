@@ -1130,7 +1130,7 @@ inline bool dequant_cache_evict_one(bool largest_first) {
 // resident cache entry. The default covers the largest observed projection;
 // an environment override can price a different fixed budget.
 inline size_t dequant_cache_scratch_capacity() {
-  static size_t capacity = []() {
+  static size_t capacity = []() -> size_t {
     const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_SCRATCH_BYTES");
     if (raw != nullptr && *raw != '\0') {
       return parse_non_negative_size_t_env(
@@ -1151,7 +1151,7 @@ inline bool& dequant_cache_scratch_ready() {
   return ready;
 }
 
-inline array& dequant_cache_scratch_prepare(CommandEncoder& enc) {
+inline array& dequant_cache_scratch_prepare(rocm::CommandEncoder& enc) {
   auto& scratch = dequant_cache_scratch_array();
   if (!dequant_cache_scratch_ready()) {
     const size_t capacity = dequant_cache_scratch_capacity();
@@ -1179,7 +1179,7 @@ inline bool dequant_cache_scratch_needed(size_t entry_bytes) {
 }
 
 inline bool dequant_cache_use_scratch(
-    size_t entry_bytes, CommandEncoder& enc, array& out) {
+    size_t entry_bytes, rocm::CommandEncoder& enc, array& out) {
   const size_t capacity = dequant_cache_scratch_capacity();
   if (capacity == 0 || entry_bytes > capacity) {
     return false;
