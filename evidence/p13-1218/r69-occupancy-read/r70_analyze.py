@@ -17,6 +17,15 @@ REFERENCE_TOK_S = {
     "qwen35-4b": 3968.2,
     "nemotron-e4b": 4534.2,
 }
+REFERENCE_PROMPT_N = {
+    "llama32-3b": 1021,
+    "phi4-mini": 978,
+    "mistral-7b": 1077,
+    "llama31-8b": 1021,
+    "gemma-4-e4b": 982,
+    "qwen35-4b": 1005,
+    "nemotron-e4b": 982,
+}
 
 
 def load_session(root):
@@ -72,9 +81,34 @@ def analyze_face(face, payloads, session):
     parity_ms = prompt_tokens / reference * 1000 if isinstance(prompt_tokens, int) and median_ms is not None else None
     minimum_80_ms = parity_ms / 0.8 if parity_ms is not None else None
     complete = len(positions) == 9 and len(processes) >= 2
+    counter_rows = [
+        record
+        for payload in payloads
+        for record in payload.get("reps", [])
+        if not record.get("error")
+    ]
+    if not complete:
+        counter_class = "UN_GRADED_ALLOCATION_FAILURE"
+    elif counter_rows and all(
+        (record.get("hits") or 0) == 0
+        and (record.get("inserts") or 0) == 0
+        and (record.get("effective_cap") or 0) == 0
+        for record in counter_rows
+    ):
+        counter_class = "INERT_COUNTERS_NOT_CACHE_COUNTER_VERIFIED"
+    else:
+        counter_class = "CACHE_COUNTER_VERIFIED"
+    reference_prompt_n = REFERENCE_PROMPT_N[face]
+    denominator_note = (
+        f"measured prompt tokens {prompt_tokens} versus anchor prompt tokens {reference_prompt_n}; percentage uses the measured denominator"
+        if isinstance(prompt_tokens, int) and prompt_tokens != reference_prompt_n
+        else ""
+    )
     result = {
         "face": face,
         "status": "MATCHED_POSITION_READ_COMPLETE" if complete else "PARTIAL_OR_SINGLE_PROCESS",
+        "counter_class": counter_class,
+        "denominator_note": denominator_note,
         "population": {"processes": processes, "attempt_session": session["start"], "matched_positions": positions, "required_steady_positions": 9},
         "processes_with_raw_payload": len(payloads),
         "prompt_tokens": prompt_tokens,
@@ -107,7 +141,7 @@ def main():
     (root / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
     lines = ["# R70 current-tree board battery terminal", "", f"STATUS: {result['status']}. Session start={result['session']['start']} done={result['session']['done']}. Cap stops={len(result['session']['cap_stops'])}.", "", f"SUMMARY faces_meeting_80_percent={met_80} faces_below_80_percent={below_80} faces_ungraded={ungraded}", ""]
     for face in faces:
-        lines.append(f"FACE {face['face']} STATUS {face['status']} processes={face['population']['processes']} matched_positions={face['population']['matched_positions']} median_over_positions_ms={face['median_over_positions_ms']} gap_to_80_ms={face['gap_to_80_percent_ms']} gap_to_100_ms={face['gap_to_100_percent_ms']} percent_reference={face['percent_of_reference_pin']} percent_of_80_line={face['percent_of_80_percent_line']}")
+        lines.append(f"FACE {face['face']} STATUS {face['status']} COUNTER_CLASS {face['counter_class']} DENOMINATOR_NOTE {face['denominator_note']} processes={face['population']['processes']} matched_positions={face['population']['matched_positions']} median_over_positions_ms={face['median_over_positions_ms']} gap_to_80_ms={face['gap_to_80_percent_ms']} gap_to_100_ms={face['gap_to_100_percent_ms']} percent_reference={face['percent_of_reference_pin']} percent_of_80_line={face['percent_of_80_percent_line']}")
     lines.extend(["", "MEDIAN-OF-PROCESS-MEDIANS IS RETIRED FROM VERDICT LINES. Each reported wall is the median of per-position means over matched positions; the process and attempt-session population is named above.", "No PR, answer-key change, precision move, or anchor change. Raw arms and per-rep route counters remain in the attempt directory."])
     (root / "terminal.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"status": result["status"], "faces": [{"face": face["face"], "status": face["status"], "median_ms": face["median_over_positions_ms"]} for face in faces]}, indent=2))

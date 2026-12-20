@@ -367,3 +367,11 @@
 - Matched-position reads completed for llama32-3b, phi4-mini, gemma-4-e4b, qwen35-4b, and nemotron-e4b. Four faces meet the 80% line: llama32-3b, gemma-4-e4b, qwen35-4b, and nemotron-e4b. Phi4 is below it at 152.92702848091722 ms, 25.7038754280819 ms beyond the 127.2232 ms minimum and 51.14850603864896 ms beyond parity, at 66.55365206090337% of the 9609.1 tok/s pin.
 - Mistral-7b and llama31-8b die before steady reps with allocation failures, so the result is R70_PARTIAL and those faces are ungraded. The terminal releases R71 CHANGE 1 ONLY; no R71 build has started.
 - Full figures and both bar deficits: `evidence/p13-1218/r70-board-battery/attempt1/terminal.md`.
+
+
+## R70 ruling, R71 failure, R72 hold, and R73 rollback
+
+- Cloudy accepted R70 as PARTIAL. The terminal now separates cache-counter-verified llama32/phi4 from inert-counter gemma/nemotron/qwen35 and names the llama32 1022-versus-1021 denominator. Cloudy's A5 finding records the one-token digest collision between llama31 and llama32; the probe now generates eight tokens and prints per-face logits checksums by default, while old one-token fields remain comparable. Stored one-token pins are weak-leg and strengthening them requires an operator answer-key change.
+- R71 compact-LDS build passed at `0416c5a` with `.so` MD5 `c085eb7b`, but G1 failed: candidate tokens were all zero and stream/logits checksums differed from the board. Verdict is DEAD_ARITHMETIC_REORDER; G2-G5 and wall scoring were not run. Bank: `evidence/p13-1218/r71-compact-lds/`.
+- The operator's verbatim rollback order is banked in `GATE-CHANGELOG.md`: "the answer to regressions is not to fix them, its to roll back. cope check your strat, is there anything of true value there we shouldn't just roll back? weve regressed idiot". Strategy audit ticket 4161 is open. R72 is ON HOLD; its attempt-2 build had completed before the hold and no R72 battery is claimed.
+- R73-A passed at `bda8aaf`: `git diff 6312ad6..HEAD -- mlx/ python/` is empty after restoring exactly `flash_attention_wmma.hip`, `qmm.hip`, and `scaled_dot_product_attention.cpp` from `6312ad6`. R73-B failed because the rebuilt `.so` MD5 is `67799cfa75b0c1f9fa34438880c1a712`, not required `7f741814096164ab1883328c11882965`. The operator's stop rule prevents the R73 battery. Bank: `evidence/p13-1218/r73-rollback-verification/`.

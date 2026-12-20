@@ -42,9 +42,36 @@ COUNTER_SYMBOLS = {
     "resident_entries": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.13",
     "resident_bytes": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.14",
     "residency_headroom_target": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.15",
+    "scratch_pool_bytes": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.16",
+    "scratch_uses": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.17",
+    "scratch_bytes_peak": "_ZZN3mlx4core12_GLOBAL__N_122dequant_cache_countersEvE1c.18",
     "effective_cap": "mlx::core::(anonymous namespace)::dequant_cache_effective_cap()::c",
 }
 REQUIRED_COUNTERS = {"hits", "inserts", "evictions", "cache_peak", "cap", "effective_cap"}
+
+
+class CounterLayout(ctypes.Structure):
+    _fields_ = [
+        ("hits", ctypes.c_long),
+        ("weak_drops", ctypes.c_long),
+        ("weak_drop_bytes", ctypes.c_long),
+        ("inserts", ctypes.c_long),
+        ("insert_bytes", ctypes.c_long),
+        ("reinserts", ctypes.c_long),
+        ("lru_evictions", ctypes.c_long),
+        ("lru_evict_bytes", ctypes.c_long),
+        ("evict_freed_calls", ctypes.c_long),
+        ("evict_freed_entries", ctypes.c_long),
+        ("evict_freed_bytes", ctypes.c_long),
+        ("cache_bytes_peak", ctypes.c_long),
+        ("max_bytes_effective", ctypes.c_size_t),
+        ("resident_entries", ctypes.c_long),
+        ("resident_bytes", ctypes.c_long),
+        ("residency_headroom_target", ctypes.c_long),
+        ("scratch_pool_bytes", ctypes.c_size_t),
+        ("scratch_uses", ctypes.c_long),
+        ("scratch_bytes_peak", ctypes.c_long),
+    ]
 
 
 def md5_file(path):
@@ -83,6 +110,21 @@ def load_counter_offsets():
         symbols[parts[2]] = address
     missing = [name for name in REQUIRED_COUNTERS if COUNTER_SYMBOLS[name] not in symbols]
     if missing:
+        counter_base = None
+        for line in output.splitlines():
+            parts = line.split(None, 2)
+            if len(parts) == 3 and "dequant_cache_counters()::c" in parts[2]:
+                try:
+                    counter_base = int(parts[0], 16)
+                    break
+                except ValueError:
+                    continue
+        if counter_base is not None:
+            for name, symbol in COUNTER_SYMBOLS.items():
+                if name != "effective_cap":
+                    symbols[symbol] = counter_base + getattr(CounterLayout, name).offset
+            missing = [name for name in REQUIRED_COUNTERS if COUNTER_SYMBOLS[name] not in symbols]
+    if missing:
         raise RuntimeError(f"required counter symbols missing: {missing}")
     return {name: symbols.get(symbol) for name, symbol in COUNTER_SYMBOLS.items()}
 
@@ -99,6 +141,19 @@ def snapshot():
             else None
         )
     return result
+
+
+def card_total_bytes():
+    for name in ("libamdhip64.so", "libamdhip64.so.4"):
+        try:
+            lib = ctypes.CDLL(name)
+            free = ctypes.c_size_t()
+            total = ctypes.c_size_t()
+            if lib.hipMemGetInfo(ctypes.byref(free), ctypes.byref(total)) == 0:
+                return total.value
+        except (OSError, AttributeError):
+            continue
+    return None
 
 
 def sha_stream(tokens):
@@ -161,6 +216,7 @@ def main():
         raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     mx.clear_cache()
     mx.set_default_device(mx.gpu)
+    card_total = card_total_bytes()
     model, tok, model_dir = R.load_engine(model_src)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
@@ -206,6 +262,7 @@ def main():
                 "default_pin": True,
                 "cache_env_absent": True,
                 "device": str(mx.default_device()),
+                "card_total_bytes": card_total,
             },
             sort_keys=True,
         ),
@@ -242,6 +299,11 @@ def main():
                     "active_after_bytes": mx.get_active_memory(),
                     "peak_after_bytes": mx.get_peak_memory(),
                     "allocator_cache_after_bytes": mx.get_cache_memory(),
+                    "scratch_pool_bytes": after["scratch_pool_bytes"],
+                    "scratch_uses": (after["scratch_uses"] or 0) - (before["scratch_uses"] or 0),
+                    "scratch_bytes_peak": after["scratch_bytes_peak"],
+                    "non_cache_active_bytes": mx.get_active_memory() - (after["resident_bytes"] or 0) - (after["scratch_pool_bytes"] or 0),
+                    "card_total_bytes": card_total,
                     "generated_token_ids": tokens,
                     "stream_sha": sha_stream(tokens),
                     "packed_model_file_bytes": packed_bytes,
@@ -275,6 +337,11 @@ def main():
                     "residency_headroom_target": record.get("residency_headroom_target"),
                     "residency_headroom_bytes": record.get("residency_headroom_bytes"),
                     "packed_model_file_bytes": packed_bytes,
+                    "scratch_pool_bytes": record.get("scratch_pool_bytes"),
+                    "scratch_uses": record.get("scratch_uses"),
+                    "scratch_bytes_peak": record.get("scratch_bytes_peak"),
+                    "non_cache_active_bytes": record.get("non_cache_active_bytes"),
+                    "card_total_bytes": record.get("card_total_bytes"),
                     "stream_sha": record.get("stream_sha"),
                     "error": record.get("error"),
                 },
@@ -299,8 +366,15 @@ def main():
         for record in successful
     )
     complete = len(records) == N_REPS and not any("error" in record for record in records)
+    identity_1token = {}
+    if successful:
+        first = successful[0]
+        identity_1token = {
+            "generated_token_ids": first.get("generated_token_ids"),
+            "stream_sha": first.get("stream_sha"),
+        }
     output_gate = {"status": "DISABLED"}
-    if os.environ.get("R70_OUTPUT_GATE", "0") == "1":
+    if os.environ.get("R70_OUTPUT_GATE", "1") != "0":
         try:
             tokens = R.identity_run(model, tok, ids, 8)
             os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
@@ -308,12 +382,20 @@ def main():
             last = logits[:, -1, :]
             mx.eval(last)
             arr = np.array(last)
-            output_gate = {
+            identity_8token = {
                 "generated_token_ids": tokens,
-                "count": len(tokens),
                 "stream_sha": sha_stream(tokens),
                 "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
                 "last_logits_shape": list(last.shape),
+            }
+            output_gate = {
+                "generated_token_ids": tokens,
+                "count": len(tokens),
+                "stream_sha": identity_8token["stream_sha"],
+                "logits_sha256": identity_8token["logits_sha256"],
+                "last_logits_shape": identity_8token["last_logits_shape"],
+                "identity_1token": identity_1token,
+                "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
         except Exception as exc:
@@ -335,6 +417,7 @@ def main():
         "counter_offsets": COUNTER_OFFSETS,
         "packed_model_file_bytes": packed_bytes,
         "packed_container_file_bytes": container_bytes,
+        "card_total_bytes": card_total,
         "prompt_tokens": len(ids),
         "prompt_sha256": prompt_sha(ids),
         "job_form": "identity_run_gen_tokens_1",

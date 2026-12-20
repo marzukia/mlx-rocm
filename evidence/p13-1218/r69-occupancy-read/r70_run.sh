@@ -60,7 +60,7 @@ run_face() {
     log "R70-ARM-START face=$face process=$process timeout_s=$timeout_s repo_head=$EXPECTED_HEAD wheel_md5=$wheel_md5"
     (
         cd "$WORK" || exit 1
-        R70_REPO="$WORK" R70_EXPECTED_SO_MD5="$wheel_md5" R70_BINARY_SOURCE="R70_CURRENT_TREE_${EXPECTED_HEAD:0:7}" R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=0 "$VENV/bin/python" "$PROBE" "$face" "$model" "$out" unprofiled
+        R70_REPO="$WORK" R70_EXPECTED_SO_MD5="$wheel_md5" R70_BINARY_SOURCE="R70_CURRENT_TREE_${EXPECTED_HEAD:0:7}" R70_REQUIRE_RESIDENCY=0 R70_REPS=10 R70_OUTPUT_GATE=1 "$VENV/bin/python" "$PROBE" "$face" "$model" "$out" unprofiled
     ) >"$ATTEMPT/$face-process$process-run.log" 2>&1
     rc=$?
     printf '%s\n' "$rc" >"$ATTEMPT/$face-process$process-run.rc"

@@ -79,5 +79,7 @@ r64-zero-card-reads | files=12 | nested_md5=ef7478eb454822268a4dc8db037b6c7b
 r65-cache-residency | files=34 | nested_md5=0248d2fc6ed44389ae501fb7677cbd37
 r67-headroom | files=49 | nested_md5=15eab44c8ef2536701b37062d96f5ac3
 r68-attention | files=22 | nested_md5=c2acb521d0e09bc6c6945320e5f13330
-r69-occupancy-read | files=13 | nested_md5=d951a92612b75eea9a64feeb4baa5e35
-r70-board-battery | files=56 | nested_md5=6c01fa9e416cf8eeb9c90d79fd58aff1
+r69-occupancy-read | files=14 | nested_md5=c9f71a9bb51e366c75586fd736db88c4
+r70-board-battery | files=56 | nested_md5=a1f55a2fa87a8f02e8c317eb858e4a9e
+r71-compact-lds | files=17 | nested_md5=483e48351e204aa0510151d7c743c70c
+r73-rollback-verification | files=8 | nested_md5=4e1b6f6f448661c66c1f5eb2341bb2ff

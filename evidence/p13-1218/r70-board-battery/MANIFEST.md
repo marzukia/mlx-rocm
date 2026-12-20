@@ -1,7 +1,7 @@
-# R70 current-tree board battery tracked-copy manifest
+# r70-board-battery tracked-copy manifest
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-5d0d7bcba471c4e24fbf5a9724f0d688  attempt1/analysis.json
+6ce47f2ba13bea70958c875bd26b53fb  attempt1/analysis.json
 
 27ccb1d9d93227a56bdc574120fff0df  attempt1/analyze.out
 
@@ -95,7 +95,7 @@ a5fa8b65408736c4f605b467401233dc  attempt1/qwen35-4b-process2-run.log
 
 897316929176464ebc9ad085f31e7284  attempt1/qwen35-4b-process2-run.rc
 
-edc091b35a9e96c5dc6af59f7d150119  attempt1/r70_analyze.py
+a2fc70e6c33f36fd37cbb2e9938c3b84  attempt1/r70_analyze.py
 
 00e60f3a584d03fa710dff9fcf39b012  attempt1/r70_probe.py
 
@@ -103,7 +103,7 @@ edc091b35a9e96c5dc6af59f7d150119  attempt1/r70_analyze.py
 
 9ce4cd00b18f8f00146c4b16a0bab029  attempt1/session.log
 
-4d186b7af8121ca9ea4d8a15d9fb9473  attempt1/terminal.md
+ea2993f3b261d9f1857e83f8768857af  attempt1/terminal.md
 
 c2d8803e919c6ce09c591513c8db8002  order.md
 
