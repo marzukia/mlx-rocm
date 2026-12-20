@@ -2017,8 +2017,8 @@ cfa77d7a54cc1cfc9687f7cb0d8f271f  ./p13-1218/r53-witness-guard/scripts/r53_witne
 d254fb764cd6d7cacc798507c4649342  ./p13-1218/r52-mistral-prefill/corrections.md
 d34220dddb610733ea1f87b761c6ecaa  ./p13-1218/cope-1220z.md
 5a4a04ff50ab6ba22020dc3bb52fa3db  ./p13-1218/r53-witness-guard/cloudy-acceptance.md
-1334006c68fdf0ca12f4552d69124286  ./p13-1218/r54/EVIDENCE-MANIFEST.md
-4d861f5cd4d09b743a98041efc75ffa0  ./p13-1218/r54/MANIFEST.md
+f825245dc8d18475a818eda073842f38  ./p13-1218/r54/EVIDENCE-MANIFEST.md
+d348eca93746c4beb7a1502096c27229  ./p13-1218/r54/MANIFEST.md
 c5541b1060ff71f925b9dea2ce768e85  ./p13-1218/r54/pre-registered.md
 ffcec1529df501b576bb0a2b20de5dc9  ./p13-1218/r54/r54_analyze.py
 57655ac601c157c2c94ae41b1d48c467  ./p13-1218/r54/r54_probe.py
@@ -2097,6 +2097,6 @@ b65d41e7e11acec630c877fdaef705f7  ./p13-1218/r55c-llama31/result.json
 816d99e1ef31b6eea3b0dc6a37445cdb  ./p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv
 3812ca847abf072631b1eaedb51a7887  ./p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_agent_info.csv
 97d956549e92efc4ef63127eb3277db3  ./p13-1218/r55b-mistral/profile/mistral-7b/trace/1963266_kernel_trace.csv
-542fa4f0cf49dc61c9a4ad28bc80e513  ./p13-1218/r54/r57_analyze.py
+e83159620bca6011bca59ea75e27b662  ./p13-1218/r54/r57_analyze.py
 171757ca132c5889559da0e78ef15474  ./p13-1218/r54/r57_run.py
 51cfcc0f2d91a2a84793fb1638033bbf  ./p13-1218/r57-pre-registered.md

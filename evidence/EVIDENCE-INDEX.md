@@ -65,7 +65,7 @@ r52-mistral-prefill | files=13 | nested_md5=fde78f4b6509667f62ac9b4aa942975b
 r53-witness-guard | files=47 | nested_md5=324bf9a200cdba0805d35b6574ad1b2d
 r54-attempt1 | files=17 | nested_md5=c0ec9a521808ad16ef98193ec86cff58
 r54b-llama31 | files=8 | nested_md5=609bfa3ebd53d8feb005f90ac6b337eb
-r54 | files=13 | nested_md5=1334006c68fdf0ca12f4552d69124286
+r54 | files=13 | nested_md5=f825245dc8d18475a818eda073842f38
 r55-phi4 | files=16 | nested_md5=b75163694270ab6be894a73fee43a32e
 r55b-mistral | files=20 | nested_md5=8a4d2e0f5da0804443ad993dd6e04f62
 r55c-llama31 | files=8 | nested_md5=3379c87f7b521d0f707c4cbf645e872f

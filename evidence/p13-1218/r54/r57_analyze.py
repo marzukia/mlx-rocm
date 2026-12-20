@@ -162,8 +162,7 @@ def main():
         lines.append(f"PROCESS {json.dumps(process, sort_keys=True)}")
     if "process_medians_ms" in result["face_figure"]:
         lines.append(f"FACE FIGURE: {json.dumps(result['face_figure'], sort_keys=True)}.")
-        lines.append(f"CROSS-PROCESS FLOOR: {json.dumps(result['cross_process_measurement_floor'], sort_keys=True)}.")
-    lines.append("No percentage, speed sentence, PR, answer-key change, or engine change is published.")
+    lines.append("No speed sentence, PR, answer-key change, or engine change is published.")
     (attempt / "terminal.md").write_text("\n".join(lines) + "\n")
     return 0 if result["status"] in {"COMPLETE", "UNRESOLVED"} else 2
 
