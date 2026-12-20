@@ -83,3 +83,6 @@ r69-occupancy-read | files=14 | nested_md5=c9f71a9bb51e366c75586fd736db88c4
 r70-board-battery | files=56 | nested_md5=a1f55a2fa87a8f02e8c317eb858e4a9e
 r71-compact-lds | files=17 | nested_md5=483e48351e204aa0510151d7c743c70c
 r73-rollback-verification | files=8 | nested_md5=4e1b6f6f448661c66c1f5eb2341bb2ff
+r73b-board-equivalent | files=72 | nested_md5=ff04d663fe8ecec422afea57dd1c5834
+r73c-paired-session | files=77 | nested_md5=333501c1767d02f1d521cb125b29aaf1
+r74-candidate-build | files=19 | nested_md5=cf4ca15eee69a6b8fab0f5ecf41df43e

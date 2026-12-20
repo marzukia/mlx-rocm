@@ -375,3 +375,15 @@
 - R71 compact-LDS build passed at `0416c5a` with `.so` MD5 `c085eb7b`, but G1 failed: candidate tokens were all zero and stream/logits checksums differed from the board. Verdict is DEAD_ARITHMETIC_REORDER; G2-G5 and wall scoring were not run. Bank: `evidence/p13-1218/r71-compact-lds/`.
 - The operator's verbatim rollback order is banked in `GATE-CHANGELOG.md`: "the answer to regressions is not to fix them, its to roll back. cope check your strat, is there anything of true value there we shouldn't just roll back? weve regressed idiot". Strategy audit ticket 4161 is open. R72 is ON HOLD; its attempt-2 build had completed before the hold and no R72 battery is claimed.
 - R73-A passed at `bda8aaf`: `git diff 6312ad6..HEAD -- mlx/ python/` is empty after restoring exactly `flash_attention_wmma.hip`, `qmm.hip`, and `scaled_dot_product_attention.cpp` from `6312ad6`. R73-B failed because the rebuilt `.so` MD5 is `67799cfa75b0c1f9fa34438880c1a712`, not required `7f741814096164ab1883328c11882965`. The operator's stop rule prevents the R73 battery. Bank: `evidence/p13-1218/r73-rollback-verification/`.
+
+
+## R73b gate correction and detached board-source battery
+
+- Cloudy ruled R73-B a vacuous-gate defect because the wheel version embeds commit and date. R73-A's empty product diff remains the source-identity proof. R73b used a detached checkout of `6312ad6`; the printed version `0.32.3.dev20261220+6312ad6c` and `.so` MD5 `adecf60f6f57b937d552b2a6079384c3` were labelled BOARD_SOURCE_EQUIVALENT under Cloudy's version-differs clause. Bank: `evidence/p13-1218/r73b-board-equivalent/`.
+- R73b completed its battery in 267 s without hitting the 720 s cap. The terminal is R73B_PARTIAL_MIXED: mistral-7b is a pre-existing defect with rep-1 allocation deaths in both processes; llama31-8b has one completed process and one rep-6 death, so the two-face read is mixed. Phi4 remains inside its stated scatter. Full figures: `evidence/p13-1218/r73b-board-equivalent/terminal.md`.
+
+
+## R73c strategy audit and paired session
+
+- Strategy audit 4161 returned VERDICT BROKEN. Cloudy corrected the rebuild cost, replaced the invented counter gate with complete/valid/rc plus printed counters and a route line, and made same-session board/rollback pairing mandatory. The audit also corrected the product-delta inventory, acknowledged the recorded R62/R63 rollback comparisons, and required re-authoring of candidate patches on the board base. Order: `evidence/p13-1218/r73c-paired-session/cloudy-order.md`.
+- R73c ran 16 interleaved arms in 85 s with no build and no cap stop. Board wheel `7f741814096164ab1883328c11882965` and rolled-back-tree wheel `67799cfa75b0c1f9fa34438880c1a712` were stamped on every arm. Verdict: R73C_NO_MEASURED_WIN_WORKING_SET_DEATHS. Death rates match on every face: mistral 100% on both wheels, llama31 50% on both wheels, and zero on phi4/llama32. Gradeable wall deltas are NEUTRAL. Bank: `evidence/p13-1218/r73c-paired-session/`.
