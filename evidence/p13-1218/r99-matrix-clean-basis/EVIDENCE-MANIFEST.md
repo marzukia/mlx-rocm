@@ -4,7 +4,7 @@
 
 8a929ab730da1fb8710f9664fd8ac83c  ./FILE-COUNT.txt
 a46ab59f9fda6062eeda4afe2dc65796  ./r99-analysis.json
-dbc5fccd3996ecc8045adbe8bf580c77  ./r99_analyze.py
+8df45dea4faaa42fc8700723efc42c55  ./r99_analyze.py
 729607704ff95988052d702d76e83b65  ./terminal.md
 
-b02c7f166b067114534bad8cf6c138c6  ./MANIFEST.md
+b81be9e3ecdb20e637d6117386e9a1da  ./MANIFEST.md

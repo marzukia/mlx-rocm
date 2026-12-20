@@ -130,7 +130,11 @@ def alias(name):
         ("slice_update_op_kernel", "copies_slice_update"),
         (
             "gather_rows_kernel",
-            "copies_gather_rows_u32" if "kernel<unsigned int" in value else "copies_gather_rows_bf16",
+            (
+                "copies_gather_rows_u32"
+                if "kernel<unsigned int" in value
+                else "copies_gather_rows_bf16"
+            ),
         ),
         ("k_set_rows", "copies_k_set_rows"),
         ("k_get_rows_float", "copies_k_get_rows_float"),
@@ -255,7 +259,9 @@ def aggregate(passes, exact=False):
         keys.update(item["exact" if exact else "classes"])
     result = []
     for key in sorted(keys, key=str):
-        values = [item["exact" if exact else "classes"].get(key, [0, 0.0]) for item in passes]
+        values = [
+            item["exact" if exact else "classes"].get(key, [0, 0.0]) for item in passes
+        ]
         launches = [value[0] for value in values]
         times = [value[1] for value in values]
         row = {
@@ -294,11 +300,10 @@ def pair_row(name, fix, reference):
 def main():
     passes = {leg: select_passes(leg) for leg in ("fix", "reference")}
     classes = {
-        leg: {row["class"]: row for row in aggregate(items)} for leg, items in passes.items()
+        leg: {row["class"]: row for row in aggregate(items)}
+        for leg, items in passes.items()
     }
-    exact = {
-        leg: aggregate(items, exact=True) for leg, items in passes.items()
-    }
+    exact = {leg: aggregate(items, exact=True) for leg, items in passes.items()}
     exact_by_leg = {leg: exact_map(rows) for leg, rows in exact.items()}
     class_pairs = [
         pair_row(name, classes["fix"][name], classes["reference"][name])
@@ -325,17 +330,20 @@ def main():
                 "kernel_name": key[1],
                 "fix": fix,
                 "reference": reference,
-                "fix_ms_per_launch": fix["gpu_ms_per_pass"]
-                / fix["launches_per_pass"],
+                "fix_ms_per_launch": fix["gpu_ms_per_pass"] / fix["launches_per_pass"],
                 "reference_ms_per_launch": reference["gpu_ms_per_pass"]
                 / reference["launches_per_pass"],
             }
         )
     reference_absent = [
-        row for key, row in exact_by_leg["fix"].items() if key not in exact_by_leg["reference"]
+        row
+        for key, row in exact_by_leg["fix"].items()
+        if key not in exact_by_leg["reference"]
     ]
     fix_absent = [
-        row for key, row in exact_by_leg["reference"].items() if key not in exact_by_leg["fix"]
+        row
+        for key, row in exact_by_leg["reference"].items()
+        if key not in exact_by_leg["fix"]
     ]
     selected_aliases = {
         "copies_copy_g_byval",
@@ -343,9 +351,7 @@ def main():
         "copies_copy_s",
         "copies_slice_update",
     }
-    selected = [
-        row for row in exact["fix"] if row["alias"] in selected_aliases
-    ]
+    selected = [row for row in exact["fix"] if row["alias"] in selected_aliases]
     selected_launches = sum(row["launches_per_pass"] for row in selected)
     selected_ms = sum(row["gpu_ms_per_pass"] for row in selected)
     fix_copy = classes["fix"]["copies_staging"]["gpu_ms_per_pass"]
@@ -362,9 +368,14 @@ def main():
         "reference_copies_staging_ms_per_pass": reference_copy,
         "net_copies_staging_gap_ms_per_pass": fix_copy - reference_copy,
         "inclusive_matrix_staging_before_ms_per_pass": fix_matrix + selected_ms,
-        "inclusive_matrix_staging_after_ms_per_pass": fix_matrix + fix_copy - selected_ms,
-        "reference_inclusive_matrix_staging_ms_per_pass": reference_matrix + reference_copy,
-        "inclusive_residual_ms_per_pass": fix_matrix + fix_copy - selected_ms
+        "inclusive_matrix_staging_after_ms_per_pass": fix_matrix
+        + fix_copy
+        - selected_ms,
+        "reference_inclusive_matrix_staging_ms_per_pass": reference_matrix
+        + reference_copy,
+        "inclusive_residual_ms_per_pass": fix_matrix
+        + fix_copy
+        - selected_ms
         - reference_matrix
         - reference_copy,
         "cloudy_attributed_matrix_after_ms_per_pass": fix_matrix - selected_ms,
@@ -409,7 +420,11 @@ def main():
             "reference_timestamp_offset_ns": EPOCH_TO_MONOTONIC_OFFSET_NS,
             "passes": {
                 leg: [
-                    {key: value for key, value in item.items() if key not in ("classes", "exact")}
+                    {
+                        key: value
+                        for key, value in item.items()
+                        if key not in ("classes", "exact")
+                    }
                     for item in items
                 ]
                 for leg, items in passes.items()
@@ -444,7 +459,9 @@ def main():
             "attention_parked": True,
         },
     }
-    (OUT / "r99-analysis.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "r99-analysis.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R99 zero-card clean-basis matrix paper",
         "",
@@ -475,7 +492,9 @@ def main():
             "REFERENCE-ABSENT EXACT CLASSES: these are exact-kernel absences, not proof that the reference omits the mathematical operation.",
         ]
     )
-    for row in sorted(reference_absent, key=lambda item: (item["class"], item["alias"])):
+    for row in sorted(
+        reference_absent, key=lambda item: (item["class"], item["alias"])
+    ):
         lines.append(
             f"- {row['alias']}: class={row['class']} launches_per_pass={row['launches_per_pass']:.6f} gpu_ms_per_pass={row['gpu_ms_per_pass']:.6f}."
         )
