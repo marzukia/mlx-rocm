@@ -1,0 +1,53 @@
+{
+  "body_triaged_number": 15,
+  "classification": "operator-name matches nested in a constructed operator-home-path match are concatenation false positives for the operator-name class; the home-path match itself remains real",
+  "concatenation_false_positives": {
+    "files": 19,
+    "lines": 20,
+    "occurrences": 20,
+    "samples": [
+      {
+        "file": "evidence/p13-1218/copes-4170/copes_4170_analyze.py",
+        "line": 62
+      },
+      {
+        "file": "evidence/p13-1218/decode_battery_finalize.py",
+        "line": 148
+      },
+      {
+        "file": "evidence/p13-1218/llama31_confirm_finalize.py",
+        "line": 154
+      }
+    ]
+  },
+  "counted_not_actionable": {
+    "classes": [
+      "operator_name",
+      "operator_home_path",
+      "guest_models_path"
+    ],
+    "instances": 3,
+    "lines": 2
+  },
+  "pattern_source": "environment: PERSONA_PATTERNS_JSON; private source selected by PERSONA_PATTERN_SOURCE",
+  "status": "R94_IDENTIFIER_TRIAGE",
+  "true_constructed_identifiers": {
+    "files": 15,
+    "lines": 15,
+    "occurrences": 15,
+    "samples": [
+      {
+        "file": "evidence/p13-1218/decode_battery_finalize.py",
+        "line": 37
+      },
+      {
+        "file": "evidence/p13-1218/llama31_confirm_finalize.py",
+        "line": 31
+      },
+      {
+        "file": "evidence/p13-1218/mistral_confirm_finalize.py",
+        "line": 30
+      }
+    ]
+  }
+}
