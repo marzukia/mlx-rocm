@@ -1,0 +1,290 @@
+{
+  "arms": {
+    "llama31_419_exact": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "40b44310eb7063d456afb756089dcf276f7ca64ee95e9fa8d8fe1e00cbe8cc1d",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.007131257589207962,
+        "mean_abs": 0.0007976867850260476
+      },
+      "model": "llama31-8b",
+      "path_counts": {
+        "qmm:QMV": 448,
+        "qmm:WMMA": 224
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 420,
+      "reference_md5": "b1eb633988dcae16618597e3c1aadf34",
+      "route": "exact",
+      "rows": "419",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "36872b199f092fb77343d238f365dd85",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            128256
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    },
+    "llama31_419_pipe": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "0f6263571ccb0bb99b50a04984f44a7a2d3c983c5db3d5e70de6ad2b2057a65a",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.007135360094252974,
+        "mean_abs": 0.0007977076179782306
+      },
+      "model": "llama31-8b",
+      "path_counts": {
+        "gemm:pipe": 224,
+        "qmm:DEQUANT": 224,
+        "qmm:DEQUANT-EMM": 224,
+        "qmm:QMV": 448
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 420,
+      "reference_md5": "602994defa34522b5547dbcafb8d52de",
+      "route": "pipe",
+      "rows": "419",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "21fea9708505bd30ac5b1b1291d868ad",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            128256
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    },
+    "llama31_977_exact": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "996d0ad1c7ed9674ae0f01b6cc0066007388f5497a10c86c1c415ba30baaede2",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.00723806262249127,
+        "mean_abs": 0.0007862962699116377
+      },
+      "model": "llama31-8b",
+      "path_counts": {
+        "qmm:QMV": 448,
+        "qmm:WMMA": 224
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 978,
+      "reference_md5": "71130cb0e3a0f4b6805db531f34ca36c",
+      "route": "exact",
+      "rows": "977",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "b14137447837fbf75896627106fa9750",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            128256
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    },
+    "llama31_977_pipe": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "e51226a10ba606f09807eb1fdd4489bf94f35d75a125c02759450ad1d22f6fbb",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.007234210381284356,
+        "mean_abs": 0.0007862836705050754
+      },
+      "model": "llama31-8b",
+      "path_counts": {
+        "gemm:pipe": 224,
+        "qmm:DEQUANT": 224,
+        "qmm:DEQUANT-EMM": 224,
+        "qmm:QMV": 448
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 978,
+      "reference_md5": "9083913b4e9430162976f18e46489789",
+      "route": "pipe",
+      "rows": "977",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "79861e57b11926802f0c9b06075cd1a0",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            128256
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    },
+    "mistral_419_exact": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "3ae5a3daaea69ce36e19a639cedf6372014e1baef3973633426b61bb7aae4f91",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.003951442777179182,
+        "mean_abs": 0.0005996006479524474
+      },
+      "model": "mistral-7b",
+      "path_counts": {
+        "qmm:QMV": 448,
+        "qmm:WMMA": 224
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 420,
+      "reference_md5": "60e971d42987f6353504b2c61a3a2f5b",
+      "route": "exact",
+      "rows": "419",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "97c5e8c81b648138b66320f476e14896",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            32768
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    },
+    "mistral_419_pipe": {
+      "complete": true,
+      "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+      "logits_sha256": "a5fdbd48f61aec0bd04a4df66da560ee2ddf47e54cc7d44f9b5fb0e564f24cdf",
+      "metrics_vs_f64": {
+        "fraction_abs_gt_1e-2": 0.0,
+        "max_abs": 0.003949353005737066,
+        "mean_abs": 0.0005996047775160412
+      },
+      "model": "mistral-7b",
+      "path_counts": {
+        "gemm:pipe": 224,
+        "qmm:DEQUANT": 224,
+        "qmm:DEQUANT-EMM": 224,
+        "qmm:QMV": 448
+      },
+      "path_gate": "PASS",
+      "prompt_tokens": 420,
+      "reference_md5": "cd78af9e9cf5235ca95c37fc89ad0e8f",
+      "route": "pipe",
+      "rows": "419",
+      "witness_provenance": {
+        "default_device": "Device(cpu, 0)",
+        "hidden_md5": "1765f38e1b2b6d67ff0e7c8515636b38",
+        "reference": {
+          "chunk_size": 8192,
+          "dtype": "float64",
+          "op": "mx.dequantize + chunked mx.matmul",
+          "vocab_shape": [
+            32768
+          ]
+        },
+        "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "requested_device": "cpu",
+        "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      }
+    }
+  },
+  "attempt1": {
+    "cloudy_summary": "R49 records all six DEATH rc=1 at 23:57:58",
+    "death": "six arms rc=1; raw per-arm death lines and session.log preserved",
+    "named_cause": "OFFLINE_CACHED_REVISION_RESOLUTION_LOCALENTRYNOTFOUND"
+  },
+  "attempt2": {
+    "arms": 6,
+    "done": "2026-12-20T00:04:35Z",
+    "elapsed_s": 68,
+    "engine_tree_commit": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+    "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+    "model_sources": {
+      "llama31-8b": "mlx-community/Llama-3.1-8B-Instruct-4bit",
+      "mistral-7b": "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
+    },
+    "rc": 0,
+    "start": "2026-12-20T00:03:27Z",
+    "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+    "witness": {
+      "chunk_size": 8192,
+      "device": "Device(cpu, 0)",
+      "dtype": "float64",
+      "op": "mx.dequantize + chunked mx.matmul"
+    }
+  },
+  "cloudy_r49_branch": "REVERSAL FAILS ON LLAMA31 -> PHI4-SHAPED; OP ASK RE-SCOPED PER FACE",
+  "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+  "pairs": {
+    "llama31-419": {
+      "exact_mean_abs": 0.0007976867850260476,
+      "fraction_abs_gt_1e-2": 0.0,
+      "material_route_difference": false,
+      "pipe_mean_abs": 0.0007977076179782306,
+      "pipe_minus_exact": 2.0832952183020073e-08,
+      "raw_sign": "PIPE_WORSE"
+    },
+    "llama31-977": {
+      "exact_mean_abs": 0.0007862962699116377,
+      "fraction_abs_gt_1e-2": 0.0,
+      "material_route_difference": false,
+      "pipe_mean_abs": 0.0007862836705050754,
+      "pipe_minus_exact": -1.2599406562226016e-08,
+      "raw_sign": "EXACT_WORSE"
+    },
+    "mistral-419": {
+      "exact_mean_abs": 0.0005996006479524474,
+      "fraction_abs_gt_1e-2": 0.0,
+      "material_route_difference": false,
+      "pipe_mean_abs": 0.0005996047775160412,
+      "pipe_minus_exact": 4.1295635938576325e-09,
+      "raw_sign": "PIPE_WORSE"
+    }
+  },
+  "phi4_context": {
+    "419_exact_mean_abs": 0.05660729498283299,
+    "419_pipe_mean_abs": 0.06546096856297538,
+    "977_exact_mean_abs": 0.1407482516579201,
+    "977_pipe_mean_abs": 0.10216368153559285,
+    "contrast_label": "17x (Cloudy R49)",
+    "route_dependent": true
+  },
+  "scale_path_read": "scale-path-read.md",
+  "scope": {
+    "board": "NOT_RUN",
+    "engine_change": "NONE",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "speed_claim": "NONE",
+  "verdict": "PHI4_SPECIFIC_NOT_ENGINE_PROPERTY"
+}

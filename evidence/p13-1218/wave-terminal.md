@@ -162,3 +162,16 @@
 - Top manifest: doer-verified 1619 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3761 tracked and unignored files; cloudy-verified not claimed.
 - New tracked R47/COPE files: 136; the staged git ls-files count closes the bank.
+
+
+## R48 C18 cross-face bank
+
+- Attempt 1 preserved six load deaths with rc=1; named cause is offline cached-revision resolution, with per-arm death lines banked.
+- Attempt 2 completed six arms rc=0 in 68 s with PREFILL_ONLY_NO_GENERATED_TOKENS and path_gate=PASS on every arm. Exact arms have qmm:WMMA=224 plus qmm:QMV=448; pipe arms have gemm:pipe=224 and dequant counters.
+- Arm-specific CPU-f64 witnesses use mx.dequantize plus chunked mx.matmul, float64, Device(cpu, 0), chunk_size=8192; arrays and provenance are banked.
+- Llama31 419 mean_abs pipe/exact=0.0007977076179782306/0.0007976867850260476; 977 pipe/exact=0.0007862836705050754/0.0007862962699116377. Mistral 419 pipe/exact=0.0005996047775160412/0.0005996006479524474. Every pair has fraction_abs_gt_1e-2=0.0.
+- Cloudy R49 verdict: PHI4_SPECIFIC_NOT_ENGINE_PROPERTY; the pre-registered llama31 reversal branch fired and the operator ask is re-scoped per face. Phi4 remains route-dependent with 419 exact/pipe=0.05660729498283299/0.06546096856297538 and 977 exact/pipe=0.1407482516579201/0.10216368153559285; Cloudy's contrast label is 17x.
+- The no-card scale-path read and discriminating prediction are banked in scale-path-read.md. No speed claim, engine change, board, PR, merge, or option-1 build was made. Scopes 0.
+- Top manifest: doer-verified 1748 entries; final md5sum verification is recorded after this commit.
+- Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3890 tracked and unignored files; cloudy-verified not claimed.
+- New tracked R48 C18 files: 129; the staged git ls-files count closes the bank.

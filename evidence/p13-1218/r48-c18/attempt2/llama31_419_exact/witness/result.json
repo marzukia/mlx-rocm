@@ -1,0 +1,58 @@
+{
+  "device_summary": {
+    "call_examples": [
+      {
+        "default_device": "Device(cpu, 0)",
+        "input_device": "(1, 0)",
+        "op": "mx.dequantize",
+        "output_device": "(1, 0)",
+        "output_dtype": "mlx.core.float64"
+      },
+      {
+        "default_device": "Device(cpu, 0)",
+        "input_device": "(1, 0)",
+        "op": "mx.matmul",
+        "output_device": "(1, 0)",
+        "output_dtype": "mlx.core.float64"
+      },
+      {
+        "default_device": "Device(cpu, 0)",
+        "input_device": "(1, 0)",
+        "op": "mx.dequantize",
+        "output_device": "(1, 0)",
+        "output_dtype": "mlx.core.float64"
+      },
+      {
+        "default_device": "Device(cpu, 0)",
+        "input_device": "(1, 0)",
+        "op": "mx.matmul",
+        "output_device": "(1, 0)",
+        "output_dtype": "mlx.core.float64"
+      }
+    ],
+    "default_device": "Device(cpu, 0)",
+    "dequantize_devices": [
+      "(1, 0)"
+    ],
+    "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; this probe instruments the Python reference projection.",
+    "engine_qmm_python_dequantize_call_count": 0,
+    "matmul_devices": [
+      "(1, 0)"
+    ],
+    "python_dequantize_call_count": 16,
+    "python_matmul_call_count": 16,
+    "requested_device": "cpu"
+  },
+  "hidden_md5": "36872b199f092fb77343d238f365dd85",
+  "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+  "reference": {
+    "chunk_size": 8192,
+    "dtype": "float64",
+    "op": "mx.dequantize + chunked mx.matmul",
+    "vocab_shape": [
+      128256
+    ]
+  },
+  "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+  "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796"
+}
