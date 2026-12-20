@@ -9,3 +9,4 @@ COMPARATOR_RC=0 is not a strict pass. The strict failed=1 is recorded in session
 BASELINE_REFERENCE_NOT_MEASURED: Cloudy's accepted flag-off set is 152.378 / 154.119 / 154.631 / 155.810 / 156.367 / 157.832 ms, median 155.2205 ms, scatter 5.454 ms; shipping wheel reference is 151.137750 ms. No fixed-wheel flag-off wall median was measured in this stopped round.
 PRIMARY_EVIDENCE: sweep/analysis.json, sweep/flag0.log, sweep/flag1.log, sweep/session.env, build.env, candidate-build.log, session.env.
 CLOUDY_NOTIFIED: fleet say at 2026-12-20T23:35Z with the failed cases and max_abs values.
+CLOUDY_RULING: SITE_FALSIFIED and clean NO_OP; the eight max_abs values are byte-identical to R124. R129 evidence was banked at d31db132fbe9733a4f3862f8ec73f0e7518c20ac; the product lines were reverted at 968725889c1950fa714056eab086f631db2bde35. R131 replaces the remaining plain __syncthreads() crossing with __threadfence() plus rocwmma::synchronize_workgroup().

@@ -45,7 +45,7 @@ f73a4073724d1ee64c6c2e512b927638  sweep/r123_sweep.py
 b55c2306d54e2967fbfb17aa744f88a5  sweep/run.sh
 f7928512d7a1d5f4f28ed9fd0e2a92fe  sweep/session.env
 110c34408b7fd3dbdc9b3c00a46d3a32  sweep/session.log
-41d200275c7fd05aed75c38db577e793  terminal.md
+8a2239ebb64f6ff4881d9a92b8bcfcfe  terminal.md
 46116a21ca48dc0e58f8de750dc9c91b  venv.log
 60f8002fc6c1651a9526151e8e213295  wheel.so.md5
 92c87567d22eb9187aa47e9e3d009321  wheel.version
