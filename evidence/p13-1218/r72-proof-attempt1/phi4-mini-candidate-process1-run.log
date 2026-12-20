@@ -1,0 +1,8 @@
+Secondary CUID not available: AMDCUID support not enabled.
+Traceback (most recent call last):
+  File "$HOME/r72-proof-attempt1/r70_probe.py", line 136, in <module>
+    COUNTER_OFFSETS = load_counter_offsets()
+  File "$HOME/r72-proof-attempt1/r70_probe.py", line 129, in load_counter_offsets
+    symbols[symbol] = counter_base + getattr(CounterLayout, name).offset
+                                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'CounterLayout' has no attribute 'evictions'. Did you mean: 'lru_evictions'?

@@ -90,4 +90,6 @@ r73c-paired-session | files=77 | nested_md5=333501c1767d02f1d521cb125b29aaf1
 r74-candidate-build | files=36 | nested_md5=24e68c5c47ca4f2945649912222004f3
 r74b-candidate-build | files=25 | nested_md5=2dcd83a6cee20f034e4048df9e88cefb
 r74-round4-candidate-build | files=25 | nested_md5=0a08ae892cd43fc44873782de3258ef9
+r72-proof-attempt1 | files=15 | nested_md5=944c79dfed115b3afa554e2c3bdb08d7
+r72-proof-attempt2 | files=23 | nested_md5=5abdf5f263465129dd307a00dadfabfc
 r75-confirmation | files=13 | nested_md5=8552f1a4dc9c89ac618f812998895f32

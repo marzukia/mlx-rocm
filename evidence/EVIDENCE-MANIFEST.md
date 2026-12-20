@@ -140,6 +140,82 @@ afa21c04ac677e61b6d843a1ca77c4c4  ./l31ab-1218/default.log
 bbdcc28b65626bb51a1a56d6cd279e4d  ./l31ab-1218/llama31-8b.default.json
 b0eda0fcdab8aeed3c3f8adad30a2e72  ./l31ab-1218/llama31-8b.nocache.json
 58680f435f5e0899f72d57dbab0574b8  ./l31ab-1218/nocache.log
+944c79dfed115b3afa554e2c3bdb08d7  ./p13-1218/r72-proof-attempt1/EVIDENCE-MANIFEST.md
+
+14dac8a2e0cd6faf465250c7a99fd43d  ./p13-1218/r72-proof-attempt1/MANIFEST.md
+
+5f324993385a13d11e2d20acc86b5ac3  ./p13-1218/r72-proof-attempt1/driver.log
+
+2508346b65fb256c4f39eb1c96628ae2  ./p13-1218/r72-proof-attempt1/phi4-mini-board-process1-raw/phi4-mini-unprofiled.json
+
+0743420e4ce0de85147d481480c9f098  ./p13-1218/r72-proof-attempt1/phi4-mini-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-proof-attempt1/phi4-mini-board-process1-run.rc
+
+fd888ffbf496448104a6ed148ea23b04  ./p13-1218/r72-proof-attempt1/phi4-mini-candidate-process1-run.log
+
+b026324c6904b2a9cb4b88d6d61c81d1  ./p13-1218/r72-proof-attempt1/phi4-mini-candidate-process1-run.rc
+
+cd816c7964a2b356e2b4aa2f07b9704e  ./p13-1218/r72-proof-attempt1/proof-phi4-mini.json
+
+1d6d85c43fe632c2abf3951ecf61673e  ./p13-1218/r72-proof-attempt1/provenance.json
+
+62e5b5d5a0eccaa40e8acf89d2ff861a  ./p13-1218/r72-proof-attempt1/r70_probe.py
+
+639821dfc18f838f68be538a6aea91c6  ./p13-1218/r72-proof-attempt1/r72_proof.sh
+
+891fc161b83efc8c1a24662721912f2b  ./p13-1218/r72-proof-attempt1/r72_proof_analyze.py
+
+5f324993385a13d11e2d20acc86b5ac3  ./p13-1218/r72-proof-attempt1/session.log
+
+4d7b18d38f9b625972dd2995f331d1eb  ./p13-1218/r72-proof-attempt1/terminal.md
+
+5abdf5f263465129dd307a00dadfabfc  ./p13-1218/r72-proof-attempt2/EVIDENCE-MANIFEST.md
+
+f21c8b6a67413d1c9cf6c8831fbfd7b5  ./p13-1218/r72-proof-attempt2/MANIFEST.md
+
+e27e005b21961113d8191cacbc9ba5a2  ./p13-1218/r72-proof-attempt2/driver.log
+
+a7def635d21f90013410fa1d99712a23  ./p13-1218/r72-proof-attempt2/mistral-7b-board-process1-raw/mistral-7b-unprofiled.json
+
+30f7670deaff8d535b2abc1ca6ab34e3  ./p13-1218/r72-proof-attempt2/mistral-7b-board-process1-run.log
+
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r72-proof-attempt2/mistral-7b-board-process1-run.rc
+
+807878d0d4475cdf7f0a82db7af7f9dd  ./p13-1218/r72-proof-attempt2/mistral-7b-candidate-process1-raw/mistral-7b-unprofiled.json
+
+80ebf12b0f09e164814b283b5fbea3c1  ./p13-1218/r72-proof-attempt2/mistral-7b-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-proof-attempt2/mistral-7b-candidate-process1-run.rc
+
+04d8cbd480bdaf427f81f5cfd7de48bb  ./p13-1218/r72-proof-attempt2/phi4-mini-board-process1-raw/phi4-mini-unprofiled.json
+
+233dc3296c4f8900840d1c7044be43c2  ./p13-1218/r72-proof-attempt2/phi4-mini-board-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-proof-attempt2/phi4-mini-board-process1-run.rc
+
+7127ecb148ea36aa6e5efd65bd52ac9e  ./p13-1218/r72-proof-attempt2/phi4-mini-candidate-process1-raw/phi4-mini-unprofiled.json
+
+55a2c1585cba3f8b57aa5493a696684c  ./p13-1218/r72-proof-attempt2/phi4-mini-candidate-process1-run.log
+
+897316929176464ebc9ad085f31e7284  ./p13-1218/r72-proof-attempt2/phi4-mini-candidate-process1-run.rc
+
+3d43e6e13a6f9d576058dd916ba2bf02  ./p13-1218/r72-proof-attempt2/proof-mistral-7b.json
+
+99f70937b416d61a7dab7a95140bca4e  ./p13-1218/r72-proof-attempt2/proof-phi4-mini.json
+
+f2779009730b8960d2e2d4a75f6c21be  ./p13-1218/r72-proof-attempt2/provenance.json
+
+89afd938b2708972c7a4d5285e72270c  ./p13-1218/r72-proof-attempt2/r70_probe.py
+
+639821dfc18f838f68be538a6aea91c6  ./p13-1218/r72-proof-attempt2/r72_proof.sh
+
+891fc161b83efc8c1a24662721912f2b  ./p13-1218/r72-proof-attempt2/r72_proof_analyze.py
+
+e27e005b21961113d8191cacbc9ba5a2  ./p13-1218/r72-proof-attempt2/session.log
+
+87e83564fa90be02547e3886468c9a18  ./p13-1218/r72-proof-attempt2/terminal.md
+
 3208d81b4b4303cf6c177e322f751e7b  ./p13-1218/r72-reauthor-spec-v2/EVIDENCE-MANIFEST.md
 
 1e1d4473cde744b92ab2ebb0d04b140d  ./p13-1218/r72-reauthor-spec-v2/MANIFEST.md
