@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-42e8a0732300467afad07de65f92e90d  ./p13-1218/wave-terminal.md
+c368ee5306c5c4bb663ce62129bb24f5  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2136,3 +2136,39 @@ bc2ca9b7c2b4f074fd305f74ed09246a  ./p13-1218/r57-mistral/process-4/unprofiled.lo
 4e7df7031e70a2e2e39bb48437007e8c  ./p13-1218/r57-mistral/provenance.json
 04ce687172e27c25ce15ba51d853caed  ./p13-1218/r57-mistral/session.log
 3a0bbda7fc91500771a7e014a34e7327  ./p13-1218/r57-mistral/terminal.md
+682f70331a0278440d96dcbb17c9101c  ./p13-1218/r58-gqa/EVIDENCE-MANIFEST.md
+bc00c281f93dabc7c09652183ba69298  ./p13-1218/r58-gqa/MANIFEST.md
+b17f47c276a038117cf3ecb6ee0856e0  ./p13-1218/r58-gqa/analysis.json
+4d5c69237590d40fff97648732720c3c  ./p13-1218/r58-gqa/attempt1/build.log
+4d5c69237590d40fff97648732720c3c  ./p13-1218/r58-gqa/attempt1-build.log
+5fd2c26fa81431b62ebdf88ea6daa956  ./p13-1218/r58-gqa/baseline-build/build.log
+c83fd833c7e6e3c49651fca7ad6367e9  ./p13-1218/r58-gqa/gate1/arm978_round1_rep0.json
+e9ada264ed4580081274795559cafbec  ./p13-1218/r58-gqa/gate1/logits_arm978.npy
+369e41b23735b1d4fa94ed342384dfc6  ./p13-1218/r58-gqa/gate1/probe.json
+26ab0db90d72e28ad0ba1e22ee510510  ./p13-1218/r58-gqa/gate1/rc
+f51963d4b49dab955acb143df11e0f3f  ./p13-1218/r58-gqa/gate1/round1.json
+864f0587725d5209c88a7b6931bf5480  ./p13-1218/r58-gqa/gate1/run.log
+f0bf6e84356bfa4c142cfbb11ef213c1  ./p13-1218/r58-gqa/gate1/session.log
+b59eef449c31805b4a1996535b327047  ./p13-1218/r58-gqa/gate1-parent-control/arm978_round1_rep0.json
+e9ada264ed4580081274795559cafbec  ./p13-1218/r58-gqa/gate1-parent-control/logits_arm978.npy
+c21a181859989eea8f4e78a0423024c4  ./p13-1218/r58-gqa/gate1-parent-control/probe.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r58-gqa/gate1-parent-control/rc
+f973cb50a9793b7a3ee6902dbd800690  ./p13-1218/r58-gqa/gate1-parent-control/round1.json
+9fb539129d811ff42ce6153f90f02b71  ./p13-1218/r58-gqa/gate1-parent-control/run.log
+6be8cfc792fbdb27df0732b32cc938aa  ./p13-1218/r58-gqa/gate1-parent-control/session.log
+7eccd2eca26c093186711a80403df0b3  ./p13-1218/r58-gqa/gate2/analysis.json
+3e077cbda349292675851fffe224ada3  ./p13-1218/r58-gqa/gate2/raw/phi4-mini-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r58-gqa/gate2/rc
+5e61f56ce621d3884f5a2ca6e736020a  ./p13-1218/r58-gqa/gate2/run.log
+37844e5888f16d7d6e06be480407c92e  ./p13-1218/r58-gqa/gate2/session.log
+4d90447f9ff8db6dba08617ccdda6f24  ./p13-1218/r58-gqa/gate2-control-comparison.json
+d0e4171b22719e8ddd79951deb28027d  ./p13-1218/r58-gqa/gate2-parent-control/raw/phi4-mini-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r58-gqa/gate2-parent-control/rc
+00ea73df299674e8317484a416540092  ./p13-1218/r58-gqa/gate2-parent-control/run.log
+c80724d70a0185a78a2fb9a0bf35006b  ./p13-1218/r58-gqa/gate2-parent-control/session.log
+f393d970d87fac6dab633628c3c40a4d  ./p13-1218/r58-gqa/provenance.json
+d2902303d1a948072eed0cda2273c47c  ./p13-1218/r58-gqa/scripts/r58_prefill_probe.py
+08306cf30f83063daadc3389bbfc25f2  ./p13-1218/r58-gqa/scripts/r58_wall_probe.py
+ae3a7757ca79871311580ca42016fad6  ./p13-1218/r58-gqa/scripts/r58_wall_probe_base.py
+596492e0bb4552eda8a25757875687cd  ./p13-1218/r58-gqa/terminal.md
+95469c8c23235893c0d1f44d90d4b8e5  ./p13-1218/r58-pre-registered.md

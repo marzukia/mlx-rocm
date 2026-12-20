@@ -1,0 +1,10 @@
+# R58 GQA K/V sharing terminal
+
+STATUS: STOP_GATE2_FAIL; board_row=NOT_PUBLISHED_GATE2_FAIL.
+MACHINE TIME: Gate 0 attempt 1 2026-12-20T02:02:29Z to 02:02:39Z rc=1; attempt 2 02:02:57Z to 02:03:32Z rc=0. Gate 1 new-wheel probe 02:04:01Z to 02:04:11Z; parent control 02:05:39Z to 02:05:47Z rc=0. Gate 2 new wheel 02:06:11Z to 02:06:21Z rc=0; parent control 02:06:33Z to 02:06:42Z rc=0.
+PROVENANCE: repo=55a7c41225f3007020750a3624052105aaae8282; parent_repo=dd5a74836d479cfd50a544ea4b153002b47a7942; wheel_so_md5=cfffe203cb5ad56b2938e15ad646be27; parent_wheel_so_md5=e49e00c14c518c2f3c80391171f8d399; prompt_file_md5=ebcf931fa66a1a86b4c1e444d4fd968c; device=gfx1201; TMPDIR=/var/tmp; overrides=none.
+SCOPE: BM=16 grouped path disclosed; BN=64, D=128, dtypes, and per-row WMMA accumulation order unchanged. Other GQA factors and head dimensions use the original kernel. No .patch file, PR, answer-key change, or merge.
+GATE 0: PASS on attempt 2. Attempt 1 failed with the undeclared sdpa_flash_wmma_gqa3_smem namespace error and is preserved. The namespace fix is commit 55a7c41. New library MD5 cfffe203cb5ad56b2938e15ad646be27.
+GATE 1: PASS against the parent-lane control built from dd5a748. Token IDs, stream SHA adc48af7fc0a03dc, logits SHA f245f7d8b56fa1da36dc8c99e319b5d2d52d82a8707c3d5f3984fdb497ad3222, logits shape [1, 200064], and path counts match. The first new-wheel probe used an incorrect PIPE path expectation and stopped with rc=2; its raw output is retained. The verdict uses the direct same-probe parent comparison, not the older pipe bank.
+GATE 2: FAIL. R58 steady n=9 median 581.2098500318825 ms; parent control median 536.8342828005552 ms; accepted reference 155.2205 ms; band 5.45 ms; required drop 16.35 ms; R58 drop -425.9893500318825 ms. R58 is 44.375567231327295 ms slower than the same-lane parent control. All reps completed with valid output and no errors.
+GATES 3 AND 4: NOT RUN because Gate 2 failed. No attribution partition, seven-face board, decode spot check, board row, or speed claim is published.
