@@ -100,9 +100,12 @@ def main():
     session = load_session(root)
     faces = [analyze_face(face, arms.get(face, []), session) for face in FACES]
     unparsed = arms.get("UNPARSED", [])
-    result = {"status": "R70_PARTIAL" if any(face["status"] != "MATCHED_POSITION_READ_COMPLETE" for face in faces) else "R70_READ_COMPLETE", "session": session, "faces": faces, "unparsed": unparsed, "scope": "R70 reading-leg board battery; no PR, answer-key change, precision move, or anchor change"}
+    met_80 = [face["face"] for face in faces if face["gap_to_80_percent_ms"] is not None and face["gap_to_80_percent_ms"] <= 0]
+    below_80 = [face["face"] for face in faces if face["gap_to_80_percent_ms"] is not None and face["gap_to_80_percent_ms"] > 0]
+    ungraded = [face["face"] for face in faces if face["status"] != "MATCHED_POSITION_READ_COMPLETE"]
+    result = {"status": "R70_PARTIAL" if any(face["status"] != "MATCHED_POSITION_READ_COMPLETE" for face in faces) else "R70_READ_COMPLETE", "session": session, "faces": faces, "unparsed": unparsed, "summary": {"faces_meeting_80_percent": met_80, "faces_below_80_percent": below_80, "faces_ungraded": ungraded}, "scope": "R70 reading-leg board battery; no PR, answer-key change, precision move, or anchor change"}
     (root / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
-    lines = ["# R70 current-tree board battery terminal", "", f"STATUS: {result['status']}. Session start={result['session']['start']} done={result['session']['done']}. Cap stops={len(result['session']['cap_stops'])}.", ""]
+    lines = ["# R70 current-tree board battery terminal", "", f"STATUS: {result['status']}. Session start={result['session']['start']} done={result['session']['done']}. Cap stops={len(result['session']['cap_stops'])}.", "", f"SUMMARY faces_meeting_80_percent={met_80} faces_below_80_percent={below_80} faces_ungraded={ungraded}", ""]
     for face in faces:
         lines.append(f"FACE {face['face']} STATUS {face['status']} processes={face['population']['processes']} matched_positions={face['population']['matched_positions']} median_over_positions_ms={face['median_over_positions_ms']} gap_to_80_ms={face['gap_to_80_percent_ms']} gap_to_100_ms={face['gap_to_100_percent_ms']} percent_reference={face['percent_of_reference_pin']} percent_of_80_line={face['percent_of_80_percent_line']}")
     lines.extend(["", "MEDIAN-OF-PROCESS-MEDIANS IS RETIRED FROM VERDICT LINES. Each reported wall is the median of per-position means over matched positions; the process and attempt-session population is named above.", "No PR, answer-key change, precision move, or anchor change. Raw arms and per-rep route counters remain in the attempt directory."])

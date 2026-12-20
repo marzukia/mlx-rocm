@@ -13,7 +13,7 @@ b9b4cc2bb23026a85128e395530a2e73  ./order.md
 
 a1724e19f08be77ded7bc72629948645  ./provenance.json
 
-439cf2c73b962dc7c296ca1b8e9d4227  ./r70_analyze.py
+edc091b35a9e96c5dc6af59f7d150119  ./r70_analyze.py
 
 00e60f3a584d03fa710dff9fcf39b012  ./r70_probe.py
 
@@ -23,4 +23,4 @@ a1724e19f08be77ded7bc72629948645  ./provenance.json
 
 2926e4923cad152027e03ef9a4d54fd5  ./terminal.md
 
-16c4c3ae250b9eb3572e3a548a757162  ./MANIFEST.md
+4ed41218c0db305ed30ccd86ea4f4209  ./MANIFEST.md

@@ -359,3 +359,11 @@
 - R71 is ORDERED for CHANGE 1 ONLY after R70's terminal, with a cap of 4 attempts x 150 s. It compacts dynamic LDS from 60420 to 32768 B. G1 bit-exact output is first; any reorder is DEAD_ARITHMETIC_REORDER. G2 requires printed before/after LDS bytes and post-build VGPR. G3 forbids blocks-per-SM as a gate. G4 requires two fresh processes per arm, matched positions, a paired board control, both phi4 bars, and the anchor percentage. G5 requires the route counters before any wall.
 - The R71 prize is bounded near 19.4 ms against a 25.83 ms face deficit; a saving under 5.45 ms is NEUTRAL. CHANGE 2 launch bounds is not built until R71's post-build VGPR prints. R72 bounded-scratch staging remains queued with its device-accounting, mistral, llama31, phi4-control, allocation, bit-exact, and both-bar gates.
 - Full order text: `evidence/p13-1218/r69-occupancy-read/r71-r72-ruling.md`.
+
+
+## R70 current-tree board battery
+
+- R70 attempt 1 completed in 116 s without hitting the 720 s cap at head `3aa55be`, wheel `.so` MD5 `713b00eb9bbe47ce109dfdc7c7b0a7d4`. All 14 raw arms, logs, return codes, and the reproducible analyzer are banked at `evidence/p13-1218/r70-board-battery/`.
+- Matched-position reads completed for llama32-3b, phi4-mini, gemma-4-e4b, qwen35-4b, and nemotron-e4b. Four faces meet the 80% line: llama32-3b, gemma-4-e4b, qwen35-4b, and nemotron-e4b. Phi4 is below it at 152.92702848091722 ms, 25.7038754280819 ms beyond the 127.2232 ms minimum and 51.14850603864896 ms beyond parity, at 66.55365206090337% of the 9609.1 tok/s pin.
+- Mistral-7b and llama31-8b die before steady reps with allocation failures, so the result is R70_PARTIAL and those faces are ungraded. The terminal releases R71 CHANGE 1 ONLY; no R71 build has started.
+- Full figures and both bar deficits: `evidence/p13-1218/r70-board-battery/attempt1/terminal.md`.

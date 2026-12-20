@@ -1,0 +1,407 @@
+{
+  "status": "R70_PARTIAL",
+  "session": {
+    "start": "2026-12-20T04:12:23Z",
+    "done": "2026-12-20T04:14:19Z",
+    "cap_stops": []
+  },
+  "faces": [
+    {
+      "face": "llama32-3b",
+      "status": "MATCHED_POSITION_READ_COMPLETE",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 1022,
+      "reference_pin_tok_s": 8448.6,
+      "per_position_means_ms": [
+        124.36539051122963,
+        120.94995565712452,
+        124.72037214320153,
+        126.1645354097709,
+        126.63799256552011,
+        125.87650015484542,
+        126.48281350266188,
+        126.80744740646333,
+        126.44948053639382
+      ],
+      "median_over_positions_ms": 126.1645354097709,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": 120.96678739672845,
+      "minimum_80_percent_ms": 151.20848424591054,
+      "gap_to_80_percent_ms": -25.043948836139634,
+      "gap_to_100_percent_ms": 5.197748013042457,
+      "percent_of_reference_pin": 95.88018297205261,
+      "percent_of_80_percent_line": 119.85022871506574,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/llama32-3b-process1-raw/llama32-3b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/llama32-3b-process2-raw/llama32-3b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "phi4-mini",
+      "status": "MATCHED_POSITION_READ_COMPLETE",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 978,
+      "reference_pin_tok_s": 9609.1,
+      "per_position_means_ms": [
+        157.61875361204147,
+        169.22438249457628,
+        150.60192695818841,
+        150.42049903422594,
+        151.6967349452898,
+        179.26802742294967,
+        152.92702848091722,
+        152.3751785280183,
+        188.28897853381932
+      ],
+      "median_over_positions_ms": 152.92702848091722,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": 101.77852244226825,
+      "minimum_80_percent_ms": 127.22315305283531,
+      "gap_to_80_percent_ms": 25.7038754280819,
+      "gap_to_100_percent_ms": 51.14850603864896,
+      "percent_of_reference_pin": 66.55365206090337,
+      "percent_of_80_percent_line": 83.19206507612921,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/phi4-mini-process1-raw/phi4-mini-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/phi4-mini-process2-raw/phi4-mini-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "mistral-7b",
+      "status": "PARTIAL_OR_SINGLE_PROCESS",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 1079,
+      "reference_pin_tok_s": 4197.9,
+      "per_position_means_ms": [],
+      "median_over_positions_ms": null,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": null,
+      "minimum_80_percent_ms": null,
+      "gap_to_80_percent_ms": null,
+      "gap_to_100_percent_ms": null,
+      "percent_of_reference_pin": null,
+      "percent_of_80_percent_line": null,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/mistral-7b-process1-raw/mistral-7b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/mistral-7b-process2-raw/mistral-7b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "llama31-8b",
+      "status": "PARTIAL_OR_SINGLE_PROCESS",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 1022,
+      "reference_pin_tok_s": 2879.7,
+      "per_position_means_ms": [],
+      "median_over_positions_ms": null,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": null,
+      "minimum_80_percent_ms": null,
+      "gap_to_80_percent_ms": null,
+      "gap_to_100_percent_ms": null,
+      "percent_of_reference_pin": null,
+      "percent_of_80_percent_line": null,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/llama31-8b-process1-raw/llama31-8b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/llama31-8b-process2-raw/llama31-8b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "gemma-4-e4b",
+      "status": "MATCHED_POSITION_READ_COMPLETE",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 982,
+      "reference_pin_tok_s": 3907.8,
+      "per_position_means_ms": [
+        184.69596188515425,
+        184.24189742654562,
+        183.27248247805983,
+        182.5911735650152,
+        182.2187885409221,
+        182.785285403952,
+        182.492010993883,
+        182.59914289228618,
+        182.29224800597876
+      ],
+      "median_over_positions_ms": 182.59914289228618,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": 251.2922872204309,
+      "minimum_80_percent_ms": 314.1153590255386,
+      "gap_to_80_percent_ms": -131.51621613325244,
+      "gap_to_100_percent_ms": -68.69314432814471,
+      "percent_of_reference_pin": 137.61964226122697,
+      "percent_of_80_percent_line": 172.0245528265337,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process1-raw/gemma-4-e4b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/gemma-4-e4b-process2-raw/gemma-4-e4b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "qwen35-4b",
+      "status": "MATCHED_POSITION_READ_COMPLETE",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 1005,
+      "reference_pin_tok_s": 3968.2,
+      "per_position_means_ms": [
+        260.5151319876313,
+        260.5184984859079,
+        263.2451794343069,
+        262.5197764718905,
+        262.6531489659101,
+        262.6677914522588,
+        261.49477099534124,
+        261.90077990759164,
+        261.9840174447745
+      ],
+      "median_over_positions_ms": 261.9840174447745,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": 253.2634443828436,
+      "minimum_80_percent_ms": 316.5793054785545,
+      "gap_to_80_percent_ms": -54.59528803377998,
+      "gap_to_100_percent_ms": 8.720573061930907,
+      "percent_of_reference_pin": 96.67133394357953,
+      "percent_of_80_percent_line": 120.8391674294744,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/qwen35-4b-process1-raw/qwen35-4b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/qwen35-4b-process2-raw/qwen35-4b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "face": "nemotron-e4b",
+      "status": "MATCHED_POSITION_READ_COMPLETE",
+      "population": {
+        "processes": [
+          1,
+          2
+        ],
+        "attempt_session": "2026-12-20T04:12:23Z",
+        "matched_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "required_steady_positions": 9
+      },
+      "processes_with_raw_payload": 2,
+      "prompt_tokens": 982,
+      "reference_pin_tok_s": 4534.2,
+      "per_position_means_ms": [
+        185.51714660134166,
+        184.81998599600047,
+        184.24045096617192,
+        183.4516664966941,
+        183.22261387947947,
+        183.6038799956441,
+        183.63522400613874,
+        183.12158260960132,
+        183.15418902784586
+      ],
+      "median_over_positions_ms": 183.6038799956441,
+      "median_of_process_medians_retired": true,
+      "parity_100_percent_ms": 216.57624277711616,
+      "minimum_80_percent_ms": 270.7203034713952,
+      "gap_to_80_percent_ms": -87.1164234757511,
+      "gap_to_100_percent_ms": -32.97236278147207,
+      "percent_of_reference_pin": 117.95842374477834,
+      "percent_of_80_percent_line": 147.44802968097292,
+      "provenance": [
+        {
+          "process": 1,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/nemotron-e4b-process1-raw/nemotron-e4b-unprofiled.json"
+        },
+        {
+          "process": 2,
+          "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+          "wheel_so_md5": "713b00eb9bbe47ce109dfdc7c7b0a7d4",
+          "path": "/home/jimmy/projects/mlx-rocm-dev/evidence/p13-1218/r70-board-battery/attempt1/nemotron-e4b-process2-raw/nemotron-e4b-unprofiled.json"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "unparsed": [],
+  "summary": {
+    "faces_meeting_80_percent": [
+      "llama32-3b",
+      "gemma-4-e4b",
+      "qwen35-4b",
+      "nemotron-e4b"
+    ],
+    "faces_below_80_percent": [
+      "phi4-mini"
+    ],
+    "faces_ungraded": [
+      "mistral-7b",
+      "llama31-8b"
+    ]
+  },
+  "scope": "R70 reading-leg board battery; no PR, answer-key change, precision move, or anchor change"
+}
