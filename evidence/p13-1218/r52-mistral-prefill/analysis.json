@@ -8,7 +8,7 @@
   "rc": 0,
   "complete": true,
   "valid": true,
-  "validity_label": "VALID_WITH_CHURN_STATE_LABEL",
+  "validity_label": "VALID_WITH_CHURN_STATE_LABEL_WALL_FAIL",
   "churned": true,
   "churn_state_label": true,
   "stream_stable": true,
@@ -55,5 +55,35 @@
     "board": "NOT_RUN",
     "pr": "NONE",
     "merge": "NONE"
+  },
+  "prior_validity_label": "VALID_WITH_CHURN_STATE_LABEL",
+  "stream_stable_label": "NO_OUTPUT_LEG_VACUOUS",
+  "output_leg": "NONE_MAX_TOKENS_0",
+  "stream_sha_meaning": "SHA-256 of the empty string; no output leg was run",
+  "wall_gate": {
+    "status": "FAIL",
+    "pin_tok_s": 4197.9,
+    "prompt_tokens": 1079,
+    "bar_percent": 80,
+    "median_ms": 329.7968441620469,
+    "rate_tok_s": 3271.7111127656194,
+    "percent_of_pin": 77.93685206330832,
+    "line_ms": 321.29159818004246,
+    "shortfall_ms": 8.505245982004453,
+    "sd_ms": 18.038572104503054,
+    "median_sem_approx_ms": 7.534110282314107,
+    "three_sem_ms": 22.602330846942323,
+    "margin_test_carries": false,
+    "slower_reps_current": 8,
+    "reps_current": 9,
+    "bank19": {
+      "source": "evidence/p13-1218/mistral-a1/mistral-7b.json",
+      "n": 19,
+      "median_ms": 328.681010985747,
+      "mean_ms": 336.88983941254645,
+      "slower_reps": 17
+    },
+    "current_vs_bank19_median_percent": 0.3394881782045944,
+    "job_form_note": "The current run uses max_tokens=0; the 19-rep bank uses identity_run(...,1). No direct speed ratio is claimed."
   }
 }

@@ -1,0 +1,35 @@
+Secondary CUID not available: AMDCUID support not enabled.
+R53_DEVICE_STAMP {"requested": "cpu", "default_device": "Device(cpu, 0)"}
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+R53_PROGRESS rows=8192/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=16384/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=24576/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=32768/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=40960/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=49152/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=57344/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=65536/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=73728/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=81920/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=90112/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=98304/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=106496/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=114688/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=122880/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=131072/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=139264/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=147456/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=155648/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=163840/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=172032/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=180224/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=188416/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=196608/200064 changed=0 max_abs=0.0
+R53_PROGRESS rows=200064/200064 changed=0 max_abs=0.0
+R53_BAD_APPLY {"row": 130352, "col": 130, "expected": -0.21484375000000003, "numpy_value": -0.21484375000000003, "mlx_value": -0.21484375000000003, "weight_dtype": "mlx.core.float64", "hidden_dtype": "mlx.core.float64"}
+Traceback (most recent call last):
+  File "/var/tmp/r53_witness_guard.py", line 159, in <module>
+    print("R53_BAD_OUTPUT", json.dumps({"row": bad_row, "output_dtype": str(bad_chunk.dtype), "baseline": float(reference[bad_row]), "perturbed": float(np.array(bad_chunk).reshape(-1)[bad_row])}), flush=True)
+                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+IndexError: index 130352 is out of bounds for axis 0 with size 8192
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4730495048
