@@ -128,15 +128,17 @@ __global__ void __launch_bounds__(256)
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
   constexpr int DW = (BLOCK_DW < D) ? BLOCK_DW : D;
   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
-  constexpr int Q_PAD = DW;
-  constexpr int KV_PAD = DW;
-  constexpr int S_PAD = BLOCK_N;
-  constexpr int P_PAD = BLOCK_N;
+  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
+  // Full-width WMMA fragments need padding columns. Keep the shipped path
+  // unchanged and restore the proven pads only in the re-tiled template.
+  constexpr int Q_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+  constexpr int KV_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+  constexpr int S_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
+  constexpr int P_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
   constexpr int M_TILES = BLOCK_M / WT;
   constexpr int N_TILES = BLOCK_N / WT;
   constexpr int DW_TILES = DW / WT;
   constexpr int D_TILES = (D + WT - 1) / WT;
-  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
   // Wavefront-size-aware threading. A rocWMMA 16x16x16 fragment op is executed
   // collectively by one full hardware wavefront: 64 lanes on CDNA (gfx9xx,
   // MFMA) and 32 lanes on RDNA (gfx10/11/12, incl. gfx1151/1152 WMMA). The
@@ -177,9 +179,11 @@ __global__ void __launch_bounds__(256)
   // scratch buffer. The online-softmax state stays in per-lane registers.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
-  T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
-  constexpr int V_FLOATS = (BLOCK_N * DW * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
-  constexpr int STAGING_FLOATS = (BLOCK_M * BLOCK_N > V_FLOATS) ? BLOCK_M * BLOCK_N : V_FLOATS;
+  constexpr int Q_CHUNKS = RETILE_LAYOUT ? N_DCHUNKS : 1;
+  T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
+  constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
+  constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
+  constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
   const size_t block_linear =
       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
@@ -600,8 +604,11 @@ int sdpa_flash_wmma_smem(int D, int BM, int BN, int DW_MAX) {
 int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
 
 int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
-  const int N_DCHUNKS = (D + DW_MAX - 1) / DW_MAX;
-  return (BM * DW_MAX * N_DCHUNKS + BN * DW_MAX) * (int)sizeof(uint16_t);
+  const int DW = (D < DW_MAX) ? D : DW_MAX;
+  const int N_DCHUNKS = (D + DW - 1) / DW;
+  const int Q_PAD = DW + 4;
+  const int KV_PAD = DW + 4;
+  return (BM * Q_PAD * N_DCHUNKS + BN * KV_PAD) * (int)sizeof(uint16_t);
 }
 
 void sdpa_flash_wmma(
@@ -656,8 +663,10 @@ void sdpa_flash_wmma(
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
                     : sdpa_flash_wmma_smem(D);
   const int DW = D < dw_max ? D : dw_max;
-  const size_t score_floats = (size_t)grid_bm * grid_bn;
-  const size_t v_floats = ((size_t)grid_bn * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+  const int score_pad = retile ? grid_bn + 4 : grid_bn;
+  const int kv_pad = retile ? DW + 4 : DW;
+  const size_t score_floats = (size_t)grid_bm * score_pad;
+  const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
   const size_t scratch_floats = workgroups * staging_floats;
