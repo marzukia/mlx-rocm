@@ -36,7 +36,6 @@ struct FAWmmaParams {
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
-  float* scratch; // per-block global S/V staging, outside dynamic LDS
 };
 
 // Helper: collaborative load from global to shared memory
@@ -120,6 +119,7 @@ __global__ void __launch_bounds__(256)
         // Optional logsumexp output (float32), shape [B,H,qL,1]. Null → skip.
         // Written as LSE_i = m_i + log(l_i) for FlashAttention-2 VJP.
         float* __restrict__ LSE,
+        float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
   constexpr int WT = 16; // WMMA tile size
@@ -182,7 +182,7 @@ __global__ void __launch_bounds__(256)
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
   constexpr int S_FLOATS = BLOCK_M * S_PAD;
   constexpr int O_FLOATS = 2 * 4 * WT * (WT + 4);
-  float* S_sh = params.scratch + block_linear * (S_FLOATS + O_FLOATS);
+  float* S_sh = scratch + block_linear * (S_FLOATS + O_FLOATS);
   float* O_scratch = S_sh + BLOCK_M * S_PAD;
   // Rescale-skip flags: 4 bytes (one per wave), published per K block in the
   // softmax section, read before the conditional batched rescale.
@@ -727,7 +727,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
   auto dispatch_dim = [&](auto tt, auto ct) {
