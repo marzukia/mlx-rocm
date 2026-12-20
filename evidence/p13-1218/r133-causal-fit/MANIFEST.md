@@ -1,0 +1,29 @@
+# R133 causal-fit evidence manifest; self-entries excluded
+
+00181765a600d64c399b85a97c12062e  attempt1-session.env
+69a53e3896308353353e8876665665d6  attempt2/heads_single.json
+ce9ef2ff87bd28a1c2c00fdf34a45bf7  attempt2/rows128.json
+b24259310bdb0c93e2aa32d57c484e66  attempt2/rows64.json
+80cf6d1491910a3db9877de433900b38  attempt2/session.env
+88798558b8e5dbf489ee3f591991fd32  identifier-scan.txt
+246e3d31f09396f0d62bce00709c8ae0  logs/r133-fit-attempt2.log
+7844cabd8c681fbcb8e8272898f042db  logs/r133-fit.log
+ec01644c11984aabcc98100a5e00119c  logs/r133-fit-refined.log
+3b03984b683ff05ebff976eb6c7220d6  logs/r133-inspect.log
+64aee1a1f7b594d7a9669ff9f5f88de0  logs/r133-reread.log
+9ad71e25367046bb1185ce435c87d949  page.md
+aa11b2bef1bf70ad8a2f2717d1f42c13  refined/heads_single.json
+e77d4f965d8b442ce8ee4977e1e9d48f  refined/rows128.json
+d427ca884184c9b57704bbde76e38400  refined/rows64.json
+4a1b98678a88ae1dc069b60fdc8b95b4  refined/rows.jsonl
+0872c53144290b1d1c087dc620972c62  refined/session.env
+ddefbdda34c4bd3018cec9e76799f15b  reread/heads_single.json
+a88bd11a1ee373ac104e1f65e0372558  reread/rows128.json
+5d08cc4d6966e1b3526782ba41646aa8  reread/rows64.json
+0b52c1c3ca51b6220603adef2133ed2c  reread/rows.jsonl
+f43d4bf1f940531183ed455659468b92  reread/session.env
+78a944a0c5879b928e13bb5d000e5548  scripts/r133_fit.py
+dba293c25a570220719d27d4dec8c8e8  scripts/r133_inspect.py
+738de5d74a36f94fd35f70b7607d1966  scripts/r133_refined.py
+3d84c8b0ade815af75ead1eb8106b0aa  scripts/r133_reread.py
+e85052b66ee6d1ee1b660c701e71dec8  terminal.md
