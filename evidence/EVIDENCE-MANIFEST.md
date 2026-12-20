@@ -6441,7 +6441,7 @@ fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 # PRE-R89 ec4c4c1b3c40333a8039c7b0dd9fc11b  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-R91 dec8e7430e32d0e86ddcf4b3d05c5956  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 # PRE-R91-COUNT 1cfbb8500c1be68cbbb7f3ef5a7a60da  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
-6131788c787ab6aa3635e2c485adf8b8  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
+d1db967473b263acf090ed853b89b4c6  ./p13-1218/r72-pr/EVIDENCE-MANIFEST.md
 
 # PRE-COPES-4170 4277b95ee23a489ab3c6eb9b4bc293d2  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-CLEANUP 6b38e71ab73410e8853fa501f619e1b0  ./p13-1218/r72-pr/MANIFEST.md
@@ -6449,7 +6449,7 @@ fa142d0131c52e5b8c772643b7ca4a7e  ./p13-1218/r72-g5-attempt2/terminal.md
 # PRE-R89 ad3e192992bb83a3da86ae924da23844  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-R91 d329d024d881842eff8b9632547c662b  ./p13-1218/r72-pr/MANIFEST.md
 # PRE-R91-COUNT 809d5b83c7aa911f5804e34e07225af2  ./p13-1218/r72-pr/MANIFEST.md
-323b03e18ff3ab41e2677c2f37d31df1  ./p13-1218/r72-pr/MANIFEST.md
+e82ef3aea80cfd6d4e1c89050cfeda27  ./p13-1218/r72-pr/MANIFEST.md
 
 # PRE-CLEANUP 418672dd81417007f1e585b2d5329dff  ./p13-1218/r72-pr/cloudy-verdict-card.md
 # PRE-R91 5eb6f66ea314f572327962e75e47d237  ./p13-1218/r72-pr/cloudy-verdict-card.md
@@ -6463,7 +6463,7 @@ bafa3c3b95a96ff58f3dd4471f2b896a  ./p13-1218/r72-pr/evidence-manifest-comment.md
 # PRE-R89 034129fead6dbf3470948e5681fa30c8  ./p13-1218/r72-pr/pr-body.md
 # PRE-R91 480e09db9fa408d3fc875346f2daef32  ./p13-1218/r72-pr/pr-body.md
 # PRE-R91-COUNT a86b22904b4afddd6fdbc1e384b51efd  ./p13-1218/r72-pr/pr-body.md
-3154a6b9506e04a02125158719fd7e37  ./p13-1218/r72-pr/pr-body.md
+984fb1b9e4042e01f103184e091e2c13  ./p13-1218/r72-pr/pr-body.md
 
 5a884e7d203cae65dd30fcf9a58af5f1  ./p13-1218/r72-pr/r81-file-list-verification.md
 
