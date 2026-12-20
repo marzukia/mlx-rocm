@@ -1,7 +1,7 @@
 OPEN: R115 phase timer ordered
 # R112 outside-kernel price page
 
-STATUS: OPEN_R115_ORDERED. Both the outside-kernel and attention families remain open. No build was started for this page; R115 is the ordered no-build phase-timer measurement.
+STATUS: OPEN_WITH_R115_MEASURED; PROFILER_TRACE_GAP. Both the outside-kernel and attention families remain open. No build was started for this page; R115 is the ordered no-build phase-timer measurement.
 
 SAME-ARM BASIS: the root session control has an unprofiled steady median of 151.48340887390077 ms over nine non-cold reps. Its banked clean kernel-time sum is 115.47081644444445 ms/pass over nine steady prefill passes. Divisor=9, boundary=largest inter-kernel gap, prefill rows=666, matrix launches=125; cold records and decode rows are excluded.
 
@@ -28,3 +28,5 @@ DISCRIMINATING PREDICTION: if either named site prices at least 6 ms, the unchan
 BUILD COUNT AND CARD MINUTES: this page has BUILD_COUNT=0 and CARD_MINUTES=0. R115 is ordered as a no-build phase-timer control with a two-card-minute budget.
 
 R112-RECORD-CORRECTION failed=0 card_minutes=0
+
+R115 MEASURED ADDENDUM: the attempt5 flag-off timer completed with rc=0 and nine steady reps. Median prompt_build_ms=114.904198, first_decode_enqueue_ms=1.880138, first_token_sync_ms=13.949748, allocator_cache_snapshot_ms=0.007865. The same-wheel identity capture and the profiler trace gap are preserved in evidence/p13-1218/r116-retile/. Untouched-class ratios remain UNAVAILABLE_NO_PROFILER_TRACES.

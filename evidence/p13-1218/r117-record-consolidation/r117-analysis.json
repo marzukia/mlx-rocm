@@ -1,0 +1,116 @@
+{
+  "pr14": {
+    "head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "state": "OPEN",
+    "untouched": true
+  },
+  "r115": {
+    "packet": "evidence/p13-1218/r116-retile/",
+    "phase_medians_ms": {
+      "allocator_cache_snapshot_ms": 0.00786525197327137,
+      "first_decode_enqueue_ms": 1.880137948319316,
+      "first_token_sync_ms": 13.949748128652573,
+      "prompt_build_ms": 114.90419809706509
+    },
+    "status": "MEASURED"
+  },
+  "r116": {
+    "additional_identity_capture_arms": 2,
+    "bar": {
+      "bar_met_both_sessions": true,
+      "classification": "6_TO_10_PRICED_PARTIAL",
+      "minimum_delta_ms": 6,
+      "same_sign": true
+    },
+    "build_attempts_elapsed_s": 275,
+    "chain_elapsed_s": 56,
+    "chain_rc": 0,
+    "head": "58616f7daef962a940bfa5b5ede7fa4eef38b8c3",
+    "packet": "evidence/p13-1218/r116-retile/",
+    "product_branch": "candidate/r116-retile",
+    "profiler": {
+      "actual_vgpr": "UNAVAILABLE",
+      "metric_line_count": 4,
+      "note": "rocprofv3 returned rc=0 but produced no trace files in the requested directories",
+      "profiler_lds": "UNAVAILABLE",
+      "trace_file_count": 0
+    },
+    "sessions": {
+      "s1": {
+        "candidate_median_ms": 140.39789116941392,
+        "candidate_spread_ms": 24.538825964555144,
+        "cold_excluded": 1,
+        "control_median_ms": 149.0986079443246,
+        "control_spread_ms": 21.622187225148082,
+        "delta_ms": 8.700716774910688,
+        "identity": {
+          "candidate_logits_sha256": "0c16ba0420eab1f76cfdca30bc08e9a2defc8e15f1809fe0744fc5e88efb5a63",
+          "candidate_token_stream_sha": "af352a5c9904e3da",
+          "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+          "control_token_stream_sha": "adc48af7fc0a03dc",
+          "delta_scope": "post_chain_same_wheel_prefill_capture",
+          "logits_digest_match": false,
+          "max_abs_logit_delta": 42.14625930786133,
+          "max_relative_logit_delta": 2.7780310771702927,
+          "token_stream_match": false
+        },
+        "n_steady": 9
+      },
+      "s2": {
+        "candidate_median_ms": 142.28825899772346,
+        "candidate_spread_ms": 16.204943880438805,
+        "cold_excluded": 1,
+        "control_median_ms": 150.1895401161164,
+        "control_spread_ms": 11.561969062313437,
+        "delta_ms": 7.901281118392944,
+        "identity": {
+          "candidate_logits_sha256": "0c16ba0420eab1f76cfdca30bc08e9a2defc8e15f1809fe0744fc5e88efb5a63",
+          "candidate_token_stream_sha": "af352a5c9904e3da",
+          "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+          "control_token_stream_sha": "adc48af7fc0a03dc",
+          "delta_scope": "post_chain_same_wheel_prefill_capture",
+          "logits_digest_match": false,
+          "max_abs_logit_delta": 42.14625930786133,
+          "max_relative_logit_delta": 2.7780310771702927,
+          "token_stream_match": false
+        },
+        "n_steady": 9
+      }
+    },
+    "untouched_class_ratios": {
+      "status": "UNAVAILABLE_NO_PROFILER_TRACES"
+    },
+    "wheel_so_md5": "a892e1b192434cd4e81e19e71dbdb027"
+  },
+  "record_branch": "candidate/r108-r109-zero-card",
+  "scope": [
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R114",
+    "R115",
+    "R116",
+    "R117"
+  ],
+  "source_packets": [
+    "evidence/p13-1218/r104-copes-4172/",
+    "evidence/p13-1218/r105-shipped-table/",
+    "evidence/p13-1218/r106-register-resident/",
+    "evidence/p13-1218/r106-ruling/",
+    "evidence/p13-1218/r107-candidate-defect/",
+    "evidence/p13-1218/r108-register-budget/",
+    "evidence/p13-1218/r110-fused-unpack/",
+    "evidence/p13-1218/r114-r111-primaries/",
+    "evidence/p13-1218/r112-outside-kernel/",
+    "evidence/p13-1218/r113-attention-rewrite/",
+    "evidence/p13-1218/r116-retile/"
+  ],
+  "status": "R117_RECORD_COMPLETE_PENDING_CLOUDY_RULING"
+}

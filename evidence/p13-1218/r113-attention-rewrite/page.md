@@ -1,7 +1,7 @@
 OPEN: R116 flag-gated build ordered
 # R113 re-tiled attention price page
 
-STATUS: OPEN_R116_ORDERED. Both families remain open. No build has started; R116 is ordered as one flag-gated stamped build with two paired sessions. No PR merge, decode, answer-key change, anchor change, or vLLM change.
+STATUS: R116_MEASURED_6_TO_10_PRICED_PARTIAL; IDENTITY_FAIL; PROFILER_TRACE_GAP. R116 has now been built and measured on the flag-gated branch. The original page remains as the pre-registration record; the measured result is added below. No PR merge, decode, answer-key change, anchor change, or vLLM change.
 
 PRICE VERDICT: OPEN for R116. The proposed smaller-tile re-write has sensitivity models, not a measured deliverable. Its accumulation-order move is a gate question for the operator, not a reason to decline the cheapest flag-gated measurement.
 
@@ -24,3 +24,5 @@ BUILD COUNT AND CARD MINUTES: ACTUAL_BUILD_COUNT=0 and ACTUAL_CARD_MINUTES=0 for
 DISCRIMINATING PREDICTION: the flag-gated BM=32/BN=32/DW=64 candidate must beat the same-wheel flag-off control's unprofiled median wall by at least 6 ms in both paired sessions, with sign agreement and both medians and spreads printed. It must also print actual VGPR, requested and profiler LDS, measured blocks-per-CU, token stream digest, logits digest, max absolute and max relative logit deltas, and untouched-class ratios. Under 6 ms or sign disagreement is no gain; 6-10 ms is a priced partial, not the gate; 10 ms or more in both is a real lever.
 
 R113-RECORD-CORRECTION failed=0 card_minutes=0
+
+R116 MEASURED ADDENDUM: product head 58616f7daef962a940bfa5b5ede7fa4eef38b8c3, wheel md5 a892e1b192434cd4e81e19e71dbdb027. Unprofiled median deltas are 8.700716774910688 ms in session 1 and 7.901281118392944 ms in session 2, with sign agreement and the 6 ms bar met. The result is a 6-10 ms priced partial, not a real-lever ruling. Token streams and logits digests differ; max absolute logit delta=42.14625930786133 and max relative logit delta=2.7780310771702927. Profiler trace files=0, so actual VGPR, profiler LDS, and untouched-class ratios are unavailable. Packet: evidence/p13-1218/r116-retile/.

@@ -1,55 +1,85 @@
 {
-  "status": "OPEN_R115_PHASE_TIMER_ORDERED",
-  "same_arm_basis": {
-    "session_label": "root session control",
-    "unprofiled_wall_median_ms": 151.48340887390077,
-    "profiled_clean_kernel_time_sum_ms_per_pass": 115.47081644444445,
-    "mixed_mode_outside_kernel_ms_per_pass": 36.01259242945632,
-    "profiled_wall_median_ms": 158.98543200455606,
-    "same_harness_outside_kernel_ms_per_pass": 43.51461556011161,
-    "divisor": 9,
-    "pass_windows": "nine steady prefill passes",
-    "boundary": "largest inter-kernel gap",
-    "prefill_rows": 666,
-    "matrix_launches_per_pass": 125,
-    "cold_and_decode_excluded": true
-  },
-  "r102_cross_session_context": {
-    "shipped_wall_median_ms": 151.13775001373142,
-    "outside_kernel_ms_per_pass": 35.66693356928697,
-    "used_for_adjudication": false
-  },
-  "r101_mixed_basis_context_ms_per_pass": 25.206519,
-  "r101_mixed_basis_status": "RETIRED_FROM_OP_LINE",
+  "baseline_for_bars_ms": 151.13775001373142,
   "buckets": [
-    {"name": "outside_kernel_total", "status": "MEASURED_ARITHMETIC", "mixed_mode_value_ms_per_pass": 36.01259242945632, "same_harness_value_ms_per_pass": 43.51461556011161},
-    {"name": "launch_gaps", "status": "UNMEASURED"},
-    {"name": "host_dispatch", "status": "UNMEASURED"},
-    {"name": "sync_points", "status": "UNMEASURED"},
-    {"name": "allocator_cache_work", "status": "UNMEASURED"},
-    {"name": "unassigned_remainder", "status": "UNMEASURED"}
-  ],
-  "candidate_sites": [
     {
-      "file_line": "harness/run.py:252-258",
-      "name": "token derivation and first-decode enqueue/sync",
-      "status": "UNMEASURED",
-      "cheapest_test_card_minutes_max": 2,
-      "bar_6ms_wall_ms": 145.13775001373142,
-      "bar_full_requirement_wall_ms": 127.22315301373142
+      "mixed_mode_value_ms_per_pass": 36.01259242945632,
+      "name": "outside_kernel_total",
+      "same_harness_value_ms_per_pass": 43.51461556011161,
+      "status": "MEASURED_ARITHMETIC"
     },
     {
-      "file_line": "evidence/p13-1218/r87-attempt1/r70_probe.py:328-380 and :164",
-      "name": "allocator and cache snapshot bookkeeping",
-      "status": "UNMEASURED",
-      "cheapest_test_card_minutes_max": 2,
-      "bar_6ms_wall_ms": 145.13775001373142,
-      "bar_full_requirement_wall_ms": 127.22315301373142
+      "name": "launch_gaps",
+      "status": "UNMEASURED"
+    },
+    {
+      "name": "host_dispatch",
+      "status": "UNMEASURED"
+    },
+    {
+      "name": "sync_points",
+      "status": "UNMEASURED"
+    },
+    {
+      "name": "allocator_cache_work",
+      "status": "UNMEASURED"
+    },
+    {
+      "name": "unassigned_remainder",
+      "status": "UNMEASURED"
     }
   ],
-  "baseline_for_bars_ms": 151.13775001373142,
-  "requirement_ms": 23.914597,
   "build_count": 0,
+  "candidate_sites": [
+    {
+      "bar_6ms_wall_ms": 145.13775001373142,
+      "bar_full_requirement_wall_ms": 127.22315301373142,
+      "cheapest_test_card_minutes_max": 2,
+      "file_line": "harness/run.py:252-258",
+      "name": "token derivation and first-decode enqueue/sync",
+      "status": "UNMEASURED"
+    },
+    {
+      "bar_6ms_wall_ms": 145.13775001373142,
+      "bar_full_requirement_wall_ms": 127.22315301373142,
+      "cheapest_test_card_minutes_max": 2,
+      "file_line": "evidence/p13-1218/r87-attempt1/r70_probe.py:328-380 and :164",
+      "name": "allocator and cache snapshot bookkeeping",
+      "status": "UNMEASURED"
+    }
+  ],
   "card_minutes": 0,
-  "r115_order": "no-build phase timer, two card minutes"
+  "r101_mixed_basis_context_ms_per_pass": 25.206519,
+  "r101_mixed_basis_status": "RETIRED_FROM_OP_LINE",
+  "r102_cross_session_context": {
+    "outside_kernel_ms_per_pass": 35.66693356928697,
+    "shipped_wall_median_ms": 151.13775001373142,
+    "used_for_adjudication": false
+  },
+  "r115_measurement": {
+    "packet": "evidence/p13-1218/r116-retile/",
+    "phase_medians_ms": {
+      "allocator_cache_snapshot_ms": 0.00786525197327137,
+      "first_decode_enqueue_ms": 1.880137948319316,
+      "first_token_sync_ms": 13.949748128652573,
+      "prompt_build_ms": 114.90419809706509
+    },
+    "status": "MEASURED"
+  },
+  "r115_order": "no-build phase timer, two card minutes",
+  "requirement_ms": 23.914597,
+  "same_arm_basis": {
+    "boundary": "largest inter-kernel gap",
+    "cold_and_decode_excluded": true,
+    "divisor": 9,
+    "matrix_launches_per_pass": 125,
+    "mixed_mode_outside_kernel_ms_per_pass": 36.01259242945632,
+    "pass_windows": "nine steady prefill passes",
+    "prefill_rows": 666,
+    "profiled_clean_kernel_time_sum_ms_per_pass": 115.47081644444445,
+    "profiled_wall_median_ms": 158.98543200455606,
+    "same_harness_outside_kernel_ms_per_pass": 43.51461556011161,
+    "session_label": "root session control",
+    "unprofiled_wall_median_ms": 151.48340887390077
+  },
+  "status": "OPEN_R115_PHASE_TIMER_ORDERED"
 }
