@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-8e588dc90b2b5852219bd953d2073e8f  ./p13-1218/wave-terminal.md
+9fc52dca20fda36a1646d039a6e4dbf7  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2331,3 +2331,15 @@ d0a40e7c67978b9fb001092edbe864f6  ./p13-1218/r63-cope-4157/order.md
 72620f3034866e404e43dd68dc7f4889  ./p13-1218/r63-cope-4157/r63_attempt4.sh
 b5e13a68432f43199827e9c4d5f5ce1c  ./p13-1218/r63-cope-4157/r63_probe.py
 db3ef20e0e5ce8cf8eef8e8e1056de21  ./p13-1218/r63-cope-4157/terminal.md
+ef7478eb454822268a4dc8db037b6c7b  ./p13-1218/r64-zero-card-reads/EVIDENCE-MANIFEST.md
+ae236040880d6a970c1fd30656c9209f  ./p13-1218/r64-zero-card-reads/MANIFEST.md
+d89bbeb8d232fc8a191bf7740915111c  ./p13-1218/r64-zero-card-reads/analyze_attention.py
+a00678e1ad94caa056c20d5d6d820b23  ./p13-1218/r64-zero-card-reads/attention-read.json
+ad8c5f95380d29f89c95dc5e025b41e0  ./p13-1218/r64-zero-card-reads/inspect_safetensors.py
+ebe35d6d7d41466c2765e6753504b5d6  ./p13-1218/r64-zero-card-reads/memory-read.json
+823d580534401dc343251bdd534ef0e7  ./p13-1218/r64-zero-card-reads/mistral-tensors.json
+e67efe09ce545692d94f1b7aa07858b9  ./p13-1218/r64-zero-card-reads/order.md
+9f6676a3a15f45680e75a825155b83a4  ./p13-1218/r64-zero-card-reads/price_memory.py
+327102fba508cd11c2b1c5fdc72f409d  ./p13-1218/r64-zero-card-reads/provenance.json
+80e0224ffed5731b1a115b7be00330a6  ./p13-1218/r64-zero-card-reads/r63-ruling.md
+8b3c424fbc022c794c9c314e10feba61  ./p13-1218/r64-zero-card-reads/terminal.md

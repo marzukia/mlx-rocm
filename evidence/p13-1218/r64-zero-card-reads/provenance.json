@@ -1,0 +1,26 @@
+{
+  "r63_bank_head": "c9ccee5c32fc1814973bd529e55b4756fb826f52",
+  "zero_card": true,
+  "build_started": false,
+  "memory_read": {
+    "cap_file": "mlx/backend/rocm/quantized/qmm.hip",
+    "cap_growth_lines": "991-1000",
+    "max_bytes_lines": "1003-1043",
+    "allocation_and_eviction_lines": "4212-4336",
+    "tensor_header_source": "mistral model.safetensors header parsed on neon",
+    "tensor_header_md5_source_file": "model.safetensors packed file 4077480215 bytes"
+  },
+  "attention_read": {
+    "kernel_file": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "load_tile_lines": "54-111",
+    "dynamic_smem_declaration_line": 180,
+    "host_launch_lines": "643-752",
+    "device_shared_memory_assignment": "mlx/backend/rocm/device.cpp:569",
+    "trace_source": "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv"
+  },
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "build": "NOT_STARTED_PENDING_CLOUDY_RULE"
+  }
+}

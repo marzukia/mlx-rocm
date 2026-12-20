@@ -75,3 +75,4 @@ r59-board-control | files=32 | nested_md5=b124742a669cbdbd4b1cc60ea05ec7ee
 r60-paired-control | files=37 | nested_md5=3f70ad757c7680c40d0c1b6501ec295c
 r62-gqa-rollback | files=26 | nested_md5=bbe3c39447e0e761b9be4b542ac6eb74
 r63-cope-4157 | files=62 | nested_md5=5225282cccaf21438faaabb51b6ae493
+r64-zero-card-reads | files=12 | nested_md5=ef7478eb454822268a4dc8db037b6c7b

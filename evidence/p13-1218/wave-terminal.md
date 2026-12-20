@@ -301,7 +301,7 @@
 - Applied commit `bac9bd0` reverts GQA commits `3686d69` and `55a7c41` only; the R58 evidence and R60 977 revert remain.
 - R62A paired clean proof passes. Control median `151.43375261686742 ms`; rollback median `150.22040694020689 ms`; absolute paired delta `1.2133456766605377 ms`. Both arms print hits `[0,125,125,125,125]`, inserts `[125,0,0,0,0]`, and `cache_bytes_peak=6272581632` with stream `3cb65cad26f0a517`.
 - Rollback current-environment speed is `6510.43370152285 tok/s = 67.75279372181421%` of the anchor; paired control is `67.20993218716002%`; accepted-set context is `65.57028384927781%`. The 80% face bar remains unmet.
-- R62B zero-card trace mining gives attention 49152 blocks per launch versus dense Cijk 98304, 163840, and 524288. Doubling attention Grid_Size_X to 6144 predicts attention launch time `194.0596895 ms/step`, a saving of `194.0596895 ms/step`; the mechanism remains a hypothesis.
+- R62B zero-card trace mining historically predicted `194.0596895 ms/step` when Grid_Size_X doubled. R64 corrects the profiler mapping: attention has 384 actual blocks and 49152 threads per launch, while dense Cijk has 768, 1280, and 4096 actual blocks; the R62 prediction is superseded by the bounded BM=32 read.
 - R62C holds the 419-guard/route-extension work. No PR and no answer-key change. Bank: `evidence/p13-1218/r62-gqa-rollback`.
 
 
@@ -312,3 +312,11 @@
 - Mistral board has two valid processes with median-of-process-medians `330.59298957232386 ms` versus frozen line `321.2916 ms`; delta `9.30138957232386 ms` exceeds 3 SEM (`1.847081468440592 ms`), so the one-sided verdict is `NOT_MET`. Rollback has one valid process at `327.8425589669496 ms`; verdict `PENDING_MORE_PROCESSES_REQUIRED`. Failed HBM processes are named in the analysis.
 - Rollback speed is phi4 `6389.792346760757 tok/s = 66.49730304358116%` of anchor and mistral `3291.2139393981975 tok/s = 78.40143737102355%` of pin. Percentages are printed; no percentage-free terminal is used.
 - No PR and no answer-key change. Bank: `evidence/p13-1218/r63-cope-4157`.
+
+
+## R64 zero-card reads
+
+- Cloudy ruled R63 at `c9ccee5`: the branch is clean, phi4 is `NOT_MET` at 66.50%, and mistral fails on the weight of evidence with session bimodality. Cloudy's adopted death rate is five of seven mistral processes, 71%, on the over-cap 10-rep face.
+- R64A prices the cap in `qmm.hip:991-1043` and `:4212-4336`. The over-cap is exactly one `117440512 B` MLP projection tensor. Holding fewer full-width tensors moves `8707375104 B` to `8589934592 B`; tiled packed reads use `2048 B` input and `8192 B` F16 output per 64x64 tile against `14495514624 B` full-width U32 materialisation.
+- R64B corrects the profiler grid mapping: attention has 384 actual blocks and 49152 threads per launch, not 49152 blocks. The BM=32 M-tile split raises blocks from 384 to 744 and predicts `20.041290322580643 ms/step`, below the hard `38.83 ms/step` bound, with falsification named in the bank.
+- Zero card, no build, no PR, and no answer-key change. Bank: `evidence/p13-1218/r64-zero-card-reads`.
