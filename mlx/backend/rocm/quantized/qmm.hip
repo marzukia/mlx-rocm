@@ -923,6 +923,7 @@ struct dequant_cache_counter {
   size_t max_bytes_effective = 0;
   long resident_entries = 0;
   long resident_bytes = 0;
+  long residency_headroom_target = 0;
 };
 inline dequant_cache_counter& dequant_cache_counters() {
   static dequant_cache_counter c;
@@ -944,7 +945,7 @@ inline void dequant_cache_stats_dump() {
       c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
       c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
       c.max_bytes_effective, dequant_cache_effective_cap(), c.resident_entries,
-      c.resident_bytes, R67_RESIDENCY_HEADROOM_BYTES);
+      c.resident_bytes, c.residency_headroom_target);
 }
 
 // W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
@@ -1082,6 +1083,8 @@ inline void dequant_cache_sync_residency_counters() {
   auto& c = dequant_cache_counters();
   c.resident_entries = static_cast<long>(dequant_cache_map().size());
   c.resident_bytes = static_cast<long>(dequant_cached_bytes());
+  c.residency_headroom_target =
+      static_cast<long>(dequant_cache_residency_headroom());
 }
 
 inline bool dequant_cache_evict_one(bool largest_first) {
