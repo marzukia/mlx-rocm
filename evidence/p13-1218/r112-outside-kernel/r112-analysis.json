@@ -1,10 +1,12 @@
 {
-  "status": "ZERO_CARD_BENEFIT_UNPROVEN_NOT_WORTH_IT_ON_CURRENT_EVIDENCE",
+  "status": "OPEN_R115_PHASE_TIMER_ORDERED",
   "same_arm_basis": {
-    "canonical_attempt": "R111 attempt3 control",
+    "session_label": "root session control",
     "unprofiled_wall_median_ms": 151.48340887390077,
-    "clean_kernel_time_sum_ms_per_pass": 115.47081644444445,
-    "outside_kernel_ms_per_pass": 36.01259242945632,
+    "profiled_clean_kernel_time_sum_ms_per_pass": 115.47081644444445,
+    "mixed_mode_outside_kernel_ms_per_pass": 36.01259242945632,
+    "profiled_wall_median_ms": 158.98543200455606,
+    "same_harness_outside_kernel_ms_per_pass": 43.51461556011161,
     "divisor": 9,
     "pass_windows": "nine steady prefill passes",
     "boundary": "largest inter-kernel gap",
@@ -18,8 +20,9 @@
     "used_for_adjudication": false
   },
   "r101_mixed_basis_context_ms_per_pass": 25.206519,
+  "r101_mixed_basis_status": "RETIRED_FROM_OP_LINE",
   "buckets": [
-    {"name": "outside_kernel_total", "status": "MEASURED_ARITHMETIC", "value_ms_per_pass": 36.01259242945632},
+    {"name": "outside_kernel_total", "status": "MEASURED_ARITHMETIC", "mixed_mode_value_ms_per_pass": 36.01259242945632, "same_harness_value_ms_per_pass": 43.51461556011161},
     {"name": "launch_gaps", "status": "UNMEASURED"},
     {"name": "host_dispatch", "status": "UNMEASURED"},
     {"name": "sync_points", "status": "UNMEASURED"},
@@ -47,5 +50,6 @@
   "baseline_for_bars_ms": 151.13775001373142,
   "requirement_ms": 23.914597,
   "build_count": 0,
-  "card_minutes": 0
+  "card_minutes": 0,
+  "r115_order": "no-build phase timer, two card minutes"
 }

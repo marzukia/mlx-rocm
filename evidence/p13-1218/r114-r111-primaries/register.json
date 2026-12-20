@@ -1,29 +1,82 @@
 {
-  "standing_control": {
-    "name": "UNTOUCHED_CLASS_CONTAMINATION",
-    "applies_to": "every class-bar session",
-    "required_print": "per untouched class: kernel name, launch count, and per-shape control-versus-candidate duration ratio",
-    "contamination_threshold_ratio": 0.03,
-    "label": "CONTAMINATED_FOR_CLASS_PRICING",
-    "verdict_rule": "a contaminated session may support a verdict only when the margin exceeds three times its own contamination",
-    "pricing_rule": "a contaminated session may never price a small margin"
-  },
   "sessions": [
     {
-      "session": "R111",
+      "attention_bar_margin_ms_per_pass": 7.8984807777777775,
       "canonical_attempt": "attempt3",
-      "label": "CONTAMINATED_FOR_CLASS_PRICING",
-      "untouched_kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1",
-      "launches_per_arm": 1503,
       "grid_ratios": {
         "163840": 0.9665303033113309,
         "524288": 1.0376766363022267,
         "98304": 1.0096386573521536
       },
-      "max_untouched_delta_ms_per_pass": 1.157877416666646,
-      "attention_bar_margin_ms_per_pass": 7.8984807777777775,
+      "label": "CONTAMINATED_FOR_CLASS_PRICING",
+      "launches_per_arm": 1503,
       "margin_exceeds_3x_contamination": true,
-      "small_margin_pricing_allowed": false
+      "max_untouched_delta_ms_per_pass": 1.157877416666646,
+      "session": "R111",
+      "small_margin_pricing_allowed": false,
+      "untouched_kernel": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1"
     }
-  ]
+  ],
+  "standing_control": {
+    "applies_to": "every class-bar session",
+    "contamination_threshold_ratio": 0.03,
+    "label": "CONTAMINATED_FOR_CLASS_PRICING",
+    "name": "UNTOUCHED_CLASS_CONTAMINATION",
+    "pricing_rule": "a contaminated session may never price a small margin",
+    "required_print": "per untouched class: kernel name, launch count, and per-shape control-versus-candidate duration ratio",
+    "verdict_rule": "a contaminated session may support a verdict only when the margin exceeds three times its own contamination"
+  },
+  "wall_coupling_control": {
+    "acceptance_surface": "unprofiled wall",
+    "coupling_table": [
+      {
+        "class_delta_ms": -3.566141,
+        "coupling": 1.741,
+        "identity": "PASS",
+        "round": "R103",
+        "wall_delta_ms": -6.210179
+      },
+      {
+        "class_delta_ms": 6.744348,
+        "coupling": 0.339,
+        "identity": null,
+        "round": "R106",
+        "wall_delta_ms": 2.289734
+      },
+      {
+        "class_delta_ms": 375.780162,
+        "coupling": 1.017,
+        "identity": "FAIL",
+        "round": "R110",
+        "wall_delta_ms": 382.110779
+      },
+      {
+        "class_delta_ms": 4.003744,
+        "coupling": [
+          -0.266,
+          0.335
+        ],
+        "identity": "FAIL",
+        "round": "R111",
+        "wall_delta_ms": [
+          -1.064315,
+          1.339595
+        ]
+      }
+    ],
+    "r111_correction": {
+      "class_measure_ms_per_pass": {
+        "candidate": 38.89848077777778,
+        "control": 34.89473666666667
+      },
+      "verdict": "no gain, not a regression; class bar and bit-exactness fail",
+      "wall_neutral": {
+        "attempt2_delta_ms": 1.339595,
+        "root_delta_ms": -1.064315,
+        "sign": "unstable"
+      }
+    },
+    "rule": "Profiled class milliseconds may not be quoted as wall milliseconds below 10 ms/pass. Above that the wall tracks the class; at or below it the wall move is noise-dominated and its sign is unstable. Every lever price is a candidate screen and the acceptance surface is the unprofiled wall.",
+    "threshold_ms_per_pass": 10.0
+  }
 }

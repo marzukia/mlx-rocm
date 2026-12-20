@@ -1,9 +1,9 @@
-not worth it
+OPEN: R116 flag-gated build ordered
 # R113 re-tiled attention price page
 
-STATUS: ZERO_CARD_BENEFIT_UNPROVEN. No build, no card run, no PR merge, no decode, no answer-key change, no anchor change, and no vLLM change. The attention family is not closed.
+STATUS: OPEN_R116_ORDERED. Both families remain open. No build has started; R116 is ordered as one flag-gated stamped build with two paired sessions. No PR merge, decode, answer-key change, anchor change, or vLLM change.
 
-PRICE VERDICT: the proposed smaller-tile re-write has no admissible price of at least 6 ms of the 23.914597 ms requirement because its accumulation order is intrinsically different. The occupancy arithmetic below is a sensitivity model, not a measured deliverable or a reason to bypass the identity gate.
+PRICE VERDICT: OPEN for R116. The proposed smaller-tile re-write has sensitivity models, not a measured deliverable. Its accumulation-order move is a gate question for the operator, not a reason to decline the cheapest flag-gated measurement.
 
 MEASURED REFERENCE STRUCTURE: the banked reference trace has 70.4 launches per pass across the attention decomposition. The `flash_attn_ext_f16` row has 64 launches per pass, VGPR=256 and profiler LDS=0; the `flash_attn_tile` row has 6.4 launches per pass, VGPR=128 and LDS=5632 B; the related `k_set_rows` row has VGPR=24. Sources are `evidence/p13-1218/r87-attempt1/results.json` and `evidence/p13-1218/r92-zero-card/terminal.md`, with reference source landmarks `ref-src/fattn-mma-f16.cuh:151-154`, `:673-716`, `:1028-1064`, and `:1510-1780` as recorded in R95.
 
@@ -19,8 +19,8 @@ DELIVERABLE SIZE: the ordered measured baseline is 34.350711 ms/pass. A minimum 
 
 CONDITIONAL SENSITIVITY, NOT A PRICE: if the conservative 64-thread/VGPR=192/DW=64 candidate realized five blocks against the current requested-LDS two-block model, the occupancy-scaled time would be 13.740284 ms/pass and the saving 20.610427 ms/pass. Against the current profiler/register three-block model, the same ratio gives 20.610427 ms/pass and a 13.740284 ms/pass saving. The DW=128 variant gives 17.175356 ms/pass against two blocks and 25.763033 ms/pass against three. These models clear 6 ms in some cases, but they do not supply a bit-exact deliverable and do not include the extra workgroup and K-block overhead.
 
-BUILD COUNT AND CARD MINUTES: BUILD_COUNT=0 and CARD_MINUTES=0 for this page. If Cloudy orders a build, the budget is one stamped build and one paired unprofiled control/candidate session, five card minutes total, with no speed sentence before the identity and untouched-class gates pass.
+BUILD COUNT AND CARD MINUTES: ACTUAL_BUILD_COUNT=0 and ACTUAL_CARD_MINUTES=0 for this page. R116 is ordered as one stamped build and two paired unprofiled sessions with a five-card-minute budget. The change must be flag-gated so control and candidate use the same wheel in each session.
 
-DISCRIMINATING PREDICTION: a same-order re-tile must print requested LDS within the 64 KB budget, final VGPR within the 256-per-thread cap, untouched same-kernel grid movement ratios no greater than 0.03 in absolute value, identical unprofiled logits digests, and attention no greater than 28.350711 ms/pass. A moved digest, an untouched movement above 0.03, or attention above that line rejects the re-tile price claim; the proposed smaller-tile numeric-change variant remains unbuilt.
+DISCRIMINATING PREDICTION: the flag-gated BM=32/BN=32/DW=64 candidate must beat the same-wheel flag-off control's unprofiled median wall by at least 6 ms in both paired sessions, with sign agreement and both medians and spreads printed. It must also print actual VGPR, requested and profiler LDS, measured blocks-per-CU, token stream digest, logits digest, max absolute and max relative logit deltas, and untouched-class ratios. Under 6 ms or sign disagreement is no gain; 6-10 ms is a priced partial, not the gate; 10 ms or more in both is a real lever.
 
-R113-SESSION-DONE failed=0 card_minutes=0
+R113-RECORD-CORRECTION failed=0 card_minutes=0

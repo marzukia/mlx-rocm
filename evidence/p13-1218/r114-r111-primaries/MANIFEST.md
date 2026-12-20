@@ -36,7 +36,7 @@ f3e763272428791ede50d420dc5c44d5  candidate.head
 0db22e26514e26641d8fc99eaa38858a  raw/candidate-unprofiled/phi4-mini-unprofiled.json
 3480ecfa7c13d6f2ba51bc83f8312efc  raw/control-profiled/phi4-mini-unprofiled.json
 d52462a70924a519ea24f14d5e56c892  raw/control-unprofiled/phi4-mini-unprofiled.json
-94e6cfb1b0762076351ead37e3cd4fbd  register.json
+4fcc2dee356166f7ee03bf3d2905a92d  register.json
 6cc835107e68cfad787b374bccb355d3  results/candidate-profiled.env
 8d953784aea3c9b6eca09bc30a89c553  results/candidate-profiled.json
 897316929176464ebc9ad085f31e7284  results/candidate-profiled.rc
