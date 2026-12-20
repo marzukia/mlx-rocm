@@ -128,7 +128,7 @@ __global__ void __launch_bounds__(256)
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
   constexpr int DW = (BLOCK_DW < D) ? BLOCK_DW : D;
   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
-  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
+  constexpr bool RETILE_LAYOUT = (BLOCK_N == 32 && BLOCK_DW == 64 && (BLOCK_M == 32 || BLOCK_M == 64));
   // Full-width WMMA fragments need padding columns. Keep the shipped path
   // unchanged and restore the proven pads only in the re-tiled template.
   constexpr int Q_PAD = RETILE_LAYOUT ? DW + 4 : DW;
@@ -649,8 +649,11 @@ void sdpa_flash_wmma(
   constexpr int BM = 64, BN = 64;
   constexpr int WT = 16;
   const char* retile_env = std::getenv("MLX_ROCM_RETILE_ATTENTION");
-  const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
-  const int grid_bm = retile ? 32 : BM;
+  const bool retile_bm64 = retile_env && retile_env[0] == '2' && retile_env[1] == '\0';
+  const bool retile = retile_bm64 || (retile_env && retile_env[0] == '1' && retile_env[1] == '\0');
+  const int retile_value = retile_bm64 ? 2 : (retile ? 1 : 0);
+  const char* instrument_label = retile_bm64 ? "BM64_BN32_INSTRUMENT" : "NONE";
+  const int grid_bm = retile_bm64 ? 64 : (retile ? 32 : BM);
   const int grid_bn = retile ? 32 : BN;
   const int dw_max = retile ? 64 : 128;
   dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
@@ -675,7 +678,7 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0);
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d instrument=%s\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile_value, instrument_label);
     layout_printed = true;
   }
 
@@ -727,12 +730,21 @@ void sdpa_flash_wmma(
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
     constexpr int DD = decltype(dim_tag)::value;
-    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
-    enc.add_kernel_node_ex(
-        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
-        grid, block, static_cast<uint32_t>(smem),
-        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+    if (retile_bm64) {
+      print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 64, 32, 64>), block.x, smem);
+      enc.add_kernel_node_ex(
+          &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 64, 32, 64>,
+          grid, block, static_cast<uint32_t>(smem),
+          gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+          gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+    } else {
+      print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      enc.add_kernel_node_ex(
+          &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
+          grid, block, static_cast<uint32_t>(smem),
+          gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+          gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+    }
   };
 
   auto dispatch_dim = [&](auto tt, auto ct) {
