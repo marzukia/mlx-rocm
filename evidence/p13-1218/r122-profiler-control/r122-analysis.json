@@ -1,0 +1,33 @@
+{
+  "status": "R122_CONTROL_BANKED_PROFILER_NULL_GAP_OPEN_ZERO_CARD",
+  "source": "R121 attempt8 identity gate stopped before timed or profiled arms",
+  "build_count": 0,
+  "card_minutes": 0,
+  "profiled_arms_run": 0,
+  "profiler_null": {
+    "trace_file_count": 0,
+    "actual_vgpr": "UNAVAILABLE",
+    "profiler_lds": "UNAVAILABLE",
+    "untouched_class_ratios": "UNAVAILABLE"
+  },
+  "device_query_layout": {
+    "control": {"dynamic_smem_bytes": 32768, "blocks_per_cu": 2},
+    "candidate": {"dynamic_smem_bytes": 12288, "blocks_per_cu": 5}
+  },
+  "row_count_control": {
+    "tracked_runner": "runner-control.sh",
+    "preflight_fields": ["resolved_profiler_path", "profiler_md5", "support_banner"],
+    "per_arm_output": "R121-PROFILER-ROW-COUNT run=... rows=...",
+    "zero_row_behavior": "R121-PROFILER-NULL run=... reason=zero_rows; nonzero arm status; session failure flag set",
+    "executed_in_r121": false,
+    "gate_status": "NOT_EXECUTED_IDENTITY_GATE_FAILED_FIRST"
+  },
+  "next_arm_requirements": [
+    "fresh venv and dist-info assertion",
+    "build provenance and load smoke",
+    "identical token stream and logits max_abs <= 1e-3 versus same-wheel flag-off control",
+    "per-profiled-arm resolved path, MD5, support banner, and output row count",
+    "zero-row abort before profiler metrics or speed claims"
+  ],
+  "wall_bar": {"minimum_ms_in_each_session": 6, "sign_agreement_required": true}
+}

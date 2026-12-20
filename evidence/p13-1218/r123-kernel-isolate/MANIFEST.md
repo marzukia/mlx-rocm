@@ -1,0 +1,44 @@
+# r123-kernel-isolate tracked-copy manifest
+
+# Self-entries are excluded; verify with md5sum -c from this directory.
+
+12820a9dbfb0eb657dd555279ada7443  compare.log
+cf2f9dc703ea8cb5cbd6781792aff6b6  flag0/d128.json
+36d4c6e25aedb2f6ad6afd02bd458b47  flag0/d32.json
+2eeb7f2c9baf8881b69866b1f733e57f  flag0/d64.json
+fccff88225a1c413bef60016d6a64c03  flag0/d96.json
+c45e9603ad37578fa3f56f1efb8491c6  flag0/heads_grouped.json
+9333de7dbc46e74a1bc5f36fa3e74e6b  flag0/heads_single.json
+7778d2356259388a611d0125f5f11680  flag0/rows128.json
+bd43959608ecadaafd6a1919bec7a936  flag0/rows32.json
+4d3a4720fcec4f7a0eaab129642d6a78  flag0/rows512.json
+25941cad33f930bdb76866025b9820f9  flag0/rows64.json
+82680d761f00782cc8b1487c5c38fdb8  flag0/rows978.json
+e7766e0b75c037aee65715a367d2b72e  flag0.log
+897316929176464ebc9ad085f31e7284  flag0.rc
+742a03918505ba8a6a3486d6ef4eb93d  flag1/d128.json
+ecb66735bed06d72e7961aec5e0edebe  flag1/d32.json
+492f6f81028f45612d860874ffb46077  flag1/d64.json
+c49bb0ddd1a525a03c2e384a169e5ebb  flag1/d96.json
+dc2234ca4b5eea354f34f746bab68b14  flag1/heads_grouped.json
+bbd4ddbbcb4143fac65dbb18916c951e  flag1/heads_single.json
+9d67077f7045b71abdd05e385b8ecb44  flag1/rows128.json
+8460e0f9be901225dae3896362a45a5e  flag1/rows32.json
+dd27c0e20e8d42de65983c51fc18352c  flag1/rows512.json
+a76fd060d05054a2fafbd961289ccf12  flag1/rows64.json
+3362ac5ece80cf0ca10dfa6d3c8361b9  flag1/rows978.json
+dc3ca29d60b5f252cafbb54bf18e0e1f  flag1.log
+897316929176464ebc9ad085f31e7284  flag1.rc
+43d59dc172eed83dd591fb0f9bcc806c  identifier-scan.txt
+2aab76f68eb8dc1c64d8f7688558e510  r123-candidate.json
+2ece7c3265de88f403641ffdd886c45a  r123-candidate.log
+77919e81339bd49d6715ddbce3abba74  r123-control.json
+6f80b9bd854b926bb0121f4eed1d3438  r123-control.log
+86ac16bf6621380e5f567ff53ef0a75d  r123-graded-analysis.json
+0195a1e123822847e333acdd7d3d0f59  r123-sweep-analysis.json
+f73a4073724d1ee64c6c2e512b927638  r123_sweep.py
+c02d49f38615dce9ed78784d2821902f  r123_sweep_compare.py
+c88d21ff7ecc70e689f53919bf5cef4c  r123_sweep_run.sh
+307d05bc9405f0adc2ba119dd9517578  session.env
+87e51f43ee4f85cb5e28afc4e4950133  session.log
+94a5f3a623dcd90de9a47c32ed35d422  terminal.md

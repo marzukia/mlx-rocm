@@ -1,7 +1,9 @@
 {
-  "status": "DEFECT_NAMED_ZERO_CARD_R121_PENDING",
-  "product_head": "58616f7daef962a940bfa5b5ede7fa4eef38b8c3",
-  "wheel_so_md5": "a892e1b192434cd4e81e19e71dbdb027",
+  "status": "DEFECT_NAMED_ZERO_CARD_R121_ATTEMPT8_IDENTITY_FAIL_R123_SWEEP_COMPLETE",
+  "evidence_head": "b3b24076bd25325de26fad9a713fc01bd37c6134",
+  "kernel_head": "530fb20a7a6f800cf2891488a063e39ce4d51aa0",
+  "patch_fix_commit": "50d449a38c783c882beea4e2107c3eeb8b553af9",
+  "wheel_so_md5": "fd2a7c5e25c04bc2017d517acd7a3687",
   "defect": {
     "file": "mlx/backend/rocm/flash_attention_wmma.hip",
     "q_staging_lines": "212-218",
@@ -9,6 +11,12 @@
     "online_softmax_lines": "324-388",
     "o_rescale_lines": "388-446",
     "mechanism": "DW=64 makes N_DCHUNKS=2 at D=128; both Q chunks are staged into the same Q_sh allocation and the second overwrites the first"
+  },
+  "patch_fix_details": {
+    "q_chunk_offset_lines": "214",
+    "matching_read_lines": "273-277",
+    "retile_smem_lines": "602-604",
+    "sufficient": false
   },
   "shipped_path": {
     "bm": 64,
@@ -32,12 +40,34 @@
     "first_block_factor": 0,
     "later_factors": "data-dependent and not printed"
   },
-  "work_skipped": "YES_AT_THE_MATH_LEVEL: intended Q D-chunk-0 contribution is overwritten; K-block loop is not skipped",
+  "work_skipped": "YES_AT_THE_MATH_LEVEL for the pre-fix defective build; the 8.700717 ms movement is not a valid performance result until identity passes",
   "identity": {
-    "token_stream_sha": "3cb65cad26f0a517",
-    "max_abs_logit_delta": 42.14625930786133,
-    "max_relative_logit_delta": 2.7780310771702927,
-    "status": "FAIL"
+    "attempt5": {
+      "control_token_stream_sha": "3cb65cad26f0a517",
+      "generated_control_token": 976,
+      "max_abs_logit_delta": 42.14625930786133,
+      "max_relative_logit_delta": 2.7780310771702927,
+      "status": "FAIL"
+    },
+    "attempt8": {
+      "control_token_stream_sha": "3cb65cad26f0a517",
+      "candidate_token_stream_sha": "81eff02dc644266c",
+      "generated_control_token": 976,
+      "generated_candidate_token": 13225,
+      "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "candidate_logits_sha256": "674df5aab80eeb3c894749c020541333f970b3db9d04a882179e0dc09d1922d1",
+      "max_abs_logit_delta": 75.69130897521973,
+      "max_relative_logit_delta": 5.820039701472592,
+      "status": "FAIL",
+      "timed_arms": 0
+    }
+  },
+  "occupancy": {
+    "candidate_dynamic_smem_bytes": 12288,
+    "candidate_blocks_per_cu": 5,
+    "control_dynamic_smem_bytes": 32768,
+    "control_blocks_per_cu": 2,
+    "concurrency_ratio": 2.5
   },
   "profiler_gap": {
     "trace_file_count": 0,
@@ -46,10 +76,30 @@
     "measured_blocks_per_cu": "UNAVAILABLE",
     "untouched_class_ratios": "UNAVAILABLE"
   },
+  "r123": {
+    "build_count": 0,
+    "elapsed_s": 2,
+    "cases": 11,
+    "all_input_digests_match": true,
+    "same_wheel": true,
+    "graded_shape": {
+      "input_sha256": "34f4a115589076aa8774caafe646dc8491dfdf7d5b2cab893119a17915a300b2",
+      "full_max_abs": 0.404754638671875,
+      "full_row_index": 80,
+      "full_head_index": 23,
+      "last_8_rows_max_abs": 0.08770751953125
+    },
+    "d_sweep_max_abs": {"32": 0.0, "64": 0.31640625, "96": 0.0, "128": 0.3759765625},
+    "row_sweep_max_abs": {"32": 0.103515625, "64": 0.353515625, "128": 0.34912109375, "512": 0.33642578125, "978": 0.31396484375},
+    "head_sweep_max_abs": {"single": 0.30224609375, "grouped_24_8": 0.344970703125},
+    "read": "D=64 differs while D=96 is bitwise equal; every row case and both head cases differ; the simple one-axis hypotheses are rejected"
+  },
+  "second_defect_or_chunk_fix_wrong": "YES",
   "discriminating_prediction": {
-    "token_stream_sha": "3cb65cad26f0a517",
-    "logits_max_abs_max": 0.001,
-    "control": "same-wheel flag-off"
+    "case": "rows=32, D=128, single-head",
+    "expected_if_chunk_fix_complete": "bitwise_equal direct-op pair",
+    "failure_meaning": "a second named site outside the Q overwrite is required",
+    "acceptance": "identical token stream 3cb65cad26f0a517 and logits max_abs <= 1e-3 before any speed sentence"
   },
   "build_count": 0,
   "card_minutes": 0
