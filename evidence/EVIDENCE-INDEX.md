@@ -112,4 +112,5 @@ r84-profiler-mechanism | files=4 | nested_md5=a59f0915ce98870146024d4c66f6ad56
 r85-kernel-adjudication | files=5 | nested_md5=b452cbade4933c611d24822f9cfc159e
 r83-attempt1 | files=32 | nested_md5=4158ca543ed8d65064298406874d87e0
 copes-4170 | files=5 | nested_md5=4dfa94cf3ce5aba884b7b6424abdf0fc
-r87-attempt1 | files=40 | nested_md5=7650febfdca5e4997ee870fa4bc9a281
+r87-attempt1 | files=44 | nested_md5=bedbefc2dd0d54eef3e5ccc9d848c15e
+r88-zero-card | files=6 | nested_md5=22ab7657420f20631973b9e28bbb86fb

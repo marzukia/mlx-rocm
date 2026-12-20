@@ -1,17 +1,88 @@
-STATUS: R87_PROFILED_LEGS_COMPLETE
-PARTITION_WITHHELD=False
-FIX_PROFILER_GATE=PASS REFERENCE_PROFILER_GATE=PASS
-UNPROFILED_WALL_PAIR_FIX=True UNPROFILED_WALL_PAIR_REFERENCE=True
-FIX_FAMILY family=attention launches_per_rep=97 gpu_ms_per_rep=39.498442999999966
-FIX_FAMILY family=cijk_dequant_rocblas launches_per_rep=125 gpu_ms_per_rep=66.54124100000003
-FIX_FAMILY family=dequant_staging launches_per_rep=739 gpu_ms_per_rep=7.727145999999997
-FIX_FAMILY family=gemv_single_decode launches_per_rep=2 gpu_ms_per_rep=7.6980319999999995
-FIX_FAMILY family=other launches_per_rep=675 gpu_ms_per_rep=7.378744000000008
-FIX_FAMILY family=qmv_wide_decode launches_per_rep=256 gpu_ms_per_rep=13.318053999999995
-REFERENCE_FAMILY family=attention launches_per_rep=64 gpu_ms_per_rep=9.445884
-REFERENCE_FAMILY family=dequant_staging launches_per_rep=7 gpu_ms_per_rep=0.016200000000000003
-REFERENCE_FAMILY family=matrix_other launches_per_rep=255 gpu_ms_per_rep=62.18029200000004
-REFERENCE_FAMILY family=other launches_per_rep=829 gpu_ms_per_rep=15.104108000000016
-READ i_fix_partition_within_15_percent status=NOT_FIRED action=BOARD_NOT_SETTLED
-READ iii_reference_attention_at_most_10_ms status=FIRED action=ATTENTION_TARGET_ONE_CONFIRMED
+# R87 corrected file-only terminal
+
+STATUS: R87_CORRECTED_FILE_ONLY. Cloudy accepted the REFERENCE leg and ruled the FIX table VOID on normalisation. No card run, build, PR change, decode, answer-key change, precision move, anchor change, or vLLM touch.
+
+RULING: read (iii) FIRED on the corrected basis. ATTENTION IS TARGET ONE, measured on both sides. Cloudy's prize ceiling is 32.27 ms against its stated 21.95 ms gate requirement. Kernel-time savings convert to wall savings only if the work is serialised; the prize is a ceiling, not a promise.
+
+PASS COUNTS: FIX=12 prefill passes; REFERENCE=10 passes. The old FIX table used 10 and is preserved in terminal-original.md and results-original.json.
+
+## Cloudy figures beside the old void table and tracked CSV re-read
+
+| leg | class | old void | Cloudy ruling | tracked CSV re-read |
+|---|---|---|---|---|
+| FIX | matrix | 13.318053999999995 ms/rep; 125 launches/rep; Cijk family=66.54124100000003 ms/rep; 125 launches/rep | 67.72 ms/pass | launches=1503; GPU ms/pass=67.722449417 |
+| FIX | prefill attention | 39.498442999999966 ms/rep; 97 launches/rep | 41.72 ms/pass; 373 launches / 12 passes | launches=373; GPU ms/pass=41.717035167 |
+| FIX | decode attention | merged into the old attention family | 2.79 ms/pass; Cloudy ruling preserves 1,301 launches and 33.44 ms total | launches=928; GPU ms/pass=1.192769000 |
+| REFERENCE | matrix | 62.18029200000004 ms/rep; 255 launches/rep | 66.01 ms/pass; grouped matrix read | launches=2808; GPU ms/pass=66.006905000 |
+| REFERENCE | attention | 9.445884 ms/rep; 64 launches/rep | 9.45 ms/pass; 70.4 launches/pass | launches=704; GPU ms/pass=9.499569800 |
+
+AUDIT NOTE: Cloudy's grouped reference matrix figure includes mul_mat_vec_q rows; the exact-name table keeps them separate. The tracked FIX CSV exact-name kernel_sdpav_1pass row is 928 launches and 14.313228 ms total, while Cloudy's ruling preserves 1,301 launches and 33.44 ms total. Both are retained.
+
+## Machine time
+
+SESSION START=2026-12-20T09:23:00.000000Z DONE=2026-12-20T09:28:04.000000Z TOTAL=304 s CAP=180 s RUNNER_TIMEOUT=1
+LEG FIX unprofiled profiled=False START=2026-12-20T09:23:06.334563Z DONE=2026-12-20T09:23:08.592836Z
+LEG FIX profiled profiled=True START=2026-12-20T09:23:13.689481Z DONE=2026-12-20T09:23:16.317479Z
+LEG REFERENCE unprofiled profiled=False START=2026-12-20T09:23:18.249394Z DONE=2026-12-20T09:23:19.190348Z
+LEG REFERENCE profiled profiled=True START=2026-12-20T09:23:20.308688Z DONE=2026-12-20T09:23:21.263314Z
+Per-leg START/DONE are measured record windows. The session total includes profiler overhead, server cleanup, and the outer timeout; profiled walls are inflated and are not graded walls.
+
+## Exact kernel-name table
+
+| leg | kernel name | launches | passes | launches/pass | GPU ms total | GPU ms/pass | ms/launch | VGPR | LDS B | workgroup |
+|---|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| fix | Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1 | 1503 | 12 | 125.250000 | 812.669393000 | 67.722449417 | 0.540698199 | 256 | 25600 | 128x1x1 |
+| fix | __amd_rocclr_copyBuffer | 346 | 12 | 28.833333 | 1.364205000 | 0.113683750 | 0.003942789 | 16 | 0 | 512x1x1 |
+| fix | __amd_rocclr_fillBufferAligned | 2 | 12 | 0.166667 | 0.075361000 | 0.006280083 | 0.037680500 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int) | 928 | 12 | 77.333333 | 4.256974000 | 0.354747833 | 0.004587256 | 32 | 32768 | 256x1x1 |
+| fix | void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int) | 373 | 12 | 31.083333 | 29.187167000 | 2.432263917 | 0.078249777 | 16 | 32768 | 256x1x1 |
+| fix | void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int) | 295 | 12 | 24.583333 | 86.348758000 | 7.195729833 | 0.292707654 | 8 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::all_reduce_kernel<float, float, mlx::core::rocm::Max, 4>(float const*, float*, unsigned long, unsigned long) | 32 | 12 | 2.666667 | 0.068560000 | 0.005713333 | 0.002142500 | 16 | 512 | 32x1x1 |
+| fix | void mlx::core::rocm::arange_kernel<float>(float*, float, float, unsigned long) | 64 | 12 | 5.333333 | 0.105520000 | 0.008793333 | 0.001648750 | 8 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int) | 29 | 12 | 2.416667 | 0.063320000 | 0.005276667 | 0.002183448 | 16 | 512 | 256x1x1 |
+| fix | void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int) | 29 | 12 | 2.416667 | 0.155600000 | 0.012966667 | 0.005365517 | 16 | 512 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_sv<mlx::core::rocm::Power, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 64 | 12 | 5.333333 | 0.202561000 | 0.016880083 | 0.003165016 | 24 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vs<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 64 | 12 | 5.333333 | 0.164201000 | 0.013683417 | 0.002565641 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vs<mlx::core::rocm::Maximum, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 32 | 12 | 2.666667 | 0.076640000 | 0.006386667 | 0.002395000 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 29 | 12 | 2.416667 | 0.091240000 | 0.007603333 | 0.003146207 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int) | 2602 | 12 | 216.833333 | 18.858490000 | 1.571540833 | 0.007247690 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vv<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 32 | 12 | 2.666667 | 0.061961000 | 0.005163417 | 0.001936281 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vv<mlx::core::rocm::Multiply, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 96 | 12 | 8.000000 | 0.293562000 | 0.024463500 | 0.003057937 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::binary_vv<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int) | 32 | 12 | 2.666667 | 0.058480000 | 0.004873333 | 0.001827500 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int) | 1130 | 12 | 94.166667 | 49.909217000 | 4.159101417 | 0.044167449 | 24 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int) | 2560 | 12 | 213.333333 | 16.927988000 | 1.410665667 | 0.006612495 | 24 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int) | 704 | 12 | 58.666667 | 2.619170000 | 0.218264167 | 0.003720412 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int) | 31 | 12 | 2.583333 | 6.306348000 | 0.525529000 | 0.203430581 | 16 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int) | 2720 | 12 | 226.666667 | 11.640295000 | 0.970024583 | 0.004279520 | 8 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int) | 82 | 12 | 6.833333 | 0.304842000 | 0.025403500 | 0.003717585 | 8 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int) | 41 | 12 | 3.416667 | 0.227321000 | 0.018943417 | 0.005544415 | 8 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int) | 30 | 12 | 2.500000 | 117.593892000 | 9.799491000 | 3.919796400 | 48 | 0 | 32x16x1 |
+| fix | void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams) | 373 | 12 | 31.083333 | 500.604422000 | 41.717035167 | 1.342103008 | 160 | 0 | 128x1x1 |
+| fix | void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams) | 928 | 12 | 77.333333 | 14.313228000 | 1.192769000 | 0.015423737 | 32 | 4608 | 1024x1x1 |
+| fix | void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int) | 29 | 12 | 2.416667 | 3.740259000 | 0.311688250 | 0.128974448 | 16 | 512 | 256x1x1 |
+| fix | void mlx::core::rocm::qmv_wide_kernel<hip_bfloat16, hip_bfloat16, 64, 8>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int, bool) | 3712 | 12 | 309.333333 | 189.581995000 | 15.798499583 | 0.051072736 | 40 | 0 | 32x8x1 |
+| fix | void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long) | 2643 | 12 | 220.250000 | 28.208129000 | 2.350677417 | 0.010672769 | 24 | 512 | 256x1x1 |
+| fix | void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long) | 2613 | 12 | 217.750000 | 12.183615000 | 1.015301250 | 0.004662692 | 24 | 0 | 16x16x1 |
+| fix | void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long) | 2613 | 12 | 217.750000 | 13.215886000 | 1.101323833 | 0.005057744 | 24 | 0 | 256x1x1 |
+| fix | void mlx::core::rocm::unary_v<mlx::core::rocm::Abs, float, float, unsigned int, 4>(float const*, float*, unsigned int) | 64 | 12 | 5.333333 | 0.132241000 | 0.011020083 | 0.002066266 | 8 | 0 | 256x1x1 |
+| reference | __amd_rocclr_copyBuffer | 147 | 10 | 14.700000 | 0.437082000 | 0.043708200 | 0.002973347 | 16 | 0 | 512x1x1 |
+| reference | __amd_rocclr_fillBufferAligned | 4 | 10 | 0.400000 | 85.269989000 | 8.526998900 | 21.317497250 | 16 | 0 | 256x1x1 |
+| reference | void flash_attn_combine_results<128>(float const*, HIP_vector_type<float, 2u> const*, float*, int) | 64 | 10 | 6.400000 | 0.410563000 | 0.041056300 | 0.006415047 | 40 | 0 | 128x1x1 |
+| reference | void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed) | 640 | 10 | 64.000000 | 93.993853000 | 9.399385300 | 0.146865395 | 256 | 0 | 32x4x1 |
+| reference | void flash_attn_tile<128, 128, 2, 1, false, false, (ggml_type)1, (ggml_type)1, false, false>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed) | 64 | 10 | 6.400000 | 1.001845000 | 0.100184500 | 0.015653828 | 128 | 5632 | 32x2x1 |
+| reference | void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*) | 1376 | 10 | 137.600000 | 23.345964000 | 2.334596400 | 0.016966544 | 24 | 0 | 128x1x1 |
+| reference | void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) | 24 | 10 | 2.400000 | 0.037960000 | 0.003796000 | 0.001581667 | 16 | 0 | 256x1x1 |
+| reference | void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>) | 704 | 10 | 70.400000 | 6.367824000 | 0.636782400 | 0.009045205 | 24 | 0 | 256x1x1 |
+| reference | void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>) | 2520 | 10 | 252.000000 | 607.487212000 | 60.748721200 | 0.241066354 | 216 | 0 | 32x8x1 |
+| reference | void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int) | 24 | 10 | 2.400000 | 24.570632000 | 2.457063200 | 1.023776333 | 16 | 1024 | 32x8x1 |
+| reference | void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int) | 12 | 10 | 1.200000 | 0.808685000 | 0.080868500 | 0.067390417 | 24 | 2048 | 32x8x1 |
+| reference | void mul_mat_vec_q<(ggml_type)8, 2, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int) | 252 | 10 | 25.200000 | 27.202521000 | 2.720252100 | 0.107946512 | 24 | 0 | 32x1x1 |
+| reference | void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int) | 2520 | 10 | 252.000000 | 29.005572000 | 2.900557200 | 0.011510148 | 24 | 0 | 128x1x1 |
+| reference | void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>) | 288 | 10 | 28.800000 | 1.018810000 | 0.101881000 | 0.003537535 | 16 | 0 | 256x1x1 |
+| reference | void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float) | 1410 | 10 | 141.000000 | 13.702423000 | 1.370242300 | 0.009718030 | 32 | 0 | 1024x1x1 |
+| reference | void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool) | 704 | 10 | 70.400000 | 11.085658000 | 1.108565800 | 0.015746673 | 24 | 0 | 1x256x1 |
+| reference | void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool) | 704 | 10 | 70.400000 | 29.204075000 | 2.920407500 | 0.041483061 | 24 | 0 | 1x256x1 |
+| reference | void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) | 704 | 10 | 70.400000 | 8.710712000 | 0.871071200 | 0.012373170 | 16 | 0 | 256x1x1 |
+| reference | void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long) | 694 | 10 | 69.400000 | 31.547085000 | 3.154708500 | 0.045456895 | 16 | 0 | 256x1x1 |
+
 PERCENTAGE=NONE WALL_SENTENCE=NONE PR_CHANGE=NONE BUILD=NONE DECODE_FROZEN=true

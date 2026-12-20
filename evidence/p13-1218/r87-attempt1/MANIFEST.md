@@ -4,9 +4,11 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
-655b53e3b30cf2abe252c88761c31815  FILE-COUNT.txt
+# PRE-CLEANUP 655b53e3b30cf2abe252c88761c31815  FILE-COUNT.txt
+820707997c0f8a88e78d79545e621ec4  FILE-COUNT.txt
 
-e910f4021e1ea96b9c3c74fc95dffed4  RECORD-NOTES.md
+# PRE-CLEANUP e910f4021e1ea96b9c3c74fc95dffed4  RECORD-NOTES.md
+05508b32336932e380a61032de870b4c  RECORD-NOTES.md
 
 # PRE-CLEANUP b81d31015e9c311ca7a79c4c43ff8df5  SCRUB-PRE.md
 e32be9b5894059045c77d5bb4401aad4  SCRUB-PRE.md
@@ -67,13 +69,15 @@ a64481321e8af166e261b163d9f0d9e1  raw/fix-profiled/phi4-mini-unprofiled.json
 
 2f350c1a52f12108035c9b4a517ebedd  raw/reference-unprofiled.json
 
-1ac5bc3f9f306ab2b5265a22bb55599f  results.json
+# PRE-CLEANUP 1ac5bc3f9f306ab2b5265a22bb55599f  results.json
+56b76f1925b86be924d3d18cbdb5770e  results.json
 
 5ca4abb78c02190a469b9e0f4afdec92  session.env
 
 6bcb1614492fbe7579a31a35ca8ec1c0  session.log
 
-3dc2308e2ce68a2f0c248e7b7fd88594  terminal.md
+# PRE-CLEANUP 3dc2308e2ce68a2f0c248e7b7fd88594  terminal.md
+4b7c146464e9cfbc759467d3988cca56  terminal.md
 
 3812ca847abf072631b1eaedb51a7887  trace-fix/gpu/2082501_agent_info.csv
 
@@ -82,3 +86,12 @@ a64481321e8af166e261b163d9f0d9e1  raw/fix-profiled/phi4-mini-unprofiled.json
 3812ca847abf072631b1eaedb51a7887  trace-reference/gpu/2082629_agent_info.csv
 
 fd34c7ee834b0a68f9055c3cbd66f617  trace-reference/gpu/2082629_kernel_trace.csv
+
+57e832d26312609b34fef18b049bda96  kernel-table.json
+
+# PRE-CLEANUP 37fa31330b742757a9720307298ff0b7  r87_correct.py
+88bbb9e6eeca1febd7a405849c7891e4  r87_correct.py
+
+1ac5bc3f9f306ab2b5265a22bb55599f  results-original.json
+
+3dc2308e2ce68a2f0c248e7b7fd88594  terminal-original.md

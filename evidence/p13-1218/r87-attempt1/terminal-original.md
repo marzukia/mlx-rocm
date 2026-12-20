@@ -1,0 +1,17 @@
+STATUS: R87_PROFILED_LEGS_COMPLETE
+PARTITION_WITHHELD=False
+FIX_PROFILER_GATE=PASS REFERENCE_PROFILER_GATE=PASS
+UNPROFILED_WALL_PAIR_FIX=True UNPROFILED_WALL_PAIR_REFERENCE=True
+FIX_FAMILY family=attention launches_per_rep=97 gpu_ms_per_rep=39.498442999999966
+FIX_FAMILY family=cijk_dequant_rocblas launches_per_rep=125 gpu_ms_per_rep=66.54124100000003
+FIX_FAMILY family=dequant_staging launches_per_rep=739 gpu_ms_per_rep=7.727145999999997
+FIX_FAMILY family=gemv_single_decode launches_per_rep=2 gpu_ms_per_rep=7.6980319999999995
+FIX_FAMILY family=other launches_per_rep=675 gpu_ms_per_rep=7.378744000000008
+FIX_FAMILY family=qmv_wide_decode launches_per_rep=256 gpu_ms_per_rep=13.318053999999995
+REFERENCE_FAMILY family=attention launches_per_rep=64 gpu_ms_per_rep=9.445884
+REFERENCE_FAMILY family=dequant_staging launches_per_rep=7 gpu_ms_per_rep=0.016200000000000003
+REFERENCE_FAMILY family=matrix_other launches_per_rep=255 gpu_ms_per_rep=62.18029200000004
+REFERENCE_FAMILY family=other launches_per_rep=829 gpu_ms_per_rep=15.104108000000016
+READ i_fix_partition_within_15_percent status=NOT_FIRED action=BOARD_NOT_SETTLED
+READ iii_reference_attention_at_most_10_ms status=FIRED action=ATTENTION_TARGET_ONE_CONFIRMED
+PERCENTAGE=NONE WALL_SENTENCE=NONE PR_CHANGE=NONE BUILD=NONE DECODE_FROZEN=true

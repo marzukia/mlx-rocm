@@ -1,4 +1,12 @@
 {
+  "correction": {
+    "attention_target_one": true,
+    "gate_requirement_ms": 21.95,
+    "kernel_table": "kernel-table.json",
+    "prize_ceiling_ms": 32.27,
+    "read_iii": "FIRED",
+    "serialisation_caveat": "Kernel-time savings convert to wall savings only if the work is serialised; the prize is a ceiling, not a promise."
+  },
   "fix": {
     "broad_classes": [
       {
@@ -71,20 +79,15 @@
     "raw_kernel_rows": 26825,
     "status": "PASS"
   },
+  "fix_table_void_normalisation": true,
   "partition_withheld": false,
   "reads": {
     "i_fix_partition_within_15_percent": {
-      "action": "BOARD_NOT_SETTLED",
-      "relative_share_deltas": {
-        "attention": 39.02388402653887,
-        "dequant_staging": 57.466473634164736,
-        "matrix_dense": 0.0276468737072106,
-        "other": 11.66267136180926
-      },
-      "status": "NOT_FIRED"
+      "action": "OLD_FIX_TABLE_VOID; BOARD_NOT_SETTLED_ON_THAT_TABLE",
+      "status": "VOID_NORMALISATION"
     },
     "iii_reference_attention_at_most_10_ms": {
-      "action": "ATTENTION_TARGET_ONE_CONFIRMED",
+      "action": "ATTENTION_TARGET_ONE_CONFIRMED_ON_CORRECTED_BASIS",
       "status": "FIRED"
     }
   },
@@ -151,7 +154,7 @@
     "raw_kernel_rows": 12855,
     "status": "PASS"
   },
-  "status": "R87_PROFILED_LEGS_COMPLETE",
+  "status": "R87_CORRECTED_FILE_ONLY",
   "unprofiled_wall_pairs": {
     "fix": true,
     "reference": true
