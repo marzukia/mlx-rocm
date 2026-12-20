@@ -1,0 +1,91 @@
+{
+  "dtype_counts": {
+    "BF16": 323,
+    "U32": 129
+  },
+  "dtype_suffix_counts": {
+    "BF16": {
+      "biases": 129,
+      "scales": 129,
+      "weight": 65
+    },
+    "U32": {
+      "weight": 129
+    }
+  },
+  "header_bin_md5": "4d87abbbc5d1d6611ee3dc6415499c64",
+  "header_length_bytes": 52067,
+  "metadata": {
+    "format": "mlx"
+  },
+  "representative_tensors": {
+    "model.embed_tokens.scales": {
+      "data_offsets": [
+        1064970240,
+        1084176384
+      ],
+      "dtype": "BF16",
+      "shape": [
+        200064,
+        48
+      ]
+    },
+    "model.embed_tokens.weight": {
+      "data_offsets": [
+        1786447872,
+        2401044480
+      ],
+      "dtype": "U32",
+      "shape": [
+        200064,
+        768
+      ]
+    },
+    "model.layers.0.mlp.gate_up_proj.scales": {
+      "data_offsets": [
+        2672283648,
+        2673856512
+      ],
+      "dtype": "BF16",
+      "shape": [
+        16384,
+        48
+      ]
+    },
+    "model.layers.0.mlp.gate_up_proj.weight": {
+      "data_offsets": [
+        1473533952,
+        1523865600
+      ],
+      "dtype": "U32",
+      "shape": [
+        16384,
+        768
+      ]
+    },
+    "model.layers.0.self_attn.qkv_proj.scales": {
+      "data_offsets": [
+        2636199936,
+        2636691456
+      ],
+      "dtype": "BF16",
+      "shape": [
+        5120,
+        48
+      ]
+    },
+    "model.layers.0.self_attn.qkv_proj.weight": {
+      "data_offsets": [
+        2768867328,
+        2784595968
+      ],
+      "dtype": "U32",
+      "shape": [
+        5120,
+        768
+      ]
+    }
+  },
+  "source": "lane-converted model.safetensors header; no tensor payload loaded",
+  "tensor_count": 452
+}

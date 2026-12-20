@@ -184,3 +184,43 @@
 - No card, engine change, GPU, or PR was made. Scopes 0.
 - Top manifest: doer-verified 1749 entries; final md5sum verification is recorded after this commit.
 - Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3891 tracked and unignored files; cloudy-verified not claimed.
+
+
+## R51 reference profile
+
+- Tool gate PASS: rocprofv3 1.3.2 and zero-work trial rc=0. Attempt 1 is preserved as incomplete with prompt_n=22; attempts 2 and 3 each completed three plain/profile pairs rc=0.
+- Attempt 2 wall pair first: plain median 101.9 ms versus profile median 111.92 ms; profiler cost 9.83316977428852%. Attempt 3 repeat: 101.77 ms versus 111.53 ms; profiler cost 9.590252530215192%.
+- Coverage gate FAIL: attempt2 prompt-window ratios 0.7847560079086906, 0.7813556081020792, 0.7820841493924231; attempt3 ratios 0.7838338315582206, 0.784067811351206, 0.7838499056688527, all below the required 0.85-1.0 band. Rollup is NOT_ALLOWED and pre-registered reads (a)/(b) are NOT_EVALUABLE_COVERAGE_GATE_FAIL; read (c) is NOT_FIRED_TOOL_GATE_PASS.
+- Top prompt-window kernels are enumerated verbatim in the bank, including mul_mat_q<(ggml_type)8, 128, ...> and mul_mat_vec_q<(ggml_type)8, ...>; these are not gate-passed rate verdicts.
+- Prompt audit: attempts 2 and 3 match the r35aa6 server prompt text hash af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280. The ordered 959d99 token-ID label differs because the CLI strips the trailing newline; the actual token-ID hash 0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4 is preserved.
+- No engine change, board, PR, merge, or anchor change. Scopes 0. Top manifest: doer-verified 1822 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3964 tracked and unignored files; cloudy-verified not claimed.
+
+
+## COPE 4153 phi4 configuration read
+
+- Zero-card read banked under evidence/p13-1218/cope4153-config. The lane-converted checkpoint has bits=8, group_size=64, mode=affine and class_names absent; the MLX hub has bits=8 and group_size=64, while the upstream microsoft config has no quantization block.
+- Safetensors header: 452 tensors, BF16=323 and U32=129; all U32 tensors are weights. Representative packed weights and BF16 scales are recorded verbatim in safetensors-header-summary.json.
+- No engine change, GPU run, board, PR, or merge. Scopes 0. Top manifest: doer-verified 1835 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 3977 tracked and unignored files; cloudy-verified not claimed.
+
+
+## R51 cancellation
+
+- CANCELLED by Cloudy's binding 00:45Z order: the R51 reference-profile card served a decode-side curiosity. Decode is forbidden until the minimum prefill bar is met. Attempts 1-3 and the failed coverage gate remain banked as context; no further R51 card work is active. No PRs or merges. Scopes 0.
+
+
+## R52 / COPE 4153 BF16 witness
+
+- DTYPE_STORY_DEAD: the CPU-only BF16-representable f64 reference leaves phi4 419 exact/pipe mean_abs at 0.05660729498283299/0.06546096856297538. Original f64 and both BF16-rounding implementations produce byte-identical references with MD5 298a21642bc50d6e0190e69598ae6b6b and zero differing values. The pre-registered dtype-story branch fired; no f16-dequant card is supported by representability and the defect is elsewhere in the phi3 path.
+- The float16 cache-format build hard gate is NOT_RUN. No build arms, cache_bytes_peak, or before/after model-size equality are claimed. No engine change, GPU run, board, PR, or merge. Scopes 0. Top manifest: doer-verified 1883 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4025 tracked and unignored files; cloudy-verified not claimed.
+
+
+## R52 mistral prefill reading rerun
+
+- PREFILL_ONLY_MAX_TOKENS_0 completed ten reps rc=0 with stable streams and valid counters. Validity is VALID_WITH_CHURN_STATE_LABEL, not a zero-eviction pass: churned=true and every rep has 219 evictions. Wheel MD5 7f741814096164ab1883328c11882965; steady n=9 median 329.7968441620469 ms, spread 57.844809954985976 ms; cold wall 2954.4747311156243 ms.
+- lpxb3 remains DIFFERENT_STATE rc=2 with four steady reps. The new run has nine steady reps but a different job form (max_tokens=0 versus identity_run(...,1)); no direct speed ratio is claimed. No engine change, board, PR, or merge. Scopes 0. Top manifest: doer-verified 1895 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4037 tracked and unignored files; cloudy-verified not claimed.
+
+
+## COPE 4153 no-merge corrections and R52 build gate
+
+- The audits card remains unmerged at origin/cope/1220z 253b210 under Cloudy's no-PRs/no-merges order. Approved corrections are recorded in evidence/p13-1218/cope4153-config/corrections.md and GATE-CHANGELOG.md: route-only like-state 1.924254x versus route+state 3.4725x; 17x retracted with absolute 70.97-234.7x and normalized 9.74-12.67x; graded pipe scope limited to wheel 948ec28b at M=977 prefill; lpxb3 mistral arm remains void.
+- R52 DTYPE_STORY_DEAD is banked with byte-identical BF16-representable references. The float16 cache-format build hard gate is NOT_RUN; no cache_bytes_peak or before/after model-size equality is asserted. The R52 mistral rerun is VALID_WITH_CHURN_STATE_LABEL with 219 evictions per rep and no direct speed ratio against lpxb3. No engine change, board, PR, merge, or answer-key change. Scopes 0. Top manifest: doer-verified 1897 entries; final md5sum verification is recorded after this commit. Tree leak scope: doer-verified 0 operator-six hits and 0 broad-home hits across 4039 tracked and unignored files; cloudy-verified not claimed.

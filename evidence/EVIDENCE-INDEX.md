@@ -58,3 +58,7 @@ r46-correction | files=5 | nested_md5=9b1694906621158abae600410435a420
 r46-measurement | files=28 | nested_md5=3df883679e414c936568a77958979d6d
 r47-cope | files=136 | nested_md5=72c46eb4efc162133ff5ea4d8ee4c88e
 r48-c18 | files=129 | nested_md5=b78b4d3fc3a3750281bf19d7eba48d75
+r51-reference-profile | files=74 | nested_md5=b7eb1278f0adcbb2bd01ed117d6c7aa0
+cope4153-config | files=13 | nested_md5=75b6df43e6c934b462ea953d5c6207e5
+cope4153-witness | files=49 | nested_md5=4d575eccdc887ec9680cd3ee021ec5f7
+r52-mistral-prefill | files=12 | nested_md5=b72dd907422501c26e8f44fea542d855

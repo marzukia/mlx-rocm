@@ -1,0 +1,59 @@
+{
+  "face": "mistral-7b",
+  "job_form": "PREFILL_ONLY_MAX_TOKENS_0",
+  "wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "prompt_tokens": 1079,
+  "weight_file_bytes": 4077480215,
+  "active_loaded_bytes": 4077395976,
+  "rc": 0,
+  "complete": true,
+  "valid": true,
+  "validity_label": "VALID_WITH_CHURN_STATE_LABEL",
+  "churned": true,
+  "churn_state_label": true,
+  "stream_stable": true,
+  "counter_layout_valid": true,
+  "evictions": [
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219,
+    219
+  ],
+  "steady": {
+    "n": 9,
+    "median_ms": 329.7968441620469,
+    "spread_ms": 57.844809954985976,
+    "walls_ms": [
+      278.6902850493789,
+      329.7968441620469,
+      336.25607704743743,
+      334.56788188777864,
+      336.53509500436485,
+      333.50800606422126,
+      327.73048407398164,
+      327.5895779952407,
+      326.25732710585
+    ]
+  },
+  "cold_wall_ms": 2954.4747311156243,
+  "stream_sha": "e3b0c44298fc1c14",
+  "lpxb3_comparison": {
+    "prior_status": "DIFFERENT_STATE rc=2 with four steady reps",
+    "prior_median_ms": 309.94775402359664,
+    "new_status": "VALID_WITH_CHURN_STATE_LABEL rc=0 with nine steady reps",
+    "same_job_form": false,
+    "note": "The new probe uses max_tokens=0; lpxb3 used identity_run(...,1). No direct speed ratio is claimed."
+  },
+  "scope": {
+    "engine_change": "NONE",
+    "board": "NOT_RUN",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}
