@@ -1,0 +1,9 @@
+# R58 pre-registered GQA K/V sharing order
+
+Cloudy ruled R56 accepted and R57 unresolved at `dd5a748`, then ordered R58 at 2026-12-20T01:55:15Z. R58 is a diagnostic branch experiment on the lane branch. No PR, answer-key change, anchor change, or merge is authorized.
+
+Cloudy's verification accepts the R57 statistic and the percentage-free terminal. Two record corrections are binding: the 89.550195 s figure is a session window containing an analysis gap, while the measured card is 27.7 s (19.699 s initial attempt plus 8 s resume); the terminal must label both. Cloudy also banks the mistral degradation datum: identical counters across reps, cache_peak minus effective_cap = 117,440,512 B, exactly the failed allocation. This is a software memory-path defect, not a harness protocol problem.
+
+R58 changes only the GQA K/V staging structure. The new three-query-head WMMA path uses BM=16, BN=64, D=128, the existing dtypes, and the existing per-row WMMA accumulation order. The original kernel remains the fallback for other GQA factors and head dimensions. The BM change is disclosed here and must be disclosed in the terminal.
+
+Gates run in order and stop at the first failure. Gate 0 stamps the new library MD5 and build START/DONE. Gate 1 requires bit-identical phi4-mini 978 output tokens and logits checksum before timing. Gate 2 requires ten fresh-process reps and a steady median drop exceeding 16.4 ms from 155.2205 ms. Gate 3 repeats the R55 partition protocol with 85–100% coverage and proves attention attribution. Gate 4 runs only after Gates 1–3 pass: the frozen seven-face reading board and three-face decode guard, with no face below baseline and no percentage in the terminal. Attempt caps are four times 90 s for Gates 0–2 and three times 600 s for Gates 3–4. Every attempt gets a named directory and manifest.

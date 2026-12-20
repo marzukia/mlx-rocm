@@ -636,6 +636,8 @@ __global__ void __launch_bounds__(256)
 #endif // ROCM_FA_WMMA
 }
 
+#include "flash_attention_wmma_gqa.hpp"
+
 } // namespace rocm
 
 // ---- Host interface ----
@@ -740,6 +742,31 @@ void sdpa_flash_wmma(
     fa_dbg = (float*)dbg_alloc.raw_ptr();
     p.pmode = 3;
     p.dbg = fa_dbg;
+  }
+
+  if (D == 128 && p.gqa_factor == 3 && d.warp_size() == 32) {
+    const int gqa_smem = sdpa_flash_wmma_gqa3_smem();
+    if (gqa_smem <= d.max_shared_memory_per_block()) {
+      dim3 gqa_grid(k.shape(1), (qL + 15) / 16, B);
+      dim3 gqa_block(3 * d.warp_size());
+      auto launch_gqa = [&](auto type_tag, auto causal_tag) {
+        using DT = decltype(type_tag);
+        constexpr bool C = decltype(causal_tag)::value;
+        enc.add_kernel_node_ex(
+            &rocm::kernel_sdpa_flash_wmma_gqa3<DT, C>,
+            gqa_grid, gqa_block, static_cast<uint32_t>(gqa_smem),
+            gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+            gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
+      };
+      if (o.dtype() == bfloat16) {
+        if (do_causal) launch_gqa(hip_bfloat16(), std::true_type());
+        else launch_gqa(hip_bfloat16(), std::false_type());
+      } else {
+        if (do_causal) launch_gqa(__half(), std::true_type());
+        else launch_gqa(__half(), std::false_type());
+      }
+      return;
+    }
   }
 
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
