@@ -1,0 +1,49 @@
+{
+  "status": "ZERO_CARD_BENEFIT_UNPROVEN",
+  "card_minutes": 0,
+  "shape": {
+    "BM": 64,
+    "BN": 64,
+    "WT": 16,
+    "DW": 128,
+    "waves": 4,
+    "lanes_per_wave": 32
+  },
+  "score_tile": {
+    "bytes_per_workgroup": 16384,
+    "bytes_per_wave": 4096,
+    "bytes_per_lane": 128,
+    "f32_per_lane": 32,
+    "vgpr_per_lane": 32
+  },
+  "register_budget": {
+    "measured_candidate_vgpr": 160,
+    "cap_vgpr": 256,
+    "raw_headroom_vgpr": 96,
+    "f32_fragment_allowance_vgpr": 32,
+    "optimistic_total_vgpr": 192,
+    "optimistic_reserve_vgpr": 64,
+    "separate_bf16_input_allowance_vgpr": 32,
+    "conservative_total_vgpr": 224,
+    "conservative_reserve_vgpr": 32,
+    "compiler_measurement": "REQUIRED"
+  },
+  "removed_fence": "S-store __threadfence() + rocwmma::synchronize_workgroup() at candidate lines 303-304; scalar P-convert pair at lines 454-455 also removed",
+  "attention": {
+    "baseline_ms_per_pass": 34.350711,
+    "r106_candidate_ms_per_pass": 41.095059,
+    "loss_ms_per_pass": 6.744348,
+    "required_bar_ms_per_pass": 27.606363,
+    "ceiling_ms_per_pass": 28.8
+  },
+  "phase_profile": "NOT_ENABLED",
+  "benefit_over_loss_proven": false,
+  "next_campaign_targets_ms_per_pass": {
+    "matrix": 9.78,
+    "outside_kernel": 25.2
+  },
+  "pr_merge_table_changed": false,
+  "decode": "FROZEN",
+  "anchor": "UNCHANGED",
+  "vllm": "UNTOUCHED"
+}

@@ -101,7 +101,7 @@ r72-g3-attempt3 | files=115 | nested_md5=b42092b61db5146e70e68852703ffd5d
 r72-g4-attempt1 | files=75 | nested_md5=634cc50bb3a70ad4f63d9b755d3329e4
 r72-g4-correction | files=10 | nested_md5=4f900345bb0eab945f1bcbb162169932
 r72-g5-attempt2 | files=80 | nested_md5=ff22a996e096d698cb9d3bd9ddca31b3
-r72-pr | files=8 | nested_md5=e72b47d2b1d1249102ab478fbd71473b
+r72-pr | files=8 | nested_md5=4bcc45476d044d42a6fccab98635d873
 r77-attempt1 | files=62 | nested_md5=ee559fe50893a72f6bd877e11d30d8b5
 r76-zero-card | files=6 | nested_md5=00308f230eeab0b382456d43df337472
 r79-attempt1 | files=47 | nested_md5=03c2e512d238850c6914a783bcb00c96
@@ -132,3 +132,5 @@ r104-copes-4172 | files=10 | nested_md5=22f7b3edabdaab1968e18952848844f7
 r105-shipped-table | files=5 | nested_md5=67c693a137b4760ea667ea657d517ea9
 r106-register-resident | files=47 | nested_md5=225b1046a2f2fdd2831268dad75ef500
 r107-candidate-defect | files=5 | nested_md5=f4752b6952b6bca759ff429933ff7df8
+r106-ruling | files=3 | nested_md5=3a19856c05e3792a286cb82c25f40225
+register-resident-zero-card | files=3 | nested_md5=86bf233fedd26f453fee26d2400c5151
