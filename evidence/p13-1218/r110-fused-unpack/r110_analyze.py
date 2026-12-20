@@ -48,7 +48,8 @@ def is_matrix(name):
 
 
 def is_unpack(name):
-    return "affine_dequantize_packed" in name.lower()
+    value = name.lower()
+    return "affine_dequantize_packed" in value or "affine_dequantize_tiled_64" in value
 
 
 def classify(name):
@@ -160,7 +161,7 @@ def mechanism(arm):
     rows = trace_rows(trace_path(arm))
     counts = defaultdict(int)
     times = defaultdict(float)
-    names = {}
+    names = defaultdict(set)
     for row in rows:
         name = row.get("Kernel_Name") or "(unnamed)"
         if is_matrix(name):
@@ -171,7 +172,7 @@ def mechanism(arm):
             continue
         counts[cls] += 1
         times[cls] += duration_ms(row)
-        names[cls] = name
+        names[cls].add(name)
     output_gate = payload.get("output_gate", {})
     output_gate_passes = 2 if output_gate.get("count") == 8 else 0
     pass_windows = len(payload.get("reps", [])) + output_gate_passes
@@ -180,7 +181,7 @@ def mechanism(arm):
         "pass_window_derivation": f"{len(payload.get('reps', []))} recorded reps + {output_gate_passes} output-gate prefill passes",
         "classes": {
             cls: {
-                "kernel_name": names[cls],
+                "kernel_names": sorted(names[cls]),
                 "launches_total": counts[cls],
                 "launches_per_pass": counts[cls] / pass_windows,
                 "gpu_ms_total": times[cls],
@@ -192,7 +193,7 @@ def mechanism(arm):
 
 
 def identity(arm):
-    payload = load(ROOT / "results" / f"{arm}-unprofiled.json")
+    payload = arm if isinstance(arm, dict) else load(ROOT / "results" / f"{arm}-unprofiled.json")
     gate = payload.get("output_gate", {})
     return {
         "repo_head": payload.get("repo_head"),
@@ -237,7 +238,7 @@ def json_safe(value):
 
 
 def main():
-    analysis = {"root": str(ROOT), "arms": {}}
+    analysis = {"root": "$R110_ROOT", "arms": {}}
     identities = {arm: identity(arm) for arm in ARMS}
     analysis["identity"] = identities
     analysis["identity_gate"] = {
@@ -247,7 +248,7 @@ def main():
         "basis": "unprofiled control and candidate in the same session",
     }
     analysis["route_counters"] = {arm: route_log(arm) for arm in ARMS}
-    analysis["mechanism"] = {arm: mechanism(arm) for arm in ARMS}
+    analysis["all_trace_mechanism"] = {arm: mechanism(arm) for arm in ARMS}
     clean = {}
     for arm in ARMS:
         passes = select_passes(arm)
@@ -263,6 +264,38 @@ def main():
         "matrix_launches_per_pass": 125,
         "arms": clean,
     }
+    analysis["mechanism"] = {}
+    for arm in ARMS:
+        exact_rows = clean[arm]["exact"]
+        classes = {}
+        for source_class, output_class in (("matrix", "matrix"), ("weight_unpack_dequant", "unpack")):
+            rows = [row for row in exact_rows if row["class"] == source_class]
+            classes[output_class] = {
+                "kernel_names": sorted({row["kernel_name"] for row in rows}),
+                "launches_total": sum(row["launches_total"] for row in rows),
+                "gpu_ms_total": sum(row["gpu_ms_total"] for row in rows),
+                "launches_per_pass": sum(row["launches_per_pass"] for row in rows),
+                "gpu_ms_per_pass": sum(row["gpu_ms_per_pass"] for row in rows),
+            }
+        analysis["mechanism"][arm] = {
+            "basis": "clean_9_passes",
+            "trace_pass_windows": 9,
+            "pass_window_derivation": "nine steady prefill passes; cold and decode rows excluded",
+            "classes": classes,
+        }
+    analysis["arms"] = {}
+    for arm in ARMS:
+        arm_record = {}
+        for mode in ("unprofiled", "profiled"):
+            payload = load(ROOT / "results" / f"{arm}-{mode}.json")
+            arm_record[mode] = identity(payload)
+            arm_record[mode]["wall_median_ms"] = payload.get("steady", {}).get("median_ms")
+            arm_record[mode]["per_rep_walls_ms"] = [
+                row.get("wall_ms") for row in payload.get("reps", [])
+            ]
+        arm_record["all_trace_mechanism"] = analysis["all_trace_mechanism"][arm]
+        arm_record["mechanism"] = analysis["mechanism"][arm]
+        analysis["arms"][arm] = arm_record
     class_values = {}
     for arm in ARMS:
         classes = {row["class"]: row for row in clean[arm]["classes"]}
@@ -271,6 +304,7 @@ def main():
         class_values[arm] = {"matrix_ms_per_pass": matrix, "unpack_ms_per_pass": unpack, "combined_ms_per_pass": matrix + unpack}
     analysis["class_values"] = class_values
     analysis["class_gate"] = {
+        "basis": "clean_9_passes",
         "fixed_bar_ms_per_pass": 66.00,
         "ordered_baseline_ms_per_pass": 70.98,
         "ordered_session_spread_ms_per_pass": "67.46-68.33",
