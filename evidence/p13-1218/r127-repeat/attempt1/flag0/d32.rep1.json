@@ -1,0 +1,48 @@
+{
+  "case_index": 0,
+  "causal": true,
+  "engages_re_tiled_path": false,
+  "flag": "MLX_ROCM_RETILE_ATTENTION",
+  "flag_value": "0",
+  "head_dim": 32,
+  "input_digest_scope": "float32 values after bf16 round-trip",
+  "input_sha256": "aa7d71a00b69a5d9719284844365fb02ba342a9abe3fcd0bad0f55a482ff00d2",
+  "input_shapes": {
+    "k": [
+      1,
+      8,
+      978,
+      32
+    ],
+    "q": [
+      1,
+      24,
+      978,
+      32
+    ],
+    "v": [
+      1,
+      8,
+      978,
+      32
+    ]
+  },
+  "kv_heads": 8,
+  "name": "d32",
+  "output": "<HOME>/r127-repeat/flag0/d32.rep1.npy",
+  "output_sha256": "ea188c1f66bd816d92a6972538ca75d409b5a892b7c6780ae88914a3db2e990a",
+  "output_shape": [
+    1,
+    24,
+    978,
+    32
+  ],
+  "query_heads": 24,
+  "repeat": 1,
+  "repeats": 3,
+  "resolved_library_path": "<HOME>/r124-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+  "route_basis": "piboy R126 rule: D in 64/128/256; qL>4",
+  "rows": 978,
+  "scale": 0.17677669529663687,
+  "wheel_md5": "92d30c5aa731f1cd54611553350c25b8"
+}
