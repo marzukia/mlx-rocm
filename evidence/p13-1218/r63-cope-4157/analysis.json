@@ -1,0 +1,1710 @@
+{
+  "protocol": "10 reps per process; steady n=9; per-position means across valid processes; frozen denominators only",
+  "frozen": {
+    "phi4-mini": {
+      "accepted_ms": 155.2205,
+      "band_ms": 5.45,
+      "prompt_tokens": 978,
+      "anchor_tok_s": 9609.1
+    },
+    "mistral-7b": {
+      "line_ms": 321.2916,
+      "prompt_tokens": 1079,
+      "pin_tok_s": 4197.9
+    }
+  },
+  "attempt_windows": {
+    "attempt1": "2026-12-20T03:01:46Z/2026-12-20T03:02:11Z (aborted on mistral HBM failure)",
+    "attempt2": "2026-12-20T03:02:42Z/2026-12-20T03:03:05Z",
+    "attempt3": "2026-12-20T03:03:39Z/2026-12-20T03:03:51Z (copied session label says attempt 2; directory and timestamps identify attempt 3)",
+    "attempt4": "2026-12-20T03:04:21Z/2026-12-20T03:04:43Z"
+  },
+  "runs": [
+    {
+      "face": "phi4-mini",
+      "binary": "board",
+      "process": 1,
+      "attempt": "attempt1",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 154.86354799941182,
+      "spread_ms": 21.13401982933283,
+      "sem_within_process_ms": 2.1102644485009434,
+      "walls_ms": [
+        160.02283291891217,
+        146.6980529949069,
+        149.84658104367554,
+        155.19804088398814,
+        167.83207282423973,
+        160.7113559730351,
+        154.86354799941182,
+        152.2838450036943,
+        154.3749130796641
+      ],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cache_peak_cold": 6272581632,
+      "stream_sha": "3cb65cad26f0a517",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "phi4-mini",
+      "binary": "board",
+      "process": 2,
+      "attempt": "attempt1",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 154.21937801875174,
+      "spread_ms": 7.179971085861325,
+      "sem_within_process_ms": 0.7929617415702547,
+      "walls_ms": [
+        155.14222509227693,
+        157.2637790814042,
+        159.23179616220295,
+        152.7453090529889,
+        152.05182507634163,
+        154.2659979313612,
+        152.5339379440993,
+        154.21937801875174,
+        153.17247807979584
+      ],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cache_peak_cold": 6272581632,
+      "stream_sha": "3cb65cad26f0a517",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "phi4-mini",
+      "binary": "rollback",
+      "process": 1,
+      "attempt": "attempt1",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 153.58407492749393,
+      "spread_ms": 7.297032279893756,
+      "sem_within_process_ms": 0.8427983092360473,
+      "walls_ms": [
+        153.58407492749393,
+        157.82519313506782,
+        158.84164813905954,
+        152.84172003157437,
+        151.5446158591658,
+        154.15205084718764,
+        152.6352500077337,
+        154.32478906586766,
+        152.02889195643365
+      ],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cache_peak_cold": 6272581632,
+      "stream_sha": "3cb65cad26f0a517",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "phi4-mini",
+      "binary": "rollback",
+      "process": 2,
+      "attempt": "attempt1",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 152.5291590951383,
+      "spread_ms": 13.647027779370546,
+      "sem_within_process_ms": 1.287974130686402,
+      "walls_ms": [
+        153.45969097688794,
+        163.23574190028012,
+        149.58871412090957,
+        152.5291590951383,
+        151.95012488402426,
+        154.7509739175439,
+        152.2430379409343,
+        155.25069902651012,
+        152.30878093279898
+      ],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cache_peak_cold": 6272581632,
+      "stream_sha": "3cb65cad26f0a517",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "board",
+      "process": 1,
+      "attempt": "attempt2",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 328.74590810388327,
+      "spread_ms": 67.69466679543257,
+      "sem_within_process_ms": 7.043631628649776,
+      "walls_ms": [
+        292.2075761016458,
+        332.3680541943759,
+        328.74590810388327,
+        347.93379809707403,
+        359.9022428970784,
+        359.78856682777405,
+        323.3676180243492,
+        324.60307609289885,
+        325.06633293814957
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inserts": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "evictions": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "board",
+      "process": 2,
+      "attempt": "attempt2",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 1,
+      "attempt": "attempt2",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 2,
+      "attempt": "attempt2",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "board",
+      "process": 1,
+      "attempt": "attempt4",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 332.44007104076445,
+      "spread_ms": 64.76799724623561,
+      "sem_within_process_ms": 6.977349666860238,
+      "walls_ms": [
+        297.72424791008234,
+        332.44007104076445,
+        351.15876188501716,
+        362.2001828625798,
+        326.2413670308888,
+        326.4970709569752,
+        328.28912301920354,
+        349.48591608554125,
+        362.49224515631795
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inserts": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "evictions": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "board",
+      "process": 2,
+      "attempt": "attempt4",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "BOARD_CONTROL",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 1,
+      "attempt": "attempt4",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 2,
+      "attempt": "attempt4",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 1,
+      "attempt": "attempt3",
+      "complete": true,
+      "valid": true,
+      "steady_n": 9,
+      "median_ms": 327.8425589669496,
+      "spread_ms": 70.58140099979937,
+      "sem_within_process_ms": 6.4704237651343215,
+      "walls_ms": [
+        290.80090299248695,
+        332.6674411073327,
+        333.5324479267001,
+        327.8425589669496,
+        350.7538561243564,
+        361.3823039922863,
+        325.44326689094305,
+        326.1070230510086,
+        327.52189110033214
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inserts": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "evictions": [
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219,
+        219
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    },
+    {
+      "face": "mistral-7b",
+      "binary": "rollback",
+      "process": 2,
+      "attempt": "attempt3",
+      "complete": false,
+      "valid": false,
+      "steady_n": 0,
+      "median_ms": null,
+      "spread_ms": null,
+      "sem_within_process_ms": null,
+      "walls_ms": [],
+      "hits": [
+        0,
+        null
+      ],
+      "inserts": [
+        219,
+        null
+      ],
+      "evictions": [
+        219,
+        139
+      ],
+      "cache_peak_cold": 8707375104,
+      "stream_sha": "48af26beb80f0b14",
+      "dcache_stats_present": true,
+      "errors": [
+        "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+      ],
+      "scope": {
+        "engine_change": "R63_ROLLBACK",
+        "answer_key_change": "NONE",
+        "pr": "NONE",
+        "merge": "NONE"
+      }
+    }
+  ],
+  "groups": {
+    "mistral-7b/board": {
+      "processes": [
+        {
+          "face": "mistral-7b",
+          "binary": "board",
+          "process": 1,
+          "attempt": "attempt2",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 328.74590810388327,
+          "spread_ms": 67.69466679543257,
+          "sem_within_process_ms": 7.043631628649776,
+          "walls_ms": [
+            292.2075761016458,
+            332.3680541943759,
+            328.74590810388327,
+            347.93379809707403,
+            359.9022428970784,
+            359.78856682777405,
+            323.3676180243492,
+            324.60307609289885,
+            325.06633293814957
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "inserts": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "evictions": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "board",
+          "process": 2,
+          "attempt": "attempt2",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "board",
+          "process": 1,
+          "attempt": "attempt4",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 332.44007104076445,
+          "spread_ms": 64.76799724623561,
+          "sem_within_process_ms": 6.977349666860238,
+          "walls_ms": [
+            297.72424791008234,
+            332.44007104076445,
+            351.15876188501716,
+            362.2001828625798,
+            326.2413670308888,
+            326.4970709569752,
+            328.28912301920354,
+            349.48591608554125,
+            362.49224515631795
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "inserts": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "evictions": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "board",
+          "process": 2,
+          "attempt": "attempt4",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        }
+      ],
+      "valid_process_count": 2,
+      "invalid_processes_named": [
+        "attempt2 board process 2",
+        "attempt4 board process 2"
+      ],
+      "per_position_means_ms": [
+        1074.0367755061015,
+        294.9659120058641,
+        332.40406261757016,
+        339.9523349944502,
+        355.0669904798269,
+        343.0718049639836,
+        343.14281889237463,
+        325.8283705217764,
+        337.04449608922005,
+        343.77928904723376
+      ],
+      "steady_position_means_ms": [
+        294.9659120058641,
+        332.40406261757016,
+        339.9523349944502,
+        355.0669904798269,
+        343.0718049639836,
+        343.14281889237463,
+        325.8283705217764,
+        337.04449608922005,
+        343.77928904723376
+      ],
+      "group_median_ms": 339.9523349944502,
+      "median_of_process_medians_ms": 330.59298957232386,
+      "process_medians_ms": [
+        328.74590810388327,
+        332.44007104076445
+      ],
+      "sem_between_process_medians_ms": 1.847081468440592,
+      "valid_process_labels": [
+        "attempt2 board process 1",
+        "attempt4 board process 1"
+      ],
+      "speed": {
+        "tok_s": 3263.8320655131347,
+        "pct_pin": 77.74916185504979
+      },
+      "delta_from_frozen_line_ms": 9.301389572323842,
+      "floor_verdict": "NOT_MET",
+      "churn_state_label": true,
+      "route_counters_printed": true
+    },
+    "mistral-7b/rollback": {
+      "processes": [
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 1,
+          "attempt": "attempt2",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 2,
+          "attempt": "attempt2",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 1,
+          "attempt": "attempt4",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 2,
+          "attempt": "attempt4",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 1,
+          "attempt": "attempt3",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 327.8425589669496,
+          "spread_ms": 70.58140099979937,
+          "sem_within_process_ms": 6.4704237651343215,
+          "walls_ms": [
+            290.80090299248695,
+            332.6674411073327,
+            333.5324479267001,
+            327.8425589669496,
+            350.7538561243564,
+            361.3823039922863,
+            325.44326689094305,
+            326.1070230510086,
+            327.52189110033214
+          ],
+          "hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "inserts": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "evictions": [
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219,
+            219
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "mistral-7b",
+          "binary": "rollback",
+          "process": 2,
+          "attempt": "attempt3",
+          "complete": false,
+          "valid": false,
+          "steady_n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "sem_within_process_ms": null,
+          "walls_ms": [],
+          "hits": [
+            0,
+            null
+          ],
+          "inserts": [
+            219,
+            null
+          ],
+          "evictions": [
+            219,
+            139
+          ],
+          "cache_peak_cold": 8707375104,
+          "stream_sha": "48af26beb80f0b14",
+          "dcache_stats_present": true,
+          "errors": [
+            "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+          ],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        }
+      ],
+      "valid_process_count": 1,
+      "invalid_processes_named": [
+        "attempt2 rollback process 1",
+        "attempt2 rollback process 2",
+        "attempt4 rollback process 1",
+        "attempt4 rollback process 2",
+        "attempt3 rollback process 2"
+      ],
+      "per_position_means_ms": [
+        1119.7031349875033,
+        290.80090299248695,
+        332.6674411073327,
+        333.5324479267001,
+        327.8425589669496,
+        350.7538561243564,
+        361.3823039922863,
+        325.44326689094305,
+        326.1070230510086,
+        327.52189110033214
+      ],
+      "steady_position_means_ms": [
+        290.80090299248695,
+        332.6674411073327,
+        333.5324479267001,
+        327.8425589669496,
+        350.7538561243564,
+        361.3823039922863,
+        325.44326689094305,
+        326.1070230510086,
+        327.52189110033214
+      ],
+      "group_median_ms": 327.8425589669496,
+      "median_of_process_medians_ms": 327.8425589669496,
+      "process_medians_ms": [
+        327.8425589669496
+      ],
+      "sem_between_process_medians_ms": null,
+      "valid_process_labels": [
+        "attempt3 rollback process 1"
+      ],
+      "speed": {
+        "tok_s": 3291.2139393981975,
+        "pct_pin": 78.40143737102355
+      },
+      "delta_from_frozen_line_ms": 6.550958966949565,
+      "floor_verdict": "PENDING_MORE_PROCESSES_REQUIRED",
+      "churn_state_label": true,
+      "route_counters_printed": true
+    },
+    "phi4-mini/board": {
+      "processes": [
+        {
+          "face": "phi4-mini",
+          "binary": "board",
+          "process": 1,
+          "attempt": "attempt1",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 154.86354799941182,
+          "spread_ms": 21.13401982933283,
+          "sem_within_process_ms": 2.1102644485009434,
+          "walls_ms": [
+            160.02283291891217,
+            146.6980529949069,
+            149.84658104367554,
+            155.19804088398814,
+            167.83207282423973,
+            160.7113559730351,
+            154.86354799941182,
+            152.2838450036943,
+            154.3749130796641
+          ],
+          "hits": [
+            0,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125
+          ],
+          "inserts": [
+            125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "evictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cache_peak_cold": 6272581632,
+          "stream_sha": "3cb65cad26f0a517",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "phi4-mini",
+          "binary": "board",
+          "process": 2,
+          "attempt": "attempt1",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 154.21937801875174,
+          "spread_ms": 7.179971085861325,
+          "sem_within_process_ms": 0.7929617415702547,
+          "walls_ms": [
+            155.14222509227693,
+            157.2637790814042,
+            159.23179616220295,
+            152.7453090529889,
+            152.05182507634163,
+            154.2659979313612,
+            152.5339379440993,
+            154.21937801875174,
+            153.17247807979584
+          ],
+          "hits": [
+            0,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125
+          ],
+          "inserts": [
+            125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "evictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cache_peak_cold": 6272581632,
+          "stream_sha": "3cb65cad26f0a517",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "BOARD_CONTROL",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        }
+      ],
+      "valid_process_count": 2,
+      "invalid_processes_named": [],
+      "per_position_means_ms": [
+        764.5980620291084,
+        157.58252900559455,
+        151.98091603815556,
+        154.53918860293925,
+        153.97167496848851,
+        159.94194895029068,
+        157.48867695219815,
+        153.69874297175556,
+        153.25161151122302,
+        153.77369557972997
+      ],
+      "steady_position_means_ms": [
+        157.58252900559455,
+        151.98091603815556,
+        154.53918860293925,
+        153.97167496848851,
+        159.94194895029068,
+        157.48867695219815,
+        153.69874297175556,
+        153.25161151122302,
+        153.77369557972997
+      ],
+      "group_median_ms": 153.97167496848851,
+      "median_of_process_medians_ms": 154.54146300908178,
+      "process_medians_ms": [
+        154.86354799941182,
+        154.21937801875174
+      ],
+      "sem_between_process_medians_ms": 0.32208499033004045,
+      "valid_process_labels": [
+        "attempt1 board process 1",
+        "attempt1 board process 2"
+      ],
+      "speed": {
+        "tok_s": 6328.398741394903,
+        "pct_anchor": 65.8583919554891
+      },
+      "frozen_band_pass": true,
+      "route_gate_pass": true
+    },
+    "phi4-mini/rollback": {
+      "processes": [
+        {
+          "face": "phi4-mini",
+          "binary": "rollback",
+          "process": 1,
+          "attempt": "attempt1",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 153.58407492749393,
+          "spread_ms": 7.297032279893756,
+          "sem_within_process_ms": 0.8427983092360473,
+          "walls_ms": [
+            153.58407492749393,
+            157.82519313506782,
+            158.84164813905954,
+            152.84172003157437,
+            151.5446158591658,
+            154.15205084718764,
+            152.6352500077337,
+            154.32478906586766,
+            152.02889195643365
+          ],
+          "hits": [
+            0,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125
+          ],
+          "inserts": [
+            125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "evictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cache_peak_cold": 6272581632,
+          "stream_sha": "3cb65cad26f0a517",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        },
+        {
+          "face": "phi4-mini",
+          "binary": "rollback",
+          "process": 2,
+          "attempt": "attempt1",
+          "complete": true,
+          "valid": true,
+          "steady_n": 9,
+          "median_ms": 152.5291590951383,
+          "spread_ms": 13.647027779370546,
+          "sem_within_process_ms": 1.287974130686402,
+          "walls_ms": [
+            153.45969097688794,
+            163.23574190028012,
+            149.58871412090957,
+            152.5291590951383,
+            151.95012488402426,
+            154.7509739175439,
+            152.2430379409343,
+            155.25069902651012,
+            152.30878093279898
+          ],
+          "hits": [
+            0,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125
+          ],
+          "inserts": [
+            125,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "evictions": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cache_peak_cold": 6272581632,
+          "stream_sha": "3cb65cad26f0a517",
+          "dcache_stats_present": true,
+          "errors": [],
+          "scope": {
+            "engine_change": "R63_ROLLBACK",
+            "answer_key_change": "NONE",
+            "pr": "NONE",
+            "merge": "NONE"
+          }
+        }
+      ],
+      "valid_process_count": 2,
+      "invalid_processes_named": [],
+      "per_position_means_ms": [
+        752.9329136013985,
+        153.52188295219094,
+        160.53046751767397,
+        154.21518112998456,
+        152.68543956335634,
+        151.74737037159503,
+        154.45151238236576,
+        152.439143974334,
+        154.7877440461889,
+        152.16883644461632
+      ],
+      "steady_position_means_ms": [
+        153.52188295219094,
+        160.53046751767397,
+        154.21518112998456,
+        152.68543956335634,
+        151.74737037159503,
+        154.45151238236576,
+        152.439143974334,
+        154.7877440461889,
+        152.16883644461632
+      ],
+      "group_median_ms": 153.52188295219094,
+      "median_of_process_medians_ms": 153.05661701131612,
+      "process_medians_ms": [
+        153.58407492749393,
+        152.5291590951383
+      ],
+      "sem_between_process_medians_ms": 0.5274579161778091,
+      "valid_process_labels": [
+        "attempt1 rollback process 1",
+        "attempt1 rollback process 2"
+      ],
+      "speed": {
+        "tok_s": 6389.792346760757,
+        "pct_anchor": 66.49730304358116
+      },
+      "frozen_band_pass": true,
+      "route_gate_pass": true
+    }
+  },
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "candidate_work_after_figures": "RECORD_ONLY"
+  }
+}

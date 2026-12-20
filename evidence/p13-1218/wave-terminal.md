@@ -282,7 +282,7 @@
 - The free qmm read at `d988093` names the early `Mrun == 977` WMMA guard at `mlx/backend/rocm/quantized/qmm.hip:3849-3850` as the route blocker and records the counter prediction.
 - The first board build failed the required MD5 gate. A date-corrected board build reproduced `7f741814096164ab1883328c11882965` exactly; configure flags are identical and the generated wheel-date difference is recorded in `configure-diff.txt`.
 - Both exact-MD5 five-rep runs fail the wall gate: medians `149.26792599726468 ms` and `148.6712759360671 ms` versus `155.2205 ms +/- 5.45 ms`. Hits, inserts, dcache stats, and stream SHA are present and valid.
-- Status: `BUILD_ENVIRONMENT_DRIFT`. The R41 bisect and GQA retest are not run. No PR, answer-key change, or merge. Bank: `evidence/p13-1218/r59-board-control`.
+- Status: `POSITION_REP_COUNT_CONFOUND`. Cope-check 4157 adoption (2) corrects the earlier build-environment label: the exact-MD5 pair was confounded by within-process position/rep-count climb. The R41 bisect and GQA retest are not run. No PR, answer-key change, or merge. Bank: `evidence/p13-1218/r59-board-control`.
 
 
 ## R60 paired control
@@ -303,3 +303,12 @@
 - Rollback current-environment speed is `6510.43370152285 tok/s = 67.75279372181421%` of the anchor; paired control is `67.20993218716002%`; accepted-set context is `65.57028384927781%`. The 80% face bar remains unmet.
 - R62B zero-card trace mining gives attention 49152 blocks per launch versus dense Cijk 98304, 163840, and 524288. Doubling attention Grid_Size_X to 6144 predicts attention launch time `194.0596895 ms/step`, a saving of `194.0596895 ms/step`; the mechanism remains a hypothesis.
 - R62C holds the 419-guard/route-extension work. No PR and no answer-key change. Bank: `evidence/p13-1218/r62-gqa-rollback`.
+
+
+## R63 cope-check 4157
+
+- `cope/1220b` is merged at `360010b`; the seven audit adoptions are applied in `GATE-CHANGELOG.md`, and the R59 status is corrected to `POSITION_REP_COUNT_CONFOUND`.
+- The four-attempt cap is reached. Phi4 board and rollback each have two valid 10-rep processes with passing route counters. Median-of-process-medians are board `154.54146300908178 ms` and rollback `153.05661701131612 ms`, both inside the frozen `155.2205 ms +/- 5.45 ms` band. Per-position means are in the analysis bank.
+- Mistral board has two valid processes with median-of-process-medians `330.59298957232386 ms` versus frozen line `321.2916 ms`; delta `9.30138957232386 ms` exceeds 3 SEM (`1.847081468440592 ms`), so the one-sided verdict is `NOT_MET`. Rollback has one valid process at `327.8425589669496 ms`; verdict `PENDING_MORE_PROCESSES_REQUIRED`. Failed HBM processes are named in the analysis.
+- Rollback speed is phi4 `6389.792346760757 tok/s = 66.49730304358116%` of anchor and mistral `3291.2139393981975 tok/s = 78.40143737102355%` of pin. Percentages are printed; no percentage-free terminal is used.
+- No PR and no answer-key change. Bank: `evidence/p13-1218/r63-cope-4157`.

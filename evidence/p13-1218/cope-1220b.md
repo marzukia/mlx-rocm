@@ -10,14 +10,11 @@ run). Local `refs/heads/gdn-fused` = `bac9bd0`; the remote-tracking ref here is 
 
 ## VERDICT
 
-**BROKEN** — not on the raw numbers (they reproduced digit-for-digit wherever I could
-recompute them), but on the judgements that ended rounds: **A2** (the "4.1% environment
-shift"), **A4/A6** (the mistral figure parked as UNRESOLVED) and **A1's "the guard is why"
+**BROKEN** — not on the raw numbers (they reproduced digit-for-digit wherever I could recompute them), but on the judgements that ended rounds: **A2** (the "4.1% environment shift"), **A4/A6** (the mistral figure parked as UNRESOLVED) and **A1's "the guard is why"
 framing**, which the lane's own R60 paired control falsified the moment it was run.
 R59 and R57 are what reached the operator, and both withhold a bar figure the data supports.
 A1 mechanism (**HELD**: guard -> WMMA -> `hits=0`) but its wall claim is **INCOMPLETE**:
-removing the guard recovers 536.8 -> 208.9 ms, and the remaining +56.1 ms against the board
-control in the same session is the R58 GQA edit sitting in the lane head. A3 **WEAK**
+removing the guard recovers 536.8 -> 208.9 ms, and the remaining +56.1 ms against the board control in the same session is the R58 GQA edit sitting in the lane head. A3 **WEAK**
 (engine-wide scope from two single-matrix probes). A5 **WEAK** (measurements reproduce; the
 priced 3x prize is an assumption the bank's own numbers do not support).
 
@@ -57,8 +54,7 @@ Follows: **yes for the route and for most of the wall; no for "the guard is why"
 `r60-paired-control/analysis.json`, attempt2 02:35:09Z-02:37:13Z):** the revert build `74a8196`
 prints the graded state correctly — `hits [0,125,125,125,125] inserts [125,0,0,0,0]
 cache_bytes_peak=6272581632`, identical to the board control — yet its median is
-**208.85328494478017 ms** against the same-session board control **152.76363457087427 ms**,
-delta 56.0896503739059 ms. Cloudy's status is
+**208.85328494478017 ms** against the same-session board control **152.76363457087427 ms**, delta 56.0896503739059 ms. Cloudy's status is
 `READ_C_WALL_SCATTER_NO_VERDICT`. So the guard was one real brake (536.8 -> 208.9) and the
 residual is the R58 GQA attention code still in the tree (which R62 then deleted with 325
 lines and no measurement). A1 as written — "the guard is why fresh builds run 3.46x slow" —
@@ -94,20 +90,15 @@ Position ramp, both 10-rep runs: mean of steady positions 1-4 = **150.875 / 151.
 mean of steady positions 5-9 = **157.487 / 157.450** ms. The wall climbs ~6.6 ms (+4.4%)
 inside a single process. A 5-rep run's whole steady window *is* positions 1-4.
 
-Position-matched comparison (the only honest one): fresh env 149.575/149.555/149.894 vs
-banked env 150.875/151.968 -> the environment is **0.6-1.6% lower**, inside the 5.454 ms band.
+Position-matched comparison (the only honest one): fresh env 149.575/149.555/149.894 vs banked env 150.875/151.968 -> the environment is **0.6-1.6% lower**, inside the 5.454 ms band.
 Extrapolating the banked ramp, a 10-rep run in the R59 environment lands near 153.4 ms -
-a **wall PASS**. The 4.1% "environment law" is a cross-rep-count median comparison, exactly
-the warm-up/position ramp cloudy himself banked (the mistral R57 process-2 climb 292 -> 360 ms
-and the R52 mistral shape show the same signature).
+a **wall PASS**. The 4.1% "environment law" is a cross-rep-count median comparison, exactly the warm-up/position ramp cloudy himself banked (the mistral R57 process-2 climb 292 -> 360 ms and the R52 mistral shape show the same signature).
 
 Also note R59's own JSON records `board-run2` with `wall_gate: true` (delta -5.32 ms); the
 round terminal quotes only the two runs that missed, by 0.50 and 1.08 ms.
 
 **Protocol change:** an in-environment paired control replaces the frozen board denominator
-(155.2205 +/- 5.45) with a moving one. That is a gate/denominator change, not instrumentation,
-and the operator's standing order is "no deviating the gate" / "You wait on me for gate
-changes". Verdict: **cannot rule a wall FAIL on this protocol without the operator.**
+(155.2205 +/- 5.45) with a moving one. That is a gate/denominator change, not instrumentation, and the operator's standing order is "no deviating the gate" / "You wait on me for gate changes". Verdict: **cannot rule a wall FAIL on this protocol without the operator.**
 
 ### A3 - "the arithmetic-path scope applies to EVERY published error-versus-f64 number" — **WEAK (scope over-generalised from 1 of 125 matrices)**
 
@@ -127,13 +118,11 @@ Follows: **partly.**
   ~0.02% of the step's FLOPs (lm_head at M=1: 2 x 1 x 200064 x 3072 = 1.23 GFLOP against
   6.30 TFLOP of per-layer GEMMs).
 - The two mean_abs figures 0.05660729498283299 / 0.06546096856297538 (`r43-arbiter`
-  terminal lines 13-14) are cold/routed engine logits **against that same CPU-f64 projection**,
-  so 100% of them is projection-stage arithmetic. The claim is trivially true for those two
+  terminal lines 13-14) are cold/routed engine logits **against that same CPU-f64 projection**, so 100% of them is projection-stage arithmetic. The claim is trivially true for those two
   numbers; it is not established for the whole-model ladder or the normalized contrasts, whose
   error also carries the other 124 matrices and 31 upstream layers.
 - "MLX float64 dequantize returns values already rounded to the scale dtype" is a source/
-  behaviour reading. The counts measure weight **value representability** (0 elements move
-  under a bf16 round), which is a necessary condition, not a measurement of the multiply dtype.
+  behaviour reading. The counts measure weight **value representability** (0 elements move under a bf16 round), which is a necessary condition, not a measurement of the multiply dtype.
 - Self-limiting datum cloudy already holds: phi4 q8 = 0/614,596,608 bf16-changed, llama31 4bit
   = 19.5767% bf16-changed with 9-11 significand bits. So the representability half is
   checkpoint-specific, and cloudy's own R54b label is `CONFOUNDED_BF16_COARSER_THAN_F16`.
@@ -153,14 +142,11 @@ Sources read: `r57-pre-registered.md`, `r57-mistral/analysis.json`, all four `r5
   |321.29159818004246 - face| `12.348060` < 15.421 -> UNRESOLVED, no board row. Follows: yes.
 - **The mechanism story is not measured.** `cache_peak = 8707375104` is *constant* in all
   40+ reps of R52, R55b and R57 processes 1/2/4, and `hits=0 inserts=219 evictions=219` every
-  rep, so the 117,440,512-byte overage is a permanent condition of the 7B face - it does not
-  discriminate the 3 reps that died (R54 mistral rep1, R55b profiled rep2, R57 process3 rep1)
-  from the ~37 that did not. The dry run allocated that exact size successfully in all four
-  processes. "One cause explains the crashes" is a mechanism narrative, not a result.
+  rep, so the 117,440,512-byte overage is a permanent condition of the 7B face - it does not discriminate the 3 reps that died (R54 mistral rep1, R55b profiled rep2, R57 process3 rep1)
+  from the ~37 that did not. The dry run allocated that exact size successfully in all four processes. "One cause explains the crashes" is a mechanism narrative, not a result.
 - **"Degrades with repetition" rests on 1 of 3 processes.** Process 1: 293.5 295.2 then flat
   308-312 (median 308.9435). Process 4: 295.3 295.5 then flat 308.5-309.9 (median 308.9367 -
-  0.0068 ms from process 1). Only process 2 climbs monotonically (292.3 -> 359.9, spread 67.6).
-  The 6.73% "cross-process floor" is one climbing process plus one R52 session at 329.80 ms.
+  0.0068 ms from process 1). Only process 2 climbs monotonically (292.3 -> 359.9, spread 67.6). The 6.73% "cross-process floor" is one climbing process plus one R52 session at 329.80 ms.
 - **The direction of the gate is wrong and it cost a board figure.** 321.29159818004246 ms is
   the wall at 80% of the 4197.9 tok/s pin (1079 tokens). Lower wall = faster = better.
   308.9435 ms -> 3492.5 tok/s -> **83.20% of the pin**; process 4 the same; process 2
@@ -200,28 +186,21 @@ Per steady rep (8 segments with 31 flash launches each, gap-segmented at 20 ms):
   different numbers are live for the same quantity.
 - "2.3x the average dense launch" uses the most expensive class as the denominator
   (Cijk mean 542.7 us/launch, flash 1252 us -> 2.31x). Against the mean *non-attention* launch
-  (58.3 us) an attention launch is **21x**. The chosen denominator flatters the case that
-  attention is ordinary.
+  (58.3 us) an attention launch is **21x**. The chosen denominator flatters the case that attention is ordinary.
 - FLOP arithmetic from the config (24 Q / 8 KV heads, D=128, 32 layers, causal at 978):
   attention 188.2 GFLOP/step = **2.90%** of the step's ~6.49 TFLOP -> "3-6% of the arithmetic"
   is at or below the low end. At 38.83 ms attention runs **4.85 TFLOP/s**; the pipe GEMMs run
   6.30 TFLOP/step in 67.82 ms = **92.9 TFLOP/s**. Attention is ~19x off the same card's dense rate.
-- **The /3 is not a legitimate bound.** GQA sharing removes KV re-streaming, not FLOPs: the
-  score/PV work per query head is unchanged, so a 3x cut to 12.94 ms/step demands the flash
-  kernel run at 14.6 TFLOP/s. And the traffic model the bound assumes fails on the bank's own
+- **The /3 is not a legitimate bound.** GQA sharing removes KV re-streaming, not FLOPs: the score/PV work per query head is unchanged, so a 3x cut to 12.94 ms/step demands the flash kernel run at 14.6 TFLOP/s. And the traffic model the bound assumes fails on the bank's own
   numbers: expanded KV read = 188.2 GB/step, which in 38.83 ms needs **4.85 TB/s** - above any
-  GDDR-class card (the trace's agent is a 128-SIMD gfx12x part), so the re-streamed KV is being
-  served mostly out of cache, where sharing buys much less than 3x. Honest range for the prize:
+  GDDR-class card (the trace's agent is a 128-SIMD gfx12x part), so the re-streamed KV is being served mostly out of cache, where sharing buys much less than 3x. Honest range for the prize:
   **0 to ~26 ms, unpriced**; the 25.87 ms figure is the top of a box, and it is also the number
   the round was sold on.
 - Denominator check on the landing: 79.2% at 128.4 ms implies a reference wall of 101.8 ms
   (= 155.2205 x 65.6%), so the percentage denominator is the accepted phi4 reference and is
   used consistently; the start wall for the landing, though, is the R55 measured 154.311 ms
-  while the "28.0 ms needed" is measured from the board 155.2205 ms - mixed by 0.9 ms (0.6 pt
-  on the percentage). Against the R59 5-rep wall (149.0 ms) the same prize lands 76.3%.
-- "still short of 80" is the honest half of the published sentence, and R56 does disclaim
-  closing 28.0 ms. The over-claim is presenting a traffic-box top edge as the round's price.
-  Note also that R58 then measured the fix going the other way (+44.4 ms on the parent), and
+  while the "28.0 ms needed" is measured from the board 155.2205 ms - mixed by 0.9 ms (0.6 pt on the percentage). Against the R59 5-rep wall (149.0 ms) the same prize lands 76.3%.
+- "still short of 80" is the honest half of the published sentence, and R56 does disclaim closing 28.0 ms. The over-claim is presenting a traffic-box top edge as the round's price. Note also that R58 then measured the fix going the other way (+44.4 ms on the parent), and
   that experiment was itself run on a guard build where the attention class is 38.8/536 = 7.2%
   of the wall instead of 26.9% of a correct 144 ms wall.
 
@@ -287,8 +266,7 @@ Elapsed figures are from the logs' own START/DONE stamps (`2026-...Z`, ISO) in e
 7. **environment excuse / hardware excuse class** (A2/A1): round terminal `BUILD_ENVIRONMENT_DRIFT`
    while the round's own control (board source, same overlay recipe, `hits=125`, 149 ms,
    `cache_peak 6,272,581,632`) isolates the guard, not the environment.
-8. **regression-as-follow-up** (A4/A5): the R58 GQA +44.4 ms and the R57 process-2 monotone
-   climb (292 -> 360 ms) are both banked as unexamined side effects, and the GQA retest is
+8. **regression-as-follow-up** (A4/A5): the R58 GQA +44.4 ms and the R57 process-2 monotone climb (292 -> 360 ms) are both banked as unexamined side effects, and the GQA retest is
    `NOT_RUN`.
 9. **scope creep presented as engine-wide** (A3): `engine_wide_instrument_property: HOLDS` from
    one matrix per checkpoint, 1 of the 125 quantized GEMMs in the graded step.
@@ -300,8 +278,7 @@ Elapsed figures are from the logs' own START/DONE stamps (`2026-...Z`, ISO) in e
 11. **no-verdict as a terminal + unmeasured rollback** (A6): `READ_C_WALL_SCATTER_NO_VERDICT`
     closes R60 holding two labelled percentages (control 66.62483694380053% and candidate
     48.732066852181916% of the 9609.1 tok/s anchor) and hands the operator nothing to grade; R62
-    then deletes the GQA code (325 lines) with no card run, so the wall state of the tree the next
-    round measures on is unsourced.
+    then deletes the GQA code (325 lines) with no card run, so the wall state of the tree the next round measures on is unsourced.
 
 ## REFUTED BY EXAMPLE
 
@@ -309,9 +286,7 @@ Elapsed figures are from the logs' own START/DONE stamps (`2026-...Z`, ISO) in e
 r54-attempt1 steady positions 1-4 mean **150.875 ms**, positions 5-9 mean **157.487 ms**;
 r55-phi4 positions 1-4 mean **151.968 ms**, positions 5-9 **157.450 ms**;
 r59 (three separate fresh-environment runs) positions 1-4 mean **149.894 / 149.575 / 149.555 ms**.
-At matched positions the "drifting" environment is **0.9-1.6% faster**, well inside the 5.454 ms
-band. The 4.1% headline is what you get for comparing a 4-rep steady median with a 9-rep steady
-median of a wall that climbs 6.6 ms inside one process.
+At matched positions the "drifting" environment is **0.9-1.6% faster**, well inside the 5.454 ms band. The 4.1% headline is what you get for comparing a 4-rep steady median with a 9-rep steady median of a wall that climbs 6.6 ms inside one process.
 
 **The A1 refutation proposed in the audit brief, itself refuted:** `git show 6312ad6:...qmm.hip |
 grep "Mrun == 977"` returns nothing (board source predates `d757a28`), and the `948ec28b` graded
@@ -325,31 +300,22 @@ successfully in all four processes.
 
 ## WHY WE ARE NOT MAKING PROGRESS
 
-The graded job has had its fast path deliberately switched off, and its worst candidate left
-switched on, since the R46 "measurement guard": for fourteen rounds every lane-head build printed
+The graded job has had its fast path deliberately switched off, and its worst candidate left switched on, since the R46 "measurement guard": for fourteen rounds every lane-head build printed
 `qmm:WMMA=125` at the graded shape instead of `pipe=125`, i.e. 536.834 ms against the board's
 155.2205 ms, and R58 and R59 made their round-ending decisions on that inflated denominator - R58
-killed the attention lever on it, R59 blamed a phantom build-environment drift for it. When the
-guard was finally reverted (R60) the wall came back to 208.85 ms, not to the control's 152.76 ms:
+killed the attention lever on it, R59 blamed a phantom build-environment drift for it. When the guard was finally reverted (R60) the wall came back to 208.85 ms, not to the control's 152.76 ms:
 the leftover 56.09 ms is the GQA edit still in the tree, since deleted (R62) without a measurement.
 
 The one round that produced a prefill figure at or above the minimum bar - R57's mistral face at
-308.9435 ms, which is 83.20% of the 4197.9 tok/s reference pin against an 80% floor, with the
-third process at 79.24% (inside the operator's own +-5% tolerance) - was filed UNRESOLVED with no
-board row because of a two-sided 3-SEM band and a percentage-free terminal, so the operator never
-saw a bar decision to make.
+308.9435 ms, which is 83.20% of the 4197.9 tok/s reference pin against an 80% floor, with the third process at 79.24% (inside the operator's own +-5% tolerance) - was filed UNRESOLVED with no board row because of a two-sided 3-SEM band and a percentage-free terminal, so the operator never saw a bar decision to make.
 
-Of fourteen rounds inside roughly two lane hours, about 200 seconds were card time and nine
-produced nothing the prefill bar could use, because they were designed as dtype, instrument and
-build-environment questions rather than as bar questions - and the phi4 bar figure has not been
-measured once on the 10-rep protocol the bar's own denominator requires.
+Of fourteen rounds inside roughly two lane hours, about 200 seconds were card time and nine produced nothing the prefill bar could use, because they were designed as dtype, instrument and build-environment questions rather than as bar questions - and the phi4 bar figure has not been measured once on the 10-rep protocol the bar's own denominator requires.
 
 ## THE CHEAPEST NEXT TEST
 
 R60 already ran the guard-revert test, so the cheap test has moved on. The tree now carries the
 unmeasured R62 GQA rollback, and the lane has not produced one 10-rep steady-n=9 phi4 figure
-since the guard went in. **Run ONE phi4-mini graded arm, 10 reps, on the current tree and read it
-against the frozen 155.2205 +- 5.45 ms denominator with the 10-rep steady window - no new
+since the guard went in. **Run ONE phi4-mini graded arm, 10 reps, on the current tree and read it against the frozen 155.2205 +- 5.45 ms denominator with the 10-rep steady window - no new
 protocol, no in-session control - and check the route counters print `pipe=125`/`hits=125`.**
 
 **The cheapest check that would have prevented the largest loss: assert the printed route at the
@@ -359,8 +325,7 @@ Mrun=977 means this build carries the R46 measurement guard, so no wall from it 
 gate1 already recorded `qmm:WMMA=125` matching between candidate and parent and called it a PASS),
 and it was available the whole time from R46 onward, re-checkable at 02:04Z (R58 gate1) and
 02:18Z (R59 board control, `hits=125` at 149 ms sitting next to the 536 ms guard build). It would
-have prevented R58 killing a lever on a 3.46x denominator, R59's 141 s of builds chasing an
-environment law, and fourteen rounds of wall bookkeeping on a build that cannot take the fast path.
+have prevented R58 killing a lever on a 3.46x denominator, R59's 141 s of builds chasing an environment law, and fourteen rounds of wall bookkeeping on a build that cannot take the fast path.
 
 Cost: ~30-60 s CPU build (R59's board builds took 28 s and 57 s per the stamps) plus ~22 s card
 (R55's identical arm stamped 22 s). Total ~22 s of card. It is required because both R59 and R60
@@ -369,25 +334,18 @@ ran their wall gates on 5-rep arms (steady n=4) against a 10-rep (steady n=9) de
 It is cheaper than everything it gates:
 - the parked R41 bisect and the GQA retest (R58 spent a build cycle and 92 s on a comparison that
   stays uninterpretable until this arm says where the clean wall is);
-- the R59 proposal to register an in-environment paired control - a gate/denominator change that
-  needs operator sign-off plus a protocol registration. If the 10-rep arm lands in band, the
-  "walls shift more than my band" premise dies for free and the gate stays where the operator left
-  it. Note R60's own board control printed 152.76 ms where R59's identical binary and identical
+- the R59 proposal to register an in-environment paired control - a gate/denominator change that needs operator sign-off plus a protocol registration. If the 10-rep arm lands in band, the
+  "walls shift more than my band" premise dies for free and the gate stays where the operator left it. Note R60's own board control printed 152.76 ms where R59's identical binary and identical
   5-rep protocol printed 148.67/149.27/149.90 ms: ~2% session-to-session scatter on top of the
   in-process ramp, which together cover the whole 4.1% "drift" without any environment law;
-- a second 117 MB allocation/instrument round, since the phi4 bar figure - not the mistral state
-  mystery - is the thing the minimum bar is waiting on.
+- a second 117 MB allocation/instrument round, since the phi4 bar figure - not the mistral state mystery - is the thing the minimum bar is waiting on.
 
 Second, and it costs zero card seconds: put the R57 mistral figure to the operator as a question
-("83.20% of the pin, 79.24% worst process, 219 evictions/rep churn state - is that a board row?"),
-because it is a bar decision, not a gatekeeper ruling.
+("83.20% of the pin, 79.24% worst process, 219 evictions/rep churn state - is that a board row?"), because it is a bar decision, not a gatekeeper ruling.
 
 ## OUT OF SCOPE / NOT RE-DERIVED (marked cannot-tell)
 
-Frozen anchor values (155.2205 ms, 101.8 ms phi4 reference, 4197.9 tok/s mistral pin, 5.454 ms band),
-the decode-leg battery provenance, and all pre-R52 medians were taken as given per the audit
-standing exclusions (audited in cope 4152/4153). R52-witness elapsed time is not stamped in the
-dirs I read - cannot tell. The R58 card-vs-build second split inside its 92 s total is
+Frozen anchor values (155.2205 ms, 101.8 ms phi4 reference, 4197.9 tok/s mistral pin, 5.454 ms band), the decode-leg battery provenance, and all pre-R52 medians were taken as given per the audit standing exclusions (audited in cope 4152/4153). R52-witness elapsed time is not stamped in the dirs I read - cannot tell. The R58 card-vs-build second split inside its 92 s total is
 stamp-ambiguous (build logs do not all carry DONE pairs) - cannot tell precisely; the card share
 is at most ~60 s. The identity/bandwidth class of the traced GPU was read from
 `1962780_agent_info.csv` (128 SIMDs, gfx12x) and no vendor spec sheet was consulted, so the
