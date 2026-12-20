@@ -16,6 +16,7 @@ TARGETS = [
     "p13-1218/r95-zero-card",
     "p13-1218/r96-control",
     "p13-1218/r97-matrix-parity",
+    "p13-1218/r99-matrix-clean-basis",
     "p13-1218/r72-pr",
 ]
 ACTIVE = re.compile(r"^([0-9a-f]{32})  (\./)?(.+)$")

@@ -8241,12 +8241,12 @@ d3c76a8ca2f21128dc6bcdd1399c7d40  ./p13-1218/r96-control/pre-r96/r94_analyze.py
 70cd0da2a6fdef56c1835ba64b6da26f  ./p13-1218/r96-control/pre-r96/r94_run.sh
 aa2f25d0bebb8f28657120a6df77ebb2  ./p13-1218/r96-control/pre-r96/terminal.md
 31ca7c1f96b9e2f14006194f8332650a  ./p13-1218/r96-control/terminal.md
-bbc1083796be61c686eb3f017b87c1d0  ./p13-1218/r96-r97-scope.json
+09bad1791e9ac69dfb7ec3088ebff005  ./p13-1218/r96-r97-scope.json
 6d513733f2bbb589ba464e9e201fc7cc  ./p13-1218/r97-matrix-parity/FILE-COUNT.txt
-381178d095662984cd9e0b3e6c006eda  ./p13-1218/r97-matrix-parity/MANIFEST.md
+048c93e11b3359c9a7474aa064ea0dd8  ./p13-1218/r97-matrix-parity/MANIFEST.md
 243d112e55efd2a61800b469f624c2bb  ./p13-1218/r97-matrix-parity/apply_corrections.py
 ba91b91cfd9a001dd4a03a0d2608cb6e  ./p13-1218/r97-matrix-parity/corrections.json
-f569e2206f557d2427c4466b4cba0e10  ./p13-1218/r97-matrix-parity/finalize_packet.py
+5cc412c9574ef269b971a0806bb44e4b  ./p13-1218/r97-matrix-parity/finalize_packet.py
 8d0ce04276b54fd20e0c32cc3c3464ba  ./p13-1218/r97-matrix-parity/pre-r97/GATE-CHANGELOG.md
 fb15bee9cf06d5e107770e652d12d7d7  ./p13-1218/r97-matrix-parity/pre-r97/kernel-table.json
 c050ed82379f1f344ca6a817904ba1b0  ./p13-1218/r97-matrix-parity/pre-r97/pr-body.md
@@ -8446,7 +8446,7 @@ ec2fc77ecc22b33c429284c971cd4e6b  ./neutrality-1218/EVIDENCE-MANIFEST.md
 fb0bb54d550ccc1a7a9ef816aa532c8d  ./p1-1218/EVIDENCE-MANIFEST.md
 f7c2e60995bde4049f4390b735cf7c0f  ./p13-1218/r95-zero-card/EVIDENCE-MANIFEST.md
 11b69f08fb7887da2548dd22dd5e2285  ./p13-1218/r96-control/EVIDENCE-MANIFEST.md
-d162c898bf260a968d0b59c5c22180bd  ./p13-1218/r97-matrix-parity/EVIDENCE-MANIFEST.md
+a028de2603089d23b52e9b6d24541e26  ./p13-1218/r97-matrix-parity/EVIDENCE-MANIFEST.md
 10c77a1f13bd3d790c1e81cc847ccb70  ./p1b-1218/EVIDENCE-MANIFEST.md
 5797efa60d332bd35c9ff59253b073e8  ./p1c-1218/EVIDENCE-MANIFEST.md
 970ca4f5c12f2ecb40b2306f867adadc  ./p1conf-1218/EVIDENCE-MANIFEST.md
@@ -8461,3 +8461,10 @@ c728737011a14cd21a1a65b7a65bd7a7  ./p3g-1218/EVIDENCE-MANIFEST.md
 039a9b541f292510e449b8b767df204f  ./p3j-1218/EVIDENCE-MANIFEST.md
 50de5e603efdf7c0194dd8c29e1d17c7  ./p3k-1218/EVIDENCE-MANIFEST.md
 332902941d9872ec1848cfbd029175f4  ./p4-1218/EVIDENCE-MANIFEST.md
+
+a4bc6552c43a14b49d3acda4537397d1  ./p13-1218/r99-matrix-clean-basis/EVIDENCE-MANIFEST.md
+8a929ab730da1fb8710f9664fd8ac83c  ./p13-1218/r99-matrix-clean-basis/FILE-COUNT.txt
+b02c7f166b067114534bad8cf6c138c6  ./p13-1218/r99-matrix-clean-basis/MANIFEST.md
+a46ab59f9fda6062eeda4afe2dc65796  ./p13-1218/r99-matrix-clean-basis/r99-analysis.json
+dbc5fccd3996ecc8045adbe8bf580c77  ./p13-1218/r99-matrix-clean-basis/r99_analyze.py
+729607704ff95988052d702d76e83b65  ./p13-1218/r99-matrix-clean-basis/terminal.md

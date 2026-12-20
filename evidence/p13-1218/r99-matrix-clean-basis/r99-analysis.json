@@ -1,0 +1,956 @@
+{
+  "bit_exactness_plan": "Use a same-session unchanged-code control and require identical token streams and logits digests before any speed sentence; preserve BF16 inputs, accumulation, and rounding. Any output move is C13 and voids the gain.",
+  "candidate": {
+    "assumption": "The wall figures are serialized, prediction-only arithmetic; no candidate build or wall measurement exists.",
+    "cloudy_attributed_matrix_after_ms_per_pass": 61.15557877777778,
+    "cloudy_attributed_residual_vs_clean_reference_ms_per_pass": 0.4714034444444337,
+    "gate_ms": 127.223153,
+    "gross_removed_ms_per_pass": 6.307221888888889,
+    "inclusive_matrix_staging_after_ms_per_pass": 67.49486744444444,
+    "inclusive_matrix_staging_before_ms_per_pass": 73.77002255555556,
+    "inclusive_residual_ms_per_pass": 6.185720999999984,
+    "mechanism": "Fuse the four dominant FIX staging families into their matrix consumers by reading the existing strided BF16 source directly; retain the same values, dtypes, and accumulation order.",
+    "name": "layout-fused staging path",
+    "net_copies_staging_gap_ms_per_pass": 5.7143175555555565,
+    "reference_copies_staging_ms_per_pass": 0.6249711111111113,
+    "reference_inclusive_matrix_staging_ms_per_pass": 61.30914644444445,
+    "remaining_fix_copies_staging_ms_per_pass": 0.032066777777778555,
+    "required_reduction_ms": 27.557733000000013,
+    "selected_aliases": [
+      "copies_copy_g_byval",
+      "copies_copy_gg_byval",
+      "copies_copy_s",
+      "copies_slice_update"
+    ],
+    "selected_launches_per_pass": 285.0,
+    "wall_after_gross_removal_ms": 148.47366411111113,
+    "wall_after_net_gap_removal_ms": 149.06656844444444,
+    "wall_before_ms": 154.780886,
+    "wall_residual_to_gate_gross_ms": 21.250511111111138,
+    "wall_residual_to_gate_net_ms": 21.843415444444446
+  },
+  "cheapest_test": {
+    "build_started": false,
+    "derivation": "179 s build plus 22 s paired run equals 201 s, rounded up to 240 s; bit-exact control is first.",
+    "ordered_build_test_card_minutes": 4,
+    "paper_card_minutes": 0
+  },
+  "checks": {
+    "attention_parked": true,
+    "clean_pass_count": 9,
+    "fix_matrix_launches_per_pass": 125,
+    "fix_prefill_rows_per_pass": 666,
+    "no_build": true,
+    "no_card": true,
+    "reference_matrix_launches_per_pass": 252,
+    "reference_prefill_rows_per_pass": 1143,
+    "shared_exact_kernel_count": 1
+  },
+  "class_pairs": [
+    {
+      "class": "matrix",
+      "fix_gpu_ms_per_pass": 67.46280066666667,
+      "fix_launches_per_pass": 125.0,
+      "fix_minus_reference_ms_per_pass": 6.7786253333333235,
+      "fix_slower": true,
+      "rate_pair_using_supplied_work": {
+        "fix_tflop_s": 90.83986937156607,
+        "reference_over_fix_rate_ratio": 1.1117033443414015,
+        "reference_tflop_s": 100.98698657990606,
+        "supplied_tflop_per_pass": 6.128312
+      },
+      "reference_gpu_ms_per_pass": 60.68417533333334,
+      "reference_launches_per_pass": 252.0
+    },
+    {
+      "class": "weight_unpack_dequant",
+      "fix_gpu_ms_per_pass": 0.03307566666666667,
+      "fix_launches_per_pass": 1.0,
+      "fix_minus_reference_ms_per_pass": -2.8585108888888895,
+      "fix_slower": false,
+      "reference_gpu_ms_per_pass": 2.891586555555556,
+      "reference_launches_per_pass": 252.0
+    },
+    {
+      "class": "copies_staging",
+      "fix_gpu_ms_per_pass": 6.3392886666666675,
+      "fix_launches_per_pass": 290.0,
+      "fix_minus_reference_ms_per_pass": 5.7143175555555565,
+      "fix_slower": true,
+      "reference_gpu_ms_per_pass": 0.6249711111111113,
+      "reference_launches_per_pass": 71.0
+    },
+    {
+      "class": "normalisation_rope_small",
+      "fix_gpu_ms_per_pass": 5.713485111111112,
+      "fix_launches_per_pass": 219.0,
+      "fix_minus_reference_ms_per_pass": -5.77320366666666,
+      "fix_slower": false,
+      "reference_gpu_ms_per_pass": 11.486688777777772,
+      "reference_launches_per_pass": 504.0
+    }
+  ],
+  "classes": {
+    "fix": {
+      "attention_parked": {
+        "class": "attention_parked",
+        "gpu_ms_per_pass": 42.82664688888889,
+        "gpu_ms_total": 385.439822,
+        "launches_per_pass": 31.0,
+        "launches_total": 279,
+        "median_gpu_ms_per_pass": 38.220797999999995,
+        "median_launches_per_pass": 31
+      },
+      "copies_staging": {
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 6.3392886666666675,
+        "gpu_ms_total": 57.05359800000001,
+        "launches_per_pass": 290.0,
+        "launches_total": 2610,
+        "median_gpu_ms_per_pass": 6.324989999999996,
+        "median_launches_per_pass": 290
+      },
+      "matrix": {
+        "class": "matrix",
+        "gpu_ms_per_pass": 67.46280066666667,
+        "gpu_ms_total": 607.165206,
+        "launches_per_pass": 125.0,
+        "launches_total": 1125,
+        "median_gpu_ms_per_pass": 66.54124100000003,
+        "median_launches_per_pass": 125
+      },
+      "normalisation_rope_small": {
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 5.713485111111112,
+        "gpu_ms_total": 51.421366000000006,
+        "launches_per_pass": 219.0,
+        "launches_total": 1971,
+        "median_gpu_ms_per_pass": 5.701948999999997,
+        "median_launches_per_pass": 219
+      },
+      "weight_unpack_dequant": {
+        "class": "weight_unpack_dequant",
+        "gpu_ms_per_pass": 0.03307566666666667,
+        "gpu_ms_total": 0.29768100000000003,
+        "launches_per_pass": 1.0,
+        "launches_total": 9,
+        "median_gpu_ms_per_pass": 0.03296,
+        "median_launches_per_pass": 1
+      }
+    },
+    "reference": {
+      "attention_parked": {
+        "class": "attention_parked",
+        "gpu_ms_per_pass": 9.413507888888887,
+        "gpu_ms_total": 84.72157099999998,
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 9.445884,
+        "median_launches_per_pass": 64
+      },
+      "copies_staging": {
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.6249711111111113,
+        "gpu_ms_total": 5.624740000000001,
+        "launches_per_pass": 71.0,
+        "launches_total": 639,
+        "median_gpu_ms_per_pass": 0.630523,
+        "median_launches_per_pass": 71
+      },
+      "matrix": {
+        "class": "matrix",
+        "gpu_ms_per_pass": 60.68417533333334,
+        "gpu_ms_total": 546.1575780000001,
+        "launches_per_pass": 252.0,
+        "launches_total": 2268,
+        "median_gpu_ms_per_pass": 60.90728200000004,
+        "median_launches_per_pass": 252
+      },
+      "normalisation_rope_small": {
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 11.486688777777772,
+        "gpu_ms_total": 103.38019899999995,
+        "launches_per_pass": 504.0,
+        "launches_total": 4536,
+        "median_gpu_ms_per_pass": 11.554973000000004,
+        "median_launches_per_pass": 504
+      },
+      "weight_unpack_dequant": {
+        "class": "weight_unpack_dequant",
+        "gpu_ms_per_pass": 2.891586555555556,
+        "gpu_ms_total": 26.024279000000003,
+        "launches_per_pass": 252.0,
+        "launches_total": 2268,
+        "median_gpu_ms_per_pass": 2.897934000000002,
+        "median_launches_per_pass": 252
+      }
+    }
+  },
+  "clean_basis": {
+    "divisor": 9,
+    "divisor_derivation": "Count the nine selected record windows with a complete prefill boundary and the expected matrix launch count on each side.",
+    "fix_boundary": "Largest inter-kernel gap; every selected pass has 666 prefill rows and 125 matrix launches.",
+    "passes": {
+      "fix": [
+        {
+          "boundary_gap_ms": 10.513024,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1228,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 1
+        },
+        {
+          "boundary_gap_ms": 5.824704,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1222,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 2
+        },
+        {
+          "boundary_gap_ms": 9.785701,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1228,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 3
+        },
+        {
+          "boundary_gap_ms": 5.278982,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1228,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 4
+        },
+        {
+          "boundary_gap_ms": 6.748668,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1218,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 5
+        },
+        {
+          "boundary_gap_ms": 10.046362,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1228,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 6
+        },
+        {
+          "boundary_gap_ms": 5.250902,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1222,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 7
+        },
+        {
+          "boundary_gap_ms": 10.206563,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1228,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 8
+        },
+        {
+          "boundary_gap_ms": 5.306462,
+          "boundary_method": "largest_inter_kernel_gap",
+          "decode_rows_excluded": 1222,
+          "matrix_launches": 125,
+          "prefill_rows": 666,
+          "record_id": 9
+        }
+      ],
+      "reference": [
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 1
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 2
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 3
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 4
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 5
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 6
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 7
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 8
+        },
+        {
+          "boundary_gap_ms": null,
+          "boundary_method": "first_decode_marker",
+          "decode_rows_excluded": 12,
+          "matrix_launches": 252,
+          "prefill_rows": 1143,
+          "record_id": 9
+        }
+      ]
+    },
+    "reference_boundary": "First k_get_rows_float decode marker; every selected pass has 1143 prefill rows and 252 matrix launches.",
+    "reference_timestamp_offset_ns": 1796278342890111012,
+    "selection": "Nine non-cold, non-warmup complete prefill passes per leg; output-gate rows outside the selected record windows are excluded."
+  },
+  "exact_kernels": {
+    "fix": [
+      {
+        "alias": "attention_wmma",
+        "class": "attention_parked",
+        "gpu_ms_per_pass": 42.82664688888889,
+        "gpu_ms_total": 385.439822,
+        "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+        "launches_per_pass": 31.0,
+        "launches_total": 279,
+        "median_gpu_ms_per_pass": 38.220797999999995,
+        "median_launches_per_pass": 31
+      },
+      {
+        "alias": "copies_rocclr_copy_buffer",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.015733333333333335,
+        "gpu_ms_total": 0.1416,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches_per_pass": 2.0,
+        "launches_total": 18,
+        "median_gpu_ms_per_pass": 0.01452,
+        "median_launches_per_pass": 2
+      },
+      {
+        "alias": "copies_copy_g_byval",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 4.159382111111111,
+        "gpu_ms_total": 37.434439000000005,
+        "kernel_name": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+        "launches_per_pass": 94.0,
+        "launches_total": 846,
+        "median_gpu_ms_per_pass": 4.145499000000001,
+        "median_launches_per_pass": 94
+      },
+      {
+        "alias": "copies_copy_gg_byval",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 1.2172984444444443,
+        "gpu_ms_total": 10.955686,
+        "kernel_name": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 1.2096060000000002,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "copies_copy_s",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.23516544444444445,
+        "gpu_ms_total": 2.116489,
+        "kernel_name": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 0.23324,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "copies_gather_rows_bf16",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.008795555555555556,
+        "gpu_ms_total": 0.07916000000000001,
+        "kernel_name": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+        "launches_per_pass": 2.0,
+        "launches_total": 18,
+        "median_gpu_ms_per_pass": 0.008320000000000001,
+        "median_launches_per_pass": 2
+      },
+      {
+        "alias": "copies_gather_rows_u32",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.007537888888888889,
+        "gpu_ms_total": 0.067841,
+        "kernel_name": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+        "launches_per_pass": 1.0,
+        "launches_total": 9,
+        "median_gpu_ms_per_pass": 0.0064,
+        "median_launches_per_pass": 1
+      },
+      {
+        "alias": "copies_slice_update",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.6953758888888888,
+        "gpu_ms_total": 6.258382999999999,
+        "kernel_name": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+        "launches_per_pass": 63.0,
+        "launches_total": 567,
+        "median_gpu_ms_per_pass": 0.6942829999999999,
+        "median_launches_per_pass": 63
+      },
+      {
+        "alias": "matrix_cijk",
+        "class": "matrix",
+        "gpu_ms_per_pass": 67.46280066666667,
+        "gpu_ms_total": 607.165206,
+        "kernel_name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "launches_per_pass": 125.0,
+        "launches_total": 1125,
+        "median_gpu_ms_per_pass": 66.54124100000003,
+        "median_launches_per_pass": 125
+      },
+      {
+        "alias": "small_fused_sigmoid_multiply",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 2.4302246666666667,
+        "gpu_ms_total": 21.872022,
+        "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+        "launches_per_pass": 31.0,
+        "launches_total": 279,
+        "median_gpu_ms_per_pass": 2.4237279999999997,
+        "median_launches_per_pass": 31
+      },
+      {
+        "alias": "small_binary_add",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 1.2612637777777778,
+        "gpu_ms_total": 11.351374,
+        "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches_per_pass": 62.0,
+        "launches_total": 558,
+        "median_gpu_ms_per_pass": 1.2586840000000001,
+        "median_launches_per_pass": 62
+      },
+      {
+        "alias": "normalisation_rms_norm",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 1.4868517777777777,
+        "gpu_ms_total": 13.381666,
+        "kernel_name": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+        "launches_per_pass": 63.0,
+        "launches_total": 567,
+        "median_gpu_ms_per_pass": 1.4814429999999996,
+        "median_launches_per_pass": 63
+      },
+      {
+        "alias": "rope_freqs",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 0.535144888888889,
+        "gpu_ms_total": 4.816304000000001,
+        "kernel_name": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+        "launches_per_pass": 63.0,
+        "launches_total": 567,
+        "median_gpu_ms_per_pass": 0.5334420000000002,
+        "median_launches_per_pass": 63
+      },
+      {
+        "alias": "weight_affine_dequantize_packed",
+        "class": "weight_unpack_dequant",
+        "gpu_ms_per_pass": 0.03307566666666667,
+        "gpu_ms_total": 0.29768100000000003,
+        "kernel_name": "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)",
+        "launches_per_pass": 1.0,
+        "launches_total": 9,
+        "median_gpu_ms_per_pass": 0.03296,
+        "median_launches_per_pass": 1
+      }
+    ],
+    "reference": [
+      {
+        "alias": "attention_flash_ext",
+        "class": "attention_parked",
+        "gpu_ms_per_pass": 9.413507888888887,
+        "gpu_ms_total": 84.72157099999998,
+        "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 9.445884,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "copies_rocclr_copy_buffer",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.016560000000000002,
+        "gpu_ms_total": 0.14904,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches_per_pass": 7.0,
+        "launches_total": 63,
+        "median_gpu_ms_per_pass": 0.016200000000000003,
+        "median_launches_per_pass": 7
+      },
+      {
+        "alias": "copies_k_set_rows",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.6084111111111112,
+        "gpu_ms_total": 5.475700000000001,
+        "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 0.613963,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "matrix_mul_mat_q",
+        "class": "matrix",
+        "gpu_ms_per_pass": 60.68417533333334,
+        "gpu_ms_total": 546.1575780000001,
+        "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+        "launches_per_pass": 252.0,
+        "launches_total": 2268,
+        "median_gpu_ms_per_pass": 60.90728200000004,
+        "median_launches_per_pass": 252
+      },
+      {
+        "alias": "small_k_bin_bcast",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 2.2594874444444444,
+        "gpu_ms_total": 20.335387,
+        "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+        "launches_per_pass": 124.0,
+        "launches_total": 1116,
+        "median_gpu_ms_per_pass": 2.266496,
+        "median_launches_per_pass": 124
+      },
+      {
+        "alias": "normalisation_rms_norm_f32",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 1.2987657777777775,
+        "gpu_ms_total": 11.688891999999997,
+        "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+        "launches_per_pass": 126.0,
+        "launches_total": 1134,
+        "median_gpu_ms_per_pass": 1.2988830000000002,
+        "median_launches_per_pass": 126
+      },
+      {
+        "alias": "rope_neox_half",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 1.0617299999999998,
+        "gpu_ms_total": 9.55557,
+        "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 1.0721680000000002,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "rope_neox_f32",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 2.889806444444445,
+        "gpu_ms_total": 26.008258000000005,
+        "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 2.9208269999999987,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "small_scale_f32",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 0.8463495555555555,
+        "gpu_ms_total": 7.617145999999999,
+        "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "launches_per_pass": 64.0,
+        "launches_total": 576,
+        "median_gpu_ms_per_pass": 0.852642,
+        "median_launches_per_pass": 64
+      },
+      {
+        "alias": "small_unary_gated",
+        "class": "normalisation_rope_small",
+        "gpu_ms_per_pass": 3.1305495555555556,
+        "gpu_ms_total": 28.174946,
+        "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+        "launches_per_pass": 62.0,
+        "launches_total": 558,
+        "median_gpu_ms_per_pass": 3.1405760000000007,
+        "median_launches_per_pass": 62
+      },
+      {
+        "alias": "weight_quantize_mmq_q8_1",
+        "class": "weight_unpack_dequant",
+        "gpu_ms_per_pass": 2.891586555555556,
+        "gpu_ms_total": 26.024279000000003,
+        "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+        "launches_per_pass": 252.0,
+        "launches_total": 2268,
+        "median_gpu_ms_per_pass": 2.897934000000002,
+        "median_launches_per_pass": 252
+      }
+    ]
+  },
+  "first_line": "CLEAN BASIS: FIX weight unpack/dequant is NOT ~4.7 ms/pass; it is 0.033076 ms/pass versus REFERENCE quantize 2.891587 ms/pass, so the named suspect is broken.",
+  "fix_absent_exact": [
+    {
+      "alias": "attention_flash_ext",
+      "class": "attention_parked",
+      "gpu_ms_per_pass": 9.413507888888887,
+      "gpu_ms_total": 84.72157099999998,
+      "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 9.445884,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "copies_k_set_rows",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 0.6084111111111112,
+      "gpu_ms_total": 5.475700000000001,
+      "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 0.613963,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "matrix_mul_mat_q",
+      "class": "matrix",
+      "gpu_ms_per_pass": 60.68417533333334,
+      "gpu_ms_total": 546.1575780000001,
+      "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+      "launches_per_pass": 252.0,
+      "launches_total": 2268,
+      "median_gpu_ms_per_pass": 60.90728200000004,
+      "median_launches_per_pass": 252
+    },
+    {
+      "alias": "small_k_bin_bcast",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 2.2594874444444444,
+      "gpu_ms_total": 20.335387,
+      "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+      "launches_per_pass": 124.0,
+      "launches_total": 1116,
+      "median_gpu_ms_per_pass": 2.266496,
+      "median_launches_per_pass": 124
+    },
+    {
+      "alias": "normalisation_rms_norm_f32",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 1.2987657777777775,
+      "gpu_ms_total": 11.688891999999997,
+      "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+      "launches_per_pass": 126.0,
+      "launches_total": 1134,
+      "median_gpu_ms_per_pass": 1.2988830000000002,
+      "median_launches_per_pass": 126
+    },
+    {
+      "alias": "rope_neox_half",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 1.0617299999999998,
+      "gpu_ms_total": 9.55557,
+      "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 1.0721680000000002,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "rope_neox_f32",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 2.889806444444445,
+      "gpu_ms_total": 26.008258000000005,
+      "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 2.9208269999999987,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "small_scale_f32",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 0.8463495555555555,
+      "gpu_ms_total": 7.617145999999999,
+      "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 0.852642,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "small_unary_gated",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 3.1305495555555556,
+      "gpu_ms_total": 28.174946,
+      "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+      "launches_per_pass": 62.0,
+      "launches_total": 558,
+      "median_gpu_ms_per_pass": 3.1405760000000007,
+      "median_launches_per_pass": 62
+    },
+    {
+      "alias": "weight_quantize_mmq_q8_1",
+      "class": "weight_unpack_dequant",
+      "gpu_ms_per_pass": 2.891586555555556,
+      "gpu_ms_total": 26.024279000000003,
+      "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+      "launches_per_pass": 252.0,
+      "launches_total": 2268,
+      "median_gpu_ms_per_pass": 2.897934000000002,
+      "median_launches_per_pass": 252
+    }
+  ],
+  "parked_attention": {
+    "fix": {
+      "class": "attention_parked",
+      "gpu_ms_per_pass": 42.82664688888889,
+      "gpu_ms_total": 385.439822,
+      "launches_per_pass": 31.0,
+      "launches_total": 279,
+      "median_gpu_ms_per_pass": 38.220797999999995,
+      "median_launches_per_pass": 31
+    },
+    "reference": {
+      "class": "attention_parked",
+      "gpu_ms_per_pass": 9.413507888888887,
+      "gpu_ms_total": 84.72157099999998,
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 9.445884,
+      "median_launches_per_pass": 64
+    }
+  },
+  "reference_absent_exact": [
+    {
+      "alias": "attention_wmma",
+      "class": "attention_parked",
+      "gpu_ms_per_pass": 42.82664688888889,
+      "gpu_ms_total": 385.439822,
+      "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+      "launches_per_pass": 31.0,
+      "launches_total": 279,
+      "median_gpu_ms_per_pass": 38.220797999999995,
+      "median_launches_per_pass": 31
+    },
+    {
+      "alias": "copies_copy_g_byval",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 4.159382111111111,
+      "gpu_ms_total": 37.434439000000005,
+      "kernel_name": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launches_per_pass": 94.0,
+      "launches_total": 846,
+      "median_gpu_ms_per_pass": 4.145499000000001,
+      "median_launches_per_pass": 94
+    },
+    {
+      "alias": "copies_copy_gg_byval",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 1.2172984444444443,
+      "gpu_ms_total": 10.955686,
+      "kernel_name": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 1.2096060000000002,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "copies_copy_s",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 0.23516544444444445,
+      "gpu_ms_total": 2.116489,
+      "kernel_name": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 64.0,
+      "launches_total": 576,
+      "median_gpu_ms_per_pass": 0.23324,
+      "median_launches_per_pass": 64
+    },
+    {
+      "alias": "copies_gather_rows_bf16",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 0.008795555555555556,
+      "gpu_ms_total": 0.07916000000000001,
+      "kernel_name": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+      "launches_per_pass": 2.0,
+      "launches_total": 18,
+      "median_gpu_ms_per_pass": 0.008320000000000001,
+      "median_launches_per_pass": 2
+    },
+    {
+      "alias": "copies_gather_rows_u32",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 0.007537888888888889,
+      "gpu_ms_total": 0.067841,
+      "kernel_name": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+      "launches_per_pass": 1.0,
+      "launches_total": 9,
+      "median_gpu_ms_per_pass": 0.0064,
+      "median_launches_per_pass": 1
+    },
+    {
+      "alias": "copies_slice_update",
+      "class": "copies_staging",
+      "gpu_ms_per_pass": 0.6953758888888888,
+      "gpu_ms_total": 6.258382999999999,
+      "kernel_name": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+      "launches_per_pass": 63.0,
+      "launches_total": 567,
+      "median_gpu_ms_per_pass": 0.6942829999999999,
+      "median_launches_per_pass": 63
+    },
+    {
+      "alias": "matrix_cijk",
+      "class": "matrix",
+      "gpu_ms_per_pass": 67.46280066666667,
+      "gpu_ms_total": 607.165206,
+      "kernel_name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+      "launches_per_pass": 125.0,
+      "launches_total": 1125,
+      "median_gpu_ms_per_pass": 66.54124100000003,
+      "median_launches_per_pass": 125
+    },
+    {
+      "alias": "small_fused_sigmoid_multiply",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 2.4302246666666667,
+      "gpu_ms_total": 21.872022,
+      "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+      "launches_per_pass": 31.0,
+      "launches_total": 279,
+      "median_gpu_ms_per_pass": 2.4237279999999997,
+      "median_launches_per_pass": 31
+    },
+    {
+      "alias": "small_binary_add",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 1.2612637777777778,
+      "gpu_ms_total": 11.351374,
+      "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 62.0,
+      "launches_total": 558,
+      "median_gpu_ms_per_pass": 1.2586840000000001,
+      "median_launches_per_pass": 62
+    },
+    {
+      "alias": "normalisation_rms_norm",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 1.4868517777777777,
+      "gpu_ms_total": 13.381666,
+      "kernel_name": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+      "launches_per_pass": 63.0,
+      "launches_total": 567,
+      "median_gpu_ms_per_pass": 1.4814429999999996,
+      "median_launches_per_pass": 63
+    },
+    {
+      "alias": "rope_freqs",
+      "class": "normalisation_rope_small",
+      "gpu_ms_per_pass": 0.535144888888889,
+      "gpu_ms_total": 4.816304000000001,
+      "kernel_name": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+      "launches_per_pass": 63.0,
+      "launches_total": 567,
+      "median_gpu_ms_per_pass": 0.5334420000000002,
+      "median_launches_per_pass": 63
+    },
+    {
+      "alias": "weight_affine_dequantize_packed",
+      "class": "weight_unpack_dequant",
+      "gpu_ms_per_pass": 0.03307566666666667,
+      "gpu_ms_total": 0.29768100000000003,
+      "kernel_name": "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)",
+      "launches_per_pass": 1.0,
+      "launches_total": 9,
+      "median_gpu_ms_per_pass": 0.03296,
+      "median_launches_per_pass": 1
+    }
+  ],
+  "shared_exact_kernels": [
+    {
+      "alias": "copies_rocclr_copy_buffer",
+      "class": "copies_staging",
+      "fix": {
+        "alias": "copies_rocclr_copy_buffer",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.015733333333333335,
+        "gpu_ms_total": 0.1416,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches_per_pass": 2.0,
+        "launches_total": 18,
+        "median_gpu_ms_per_pass": 0.01452,
+        "median_launches_per_pass": 2
+      },
+      "fix_ms_per_launch": 0.007866666666666668,
+      "kernel_name": "__amd_rocclr_copyBuffer",
+      "reference": {
+        "alias": "copies_rocclr_copy_buffer",
+        "class": "copies_staging",
+        "gpu_ms_per_pass": 0.016560000000000002,
+        "gpu_ms_total": 0.14904,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches_per_pass": 7.0,
+        "launches_total": 63,
+        "median_gpu_ms_per_pass": 0.016200000000000003,
+        "median_launches_per_pass": 7
+      },
+      "reference_ms_per_launch": 0.002365714285714286
+    }
+  ],
+  "source": {
+    "fix_records": "evidence/p13-1218/r87-attempt1/raw/fix-profiled/phi4-mini-unprofiled.json",
+    "fix_trace": "evidence/p13-1218/r87-attempt1/trace-fix/gpu/2082501_kernel_trace.csv",
+    "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
+    "gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "profiler_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "record_sha256": {
+      "fix": "e6336e92e8e4e0c847c61a6df805ce4427cbdce193ec9b1d7326c45343cd00ef",
+      "reference": "27ba645d98519ce6ea333f198d43ffcfadb5e25621e8803f8c626d2a36d76dd4"
+    },
+    "reference_records": "evidence/p13-1218/r87-attempt1/raw/reference-profiled.json",
+    "reference_server_md5": "3c1f5c632b780f3ec521526ed8a96f6b",
+    "reference_trace": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv",
+    "trace_sha256": {
+      "fix": "4e12e930734bed1e02c1a2ab6e31f45c0b4712753c7353f5267ae68efa9a8bfc",
+      "reference": "984b305d7011639cdb0c87c73bbedbb72f3562c81beaf84b3976375a5f37d899"
+    }
+  },
+  "status": "R99_ZERO_CARD_CLEAN_BASIS"
+}
