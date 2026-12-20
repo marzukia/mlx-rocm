@@ -401,7 +401,7 @@ __global__ void __launch_bounds__(256)
     wave_need = wave_need || __shfl_xor(wave_need, 16);
     if (lane == 0)
       flag_sh[wave] = wave_need ? 1 : 0;
-    __syncthreads();
+    __threadfence(); rocwmma::synchronize_workgroup();
     pend(3);
     pbegin();
     const bool do_rescale =
