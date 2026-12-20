@@ -925,7 +925,7 @@ a354e1459ed93041e8ee8417df06b0f6  ./p13-1218/r32a1/round3.json
 0cdc2aa4db29ff71756a00200da1e37a  ./p13-1218/r32a1/terminal.md
 d39fd5c08926eadf766eeba3544a07bb  ./p13-1218/r32a1/warmup.json
 # P13.2b final wave terminal
-c368ee5306c5c4bb663ce62129bb24f5  ./p13-1218/wave-terminal.md
+17461711ce4ccdff6c9dc3ae3a0e421e  ./p13-1218/wave-terminal.md
 # P13.2b R36A pre-registration
 03dc760e06f4db79a9b48151aa6314aa  ./p13-1218/briefs/r36a.md
 # P13.2b R37 pre-registration
@@ -2172,3 +2172,36 @@ d2902303d1a948072eed0cda2273c47c  ./p13-1218/r58-gqa/scripts/r58_prefill_probe.p
 ae3a7757ca79871311580ca42016fad6  ./p13-1218/r58-gqa/scripts/r58_wall_probe_base.py
 596492e0bb4552eda8a25757875687cd  ./p13-1218/r58-gqa/terminal.md
 95469c8c23235893c0d1f44d90d4b8e5  ./p13-1218/r58-pre-registered.md
+b124742a669cbdbd4b1cc60ea05ec7ee  ./p13-1218/r59-board-control/EVIDENCE-MANIFEST.md
+70422f7ff804a46d9b03d302d94dec5d  ./p13-1218/r59-board-control/MANIFEST.md
+af59d0549da2c888ad874698ea14ee88  ./p13-1218/r59-board-control/analysis.json
+139456435a1f0a793d6064a41df4ad82  ./p13-1218/r59-board-control/board-build/build.log
+8540474f3834ef66135b587c64b85df8  ./p13-1218/r59-board-control/board-build-r20/build.log
+468b79931bdc06cf70038f70b22b80d8  ./p13-1218/r59-board-control/board-build-r20-date/build.log
+836d502017b9d38142e103b4e4582772  ./p13-1218/r59-board-control/board-build-r20-date2/build.log
+897316929176464ebc9ad085f31e7284  ./p13-1218/r59-board-control/board-run/rc
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r59-board-control/board-run/run.log
+205356775d164e78e2c572d57266904f  ./p13-1218/r59-board-control/board-run/session.log
+36a13314abeee58c72c22e448ef1ad5b  ./p13-1218/r59-board-control/board-run-final/analysis.json
+b1db8dc3b2ca0f0a8c2913732363cb9a  ./p13-1218/r59-board-control/board-run-final/raw/phi4-mini-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r59-board-control/board-run-final/rc
+f6263683cabf36ec8b7f33571f70c7ff  ./p13-1218/r59-board-control/board-run-final/run.log
+638fae3edf613c51e513f7a015c5876f  ./p13-1218/r59-board-control/board-run-final/session.log
+264bd7e90ecddcc3a81b7924a3995826  ./p13-1218/r59-board-control/board-run-final2/analysis.json
+f390bfdc3c00a4565fb1e46556ba30ba  ./p13-1218/r59-board-control/board-run-final2/raw/phi4-mini-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r59-board-control/board-run-final2/rc
+fa0c744de454caf7a753bebc5d7b8381  ./p13-1218/r59-board-control/board-run-final2/run.log
+695caa81a5349ef821f6038e3e1ae65b  ./p13-1218/r59-board-control/board-run-final2/session.log
+d9d1cfd9f395df9c25649796d66dccb8  ./p13-1218/r59-board-control/board-run2/analysis.json
+ae724bb0950fb99317ed8978f576d57a  ./p13-1218/r59-board-control/board-run2/raw/phi4-mini-unprofiled.json
+897316929176464ebc9ad085f31e7284  ./p13-1218/r59-board-control/board-run2/rc
+3cdd2c356126f6fb683291895db3199c  ./p13-1218/r59-board-control/board-run2/run.log
+1a342d9a6c0c23eb025caff25a95d275  ./p13-1218/r59-board-control/board-run2/session.log
+03d9b0b1daf2a5a2782de16ff8a8f496  ./p13-1218/r59-board-control/configure-diff.txt
+d58febb2ed7c7a4e9ed71c47a5d620ec  ./p13-1218/r59-board-control/provenance.json
+d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r59-board-control/r59_wall_probe.py
+db9b142e362c04eb83d91a7e9636a274  ./p13-1218/r59-board-control/r59_wall_probe2.py
+8c8a514439ff5def8c58d999fabbe8c4  ./p13-1218/r59-board-control/r59_wall_probe_final.py
+9927494124b7e7b7397541b48df002d4  ./p13-1218/r59-board-control/sitecustomize.py
+74e870ae0a77f92af818f7f00dd13363  ./p13-1218/r59-board-control/terminal.md
+5adf5f08acde1c7d598906eafd27a426  ./p13-1218/r59-qmm-code-read.md

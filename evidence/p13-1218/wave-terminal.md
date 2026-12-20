@@ -275,3 +275,11 @@
 - Gate 1 passed against a same-probe parent-lane control built from `dd5a748`: token IDs, stream SHA `adc48af7fc0a03dc`, logits SHA `f245f7d8b56fa1da36dc8c99e319b5d2d52d82a8707c3d5f3984fdb497ad3222`, shape, and path counts match.
 - Gate 2 failed: R58 steady n=9 median `581.2098500318825 ms`; parent control `536.8342828005552 ms`; accepted reference `155.2205 ms`; required drop `16.35 ms`; R58 drop `-425.9893500318825 ms`.
 - The grouped path uses disclosed BM=16, BN=64, D=128, existing dtypes, and existing per-row WMMA accumulation order. Gates 3 and 4 were not run. No board row, speed claim, PR, answer-key change, or merge. Bank: `evidence/p13-1218/r58-gqa`.
+
+
+## R59 board-source control
+
+- The free qmm read at `d988093` names the early `Mrun == 977` WMMA guard at `mlx/backend/rocm/quantized/qmm.hip:3849-3850` as the route blocker and records the counter prediction.
+- The first board build failed the required MD5 gate. A date-corrected board build reproduced `7f741814096164ab1883328c11882965` exactly; configure flags are identical and the generated wheel-date difference is recorded in `configure-diff.txt`.
+- Both exact-MD5 five-rep runs fail the wall gate: medians `149.26792599726468 ms` and `148.6712759360671 ms` versus `155.2205 ms +/- 5.45 ms`. Hits, inserts, dcache stats, and stream SHA are present and valid.
+- Status: `BUILD_ENVIRONMENT_DRIFT`. The R41 bisect and GQA retest are not run. No PR, answer-key change, or merge. Bank: `evidence/p13-1218/r59-board-control`.

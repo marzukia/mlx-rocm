@@ -1,0 +1,14 @@
+CONFIGURE-LINE COMPARISON
+
+Accepted board build: source 6312ad6caa61cd0ac3103a50b44f91c49a9c48e5; library MD5 7f741814096164ab1883328c11882965; wheel 0.32.3.dev20261219+6312ad6c.
+R59 first control: same source; library MD5 31ee9f063832365393e1cf2a16c02750; wheel 0.32.3.dev20261220+6312ad6c.
+R59 board-worktree retry: same source; library MD5 3b2c301780244fc97f7e5367fb62a5a5; wheel 0.32.3.dev20261220+6312ad6c.
+R59 date-corrected build: same source; library MD5 7f741814096164ab1883328c11882965; wheel 0.32.3.dev20261219+6312ad6c.
+
+CMAKE_ARGS in every build: -DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm
+CONFIGURE FLAG DIFF: none.
+CMAKE_HOME_DIRECTORY: accepted=<HOME>/r20-cpp-build-6312ad6; first R59=<HOME>/r47-onewheel-worktree; later R59=<HOME>/r20-cpp-build-6312ad6.
+CXX_INCLUDES: the first R59 build has the r47 path prefix; the accepted and later r20 builds have the r20 path prefix. Compiler and architecture flags are unchanged.
+P7 generate.py MD5: b6d0fc6763a7cabedff830e8ea7ab1e7 in every build; every overlay prints ALREADY-PATCHED.
+WHEEL VERSION DIFF: accepted and date-corrected builds use 0.32.3.dev20261219+6312ad6c; unrepaired R59 builds use 0.32.3.dev20261220+6312ad6c.
+RESULT: the date correction reproduces the required library MD5. Two exact-MD5 five-rep runs still miss the wall band, so the control remains BUILD_ENVIRONMENT_DRIFT and the R41 bisect is not triggered.

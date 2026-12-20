@@ -1,0 +1,169 @@
+{
+  "additional_build_attempts": [
+    {
+      "md5": "31ee9f063832365393e1cf2a16c02750",
+      "name": "board-build",
+      "reason": "MD5 mismatch and worktree path drift"
+    },
+    {
+      "md5": "3b2c301780244fc97f7e5367fb62a5a5",
+      "name": "board-build-r20",
+      "reason": "MD5 mismatch from generated wheel date"
+    },
+    {
+      "md5": "3b2c301780244fc97f7e5367fb62a5a5",
+      "name": "board-build-r20-date",
+      "reason": "empty sitecustomize after tmpfs write failure"
+    },
+    {
+      "md5": "7f741814096164ab1883328c11882965",
+      "name": "board-build-r20-date2",
+      "reason": "exact MD5 reproduced"
+    }
+  ],
+  "bisect": "NOT_RUN_CONTROL_WALL_FAIL",
+  "board_source": "6312ad6caa61cd0ac3103a50b44f91c49a9c48e5",
+  "code_read_commit": "d9880937c19adaebca57e6c07b82f3e2697d35ca",
+  "configure_flags_identical": true,
+  "control_attempts": [
+    {
+      "cache_after_bytes": [
+        1278395544,
+        124431144,
+        99751128,
+        115942672,
+        81920904
+      ],
+      "complete": true,
+      "dcache_stats_present": true,
+      "delta_from_accepted_ms": -5.321251966238009,
+      "errors": [],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0
+      ],
+      "median_ms": 149.89924803376198,
+      "name": "board-run2",
+      "steady_n": 4,
+      "stream_sha": [
+        "3cb65cad26f0a517"
+      ],
+      "valid": true,
+      "wall_gate": true,
+      "walls_ms": [
+        145.08565212599933,
+        147.13960303924978,
+        152.65889302827418,
+        154.68985913321376
+      ],
+      "wheel_so_md5": "31ee9f063832365393e1cf2a16c02750"
+    },
+    {
+      "cache_after_bytes": [
+        56879792,
+        73431672,
+        64836168,
+        60617280,
+        64893512
+      ],
+      "complete": true,
+      "dcache_stats_present": true,
+      "delta_from_accepted_ms": -5.952574002735304,
+      "errors": [],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0
+      ],
+      "median_ms": 149.26792599726468,
+      "name": "board-run-final",
+      "steady_n": 4,
+      "stream_sha": [
+        "3cb65cad26f0a517"
+      ],
+      "valid": true,
+      "wall_gate": false,
+      "walls_ms": [
+        147.2381369676441,
+        146.4838411193341,
+        151.29771502688527,
+        153.2789261545986
+      ],
+      "wheel_so_md5": "7f741814096164ab1883328c11882965"
+    },
+    {
+      "cache_after_bytes": [
+        1300059488,
+        115933960,
+        64877128,
+        18918320,
+        115876616
+      ],
+      "complete": true,
+      "dcache_stats_present": true,
+      "delta_from_accepted_ms": -6.549224063932883,
+      "errors": [],
+      "hits": [
+        0,
+        125,
+        125,
+        125,
+        125
+      ],
+      "inserts": [
+        125,
+        0,
+        0,
+        0,
+        0
+      ],
+      "median_ms": 148.6712759360671,
+      "name": "board-run-final2",
+      "steady_n": 4,
+      "stream_sha": [
+        "3cb65cad26f0a517"
+      ],
+      "valid": true,
+      "wall_gate": false,
+      "walls_ms": [
+        145.48200205899775,
+        147.80130493454635,
+        149.54124693758786,
+        155.39650805294514
+      ],
+      "wheel_so_md5": "7f741814096164ab1883328c11882965"
+    }
+  ],
+  "empty_probe_attempt": {
+    "name": "board-run",
+    "reason": "board commit lacks the later R54 probe; empty probe preserved"
+  },
+  "required_wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "scope": {
+    "answer_key_change": "NONE",
+    "gqa_retest": "NOT_RUN",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "status": "BUILD_ENVIRONMENT_DRIFT",
+  "wheel_version_drift": "20261220 versus accepted 20261219; corrected by the date override"
+}

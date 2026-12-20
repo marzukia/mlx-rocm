@@ -71,3 +71,4 @@ r55b-mistral | files=20 | nested_md5=8a4d2e0f5da0804443ad993dd6e04f62
 r55c-llama31 | files=8 | nested_md5=3379c87f7b521d0f707c4cbf645e872f
 r57-mistral | files=36 | nested_md5=dc3297931d3110ebfb0916a2bc451e3c
 r58-gqa | files=35 | nested_md5=682f70331a0278440d96dcbb17c9101c
+r59-board-control | files=32 | nested_md5=b124742a669cbdbd4b1cc60ea05ec7ee
