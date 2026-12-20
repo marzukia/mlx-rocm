@@ -23,7 +23,7 @@ start_epoch=$(date +%s)
 log "R110-BUILD-START iso=$start_iso epoch=$start_epoch head=$actual_head"
 (
   cd "$W" || exit 1
-  CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout "${R110_BUILD_TIMEOUT:-120}s" "$UV" pip install --python "$V/bin/python" --no-deps --reinstall --no-cache "$W"
+  CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout "${R110_BUILD_TIMEOUT:-180}s" "$UV" pip install --python "$V/bin/python" --no-deps --reinstall "$W"
 ) >"$A/candidate-build.log" 2>&1
 build_rc=$?
 so=$(find "$V" -path '*/site-packages/mlx/lib/libmlx.so' -print -quit 2>/dev/null)
