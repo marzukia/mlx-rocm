@@ -2447,9 +2447,8 @@ ce38df6a7ceb1b19bff9c781bd6829fc  ./p13-1218/r68-attention/order.md
 cd715b88016092c5f64086afecb76e3d  ./p13-1218/r68-attention/r68_build.sh
 d8176fea146398d820e25686fc96af1f  ./p13-1218/r68-attention/r68_probe.py
 b7edf6c5fb8f0f343566563806b2e8cc  ./p13-1218/r68-attention/terminal.md
-c9cab2b60504ac4022a7125785b03eb9  ./p13-1218/wave-terminal.md
-4aa292bb17ff550f35ba80dadd7d65e5  ./p13-1218/r69-occupancy-read/EVIDENCE-MANIFEST.md
-ec5d063ee71f4c9cbd54b1cd31fee2a1  ./p13-1218/r69-occupancy-read/MANIFEST.md
+471cb9d2736915d6affb025e2b51e69e  ./p13-1218/r69-occupancy-read/EVIDENCE-MANIFEST.md
+16c4c3ae250b9eb3572e3a548a757162  ./p13-1218/r69-occupancy-read/MANIFEST.md
 585159634d1baf19b3ebba951227504b  ./p13-1218/r69-occupancy-read/analyze_occupancy.py
 b895b0a5a775d0794d4f1ecd245c4515  ./p13-1218/r69-occupancy-read/cloudy-ruling.md
 0e32c7c872ed6e2802887b994baef86d  ./p13-1218/r69-occupancy-read/cope-4159.md
@@ -2459,4 +2458,7 @@ a1724e19f08be77ded7bc72629948645  ./p13-1218/r69-occupancy-read/provenance.json
 439cf2c73b962dc7c296ca1b8e9d4227  ./p13-1218/r69-occupancy-read/r70_analyze.py
 00e60f3a584d03fa710dff9fcf39b012  ./p13-1218/r69-occupancy-read/r70_probe.py
 60152be8d49314f688633cfcc16f2f18  ./p13-1218/r69-occupancy-read/r70_run.sh
+8694497b35d02737f9d4664cbe05f699  ./p13-1218/r69-occupancy-read/r71-r72-ruling.md
 2926e4923cad152027e03ef9a4d54fd5  ./p13-1218/r69-occupancy-read/terminal.md
+a6a6c0b3ec2902ff80838700994950d9  ./p13-1218/cope-1220g.md
+31f545a2db35d38a1871f297434c0ea0  ./p13-1218/wave-terminal.md
