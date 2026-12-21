@@ -132,16 +132,15 @@ __global__ void __launch_bounds__(128, 4)
   constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
   // Full-width WMMA fragments need padding columns. Keep the shipped path
   // unchanged and restore the proven pads only in the re-tiled template.
-  constexpr int Q_PAD = RETILE_LAYOUT ? DW + 4 : DW;
-  constexpr int KV_PAD = RETILE_LAYOUT ? DW + 4 : DW;
-  constexpr int S_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
-  constexpr int P_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
-  constexpr int M_TILES = BLOCK_M / WT;
-  constexpr int N_TILES = BLOCK_N / WT;
-  // R9: a 128-wide key tile retains two 64-wide online-softmax/PV chunks.
-  // The chunk order is the shipped order; only the outer key tile changes.
+  // R14: KEY128 serializes two 64-column chunks through one staging region.
   constexpr int KEY_CHUNKS = KEY128 ? 2 : 1;
   constexpr int CHUNK_N = KEY128 ? 64 : BLOCK_N;
+  constexpr int Q_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+  constexpr int KV_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+  constexpr int S_PAD = KEY128 ? CHUNK_N : (RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N);
+  constexpr int P_PAD = KEY128 ? CHUNK_N : (RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N);
+  constexpr int M_TILES = BLOCK_M / WT;
+  constexpr int N_TILES = BLOCK_N / WT;
   constexpr int CHUNK_TILES = CHUNK_N / WT;
   constexpr int DW_TILES = DW / WT;
   constexpr int D_TILES = (D + WT - 1) / WT;
@@ -188,15 +187,15 @@ __global__ void __launch_bounds__(128, 4)
   constexpr bool REUSE_Q_CHUNK = (BLOCK_DW == 64 && BLOCK_M == 64 && D == 128);
   constexpr int Q_CHUNKS = REUSE_Q_CHUNK ? 1 : ((BLOCK_DW == 64) ? N_DCHUNKS : 1);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
-  constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
+  constexpr int V_FLOATS = (CHUNK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
   constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
   constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
-  constexpr size_t V_STRIDE = KEY128 ? STAGING_FLOATS + V_FLOATS : STAGING_FLOATS;
+  constexpr size_t V_STRIDE = STAGING_FLOATS;
   const size_t block_linear =
       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
   float* S_global = scratch + block_linear * V_STRIDE;
-  T* V_global = reinterpret_cast<T*>(S_global + (KEY128 ? STAGING_FLOATS : 0));
+  T* V_global = reinterpret_cast<T*>(S_global);
 
   // Fragment types
   using frag_a     = rocwmma::fragment<rocwmma::matrix_a,   WT, WT, WT, T, rocwmma::row_major>;
@@ -257,6 +256,179 @@ __global__ void __launch_bounds__(128, 4)
   // applied at its site).
   rocwmma::synchronize_workgroup();
 
+  if constexpr (KEY128) {
+    // R14: each 64-column chunk completes K/S, softmax, rescale, P and PV
+    // before the next chunk reuses the same S/V and K/P storage.
+    for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+      if constexpr (do_causal) {
+        int last_q = q_start + min(BLOCK_M, params.qL - q_start) - 1;
+        int max_k_allowed = (params.kL - params.qL) + last_q;
+        if (k_start > max_k_allowed) break;
+      }
+      const T* K_base = K + bid_b * params.K_strides[0]
+                          + bid_kv_h * params.K_strides[1]
+                          + k_start * params.K_strides[2];
+      for (int half = 0; half < KEY_CHUNKS; ++half) {
+        const int chunk_start = k_start + half * CHUNK_N;
+        if (chunk_start >= params.kL) continue;
+        const int chunk_valid = min(CHUNK_N, params.kL - chunk_start);
+        const T* K_chunk_base = K_base + half * CHUNK_N * params.K_strides[2];
+        {
+          frag_acc s_acc[CHUNK_TILES];
+          for (int n = 0; n < CHUNK_TILES; n++)
+            rocwmma::fill_fragment(s_acc[n], 0.0f);
+          for (int dc = 0; dc < N_DCHUNKS; dc++) {
+            const int d0 = dc * DW;
+            const int dwid = min(DW, D - d0);
+            if constexpr (REUSE_Q_CHUNK) {
+              load_tile<T, Q_PAD>(
+                  Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid,
+                  tid, NTHREADS);
+              rocwmma::synchronize_workgroup();
+            }
+            load_tile<T, KV_PAD>(
+                KV_sh, K_chunk_base + d0, params.K_strides[2], CHUNK_N, dwid,
+                chunk_valid, tid, NTHREADS);
+            rocwmma::synchronize_workgroup();
+            for (int d = 0; d < DW_TILES; d++) {
+              frag_a q_frag;
+              rocwmma::load_matrix_sync(
+                  q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * BLOCK_M * Q_PAD : 0) +
+                      wave * WT * Q_PAD + d * WT, Q_PAD);
+              for (int n = 0; n < CHUNK_TILES; n++) {
+                frag_b_col k_frag;
+                const T* k_row = KV_sh + n * WT * KV_PAD;
+                rocwmma::load_matrix_sync(k_frag, k_row + d * WT, KV_PAD);
+                rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);
+              }
+            }
+            __syncthreads();
+          }
+          for (int n = 0; n < CHUNK_TILES; n++) {
+            for (int e = 0; e < s_acc[n].num_elements; e++)
+              s_acc[n].x[e] *= params.scale;
+            rocwmma::store_matrix_sync(
+                S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+                rocwmma::mem_row_major);
+          }
+        }
+        __threadfence();
+        rocwmma::synchronize_workgroup();
+        constexpr float LOG2E = 1.4426950408889634f;
+        constexpr int VALS_PER_LANE = CHUNK_N / 32;
+        #pragma unroll 1
+        for (int r_local = 0; r_local < WT; ++r_local) {
+          int row = wave * WT + r_local;
+          int q_idx = q_start + row;
+          bool valid = q_idx < params.qL;
+          float local_max = -1e30f;
+          #pragma unroll
+          for (int k = 0; k < VALS_PER_LANE; ++k) {
+            int j = lane + k * 32;
+            bool use = valid && (chunk_start + lane + k * 32) < params.kL;
+            if constexpr (do_causal)
+              use = use && ((chunk_start + lane + k * 32) <= (params.kL - params.qL + q_idx));
+            if (use)
+              local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
+          }
+          local_max = fmaxf(local_max, __shfl_xor(local_max, 1));
+          local_max = fmaxf(local_max, __shfl_xor(local_max, 2));
+          local_max = fmaxf(local_max, __shfl_xor(local_max, 4));
+          local_max = fmaxf(local_max, __shfl_xor(local_max, 8));
+          local_max = fmaxf(local_max, __shfl_xor(local_max, 16));
+          float old_m = (lane == r_local) ? m_reg : 0.0f;
+          old_m = __shfl_sync(__activemask(), old_m, r_local);
+          float old_l = (lane == r_local) ? l_reg : 0.0f;
+          old_l = __shfl_sync(__activemask(), old_l, r_local);
+          float new_m = fmaxf(old_m, local_max);
+          float scale_old =
+              (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;
+          float local_sum = 0.0f;
+          #pragma unroll
+          for (int k = 0; k < VALS_PER_LANE; ++k) {
+            int j = lane + k * 32;
+            bool use = valid && (chunk_start + lane + k * 32) < params.kL;
+            if constexpr (do_causal)
+              use = use && ((chunk_start + lane + k * 32) <= (params.kL - params.qL + q_idx));
+            if (use) {
+              float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
+              S_global[row * S_PAD + j] = p;
+              local_sum += p;
+            } else {
+              S_global[row * S_PAD + j] = 0.0f;
+            }
+          }
+          local_sum += __shfl_xor(local_sum, 1);
+          local_sum += __shfl_xor(local_sum, 2);
+          local_sum += __shfl_xor(local_sum, 4);
+          local_sum += __shfl_xor(local_sum, 8);
+          local_sum += __shfl_xor(local_sum, 16);
+          if (lane == r_local) {
+            m_reg = new_m;
+            l_reg = old_l * scale_old + local_sum;
+          }
+          scale_reg[r_local] = __shfl_sync(__activemask(), scale_old, r_local);
+        }
+        __threadfence();
+        rocwmma::synchronize_workgroup();
+        if (params.r159) {
+          for (int d = 0; d < D_TILES; d++) {
+            for (int e = 0; e < o_acc[d].num_elements; e++) {
+              const int local_row = (lane < 16) ? e : 8 + e;
+              o_acc[d].x[e] *= scale_reg[local_row];
+            }
+          }
+        }
+        {
+          int total = BLOCK_M * CHUNK_N;
+          int per_t = (total + NTHREADS - 1) / NTHREADS;
+          for (int i = 0; i < per_t; i++) {
+            int idx = i * NTHREADS + tid;
+            if (idx < total) {
+              int r = idx / CHUNK_N;
+              int c = idx % CHUNK_N;
+              KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
+            }
+          }
+        }
+        __threadfence();
+        rocwmma::synchronize_workgroup();
+        {
+          T* P_sh = KV_sh;
+          T* V_sh = V_global;
+          const T* V_base = V + bid_b * params.V_strides[0]
+                              + bid_kv_h * params.V_strides[1]
+                              + chunk_start * params.V_strides[2];
+          for (int dc = 0; dc < N_DCHUNKS; dc++) {
+            const int d0 = dc * DW;
+            const int dwid = min(DW, D - d0);
+            load_tile<T, KV_PAD>(
+                V_sh, V_base + d0, params.V_strides[2], CHUNK_N, dwid, chunk_valid,
+                tid, NTHREADS);
+            __threadfence();
+            rocwmma::synchronize_workgroup();
+            for (int dl = 0; dl < DW_TILES; dl++) {
+              const int dglobal = dc * DW_TILES + dl;
+              if (dglobal >= D_TILES) break;
+              for (int n = 0; n < CHUNK_TILES; n++) {
+                frag_a p_frag;
+                frag_b_row v_frag;
+                rocwmma::load_matrix_sync(
+                    p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+                rocwmma::load_matrix_sync(
+                    v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+                rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+              }
+              __syncthreads();
+            }
+          }
+        }
+        __syncthreads();
+        __threadfence();
+        rocwmma::synchronize_workgroup();
+      }
+    }
+  } else {
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
     pbegin();
@@ -566,6 +738,7 @@ __global__ void __launch_bounds__(128, 4)
       pend(7);
     }
   } // end K/V loop
+  } // end non-serial path
 
   // ---- Finalize: normalize O and write to global ----
   pbegin();
@@ -740,10 +913,10 @@ void sdpa_flash_wmma(
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
-                    : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, key_bn, dw_max)
+                    : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, key128 ? 64 : key_bn, dw_max)
                             : sdpa_flash_wmma_smem(D, BM, key_bn, dw_max));
   const int DW = D < dw_max ? D : dw_max;
-  const int score_pad = retile ? grid_bn + 4 : grid_bn;
+  const int score_pad = retile ? grid_bn + 4 : (key128 ? 64 : grid_bn);
   const int kv_pad = retile ? DW + 4 : DW;
   const int rescale_tile_f32 = WT * (WT + 4);
   const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
@@ -770,10 +943,10 @@ void sdpa_flash_wmma(
     rescale_batch_printed[rescale_arm][rescale_dim_index] = true;
   }
   const size_t score_floats = (size_t)grid_bm * score_pad;
-  const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+  const size_t v_floats = ((size_t)(key128 ? 64 : grid_bn) * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
-  const size_t scratch_stride = staging_floats + (key128 ? v_floats : 0);
+  const size_t scratch_stride = staging_floats;
   const size_t scratch_floats = workgroups * scratch_stride;
   array scratch({(int)scratch_floats}, float32, nullptr, {});
   scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
