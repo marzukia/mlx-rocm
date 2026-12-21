@@ -1,0 +1,38 @@
+{
+  "status": "R27_PRICING_REJECTED; CORRECTED_FAMILY_STATE_BANKED; R28_AUTHORISED",
+  "source": "Cloudy fleet ruling 2026-12-21T11:26:43Z; artifact d04656d",
+  "built_measured_under_8ms_bar_ms": {
+    "key_tile_x2": [-2.711, -4.246],
+    "m128": -2.162,
+    "split_x2": 1.320,
+    "split_x4": 1.912
+  },
+  "priced_under_8ms_bar_ms": {
+    "rescale_traffic": 6.838,
+    "store_width": 4.274
+  },
+  "unbuilt_ceiling_sum_ms": 11.112328,
+  "ceiling_overlap": "one R15 traffic table",
+  "family_gate_need_ms": 17.80,
+  "family_as_priced_can_reach_gate": false,
+  "unjudged_but_promising_members": [],
+  "laws": [
+    "A member with a measured wall may never be re-priced by a paper model; the wall wins always.",
+    "Linear block scaling has no magnitude credit and may order candidates but never price them."
+  ],
+  "r28": {
+    "card_cap_seconds": 240,
+    "expected_steps": 2,
+    "phases": ["kv_tile_staging", "matrix_accumulation", "softmax_rescale", "output_store"],
+    "kernel_per_launch_denominator_ms": 0.887161548,
+    "partition_band_fraction": 0.15,
+    "matrix_contamination_ratio_limit": 0.03,
+    "required_stream_sha": "3cb65cad26f0a517",
+    "required_logits_prefix": "db90f032",
+    "required_dynamic_smem_bytes": 16384,
+    "required_blocks_per_cu": 4,
+    "required_launches_per_rep": 31,
+    "target_phase_fraction": 0.60,
+    "spread_phase_threshold_fraction": 0.40
+  }
+}
