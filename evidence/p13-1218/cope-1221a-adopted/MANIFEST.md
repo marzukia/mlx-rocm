@@ -4,6 +4,8 @@
 96e41a3f2dd61142103db54feeaf5ed6  figures.md
 5c2d6c91b623e901e1d68c3ef34c0e97  graded-ruler.md
 8caf425116bdd0b1fedda9f278af96bc  identifier-scan.txt
+0506f55b5842f3d20a11191ad5a0e949  ledger-97e4fba.json
+f6c6acde5e42484b6526a7198e6f3532  ledger-output.json
 a30916f0cd6a083097667ffca07c3d38  r153-exactness-addendum.json
 6bdd4a08cfc951bdca11f68c98f4d66c  r169-flag0.json
 6eedd97e11d9b4c05083b85911e0e3a7  r169-flag1.json

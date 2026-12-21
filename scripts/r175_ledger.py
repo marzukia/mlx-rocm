@@ -86,7 +86,11 @@ def main():
             merged.append(
                 {"start_epoch": row["start_epoch"], "end_epoch": row["end_epoch"]}
             )
+    source_head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
+    ).strip()
     payload = {
+        "source_head": source_head,
         "threshold_epoch": THRESHOLD_EPOCH,
         "threshold_iso": iso(THRESHOLD_EPOCH),
         "tracked_env_count": len(files),
