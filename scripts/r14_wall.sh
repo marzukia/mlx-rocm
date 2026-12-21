@@ -126,6 +126,38 @@ PY
 }
 run_arm round1-control 0 || { FAILED=1; exit 1; }
 run_arm round1-candidate 1 || { FAILED=1; exit 1; }
+python3 - "$ROOT" <<'PY' || exit 1
+import json
+import re
+import sys
+from pathlib import Path
+root = Path(sys.argv[1])
+results = {}
+for label in ('round1-control', 'round1-candidate'):
+    text = (root / 'logs' / f'{label}.log').read_text(errors='replace')
+    occupancy = None
+    scratch = None
+    for line in text.splitlines():
+        if '[wmma-layout]' in line and 'blocks_per_CU=' in line:
+            blocks = re.search(r'blocks_per_CU=(\d+)', line)
+            dynamic = re.search(r'dynamic_smem=(\d+)', line)
+            registers = re.search(r'registers=(\d+)', line)
+            occupancy = {'blocks_per_cu': int(blocks.group(1)) if blocks else None, 'dynamic_smem': int(dynamic.group(1)) if dynamic else None, 'registers': int(registers.group(1)) if registers else None}
+        if '[wmma-layout]' in line and 'global_scratch_bytes=' in line:
+            value = re.search(r'global_scratch_bytes=(\d+)', line)
+            scratch = int(value.group(1)) if value else None
+    results[label] = {'occupancy': occupancy, 'global_scratch_bytes': scratch}
+    valid = occupancy is not None and scratch == 6291456 and occupancy['blocks_per_cu'] == 4
+    if label == 'round1-control':
+        valid = valid and occupancy['dynamic_smem'] == 16384
+    else:
+        valid = valid and occupancy['dynamic_smem'] <= 16384
+    results[label]['pass'] = valid
+(root / 'layout-gate.json').write_text(json.dumps(results, indent=2, sort_keys=True) + '\n')
+print(json.dumps(results, sort_keys=True))
+if not all(row['pass'] for row in results.values()):
+    raise SystemExit(1)
+PY
 run_arm round2-candidate 1 || { FAILED=1; exit 1; }
 run_arm round2-control 0 || { FAILED=1; exit 1; }
 run_arm round3-control 0 || { FAILED=1; exit 1; }
