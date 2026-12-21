@@ -13,7 +13,7 @@ cd92571b51a71f4e87f09e47ec22b6aa  build/venv.log
 491165990500485ffb317396e181a893  build/wheel.version
 e1edab5220f1b87eb42bb1beb776d3f8  command.txt
 9e2a42511a554c4a050a060a15d45eb4  final-status.json
-b3497ec511a45c5a6d37b60c4d5b1b9d  identifier-scan.txt
+16c39e53463459bf74cf7b9fce1b5a71  identifier-scan.txt
 55d577cb7830ab688569a7cf44b40f8a  logs/candidate.log
 3f63321dcae261d6268b8a749d6532fd  logs/shipped.log
 0e1557674ba11ca7872785a26a84e186  order.md

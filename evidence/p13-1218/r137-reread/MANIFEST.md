@@ -1,7 +1,7 @@
 # R137 CPU re-read manifest; self-entries excluded
 
 0229492e606a6cc22da3a1eb8556764b  heads_single.json
-88798558b8e5dbf489ee3f591991fd32  identifier-scan.txt
+bb9efc5075395c9232fc4910faf390dc  identifier-scan.txt
 716584413668ec96589266eee03962fd  page.md
 1099f991c8df4203ffef779ae6261024  rows64.json
 1819f693dfc52ebf1a6ee5baa8790aa7  scripts/r137_reread.py

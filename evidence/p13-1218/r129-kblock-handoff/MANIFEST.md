@@ -6,7 +6,7 @@ d7126b38fd7bff68c103a1eec7a80e86  build.sh
 4f9b7bee2241f69d26c29b2f783e1f72  candidate.head
 428b4dbfa830c3dfbdbab909ad0a6df1  dist-info-after.txt
 d41d8cd98f00b204e9800998ecf8427e  dist-info-before.txt
-88798558b8e5dbf489ee3f591991fd32  identifier-scan.txt
+bb9efc5075395c9232fc4910faf390dc  identifier-scan.txt
 cabb33989774a6b4307ceed0f557e769  page.md
 5bee3b10b07e758c739103fd39513d93  session.env
 d54014fdf718cf0ffb6aa6c67bed9d22  session.log

@@ -13,7 +13,7 @@ d25f9cb6ab58145cd9f43e73baf2b7d5  build/wheel.so.md5
 855aacdf9b36dcaf9abb5be8c4d72179  build/wheel.version
 23a73344f7f84f14529f952465e84b25  command.txt
 4dacf3b57e695959807c6166549ead57  final-status.json
-b3497ec511a45c5a6d37b60c4d5b1b9d  identifier-scan.txt
+16c39e53463459bf74cf7b9fce1b5a71  identifier-scan.txt
 90a0558df49a1e0360ab16be0bba1985  inspect.log
 87ea7d7c2d1073248f83fe8372d5b11b  logs/candidate.log
 898bf4a2547b01a733d0dbaa8f322050  logs/shipped.log
