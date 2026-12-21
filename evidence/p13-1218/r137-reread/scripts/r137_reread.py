@@ -122,6 +122,21 @@ def main():
                 candidate_read = 'P_OPERAND_OR_MMA'
             else:
                 candidate_read = 'RESCALE_AND_ACCUMULATE'
+
+            def signals(metrics):
+                gross = [item for item in metrics['iterations'] if item['beyond_10x_floor_count'] > 0]
+                first = metrics['first_gross_k_overall']
+                return {
+                    'gross_at_k0': any(item['k'] == 0 for item in gross),
+                    'first_gross_at_k_ge_1': first is not None and first >= 1,
+                    'gross_only_rows_ge_32': bool(gross) and all(item['row_group'] != '0-31' for item in gross),
+                }
+
+            acc_signals = signals(acc_metrics)
+            tile_signals = signals(tile_metrics)
+            candidate_reads = [candidate_read]
+            if tile_signals['gross_only_rows_ge_32']:
+                candidate_reads.append('INDEX_DEPENDENCE_REOPENED')
             result = {
                 'case': name,
                 'input_sha256': input_sha,
@@ -144,10 +159,12 @@ def main():
                 'acc_d0': acc_metrics,
                 'tile_all_d': tile_metrics,
                 'candidate_read': candidate_read,
+                'candidate_reads': candidate_reads,
+                'read_signals': {'acc_d0': acc_signals, 'tile_all_d': tile_signals},
             }
             (out_dir / f'{name}.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
             results.append(result)
-            print('R137-CASE ' + json.dumps({'case': name, 'floor': floor, 'acc_d0': acc_metrics, 'tile_all_d': tile_metrics, 'candidate_read': candidate_read}, sort_keys=True), flush=True)
+            print('R137-CASE ' + json.dumps({'case': name, 'floor': floor, 'acc_d0': acc_metrics, 'tile_all_d': tile_metrics, 'candidate_read': candidate_read, 'candidate_reads': candidate_reads, 'read_signals': {'acc_d0': acc_signals, 'tile_all_d': tile_signals}}, sort_keys=True), flush=True)
         (out_dir / 'summary.json').write_text(json.dumps(results, indent=2, sort_keys=True) + '\n')
         rc = 0
     except Exception as error:

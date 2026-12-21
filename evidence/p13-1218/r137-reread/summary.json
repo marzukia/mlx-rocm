@@ -76,6 +76,10 @@
       "record_count": 5120
     },
     "candidate_read": "RESCALE_AND_ACCUMULATE",
+    "candidate_reads": [
+      "RESCALE_AND_ACCUMULATE",
+      "INDEX_DEPENDENCE_REOPENED"
+    ],
     "case": "heads_single",
     "dump_line_counts": {
       "acc": 5120,
@@ -95,6 +99,18 @@
       "acc": 0,
       "tile": 0,
       "v": 0
+    },
+    "read_signals": {
+      "acc_d0": {
+        "first_gross_at_k_ge_1": true,
+        "gross_at_k0": false,
+        "gross_only_rows_ge_32": true
+      },
+      "tile_all_d": {
+        "first_gross_at_k_ge_1": true,
+        "gross_at_k0": false,
+        "gross_only_rows_ge_32": true
+      }
     },
     "scope": {
       "acc": "raw R136-ACC lines; d=0 only; explicit lane/element-to-row/column mapping",
@@ -223,6 +239,10 @@
       "record_count": 1536
     },
     "candidate_read": "RESCALE_AND_ACCUMULATE",
+    "candidate_reads": [
+      "RESCALE_AND_ACCUMULATE",
+      "INDEX_DEPENDENCE_REOPENED"
+    ],
     "case": "rows64",
     "dump_line_counts": {
       "acc": 1536,
@@ -242,6 +262,18 @@
       "acc": 0,
       "tile": 0,
       "v": 0
+    },
+    "read_signals": {
+      "acc_d0": {
+        "first_gross_at_k_ge_1": true,
+        "gross_at_k0": false,
+        "gross_only_rows_ge_32": true
+      },
+      "tile_all_d": {
+        "first_gross_at_k_ge_1": true,
+        "gross_at_k0": false,
+        "gross_only_rows_ge_32": true
+      }
     },
     "scope": {
       "acc": "raw R136-ACC lines; d=0 only; explicit lane/element-to-row/column mapping",

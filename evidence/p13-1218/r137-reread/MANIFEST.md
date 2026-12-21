@@ -1,10 +1,10 @@
 # R137 CPU re-read manifest; self-entries excluded
 
-20ed4dc7ae1c775d4c20a0ba2d4a08b8  heads_single.json
+0229492e606a6cc22da3a1eb8556764b  heads_single.json
 88798558b8e5dbf489ee3f591991fd32  identifier-scan.txt
-14d291942e0f5828cdb0baaaa1adad43  page.md
-59e98075d3d2ac98a8e6c74c47e072b0  rows64.json
-357c1fe20dfe25771e4883089463aa75  scripts/r137_reread.py
-12797d6f2b66f5a987430b921b4ee38b  session.env
-3ff0918e4ad25129c338eb7f5857ad93  summary.json
-8ea0bb7f3359a015a7f4d22bc9cae451  terminal.md
+716584413668ec96589266eee03962fd  page.md
+1099f991c8df4203ffef779ae6261024  rows64.json
+1819f693dfc52ebf1a6ee5baa8790aa7  scripts/r137_reread.py
+2a693637197c0087579e49c4f818aec3  session.env
+b29c4b032a9e8d753074bcc1cef3d8e8  summary.json
+f0a95c31c00601aa85ffcf59a2668f69  terminal.md
