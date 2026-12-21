@@ -1,0 +1,37 @@
+# r140-partition evidence manifest; content-only identifier scrub; self-entries excluded
+
+2c1a76659770295f27167ecf9078eb42  identifier-scan.txt
+461d23bee8cf94b8e12d586a06c168ba  llama32-prompt.json
+5f373e7975c7a76142927cef3fcb4c09  llama32/analysis.json
+d41d8cd98f00b204e9800998ecf8427e  llama32/analyze.log
+fc283bb5a8e714bc31b7e5bec93de156  llama32/finalization.env
+461d23bee8cf94b8e12d586a06c168ba  llama32/llama32-prompt.json
+a399aba4a1b22eaec1f5eb19d894adba  llama32/logs/r140-llama32-candidate-profiled.log
+fb66eb4517d4e8584410ace6ed08c1d0  llama32/logs/r140-llama32-candidate-unprofiled.log
+682b08352e6323b379eaab39d359ef71  llama32/logs/r140-llama32-control-profiled.log
+8daad21c33e6d1c71347a5f1a26d97dd  llama32/logs/r140-llama32-control-unprofiled.log
+0790bf53e4ff629e37cbb417df6d7fb9  llama32/partition_analyze.py
+2e3006b48f765f2fb7fca95aac411d88  llama32/partition_run.sh
+bad2f0533ef828ffcd1fe6c98fb02b47  llama32/r70_probe.py
+36e0392ed87fa03f1d76a7543e3d6367  llama32/raw/r140-llama32-candidate-profiled/llama32-3b-unprofiled.json
+d8368ae10134cd71cd38d5df660e4076  llama32/raw/r140-llama32-candidate-unprofiled/llama32-3b-unprofiled.json
+75c6b36cb5a4c6250602cb7d5d559c46  llama32/raw/r140-llama32-control-profiled/llama32-3b-unprofiled.json
+958cda5d0f4245ee3f759634fdab69d1  llama32/raw/r140-llama32-control-unprofiled/llama32-3b-unprofiled.json
+36e0392ed87fa03f1d76a7543e3d6367  llama32/results/r140-llama32-candidate-profiled.json
+897316929176464ebc9ad085f31e7284  llama32/results/r140-llama32-candidate-profiled.rc
+d8368ae10134cd71cd38d5df660e4076  llama32/results/r140-llama32-candidate-unprofiled.json
+897316929176464ebc9ad085f31e7284  llama32/results/r140-llama32-candidate-unprofiled.rc
+75c6b36cb5a4c6250602cb7d5d559c46  llama32/results/r140-llama32-control-profiled.json
+897316929176464ebc9ad085f31e7284  llama32/results/r140-llama32-control-profiled.rc
+958cda5d0f4245ee3f759634fdab69d1  llama32/results/r140-llama32-control-unprofiled.json
+897316929176464ebc9ad085f31e7284  llama32/results/r140-llama32-control-unprofiled.rc
+04e8c9c7c7e687642a85e0a5db2902ad  llama32/session.env
+1797248d2f8de3b4814575b2724e2d39  llama32/session.log
+9c39e9e9ac7ae039f2ba4604be1d7a94  llama32/terminal.md
+3812ca847abf072631b1eaedb51a7887  llama32/traces/r140-llama32-candidate-profiled/<HOST>/2222494_agent_info.csv
+1aefb47df7439c137be2140d71a9b6b4  llama32/traces/r140-llama32-candidate-profiled/<HOST>/2222494_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  llama32/traces/r140-llama32-control-profiled/<HOST>/2222328_agent_info.csv
+a35c4f941b2e4ffc5ff67080d3291794  llama32/traces/r140-llama32-control-profiled/<HOST>/2222328_kernel_trace.csv
+0790bf53e4ff629e37cbb417df6d7fb9  partition_analyze.py
+2e3006b48f765f2fb7fca95aac411d88  partition_run.sh
+bad2f0533ef828ffcd1fe6c98fb02b47  r70_probe.py
