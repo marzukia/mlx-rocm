@@ -1,0 +1,130 @@
+{
+  "caveats": [
+    "The 1.79 TB/s bandwidth and 7.6 causal-visible chunks are supplied inputs, not new measurements.",
+    "Full-tile values are upper bounds; causal masking can reduce read passes.",
+    "The 31-WMMA-launch denominator is shown beside the R15 32-layer model; no denominator is silently swapped.",
+    "Scratch allocation and round-trip traffic are different quantities. The ratios are labelled explicitly.",
+    "No build, card, GPU run, PR, merge, anchor percentage, or R28 attempt 4 is claimed."
+  ],
+  "decision": {
+    "above_8ms_candidate": null,
+    "card_state": "FROZEN_PENDING_CLOUDY_R32_RULING",
+    "note": "The minimal subset is PRICED_SHORT; the full-code upper bound is UNPRICED_BETWEEN_BANDS. Both are reported rather than hiding the upper bound.",
+    "primary_branch": "UNPRICED_BETWEEN_BANDS",
+    "primary_model": "full_SV_upper_bound at the R15 supplied 32-layer model",
+    "primary_price_ms": 5.9835612817877095,
+    "r28_attempt_4": "FROZEN_DOWNSTREAM_OF_R32"
+  },
+  "fraction_accounting": {
+    "full_SV_fraction_of_SVK": 0.875,
+    "minimal_subset_fraction_of_SVK": 0.375,
+    "note": "Round-trip multiples compare per-layer traffic with the per-launch scratch allocation; they are not allocation fractions.",
+    "source_statement": "The global scratch holds S and V only; K uses LDS."
+  },
+  "inputs": {
+    "bandwidth_B_per_s_supplied": 1790000000000.0,
+    "bandwidth_status": "SUPPLIED_NOT_MEASURED",
+    "causal_visible_chunks_supplied": 7.6,
+    "chunk_status": "SUPPLIED_NOT_MEASURED",
+    "layer_models": [
+      31,
+      32
+    ],
+    "scratch_per_launch_B": 6291456,
+    "scratch_per_workgroup_B": 16384,
+    "workgroups_per_launch": 384
+  },
+  "models": [
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "PRICED_SHORT",
+      "description": "S write + one S read + V write + one V read; R15 Cloudy subset",
+      "layers": 31,
+      "model": "minimal_SV_subset",
+      "per_chunk_B": 49152,
+      "per_layer_B": 143445196.8,
+      "per_pass_B": 4446801100.8,
+      "price_ms": 2.484246425027933,
+      "round_trip_multiple_of_scratch_per_launch": 22.8,
+      "scratch_fraction_of_round_trip": 0.043859649122807015
+    },
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "PRICED_SHORT",
+      "description": "S write + one S read + V write + one V read; R15 Cloudy subset",
+      "layers": 32,
+      "model": "minimal_SV_subset",
+      "per_chunk_B": 49152,
+      "per_layer_B": 143445196.8,
+      "per_pass_B": 4590246297.6,
+      "price_ms": 2.564383406480447,
+      "round_trip_multiple_of_scratch_per_launch": 22.8,
+      "scratch_fraction_of_round_trip": 0.043859649122807015
+    },
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "UNPRICED_BETWEEN_BANDS",
+      "description": "Full-tile S_global + V_global traffic from the source access model",
+      "layers": 31,
+      "model": "full_SV_upper_bound",
+      "per_chunk_B": 114688,
+      "per_layer_B": 334705459.2,
+      "per_pass_B": 10375869235.2,
+      "price_ms": 5.796574991731844,
+      "round_trip_multiple_of_scratch_per_launch": 53.2,
+      "scratch_fraction_of_round_trip": 0.018796992481203006
+    },
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "UNPRICED_BETWEEN_BANDS",
+      "description": "Full-tile S_global + V_global traffic from the source access model",
+      "layers": 32,
+      "model": "full_SV_upper_bound",
+      "per_chunk_B": 114688,
+      "per_layer_B": 334705459.2,
+      "per_pass_B": 10710574694.4,
+      "price_ms": 5.9835612817877095,
+      "round_trip_multiple_of_scratch_per_launch": 53.2,
+      "scratch_fraction_of_round_trip": 0.018796992481203006
+    },
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "UNPRICED_BETWEEN_BANDS",
+      "description": "Full S/V traffic plus two K global-to-LDS loads",
+      "layers": 31,
+      "model": "SVK_upper_bound",
+      "per_chunk_B": 131072,
+      "per_layer_B": 382520524.8,
+      "per_pass_B": 11858136268.8,
+      "price_ms": 6.624657133407821,
+      "round_trip_multiple_of_scratch_per_launch": 60.8,
+      "scratch_fraction_of_round_trip": 0.01644736842105263
+    },
+    {
+      "bandwidth_B_per_s": 1790000000000.0,
+      "branch": "UNPRICED_BETWEEN_BANDS",
+      "description": "Full S/V traffic plus two K global-to-LDS loads",
+      "layers": 32,
+      "model": "SVK_upper_bound",
+      "per_chunk_B": 131072,
+      "per_layer_B": 382520524.8,
+      "per_pass_B": 12240656793.6,
+      "price_ms": 6.838355750614525,
+      "round_trip_multiple_of_scratch_per_launch": 60.8,
+      "scratch_fraction_of_round_trip": 0.01644736842105263
+    }
+  ],
+  "provenance": {
+    "r15_traffic_model": "evidence/p13-1218/r15-memory-read/read.md",
+    "r25_launch_denominator": "evidence/p13-1218/r25-structural-read/analysis.json",
+    "r9_layout_proof": "evidence/p13-1218/r28-phase-bank/attempt3/logs/control.log",
+    "source": "mlx/backend/rocm/flash_attention_wmma.hip"
+  },
+  "source_checks": {
+    "r15_supplied_inputs": true,
+    "r9_layout_proof": true,
+    "source_global_scratch_is_SV": true,
+    "source_scratch_constants": true
+  },
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R32_SHARED_TILE_PRICE"
+}
