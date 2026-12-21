@@ -5,6 +5,56 @@
     "The 7.724410741941054 ms audit value is a pool bound and re-imports long GPU-completion gaps; it is not the batching price.",
     "No price is published without the per-kernel count and idle table. No card, build, GPU run, PR, merge, or R28 attempt 4 is claimed."
   ],
+  "cloudy_labelling_control": {
+    "cloudy_class_median_ms": 6.641252,
+    "cloudy_row_wise_median_sum_ms": 6.041827,
+    "cloudy_shortfall_ms": 0.599425,
+    "per_rep_sums_close": true,
+    "recomputed_row_wise_median_sum_ms": 6.4495819999999995,
+    "recomputed_shortfall_ms": 0.19167000000000023,
+    "required_sentence": "ROW-WISE MEDIANS sum to 6.041827 ms against class median 6.641252 ms; shortfall 0.599425 ms. Medians of rows do not sum to the median of totals. Per-rep sums close; rep 2 sums to 6.717060 ms against R29's 6.717060 ms."
+  },
+  "copy_family": {
+    "cloudy_supplied_launches_per_rep": 529,
+    "definition": "copy_s, copy_v, copy_g_byval, copy_gg_byval, __amd_rocclr_copyBuffer",
+    "idle_ms_per_rep": [
+      3.148023,
+      3.3792530000000003,
+      3.171111,
+      3.574757,
+      3.036411
+    ],
+    "launches_per_rep": [
+      529,
+      530,
+      536,
+      530,
+      536
+    ],
+    "note": "Per-rep counts are printed; the row-wise median idle sum matches Cloudy's 3.128515 ms.",
+    "row_wise_median_idle_sum_ms": 3.128515
+  },
+  "copy_s_outlier": {
+    "gap_per_launch_us": 19.81234375,
+    "idle_ms_per_rep": [
+      1.100005,
+      1.516949,
+      1.26799,
+      1.719548,
+      1.165445
+    ],
+    "launches_per_rep": [
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "median_idle_ms": 1.26799,
+    "population_per_gap_us": 4.404567796610169,
+    "ratio_to_population": 4.498135722930163,
+    "source_finding": "copy_s reads in[0] for every output at mlx/backend/rocm/copy/copy_contiguous.hip:20 and is selected at :83-90. copy.hip:132-136 only dispatches to copy_contiguous and has no runtime memcpy or synchronize. The launch uses encoder.add_kernel_node at :87-90; graph-add/fallback and graph-split paths are at device.cpp:550-570,596-666 and device.h:445-480. The 20 us hole is a host/graph-launch stall candidate, not a synchronizing runtime copy inside copy_s; exact host stall is not trace-annotated."
+  },
   "kernels": [
     {
       "counts_per_rep": [

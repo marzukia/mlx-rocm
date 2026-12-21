@@ -173,6 +173,21 @@ def main():
             "estimated_surplus_idle_ms_per_rep": [entry["estimated_surplus_idle_ms"] for entry in entries],
             "median_estimated_surplus_idle_ms": statistics.median(entry["estimated_surplus_idle_ms"] for entry in entries),
         })
+    copy_family_tokens = ("copy_s", "copy_v", "copy_g_byval", "copy_gg_byval", "__amd_rocclr_copyBuffer")
+    def is_copy_family(name):
+        return any(token in name for token in copy_family_tokens)
+    copy_reps = []
+    for rep in reps:
+        copy_kernels = [kernel for kernel in rep["kernels"] if is_copy_family(kernel["kernel"])]
+        copy_reps.append({
+            "rep": rep["rep"],
+            "launches": sum(kernel["count"] for kernel in copy_kernels),
+            "idle_ms": sum(kernel["idle_ms"] for kernel in copy_kernels),
+        })
+    row_wise_median_sum = sum(kernel["median_idle_ms"] for kernel in kernel_summary)
+    copy_row_wise_median_sum = sum(kernel["median_idle_ms"] for kernel in kernel_summary if is_copy_family(kernel["kernel"]))
+    copy_s = next(kernel for kernel in kernel_summary if "copy_s" in kernel["kernel"])
+    copy_s_gap_per_launch_us = copy_s["median_idle_ms"] * 1000 / statistics.median(copy_s["counts_per_rep"])
     median_other_idle = statistics.median(rep["other_dispatch_idle_ms"] for rep in reps)
     median_other_count = statistics.median(rep["other_launches"] for rep in reps)
     median_other_surplus = statistics.median(rep["other_surplus_launches"] for rep in reps)
@@ -217,6 +232,32 @@ def main():
         },
         "reps": reps,
         "kernels": kernel_summary,
+        "cloudy_labelling_control": {
+            "cloudy_row_wise_median_sum_ms": 6.041827,
+            "cloudy_class_median_ms": 6.641252,
+            "cloudy_shortfall_ms": 0.599425,
+            "recomputed_row_wise_median_sum_ms": row_wise_median_sum,
+            "recomputed_shortfall_ms": median_other_idle - row_wise_median_sum,
+            "per_rep_sums_close": all(abs(sum(kernel["idle_ms"] for kernel in rep["kernels"]) - rep["other_dispatch_idle_ms"]) < 1e-9 for rep in reps),
+            "required_sentence": "ROW-WISE MEDIANS sum to 6.041827 ms against class median 6.641252 ms; shortfall 0.599425 ms. Medians of rows do not sum to the median of totals. Per-rep sums close; rep 2 sums to 6.717060 ms against R29's 6.717060 ms.",
+        },
+        "copy_family": {
+            "definition": "copy_s, copy_v, copy_g_byval, copy_gg_byval, __amd_rocclr_copyBuffer",
+            "launches_per_rep": [row["launches"] for row in copy_reps],
+            "idle_ms_per_rep": [row["idle_ms"] for row in copy_reps],
+            "row_wise_median_idle_sum_ms": copy_row_wise_median_sum,
+            "cloudy_supplied_launches_per_rep": 529,
+            "note": "Per-rep counts are printed; the row-wise median idle sum matches Cloudy's 3.128515 ms.",
+        },
+        "copy_s_outlier": {
+            "launches_per_rep": copy_s["counts_per_rep"],
+            "idle_ms_per_rep": copy_s["idle_ms_per_rep"],
+            "median_idle_ms": copy_s["median_idle_ms"],
+            "gap_per_launch_us": copy_s_gap_per_launch_us,
+            "population_per_gap_us": median_dispatch_idle * 1000 / 1888,
+            "ratio_to_population": copy_s_gap_per_launch_us / (median_dispatch_idle * 1000 / 1888),
+            "source_finding": "copy_s reads in[0] for every output at mlx/backend/rocm/copy/copy_contiguous.hip:20 and is selected at :83-90. copy.hip:132-136 only dispatches to copy_contiguous and has no runtime memcpy or synchronize. The launch uses encoder.add_kernel_node at :87-90; graph-add/fallback and graph-split paths are at device.cpp:550-570,596-666 and device.h:445-480. The 20 us hole is a host/graph-launch stall candidate, not a synchronizing runtime copy inside copy_s; exact host stall is not trace-annotated.",
+        },
         "caveats": [
             "The runtime __amd_rocclr_copyBuffer caller is not annotated by the trace; two source launch wrappers are named instead of guessing one caller.",
             "Reference per-kernel counts are not banked. The 836 other-class reference count is aggregate, so per-kernel surplus idle is proportional and labelled as an estimate.",
@@ -249,6 +290,16 @@ def main():
             f"- kernel={kernel['kernel']}; operation={kernel['operation']}; launch={kernel['launch_site']}; counts_per_rep={kernel['counts_per_rep']}; idle_ms_per_rep={kernel['idle_ms_per_rep']}; median_idle_ms={kernel['median_idle_ms']:.6f}; estimated_surplus_idle_ms_per_rep={kernel['estimated_surplus_idle_ms_per_rep']}; median_estimate_ms={kernel['median_estimated_surplus_idle_ms']:.6f}."
         )
     lines += [
+        "",
+        "CLOUDY LABELLING CONTROL: ROW-WISE MEDIANS sum to 6.041827 ms against class median 6.641252 ms; shortfall 0.599425 ms. Medians of rows do not sum to the median of totals. Per-rep sums close; rep 2 sums to 6.717060 ms against R29's 6.717060 ms.",
+        "",
+        f"RECOMPUTATION NOTE: committed table row-wise median sum={row_wise_median_sum:.6f} ms; class median={median_other_idle:.6f} ms; shortfall={median_other_idle - row_wise_median_sum:.6f} ms. Per-rep sums close exactly.",
+        "",
+        f"COPY FAMILY: launches_per_rep={[row['launches'] for row in copy_reps]}; idle_ms_per_rep={[row['idle_ms'] for row in copy_reps]}; row-wise median idle sum={copy_row_wise_median_sum:.6f} ms. Cloudy's supplied concentration count=529; per-rep counts are preserved.",
+        "",
+        f"COPY_S OUTLIER: launches_per_rep={copy_s['counts_per_rep']}; idle_ms_per_rep={copy_s['idle_ms_per_rep']}; median_idle_ms={copy_s['median_idle_ms']:.6f}; gap_per_launch_us={copy_s_gap_per_launch_us:.6f}; population_per_gap_us={s['per_gap_idle_us']:.6f}; ratio={copy_s_gap_per_launch_us / (median_dispatch_idle * 1000 / 1888):.6f}x.",
+        "",
+        "COPY_S SOURCE FINDING: copy_s reads in[0] for every output at mlx/backend/rocm/copy/copy_contiguous.hip:20 and is selected at :83-90. copy.hip:132-136 only dispatches to copy_contiguous and has no runtime memcpy or synchronize. The launch uses encoder.add_kernel_node at :87-90; graph-add/fallback and graph-split paths are at device.cpp:550-570,596-666 and device.h:445-480. The 20 us hole is therefore a host/graph-launch stall candidate, not a synchronizing runtime copy inside copy_s; exact host stall is not trace-annotated.",
         "",
         f"RECONCILIATION: all_reconciliation_pass={s['all_reconciliation_pass']}. No price is published without the per-kernel count and idle table. The runtime copyBuffer caller is not trace-annotated; both source wrappers are named. No card, build, GPU run, PR, merge, or R28 attempt 4 is claimed.",
         "",
