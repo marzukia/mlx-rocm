@@ -5,6 +5,9 @@ import sys
 from pathlib import Path
 
 
+SOURCE_ANCHOR_COMMIT = "9d81a9da7e1d5644b904bc5820bfd442469df01a"
+
+
 def find_key(value, key):
     if isinstance(value, dict):
         if key in value:
@@ -29,10 +32,18 @@ def main():
     price_path = root / "evidence/p13-1218/r22-fragment-read/price.json"
     our = our_path.read_text()
     ref = ref_path.read_text()
-    assert "for (int d = 0; d < DW_TILES; d++)" in our
-    assert "rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n])" in our
+    our_lines = our.splitlines()
+    ref_lines = ref.splitlines()
+    assert "for (int d = 0; d < DW_TILES; d++)" in our_lines[498]
+    assert "for (int n = 0; n < N_TILES; n++)" in our_lines[504]
+    assert "rocwmma::load_matrix_sync(" in our_lines[511]
+    assert "rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);" in our_lines[513]
+    assert "for (int r_local = 0; r_local < WT; ++r_local)" in our_lines[551]
     assert "if constexpr (Q_in_reg)" in ref
     assert "load_ldmatrix_swizzled<stride_tile_K>(K_A" in ref
+    assert "for (int k0_start =" in ref_lines[590]
+    assert "for (int i_KQ_00 =" in ref_lines[607]
+    assert "for (int k_KQ_0 =" in ref_lines[610]
     phase = json.loads(phase_path.read_text())
     phase_share = find_key(phase, "S GEMM")
     price = json.loads(price_path.read_text())
@@ -54,6 +65,7 @@ def main():
     result = {
         "status": "R40C_FILE_READ_NO_CARD_NO_BUILD_NO_GPU",
         "provenance": {
+            "source_anchor_commit": SOURCE_ANCHOR_COMMIT,
             "our_source": "mlx/backend/rocm/flash_attention_wmma.hip",
             "reference_source": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh",
             "phase_bank": "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json",
@@ -69,6 +81,18 @@ def main():
             "note": "Nominal payload only; LDS transaction expansion and padding are not measured.",
         },
         "our_graded_inner_loop": {
+            "source_citations": {
+                "geometry_constants": "flash_attention_wmma.hip:130-153",
+                "enclosing_d_loop": "flash_attention_wmma.hip:499-516",
+                "graded_s_gemm_n_loop": "flash_attention_wmma.hip:505-516",
+                "q_fragment_load": "flash_attention_wmma.hip:501-503",
+                "k_fragment_load": "flash_attention_wmma.hip:512-513",
+                "mma_sync": "flash_attention_wmma.hip:514",
+                "softmax_row_max_reduction_not_graded_s_gemm": "flash_attention_wmma.hip:523-560; reduction loop starts at 552",
+            },
+            "enclosing_d_loop_trip_count": dw_tiles,
+            "inner_n_loop_trip_count": n_tiles,
+            "count_derivation": "8 d-iterations x 1 K load and 1 mma_sync per fixed output tile reproduce 8 K loads and 8 mma_sync calls; 8 d-iterations x 4 n-iterations reproduce 32 per-wave mma_sync calls and 32 K loads, plus 8 actual Q loads = 40 fragment loads.",
             "per_output_tile": {
                 "mma_sync_count": dw_tiles,
                 "k_fragment_load_count": dw_tiles,
@@ -89,6 +113,19 @@ def main():
             "measured_lds_transaction_bytes": "UNPRICED",
         },
         "vendored_reference": {
+            "source_citations": {
+                "config": "fattn-mma-f16.cuh:174-177",
+                "k0_loop": "fattn-mma-f16.cuh:591-603",
+                "q_in_reg_loop": "fattn-mma-f16.cuh:606-627",
+                "rdna3_tile_declarations": "fattn-mma-f16.cuh:1061-1063",
+                "other_amd_tile_declarations": "fattn-mma-f16.cuh:1102-1104",
+                "scaling_and_conversion": "fattn-mma-f16.cuh:838-920",
+            },
+            "loop_trip_counts": {
+                "k0_outer": 1,
+                "output_tiles": 4,
+                "k_slices_per_output_tile": 8,
+            },
             "config": "RDNA DKQ=128 DV=128 ncols=64; nthreads=128; nbatch_fa=64; Q_in_reg=true",
             "per_output_tile": {
                 "mma_count": dw_tiles,
@@ -119,6 +156,15 @@ def main():
             "discriminating_prediction": "A same-wheel capped run with exact pins produces a positive paired wall gain beyond the corrected post-outlier 3x band; any logits delta or a gain inside that band falsifies the member.",
         },
         "p_convert_open_question": {
+            "source_citations": {
+                "window": "flash_attention_wmma.hip:684-707",
+                "conversion_loop": "flash_attention_wmma.hip:692-699",
+                "enclosing_half_loop": "flash_attention_wmma.hip:543",
+            },
+            "loop_trip_counts": {
+                "per_thread_conversion_iterations": (64 * 64 + 128 - 1) // 128,
+                "graded_non_key128_half_loop": 1,
+            },
             "phase_share_ceiling_ms": 2.7291552795767833,
             "byte_traffic_upper_bound_ms": 0.1634372648044693,
             "mismatch_ratio": 16.7,

@@ -16,6 +16,9 @@
     "waves_per_workgroup": 4
   },
   "our_graded_inner_loop": {
+    "count_derivation": "8 d-iterations x 1 K load and 1 mma_sync per fixed output tile reproduce 8 K loads and 8 mma_sync calls; 8 d-iterations x 4 n-iterations reproduce 32 per-wave mma_sync calls and 32 K loads, plus 8 actual Q loads = 40 fragment loads.",
+    "enclosing_d_loop_trip_count": 8,
+    "inner_n_loop_trip_count": 4,
     "measured_lds_transaction_bytes": "UNPRICED",
     "per_output_tile": {
       "attributed_lds_payload_bytes_with_shared_q": 8192,
@@ -33,11 +36,24 @@
       "total_fragment_load_count": 40
     },
     "reloads": "Q and K fragments are loaded from LDS inside the K-block loop; s_acc stays in registers. Q is staged once outside the K-block loop, but q_frag is reloaded for every D iteration. K2_sh is comment-only at this record tip; the executable path loads KV_sh on every K-block iteration.",
+    "source_citations": {
+      "enclosing_d_loop": "flash_attention_wmma.hip:499-516",
+      "geometry_constants": "flash_attention_wmma.hip:130-153",
+      "graded_s_gemm_n_loop": "flash_attention_wmma.hip:505-516",
+      "k_fragment_load": "flash_attention_wmma.hip:512-513",
+      "mma_sync": "flash_attention_wmma.hip:514",
+      "q_fragment_load": "flash_attention_wmma.hip:501-503",
+      "softmax_row_max_reduction_not_graded_s_gemm": "flash_attention_wmma.hip:523-560; reduction loop starts at 552"
+    },
     "tile_staging_nominal_bytes_per_workgroup": 16384
   },
   "p_convert_open_question": {
     "byte_traffic_upper_bound_ms": 0.1634372648044693,
     "excluded_from_phase_5": "P@V fragment loads and mma_sync begin after pend(5)/pbegin() at lines 706-707.",
+    "loop_trip_counts": {
+      "graded_non_key128_half_loop": 1,
+      "per_thread_conversion_iterations": 32
+    },
     "mechanism_candidates": [
       "scalar f32-to-bf16 conversion issue and latency",
       "S_global reads and KV_sh LDS writes",
@@ -47,6 +63,11 @@
     "mismatch_ratio": 16.7,
     "phase_share_ceiling_ms": 2.7291552795767835,
     "price": "UNPRICED_MECHANISM_CANDIDATES_ONLY",
+    "source_citations": {
+      "conversion_loop": "flash_attention_wmma.hip:692-699",
+      "enclosing_half_loop": "flash_attention_wmma.hip:543",
+      "window": "flash_attention_wmma.hip:684-707"
+    },
     "source_window": "flash_attention_wmma.hip:684-707"
   },
   "price": {
@@ -67,11 +88,17 @@
     "ceiling_bank": "evidence/p13-1218/r22-fragment-read/price.json",
     "our_source": "mlx/backend/rocm/flash_attention_wmma.hip",
     "phase_bank": "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json",
-    "reference_source": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh"
+    "reference_source": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh",
+    "source_anchor_commit": "9d81a9da7e1d5644b904bc5820bfd442469df01a"
   },
   "status": "R40C_FILE_READ_NO_CARD_NO_BUILD_NO_GPU",
   "vendored_reference": {
     "config": "RDNA DKQ=128 DV=128 ncols=64; nthreads=128; nbatch_fa=64; Q_in_reg=true",
+    "loop_trip_counts": {
+      "k0_outer": 1,
+      "k_slices_per_output_tile": 8,
+      "output_tiles": 4
+    },
     "note": "Q_B is register-resident across the K loop. Q_B preload count and bytes are outside this score-loop count and remain unpriced. Reference dtype is f16; our dtype is bf16.",
     "per_output_tile": {
       "k_fragment_load_count": 8,
@@ -84,6 +111,14 @@
       "mma_count": 32,
       "nominal_k_lds_payload_bytes": 16384,
       "q_fragment_loads_in_inner_loop": 0
+    },
+    "source_citations": {
+      "config": "fattn-mma-f16.cuh:174-177",
+      "k0_loop": "fattn-mma-f16.cuh:591-603",
+      "other_amd_tile_declarations": "fattn-mma-f16.cuh:1102-1104",
+      "q_in_reg_loop": "fattn-mma-f16.cuh:606-627",
+      "rdna3_tile_declarations": "fattn-mma-f16.cuh:1061-1063",
+      "scaling_and_conversion": "fattn-mma-f16.cuh:838-920"
     }
   }
 }
