@@ -586,11 +586,11 @@ __global__ void __launch_bounds__(256)
               ((static_cast<size_t>(blockIdx.y) * params.debug_k_blocks + k_iteration) * 2 + wave) *
                   D_TILES + d;
           const float* debug_tile = params.recursion_debug + debug_index * (WT * OT_PAD);
-          for (int row = 0; row < 4; row++) {
-            for (int col = 0; col < D; col++) {
+          for (int row = 0; row < WT; row++) {
+            for (int col = 0; col < WT; col++) {
               printf("R136-TILE y=%d h=%d k=%d k_start=%d wave=%d row=%d d=%d col=%d value=%.9g\n",
-                     blockIdx.y, bid_h, k_iteration, k_start, wave, wave * WT + row, d, col,
-                     debug_tile[row * OT_PAD + col]);
+                     blockIdx.y, bid_h, k_iteration, k_start, wave, wave * WT + row, d,
+                     d * WT + col, debug_tile[row * OT_PAD + col]);
             }
           }
         }
