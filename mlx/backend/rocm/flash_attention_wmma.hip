@@ -110,7 +110,7 @@ template <
     int D,
     int BLOCK_M = 64,
     int BLOCK_N = 64,
-    int BLOCK_DW = 128>
+    int BLOCK_DW = 128, bool KEY128 = false>
 __global__ void __launch_bounds__(128, 4)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
@@ -138,6 +138,11 @@ __global__ void __launch_bounds__(128, 4)
   constexpr int P_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
   constexpr int M_TILES = BLOCK_M / WT;
   constexpr int N_TILES = BLOCK_N / WT;
+  // R9: a 128-wide key tile retains two 64-wide online-softmax/PV chunks.
+  // The chunk order is the shipped order; only the outer key tile changes.
+  constexpr int KEY_CHUNKS = KEY128 ? 2 : 1;
+  constexpr int CHUNK_N = KEY128 ? 64 : BLOCK_N;
+  constexpr int CHUNK_TILES = CHUNK_N / WT;
   constexpr int DW_TILES = DW / WT;
   constexpr int D_TILES = (D + WT - 1) / WT;
   // Wavefront-size-aware threading. A rocWMMA 16x16x16 fragment op is executed
@@ -348,10 +353,14 @@ __global__ void __launch_bounds__(128, 4)
     rocwmma::synchronize_workgroup();
     pend(2);
     pbegin();
+    for (int half = 0; half < KEY_CHUNKS; ++half) {
+      const int chunk_start = k_start + half * CHUNK_N;
+      if (chunk_start >= params.kL) continue;
+      const int chunk_valid = min(CHUNK_N, params.kL - chunk_start);
     // Cooperative wave-32 online softmax. Lane r_local owns row r_local's
     // m/l/scale state in registers; all lanes participate in the reductions.
     constexpr float LOG2E = 1.4426950408889634f;
-    constexpr int VALS_PER_LANE = BLOCK_N / 32; // 2 for BLOCK_N=64
+    constexpr int VALS_PER_LANE = CHUNK_N / 32; // 2 for BLOCK_N=64
     #pragma unroll 1
     for (int r_local = 0; r_local < WT; ++r_local) {
       int row = wave * WT + r_local;
@@ -360,10 +369,10 @@ __global__ void __launch_bounds__(128, 4)
       float local_max = -1e30f;
       #pragma unroll
       for (int k = 0; k < VALS_PER_LANE; ++k) {
-        int j = lane + k * 32;
-        bool use = valid && (k_start + j) < params.kL;
+        int j = half * CHUNK_N + lane + k * 32;
+        bool use = valid && (chunk_start + lane + k * 32) < params.kL;
         if constexpr (do_causal)
-          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+          use = use && ((chunk_start + lane + k * 32) <= (params.kL - params.qL + q_idx));
         if (use)
           local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
       }
@@ -383,10 +392,10 @@ __global__ void __launch_bounds__(128, 4)
       float local_sum = 0.0f;
       #pragma unroll
       for (int k = 0; k < VALS_PER_LANE; ++k) {
-        int j = lane + k * 32;
-        bool use = valid && (k_start + j) < params.kL;
+        int j = half * CHUNK_N + lane + k * 32;
+        bool use = valid && (chunk_start + lane + k * 32) < params.kL;
         if constexpr (do_causal)
-          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+          use = use && ((chunk_start + lane + k * 32) <= (params.kL - params.qL + q_idx));
         if (use) {
           float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
           S_global[row * S_PAD + j] = p;
@@ -491,14 +500,14 @@ __global__ void __launch_bounds__(128, 4)
     // load latency it hides; the old standalone V stage is restored, the Q
     // hoist + the 2-wave rescale stay).
     {
-      int total = BLOCK_M * BLOCK_N;
+      int total = BLOCK_M * CHUNK_N;
       int per_t = (total + NTHREADS - 1) / NTHREADS;
       for (int i = 0; i < per_t; i++) {
         int idx = i * NTHREADS + tid;
         if (idx < total) {
-          int r = idx / BLOCK_N;
-          int c = idx % BLOCK_N;
-          KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
+          int r = idx / CHUNK_N;
+          int c = idx % CHUNK_N;
+          KV_sh[r * P_PAD + half * CHUNK_N + c] = static_cast<T>(S_global[r * S_PAD + half * CHUNK_N + c]);
         }
       }
     }
@@ -519,13 +528,13 @@ __global__ void __launch_bounds__(128, 4)
       T* V_sh = V_global;
       const T* V_base = V + bid_b * params.V_strides[0]
                           + bid_kv_h * params.V_strides[1]
-                          + k_start * params.V_strides[2];
+                          + chunk_start * params.V_strides[2];
 
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
         load_tile<T, KV_PAD>(
-            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+            V_sh, V_base + d0, params.V_strides[2], CHUNK_N, dwid, chunk_valid, tid,
             NTHREADS);
         // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
         // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
@@ -537,11 +546,11 @@ __global__ void __launch_bounds__(128, 4)
           const int dglobal = dc * DW_TILES + dl;
           if (dglobal >= D_TILES)
             break;
-          for (int n = 0; n < N_TILES; n++) {
+          for (int n = 0; n < CHUNK_TILES; n++) {
             frag_a p_frag;
             frag_b_row v_frag;
             rocwmma::load_matrix_sync(
-                p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+                p_frag, P_sh + wave * WT * P_PAD + (half * CHUNK_TILES + n) * WT, P_PAD);
             rocwmma::load_matrix_sync(
                 v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
             rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
@@ -553,7 +562,8 @@ __global__ void __launch_bounds__(128, 4)
     pend(6);
     pbegin();
     __syncthreads();
-    pend(7);
+      pend(7);
+    }
   } // end K/V loop
 
   // ---- Finalize: normalize O and write to global ----
@@ -709,9 +719,17 @@ void sdpa_flash_wmma(
   const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
   const char* r159_env = std::getenv("MLX_ROCM_R159");
   const bool r159 = !retile && r159_env && r159_env[0] == '1' && r159_env[1] == '\0';
+  const char* key128_env = std::getenv("MLX_ROCM_ATTENTION_KEY_TILE_128");
+  const bool key128 = !retile && r159 && key128_env &&
+      key128_env[0] == '1' && key128_env[1] == '\0';
+  const int key_bn = key128 ? 128 : 64;
+  if (key128) {
+    std::fprintf(stderr,
+                 "[attention-key128] flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=1 key_tile=128\n");
+  }
   p.r159 = r159 ? 1 : 0;
   const int grid_bm = retile ? 32 : BM;
-  const int grid_bn = retile ? 32 : BN;
+  const int grid_bn = retile ? 32 : key_bn;
   const int dw_max = retile ? 64 : (r159 ? 64 : 128);
   dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
@@ -721,8 +739,8 @@ void sdpa_flash_wmma(
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
-                    : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, BN, dw_max)
-                            : sdpa_flash_wmma_smem(D, BM, BN, dw_max));
+                    : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, key_bn, dw_max)
+                            : sdpa_flash_wmma_smem(D, BM, key_bn, dw_max));
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : grid_bn;
   const int kv_pad = retile ? DW + 4 : DW;
@@ -844,7 +862,25 @@ void sdpa_flash_wmma(
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
+  auto launch_key128 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, 128, 64, true>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, 128, 64, true>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+  };
+
   auto dispatch_dim = [&](auto tt, auto ct) {
+    if (key128) {
+      if (D == 64)  launch_key128(tt, ct, std::integral_constant<int, 64>());
+      else if (D == 128) launch_key128(tt, ct, std::integral_constant<int, 128>());
+      else if (D == 256) launch_key128(tt, ct, std::integral_constant<int, 256>());
+      return;
+    }
     if (retile) {
       if (D == 64)  launch_retile(tt, ct, std::integral_constant<int, 64>());
       else if (D == 128) launch_retile(tt, ct, std::integral_constant<int, 128>());
