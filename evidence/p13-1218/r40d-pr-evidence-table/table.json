@@ -1,94 +1,54 @@
 {
+  "act_arithmetic": {
+    "naive_sum_original_six_acts_s": 327,
+    "pr_shipping_battery_assumption": "shared identity plan plus one PR-branch build at 181 s from the R40-v2 build stamp; D1 counter act is included in the battery rounds",
+    "pr_shipping_battery_total_hms": "6 min 46 s",
+    "pr_shipping_battery_total_s": 406,
+    "shared_identity_assumption": "A3, A4, and A5 share one seven-face identity run",
+    "shared_identity_total_s": 225
+  },
   "act_time_caveat": "Expected seconds are banked stamps, not new measurements; identity acts use the same seven-face stamp and are not additive across acts.",
   "anchor_source": "harness/pins/llama-anchors-9070xt-1209.json",
-  "card_acts": [
-    {
-      "act": "Run two current-build seven-face battery rounds on the existing R40 wheel",
-      "clears": [
-        "llama32-3b",
-        "mistral-7b",
-        "llama31-8b",
-        "gemma-4-e4b",
-        "qwen35-4b",
-        "nemotron-e4b"
-      ],
-      "expected_card_s": 96,
-      "expected_seconds_basis": "2 x 48 s R168b seven-face battery stamp"
-    },
-    {
-      "act": "Run clean-cache paired phi4 current-build arms",
-      "clears": [
-        "phi4-mini"
-      ],
-      "expected_card_s": 30,
-      "expected_seconds_basis": "R40 four-arm stamp 8+7+7+8 s"
-    },
-    {
-      "act": "Operator accepted-pin refresh plus current-build identity review for qwen35-4b",
-      "clears": [
-        "qwen35-4b"
-      ],
-      "expected_card_s": 51,
-      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
-    },
-    {
-      "act": "Current-build identity and distinctness review for gemma-4-e4b and nemotron-e4b",
-      "clears": [
-        "gemma-4-e4b",
-        "nemotron-e4b"
-      ],
-      "expected_card_s": 51,
-      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
-    },
-    {
-      "act": "Current-build identity retry for llama32-3b",
-      "clears": [
-        "llama32-3b"
-      ],
-      "expected_card_s": 51,
-      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
-    },
-    {
-      "act": "Clean-cache current-build arms for llama31-8b and mistral-7b",
-      "clears": [
-        "llama31-8b",
-        "mistral-7b"
-      ],
-      "expected_card_s": 48,
-      "expected_seconds_basis": "R168b seven-face battery stamp"
-    }
-  ],
-  "current_build": {
+  "branch_item_candidate": {
     "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
     "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
     "ruling_commit": "124676de51c45ad0c124835033e8c9065f7bad28",
     "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
   },
-  "current_rows": [
+  "branch_item_rows": [
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "llama32-3b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
       "all_reps_context_percent_of_frozen_anchor": 65.530045,
       "all_reps_context_wall_ms": 155.31501558143646,
       "anchor_prefill_ms": 101.778,
-      "attribution": "CURRENT_BUILD",
+      "attribution": "BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": 67.478653,
+      "branch_item_wall_ms": 150.82992310635746,
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "cache_counter_source": "evidence/p13-1218/r40-sgemm-unroll-v2/logs/round2-a2-candidate.log",
       "cache_state": "CHURNED",
       "cross_round_medians_ms": [
         159.80010805651546,
         150.82992310635746
       ],
       "cross_round_scatter_ms": 8.970184950158,
-      "current_percent_of_frozen_anchor": 67.478653,
-      "current_wall_ms": 150.82992310635746,
       "face": "phi4-mini",
+      "lru_evictions": 253,
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "excluded_position": 1,
         "rep_wall_ms": 262.75150710716844,
@@ -105,51 +65,171 @@
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "mistral-7b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "llama31-8b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "gemma-4-e4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "qwen35-4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     },
     {
-      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "attribution": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_percent_of_frozen_anchor": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
+      "branch_item_wall_ms": "NO_BANK_AT_BRANCH_ITEM_CANDIDATE",
       "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
-      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
-      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
       "face": "nemotron-e4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
       "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "steady_n": "UNKNOWN",
       "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
     }
   ],
+  "card_acts": [
+    {
+      "act": "Run two branch-item seven-face battery rounds on the existing R40 wheel",
+      "act_id": "A1",
+      "clears": [
+        "llama32-3b",
+        "mistral-7b",
+        "llama31-8b",
+        "gemma-4-e4b",
+        "qwen35-4b",
+        "nemotron-e4b"
+      ],
+      "expected_card_s": 96,
+      "expected_seconds_basis": "2 x 48 s R168b seven-face battery stamp"
+    },
+    {
+      "act": "Run clean-cache paired phi4 branch-item arms",
+      "act_id": "A2",
+      "clears": [
+        "phi4-mini"
+      ],
+      "expected_card_s": 30,
+      "expected_seconds_basis": "R40 four-arm stamp 8+7+7+8 s"
+    },
+    {
+      "act": "Operator accepted-pin refresh plus identity review for qwen35-4b",
+      "act_id": "A3",
+      "clears": [
+        "qwen35-4b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Identity and distinctness review for gemma-4-e4b and nemotron-e4b",
+      "act_id": "A4",
+      "clears": [
+        "gemma-4-e4b",
+        "nemotron-e4b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Identity retry for llama32-3b",
+      "act_id": "A5",
+      "clears": [
+        "llama32-3b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Clean-cache branch-item arms for llama31-8b and mistral-7b",
+      "act_id": "A6",
+      "clears": [
+        "llama31-8b",
+        "mistral-7b"
+      ],
+      "expected_card_s": 48,
+      "expected_seconds_basis": "R168b seven-face battery stamp"
+    },
+    {
+      "act": "Re-measure missing qmm-dcache counters for UNKNOWN rows",
+      "act_id": "D1-COUNTERS",
+      "clears": [
+        "gemma-4-e4b",
+        "nemotron-e4b",
+        "qwen35-4b"
+      ],
+      "expected_card_s": 48,
+      "expected_seconds_basis": "R168b seven-face battery stamp"
+    },
+    {
+      "act": "Build PR shipping branch candidate/r72-packed-read-v2-pr at ff7bb258",
+      "act_id": "D3-PR-BUILD",
+      "clears": [
+        "llama32-3b",
+        "phi4-mini",
+        "mistral-7b",
+        "llama31-8b",
+        "gemma-4-e4b",
+        "qwen35-4b",
+        "nemotron-e4b"
+      ],
+      "expected_card_s": 181,
+      "expected_seconds_basis": "R40-v2 build/install stamp"
+    }
+  ],
+  "gate_figure": "phi4-mini churn-free 145.0205 ms = 70.18% on wheel d673edeaeae294fa9144e516dd30063d; the branch-item 150.829923 ms = 67.48% row is CHURNED and is not the gate figure",
   "inherited_rows": [
     {
       "accepted_id128_match": true,
@@ -158,12 +238,16 @@
       "anchor_prefill_ms": 251.293,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "NO_QMM_DCACHE_STATS",
+      "cache_state": "UNKNOWN",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "NOT-VERIFIED-AS-DISTINCT",
       "face": "gemma-4-e4b",
       "graded_wall_ms": 184.22825215384364,
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 1025.9251918178052,
@@ -190,12 +274,16 @@
       "anchor_prefill_ms": 354.556,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "evidence/p13-1218/r168b-battery/llama31-8b.log",
+      "cache_state": "CHURNED",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
       "face": "llama31-8b",
       "graded_wall_ms": 239.54935115762055,
+      "lru_evictions": 138,
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 1173.147879075259,
@@ -222,12 +310,16 @@
       "anchor_prefill_ms": 120.848,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "evidence/p13-1218/r168b-battery/llama32-3b.log",
+      "cache_state": "CHURNED",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
       "face": "llama32-3b",
       "graded_wall_ms": 121.68558198027313,
+      "lru_evictions": 303,
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 850.1731739379466,
@@ -256,12 +348,16 @@
       "anchor_prefill_ms": 256.557,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "evidence/p13-1218/r168b-battery/mistral-7b.log",
+      "cache_state": "CHURNED",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
       "face": "mistral-7b",
       "graded_wall_ms": 256.0323851648718,
+      "lru_evictions": 138,
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 1024.8562979977578,
@@ -288,12 +384,16 @@
       "anchor_prefill_ms": 216.578,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "NO_QMM_DCACHE_STATS",
+      "cache_state": "UNKNOWN",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "NOT-VERIFIED-AS-DISTINCT",
       "face": "nemotron-e4b",
       "graded_wall_ms": 184.4725850969553,
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 972.6003610994667,
@@ -320,6 +420,8 @@
       "anchor_prefill_ms": 101.778,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "evidence/p13-1218/r168b-battery/phi4-mini.log",
+      "cache_state": "CHURNED",
       "cross_round": {
         "round1_median_ms": 144.7365030180663,
         "round2_median_ms": 145.30443493276834,
@@ -330,6 +432,8 @@
       "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
       "face": "phi4-mini",
       "graded_wall_ms": 143.17392301745713,
+      "lru_evictions": 253,
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 775.0654679257423,
@@ -356,12 +460,16 @@
       "anchor_prefill_ms": 253.261,
       "attribution": "INHERITED_OLDER_BUILD",
       "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cache_counter_source": "NO_QMM_DCACHE_STATS",
+      "cache_state": "UNKNOWN",
       "cross_round": {
         "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
       },
       "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
       "face": "qwen35-4b",
       "graded_wall_ms": 261.29835401661694,
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "NOT_STAGED",
       "over_200_ms": {
         "cold": true,
         "cold_wall_ms": 1353.7575809750706,
@@ -388,7 +496,119 @@
     "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d"
   },
   "percentage_formula": "frozen anchor prefill_ms / graded wall_ms * 100; denominator and arm are printed per row",
-  "pr_decision": "HOLD: six faces have NO_BANK_AT_CURRENT_BUILD; the phi4 current candidate is below the 80% line.",
+  "pr_decision": "HOLD_ON_PR_SHIPPING_WHEEL candidate/r72-packed-read-v2-pr ff7bb258; all seven rows are NO_BANK_AT_PR_WHEEL",
+  "pr_shipping_rows": [
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "llama32-3b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "phi4-mini",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "mistral-7b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "llama31-8b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "gemma-4-e4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "qwen35-4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    },
+    {
+      "attribution": "NO_BANK_AT_PR_WHEEL",
+      "cache_state": "UNKNOWN",
+      "cross_round_scatter_ms": "UNKNOWN",
+      "face": "nemotron-e4b",
+      "lru_evictions": "UNKNOWN",
+      "operator_accepted_pin_flag": "UNKNOWN",
+      "pin_vintage_flag": "UNKNOWN",
+      "pr_branch": "candidate/r72-packed-read-v2-pr",
+      "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "pr_percent_of_frozen_anchor": "NO_BANK_AT_PR_WHEEL",
+      "pr_wall_ms": "NO_BANK_AT_PR_WHEEL",
+      "pr_wheel_so_md5": "NO_BANK_AT_PR_WHEEL",
+      "steady_n": "UNKNOWN"
+    }
+  ],
+  "pr_shipping_wheel": {
+    "branch": "candidate/r72-packed-read-v2-pr",
+    "head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "status": "NO_BANK_AT_PR_WHEEL"
+  },
   "r40c_precision_note": {
     "our_graded": {
       "per_key_chunk_per_workgroup": "8 d-iterations x 4 n-iterations = 32 K loads + 32 mma_sync pairs; plus 8 actual Q loads = 40 fragment loads; nominal payload 20480 B",
@@ -400,5 +620,17 @@
       "per_output_tile": "8 K fragment loads + 8 mma calls; zero inner-loop Q loads; nominal K payload 4096 B"
     }
   },
-  "status": "R40D_FILE_ONLY_EVIDENCE_TABLE; NO_NEW_MEASUREMENT; NO_BUILD; NO_GPU; PR_DECISION=HOLD_PENDING_CLEANUP"
+  "r40e_arithmetic_note": "Cloudy's 406 s total retains the separate 48 s clean-cache act from the six-act plan; the four named R40e steps alone stamp to 358 s. The capped session retains that act to match the ordered 406 s expectation.",
+  "r40e_order": {
+    "decode": "FROZEN",
+    "expected_card_s": 406,
+    "hard_stop_s": 600,
+    "steps": [
+      "Build the PR-branch wheel through base-presence and ROCm gates and stamp its .so md5",
+      "Run two seven-face prefill battery rounds with per-rep counters, churn labels, output pins, and >200 ms outlier positions",
+      "Run paired clean-cache phi4 arms for the churn-free figure",
+      "Run one seven-face identity and pin-vintage review"
+    ]
+  },
+  "status": "R40D_LABEL_FIXES; FILE_ONLY; NO_NEW_MEASUREMENT; NO_BUILD; NO_GPU; PR_DECISION=HOLD_ON_PR_SHIPPING_WHEEL"
 }
