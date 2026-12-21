@@ -83,6 +83,7 @@ def main():
         "method": "steady per-rep class aggregation from banked profiler analysis; class gate compares mean launches per rep",
         "control_steady_reps": cc, "candidate_steady_reps": ac,
         "window_content_gate_pass": gate_pass,
+        "window_equal": "WINDOW_EQUAL" if gate_pass else "WINDOW_UNEQUAL",
         "class_launch_differences_over_2": differences,
         "attention_control_ms": attention_control,
         "attention_candidate_ms": attention_candidate,
@@ -92,7 +93,7 @@ def main():
     }
     Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     Path(args.table).write_text(json.dumps(table, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({k: result[k] for k in ("window_content_gate_pass", "class_launch_differences_over_2", "attention_candidate_ms", "class_leg_status")}, sort_keys=True))
+    print(json.dumps({k: result[k] for k in ("window_content_gate_pass", "window_equal", "class_launch_differences_over_2", "attention_candidate_ms", "class_leg_status")}, sort_keys=True))
 
 
 if __name__ == "__main__":
