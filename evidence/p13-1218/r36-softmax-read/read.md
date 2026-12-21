@@ -15,3 +15,5 @@ RANKING BASIS: the banked FA_PROFILE inflated state has median softmax=32.371085
 PREDICTED_MS: 27.502-28.500 ms is the existing measured graded attention-class ceiling/context, not a predicted candidate saving. PREDICTED_SAVING_MS=UNPRICED because R36 ran no same-wheel paired wall. The 32.371085% and 19.657586% inflated-state shares are ranking basis only and are not used as multipliers.
 
 DISCRIMINATING PREDICTION: a register-resident score/accumulator form must remove the S_global row-staging path and preserve the output pins; a same-wheel paired wall must then show whether the residency change reduces the 27.502-28.500 ms class. No build is authorized by this read.
+
+SUPERSESSION (Cloudy 13:35Z): R36 is accepted as a read, and PREDICTED_SAVING_MS=UNPRICED is confirmed. The pooled 32.37% ranking basis is superseded by the corrected R35 bank: the measured rep ranks S GEMM at 40.0002% and softmax at 20.0273%. Cloudy also found the already-built but unmeasured R111 register-resident branch and ordered R37 plus R38; those orders are tracked separately.

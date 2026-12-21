@@ -65,25 +65,8 @@ def read_records(lines):
             "shape_inferred": False,
         })
 
-    # Some physical lines contain only a fragment of a shape because another
-    # printf interleaved.  Infer only when the nearest known shapes on both
-    # sides agree; otherwise retain UNCLASSIFIED.
-    for index, record in enumerate(records):
-        if record["shape"] is not None:
-            continue
-        previous = next(
-            (records[i]["shape"] for i in range(index - 1, -1, -1)
-             if records[i]["shape"] is not None),
-            None,
-        )
-        following = next(
-            (records[i]["shape"] for i in range(index + 1, len(records))
-             if records[i]["shape"] is not None),
-            None,
-        )
-        if previous is not None and previous == following:
-            record["shape"] = previous
-            record["shape_inferred"] = True
+    # Cloudy's correction: never infer a shape on a parse failure.  The
+    # unclassified rows remain visible in the census and abort the gate.
     return records
 
 
@@ -142,11 +125,14 @@ def summarize_shape(rows, record):
         basis = "all parseable rows; no complete final row was parseable"
     parse_failures = sum(row["values"] is None for row in rows)
     nonzero = [row["line"] for row in rows if row["values"] is not None and row["values"][8] != 0.0]
+    median = median_shares(share_rows)
+    accounted = sum(median.values()) if median else 0.0
+    parseable_count = sum(row["values"] is not None for row in rows)
     return {
         "shape": shape_name(rows[0]["shape"]),
         "faphase_rows": len(rows),
         "rows_counted_per_launch": ROWS_PER_LAUNCH,
-        "parseable_rows": sum(row["values"] is not None for row in rows),
+        "parseable_rows": parseable_count,
         "parse_failures": parse_failures,
         "shape_inferred_rows": sum(row["shape_inferred"] for row in rows),
         "launch_groups": len(rows) // ROWS_PER_LAUNCH,
@@ -158,7 +144,19 @@ def summarize_shape(rows, record):
         "logsumexp_count_provenance": "banked R6 route; R35 has no profiler",
         "share_row_basis": basis,
         "share_rows_used": len(share_rows),
-        "median_column_shares_percent": median_shares(share_rows),
+        "median_column_shares_percent": median,
+        "phase_share_coverage": {
+            "accounted_percent": accounted,
+            "residual_percent": 100.0 - accounted,
+            "residual_name": "UNACCOUNTED_PHASE_CYCLES_AND_INCOMPLETE_ROWS",
+        },
+        "row_coverage": {
+            "parseable_rows": parseable_count,
+            "total_rows": len(rows),
+            "accounted_percent": 100.0 * parseable_count / len(rows) if rows else 0.0,
+            "residual_rows": parse_failures,
+            "residual_percent": 100.0 * parse_failures / len(rows) if rows else 0.0,
+        },
         "nonzero_parseable_rows": nonzero,
         "wall_ms": record.get("wall_ms"),
         "gate": record.get("gate"),
@@ -172,9 +170,10 @@ def main():
     root = Path(sys.argv[1])
     lines = (root / "logs/arm.log").read_text(errors="replace").splitlines()
     records = read_records(lines)
-    parseable = [row for row in records if row["values"] is not None]
+    parseable = [row for row in records if row["values"] is not None and row["shape"] is not None]
     nonzero = [row["line"] for row in parseable if row["values"][8] != 0.0]
-    canary_pass = bool(records) and len(parseable) == len(records) and not nonzero
+    parse_abort = any(row["values"] is None or row["shape"] is None for row in records)
+    canary_pass = bool(records) and not parse_abort and len(parseable) == len(records) and not nonzero
 
     result_records = {}
     for rep in range(3):
@@ -187,12 +186,14 @@ def main():
         rep_rows = [row for row in records if row["rep"] == rep]
         by_shape = defaultdict(list)
         for row in rep_rows:
-            by_shape[row["shape"]].append(row)
+            if row["shape"] is not None:
+                by_shape[row["shape"]].append(row)
         shape_summaries = [summarize_shape(rows, record)
                            for _, rows in sorted(by_shape.items(), key=lambda item: shape_name(item[0]))]
         per_rep.append({
             "rep": rep,
             "record_present": True,
+            "unclassified_rows": sum(row["shape"] is None for row in rep_rows),
             "wall_ms": record.get("wall_ms"),
             "gate": record.get("gate"),
             "r23_residual_launch_count": record.get("r23", {}).get("launch_count", 0),
@@ -203,7 +204,7 @@ def main():
     arm_gate_pass = bool(result_records) and all(
         record.get("gate", {}).get("pass") is True for record in result_records.values()
     )
-    structure_pass = canary_pass and complete_arm and arm_gate_pass
+    structure_pass = not parse_abort and canary_pass and complete_arm and arm_gate_pass
     for rep in range(3):
         rep_summary = next((item for item in per_rep if item["rep"] == rep), None)
         if rep_summary is None or not rep_summary["shape_classes"]:
@@ -215,7 +216,9 @@ def main():
 
     gate_status = "R35_GATE_PASS" if complete_arm and arm_gate_pass and structure_pass else "R35_GATE_FAIL"
     summary = {
-        "status": "INSTRUMENT_INFLATED_STATE",
+        "status": "R35_PARSE_ABORT" if parse_abort else "INSTRUMENT_INFLATED_STATE",
+        "parse_abort": parse_abort,
+        "parse_defect": "TRUNCATED_OR_INTERLEAVED_FAPHASE_LINES" if parse_abort else "NONE",
         "gate_status": gate_status,
         "phase_mix_status": "RANKING_ONLY_NOT_PRICE",
         "n": len(result_records),
@@ -231,20 +234,20 @@ def main():
             "profiler": "absent",
             "shape": "GRADED_IN_MODEL_CAUSAL",
             "physical_line_census": "each line containing FAPHASE is one census record",
-            "shape_inference": "nearest known shapes on both sides agree; raw explicit census retained separately",
+            "shape_inference": "DISABLED; any parse failure aborts the gate",
         },
         "canary": {
             "absolute_column": 136,
             "all_rows_zero": canary_pass,
             "parseable_rows_all_zero": not nonzero,
-            "verification": "COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED",
+            "verification": "PARSE_ABORT" if parse_abort else ("COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED"),
             "faphase_rows_checked": len(records),
             "parse_failures": len(records) - len(parseable),
             "parseable_rows": len(parseable),
             "nonzero_parseable_rows": nonzero,
         },
         "raw_explicit_shape_census": shape_census(records, use_inferred=False),
-        "shape_census": shape_census(records, use_inferred=True),
+        "shape_census": shape_census(records, use_inferred=False),
         "pass_metadata": per_rep,
         "price_basis_ms": "27.502-28.500 graded attention class; context only",
         "price_status": "NOT_PRICED; FA_PROFILE shares are a ranking, never a wall price",
@@ -269,6 +272,12 @@ def main():
         "status": summary["status"], "gate_status": gate_status,
         "n": summary["n"], "phase_mix_status": summary["phase_mix_status"],
     }, sort_keys=True))
+    if parse_abort:
+        print("R35-PARSE-ABORT", json.dumps({
+            "status": summary["status"], "parse_defect": summary["parse_defect"],
+            "parse_failures": summary["canary"]["parse_failures"],
+            "shape_inferred_rows": 0,
+        }, sort_keys=True))
     print("R35-CANARY", json.dumps(summary["canary"], sort_keys=True))
     print("R35-SHAPE-CENSUS", json.dumps(summary["shape_census"], sort_keys=True))
     for rep in per_rep:
