@@ -6,3 +6,9 @@ chosen batch=min(4,floor(4352/(2*320*4)))=1; needed=2*1*320*4=2560 B; rounds=8.
 Cloudy initially dictated 3200 B and later confirmed the source-derived 2560 B at fleet 1047.
 shipped D=128: Q=16384 B; KV_sh=16384 B; requested batch=4 needs 10240 B and fits; dynamic smem is unchanged.
 The device static_asserts are compile-time checks. A deliberate bad batch=4 compile failure is banked separately.
+SWEEP LOG ARITHMETIC:
+retile=0 D=64: kv_sh_bytes=8192; requested_batch=2; max_batch=3; chosen_batch=2; staging_bytes=5120; rounds=2; smem_bytes=16384.
+retile=0 D=128: kv_sh_bytes=16384; requested_batch=4; max_batch=6; chosen_batch=4; staging_bytes=10240; rounds=2; smem_bytes=32768.
+retile=1 D=64: kv_sh_bytes=4352; requested_batch=2; max_batch=1; chosen_batch=1; staging_bytes=2560; rounds=4; smem_bytes=8704.
+retile=1 D=128: kv_sh_bytes=4352; requested_batch=4; max_batch=1; chosen_batch=1; staging_bytes=2560; rounds=8; smem_bytes=13056.
+GUARD RESULT: deliberate bad batch=4 compile rc=1; the fit static_assert fired at line 404 with rescale staging exceeds KV_sh. See guard/command.txt and guard/failure.log.
