@@ -4211,57 +4211,90 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         std::fprintf(stderr, "[qmm-path] FUSED_UNPACK M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
-        std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=%d\n",
-                     Mrun, N, K, bits_, row_reuse ? 1 : 0);
+        std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
+                     Mrun, N, K, bits_);
       dim3 block(128, 1, 1);
-      dim3 grid(row_reuse ? 1 : (Mrun + 63) / 64, (N + 127) / 128, 1);
+      dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
       const bool is_fp16 = x.dtype() == float16;
-      Shape w_unpacked_shape = w.shape();
-      w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
-      w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
-      array w_unpacked(w_unpacked_shape, x.dtype(), nullptr, {});
+      std::optional<array> w_unpacked;
       if (row_reuse) {
-        w_unpacked.set_data(rocm::malloc_async(w_unpacked.nbytes(), enc));
-        affine_dequantize(w, scales, biases, w_unpacked, group_size_, bits_, enc, s);
+        Shape w_unpacked_shape = w.shape();
+        w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
+        w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
+        w_unpacked.emplace(w_unpacked_shape, x.dtype(), nullptr, {});
+        w_unpacked->set_data(rocm::malloc_async(w_unpacked->nbytes(), enc));
+        affine_dequantize(w, scales, biases, *w_unpacked, group_size_, bits_, enc, s);
+        if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+          std::fprintf(stderr, "[qmm-path] WMMA-ROW-REUSE M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1\n",
+                       Mrun, N, K, bits_);
       }
-      auto launch = [&](auto bits_tag, auto hb_tag, auto row_tag) {
+      auto launch = [&](auto bits_tag, auto hb_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
         constexpr bool HB = decltype(hb_tag)::value;
-        constexpr bool ROW_REUSE = decltype(row_tag)::value;
         if (is_fp16) {
+          // uplift v1.6 leg 2.1: fp16-scale 4-bit faces run the fused WMMA
+          // path (previously bf16-only gate -> dequant->fp16->GEMM fallback).
           enc.add_kernel_node(
-              &rocm::qmm_wmma_dense_kernel<__half, __half, BITS, 64, HB, ROW_REUSE>,
+              &rocm::qmm_wmma_dense_kernel<__half, __half, BITS, 64, HB>,
               grid, block, 0u,
               gpu_ptr<const __half>(xrun),
               gpu_ptr<const uint32_t>(w),
               gpu_ptr<const __half>(scales),
               static_cast<const __half*>(
                   hb ? gpu_ptr<const __half>(*biases) : nullptr),
-              row_reuse ? gpu_ptr<const __half>(w_unpacked) : nullptr,
               gpu_ptr<__half>(outrun),
               Mrun, N, K);
         } else {
           enc.add_kernel_node(
-              &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB, ROW_REUSE>,
+              &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
               grid, block, 0u,
               gpu_ptr<const hip_bfloat16>(xrun),
               gpu_ptr<const uint32_t>(w),
               gpu_ptr<const hip_bfloat16>(scales),
               static_cast<const hip_bfloat16*>(
                   hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
-              row_reuse ? gpu_ptr<const hip_bfloat16>(w_unpacked) : nullptr,
+              gpu_ptr<hip_bfloat16>(outrun),
+              Mrun, N, K);
+        }
+      };
+      auto launch_row_reuse = [&](auto bits_tag, auto hb_tag) {
+        constexpr int BITS = decltype(bits_tag)::value;
+        constexpr bool HB = decltype(hb_tag)::value;
+        dim3 reuse_grid(1, grid.y, 1);
+        if (is_fp16) {
+          enc.add_kernel_node(
+              &rocm::qmm_wmma_dense_row_reuse_kernel<__half, __half, BITS, 64, HB>,
+              reuse_grid, block, 0u,
+              gpu_ptr<const __half>(xrun),
+              gpu_ptr<const uint32_t>(w),
+              gpu_ptr<const __half>(scales),
+              static_cast<const __half*>(
+                  hb ? gpu_ptr<const __half>(*biases) : nullptr),
+              gpu_ptr<const __half>(*w_unpacked),
+              gpu_ptr<__half>(outrun),
+              Mrun, N, K);
+        } else {
+          enc.add_kernel_node(
+              &rocm::qmm_wmma_dense_row_reuse_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
+              reuse_grid, block, 0u,
+              gpu_ptr<const hip_bfloat16>(xrun),
+              gpu_ptr<const uint32_t>(w),
+              gpu_ptr<const hip_bfloat16>(scales),
+              static_cast<const hip_bfloat16*>(
+                  hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
+              gpu_ptr<const hip_bfloat16>(*w_unpacked),
               gpu_ptr<hip_bfloat16>(outrun),
               Mrun, N, K);
         }
       };
       auto by_bias = [&](auto bits_tag) {
         if (row_reuse) {
-          if (hb) launch(bits_tag, std::true_type{}, std::true_type{});
-          else launch(bits_tag, std::false_type{}, std::true_type{});
+          if (hb) launch_row_reuse(bits_tag, std::true_type{});
+          else launch_row_reuse(bits_tag, std::false_type{});
         } else {
-          if (hb) launch(bits_tag, std::true_type{}, std::false_type{});
-          else launch(bits_tag, std::false_type{}, std::false_type{});
+          if (hb) launch(bits_tag, std::true_type{});
+          else launch(bits_tag, std::false_type{});
         }
       };
       if (bits_ == 4) by_bias(std::integral_constant<int, 4>{});
