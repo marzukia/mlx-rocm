@@ -1,0 +1,2 @@
+R175 spend arbiter rerun at source head 84c57b43fd8791332a89a495b0b5c3b1a16d3eb0. Tracked env files=260; included records=86; missing-pair files=122; nested drops=11; naive sum=3259 s; interval union=3029 s = 50 min 29 s.
+R20 record arithmetic: build 64 s + admission 15 s = 79 s; prior union 2950 s + 79 s = 3029 s. The two contingency launchers have no session.env on the box; no elapsed time is inferred for them. This file-only bank adds no GPU run.
