@@ -1,0 +1,14 @@
+R28-PLANTED-GOOD-CASE gate=partition pass=True
+R28-PLANTED-BAD-CASE gate=partition gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=matrix_window pass=True
+R28-PLANTED-BAD-CASE gate=matrix_window gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=output_pins pass=True
+R28-PLANTED-BAD-CASE gate=output_pins gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=layout pass=True
+R28-PLANTED-BAD-CASE gate=layout gate_pass=False expected_fail=True
+R28-MATRIX-WINDOW arm=control rep=0 launches=0 duration_ms=0.000000000 wmma_launches=0
+R28-MATRIX-WINDOW arm=control rep=1 launches=0 duration_ms=0.000000000 wmma_launches=0
+R28-MATRIX-WINDOW arm=instrumented rep=0 launches=0 duration_ms=0.000000000 wmma_launches=0
+R28-MATRIX-WINDOW arm=instrumented rep=1 launches=0 duration_ms=0.000000000 wmma_launches=0
+R28-MATRIX-RATIO ratio=None status=FAIL
+R28-TERMINAL status=INSTRUMENT_FINDING phase_partition=False matrix_window=False output_pins=True layout=True launch_count=False read=NO_PARTITION_PUBLISHED target=None
