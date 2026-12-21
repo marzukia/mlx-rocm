@@ -1,0 +1,11 @@
+# R142 measured arithmetic and occupancy lines; unique lines from both sweep arms
+[rescale-batch] retile=0 D=128 tile_floats=320 kv_sh_bytes=16384 requested_batch=4 kv_only_max_batch=6 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=16384 smem_bytes=32768
+[rescale-batch] retile=0 D=64 tile_floats=320 kv_sh_bytes=8192 requested_batch=2 kv_only_max_batch=3 chosen_batch=2 staging_bytes=5120 rounds=2 q_region_bytes=8192 smem_bytes=16384
+[rescale-batch] retile=1 D=128 tile_floats=320 kv_sh_bytes=4352 requested_batch=4 kv_only_max_batch=1 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=8704 smem_bytes=18944
+[rescale-batch] retile=1 D=64 tile_floats=320 kv_sh_bytes=4352 requested_batch=2 kv_only_max_batch=1 chosen_batch=2 staging_bytes=5120 rounds=2 q_region_bytes=4352 smem_bytes=9472
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=164 shared_size_bytes=0
+[wmma-layout] blocks_per_CU=3 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=18944 registers=101 shared_size_bytes=0
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=228 shared_size_bytes=0
+[wmma-layout] blocks_per_CU=6 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=9472 registers=160 shared_size_bytes=0
+[wmma-layout] dynamic_smem=16384 local_shared_bytes=16384 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0
+[wmma-layout] dynamic_smem=9472 local_shared_bytes=9472 per_workgroup_scratch_bytes=4608 global_scratch_bytes=3428352 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=1
