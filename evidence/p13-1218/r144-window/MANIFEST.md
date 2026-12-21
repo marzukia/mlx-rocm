@@ -9,7 +9,7 @@ c7658ae61db0f69028e03919f59e3044  build/session.log
 d0b5e0cfb0dc8cfcd152d7c9cc1e1dd0  build/venv.log
 fba9b02966d181fe02e1b0d06d2abf42  build/wheel.so.md5
 8a6bd51053df7047b9c7428c45b7b0b3  build/wheel.version
-882c6c5e2d6d6bd499a0ac5ec5cbacd6  code-read.md
+6d01a11acdaab3e49aa234072c3bd599  code-read.md
 83c9cb74572c278aca68821a85854a7f  compare-r142.json
 24cfeb58195107492a2db7992db1d7c5  identifier-scan.txt
 d1ac8cd6f9d97a6db9587f4795301b98  occupancy.txt
@@ -27,8 +27,6 @@ bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
 8c6c27147e0746c56c895082bcf57906  session-summary.json
 0e3eb9f1fa645ea0fb17119c889fb033  sweep/analysis.json
 1bdb2ac18b065ad0a82da2ab9ac72cc6  sweep/compare.log
-e3836879854840a9e602208a2fdb2b1e  sweep/flag0.log
-897316929176464ebc9ad085f31e7284  sweep/flag0.rc
 be245489389f1cd1602bae05488aa916  sweep/flag0/d128.json
 1d1f624b92f7e79d9b3569362186715b  sweep/flag0/d128.npy
 fa108bc8aba14ea97a1eef2a6ae64e6f  sweep/flag0/d32.json
@@ -51,8 +49,8 @@ b0b951f93b05613628eb5e195a40d9cd  sweep/flag0/rows64.json
 e5b65ef93a1a11b94262a424311e5b72  sweep/flag0/rows64.npy
 35658ed651bcd866f8b8a60cb7816d65  sweep/flag0/rows978.json
 78d4fe178d30706892ce985b282f339f  sweep/flag0/rows978.npy
-a6796f9757643b56129a1423d59ff84c  sweep/flag1.log
-897316929176464ebc9ad085f31e7284  sweep/flag1.rc
+e3836879854840a9e602208a2fdb2b1e  sweep/flag0.log
+897316929176464ebc9ad085f31e7284  sweep/flag0.rc
 acdb3a885864d8fbda4a64370bc04b90  sweep/flag1/d128.json
 25e87bd4e0b0f46375c36f942a30c93f  sweep/flag1/d128.npy
 5e5c3c6432a2e0a9d0b0514a560574e8  sweep/flag1/d32.json
@@ -75,8 +73,9 @@ edab41b978687e866987134bb7bb5437  sweep/flag1/rows512.npy
 8904314cc20a6ffe7b79255b39a29edd  sweep/flag1/rows64.npy
 2503dd9334b64e79524c67738abc80f7  sweep/flag1/rows978.json
 722925d8424f8c6d54852cc5220c6ebf  sweep/flag1/rows978.npy
+a6796f9757643b56129a1423d59ff84c  sweep/flag1.log
+897316929176464ebc9ad085f31e7284  sweep/flag1.rc
 ca0522f47ac8157824644aed0b97a583  sweep/gate.json
-13f0ee27b18ae86433db0982e64d4b23  sweep/invariant.log
 a9362f704e9ee36f42fae73ce6343c68  sweep/invariant/d128.json
 c01d68d3722405bc7b30a830878dc4d1  sweep/invariant/d32.json
 d8fd6441bb5dc929bf3df3e54320f931  sweep/invariant/d64.json
@@ -90,6 +89,7 @@ adaebc4bbd4298f0f57ac27a04890c1a  sweep/invariant/rows32.json
 ab2a6cde8518588294107830b08e9eba  sweep/invariant/rows978.json
 b9535898ffa1ebf442fa27b160d772d8  sweep/invariant/session.env
 929261026b5b0211113366f77d06f570  sweep/invariant/summary.json
+13f0ee27b18ae86433db0982e64d4b23  sweep/invariant.log
 c239a1dfe894033842a4a0344a1deaac  sweep/session.env
 340bf313e6bb878a23394f52e1c639fb  sweep/session.log
-03c14f2e5c77f6f611b99d831ed6b558  terminal.md
+ef27cdf9f188d1b7782f09d364a017b1  terminal.md

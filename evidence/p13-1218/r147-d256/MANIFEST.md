@@ -1,0 +1,29 @@
+# r147-d256 evidence manifest; content-only identifier scrub; self-entries excluded
+
+90580ac44a854ee9f666fd04784343c1  analysis.json
+e863341e5d36536b908b0e5c460890c8  analyze.log
+0706ad192d39470c026661878c24c95f  compare.log
+0f4bdfeac26b8faf48c4070626151249  flag0/d256.json
+7a5d32be2a20daab7fc396cad65138cf  flag0/d256.npy
+a86421836323eef2d7fc5f63f8b1cff3  flag0.log
+897316929176464ebc9ad085f31e7284  flag0.rc
+d54f5efabdde84615e41d59180450e66  flag1/d256.json
+eaf0a8dbaa117320ae7f8db23e1daa5f  flag1/d256.npy
+34b96212dc091703559e9fbb879fe318  flag1.log
+897316929176464ebc9ad085f31e7284  flag1.rc
+d2a538570ef9c9301dc5604f9cc65bc6  gate.json
+f78e92cc5d26a9d4f1aaf35873a8a653  identifier-scan.txt
+d46d559db9c4f0ed6c0260445606e230  occupancy.txt
+d749f10cb1b85a169162a342b3e6c066  row-profile/d256.json
+10e518fb6c1c390c44735ba55f636b03  row-profile/session.env
+b58600a70d5b5b79bd5c8dd8db62c460  row-profile/summary.json
+5f678455146c772c64ac831907c4c741  row-profile.log
+fefd206634c06988c3b6dcae86e9a7cc  scripts/r144_row_profile.py
+f87653416969e1c59bc3f67e02ae68b1  scripts/r144_sweep_compare.py
+40a92036f8252a1fb56998f2de36a057  scripts/r147_analyze.py
+c48da9f465eb439809c3691cfff79d63  scripts/r147_run.sh
+2fcfee123bb939f8ba51b2487313dc94  scripts/r147_sweep.py
+bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
+7e18d0b51dcb39b41dcf9fd677d6d931  session.env
+8a9c7ce6ca09dcf683cf78a1c2dfb057  session.log
+cc11f77ab87cef4bce81e7ba74163794  terminal.md

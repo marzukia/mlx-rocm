@@ -1,4 +1,4 @@
-# r143-anchor-fail evidence manifest; content-only identifier scrub and line-end whitespace normalization; self-entries excluded
+# r143-anchor-fail evidence manifest; content-only identifier scrub; self-entries excluded
 
 003a5af2e8ce59b5329a4bf0ad8e878e  attempt1-lock/phi4-prompt.json
 ef57e6b23b0f63e5087d6dd88b2c79d5  attempt1-lock/session.env
@@ -22,4 +22,4 @@ b5558ad77dd10ea812e445cc0e058599  scripts/r143_analyze.py
 5024a950bbfde016dfc4ddb6e9cb0c2f  scripts/r143_anchor.py
 719c8e8e916f9b8320d838b744b8b808  scripts/r143_client.py
 0c57a69eac0ae891f1c0a9961d1d1130  scripts/r143_run.sh
-3d96f89651fd4a3b27e2d1dc69ad0bd6  terminal.md
+0f6282ff2c07a83f656abe50c8be05e3  terminal.md

@@ -1,0 +1,80 @@
+{
+  "axis": "D",
+  "case_index": 11,
+  "causal": true,
+  "counter_instrument": "r70_probe.snapshot",
+  "counter_scope": "dequant_cache_process_counters",
+  "flag": "MLX_ROCM_RETILE_ATTENTION",
+  "flag_value": "0",
+  "head_dim": 256,
+  "input_digest_scope": "float32 values after bf16 round-trip",
+  "input_sha256": "6737b74c50c13335323289ce2ae3ea9030d38492bb9d23f4bedfc751b3200c9e",
+  "input_shapes": {
+    "k": [
+      1,
+      8,
+      978,
+      256
+    ],
+    "q": [
+      1,
+      24,
+      978,
+      256
+    ],
+    "v": [
+      1,
+      8,
+      978,
+      256
+    ]
+  },
+  "kv_heads": 8,
+  "name": "d256",
+  "output": "<HOME>/r147-sweep/flag0/d256.npy",
+  "output_sha256": "09b7b4c0c3d9be8b0e43e52d6e3791fff80562d445b9b5bfbf647b8658a6314f",
+  "output_shape": [
+    1,
+    24,
+    978,
+    256
+  ],
+  "query_heads": 24,
+  "resolved_library_path": "<HOME>/r144-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+  "rng_seed": 9111,
+  "route_counters": {
+    "cache_peak": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    },
+    "cap": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    },
+    "effective_cap": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    },
+    "evictions": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    },
+    "hits": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    },
+    "inserts": {
+      "after": 0,
+      "before": 0,
+      "delta": 0
+    }
+  },
+  "rows": 978,
+  "scale": 0.0625,
+  "wheel_md5": "5fb3dee0c7682c98bb443c9a7b23d135"
+}
