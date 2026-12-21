@@ -1,0 +1,39 @@
+{
+  "caveats": [
+    "Launch-count and reference-rate values are model ceilings, not measured candidate results.",
+    "Cross-implementation FLOP rates are context because decompositions differ.",
+    "R16 and R19 linear block-count predictions are negative context and are not reused."
+  ],
+  "conservative_price": {
+    "attention_status": "NOT_CLOSED_PENDING_CLOUDY",
+    "build_proposal": "NONE_UNTIL_CLOUDY_AUTHORISES",
+    "measured_candidate": null,
+    "member_bar_ms": 8,
+    "method": "smaller of launch-count and reference-rate ceilings; no block-count scaling",
+    "price_ms": 9.300001239999999,
+    "verdict": "PRICED_CEILING"
+  },
+  "derived": {
+    "launch_count_ceiling_saving_ms": 9.300001239999999,
+    "launch_reduction": 31,
+    "normalized_wmma_operation_count": 44385598.5,
+    "our_effective_tflops_per_s": 12.758132436178835,
+    "our_mean_ms_per_launch": 0.30000003999999997,
+    "reference_effective_tflops_per_s": 38.563057041921155,
+    "reference_mean_ms_per_launch": 0.14732640625000004,
+    "reference_rate_ceiling_saving_ms": 19.071113799999992,
+    "residual_ms": 19.200002559999994
+  },
+  "inputs": {
+    "flops_per_wmma_operation": 8192,
+    "normalized_work_tflops_per_pass": 0.363606822912,
+    "our_attention_launches": 95,
+    "our_attention_ms": 28.500003799999995,
+    "reference_attention_launches": 64,
+    "reference_attention_ms": 9.428890000000003,
+    "waves_per_workgroup": 4,
+    "wmma_ops_per_wave_per_64_column_chunk": 64
+  },
+  "source_head": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; AWAIT_CLOUDY_RULING"
+}
