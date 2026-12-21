@@ -135,14 +135,15 @@ def main():
             tile_beyond_floor = 0
             missing_reference = 0
             for record in case_records["tile"]:
-                row = record["row"]
-                if row >= case["rows"]:
+                global_row = record["y"] * 32 + record["row"]
+                if global_row >= case["rows"]:
                     continue
-                if row not in states_by_row:
+                state_key = (record["h"], global_row)
+                if state_key not in states_by_row:
                     group = case["query_heads"] // case["kv_heads"]
                     kv_h = record["h"] // group
-                    states_by_row[row] = reference_states(q[0, record["h"], row], k[0, kv_h], v[0, kv_h], row)
-                states = states_by_row[row]
+                    states_by_row[state_key] = reference_states(q[0, record["h"], global_row], k[0, kv_h], v[0, kv_h], global_row)
+                states = states_by_row[state_key]
                 if record["k"] >= len(states):
                     missing_reference += 1
                     continue
@@ -153,14 +154,14 @@ def main():
                 if residual > floor:
                     tile_beyond_floor += 1
                 if not np.array_equal(actual, expected):
-                    tile_mismatches.append({**record, "expected": float(expected), "residual": residual, "floor": floor})
+                    tile_mismatches.append({**record, "global_row": global_row, "expected": float(expected), "residual": residual, "floor": floor})
             tile_values = {}
             for record in case_records["tile"]:
                 if record["d"] == 0:
-                    tile_values.setdefault((record["k"], record["wave"]), []).append(np.float32(record["value"]))
+                    tile_values.setdefault((record["y"], record["h"], record["k"], record["wave"]), []).append(np.float32(record["value"]))
             acc_unmatched = 0
             for record in case_records["acc"]:
-                candidates = tile_values.get((record["k"], record["wave"]), [])
+                candidates = tile_values.get((record["y"], record["h"], record["k"], record["wave"]), [])
                 if not any(np.array_equal(np.float32(record["value"]), value) for value in candidates):
                     acc_unmatched += 1
             result = {
