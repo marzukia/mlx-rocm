@@ -1,0 +1,17 @@
+R40I-ACCEPTANCE PASS
+R40I-START iso=2026-12-21T15:58:35Z cap_s=600 restored_head=573233c96e954578636116f867351707b407f989 pr_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc
+R40I-PREFLIGHT PASS
+R40I-CONFIGURE-START remaining_s=599
+R40I-BUILD-START remaining_s=591
+R40I-BUILD-GATES PASS rc=0 md5=0af191d941185962de2ba32eb3b8503f symbols=45658
+R40I-ARM-START group=paired/pr-round1 route=off remaining_s=550
+R40I-ARM-DONE group=paired/pr-round1 route=off rc=0
+R40I-ARM-START group=paired/restored-round1 route=off remaining_s=544
+R40I-ARM-DONE group=paired/restored-round1 route=off rc=0
+R40I-ARM-START group=paired/pr-round2 route=off remaining_s=539
+R40I-ARM-DONE group=paired/pr-round2 route=off rc=0
+R40I-ARM-START group=paired/restored-round2 route=off remaining_s=533
+R40I-ARM-DONE group=paired/restored-round2 route=off rc=0
+R40I-ARM-START group=bad-case route=bad remaining_s=528
+R40I-ARM-VOID group=bad-case expected_bad_case=True mlx_vars={"MLX_ROCM_R159": "1"}
+R40I-SESSION-DONE iso=2026-12-21T15:59:47Z elapsed_s=72 rc=0 failed=0 cap_stopped=0
