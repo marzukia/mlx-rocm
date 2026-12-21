@@ -4217,18 +4217,6 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
       const bool is_fp16 = x.dtype() == float16;
-      std::optional<array> w_unpacked;
-      if (row_reuse) {
-        Shape w_unpacked_shape = w.shape();
-        w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
-        w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
-        w_unpacked.emplace(w_unpacked_shape, x.dtype(), nullptr, {});
-        w_unpacked->set_data(rocm::malloc_async(w_unpacked->nbytes(), enc));
-        affine_dequantize(w, scales, biases, *w_unpacked, group_size_, bits_, enc, s);
-        if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
-          std::fprintf(stderr, "[qmm-path] WMMA-ROW-REUSE M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1\n",
-                       Mrun, N, K, bits_);
-      }
       auto launch = [&](auto bits_tag, auto hb_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
         constexpr bool HB = decltype(hb_tag)::value;
@@ -4261,6 +4249,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       auto launch_row_reuse = [&](auto bits_tag, auto hb_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
         constexpr bool HB = decltype(hb_tag)::value;
+        Shape w_unpacked_shape = w.shape();
+        w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
+        w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
+        array w_unpacked(w_unpacked_shape, x.dtype(), nullptr, {});
+        w_unpacked.set_data(rocm::malloc_async(w_unpacked.nbytes(), enc));
+        affine_dequantize(w, scales, biases, w_unpacked, group_size_, bits_, enc, s);
+        if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+          std::fprintf(stderr, "[qmm-path] WMMA-ROW-REUSE M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1\n",
+                       Mrun, N, K, bits_);
         dim3 reuse_grid(1, grid.y, 1);
         if (is_fp16) {
           enc.add_kernel_node(
@@ -4271,7 +4268,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               gpu_ptr<const __half>(scales),
               static_cast<const __half*>(
                   hb ? gpu_ptr<const __half>(*biases) : nullptr),
-              gpu_ptr<const __half>(*w_unpacked),
+              gpu_ptr<const __half>(w_unpacked),
               gpu_ptr<__half>(outrun),
               Mrun, N, K);
         } else {
@@ -4283,7 +4280,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
               gpu_ptr<const hip_bfloat16>(scales),
               static_cast<const hip_bfloat16*>(
                   hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
-              gpu_ptr<const hip_bfloat16>(*w_unpacked),
+              gpu_ptr<const hip_bfloat16>(w_unpacked),
               gpu_ptr<hip_bfloat16>(outrun),
               Mrun, N, K);
         }
