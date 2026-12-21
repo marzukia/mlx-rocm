@@ -387,19 +387,16 @@ __global__ void __launch_bounds__(256)
 
     // ---- Rescale O accumulators by scale_old (conditional + batched) ----
     // Since the fragment layout is opaque, store→scale→reload via shared
-    // memory. ATTN lever: the 2-wave batch (the 4-wave batch's 20.5KB footprint
-    // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
-    // the KV_sh region next to the V buffer (the Q_sh region)). The
+    // memory. R142 keeps the requested batch and grows the re-tile launch
+    // window so the complete two-wave staging fits after KV_sh. The
     // per-element scale is unchanged (bit-exact).
     if (do_rescale) {
       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
-      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
-      // (K is dead after the S GEMM; the Q_sh region must stay the hoisted Q
-      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh
-      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).
+      // K is dead after the S GEMM; Q_sh stays hoisted across K blocks.
+      // The host allocation reserves the larger of KV_sh and this staging.
       float* o_tmp = reinterpret_cast<float*>(KV_sh);
 
       for (int wp = 0; wp < 2; wp++) {
@@ -608,7 +605,17 @@ int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
   const int N_DCHUNKS = (D + DW - 1) / DW;
   const int Q_PAD = DW + 4;
   const int KV_PAD = DW + 4;
-  return (BM * Q_PAD * N_DCHUNKS + BN * KV_PAD) * (int)sizeof(uint16_t);
+  const int Q_REGION_BYTES =
+      BM * Q_PAD * N_DCHUNKS * (int)sizeof(uint16_t);
+  const int KV_REGION_BYTES = BN * KV_PAD * (int)sizeof(uint16_t);
+  constexpr int WT = 16;
+  const int REQUESTED_BATCH = (D <= 64) ? 2 : 4;
+  const int STAGING_BYTES =
+      2 * REQUESTED_BATCH * WT * (WT + 4) * (int)sizeof(float);
+  // R142: retain the requested rescale batch and grow the on-chip window
+  // instead of reducing the batch to fit the old KV-only allocation.
+  return Q_REGION_BYTES +
+         (KV_REGION_BYTES > STAGING_BYTES ? KV_REGION_BYTES : STAGING_BYTES);
 }
 
 void sdpa_flash_wmma(
@@ -665,6 +672,31 @@ void sdpa_flash_wmma(
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : grid_bn;
   const int kv_pad = retile ? DW + 4 : DW;
+  const int rescale_tile_f32 = WT * (WT + 4);
+  const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
+  const int rescale_requested_batch = (D <= 64) ? 2 : 4;
+  const int rescale_kv_only_max_batch =
+      rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float));
+  const int rescale_staging_bytes =
+      2 * rescale_requested_batch * rescale_tile_f32 * (int)sizeof(float);
+  const int rescale_rounds =
+      ((D + WT - 1) / WT + rescale_requested_batch - 1) /
+      rescale_requested_batch;
+  static bool rescale_batch_printed[2][3] = {};
+  const int rescale_arm = retile ? 1 : 0;
+  const int rescale_dim_index = D <= 64 ? 0 : (D <= 128 ? 1 : 2);
+  if (!rescale_batch_printed[rescale_arm][rescale_dim_index]) {
+    const int rescale_q_pad = retile ? DW + 4 : DW;
+    const int rescale_q_region_bytes = grid_bm * rescale_q_pad *
+        ((D + DW - 1) / DW) * (int)sizeof(uint16_t);
+    std::fprintf(stderr,
+                 "[rescale-batch] retile=%d D=%d tile_floats=%d kv_sh_bytes=%d requested_batch=%d kv_only_max_batch=%d chosen_batch=%d staging_bytes=%d rounds=%d q_region_bytes=%d smem_bytes=%d\n",
+                 retile ? 1 : 0, D, rescale_tile_f32, rescale_kv_sh_bytes,
+                 rescale_requested_batch, rescale_kv_only_max_batch,
+                 rescale_requested_batch, rescale_staging_bytes,
+                 rescale_rounds, rescale_q_region_bytes, smem);
+    rescale_batch_printed[rescale_arm][rescale_dim_index] = true;
+  }
   const size_t score_floats = (size_t)grid_bm * score_pad;
   const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
@@ -704,10 +736,22 @@ void sdpa_flash_wmma(
     int blocks = 0;
     hipError_t status = hipOccupancyMaxActiveBlocksPerMultiprocessor(
         &blocks, kernel, block_size, dynamic_smem);
-    if (status == hipSuccess) {
-      std::fprintf(stderr, "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor\n", blocks);
+    hipFuncAttributes attributes{};
+    hipError_t attribute_status = hipFuncGetAttributes(&attributes, kernel);
+    if (status == hipSuccess && attribute_status == hipSuccess) {
+      std::fprintf(stderr,
+                   "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=%u registers=%d shared_size_bytes=%zu\n",
+                   blocks, dynamic_smem, attributes.numRegs,
+                   attributes.sharedSizeBytes);
+    } else if (status == hipSuccess) {
+      std::fprintf(stderr,
+                   "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=%u registers=unavailable attribute_error=%d\n",
+                   blocks, dynamic_smem, static_cast<int>(attribute_status));
     } else {
-      std::fprintf(stderr, "[wmma-layout] blocks_per_CU=unavailable hip_error=%d\n", static_cast<int>(status));
+      std::fprintf(stderr,
+                   "[wmma-layout] blocks_per_CU=unavailable dynamic_smem=%u hip_error=%d attribute_error=%d\n",
+                   dynamic_smem, static_cast<int>(status),
+                   static_cast<int>(attribute_status));
     }
   };
 
