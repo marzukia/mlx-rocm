@@ -4177,8 +4177,15 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         return 1;
       return -1;
     }();
+    // R153: opt in to the existing packed fused-unpack path without changing
+    // the default prefill choice map. The candidate keeps packed weights and
+    // dequantizes inside the multiply; the control remains the default path.
+    static const bool fused_unpack_env = [] {
+      const char* e = std::getenv("MLX_ROCM_QMM_FUSED_UNPACK");
+      return e && e[0] == '1' && e[1] == '\0';
+    }();
     auto hw_early = detect_rocm_hw_info(d);
-    const bool want_wmma = (wmma_qmm_env == 1) ||
+    const bool want_wmma = fused_unpack_env || (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
         !wide_qmv_eligible &&
@@ -4191,10 +4198,13 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma() &&
         // M >= 64 (prefill): the WMMA-vs-dequant choice is per-shape on this
         // card (auto-selected by first-call benchmark, see the block above).
-        (Mrun < 64 ||
+        (Mrun < 64 || fused_unpack_env ||
          qmm_prefill_use_wmma(
              Mrun, N, K, bits_, biases.has_value(),
              xrun.dtype() == float16))) {
+      if (fused_unpack_env && std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+        std::fprintf(stderr, "[qmm-path] FUSED_UNPACK M=%d N=%d K=%d bits=%d\n",
+                     Mrun, N, K, bits_);
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
