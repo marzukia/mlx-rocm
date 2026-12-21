@@ -1,0 +1,89 @@
+{
+  "fragment_payload": {
+    "bytes_per_16x16_half_fragment": 512,
+    "note": "Nominal payload only; LDS transaction expansion and padding are not measured."
+  },
+  "graded_shape": {
+    "BLOCK_DW": 128,
+    "BLOCK_M": 64,
+    "BLOCK_N": 64,
+    "D": 128,
+    "DW_TILES": 8,
+    "N_DCHUNKS": 1,
+    "N_TILES": 4,
+    "RDNA_wavefront": 32,
+    "WT": 16,
+    "waves_per_workgroup": 4
+  },
+  "our_graded_inner_loop": {
+    "measured_lds_transaction_bytes": "UNPRICED",
+    "per_output_tile": {
+      "attributed_lds_payload_bytes_with_shared_q": 8192,
+      "k_fragment_load_count": 8,
+      "k_lds_payload_bytes": 4096,
+      "mma_sync_count": 8,
+      "q_fragment_loads_touching_tile": 8,
+      "total_fragment_loads_if_shared_q_is_attributed": 16
+    },
+    "per_wave_actual": {
+      "k_fragment_load_count": 32,
+      "mma_sync_count": 32,
+      "nominal_lds_payload_bytes": 20480,
+      "q_fragment_load_count": 8,
+      "total_fragment_load_count": 40
+    },
+    "reloads": "Q and K fragments are loaded from LDS inside the K-block loop; s_acc stays in registers. Q is staged once outside the K-block loop, but q_frag is reloaded for every D iteration. K2_sh is comment-only at this record tip; the executable path loads KV_sh on every K-block iteration.",
+    "tile_staging_nominal_bytes_per_workgroup": 16384
+  },
+  "p_convert_open_question": {
+    "byte_traffic_upper_bound_ms": 0.1634372648044693,
+    "excluded_from_phase_5": "P@V fragment loads and mma_sync begin after pend(5)/pbegin() at lines 706-707.",
+    "mechanism_candidates": [
+      "scalar f32-to-bf16 conversion issue and latency",
+      "S_global reads and KV_sh LDS writes",
+      "thread-fence and workgroup visibility synchronization",
+      "phase-stamp instrumentation and accumulator sink work"
+    ],
+    "mismatch_ratio": 16.7,
+    "phase_share_ceiling_ms": 2.7291552795767835,
+    "price": "UNPRICED_MECHANISM_CANDIDATES_ONLY",
+    "source_window": "flash_attention_wmma.hip:684-707"
+  },
+  "price": {
+    "ceiling_as_saving": false,
+    "ceiling_minus_gate_need_arithmetic_ms": 1.2711138,
+    "discriminating_prediction": "A same-wheel capped run with exact pins produces a positive paired wall gain beyond the corrected post-outlier 3x band; any logits delta or a gain inside that band falsifies the member.",
+    "exactness": "NO_REASSOCIATION; NO_WIDTH_CHANGE; f32 s_acc and existing S_global/softmax path retained; d-then-n MMA order and dtype unchanged.",
+    "gate_need_ms": 17.8,
+    "member": "Q_FRAGMENT_HOIST_WITH_FROZEN_ACCUMULATION_ORDER",
+    "member_price_ms": "UNPRICED",
+    "phase_share_basis": "R35_UNPROFILED_RANKING_ONLY_NOT_USED_IN_PRICE",
+    "phase_share_derived_price_ms": "UNPRICED_NO_PAPER_MULTIPLICATION",
+    "phase_share_percent": 40.11003371478663,
+    "price_basis": "REFERENCE_RATE_CEILING_CONTEXT_ONLY",
+    "reference_rate_ceiling_context_ms": 19.0711138
+  },
+  "provenance": {
+    "ceiling_bank": "evidence/p13-1218/r22-fragment-read/price.json",
+    "our_source": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "phase_bank": "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json",
+    "reference_source": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh"
+  },
+  "status": "R40C_FILE_READ_NO_CARD_NO_BUILD_NO_GPU",
+  "vendored_reference": {
+    "config": "RDNA DKQ=128 DV=128 ncols=64; nthreads=128; nbatch_fa=64; Q_in_reg=true",
+    "note": "Q_B is register-resident across the K loop. Q_B preload count and bytes are outside this score-loop count and remain unpriced. Reference dtype is f16; our dtype is bf16.",
+    "per_output_tile": {
+      "k_fragment_load_count": 8,
+      "mma_count": 8,
+      "nominal_k_lds_payload_bytes": 4096,
+      "q_fragment_loads_in_inner_loop": 0
+    },
+    "per_wave_actual": {
+      "k_fragment_load_count": 32,
+      "mma_count": 32,
+      "nominal_k_lds_payload_bytes": 16384,
+      "q_fragment_loads_in_inner_loop": 0
+    }
+  }
+}
