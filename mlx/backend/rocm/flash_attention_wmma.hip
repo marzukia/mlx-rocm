@@ -561,6 +561,10 @@ __global__ void __launch_bounds__(128, 4)
     rocwmma::synchronize_workgroup();
     pend(2);
     pbegin();
+    for (int half = 0; half < KEY_CHUNKS; ++half) {
+      const int chunk_start = k_start + half * CHUNK_N;
+      if (chunk_start >= params.kL) continue;
+      const int chunk_valid = min(CHUNK_N, params.kL - chunk_start);
     if constexpr (REGISTER_SCORE) {
       constexpr float LOG2E = 1.4426950408889634f;
       #pragma unroll 1
@@ -618,10 +622,6 @@ __global__ void __launch_bounds__(128, 4)
         scale_reg[r_local] = __shfl_sync(__activemask(), scale_old, r_local);
       }
     } else {
-    for (int half = 0; half < KEY_CHUNKS; ++half) {
-      const int chunk_start = k_start + half * CHUNK_N;
-      if (chunk_start >= params.kL) continue;
-      const int chunk_valid = min(CHUNK_N, params.kL - chunk_start);
     // Cooperative wave-32 online softmax. Lane r_local owns row r_local's
     // m/l/scale state in registers; all lanes participate in the reductions.
     constexpr float LOG2E = 1.4426950408889634f;
