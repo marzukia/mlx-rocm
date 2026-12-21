@@ -1,0 +1,632 @@
+{
+  "bank_file_counts": {
+    "r12-instrument-finding": 27,
+    "r12b-profile-clean": 27,
+    "r12b-wall-clean2": 45,
+    "r14-admission-final": 21,
+    "r14-build-final": 8,
+    "r14-profile-clean": 27,
+    "r14-wall-clean": 46
+  },
+  "notes": [
+    "No anchor percentage is computed in this report.",
+    "Wall session rc=1 records the failed wall bar, not a failed arm process.",
+    "The original R12 instrument finding is banked separately at evidence/p13-1218/r12-instrument-finding/."
+  ],
+  "sequence": [
+    {
+      "bank": "r14-build-final",
+      "build_rc": "0",
+      "done_iso": "2026-12-21T08:46:48Z",
+      "elapsed_s": "28",
+      "head": "270f1d7d4b972c261ddb2d99affd9ce588c3ea99",
+      "start_iso": "2026-12-21T08:46:20Z",
+      "step": 1,
+      "wheel_md5": "e860c5c4cda7881fde2486aae7df9686"
+    },
+    {
+      "bank": "r14-admission-final",
+      "done_iso": "2026-12-21T08:47:06Z",
+      "elapsed_s": "14",
+      "exactness": "PASS",
+      "layout_gate": {
+        "round1-candidate": {
+          "global_scratch_bytes": 6291456,
+          "occupancy": {
+            "blocks_per_cu": 4,
+            "dynamic_smem": 16384,
+            "registers": 242
+          },
+          "pass": true
+        },
+        "round1-control": {
+          "global_scratch_bytes": 6291456,
+          "occupancy": {
+            "blocks_per_cu": 4,
+            "dynamic_smem": 16384,
+            "registers": 177
+          },
+          "pass": true
+        }
+      },
+      "session_rc": "0",
+      "start_iso": "2026-12-21T08:46:52Z",
+      "step": 2
+    },
+    {
+      "bank": "r14-admission-final",
+      "layout_gate": {
+        "round1-candidate": {
+          "global_scratch_bytes": 6291456,
+          "occupancy": {
+            "blocks_per_cu": 4,
+            "dynamic_smem": 16384,
+            "registers": 242
+          },
+          "pass": true
+        },
+        "round1-control": {
+          "global_scratch_bytes": 6291456,
+          "occupancy": {
+            "blocks_per_cu": 4,
+            "dynamic_smem": 16384,
+            "registers": 177
+          },
+          "pass": true
+        }
+      },
+      "layout_gate_read": "PASS",
+      "step": 3
+    },
+    {
+      "bank": "r14-wall-clean",
+      "step": 4,
+      "wall": {
+        "flag_name": "MLX_ROCM_ATTENTION_KEY_TILE_128",
+        "flag_values": {
+          "candidate": 1,
+          "control": 0
+        },
+        "funding_bar_ms": 8.0,
+        "fused_unpack": "UNSET",
+        "median_paired_saving_ms": -4.245875286869705,
+        "method": "four balanced unprofiled rounds; one arm per process; paired saving = control median - candidate median; position term = first-arm mean - second-arm mean",
+        "no_round_worse_than_ms": -2.0,
+        "paired_deltas": [
+          {
+            "candidate": "round1-candidate",
+            "control": "round1-control",
+            "round": "round1",
+            "saving_ms": -3.2156608067452908
+          },
+          {
+            "candidate": "round2-candidate",
+            "control": "round2-control",
+            "round": "round2",
+            "saving_ms": -4.124821629375219
+          },
+          {
+            "candidate": "round3-candidate",
+            "control": "round3-control",
+            "round": "round3",
+            "saving_ms": -4.36692894436419
+          },
+          {
+            "candidate": "round4-candidate",
+            "control": "round4-control",
+            "round": "round4",
+            "saving_ms": -4.3700761161744595
+          }
+        ],
+        "paired_saving_spread_ms": 1.1544153094291687,
+        "position_terms": {
+          "candidate": {
+            "first_mean_ms": 151.49435645435005,
+            "first_minus_second_ms": 0.28611149173229933,
+            "second_mean_ms": 151.20824496261775
+          },
+          "control": {
+            "first_mean_ms": 147.41695008706301,
+            "first_minus_second_ms": 0.17004250548779964,
+            "second_mean_ms": 147.24690758157521
+          }
+        },
+        "rounds": [
+          {
+            "flag": 0,
+            "label": "round1-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 147.77050912380219,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 20.13882016763091,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round1-candidate",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 242
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 150.98616993054748,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 14.913884224370122,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round2-candidate",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 242
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 151.4142998494208,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.360747903585434,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round2-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 147.28947822004557,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.513839872553945,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round3-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 147.06339105032384,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.804411118850112,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round3-candidate",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 242
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 151.43031999468803,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 11.9277099147439,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round4-candidate",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 242
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 151.57441305927932,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 15.277041820809245,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round4-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 147.20433694310486,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 11.680902913212776,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          }
+        ],
+        "session": {
+          "build": "false",
+          "cap_s": "180",
+          "done_epoch": "1797842890",
+          "done_iso": "2026-12-21T08:48:10Z",
+          "elapsed_s": "58",
+          "env_diff": "PASS",
+          "failed": "1",
+          "gpu_used": "true",
+          "rc": "1",
+          "source_head": "270f1d7d4b972c261ddb2d99affd9ce588c3ea99",
+          "start_epoch": "1797842832",
+          "start_iso": "2026-12-21T08:47:12Z",
+          "wheel_md5": "e860c5c4cda7881fde2486aae7df9686"
+        },
+        "wall_gate_pass": false
+      }
+    },
+    {
+      "bank": "r14-profile-clean",
+      "class": {
+        "arm_layout": {
+          "candidate": {
+            "global_scratch_bytes": 6291456,
+            "occupancy": {
+              "blocks_per_cu": 4,
+              "dynamic_smem": 16384,
+              "registers": 242
+            }
+          },
+          "control": {
+            "global_scratch_bytes": 6291456,
+            "occupancy": {
+              "blocks_per_cu": 4,
+              "dynamic_smem": 16384,
+              "registers": 177
+            }
+          }
+        },
+        "attention_bar_ms": 20.0,
+        "attention_candidate_ms": 32.20259200000001,
+        "attention_control_ms": 28.104912999999996,
+        "candidate_steady_reps": 1,
+        "class_launch_differences_over_2": [],
+        "class_leg_status": "BUILT_NEGATIVE",
+        "control_steady_reps": 1,
+        "max_one_rerun": true,
+        "method": "steady per-rep class aggregation from banked profiler analysis; class gate compares mean launches per rep",
+        "per_kernel_table_file": "evidence/p13-1218/r14-profile-clean/per-kernel-table.json",
+        "session": {
+          "build": "false",
+          "done_epoch": "1797842910",
+          "done_iso": "2026-12-21T08:48:30Z",
+          "elapsed_s": "15",
+          "env_diff": "PASS",
+          "failed": "0",
+          "gpu_used": "true",
+          "rc": "0",
+          "source_head": "270f1d7d4b972c261ddb2d99affd9ce588c3ea99",
+          "start_epoch": "1797842895",
+          "start_iso": "2026-12-21T08:48:15Z",
+          "wheel_md5": "e860c5c4cda7881fde2486aae7df9686"
+        },
+        "window_content_gate_pass": true,
+        "window_equal": "WINDOW_EQUAL"
+      },
+      "step": 5
+    },
+    {
+      "bank": "r12b-wall-clean2",
+      "step": 6,
+      "wall": {
+        "flag_name": "MLX_ROCM_ATTENTION_KEY_TILE_128",
+        "flag_values": {
+          "candidate": 1,
+          "control": 0
+        },
+        "funding_bar_ms": 8.0,
+        "fused_unpack": "UNSET",
+        "median_paired_saving_ms": -2.710798871703446,
+        "method": "four balanced unprofiled rounds; one arm per process; paired saving = control median - candidate median; position term = first-arm mean - second-arm mean",
+        "no_round_worse_than_ms": -2.0,
+        "paired_deltas": [
+          {
+            "candidate": "round1-candidate",
+            "control": "round1-control",
+            "round": "round1",
+            "saving_ms": -3.102604066953063
+          },
+          {
+            "candidate": "round2-candidate",
+            "control": "round2-control",
+            "round": "round2",
+            "saving_ms": -2.3906277492642403
+          },
+          {
+            "candidate": "round3-candidate",
+            "control": "round3-control",
+            "round": "round3",
+            "saving_ms": -3.0309699941426516
+          },
+          {
+            "candidate": "round4-candidate",
+            "control": "round4-control",
+            "round": "round4",
+            "saving_ms": -2.252916106954217
+          }
+        ],
+        "paired_saving_spread_ms": 0.849687959998846,
+        "position_terms": {
+          "candidate": {
+            "first_mean_ms": 149.4671624386683,
+            "first_minus_second_ms": 0.011868425644934177,
+            "second_mean_ms": 149.45529401302338
+          },
+          "control": {
+            "first_mean_ms": 146.38850698247552,
+            "first_minus_second_ms": -0.7568835280835629,
+            "second_mean_ms": 147.14539051055908
+          }
+        },
+        "rounds": [
+          {
+            "flag": 0,
+            "label": "round1-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 146.1334191262722,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 30.599673045799136,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round1-candidate",
+            "layout": {
+              "global_scratch_bytes": 18874368,
+              "occupancy": {
+                "blocks_per_cu": 2,
+                "dynamic_smem": 24576,
+                "registers": 253
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 149.23602319322526,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 11.049146065488458,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round2-candidate",
+            "layout": {
+              "global_scratch_bytes": 18874368,
+              "occupancy": {
+                "blocks_per_cu": 2,
+                "dynamic_smem": 24576,
+                "registers": 253
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 149.16369784623384,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 19.489620812237263,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round2-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 146.7730700969696,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.099145213142037,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round3-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 146.64359483867884,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.186429230496287,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round3-candidate",
+            "layout": {
+              "global_scratch_bytes": 18874368,
+              "occupancy": {
+                "blocks_per_cu": 2,
+                "dynamic_smem": 24576,
+                "registers": 253
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 149.6745648328215,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.44124211370945,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 1,
+            "label": "round4-candidate",
+            "layout": {
+              "global_scratch_bytes": 18874368,
+              "occupancy": {
+                "blocks_per_cu": 2,
+                "dynamic_smem": 24576,
+                "registers": 253
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 149.77062703110278,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 10.410035029053688,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          },
+          {
+            "flag": 0,
+            "label": "round4-control",
+            "layout": {
+              "global_scratch_bytes": 6291456,
+              "occupancy": {
+                "blocks_per_cu": 4,
+                "dynamic_smem": 16384,
+                "registers": 177
+              }
+            },
+            "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "median_ms": 147.51771092414856,
+            "n": 9,
+            "rc": 0,
+            "spread_ms": 12.553846230730414,
+            "stream_1token": "3cb65cad26f0a517",
+            "stream_8token": "adc48af7fc0a03dc"
+          }
+        ],
+        "session": {
+          "build": "false",
+          "cap_s": "180",
+          "done_epoch": "1797843009",
+          "done_iso": "2026-12-21T08:50:09Z",
+          "elapsed_s": "57",
+          "env_diff": "PASS",
+          "failed": "1",
+          "gpu_used": "true",
+          "rc": "1",
+          "source_head": "2da4db5ab187d290235e3857d60bbc983bf02ed7",
+          "start_epoch": "1797842952",
+          "start_iso": "2026-12-21T08:49:12Z",
+          "wheel_md5": "76f3e7ceca3b34505ee8ae7c0783ab40"
+        },
+        "wall_gate_pass": false
+      }
+    },
+    {
+      "bank": "r12b-profile-clean",
+      "class": {
+        "arm_layout": {
+          "candidate": {
+            "global_scratch_bytes": 18874368,
+            "occupancy": {
+              "blocks_per_cu": 2,
+              "dynamic_smem": 24576,
+              "registers": 253
+            }
+          },
+          "control": {
+            "global_scratch_bytes": 6291456,
+            "occupancy": {
+              "blocks_per_cu": 4,
+              "dynamic_smem": 16384,
+              "registers": 177
+            }
+          }
+        },
+        "attention_bar_ms": 20.0,
+        "attention_candidate_ms": 31.483880999999982,
+        "attention_control_ms": 27.988087999999994,
+        "candidate_steady_reps": 1,
+        "class_launch_differences_over_2": [],
+        "class_leg_status": "BUILT_NEGATIVE",
+        "control_steady_reps": 1,
+        "max_one_rerun": true,
+        "method": "steady per-rep class aggregation from banked profiler analysis; class gate compares mean launches per rep",
+        "per_kernel_table_file": "evidence/p13-1218/r12b-profile-clean/per-kernel-table.json",
+        "session": {
+          "build": "false",
+          "done_epoch": "1797843121",
+          "done_iso": "2026-12-21T08:52:01Z",
+          "elapsed_s": "16",
+          "env_diff": "PASS",
+          "failed": "0",
+          "gpu_used": "true",
+          "rc": "0",
+          "source_head": "2da4db5ab187d290235e3857d60bbc983bf02ed7",
+          "start_epoch": "1797843105",
+          "start_iso": "2026-12-21T08:51:45Z",
+          "wheel_md5": "76f3e7ceca3b34505ee8ae7c0783ab40"
+        },
+        "window_content_gate_pass": true,
+        "window_equal": "WINDOW_EQUAL"
+      },
+      "step": 7
+    }
+  ]
+}
