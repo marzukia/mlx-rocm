@@ -5,6 +5,7 @@ SESSION: start=2026-12-21T15:37:41Z done=2026-12-21T15:40:15Z elapsed_s=154 cap_
 DRIVER: done_line_present=True last_line=R40F-SESSION-DONE iso=2026-12-21T15:40:15Z elapsed_s=154 rc=0 failed=0 cap_stopped=0.
 BUILD: {"build_rc": "0", "library": "<HOME>/r40f-r159-target-20261221/mlx/lib/libmlx.so", "library_md5": "ede5192c6c827d3df51bf70b3ec4537b", "rocm_symbol_count": "45658", "source_head": "ba7c28dfcd769a49b804f5d7c5306606d000cd55"}.
 METHOD: one fresh process per face per arm; stage1 has no MLX_ROCM_R159 variable; stage2 has MLX_ROCM_R159=1; decode FROZEN; no percentages in this terminal.
+SHIPPING_STATE: STRUCK_DEFAULT_ROUTE_PLUS_TRACE_ON; stage 1 is not factory default.
 
 ## Stage 1 default-route battery
 

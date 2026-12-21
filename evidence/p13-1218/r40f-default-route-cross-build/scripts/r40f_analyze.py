@@ -159,7 +159,8 @@ def main():
         f"SESSION: start={session.get('start_iso')} done={session.get('done_iso')} elapsed_s={session.get('elapsed_s')} cap_s={session.get('cap_s')} cap_stopped={session.get('cap_stopped')} rc={session.get('rc')} failed={session.get('failed')}.",
         f"DRIVER: done_line_present={driver['done_line_present']} last_line={driver['last_line']}.",
         f"BUILD: {json.dumps(build, sort_keys=True)}.",
-        "METHOD: one fresh process per face per arm; stage1 has no MLX_ROCM_R159 variable; stage2 has MLX_ROCM_R159=1; decode FROZEN; no percentages in this terminal.", "",
+        "METHOD: one fresh process per face per arm; stage1 has no MLX_ROCM_R159 variable; stage2 has MLX_ROCM_R159=1; decode FROZEN; no percentages in this terminal.",
+        "SHIPPING_STATE: STRUCK_DEFAULT_ROUTE_PLUS_TRACE_ON; stage 1 is not factory default.", "",
         "## Stage 1 default-route battery", "",
     ]
     for arm in stage1:

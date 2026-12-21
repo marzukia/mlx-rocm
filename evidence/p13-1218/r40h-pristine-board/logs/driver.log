@@ -1,0 +1,37 @@
+R40H-START iso=2026-12-21T15:52:15Z cap_s=420 pr_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc pr_wheel=637ff91e27b1ed966bec41335bd6e674 r159_head=ba7c28dfcd769a49b804f5d7c5306606d000cd55
+R40H-PREFLIGHT PASS
+R40H-ARM-START group=stage1/round1 face=llama32-3b route=off remaining_s=420
+R40H-ARM-DONE group=stage1/round1 face=llama32-3b route=off rc=0
+R40H-ARM-START group=stage1/round1 face=phi4-mini route=off remaining_s=415
+R40H-ARM-DONE group=stage1/round1 face=phi4-mini route=off rc=0
+R40H-ARM-START group=stage1/round1 face=mistral-7b route=off remaining_s=409
+R40H-ARM-DONE group=stage1/round1 face=mistral-7b route=off rc=0
+R40H-ARM-START group=stage1/round1 face=llama31-8b route=off remaining_s=402
+R40H-ARM-DONE group=stage1/round1 face=llama31-8b route=off rc=0
+R40H-ARM-START group=stage1/round1 face=gemma-4-e4b route=off remaining_s=392
+R40H-ARM-DONE group=stage1/round1 face=gemma-4-e4b route=off rc=0
+R40H-ARM-START group=stage1/round1 face=qwen35-4b route=off remaining_s=382
+R40H-ARM-DONE group=stage1/round1 face=qwen35-4b route=off rc=0
+R40H-ARM-START group=stage1/round1 face=nemotron-e4b route=off remaining_s=375
+R40H-ARM-DONE group=stage1/round1 face=nemotron-e4b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=llama32-3b route=off remaining_s=367
+R40H-ARM-DONE group=stage1/round2 face=llama32-3b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=phi4-mini route=off remaining_s=362
+R40H-ARM-DONE group=stage1/round2 face=phi4-mini route=off rc=0
+R40H-ARM-START group=stage1/round2 face=mistral-7b route=off remaining_s=356
+R40H-ARM-DONE group=stage1/round2 face=mistral-7b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=llama31-8b route=off remaining_s=350
+R40H-ARM-DONE group=stage1/round2 face=llama31-8b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=gemma-4-e4b route=off remaining_s=343
+R40H-ARM-DONE group=stage1/round2 face=gemma-4-e4b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=qwen35-4b route=off remaining_s=336
+R40H-ARM-DONE group=stage1/round2 face=qwen35-4b route=off rc=0
+R40H-ARM-START group=stage1/round2 face=nemotron-e4b route=off remaining_s=329
+R40H-ARM-DONE group=stage1/round2 face=nemotron-e4b route=off rc=0
+R40H-ARM-START group=stage2/r159-pristine-round1 face=phi4-mini route=off remaining_s=321
+R40H-ARM-DONE group=stage2/r159-pristine-round1 face=phi4-mini route=off rc=0
+R40H-ARM-START group=stage2/r159-pristine-round2 face=phi4-mini route=off remaining_s=316
+R40H-ARM-DONE group=stage2/r159-pristine-round2 face=phi4-mini route=off rc=0
+R40H-ARM-START group=bad-case face=phi4-mini route=bad remaining_s=310
+R40H-ARM-VOID group=bad-case face=phi4-mini expected_bad_case=True mlx_vars={"MLX_ROCM_R159": "1"}
+R40H-SESSION-DONE iso=2026-12-21T15:54:05Z elapsed_s=110 rc=0 failed=0 cap_stopped=0
