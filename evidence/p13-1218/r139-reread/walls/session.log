@@ -1,0 +1,14 @@
+R139-WALL-SESSION-START iso=2026-12-21T00:52:55Z epoch=1797814375 sessions=s1,s2 bar_min_delta_ms=6
+R139-WALL-SESSION-DONE iso=2026-12-21T00:52:55Z epoch=1797814375 elapsed_s=0 failed=1 rc=127
+R139-WALL-SESSION-START iso=2026-12-21T00:53:01Z epoch=1797814381 sessions=s1,s2 bar_min_delta_ms=6
+R139-PROFILER-PREFLIGHT path=<HOME>/r94-rocm/core-7.14/bin/rocprofv3 md5=132cb6a860aa84f0457251da97f6aa73 support_banner=             version: 1.3.2
+R139-RUN-START cap_s=240 sessions=s1,s2 timer=flag-off unprofiled_only=1
+R139-ARM-START run=s1-control-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=unprofiled timer=0 timeout_s=240 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0
+R139-ARM-DONE run=s1-control-unprofiled flag_value=0 mode=unprofiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R139-ARM-START run=s1-candidate-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=unprofiled timer=0 timeout_s=233 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0
+R139-ARM-DONE run=s1-candidate-unprofiled flag_value=1 mode=unprofiled rc=0 requested_lds_bytes=13056 blocks_per_CU=5 source=device_query_or_unavailable
+R139-ARM-START run=s2-control-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=0 mode=unprofiled timer=0 timeout_s=227 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0
+R139-ARM-DONE run=s2-control-unprofiled flag_value=0 mode=unprofiled rc=0 requested_lds_bytes=32768 blocks_per_CU=2 source=device_query_or_unavailable
+R139-ARM-START run=s2-candidate-unprofiled flag=MLX_ROCM_RETILE_ATTENTION flag_value=1 mode=unprofiled timer=0 timeout_s=221 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0
+R139-ARM-DONE run=s2-candidate-unprofiled flag_value=1 mode=unprofiled rc=0 requested_lds_bytes=13056 blocks_per_CU=5 source=device_query_or_unavailable
+R139-WALL-SESSION-DONE iso=2026-12-21T00:53:25Z epoch=1797814405 elapsed_s=24 failed=0 rc=0
