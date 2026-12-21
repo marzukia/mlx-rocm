@@ -1,0 +1,19 @@
+R40R-PREFLIGHT PASS candidate=49782295e401f0f9c8c5f781bae7672a0dc18115 pr=ff7bb2589018cc079e375d65d5d44e89dc19fffc restore=573233c96e954578636116f867351707b407f989 repair_source=95e085ccac3b38eb863db3bffa9d80bf49b71322
+R40R-START iso=2026-12-21T22:06:52Z cap_s=300 candidate=49782295e401f0f9c8c5f781bae7672a0dc18115 pr=ff7bb2589018cc079e375d65d5d44e89dc19fffc
+R40R-CONFIGURE-START remaining_s=300
+R40R-BUILD-START remaining_s=288
+R40R-BUILD-GATES PASS rc=0 md5=d00a330240ab84829ac26c754ee7df49 symbols=45682
+R40R-ARM-START arm=candidate-noflag route=off remaining_s=107 reps=10 steady_n=9
+R40R-ARM-RESULT {"arm": "candidate-noflag", "evictions": 0, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "hits": 1125, "inserts": 0, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 151.67268412187696, "rc": 0, "spread_ms": 28.368390165269375, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "top1_minus_top10_margin": 3.811767578125, "top1_value": 41.258445739746094, "valid": true}
+R40R-ARM-DONE arm=candidate-noflag rc=0 iso=2026-12-21T22:10:11Z
+R40R-ARM-START arm=candidate-flag route=flag remaining_s=101 reps=10 steady_n=9
+R40R-ARM-RESULT {"arm": "candidate-flag", "evictions": 0, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "hits": 1125, "inserts": 0, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 142.22420612350106, "rc": 0, "spread_ms": 112.21314896829426, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "top1_minus_top10_margin": 3.811767578125, "top1_value": 41.258445739746094, "valid": true}
+R40R-ARM-DONE arm=candidate-flag rc=0 iso=2026-12-21T22:10:16Z
+R40R-ARM-START arm=pr-noflag route=off remaining_s=96 reps=10 steady_n=9
+R40R-ARM-RESULT {"arm": "pr-noflag", "evictions": 0, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "hits": 1125, "inserts": 0, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.73532012663782, "rc": 0, "spread_ms": 15.72665385901928, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "top1_minus_top10_margin": 3.811767578125, "top1_value": 41.258445739746094, "valid": true}
+R40R-ARM-DONE arm=pr-noflag rc=0 iso=2026-12-21T22:10:22Z
+R40R-ARM-START arm=pr-flag route=flag remaining_s=90 reps=10 steady_n=9
+R40R-ARM-RESULT {"arm": "pr-flag", "evictions": 0, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "hits": 1125, "inserts": 0, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.33084712922573, "rc": 0, "spread_ms": 9.370060870423913, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "top1_minus_top10_margin": 3.811767578125, "top1_value": 41.258445739746094, "valid": true}
+R40R-ARM-DONE arm=pr-flag rc=0 iso=2026-12-21T22:10:28Z
+R40R-ANALYSIS {"all_output_gates_pass": true, "lever_evidenced_dead": true, "primary_gain_ms": 7.511114003136754, "stack_live_candidate": false}
+R40R-SESSION-DONE iso=2026-12-21T22:10:28Z elapsed_s=216 rc=0 failed=0 cap_stopped=0

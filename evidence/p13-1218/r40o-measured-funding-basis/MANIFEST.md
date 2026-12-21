@@ -1,6 +1,7 @@
 # Evidence manifest; md5 checks are in MD5SUMS
 # PRE-ARM-TRACE: MD5SUMS.pre-arm-trace; bank at 29bd852a.
 # POST-ARM-TRACE: MD5SUMS.post-arm-trace and MD5SUMS; current tracked copies.
-b9a0c93a9dbfd70f52fc72c1e85bfc88  inventory.html
-aa55f853c5462bcc8487e1ddad76a1f3  inventory.md
-a3e7e1fe687cd4254740c72d82b79413  analysis.json
+# COPE-4238 median correction is applied to the current inventory and analysis; historical digest regimes are retained.
+4a078ce9936bfec76b15d05ebac32c1a  inventory.html
+7149650bf2e38e983f39223a92c8b2fb  inventory.md
+ec210af0a1ce607c0c109c34d17049c5  analysis.json
