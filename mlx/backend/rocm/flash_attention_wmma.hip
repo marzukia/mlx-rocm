@@ -558,10 +558,10 @@ __global__ void __launch_bounds__(256)
         }
       }
     }
-    if (params.pmode == 5 && blockIdx.x == 0 && blockIdx.y == 0 && blockIdx.z == 0) {
+    if (params.pmode == 5 && blockIdx.x == 0 && blockIdx.z == 0) {
       const int k_iteration = k_start / BLOCK_N;
       if (wave < 2) {
-        for (int d = 0; d < D_TILES; d++) {
+        for (int d = 0; d < 1; d++) {
           for (int e = 0; e < o_acc[d].num_elements; e++) {
             printf("R136-ACC y=%d h=%d k=%d k_start=%d wave=%d lane=%d d=%d e=%d value=%.9g\n",
                    blockIdx.y, bid_h, k_iteration, k_start, wave, lane, d, e,
