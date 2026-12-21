@@ -1,0 +1,3 @@
+# R40x attempt-2 record correction
+
+The raw terminal template says `ASSERTIONS: one build`. Attempt 2 used the verified installed-wheel skip; `logs/launch-md5sum.log`, `results/build.env`, and `results/installed-wheel.json` prove the installed MD5 and the skip. The banked `terminal.md` corrects that assertion to `verified installed-wheel skip with no rebuild`. `raw-terminal.md` preserves the original terminal text before the path scrub; its later changes are identifier and path neutralization only. Large fatbin and NumPy artifacts remain on Neon and are excluded from this record copy; their absence is intentional.
