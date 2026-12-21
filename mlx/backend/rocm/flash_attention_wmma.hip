@@ -205,7 +205,9 @@ __global__ void __launch_bounds__(256)
   // lane r_local for row r_local; other lanes receive it by shuffle.
   float m_reg = -1e30f;
   float l_reg = 0.0f;
-  float scale_reg = 0.0f;
+  float scale_reg[WT];
+  #pragma unroll
+  for (int init_lane = 0; init_lane < WT; ++init_lane) scale_reg[init_lane] = 0.0f;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
                       + bid_h * params.Q_strides[1]
@@ -374,8 +376,10 @@ __global__ void __launch_bounds__(256)
       if (lane == r_local) {
         m_reg = new_m;
         l_reg = old_l * scale_old + local_sum;
-        scale_reg = scale_old;
       }
+      // R144: broadcast each row's scale to every lane and retain it for
+      // that row's later rescale.
+      scale_reg[r_local] = __shfl_sync(__activemask(), scale_old, r_local);
     }
     __threadfence();
     rocwmma::synchronize_workgroup();
@@ -415,7 +419,7 @@ __global__ void __launch_bounds__(256)
           // Scale rows (16 threads per wave, all tiles of the batch)
           if (in_pair && lane < WT) {
             int row = wave * WT + lane;
-            float s = scale_reg;
+            float s = scale_reg[lane];
             for (int t = 0; t < tn; t++)
               for (int c = 0; c < WT; c++)
                 o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
