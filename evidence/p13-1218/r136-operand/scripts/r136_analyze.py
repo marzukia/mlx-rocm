@@ -62,11 +62,15 @@ def reference_states(q_row, k_head, v_head, global_row):
 def parse_log(log_path):
     records = {case["name"]: {"v": [], "acc": [], "tile": []} for case in CASES}
     malformed = {case["name"]: {"v": 0, "acc": 0, "tile": 0} for case in CASES}
-    current = None
+    current = CASES[0]["name"]
+    arm_count = 0
     for line in log_path.read_text().splitlines():
         if line.startswith("R136-ARM "):
             payload = json.loads(line.split(" ", 1)[1])
-            current = payload["name"]
+            arm_count += 1
+            if payload["name"] != CASES[arm_count - 1]["name"]:
+                raise RuntimeError(f"unexpected arm marker: {payload['name']}")
+            current = CASES[arm_count]["name"] if arm_count < len(CASES) else None
             continue
         if current not in records:
             continue
