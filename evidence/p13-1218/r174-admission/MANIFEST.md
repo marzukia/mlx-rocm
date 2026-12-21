@@ -4,11 +4,11 @@ d29c4dda6abed1e68b1b589c5595179d  build/build.log
 1924a365eaa96f24be184e50f7573451  build/terminal.md
 008de06e5a445167d7e01c3f420560bd  build.env
 8caf425116bdd0b1fedda9f278af96bc  identifier-scan.txt
-77f7efd0d7f68d56f6aabe7e564d52f6  logs/candidate.env
-d163f3b8126708552a772b2ae0b7bc8d  logs/candidate.normalized.env
-839ffe974985d0f98c7b3893e9ba4b56  logs/control.env
+01698acfad4df98a1137376d4d807f66  logs/candidate.env
+fa007d2dec84c7b09dcdbb3304dc18cf  logs/candidate.normalized.env
+2152762331b1897993f71de4c7351090  logs/control.env
 5707e69986f08d231c70bf9d0afcf07b  logs/control.log
-d163f3b8126708552a772b2ae0b7bc8d  logs/control.normalized.env
+fa007d2dec84c7b09dcdbb3304dc18cf  logs/control.normalized.env
 d41d8cd98f00b204e9800998ecf8427e  logs/env.diff
 e0331e23afb750c1f0f4d7b437191890  raw/control/phi4-mini-unprofiled.json
 e0331e23afb750c1f0f4d7b437191890  results/control.json
@@ -17,6 +17,6 @@ e0331e23afb750c1f0f4d7b437191890  results/control.json
 e2b6c07398fadef7ac5fe857f2dda4ca  scripts/r170_identity_probe.py
 979dbbd44a7abecbb96111bbb2824ae9  scripts/r174_admission.sh
 6b68079178a42511e894eaf3409923dd  scripts/r174_r1.sh
-6092a21e1aed37ce331cab33c23097af  scrub-manifest.json
+10e897779cdb2aa39ee3691294604034  scrub-manifest.json
 8679fa95c2b1418e1973a89421b55040  session.env
-960a12d87f74cffdea678eaf33ef0cf4  session.log
+1676174e0f4e4428ffcc2376c72f8b10  session.log

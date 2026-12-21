@@ -5,7 +5,7 @@
 a19d176bd6312dd175593ea6fcd463af  instruments/r174_route_gate.py
 9b9e6fca6da96262a415d369114b8082  instruments/r6_steady.sh
 eecddf5e444680eb2c91df75be0b86a6  instruments/r6_steady_audit.py
-44e737ca3ff5f6b1f32a9370cf1de68a  logs/arm.env
+933c6e5f7513700b6d4a04513b4e00fd  logs/arm.env
 9457d0c9f952e433712aa67178437d54  logs/arm.log
 d914b98092eb67ee54b00a7cc22979b2  logs/route-log.stdout
 59d4f57196ea4889e68f0a1d939c0520  logs/route-trace.stdout
@@ -15,7 +15,7 @@ d87a7f02229beddeb75cffaa2a825a6e  raw/phi4-mini-unprofiled.json
 e8c73d79cb9a28fa9c86baa6714514fa  rollup.log
 d914b98092eb67ee54b00a7cc22979b2  route-log.json
 c48b430d0dde129024952fd57e3cab96  route-trace.json
-46e687c056b42c949ae59d493f61b80a  scrub-manifest.json
+e8dae0ab29ad9a4b735a124a73e9f611  scrub-manifest.json
 352a6243fb501674b051d7c6c8261332  session.env
 56657a8986d853a3f6b7910238f04155  session.log
 b88f082a7b33dc416eed2e16c4f506b7  terminal.md

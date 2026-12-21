@@ -1,12 +1,12 @@
 # r174-r4 evidence manifest; md5 checks are in MD5SUMS
 
 8caf425116bdd0b1fedda9f278af96bc  identifier-scan.txt
-78575b03d7df72ab99ad94837ff032d5  logs/candidate.env
+36f0b92890c8f69d40d50dfecfb54810  logs/candidate.env
 88eabc4bda5347bffac8cf7b55182310  logs/candidate.log
-43f20528018ef270f6e8f5a466c4e844  logs/candidate.normalized.env
-bd2335c69672ced94037506bd17f6024  logs/control.env
+6b7b601598314c101c9718945765eca6  logs/candidate.normalized.env
+c43c16a3d13082b7171e341aef99a5a0  logs/control.env
 02ecdc84d86f6a5fa2a9850b35c7a70e  logs/control.log
-43f20528018ef270f6e8f5a466c4e844  logs/control.normalized.env
+6b7b601598314c101c9718945765eca6  logs/control.normalized.env
 d41d8cd98f00b204e9800998ecf8427e  logs/env.diff
 ec3302474451aa340c4f609f6c731ff6  logs/round2-candidate.log
 5a643c83958215297848be80108780bf  logs/round2-control.log
@@ -24,7 +24,7 @@ dd7a3abd65f05910a6a50ae2a5ac4694  results/control.json
 897316929176464ebc9ad085f31e7284  results/round2-candidate.rc
 581b9dc0ad8726fe264f2bfdfb5fdf74  results/round2-control.json
 897316929176464ebc9ad085f31e7284  results/round2-control.rc
-46e687c056b42c949ae59d493f61b80a  scrub-manifest.json
+bc485b34b9499850558ee2b81a0e374b  scrub-manifest.json
 c37e213334a18fdf1f61be6fb15c26a1  session.env
-6e4677f03c2d8da2fa5f78596644b393  session.log
+c8cb718f166f9d4b485ab184cde5c6ce  session.log
 880d7176f62d0d5285405d1d35c3e969  terminal.md
