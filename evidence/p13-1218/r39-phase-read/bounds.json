@@ -1,0 +1,49 @@
+{
+  "P_convert": {
+    "bandwidth_B_per_s_supplied": 1790000000000,
+    "bandwidth_equivalent_upper_bound_ms": 0.1634372648044693,
+    "bytes_per_conversion": 6,
+    "bytes_per_launch": 9437184,
+    "bytes_total": 292552704,
+    "conversions_per_launch": 1572864,
+    "conversions_total": 48758784,
+    "launches": 31,
+    "per_thread_iterations": 32,
+    "phase_share_ceiling_ms": 2.7290552795767833,
+    "register_score_path": "CLOSED_NOT_DELIVERABLE",
+    "scalar_conversions_per_workgroup_per_key_chunk": 4096,
+    "structure_removal": "NONE_INDEPENDENT_IN_NON_REGISTER_PATH",
+    "threads": 128,
+    "workgroups_supplied": 384
+  },
+  "S_GEMM": {
+    "built_negative_exclusions": [
+      "key tile x2",
+      "M-tile 128",
+      "split x2/x4",
+      "memory-pipeline family",
+      "register-resident class"
+    ],
+    "mechanism_bound": "UNPRICED_WITHIN_PHASE_SHARE_CEILING",
+    "member": "D-chunk loop unrolling with fragment-load scheduling",
+    "phase_share_ceiling_ms": 11.431359608714189,
+    "status": "BUILD_CANDIDATE_UNBUILT_EXACTNESS_FILTER_DECLARED"
+  },
+  "discriminating_predictions": {
+    "P_convert": "A non-register structure must reduce conversion count while preserving bit-exact pins; dtype or logits change rejects it.",
+    "S_GEMM": "Same MMA count and bit-exact pins with lower S GEMM phase cost; no gain beyond 3x in-session band closes the member."
+  },
+  "exactness_filter": "Bit-exact logits and both streams required; any dtype or numerics change is C13 rejection.",
+  "ranking_basis": {
+    "P_convert_percent": 9.575632559918539,
+    "S_GEMM_percent": 40.11003371478663,
+    "price_status": "RANKING_ONLY_NOT_PRICE",
+    "source": "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json"
+  },
+  "status": "R39_FILE_READ_NO_CARD_NO_BUILD_NO_GPU_NO_DTYPE_CHANGE",
+  "wall_context_ms": {
+    "candidate_saving": "UNPRICED",
+    "measured_graded_attention_class": 27.502008,
+    "upper_context": 28.5
+  }
+}
