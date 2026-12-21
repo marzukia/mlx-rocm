@@ -178,7 +178,10 @@ __global__ void __launch_bounds__(128, 4)
   // scratch buffer. The online-softmax state stays in per-lane registers.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
-  constexpr int Q_CHUNKS = (BLOCK_DW == 64) ? N_DCHUNKS : 1;
+  // R168: the D=128 R159 path reuses one 64-wide Q chunk. Other paths keep
+  // their existing chunk layout and accumulation order.
+  constexpr bool REUSE_Q_CHUNK = (BLOCK_DW == 64 && BLOCK_M == 64 && D == 128);
+  constexpr int Q_CHUNKS = REUSE_Q_CHUNK ? 1 : ((BLOCK_DW == 64) ? N_DCHUNKS : 1);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
   constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
   constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
@@ -233,12 +236,14 @@ __global__ void __launch_bounds__(128, 4)
 
   // ---- Hoisted Q staging (the ATTN lever: Q is constant across K blocks;
   //      the per-K-block Q stage was a redundant global->LDS pass) ----
-  for (int dc = 0; dc < N_DCHUNKS; dc++) {
-    const int d0 = dc * DW;
-    const int dwid = min(DW, D - d0);
-    load_tile<T, Q_PAD>(
-        Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
-        params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
+  if constexpr (!REUSE_Q_CHUNK) {
+    for (int dc = 0; dc < N_DCHUNKS; dc++) {
+      const int d0 = dc * DW;
+      const int dwid = min(DW, D - d0);
+      load_tile<T, Q_PAD>(
+          Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+          params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
+    }
   }
   // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
   // S-GEMM load_matrix_sync (a WMMA-unit read); the workgroup sync carries the
@@ -276,6 +281,12 @@ __global__ void __launch_bounds__(128, 4)
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
+        if constexpr (REUSE_Q_CHUNK) {
+          load_tile<T, Q_PAD>(
+              Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid,
+              tid, NTHREADS);
+          rocwmma::synchronize_workgroup();
+        }
         // K2 (the partial K double buffer): the first block stages all 64 rows
         // into KV_sh; every later block stages only rows 32-63 (rows 0-31
         // were prefetched into K2_sh by the previous block, hidden behind the
@@ -296,7 +307,7 @@ __global__ void __launch_bounds__(128, 4)
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
           rocwmma::load_matrix_sync(
-              q_frag, Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0) +
+              q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * BLOCK_M * Q_PAD : 0) +
                   wave * WT * Q_PAD + d * WT, Q_PAD);
 
           for (int n = 0; n < N_TILES; n++) {
@@ -635,7 +646,8 @@ int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
 int sdpa_flash_wmma_smem_r159(int D, int BM, int BN, int DW_MAX) {
   const int DW = (D < DW_MAX) ? D : DW_MAX;
   const int N_DCHUNKS = (D + DW - 1) / DW;
-  return (BM * DW * N_DCHUNKS + BN * DW) * (int)sizeof(uint16_t);
+  const int Q_CHUNKS = (D == 128 && DW == 64) ? 1 : N_DCHUNKS;
+  return (BM * DW * Q_CHUNKS + BN * DW) * (int)sizeof(uint16_t);
 }
 
 int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
@@ -748,7 +760,7 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0);
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d r159_flag=MLX_ROCM_R159 r159_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0, r159 ? 1 : 0);
     layout_printed = true;
   }
 
