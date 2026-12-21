@@ -1,0 +1,52 @@
+# r158-reference-shape-sweep tracked-copy manifest
+
+# Self-entries are excluded; verify with md5sum -c from this directory.
+
+88973dfc5e23a8be769ec2270dec1545  attempt1/README.md
+b6e450ffc7c23e5c7a0a8a010885c483  attempt1/analysis.json
+9174995a9afd481f12627b0699a6dc37  attempt1/command.txt
+330e3b058801ec95ba16f408568b1f50  attempt1/logs/final-analyze.log
+be57b70038d9db859f8cc60fee601d7e  attempt1/provenance.env
+1ca4e697b86dccecd8d78e0ca12f1db0  attempt1/runs/489/logs/analyze.log
+40ab16a2576bafc6322bd8ebf7df1fd1  attempt1/runs/489/logs/client.log
+897316929176464ebc9ad085f31e7284  attempt1/runs/489/logs/client.rc
+d4cb8192755a1871a14e83aa98becc16  attempt1/runs/489/raw/reference.json
+04eb003bc53e728e595935cf8e9ad1cd  attempt1/session.env
+c88d7e2a11a94a58586f1d7f4bec3cce  attempt1/session.log
+209551c7d7dfe3bd277c5c263c1acba0  attempt1/terminal.md
+ec173ec6cca3a820ab4da56eab092534  attempt2/README.md
+d4020c886e6c08812bc5081bdce5c00c  attempt2/analysis.json
+5b1d94bf7ceec5e549007196536db8e1  attempt2/command.txt
+c54db5a1a13dfa6b863d1e9ca80aa150  attempt2/logs/final-analyze.log
+be57b70038d9db859f8cc60fee601d7e  attempt2/provenance.env
+e6eab59eaf02f5c9b90769ed7b88bca3  attempt2/results/1467.json
+557074e30466845c23d33ddedfe20f19  attempt2/results/489.json
+b4b70430ebed221afe04be0567af36c7  attempt2/results/978.json
+d65a899d36a8bc5167a0835591d17787  attempt2/runs/1467/logs/analyze.log
+ffb70401bc5559d8f3f46c582ba67d9e  attempt2/runs/1467/logs/client.log
+897316929176464ebc9ad085f31e7284  attempt2/runs/1467/logs/client.rc
+9555da9f7599d157079f5defa48bb483  attempt2/runs/1467/raw/reference.json
+9af702cdb334c7a099bb086992e7995a  attempt2/runs/1467/traces/host/2267234_kernel_trace.csv
+13c0ba6be3d572662b921a2dd7c43e9b  attempt2/runs/489/logs/analyze.log
+aa13df6a4d65c373e0381f417b0ec6ee  attempt2/runs/489/logs/client.log
+897316929176464ebc9ad085f31e7284  attempt2/runs/489/logs/client.rc
+6ab53be10d2cbede28713edd1a0e1ccd  attempt2/runs/489/raw/reference.json
+c01caeb2fc5c52311adf5bb28f2f7f93  attempt2/runs/489/traces/host/2267003_kernel_trace.csv
+f7caab4e232d71ad6a9a4cc1ba3ff5de  attempt2/runs/978/logs/analyze.log
+dfb279ea1716096acb2beccfdb30f69d  attempt2/runs/978/logs/client.log
+897316929176464ebc9ad085f31e7284  attempt2/runs/978/logs/client.rc
+9d2ea7336194290b0379466811bb9b39  attempt2/runs/978/raw/reference.json
+0b03d4e56c3eaec3243e9ebc190c03f3  attempt2/runs/978/traces/host/2267120_kernel_trace.csv
+e550dc6d4a61859397045158ed8fa657  attempt2/session.env
+866be6338ca3a4bc18b37c1d27e8459d  attempt2/session.log
+e97d0dbd584414e2dd779d8e7114b3ec  attempt2/terminal.md
+12c63cf547eb018a812cb66e2ac20abf  identifier-scan.txt
+4986eab3f2f3632f5401380da1e011c8  order.md
+79095b3bb416cdd53b83061880ec79fc  prompts/phi4-1467.json
+2905c74ffcf5bc379922ae131241fb2b  prompts/phi4-489.json
+716502a946e181df55dca6f4c9df50cf  prompts/phi4-978.json
+a8bf3a97cc189033f41a050e84d8b5e5  protocol.md
+432fe7daa07b4d7616de8c2b0bb793b0  scripts/make_prompts.py
+97f7f4c35baa7389ca9dda13caaed3d2  scripts/r158_analyze.py
+22ed30bcef712b652ce2f12b2f4dfb66  scripts/r158_client.py
+824b352a2da3a604e2ccc7a7dafece51  scripts/r158_run.sh
