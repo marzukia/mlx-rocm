@@ -1,0 +1,93 @@
+{
+  "battery": {
+    "gate5": "NOT_RUN"
+  },
+  "build": {
+    "elapsed_s": 180,
+    "rc": 0,
+    "wheel_version": "0.32.3.dev20261221+95e085cc"
+  },
+  "correctness": {
+    "candidate_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "candidate_stream_sha": "3cb65cad26f0a517",
+    "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "control_stream_sha": "3cb65cad26f0a517",
+    "gate2": "PASS",
+    "logits_digest_identical": true,
+    "token_stream_identical": true
+  },
+  "elapsed": {
+    "active_phases_s": 200,
+    "build_s": 180,
+    "build_start_to_paired_done_s": 267,
+    "paired_s": 11,
+    "resource_s": 9
+  },
+  "occupancy": {
+    "gate4": "SKIPPED",
+    "r161_metric_validation": "FAIL_ZERO"
+  },
+  "resource": {
+    "arms": {
+      "candidate": {
+        "occupancy_query": {
+          "blocks_per_cu": 2,
+          "dynamic_smem": 24576,
+          "registers": 173
+        },
+        "trace": {
+          "SGPR_Count": [
+            "128"
+          ],
+          "Scratch_Size": [
+            "288"
+          ],
+          "VGPR_Count": [
+            "176"
+          ],
+          "Workgroup_Size_X": [
+            "128"
+          ]
+        },
+        "wmma_rows": 31
+      },
+      "control": {
+        "occupancy_query": {
+          "blocks_per_cu": 2,
+          "dynamic_smem": 32768,
+          "registers": 240
+        },
+        "trace": {
+          "SGPR_Count": [
+            "128"
+          ],
+          "Scratch_Size": [
+            "288"
+          ],
+          "VGPR_Count": [
+            "240"
+          ],
+          "Workgroup_Size_X": [
+            "128"
+          ]
+        },
+        "wmma_rows": 31
+      }
+    },
+    "elapsed_s": 9,
+    "gate1": "PASS"
+  },
+  "source_head": "95e085ccac3b38eb863db3bffa9d80bf49b71322",
+  "status": "R162_GATE3_FUNDING_FAIL",
+  "wall": {
+    "candidate_median_ms": 145.10087901726365,
+    "control_median_ms": 150.610740063712,
+    "control_vs_older_7f741814_median_155.2205_ms": -4.609759936287986,
+    "control_vs_shipping_151.137750_ms": -0.5270099362880103,
+    "cross_wheel_baselines_averaged": false,
+    "funding_bar_candidate_max_ms": 141.59,
+    "gate3": "FAIL",
+    "saved_ms": 5.50986104644835
+  },
+  "wheel_md5": "3c4975f2878b4c9d4e5cfd0b78f4a7b8"
+}
