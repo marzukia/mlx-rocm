@@ -4255,6 +4255,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         array w_unpacked(w_unpacked_shape, x.dtype(), nullptr, {});
         w_unpacked.set_data(rocm::malloc_async(w_unpacked.nbytes(), enc));
         affine_dequantize(w, scales, biases, w_unpacked, group_size_, bits_, enc, s);
+        enc.add_temporary(w_unpacked);
         if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
           std::fprintf(stderr, "[qmm-path] WMMA-ROW-REUSE M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1\n",
                        Mrun, N, K, bits_);
