@@ -1,10 +1,10 @@
 # evidence manifest; content-only identifier scrub; self-entries excluded
 
-d750e245c4ae669ce67fa5924e55098d  analysis.json
+8b34c904dc2d0bd263960aa091c49d41  analysis.json
 b543b80f9135441b3881b51451f6ca99  analyze.log
 a053e8fc863e95fd522d23bd5d50efff  analyzer-bank.log
 b543b80f9135441b3881b51451f6ca99  analyzer-recheck.log
-81fd8e1e1d5b4920fa0339886c0ae1d3  bank-note.md
+7546f6016a0ae9d0b0a0519310e0e7dc  bank-note.md
 466223dbb70d022ac81c115b86e33746  command.txt
 bb9efc5075395c9232fc4910faf390dc  identifier-scan.txt
 ebcf931fa66a1a86b4c1e444d4fd968c  identity_prompt.txt
@@ -23,7 +23,7 @@ b543b80f9135441b3881b51451f6ca99  pre-rebank/analyze.log
 39be49249925b88b8108e817d0713399  raw/anchor-form/run.log
 5532db9b4f45e6cd49ec3b3bd4a2ab9d  raw/reference-profiled-a.json
 994325c2a64b1756750faad295944986  results/profiled-a.json
-cd9d7a16f5ff45d8fa3a0726bc3005ae  scripts/r152_analyze.py
+5605d12706378465669a06929463e839  scripts/r152_analyze.py
 e9e3a66c314037f31a906065f1dbcec5  scripts/r152_anchor_form.py
 c31d6442064c67ff6005f6a719a89acb  scripts/r152_client.py
 1e770d352c9ec710e56edbc35be4862c  scripts/r152_main.py
@@ -31,6 +31,6 @@ c31d6442064c67ff6005f6a719a89acb  scripts/r152_client.py
 4c1a2b76cf0a5964954de2c006fdd129  scrub-manifest.json
 68ef947541697b14af949bf3da3178f4  session.env
 ed7ece91f9254f08bff57b9a978f21e1  session.log
-60e3acb70396f73538bc796df05b44c4  terminal.md
+a1303d238420acf79cb2b758d5c8e133  terminal.md
 3812ca847abf072631b1eaedb51a7887  traces/profiled-a/host/2253954_agent_info.csv
 741449562efe6845f2303e11b8d22fb5  traces/profiled-a/host/2253954_kernel_trace.csv

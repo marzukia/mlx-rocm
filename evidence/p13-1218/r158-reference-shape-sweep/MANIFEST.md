@@ -50,3 +50,4 @@ a8bf3a97cc189033f41a050e84d8b5e5  protocol.md
 97f7f4c35baa7389ca9dda13caaed3d2  scripts/r158_analyze.py
 22ed30bcef712b652ce2f12b2f4dfb66  scripts/r158_client.py
 824b352a2da3a604e2ccc7a7dafece51  scripts/r158_run.sh
+05561083e82c88f672d0f74c69bcaa19  terminal.md

@@ -54,7 +54,7 @@ dbade5ebd3e66b0eadd5cbdddf3d78a5  attempt2/traces/phi4-control-profiled/<HOST>/2
 12bbf7d74bfc9fcd11d3a0872af08426  form-lines.txt
 7d1b2c28db606e3260ea97be5a5925dd  gate1-summary.json
 f7296437474f498ad409a08ad2e02716  identifier-scan.txt
-c1d0dcdb23df8056c8569875c308ce72  order.md
+a04733d0b9f7a4b7e0897b301c0138d5  order.md
 b3b853efaa2a533658e043f2b245f4b9  route-counters.json
 5114fbc2a7358c2415d0cdc219f7687e  scripts/r156_analyze.py
 cfccc4f20df03b3785734333f12e47ce  scripts/r159_compare.py
@@ -62,4 +62,4 @@ cfccc4f20df03b3785734333f12e47ce  scripts/r159_compare.py
 7697007093ba5befaff7f0dbe4367c06  scripts/r159_run.sh
 bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
 346966d9dec14b21936d36b11d232d1c  scrub-manifest.json
-a2864604effe528216b873ef76b393c7  terminal.md
+11556f653aee81d4c167edb36ee4d5e2  terminal.md

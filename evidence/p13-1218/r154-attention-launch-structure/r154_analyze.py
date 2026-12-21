@@ -124,6 +124,17 @@ def main():
             "The logsumexp caller is not annotated by the banked trace; LogSumExp::eval_gpu proves the reduction, not its Python caller.",
         ],
     }
+    r152_caveats = {
+        "source": "evidence/p13-1218/r152-reference/",
+        "prompt_n_match": False,
+        "prompt_n": 1021,
+        "expected_prompt_n": 1022,
+        "regenerated_analysis": True,
+        "bank_note": "evidence/p13-1218/r152-reference/bank-note.md",
+    }
+    result["r152_denominator_caveats"] = r152_caveats
+    result["faces"]["llama32-3b"]["r152_denominator_caveats"] = r152_caveats
+    result["caveats"].append("Every llama32 reference figure taken from R152 carries prompt_n_match=false (1021 versus expected 1022) and regenerated_analysis=true.")
     OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"output": str(OUT), "phi4": result["faces"]["phi4-mini"]["class_to_reference_per_launch_ratio"], "llama32": result["faces"]["llama32-3b"]["class_to_reference_per_launch_ratio"], "trace_reps_checked": result["phi4_raw_trace_check"]["reps_checked"]}, sort_keys=True))
 

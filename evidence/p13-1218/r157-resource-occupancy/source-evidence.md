@@ -11,3 +11,5 @@ REFERENCE: reference_ms_per_launch is read from the accepted R154 analysis. For 
 PREDICTION: the inverse-active-blocks model is a prediction, not a measured wall. Doubling from two to four blocks per CU requires local memory at or below 16,384 B and, under the labelled 65,536-register budget, at most 128 VGPR at 128 threads. The local-memory-only case is shown separately so a register co-limit cannot be hidden.
 
 ENUMERATION: launch-enumeration.csv selects rep=1, the first non-cold record, from each preserved profiled raw result. Rows are sorted by Start_Timestamp. It contains exactly 31 phi4-mini and 27 llama32-3b WMMA launches, with no layer identifier invented.
+
+R152_CAVEATS: every llama32 reference figure inherited from R152 carries prompt_n_match=false (1021 versus expected 1022) and regenerated_analysis=true; see evidence/p13-1218/r152-reference/bank-note.md.

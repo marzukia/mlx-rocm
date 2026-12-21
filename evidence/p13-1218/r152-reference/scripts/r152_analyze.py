@@ -275,6 +275,15 @@ def main():
         "frozen_anchor": {"expected_tok_s": 8448.6, "repoint": False, "denominator_changed": False},
         "scope": {"build": False, "product_change": "NONE", "vllm": "UNTOUCHED", "pr": "NONE", "merge": "NONE"},
     }
+    r152_caveats = {
+        "prompt_n_match": False,
+        "prompt_n": 1021,
+        "expected_prompt_n": 1022,
+        "regenerated_analysis": True,
+        "bank_note": "evidence/p13-1218/r152-reference/bank-note.md",
+    }
+    result["r152_denominator_caveats"] = r152_caveats
+    result["arms"]["profiled-a"]["r152_denominator_caveats"] = r152_caveats
     (root / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     results_dir = root / "results"
     results_dir.mkdir(exist_ok=True)
@@ -295,6 +304,12 @@ def main():
     lines.append(f"UNTOUCHED_KERNEL_ROWS={len(contamination_result['untouched_rows'])} CONTAMINATED_ROWS={sum(bool(row['contaminated']) for row in contamination_result['rows'])}")
     lines.append("PRE_REGISTERED_READS " + json.dumps(reads, sort_keys=True))
     lines.append("SCOPE build=false product_change=NONE vllm=UNTOUCHED pr=NONE merge=NONE.")
+    caveat = " R152_CAVEATS prompt_n_match=false (1021 versus expected 1022); regenerated_analysis=true; see evidence/p13-1218/r152-reference/bank-note.md."
+    lines = [line + caveat if line.startswith(("PROVENANCE ", "ANCHOR_FORM ", "FROZEN_ANCHOR ", "CLASS ", "COVERAGE ", "PRE_REGISTERED_READS ")) else line for line in lines]
+    lines[3:3] = [
+        "CAVEAT prompt_n_match=false: the anchor-form prompt_n=1021 does not match expected prompt_n=1022.",
+        "CAVEAT regenerated_analysis=true: the active analysis.json and terminal.md were regenerated from the scrubbed bank; see bank-note.md and analyzer-bank.log.",
+    ]
     (root / "terminal.md").write_text("\n".join(lines) + "\n")
     for line in lines:
         if line and not line.startswith("#"):

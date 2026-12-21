@@ -1,1 +1,3 @@
 R152 BANK NOTE: the preserved driver session.env records rc=1 and failed=1; the preserved raw anchor-form/rc is 0 and the anchor-form result is PASS. The repaired analyzer returned rc=0 on the preserved raw artifacts. Pre-rebank analysis, terminal, and analyze.log are retained under pre-rebank/. The active analysis.json and terminal.md were regenerated from the scrubbed bank so their file hashes match the committed content; analyzer-bank.log is the successful banked recheck.
+
+CAVEAT prompt_n_match=false: the anchor-form row used prompt_n=1021 while the expected profiled prompt length was 1022. CAVEAT regenerated_analysis=true: the active analysis and terminal were regenerated from the scrubbed bank, with the successful recheck in analyzer-bank.log.

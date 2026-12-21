@@ -238,6 +238,16 @@ def main():
         "llama32_rows": sum(row["face"] == "llama32-3b" for row in enumeration),
         "note": "Sequence is timestamp order within the first steady record; no layer identifier is inferred.",
     }
+    r152_caveats = {
+        "source": "evidence/p13-1218/r152-reference/",
+        "prompt_n_match": False,
+        "prompt_n": 1021,
+        "expected_prompt_n": 1022,
+        "regenerated_analysis": True,
+        "bank_note": "evidence/p13-1218/r152-reference/bank-note.md",
+    }
+    analysis["r152_denominator_caveats"] = r152_caveats
+    analysis["faces"]["llama32-3b"]["r152_denominator_caveats"] = r152_caveats
     (HERE / "r157-analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
     fields = ["face", "rep", "sequence", "dispatch_id", "grid_x", "grid_y", "grid_z", "workgroup_x", "start_ns", "end_ns", "kernel"]
     with (HERE / "launch-enumeration.csv").open("w", newline="") as handle:

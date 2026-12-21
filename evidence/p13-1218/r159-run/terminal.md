@@ -12,5 +12,6 @@ OUTPUT_OBSERVATION the raw candidate phi4 unprofiled payload has stream_bank_mat
 FORM identity_run_gen_tokens_1 label=prefill+1 decode step; the four form lines are in form-lines.txt.
 ROUTE_COUNTERS per-rep records are in route-counters.json and the four result JSON files; raw logs and profiler CSVs are retained under attempt2.
 PRIMARY_EVIDENCE attempt2/phi4-gate1.json; gate1-summary.json; attempt2/session.env; attempt2/session.log; attempt2/results/; attempt2/traces/.
+FILE_COUNT_SCOPE at commit 534d1c0: r159-run directory files=60; r159-build directory files=3; total=63. The value 61 is the MANIFEST entry count, comprising 58 r159-run payload files after the two self-exclusions plus 3 r159-build files.
 BUILD_EVIDENCE ../r159-build/attempt1/build-bundle.txt and ../r159-build/attempt2/build-bundle.txt.
 SCOPE product change is the gated R159 candidate; no PR, merge, vLLM operation, anchor change, or further build was authorized by this result.

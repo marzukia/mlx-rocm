@@ -5,7 +5,8 @@
     "The class average includes two general logsumexp reductions; it is not a pure SDPA per-launch measurement.",
     "The llama32 source partition is INSTRUMENT_FINDING with coverage outside 0.85-1.0; its launch counts are trace observations, not a published wall partition.",
     "The phi4 source partition is CONTAMINATED_FOR_CLASS_PRICING; no new wall or speed claim is made.",
-    "The logsumexp caller is not annotated by the banked trace; LogSumExp::eval_gpu proves the reduction, not its Python caller."
+    "The logsumexp caller is not annotated by the banked trace; LogSumExp::eval_gpu proves the reduction, not its Python caller.",
+    "Every llama32 reference figure taken from R152 carries prompt_n_match=false (1021 versus expected 1022) and regenerated_analysis=true."
   ],
   "faces": {
     "llama32-3b": {
@@ -48,6 +49,14 @@
         "required_attention_ms_reduction": 0.824566,
         "required_logits_digest_match": true,
         "required_token_stream_match": true
+      },
+      "r152_denominator_caveats": {
+        "bank_note": "evidence/p13-1218/r152-reference/bank-note.md",
+        "expected_prompt_n": 1022,
+        "prompt_n": 1021,
+        "prompt_n_match": false,
+        "regenerated_analysis": true,
+        "source": "evidence/p13-1218/r152-reference/"
       },
       "reference_launches": 56,
       "reference_ms": 8.028944,
@@ -166,6 +175,14 @@
     "restructure": "remove the second short-sequence vector SDPA launch per layer; retain the prefill WMMA and the first vector launch"
   },
   "product_change": "NONE",
+  "r152_denominator_caveats": {
+    "bank_note": "evidence/p13-1218/r152-reference/bank-note.md",
+    "expected_prompt_n": 1022,
+    "prompt_n": 1021,
+    "prompt_n_match": false,
+    "regenerated_analysis": true,
+    "source": "evidence/p13-1218/r152-reference/"
+  },
   "source_tip": "e138ba52458830b8ce27b4ff06dd4ce88c76cdc3",
   "status": "READ_ONLY_ANALYSIS_BANKED_PENDING_CLOUDY_RULING"
 }
