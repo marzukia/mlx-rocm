@@ -140,7 +140,7 @@ result = {
         "total_directory_files": 63,
         "manifest_entries": 61,
         "manifest_scope": "58 r159-run payload files after two self-exclusions plus 3 r159-build files",
-        "current_record_head": "196e6ca0d129d4b5daa70092f2fff9dacb5f2d92",
+        "analysis_record_head": "196e6ca0d129d4b5daa70092f2fff9dacb5f2d92",
         "current_directory_counts_unchanged": True,
     },
     "scope": {"card": False, "build": False, "gpu_run": False, "pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED", "anchor_change": "NONE"},
