@@ -36,17 +36,17 @@ finish() {
   done_epoch=$(date +%s)
   {
     printf 'start_iso=%s\nstart_epoch=%s\ndone_iso=%s\ndone_epoch=%s\n' "$START_ISO" "$START_EPOCH" "$done_iso" "$done_epoch"
-    printf 'elapsed_s=%s\nfailed=%s\nrc=%s\nwheel_md5=%s\nsource_head=%s\nreps=10\nidle_gap_s=3\nbuild=false\ngpu_used=true\n' "$((done_epoch-START_EPOCH))" "$FAILED" "$rc" "$MD5" "$HEAD"
+    printf 'elapsed_s=%s\nfailed=%s\nrc=%s\nwheel_md5=%s\nsource_head=%s\nreps=10\nidle_gap_s=%s\nbuild=false\ngpu_used=true\n' "$((done_epoch-START_EPOCH))" "$FAILED" "$rc" "$MD5" "$HEAD" "${R1_IDLE_GAP_S:-120}"
   } >"$ROOT/session.env"
   log "R174-R1-SESSION-DONE iso=$done_iso elapsed_s=$((done_epoch-START_EPOCH)) rc=$rc failed=$FAILED"
 }
 trap finish EXIT
-log "R174-R1-START iso=$START_ISO wheel_md5=$MD5 head=$HEAD processes=3 reps=10 idle_gap_s=3 flag=MLX_ROCM_QMM_ROW_REUSE value=UNSET fused_unpack=UNSET"
+log "R174-R1-START iso=$START_ISO wheel_md5=$MD5 head=$HEAD processes=3 reps=10 idle_gap_s=${R1_IDLE_GAP_S:-120} flag=MLX_ROCM_QMM_ROW_REUSE value=UNSET fused_unpack=UNSET"
 json_value() {
   "$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); print(eval(sys.argv[2]))' "$1" "$2"
 }
 for run in 1 2 3; do
-  if [ "$run" -gt 1 ]; then sleep 3; fi
+  if [ "$run" -gt 1 ]; then sleep "${R1_IDLE_GAP_S:-120}"; fi
   out="$ROOT/run$run"
   logfile="$ROOT/run$run.log"
   mkdir -p "$out"

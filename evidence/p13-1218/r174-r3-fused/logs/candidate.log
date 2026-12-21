@@ -1,0 +1,701 @@
+W1221 06:48:37.869313 2315833 metadata.cpp:349] rocprofiler_iterate_agent_supported_counters failed for agent 2 (gfx1036) :: Agent HW architecture is not supported, no counter metrics found.
+W1221 06:48:37.897533 2315833 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.102514 sec
+W1221 06:48:37.897651 2315833 simple_timer.cpp:55] [rocprofv3] 'env MLX_ROCM_QMM_FUSED_UNPACK=1 MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_QMM_ROW_REUSE=1 PYTHONPATH=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages:<HOME>/r162-build/deps R89_PYROOT=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages R70_REPO=<HOME>/r162-window R70_EXPECTED_SO_MD5=32c6a54a519db2284e904e3bfd73d6d8 R70_BINARY_SOURCE=R174_R3 R70_REQUIRE_RESIDENCY=0 R70_REPS=1 R70_OUTPUT_GATE=0 MLX_ROCM_QMM_PATH_TRACE=1 R141_PROMPT_JSON=<HOME>/r149-attention/phi4-prompt.json <HOME>/r174-build-attempt2/venv/bin/python <HOME>/r170-identity-probe.py phi4-mini <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/r174-r3-fused/raw-candidate unprofiled' ::     0.000000 sec
+W1221 06:48:38.000544 2315833 metadata.cpp:349] rocprofiler_iterate_agent_supported_counters failed for agent 2 (gfx1036) :: Agent HW architecture is not supported, no counter metrics found.
+W1221 06:48:38.028648 2315833 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.102664 sec
+W1221 06:48:38.028786 2315833 simple_timer.cpp:55] [rocprofv3] '<HOME>/r174-build-attempt2/venv/bin/python <HOME>/r170-identity-probe.py phi4-mini <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/r174-r3-fused/raw-candidate unprofiled' ::     0.000000 sec
+W1221 06:48:38.158419 2315833 tool.cpp:3082] HSA version 1.21.0 initialized (instance=0)
+W1221 06:48:38.297690 2315873 metadata.cpp:349] rocprofiler_iterate_agent_supported_counters failed for agent 2 (gfx1036) :: Agent HW architecture is not supported, no counter metrics found.
+W1221 06:48:38.325611 2315873 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.109103 sec
+W1221 06:48:38.325717 2315873 simple_timer.cpp:55] [rocprofv3] 'nm -C <HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so' ::     0.000000 sec
+W1221 06:48:38.795340 2315873 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000632 sec
+W1221 06:48:38.795373 2315873 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000712 sec
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+R70-MODEL-IDENTITY {"config": {"head_dim": 128, "heads": 24, "hidden": 3072, "vocab": 200064}, "face": "phi4-mini", "model_dir": "<HOME>/models/Phi-4-mini-instruct-q8full", "weight_file_count": 1, "weight_file_digest": "c7a5e339657f17371606e18f53b08bbb42672623ccb786e3d629b9c97ee24a6d"}
+R167-PROMPT {"face": "phi4-mini", "processed_prompt_tokens": 978, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "requested_prompt_tokens": 978}
+R70-PACKED-BYTES {"packed_container_file_bytes": 4076012395, "packed_model_file_bytes": 4075960320}
+W1221 06:48:42.766699 2315907 metadata.cpp:349] rocprofiler_iterate_agent_supported_counters failed for agent 2 (gfx1036) :: Agent HW architecture is not supported, no counter metrics found.
+W1221 06:48:42.794727 2315907 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.102754 sec
+W1221 06:48:42.794833 2315907 simple_timer.cpp:55] [rocprofv3] 'git -C <HOME>/r162-window rev-parse HEAD' ::     0.000000 sec
+W1221 06:48:42.795727 2315907 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000551 sec
+W1221 06:48:42.795743 2315907 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000605 sec
+R70-ENV {"arm": "unprofiled", "binary_source": "R174_R3", "cache_env_absent": true, "card_total_bytes": 17095983104, "cold_excluded": 1, "default_pin": true, "device": "Device(gpu, 0)", "face": "phi4-mini", "job_form": "identity_run_gen_tokens_1", "model_identity": {"config": {"head_dim": 128, "heads": 24, "hidden": 3072, "vocab": 200064}, "face": "phi4-mini", "model_dir": "<HOME>/models/Phi-4-mini-instruct-q8full", "weight_file_count": 1, "weight_file_digest": "c7a5e339657f17371606e18f53b08bbb42672623ccb786e3d629b9c97ee24a6d"}, "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full", "packed_model_file_bytes": 4075960320, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "repo_head": "4dcfe616a825f284390d59f0a571ffb9281fb2ca", "reps": 1, "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full", "wheel_so_md5": "32c6a54a519db2284e904e3bfd73d6d8"}
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[rescale-batch] retile=0 D=128 tile_floats=320 kv_sh_bytes=8192 requested_batch=0 kv_only_max_batch=0 chosen_batch=0 staging_bytes=0 rounds=0 q_region_bytes=16384 smem_bytes=16384
+[wmma-layout] dynamic_smem=16384 local_shared_bytes=16384 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0 r159_flag=MLX_ROCM_R159 r159_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=178 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "phi4-mini", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6596389800, "packed_model_file_bytes": 4075960320, "rep": 0, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "3cb65cad26f0a517", "wall_ms": 1097.1610299311578}
+W1221 06:48:44.000168 2315914 metadata.cpp:349] rocprofiler_iterate_agent_supported_counters failed for agent 2 (gfx1036) :: Agent HW architecture is not supported, no counter metrics found.
+W1221 06:48:44.028768 2315914 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.104280 sec
+W1221 06:48:44.028873 2315914 simple_timer.cpp:55] [rocprofv3] 'git -C <HOME>/r162-window rev-parse HEAD' ::     0.000000 sec
+W1221 06:48:44.029754 2315914 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000549 sec
+W1221 06:48:44.029769 2315914 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000606 sec
+R70-ARM-DONE face=phi4-mini arm=unprofiled rc=0 valid=True stream_bank_match=True
+W1221 06:48:44.098599 2315833 simple_timer.cpp:55] [rocprofv3] '<HOME>/r174-build-attempt2/venv/bin/python <HOME>/r170-identity-probe.py phi4-mini <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/r174-r3-fused/raw-candidate unprofiled' ::     6.069812 sec
+E1221 06:48:44.131280 2315833 output_stream.cpp:111] Opened result file: <HOME>/r174-r3-fused/traces/candidate/<HOST>/2315833_kernel_trace.csv
+E1221 06:48:44.136459 2315833 output_stream.cpp:111] Opened result file: <HOME>/r174-r3-fused/traces/candidate/<HOST>/2315833_agent_info.csv
+W1221 06:48:44.137236 2315833 simple_timer.cpp:55] [rocprofv3] output generation ::     0.011689 sec
+W1221 06:48:44.141840 2315833 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.016309 sec
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=12734772744
