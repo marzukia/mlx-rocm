@@ -36,6 +36,15 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def read_env(path):
+    result = {}
+    for line in Path(path).read_text().splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            result[key] = value
+    return result
+
+
 def percent(anchor_ms, wall_ms):
     return round(anchor_ms / wall_ms * 100, 6)
 
@@ -82,6 +91,7 @@ def main():
     assert r40_cache["lru_evictions"] == 253
     round1 = load(root / "evidence/p13-1218/r168-lds16k/remote/results/round1-candidate.json")
     round2 = load(root / "evidence/p13-1218/r168-lds16k/remote/results/round2-candidate.json")
+    r168_session = read_env(root / "evidence/p13-1218/r168-lds16k/remote/session.env")
 
     pr_rows = []
     for face in FACE_MODELS:
@@ -182,6 +192,10 @@ def main():
             "wheel_so_md5": item["wheel_so_md5"],
             "build_commit": item["repo_head"],
             "record_commit": OLDER["record_commit"],
+            "bank_attempt": "R168b seven-face candidate battery",
+            "bank_arm": "candidate",
+            "bank_session_start": bank168["session"]["start_iso"],
+            "bank_session_done": bank168["session"]["done_iso"],
             "attribution": "INHERITED_OLDER_BUILD",
             "pin_vintage_flag": "PIN-VINTAGE" if face == "qwen35-4b" else "NONE_EXPLICIT",
             "operator_accepted_pin_flag": "NOT_STAGED",
@@ -206,6 +220,40 @@ def main():
             "cross_round": cross_round,
         })
 
+    phi4_inherited = next(row for row in inherited_rows if row["face"] == "phi4-mini")
+    gate_figure_provenance = {
+        "value_ms": 145.0205,
+        "percent_of_frozen_anchor": 70.18,
+        "record_commit": OLDER["record_commit"],
+        "build_commit": OLDER["build_commit"],
+        "wheel_so_md5": OLDER["wheel_so_md5"],
+        "attempt": "R168 rotated paired-round candidate mean; rounds 1 and 2",
+        "arm": "candidate",
+        "job_form": "identity_run_gen_tokens_1",
+        "cache_state": "CHURN-FREE",
+        "steady_evictions": 0,
+        "session_start": r168_session.get("start_iso", "UNKNOWN"),
+        "session_done": r168_session.get("done_iso", "UNKNOWN"),
+        "sources": ["evidence/p13-1218/r168-lds16k/ruling.md", "evidence/p13-1218/r168-lds16k/remote/results/round1-candidate.json", "evidence/p13-1218/r168-lds16k/remote/results/round2-candidate.json"],
+    }
+    phi4_reconciliation = {
+        "status": "DIFFERENT_SESSIONS_BOTH_BELOW_80",
+        "inherited_row": {
+            "wall_ms": phi4_inherited["graded_wall_ms"],
+            "percent_of_frozen_anchor": phi4_inherited["percent_of_frozen_anchor"],
+            "record_commit": phi4_inherited["record_commit"],
+            "build_commit": phi4_inherited["build_commit"],
+            "attempt": phi4_inherited["bank_attempt"],
+            "arm": phi4_inherited["bank_arm"],
+            "session_start": phi4_inherited["bank_session_start"],
+            "session_done": phi4_inherited["bank_session_done"],
+            "cache_state": phi4_inherited["cache_state"],
+            "lru_evictions": phi4_inherited["lru_evictions"],
+            "counter_source": phi4_inherited["cache_counter_source"],
+        },
+        "gate_figure": gate_figure_provenance,
+        "resolution": "143.173923 ms is a different session with CHURNED counters; 145.0205 ms is the R168 paired-round churn-free gate figure. The labels are not interchangeable; neither clears 80%.",
+    }
     precision_note = {
         "source": "Cloudy fleet say 2026-12-21T15:06:18Z; folded into R40d delivery; no new round and no GPU",
         "our_graded": {
@@ -264,7 +312,8 @@ def main():
             "steps": ["Build the PR-branch wheel through base-presence and ROCm gates and stamp its .so md5", "Run two seven-face prefill battery rounds with per-rep counters, churn labels, output pins, and >200 ms outlier positions", "Run paired clean-cache phi4 arms for the churn-free figure", "Run one seven-face identity and pin-vintage review"],
         },
         "r40e_arithmetic_note": "Cloudy's 406 s total retains the separate 48 s clean-cache act from the six-act plan; the four named R40e steps alone stamp to 358 s. The capped session retains that act to match the ordered 406 s expectation.",
-        "gate_figure": "phi4-mini churn-free 145.0205 ms = 70.18% on wheel d673edeaeae294fa9144e516dd30063d; the branch-item 150.829923 ms = 67.48% row is CHURNED and is not the gate figure",
+        "phi4_state_reconciliation": phi4_reconciliation,
+        "gate_figure": "phi4-mini churn-free 145.0205 ms = 70.18% on wheel d673edeaeae294fa9144e516dd30063d; bank=R168 rotated paired-round candidate mean, product 302af976, record 4ea7123e, arm=candidate, steady evictions=0; the branch-item 150.829923 ms = 67.48% row is CHURNED and is not the gate figure",
         "pr_decision": "HOLD_ON_PR_SHIPPING_WHEEL candidate/r72-packed-read-v2-pr ff7bb258; all seven rows are NO_BANK_AT_PR_WHEEL",
     }
     (out / "table.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
@@ -288,7 +337,7 @@ def main():
     branch_fields = ["branch_item_wall_ms", "branch_item_percent_of_frozen_anchor", "anchor_prefill_ms", "percentage_basis", "all_reps_context_wall_ms", "all_reps_context_percent_of_frozen_anchor", "wheel_so_md5", "build_commit", "record_bank_commit", "attribution", "cache_state", "lru_evictions", "cache_counter_source", "pin_vintage_flag", "operator_accepted_pin_flag", "pin_status", "route_evictions_total", "over_200_ms", "steady_n", "raw_reps_per_arm", "pooled_non_outlier_n", "cross_round_scatter_ms", "cross_round_medians_ms"]
     lines.extend(bullet(row, branch_fields) for row in branch_rows)
     lines.extend(["", "## Inherited older-build context (not a current-build verdict)", ""])
-    inherited_fields = ["graded_wall_ms", "percent_of_frozen_anchor", "anchor_prefill_ms", "percentage_basis", "wheel_so_md5", "build_commit", "record_commit", "attribution", "cache_state", "lru_evictions", "cache_counter_source", "pin_vintage_flag", "operator_accepted_pin_flag", "pin_status", "distinctness", "accepted_idfull_match", "accepted_id128_match", "regression_label", "stream_bank_match", "pin_blocking_reasons", "route_evictions_total", "allocator_evict_freed_calls", "over_200_ms", "steady_n", "within_session_spread_ms", "cross_round"]
+    inherited_fields = ["graded_wall_ms", "percent_of_frozen_anchor", "anchor_prefill_ms", "percentage_basis", "wheel_so_md5", "build_commit", "record_commit", "bank_attempt", "bank_arm", "bank_session_start", "bank_session_done", "attribution", "cache_state", "lru_evictions", "cache_counter_source", "pin_vintage_flag", "operator_accepted_pin_flag", "pin_status", "distinctness", "accepted_idfull_match", "accepted_id128_match", "regression_label", "stream_bank_match", "pin_blocking_reasons", "route_evictions_total", "allocator_evict_freed_calls", "over_200_ms", "steady_n", "within_session_spread_ms", "cross_round"]
     lines.extend(bullet(row, inherited_fields) for row in inherited_rows)
     lines.extend([
         "",
@@ -296,6 +345,12 @@ def main():
         "",
         f"- OUR_GRADED: {json.dumps(precision_note['our_graded'], sort_keys=True)}.",
         f"- VENDORED_REFERENCE: {json.dumps(precision_note['vendored_reference'], sort_keys=True)}.",
+        "",
+        "## Phi4 state reconciliation",
+        "",
+        f"- INHERITED_R168B: {json.dumps(phi4_reconciliation['inherited_row'], sort_keys=True)}.",
+        f"- GATE_FIGURE_PROVENANCE: {json.dumps(gate_figure_provenance, sort_keys=True)}.",
+        f"- RESOLUTION: {phi4_reconciliation['resolution']}",
         "",
         "## Act prices and arithmetic",
         "",
