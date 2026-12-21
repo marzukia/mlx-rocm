@@ -1,0 +1,58 @@
+{
+  "status": "COMPILER_RESOURCE_EXCERPT_FROM_EXISTING_WHEEL",
+  "wheel": {
+    "md5": "e91103079fb250d037b8374f313ea9e0",
+    "source_head": "890a863b55f08405fe02c1dbb5d37ad337d7edf6",
+    "build_env": "wheel-build.env"
+  },
+  "compiler": {
+    "tool": "llvm-readobj --notes",
+    "target": "gfx1201",
+    "wmma_object_md5": "98259e22f7708cbae62ad50e67f0c0c1",
+    "vector_object_md5": "9ac72b86f01615620f22a94169457917",
+    "wmma_notes_md5": "6c7530cfcd4a4d0d8f98d6479cf45113",
+    "vector_notes_md5": "6c9149ef0bef304ffb8556d8ae3a0491"
+  },
+  "kernels": {
+    "phi4-mini": {
+      "wmma": {
+        "mangled_name": "_ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64ELi128EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE",
+        "vgpr_count": 164,
+        "sgpr_count": 76,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 288,
+        "max_flat_workgroup_size": 256,
+        "wavefront_size": 32
+      },
+      "vector": {
+        "mangled_name": "_ZN3mlx4core4rocm18kernel_sdpav_1passI12hip_bfloat16Lb0ELi128EEEvPKT_S6_S6_PS4_S6_NS1_10AttnParamsE",
+        "vgpr_count": 31,
+        "sgpr_count": 44,
+        "group_segment_fixed_size": 4480,
+        "private_segment_fixed_size": 0,
+        "max_flat_workgroup_size": 1024,
+        "wavefront_size": 32
+      }
+    },
+    "llama32-3b": {
+      "wmma": {
+        "mangled_name": "_ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI6__halfLb1ELi128ELi64ELi64ELi128EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE",
+        "vgpr_count": 230,
+        "sgpr_count": 79,
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "max_flat_workgroup_size": 256,
+        "wavefront_size": 32
+      },
+      "vector": {
+        "mangled_name": "_ZN3mlx4core4rocm18kernel_sdpav_1passI6__halfLb0ELi128EEEvPKT_S6_S6_PS4_S6_NS1_10AttnParamsE",
+        "vgpr_count": 32,
+        "sgpr_count": 46,
+        "group_segment_fixed_size": 4480,
+        "private_segment_fixed_size": 0,
+        "max_flat_workgroup_size": 1024,
+        "wavefront_size": 32
+      }
+    }
+  }
+}

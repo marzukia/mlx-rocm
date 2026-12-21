@@ -56,7 +56,12 @@ run_arm() {
   out="$ROOT/raw/$run_name"
   trace="$ROOT/traces/$run_name"
   logfile="$ROOT/logs/$run_name.log"
+  if [ -d "$out" ] && [ -n "$(find "$out" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+    log "R156-ARM-ABORT output_dir_nonempty dir=$out"
+    return 2
+  fi
   mkdir -p "$out" "$trace"
+  log "R156-ARM-OUTPUT dir=$out"
   log "R156-ARM-START run=$run_name mode=$mode timeout_s=$remaining reps=10 cold_excluded=1 wheel_md5=$MD5 prompt_json=$prompt"
   if [ "$mode" = profiled ]; then
     (
@@ -86,10 +91,15 @@ run_face() {
   layers=$5
   [ -e "$model" ] || { log "R156-RUN-ABORT missing_model=$model"; exit 1; }
   [ -e "$prompt" ] || { log "R156-RUN-ABORT missing_prompt=$prompt"; exit 1; }
+  face_root="$ROOT/$prefix"
+  if [ -d "$face_root" ] && [ -n "$(find "$face_root" -mindepth 1 -maxdepth 1 -print -quit)" ]; then
+    log "R156-FACE-ABORT output_dir_nonempty dir=$face_root"
+    exit 2
+  fi
+  mkdir -p "$face_root"
+  log "R156-FACE-OUTPUT dir=$face_root"
   run_arm "$prefix-unprofiled" unprofiled "$face" "$model" "$prompt" "$prefix" || exit $?
   run_arm "$prefix-profiled" profiled "$face" "$model" "$prompt" "$prefix" || exit $?
-  face_root="$ROOT/$prefix"
-  mkdir -p "$face_root"
   ln -sfn "$ROOT/results" "$face_root/results"
   ln -sfn "$ROOT/traces" "$face_root/traces"
   "$PY" "$ANALYZE" "$face_root" "$face" "$prefix-unprofiled" "$prefix-profiled" "$MD5" "$layers" >"$ROOT/logs/$prefix-analyze.log" 2>&1

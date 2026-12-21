@@ -1,0 +1,298 @@
+{
+  "build": false,
+  "capacity_model": {
+    "lds_capacity_bytes": 65536,
+    "register_capacity": 65536,
+    "register_capacity_status": "LABELLED_BUDGET_MODEL; DIRECT_OCCUPANCY_IS_FROM_EXISTING_HIP_QUERY",
+    "reported_cus": 32,
+    "reported_warp": 32
+  },
+  "faces": {
+    "llama32-3b": {
+      "kernels": {
+        "vector": {
+          "compiler": {
+            "group_segment_fixed_size": 4480,
+            "max_flat_workgroup_size": 1024,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 46,
+            "vgpr_count": 32,
+            "wavefront_size": 32
+          },
+          "kernel": "kernel_sdpav_1pass",
+          "local_memory": {
+            "note": "The WMMA trace zero is not the runtime footprint; the request comes from the existing launcher log.",
+            "requested_dynamic_lds_bytes": 128,
+            "total_per_workgroup_bytes": 4608,
+            "trace_lds_block_size": 4608
+          },
+          "mangled_name": "_ZN3mlx4core4rocm18kernel_sdpav_1passI6__halfLb0ELi128EEEvPKT_S6_S6_PS4_S6_NS1_10AttnParamsE",
+          "occupancy_model": {
+            "capacity_status": "BANKED_DEVICE_LINE_PLUS_LABELLED_REGISTER_BUDGET; NO NEW GPU QUERY",
+            "direct_blocks_per_cu": null,
+            "grid_blocks_per_reported_cu": 0.75,
+            "grid_waves_per_reported_cu": 24.0,
+            "lds_capacity_bytes": 65536,
+            "lds_limited_blocks_per_cu": 14,
+            "predicted_blocks_per_cu": 2,
+            "register_capacity": 65536,
+            "register_limited_blocks_per_cu_compiler": 2,
+            "register_limited_blocks_per_cu_trace": 2,
+            "reported_cus": 32,
+            "reported_warp": 32,
+            "resident_waves_per_reported_cu": 64
+          },
+          "steady_trace": {
+            "median_gpu_ms_per_pass": 0.828125,
+            "median_launches_per_pass": 56,
+            "median_ms_per_launch": 0.014787946428571428,
+            "records": 9
+          },
+          "trace": {
+            "actual_blocks_per_launch": 24,
+            "actual_waves_per_launch": 768,
+            "grid": {
+              "X": 24576,
+              "Y": 1,
+              "Z": 1
+            },
+            "lds_block_size": 4608,
+            "vgpr_count": 32,
+            "waves_per_block": 32,
+            "workgroup_size": 1024
+          }
+        },
+        "wmma": {
+          "compiler": {
+            "group_segment_fixed_size": 0,
+            "max_flat_workgroup_size": 256,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 79,
+            "vgpr_count": 230,
+            "wavefront_size": 32
+          },
+          "kernel": "kernel_sdpa_flash_wmma",
+          "local_memory": {
+            "note": "The WMMA trace zero is not the runtime footprint; the request comes from the existing launcher log.",
+            "requested_dynamic_lds_bytes": 32768,
+            "total_per_workgroup_bytes": 32768,
+            "trace_lds_block_size": 0
+          },
+          "mangled_name": "_ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI6__halfLb1ELi128ELi64ELi64ELi128EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE",
+          "occupancy_model": {
+            "capacity_status": "BANKED_DEVICE_LINE_PLUS_LABELLED_REGISTER_BUDGET; NO NEW GPU QUERY",
+            "direct_blocks_per_cu": 2,
+            "grid_blocks_per_reported_cu": 12.0,
+            "grid_waves_per_reported_cu": 48.0,
+            "lds_capacity_bytes": 65536,
+            "lds_limited_blocks_per_cu": 2,
+            "predicted_blocks_per_cu": 2,
+            "register_capacity": 65536,
+            "register_limited_blocks_per_cu_compiler": 2,
+            "register_limited_blocks_per_cu_trace": 2,
+            "reported_cus": 32,
+            "reported_warp": 32,
+            "resident_waves_per_reported_cu": 8
+          },
+          "steady_trace": {
+            "median_gpu_ms_per_pass": 25.98465,
+            "median_launches_per_pass": 27,
+            "median_ms_per_launch": 0.9623944444444444,
+            "records": 9
+          },
+          "trace": {
+            "actual_blocks_per_launch": 384,
+            "actual_waves_per_launch": 1536,
+            "grid": {
+              "X": 3072,
+              "Y": 16,
+              "Z": 1
+            },
+            "lds_block_size": 0,
+            "vgpr_count": 232,
+            "waves_per_block": 4,
+            "workgroup_size": 128
+          }
+        }
+      },
+      "layers": 28,
+      "pricing": {
+        "current_to_reference_ratio": 6.712475375203626,
+        "current_wmma_ms_per_launch": 0.9623944444444444,
+        "doubling_prediction": {
+          "from_blocks_per_cu": 2,
+          "model": "INVERSE_ACTIVE_BLOCKS; NOT_A_MEASURED_WALL",
+          "ms_per_layer_reduction": 0.4811972222222222,
+          "ms_per_pass_reduction_at_observed_launches": 12.992325,
+          "predicted_ms_per_launch": 0.4811972222222222,
+          "remaining_ratio_to_reference": 3.356237687601813,
+          "required_local_memory_bytes_at_most": 16384,
+          "required_vgpr_at_most": 128,
+          "signed_ms_per_layer_move": -0.4811972222222222,
+          "to_blocks_per_cu": 4
+        },
+        "local_memory_binding": true,
+        "local_memory_only_prediction": {
+          "ms_per_layer_reduction": 0.0,
+          "predicted_blocks_per_cu": 2,
+          "predicted_ms_per_launch": 0.9623944444444444,
+          "signed_ms_per_layer_move": 0.0,
+          "target_local_memory_bytes": 16384
+        },
+        "occupancy_alone_explains_ratio": "UNKNOWN",
+        "reference_blocks_per_cu": null,
+        "reference_ms_per_launch": 0.14337399999999997,
+        "register_co_limit": true
+      }
+    },
+    "phi4-mini": {
+      "kernels": {
+        "vector": {
+          "compiler": {
+            "group_segment_fixed_size": 4480,
+            "max_flat_workgroup_size": 1024,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 44,
+            "vgpr_count": 31,
+            "wavefront_size": 32
+          },
+          "kernel": "kernel_sdpav_1pass",
+          "local_memory": {
+            "note": "The WMMA trace zero is not the runtime footprint; the request comes from the existing launcher log.",
+            "requested_dynamic_lds_bytes": 128,
+            "total_per_workgroup_bytes": 4608,
+            "trace_lds_block_size": 4608
+          },
+          "mangled_name": "_ZN3mlx4core4rocm18kernel_sdpav_1passI12hip_bfloat16Lb0ELi128EEEvPKT_S6_S6_PS4_S6_NS1_10AttnParamsE",
+          "occupancy_model": {
+            "capacity_status": "BANKED_DEVICE_LINE_PLUS_LABELLED_REGISTER_BUDGET; NO NEW GPU QUERY",
+            "direct_blocks_per_cu": null,
+            "grid_blocks_per_reported_cu": 0.75,
+            "grid_waves_per_reported_cu": 24.0,
+            "lds_capacity_bytes": 65536,
+            "lds_limited_blocks_per_cu": 14,
+            "predicted_blocks_per_cu": 2,
+            "register_capacity": 65536,
+            "register_limited_blocks_per_cu_compiler": 2,
+            "register_limited_blocks_per_cu_trace": 2,
+            "reported_cus": 32,
+            "reported_warp": 32,
+            "resident_waves_per_reported_cu": 64
+          },
+          "steady_trace": {
+            "median_gpu_ms_per_pass": 0.967283,
+            "median_launches_per_pass": 64,
+            "median_ms_per_launch": 0.015113796875,
+            "records": 9
+          },
+          "trace": {
+            "actual_blocks_per_launch": 24,
+            "actual_waves_per_launch": 768,
+            "grid": {
+              "X": 24576,
+              "Y": 1,
+              "Z": 1
+            },
+            "lds_block_size": 4608,
+            "vgpr_count": 32,
+            "waves_per_block": 32,
+            "workgroup_size": 1024
+          }
+        },
+        "wmma": {
+          "compiler": {
+            "group_segment_fixed_size": 0,
+            "max_flat_workgroup_size": 256,
+            "private_segment_fixed_size": 288,
+            "sgpr_count": 76,
+            "vgpr_count": 164,
+            "wavefront_size": 32
+          },
+          "kernel": "kernel_sdpa_flash_wmma",
+          "local_memory": {
+            "note": "The WMMA trace zero is not the runtime footprint; the request comes from the existing launcher log.",
+            "requested_dynamic_lds_bytes": 32768,
+            "total_per_workgroup_bytes": 32768,
+            "trace_lds_block_size": 0
+          },
+          "mangled_name": "_ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64ELi128EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE",
+          "occupancy_model": {
+            "capacity_status": "BANKED_DEVICE_LINE_PLUS_LABELLED_REGISTER_BUDGET; NO NEW GPU QUERY",
+            "direct_blocks_per_cu": 2,
+            "grid_blocks_per_reported_cu": 12.0,
+            "grid_waves_per_reported_cu": 48.0,
+            "lds_capacity_bytes": 65536,
+            "lds_limited_blocks_per_cu": 2,
+            "predicted_blocks_per_cu": 2,
+            "register_capacity": 65536,
+            "register_limited_blocks_per_cu_compiler": 3,
+            "register_limited_blocks_per_cu_trace": 3,
+            "reported_cus": 32,
+            "reported_warp": 32,
+            "resident_waves_per_reported_cu": 8
+          },
+          "steady_trace": {
+            "median_gpu_ms_per_pass": 33.861507,
+            "median_launches_per_pass": 31,
+            "median_ms_per_launch": 1.0923066774193548,
+            "records": 9
+          },
+          "trace": {
+            "actual_blocks_per_launch": 384,
+            "actual_waves_per_launch": 1536,
+            "grid": {
+              "X": 3072,
+              "Y": 16,
+              "Z": 1
+            },
+            "lds_block_size": 0,
+            "vgpr_count": 168,
+            "waves_per_block": 4,
+            "workgroup_size": 128
+          }
+        }
+      },
+      "layers": 32,
+      "pricing": {
+        "current_to_reference_ratio": 7.401665452937129,
+        "current_wmma_ms_per_launch": 1.0923066774193548,
+        "doubling_prediction": {
+          "from_blocks_per_cu": 2,
+          "model": "INVERSE_ACTIVE_BLOCKS; NOT_A_MEASURED_WALL",
+          "ms_per_layer_reduction": 0.5461533387096774,
+          "ms_per_pass_reduction_at_observed_launches": 16.9307535,
+          "predicted_ms_per_launch": 0.5461533387096774,
+          "remaining_ratio_to_reference": 3.7008327264685645,
+          "required_local_memory_bytes_at_most": 16384,
+          "required_vgpr_at_most": 128,
+          "signed_ms_per_layer_move": -0.5461533387096774,
+          "to_blocks_per_cu": 4
+        },
+        "local_memory_binding": true,
+        "local_memory_only_prediction": {
+          "ms_per_layer_reduction": 0.3641022258064516,
+          "predicted_blocks_per_cu": 3,
+          "predicted_ms_per_launch": 0.7282044516129033,
+          "signed_ms_per_layer_move": -0.3641022258064516,
+          "target_local_memory_bytes": 16384
+        },
+        "occupancy_alone_explains_ratio": false,
+        "reference_blocks_per_cu": 2,
+        "reference_ms_per_launch": 0.14757579687500003,
+        "register_co_limit": false
+      }
+    }
+  },
+  "gpu_run": false,
+  "launch_enumeration": {
+    "file": "launch-enumeration.csv",
+    "llama32_rows": 27,
+    "note": "Sequence is timestamp order within the first steady record; no layer identifier is inferred.",
+    "phi4_rows": 31,
+    "rep": 1
+  },
+  "product_change": "NONE",
+  "source_head": "890a863b55f08405fe02c1dbb5d37ad337d7edf6",
+  "source_wheel_md5": "e91103079fb250d037b8374f313ea9e0",
+  "status": "READ_ONLY_NO_CARD_ANALYSIS"
+}

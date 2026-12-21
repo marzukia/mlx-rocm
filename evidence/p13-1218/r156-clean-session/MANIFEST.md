@@ -2,8 +2,9 @@
 
 # Self-entries are excluded; verify with md5sum -c from this directory.
 
+6afb5433dc4b9935eee3272116166c12  cloudy-ruling.md
 0025400da67279b0b3ea587f335c4d55  driver.log
-b758e14768a4cac7c8642266536ed328  identifier-scan.txt
+8be162bf4092b690fcbd0780e0a4fe98  identifier-scan.txt
 2f10bd6daca5d66dd91147dc0b155c2f  llama32-analysis.json
 768832d4b4ece505254eac7af43426c6  llama32-terminal.md
 768832d4b4ece505254eac7af43426c6  logs/llama32-analyze-offline.log
@@ -11,7 +12,7 @@ b758e14768a4cac7c8642266536ed328  identifier-scan.txt
 9e0aea73d18da8ca785c84f3f6b5c55e  phi4-analysis.json
 7d15190fc34e0f87cb985b80bb7d8c51  phi4-terminal.md
 5114fbc2a7358c2415d0cdc219f7687e  r156_analyze.py
-8b0cca83a43289a16b6954cf3fc1c586  r156_run.sh
+636c6082eb44fdd447f0a06cacaca2c9  r156_run.sh
 bad2f0533ef828ffcd1fe6c98fb02b47  r70_probe.py
 f58399b489c2e7ecd0fc8bf817d4e059  results/r156-llama32-profiled.json
 897316929176464ebc9ad085f31e7284  results/r156-llama32-profiled.rc
