@@ -1,0 +1,171 @@
+{
+  "admission": {
+    "graded_wall_ms": 145.0205,
+    "output_gate": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "last_logits_shape": [
+        1,
+        200064
+      ],
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "pass": true,
+      "stream_sha": "adc48af7fc0a03dc"
+    },
+    "pass": true,
+    "probe_valid": true,
+    "rc": 0,
+    "repo_head": "ebbee79cad6562c3f456848fc6cdd1610d584c94",
+    "steady_median_ms": 141.06963388621807,
+    "steady_walls_ms": [
+      146.31264097988605,
+      135.8266267925501
+    ],
+    "streams_pass": true,
+    "wall_pass": true,
+    "wall_tolerance_ms": 5.454,
+    "wheel_md5": "50a0925663a0b98c6d6d47e49afdf8c6"
+  },
+  "canary": {
+    "absolute_column": 136,
+    "all_640_rows_zero": true,
+    "measured_rows_zero": true
+  },
+  "class_median_shares_percent": {
+    "PV_accumulation": 18.881322255110234,
+    "QK_pipeline": 73.7687810952605,
+    "staging_finalize": 7.325816410745913
+  },
+  "classes_at_or_above_40_percent": [
+    {
+      "class": "QK_pipeline",
+      "share_percent": 73.7687810952605
+    }
+  ],
+  "fbank_comparison": {
+    "bank": "evidence/fbank-1218/report.md",
+    "bank_columns_percent": [
+      0.05,
+      21.26,
+      2.82,
+      20.05,
+      10.77,
+      9.55,
+      30.52,
+      0.42,
+      0.0,
+      4.56
+    ],
+    "movement_points": [
+      2.6091104432200747,
+      -1.6024143475060804,
+      0.7242656950234472,
+      12.321085006763933,
+      -2.316971582320498,
+      3.822533726381014,
+      -14.330727842495296,
+      2.1911150959305914,
+      0.0,
+      -3.339432285055108
+    ],
+    "named_findings_over_10_points": [
+      {
+        "column": 3,
+        "movement_points": 12.321085006763933,
+        "phase": "softmax"
+      },
+      {
+        "column": 6,
+        "movement_points": -14.330727842495296,
+        "phase": "V stage"
+      }
+    ]
+  },
+  "median_column_shares_percent": {
+    "O GEMM": 2.6111150959305913,
+    "P convert": 13.372533726381015,
+    "Q+K stage": 2.6591104432200745,
+    "S GEMM": 19.65758565249392,
+    "S store + flush": 3.544265695023447,
+    "V stage": 16.189272157504703,
+    "block sync": 0.0,
+    "finalize": 1.2205677149448917,
+    "rescale": 8.453028417679501,
+    "softmax": 32.371085006763934
+  },
+  "per_rep_median_column_shares_percent": [
+    {
+      "median_column_shares_percent": [
+        2.6324540435426194,
+        20.042819947168823,
+        3.655751759022065,
+        32.371085006763934,
+        8.453028417679501,
+        13.372533726381015,
+        16.189272157504703,
+        2.691481970680355,
+        0.0,
+        0.5949895352428517
+      ],
+      "rep": 0
+    },
+    {
+      "median_column_shares_percent": [
+        2.6671784062180377,
+        19.65758565249392,
+        3.544265695023447,
+        32.09134912808582,
+        8.40547028444199,
+        13.343025185208617,
+        16.18154214156639,
+        2.6111150959305913,
+        0.0,
+        1.4984953098696652
+      ],
+      "rep": 1
+    },
+    {
+      "median_column_shares_percent": [
+        2.6591104432200745,
+        19.029897198447063,
+        3.4461382525809467,
+        32.67714357692337,
+        8.522260248544661,
+        13.539480071345396,
+        16.31408551139566,
+        2.5913169825979367,
+        0.0,
+        1.2205677149448917
+      ],
+      "rep": 2
+    }
+  ],
+  "probe_median_ms": 3.5738369915634394,
+  "probe_walls_ms": [
+    3.5679349675774574,
+    3.5738369915634394,
+    3.5856692120432854
+  ],
+  "scope": {
+    "aggregation": "aggregate across workgroups",
+    "cycles": "cycles_not_wall",
+    "measured_reps": 3,
+    "measured_rows": 384,
+    "print": "block-0-only",
+    "rows_per_call": 128,
+    "warmup_calls_excluded": 2
+  },
+  "single_column_at_or_above_40_percent": [],
+  "status": "R34_PHASE_MIX_SUMMARY",
+  "target": "QK_pipeline",
+  "wall_caveat": "probe walls are direct-attention walls, not the graded full-model wall; cycles are not wall",
+  "wheel_pin_status": "ADMISSION_PASS"
+}
