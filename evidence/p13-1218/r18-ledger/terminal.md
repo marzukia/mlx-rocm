@@ -1,0 +1,2 @@
+R175 spend arbiter rerun at source head 36ea33fc97775a8c7a7df124ee7b5587e812aa17. Tracked env files=258; included records=84; missing-pair files=122; nested drops=11; naive sum=3180 s; interval union=2950 s = 49 min 10 s.
+R18 session arithmetic: build 49 s + admission 15 s + wall 58 s + profiled pair 16 s = 138 s. Prior union 2812 s + 138 s = 2950 s, matching the arbiter output. No new GPU run follows this bank.
