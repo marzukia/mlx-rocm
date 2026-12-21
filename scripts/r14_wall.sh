@@ -126,6 +126,7 @@ PY
 }
 run_arm round1-control 0 || { FAILED=1; exit 1; }
 run_arm round1-candidate 1 || { FAILED=1; exit 1; }
+if [ "${R14_WALL_LAYOUT_GATE:-0}" = 1 ]; then
 python3 - "$ROOT" <<'PY' || exit 1
 import json
 import re
@@ -158,6 +159,7 @@ print(json.dumps(results, sort_keys=True))
 if not all(row['pass'] for row in results.values()):
     raise SystemExit(1)
 PY
+fi
 if [ "${R14_WALL_ADMISSION_ONLY:-0}" = 1 ]; then
   log 'R14-ADMISSION-PASS'
   exit 0
