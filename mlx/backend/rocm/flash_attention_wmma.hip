@@ -110,7 +110,7 @@ template <
     int D,
     int BLOCK_M = 64,
     int BLOCK_N = 64,
-    int BLOCK_DW = 128, bool KEY128 = false>
+    int BLOCK_DW = 128, bool KEY128 = false, int M_CHUNKS = 1>
 __global__ void __launch_bounds__(128, 4)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
@@ -124,6 +124,10 @@ __global__ void __launch_bounds__(128, 4)
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
   constexpr int WT = 16; // WMMA tile size
+  constexpr int CHUNK_M = BLOCK_M / M_CHUNKS;
+  static_assert(M_CHUNKS == 1 || M_CHUNKS == 2, "unsupported M chunk count");
+  static_assert(BLOCK_M % M_CHUNKS == 0, "M chunks must be equal");
+  static_assert(CHUNK_M % WT == 0, "M chunk must contain whole WMMA tiles");
   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
@@ -139,7 +143,7 @@ __global__ void __launch_bounds__(128, 4)
   constexpr int KV_PAD = RETILE_LAYOUT ? DW + 4 : DW;
   constexpr int S_PAD = KEY128 ? CHUNK_N : (RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N);
   constexpr int P_PAD = KEY128 ? CHUNK_N : (RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N);
-  constexpr int M_TILES = BLOCK_M / WT;
+  constexpr int M_TILES = CHUNK_M / WT;
   constexpr int N_TILES = BLOCK_N / WT;
   constexpr int CHUNK_TILES = CHUNK_N / WT;
   constexpr int DW_TILES = DW / WT;
@@ -170,12 +174,10 @@ __global__ void __launch_bounds__(128, 4)
   const int bid_b = blockIdx.z;
   const int bid_h = blockIdx.x;
   const int bid_kv_h = bid_h / params.gqa_factor;
-  const int q_start = blockIdx.y * BLOCK_M;
+  const int q_block_start = blockIdx.y * BLOCK_M;
   const int tid = threadIdx.x;
   const int wave = tid / WAVE;
   const int lane = tid % WAVE;
-
-  if (q_start >= params.qL) return;
 
   // ---- Shared memory layout ----
   // Q and K/P use unpadded LDS tiles. Scores and V use the temporary global
@@ -184,11 +186,11 @@ __global__ void __launch_bounds__(128, 4)
   T* Q_sh = reinterpret_cast<T*>(smem);
   // R168: the D=128 R159 path reuses one 64-wide Q chunk. Other paths keep
   // their existing chunk layout and accumulation order.
-  constexpr bool REUSE_Q_CHUNK = (BLOCK_DW == 64 && BLOCK_M == 64 && D == 128);
+  constexpr bool REUSE_Q_CHUNK = (BLOCK_DW == 64 && CHUNK_M == 64 && D == 128);
   constexpr int Q_CHUNKS = REUSE_Q_CHUNK ? 1 : ((BLOCK_DW == 64) ? N_DCHUNKS : 1);
-  T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
+  T* KV_sh = Q_sh + CHUNK_M * Q_PAD * Q_CHUNKS;
   constexpr int V_FLOATS = (CHUNK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
-  constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
+  constexpr int SCORE_FLOATS = CHUNK_M * S_PAD;
   constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
   constexpr size_t V_STRIDE = STAGING_FLOATS;
   const size_t block_linear =
@@ -202,6 +204,10 @@ __global__ void __launch_bounds__(128, 4)
   using frag_b_col = rocwmma::fragment<rocwmma::matrix_b,   WT, WT, WT, T, rocwmma::col_major>;
   using frag_b_row = rocwmma::fragment<rocwmma::matrix_b,   WT, WT, WT, T, rocwmma::row_major>;
   using frag_acc   = rocwmma::fragment<rocwmma::accumulator, WT, WT, WT, float>;
+
+  for (int m_chunk = 0; m_chunk < M_CHUNKS; ++m_chunk) {
+    const int q_start = q_block_start + m_chunk * CHUNK_M;
+    if (q_start >= params.qL) continue;
 
   // Output accumulators: each wave owns D_TILES [16x16] f32 tiles
   frag_acc o_acc[D_TILES];
@@ -237,7 +243,7 @@ __global__ void __launch_bounds__(128, 4)
   const T* Q_base = Q + bid_b * params.Q_strides[0]
                       + bid_h * params.Q_strides[1]
                       + q_start * params.Q_strides[2];
-  const int q_valid = min(BLOCK_M, params.qL - q_start);
+  const int q_valid = min(CHUNK_M, params.qL - q_start);
 
   // ---- Hoisted Q staging (the ATTN lever: Q is constant across K blocks;
   //      the per-K-block Q stage was a redundant global->LDS pass) ----
@@ -246,8 +252,8 @@ __global__ void __launch_bounds__(128, 4)
       const int d0 = dc * DW;
       const int dwid = min(DW, D - d0);
       load_tile<T, Q_PAD>(
-          Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
-          params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
+          Q_sh + ((BLOCK_DW == 64) ? dc * CHUNK_M * Q_PAD : 0), Q_base + d0,
+          params.Q_strides[2], CHUNK_M, dwid, q_valid, tid, NTHREADS);
     }
   }
   // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
@@ -261,7 +267,7 @@ __global__ void __launch_bounds__(128, 4)
     // before the next chunk reuses the same S/V and K/P storage.
     for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
       if constexpr (do_causal) {
-        int last_q = q_start + min(BLOCK_M, params.qL - q_start) - 1;
+        int last_q = q_start + min(CHUNK_M, params.qL - q_start) - 1;
         int max_k_allowed = (params.kL - params.qL) + last_q;
         if (k_start > max_k_allowed) break;
       }
@@ -282,7 +288,7 @@ __global__ void __launch_bounds__(128, 4)
             const int dwid = min(DW, D - d0);
             if constexpr (REUSE_Q_CHUNK) {
               load_tile<T, Q_PAD>(
-                  Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid,
+                  Q_sh, Q_base + d0, params.Q_strides[2], CHUNK_M, dwid, q_valid,
                   tid, NTHREADS);
               rocwmma::synchronize_workgroup();
             }
@@ -293,7 +299,7 @@ __global__ void __launch_bounds__(128, 4)
             for (int d = 0; d < DW_TILES; d++) {
               frag_a q_frag;
               rocwmma::load_matrix_sync(
-                  q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * BLOCK_M * Q_PAD : 0) +
+                  q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * CHUNK_M * Q_PAD : 0) +
                       wave * WT * Q_PAD + d * WT, Q_PAD);
               for (int n = 0; n < CHUNK_TILES; n++) {
                 frag_b_col k_frag;
@@ -380,7 +386,7 @@ __global__ void __launch_bounds__(128, 4)
           }
         }
         {
-          int total = BLOCK_M * CHUNK_N;
+          int total = CHUNK_M * CHUNK_N;
           int per_t = (total + NTHREADS - 1) / NTHREADS;
           for (int i = 0; i < per_t; i++) {
             int idx = i * NTHREADS + tid;
@@ -435,7 +441,7 @@ __global__ void __launch_bounds__(128, 4)
 
     // Causal skip: if entire K block is after all queries' causal limits
     if constexpr (do_causal) {
-      int last_q = q_start + min(BLOCK_M, params.qL - q_start) - 1;
+      int last_q = q_start + min(CHUNK_M, params.qL - q_start) - 1;
       int max_k_allowed = (params.kL - params.qL) + last_q;
       if (k_start > max_k_allowed) break;
     }
@@ -461,7 +467,7 @@ __global__ void __launch_bounds__(128, 4)
         const int dwid = min(DW, D - d0);
         if constexpr (REUSE_Q_CHUNK) {
           load_tile<T, Q_PAD>(
-              Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid,
+              Q_sh, Q_base + d0, params.Q_strides[2], CHUNK_M, dwid, q_valid,
               tid, NTHREADS);
           rocwmma::synchronize_workgroup();
         }
@@ -485,7 +491,7 @@ __global__ void __launch_bounds__(128, 4)
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
           rocwmma::load_matrix_sync(
-              q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * BLOCK_M * Q_PAD : 0) +
+              q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * CHUNK_M * Q_PAD : 0) +
                   wave * WT * Q_PAD + d * WT, Q_PAD);
 
           for (int n = 0; n < N_TILES; n++) {
@@ -519,7 +525,7 @@ __global__ void __launch_bounds__(128, 4)
     // matrix-unit LDS traffic before the online-softmax scalar readers run.
     //
     // Row ownership MUST match the WMMA writer: wave w owns rows [w*16, w*16+16).
-    // The old "if (tid < BLOCK_M)" softmax had wave0 lanes 16..31 read rows
+    // The old "if (tid < CHUNK_M)" softmax had wave0 lanes 16..31 read rows
     // 16..31 written by wave1 — a cross-wave LDS read of WMMA stores. That is
     // why L<=16 (single wave of real query rows) passed while L>=32 diverged.
     __threadfence();
@@ -673,7 +679,7 @@ __global__ void __launch_bounds__(128, 4)
     // load latency it hides; the old standalone V stage is restored, the Q
     // hoist + the 2-wave rescale stay).
     {
-      int total = BLOCK_M * CHUNK_N;
+      int total = CHUNK_M * CHUNK_N;
       int per_t = (total + NTHREADS - 1) / NTHREADS;
       for (int i = 0; i < per_t; i++) {
         int idx = i * NTHREADS + tid;
@@ -791,6 +797,7 @@ __global__ void __launch_bounds__(128, 4)
            params.dbg[133], params.dbg[134], params.dbg[135],
            params.dbg[136], params.dbg[137]);
   }
+  } // end serial M chunks
 #endif // ROCM_FA_WMMA
 }
 
@@ -896,20 +903,24 @@ void sdpa_flash_wmma(
   const char* key128_env = std::getenv("MLX_ROCM_ATTENTION_KEY_TILE_128");
   const bool key128 = !retile && r159 && key128_env &&
       key128_env[0] == '1' && key128_env[1] == '\0';
+  const char* m128_env = std::getenv("MLX_ROCM_ATTENTION_M128");
+  const bool m128 = !retile && r159 && !key128 && D == 128 && m128_env &&
+      m128_env[0] == '1' && m128_env[1] == '\0';
   const int key_bn = key128 ? 128 : 64;
   if (key128) {
     std::fprintf(stderr,
                  "[attention-key128] flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=1 key_tile=128\n");
   }
   p.r159 = r159 ? 1 : 0;
-  const int grid_bm = retile ? 32 : BM;
+  const int grid_bm = retile ? 32 : (m128 ? 128 : BM);
   const int grid_bn = retile ? 32 : key_bn;
+  const int chunk_bm = m128 ? 64 : grid_bm;
   const int dw_max = retile ? 64 : (r159 ? 64 : 128);
   dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
   // wavefront, so the launched block width must track the device warp size.
-  dim3 block((grid_bm / WT) * d.warp_size());
+  dim3 block((chunk_bm / WT) * d.warp_size());
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
@@ -932,7 +943,7 @@ void sdpa_flash_wmma(
   const int rescale_dim_index = D <= 64 ? 0 : (D <= 128 ? 1 : 2);
   if (!rescale_batch_printed[rescale_arm][rescale_dim_index]) {
     const int rescale_q_pad = retile ? DW + 4 : DW;
-    const int rescale_q_region_bytes = grid_bm * rescale_q_pad *
+    const int rescale_q_region_bytes = chunk_bm * rescale_q_pad *
         ((D + DW - 1) / DW) * (int)sizeof(uint16_t);
     std::fprintf(stderr,
                  "[rescale-batch] retile=%d D=%d tile_floats=%d kv_sh_bytes=%d requested_batch=%d kv_only_max_batch=%d chosen_batch=%d staging_bytes=%d rounds=%d q_region_bytes=%d smem_bytes=%d\n",
@@ -942,7 +953,7 @@ void sdpa_flash_wmma(
                  rescale_rounds, rescale_q_region_bytes, smem);
     rescale_batch_printed[rescale_arm][rescale_dim_index] = true;
   }
-  const size_t score_floats = (size_t)grid_bm * score_pad;
+  const size_t score_floats = (size_t)chunk_bm * score_pad;
   const size_t v_floats = ((size_t)(key128 ? 64 : grid_bn) * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
@@ -953,8 +964,13 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d r159_flag=MLX_ROCM_R159 r159_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0, r159 ? 1 : 0);
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d r159_flag=MLX_ROCM_R159 r159_value=%d m128_flag=MLX_ROCM_ATTENTION_M128 m128_value=%d grid_bm=%d grid_workgroups=%zu\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0, r159 ? 1 : 0, m128 ? 1 : 0, grid_bm, workgroups);
     layout_printed = true;
+  }
+  if (m128) {
+    std::fprintf(stderr,
+                 "[attention-m128] flag=MLX_ROCM_ATTENTION_M128 value=1 block_m=128 chunk_m=64 grid_bm=128 expected_wmma_launches_per_rep=16 expected_wmma_workgroups=%zu\n",
+                 workgroups);
   }
 
   enc.set_input_array(q);
@@ -1049,7 +1065,23 @@ void sdpa_flash_wmma(
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
+  auto launch_m128 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 128, BN, 64, false, 2>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 128, BN, 64, false, 2>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+  };
+
   auto dispatch_dim = [&](auto tt, auto ct) {
+    if (m128) {
+      launch_m128(tt, ct, std::integral_constant<int, 128>());
+      return;
+    }
     if (key128) {
       if (D == 64)  launch_key128(tt, ct, std::integral_constant<int, 64>());
       else if (D == 128) launch_key128(tt, ct, std::integral_constant<int, 128>());
