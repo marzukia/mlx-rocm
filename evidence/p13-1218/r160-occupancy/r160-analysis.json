@@ -1,0 +1,159 @@
+{
+  "build": false,
+  "comparison_caveats": [
+    "The R159 kernel trace reports Workgroup_Size_X=128. The value 256 is the compiler maximum flat workgroup size, not the launched width used in this budget.",
+    "The R159 control and candidate logs both report registers=240. The earlier R142 shipped value of 164 belongs to a different wheel and is not a same-wheel control comparator."
+  ],
+  "deliberate_bad_case": {
+    "actual_blocks_per_launch": 384,
+    "capacity_prediction_blocks_per_cu": 4,
+    "capacity_prediction_occupancy_percent": 50.0,
+    "capacity_prediction_waves_per_cu": 16,
+    "dynamic_lds_bytes": 16384,
+    "failure": "The capacity prediction is not a measured occupancy result; register spill and the moved stream independently reject the shape.",
+    "query_blocks_per_cu": 4,
+    "register_capacity_model_blocks_per_cu": 2,
+    "register_capacity_model_waves_per_cu": 8,
+    "round": "R159",
+    "scratch_bytes": 288,
+    "stream_bank_match": false,
+    "vgpr": 240,
+    "wheel_md5": "ede5192c6c827d3df51bf70b3ec4537b",
+    "workgroup_threads": 128
+  },
+  "file_count_scope": {
+    "commit": "534d1c0a828b4b9e1fd46fc078b2d6988c0608c1",
+    "current_directory_counts_unchanged": true,
+    "current_record_head": "c0959fead4c284318392df0f7ccd0cfc18155143",
+    "manifest_entries": 61,
+    "manifest_scope": "58 r159-run payload files after two self-exclusions plus 3 r159-build files",
+    "r159_build_directory_files": 3,
+    "r159_run_directory_files": 60,
+    "total_directory_files": 63
+  },
+  "gpu_run": false,
+  "history": [
+    {
+      "commit": "7e44aa2aaff8de37bdb719df970d0c74ee9a9bd0",
+      "config": "MLX_ROCM_WMMA_BLOCK_M=32",
+      "evidence": "evidence/p13-1218/r68-attention/terminal.md",
+      "result": "G2_FAIL token and logits moved; no wall scored",
+      "round": "R68",
+      "threads_per_workgroup": 64,
+      "wheel_md5": "cc416e73da8901f89c5cf23ae3395d8f"
+    },
+    {
+      "blocks_per_cu": "7 at D=32; 5 at D>=64",
+      "commit": "be75e0a26fa0d036a5c188467ae22f17a36f58e7",
+      "config": "re-tile BM32",
+      "dynamic_lds_bytes": 8704,
+      "evidence": "evidence/p13-1218/r124-fullwidth-layout/",
+      "result": "3 bitwise passes and 8 failures; no wall scored",
+      "round": "R124",
+      "threads_per_workgroup": 64,
+      "wheel_md5": "92d30c5aa731f1cd54611553350c25b8"
+    },
+    {
+      "blocks_per_cu": "5 at D=32; 3 at D>=64",
+      "commit": "51352cfc4f211c3f2dccc3b57c86e2b20e19dac1",
+      "config": "BM64_BN32_INSTRUMENT",
+      "dynamic_lds_bytes": 13056,
+      "evidence": "evidence/p13-1218/r132-bm64-instrument/",
+      "registers": "UNPRINTED",
+      "result": "3 bitwise passes and 8 failures; no wall scored",
+      "round": "R132",
+      "threads_per_workgroup": 128,
+      "wheel_md5": "cf90189d6d23c748def6f166c26f4897"
+    },
+    {
+      "blocks_per_cu": 3,
+      "commit": "43715b5d398c0ab8ce8a7e56c8889bd81ec47854",
+      "config": "re-tile BM32",
+      "dynamic_lds_bytes": 18944,
+      "evidence": "evidence/p13-1218/r142-window/",
+      "registers": 101,
+      "result": "0 of 8 launched cases bitwise equal; no wall scored",
+      "round": "R142",
+      "threads_per_workgroup": 64,
+      "wheel_md5": "113335974b59c6c1855f6881a8114914"
+    },
+    {
+      "commit": "ba7c28dfcd769a49b804f5d7c5306606d000cd55",
+      "dynamic_lds_bytes": 16384,
+      "evidence": "evidence/p13-1218/r159-run/",
+      "query_blocks_per_cu": 4,
+      "registers": 240,
+      "result": "GATE1_FAIL; stream_bank_match=false; no wall quoted",
+      "round": "R159",
+      "scratch_bytes": 288,
+      "threads_per_workgroup": 128,
+      "wheel_md5": "ede5192c6c827d3df51bf70b3ec4537b"
+    }
+  ],
+  "metric": {
+    "available_names": [
+      "MeanOccupancyPerActiveCU",
+      "MeanOccupancyPerCU",
+      "OccupancyPercent",
+      "max_waves_per_simd"
+    ],
+    "command": "rocprofv3 --pmc MeanOccupancyPerCU OccupancyPercent --kernel-include-regex kernel_sdpa_flash_wmma --kernel-trace -d OUT -f csv -- COMMAND",
+    "list_avail_command": "rocprofv3 --list-avail",
+    "list_avail_rc": 0,
+    "max_waves_per_cu_from_agent_info": 32,
+    "measured_occupancy_percent": null,
+    "metric_input_gate": "FAIL_NO_PMC_COUNTERS",
+    "occupancy_percent_formula": "100*reduce(SQ_WAVE_CYCLES,sum)/reduce(GRBM_GUI_ACTIVE,max)/CU_NUM/32",
+    "pmc_inputs_in_banked_trace": false,
+    "wave_front_size": 32
+  },
+  "prediction": {
+    "counter": "OccupancyPercent",
+    "exactness_required": "token stream and logits digest identical to control",
+    "fail_condition": "OccupancyPercent below the predicted value, nonzero spill, or moved output",
+    "required_resource_changes": "128 threads, dynamic LDS at most 16384 B, VGPR at most 128, Scratch_Size=0",
+    "required_value_at_least": 50.0,
+    "supporting_counter": "MeanOccupancyPerCU"
+  },
+  "product_change": "NONE",
+  "scope": {
+    "anchor_change": "NONE",
+    "build": false,
+    "card": false,
+    "gpu_run": false,
+    "merge": "NONE",
+    "pr": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "status": "NO_CARD_STATIC_ANALYSIS; MEASURED_PMC_VALIDATION_OPEN",
+  "vllm": "UNTOUCHED",
+  "whole_resource_budget": {
+    "capacity_model_status": "LABELLED_REGISTER_BUDGET; LDS_AND_WAVE_PROPERTIES_FROM_PROFILER_AGENT_INFO",
+    "lds_capacity_bytes": 65536,
+    "max_waves_per_cu": 32,
+    "r159_candidate": {
+      "capacity_limited_waves_per_cu": 8,
+      "dynamic_lds_bytes": 16384,
+      "lds_limited_blocks_per_cu": 4,
+      "measured_occupancy_percent": null,
+      "query_blocks_per_cu": 4,
+      "register_limited_blocks_per_cu": 2,
+      "scratch_bytes": 288,
+      "threads": 128,
+      "vgpr": 240
+    },
+    "register_capacity": 65536,
+    "target_128_thread_candidate": {
+      "capacity_limited_waves_per_cu": 16,
+      "lds_limited_blocks_per_cu": 4,
+      "maximum_dynamic_lds_bytes": 16384,
+      "maximum_vgpr": 128,
+      "predicted_occupancy_percent": 50.0,
+      "register_limited_blocks_per_cu": 4,
+      "required_scratch_bytes": 0,
+      "status": "CAPACITY_PREDICTION_NOT_MEASURED",
+      "threads": 128
+    },
+    "waves_per_128_thread_block": 4
+  }
+}
