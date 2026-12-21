@@ -8,16 +8,12 @@ every figure below is recomputed from a banked file that I opened this run.
 
 The ruling's newest negative is not a negative. A1's label ("R144 falsified the per-lane
 scale-ownership site") is contradicted by the source it was tested in: at `89b39a4` the broadcast
-cannot change any value the rescale site reads, so the identical digests were the EXPECTED result
-and falsify nothing (R144 is the fourth value-level no-op in this family, the exact failure mode
-the predecessor audit broke on R129/R131/R135). A4's direction is refuted by a banked line: the
+cannot change any value the rescale site reads, so the identical digests were the EXPECTED result and falsify nothing (R144 is the fourth value-level no-op in this family, the exact failure mode the predecessor audit broke on R129/R131/R135). A4's direction is refuted by a banked line: the
 re-tile arm measured `blocks_per_CU=5` at R124/R135/R138, and the window growth took it to 3 — the
 gain in the sentence exists only against the shipped path (2). A6's total is 5 s high against the
 stamps (802 s, not 807 s) and misses 47 s of stamped dead attempts. A7's percentages are exact but
 its "24-28 ms short" takes the 24 from a base that is not an endpoint of the range it prices.
-The A3 conclusion (the overrun ended the gross error) survives — on an argument stronger than the
-one published — but "proven" and "two independent repairs" do not, and the placement half of the
-mechanism is still not in any file.
+The A3 conclusion (the overrun ended the gross error) survives — on an argument stronger than the one published — but "proven" and "two independent repairs" do not, and the placement half of the mechanism is still not in any file.
 
 ---
 
@@ -123,8 +119,7 @@ Sources read: `r142-window/occupancy.txt`, `r144-window/occupancy.txt`, `r142-wi
   more blocks/CU is the slower arm.
 - Does it matter to the wall verdict? No — and that is the finding: R142 and R144 ran no walls at
   all (`session-summary.json`: `wall_sessions: NOT_RUN`), so the occupancy sentence moved no wall
-  verdict. What it moved was a lever decision (fleet 1046 "do NOT grow dynamic smem" reversed in
-  fleet 1057) — a lever unparked on a launch-side metric while the banked wall data says slower.
+  verdict. What it moved was a lever decision (fleet 1046 "do NOT grow dynamic smem" reversed in fleet 1057) — a lever unparked on a launch-side metric while the banked wall data says slower.
 ### A5 — "R145 branch (a): reproduce flag1 bitwise ⇒ the leftover is accumulation order ⇒ no re-tile can be bit-equal unless it reproduces shipped order ⇒ the family closes" — IMPOSSIBILITY LEG UNSUPPORTED, CLOSURE LEG CONTRADICTS HIS OWN RULE
 
 Sources read: `flash_attention_wmma.hip:577-593` (route) and `:766/:778` (two instantiations),
@@ -296,8 +291,7 @@ Sources read: `harness/pins/llama-anchors-9070xt-1209.json` (Phi-4-mini row: `pr
 7. **The unsourced status (class 10)** — "807 s" and "9 builds tonight provable from build.env":
    the stamps give 802 s for those six sessions (849 s with the dead R141 attempts), and `build.env`
    gives 15 records tonight / 10 in the 23:31:58Z→01:43:32Z window / 3 inside the ledger's own window.
-8. **Not found (cleared): the invented gate (class 7).** The ≥6 ms bar and the profiler pools are
-   explicitly labelled non-operator in the record, and the frozen anchor values, the decode leg, the
+8. **Not found (cleared): the invented gate (class 7).** The ≥6 ms bar and the profiler pools are explicitly labelled non-operator in the record, and the frozen anchor values, the decode leg, the
    80% prefill gate and the R143 non-landing are all consistent with what the brief stakes.
 
 ## REFUTED BY EXAMPLE
@@ -336,8 +330,7 @@ Sources read: `harness/pins/llama-anchors-9070xt-1209.json` (Phi-4-mini row: `pr
    predicts run-to-run variation; the bank has byte-stable flag1 digests across seven wheels but no
    repeated-run digest check on the re-tile arm. Unanswered from 1221a, and it now bears on whether
    the two "fit" repairs removed the overrun or something that changed with it.
-3. **Value-level null-provers.** For R142 (a real config change) and R144 (a no-op) the bank carries
-   launch-config prints and register counts, not the values that reached the rescale multiply.
+3. **Value-level null-provers.** For R142 (a real config change) and R144 (a no-op) the bank carries launch-config prints and register counts, not the values that reached the rescale multiply.
    Without it, "identical output" cannot be told apart from "identical input to the output".
 4. **The corrected-wall column** required by the 12-18 P0 conditions (`GATE-CHANGELOG.md:12`) — the
    phi4 figure is published on one basis only.
