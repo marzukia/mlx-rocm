@@ -214,6 +214,50 @@ def weight_file_bytes(model_dir):
     return total
 
 
+def loaded_model_identity(model_dir, face):
+    """Print the loaded directory, config shape, and full weight-file digest."""
+    from mlx_lm.utils import load_config
+
+    config = load_config(model_dir)
+
+    def value(key):
+        if key in config:
+            return config[key]
+        for section in ("text_config", "model_config"):
+            nested = config.get(section)
+            if isinstance(nested, dict) and key in nested:
+                return nested[key]
+        return None
+
+    hidden = value("hidden_size")
+    heads = value("num_attention_heads")
+    head_dim = value("head_dim")
+    vocab = value("vocab_size")
+    if head_dim is None and hidden is not None and heads:
+        head_dim = int(hidden) // int(heads)
+    if any(item is None for item in (hidden, heads, head_dim, vocab)):
+        raise RuntimeError(f"incomplete model config for {face}: {config}")
+    digest = hashlib.sha256()
+    weight_files = sorted(Path(model_dir).rglob("*.safetensors"))
+    for path in weight_files:
+        digest.update(str(path.relative_to(model_dir)).encode())
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+    return {
+        "face": face,
+        "model_dir": str(model_dir),
+        "config": {
+            "hidden": int(hidden),
+            "heads": int(heads),
+            "head_dim": int(head_dim),
+            "vocab": int(vocab),
+        },
+        "weight_file_digest": digest.hexdigest(),
+        "weight_file_count": len(weight_files),
+    }
+
+
 def write_payload(out, face, arm, payload):
     path = out / f"{face}-{arm}.json"
     path.write_text(json.dumps(payload, indent=2) + "\n")
@@ -249,6 +293,10 @@ def main():
     mx.set_default_device(mx.gpu)
     card_total = card_total_bytes()
     model, tok, model_dir = R.load_engine(model_src)
+    model_identity = loaded_model_identity(model_dir, face)
+    print(
+        "R70-MODEL-IDENTITY " + json.dumps(model_identity, sort_keys=True), flush=True
+    )
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
@@ -305,6 +353,7 @@ def main():
                 "binary_source": BINARY_SOURCE,
                 "model_src": model_src,
                 "resolved_model": str(model_dir),
+                "model_identity": model_identity,
                 "repo_head": subprocess.check_output(
                     ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
                 ).strip(),
@@ -528,6 +577,7 @@ def main():
             ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
         ).strip(),
         "wheel_so_md5": wheel_md5,
+        "model_identity": model_identity,
         "counter_offsets": COUNTER_OFFSETS,
         "packed_model_file_bytes": packed_bytes,
         "packed_container_file_bytes": container_bytes,
