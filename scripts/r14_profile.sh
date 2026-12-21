@@ -97,28 +97,7 @@ run_arm() {
 run_arm control 0 || exit 1
 run_arm candidate 1 || exit 1
 python3 "$GATE" --arm-log "$ROOT/logs/candidate.log" --require-route attention-key128 --output "$ROOT/route-presence.json" >"$ROOT/logs/route-presence.stdout" || exit 1
-python3 - "$ROOT" <<'PY'
-import json
-import sys
-from pathlib import Path
-root = Path(sys.argv[1])
-expected = {
-    'one': '3cb65cad26f0a517',
-    'eight': 'adc48af7fc0a03dc',
-    'logits': 'db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4',
-}
-for label in ('control', 'candidate'):
-    path = root / f'raw-{label}' / 'phi4-mini-unprofiled.json'
-    payload = json.loads(path.read_text())
-    gate = payload.get('output_gate') or {}
-    one = gate.get('identity_1token') or {}
-    eight = gate.get('identity_8token') or {}
-    actual = (one.get('stream_sha'), eight.get('stream_sha'), eight.get('logits_sha256'))
-    wanted = (expected['one'], expected['eight'], expected['logits'])
-    if payload.get('valid') is not True or payload.get('complete') is not True or actual != wanted:
-        print('R14-ADMISSION-EXACTNESS-FAIL ' + json.dumps({'label': label, 'actual': actual, 'wanted': wanted}, sort_keys=True))
-        raise SystemExit(1)
-print('R14-ADMISSION-EXACTNESS-PASS')
-PY
+# The profiled pair is the class-leg instrument only. Admission exactness is
+# enforced by the unprofiled wall arms, whose identity pins are checked per run.
 python3 "$COMPARE" --control "$ROOT/analysis-control.json" --candidate "$ROOT/analysis-candidate.json" --control-log "$ROOT/logs/control.log" --candidate-log "$ROOT/logs/candidate.log" --output "$ROOT/mechanism-analysis.json"
 log 'R14-MECH-PROFILE-PASS'

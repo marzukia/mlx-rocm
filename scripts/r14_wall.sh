@@ -44,10 +44,10 @@ finish() {
     printf 'start_iso=%s\nstart_epoch=%s\ndone_iso=%s\ndone_epoch=%s\n' "$START_ISO" "$START_EPOCH" "$done_iso" "$done_epoch"
     printf 'elapsed_s=%s\nfailed=%s\nrc=%s\nwheel_md5=%s\nsource_head=%s\ncap_s=%s\nenv_diff=%s\nbuild=false\ngpu_used=true\n' "$((done_epoch-START_EPOCH))" "$FAILED" "$rc" "$MD5" "$HEAD" "$CAP_S" "$ENV_DIFF"
   } >"$ROOT/session.env"
-  log "R14-WALL-WALL-SESSION-DONE iso=$done_iso elapsed_s=$((done_epoch-START_EPOCH)) rc=$rc failed=$FAILED env_diff=$ENV_DIFF"
+  log "R14-WALL-SESSION-DONE iso=$done_iso elapsed_s=$((done_epoch-START_EPOCH)) rc=$rc failed=$FAILED env_diff=$ENV_DIFF"
 }
 trap finish EXIT
-log "R14-WALL-WALL-START iso=$START_ISO cap_s=$CAP_S wheel_md5=$MD5 head=$HEAD rounds=3 reps=10 fused_unpack=UNSET"
+log "R14-WALL-START iso=$START_ISO cap_s=$CAP_S wheel_md5=$MD5 head=$HEAD rounds=4 reps=10 fused_unpack=UNSET"
 make_env() {
   flag=$1
   output=$2
@@ -84,7 +84,7 @@ run_arm() {
     return 2
   fi
   mkdir -p "$out"
-  log "R14-WALL-WALL-ARM-START label=$label flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=$flag fused_unpack=UNSET reps=10"
+  log "R14-WALL-ARM-START label=$label flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=$flag fused_unpack=UNSET reps=10"
   (
     cd "$REPO" || exit 1
     env -u MLX_ROCM_QMM_FUSED_UNPACK MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128="$flag" PYTHONPATH="$PYROOT:$DEPS" R89_PYROOT="$PYROOT" R70_REPO="$REPO" R70_EXPECTED_SO_MD5="$MD5" R70_BINARY_SOURCE=R14_WALL R70_REQUIRE_RESIDENCY=1 R70_REPS=10 R70_OUTPUT_GATE=1 MLX_ROCM_QMM_PATH_TRACE=1 R141_PROMPT_JSON="$PROMPT" timeout 90 "$PY" "$PROBE" phi4-mini "$MODEL" "$out" unprofiled
@@ -92,7 +92,7 @@ run_arm() {
   rc=$?
   printf '%s\n' "$rc" >"$ROOT/results/$label.rc"
   if [ -f "$out/phi4-mini-unprofiled.json" ]; then cp "$out/phi4-mini-unprofiled.json" "$ROOT/results/$label.json"; fi
-  log "R14-WALL-WALL-ARM-DONE label=$label rc=$rc"
+  log "R14-WALL-ARM-DONE label=$label rc=$rc"
   if [ "$rc" -ne 0 ]; then return "$rc"; fi
   if [ "$flag" = 1 ]; then
     python3 "$GATE" --arm-log "$logfile" --require-route attention-key128 --output "$ROOT/route-$label.json" >"$ROOT/logs/route-$label.stdout" || return 1
