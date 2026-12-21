@@ -1,4 +1,4 @@
-# r168-reused-q evidence manifest; self-entries excluded
+# r168-lds16k evidence manifest; self-entries excluded
 
 816772416b07099b46b5b914548b0af535fc4c1a1475b8d166581308abeae752  analysis.json
 f32b63c4f37c7d0bae133ca913ba3924cbcf39cdc5d2eacdcd220fa81fdf07fe  build/build.env
@@ -33,6 +33,7 @@ d8873c103536d9a1796feb5fe2d2d6b776037255d5bc3b9dd96eb0e8f0db4065  remote/results
 9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  remote/results/round2-control.rc
 ad0a5cc0cead8295126e0c2f256ffdde28210fdb7a5c656ca1a96028ca535862  remote/session.env
 d11081b8ee6260240437160f058211a171309014b52af7ba94440fa0558cc3db  remote/session.log
+6d9597985a060d8f5bd99ee10dd65071b55cc57f4064c6d65b44a0ca8fc6b944  ruling.md
 708cf7a27731159dca114904ec77671f40bd9af03b0bef029dc183cfa825c871  scripts/r168_analyze.py
 95cd3a37a469dd1f25ad4cfd257d3307d471591ff53058ef1b269c4ccd96ad4d  scripts/r168_probe.py
 9e09a53bb41418295cd3bc5ebcddcd0a48673102f12d8d57104067d2eb74f98d  scripts/r168_run.sh
