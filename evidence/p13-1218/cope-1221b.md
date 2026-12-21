@@ -217,7 +217,8 @@ Sources read: `harness/pins/llama-anchors-9070xt-1209.json` (Phi-4-mini row: `pr
   seven faces, with "BOTH NUMBERS VISIBLE … the corrected board is what goes to the operator". With
   phi4's banked `ms_per_step` 13.772 (P2, quoted at `GATE-CHANGELOG.md:15`) / 13.759
   (`r47-cope/graded/analysis.json:35`), the corrected wall is 131.878–141.449 ms = **71.95%–77.18%**,
-  and the shortfall to the 80% line is **4.66–9.66 ms**. Only the uncorrected column appears in the
+  and the shortfall to the 80% line is **4.66–14.23 ms** (131.878 − 127.2225 and 141.449 −
+  127.2225). Only the uncorrected column appears in the
   R139/R141 record (`GATE-CHANGELOG.md:476`).
 
 ---
@@ -372,3 +373,13 @@ One read, zero card seconds, then one build.
 Do not spend another round on window/ownership parameters until the null-prover is in the build: the
 last four rounds produced 3 identical digest sets and the only way to tell a negative from a no-op is
 to print the value that was changed.
+
+---
+
+## SELF-CORRECTION IN THIS CARD
+
+The corrected-basis shortfall first went out as "4.66-9.66 ms"; recomputed from the absolutes it is
+**4.66-14.23 ms** (131.8781 ms and 141.4485 ms against the 127.2225 ms 80% line, anchor 101.778 ms).
+The direction is unchanged - on the corrected basis the attention win of 24.9507 ms clears the line
+from every base (95.2% and 87.4%) - but the figure quoted here was dictated before it was recomputed,
+which is the same slip fleet 1047 owns for the 2,560 B line.
