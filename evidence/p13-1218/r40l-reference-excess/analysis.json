@@ -1,0 +1,70 @@
+{
+  "status": "R40L_NO_CARD_FILE_ONLY",
+  "r40k_basis": "STRUCK",
+  "derivation_artifact": {
+    "script": "evidence/p13-1218/r146-reference/scripts/r146_analyze.py:197-204",
+    "analysis": "evidence/p13-1218/r146-reference/analysis.json:5257-5263",
+    "candidate_scaled_ms": 84.45,
+    "reference_kernel_ms_per_pass": 62.09478400000002,
+    "absolute_gap_ms": 22.355215999999984,
+    "disposition": "HISTORICAL_SCALED_CONTEXT_NOT_R40K_MEMBER_1"
+  },
+  "ranking": [
+    {
+      "class": "attention",
+      "ours": 33.24,
+      "ours_unit": "wall-ms",
+      "reference": 9.444851000000002,
+      "reference_unit": "profiled-GPU-ms/pass",
+      "division": 3.5193779128966664,
+      "excess": 23.795149000000002,
+      "excess_unit": "wall-ms",
+      "need_coverage_percent": [92.10074701966248, 96.7479121772718]
+    },
+    {
+      "class": "residual_other",
+      "ours": 19.45,
+      "ours_unit": "wall-ms",
+      "reference": 15.0526345,
+      "reference_unit": "profiled-GPU-ms/pass",
+      "division": 1.2921326163868524,
+      "excess": 4.397365499999999,
+      "excess_unit": "wall-ms",
+      "need_coverage_percent": [17.020303065490014, 17.879103476316324],
+      "disposition": "NOT_RANKABLE_CURRENT_LEVER"
+    },
+    {
+      "class": "matrix",
+      "ours": 66.14220333333331,
+      "ours_unit": "profiled-GPU-ms/pass",
+      "reference": 66.01,
+      "reference_unit": "profiled-GPU-ms/pass",
+      "division": 1.0020027773569658,
+      "excess": 0.13220333333331,
+      "excess_unit": "profiled-GPU-ms/pass",
+      "need_coverage_percent": [0.5117020178561309, 0.5375211763907705],
+      "disposition": "AT_PARITY_NO_BANKED_HEADROOM"
+    }
+  ],
+  "wall_reconciliation": {
+    "measured_wall_ms": 152.86351996473968,
+    "rounded_wall_ms": 152.86,
+    "r153_profiled_class_sum": 133.586323,
+    "wall_minus_r153_class_sum_exact": 19.27719696473968,
+    "wall_minus_matrix_and_raw_R154_attention_exact": 51.54282463140636,
+    "wall_minus_matrix_and_raw_R154_attention_rounded": 51.53930466666668,
+    "cloudy_quoted_attention_closed_wall_ms": 131.42,
+    "cloudy_quoted_attention_closed_percent": 77.45,
+    "rounded_wall_minus_cloudy_attention_gap_ms": 129.064851
+  },
+  "need_ms": [24.595, 25.836],
+  "funding_number_ms": 23.795149000000002,
+  "valid_members_reaching_need": 0,
+  "raw_R154_attention_not_used_for_funding": {
+    "ours": 35.17849200000001,
+    "reference": 9.444851000000002,
+    "division": 3.7246211718956713,
+    "excess": 25.733641000000008,
+    "reason": "CONTAMINATED_FOR_CLASS_PRICING"
+  }
+}
