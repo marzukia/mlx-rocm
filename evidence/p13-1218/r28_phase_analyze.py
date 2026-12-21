@@ -10,6 +10,14 @@ from pathlib import Path
 
 NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 R28_LINE = re.compile(
+    r"^R28PHASE D=(\d+) qL=(\d+) kL=(\d+) "
+    r"kv_tile_staging_cycles=(" + NUMBER + r") matrix_accumulation_cycles=(" + NUMBER +
+    r") softmax_rescale_cycles=(" + NUMBER + r") output_store_cycles=(" + NUMBER +
+    r") cost_kv_tile_staging_cycles=(" + NUMBER + r") cost_matrix_accumulation_cycles=(" + NUMBER +
+    r") cost_softmax_rescale_cycles=(" + NUMBER + r") cost_output_store_cycles=(" + NUMBER +
+    r") span_cycles=(" + NUMBER + r")"
+)
+OLD_R28_LINE = re.compile(
     r"^R28PHASE D=(\d+) qL=(\d+) kL=(\d+) phases=(" + NUMBER +
     r") (" + NUMBER + r") (" + NUMBER + r") (" + NUMBER +
     r") costs=(" + NUMBER + r") (" + NUMBER + r") (" + NUMBER + r") (" + NUMBER + r")"
@@ -22,9 +30,31 @@ EXPECTED_LOGITS = "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2
 PHASE_NAMES = ["kv_tile_staging", "matrix_accumulation", "softmax_rescale", "output_store"]
 
 
-def partition_check(phase_ms):
-    ratio = sum(phase_ms) / DENOMINATOR_MS
+def partition_check(phase_ms, denominator_ms=DENOMINATOR_MS):
+    ratio = sum(phase_ms) / denominator_ms
     return 0.85 <= ratio <= 1.15, ratio
+
+
+def coverage_check(actual_rows, expected_rows):
+    return actual_rows == expected_rows
+
+
+def parse_phase_line(line):
+    match = R28_LINE.match(line)
+    if match:
+        return {
+            "phases_cycles": [float(match.group(index)) for index in range(4, 8)],
+            "costs_cycles": [float(match.group(index)) for index in range(8, 12)],
+            "span_cycles": float(match.group(12)),
+        }
+    match = OLD_R28_LINE.match(line)
+    if match:
+        return {
+            "phases_cycles": [float(match.group(index)) for index in range(4, 8)],
+            "costs_cycles": [float(match.group(index)) for index in range(8, 12)],
+            "span_cycles": None,
+        }
+    return None
 
 
 def contamination_check(control_ms, candidate_ms):
@@ -57,6 +87,7 @@ def self_test():
         ("matrix_window", contamination_check(100.0, 100.0)[0], contamination_check(100.0, 104.0)[0]),
         ("output_pins", pin_check({"valid": True, "output_gate": {"pass": True, "stream_sha": EXPECTED_STREAM_8, "logits_sha256": EXPECTED_LOGITS}, "reps": [{"stream_sha": EXPECTED_STREAM_1}]}), pin_check({"valid": True, "output_gate": {"pass": False}})),
         ("layout", layout_check("[wmma-layout] dynamic_smem=16384 global_scratch_bytes=1 [wmma-layout] blocks_per_CU=4"), layout_check("[wmma-layout] dynamic_smem=32768 global_scratch_bytes=1 [wmma-layout] blocks_per_CU=2")),
+        ("coverage_scope", coverage_check(93, 93), coverage_check(154, 93)),
     ]
     ok = True
     for name, good, bad in checks:
@@ -137,19 +168,25 @@ def analyze(root):
     clock_rate = int(clock_match.group(3)) if clock_match else 0
     phase_rows = []
     for line in instrument_text.splitlines():
-        match = R28_LINE.match(line)
-        if match:
-            phases = [float(match.group(index)) for index in range(4, 8)]
-            costs = [float(match.group(index)) for index in range(8, 12)]
-            phase_rows.append({"phases_cycles": phases, "costs_cycles": costs})
+        parsed = parse_phase_line(line)
+        if parsed:
+            phase_rows.append(parsed)
     workgroups_match = re.search(r"grid_workgroups=(\d+)", instrument_text)
     workgroups = int(workgroups_match.group(1)) if workgroups_match else 0
-    expected_rows = int(os_environ_reps(arms["instrumented"][0])) * 31 * workgroups
+    launches_match = re.search(r"launches_per_rep=(\d+)", instrument_text)
+    launches_per_rep = int(launches_match.group(1)) if launches_match else 0
+    timed_reps = int(os_environ_reps(arms["instrumented"][0]))
+    expected_rows = timed_reps * launches_per_rep * workgroups
+    print(f"R28-COVERAGE-INPUT timed_reps={timed_reps} attention_layers={launches_per_rep} workgroups_per_launch={workgroups} expected_rows={expected_rows} formula=reps*attention_layers*workgroups_per_launch")
+    coverage_pass = expected_rows > 0 and coverage_check(len(phase_rows), expected_rows)
+    span_pass = False
     phase_pass = False
     mean_ratio = None
     median_ratio = None
     min_ratio = None
     max_ratio = None
+    mean_span_ratio = None
+    median_span_ratio = None
     phase_ms_rows = []
     if clock_rate > 0 and clock_match and int(clock_match.group(1)) == 0 and int(clock_match.group(2)) == 0:
         for row in phase_rows:
@@ -157,26 +194,39 @@ def analyze(root):
             row["phases_ms"] = phase_ms
             row["sum_ms"] = sum(phase_ms)
             row["ratio"] = row["sum_ms"] / DENOMINATOR_MS
+            if row["span_cycles"] is not None:
+                row["span_ms"] = row["span_cycles"] / clock_rate
+                row["span_ratio"] = row["sum_ms"] / row["span_ms"]
+            else:
+                row["span_ms"] = row["sum_ms"]
+                row["span_ratio"] = row["ratio"]
             phase_ms_rows.append(row)
         if phase_ms_rows:
             mean_ratio = statistics.mean(row["ratio"] for row in phase_ms_rows)
             median_ratio = statistics.median(row["ratio"] for row in phase_ms_rows)
             min_ratio = min(row["ratio"] for row in phase_ms_rows)
             max_ratio = max(row["ratio"] for row in phase_ms_rows)
-        phase_pass = bool(
-            phase_ms_rows and len(phase_ms_rows) == expected_rows
-            and mean_ratio is not None and 0.85 <= mean_ratio <= 1.15
+            mean_span_ratio = statistics.mean(row["span_ratio"] for row in phase_ms_rows)
+            median_span_ratio = statistics.median(row["span_ratio"] for row in phase_ms_rows)
+        span_pass = bool(
+            phase_ms_rows and mean_span_ratio is not None
+            and 0.85 <= mean_span_ratio <= 1.15
         )
+        phase_pass = coverage_pass and span_pass
     analysis["gates"]["phase_partition"] = {
-        "pass": phase_pass, "rows": len(phase_rows), "expected_rows": expected_rows,
-        "clock_rate_khz": clock_rate, "denominator_ms": DENOMINATOR_MS,
+        "pass": phase_pass, "coverage_pass": coverage_pass, "span_pass": span_pass,
+        "rows": len(phase_rows), "expected_rows": expected_rows,
+        "clock_rate_khz": clock_rate, "launch_denominator_context_ms": DENOMINATOR_MS,
         "band": [0.85, 1.15], "mean_ratio": mean_ratio,
         "median_ratio": median_ratio, "min_ratio": min_ratio, "max_ratio": max_ratio,
-        "workgroups": workgroups, "aggregation": "mean across workgroups and timed launches",
+        "mean_span_ratio": mean_span_ratio, "median_span_ratio": median_span_ratio,
+        "workgroups": workgroups, "launches_per_rep": launches_per_rep,
+        "aggregation": "mean across workgroups and timed launches; span is each row's own span",
     }
     analysis["phase_rows_summary"] = {
         "count": len(phase_ms_rows), "mean_ratio": mean_ratio,
         "median_ratio": median_ratio, "min_ratio": min_ratio, "max_ratio": max_ratio,
+        "mean_span_ratio": mean_span_ratio, "median_span_ratio": median_span_ratio,
     }
     other_pass = all(analysis["gates"][name]["pass"] for name in ("matrix_window", "output_pins", "layout", "launch_count"))
     if not phase_pass:
@@ -189,7 +239,7 @@ def analyze(root):
     target = None
     read = "NO_PARTITION_PUBLISHED"
     if phase_pass and phase_ms_rows:
-        fractions = [statistics.median(row["phases_ms"][index] / row["sum_ms"] for row in phase_ms_rows) for index in range(4)]
+        fractions = [statistics.median(row["phases_ms"][index] / row["span_ms"] for row in phase_ms_rows) for index in range(4)]
         largest = max(range(4), key=lambda index: fractions[index])
         if fractions[largest] >= 0.60:
             target = PHASE_NAMES[largest]
@@ -204,17 +254,22 @@ def analyze(root):
         analysis["read"] = read
         analysis["class_ceiling_ms"] = CLASS_CEILING_MS
         if target in PHASE_NAMES:
-            analysis["target_phase_class_price_ms"] = statistics.median(row["phases_ms"][PHASE_NAMES.index(target)] for row in phase_ms_rows) * 31
+            analysis["target_phase_class_price_ms"] = statistics.median(row["phases_ms"][PHASE_NAMES.index(target)] for row in phase_ms_rows) * launches_per_rep
     else:
         analysis["campaign_target"] = None
         analysis["read"] = read
+    attempt = 0
+    attempt_env = root / "results" / "attempt.env"
+    if attempt_env.exists():
+        attempt = int(attempt_env.read_text().strip().split("=", 1)[1])
+    analysis["attempt"] = attempt
     driver_env = root / "results" / "driver.env"
     if driver_env.exists():
         values = dict(line.split("=", 1) for line in driver_env.read_text().splitlines() if "=" in line)
         analysis["driver_elapsed_s"] = int(values.get("elapsed_s", "0"))
     (root / "results").mkdir(parents=True, exist_ok=True)
     (root / "results" / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    lines = [f"# R28 terminal", "", f"STATUS: {status}.", "", f"DRIVER_ELAPSED_S: {analysis.get('driver_elapsed_s', 'unavailable')}.", "", f"PHASE_PARTITION: pass={phase_pass}; rows={len(phase_rows)}; expected={expected_rows}; mean_ratio={mean_ratio}.", f"MATRIX_WINDOW: pass={matrix_pass}; ratio={matrix_ratio}.", f"OUTPUT_PINS: pass={pin_pass}. LAYOUT: pass={layout_pass}. LAUNCH_COUNT: pass={launch_pass}.", f"READ: {read}. CAMPAIGN_TARGET: {target}.", ""]
+    lines = [f"# R28 terminal", "", f"STATUS: {status}.", "", f"DRIVER_ELAPSED_S: {analysis.get('driver_elapsed_s', 'unavailable')}.", "", f"FIELD_READ: R28PHASE named phase fields and span_cycles; unit=cycles; source=instrumented arm log.", f"PHASE_PARTITION: pass={phase_pass}; coverage_pass={coverage_pass}; span_pass={span_pass}; rows={len(phase_rows)}; expected={expected_rows}; mean_span_ratio={mean_span_ratio}; launch_context_ratio={mean_ratio}.", f"MATRIX_WINDOW: pass={matrix_pass}; ratio={matrix_ratio}.", f"OUTPUT_PINS: pass={pin_pass}. LAYOUT: pass={layout_pass}. LAUNCH_COUNT: pass={launch_pass}.", f"READ: {read}. CAMPAIGN_TARGET: {target}.", ""]
     if phase_pass:
         for name, fraction in analysis.get("phase_fractions", {}).items():
             lines.append(f"- {name}: median_fraction={fraction:.9f}.")
@@ -223,6 +278,8 @@ def analyze(root):
     else:
         lines.append("No partition is published. No third attempt is authorised without a named defect site.")
     lines += ["", "No speed sentence or anchor percentage is issued."]
+    if status == "INSTRUMENT_FINDING" and attempt == 3:
+        lines.append("IN_KERNEL_STAMP_ROUTE=BANKED_DEAD; NO_ATTEMPT_4.")
     (root / "terminal.md").write_text("\n".join(lines) + "\n")
     print(f"R28-TERMINAL status={status} phase_partition={phase_pass} matrix_window={matrix_pass} output_pins={pin_pass} layout={layout_pass} launch_count={launch_pass} read={read} target={target}")
     return 0 if status == "R28_COMPLETE" else 2

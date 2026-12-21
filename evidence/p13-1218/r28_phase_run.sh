@@ -1,19 +1,12 @@
 #!/bin/bash
-# R28: one instrumented build and two same-session profiled arms, cap 240 s.
+# R28 final named-defect driver: zero-work trial, build/reuse, two arms.
 set -u
 : "${R28_REPO:?}" "${R28_VENV:?}" "${R28_OUT:?}" "${R28_TARGET:?}" "${R28_SOURCE_HEAD:?}" "${R28_MODEL:?}" "${R28_PROBE:?}" "${R28_ANALYZER:?}" "${R28_GPU_LOCK:?}" "${R28_UV:?}" "${R28_PROFILER:?}"
-CAP_S=${R28_CAP_S:-240}
+CAP_S=${R28_CAP_S:-120}
+ATTEMPT=${R28_ATTEMPT:-1}
 export TMPDIR=/var/tmp
 OUT=$R28_OUT
 mkdir -p "$OUT/raw" "$OUT/logs" "$OUT/results" "$OUT/traces"
-if [ -n "$(find "$OUT" -mindepth 1 -maxdepth 1 ! -name raw ! -name logs ! -name results ! -name traces -print -quit)" ]; then
-  printf 'R28-DRIVER-ABORT output_not_empty=%s\n' "$OUT"
-  exit 2
-fi
-if [ "${R28_REUSE_WHEEL:-0}" != "1" ] && [ -d "$R28_TARGET" ] && [ -n "$(ls -A "$R28_TARGET" 2>/dev/null)" ]; then
-  printf 'R28-DRIVER-ABORT target_not_empty=%s\n' "$R28_TARGET"
-  exit 2
-fi
 SESSION=$OUT/driver.log
 START_EPOCH=$(date +%s)
 START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -24,11 +17,11 @@ write_driver_env() {
   local rc=$1 done_epoch
   done_epoch=$(date +%s)
   printf 'start_epoch=%s\nstart_iso=%s\ndone_epoch=%s\ndone_iso=%s\nelapsed_s=%s\ncap_s=%s\nrc=%s\n' "$START_EPOCH" "$START_ISO" "$done_epoch" "$(date -u -d "@$done_epoch" +%Y-%m-%dT%H:%M:%SZ)" "$((done_epoch-START_EPOCH))" "$CAP_S" "$rc" > "$OUT/results/driver.env"
+  printf 'R28-DRIVER-DONE rc=%s elapsed_s=%s cap_s=%s\n' "$rc" "$((done_epoch-START_EPOCH))" "$CAP_S" | tee -a "$SESSION"
 }
 finish() {
   local rc=$?
   if [ "$DONE_WRITTEN" -eq 0 ]; then write_driver_env "$rc"; DONE_WRITTEN=1; fi
-  log "R28-DRIVER-DONE rc=$rc elapsed_s=$(( $(date +%s) - START_EPOCH )) cap_s=$CAP_S"
   python3 - "$OUT" <<'PY'
 from pathlib import Path
 import hashlib
@@ -36,17 +29,23 @@ import sys
 root = Path(sys.argv[1])
 excluded = {"MANIFEST.md", "MD5SUMS", "path-scan.json", "FILE-COUNT.txt"}
 files = sorted(path for path in root.rglob("*") if path.is_file() and path.name not in excluded)
-lines = []
-for path in files:
-    digest = hashlib.md5(path.read_bytes()).hexdigest()
-    lines.append(f"{digest}  {path.relative_to(root)}")
+lines = [f"{hashlib.md5(path.read_bytes()).hexdigest()}  {path.relative_to(root)}" for path in files]
 (root / "MD5SUMS").write_text("\n".join(lines) + "\n")
 (root / "FILE-COUNT.txt").write_text(f"{len(lines)} digested files; {len(lines)+4} files including manifest outputs\n")
 (root / "MANIFEST.md").write_text("# R28 phase measurement manifest\n\n" + "\n".join(lines) + "\n")
 PY
 }
 trap finish EXIT
-log "R28-DRIVER-START iso=$START_ISO cap_s=$CAP_S"
+printf 'attempt=%s\n' "$ATTEMPT" > "$OUT/results/attempt.env"
+if [ -n "$(find "$OUT" -mindepth 1 -maxdepth 1 ! -name raw ! -name logs ! -name results ! -name traces ! -name driver.log -print -quit)" ]; then
+  log "R28-DRIVER-ABORT output_not_empty=$OUT"
+  exit 2
+fi
+if [ "${R28_REUSE_WHEEL:-0}" != "1" ] && [ -d "$R28_TARGET" ] && [ -n "$(ls -A "$R28_TARGET" 2>/dev/null)" ]; then
+  log "R28-DRIVER-ABORT target_not_empty=$R28_TARGET"
+  exit 2
+fi
+log "R28-DRIVER-START iso=$START_ISO cap_s=$CAP_S attempt=$ATTEMPT"
 exec 9>>"$R28_GPU_LOCK"
 if ! flock -n 9; then log "R28-DRIVER-ABORT gpu_lock_held"; exit 4; fi
 printf '%s\n' 'r28-phase-mechanism' >&9
@@ -65,6 +64,19 @@ log "R28-RESOLVED build=\"$R28_UV pip install --python $PY --no-deps --reinstall
 log "R28-RESOLVED profiler=\"$R28_PROFILER --pmc OccupancyPercent MeanOccupancyPerCU --kernel-trace -d $OUT/traces/<arm> -f csv -- <arm environment> $PY $R28_PROBE $R28_MODEL <arm> $OUT/raw/<arm>\""
 python3 "$R28_ANALYZER" --self-test 2>&1 | tee -a "$SESSION"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then log "R28-PLANTED-CASE-FAIL"; exit 2; fi
+TRIAL=$OUT/traces/zero-work
+mkdir -p "$TRIAL"
+log "R28-ZERO-WORK-TRIAL-START iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+(
+  cd "$R28_REPO" || exit 1
+  env TMPDIR=/var/tmp PYTHONPATH="$PYROOT${R28_DEPS:+:$R28_DEPS}" \
+    timeout -k 2 15 "$R28_PROFILER" --pmc OccupancyPercent MeanOccupancyPerCU --kernel-trace -d "$TRIAL" -f csv -- \
+    "$PY" -c 'import mlx.core as mx; a=mx.array([[1.0]*16 for _ in range(16)], dtype=mx.float32); mx.eval(mx.matmul(a,a))'
+) >"$OUT/logs/zero-work.log" 2>&1
+trial_rc=$?
+trial_count=$(find "$TRIAL" -type f -size +0c | wc -l)
+log "R28-ZERO-WORK-TRIAL-DONE rc=$trial_rc artifact_count=$trial_count"
+if [ "$trial_rc" -ne 0 ] || [ "$trial_count" -eq 0 ]; then log "R28-ZERO-WORK-TRIAL-FAIL"; exit 2; fi
 if [ "${R28_REUSE_WHEEL:-0}" = "1" ]; then
   TARGET_SO=$R28_TARGET/mlx/lib/libmlx.so
   if [ ! -f "$TARGET_SO" ]; then log "R28-BUILD-FAIL missing_reused_target_so"; exit 2; fi

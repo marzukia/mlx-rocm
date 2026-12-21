@@ -245,9 +245,13 @@ __global__ void __launch_bounds__(128, 4)
   const bool r28_print = r28_write && (tid == 0);
   float* r28_dbg = r28_write ? const_cast<float*>(params.dbg) +
       block_linear * R28_DEBUG_STRIDE : nullptr;
+  uint64_t r28_initial = 0;
   uint64_t r28_last = 0;
   int r28_previous = 0;
-  if (r28_print && tid == 0) r28_last = clock64();
+  if (r28_print && tid == 0) {
+    r28_initial = clock64();
+    r28_last = r28_initial;
+  }
   auto r28_mark = [&](int next_phase) {
     if (!r28_write || !r28_print || tid != 0) return;
     const uint64_t stamp_begin = clock64();
@@ -259,6 +263,9 @@ __global__ void __launch_bounds__(128, 4)
     const int cost_phase = next_phase < 4 ? next_phase : 3;
     const_cast<float*>(r28_dbg)[260 + cost_phase] +=
         (float)(now - stamp_begin);
+    if (next_phase == 4 && r28_initial != 0) {
+      r28_dbg[264] += (float)(now - r28_initial);
+    }
     r28_last = next_phase == 4 ? 0 : now;
     r28_previous = next_phase;
   };
@@ -846,10 +853,10 @@ __global__ void __launch_bounds__(128, 4)
   pend(9);
   r28_mark(4);
   if (r28_print && tid == 0) {
-    printf("R28PHASE D=%d qL=%d kL=%d phases=%f %f %f %f costs=%f %f %f %f\n",
+    printf("R28PHASE D=%d qL=%d kL=%d kv_tile_staging_cycles=%f matrix_accumulation_cycles=%f softmax_rescale_cycles=%f output_store_cycles=%f cost_kv_tile_staging_cycles=%f cost_matrix_accumulation_cycles=%f cost_softmax_rescale_cycles=%f cost_output_store_cycles=%f span_cycles=%f\n",
            D, params.qL, params.kL,
            r28_dbg[256], r28_dbg[257], r28_dbg[258], r28_dbg[259],
-           r28_dbg[260], r28_dbg[261], r28_dbg[262], r28_dbg[263]);
+           r28_dbg[260], r28_dbg[261], r28_dbg[262], r28_dbg[263], r28_dbg[264]);
   }
   if (prof_print) {
     printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
@@ -1161,9 +1168,9 @@ void sdpa_flash_wmma(
       static bool r28_instrument_printed = false;
       if (!r28_instrument_printed) {
         std::fprintf(stderr,
-                     "[r28-instrument] enabled=1 zero_status=%d device_status=%d clock_status=%d clock_rate_khz=%d\n",
+                     "[r28-instrument] enabled=1 zero_status=%d device_status=%d clock_status=%d clock_rate_khz=%d workgroups=%zu launches_per_rep=31\n",
                      (int)zero_status, (int)device_status, (int)clock_status,
-                     clock_rate_khz);
+                     clock_rate_khz, workgroups);
         r28_instrument_printed = true;
       }
     }
