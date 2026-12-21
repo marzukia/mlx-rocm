@@ -23,5 +23,5 @@ PHASE_SYNCHRONIZATION_AND_PROFILER=POPULATION=default unprofiled pinned route; d
 SYNCHRONIZATION=UNPRICED.
 SMEM_ABI=UNPRICED.
 MATRIX_CONTEXT=POPULATION=R40o corrected median class table; median-basis gap=4.304190 ms; this is not an attention member and is below the 16.191292 ms remaining target.
-CONCLUSION=NO_OTHER_MEMBER_HAS_A_BANKED_PREFILL_BASIS_CEILING_ABOVE_REMAINING; FAMILY_STATUS=PRICED_AND_EXHAUSTED_ON_THE_CORRECT_BASIS; VALID_COMBINED_CEILING=None; OPERATOR_GATE=NOT_RUN; no 80 percent clearance is claimed.
+CONCLUSION=NO_OTHER_MEMBER_HAS_A_BANKED_PREFILL_BASIS_CEILING_ABOVE_REMAINING; FAMILY_STATUS=ONE_SURVIVING_UNBUILT_MEMBER; OTHER_MEMBERS=PRICED_SHORT_OR_EVIDENCED_DEAD; SURVIVING_MEMBER=FRAGMENT_STRUCTURE_UNBUILT_AND_UNREFUTED; VALID_COMBINED_CEILING=None; OPERATOR_GATE=NOT_RUN; no 80 percent clearance is claimed.
 SOURCES=evidence/p13-1218/r22-fragment-read/price.json; evidence/p13-1218/r23-r22-ruling/ruling.md; evidence/p13-1218/r40r-paired-2x2/PROVENANCE.md; evidence/p13-1218/r40s-attention-mechanism/analysis.json; evidence/p13-1218/r40t-retile-gate/terminal.md; evidence/p13-1218/r40u-stack-overlap/analysis.json; evidence/p13-1218/r153-attention/r153-analysis.json; evidence/p13-1218/r87-attempt1/kernel-table.json; evidence/p13-1218/copes-4171/corrections.json.
