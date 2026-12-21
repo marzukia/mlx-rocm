@@ -178,7 +178,7 @@ __global__ void __launch_bounds__(128, 4)
   // scratch buffer. The online-softmax state stays in per-lane registers.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
-  constexpr int Q_CHUNKS = RETILE_LAYOUT ? N_DCHUNKS : 1;
+  constexpr int Q_CHUNKS = (BLOCK_DW == 64) ? N_DCHUNKS : 1;
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
   constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
   constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
@@ -237,7 +237,7 @@ __global__ void __launch_bounds__(128, 4)
     const int d0 = dc * DW;
     const int dwid = min(DW, D - d0);
     load_tile<T, Q_PAD>(
-        Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+        Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
         params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
   }
   // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
@@ -296,7 +296,7 @@ __global__ void __launch_bounds__(128, 4)
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
           rocwmma::load_matrix_sync(
-              q_frag, Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0) +
+              q_frag, Q_sh + ((BLOCK_DW == 64) ? dc * BLOCK_M * Q_PAD : 0) +
                   wave * WT * Q_PAD + d * WT, Q_PAD);
 
           for (int n = 0; n < N_TILES; n++) {
@@ -632,6 +632,12 @@ int sdpa_flash_wmma_smem(int D, int BM, int BN, int DW_MAX) {
 
 int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
 
+int sdpa_flash_wmma_smem_r159(int D, int BM, int BN, int DW_MAX) {
+  const int DW = (D < DW_MAX) ? D : DW_MAX;
+  const int N_DCHUNKS = (D + DW - 1) / DW;
+  return (BM * DW * N_DCHUNKS + BN * DW) * (int)sizeof(uint16_t);
+}
+
 int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
   const int DW = (D < DW_MAX) ? D : DW_MAX;
   const int N_DCHUNKS = (D + DW - 1) / DW;
@@ -703,7 +709,8 @@ void sdpa_flash_wmma(
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
-                    : sdpa_flash_wmma_smem(D, BM, BN, dw_max);
+                    : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, BN, dw_max)
+                            : sdpa_flash_wmma_smem(D, BM, BN, dw_max));
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : grid_bn;
   const int kv_pad = retile ? DW + 4 : DW;
@@ -801,6 +808,18 @@ void sdpa_flash_wmma(
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
+  auto launch_r159 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+  };
+
   auto launch_retile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
@@ -818,6 +837,12 @@ void sdpa_flash_wmma(
       if (D == 64)  launch_retile(tt, ct, std::integral_constant<int, 64>());
       else if (D == 128) launch_retile(tt, ct, std::integral_constant<int, 128>());
       else if (D == 256) launch_retile(tt, ct, std::integral_constant<int, 256>());
+      return;
+    }
+    if (r159) {
+      if (D == 64)  launch_r159(tt, ct, std::integral_constant<int, 64>());
+      else if (D == 128) launch_r159(tt, ct, std::integral_constant<int, 128>());
+      else if (D == 256) launch_r159(tt, ct, std::integral_constant<int, 256>());
       return;
     }
     if (D == 64)  launch(tt, ct, std::integral_constant<int, 64>());
