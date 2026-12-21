@@ -1,0 +1,264 @@
+{
+  "caveats": [
+    "This is a file read, not a new GPU measurement or a device-side phase partition.",
+    "The <=1 ms and >1 ms partition follows the card's gap-census boundary; long-gap mass is not silently counted as host dispatch work.",
+    "Small-op attribution uses the following kernel class; it does not prove which host call site issued the launch.",
+    "No anchor percentage, build, PR, merge, or attempt 4 is claimed."
+  ],
+  "method": "Positive adjacent inter-row idle is partitioned at the card's named >1 ms census boundary. Gaps <=1 ms are labelled dispatch-attributable idle; gaps >1 ms are reported separately as long-gap mass. Each gap is attributed to the following kernel's class for the small-op breakdown. Raw rep edge idle is kept outside both partitions.",
+  "provenance": {
+    "join": "raw rep start/end timestamps, matching r25_structural_read.py",
+    "raw": "evidence/p13-1218/r6-steady/raw/phi4-mini-unprofiled.json",
+    "source_head": "4dcfe616a825f284390d59f0a571ffb9281fb2ca",
+    "trace": "evidence/p13-1218/r6-steady/traces/arm/node-a/2317751_kernel_trace.csv",
+    "wheel_md5": "32c6a54a519db2284e904e3bfd73d6d8"
+  },
+  "reps": [
+    {
+      "all_dispatch_idle_by_next_class_ms": {
+        "attention": 0.353482,
+        "dense_gemm": 0.471804,
+        "dequant": 0.00988,
+        "matvec": 0.839406,
+        "other": 6.641252
+      },
+      "dispatch_attributable_idle_ms_le_1ms": 8.315824,
+      "edge_idle_ms": 0.600098,
+      "idle_attributable_to_small_op_classes_ms": 7.490538,
+      "inter_kernel_idle_mass_ms": 15.520357,
+      "kernel_sum_ms": 129.772325,
+      "long_gap_census": {
+        "count": 2,
+        "mass_ms": 7.204533
+      },
+      "negative_gap_count": 0,
+      "pre_registered_branch": "BUILD_CANDIDATE",
+      "raw_wall_minus_kernel_ms": 16.120455,
+      "raw_window": {
+        "duration_ms": 145.89278,
+        "end_ns": 1559571968905354,
+        "start_ns": 1559571823012574
+      },
+      "reconciliation_error_ms": 0.0,
+      "reconciliation_pass": true,
+      "rep": 1,
+      "small_op_dispatch_idle_by_next_class_ms": {
+        "dequant": 0.00988,
+        "matvec": 0.839406,
+        "other": 6.641252
+      },
+      "trace_rows": 1887,
+      "trace_window": {
+        "duration_ms": 145.292682,
+        "end_ns": 1559571968369250,
+        "start_ns": 1559571823076568
+      }
+    },
+    {
+      "all_dispatch_idle_by_next_class_ms": {
+        "attention": 0.428795,
+        "dense_gemm": 0.451682,
+        "dequant": 0.00992,
+        "matvec": 0.830482,
+        "other": 6.71706
+      },
+      "dispatch_attributable_idle_ms_le_1ms": 8.437939,
+      "edge_idle_ms": 0.640353,
+      "idle_attributable_to_small_op_classes_ms": 7.557462,
+      "inter_kernel_idle_mass_ms": 17.096739,
+      "kernel_sum_ms": 130.412401,
+      "long_gap_census": {
+        "count": 3,
+        "mass_ms": 8.6588
+      },
+      "negative_gap_count": 0,
+      "pre_registered_branch": "BUILD_CANDIDATE",
+      "raw_wall_minus_kernel_ms": 17.737092,
+      "raw_window": {
+        "duration_ms": 148.149493,
+        "end_ns": 1559572117121183,
+        "start_ns": 1559571968971690
+      },
+      "reconciliation_error_ms": 0.0,
+      "reconciliation_pass": true,
+      "rep": 2,
+      "small_op_dispatch_idle_by_next_class_ms": {
+        "dequant": 0.00992,
+        "matvec": 0.830482,
+        "other": 6.71706
+      },
+      "trace_rows": 1888,
+      "trace_window": {
+        "duration_ms": 147.50914,
+        "end_ns": 1559572116614984,
+        "start_ns": 1559571969105844
+      }
+    },
+    {
+      "all_dispatch_idle_by_next_class_ms": {
+        "attention": 0.348761,
+        "dense_gemm": 0.449075,
+        "dequant": 0.01004,
+        "matvec": 0.829721,
+        "other": 6.526902
+      },
+      "dispatch_attributable_idle_ms_le_1ms": 8.164499,
+      "edge_idle_ms": 0.735454,
+      "idle_attributable_to_small_op_classes_ms": 7.366663,
+      "inter_kernel_idle_mass_ms": 20.152435,
+      "kernel_sum_ms": 130.680457,
+      "long_gap_census": {
+        "count": 3,
+        "mass_ms": 11.987936
+      },
+      "negative_gap_count": 0,
+      "pre_registered_branch": "BUILD_CANDIDATE",
+      "raw_wall_minus_kernel_ms": 20.887889,
+      "raw_window": {
+        "duration_ms": 151.568346,
+        "end_ns": 1559572268738391,
+        "start_ns": 1559572117170045
+      },
+      "reconciliation_error_ms": 0.0,
+      "reconciliation_pass": true,
+      "rep": 3,
+      "small_op_dispatch_idle_by_next_class_ms": {
+        "dequant": 0.01004,
+        "matvec": 0.829721,
+        "other": 6.526902
+      },
+      "trace_rows": 1894,
+      "trace_window": {
+        "duration_ms": 150.832892,
+        "end_ns": 1559572268122449,
+        "start_ns": 1559572117289557
+      }
+    },
+    {
+      "all_dispatch_idle_by_next_class_ms": {
+        "attention": 0.420326,
+        "dense_gemm": 0.451493,
+        "dequant": 0.01008,
+        "matvec": 0.819332,
+        "other": 6.884962
+      },
+      "dispatch_attributable_idle_ms_le_1ms": 8.586193,
+      "edge_idle_ms": 0.576058,
+      "idle_attributable_to_small_op_classes_ms": 7.714373999999999,
+      "inter_kernel_idle_mass_ms": 21.947852,
+      "kernel_sum_ms": 131.171002,
+      "long_gap_census": {
+        "count": 3,
+        "mass_ms": 13.361659
+      },
+      "negative_gap_count": 0,
+      "pre_registered_branch": "BUILD_CANDIDATE",
+      "raw_wall_minus_kernel_ms": 22.52391,
+      "raw_window": {
+        "duration_ms": 153.694912,
+        "end_ns": 1559572422479982,
+        "start_ns": 1559572268785070
+      },
+      "reconciliation_error_ms": 0.0,
+      "reconciliation_pass": true,
+      "rep": 4,
+      "small_op_dispatch_idle_by_next_class_ms": {
+        "dequant": 0.01008,
+        "matvec": 0.819332,
+        "other": 6.884962
+      },
+      "trace_rows": 1888,
+      "trace_window": {
+        "duration_ms": 153.118854,
+        "end_ns": 1559572422028427,
+        "start_ns": 1559572268909573
+      }
+    },
+    {
+      "all_dispatch_idle_by_next_class_ms": {
+        "attention": 0.346362,
+        "dense_gemm": 0.450886,
+        "dequant": 0.01,
+        "matvec": 0.820644,
+        "other": 6.312615
+      },
+      "dispatch_attributable_idle_ms_le_1ms": 7.940507,
+      "edge_idle_ms": 0.664619,
+      "idle_attributable_to_small_op_classes_ms": 7.1432590000000005,
+      "inter_kernel_idle_mass_ms": 21.543382,
+      "kernel_sum_ms": 131.582172,
+      "long_gap_census": {
+        "count": 4,
+        "mass_ms": 13.602875
+      },
+      "negative_gap_count": 0,
+      "pre_registered_branch": "UNPRICED_BELOW_BUILD_BAND",
+      "raw_wall_minus_kernel_ms": 22.208001,
+      "raw_window": {
+        "duration_ms": 153.790173,
+        "end_ns": 1559572576315631,
+        "start_ns": 1559572422525458
+      },
+      "reconciliation_error_ms": 0.0,
+      "reconciliation_pass": true,
+      "rep": 5,
+      "small_op_dispatch_idle_by_next_class_ms": {
+        "dequant": 0.01,
+        "matvec": 0.820644,
+        "other": 6.312615
+      },
+      "trace_rows": 1894,
+      "trace_window": {
+        "duration_ms": 153.125554,
+        "end_ns": 1559572575752404,
+        "start_ns": 1559572422626850
+      }
+    }
+  ],
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R29_LAUNCH_ATTRIBUTABLE_READ",
+  "summary": {
+    "all_reconciliation_pass": true,
+    "decision_basis": "Per-rep branches are reported; no median or mean is used to choose a verdict.",
+    "dispatch_attributable_idle_range_ms": [
+      7.940507,
+      8.586193
+    ],
+    "long_gap_mass_range_ms": [
+      7.204533,
+      13.602875
+    ],
+    "per_rep_branches": [
+      {
+        "branch": "BUILD_CANDIDATE",
+        "rep": 1
+      },
+      {
+        "branch": "BUILD_CANDIDATE",
+        "rep": 2
+      },
+      {
+        "branch": "BUILD_CANDIDATE",
+        "rep": 3
+      },
+      {
+        "branch": "BUILD_CANDIDATE",
+        "rep": 4
+      },
+      {
+        "branch": "UNPRICED_BELOW_BUILD_BAND",
+        "rep": 5
+      }
+    ],
+    "r26_closure": "REOPENED_UNPRICED",
+    "r28_attempt_4": "FROZEN_PENDING_CLOUDY_R29_RULING",
+    "steady_reps": 5
+  },
+  "thresholds": {
+    "build_candidate_ms": [
+      8.0,
+      13.567605247713672
+    ],
+    "long_gap_ns": 1000000,
+    "priced_short_max_ms": 3.7
+  }
+}
