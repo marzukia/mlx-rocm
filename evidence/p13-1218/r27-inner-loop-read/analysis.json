@@ -1,0 +1,102 @@
+{
+  "caveats": [
+    "Bandwidth-equivalent prices use R15's Cloudy-supplied 1.79 TB/s and workgroup/chunk/layer inputs; they are not new kernel measurements.",
+    "Prior built negatives are context and do not close a new R27 member.",
+    "No speed sentence, anchor percentage, build, PR, merge, or new GPU run is claimed."
+  ],
+  "class_ceiling": {
+    "current_build_range_ms": [
+      18.275149,
+      19.055149
+    ],
+    "gate_need_ms": 17.8,
+    "label": "CEILING_CONTEXT_FULL_CLOSURE_NOT_SAVING",
+    "member_bar_ms": 8.0,
+    "read_input_deficit_ms": 18.057157000000004
+  },
+  "closure_rule": "NO_MEMBER_CLOSES_UNBUILT",
+  "members": [
+    {
+      "closure": "UNBUILT_NO_MEMBER_CLOSES_UNBUILT",
+      "component_prices_ms": {
+        "global_v_prefetch": 1.709588937653631,
+        "one_dw_slice": 0.8547944688268155
+      },
+      "discriminating_prediction": "A global V double buffer can hide no more than 1.710 ms of V round-trip traffic; the full S+V+K member remains below 8 ms before occupancy cost.",
+      "id": "a-kv-lds-staging",
+      "measured_candidate": null,
+      "member": "How K/V tiles reach LDS/registers: packed read versus full-width staging",
+      "price_basis": "R15 full S+V+K bandwidth-equivalent traffic; global V prefetch and one-DW components are also printed",
+      "price_ms": 6.838355750614524,
+      "source": "evidence/p13-1218/r15-memory-read/read.md",
+      "status": "PRICED_SHORT_UNBUILT"
+    },
+    {
+      "closure": "UNBUILT_NO_MEMBER_CLOSES_UNBUILT",
+      "discriminating_prediction": "At frozen 16384 B LDS and 4 blocks/CU, BM=128 halves workgroups from 384 to 192; linear scaling predicts 13.860 ms while output pins must remain exact.",
+      "id": "b-accumulation-fragment",
+      "measured_candidate": null,
+      "member": "Accumulation form and fragment count at frozen 16384 B LDS and 4 blocks/CU",
+      "price_basis": "R16 BM=128 linear block-scaling ceiling; reference-rate parity is context only",
+      "price_ms": 13.86,
+      "reference_parity_ms": 18.275149,
+      "source": "evidence/p13-1218/r16-parallel-decomposition/r16_price.json",
+      "status": "BUILD_CANDIDATE_UNBUILT"
+    },
+    {
+      "closure": "UNBUILT_NO_MEMBER_CLOSES_UNBUILT",
+      "component_prices_ms": {
+        "combine_read_final_write": 0.544897287150838,
+        "split_combine_with_partial_writes": 0.9808363977653631
+      },
+      "discriminating_prediction": "A split-key combine with two partial O/meta states costs 0.980836398 ms; the full S+V+K barrier traffic is 6.838 ms, so rescale alone is PRICED_SHORT.",
+      "id": "c-online-softmax-rescale",
+      "measured_candidate": null,
+      "member": "Online-softmax rescale pass and its named barrier class",
+      "price_basis": "R15 full S+V+K barrier-traffic ceiling; R19 split combine component is printed separately",
+      "price_ms": 6.838355750614524,
+      "source": "evidence/p13-1218/r15-memory-read/read.md and evidence/p13-1218/r19-split-key-read/r19_price.json",
+      "status": "PRICED_SHORT_UNBUILT"
+    },
+    {
+      "closure": "UNBUILT_NO_MEMBER_CLOSES_UNBUILT",
+      "component_prices_ms": {
+        "final_normalized_write": 0.544897287150838,
+        "split_combine_with_partial_writes": 0.9808363977653631
+      },
+      "discriminating_prediction": "Full-tile S_global traffic is 4.274 ms bandwidth-equivalent and the final normalized write is 0.544897287 ms, so output-width reduction is PRICED_SHORT.",
+      "id": "d-output-store-width",
+      "measured_candidate": null,
+      "member": "Output store width and its traffic",
+      "price_basis": "R15 full-tile S_global traffic ceiling; R19 final normalized write is context",
+      "price_ms": 4.273972344134078,
+      "source": "evidence/p13-1218/r15-memory-read/read.md and evidence/p13-1218/r19-split-key-read/r19_price.json",
+      "status": "PRICED_SHORT_UNBUILT"
+    },
+    {
+      "closure": "UNBUILT_NO_MEMBER_CLOSES_UNBUILT",
+      "discriminating_prediction": "Split=2 persistent workgroups price 12.879163602 ms; prior split walls of 1.319705 and 1.912061 ms are measured negative context, not closure.",
+      "id": "e-wave-scheduling-persistent",
+      "measured_candidate": null,
+      "member": "Wave scheduling and persistent-workgroup form",
+      "price_basis": "R19 split=2 priced saving; prior R18/R20b measured walls are negative context, not closure",
+      "price_ms": 12.879163602234636,
+      "prior_measured_context_ms": {
+        "r18_median_paired_saving": -2.1617149468511343,
+        "r20b_split2_wall": 1.319705042988062,
+        "r20b_split4_wall": 1.9120610086247325
+      },
+      "source": "evidence/p13-1218/r19-split-key-read/r19_price.json and evidence/p13-1218/r20b-card/RESULTS.md",
+      "status": "BUILD_CANDIDATE_UNBUILT"
+    }
+  ],
+  "provenance": {
+    "r15": "evidence/p13-1218/r15-memory-read/read.md",
+    "r16": "evidence/p13-1218/r16-parallel-decomposition/r16_price.json",
+    "r18": "evidence/p13-1218/r18-card/wall/paired-wall-analysis.json",
+    "r19": "evidence/p13-1218/r19-split-key-read/r19_price.json",
+    "r20b": "evidence/p13-1218/r20b-card/RESULTS.md",
+    "r25": "evidence/p13-1218/r25-structural-read/analysis.json"
+  },
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R27_INNER_LOOP_FAMILY_PRICED"
+}

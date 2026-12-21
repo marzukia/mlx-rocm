@@ -2,7 +2,7 @@
   "caveats": [
     "Attention FLOPs are the banked R16 normalized-work input, not a new trace FLOP count.",
     "Matvec, dequant, and other classes have no banked FLOP input and remain NOT_PRICED.",
-    "The R22 route price is a measured-route ceiling, not a measured candidate saving.",
+    "The R22 route multiplication is an identity, not a ceiling; the two-launch reference-shaped form is withdrawn for inner-loop re-arguing.",
     "The K assignment for the two N=3072 routes is inferred from the two measured duration clusters; aggregate dense FLOPs does not depend on that assignment.",
     "No anchor percentage, build, PR, merge, or new GPU run is claimed."
   ],
@@ -18,19 +18,49 @@
     "wheel_md5": "32c6a54a519db2284e904e3bfd73d6d8"
   },
   "r22_reprice": {
-    "build_proposal": "PENDING_CLOUDY",
+    "build_proposal": "WITHDRAWN_REARGUE_INNER_LOOP",
+    "ceiling_context": "CEILING_CONTEXT_FULL_CLOSURE_NOT_SAVING",
+    "cross_build_agreement": [
+      {
+        "regime": "R6 steady read",
+        "wheel": "32c6a54a",
+        "wmma_ms": 27.502008000000004
+      },
+      {
+        "regime": "R16/R19 context",
+        "wheel": "current-build class rows",
+        "wmma_ms_range": [
+          27.72,
+          28.5
+        ]
+      }
+    ],
+    "cross_build_agreement_percent_range": [
+      0.79,
+      3.63
+    ],
+    "current_build_deficit_range_ms": [
+      18.275149,
+      19.055149
+    ],
+    "gate_need_ms": 17.8,
+    "identity_not_ceiling": "launch_reduction x (wmma_total / wmma_launches) = wmma_total; it is not a ceiling",
     "launch_reduction": 31,
     "measured_candidate": null,
     "prior_class_average_ceiling_ms_struck": 9.300001239999999,
+    "read_input_deficit_ms": 18.057157000000004,
     "reference_route_crosscheck": {
       "launch_reduction_times_reference_per_launch_ms": 4.574849703125,
+      "per_launch_ratio_our_over_reference": 6.011565359450795,
       "reference_attention_ms": 9.444851,
       "reference_launches": 64,
       "reference_per_launch_ms": 0.147575796875,
+      "reference_uses_more_launches": true,
       "status": "CROSS_IMPLEMENTATION_CONTEXT_ONLY"
     },
     "route": "measured WMMA prefill route",
     "route_price_ms": 27.502008000000004,
+    "status": "WEAKENED_IDENTITY_NOT_CEILING",
     "wmma_launches": 31,
     "wmma_median_ms": 27.502008000000004,
     "wmma_per_launch_ms": 0.8871615483870969
@@ -410,18 +440,29 @@
       "normalized_work_tflops": 0.363606822912,
       "tflops_per_s_median": 12.768378408866564
     },
+    "attention_class_reconciliation": {
+      "duration_ms": 28.477134000000007,
+      "excluded_logsumexp_duration_ms": 0.25864200000000004,
+      "excluded_logsumexp_launches": 2,
+      "formula": "31 WMMA + 64 decode = 95 launches; 27.502008 + 0.975126 = 28.477134 ms",
+      "launches": 95,
+      "not_97_launches_or_28_736_ms": true
+    },
     "attention_routes": {
       "decode": {
+        "class_membership": "IN_ATTENTION_CLASS",
         "duration_ms": 0.9751259999999998,
         "launches": 64,
         "per_launch_ms": 0.015236343749999997
       },
       "logsumexp": {
+        "class_membership": "OUTSIDE_ATTENTION_CLASS",
         "duration_ms": 0.25864200000000004,
         "launches": 2,
         "per_launch_ms": 0.12932100000000002
       },
       "wmma": {
+        "class_membership": "IN_ATTENTION_CLASS",
         "duration_ms": 27.502008000000004,
         "launches": 31,
         "per_launch_ms": 0.8871615483870969

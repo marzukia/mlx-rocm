@@ -159,8 +159,17 @@ def main():
             "launches": route_metric(route, "launches"),
             "duration_ms": route_metric(route, "duration_ms"),
             "per_launch_ms": route_metric(route, "duration_ms") / route_metric(route, "launches"),
+            "class_membership": "OUTSIDE_ATTENTION_CLASS" if route == "logsumexp" else "IN_ATTENTION_CLASS",
         }
         for route in ("wmma", "decode", "logsumexp")
+    }
+    summary["attention_class_reconciliation"] = {
+        "launches": 95,
+        "duration_ms": summary["attention"]["duration_ms"],
+        "formula": "31 WMMA + 64 decode = 95 launches; 27.502008 + 0.975126 = 28.477134 ms",
+        "excluded_logsumexp_launches": 2,
+        "excluded_logsumexp_duration_ms": summary["attention_routes"]["logsumexp"]["duration_ms"],
+        "not_97_launches_or_28_736_ms": True,
     }
     wmma = summary["attention_routes"]["wmma"]
     r22_inputs = json.loads((REPO / "evidence/p13-1218/r22-fragment-read/price.json").read_text())
@@ -192,20 +201,33 @@ def main():
             "wmma_launches": wmma["launches"],
             "wmma_per_launch_ms": wmma["per_launch_ms"],
             "route_price_ms": r22_price,
+            "identity_not_ceiling": "launch_reduction x (wmma_total / wmma_launches) = wmma_total; it is not a ceiling",
             "reference_route_crosscheck": {
                 "reference_attention_ms": reference["attention_ms"],
                 "reference_launches": reference["attention_launches"],
                 "reference_per_launch_ms": reference_per_launch,
                 "launch_reduction_times_reference_per_launch_ms": launch_reduction * reference_per_launch,
+                "per_launch_ratio_our_over_reference": wmma["per_launch_ms"] / reference_per_launch,
+                "reference_uses_more_launches": reference["attention_launches"] > wmma["launches"],
                 "status": "CROSS_IMPLEMENTATION_CONTEXT_ONLY",
             },
+            "read_input_deficit_ms": wmma["duration_ms"] - reference["attention_ms"],
+            "current_build_deficit_range_ms": [18.275149, 19.055149],
+            "gate_need_ms": 17.80,
+            "ceiling_context": "CEILING_CONTEXT_FULL_CLOSURE_NOT_SAVING",
+            "cross_build_agreement": [
+                {"wheel": "32c6a54a", "regime": "R6 steady read", "wmma_ms": wmma["duration_ms"]},
+                {"wheel": "current-build class rows", "regime": "R16/R19 context", "wmma_ms_range": [27.72, 28.50]},
+            ],
+            "cross_build_agreement_percent_range": [0.79, 3.63],
             "measured_candidate": None,
-            "build_proposal": "PENDING_CLOUDY",
+            "build_proposal": "WITHDRAWN_REARGUE_INNER_LOOP",
+            "status": "WEAKENED_IDENTITY_NOT_CEILING",
         },
         "caveats": [
             "Attention FLOPs are the banked R16 normalized-work input, not a new trace FLOP count.",
             "Matvec, dequant, and other classes have no banked FLOP input and remain NOT_PRICED.",
-            "The R22 route price is a measured-route ceiling, not a measured candidate saving.",
+            "The R22 route multiplication is an identity, not a ceiling; the two-launch reference-shaped form is withdrawn for inner-loop re-arguing.",
             "The K assignment for the two N=3072 routes is inferred from the two measured duration clusters; aggregate dense FLOPs does not depend on that assignment.",
             "No anchor percentage, build, PR, merge, or new GPU run is claimed.",
         ],
@@ -231,18 +253,27 @@ def main():
     lines += ["", "DENSE ROUTES:", ""]
     for name, item in summary["dense_gemm"]["routes"].items():
         lines.append(f"- {name}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; flops={item['flops']:.0f}; tflops_per_s={item['tflops_per_s']:.9f}.")
-    lines += ["", "ATTENTION ROUTES:", ""]
+    lines += ["", "ATTENTION ROUTE DETAIL: logsumexp is OUTSIDE_ATTENTION_CLASS.", ""]
     for route, item in summary["attention_routes"].items():
-        lines.append(f"- {route}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; per_launch_ms={item['per_launch_ms']:.9f}.")
+        lines.append(f"- {route}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; per_launch_ms={item['per_launch_ms']:.9f}; membership={item['class_membership']}.")
+    lines += [
+        "",
+        "CLASS RECONCILIATION: 31 WMMA + 64 decode = 95 launches; 27.502008 + 0.975126 = 28.477134 ms. The 2 logsumexp rows and 0.258642 ms are excluded. Do not price 97 launches or 28.736 ms as the attention class.",
+    ]
     lines += [
         "",
         "R22 RE-PRICE: the prior 9.30000124 ms class-average ceiling stays STRUCK. The measured WMMA route has median duration "
         f"{wmma['duration_ms']:.9f} ms over {wmma['launches']} launches, so per-launch cost is {wmma['per_launch_ms']:.9f} ms. "
-        f"The original launch reduction of {launch_reduction} gives a route price of {r22_price:.9f} ms. This is a measured-route ceiling, not a measured candidate saving; build_proposal=PENDING_CLOUDY.",
+        f"The original launch reduction of {launch_reduction} gives {r22_price:.9f} ms, but this is an IDENTITY (N x total/N = total), not a ceiling. "
+        "The reference uses 64 launches versus our 31, so the deficit is per-launch DURATION, not launch count. The two-launch reference-shaped form is WEAKENED; build_proposal=WITHDRAWN_REARGUE_INNER_LOOP.",
         "",
         f"REFERENCE CROSS-CHECK: {reference['attention_ms']:.9f} ms over {reference['attention_launches']} reference launches gives {reference_per_launch:.9f} ms/launch; launch reduction times that value is {launch_reduction * reference_per_launch:.9f} ms. Cross-implementation context only.",
         "",
         "STRUCTURAL READ: attention runs at about 13 TFLOP/s while the same-pass dense GEMM class runs at about 93 TFLOP/s, consistent with Cloudy's approximate 95 TFLOP/s framing. The attention class is therefore the structural target. The DEVICE-side small-op cost remains UNPRICED; this read does not close it.",
+        "",
+        f"CLOUDY R25 RULING: ACCEPTED as the lane's structural target. The read-input attention deficit is {wmma['duration_ms'] - reference['attention_ms']:.9f} ms; the current-build range is 18.275149-19.055149 ms. All exceed the 17.80 ms gate need and are labelled CEILING/context, never a saving. The per-launch ratio is {wmma['per_launch_ms'] / reference_per_launch:.6f}x.",
+        "",
+        "BANK CORRECTION: Cloudy corrected the read-input deficit from 18.057149 ms to 18.057157 ms. Use 18.057157 wherever the read-input figure appears; the current-build range is unchanged.",
         "",
         "CAVEATS: attention FLOPs are the banked R16 normalized-work input, not a new trace FLOP count. The K assignment for the two N=3072 routes is inferred from the measured duration clusters; aggregate dense FLOPs does not depend on that assignment. Matvec, dequant, and other classes have no banked FLOP input and remain NOT_PRICED. No anchor percentage, build, PR, merge, or new GPU run is claimed.",
         "",
