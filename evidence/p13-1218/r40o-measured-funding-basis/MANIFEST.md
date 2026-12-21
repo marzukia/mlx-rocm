@@ -1,4 +1,6 @@
 # Evidence manifest; md5 checks are in MD5SUMS
-9d799a90a8f93c97ca668db11c0219fc  inventory.html
-c96e7a28d09ff4dc08d6b0ebb811022a  inventory.md
-17a2ecfcbb6d24a1c3f2637a1299c463  analysis.json
+# PRE-ARM-TRACE: MD5SUMS.pre-arm-trace; bank at 29bd852a.
+# POST-ARM-TRACE: MD5SUMS.post-arm-trace and MD5SUMS; current tracked copies.
+b9a0c93a9dbfd70f52fc72c1e85bfc88  inventory.html
+aa55f853c5462bcc8487e1ddad76a1f3  inventory.md
+a3e7e1fe687cd4254740c72d82b79413  analysis.json

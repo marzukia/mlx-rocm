@@ -134,5 +134,16 @@
     "GATE-CHANGELOG.md R40L REFERENCE-EXCESS READ row",
     "GATE-CHANGELOG.md R40L RULED + AMENDMENTS row",
     "evidence/p13-1218/r40l-reference-excess/"
-  ]
+  ],
+  "arm_trace": {
+    "source": "evidence/p13-1218/r153-attention/r153-analysis.json",
+    "json_paths": [
+      "clean_trace.control-prefill.classes[0].gpu_ms_per_pass",
+      "clean_trace.control-prefill.exact[0].gpu_ms_per_pass"
+    ],
+    "class_label": "attention",
+    "arm_label": "PINNED_CONTROL_ARM_NOT_FUSED_UNPACK_CANDIDATE",
+    "value_profiled_gpu_ms_per_pass": 55.309909000000005,
+    "note": "Both occurrences are under clean_trace.control-prefill, the pinned control arm, not the fused-unpack candidate."
+  }
 }

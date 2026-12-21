@@ -5,6 +5,7 @@ STATUS: NO_CARD_FILE_ONLY; R40O_MEASURED_TABLE; R40L_PROJECTION_DERIVED_SUPERSED
 ## Ordered basis and sources
 
 Cloudy's R40o ruling retires the typed candidate constants 33.24 and 19.45 as funding inputs. This table uses measured class tables only. Our side is the R153 control-prefill class table in `evidence/p13-1218/r153-attention/r153-analysis.json`; the reference side is the R146 median table in `evidence/p13-1218/r146-reference/analysis.json`. The frozen reference face remains the banked anchor. Cloudy's 101.779 ms is the rounded display face for this ordered arithmetic, not an anchor change.
+- Arm trace: `evidence/p13-1218/r153-attention/r153-analysis.json` -> `clean_trace.control-prefill.classes[0].gpu_ms_per_pass` and `clean_trace.control-prefill.exact[0].gpu_ms_per_pass`; label=`PINNED_CONTROL_ARM_NOT_FUSED_UNPACK_CANDIDATE`; class=`attention`; value=`55.309909000000005 profiled-GPU-ms/pass`.
 
 ## Measured class reconciliation
 
