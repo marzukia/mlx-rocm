@@ -1,6 +1,6 @@
 # r150b-attention evidence manifest; content-only identifier scrub; self-entries excluded
 
-e11e2ef5f1c165ba8be72716f2e375d4  analysis.json
+f4dff4e1c13bff64678074253bb59e26  analysis.json
 c1f4c513667c6c78ac551509319fb48a  analyze.log
 256e2d03c7ffc44ff853b8feb23ab08e  build/build.env
 4fda7e13d55bfc011f4339b7640a270e  build/candidate-build.log
@@ -13,20 +13,20 @@ d25f9cb6ab58145cd9f43e73baf2b7d5  build/wheel.so.md5
 855aacdf9b36dcaf9abb5be8c4d72179  build/wheel.version
 23a73344f7f84f14529f952465e84b25  command.txt
 4dacf3b57e695959807c6166549ead57  final-status.json
-2c1a76659770295f27167ecf9078eb42  identifier-scan.txt
+b3497ec511a45c5a6d37b60c4d5b1b9d  identifier-scan.txt
 90a0558df49a1e0360ab16be0bba1985  inspect.log
-8879575443e21c25819a9a3d4ed5bc59  logs/candidate.log
-a5b428b96be6c9ccf01208a4a2d77a7e  logs/shipped.log
+87ea7d7c2d1073248f83fe8372d5b11b  logs/candidate.log
+898bf4a2547b01a733d0dbaa8f322050  logs/shipped.log
 f5695c95e80d0dfc201aa4060bb48aed  order.md
 003a5af2e8ce59b5329a4bf0ad8e878e  phi4-prompt.json
 16d22ac3d047de230eaaa2a0a3657b11  raw/candidate/phi4-mini-unprofiled.json
 c7a27f8f644ddf8ec997915e5629f4c5  raw/shipped/phi4-mini-unprofiled.json
 f69a8ed3b5687ba103f989363db5e2f4  reconcile.log
 4f5efe0dce8bfb8dbc31cabfdcbbe332  reconciliation.json
-651f3598b7c506ea74b9ad9240b88e69  results/candidate-analysis.json
+bbf72e452c2b5ef290e656c01fa2faf3  results/candidate-analysis.json
 16d22ac3d047de230eaaa2a0a3657b11  results/candidate.json
 897316929176464ebc9ad085f31e7284  results/candidate.rc
-30c99fa272b258f35e636b55efbf7ab6  results/shipped-analysis.json
+fb93028ee7beb34282f8784f00ec3fb1  results/shipped-analysis.json
 c7a27f8f644ddf8ec997915e5629f4c5  results/shipped.json
 897316929176464ebc9ad085f31e7284  results/shipped.rc
 30cb3f4cbadd2b7b1be1c5c6034f5d1e  scripts/r150-build.sh
@@ -37,8 +37,8 @@ c7a27f8f644ddf8ec997915e5629f4c5  results/shipped.json
 bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
 6074cd4d3ada3db90146500b4b7e6a15  session.env
 591c76a2378d376652e96383b9b909a1  session.log
-54c0e1418727cabfc32423c09bf51e2d  terminal.md
-3812ca847abf072631b1eaedb51a7887  traces/candidate/candidate_agent_info.csv
-4b07eca619c58b6ed30d4930f5c95c3a  traces/candidate/candidate_kernel_trace.csv
-3812ca847abf072631b1eaedb51a7887  traces/shipped/shipped_agent_info.csv
-e23669d071677ca88f76a19484c0cd88  traces/shipped/shipped_kernel_trace.csv
+62be51d0408b8cd867be5e2f56899add  terminal.md
+3812ca847abf072631b1eaedb51a7887  traces/candidate_agent_info.csv
+4b07eca619c58b6ed30d4930f5c95c3a  traces/candidate_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  traces/shipped_agent_info.csv
+e23669d071677ca88f76a19484c0cd88  traces/shipped_kernel_trace.csv

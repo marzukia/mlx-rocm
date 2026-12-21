@@ -3459,7 +3459,7 @@
         }
       ],
       "steady_n": 9,
-      "trace": "<HOME>/r150b-attention/traces/candidate/candidate_kernel_trace.csv",
+      "trace": "<HOME>/r150b-attention/traces/candidate_kernel_trace.csv",
       "valid": true,
       "wheel_md5": "79cca85acd41e3d489c059055713714f"
     },
@@ -6926,7 +6926,7 @@
         }
       ],
       "steady_n": 9,
-      "trace": "<HOME>/r150b-attention/traces/shipped/shipped_kernel_trace.csv",
+      "trace": "<HOME>/r150b-attention/traces/shipped_kernel_trace.csv",
       "valid": true,
       "wheel_md5": "79cca85acd41e3d489c059055713714f"
     }
@@ -7809,10 +7809,12 @@
     ]
   },
   "errors": [],
-  "partition_published": true,
+  "partition_published": false,
   "pre_registered_reads": {
+    "admissible": false,
     "candidate_build_funded": false,
     "evaluation_arm": "candidate",
+    "instrument_finding": true,
     "multiplies_share": 0.2784972181468875,
     "read_a": {
       "candidate_route": "packed-read",
@@ -7829,19 +7831,77 @@
     },
     "read_c": {
       "coverage_gate": "PASS",
-      "instrument_finding": false,
+      "instrument_finding": true,
       "replacement": "sampled in-model timer build",
       "tool_supported": true
     },
+    "reason": "STAGE_RECONCILIATION_OUTSIDE_0.90-1.10",
+    "replacement": "sampled in-model timer build",
     "retarget_owner": "cloudy",
     "softmax_rescale_share": 0.2951968167650399
   },
+  "reconciliation": {
+    "arms": {
+      "candidate": {
+        "all_phase_cycles_per_pass": 100281787.829837,
+        "all_phase_ms_per_pass": 77.54303692809845,
+        "all_phase_reconciliation_ratio": 1.0005277006367328,
+        "arm": "candidate",
+        "calibration_cycles_per_ms": 1293240.3965919337,
+        "calibration_samples": 279,
+        "class_attention_ms_per_pass": 77.502139,
+        "counted_stage_cycles_per_pass": 57531063.488281,
+        "counted_stage_ms_per_pass": 44.485977734605385,
+        "coverage_ratio": 0.9311861250647734,
+        "errors": [],
+        "per_rep_coverage_min": 0.9225110937477948,
+        "probe_overhead_vs_r141_ms": 42.32364699999999,
+        "reconciliation_band": [
+          0.9,
+          1.1
+        ],
+        "reconciliation_ratio": 0.5739967736194401,
+        "reconciliation_status": "FAIL"
+      },
+      "shipped": {
+        "all_phase_cycles_per_pass": 167531893.753464,
+        "all_phase_ms_per_pass": 71.29324472997621,
+        "all_phase_reconciliation_ratio": 1.0310996797326004,
+        "arm": "shipped",
+        "calibration_cycles_per_ms": 2349898.5687633175,
+        "calibration_samples": 279,
+        "class_attention_ms_per_pass": 69.14292200000004,
+        "counted_stage_cycles_per_pass": 104608161.226561,
+        "counted_stage_ms_per_pass": 44.51603257140294,
+        "coverage_ratio": 0.9282772412400315,
+        "errors": [],
+        "per_rep_coverage_min": 0.9236561267888748,
+        "probe_overhead_vs_r141_ms": 33.96443000000003,
+        "reconciliation_band": [
+          0.9,
+          1.1
+        ],
+        "reconciliation_ratio": 0.6438263134352771,
+        "reconciliation_status": "FAIL"
+      }
+    },
+    "control_attention_ms": 35.17849200000001
+  },
+  "retirement": {
+    "attempt": 2,
+    "candidate_build_funded": false,
+    "reason": "STAGE_RECONCILIATION_OUTSIDE_0.90-1.10",
+    "replacement": "sampled in-model timer build",
+    "status": "IN_KERNEL_PHASE_ROUTE_RETIRED",
+    "third_attempt": false
+  },
   "scope": {
-    "build": false,
+    "build": true,
+    "candidate_build": "NONE",
     "merge": "NONE",
     "pr": "NONE",
-    "product_change": "NONE",
+    "product_change": "PROBE_ONLY",
     "vllm": "UNTOUCHED"
   },
-  "status": "PARTITION"
+  "status": "IN_KERNEL_PHASE_ROUTE_RETIRED"
 }
