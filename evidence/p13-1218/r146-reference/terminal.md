@@ -20,4 +20,5 @@ UNTOUCHED kernel=void quantize_q8_1<float>(float const*, void*, long, long, long
 UNTOUCHED_KERNEL_ROWS=25 CONTAMINATED_ROWS=1
 PRE_REGISTERED_GAPS {"attention": {"absolute_gap_ms": 23.795149000000002, "at_or_above_20ms": true, "candidate_scaled_ms": 33.24, "reference_kernel_ms_per_pass": 9.444851000000002, "signed_gap_ms": 23.795149000000002}, "matrix": {"absolute_gap_ms": 22.355215999999984, "at_or_above_20ms": true, "candidate_scaled_ms": 84.45, "reference_kernel_ms_per_pass": 62.09478400000002, "signed_gap_ms": 22.355215999999984}, "other": {"absolute_gap_ms": 4.397365499999999, "at_or_above_20ms": false, "candidate_scaled_ms": 19.45, "reference_kernel_ms_per_pass": 15.0526345, "signed_gap_ms": 4.397365499999999}}
 PRE_REGISTERED_READ larger_absolute_gap_class=attention classes_at_or_above_20ms=['matrix', 'attention'] combination_required=false shortfall_range_ms=24-28 retarget_owner=cloudy
+GATEKEEPER_RANKING absolute_gap_ranking=TIED_ABSOLUTE_MS_NOT_RANKABLE rankable_ratio_ranking={"attention":3.52,"matrix":1.36} larger_absolute_gap_class_is_not_resolved_ranking=true
 SCOPE build=false product_change=NONE vllm=UNTOUCHED pr=NONE merge=NONE.

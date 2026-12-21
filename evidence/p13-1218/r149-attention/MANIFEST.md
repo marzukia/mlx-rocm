@@ -1,0 +1,27 @@
+# r149-attention evidence manifest; content-only identifier scrub; self-entries excluded
+
+294c3e5bac022f530b28b5d81b42b13c  analysis.json
+02de1977b047df266f774bf68dfe1836  command.txt
+dfcf34c61609be61b1e3181200a62aa1  identifier-scan.txt
+e5db869dce65b54e50b64d21af9b547a  logs/candidate.log
+8147b6e8e1f2b959c6ab7311fe1430fd  logs/shipped.log
+07ef78d246b0830e9be879b528dc8610  order.md
+003a5af2e8ce59b5329a4bf0ad8e878e  phi4-prompt.json
+1719277f266ec1b93fe9fd41992fd18f  raw/candidate/phi4-mini-unprofiled.json
+7f09e6bbf2aace3e9007b9ef53e9634d  raw/shipped/phi4-mini-unprofiled.json
+f611a25a233a7864f4319036d2e10a15  results/candidate-analysis.json
+1719277f266ec1b93fe9fd41992fd18f  results/candidate.json
+897316929176464ebc9ad085f31e7284  results/candidate.rc
+58a33609c507e201f616e9d90458f56c  results/shipped-analysis.json
+7f09e6bbf2aace3e9007b9ef53e9634d  results/shipped.json
+897316929176464ebc9ad085f31e7284  results/shipped.rc
+f25daa318897523c93b9715deb6127da  scripts/r149_analyze.py
+38d70873c58678dd7d52b6ecf16ee003  scripts/r149_run.sh
+bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
+56b4291b64ab95d6fae09050fb38c8b8  session.env
+49c5f2852ef3c00978ca67aef38c150c  session.log
+c599877a54dca793fa6b7511c64ee9f1  terminal.md
+3812ca847abf072631b1eaedb51a7887  traces/candidate/candidate_agent_info.csv
+ab1bf007f1d08bc7a0424d2e5c66698c  traces/candidate/candidate_kernel_trace.csv
+3812ca847abf072631b1eaedb51a7887  traces/shipped/shipped_agent_info.csv
+0c60282183f8013744aa11066f599bae  traces/shipped/shipped_kernel_trace.csv

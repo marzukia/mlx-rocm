@@ -1,6 +1,6 @@
 # r146-reference evidence manifest; content-only identifier scrub; self-entries excluded
 
-29f2be0a9b5a5fcf5bfc9d784cb438bb  analysis.json
+e268bd9270f2a35e6aea5a52b3e65aab  analysis.json
 e2dd93720d957d69e73d1feba8de1463  attempt1/command.txt
 ebcf931fa66a1a86b4c1e444d4fd968c  attempt1/identity_prompt.txt
 4e230bb7f18946b8594c0bb253ee7ceb  attempt1/logs/anchor-form-result.log
@@ -43,7 +43,7 @@ b37b8bf07b168cde0e89215e92997063  attempt2/scripts/r146_client.py
 35e45abf44257af782daa0664c88d382  attempt2/scripts/r146_run.sh
 6f7f024ee33d60de26d227e54c0c1629  attempt2/session.env
 1503576f8c4469bdf8faece4eb5bc48a  attempt2/session.log
-29f2be0a9b5a5fcf5bfc9d784cb438bb  attempt3/analysis.json
+e268bd9270f2a35e6aea5a52b3e65aab  attempt3/analysis.json
 17629da232b7efbaafcdbc224156997a  attempt3/command.txt
 ebcf931fa66a1a86b4c1e444d4fd968c  attempt3/identity_prompt.txt
 5941102be8cf9577c86d62d9e4c2078b  attempt3/logs/reference-profiled-a-client.log
@@ -63,7 +63,7 @@ b37b8bf07b168cde0e89215e92997063  attempt3/scripts/r146_client.py
 f1d8a245173dcec379d2b7ef4d5b9d19  attempt3/scripts/r146_run.sh
 2a4566e5672044e8cdfc9c4a840f56dd  attempt3/session.env
 b21bdbf14ec7104de733a874c8cf5933  attempt3/session.log
-fdaa296e92daab37e13d60e297c7a85c  attempt3/terminal.md
+ae1fdfaeae060c07173375cefbcf38b0  attempt3/terminal.md
 3812ca847abf072631b1eaedb51a7887  attempt3/traces/profiled-a/profiled-a_agent_info.csv
 e903547d34ba38b602874d83e27c8a67  attempt3/traces/profiled-a/profiled-a_kernel_trace.csv
 3812ca847abf072631b1eaedb51a7887  attempt3/traces/profiled-b/profiled-b_agent_info.csv
@@ -78,4 +78,4 @@ ed5c63b05bfd8fa092c98999fe693d35  results/profiled-b.json
 8142089246c4f67ec90908705f971cb4  scripts/r146_anchor_form.py
 b37b8bf07b168cde0e89215e92997063  scripts/r146_client.py
 f1d8a245173dcec379d2b7ef4d5b9d19  scripts/r146_run.sh
-fdaa296e92daab37e13d60e297c7a85c  terminal.md
+ae1fdfaeae060c07173375cefbcf38b0  terminal.md

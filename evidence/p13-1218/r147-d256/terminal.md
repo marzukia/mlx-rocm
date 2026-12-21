@@ -13,5 +13,6 @@ OCCUPANCY:
 [wmma-layout] dynamic_smem=27648 local_shared_bytes=27648 per_workgroup_scratch_bytes=4608 global_scratch_bytes=3428352 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=1
 [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=27648 registers=125 shared_size_bytes=0
 PRE_REGISTERED_READ: SECOND_BUILT_NEGATIVE_MEMBER_PARKED; built_negative=true; family_status=PARKED-OPEN.
+RULING_CORRECTION: first_difference_row=1; row_gated=false; wider_head_defect_scale_approx=16; member_status=PARKED-OPEN.
 UNBUILT_MEMBERS: float32-P staging build; GPU re-tile that reproduces shipped summation order.
 SCOPE: build=false product_change=NONE vllm=UNTOUCHED pr=NONE merge=NONE.
