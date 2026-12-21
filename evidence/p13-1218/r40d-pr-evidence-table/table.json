@@ -1,0 +1,404 @@
+{
+  "act_time_caveat": "Expected seconds are banked stamps, not new measurements; identity acts use the same seven-face stamp and are not additive across acts.",
+  "anchor_source": "harness/pins/llama-anchors-9070xt-1209.json",
+  "card_acts": [
+    {
+      "act": "Run two current-build seven-face battery rounds on the existing R40 wheel",
+      "clears": [
+        "llama32-3b",
+        "mistral-7b",
+        "llama31-8b",
+        "gemma-4-e4b",
+        "qwen35-4b",
+        "nemotron-e4b"
+      ],
+      "expected_card_s": 96,
+      "expected_seconds_basis": "2 x 48 s R168b seven-face battery stamp"
+    },
+    {
+      "act": "Run clean-cache paired phi4 current-build arms",
+      "clears": [
+        "phi4-mini"
+      ],
+      "expected_card_s": 30,
+      "expected_seconds_basis": "R40 four-arm stamp 8+7+7+8 s"
+    },
+    {
+      "act": "Operator accepted-pin refresh plus current-build identity review for qwen35-4b",
+      "clears": [
+        "qwen35-4b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Current-build identity and distinctness review for gemma-4-e4b and nemotron-e4b",
+      "clears": [
+        "gemma-4-e4b",
+        "nemotron-e4b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Current-build identity retry for llama32-3b",
+      "clears": [
+        "llama32-3b"
+      ],
+      "expected_card_s": 51,
+      "expected_seconds_basis": "R170 repeat/d seven-face identity stamp"
+    },
+    {
+      "act": "Clean-cache current-build arms for llama31-8b and mistral-7b",
+      "clears": [
+        "llama31-8b",
+        "mistral-7b"
+      ],
+      "expected_card_s": 48,
+      "expected_seconds_basis": "R168b seven-face battery stamp"
+    }
+  ],
+  "current_build": {
+    "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+    "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+    "ruling_commit": "124676de51c45ad0c124835033e8c9065f7bad28",
+    "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+  },
+  "current_rows": [
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "llama32-3b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "all_reps_context_percent_of_frozen_anchor": 65.530045,
+      "all_reps_context_wall_ms": 155.31501558143646,
+      "anchor_prefill_ms": 101.778,
+      "attribution": "CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "cache_state": "CHURNED",
+      "cross_round_medians_ms": [
+        159.80010805651546,
+        150.82992310635746
+      ],
+      "cross_round_scatter_ms": 8.970184950158,
+      "current_percent_of_frozen_anchor": 67.478653,
+      "current_wall_ms": 150.82992310635746,
+      "face": "phi4-mini",
+      "over_200_ms": {
+        "excluded_position": 1,
+        "rep_wall_ms": 262.75150710716844,
+        "steady": true
+      },
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; pooled candidate non-outlier; job_form=identity_run_gen_tokens_1",
+      "pin_status": "PINS_PASS_IN_R40_BANK",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "pooled_non_outlier_n": 5,
+      "raw_reps_per_arm": 3,
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "route_evictions_total": 0,
+      "steady_n": "3/arm raw; pooled non-outlier n=5",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "mistral-7b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "llama31-8b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "gemma-4-e4b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "qwen35-4b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    },
+    {
+      "attribution": "NO_BANK_AT_CURRENT_BUILD",
+      "build_commit": "38c5e1008189c281cd73e9cf6bc14a4d537adb01",
+      "current_percent_of_frozen_anchor": "NO_BANK_AT_CURRENT_BUILD",
+      "current_wall_ms": "NO_BANK_AT_CURRENT_BUILD",
+      "face": "nemotron-e4b",
+      "record_bank_commit": "0d6ffe9e287603506117aef1442e083b1dbd9137",
+      "wheel_so_md5": "13c1b754a0fd6d7f36237f4529912d26"
+    }
+  ],
+  "inherited_rows": [
+    {
+      "accepted_id128_match": true,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 251.293,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "NOT-VERIFIED-AS-DISTINCT",
+      "face": "gemma-4-e4b",
+      "graded_wall_ms": 184.22825215384364,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 1025.9251918178052,
+        "steady": false,
+        "steady_max_wall_ms": 195.81530918367207
+      },
+      "percent_of_frozen_anchor": 136.403074,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "ACCEPTED_STREAM_CLASS_MATCH",
+      "route_evictions_total": 0,
+      "steady_n": 9,
+      "stream_bank_match": false,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 12.189466040581465
+    },
+    {
+      "accepted_id128_match": false,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 354.556,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
+      "face": "llama31-8b",
+      "graded_wall_ms": 239.54935115762055,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 1173.147879075259,
+        "steady": true,
+        "steady_max_wall_ms": 241.23440217226744
+      },
+      "percent_of_frozen_anchor": 148.009585,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "ACCEPTED_STREAM_CLASS_MATCH",
+      "route_evictions_total": 138,
+      "steady_n": 9,
+      "stream_bank_match": false,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 7.65702617354691
+    },
+    {
+      "accepted_id128_match": false,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 120.848,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
+      "face": "llama32-3b",
+      "graded_wall_ms": 121.68558198027313,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 850.1731739379466,
+        "steady": false,
+        "steady_max_wall_ms": 122.59282101877034
+      },
+      "percent_of_frozen_anchor": 99.311683,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [
+        "PROMPT_IDENTITY_MISMATCH"
+      ],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "PROMPT_IDENTITY_DEFECT_RETRY",
+      "route_evictions_total": 0,
+      "steady_n": 9,
+      "stream_bank_match": false,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 9.119223104789853
+    },
+    {
+      "accepted_id128_match": false,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 256.557,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
+      "face": "mistral-7b",
+      "graded_wall_ms": 256.0323851648718,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 1024.8562979977578,
+        "steady": true,
+        "steady_max_wall_ms": 258.90566501766443
+      },
+      "percent_of_frozen_anchor": 100.204902,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "ACCEPTED_STREAM_CLASS_MATCH",
+      "route_evictions_total": 138,
+      "steady_n": 9,
+      "stream_bank_match": true,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 4.126271000131965
+    },
+    {
+      "accepted_id128_match": false,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 216.578,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "NOT-VERIFIED-AS-DISTINCT",
+      "face": "nemotron-e4b",
+      "graded_wall_ms": 184.4725850969553,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 972.6003610994667,
+        "steady": false,
+        "steady_max_wall_ms": 186.07102194800973
+      },
+      "percent_of_frozen_anchor": 117.403895,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "ACCEPTED_STREAM_CLASS_MATCH",
+      "route_evictions_total": 0,
+      "steady_n": 9,
+      "stream_bank_match": false,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 2.4928399361670017
+    },
+    {
+      "accepted_id128_match": false,
+      "accepted_idfull_match": true,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 101.778,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "round1_median_ms": 144.7365030180663,
+        "round2_median_ms": 145.30443493276834,
+        "scatter_ms": 0.5679319147020578,
+        "status": "BANKED_SAME_BUILD_TWO_ROUNDS",
+        "steady_n_per_round": 9
+      },
+      "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
+      "face": "phi4-mini",
+      "graded_wall_ms": 143.17392301745713,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 775.0654679257423,
+        "steady": false,
+        "steady_max_wall_ms": 199.4628629181534
+      },
+      "percent_of_frozen_anchor": 71.086967,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "NONE_EXPLICIT",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "ACCEPTED_STREAM_CLASS_MATCH",
+      "route_evictions_total": 0,
+      "steady_n": 9,
+      "stream_bank_match": true,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 59.99682773835957
+    },
+    {
+      "accepted_id128_match": true,
+      "accepted_idfull_match": false,
+      "allocator_evict_freed_calls": 0,
+      "anchor_prefill_ms": 253.261,
+      "attribution": "INHERITED_OLDER_BUILD",
+      "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "cross_round": {
+        "status": "NO_SAME_BUILD_CROSS_ROUND_BANK"
+      },
+      "distinctness": "CONFIG_WEIGHT_DIGEST_PRESENT",
+      "face": "qwen35-4b",
+      "graded_wall_ms": 261.29835401661694,
+      "over_200_ms": {
+        "cold": true,
+        "cold_wall_ms": 1353.7575809750706,
+        "steady": true,
+        "steady_max_wall_ms": 263.17218109034
+      },
+      "percent_of_frozen_anchor": 96.92407,
+      "percentage_basis": "frozen anchor prefill_ms / graded wall_ms * 100; graded reading wall; arm=candidate; job_form=identity_run_gen_tokens_1",
+      "pin_blocking_reasons": [],
+      "pin_status": "PROVISIONAL",
+      "pin_vintage_flag": "PIN-VINTAGE",
+      "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+      "regression_label": "CORRECTNESS_REGRESSION_STREAM_MOVE",
+      "route_evictions_total": 0,
+      "steady_n": 9,
+      "stream_bank_match": false,
+      "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d",
+      "within_session_spread_ms": 3.3924421295523643
+    }
+  ],
+  "older_build": {
+    "build_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+    "record_commit": "4ea7123e15200d6c35179af7b91cabd7c51a12b7",
+    "wheel_so_md5": "d673edeaeae294fa9144e516dd30063d"
+  },
+  "percentage_formula": "frozen anchor prefill_ms / graded wall_ms * 100; denominator and arm are printed per row",
+  "pr_decision": "HOLD: six faces have NO_BANK_AT_CURRENT_BUILD; the phi4 current candidate is below the 80% line.",
+  "r40c_precision_note": {
+    "our_graded": {
+      "per_key_chunk_per_workgroup": "8 d-iterations x 4 n-iterations = 32 K loads + 32 mma_sync pairs; plus 8 actual Q loads = 40 fragment loads; nominal payload 20480 B",
+      "per_output_tile": "fixed n across 8 d-iterations: 8 K fragment loads + 8 mma_sync; 8 Q loads touching the tile; 16 attributed fragment loads with shared Q"
+    },
+    "source": "Cloudy fleet say 2026-12-21T15:06:18Z; folded into R40d delivery; no new round and no GPU",
+    "vendored_reference": {
+      "per_key_chunk_per_workgroup": "4 output-tile iterations x 8 K slices = 32 K loads + 32 mma calls; zero inner-loop Q loads; nominal K payload 16384 B",
+      "per_output_tile": "8 K fragment loads + 8 mma calls; zero inner-loop Q loads; nominal K payload 4096 B"
+    }
+  },
+  "status": "R40D_FILE_ONLY_EVIDENCE_TABLE; NO_NEW_MEASUREMENT; NO_BUILD; NO_GPU; PR_DECISION=HOLD_PENDING_CLEANUP"
+}
