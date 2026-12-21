@@ -127,6 +127,15 @@ def summarize_shape(rows, record):
     nonzero = [row["line"] for row in rows if row["values"] is not None and row["values"][8] != 0.0]
     median = median_shares(share_rows)
     accounted = sum(median.values()) if median else 0.0
+    launch_total_shares = []
+    for index in range(0, len(rows) - ROWS_PER_LAUNCH + 1, ROWS_PER_LAUNCH):
+        group = rows[index:index + ROWS_PER_LAUNCH]
+        totals = [sum(row["values"][column] for row in group if row["values"] is not None)
+                  for column in range(len(NAMES))]
+        launch_share = shares(totals)
+        if launch_share is not None:
+            launch_total_shares.append(launch_share)
+    summing_median = median_shares(launch_total_shares)
     parseable_count = sum(row["values"] is not None for row in rows)
     return {
         "shape": shape_name(rows[0]["shape"]),
@@ -145,10 +154,18 @@ def summarize_shape(rows, record):
         "share_row_basis": basis,
         "share_rows_used": len(share_rows),
         "median_column_shares_percent": median,
-        "phase_share_coverage": {
-            "accounted_percent": accounted,
-            "residual_percent": 100.0 - accounted,
-            "residual_name": "UNACCOUNTED_PHASE_CYCLES_AND_INCOMPLETE_ROWS",
+        "independent_median_shares": {
+            "label": "independent medians, do not sum to 100%",
+            "column_median_sum_percent": accounted,
+            "median_sum_gap_percent": 100.0 - accounted,
+            "gap_cause": "INDEPENDENT_MEDIANS_STATISTIC_PROPERTY_NOT_LOST_ROWS",
+        },
+        "summing_table": {
+            "label": "per-launch totals; median of whole-row shares",
+            "launch_groups_with_parseable_rows": len(launch_total_shares),
+            "per_launch_total_shares_percent": launch_total_shares,
+            "median_whole_row_shares_percent": summing_median,
+            "independent_median_shares_percent": median,
         },
         "row_coverage": {
             "parseable_rows": parseable_count,
@@ -282,9 +299,15 @@ def main():
     print("R35-SHAPE-CENSUS", json.dumps(summary["shape_census"], sort_keys=True))
     for rep in per_rep:
         for shape in rep["shape_classes"]:
-            printable = {key: value for key, value in shape.items() if key != "final_launch_rows"}
+            printable = {key: value for key, value in shape.items()
+                         if key not in {"final_launch_rows", "summing_table"}}
             printable["rep"] = rep["rep"]
             print("R35-SHAPE-SHARES", json.dumps(printable, sort_keys=True))
+            if shape.get("summing_table"):
+                summing = dict(shape["summing_table"])
+                summing["rep"] = rep["rep"]
+                summing["shape"] = shape["shape"]
+                print("R35-SUMMING-TABLE", json.dumps(summing, sort_keys=True))
     print("R35-GATE", json.dumps({
         "status": gate_status, "complete_arm": complete_arm,
         "arm_gate_pass": arm_gate_pass, "structure_pass": structure_pass,
