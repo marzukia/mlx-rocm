@@ -183,12 +183,12 @@ __global__ void __launch_bounds__(256)
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
   constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
   constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
-  constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
+  constexpr int STAGING_FLOATS = SCORE_FLOATS + V_FLOATS;
   const size_t block_linear =
       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
   float* S_global = scratch + block_linear * STAGING_FLOATS;
-  T* V_global = reinterpret_cast<T*>(S_global);
+  T* V_global = reinterpret_cast<T*>(S_global + SCORE_FLOATS);
 
   // Fragment types
   using frag_a     = rocwmma::fragment<rocwmma::matrix_a,   WT, WT, WT, T, rocwmma::row_major>;
@@ -667,7 +667,7 @@ void sdpa_flash_wmma(
   const int kv_pad = retile ? DW + 4 : DW;
   const size_t score_floats = (size_t)grid_bm * score_pad;
   const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
-  const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
+  const size_t staging_floats = score_floats + v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
   const size_t scratch_floats = workgroups * staging_floats;
   array scratch({(int)scratch_floats}, float32, nullptr, {});
