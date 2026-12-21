@@ -62,7 +62,7 @@ DIFF_SHA=$(git -C "$R28_REPO" diff | sha256sum | cut -d' ' -f1)
 log "R28-INSTRUMENT-SOURCE-MD5 $SOURCE_MD5"
 log "R28-INSTRUMENT-DIFF-SHA256 $DIFF_SHA"
 log "R28-RESOLVED build=\"$R28_UV pip install --python $PY --no-deps --reinstall --target $R28_TARGET $R28_REPO\""
-log "R28-RESOLVED profiler=\"$R28_PROFILER --kernel-trace -d $OUT/traces/<arm> -f csv -- <arm environment> $PY $R28_PROBE $R28_MODEL <arm> $OUT/raw/<arm>\""
+log "R28-RESOLVED profiler=\"$R28_PROFILER --pmc OccupancyPercent MeanOccupancyPerCU --kernel-trace -d $OUT/traces/<arm> -f csv -- <arm environment> $PY $R28_PROBE $R28_MODEL <arm> $OUT/raw/<arm>\""
 python3 "$R28_ANALYZER" --self-test 2>&1 | tee -a "$SESSION"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then log "R28-PLANTED-CASE-FAIL"; exit 2; fi
 if [ "${R28_REUSE_WHEEL:-0}" = "1" ]; then
@@ -96,7 +96,7 @@ run_arm() {
       TMPDIR=/var/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0 \
       PYTHONPATH="$R28_TARGET:$PYROOT${R28_DEPS:+:$R28_DEPS}" R28_REPO="$R28_REPO" R28_EXPECTED_SO_MD5="$TARGET_MD5" R28_REPS=3 \
       MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128=0 MLX_ROCM_ATTENTION_M128=0 MLX_ROCM_ATTENTION_SPLIT_KEY=0 \
-      timeout "$remaining_s" "$R28_PROFILER" --kernel-trace -d "$OUT/traces/$label" -f csv -- \
+      timeout "$remaining_s" "$R28_PROFILER" --pmc OccupancyPercent MeanOccupancyPerCU --kernel-trace -d "$OUT/traces/$label" -f csv -- \
       env -u FA_PROFILE -u MLX_ROCM_DEQUANT_F32_PIN "${phase_array[@]}" \
       TMPDIR=/var/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0 \
       PYTHONPATH="$R28_TARGET:$PYROOT${R28_DEPS:+:$R28_DEPS}" R28_REPO="$R28_REPO" R28_EXPECTED_SO_MD5="$TARGET_MD5" R28_REPS=3 \

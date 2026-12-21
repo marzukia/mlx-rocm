@@ -98,6 +98,9 @@ def main():
         records.append(record)
         emit("REP", {"arm": arm, **record})
     output_gate = {}
+    if arm == "instrumented":
+        # The output-pin pass is outside the timed phase population.
+        os.environ["R28_PHASE"] = "0"
     try:
         tokens = R.identity_run(model, tok, ids, 8)
         os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"

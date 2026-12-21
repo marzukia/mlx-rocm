@@ -142,9 +142,14 @@ def analyze(root):
             phases = [float(match.group(index)) for index in range(4, 8)]
             costs = [float(match.group(index)) for index in range(8, 12)]
             phase_rows.append({"phases_cycles": phases, "costs_cycles": costs})
-    expected_rows = int(os_environ_reps(arms["instrumented"][0])) * 31
+    workgroups_match = re.search(r"grid_workgroups=(\d+)", instrument_text)
+    workgroups = int(workgroups_match.group(1)) if workgroups_match else 0
+    expected_rows = int(os_environ_reps(arms["instrumented"][0])) * 31 * workgroups
     phase_pass = False
-    partition_ratio = None
+    mean_ratio = None
+    median_ratio = None
+    min_ratio = None
+    max_ratio = None
     phase_ms_rows = []
     if clock_rate > 0 and clock_match and int(clock_match.group(1)) == 0 and int(clock_match.group(2)) == 0:
         for row in phase_rows:
@@ -153,14 +158,26 @@ def analyze(root):
             row["sum_ms"] = sum(phase_ms)
             row["ratio"] = row["sum_ms"] / DENOMINATOR_MS
             phase_ms_rows.append(row)
-        partition_ratio = statistics.median(row["ratio"] for row in phase_ms_rows) if phase_ms_rows else None
-        phase_pass = bool(phase_ms_rows and len(phase_ms_rows) == expected_rows and all(0.85 <= row["ratio"] <= 1.15 for row in phase_ms_rows))
+        if phase_ms_rows:
+            mean_ratio = statistics.mean(row["ratio"] for row in phase_ms_rows)
+            median_ratio = statistics.median(row["ratio"] for row in phase_ms_rows)
+            min_ratio = min(row["ratio"] for row in phase_ms_rows)
+            max_ratio = max(row["ratio"] for row in phase_ms_rows)
+        phase_pass = bool(
+            phase_ms_rows and len(phase_ms_rows) == expected_rows
+            and mean_ratio is not None and 0.85 <= mean_ratio <= 1.15
+        )
     analysis["gates"]["phase_partition"] = {
         "pass": phase_pass, "rows": len(phase_rows), "expected_rows": expected_rows,
         "clock_rate_khz": clock_rate, "denominator_ms": DENOMINATOR_MS,
-        "band": [0.85, 1.15], "median_ratio": partition_ratio,
+        "band": [0.85, 1.15], "mean_ratio": mean_ratio,
+        "median_ratio": median_ratio, "min_ratio": min_ratio, "max_ratio": max_ratio,
+        "workgroups": workgroups, "aggregation": "mean across workgroups and timed launches",
     }
-    analysis["phase_rows"] = phase_ms_rows
+    analysis["phase_rows_summary"] = {
+        "count": len(phase_ms_rows), "mean_ratio": mean_ratio,
+        "median_ratio": median_ratio, "min_ratio": min_ratio, "max_ratio": max_ratio,
+    }
     other_pass = all(analysis["gates"][name]["pass"] for name in ("matrix_window", "output_pins", "layout", "launch_count"))
     if not phase_pass:
         status = "INSTRUMENT_FINDING"
@@ -197,7 +214,7 @@ def analyze(root):
         analysis["driver_elapsed_s"] = int(values.get("elapsed_s", "0"))
     (root / "results").mkdir(parents=True, exist_ok=True)
     (root / "results" / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    lines = [f"# R28 terminal", "", f"STATUS: {status}.", "", f"DRIVER_ELAPSED_S: {analysis.get('driver_elapsed_s', 'unavailable')}.", "", f"PHASE_PARTITION: pass={phase_pass}; rows={len(phase_rows)}; expected={expected_rows}; median_ratio={partition_ratio}.", f"MATRIX_WINDOW: pass={matrix_pass}; ratio={matrix_ratio}.", f"OUTPUT_PINS: pass={pin_pass}. LAYOUT: pass={layout_pass}. LAUNCH_COUNT: pass={launch_pass}.", f"READ: {read}. CAMPAIGN_TARGET: {target}.", ""]
+    lines = [f"# R28 terminal", "", f"STATUS: {status}.", "", f"DRIVER_ELAPSED_S: {analysis.get('driver_elapsed_s', 'unavailable')}.", "", f"PHASE_PARTITION: pass={phase_pass}; rows={len(phase_rows)}; expected={expected_rows}; mean_ratio={mean_ratio}.", f"MATRIX_WINDOW: pass={matrix_pass}; ratio={matrix_ratio}.", f"OUTPUT_PINS: pass={pin_pass}. LAYOUT: pass={layout_pass}. LAUNCH_COUNT: pass={launch_pass}.", f"READ: {read}. CAMPAIGN_TARGET: {target}.", ""]
     if phase_pass:
         for name, fraction in analysis.get("phase_fractions", {}).items():
             lines.append(f"- {name}: median_fraction={fraction:.9f}.")

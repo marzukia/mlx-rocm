@@ -17,6 +17,8 @@
 #include <hip/hip_runtime.h>
 #include <cstdlib>
 
+#define R28_DEBUG_STRIDE 272
+
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define ROCM_FA_WMMA 1
 #include <rocwmma/rocwmma.hpp>
@@ -236,12 +238,13 @@ __global__ void __launch_bounds__(128, 4)
     }
   };
 
-  // R28: four globaltimer phase accumulators for block (0,0,0), thread 0.
+  // R28: four globaltimer phase accumulators per workgroup, thread 0.
   // Existing workgroup barriers provide the phase ordering; the flag-off arm
   // has r28_write=false and executes no additional timer or barrier work.
   const bool r28_write = (params.dbg != nullptr) && (params.pmode == 4);
-  const bool r28_print = r28_write && (blockIdx.x == 0) &&
-      (blockIdx.y == 0) && (blockIdx.z == 0);
+  const bool r28_print = r28_write && (tid == 0);
+  float* r28_dbg = r28_write ? const_cast<float*>(params.dbg) +
+      block_linear * R28_DEBUG_STRIDE : nullptr;
   uint64_t r28_last = 0;
   int r28_previous = 0;
   if (r28_print && tid == 0) r28_last = clock64();
@@ -250,11 +253,11 @@ __global__ void __launch_bounds__(128, 4)
     const uint64_t stamp_begin = clock64();
     const uint64_t now = clock64();
     if (r28_last != 0) {
-      const_cast<float*>(params.dbg)[256 + r28_previous] +=
+      const_cast<float*>(r28_dbg)[256 + r28_previous] +=
           (float)(now - r28_last);
     }
     const int cost_phase = next_phase < 4 ? next_phase : 3;
-    const_cast<float*>(params.dbg)[260 + cost_phase] +=
+    const_cast<float*>(r28_dbg)[260 + cost_phase] +=
         (float)(now - stamp_begin);
     r28_last = next_phase == 4 ? 0 : now;
     r28_previous = next_phase;
@@ -845,8 +848,8 @@ __global__ void __launch_bounds__(128, 4)
   if (r28_print && tid == 0) {
     printf("R28PHASE D=%d qL=%d kL=%d phases=%f %f %f %f costs=%f %f %f %f\n",
            D, params.qL, params.kL,
-           params.dbg[256], params.dbg[257], params.dbg[258], params.dbg[259],
-           params.dbg[260], params.dbg[261], params.dbg[262], params.dbg[263]);
+           r28_dbg[256], r28_dbg[257], r28_dbg[258], r28_dbg[259],
+           r28_dbg[260], r28_dbg[261], r28_dbg[262], r28_dbg[263]);
   }
   if (prof_print) {
     printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
@@ -1140,13 +1143,16 @@ void sdpa_flash_wmma(
   const char* r28_env = std::getenv("R28_PHASE");
   const bool r28_enabled = r28_env && r28_env[0] == '1' && r28_env[1] == '\0';
   if (r28_enabled || std::getenv("FA_PROFILE") != nullptr) {
-    auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), enc);
+    const size_t r28_debug_floats = r28_enabled ?
+        workgroups * R28_DEBUG_STRIDE : 4096;
+    auto dbg_alloc = rocm::malloc_async(r28_debug_floats * sizeof(float), enc);
     fa_dbg = (float*)dbg_alloc.raw_ptr();
     p.pmode = r28_enabled ? 4 : 3;
     p.dbg = fa_dbg;
     if (r28_enabled) {
       hipError_t zero_status = hipMemsetAsync(
-          fa_dbg, 0, 4096 * sizeof(float), static_cast<hipStream_t>(enc.stream()));
+          fa_dbg, 0, r28_debug_floats * sizeof(float),
+          static_cast<hipStream_t>(enc.stream()));
       int device = 0;
       int clock_rate_khz = 0;
       hipError_t device_status = hipGetDevice(&device);
