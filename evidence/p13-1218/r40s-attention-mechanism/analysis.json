@@ -76,8 +76,20 @@
   "mechanism_bounds": {
     "attention_fixed_launch_median_ms": 30.5797725,
     "attention_ordered_whole_class_ms": 30.473068,
-    "bound_type": "upper bound at fixed launch count; not a measured saving",
+    "bound_type": "ESTIMATED_UPPER_BOUND_AT_FIXED_LAUNCH_COUNT_FROM_MEDIANS_NOT_MEASURED_SAVING",
+    "construction_label": "31 x median is an estimate because the medians are of different quantities",
+    "estimated": true,
     "formula": "our median pass 34.041868 - 31 * reference median per-launch 0.1116805",
+    "measured_attempt": {
+      "ask_ms": 25.63977,
+      "delivered_ms": 9.448478,
+      "name": "R159 repair banked at r40r",
+      "percent_of_ask_display": 36.9
+    },
+    "median_quantities": [
+      "per-launch",
+      "per-pass sum"
+    ],
     "shared_context_not_additive": true
   },
   "ranking_stop": {
@@ -122,7 +134,7 @@
   "status": "R40S_FILE_ONLY_ANALYSIS",
   "structural_candidates": [
     {
-      "bound_basis": "fixed-launch median upper bound",
+      "bound_basis": "ESTIMATED_UPPER_BOUND_AT_FIXED_LAUNCH_COUNT_FROM_DIFFERENT_MEDIAN_QUANTITIES_NOT_MEASURED_SAVING",
       "disposition": "PRESENT_WMMA; REFERENCE_PORT_ABSENT",
       "mechanism_bound_ms": 30.5797725,
       "name": "WMMA inner-loop and launch geometry",

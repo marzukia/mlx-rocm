@@ -10,9 +10,9 @@ REFERENCE_KERNEL: void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, 
 EXCLUDED_REFERENCE_ROW: flash_attn_ext_f16 grid_x=7680 is DECODE; launches_per_pass=32; mean_pass_ms=5.8305444; it is not in the corrected prefill denominator.
 EXCLUDED_REFERENCE_ROW: flash_attn_tile grid_x=32; launches_per_pass=6.4; mean_pass_ms=0.1001845; it is not in the corrected prefill population.
 EXCLUDED_REFERENCE_ROW: flash_attn_combine_results grid_x=256; launches_per_pass=6.4; mean_pass_ms=0.0410563; it is not in the corrected prefill population.
-MECHANISM_BOUND: our median pass 34.041868 minus 31 times the reference median per-launch 0.1116805 = 30.5797725 ms; this is an upper bound at fixed launch count, not a measured saving.
+MECHANISM_BOUND: 30.5797725 ms is an upper bound at fixed launch count from medians, not a measured saving; the only measured attempt inside that class, the R159 repair banked at r40r, delivered 9.448478 ms, which is 36.9 percent of the 25.63977 ms ask; the 31 x median construction is an estimate because the medians are of different quantities, per-launch versus per-pass sum.
 ORDERED_WHOLE_CLASS_CONTEXT: 34.041868 minus 3.5688 = 30.473068 ms; this shared stack upper bound is not additive with the fixed-launch bound.
-RANK=1 NAME=WMMA inner-loop and launch geometry PRESENCE=kernel_sdpa_flash_wmma:2, supports_sdpa_flash_wmma:8, sdpa_flash_wmma:23, MLX_SDPA_NO_WMMA:3, flash_attn_ext_f16:0 DISPOSITION=PRESENT_WMMA; REFERENCE_PORT_ABSENT BOUND_MS=30.5797725 STOP=True.
+RANK=1 NAME=WMMA inner-loop and launch geometry PRESENCE=kernel_sdpa_flash_wmma:2, supports_sdpa_flash_wmma:8, sdpa_flash_wmma:23, MLX_SDPA_NO_WMMA:3, flash_attn_ext_f16:0 DISPOSITION=PRESENT_WMMA; REFERENCE_PORT_ABSENT BOUND_MS=30.5797725 BOUND_TYPE=ESTIMATED_UPPER_BOUND_NOT_MEASURED_SAVING STOP=True.
 RANK=2 NAME=Re-tile layout and padding PRESENCE=sdpa_flash_wmma_smem_retile:0 DISPOSITION=PORT_ABSENT BOUND=UNPRICED; historical R124 site and failed gate are recorded below.
 RANK=3 NAME=R159 register-resident rescale and halved staging PRESENCE=params.r159:0, MLX_ROCM_R159:0, convert_acc_to_matrix_a:0, register_score:0 DISPOSITION=PORT_ABSENT PINNED_TREE_BOUND_MS=0 PORT_BOUND=UNPRICED.
 RANK=4 NAME=Rescale staging and state PRESENCE=scale_reg:3, __shfl_sync:2 DISPOSITION=PRESENT_SCALAR_ROUTE_WITH_RE_TILE_STAGING_ABSENT BOUND=UNPRICED.
