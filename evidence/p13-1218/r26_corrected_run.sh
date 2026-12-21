@@ -58,6 +58,10 @@ md5sum \
   "$R26_REPO/mlx/backend/rocm/r26_instrument.h" > "$OUT/instrument-files.md5"
 instrument_diff_sha=$(git -C "$R26_REPO" diff | sha256sum | cut -d' ' -f1)
 echo "R26-INSTRUMENT-DIFF-SHA256 $instrument_diff_sha" >> "$SESSION"
+python3 "$R26_REPO/evidence/p13-1218/r26_pointer_gate.py" > "$OUT/pointer-gate-dry-run.log" 2>&1
+pointer_dry_rc=$?
+cat "$OUT/pointer-gate-dry-run.log" | tee -a "$SESSION"
+if [ "$pointer_dry_rc" -ne 0 ]; then log "R26-POINTER-DRY-RUN-FAIL rc=$pointer_dry_rc"; exit "$pointer_dry_rc"; fi
 phase_start build
 require_time
 if [ "${R26_REUSE_WHEEL:-0}" = "1" ]; then
@@ -89,7 +93,7 @@ PY=$R26_VENV/bin/python
   env -u MLX_ROCM_LAST_POS_LOGITS -u MLX_ROCM_LAST_POS_DEBUG -u MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES -u MLX_ROCM_QMM_DEQUANT_CACHE_SIZE \
     TMPDIR=/var/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0 \
     PYTHONPATH="$R26_TARGET:$PYROOT" R26_REPO="$R26_REPO" R26_EXPECTED_SO_MD5="$TARGET_MD5" \
-    MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128=0 MLX_ROCM_ATTENTION_M128=0 MLX_ROCM_ATTENTION_SPLIT_KEY=1 \
+    MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128=0 MLX_ROCM_ATTENTION_M128=0 MLX_ROCM_ATTENTION_SPLIT_KEY=0 \
     timeout "$RUN_TIMEOUT" "$PY" "$R26_PROBE" "$R26_MODEL" "$OUT/raw"
 ) >"$OUT/raw/probe.log" 2>&1
 run_rc=$?
@@ -111,8 +115,8 @@ else
   log "R26-NO-SYNC-GREP hits=0"
   : > "$OUT/no-sync-hits.txt"
 fi
-printf '%s\n' "wheel_md5=$TARGET_MD5" "source_head=$actual_head" "MLX_ROCM_RETILE_ATTENTION=0" "MLX_ROCM_R159=1" "MLX_ROCM_ATTENTION_KEY_TILE_128=0" "MLX_ROCM_ATTENTION_M128=0" "MLX_ROCM_ATTENTION_SPLIT_KEY=1" > "$OUT/results/run.env"
-python3 "$R26_ROUTE_GATE" --arm-log "$OUT/raw/probe.log" --arm-env "$OUT/results/run.env" --flag MLX_ROCM_ATTENTION_SPLIT_KEY --flag-value 1 --require-route wmma-layout --output "$OUT/route-presence.json" > "$OUT/results/route-presence.stdout" 2>&1
+printf '%s\n' "wheel_md5=$TARGET_MD5" "source_head=$actual_head" "MLX_ROCM_RETILE_ATTENTION=0" "MLX_ROCM_R159=1" "MLX_ROCM_ATTENTION_KEY_TILE_128=0" "MLX_ROCM_ATTENTION_M128=0" "MLX_ROCM_ATTENTION_SPLIT_KEY=0" > "$OUT/results/run.env"
+python3 "$R26_ROUTE_GATE" --arm-log "$OUT/raw/probe.log" --arm-env "$OUT/results/run.env" --flag MLX_ROCM_ATTENTION_SPLIT_KEY --flag-value 0 --require-route wmma-layout --output "$OUT/route-presence.json" > "$OUT/results/route-presence.stdout" 2>&1
 route_rc=$?
 if [ "$route_rc" -ne 0 ]; then log "R26-ROUTE-FAIL rc=$route_rc"; [ "$run_rc" -ne 0 ] || run_rc=$route_rc; fi
 python3 - "$OUT" "$R26_REPO" "$TARGET_SO" "$actual_head" "$instrument_diff_sha" <<'PY'
@@ -128,13 +132,15 @@ def md5(path):
         for chunk in iter(lambda: handle.read(1 << 20), b''):
             h.update(chunk)
     return h.hexdigest()
-files = ['build.log', 'instrument-files.md5', 'raw/probe.log', 'raw/results.json', 'raw/per-site-table.json', 'raw/per-site-table.md', 'no-sync-call-sites.txt', 'no-sync-hits.txt', 'route-presence.json', 'results/run.env']
+files = ['build.log', 'instrument-files.md5', 'pointer-gate-dry-run.log', 'raw/probe.log', 'raw/results.json', 'raw/per-site-table.json', 'raw/per-site-table.md', 'no-sync-call-sites.txt', 'no-sync-hits.txt', 'route-presence.json', 'results/run.env']
 lines = ['# R26 corrected prefill dispatch ruler manifest', f'source_head={head}', f'instrument_diff_sha256={instrument_diff}', f'instrumented_wheel_md5={md5(so)}']
 for name in files:
     path = out / name
     if path.exists():
         lines.append(f'{md5(path)}  {name}')
 for path in sorted((out / 'raw').glob('instrumented-*.dump')):
+    lines.append(f'{md5(path)}  {path.relative_to(out)}')
+for path in sorted((out / 'raw').glob('engine-stats-*.txt')):
     lines.append(f'{md5(path)}  {path.relative_to(out)}')
 (out / 'MANIFEST.md').write_text('\n'.join(lines) + '\n')
 result_path = out / 'raw/results.json'

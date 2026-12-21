@@ -24,6 +24,7 @@ sys.path.insert(0, str(REPO / "harness"))
 
 import mlx.core as mx
 import run as R
+from r26_pointer_gate import matches as pointer_matches, parse_engine_line
 
 PAIRS = 3
 WARMUP_REPS = 2
@@ -33,9 +34,10 @@ EXPECTED_LOGITS = "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2
 EXPECTED_LAUNCH_MIN = 1886
 EXPECTED_LAUNCH_MAX = 1890
 EXCESS_LAUNCHES = 733
+REFERENCE_LAUNCHES = 1155
 POOL_CEILING_MS = 13.567605247713672
 PRICED_SHORT_MS = 8.0
-SITE_NAMES = {0: "compiled_jit_module", 1: "direct_eager", 2: "hipblaslt_epilogue"}
+SITE_NAMES = {0: "compiled_jit_module", 1: "direct_eager", 2: "hipblaslt_impl"}
 
 
 def md5_file(path):
@@ -69,21 +71,35 @@ def load_lib():
         getattr(lib, name).restype = None
     lib.mlx_r26_dump.argtypes = [ctypes.c_char_p]
     lib.mlx_r26_dump.restype = None
-    lib.mlx_r26_cache_snapshot.argtypes = [ctypes.c_void_p] * 4
+    lib.mlx_r26_cache_engine_dump.argtypes = [ctypes.c_char_p]
+    lib.mlx_r26_cache_engine_dump.restype = None
+    lib.mlx_r26_cache_snapshot.argtypes = [ctypes.POINTER(ctypes.c_uint64)] * 4
     lib.mlx_r26_cache_snapshot.restype = None
     return lib
 
 
 def cache_snapshot(lib):
-    values = (ctypes.c_uint64 * 4)()
-    base = ctypes.addressof(values)
-    lib.mlx_r26_cache_snapshot(*(base + i * ctypes.sizeof(ctypes.c_uint64) for i in range(4)))
+    hits = ctypes.c_uint64()
+    inserts = ctypes.c_uint64()
+    evictions = ctypes.c_uint64()
+    resident_bytes = ctypes.c_uint64()
+    lib.mlx_r26_cache_snapshot(
+        ctypes.byref(hits),
+        ctypes.byref(inserts),
+        ctypes.byref(evictions),
+        ctypes.byref(resident_bytes),
+    )
     return {
-        "hits": int(values[0]),
-        "inserts": int(values[1]),
-        "evictions": int(values[2]),
-        "resident_bytes": int(values[3]),
+        "hits": int(hits.value),
+        "inserts": int(inserts.value),
+        "evictions": int(evictions.value),
+        "resident_bytes": int(resident_bytes.value),
     }
+
+
+def engine_dump(lib, path):
+    lib.mlx_r26_cache_engine_dump(str(path).encode())
+    return Path(path).read_text().strip()
 
 
 def read_dump(path):
@@ -182,6 +198,28 @@ def main():
         tokens, wall_ms = one_token_call()
         phase("WARMUP", f"rep={warm} wall_ms={wall_ms:.6f} stream_sha={sha_stream(tokens)}")
 
+    pointer_snapshot = cache_snapshot(lib)
+    pointer_engine_line = engine_dump(lib, out / "engine-stats-warmup.txt")
+    pointer_ok = pointer_matches(pointer_snapshot, pointer_engine_line)
+    known_good = {"hits": 125, "inserts": 125, "evictions": 0, "resident_bytes": 6272581632}
+    phase(
+        "POINTER-GATE",
+        f"snapshot={json.dumps(pointer_snapshot, sort_keys=True)} engine={pointer_engine_line} pass={pointer_ok} known_good_match={pointer_snapshot == known_good}",
+    )
+    if not pointer_ok:
+        write_json(
+            out / "results.json",
+            {
+                "status": "POINTER_PLUMBING",
+                "wheel_md5": actual_md5,
+                "repo_head": repo_head,
+                "prompt_sha256": prompt_hash,
+                "pointer_gate": {"pass": False, "snapshot": pointer_snapshot, "engine": parse_engine_line(pointer_engine_line)},
+            },
+        )
+        phase("TERMINAL", "status=POINTER_PLUMBING")
+        return 2
+
     def run_rep(arm, pair):
         before = cache_snapshot(lib)
         if arm == "flag_on":
@@ -200,6 +238,8 @@ def main():
             lib.mlx_r26_dump(str(dump_path).encode())
             metadata, site_counts, recorded_site_counts, stamps = read_dump(dump_path)
         after = cache_snapshot(lib)
+        rep_engine_line = engine_dump(lib, out / f"engine-stats-{arm}-{pair}.txt")
+        rep_pointer_ok = pointer_matches(after, rep_engine_line)
         delta = state_delta(before, after)
         record = {
             "arm": arm,
@@ -214,6 +254,8 @@ def main():
             "resident_bytes": delta["resident_bytes"],
             "regime": "STEADY" if delta["hits"] > 0 else "HITS_ZERO",
             "instrument_enabled": arm == "flag_on",
+            "pointer_gate_pass": rep_pointer_ok,
+            "engine_counters": parse_engine_line(rep_engine_line),
         }
         if arm == "flag_on":
             record.update(
@@ -300,6 +342,10 @@ def main():
             }
         )
     phase("STATE", json.dumps(state_rows, sort_keys=True))
+    pointer_ok_all = pointer_ok and all(
+        row["pointer_gate_pass"] for pair in pairs for row in (pair["flag_off"], pair["flag_on"])
+    )
+    phase("POINTER-GATE-SUMMARY", f"pass={pointer_ok_all} reps_checked={1 + 2 * PAIRS}")
 
     all_intervals = [interval for row in on_records for interval in row["launch_intervals"]]
     raw_stats = interval_stats(all_intervals)
@@ -307,7 +353,9 @@ def main():
     self_cost_us = instrument_cost_ms * 1000 / median_launch_count if instrument_cost_ms is not None and median_launch_count else None
     net_floor_us = raw_median_us - self_cost_us if raw_median_us is not None and self_cost_us is not None else None
     negative_floor = net_floor_us is not None and net_floor_us <= 0
-    if not output_ok:
+    if not pointer_ok_all:
+        status = "POINTER_PLUMBING"
+    elif not output_ok:
         status = "GATE_FAIL"
     elif not coverage_ok or not intervals_ok:
         status = "VOID_COVERAGE"
@@ -320,7 +368,10 @@ def main():
     else:
         status = "R26_COMPLETE"
     floor_published = status == "R26_COMPLETE" and net_floor_us is not None and net_floor_us > 0
-    price_ms = net_floor_us * EXCESS_LAUNCHES / 1000 if floor_published else None
+    measured_excess_launch = median_launch_count - REFERENCE_LAUNCHES
+    measured_price_ms = net_floor_us * measured_excess_launch / 1000 if floor_published else None
+    fixed_733_price_ms = net_floor_us * EXCESS_LAUNCHES / 1000 if floor_published else None
+    price_ms = measured_price_ms
     if price_ms is None:
         decision = "NOT_PUBLISHED"
     elif price_ms < PRICED_SHORT_MS:
@@ -336,6 +387,8 @@ def main():
     )
     per_site_table = {
         "population": "kernel launches",
+        "stamped_rows_population": "trace rows at the three instrument call sites",
+        "kernel_launches_in_pass_population": "kernel launches executed in the measured pass",
         "expected_sum": [EXPECTED_LAUNCH_MIN, EXPECTED_LAUNCH_MAX],
         "site_names": SITE_NAMES,
         "reps": [
@@ -351,14 +404,14 @@ def main():
         ],
     }
     write_json(out / "per-site-table.json", per_site_table)
-    lines = ["# R26 per-site launch table", "", "Population: kernel launches.", ""]
+    lines = ["# R26 per-site launch table", "", "Population: kernel launches.", "Stamped rows: trace rows at the three instrument call sites.", "Kernel launches in pass: launches executed in the measured pass.", ""]
     for row in per_site_table["reps"]:
         lines.append(
-            "pair={pair} compiled_jit_module={compiled_jit_module} direct_eager={direct_eager} hipblaslt_epilogue={hipblaslt_epilogue} sum={site_sum} coverage_pass={coverage_pass}".format(
+            "pair={pair} compiled_jit_module={compiled_jit_module} direct_eager={direct_eager} hipblaslt_impl={hipblaslt_impl} sum={site_sum} coverage_pass={coverage_pass}".format(
                 pair=row["pair"],
                 compiled_jit_module=row["site_counts"]["compiled_jit_module"],
                 direct_eager=row["site_counts"]["direct_eager"],
-                hipblaslt_epilogue=row["site_counts"]["hipblaslt_epilogue"],
+                hipblaslt_impl=row["site_counts"]["hipblaslt_impl"],
                 site_sum=row["site_sum"],
                 coverage_pass=row["coverage_pass"],
             )
@@ -371,7 +424,16 @@ def main():
         "prompt_tokens": len(ids),
         "prompt_sha256": prompt_hash,
         "population": "kernel launches",
+        "stamped_rows_population": "trace rows at the three instrument call sites",
+        "kernel_launches_in_pass_population": "kernel launches executed in the measured pass",
         "pairs": PAIRS,
+        "pointer_gate": {
+            "pass": pointer_ok_all,
+            "warmup_snapshot": pointer_snapshot,
+            "warmup_engine": parse_engine_line(pointer_engine_line),
+            "known_good_match": pointer_snapshot == known_good,
+            "reps_checked": 1 + 2 * PAIRS,
+        },
         "coverage": {
             "pass": coverage_ok and intervals_ok,
             "expected_sum": [EXPECTED_LAUNCH_MIN, EXPECTED_LAUNCH_MAX],
@@ -404,7 +466,11 @@ def main():
             "net_floor_us": net_floor_us,
             "floor_status": floor_status,
             "published_floor_us": net_floor_us if floor_published else None,
-            "excess_launches": EXCESS_LAUNCHES,
+            "reference_launches": REFERENCE_LAUNCHES,
+            "measured_excess_launches": measured_excess_launch,
+            "measured_price_ms": measured_price_ms,
+            "fixed_733_excess_launches": EXCESS_LAUNCHES,
+            "fixed_733_price_ms": fixed_733_price_ms,
             "price_ms": price_ms,
             "decision": decision,
             "pool_ceiling_ms": POOL_CEILING_MS,
@@ -424,7 +490,7 @@ def main():
     )
     phase(
         "PRICE",
-        f"E={EXCESS_LAUNCHES} price_ms={price_ms} decision={decision} pool_ceiling_ms={POOL_CEILING_MS}",
+        f"measured_E={measured_excess_launch} price_ms={measured_price_ms} fixed_733_E={EXCESS_LAUNCHES} fixed_733_price_ms={fixed_733_price_ms} decision={decision} pool_ceiling_ms={POOL_CEILING_MS}",
     )
     phase("TERMINAL", f"status={status} floor_status={floor_status} decision={decision}")
     phase("DONE", f"status={status}")
