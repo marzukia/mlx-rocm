@@ -1,0 +1,17 @@
+# R26 corrected prefill dispatch ruler manifest
+source_head=4b7792718429bc4ef74401b2fe5d59f95b37df39
+instrument_diff_sha256=e16cc091d8c37074d19a4c807f59c8959c7067f925193344168d3cb2c8913148
+instrumented_wheel_md5=104df3cd9d6380e79604c70e5d84e683
+98a88efa5fd38836d0102bb1fef6df60  build.log
+9535c7bf1af50253b8b0a09ffe783cea  instrument-files.md5
+c245cd9810d45326059380e381ae1755  raw/probe.log
+addd8ec654645149ef435ccb9a53a0a8  raw/results.json
+08d5c0beb13346bec669338fc32be91b  raw/per-site-table.json
+0d57b3c4f1009db4452e33c834b4a558  raw/per-site-table.md
+c391e95edf737aff6a62cba88f418f52  no-sync-call-sites.txt
+d41d8cd98f00b204e9800998ecf8427e  no-sync-hits.txt
+825e764f2e1d8d6610ea6bb97905ce73  route-presence.json
+c0485cd8c20216c4cf467f4a63ec96bb  results/run.env
+e797ba861c2ad8b9b1fa5afdeeb67edc  raw/instrumented-0.dump
+6f929a38f5231306dcb4d4f1ee5bfa35  raw/instrumented-1.dump
+4a83d6dfaf523fb852d7566fbe6a11d0  raw/instrumented-2.dump
