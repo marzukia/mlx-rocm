@@ -1,0 +1,7 @@
+# r166-lds-budget evidence manifest; self-entries excluded
+
+8b0e1caaa76e7532cbbba675facf4ad5e0a801ac4bb5a2bb7f768fc065a87301  analysis.json
+05afc5d5b2a69c9b316aad8961374734042e0e034fcab71b6414e51ab2392d07  identifier-scan.txt
+8770f32dde4ea984035e3b6d65c4da8e463ba392739ab5418f2b351d7d5d11ce  order.md
+419a20fa23a98b1ca55c0f5612a59534e2a84cc482d57696453633607f18b019  page.md
+3b1e8413052cdc5113d4e71322bd52a15bb9b1fe644481650edf4cd2ff65508f  scripts/r166_price.py

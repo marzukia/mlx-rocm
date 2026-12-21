@@ -1,0 +1,40 @@
+{
+  "current": {
+    "KV_region_bytes": 8192,
+    "Q_region_bytes": 16384,
+    "global_scratch_and_register_state_dynamic_lds_bytes": 0,
+    "total_dynamic_smem_bytes": 24576
+  },
+  "finalize_reuse_check": {
+    "fits_single_Q_chunk": true,
+    "max_final_O_bytes_at_D256": 6064,
+    "max_final_O_elements_at_D256": 1516,
+    "source": "flash_attention_wmma.hip:551-557"
+  },
+  "legal_change": {
+    "KV_region_bytes": 8192,
+    "description": "Stage one Q chunk at a time into one reused Q_sh region; retain the existing dc/d/n accumulation loops and KV_sh.",
+    "occupancy_query_blocks_per_cu_by_lds_proxy": 4,
+    "single_Q_chunk_bytes": 8192,
+    "total_dynamic_smem_bytes": 16384
+  },
+  "prediction": {
+    "blocks_per_cu": 4,
+    "illegal_shape_band_ms": [
+      12.5,
+      17.9
+    ],
+    "minimum_paired_wall_recovery_ms": 10,
+    "stream_sha": "3cb65cad26f0a517"
+  },
+  "shape": {
+    "BM": 64,
+    "BN": 64,
+    "D": 128,
+    "DW": 64,
+    "N_DCHUNKS": 2,
+    "element_bytes": 2
+  },
+  "source": "95e085ccac3b38eb863db3bffa9d80bf49b71322",
+  "status": "R166_NO_CARD_LEGAL_ROUTE_BANKED"
+}

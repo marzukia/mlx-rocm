@@ -1,0 +1,40 @@
+{
+  "member": "packed-multiply-at-prefill-rows",
+  "missing": [
+    "A same-wheel, same-session, unprofiled-vs-unprofiled bit-exact legal packed-row MMA build.",
+    "An isolated DRAM-traffic or instruction-level measurement that separates repeated unpack cost from WMMA tile cost."
+  ],
+  "prediction": {
+    "required_dense_cijk_launches": 0,
+    "required_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "required_matrix_ms_per_pass_max": 43.782203333333314,
+    "required_staging_launches": 24,
+    "required_stream_sha": "3cb65cad26f0a517"
+  },
+  "quoted_matrix_class_excess_ms": 22.36,
+  "r153": {
+    "candidate_above_target_ms": 402.2043506666667,
+    "candidate_increase_ms_per_pass": 379.8443506666667,
+    "candidate_matrix_ms_per_pass": 445.986554,
+    "candidate_over_control_ratio": 6.742843926023835,
+    "control_matrix_ms_per_pass": 66.14220333333331,
+    "dense_cijk_launches_control_to_candidate": [
+      375,
+      0
+    ],
+    "exactness_status": "EXACTNESS_BLOCKED_C13",
+    "matrix_launch_count_per_pass": 125,
+    "staging_launches_control_to_candidate": [
+      277,
+      24
+    ],
+    "target_matrix_ms_per_pass": 43.782203333333314,
+    "wall_status": "BASELINE_REGRESSION"
+  },
+  "shape": {
+    "Mrun": 977,
+    "prompt_tokens": 978,
+    "row_blocks": 16
+  },
+  "status": "R165_NO_CARD_PRICE_BANKED"
+}

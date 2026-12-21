@@ -1,0 +1,30 @@
+# R167 terminal
+
+STATUS: RAW_BANKED_PENDING_CLOUDY_RULING; SESSION_RC=0; FAILED=0; CAP_STOPPED=0.
+PROVENANCE: wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8; source_head=95e085ccac3b38eb863db3bffa9d80bf49b71322; elapsed_s=27; cap_s=300; build=false; gpu_used=true.
+METHOD: two paired rounds with rotated arm order, n=9 steady per arm, cold excluded; one fixed llama32 arm; no percentages published here.
+ARM llama32-fixed: valid=True complete=True venv=<HOME>/r162-build/venv wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8 flag=MLX_ROCM_R159=1 dynamic_smem=24576 blocks_per_CU=2 prompt_requested=1021 prompt_processed=1021 steady_n=9 median_ms=121.14023813046515 spread_ms=8.005725918337703 stream=6ae9e4d22c4670b9 logits=11488effc18021fd02ef0f455953fe01cd63274f57dedd3deada6ded307f1369
+ROUTES llama32-fixed: 0:0/191/0:PATH_COLD,1:191/0/0:CACHE_ACTIVE,2:191/0/0:CACHE_ACTIVE,3:191/0/0:CACHE_ACTIVE,4:191/0/0:CACHE_ACTIVE,5:191/0/0:CACHE_ACTIVE,6:191/0/0:CACHE_ACTIVE,7:191/0/0:CACHE_ACTIVE,8:191/0/0:CACHE_ACTIVE,9:191/0/0:CACHE_ACTIVE
+LAYOUT llama32-fixed: [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=24576 registers=255 shared_size_bytes=0
+MALLOC llama32-fixed: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=13932029536']; LLVM_ERRORS=NONE
+ARM round1-candidate: valid=True complete=True venv=<HOME>/r162-build/venv wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8 flag=MLX_ROCM_R159=1 dynamic_smem=24576 blocks_per_CU=2 prompt_requested=978 prompt_processed=978 steady_n=9 median_ms=145.4109251499176 spread_ms=12.882846873253584 stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+ROUTES round1-candidate: 0:0/125/0:PATH_COLD,1:125/0/0:CACHE_ACTIVE,2:125/0/0:CACHE_ACTIVE,3:125/0/0:CACHE_ACTIVE,4:125/0/0:CACHE_ACTIVE,5:125/0/0:CACHE_ACTIVE,6:125/0/0:CACHE_ACTIVE,7:125/0/0:CACHE_ACTIVE,8:125/0/0:CACHE_ACTIVE,9:125/0/0:CACHE_ACTIVE
+LAYOUT round1-candidate: [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=24576 registers=173 shared_size_bytes=0
+MALLOC round1-candidate: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=17842594248 active_cache_peak=16173020664']; LLVM_ERRORS=NONE
+ARM round1-control: valid=True complete=True venv=<HOME>/r162-build/venv wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8 flag=MLX_ROCM_R159=0 dynamic_smem=32768 blocks_per_CU=2 prompt_requested=978 prompt_processed=978 steady_n=9 median_ms=150.81896097399294 spread_ms=61.982078943401575 stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+ROUTES round1-control: 0:0/125/0:PATH_COLD,1:125/0/0:CACHE_ACTIVE,2:125/0/0:CACHE_ACTIVE,3:125/0/0:CACHE_ACTIVE,4:125/0/0:CACHE_ACTIVE,5:125/0/0:CACHE_ACTIVE,6:125/0/0:CACHE_ACTIVE,7:125/0/0:CACHE_ACTIVE,8:125/0/0:CACHE_ACTIVE,9:125/0/0:CACHE_ACTIVE
+LAYOUT round1-control: [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+MALLOC round1-control: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=14951298192 active_cache_peak=16141006328']; LLVM_ERRORS=NONE
+ARM round2-candidate: valid=True complete=True venv=<HOME>/r162-build/venv wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8 flag=MLX_ROCM_R159=1 dynamic_smem=24576 blocks_per_CU=2 prompt_requested=978 prompt_processed=978 steady_n=9 median_ms=146.79520507343113 spread_ms=15.039440942928195 stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+ROUTES round2-candidate: 0:0/125/0:PATH_COLD,1:125/0/0:CACHE_ACTIVE,2:125/0/0:CACHE_ACTIVE,3:125/0/0:CACHE_ACTIVE,4:125/0/0:CACHE_ACTIVE,5:125/0/0:CACHE_ACTIVE,6:125/0/0:CACHE_ACTIVE,7:125/0/0:CACHE_ACTIVE,8:125/0/0:CACHE_ACTIVE,9:125/0/0:CACHE_ACTIVE
+LAYOUT round2-candidate: [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=24576 registers=173 shared_size_bytes=0
+MALLOC round2-candidate: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=17633698200 active_cache_peak=16141006328']; LLVM_ERRORS=NONE
+ARM round2-control: valid=True complete=True venv=<HOME>/r162-build/venv wheel=3c4975f2878b4c9d4e5cfd0b78f4a7b8 flag=MLX_ROCM_R159=0 dynamic_smem=32768 blocks_per_CU=2 prompt_requested=978 prompt_processed=978 steady_n=9 median_ms=152.25306688807905 spread_ms=10.72342018596828 stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+ROUTES round2-control: 0:0/125/0:PATH_COLD,1:125/0/0:CACHE_ACTIVE,2:125/0/0:CACHE_ACTIVE,3:125/0/0:CACHE_ACTIVE,4:125/0/0:CACHE_ACTIVE,5:125/0/0:CACHE_ACTIVE,6:125/0/0:CACHE_ACTIVE,7:125/0/0:CACHE_ACTIVE,8:125/0/0:CACHE_ACTIVE,9:125/0/0:CACHE_ACTIVE
+LAYOUT round2-control: [wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+MALLOC round2-control: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=17836728776 active_cache_peak=16173020664']; LLVM_ERRORS=NONE
+ROUND 1: control_median_ms=150.81896097399294 candidate_median_ms=145.4109251499176 candidate_saved_ms=5.408035824075341 control_spread_ms=61.982078943401575 candidate_spread_ms=12.882846873253584 control_sem_ms=6.350364858860449 candidate_sem_ms=1.2569369679537343 paired_rep_mean_ms=13.449045363813639 paired_rep_sem_ms=7.128963740730555
+ROUND 2: control_median_ms=152.25306688807905 candidate_median_ms=146.79520507343113 candidate_saved_ms=5.457861814647913 control_spread_ms=10.72342018596828 candidate_spread_ms=15.039440942928195 control_sem_ms=0.9873141276661331 candidate_sem_ms=1.4753817380795053 paired_rep_mean_ms=5.528455600142479 paired_rep_sem_ms=0.6220316612182959
+POOLED paired_rep_mean_ms=9.488750481978059 paired_rep_sem_ms=3.601634638424851 n=18
+POOLED round_median_mean_ms=5.432948819361627 round_median_sem_ms=0.024912995286285874 n=2 candidate_wins_both_rounds=True
+READ: raw values are banked; Cloudy's pre-registered ruling is pending.
