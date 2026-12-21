@@ -1,0 +1,1 @@
+R20b phase stamps are reconstructed from remote artifact modification times because the first driver did not emit native per-phase START/DONE lines. The original scrubbed session log is preserved as session.log.original. The overall session.env remains the machine-time authority. The driver now emits native phase stamps for future runs.

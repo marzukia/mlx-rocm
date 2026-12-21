@@ -1,0 +1,145 @@
+{
+  "flag_name": "MLX_ROCM_ATTENTION_SPLIT_KEY",
+  "flag_values": {
+    "candidate": 4,
+    "control": 1
+  },
+  "funding_bar_ms": 8.0,
+  "fused_unpack": "UNSET",
+  "hard_problems": [],
+  "median_paired_saving_ms": 1.9120610086247325,
+  "method": "four balanced unprofiled rounds; one arm per process; n=9 steady reps; cold excluded",
+  "no_round_worse_than_ms": -2.0,
+  "operator_gate": "PENDING_BF16_RE_ROUNDING",
+  "paired_deltas": [
+    {
+      "candidate": "round1-candidate",
+      "control": "round1-control",
+      "round": "round1",
+      "saving_ms": 2.336244098842144
+    },
+    {
+      "candidate": "round2-candidate",
+      "control": "round2-control",
+      "round": "round2",
+      "saving_ms": 1.4180159196257591
+    },
+    {
+      "candidate": "round3-candidate",
+      "control": "round3-control",
+      "round": "round3",
+      "saving_ms": 1.487877918407321
+    },
+    {
+      "candidate": "round4-candidate",
+      "control": "round4-control",
+      "round": "round4",
+      "saving_ms": 2.8217548970133066
+    }
+  ],
+  "paired_saving_spread_ms": 1.4037389773875475,
+  "position_terms": {
+    "candidate": {
+      "first_mean_ms": 144.9564159847796,
+      "first_minus_second_ms": 0.0021889572963118553,
+      "second_mean_ms": 144.95422702748328
+    },
+    "control": {
+      "first_mean_ms": 146.86628803610802,
+      "first_minus_second_ms": -0.21001335699111223,
+      "second_mean_ms": 147.07630139309913
+    }
+  },
+  "rounds": [
+    {
+      "flag": 1,
+      "label": "round1-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.99527714401484,
+      "n": 9,
+      "spread_ms": 14.586237026378512,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 4,
+      "label": "round1-candidate",
+      "logits": "c7392344c5ccaf89f93b94c8e0fc40b3e37b32c398c1bb1b1b26aa8deeb036f5",
+      "median_ms": 144.6590330451727,
+      "n": 9,
+      "spread_ms": 13.222066918388009,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 4,
+      "label": "round2-candidate",
+      "logits": "c7392344c5ccaf89f93b94c8e0fc40b3e37b32c398c1bb1b1b26aa8deeb036f5",
+      "median_ms": 144.93604702875018,
+      "n": 9,
+      "spread_ms": 12.966515263542533,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round2-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.35406294837594,
+      "n": 9,
+      "spread_ms": 13.981365133076906,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round3-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.7372989282012,
+      "n": 9,
+      "spread_ms": 13.107819948345423,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 4,
+      "label": "round3-candidate",
+      "logits": "c7392344c5ccaf89f93b94c8e0fc40b3e37b32c398c1bb1b1b26aa8deeb036f5",
+      "median_ms": 145.24942100979388,
+      "n": 9,
+      "spread_ms": 11.696939123794436,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 4,
+      "label": "round4-candidate",
+      "logits": "c7392344c5ccaf89f93b94c8e0fc40b3e37b32c398c1bb1b1b26aa8deeb036f5",
+      "median_ms": 144.976784940809,
+      "n": 9,
+      "spread_ms": 11.397831840440631,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round4-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 147.79853983782232,
+      "n": 9,
+      "spread_ms": 8.037710096687078,
+      "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    }
+  ],
+  "status": "SPEED_DATUM_EXACTNESS_PENDING_CLOUDY",
+  "wall_bar_met": false
+}
