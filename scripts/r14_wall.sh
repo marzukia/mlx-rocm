@@ -158,6 +158,10 @@ print(json.dumps(results, sort_keys=True))
 if not all(row['pass'] for row in results.values()):
     raise SystemExit(1)
 PY
+if [ "${R14_WALL_ADMISSION_ONLY:-0}" = 1 ]; then
+  log 'R14-ADMISSION-PASS'
+  exit 0
+fi
 run_arm round2-candidate 1 || { FAILED=1; exit 1; }
 run_arm round2-control 0 || { FAILED=1; exit 1; }
 run_arm round3-control 0 || { FAILED=1; exit 1; }
