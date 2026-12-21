@@ -1,12 +1,14 @@
 # R37 STEP B terminal
 
-STATUS: REGISTER_RESIDENT_FAMILY_CLOSED_NOT_DELIVERABLE_AT_THREE_DATA_POINTS.
+STATUS: CLOSED_NOT_DELIVERABLE_WALL_NEGATIVE_AND_NOT_BIT_EXACT.
+BLOCKED_WORK:
+OPERATOR_NUMERICS_DECISION_REQUIRED: false.
 
-CLOUDY RULING: 2026-12-21T14:17Z. Build 143 s rc=0 at approved repair 9ef2512. Configure rc=0, ROCm line present, and ROCm symbol census=45882. Candidate wheel md5=626ab7a15edfd0e42482c35b4c64107a; board wheel md5=50a0925663a0b98c6d6d47e49afdf8c6. Route gate PASS and all four arms rc=0.
+CLOUDY RULING: 2026-12-21T14:17Z, with the 14:22Z label correction. Build 143 s rc=0 at approved repair 9ef2512. Configure rc=0, ROCm line present, and ROCm symbol census=45882. Candidate wheel md5=626ab7a15edfd0e42482c35b4c64107a; board wheel md5=50a0925663a0b98c6d6d47e49afdf8c6. Route gate PASS and all four arms rc=0. STEP B is CLOSED_NOT_DELIVERABLE_WALL_NEGATIVE_AND_NOT_BIT_EXACT; blocked_work is empty.
 
 NUMERICS: 200063 of 200064 score entries differ. max_abs=0.3453540802001953; mean_abs=0.05134985135702544. Words and top-10 are identical and widths are unchanged. The change is NOT bit-exact. The final family verdict is CLOSED AS NOT DELIVERABLE; no round 4 and no PR. The branch remains a branch item because a net-negative is never a PR.
 
-CLOUDY WALL RULING: board cross-round median=150.8461 ms; candidate=161.2269 ms; gain=-10.3808 ms (candidate slower). Three-times band=31.144 ms; gain_exceeds_3x_band=false; analyzer verdict=UNRESOLVED_AT_THIS_N. Position term=+4.688 ms, with position 2 slower.
+CLOUDY WALL RULING: the wall is CLOSED on the measured negative; candidate 10.38 ms slower and pooled matched gain=-10.79 ms. Non-exactness is a second independent reason. Raw statistics remain: board cross-round median=150.8461 ms; candidate=161.2269 ms; gain=-10.3808 ms. Three-times band=31.144 ms; gain_exceeds_3x_band=false; analyzer verdict=UNRESOLVED_AT_THIS_N is superseded as a route by the latest closure label. Position term=+4.688 ms, with position 2 slower.
 
 MATCHED-POSITION ANALYSIS: pooled control=150.43771243654191 ms; pooled candidate=161.22689645271748 ms; pooled gain=-10.789184016175568 ms. Median-of-position-means control=151.52802628775436 ms; candidate=161.39664116781205 ms; gain=-9.868614880057692 ms. Matched-position gains=-7.322425022721291 ms and -13.439228991046548 ms. Candidate band=10.38141711615026 ms; three-times band=31.14425134845078 ms. No rep exceeded 200 ms; no matched position was excluded.
 
