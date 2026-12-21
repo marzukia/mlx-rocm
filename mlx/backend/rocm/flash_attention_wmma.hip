@@ -1149,6 +1149,8 @@ void sdpa_flash_wmma(
     scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
     enc.add_temporary(scratch);
   }
+  // A zero-element array has no ROCm buffer; gpu_ptr must not dereference it.
+  float* scratch_ptr = scratch_floats > 0 ? gpu_ptr<float>(scratch) : nullptr;
   const size_t partial_floats = split_active ?
       (size_t)B * split_count * H * qL * D : 0;
   const size_t meta_floats = split_active ?
@@ -1244,7 +1246,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
   };
 
   auto launch_r159 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
@@ -1256,7 +1258,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
   };
 
   auto launch_retile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
@@ -1268,7 +1270,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
   };
 
   auto launch_key128 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
@@ -1280,7 +1282,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, 128, 64, true>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
   };
 
   auto launch_m128 = [&](auto type_tag, auto causal_tag, auto dim_tag) {
@@ -1292,7 +1294,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 128, BN, 64, false, 2>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
   };
 
   auto launch_split_impl = [&](auto type_tag, auto causal_tag, auto dim_tag, auto split_tag) {
@@ -1305,7 +1307,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64, false, 1, S>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, scratch_ptr, p);
     dim3 combine_grid(qL, H, B);
     enc.add_kernel_node_ex(
         &rocm::kernel_sdpa_flash_wmma_combine<DT, DD, S>,
