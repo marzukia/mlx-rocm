@@ -1,0 +1,6 @@
+R135-ENV venv=<HOME>/r135-attempt1/venv
+R135-ENV-DIST-INFO before=
+R135-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R135-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r135-attempt1/venv/bin/python --no-deps --reinstall <HOME>/r135-retile
+R135-BUILD-START iso=2026-12-21T00:05:44Z epoch=1797811544 head=f54c05ba61c1b025058ff9ca5ff4a8e563edd2db
+R135-ALLOCATION retile_before_per_block_bytes=4608 retile_after_per_block_bytes=8960 retile_before_744_workgroups_bytes=3428352 retile_after_744_workgroups_bytes=6662400 shipped_before_per_block_bytes=16384 shipped_after_per_block_bytes=24576 source=flash_attention_wmma.hip:186,190-191,666-673
