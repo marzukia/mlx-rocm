@@ -10,7 +10,7 @@ if [ -n "$(find "$OUT" -mindepth 1 -maxdepth 1 ! -name raw ! -name results -prin
   printf 'R26-DRIVER-ABORT output_not_empty=%s\n' "$OUT"
   exit 2
 fi
-if [ -d "$R26_TARGET" ] && [ -n "$(ls -A "$R26_TARGET" 2>/dev/null)" ]; then
+if [ "${R26_REUSE_WHEEL:-0}" != "1" ] && [ -d "$R26_TARGET" ] && [ -n "$(ls -A "$R26_TARGET" 2>/dev/null)" ]; then
   printf 'R26-DRIVER-ABORT target_not_empty=%s\n' "$R26_TARGET"
   exit 2
 fi
@@ -60,16 +60,25 @@ instrument_diff_sha=$(git -C "$R26_REPO" diff | sha256sum | cut -d' ' -f1)
 echo "R26-INSTRUMENT-DIFF-SHA256 $instrument_diff_sha" >> "$SESSION"
 phase_start build
 require_time
-BUILD_TIMEOUT=$(remaining)
-CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' \
-  timeout "$BUILD_TIMEOUT" "$R26_UV" pip install --python "$R26_VENV/bin/python" --no-deps --reinstall --target "$R26_TARGET" "$R26_REPO" >"$OUT/build.log" 2>&1
-build_rc=$?
-if [ "$build_rc" -ne 0 ]; then phase_done build "$build_rc"; log "R26-BUILD-FAIL rc=$build_rc see=build.log"; exit "$build_rc"; fi
-TARGET_SO=$R26_TARGET/mlx/lib/libmlx.so
-if [ ! -f "$TARGET_SO" ]; then phase_done build 2; log "R26-BUILD-FAIL missing_target_so"; exit 2; fi
-TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
-log "R26-BUILD-DONE target_md5=$TARGET_MD5 source_head=$actual_head"
-phase_done build 0
+if [ "${R26_REUSE_WHEEL:-0}" = "1" ]; then
+  TARGET_SO=$R26_TARGET/mlx/lib/libmlx.so
+  if [ ! -f "$TARGET_SO" ]; then phase_done build 2; log "R26-BUILD-FAIL missing_reused_target_so"; exit 2; fi
+  TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
+  if [ -n "${R26_PRIOR_BUILD_LOG:-}" ]; then cp "$R26_PRIOR_BUILD_LOG" "$OUT/build.log"; fi
+  log "R26-BUILD-REUSE target_md5=$TARGET_MD5 source_head=$actual_head prior_build_log=${R26_PRIOR_BUILD_LOG:-none}"
+  phase_done build 0
+else
+  BUILD_TIMEOUT=$(remaining)
+  CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' \
+    timeout "$BUILD_TIMEOUT" "$R26_UV" pip install --python "$R26_VENV/bin/python" --no-deps --reinstall --target "$R26_TARGET" "$R26_REPO" >"$OUT/build.log" 2>&1
+  build_rc=$?
+  if [ "$build_rc" -ne 0 ]; then phase_done build "$build_rc"; log "R26-BUILD-FAIL rc=$build_rc see=build.log"; exit "$build_rc"; fi
+  TARGET_SO=$R26_TARGET/mlx/lib/libmlx.so
+  if [ ! -f "$TARGET_SO" ]; then phase_done build 2; log "R26-BUILD-FAIL missing_target_so"; exit 2; fi
+  TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
+  log "R26-BUILD-DONE target_md5=$TARGET_MD5 source_head=$actual_head"
+  phase_done build 0
+fi
 phase_start run
 require_time
 RUN_TIMEOUT=$(remaining)
@@ -125,6 +134,8 @@ for name in files:
     path = out / name
     if path.exists():
         lines.append(f'{md5(path)}  {name}')
+for path in sorted((out / 'raw').glob('instrumented-*.dump')):
+    lines.append(f'{md5(path)}  {path.relative_to(out)}')
 (out / 'MANIFEST.md').write_text('\n'.join(lines) + '\n')
 result_path = out / 'raw/results.json'
 if result_path.exists():

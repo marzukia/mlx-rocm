@@ -76,7 +76,8 @@ def load_lib():
 
 def cache_snapshot(lib):
     values = (ctypes.c_uint64 * 4)()
-    lib.mlx_r26_cache_snapshot(*(ctypes.byref(value) for value in values))
+    base = ctypes.addressof(values)
+    lib.mlx_r26_cache_snapshot(*(base + i * ctypes.sizeof(ctypes.c_uint64) for i in range(4)))
     return {
         "hits": int(values[0]),
         "inserts": int(values[1]),
