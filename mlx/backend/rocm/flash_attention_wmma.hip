@@ -161,16 +161,6 @@ __global__ void __launch_bounds__(256)
   const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
   const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
   uint64_t pstart = 0;
-  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
-  auto pend = [&](int ph) {
-    if (prof_write) {
-      // R150: wait for MMA completion before reading the phase clock.
-      __threadfence();
-      __builtin_amdgcn_sched_barrier(0x0008);
-      __syncthreads();
-      const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
-    }
-  };
 
   const int bid_b = blockIdx.z;
   const int bid_h = blockIdx.x;
@@ -208,6 +198,24 @@ __global__ void __launch_bounds__(256)
   frag_acc o_acc[D_TILES];
   for (int d = 0; d < D_TILES; d++)
     rocwmma::fill_fragment(o_acc[d], 0.0f);
+
+  // R150 fallback: make the phase boundary depend on the accumulator registers.
+  volatile float phase_sink = 0.0f;
+  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+  auto pend = [&](int ph) {
+    if (prof_write) {
+      __threadfence();
+      __builtin_amdgcn_sched_barrier(0x0008);
+      __syncthreads();
+      float sink = phase_sink;
+      for (int d = 0; d < D_TILES; ++d)
+        for (int e = 0; e < o_acc[d].num_elements; ++e)
+          sink += o_acc[d].x[e];
+      phase_sink = sink;
+      __threadfence();
+      const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
+    }
+  };
 
   // Each lane owns the state for its row within its wave. The owner is
   // lane r_local for row r_local; other lanes receive it by shuffle.
