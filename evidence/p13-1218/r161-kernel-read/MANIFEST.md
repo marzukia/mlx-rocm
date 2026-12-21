@@ -1,0 +1,4 @@
+# R161 kernel-read manifest; self-entries excluded
+
+a2a4fbc3d224ff46e62a526dcdd3f8a5eb7794231e73402697de03a4fa1a5aee  order.md
+b7534591b31c3d3875deb39a0fc3eee4d84ab3c2508229f5b7eb7f1dd4b77a44  terminal.md

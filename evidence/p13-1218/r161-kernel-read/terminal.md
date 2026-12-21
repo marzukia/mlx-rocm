@@ -1,0 +1,10 @@
+# R161 kernel read
+
+STATUS: NO_CARD_READ_BANKED; BUILD=false; GPU_RUN=false; PRODUCT_CHANGE=NONE; VLLM=UNTOUCHED.
+SOURCE: R159 candidate ba7c28dfcd769a49b804f5d7c5306606d000cd55, candidate wheel ede5192c6c827d3df51bf70b3ec4537b; shipped wheel e91103079fb250d037b8374f313ea9e0 at source 890a863b55f08405fe02c1dbb5d37ad337d7edf6.
+NAMED_SITE: host/device DW contract mismatch in mlx/backend/rocm/flash_attention_wmma.hip. Shipped host 890a863:664 keeps dw_max=128 for non-re-tile; shipped template 890a863:106-113 defaults BLOCK_DW=128; shipped launch 890a863:750-759 instantiates BM,BN without overriding it. Candidate host ba7c28d:697 sets dw_max=64 for r159; candidate template ba7c28d:106-113 still defaults BLOCK_DW=128; candidate launch ba7c28d:792-801 still instantiates <DT,C,DD,BM,BN>. The source-derived host request at ba7c28d:705-706 is 16,384 B while the device template is 128-wide, implying the 32,768 B Q+K/V region.
+ACCUMULATION: shipped Q staging at 890a863:217-223 and S accumulation at 890a863:277-295 use one D=128 chunk and s_acc[n] in d order. Candidate retains the same source loop at ba7c28d:276-315, but the host/device width mismatch changes the staged tile contract; no source-level reorder is claimed.
+RESCALE: shipped sequence at 890a863:394-455 is store_matrix_sync at :421-423, scalar LDS scale at :427-433, and load_matrix_sync at :443-448. Candidate register-resident multiply is at ba7c28d:414-424; the shipped LDS branch remains at :425-475.
+CODE_EDIT: make the R159 non-re-tile launch a real 64-wide two-chunk D=128 path by instantiating BLOCK_DW=64, using Q_CHUNKS=N_DCHUNKS with Q_sh+dc*BLOCK_M*Q_PAD, and matching the host smem allocation; leave the shipped S accumulation sequence unchanged and keep the register rescale.
+PREDICTION: that one edit must restore stream_sha 3cb65cad26f0a517 while keeping the wall in the 133 ms region; any stream move stops R162 as a negative.
+CARD_STATUS: R161(2) shipped-wheel PMC profile is ordered separately; result pending at this commit.
