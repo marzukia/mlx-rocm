@@ -17,8 +17,6 @@
 #include <hip/hip_runtime.h>
 #include <cstdlib>
 
-#define R28_DEBUG_STRIDE 272
-
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define ROCM_FA_WMMA 1
 #include <rocwmma/rocwmma.hpp>
@@ -236,38 +234,6 @@ __global__ void __launch_bounds__(128, 4)
       __threadfence();
       const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
     }
-  };
-
-  // R28: four globaltimer phase accumulators per workgroup, thread 0.
-  // Existing workgroup barriers provide the phase ordering; the flag-off arm
-  // has r28_write=false and executes no additional timer or barrier work.
-  const bool r28_write = (params.dbg != nullptr) && (params.pmode == 4);
-  const bool r28_print = r28_write && (tid == 0);
-  float* r28_dbg = r28_write ? const_cast<float*>(params.dbg) +
-      block_linear * R28_DEBUG_STRIDE : nullptr;
-  uint64_t r28_initial = 0;
-  uint64_t r28_last = 0;
-  int r28_previous = 0;
-  if (r28_print && tid == 0) {
-    r28_initial = clock64();
-    r28_last = r28_initial;
-  }
-  auto r28_mark = [&](int next_phase) {
-    if (!r28_write || !r28_print || tid != 0) return;
-    const uint64_t stamp_begin = clock64();
-    const uint64_t now = clock64();
-    if (r28_last != 0) {
-      const_cast<float*>(r28_dbg)[256 + r28_previous] +=
-          (float)(now - r28_last);
-    }
-    const int cost_phase = next_phase < 4 ? next_phase : 3;
-    const_cast<float*>(r28_dbg)[260 + cost_phase] +=
-        (float)(now - stamp_begin);
-    if (next_phase == 4 && r28_initial != 0) {
-      r28_dbg[264] += (float)(now - r28_initial);
-    }
-    r28_last = next_phase == 4 ? 0 : now;
-    r28_previous = next_phase;
   };
 
   // Each lane owns the state for its row within its wave. The owner is
@@ -529,7 +495,6 @@ __global__ void __launch_bounds__(128, 4)
         // by the k_frag load_matrix_sync (a WMMA-unit read); the workgroup
         // sync carries the scalar-to-matrix-unit flush.
         rocwmma::synchronize_workgroup();
-        r28_mark(1);
 
         for (int d = 0; d < DW_TILES; d++) {
           frag_a q_frag;
@@ -550,7 +515,6 @@ __global__ void __launch_bounds__(128, 4)
           }
         }
         __syncthreads();
-        r28_mark((dc + 1 < N_DCHUNKS) ? 0 : 2);
       }
       pend(1);
       pbegin();
@@ -753,7 +717,6 @@ __global__ void __launch_bounds__(128, 4)
                           + bid_kv_h * params.V_strides[1]
                           + chunk_start * params.V_strides[2];
 
-      r28_mark(0);
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
@@ -765,7 +728,6 @@ __global__ void __launch_bounds__(128, 4)
         // sync carries the scalar-to-matrix-unit flush.
         __threadfence();
         rocwmma::synchronize_workgroup();
-        r28_mark(1);
 
         for (int dl = 0; dl < DW_TILES; dl++) {
           const int dglobal = dc * DW_TILES + dl;
@@ -781,7 +743,6 @@ __global__ void __launch_bounds__(128, 4)
             rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
           }
           __syncthreads();
-          r28_mark((dc + 1 < N_DCHUNKS) ? 0 : 1);
         }
       }
     }
@@ -789,14 +750,12 @@ __global__ void __launch_bounds__(128, 4)
     pbegin();
     __syncthreads();
       pend(7);
-      r28_mark(0);
     }
   } // end K/V loop
   } // end non-serial path
 
   // ---- Finalize: normalize O and write to global ----
   pbegin();
-  r28_mark(3);
   {
     float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
     constexpr int OT_PAD = WT + 4;
@@ -851,13 +810,6 @@ __global__ void __launch_bounds__(128, 4)
     }
   }
   pend(9);
-  r28_mark(4);
-  if (r28_print && tid == 0) {
-    printf("R28PHASE D=%d qL=%d kL=%d kv_tile_staging_cycles=%f matrix_accumulation_cycles=%f softmax_rescale_cycles=%f output_store_cycles=%f cost_kv_tile_staging_cycles=%f cost_matrix_accumulation_cycles=%f cost_softmax_rescale_cycles=%f cost_output_store_cycles=%f span_cycles=%f\n",
-           D, params.qL, params.kL,
-           r28_dbg[256], r28_dbg[257], r28_dbg[258], r28_dbg[259],
-           r28_dbg[260], r28_dbg[261], r28_dbg[262], r28_dbg[263], r28_dbg[264]);
-  }
   if (prof_print) {
     printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
            D, params.qL, params.kL, params.dbg[128], params.dbg[129],
@@ -1147,33 +1099,18 @@ void sdpa_flash_wmma(
   // pattern as the GDN profiling; the kernel accumulates the per-phase
   // cycles, block 0 prints).
   float* fa_dbg = nullptr;
-  const char* r28_env = std::getenv("R28_PHASE");
-  const bool r28_enabled = r28_env && r28_env[0] == '1' && r28_env[1] == '\0';
-  if (r28_enabled || std::getenv("FA_PROFILE") != nullptr) {
-    const size_t r28_debug_floats = r28_enabled ?
-        workgroups * R28_DEBUG_STRIDE : 4096;
-    auto dbg_alloc = rocm::malloc_async(r28_debug_floats * sizeof(float), enc);
+  if (std::getenv("FA_PROFILE") != nullptr) {
+    auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), enc);
     fa_dbg = (float*)dbg_alloc.raw_ptr();
-    p.pmode = r28_enabled ? 4 : 3;
-    p.dbg = fa_dbg;
-    if (r28_enabled) {
-      hipError_t zero_status = hipMemsetAsync(
-          fa_dbg, 0, r28_debug_floats * sizeof(float),
-          static_cast<hipStream_t>(enc.stream()));
-      int device = 0;
-      int clock_rate_khz = 0;
-      hipError_t device_status = hipGetDevice(&device);
-      hipError_t clock_status = hipDeviceGetAttribute(
-          &clock_rate_khz, hipDeviceAttributeClockRate, device);
-      static bool r28_instrument_printed = false;
-      if (!r28_instrument_printed) {
-        std::fprintf(stderr,
-                     "[r28-instrument] enabled=1 zero_status=%d device_status=%d clock_status=%d clock_rate_khz=%d workgroups=%zu launches_per_rep=31\n",
-                     (int)zero_status, (int)device_status, (int)clock_status,
-                     clock_rate_khz, workgroups);
-        r28_instrument_printed = true;
-      }
+    hipError_t zero_status = hipMemsetAsync(
+        fa_dbg, 0, 4096 * sizeof(float),
+        static_cast<hipStream_t>(enc.stream()));
+    if (zero_status != hipSuccess) {
+      std::fprintf(stderr, "[fa-profile] memset_error=%d %s\n",
+                   static_cast<int>(zero_status), hipGetErrorString(zero_status));
     }
+    p.pmode = 3;
+    p.dbg = fa_dbg;
   }
 
   auto print_occupancy = [&](const void* kernel, int block_size, uint32_t dynamic_smem) {
