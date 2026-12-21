@@ -1,0 +1,42 @@
+{
+  "build_proposal": "SPLIT_KEY_CONFIG_DRIVEN; NO_CARD_NO_BUILD",
+  "combine_read_final_write_B_per_layer": 31463424,
+  "combine_read_final_write_B_per_pass": 975366144,
+  "combine_read_final_write_ms": 0.544897287150838,
+  "conservative_candidate_ms": 14.840836397765363,
+  "extra_scratch_B_per_layer": 6291456,
+  "extra_scratch_B_per_pass": 195035136,
+  "extra_scratch_bandwidth_equivalent_ms": 0.10895817653631286,
+  "gate_need_shortfall_ms": 0.5056873977653638,
+  "ideal_main_ms": 13.86,
+  "inputs": {
+    "bandwidth_B_per_s": 1790000000000,
+    "current_attention_ms": 27.72,
+    "gate_need_ms": 17.8,
+    "head_dim": 128,
+    "heads": 24,
+    "layers": 31,
+    "qL": 978,
+    "reference_attention_ms": 9.444851,
+    "split_count": 2,
+    "split_workgroups": 768
+  },
+  "lower_bound_gate_shortfall_ms": 0.06974828715084058,
+  "lower_bound_reference_saving_ms": 17.73025171284916,
+  "partial_state_B_per_layer": 25171968,
+  "partial_state_B_per_pass": 780331008,
+  "per_workgroup": {
+    "meta_float2_B": 8,
+    "partial_o_float_B": 32768,
+    "partial_state_B": 32776
+  },
+  "priced_ceiling": "12.879163602_MS >= 8_MS",
+  "priced_saving_ms": 12.879163602234636,
+  "reference_parity_candidate_ms": 10.425687397765364,
+  "reference_parity_saving_ms": 17.294312602234637,
+  "source_head": "4ff8c982db4315b55ec9031ab97ca130be7fe296",
+  "status": "PRICED_MEMBER_IDENTIFIED; NO_CARD; NO_BUILD; MEASURED_CANDIDATE=NONE",
+  "with_partial_writes_B_per_layer": 56635392,
+  "with_partial_writes_B_per_pass": 1755697152,
+  "with_partial_writes_ms": 0.9808363977653631
+}

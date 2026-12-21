@@ -5,6 +5,7 @@
   "card_cap_s": 480,
   "card_elapsed_s": 89,
   "flag": "MLX_ROCM_ATTENTION_M128",
+  "label_correction": "Cloudy gate error: workgroups were conflated with per-layer launches; measured rows unchanged.",
   "layout_gate": {
     "candidate": {
       "blocks_per_cu": 4,
@@ -37,19 +38,20 @@
     "attention_candidate_ms": 32.61049100000001,
     "attention_control_ms": 27.77293000000001,
     "attention_leg_pass": false,
-    "class_leg_status": "PREMISE_FALSE_WMMA_COUNT",
+    "class_leg_status": "BUILT_NEGATIVE",
     "elapsed_s": 16,
     "expected_wmma_launches_per_rep": 16,
     "measured_candidate_wmma_grids": [
       "3072 8 1"
     ],
     "measured_candidate_wmma_launches_per_rep": 31,
+    "raw_gate_status": "PREMISE_FALSE_WMMA_COUNT",
     "untouched_class_differences_over_2": [],
     "window_equal": "WINDOW_EQUAL",
     "wmma_expectation_pass": false
   },
   "source_head": "9cf796c6183ade7a3a3dc8a987bfa4a300d6bc8f",
-  "terminal": "PREMISE_FALSE_WMMA_COUNT",
+  "terminal": "PREMISE_TRUE",
   "wall": {
     "all_identity_pins_pass": true,
     "arms": 8,
