@@ -1,10 +1,11 @@
 {
   "classification": "OVERLAPPING",
   "design_stage_bit_exactness_declaration": "DESIGN_STAGE_BIT_EXACTNESS_DECLARATION=FIRST: score-math reassociation requires pinned token ids, pinned stream, pinned logits, identical top-10 values, and all-11 bitwise cases before identity or wall arms; no build is authorised by this read.",
-  "falsifiable_prediction": "If OVERLAPPING is correct, a future authorised combined candidate will measure below 28.519591799999993 ms while preserving all output pins; a measured gain at or above that sum with identical pins would falsify the overlap classification and support STACKABLE.",
+  "falsifiable_prediction": "If OVERLAPPING is correct, a future authorised combined candidate will measure below 28.519591799999993 ms while preserving all output pins; a measured gain at or above that sum with identical pins would falsify the overlap classification and support STACKABLE; LABEL=MIXTURE_PLUS_PREFILL_BASIS_VOID_AS_GATE_MATH; POPULATION=mixture-basis ceiling plus prefill-wall attempt and prefill-wall ask; source-classification context only.",
   "members": {
     "dw64_route": {
       "measured_attempt_ms": 9.448478,
+      "measurement_population": "PREFILL_WALL_ATTEMPT; candidate 49782295e401f0f9c8c5f781bae7672a0dc18115; ordered R40v input",
       "presence_at_pr_tip": {
         "BLOCK_DW": {
           "mlx/": 0,
@@ -53,6 +54,8 @@
     },
     "fragment_structure": {
       "ceiling_ms": 19.071113799999992,
+      "ceiling_basis": "MIXTURE",
+      "ceiling_population": "R22/R23 attention-class mixture including fused, decode-path, and logsumexp work; not prefill-basis gate math",
       "presence_at_pr_tip": {
         "WT": {
           "mlx/": 34,
@@ -96,7 +99,8 @@
     "dw64_measured_attempt_ms": 9.448478,
     "excess_over_ask_ms": 2.879821799999995,
     "fragment_ceiling_ms": 19.071113799999992,
-    "label": "ESTIMATED_CEILING_NOT_A_SAVING",
+    "label": "MIXTURE_PLUS_PREFILL_BASIS_VOID_AS_GATE_MATH",
+    "population": "The fragment ceiling is a mixture-basis model ceiling; the dw64 attempt and ask are prefill-wall quantities. The sum is not gate math.",
     "naive_sum_reaches_ask": true,
     "note": "The sum is shown only as conditional arithmetic. OVERLAPPING means it is not a validated combined ceiling and does not establish that the ask is reached.",
     "sum_ms": 28.519591799999993,
@@ -110,6 +114,27 @@
     "pr_merge": false,
     "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
     "vllm": "UNTOUCHED"
+  },
+  "presence_count_scope": {
+    "method": "git grep -c -F <symbol> <pr_tip> -- <scope>; counts are summed over matching files",
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "global_scope": "mlx/",
+    "rocm_subset_scope": "mlx/backend/rocm/",
+    "kernel_file_scope": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "load_matrix_sync_by_file": {
+      "mlx/backend/rocm/flash_attention_wmma.hip": 10,
+      "mlx/backend/rocm/gated_delta_update.hip": 4,
+      "mlx/backend/rocm/quantized/qmm.hip": 2,
+      "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip": 2
+    },
+    "load_matrix_sync_kernel_file_count": 10,
+    "load_matrix_sync_global_count": 18,
+    "load_matrix_sync_rocm_subset_count": 18
+  },
+  "cloudy_ruling": {
+    "classification": "ACCEPTED",
+    "arithmetic": "VOID_AS_GATE_MATH",
+    "source": "Cloudy fleet say 2026-12-21T23:07:13Z"
   },
   "shared_region": {
     "candidate_lines": [

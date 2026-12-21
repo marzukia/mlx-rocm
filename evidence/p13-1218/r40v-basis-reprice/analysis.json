@@ -1,0 +1,164 @@
+{
+  "status": "R40V_FILE_ONLY_PREFILL_BASIS_REPRICE",
+  "cloudy_order": {
+    "source": "Cloudy fleet say 2026-12-21T23:07:13Z",
+    "card": false,
+    "deliverable": "evidence/p13-1218/r40v-basis-reprice/"
+  },
+  "design_stage_bit_exactness_declaration": "DESIGN_STAGE_BIT_EXACTNESS_DECLARATION=FIRST: score-math reassociation requires pinned token ids, pinned stream, pinned logits, identical top-10 values, and all-11 bitwise cases before identity or wall arms; no build is authorised by this read.",
+  "scope": {
+    "build": false,
+    "card": false,
+    "gpu": false,
+    "pr_merge": false,
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "vllm": "UNTOUCHED",
+    "anchor": "UNCHANGED"
+  },
+  "record_fixes": {
+    "naive_sum_label": "MIXTURE_PLUS_PREFILL_BASIS_VOID_AS_GATE_MATH",
+    "presence_count_scope": "git grep -c -F at PR tip ff7bb258; global scope=mlx/; ROCm scope=mlx/backend/rocm/; kernel file=mlx/backend/rocm/flash_attention_wmma.hip",
+    "load_matrix_sync_counts": {
+      "global": 18,
+      "rocm_subset": 18,
+      "kernel_file": 10,
+      "by_file": {
+        "mlx/backend/rocm/flash_attention_wmma.hip": 10,
+        "mlx/backend/rocm/gated_delta_update.hip": 4,
+        "mlx/backend/rocm/quantized/qmm.hip": 2,
+        "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip": 2
+      }
+    },
+    "population_labels": "Every figure in terminal.md and this file names its measurement population or labels the value as context."
+  },
+  "basis_control": {
+    "label": "MIXTURE_PLUS_PREFILL_BASIS_VOID_AS_GATE_MATH",
+    "reason": "The old fragment/structure ceiling subtracts a reference prefill-plus-decode mixture from our attention-class mixture, while the ask and measured attempt are prefill-wall quantities.",
+    "mixture_basis": {
+      "our_numerator_ms": 28.500003799999995,
+      "our_population": "R22/R23 attention-class rows: 31 fused launches plus 64 decode-path launches plus 2 logsumexp launches",
+      "reference_denominator_ms": 9.428890000000003,
+      "reference_population": "Retained R22 profiled-a reference mixture",
+      "ceiling_ms": 19.071113799999992,
+      "gate_math_valid": false,
+      "reference_crosscheck": {
+        "prefill_ms": 3.574276,
+        "decode_ms": 5.8305444,
+        "sum_ms": 9.4048204,
+        "population": "Cloudy banked reference prefill and decode rows",
+        "ceiling_using_crosscheck_ms": 19.095183399999995,
+        "substituted_for_retained_denominator": false,
+        "label": "CONTEXT_ONLY"
+      }
+    },
+    "prefill_basis": {
+      "our_median_numerator_ms": 34.041868,
+      "our_population": "R153 clean_trace control-prefill kernel_sdpa_flash_wmma; median pass; 93 selected steady launches over 3 passes",
+      "reference_median_denominator_ms": 3.574276,
+      "reference_median_population": "Corrected prefill-only flash_attn_ext_f16 grid_x=8192; 10 passes; 320 launches; median pass",
+      "matched_median_ceiling_ms": 30.467592,
+      "cloudy_display_denominator_ms": 3.5688,
+      "cloudy_display_population": "Cloudy corrected display of reference prefill mean 3.5688409 ms/pass at grid_x=8192",
+      "cloudy_display_context_ceiling_ms": 30.473068,
+      "mean_context": {
+        "our_mean_ms": 55.309909000000005,
+        "reference_mean_ms": 3.5688409,
+        "ceiling_ms": 51.741068100000005,
+        "population": "R153 control-prefill mean pass versus corrected reference prefill mean pass",
+        "label": "CONTEXT_ONLY_NOT_USED_FOR_ORDERED_MEDIAN_READ"
+      },
+      "bound_type": "ESTIMATED_CEILING_NOT_A_SAVING"
+    }
+  },
+  "target": {
+    "ask_ms": 25.63977,
+    "measured_attempt_ms": 9.448478,
+    "remaining_ms": 16.191292,
+    "population": "Prefill-wall ask and banked measured attempt ordered by Cloudy for R40v"
+  },
+  "naive_sum_context": {
+    "sum_ms": 28.519591799999993,
+    "excess_over_ask_ms": 2.879821799999995,
+    "label": "MIXTURE_PLUS_PREFILL_BASIS_VOID_AS_GATE_MATH",
+    "valid_combined_ceiling": null,
+    "reason": "R40u classification is OVERLAPPING and the operands have different bases."
+  },
+  "member_assessment": [
+    {
+      "name": "fragment/structure and WMMA inner-loop/launch geometry",
+      "member_equivalence": "R40u fragment/structure member and R40s rank-1 WMMA family are one shared family for this read",
+      "matched_median_prefill_ceiling_ms": 30.467592,
+      "cloudy_display_context_ms": 30.473068,
+      "fixed_launch_estimate_ms": 30.5797725,
+      "fixed_launch_population": "Our median pass 34.041868 ms minus 31 times reference median per-launch 0.1116805 ms",
+      "bound_type": "ESTIMATED_CEILING_NOT_A_SAVING",
+      "overlaps": "dw64 route",
+      "independent_additional_saving": false
+    },
+    {
+      "name": "dw64 route",
+      "measured_attempt_ms": 9.448478,
+      "population": "Banked prefill-wall attempt ordered by Cloudy",
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "re-tile layout and padding",
+      "prefill_basis_ceiling": "UNPRICED",
+      "status": "EVIDENCED_DEAD_AT_MECHANISM_LEVEL",
+      "bitwise_gate": "3 pass/8 fail; identity and wall not run",
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "R159 register-resident rescale and halved staging",
+      "pr_tip_port_price": "UNPRICED",
+      "ordered_measured_attempt_ms": 9.448478,
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "rescale staging and state",
+      "prefill_basis_ceiling": "UNPRICED",
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "phase synchronization and profiler",
+      "default_unprofiled_bound_ms": 0,
+      "instrumented_bound": "UNPRICED",
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "synchronization",
+      "prefill_basis_ceiling": "UNPRICED",
+      "banked_ceiling_above_remaining": false
+    },
+    {
+      "name": "SMEM ABI",
+      "prefill_basis_ceiling": "UNPRICED",
+      "banked_ceiling_above_remaining": false
+    }
+  ],
+  "matrix_context": {
+    "name": "matrix median-basis gap; not an attention member",
+    "gap_ms": 4.304190,
+    "above_remaining": false
+  },
+  "conclusion": {
+    "other_members_with_banked_prefill_basis_ceiling_above_remaining": [],
+    "statement": "NO_OTHER_MEMBER_HAS_A_BANKED_PREFILL_BASIS_CEILING_ABOVE_REMAINING",
+    "family_status": "PRICED_AND_EXHAUSTED_ON_THE_CORRECT_BASIS",
+    "valid_combined_ceiling": null,
+    "operator_gate": "NOT_RUN",
+    "eighty_percent_clearance_claimed": false,
+    "caveat": "Unpriced members have no banked ceiling; this is an evidence-basis closure, not proof that an unbuilt design cannot save more."
+  },
+  "sources": [
+    "evidence/p13-1218/r22-fragment-read/price.json",
+    "evidence/p13-1218/r23-r22-ruling/ruling.md",
+    "evidence/p13-1218/r40r-paired-2x2/PROVENANCE.md",
+    "evidence/p13-1218/r40s-attention-mechanism/analysis.json",
+    "evidence/p13-1218/r40t-retile-gate/terminal.md",
+    "evidence/p13-1218/r40u-stack-overlap/analysis.json",
+    "evidence/p13-1218/r153-attention/r153-analysis.json",
+    "evidence/p13-1218/r87-attempt1/kernel-table.json",
+    "evidence/p13-1218/copes-4171/corrections.json"
+  ]
+}
