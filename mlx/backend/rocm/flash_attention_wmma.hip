@@ -15,6 +15,7 @@
 
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_runtime.h>
+#include <cstdlib>
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define ROCM_FA_WMMA 1
@@ -36,6 +37,8 @@ struct FAWmmaParams {
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
   int r159; // 1 selects the register-resident rescale and halved staging path
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
+  float* partial_o; // split-key unnormalized partial O, float32
+  float* partial_meta; // split-key interleaved m/l state, float32
 };
 
 // Helper: collaborative load from global to shared memory
@@ -110,7 +113,7 @@ template <
     int D,
     int BLOCK_M = 64,
     int BLOCK_N = 64,
-    int BLOCK_DW = 128, bool KEY128 = false, int M_CHUNKS = 1>
+    int BLOCK_DW = 128, bool KEY128 = false, int M_CHUNKS = 1, int SPLIT_COUNT = 1>
 __global__ void __launch_bounds__(128, 4)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
@@ -171,7 +174,8 @@ __global__ void __launch_bounds__(128, 4)
   const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
   uint64_t pstart = 0;
 
-  const int bid_b = blockIdx.z;
+  const int bid_b = blockIdx.z % params.B;
+  const int split_index = blockIdx.z / params.B;
   const int bid_h = blockIdx.x;
   const int bid_kv_h = bid_h / params.gqa_factor;
   const int q_block_start = blockIdx.y * BLOCK_M;
@@ -436,7 +440,11 @@ __global__ void __launch_bounds__(128, 4)
     }
   } else {
   // ---- K/V block loop ----
-  for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+  const int k_blocks = (params.kL + BLOCK_N - 1) / BLOCK_N;
+  const int blocks_per_split = (k_blocks + SPLIT_COUNT - 1) / SPLIT_COUNT;
+  const int k_begin = split_index * blocks_per_split * BLOCK_N;
+  const int k_end = min(params.kL, (split_index + 1) * blocks_per_split * BLOCK_N);
+  for (int k_start = k_begin; k_start < k_end; k_start += BLOCK_N) {
     pbegin();
 
     // Causal skip: if entire K block is after all queries' causal limits
@@ -763,13 +771,25 @@ __global__ void __launch_bounds__(128, 4)
         int q_idx = q_start + row;
         if (q_idx < params.qL) {
           float inv_l = (l_reg > 0.0f) ? (1.0f / l_reg) : 0.0f;
-          T* dst = O + bid_b * params.O_strides[0]
-                     + bid_h * params.O_strides[1]
-                     + q_idx * params.O_strides[2]
-                     + d * WT;
           float* src = o_tmp + wave * WT * OT_PAD + lane * OT_PAD;
-          for (int c = 0; c < WT && (d * WT + c) < D; c++)
-            dst[c] = static_cast<T>(src[c] * inv_l);
+          if constexpr (SPLIT_COUNT > 1) {
+            const size_t partial_index =
+                ((((bid_b * SPLIT_COUNT + split_index) * params.H + bid_h) * params.qL + q_idx) * D + d * WT);
+            float* partial_dst = params.partial_o + partial_index;
+            for (int c = 0; c < WT && (d * WT + c) < D; c++)
+              partial_dst[c] = src[c];
+            float* meta_dst = params.partial_meta +
+                (((bid_b * SPLIT_COUNT + split_index) * params.H + bid_h) * params.qL + q_idx) * 2;
+            meta_dst[0] = m_reg;
+            meta_dst[1] = l_reg;
+          } else {
+            T* dst = O + bid_b * params.O_strides[0]
+                       + bid_h * params.O_strides[1]
+                       + q_idx * params.O_strides[2]
+                       + d * WT;
+            for (int c = 0; c < WT && (d * WT + c) < D; c++)
+              dst[c] = static_cast<T>(src[c] * inv_l);
+          }
         }
       }
       __syncthreads();
@@ -777,7 +797,7 @@ __global__ void __launch_bounds__(128, 4)
 
     // FlashAttention-2 stats: LSE = m + log(l). Required for fused VJP; written
     // once after O is normalized so m/l match the final online softmax state.
-    if (LSE != nullptr && lane < WT) {
+    if (LSE != nullptr && lane < WT && SPLIT_COUNT == 1) {
       int row = wave * WT + lane;
       int q_idx = q_start + row;
       if (q_idx < params.qL) {
@@ -799,6 +819,72 @@ __global__ void __launch_bounds__(128, 4)
   }
   } // end serial M chunks
 #endif // ROCM_FA_WMMA
+}
+
+template <typename T, int D, int SPLIT_COUNT>
+__global__ void __launch_bounds__(D, 1)
+kernel_sdpa_flash_wmma_combine(
+    const float* __restrict__ partial_o,
+    const float* __restrict__ partial_meta,
+    T* __restrict__ O,
+    float* __restrict__ LSE,
+    const FAWmmaParams params) {
+  const int q = blockIdx.x;
+  const int h = blockIdx.y;
+  const int b = blockIdx.z;
+  const int d = threadIdx.x;
+  if (d >= D) return;
+  int nonempty = 0;
+  int only = -1;
+  float max_m = -1e30f;
+  for (int s = 0; s < SPLIT_COUNT; ++s) {
+    const float* meta = partial_meta +
+        (((b * SPLIT_COUNT + s) * params.H + h) * params.qL + q) * 2;
+    const float m = meta[0];
+    const float l = meta[1];
+    if (l > 0.0f && m > -1e29f) {
+      ++nonempty;
+      only = s;
+      max_m = fmaxf(max_m, m);
+    }
+  }
+  T* dst = O + b * params.O_strides[0] + h * params.O_strides[1] +
+      q * params.O_strides[2] + d;
+  float* lse_dst = LSE == nullptr ? nullptr :
+      LSE + b * params.LSE_strides[0] + h * params.LSE_strides[1] + q * params.LSE_strides[2];
+  if (nonempty == 0) {
+    dst[0] = static_cast<T>(0.0f);
+    if (lse_dst != nullptr) *lse_dst = -1e30f;
+    return;
+  }
+  if (nonempty == 1) {
+    const float* src = partial_o +
+        ((((b * SPLIT_COUNT + only) * params.H + h) * params.qL + q) * D + d);
+    const float* meta = partial_meta +
+        (((b * SPLIT_COUNT + only) * params.H + h) * params.qL + q) * 2;
+    const float l = meta[1];
+    const float inv_l = 1.0f / l;
+    dst[0] = static_cast<T>(src[0] * inv_l);
+    if (lse_dst != nullptr) *lse_dst = max_m + logf(l);
+    return;
+  }
+  float numerator = 0.0f;
+  float denominator = 0.0f;
+  constexpr float LOG2E = 1.4426950408889634f;
+  for (int s = 0; s < SPLIT_COUNT; ++s) {
+    const float* meta = partial_meta +
+        (((b * SPLIT_COUNT + s) * params.H + h) * params.qL + q) * 2;
+    const float m = meta[0];
+    const float l = meta[1];
+    if (l <= 0.0f || m <= -1e29f) continue;
+    const float scale = exp2f((m - max_m) * LOG2E);
+    const float* src = partial_o +
+        ((((b * SPLIT_COUNT + s) * params.H + h) * params.qL + q) * D + d);
+    numerator += scale * src[0];
+    denominator += scale * l;
+  }
+  dst[0] = static_cast<T>(denominator > 0.0f ? numerator / denominator : 0.0f);
+  if (lse_dst != nullptr) *lse_dst = max_m + logf(denominator);
 }
 
 } // namespace rocm
@@ -906,6 +992,10 @@ void sdpa_flash_wmma(
   const char* m128_env = std::getenv("MLX_ROCM_ATTENTION_M128");
   const bool m128 = !retile && r159 && !key128 && D == 128 && m128_env &&
       m128_env[0] == '1' && m128_env[1] == '\0';
+  const char* split_env = std::getenv("MLX_ROCM_ATTENTION_SPLIT_KEY");
+  int split_count = split_env ? std::atoi(split_env) : 1;
+  if (split_count < 1 || split_count > 4) split_count = 1;
+  const bool split_active = split_count > 1 && !retile && r159 && !key128 && !m128;
   const int key_bn = key128 ? 128 : 64;
   if (key128) {
     std::fprintf(stderr,
@@ -916,7 +1006,8 @@ void sdpa_flash_wmma(
   const int grid_bn = retile ? 32 : key_bn;
   const int chunk_bm = m128 ? 64 : grid_bm;
   const int dw_max = retile ? 64 : (r159 ? 64 : 128);
-  dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
+  const int grid_split = split_active ? split_count : 1;
+  dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B * grid_split);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
   // wavefront, so the launched block width must track the device warp size.
@@ -962,6 +1053,22 @@ void sdpa_flash_wmma(
   array scratch({(int)scratch_floats}, float32, nullptr, {});
   scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
   enc.add_temporary(scratch);
+  const size_t partial_floats = split_active ?
+      (size_t)B * split_count * H * qL * D : 0;
+  const size_t meta_floats = split_active ?
+      (size_t)B * split_count * H * qL * 2 : 0;
+  array partial_o({(int)partial_floats}, float32, nullptr, {});
+  array partial_meta({(int)meta_floats}, float32, nullptr, {});
+  if (split_active) {
+    partial_o.set_data(rocm::malloc_async(partial_o.nbytes(), enc));
+    partial_meta.set_data(rocm::malloc_async(partial_meta.nbytes(), enc));
+    enc.add_temporary(partial_o);
+    enc.add_temporary(partial_meta);
+    enc.set_output_array(partial_o);
+    enc.set_output_array(partial_meta);
+    p.partial_o = gpu_ptr<float>(partial_o);
+    p.partial_meta = gpu_ptr<float>(partial_meta);
+  }
   static bool layout_printed = false;
   if (!layout_printed) {
     std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d r159_flag=MLX_ROCM_R159 r159_value=%d m128_flag=MLX_ROCM_ATTENTION_M128 m128_value=%d grid_bm=%d grid_workgroups=%zu\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0, r159 ? 1 : 0, m128 ? 1 : 0, grid_bm, workgroups);
@@ -971,6 +1078,11 @@ void sdpa_flash_wmma(
     std::fprintf(stderr,
                  "[attention-m128] flag=MLX_ROCM_ATTENTION_M128 value=1 block_m=128 chunk_m=64 grid_bm=128 expected_wmma_launches_per_rep=16 expected_wmma_workgroups=%zu\n",
                  workgroups);
+  }
+  if (split_active) {
+    std::fprintf(stderr,
+                 "[attention-split-key] flag=MLX_ROCM_ATTENTION_SPLIT_KEY value=%d split_count=%d grid_workgroups=%zu dynamic_smem=%d\n",
+                 split_count, split_count, workgroups, smem);
   }
 
   enc.set_input_array(q);
@@ -1077,7 +1189,42 @@ void sdpa_flash_wmma(
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
+  auto launch_split_impl = [&](auto type_tag, auto causal_tag, auto dim_tag, auto split_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    constexpr int S = decltype(split_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64, false, 1, S>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64, false, 1, S>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+    dim3 combine_grid(qL, H, B);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma_combine<DT, DD, S>,
+        combine_grid, dim3(DD), 0,
+        gpu_ptr<const float>(partial_o), gpu_ptr<const float>(partial_meta),
+        gpu_ptr<DT>(o), lse_ptr, p);
+  };
+
+  auto launch_split = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    if (split_count == 2) {
+      launch_split_impl(type_tag, causal_tag, dim_tag, std::integral_constant<int, 2>());
+    } else if (split_count == 3) {
+      launch_split_impl(type_tag, causal_tag, dim_tag, std::integral_constant<int, 3>());
+    } else {
+      launch_split_impl(type_tag, causal_tag, dim_tag, std::integral_constant<int, 4>());
+    }
+  };
+
   auto dispatch_dim = [&](auto tt, auto ct) {
+    if (split_active) {
+      if (D == 64) launch_split(tt, ct, std::integral_constant<int, 64>());
+      else if (D == 128) launch_split(tt, ct, std::integral_constant<int, 128>());
+      else if (D == 256) launch_split(tt, ct, std::integral_constant<int, 256>());
+      return;
+    }
     if (m128) {
       launch_m128(tt, ct, std::integral_constant<int, 128>());
       return;
