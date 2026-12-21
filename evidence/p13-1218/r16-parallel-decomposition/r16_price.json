@@ -1,0 +1,53 @@
+{
+  "status": "NO_CARD_NO_BUILD_PRICED_MEMBER_IDENTIFIED",
+  "source_head": "185cde06bbe112d583885173deaa4fc09ee9b4a5",
+  "baseline": {
+    "bm": 64,
+    "bn": 64,
+    "dw": 64,
+    "wt": 16,
+    "warp_size": 32,
+    "threads_per_block": 128,
+    "waves_per_block": 4,
+    "wmma_ops_per_wave_per_64_column_chunk": 64,
+    "wmma_ops_per_workgroup_per_64_column_chunk": 256,
+    "workgroups_phi4": 384,
+    "dynamic_lds_bytes": 16384,
+    "global_scratch_bytes": 6291456,
+    "wmma_launches": 31,
+    "wmma_ms": 27.72
+  },
+  "reference_trace": {
+    "kernel_prefix": "flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>",
+    "workgroup_xyz": [32, 4, 1],
+    "grid_shapes": [[7680, 4, 1], [8192, 4, 1]],
+    "actual_blocks": [240, 256],
+    "attention_launches": 64,
+    "attention_ms": 9.444851
+  },
+  "candidate": {
+    "name": "BM=128 with two serialized 64-row M chunks",
+    "threads_per_block": 128,
+    "waves_per_block": 4,
+    "workgroups_phi4": 192,
+    "dynamic_lds_bytes": 16384,
+    "wmma_ops_per_workgroup_per_64_column_chunk": 512,
+    "wmma_launches": 31,
+    "flops_changed": false
+  },
+  "pricing": {
+    "normalized_work_tflops_per_pass": 0.363606822912,
+    "causal_half_work_tflops_per_pass": 0.181803411456,
+    "linear_block_scaling_candidate_ms": 13.86,
+    "linear_block_scaling_saving_ms": 13.86,
+    "reference_rate_parity_ceiling_saving_ms": 18.275149,
+    "clean_r14_linear_saving_ms": 13.6105715,
+    "measured_candidate": null,
+    "attention_status": "NOT_CLOSED_PENDING_CLOUDY"
+  },
+  "caveats": [
+    "Linear block scaling and reference-rate parity are model ceilings, not measured candidate results.",
+    "Cloudy's quoted 2.6x fewer launches is not reproduced; exact banked ratios are 2.064516 for WMMA and 1.484375 more total attention-class launches for us.",
+    "R152 reference figures retain prompt_n_match=false and regenerated_analysis=true where applicable."
+  ]
+}
