@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>r40p-attention-routes</title></head><body><pre>
+# R40p attention-route inventory
+
+STATUS: NO_CARD_FILE_ONLY; R40P_ROUTE_CENSUS; PR_TIP=ff7bb2589018cc079e375d65d5d44e89dc19fffc; PINNED_ROUTE=PR_DEFAULT_PREFILL; NO_BUILD_GPU_RUN_PR_MERGE; VLLM=UNTOUCHED; ANCHOR=UNCHANGED.
+
+## Scope and provenance
+
+PR `marzukia/mlx-rocm#14` has head `ff7bb2589018cc079e375d65d5d44e89dc19fffc` and base `gdn-fused`. Presence counts use `git grep -c -F &lt;symbol&gt; &lt;PR-tip&gt; -- mlx/`, summed over matching files; the raw global census and a ROCm-scoped census are retained in `presence.json`. The pinned route is the PR default prefill route, not the restored flag route. R40o arm provenance is banked at `cd4f3d7b7e5c313d2683a1f844945478638d4ff6`: `evidence/p13-1218/r153-attention/r153-analysis.json` -&gt; `clean_trace.control-prefill.classes[0].gpu_ms_per_pass` and `clean_trace.control-prefill.exact[0].gpu_ms_per_pass`, label=`PINNED_CONTROL_ARM_NOT_FUSED_UNPACK_CANDIDATE`, class=`attention`, value=`55.309909000000005 profiled-GPU-ms/pass`.
+The measured R153 table has no per-route attention breakdown. Candidate-specific prices are `UNPRICED` unless a measured route-level figure is named. No dtype, anchor, or vLLM change is made.
+
+## Dispatch route census at PR tip
+
+1. WMMA forward prefill. ROCm-scope presence: `kernel_sdpa_flash_wmma=2`, `supports_sdpa_flash_wmma=8`, `sdpa_flash_wmma=23`, `MLX_SDPA_NO_WMMA=3`; source is `mlx/backend/rocm/flash_attention_wmma.hip` and `scaled_dot_product_attention.cpp`. Pinned-route work: this is the active qL&gt;4 prefill route when dtype, mask, native-WMMA, and LDS gates pass; the inventory removes no work by itself. Exactness declaration: the control must retain bit-identical streams and logits, and any re-tile candidate must pass all 11 bitwise cases before identity and paired wall sessions; R124 is 3 pass/8 fail with identity and wall not run. Bound: aggregate excess upper bound=`45.865058000000003 ms`, total attention class=`55.309909000000005 ms`; neither is a candidate saving.
+2. Scalar flash. ROCm-scope presence: `kernel_sdpa_flash_opt=2`, `kernel_sdpa_flash_mla=2`, `supports_sdpa_flash=12`, `sdpa_flash=49`; source is `mlx/backend/rocm/flash_attention.hip`. Pinned-route work: fallback when WMMA is unavailable or disabled, and the optional decode flash path; it removes no work on the pinned WMMA prefill route. Exactness declaration: any replacement must reproduce the pinned token stream and logits; no candidate exactness run is claimed. Bound=`UNPRICED`; no measured scalar-route saving exists.
+3. Vector decode. ROCm-scope presence: `kernel_sdpav_1pass=2`, `supports_sdpa_vector=5`, `sdpa_vector=10`, `MLX_SDPA_DECODE_FLASH=1`; source is `mlx/backend/rocm/scaled_dot_product_attention.hip` and `scaled_dot_product_attention.cpp`. Pinned-route work: small-qL decode only, outside the frozen prefill funding basis. Exactness declaration: any change must preserve the decode token stream and logits; no decode wall claim is made. Bound=`UNPRICED`.
+4. WMMA backward. ROCm-scope presence: `kernel_sdpa_flash_bwd_f32acc=4`, `kernel_sdpa_delta_row=2`, `supports_sdpa_flash_wmma_bwd=4`, `MLX_SDPA_FLASH_VJP=3`; source is `mlx/backend/rocm/flash_attention_bwd_wmma.hip`. Pinned-route work: opt-in training VJP only, not inference prefill. Exactness declaration: a separate forward/backward bit-exactness and output-quality gate would be required; none is claimed here. Bound=`UNPRICED`.
+5. Decomposed fallback. ROCm-scope presence: `use_fallback=10`; the global count includes unrelated primitives and is not used as a route count. Pinned-route work: fallback decomposition only when the fused routes reject the configuration; it removes no work on the supported pinned route. Exactness declaration: any fallback change must preserve the pinned outputs. Bound=`UNPRICED`.
+
+## Named attention candidate families
+
+- R159 register-resident rescale and halved staging. Presence at PR tip: `params.r159=0`, `MLX_ROCM_R159=0`, `convert_acc_to_matrix_a=0`, `register_score=0`; disposition=`PORT_ABSENT`. Work on the pinned route: none is present in this tree; a port would remove scalar rescale state and halve staging in the WMMA route. Exactness declaration: the prior family is `CLOSED_NOT_DELIVERABLE`; any port must reproduce the pinned stream and logits and pass the output-quality gate. Bound=`0 ms` on the pinned tree by absence; port price=`UNPRICED`.
+- Re-tile layout and padding. Presence: `sdpa_flash_wmma_smem_retile=0`; disposition=`PORT_ABSENT`. Work on the pinned route: none is active; a port would change Q/K/V/S/P tiling, padding, and launch geometry. Exactness declaration: R124 requires all 11 cases bitwise equal, but records 3 pass/8 fail and identity/wall not run. Bound=`UNPRICED`; the superseded R123 bitwise claims are not used.
+- Rescale staging and state. Presence: `scale_reg=3`, `__shfl_sync=2`; disposition=`PRESENT_SCALAR_ROUTE`, with the re-tile staging symbol absent. The shuffle hits are not a scale broadcast on this PR side. Work on the pinned route: scalar rescale state and rescale work remain in the WMMA kernel. Exactness declaration: the source keeps per-element scaling bit-exact, but R40j ruled the class closed on the shipping build; any new candidate must preserve pins. Bound=`UNPRICED`; no measured rescale-stage price exists.
+- Phase synchronization and profiler. Presence: `FA_PROFILE=3`, `threadfence=6`, `__threadfence=6`; disposition=`PRESENT_BUT_PROFILER_GATED`. Work on the pinned route: phase-clock and fence work occurs only when profiling is enabled; default wall instrumentation is off. Exactness declaration: a synchronization-only change must preserve the pinned outputs. Bound=`0 ms` for the default unprofiled route by route gate; instrumented price=`UNPRICED`.
+- Synchronization. Presence: `threadfence=6`, `__threadfence=6`; disposition=`PRESENT`. Work on the pinned route: fences and workgroup synchronization around WMMA handoff remain. Exactness declaration: any removal must preserve the pinned outputs and route visibility. Bound=`UNPRICED`; R40g supplies no measured synchronization price.
+- SMEM ABI. Presence: `sdpa_flash_wmma_smem=5`; disposition=`PRESENT_HOST_ABI`. Work on the pinned route: host shared-memory calculation and overloads remain, with no default runtime mechanism by itself. Exactness declaration: an ABI-only change must preserve launch geometry and outputs. Bound=`UNPRICED`; no runtime saving is claimed.
+
+## QMM route dispositions, not attention routes
+
+QMM-only symbols are retained for completeness but are not counted as attention routes. At PR tip: `qmm_wmma_dense_kernel=3`, `qmv_wide_kernel=4`, `hipblaslt_gemm=58`, `affine_dequantize_packed_kernel=2`, `dequantize_packed_kernel=4`, `w_dequant=24`, `dequant_cache=115`. Fused unpack is absent (`MLX_ROCM_QMM_FUSED_UNPACK=0`, `fused_unpack_env=0`) and is a port; WMMA row-reuse is absent (`launch_row_reuse=0`, `MLX_ROCM_QMM_ROW_REUSE=0`, `qmm_wmma_dense_row_reuse_kernel=0`). R153 fused unpack is `EXACTNESS_BLOCKED` with moved logits and `CONTEXT_ONLY` wall; R174 closes WMMA row-reuse; R45 closes QMV as a speed route. Their mechanism bounds remain `UNPRICED` here, and their prior dispositions are unchanged.
+
+## Measured bound ranking and stop
+
+Measured inputs are the R40o pinned attention class `55.309909000000005 ms`, its excess `45.865058000000003 ms`, and the best measured attention route `19.071 ms`. The floor is `24.595 to 25.836 ms`.
+
+1. Best measured attention route: `19.071 ms`, below the floor; shortfall=`5.524 to 6.765 ms`; required beat=`28.9654 to 35.4727 percent`.
+2. Aggregate pinned attention excess upper bound: `45.865058000000003 ms`, which exceeds `24.595 ms`; STOP. This is the whole-class hypothetical, not an independent route or a measured saving. The total class `55.309909000000005 ms` is context only and is not added again.
+
+Candidate-specific routes have `UNPRICED` bounds because the measured table has no per-route attention breakdown. Absent ports have zero pinned-route work by presence, not a measured saving.
+
+OPERATOR_ANSWER: `NO_INDEPENDENT_PR_TREE_ROUTE_HAS_A_MEASURED_POINT_BOUND_REACHING_24.595_MS`. The fund branch requires a new measured route or design; it is not supported by polishing an existing route. No build, GPU run, card, PR, or merge is authorized by this read.
+
+</pre></body></html>
