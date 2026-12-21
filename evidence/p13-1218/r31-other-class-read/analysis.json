@@ -1,0 +1,1464 @@
+{
+  "caveats": [
+    "The runtime __amd_rocclr_copyBuffer caller is not annotated by the trace; two source launch wrappers are named instead of guessing one caller.",
+    "Reference per-kernel counts are not banked. The 836 other-class reference count is aggregate, so per-kernel surplus idle is proportional and labelled as an estimate.",
+    "The 7.724410741941054 ms audit value is a pool bound and re-imports long GPU-completion gaps; it is not the batching price.",
+    "No price is published without the per-kernel count and idle table. No card, build, GPU run, PR, merge, or R28 attempt 4 is claimed."
+  ],
+  "kernels": [
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "idle_ms_per_rep": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kernel": "__amd_rocclr_copyBuffer",
+      "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+      "median_estimated_surplus_idle_ms": 0.0,
+      "median_idle_ms": 0.0,
+      "operation": "runtime device-to-device copy"
+    },
+    {
+      "counts_per_rep": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.08911540625,
+        0.08767876011355571,
+        0.11244630106007067,
+        0.08779140809084457,
+        0.11215209540636044
+      ],
+      "idle_ms_per_rep": [
+        0.219361,
+        0.215601,
+        0.274804,
+        0.215878,
+        0.274085
+      ],
+      "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+      "median_estimated_surplus_idle_ms": 0.08911540625,
+      "median_idle_ms": 0.219361,
+      "operation": "compiled sigmoid/broadcast/multiply chain"
+    },
+    {
+      "counts_per_rep": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.14452790625,
+        0.14023697161107168,
+        0.14123835477031801,
+        0.13964770475514549,
+        0.14023789187279154
+      ],
+      "idle_ms_per_rep": [
+        0.355761,
+        0.344841,
+        0.345168,
+        0.343392,
+        0.342723
+      ],
+      "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+      "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+      "median_estimated_surplus_idle_ms": 0.14023789187279154,
+      "median_idle_ms": 0.344841,
+      "operation": "compiled sigmoid/broadcast/multiply chain"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.0025512499999999997,
+        0.002505095812633073,
+        0.0026679010600706714,
+        0.002651497515968772,
+        0.002586063604240283
+      ],
+      "idle_ms_per_rep": [
+        0.00628,
+        0.00616,
+        0.00652,
+        0.00652,
+        0.00632
+      ],
+      "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+      "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.002586063604240283,
+      "median_idle_ms": 0.00632,
+      "operation": "ArgMax final reduction"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.00277875,
+        0.0028629666430092264,
+        0.0027170035335689047,
+        0.00268403122782115,
+        0.0027170035335689047
+      ],
+      "idle_ms_per_rep": [
+        0.00684,
+        0.00704,
+        0.00664,
+        0.0066,
+        0.00664
+      ],
+      "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+      "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.0027170035335689047,
+      "median_idle_ms": 0.00664,
+      "operation": "ArgMax partial reduction"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.002535,
+        0.0025701632363378285,
+        0.0027170035335689047,
+        0.002602696948190206,
+        0.002553328621908127
+      ],
+      "idle_ms_per_rep": [
+        0.00624,
+        0.00632,
+        0.00664,
+        0.0064,
+        0.00624
+      ],
+      "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+      "median_estimated_surplus_idle_ms": 0.0025701632363378285,
+      "median_idle_ms": 0.00632,
+      "operation": "Subtract, vector-scalar"
+    },
+    {
+      "counts_per_rep": [
+        190,
+        190,
+        190,
+        190,
+        190
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.352122875,
+        0.32740178921220725,
+        0.3119009575971731,
+        0.3193208218594748,
+        0.2902962784452297
+      ],
+      "idle_ms_per_rep": [
+        0.866764,
+        0.805077,
+        0.762245,
+        0.785206,
+        0.709446
+      ],
+      "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+      "median_estimated_surplus_idle_ms": 0.3193208218594748,
+      "median_idle_ms": 0.785206,
+      "operation": "Add, vector-vector"
+    },
+    {
+      "counts_per_rep": [
+        94,
+        94,
+        94,
+        94,
+        94
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.31856784374999997,
+        0.23016543789921928,
+        0.23086141696113074,
+        0.22539436905606813,
+        0.22724706572438164
+      ],
+      "idle_ms_per_rep": [
+        0.784167,
+        0.565974,
+        0.564195,
+        0.554242,
+        0.555362
+      ],
+      "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+      "median_estimated_surplus_idle_ms": 0.23016543789921928,
+      "median_idle_ms": 0.564195,
+      "operation": "general copy with input strides"
+    },
+    {
+      "counts_per_rep": [
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.2744015625,
+        0.2688276877217885,
+        0.26929515053003533,
+        0.2715930532292406,
+        0.2632886904593639
+      ],
+      "idle_ms_per_rep": [
+        0.67545,
+        0.661044,
+        0.658122,
+        0.667844,
+        0.643443
+      ],
+      "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+      "median_estimated_surplus_idle_ms": 0.26929515053003533,
+      "median_idle_ms": 0.661044,
+      "operation": "general-general copy"
+    },
+    {
+      "counts_per_rep": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.44687703125,
+        0.6168997707594039,
+        0.5188453780918728,
+        0.6992909893541519,
+        0.4768852685512368
+      ],
+      "idle_ms_per_rep": [
+        1.100005,
+        1.516949,
+        1.26799,
+        1.719548,
+        1.165445
+      ],
+      "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+      "median_estimated_surplus_idle_ms": 0.5188453780918728,
+      "median_idle_ms": 1.26799,
+      "operation": "scalar contiguous copy"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.002535,
+        0.002521362668559262,
+        0.002586063604240283,
+        0.002521362668559262,
+        0.002520593639575972
+      ],
+      "idle_ms_per_rep": [
+        0.00624,
+        0.0062,
+        0.00632,
+        0.0062,
+        0.00616
+      ],
+      "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+      "median_estimated_surplus_idle_ms": 0.002521362668559262,
+      "median_idle_ms": 0.0062,
+      "operation": "vector contiguous copy"
+    },
+    {
+      "counts_per_rep": [
+        175,
+        176,
+        182,
+        176,
+        182
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.23650290625000003,
+        0.25583128317956,
+        0.27599027279151944,
+        0.2549516529453513,
+        0.2725191371024735
+      ],
+      "idle_ms_per_rep": [
+        0.582161,
+        0.629086,
+        0.674484,
+        0.626923,
+        0.666001
+      ],
+      "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+      "median_estimated_surplus_idle_ms": 0.25583128317956,
+      "median_idle_ms": 0.629086,
+      "operation": "vector contiguous copy"
+    },
+    {
+      "counts_per_rep": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.02244165625,
+        0.023757743080198724,
+        0.024702636042402828,
+        0.025762633073101494,
+        0.02440392932862191
+      ],
+      "idle_ms_per_rep": [
+        0.055241,
+        0.05842,
+        0.06037,
+        0.06335,
+        0.05964
+      ],
+      "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+      "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+      "median_estimated_surplus_idle_ms": 0.02440392932862191,
+      "median_idle_ms": 0.05964,
+      "operation": "gather rows/indexing"
+    },
+    {
+      "counts_per_rep": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.015275,
+        0.01186667139815472,
+        0.011976911660777386,
+        0.011781270404542228,
+        0.01099895406360424
+      ],
+      "idle_ms_per_rep": [
+        0.0376,
+        0.02918,
+        0.02927,
+        0.02897,
+        0.02688
+      ],
+      "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+      "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+      "median_estimated_surplus_idle_ms": 0.01186667139815472,
+      "median_idle_ms": 0.02918,
+      "operation": "gather rows/indexing"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.00264875,
+        0.0026189638041163948,
+        0.002635166077738516,
+        0.002586430092264017,
+        0.0026024310954063604
+      ],
+      "idle_ms_per_rep": [
+        0.00652,
+        0.00644,
+        0.00644,
+        0.00636,
+        0.00636
+      ],
+      "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+      "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+      "median_estimated_surplus_idle_ms": 0.0026189638041163948,
+      "median_idle_ms": 0.00644,
+      "operation": "GEMV"
+    },
+    {
+      "counts_per_rep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.00983125,
+        0.009760113555713273,
+        0.0098532296819788,
+        0.009841447835344215,
+        0.009788168904593641
+      ],
+      "idle_ms_per_rep": [
+        0.0242,
+        0.024,
+        0.02408,
+        0.0242,
+        0.023921
+      ],
+      "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+      "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.00983125,
+      "median_idle_ms": 0.02408,
+      "operation": "LogSumExp reduction"
+    },
+    {
+      "counts_per_rep": [
+        193,
+        193,
+        193,
+        193,
+        193
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.24774425000000003,
+        0.24680683818310858,
+        0.2476425964664311,
+        0.2458414002838893,
+        0.24726327985865726
+      ],
+      "idle_ms_per_rep": [
+        0.609832,
+        0.606895,
+        0.605206,
+        0.604521,
+        0.604279
+      ],
+      "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+      "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.24726327985865726,
+      "median_idle_ms": 0.605206,
+      "operation": "RMSNorm"
+    },
+    {
+      "counts_per_rep": [
+        191,
+        191,
+        191,
+        191,
+        191
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.283005125,
+        0.25586381689141235,
+        0.2576108077738516,
+        0.25373407877927606,
+        0.25493758727915194
+      ],
+      "idle_ms_per_rep": [
+        0.696628,
+        0.629166,
+        0.629567,
+        0.623929,
+        0.623034
+      ],
+      "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+      "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.25586381689141235,
+      "median_idle_ms": 0.629166,
+      "operation": "RoPE with frequencies"
+    },
+    {
+      "counts_per_rep": [
+        191,
+        191,
+        191,
+        191,
+        191
+      ],
+      "estimated_surplus_idle_ms_per_rep": [
+        0.24454706250000002,
+        0.24346074591909153,
+        0.24503811943462894,
+        0.2419202746628815,
+        0.24004398869257954
+      ],
+      "idle_ms_per_rep": [
+        0.601962,
+        0.598667,
+        0.598841,
+        0.594879,
+        0.586636
+      ],
+      "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+      "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+      "median_estimated_surplus_idle_ms": 0.24346074591909153,
+      "median_idle_ms": 0.598667,
+      "operation": "SliceUpdate Multiply"
+    }
+  ],
+  "method": "The R29 raw-rep join and <=1 ms dispatch-gap partition are reused. Other-class idle is attributed to the following exact kernel name. Reference counts are aggregate class rollups; surplus idle by kernel is a proportional estimate, not a measured per-kernel reference count.",
+  "provenance": {
+    "raw": "evidence/p13-1218/r6-steady/raw/phi4-mini-unprofiled.json",
+    "reference": "evidence/p13-1218/r146-reference/analysis.json (profiled-a and profiled-b class rollups)",
+    "source_head": "4dcfe616a825f284390d59f0a571ffb9281fb2ca",
+    "trace": "evidence/p13-1218/r6-steady/traces/arm/node-a/2317751_kernel_trace.csv",
+    "wheel_md5": "32c6a54a519db2284e904e3bfd73d6d8"
+  },
+  "reps": [
+    {
+      "dispatch_attributable_idle_ms": 8.315824,
+      "edge_idle_ms": 0.600098,
+      "kernels": [
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0,
+          "idle_ms": 0.0,
+          "kernel": "__amd_rocclr_copyBuffer",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+          "operation": "runtime device-to-device copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.08911540625,
+          "idle_ms": 0.219361,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 31,
+          "estimated_surplus_idle_ms": 0.14452790625,
+          "idle_ms": 0.355761,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0025512499999999997,
+          "idle_ms": 0.00628,
+          "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax final reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.00277875,
+          "idle_ms": 0.00684,
+          "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax partial reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002535,
+          "idle_ms": 0.00624,
+          "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+          "operation": "Subtract, vector-scalar"
+        },
+        {
+          "count": 190,
+          "estimated_surplus_idle_ms": 0.352122875,
+          "idle_ms": 0.866764,
+          "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+          "operation": "Add, vector-vector"
+        },
+        {
+          "count": 94,
+          "estimated_surplus_idle_ms": 0.31856784374999997,
+          "idle_ms": 0.784167,
+          "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+          "operation": "general copy with input strides"
+        },
+        {
+          "count": 192,
+          "estimated_surplus_idle_ms": 0.2744015625,
+          "idle_ms": 0.67545,
+          "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+          "operation": "general-general copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.44687703125,
+          "idle_ms": 1.100005,
+          "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "scalar contiguous copy"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002535,
+          "idle_ms": 0.00624,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 175,
+          "estimated_surplus_idle_ms": 0.23650290625000003,
+          "idle_ms": 0.582161,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 6,
+          "estimated_surplus_idle_ms": 0.02244165625,
+          "idle_ms": 0.055241,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 3,
+          "estimated_surplus_idle_ms": 0.015275,
+          "idle_ms": 0.0376,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.00264875,
+          "idle_ms": 0.00652,
+          "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+          "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+          "operation": "GEMV"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.00983125,
+          "idle_ms": 0.0242,
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+          "operation": "LogSumExp reduction"
+        },
+        {
+          "count": 193,
+          "estimated_surplus_idle_ms": 0.24774425000000003,
+          "idle_ms": 0.609832,
+          "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+          "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+          "operation": "RMSNorm"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.283005125,
+          "idle_ms": 0.696628,
+          "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+          "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+          "operation": "RoPE with frequencies"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.24454706250000002,
+          "idle_ms": 0.601962,
+          "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+          "operation": "SliceUpdate Multiply"
+        }
+      ],
+      "long_gap_mass_ms": 7.204533,
+      "other_dispatch_idle_ms": 6.641252,
+      "other_launches": 1408,
+      "other_surplus_launches": 572,
+      "raw_wall_minus_kernel_ms": 16.120455,
+      "reconciliation_pass": true,
+      "rep": 1,
+      "small_op_dispatch_idle_ms": 7.490538,
+      "surplus_other_idle_estimate_ms": 2.698008625,
+      "total_launches": 1887,
+      "total_surplus_launches": 732
+    },
+    {
+      "dispatch_attributable_idle_ms": 8.437939,
+      "edge_idle_ms": 0.640353,
+      "kernels": [
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0,
+          "idle_ms": 0.0,
+          "kernel": "__amd_rocclr_copyBuffer",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+          "operation": "runtime device-to-device copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.08767876011355571,
+          "idle_ms": 0.215601,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 31,
+          "estimated_surplus_idle_ms": 0.14023697161107168,
+          "idle_ms": 0.344841,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002505095812633073,
+          "idle_ms": 0.00616,
+          "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax final reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0028629666430092264,
+          "idle_ms": 0.00704,
+          "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax partial reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0025701632363378285,
+          "idle_ms": 0.00632,
+          "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+          "operation": "Subtract, vector-scalar"
+        },
+        {
+          "count": 190,
+          "estimated_surplus_idle_ms": 0.32740178921220725,
+          "idle_ms": 0.805077,
+          "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+          "operation": "Add, vector-vector"
+        },
+        {
+          "count": 94,
+          "estimated_surplus_idle_ms": 0.23016543789921928,
+          "idle_ms": 0.565974,
+          "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+          "operation": "general copy with input strides"
+        },
+        {
+          "count": 192,
+          "estimated_surplus_idle_ms": 0.2688276877217885,
+          "idle_ms": 0.661044,
+          "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+          "operation": "general-general copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.6168997707594039,
+          "idle_ms": 1.516949,
+          "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "scalar contiguous copy"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002521362668559262,
+          "idle_ms": 0.0062,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 176,
+          "estimated_surplus_idle_ms": 0.25583128317956,
+          "idle_ms": 0.629086,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 6,
+          "estimated_surplus_idle_ms": 0.023757743080198724,
+          "idle_ms": 0.05842,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 3,
+          "estimated_surplus_idle_ms": 0.01186667139815472,
+          "idle_ms": 0.02918,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0026189638041163948,
+          "idle_ms": 0.00644,
+          "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+          "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+          "operation": "GEMV"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.009760113555713273,
+          "idle_ms": 0.024,
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+          "operation": "LogSumExp reduction"
+        },
+        {
+          "count": 193,
+          "estimated_surplus_idle_ms": 0.24680683818310858,
+          "idle_ms": 0.606895,
+          "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+          "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+          "operation": "RMSNorm"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.25586381689141235,
+          "idle_ms": 0.629166,
+          "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+          "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+          "operation": "RoPE with frequencies"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.24346074591909153,
+          "idle_ms": 0.598667,
+          "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+          "operation": "SliceUpdate Multiply"
+        }
+      ],
+      "long_gap_mass_ms": 8.6588,
+      "other_dispatch_idle_ms": 6.71706,
+      "other_launches": 1409,
+      "other_surplus_launches": 573,
+      "raw_wall_minus_kernel_ms": 17.737092,
+      "reconciliation_pass": true,
+      "rep": 2,
+      "small_op_dispatch_idle_ms": 7.557462,
+      "surplus_other_idle_estimate_ms": 2.731636181689141,
+      "total_launches": 1888,
+      "total_surplus_launches": 733
+    },
+    {
+      "dispatch_attributable_idle_ms": 8.164499,
+      "edge_idle_ms": 0.735454,
+      "kernels": [
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0,
+          "idle_ms": 0.0,
+          "kernel": "__amd_rocclr_copyBuffer",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+          "operation": "runtime device-to-device copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.11244630106007067,
+          "idle_ms": 0.274804,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 31,
+          "estimated_surplus_idle_ms": 0.14123835477031801,
+          "idle_ms": 0.345168,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0026679010600706714,
+          "idle_ms": 0.00652,
+          "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax final reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0027170035335689047,
+          "idle_ms": 0.00664,
+          "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax partial reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0027170035335689047,
+          "idle_ms": 0.00664,
+          "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+          "operation": "Subtract, vector-scalar"
+        },
+        {
+          "count": 190,
+          "estimated_surplus_idle_ms": 0.3119009575971731,
+          "idle_ms": 0.762245,
+          "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+          "operation": "Add, vector-vector"
+        },
+        {
+          "count": 94,
+          "estimated_surplus_idle_ms": 0.23086141696113074,
+          "idle_ms": 0.564195,
+          "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+          "operation": "general copy with input strides"
+        },
+        {
+          "count": 192,
+          "estimated_surplus_idle_ms": 0.26929515053003533,
+          "idle_ms": 0.658122,
+          "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+          "operation": "general-general copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.5188453780918728,
+          "idle_ms": 1.26799,
+          "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "scalar contiguous copy"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002586063604240283,
+          "idle_ms": 0.00632,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 182,
+          "estimated_surplus_idle_ms": 0.27599027279151944,
+          "idle_ms": 0.674484,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 6,
+          "estimated_surplus_idle_ms": 0.024702636042402828,
+          "idle_ms": 0.06037,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 3,
+          "estimated_surplus_idle_ms": 0.011976911660777386,
+          "idle_ms": 0.02927,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002635166077738516,
+          "idle_ms": 0.00644,
+          "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+          "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+          "operation": "GEMV"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0098532296819788,
+          "idle_ms": 0.02408,
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+          "operation": "LogSumExp reduction"
+        },
+        {
+          "count": 193,
+          "estimated_surplus_idle_ms": 0.2476425964664311,
+          "idle_ms": 0.605206,
+          "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+          "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+          "operation": "RMSNorm"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.2576108077738516,
+          "idle_ms": 0.629567,
+          "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+          "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+          "operation": "RoPE with frequencies"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.24503811943462894,
+          "idle_ms": 0.598841,
+          "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+          "operation": "SliceUpdate Multiply"
+        }
+      ],
+      "long_gap_mass_ms": 11.987936,
+      "other_dispatch_idle_ms": 6.526902,
+      "other_launches": 1415,
+      "other_surplus_launches": 579,
+      "raw_wall_minus_kernel_ms": 20.887889,
+      "reconciliation_pass": true,
+      "rep": 3,
+      "small_op_dispatch_idle_ms": 7.366663,
+      "surplus_other_idle_estimate_ms": 2.670725270671378,
+      "total_launches": 1894,
+      "total_surplus_launches": 739
+    },
+    {
+      "dispatch_attributable_idle_ms": 8.586193,
+      "edge_idle_ms": 0.576058,
+      "kernels": [
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0,
+          "idle_ms": 0.0,
+          "kernel": "__amd_rocclr_copyBuffer",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+          "operation": "runtime device-to-device copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.08779140809084457,
+          "idle_ms": 0.215878,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 31,
+          "estimated_surplus_idle_ms": 0.13964770475514549,
+          "idle_ms": 0.343392,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002651497515968772,
+          "idle_ms": 0.00652,
+          "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax final reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.00268403122782115,
+          "idle_ms": 0.0066,
+          "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax partial reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002602696948190206,
+          "idle_ms": 0.0064,
+          "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+          "operation": "Subtract, vector-scalar"
+        },
+        {
+          "count": 190,
+          "estimated_surplus_idle_ms": 0.3193208218594748,
+          "idle_ms": 0.785206,
+          "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+          "operation": "Add, vector-vector"
+        },
+        {
+          "count": 94,
+          "estimated_surplus_idle_ms": 0.22539436905606813,
+          "idle_ms": 0.554242,
+          "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+          "operation": "general copy with input strides"
+        },
+        {
+          "count": 192,
+          "estimated_surplus_idle_ms": 0.2715930532292406,
+          "idle_ms": 0.667844,
+          "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+          "operation": "general-general copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.6992909893541519,
+          "idle_ms": 1.719548,
+          "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "scalar contiguous copy"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002521362668559262,
+          "idle_ms": 0.0062,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 176,
+          "estimated_surplus_idle_ms": 0.2549516529453513,
+          "idle_ms": 0.626923,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 6,
+          "estimated_surplus_idle_ms": 0.025762633073101494,
+          "idle_ms": 0.06335,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 3,
+          "estimated_surplus_idle_ms": 0.011781270404542228,
+          "idle_ms": 0.02897,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002586430092264017,
+          "idle_ms": 0.00636,
+          "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+          "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+          "operation": "GEMV"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.009841447835344215,
+          "idle_ms": 0.0242,
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+          "operation": "LogSumExp reduction"
+        },
+        {
+          "count": 193,
+          "estimated_surplus_idle_ms": 0.2458414002838893,
+          "idle_ms": 0.604521,
+          "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+          "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+          "operation": "RMSNorm"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.25373407877927606,
+          "idle_ms": 0.623929,
+          "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+          "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+          "operation": "RoPE with frequencies"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.2419202746628815,
+          "idle_ms": 0.594879,
+          "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+          "operation": "SliceUpdate Multiply"
+        }
+      ],
+      "long_gap_mass_ms": 13.361659,
+      "other_dispatch_idle_ms": 6.884962,
+      "other_launches": 1409,
+      "other_surplus_launches": 573,
+      "raw_wall_minus_kernel_ms": 22.52391,
+      "reconciliation_pass": true,
+      "rep": 4,
+      "small_op_dispatch_idle_ms": 7.714374,
+      "surplus_other_idle_estimate_ms": 2.799917122782115,
+      "total_launches": 1888,
+      "total_surplus_launches": 733
+    },
+    {
+      "dispatch_attributable_idle_ms": 7.940507,
+      "edge_idle_ms": 0.664619,
+      "kernels": [
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0,
+          "idle_ms": 0.0,
+          "kernel": "__amd_rocclr_copyBuffer",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1572-1583 (gpu_buffer_copy); mlx/backend/rocm/eval.cpp:204-212 (mlx_gpu_memcpy_async); exact caller not trace-annotated",
+          "operation": "runtime device-to-device copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.11215209540636044,
+          "idle_ms": 0.274085,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 31,
+          "estimated_surplus_idle_ms": 0.14023789187279154,
+          "idle_ms": 0.342723,
+          "kernel": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+          "launch_site": "mlx/backend/rocm/compiled.cpp:850-1015 (Compiled::eval_gpu); mlx/backend/rocm/moe_swiglu.cpp:436-437 (source chain)",
+          "operation": "compiled sigmoid/broadcast/multiply chain"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002586063604240283,
+          "idle_ms": 0.00632,
+          "kernel": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:196,328 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax final reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0027170035335689047,
+          "idle_ms": 0.00664,
+          "kernel": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+          "launch_site": "mlx/backend/rocm/arg_reduce.hip:162,318 (ArgReduce::eval_gpu)",
+          "operation": "ArgMax partial reduction"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002553328621908127,
+          "idle_ms": 0.00624,
+          "kernel": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Subtract::eval_gpu/binary_op_gpu)",
+          "operation": "Subtract, vector-scalar"
+        },
+        {
+          "count": 190,
+          "estimated_surplus_idle_ms": 0.2902962784452297,
+          "idle_ms": 0.709446,
+          "kernel": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/binary.hip:250-300,315-345 (Add::eval_gpu/binary_op_gpu)",
+          "operation": "Add, vector-vector"
+        },
+        {
+          "count": 94,
+          "estimated_surplus_idle_ms": 0.22724706572438164,
+          "idle_ms": 0.555362,
+          "kernel": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general_input.hip:71-151 (copy_general_input); mlx/backend/rocm/copy.hip:137-153 (copy_gpu)",
+          "operation": "general copy with input strides"
+        },
+        {
+          "count": 192,
+          "estimated_surplus_idle_ms": 0.2632886904593639,
+          "idle_ms": 0.643443,
+          "kernel": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_general.hip:42-99 (copy_general); mlx/backend/rocm/copy.hip:149-160",
+          "operation": "general-general copy"
+        },
+        {
+          "count": 64,
+          "estimated_surplus_idle_ms": 0.4768852685512368,
+          "idle_ms": 1.165445,
+          "kernel": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "scalar contiguous copy"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.002520593639575972,
+          "idle_ms": 0.00616,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 182,
+          "estimated_surplus_idle_ms": 0.2725191371024735,
+          "idle_ms": 0.666001,
+          "kernel": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+          "launch_site": "mlx/backend/rocm/copy/copy_contiguous.hip:53-91 (copy_contiguous); mlx/backend/rocm/copy.hip:132-136",
+          "operation": "vector contiguous copy"
+        },
+        {
+          "count": 6,
+          "estimated_surplus_idle_ms": 0.02440392932862191,
+          "idle_ms": 0.05964,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 3,
+          "estimated_surplus_idle_ms": 0.01099895406360424,
+          "idle_ms": 0.02688,
+          "kernel": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:660-700 (gather rows launch)",
+          "operation": "gather rows/indexing"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.0026024310954063604,
+          "idle_ms": 0.00636,
+          "kernel": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+          "launch_site": "mlx/backend/rocm/gemms/gemv.hip:532-553 (GEMV launch)",
+          "operation": "GEMV"
+        },
+        {
+          "count": 2,
+          "estimated_surplus_idle_ms": 0.009788168904593641,
+          "idle_ms": 0.023921,
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "launch_site": "mlx/backend/rocm/logsumexp.hip:122-190 (LogSumExp::eval_gpu)",
+          "operation": "LogSumExp reduction"
+        },
+        {
+          "count": 193,
+          "estimated_surplus_idle_ms": 0.24726327985865726,
+          "idle_ms": 0.604279,
+          "kernel": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+          "launch_site": "mlx/backend/rocm/rms_norm.hip:235-310 (RMSNorm::eval_gpu)",
+          "operation": "RMSNorm"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.25493758727915194,
+          "idle_ms": 0.623034,
+          "kernel": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+          "launch_site": "mlx/backend/rocm/rope.hip:500-590 (RoPE::eval_gpu)",
+          "operation": "RoPE with frequencies"
+        },
+        {
+          "count": 191,
+          "estimated_surplus_idle_ms": 0.24004398869257954,
+          "idle_ms": 0.586636,
+          "kernel": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+          "launch_site": "mlx/backend/rocm/indexing.hip:1260-1335 (SliceUpdate::eval_gpu)",
+          "operation": "SliceUpdate Multiply"
+        }
+      ],
+      "long_gap_mass_ms": 13.602875,
+      "other_dispatch_idle_ms": 6.312615,
+      "other_launches": 1415,
+      "other_surplus_launches": 579,
+      "raw_wall_minus_kernel_ms": 22.208001,
+      "reconciliation_pass": true,
+      "rep": 5,
+      "small_op_dispatch_idle_ms": 7.143259,
+      "surplus_other_idle_estimate_ms": 2.5830417561837455,
+      "total_launches": 1894,
+      "total_surplus_launches": 739
+    }
+  ],
+  "source_checks": {
+    "arg_reduce": true,
+    "binary": true,
+    "compiled": true,
+    "copy_contiguous": true,
+    "copy_general": true,
+    "copy_general_input": true,
+    "eval_memcpy": true,
+    "gemv": true,
+    "indexing": true,
+    "logsumexp": true,
+    "moe_swiglu": true,
+    "rms_norm": true,
+    "rope": true
+  },
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R31_OTHER_CLASS_READ",
+  "summary": {
+    "all_reconciliation_pass": true,
+    "audit_pool_bound_ms": 7.724410741941054,
+    "audit_pool_bound_status": "POOL_BOUND_NOT_BATCHING_SAVING",
+    "honest_band_ms": [
+      3.228548194915254,
+      8.315824
+    ],
+    "mean_other_surplus_context": 575.2,
+    "median_dispatch_attributable_idle_ms": 8.315824,
+    "median_of_per_rep_surplus_other_idle_estimates_ms": 2.698008625,
+    "median_other_dispatch_idle_ms": 6.641252,
+    "median_other_surplus": 573,
+    "median_small_op_dispatch_idle_ms": 7.490538,
+    "median_total_surplus": 733,
+    "other_launches_per_rep": [
+      1408,
+      1409,
+      1415,
+      1409,
+      1415
+    ],
+    "other_share_of_small_op_idle": 0.8866188249762567,
+    "other_surplus_per_rep": [
+      572,
+      573,
+      579,
+      573,
+      579
+    ],
+    "per_gap_idle_us": 4.404567796610169,
+    "ratio_of_medians_surplus_other_idle_ms": 2.700807236337828,
+    "reference_other_launches": 836,
+    "reference_total_launches": 1155,
+    "steady_reps": 5,
+    "total_launches_per_rep": [
+      1887,
+      1888,
+      1894,
+      1888,
+      1894
+    ],
+    "total_surplus_per_rep": [
+      732,
+      733,
+      739,
+      733,
+      739
+    ],
+    "whole_population_scaled_price_ms": 3.228548194915254
+  }
+}
