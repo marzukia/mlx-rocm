@@ -1,0 +1,54 @@
+{
+  "coverage_model": {
+    "caveat": "Trace-family attribution is exact; aggregate R23 counter ownership is not independently proven and must be checked with per-site counters in the corrected ruler.",
+    "coverage_percent": 99.89406779661016,
+    "device_sync_required": false,
+    "existing_plus_direct_plus_hipblaslt_rows": 1886,
+    "full_coverage_additional_site": "copy/fill wrapper or HIP copy API",
+    "minimum_sites_for_98_percent": [
+      "CommandEncoder::launch_kernel",
+      "CommandEncoder::add_kernel_node_raw eager branch",
+      "hipblaslt_gemm_epilogue entry"
+    ],
+    "total_rows": 1888
+  },
+  "reconciliation": {
+    "r23_launch_stamp": 95,
+    "sum_check": 1888,
+    "total_trace_rows": 1888,
+    "trace_partition": [
+      {
+        "count": 95,
+        "path": "compiled_jit_via_launch_module_kernel",
+        "source": "mlx/backend/rocm/compiled.cpp:960-1013; mlx/backend/rocm/jit_module.h:121-145; mlx/backend/rocm/device.h:445-489",
+        "stamp": "existing CommandEncoder::launch_kernel",
+        "trace_detail": "64 contiguous + 31 strided CV2 rows"
+      },
+      {
+        "count": 1666,
+        "path": "direct_eager_kernel_node",
+        "source": "device.h:74-92; device.cpp:550-563; copy/copy_contiguous.hip:83-90; copy/copy_general_input.hip:100,134-135; copy/copy_general.hip:88-89; quantized/qmm.hip:4805; rms_norm.hip:294-300; binary.hip:244-293; indexing.hip:682,1317-1324; rope.hip:573-574; flash_attention_wmma.hip:1137-1204; scaled_dot_product_attention.hip:321-327; affine_quantize.hip:221-232; gemms/gemv.hip:539-550",
+        "stamp": "CommandEncoder::add_kernel_node_raw eager branch",
+        "trace_detail": "copy 528; qmv 256; rms_norm 193; binary 192; slice_update 191; rope 191; attention 97; gather 9; arg_reduce 4; dequant 3; gemv 2"
+      },
+      {
+        "count": 125,
+        "path": "hipblaslt_tensile_gemm",
+        "source": "matmul.cpp:214-274; gemms/hipblaslt_gemm.cpp:1640-1695",
+        "stamp": "hipblaslt_gemm_epilogue entry",
+        "trace_detail": "Cijk rows"
+      },
+      {
+        "count": 2,
+        "path": "hip_runtime_copy_fill",
+        "source": "copy.hip:101-111 and HIP runtime copy/fill entry",
+        "stamp": "copy/fill wrapper or HIP copy API",
+        "trace_detail": "__amd_rocclr_copyBuffer rows"
+      }
+    ],
+    "uncovered_rows": 1793
+  },
+  "source_head": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; COVERAGE_GAP_CONFIRMED; AWAIT_CLOUDY_RULING",
+  "trace_basis": "R6 steady rep 2: exactly 1888 kernel rows; R23 instrumented counters eval=3045 launch=95"
+}
