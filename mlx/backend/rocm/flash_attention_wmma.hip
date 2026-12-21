@@ -392,14 +392,23 @@ __global__ void __launch_bounds__(256)
     // the KV_sh region next to the V buffer (the Q_sh region)). The
     // per-element scale is unchanged (bit-exact).
     if (do_rescale) {
-      constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
+      constexpr int REQUESTED_TILES_PER_BATCH = (D <= 64) ? 2 : 4;
+      constexpr int KV_SH_BYTES = BLOCK_N * KV_PAD * (int)sizeof(T);
+      constexpr int MAX_TILES_PER_BATCH =
+          KV_SH_BYTES / (2 * TILE_F32 * (int)sizeof(float));
+      constexpr int TILES_PER_BATCH =
+          REQUESTED_TILES_PER_BATCH < MAX_TILES_PER_BATCH
+              ? REQUESTED_TILES_PER_BATCH
+              : MAX_TILES_PER_BATCH;
+      static_assert(TILES_PER_BATCH > 0, "rescale staging does not fit KV_sh");
       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
-      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
-      // (K is dead after the S GEMM; the Q_sh region must stay the hoisted Q
-      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh
-      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).
+      static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+                    "rescale staging exceeds KV_sh");
+      // Size the two-wave staging from the actual KV_sh allocation. The
+      // re-tile's BN=32 region requires batch=1; the shipped path retains
+      // its original batch because its larger region already fits.
       float* o_tmp = reinterpret_cast<float*>(KV_sh);
 
       for (int wp = 0; wp < 2; wp++) {
@@ -665,6 +674,32 @@ void sdpa_flash_wmma(
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : grid_bn;
   const int kv_pad = retile ? DW + 4 : DW;
+  const int rescale_tile_f32 = WT * (WT + 4);
+  const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
+  const int rescale_requested_batch = (D <= 64) ? 2 : 4;
+  const int rescale_max_batch =
+      rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float));
+  const int rescale_batch =
+      rescale_requested_batch < rescale_max_batch
+          ? rescale_requested_batch
+          : rescale_max_batch;
+  const int rescale_rounds = rescale_batch > 0
+      ? ((D + WT - 1) / WT + rescale_batch - 1) / rescale_batch
+      : 0;
+  static bool rescale_batch_printed[2] = {false, false};
+  const int rescale_arm = retile ? 1 : 0;
+  if (!rescale_batch_printed[rescale_arm]) {
+    const int rescale_q_pad = retile ? DW + 4 : DW;
+    const int rescale_q_region_bytes = grid_bm * rescale_q_pad *
+        ((D + DW - 1) / DW) * (int)sizeof(uint16_t);
+    std::fprintf(stderr,
+                 "[rescale-batch] retile=%d D=%d tile_floats=%d kv_sh_bytes=%d requested_batch=%d max_batch=%d chosen_batch=%d staging_bytes=%d rounds=%d q_region_bytes=%d smem_bytes=%d\n",
+                 retile ? 1 : 0, D, rescale_tile_f32, rescale_kv_sh_bytes,
+                 rescale_requested_batch, rescale_max_batch, rescale_batch,
+                 2 * rescale_batch * rescale_tile_f32 * (int)sizeof(float),
+                 rescale_rounds, rescale_q_region_bytes, smem);
+    rescale_batch_printed[rescale_arm] = true;
+  }
   const size_t score_floats = (size_t)grid_bm * score_pad;
   const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
