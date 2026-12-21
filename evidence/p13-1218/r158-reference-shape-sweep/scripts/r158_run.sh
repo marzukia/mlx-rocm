@@ -29,9 +29,13 @@ remaining() { echo $((CAP_S - ($(date +%s) - START))); }
 md5() { md5sum "$1" | awk '{print $1}'; }
 stop_server() {
   if [ -n "$SRVPID" ]; then
-    if [ -n "$CURRENT_PORT" ]; then pkill -TERM -f "llama-server.*--port $CURRENT_PORT" 2>/dev/null || true; fi
-    kill -TERM "$SRVPID" 2>/dev/null || true
+    if [ -n "$CURRENT_PORT" ]; then pkill -TERM -x llama-server 2>/dev/null || true; fi
     for _ in $(seq 1 50); do
+      if ! kill -0 "$SRVPID" 2>/dev/null; then break; fi
+      sleep 0.1
+    done
+    kill -TERM "$SRVPID" 2>/dev/null || true
+    for _ in $(seq 1 20); do
       if ! kill -0 "$SRVPID" 2>/dev/null; then break; fi
       sleep 0.1
     done
