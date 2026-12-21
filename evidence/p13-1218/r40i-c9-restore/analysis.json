@@ -6315,8 +6315,11 @@
         "battery/round1:qwen35-4b",
         "battery/round2:qwen35-4b"
       ],
+      "averaging_status": "SUPPRESSED_PENDING_OUTLIER_SCREEN",
       "churn_free": true,
-      "mean_round_median_ms": 268.1777849793434,
+      "discrepancy_fraction": 0.03199104521286339,
+      "mean_round_median_ms": null,
+      "outlier_screen": "PENDING",
       "pin_gates": [
         {
           "logits_pin_match": false,
@@ -6386,6 +6389,7 @@
         9,
         9
       ],
+      "suppressed_mean_round_median_ms": 268.1777849793434,
       "valid": true
     }
   },
@@ -10398,11 +10402,22 @@
     "done_line_present": true,
     "last_line": "R40I-SESSION-DONE iso=2026-12-21T16:04:24Z elapsed_s=197 rc=0 failed=0 cap_stopped=0"
   },
+  "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
   "notes": [
     "No percentage is published in terminal.md.",
     "Decode is FROZEN.",
     "No-flag arms have empty MLX_ROCM_* environments; flag and trace arms assert their exact expected sets."
   ],
+  "qwen35_round_discrepancy": {
+    "averaging_status": "SUPPRESSED_PENDING_OUTLIER_SCREEN",
+    "discrepancy_fraction": 0.03199104521286339,
+    "face": "qwen35-4b",
+    "outlier_screen": "PENDING",
+    "round1_median_ms": 272.39989396184683,
+    "round1_spread_ms": 28.052957030013204,
+    "round2_median_ms": 263.95567599684,
+    "round2_spread_ms": 2.957188757136464
+  },
   "session": {
     "cap_s": "600",
     "cap_stopped": "0",
@@ -11946,5 +11961,18 @@
         "wmma_layout": "[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=240 shared_size_bytes=0"
       }
     ]
+  },
+  "void_output_defect": {
+    "affected_figures": [
+      "138.53048905730247 ms",
+      "138.9855279121548 ms",
+      "138.32497491966933 ms reference",
+      "logits 6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74"
+    ],
+    "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
+    "pointer": "evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md",
+    "reason": "degenerate output: repeating token cycle and collapsed top-1 to top-10 margin",
+    "ruling": "Cloudy R40i ruling 2026-12-21T16:14:32Z",
+    "status": "VOID_OUTPUT_DEFECT"
   }
 }

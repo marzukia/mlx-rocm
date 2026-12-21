@@ -946,6 +946,7 @@
       }
     }
   },
+  "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
   "notes": [
     "The partial session is retained as superseded evidence.",
     "The final and third sessions are separate capped runs.",
@@ -964,6 +965,16 @@
     "restored_mean_ms": 152.8319395147264,
     "restored_minus_pr_ms": 0.652882969006896,
     "status": "PARTIAL_NO_FLAG_CELLS_ONLY"
+  },
+  "qwen35_round_discrepancy": {
+    "averaging_status": "SUPPRESSED_PENDING_OUTLIER_SCREEN",
+    "discrepancy_fraction": 0.03199104521286339,
+    "face": "qwen35-4b",
+    "outlier_screen": "PENDING",
+    "round1_median_ms": 272.39989396184683,
+    "round1_spread_ms": 28.052957030013204,
+    "round2_median_ms": 263.95567599684,
+    "round2_spread_ms": 2.957188757136464
   },
   "sessions": {
     "final": {
@@ -2300,5 +2311,18 @@
       "restored_noflag_vs_pr_flag_order_equal": true,
       "verdict": "MOVED_ON_RESTORED_FLAG_CELL"
     }
+  },
+  "void_output_defect": {
+    "affected_figures": [
+      "138.53048905730247 ms",
+      "138.9855279121548 ms",
+      "138.32497491966933 ms reference",
+      "logits 6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74"
+    ],
+    "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
+    "pointer": "evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md",
+    "reason": "degenerate output: repeating token cycle and collapsed top-1 to top-10 margin",
+    "ruling": "Cloudy R40i ruling 2026-12-21T16:14:32Z",
+    "status": "VOID_OUTPUT_DEFECT"
   }
 }

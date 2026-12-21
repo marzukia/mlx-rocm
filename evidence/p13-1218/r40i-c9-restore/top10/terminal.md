@@ -13,3 +13,5 @@ DELTA_MAGNITUDE {"restored-flag_vs_pr-flag": {"different_values": 200064, "logit
 TOP10_STABILITY {"pr_flag_order": [976, 9719, 2500, 637, 2305, 40, 3206, 4827, 15390, 113489], "restored_flag_order": [123306, 16996, 7400, 710, 153247, 5994, 172328, 12662, 23816, 60104], "restored_flag_vs_pr_flag_order_equal": false, "restored_noflag_order": [976, 9719, 2500, 637, 2305, 40, 3206, 4827, 15390, 113489], "restored_noflag_vs_pr_flag_order_equal": true, "verdict": "MOVED_ON_RESTORED_FLAG_CELL"}
 
 ASSERTIONS: decode frozen; no percentages in this terminal.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md; affected figures are void output defects, not performance results.

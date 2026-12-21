@@ -52,7 +52,7 @@ c775a515de26c6aa0ffcdac9a95b15f1  attempt2/session.log
 3812ca847abf072631b1eaedb51a7887  attempt2/traces/phi4-control-profiled/<HOST>/2274957_agent_info.csv
 dbade5ebd3e66b0eadd5cbdddf3d78a5  attempt2/traces/phi4-control-profiled/<HOST>/2274957_kernel_trace.csv
 12bbf7d74bfc9fcd11d3a0872af08426  form-lines.txt
-7d1b2c28db606e3260ea97be5a5925dd  gate1-summary.json
+e10e80f98f71541ea509b3b461beb9a6  gate1-summary.json
 f7296437474f498ad409a08ad2e02716  identifier-scan.txt
 a04733d0b9f7a4b7e0897b301c0138d5  order.md
 b3b853efaa2a533658e043f2b245f4b9  route-counters.json
@@ -62,4 +62,5 @@ cfccc4f20df03b3785734333f12e47ce  scripts/r159_compare.py
 7697007093ba5befaff7f0dbe4367c06  scripts/r159_run.sh
 bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
 346966d9dec14b21936d36b11d232d1c  scrub-manifest.json
-11556f653aee81d4c167edb36ee4d5e2  terminal.md
+9f21371589e734bacfc31424b7550267  terminal.md
+# VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md

@@ -144,3 +144,5 @@ PINS stage2/r159-round2:phi4-mini: output_count=8 stream=8d3892b72d6fff2d logits
 CROSS_BUILD {"cross_build": {"nearest_banked_state": "133.6533", "old_r159_bank_ms": 133.6533, "pr_reference_mean_ms": 149.4292, "pr_rerun_mean_ms": 154.49563402216882, "pre_registered_read": "C9_ROLLBACK_PLAN_CANDIDATE", "r159_mean_ms": 138.32497491966933, "rerun_spread_ms": 16.170659102499485, "spread_vs_pr_reference_ms": 11.104225080330679}, "pr": {"arms": ["stage2/pr-round1:phi4-mini", "stage2/pr-round2:phi4-mini"], "churn_free": true, "mean_round_median_ms": 154.49563402216882, "rc_values": [0, 0], "valid": true}, "r159": {"arms": ["stage2/r159-round1:phi4-mini", "stage2/r159-round2:phi4-mini"], "churn_free": true, "mean_round_median_ms": 138.32497491966933, "rc_values": [0, 0], "valid": true}, "void_control_rerun": {"required_by": "R40e BOARD_WHEEL_MISMATCH", "status": "RERUN_COMPLETED"}}
 
 ASSERTIONS: no percentages; decode frozen; driver DONE present=True.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md; affected figures are void output defects, not performance results.

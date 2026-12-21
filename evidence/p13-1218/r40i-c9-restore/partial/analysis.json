@@ -1537,6 +1537,7 @@
     "done_line_present": true,
     "last_line": "R40I-SESSION-DONE iso=2026-12-21T15:59:47Z elapsed_s=72 rc=0 failed=0 cap_stopped=0"
   },
+  "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
   "pr_summary": {
     "arms": [
       "paired/pr-round1:phi4-mini",
@@ -1709,5 +1710,18 @@
     "start_epoch": "1797868715",
     "start_iso": "2026-12-21T15:58:35Z"
   },
-  "status": "R40I_PARTIAL_TERMINAL_BANKED"
+  "status": "R40I_PARTIAL_TERMINAL_BANKED",
+  "void_output_defect": {
+    "affected_figures": [
+      "138.53048905730247 ms",
+      "138.9855279121548 ms",
+      "138.32497491966933 ms reference",
+      "logits 6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74"
+    ],
+    "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
+    "pointer": "evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md",
+    "reason": "degenerate output: repeating token cycle and collapsed top-1 to top-10 margin",
+    "ruling": "Cloudy R40i ruling 2026-12-21T16:14:32Z",
+    "status": "VOID_OUTPUT_DEFECT"
+  }
 }

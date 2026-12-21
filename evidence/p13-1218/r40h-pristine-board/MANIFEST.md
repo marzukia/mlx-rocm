@@ -8,3 +8,5 @@ Pristine gate: every real arm records MLX_ROCM_VARS=EMPTY and ASSERTION=PASS. Th
 Trace bracket: analysis.json keeps pristine and trace-on sessions separate and reports the subtraction, including the negative R159 estimate.
 Capture provenance: capture-md5sums.txt holds pre-scrub digests and scrub-manifest.json records content-only identifier neutralization.
 Gate record: path-scan.json and line-wrap.json are generated before publication.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md

@@ -4,6 +4,7 @@
     "REGISTER_SPILL_SCRATCH_288",
     "TRACE_VGPR_240_GT_128"
   ],
+  "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
   "max_trace_scratch": 288,
   "max_trace_vgpr": 240,
   "occupancy_record_count": 373,
@@ -18,5 +19,16 @@
       "registers": 240
     }
   ],
+  "void_output_defect": {
+    "affected_figures": [
+      "133.65329313091934 ms",
+      "logits 6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74"
+    ],
+    "gate_law": "A run wall may not be quoted as a performance figure unless its own log carries generated token ids for the pinned rungs and a logit-sharpness line with top-1 value and top-1 minus top-10 margin; a collapsed margin or repeating token cycle is a DEFECT.",
+    "pointer": "evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md",
+    "reason": "degenerate output: repeating token cycle and collapsed top-1 to top-10 margin",
+    "ruling": "Cloudy R40i ruling 2026-12-21T16:14:32Z",
+    "status": "VOID_OUTPUT_DEFECT"
+  },
   "wmma_trace_rows": 373
 }

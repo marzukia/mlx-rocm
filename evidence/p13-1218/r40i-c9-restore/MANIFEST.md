@@ -3,7 +3,7 @@
 MD5SUMS contains the pre-publication digests. Raw originals remain on the host. The root contains the final session; partial, third, and top10 subdirectories contain the other captures.
 
 44cb54743b9be42254e04336654bc728  SESSION-INDEX.md
-a0e3e50ae2483105727d0aec8c8c4984  analysis.json
+bd0d2ee1c9db3441e19d0cd4d08bfae5  analysis.json
 42760f811cf9f25583fd769c4ec724e8  bad-case/phi4-mini.log
 b026324c6904b2a9cb4b88d6d61c81d1  bad-case/results/phi4-mini.rc
 e116e6dbdb1e684d61ae82e55d56db19  battery/round1/gemma-4-e4b-raw/gemma-4-e4b-unprofiled.json
@@ -62,8 +62,8 @@ cf26978afd3e764505b15859834c68d6  battery/round2/results/phi4-mini.json
 897316929176464ebc9ad085f31e7284  battery/round2/results/phi4-mini.rc
 ce7314738d9a0cfab9cc6ac2eb27fc3b  battery/round2/results/qwen35-4b.json
 897316929176464ebc9ad085f31e7284  battery/round2/results/qwen35-4b.rc
-e87c0a3b7ac45c4bb486423277a667a3  battery-terminal.html
-f6c6210fd226c73dbed047f09cb43478  battery-terminal.md
+ad03fbf38c9fc7f8ad2677266d92aecc  battery-terminal.html
+ab03a53a28b7a94330f8fd46767a8cbf  battery-terminal.md
 5ddfc947e42d1eef12028fcdf13c476a  capture-md5sums-additions.txt
 68093c2ca70d4666be37b780aa2cc084  capture-md5sums-correction.txt
 7b2713d7363ccf9fc6341ebd5cc8cbf9  capture-md5sums.txt
@@ -99,14 +99,14 @@ d21951bd59cd1dc3a0b77f1727042529  cells/restored-flag-round1/phi4-mini.log
 e360d6af55743ef6731374175fba29ff  cells/restored-noflag-round2/phi4-mini.log
 6bc02fbdc10550e4e05b4a53ca769b44  cells/restored-noflag-round2/results/phi4-mini.json
 897316929176464ebc9ad085f31e7284  cells/restored-noflag-round2/results/phi4-mini.rc
-369bde31bd0bd487ea1b9b6cd93c0fa2  combined-analysis.json
-db1b0cacc5ee56063a1e79c729ba5176  combined-terminal.html
-7501371e28881c00db0b5e4fee2114f6  combined-terminal.md
+1bc75e56d2be32abd6425333051aec49  combined-analysis.json
+f06396e9fc4768627918ae198374ecb1  combined-terminal.html
+8ef7bc82a7b590b5a707c8b173346e34  combined-terminal.md
 e99a9a487cf954773660d15fb29e2323  line-wrap.json
 ed4b871eafd886415b7aa1a9ddab7d63  logs/build.log
 e2a693951f72c76bc1951a0fe88d967a  logs/configure.log
 ed652cd904b3930ebbc0d2e349b052c9  logs/driver.log
-8306f67aaa383e4031aea913a4296b4b  partial/analysis.json
+690e007461b916b69a0f4f2f6104cfc0  partial/analysis.json
 2938c47679969e1a495c248b35d63ec2  partial/bad-case/phi4-mini.log
 b026324c6904b2a9cb4b88d6d61c81d1  partial/bad-case/results/phi4-mini.rc
 b9e1ff4acc204390bcb1688eb7918bcc  partial/logs/build.log
@@ -131,14 +131,13 @@ f39d00b476f31ddfb6763cf858d39c80  partial/paired/restored-round1/results/phi4-mi
 aa4f1f46dc2eec19c76fea14edb29036  partial/results/acceptance.env
 d59e898792c477866762bde929f39b2f  partial/results/restored-build.env
 33e2f50308358dea919ef457f683af82  partial/results/session.env
-acd8f23318ec92f122664ed6dd33ba9b  partial/terminal.html
-5ec78a8f1af1c099433c1b9027cf2e4f  partial/terminal.md
+95f71fbb2ef7ac0f158875ee8e8cab27  partial/terminal.html
+9d1931c9aa4bce7397590abbe0a61bdc  partial/terminal.md
 4e4fd8ee033331229b206316b1340411  path-scan.json
 aa4f1f46dc2eec19c76fea14edb29036  results/acceptance.env
 df84cc44d5253c7b751b4e06a6e9bd57  results/conditional-battery.env
 ace5a8f9b714a5335c27c1dc480168e6  results/restored-build.env
 2d386357fe95a3918dee4e5a56f78f78  results/session.env
-59744babc3d9816e7d4351ee4e5f28fc  scripts/__pycache__/r40i_third_analyze.cpython-313.pyc
 b018affacb7cdd4596fc276c56817e1a  scripts/bank_r40i_final.py
 af0270cdbd9f766d214772f2cacfe05f  scripts/r40e_scrub.py
 6402c612b207f94a393a70c0af02860c  scripts/r40i_combine.py
@@ -154,9 +153,9 @@ a941846c46abd3ba6f8f43276ae39bf4  scripts/r40i_top10.py
 79fee07045a465e2dfc6a6d61560200e  scrub-manifest-first-pass.json
 55315f6cbb0cbf96225405d6d5f670de  scrub-manifest-second-pass.json
 c9345799fb638a6be62edc529b84a4f3  scrub-manifest.json
-1ac83657ea760d7fcebfd7888d0204e8  terminal.html
-c439ab2da3feca5be099e6a9bb10bf15  terminal.md
-994ab510e941bd32f1ee7bee434749fd  third/analysis.json
+e95957849d3a747b355d6da6b93a9bda  terminal.html
+57db085ba3c9ed78295bc24b8d561d2a  terminal.md
+1fe29c306f1b1774e0afafb3cabcc37c  third/analysis.json
 42760f811cf9f25583fd769c4ec724e8  third/bad-case/phi4-mini.log
 b026324c6904b2a9cb4b88d6d61c81d1  third/bad-case/results/phi4-mini.rc
 4e2d78bf0e9a27a0391fc36aa3c7867e  third/cells/pr-noflag-round1/phi4-mini-raw/phi4-mini-unprofiled.json
@@ -195,8 +194,8 @@ eda41eabd75f0aab333aeece9c0f9844  third/logs/driver.log
 aa4f1f46dc2eec19c76fea14edb29036  third/results/acceptance.env
 8a9b3dbc014df01a9a5801f449c85178  third/results/restored-build.env
 2abf33be03620bed7677c27172a74642  third/results/session.env
-948f688392c2b00a9531d844c28a1919  third/terminal.html
-60f1c237feb60c4183f712cbbba7c7f1  third/terminal.md
+aff4dfdfc4383289376fe21f8ca3e8ba  third/terminal.html
+39fa584079d5023733b0ae5de77c9ae4  third/terminal.md
 f88ab647dd53f63de7972dcba8ce7f83  third/trace/restored-on-round1/phi4-mini-raw/phi4-mini-unprofiled.json
 3de0349aa83dd27064c67e6ff5e2e137  third/trace/restored-on-round1/phi4-mini.log
 f88ab647dd53f63de7972dcba8ce7f83  third/trace/restored-on-round1/results/phi4-mini.json
@@ -213,7 +212,7 @@ bd933fd6a8e939713885dcd013f07ba6  third/trace/restored-trace-round1/phi4-mini.lo
 be7ea14dff4c4ca36e8893784cf3c69c  third/trace/restored-trace-round2/phi4-mini.log
 030344ca13fd37efbf20f45154188340  third/trace/restored-trace-round2/results/phi4-mini.json
 897316929176464ebc9ad085f31e7284  third/trace/restored-trace-round2/results/phi4-mini.rc
-f66044acc4899bd37701171b8a986ac3  top10/analysis.json
+a22ac1184eb3d0d26552f7a8bbf5ddcb  top10/analysis.json
 da4e0599a842739ca742bec568341c40  top10/pr-flag-logits.npy
 b6aedc855ddbcb57ffeaa99a96e49aaa  top10/pr-flag.json
 e6cdf606867610435738c0744dfbfd43  top10/restored-flag-logits.npy
@@ -221,8 +220,8 @@ e6cdf606867610435738c0744dfbfd43  top10/restored-flag-logits.npy
 da4e0599a842739ca742bec568341c40  top10/restored-noflag-logits.npy
 ea01aa7ae1025842c41132243765b561  top10/restored-noflag.json
 9b8d532bf65ba058d0667271aa8b9c26  top10/session.env
-79b73761e10ecbb5974a2f11fae7022f  top10/terminal.html
-d6af82ac5830aac6fa59118de8d8737c  top10/terminal.md
+d72a67580ee6fe8e54d5ec6c1cfc5f20  top10/terminal.html
+a7baa9c75f1016773bd017d975d206ab  top10/terminal.md
 3f72b7f72c55842d39b3a66690eeb82d  trace/restored-flag-round1/phi4-mini-raw/phi4-mini-unprofiled.json
 13286301788bbed974861dc87256ed1a  trace/restored-flag-round1/phi4-mini.log
 3f72b7f72c55842d39b3a66690eeb82d  trace/restored-flag-round1/results/phi4-mini.json

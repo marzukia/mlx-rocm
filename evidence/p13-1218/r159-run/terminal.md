@@ -15,3 +15,5 @@ PRIMARY_EVIDENCE attempt2/phi4-gate1.json; gate1-summary.json; attempt2/session.
 FILE_COUNT_SCOPE at commit 534d1c0: r159-run directory files=60; r159-build directory files=3; total=63. The value 61 is the MANIFEST entry count, comprising 58 r159-run payload files after the two self-exclusions plus 3 r159-build files.
 BUILD_EVIDENCE ../r159-build/attempt1/build-bundle.txt and ../r159-build/attempt2/build-bundle.txt.
 SCOPE product change is the gated R159 candidate; no PR, merge, vLLM operation, anchor change, or further build was authorized by this result.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md; affected figures are void output defects, not performance results.

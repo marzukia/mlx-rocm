@@ -41,3 +41,5 @@ PIN_GATE paired/restored-round2:phi4-mini: {"logits_pin_match": true, "logits_sh
 COMPARISON {"known_good_trace_on_mean_ms": 138.32497491966933, "missing_cells": ["restored-flag", "pr-flag", "single-variable-trace-pair"], "pr_mean_ms": 152.1790565457195, "pr_trace_on_mean_ms": 154.49563402216882, "r40h_pristine_pr_mean_ms": 151.81823447346687, "restored_mean_ms": 152.8319395147264, "restored_minus_pr_ms": 0.652882969006896, "status": "PARTIAL_NO_FLAG_CELLS_ONLY"}
 
 ASSERTIONS: no percentages; decode frozen; driver DONE present=True.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md; affected figures are void output defects, not performance results.

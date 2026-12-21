@@ -1,12 +1,12 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>R40i partial terminal</title></head><body><pre>
+<html><head><meta charset="utf-8"><title>terminal</title></head><body><pre>
 # R40i partial session terminal
 
 STATUS: R40I_PARTIAL_TERMINAL_BANKED.
 SESSION: start=2026-12-21T15:58:35Z done=2026-12-21T15:59:47Z elapsed_s=72 cap_s=600 cap_stopped=0 rc=0 failed=0.
 DRIVER: done_line_present=True last_line=R40I-SESSION-DONE iso=2026-12-21T15:59:47Z elapsed_s=72 rc=0 failed=0 cap_stopped=0.
 BAD_CASE: {&quot;assertion_fired&quot;: true, &quot;expected_bad_case&quot;: true, &quot;log&quot;: &quot;bad-case/phi4-mini.log&quot;, &quot;mlx_rocm_vars_not_empty&quot;: true, &quot;present&quot;: true}.
-BUILD: {&quot;build_rc&quot;: &quot;0&quot;, &quot;library&quot;: &quot;<HOME>/r112-pristine-target-20261222/mlx/lib/libmlx.so&quot;, &quot;library_md5&quot;: &quot;0af191d941185962de2ba32eb3b8503f&quot;, &quot;rocm_symbol_count&quot;: &quot;45658&quot;, &quot;source_head&quot;: &quot;573233c96e954578636116f867351707b407f989&quot;}.
+BUILD: {&quot;build_rc&quot;: &quot;0&quot;, &quot;library&quot;: &quot;&lt;HOME&gt;/r112-pristine-target-20261222/mlx/lib/libmlx.so&quot;, &quot;library_md5&quot;: &quot;0af191d941185962de2ba32eb3b8503f&quot;, &quot;rocm_symbol_count&quot;: &quot;45658&quot;, &quot;source_head&quot;: &quot;573233c96e954578636116f867351707b407f989&quot;}.
 ACCEPTANCE: {&quot;flash_vs_known_good&quot;: &quot;PASS&quot;, &quot;pr_head&quot;: &quot;ff7bb2589018cc079e375d65d5d44e89dc19fffc&quot;, &quot;pr_wheel_md5&quot;: &quot;637ff91e27b1ed966bec41335bd6e674&quot;, &quot;qmm_vs_pr&quot;: &quot;PASS&quot;, &quot;restore_vs_pr_files&quot;: &quot;mlx/backend/rocm/flash_attention_wmma.hip&quot;, &quot;restored_head&quot;: &quot;573233c96e954578636116f867351707b407f989&quot;}.
 METHOD: superseded partial run; no-flag cells only; decode FROZEN; no percentages in this terminal.
 
@@ -43,5 +43,7 @@ PIN_GATE paired/restored-round2:phi4-mini: {&quot;logits_pin_match&quot;: true, 
 COMPARISON {&quot;known_good_trace_on_mean_ms&quot;: 138.32497491966933, &quot;missing_cells&quot;: [&quot;restored-flag&quot;, &quot;pr-flag&quot;, &quot;single-variable-trace-pair&quot;], &quot;pr_mean_ms&quot;: 152.1790565457195, &quot;pr_trace_on_mean_ms&quot;: 154.49563402216882, &quot;r40h_pristine_pr_mean_ms&quot;: 151.81823447346687, &quot;restored_mean_ms&quot;: 152.8319395147264, &quot;restored_minus_pr_ms&quot;: 0.652882969006896, &quot;status&quot;: &quot;PARTIAL_NO_FLAG_CELLS_ONLY&quot;}
 
 ASSERTIONS: no percentages; decode frozen; driver DONE present=True.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md; affected figures are void output defects, not performance results.
 
 </pre></body></html>

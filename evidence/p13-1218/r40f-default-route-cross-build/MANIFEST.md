@@ -7,3 +7,5 @@ Driver: scripts/r40f_driver.py preserves the capped launcher and its signal-safe
 Comparability: comparability.md and comparability.json name every stage flag set, the R40e trace-flag presence, per-session labels, and the code evidence for per-call trace cost.
 Capture provenance: capture-md5sums.txt holds pre-scrub digests and scrub-manifest.json records content-only identifier neutralization.
 Gate record: path-scan.json and line-wrap.json are generated before publication.
+
+VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md
