@@ -162,6 +162,46 @@ def make_arm(label, payload, log, session_label):
                 "churn_label": rep_churn_label(rep),
             }
         )
+    steady_routes = [route for route in routes if not route["cold"]]
+    steady_walls = [route["wall_ms"] for route in steady_routes]
+    if steady_walls:
+        relative_median = statistics.median(steady_walls)
+        relative_scatter = statistics.pstdev(steady_walls)
+        relative_threshold = relative_median + 3 * relative_scatter
+        relative_outliers = [
+            {
+                "rep": route["rep"],
+                "position": route["position"],
+                "cold": route["cold"],
+                "wall_ms": route["wall_ms"],
+            }
+            for route in steady_routes
+            if route["wall_ms"] > relative_threshold
+        ]
+    else:
+        relative_median = None
+        relative_scatter = None
+        relative_threshold = None
+        relative_outliers = []
+    flat_context = [
+        {
+            "rep": route["rep"],
+            "position": route["position"],
+            "cold": route["cold"],
+            "wall_ms": route["wall_ms"],
+        }
+        for route in routes
+        if route["over_200_ms"]
+    ]
+    cold_reps = [
+        {
+            "rep": route["rep"],
+            "position": route["position"],
+            "wall_ms": route["wall_ms"],
+        }
+        for route in routes
+        if route["cold"]
+    ]
     return {
         "label": label,
         "session": session_label,
@@ -183,16 +223,14 @@ def make_arm(label, payload, log, session_label):
         "output_gate": gate,
         "accepted_stream_class": pin_review(payload),
         "route_counters": routes,
-        "outliers_over_200_ms": [
-            {
-                "rep": route["rep"],
-                "position": route["position"],
-                "cold": route["cold"],
-                "wall_ms": route["wall_ms"],
-            }
-            for route in routes
-            if route["over_200_ms"]
-        ],
+        "outliers_over_200_ms": flat_context,
+        "flat_200ms_context": flat_context,
+        "relative_outliers": relative_outliers,
+        "cold_reps": cold_reps,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
+        "relative_median_ms": relative_median,
+        "relative_scatter_ms": relative_scatter,
+        "relative_threshold_ms": relative_threshold,
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
         "wmma_layout": details["wmma_layout"],
         "allocator_lines": details["allocator_lines"],
@@ -239,6 +277,42 @@ def cross_stage_checks(arms):
     return checks
 
 
+def face_relative_checks(arms):
+    checks = []
+    faces = sorted({arm["face"] for arm in arms["battery"]})
+    for face in faces:
+        entries = []
+        for arm in arms["battery"]:
+            if arm["face"] != face:
+                continue
+            for route in arm["route_counters"]:
+                if not route["cold"]:
+                    entries.append(
+                        {
+                            "round": arm["session"],
+                            "rep": route["rep"],
+                            "position": route["position"],
+                            "wall_ms": route["wall_ms"],
+                        }
+                    )
+        walls = [entry["wall_ms"] for entry in entries]
+        median = statistics.median(walls)
+        scatter = statistics.pstdev(walls)
+        threshold = median + 3 * scatter
+        checks.append(
+            {
+                "face": face,
+                "steady_n": len(walls),
+                "median_ms": median,
+                "scatter_ms": scatter,
+                "threshold_ms": threshold,
+                "rule": "pooled steady wall > median + 3*population standard deviation",
+                "outliers": [entry for entry in entries if entry["wall_ms"] > threshold],
+            }
+        )
+    return checks
+
+
 def identity_order_check():
     clean = []
     identity = []
@@ -279,9 +353,14 @@ def emit_arm(lines, arm):
     lines.append(f"ROUTES {arm['label']}: {route_text or 'NO_REPS'}")
     outlier_text = ",".join(
         f"rep={item['rep']}:position={item['position']}:wall_ms={item['wall_ms']}:cold={item['cold']}"
-        for item in arm["outliers_over_200_ms"]
+        for item in arm["relative_outliers"]
     )
-    lines.append(f"OUTLIERS {arm['label']}: {outlier_text or 'NONE'}")
+    lines.append(f"RELATIVE_OUTLIERS {arm['label']}: threshold_ms={arm['relative_threshold_ms']} scatter_ms={arm['relative_scatter_ms']} values={outlier_text or 'NONE'}")
+    cold_text = ",".join(
+        f"rep={item['rep']}:position={item['position']}:wall_ms={item['wall_ms']}"
+        for item in arm["cold_reps"]
+    )
+    lines.append(f"COLD_REPS {arm['label']}: {cold_text or 'NONE'}")
     lines.append(
         f"PINS {arm['label']}: observed_8token={accepted['observed_8token']} accepted_idfull_match={accepted['accepted_idfull_match']} accepted_id128_match={accepted['accepted_id128_match']} prompt_identity_match={accepted['prompt_identity_match']} regression_label={accepted['regression_label']} output_count={gate.get('count')} stream={gate.get('stream_sha')} logits={gate.get('logits_sha256')}"
     )
@@ -350,6 +429,7 @@ def main():
             error = json.loads(error_path.read_text()) if error_path.exists() else {"status": "ERROR", "error": "MISSING_ERROR_RESULT"}
             r40_arms.append({"arm": key, "rc": rc, "status": error.get("status"), "error": error.get("error"), "final_qmm_dcache": details["final_qmm_dcache"], "final_allocator": details["final_allocator"], "errors": details["errors"]})
     cross = cross_stage_checks(arms)
+    face_relative = face_relative_checks(arms)
     rc_files = {}
     for path in sorted(ROOT.rglob("*.rc")):
         rc_files[str(path.relative_to(ROOT))] = read_rc(path)
@@ -380,9 +460,19 @@ def main():
         "driver_log_last_line": driver_log.splitlines()[-1] if driver_log.splitlines() else None,
         "session_env_done_iso": session.get("done_iso"),
         "note": "The driver log stopped updating after the interrupted SSH call. Per-stage logs, JSON, RC files, and session.env are preserved separately.",
+        "done_line_present": "R40E-SESSION-DONE" in driver_log,
+        "done_line_mandatory_on_every_exit_path": True,
+        "exit_path_defect": "MISSING_DONE_LINE",
     }
     order = identity_order_check()
     failed_arms = [name for name, rc in rc_files.items() if rc != 0]
+    phi4_control = {
+        "status": "VOID_BOARD_WHEEL_MISMATCH",
+        "board_arms": ["r40e-a1-board", "r40e-a4-board"],
+        "candidate_arms": ["r40e-a2-candidate", "r40e-a3-candidate"],
+        "required_action": "RERUN_CONTROL_LEG_IN_R40F",
+        "note": "The paired phi4 control leg is void and must be re-run; candidate arms are not silently promoted to a control.",
+    }
     analysis = {
         "status": "R40E_TERMINAL_BANKED_WITH_TWO_BOARD_WHEEL_MISMATCHES_AND_DRIVER_LOG_GAP",
         "session": session,
@@ -390,6 +480,7 @@ def main():
         "arms": arms,
         "r40_arms": r40_arms,
         "cross_stage_checks": cross,
+        "face_relative_outlier_checks": face_relative,
         "identity_review_last": order,
         "provenance": {
             "expected_head": EXPECTED_HEAD,
@@ -400,6 +491,7 @@ def main():
         "rc_files": rc_files,
         "failed_arms": failed_arms,
         "logging": logging,
+        "phi4_paired_control": phi4_control,
         "notes": [
             "No percentage is published in terminal.md.",
             "Decode is FROZEN; the R40 arms report FROZEN_NO_DECODE_ARM.",
@@ -417,6 +509,8 @@ def main():
         "METHOD: one fresh process per face per arm; MLX_ROCM_R159=1 for battery, clean-cache, and identity; FA_PROFILE absent for R40 arms; decode FROZEN; no percentages in this terminal.",
         f"LOGGING: driver_log_complete={logging['driver_log_complete']} last_line={logging['driver_log_last_line']}; per-stage artifacts remain authoritative.",
         f"RC_SUMMARY: nonzero={json.dumps(failed_arms, sort_keys=True)}; the two board arms failed wheel md5 mismatch; candidate and battery, clean-cache, and identity RCs are zero.",
+        f"PHI4_CONTROL: {json.dumps(phi4_control, sort_keys=True)}",
+        "RECORD_CORRECTION: flat 200 ms screen replaced by per-arm steady median plus three times steady population standard deviation; cold reps are separate; DONE line is mandatory on every exit path.",
         "",
         "## Battery and clean-cache arms",
         "",
@@ -425,7 +519,14 @@ def main():
         for arm in arms[group]:
             emit_arm(lines, arm)
             lines.append("")
-    lines.extend(["## Identity review last", ""])
+    lines.extend(["## Per-face relative outlier screen", "", "RULE: pooled steady wall > median + 3*population standard deviation; cold reps excluded and listed separately."])
+    for item in face_relative:
+        values = ",".join(
+            f"round={entry['round']}:rep={entry['rep']}:position={entry['position']}:wall_ms={entry['wall_ms']}"
+            for entry in item["outliers"]
+        )
+        lines.append(f"FACE_OUTLIERS face={item['face']} steady_n={item['steady_n']} median_ms={item['median_ms']} scatter_ms={item['scatter_ms']} threshold_ms={item['threshold_ms']} values={values or 'NONE'}")
+    lines.extend(["", "## Identity review last", ""])
     for arm in arms["identity"]:
         emit_arm(lines, arm)
         lines.append("")

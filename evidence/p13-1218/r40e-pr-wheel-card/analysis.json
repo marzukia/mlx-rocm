@@ -53,6 +53,13 @@
         ],
         "binary_source": "R40E_1_gemma-4-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1050.0743559096009
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -65,9 +72,18 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1050.0743559096009
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:gemma-4-e4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -122,6 +138,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": 183.78832703456283,
+        "relative_outliers": [],
+        "relative_scatter_ms": 0.7049170224768215,
+        "relative_threshold_ms": 185.9030781019933,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -381,6 +401,13 @@
         ],
         "binary_source": "R40E_1_llama31-8b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1071.425594156608
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -415,9 +442,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1071.425594156608
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 252.49938177876174
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 246.0243790410459
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 239.28017099387944
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 243.4881068766117
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 243.0027991067618
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 244.3656490650028
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 242.9200541228056
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 243.34551580250263
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 243.5089370701462
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:llama31-8b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -526,6 +616,10 @@
         "prompt_sha256": "1e07be4a4520e9bd3ad228376918f32d33443a0f48f0099b16feac67886bc967",
         "prompt_tokens": 1022,
         "rc": 0,
+        "relative_median_ms": 243.4881068766117,
+        "relative_outliers": [],
+        "relative_scatter_ms": 3.3529672830275397,
+        "relative_threshold_ms": 253.54700872569433,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -785,6 +879,13 @@
         ],
         "binary_source": "R40E_1_llama32-3b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 878.1069919932634
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -819,9 +920,18 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 878.1069919932634
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:llama32-3b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -876,6 +986,10 @@
         "prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
         "prompt_tokens": 1021,
         "rc": 0,
+        "relative_median_ms": 123.18112002685666,
+        "relative_outliers": [],
+        "relative_scatter_ms": 2.9013256618682606,
+        "relative_threshold_ms": 131.88509701246144,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -1135,6 +1249,13 @@
         ],
         "binary_source": "R40E_1_mistral-7b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1065.1927629951388
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -1169,9 +1290,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1065.1927629951388
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 267.64977793209255
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 261.14856684580445
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 259.40366298891604
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 259.8176980391145
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 259.7197010181844
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 259.6080710645765
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 259.0268098283559
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 258.65928386338055
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 258.9385930914432
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:mistral-7b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -1280,6 +1464,17 @@
         "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
         "prompt_tokens": 1079,
         "rc": 0,
+        "relative_median_ms": 259.6080710645765,
+        "relative_outliers": [
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 267.64977793209255
+          }
+        ],
+        "relative_scatter_ms": 2.6368629930341747,
+        "relative_threshold_ms": 267.518660043679,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -1539,6 +1734,13 @@
         ],
         "binary_source": "R40E_1_nemotron-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 963.5924668982625
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -1551,9 +1753,18 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 963.5924668982625
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:nemotron-e4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -1608,6 +1819,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": 184.0941070113331,
+        "relative_outliers": [],
+        "relative_scatter_ms": 0.6322597365366079,
+        "relative_threshold_ms": 185.99088622094294,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -1867,6 +2082,13 @@
         ],
         "binary_source": "R40E_1_phi4-mini",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 794.4859070703387
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -1901,9 +2123,18 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 794.4859070703387
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:phi4-mini",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -1958,6 +2189,10 @@
         "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
         "prompt_tokens": 978,
         "rc": 0,
+        "relative_median_ms": 151.1261931154877,
+        "relative_outliers": [],
+        "relative_scatter_ms": 5.3576214174523855,
+        "relative_threshold_ms": 167.19905736784486,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -2217,6 +2452,13 @@
         ],
         "binary_source": "R40E_1_qwen35-4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1356.7423331551254
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -2229,9 +2471,72 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1356.7423331551254
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 261.41070295125246
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 258.91264411620796
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 263.21911811828613
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 263.50150303915143
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 262.75468920357525
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 261.2694769632071
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 261.2065870780498
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 261.0932230018079
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 260.487554827705
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-1:qwen35-4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -2340,6 +2645,10 @@
         "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
         "prompt_tokens": 1005,
         "rc": 0,
+        "relative_median_ms": 261.2694769632071,
+        "relative_outliers": [],
+        "relative_scatter_ms": 1.3562085025708646,
+        "relative_threshold_ms": 265.3381024709197,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -2599,6 +2908,13 @@
         ],
         "binary_source": "R40E_2_gemma-4-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 969.1998821217567
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -2611,9 +2927,18 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 969.1998821217567
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:gemma-4-e4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -2668,6 +2993,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": 184.9834811873734,
+        "relative_outliers": [],
+        "relative_scatter_ms": 0.5061302828675454,
+        "relative_threshold_ms": 186.50187203597605,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -2927,6 +3256,13 @@
         ],
         "binary_source": "R40E_2_llama31-8b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1002.9608581680804
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -2961,9 +3297,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1002.9608581680804
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 248.1664060615003
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 246.13529001362622
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 242.4319579731673
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 247.17338616028428
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 248.20563080720603
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 248.1584509368986
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 248.24723904021084
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 248.92509309574962
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 249.47372218593955
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:llama31-8b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -3072,6 +3471,10 @@
         "prompt_sha256": "1e07be4a4520e9bd3ad228376918f32d33443a0f48f0099b16feac67886bc967",
         "prompt_tokens": 1022,
         "rc": 0,
+        "relative_median_ms": 248.1664060615003,
+        "relative_outliers": [],
+        "relative_scatter_ms": 1.9854141078157101,
+        "relative_threshold_ms": 254.12264838494744,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -3331,6 +3734,13 @@
         ],
         "binary_source": "R40E_2_llama32-3b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 806.9828699808568
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -3365,9 +3775,18 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 806.9828699808568
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:llama32-3b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -3422,6 +3841,10 @@
         "prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
         "prompt_tokens": 1021,
         "rc": 0,
+        "relative_median_ms": 124.16207790374756,
+        "relative_outliers": [],
+        "relative_scatter_ms": 2.8224449195941688,
+        "relative_threshold_ms": 132.62941266253006,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -3681,6 +4104,13 @@
         ],
         "binary_source": "R40E_2_mistral-7b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1016.605082899332
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -3715,9 +4145,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1016.605082899332
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 271.6521960683167
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 268.5251450166106
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 262.8953349776566
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 263.44692008569837
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 264.37216089107096
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 263.8111189007759
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 262.7371260896325
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 263.75325908884406
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 263.9883840456605
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:mistral-7b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -3826,6 +4319,10 @@
         "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
         "prompt_tokens": 1079,
         "rc": 0,
+        "relative_median_ms": 263.8111189007759,
+        "relative_outliers": [],
+        "relative_scatter_ms": 2.8484364946460774,
+        "relative_threshold_ms": 272.35642838471415,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -4085,6 +4582,13 @@
         ],
         "binary_source": "R40E_2_nemotron-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 996.4290300849825
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -4097,9 +4601,42 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 996.4290300849825
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 274.25901079550385
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 303.2792911399156
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 269.6601839270443
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 261.2038031220436
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:nemotron-e4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -4178,6 +4715,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": 187.73774593137205,
+        "relative_outliers": [],
+        "relative_scatter_ms": 46.43198060833756,
+        "relative_threshold_ms": 327.0336877563847,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -4437,6 +4978,13 @@
         ],
         "binary_source": "R40E_2_phi4-mini",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 756.4260421786457
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -4471,9 +5019,30 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 756.4260421786457
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 356.46688006818295
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 209.07042897306383
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:phi4-mini",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -4540,6 +5109,17 @@
         "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
         "prompt_tokens": 978,
         "rc": 0,
+        "relative_median_ms": 147.73212699219584,
+        "relative_outliers": [
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 356.46688006818295
+          }
+        ],
+        "relative_scatter_ms": 66.36832389886301,
+        "relative_threshold_ms": 346.83709868878486,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -4799,6 +5379,13 @@
         ],
         "binary_source": "R40E_2_qwen35-4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1265.847136033699
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -4811,9 +5398,72 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1265.847136033699
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 260.53548720665276
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 262.6262749545276
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 264.9864449631423
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 264.4086801446974
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 263.0819589830935
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 264.02868004515767
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 263.1761769298464
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 262.6587769482285
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 262.7254440449178
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "battery-2:qwen35-4b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -4922,6 +5572,10 @@
         "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
         "prompt_tokens": 1005,
         "rc": 0,
+        "relative_median_ms": 263.0819589830935,
+        "relative_outliers": [],
+        "relative_scatter_ms": 1.2139950725340478,
+        "relative_threshold_ms": 266.72394420069566,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -5183,6 +5837,13 @@
         ],
         "binary_source": "R40E_CLEAN_CACHE_llama31-8b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1000.1704439055175
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -5217,9 +5878,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1000.1704439055175
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 251.64070492610335
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 251.59247289411724
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 245.77368493191898
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 250.69929216988385
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 250.91444002464414
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 250.66737085580826
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 249.2624910082668
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 251.0875379666686
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 252.14112200774252
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "clean-cache:llama31-8b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -5328,6 +6052,10 @@
         "prompt_sha256": "1e07be4a4520e9bd3ad228376918f32d33443a0f48f0099b16feac67886bc967",
         "prompt_tokens": 1022,
         "rc": 0,
+        "relative_median_ms": 250.91444002464414,
+        "relative_outliers": [],
+        "relative_scatter_ms": 1.8130520367634808,
+        "relative_threshold_ms": 256.3535961349346,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -5587,6 +6315,13 @@
         ],
         "binary_source": "R40E_CLEAN_CACHE_mistral-7b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1026.9193730782717
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -5621,9 +6356,72 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1026.9193730782717
+          },
+          {
+            "cold": false,
+            "position": 2,
+            "rep": 1,
+            "wall_ms": 278.07541796937585
+          },
+          {
+            "cold": false,
+            "position": 3,
+            "rep": 2,
+            "wall_ms": 271.80649782530963
+          },
+          {
+            "cold": false,
+            "position": 4,
+            "rep": 3,
+            "wall_ms": 266.8142458423972
+          },
+          {
+            "cold": false,
+            "position": 5,
+            "rep": 4,
+            "wall_ms": 266.7800998315215
+          },
+          {
+            "cold": false,
+            "position": 6,
+            "rep": 5,
+            "wall_ms": 266.7072231415659
+          },
+          {
+            "cold": false,
+            "position": 7,
+            "rep": 6,
+            "wall_ms": 266.42057998105884
+          },
+          {
+            "cold": false,
+            "position": 8,
+            "rep": 7,
+            "wall_ms": 267.74187199771404
+          },
+          {
+            "cold": false,
+            "position": 9,
+            "rep": 8,
+            "wall_ms": 267.9211909417063
+          },
+          {
+            "cold": false,
+            "position": 10,
+            "rep": 9,
+            "wall_ms": 268.0602050386369
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "clean-cache:mistral-7b",
         "model_identity": null,
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -5732,6 +6530,10 @@
         "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
         "prompt_tokens": 1079,
         "rc": 0,
+        "relative_median_ms": 267.74187199771404,
+        "relative_outliers": [],
+        "relative_scatter_ms": 3.58135614629056,
+        "relative_threshold_ms": 278.48594043658574,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -5993,6 +6795,13 @@
         ],
         "binary_source": "R40E_IDENTITY_gemma-4-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 984.888929175213
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6005,6 +6814,14 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 984.888929175213
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:gemma-4-e4b",
         "model_identity": {
@@ -6019,6 +6836,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "58d3cadc569014591e05f6c178c020146f32ae310e3cb742d6153ee74e3208fd"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6073,6 +6891,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -6160,6 +6982,13 @@
         ],
         "binary_source": "R40E_IDENTITY_llama31-8b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1016.4861679077148
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6194,6 +7023,14 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1016.4861679077148
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:llama31-8b",
         "model_identity": {
@@ -6208,6 +7045,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "07a0142f2fa8357fc93bceccaa324eb118cc072f0f25572f0a199d1560648675"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6262,6 +7100,10 @@
         "prompt_sha256": "1e07be4a4520e9bd3ad228376918f32d33443a0f48f0099b16feac67886bc967",
         "prompt_tokens": 1022,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -6349,6 +7191,13 @@
         ],
         "binary_source": "R40E_IDENTITY_llama32-3b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 809.7688248381019
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6383,6 +7232,14 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 809.7688248381019
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:llama32-3b",
         "model_identity": {
@@ -6397,6 +7254,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "e42602061a10f29d330eb69f3a81b80bd29bf6971c01db897a57aad41ec0db11"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6451,6 +7309,10 @@
         "prompt_sha256": "2621dc4effbd5326801785b7da2b452bc735a5d344bf6550a0289f604999a93b",
         "prompt_tokens": 1021,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -6538,6 +7400,13 @@
         ],
         "binary_source": "R40E_IDENTITY_mistral-7b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1052.5312679819763
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6572,6 +7441,14 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1052.5312679819763
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:mistral-7b",
         "model_identity": {
@@ -6586,6 +7463,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "13b2b50c7cfacbfa31a16ad5073e9ce5b2ed5f0217aad4458946b85564ea5ea3"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6640,6 +7518,10 @@
         "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
         "prompt_tokens": 1079,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -6727,6 +7609,13 @@
         ],
         "binary_source": "R40E_IDENTITY_nemotron-e4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 962.1204668655992
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6739,6 +7628,14 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 962.1204668655992
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:nemotron-e4b",
         "model_identity": {
@@ -6753,6 +7650,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "e37584fb37ee7d2ec400b4eb862c0cffcd97a6e9d7c1ec5a996f643c4b0e856e"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6807,6 +7705,10 @@
         "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
         "prompt_tokens": 982,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -6894,6 +7796,13 @@
         ],
         "binary_source": "R40E_IDENTITY_phi4-mini",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 769.5684358477592
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -6928,6 +7837,14 @@
           "weak_drop_bytes": "0",
           "weak_drops": "0"
         },
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 769.5684358477592
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:phi4-mini",
         "model_identity": {
@@ -6942,6 +7859,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "c7a5e339657f17371606e18f53b08bbb42672623ccb786e3d629b9c97ee24a6d"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -6996,6 +7914,10 @@
         "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
         "prompt_tokens": 978,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -7083,6 +8005,13 @@
         ],
         "binary_source": "R40E_IDENTITY_qwen35-4b",
         "churn_label_basis": "R40 probe rule: LRU evictions greater than zero or active cache peak greater than 6272581632; raw counters retained",
+        "cold_reps": [
+          {
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1282.208896940574
+          }
+        ],
         "complete": true,
         "counter_layout_valid": true,
         "error": null,
@@ -7095,6 +8024,14 @@
           "malloc_failures": "0"
         },
         "final_qmm_dcache": null,
+        "flat_200ms_context": [
+          {
+            "cold": true,
+            "position": 1,
+            "rep": 0,
+            "wall_ms": 1282.208896940574
+          }
+        ],
         "job_form": "identity_run_gen_tokens_1",
         "label": "identity:qwen35-4b",
         "model_identity": {
@@ -7109,6 +8046,7 @@
           "weight_file_count": 1,
           "weight_file_digest": "90579644c8369fdff050fb0b651f04c4a0c8f680949fc9c64ccc7461afc229c3"
         },
+        "outlier_rule": "steady wall > steady median + 3*steady population standard deviation; cold reps excluded and reported separately",
         "outliers_over_200_ms": [
           {
             "cold": true,
@@ -7163,6 +8101,10 @@
         "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
         "prompt_tokens": 1005,
         "rc": 0,
+        "relative_median_ms": null,
+        "relative_outliers": [],
+        "relative_scatter_ms": null,
+        "relative_threshold_ms": null,
         "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
         "route_counters": [
           {
@@ -7278,6 +8220,85 @@
       "token_ids_match": true
     }
   ],
+  "face_relative_outlier_checks": [
+    {
+      "face": "gemma-4-e4b",
+      "median_ms": 184.75945596583188,
+      "outliers": [],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 0.8031605260172403,
+      "steady_n": 18,
+      "threshold_ms": 187.1689375438836
+    },
+    {
+      "face": "llama31-8b",
+      "median_ms": 246.07983452733606,
+      "outliers": [],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 3.177410933415181,
+      "steady_n": 18,
+      "threshold_ms": 255.6120673275816
+    },
+    {
+      "face": "llama32-3b",
+      "median_ms": 123.20856703445315,
+      "outliers": [],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 2.884416113616759,
+      "steady_n": 18,
+      "threshold_ms": 131.86181537530342
+    },
+    {
+      "face": "mistral-7b",
+      "median_ms": 262.81623053364456,
+      "outliers": [],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 3.5741771312160986,
+      "steady_n": 18,
+      "threshold_ms": 273.53876192729285
+    },
+    {
+      "face": "nemotron-e4b",
+      "median_ms": 185.23642444051802,
+      "outliers": [
+        {
+          "position": 4,
+          "rep": 3,
+          "round": "battery-2",
+          "wall_ms": 303.2792911399156
+        }
+      ],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 39.07404503439614,
+      "steady_n": 18,
+      "threshold_ms": 302.45855954370643
+    },
+    {
+      "face": "phi4-mini",
+      "median_ms": 150.12576850131154,
+      "outliers": [
+        {
+          "position": 5,
+          "rep": 4,
+          "round": "battery-2",
+          "wall_ms": 356.46688006818295
+        }
+      ],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 48.85122148234547,
+      "steady_n": 18,
+      "threshold_ms": 296.679432948348
+    },
+    {
+      "face": "qwen35-4b",
+      "median_ms": 262.69211049657315,
+      "outliers": [],
+      "rule": "pooled steady wall > median + 3*population standard deviation",
+      "scatter_ms": 1.5146266860276076,
+      "steady_n": 18,
+      "threshold_ms": 267.235990554656
+    }
+  ],
   "failed_arms": [
     "results/r40e-a1-board.rc",
     "results/r40e-a4-board.rc"
@@ -7289,8 +8310,11 @@
     "pass": true
   },
   "logging": {
+    "done_line_mandatory_on_every_exit_path": true,
+    "done_line_present": false,
     "driver_log_complete": false,
     "driver_log_last_line": "R40E-BATTERY-START round=2 face=phi4-mini elapsed_s=243 flag=MLX_ROCM_R159 value=1",
+    "exit_path_defect": "MISSING_DONE_LINE",
     "note": "The driver log stopped updating after the interrupted SSH call. Per-stage logs, JSON, RC files, and session.env are preserved separately.",
     "session_env_done_iso": "2026-12-21T15:23:39Z"
   },
@@ -7300,6 +8324,19 @@
     "The churn label qualifies comparability only and is not used as a cross-session offset.",
     "The driver failed field includes its EXIT trap increment after the two board wheel mismatches; the two nonzero arm RCs are separately recorded."
   ],
+  "phi4_paired_control": {
+    "board_arms": [
+      "r40e-a1-board",
+      "r40e-a4-board"
+    ],
+    "candidate_arms": [
+      "r40e-a2-candidate",
+      "r40e-a3-candidate"
+    ],
+    "note": "The paired phi4 control leg is void and must be re-run; candidate arms are not silently promoted to a control.",
+    "required_action": "RERUN_CONTROL_LEG_IN_R40F",
+    "status": "VOID_BOARD_WHEEL_MISMATCH"
+  },
   "provenance": {
     "expected_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
     "expected_wheel": "637ff91e27b1ed966bec41335bd6e674",
