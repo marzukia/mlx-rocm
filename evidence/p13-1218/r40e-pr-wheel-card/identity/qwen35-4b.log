@@ -1,0 +1,2651 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+R70-MODEL-IDENTITY {"config": {"head_dim": 256, "heads": 16, "hidden": 2560, "vocab": 248320}, "face": "qwen35-4b", "model_dir": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "weight_file_count": 1, "weight_file_digest": "90579644c8369fdff050fb0b651f04c4a0c8f680949fc9c64ccc7461afc229c3"}
+R167-PROMPT {"face": "qwen35-4b", "processed_prompt_tokens": 1005, "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6", "requested_prompt_tokens": 1005}
+R70-PACKED-BYTES {"packed_container_file_bytes": 3034300695, "packed_model_file_bytes": 3034147328}
+R70-ENV {"arm": "unprofiled", "binary_source": "R40E_IDENTITY_qwen35-4b", "cache_env_absent": true, "card_total_bytes": 17095983104, "cold_excluded": 1, "default_pin": true, "device": "Device(gpu, 0)", "face": "qwen35-4b", "job_form": "identity_run_gen_tokens_1", "model_identity": {"config": {"head_dim": 256, "heads": 16, "hidden": 2560, "vocab": 248320}, "face": "qwen35-4b", "model_dir": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "weight_file_count": 1, "weight_file_digest": "90579644c8369fdff050fb0b651f04c4a0c8f680949fc9c64ccc7461afc229c3"}, "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "packed_model_file_bytes": 3034147328, "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6", "prompt_tokens": 1005, "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "reps": 1, "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "wheel_so_md5": "637ff91e27b1ed966bec41335bd6e674"}
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=12352 N=1004 K=2560 dt=14
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=4194304 state_lds_bytes=0
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6532036528, "packed_model_file_bytes": 3034147328, "rep": 0, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 1282.208896940574}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1004 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 0)
+[qmm-path] DEQUANT-EMM M=1004 N=1024 K=2560 x=other
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=8192 K=2560
+[qmm-path] QMV M=1 N=1024 K=2560
+[qmm-path] QMV M=1 N=2560 K=4096
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=9216 K=2560
+[qmm-path] QMV M=1 N=2560 K=9216
+[gemm-pipe] FILL M=12352 N=1005 K=2560 dt=14
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=8192 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=8192 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=1024 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=1024 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=4096 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=4096 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=9216 K=2560 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=9216 K=2560 x=other
+[qmm-path] PREFILL-SELECT M=1005 N=2560 K=9216 bits=4 -> DEQUANT (nearest-M 1004, dist 1)
+[qmm-path] DEQUANT-EMM M=1005 N=2560 K=9216 x=other
+R70-OUTPUT {"count": 8, "generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "identity_1token": {"generated_token_ids": [90700], "stream_sha": "fde7e47b93799b62"}, "identity_8token": {"generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "last_logits_shape": [1, 248320], "logits_sha256": "64507d17e818d1e05ece675e2e32131e77a2b95d5fa235f70d904b8ba7bcf02c", "stream_sha": "692de18e769cf318"}, "last_logits_shape": [1, 248320], "logits_sha256": "64507d17e818d1e05ece675e2e32131e77a2b95d5fa235f70d904b8ba7bcf02c", "stream_sha": "692de18e769cf318"}
+R70-ARM-DONE face=qwen35-4b arm=unprofiled rc=0 valid=True stream_bank_match=False
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=7533632 active_cache_peak=14514616504
