@@ -686,9 +686,10 @@ void sdpa_flash_wmma(
   const int rescale_rounds = rescale_batch > 0
       ? ((D + WT - 1) / WT + rescale_batch - 1) / rescale_batch
       : 0;
-  static bool rescale_batch_printed[2] = {false, false};
+  static bool rescale_batch_printed[2][3] = {};
   const int rescale_arm = retile ? 1 : 0;
-  if (!rescale_batch_printed[rescale_arm]) {
+  const int rescale_dim_index = D <= 64 ? 0 : (D <= 128 ? 1 : 2);
+  if (!rescale_batch_printed[rescale_arm][rescale_dim_index]) {
     const int rescale_q_pad = retile ? DW + 4 : DW;
     const int rescale_q_region_bytes = grid_bm * rescale_q_pad *
         ((D + DW - 1) / DW) * (int)sizeof(uint16_t);
@@ -698,7 +699,7 @@ void sdpa_flash_wmma(
                  rescale_requested_batch, rescale_max_batch, rescale_batch,
                  2 * rescale_batch * rescale_tile_f32 * (int)sizeof(float),
                  rescale_rounds, rescale_q_region_bytes, smem);
-    rescale_batch_printed[rescale_arm] = true;
+    rescale_batch_printed[rescale_arm][rescale_dim_index] = true;
   }
   const size_t score_floats = (size_t)grid_bm * score_pad;
   const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
