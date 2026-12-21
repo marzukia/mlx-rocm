@@ -1,6 +1,6 @@
 # R22 attention instruction/fragment-form read — no card
 
-STATUS: FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; PRICED_CEILING_IDENTIFIED; AWAIT_CLOUDY_RULING.
+STATUS: FILE_READ_COMPLETE; RULED_ACCEPTED_AS_READ; CONSERVATIVE_LAUNCH_COUNT_CEILING_STRUCK; ATTENTION_NOT_CLOSED; NO_CARD; NO_BUILD; NO_GPU_RUN.
 
 PROVENANCE: source `mlx/backend/rocm/flash_attention_wmma.hip` at banked kernel head 4b7792718429bc4ef74401b2fe5d59f95b37df39; banked inputs are R6 attention-class rows, R146 reference rows, and R16 normalized-work/FLOP records. No new measurement was performed.
 
@@ -12,6 +12,6 @@ LAUNCH-COUNT CEILING: our mean attention-class cost is `28.500003799999995/95 = 
 
 FLOP-NORMALIZED CONTEXT: R16's banked normalized work is 0.363606822912 TFLOP/pass, equivalent to 44385598.5 normalized 8192-FLOP operations; it is not a trace-count claim. The corresponding effective rates are 12.7581324362 TFLOP/s for our 28.5000038 ms class and 38.5630570419 TFLOP/s for the reference 9.42889 ms class. A same-work reference-rate ceiling gives `28.500003799999995-9.428890000000003 = 19.0711138 ms` of saving. Cross-implementation rates are context only because the decompositions differ.
 
-CONSERVATIVE PRICE: use the smaller ceiling, `min(9.30000124, 19.0711138) = 9.30000124 ms`. `PRICED_CEILING=9.30000124_MS >= 8_MS`; `MEASURED_CANDIDATE=NONE`; `ATTENTION_STATUS=NOT_CLOSED_PENDING_CLOUDY`; `BUILD_PROPOSAL=NONE_UNTIL_CLOUDY_AUTHORISES`. No block-count scaling, no anchor percentage, no build, and no merge is claimed.
+RULING ADDENDUM 10:42Z: Cloudy accepted this read but struck the 9.30000124 ms class-average ceiling. The only surviving fragment/structure ceiling is the reference-rate value `19.0711138 ms`. `NO_BUILD` on the 9.30 ms figure; `ATTENTION_STATUS=NOT_CLOSED`; every mechanism tried is priced short. R24 is the priority no-card launch-path coverage read, and R25 is queued behind it. No anchor percentage, build, or merge is claimed.
 
 FALSIFICATION: any later authorised member must retain exact stream and logits, keep dynamic LDS at or below 16384 B, and report a measured saving below 8 ms as `PRICED_SHORT` with no build. The R16 and R19 linear block-count predictions remain negative context and are not reused here.

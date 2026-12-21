@@ -5,13 +5,13 @@
     "R16 and R19 linear block-count predictions are negative context and are not reused."
   ],
   "conservative_price": {
-    "attention_status": "NOT_CLOSED_PENDING_CLOUDY",
-    "build_proposal": "NONE_UNTIL_CLOUDY_AUTHORISES",
+    "attention_status": "NOT_CLOSED",
+    "build_proposal": "NO_BUILD",
     "measured_candidate": null,
     "member_bar_ms": 8,
-    "method": "smaller of launch-count and reference-rate ceilings; no block-count scaling",
-    "price_ms": 9.300001239999999,
-    "verdict": "PRICED_CEILING"
+    "method": "Cloudy ruling: class-average launch-count ceiling struck; reference-rate ceiling retained",
+    "price_ms": 19.0711138,
+    "verdict": "PRICED_SHORT_ON_EVERY_MECHANISM_TRIED"
   },
   "derived": {
     "launch_count_ceiling_saving_ms": 9.300001239999999,
@@ -34,6 +34,14 @@
     "waves_per_workgroup": 4,
     "wmma_ops_per_wave_per_64_column_chunk": 64
   },
+  "ruling": {
+    "attention_status": "NOT_CLOSED",
+    "build": "NO_BUILD",
+    "launch_count_ceiling": "STRUCK",
+    "next_read": "R24 priority no-card launch-path coverage; R25 queued behind R24",
+    "only_surviving_ceiling_ms": 19.0711138,
+    "source": "Cloudy fleet say 2026-12-21T10:42Z"
+  },
   "source_head": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
-  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; AWAIT_CLOUDY_RULING"
+  "status": "FILE_READ_COMPLETE; RULED_ACCEPTED_AS_READ; CONSERVATIVE_LAUNCH_COUNT_CEILING_STRUCK; ATTENTION_NOT_CLOSED"
 }
