@@ -56,14 +56,19 @@ def main():
             if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]
         ]
         classes = {}
+        kernels = {}
         for row in selected:
             name = row.get("Kernel_Name") or ""
             category = kernel_class(name)
             item = classes.setdefault(category, {"launches": 0, "duration_ms": 0.0})
             item["launches"] += 1
-            item["duration_ms"] += (
-                int(row["End_Timestamp"]) - int(row["Start_Timestamp"])
-            ) / 1e6
+            duration = (int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+            item["duration_ms"] += duration
+            grid = " ".join(row.get("Grid_Size_" + axis, "") for axis in "XYZ")
+            key = (name, grid)
+            kernel = kernels.setdefault(key, {"launches": 0, "duration_ms": 0.0})
+            kernel["launches"] += 1
+            kernel["duration_ms"] += duration
         result["reps"].append(
             {
                 "rep": record.get("rep"),
@@ -79,6 +84,15 @@ def main():
                     for row in selected
                 ),
                 "kernel_classes": classes,
+                "kernel_rollup": [
+                    {
+                        "kernel_name": name,
+                        "grid_shape": grid,
+                        "launches": value["launches"],
+                        "duration_ms": value["duration_ms"],
+                    }
+                    for (name, grid), value in sorted(kernels.items())
+                ],
             }
         )
     steady = [
