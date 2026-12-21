@@ -1,5 +1,5 @@
 {
-  "status": "R40P_NO_CARD_FILE_ONLY_ATTENTION_ROUTE_CENSUS",
+  "status": "R40P_ACCEPTED_SCOPE_LABEL_CORRECTION_APPLIED",
   "pr": {
     "number": 14,
     "repo": "marzukia/mlx-rocm",
@@ -7,7 +7,7 @@
     "base": "gdn-fused",
     "url": "https://github.com/marzukia/mlx-rocm/pull/14"
   },
-  "method": "git grep -c -F <symbol> <tip> -- mlx/; counts summed over matching files",
+  "method": "Two scopes per row: mlx/ = global git grep -c over mlx/; ROCm subset = git grep -c over mlx/backend/rocm/. Counts are summed over matching files and retained in presence.json.symbols and presence.json.rocm_symbols.",
   "rocm_scope": "mlx/backend/rocm/",
   "pinned_route": "PR_DEFAULT_PREFILL_NOT_RESTORED_FLAG_ROUTE",
   "arm_trace": {
@@ -45,7 +45,22 @@
       "exactness_declaration": "BIT_IDENTICAL_STREAMS_AND_LOGITS; R124_REQUIRES_ALL_11_BITWISE_CASES; R124=3_PASS_8_FAIL_IDENTITY_AND_WALL_NOT_RUN",
       "mechanism_bound_ms": "UNPRICED",
       "aggregate_excess_upper_bound_ms": 45.865058000000005,
-      "aggregate_attention_class_ms": 55.309909000000005
+      "aggregate_attention_class_ms": 55.309909000000005,
+      "presence_scope": "ROCm subset; see presence.json.rocm_symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "kernel_sdpa_flash_wmma": 2,
+          "supports_sdpa_flash_wmma": 8,
+          "sdpa_flash_wmma": 23,
+          "MLX_SDPA_NO_WMMA": 3
+        },
+        "ROCm subset": {
+          "kernel_sdpa_flash_wmma": 2,
+          "supports_sdpa_flash_wmma": 8,
+          "sdpa_flash_wmma": 23,
+          "MLX_SDPA_NO_WMMA": 3
+        }
+      }
     },
     {
       "name": "Scalar flash",
@@ -58,7 +73,22 @@
       "pinned_route": "FALLBACK_NOT_ACTIVE_ON_PINNED_WMMA_PREFILL",
       "work_on_pinned_route": "No work removed on pinned WMMA prefill",
       "exactness_declaration": "ANY_REPLACEMENT_MUST_REPRODUCE_PINNED_STREAM_AND_LOGITS",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "ROCm subset; see presence.json.rocm_symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "kernel_sdpa_flash_opt": 2,
+          "kernel_sdpa_flash_mla": 2,
+          "supports_sdpa_flash": 12,
+          "sdpa_flash": 49
+        },
+        "ROCm subset": {
+          "kernel_sdpa_flash_opt": 2,
+          "kernel_sdpa_flash_mla": 2,
+          "supports_sdpa_flash": 12,
+          "sdpa_flash": 49
+        }
+      }
     },
     {
       "name": "Vector decode",
@@ -71,7 +101,22 @@
       "pinned_route": "DECODE_ONLY_OUTSIDE_FROZEN_PREFILL_BASIS",
       "work_on_pinned_route": "No prefill work removed",
       "exactness_declaration": "MUST_PRESERVE_DECODE_STREAM_AND_LOGITS",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "ROCm subset; see presence.json.rocm_symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "kernel_sdpav_1pass": 5,
+          "supports_sdpa_vector": 9,
+          "sdpa_vector": 70,
+          "MLX_SDPA_DECODE_FLASH": 1
+        },
+        "ROCm subset": {
+          "kernel_sdpav_1pass": 2,
+          "supports_sdpa_vector": 5,
+          "sdpa_vector": 10,
+          "MLX_SDPA_DECODE_FLASH": 1
+        }
+      }
     },
     {
       "name": "WMMA backward",
@@ -84,7 +129,22 @@
       "pinned_route": "TRAINING_VJP_ONLY",
       "work_on_pinned_route": "No inference prefill work removed",
       "exactness_declaration": "SEPARATE_FORWARD_BACKWARD_EXACTNESS_AND_OUTPUT_QUALITY_GATE_REQUIRED",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "ROCm subset; see presence.json.rocm_symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "kernel_sdpa_flash_bwd_f32acc": 4,
+          "kernel_sdpa_delta_row": 2,
+          "supports_sdpa_flash_wmma_bwd": 4,
+          "MLX_SDPA_FLASH_VJP": 3
+        },
+        "ROCm subset": {
+          "kernel_sdpa_flash_bwd_f32acc": 4,
+          "kernel_sdpa_delta_row": 2,
+          "supports_sdpa_flash_wmma_bwd": 4,
+          "MLX_SDPA_FLASH_VJP": 3
+        }
+      }
     },
     {
       "name": "Decomposed fallback",
@@ -94,7 +154,16 @@
       "pinned_route": "FALLBACK_ONLY",
       "work_on_pinned_route": "No work removed on supported pinned route",
       "exactness_declaration": "MUST_PRESERVE_PINNED_OUTPUTS",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "ROCm subset; see presence.json.rocm_symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "use_fallback": 46
+        },
+        "ROCm subset": {
+          "use_fallback": 10
+        }
+      }
     }
   ],
   "named_attention_candidates": [
@@ -110,7 +179,16 @@
       "work_on_pinned_route": "None present; a port would remove scalar rescale state and halve WMMA staging",
       "exactness_declaration": "CLOSED_NOT_DELIVERABLE; ANY_PORT_MUST_REPRODUCE_PINNED_STREAM_AND_LOGITS_AND_PASS_OUTPUT_QUALITY_GATE",
       "pinned_tree_bound_ms": 0,
-      "port_bound_ms": "UNPRICED"
+      "port_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "params.r159": 0,
+          "MLX_ROCM_R159": 0,
+          "convert_acc_to_matrix_a": 0,
+          "register_score": 0
+        }
+      }
     },
     {
       "name": "Re-tile layout and padding",
@@ -120,7 +198,13 @@
       "disposition": "PORT_ABSENT",
       "work_on_pinned_route": "None active; a port would change Q/K/V/S/P tiling, padding, and launch geometry",
       "exactness_declaration": "R124_REQUIRES_ALL_11_BITWISE_CASES; CURRENT=3_PASS_8_FAIL_IDENTITY_AND_WALL_NOT_RUN",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "sdpa_flash_wmma_smem_retile": 0
+        }
+      }
     },
     {
       "name": "Rescale staging and state",
@@ -131,7 +215,14 @@
       "disposition": "PRESENT_SCALAR_ROUTE_WITH_RE_TILE_STAGING_ABSENT",
       "work_on_pinned_route": "Scalar rescale state and rescale work remain in WMMA",
       "exactness_declaration": "SOURCE_IS_BIT_EXACT_BY_DESIGN; R40J_CLASS_CLOSED_ON_SHIPPING_BUILD; ANY_NEW_CANDIDATE_MUST_PRESERVE_PINS",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "scale_reg": 3,
+          "__shfl_sync": 2
+        }
+      }
     },
     {
       "name": "Phase synchronization and profiler",
@@ -144,7 +235,15 @@
       "work_on_pinned_route": "Phase-clock and fence work only when profiling is enabled; default wall instrumentation off",
       "exactness_declaration": "SYNCHRONIZATION_ONLY_CHANGE_MUST_PRESERVE_PINNED_OUTPUTS",
       "default_unprofiled_bound_ms": 0,
-      "instrumented_bound_ms": "UNPRICED"
+      "instrumented_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "FA_PROFILE": 3,
+          "threadfence": 6,
+          "__threadfence": 6
+        }
+      }
     },
     {
       "name": "Synchronization",
@@ -155,7 +254,14 @@
       "disposition": "PRESENT",
       "work_on_pinned_route": "Fences and workgroup synchronization around WMMA handoff remain",
       "exactness_declaration": "ANY_REMOVAL_MUST_PRESERVE_PINNED_OUTPUTS_AND_ROUTE_VISIBILITY",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "threadfence": 6,
+          "__threadfence": 6
+        }
+      }
     },
     {
       "name": "SMEM ABI",
@@ -165,7 +271,13 @@
       "disposition": "PRESENT_HOST_ABI",
       "work_on_pinned_route": "Host shared-memory calculation and overloads remain; no default runtime mechanism by itself",
       "exactness_declaration": "ABI_ONLY_CHANGE_MUST_PRESERVE_LAUNCH_GEOMETRY_AND_OUTPUTS",
-      "mechanism_bound_ms": "UNPRICED"
+      "mechanism_bound_ms": "UNPRICED",
+      "presence_scope": "mlx/; see presence.json.symbols",
+      "presence_by_scope": {
+        "mlx/": {
+          "sdpa_flash_wmma_smem": 5
+        }
+      }
     }
   ],
   "qmm_context": {
@@ -225,5 +337,24 @@
   "fund_branch": "REQUIRES_A_NEW_MEASURED_ROUTE_OR_DESIGN_NOT_POLISHING_AN_EXISTING_ROUTE",
   "no_build_gpu_run_card_pr_merge": true,
   "vllm": "UNTOUCHED",
-  "anchor": "UNCHANGED"
+  "anchor": "UNCHANGED",
+  "prior_status": "R40P_NO_CARD_FILE_ONLY_ATTENTION_ROUTE_CENSUS",
+  "accepted_at": "24db07d87d99275cb01e91bf1b4f63f5f51cb12d",
+  "operator_decision": "SHIP_FUND_NEW_ATTENTION_DESIGN_OR_RE_POINT",
+  "lane_order": "FREE_EXPLORATION_CLOSED_HOLD_NO_CARD",
+  "scope_key": {
+    "mlx/": "presence.json.symbols; global counts",
+    "ROCm subset": "presence.json.rocm_symbols; subset of mlx/ counts",
+    "examples": {
+      "use_fallback": {
+        "mlx/": 46,
+        "ROCm subset": 10
+      },
+      "kernel_sdpav_1pass": {
+        "mlx/": 5,
+        "ROCm subset": 2
+      }
+    }
+  },
+  "provenance_credit": "Cloudy independently traced the pinned R153 control arm; presence.json retains both scopes for reproducibility."
 }
