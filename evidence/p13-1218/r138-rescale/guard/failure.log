@@ -1,0 +1,218 @@
+In file included from <HOME>/r138-bad-batch.hip:9:
+In file included from <HOME>/r138-retile/mlx/backend/gpu/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/utils.h:9:
+In file included from <HOME>/r138-retile/mlx/array.h:14:
+In file included from <HOME>/r138-retile/mlx/event.h:8:
+<HOME>/r138-retile/mlx/error.h:17:10: warning: 'atomic_store<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:181:5: note: 'atomic_store<std::basic_string<char>>' has been explicitly marked deprecated here
+  181 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from <HOME>/r138-bad-batch.hip:9:
+In file included from <HOME>/r138-retile/mlx/backend/gpu/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/utils.h:9:
+In file included from <HOME>/r138-retile/mlx/array.h:14:
+In file included from <HOME>/r138-retile/mlx/event.h:8:
+<HOME>/r138-retile/mlx/error.h:21:21: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from <HOME>/r138-bad-batch.hip:9:
+In file included from <HOME>/r138-retile/mlx/backend/gpu/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/utils.h:9:
+In file included from <HOME>/r138-retile/mlx/array.h:14:
+In file included from <HOME>/r138-retile/mlx/event.h:8:
+<HOME>/r138-retile/mlx/error.h:28:26: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from <HOME>/r138-bad-batch.hip:9:
+In file included from <HOME>/r138-retile/mlx/backend/gpu/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/copy.h:5:
+In file included from <HOME>/r138-retile/mlx/backend/common/utils.h:9:
+In file included from <HOME>/r138-retile/mlx/array.h:14:
+In file included from <HOME>/r138-retile/mlx/event.h:8:
+<HOME>/r138-retile/mlx/error.h:39:21: warning: 'atomic_exchange<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:223:5: note: 'atomic_exchange<std::basic_string<char>>' has been explicitly marked deprecated here
+  223 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 64, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 256, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:751:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 64, 64, 64, 128>' requested here
+  751 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 8192'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, false, 64, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, false, 128, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, false, 256, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:751:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, false, 64, 64, 64, 128>' requested here
+  751 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 8192'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, true, 64, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, true, 128, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, true, 256, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:751:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, true, 64, 64, 64, 128>' requested here
+  751 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 8192'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, false, 64, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, false, 128, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:763:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, false, 256, 32, 32, 64>' requested here
+  763 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 4352'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:404:21: error: static assertion failed due to requirement '2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES': rescale staging exceeds KV_sh
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<HOME>/r138-bad-batch.hip:751:58: note: in instantiation of function template specialization 'mlx::core::rocm::kernel_sdpa_flash_wmma<__half, false, 64, 64, 64, 128>' requested here
+  751 |     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+      |                                                          ^
+<HOME>/r138-bad-batch.hip:404:55: note: expression evaluates to '10240 <= 8192'
+  404 |       static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES,
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+4 warnings and 16 errors generated when compiling for gfx1201.
+failed to execute:/usr/lib/rocm/llvm/bin/clang++  --offload-arch=gfx1201 -O3  -c -x hip <HOME>/r138-bad-batch.hip -o "/var/tmp/r138-bad-batch.o" -fPIC -DMLX_USE_ROCM -I<HOME>/r138-retile -I/usr/include -I/usr/include/c++/15 -I/usr/include/x86_64-linux-gnu/c++/15 -I/usr/include/c++/15/backward -I/usr/include/x86_64-linux-gnu -I/usr/include -I/usr/include -I/usr/include/ -I/usr/include -I/usr/include -I/usr/include -I/usr/include/hiprand -I/usr/include -I/opt/rocm-7.2.0/include -std=c++20

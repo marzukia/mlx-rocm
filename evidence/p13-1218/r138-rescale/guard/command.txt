@@ -1,0 +1,6 @@
+deliberate_bad_batch=4
+guard_compile_rc=1
+compile_time_check=static_assert(2 * WAVE_F32 * (int)sizeof(float) <= KV_SH_BYTES)
+failure=rescale staging exceeds KV_sh
+command=cd <HOME>/r138-retile/build/temp.linux-x86_64-cpython-314/mlx.core/mlx/backend/rocm && /usr/bin/hipcc -c <HOME>/r138-bad-batch.hip -o /var/tmp/r138-bad-batch.o -fPIC -DMLX_USE_ROCM --offload-arch=gfx1201 -I<HOME>/r138-retile -I/usr/include -I/usr/include/c++/15 -I/usr/include/x86_64-linux-gnu/c++/15 -I/usr/include/c++/15/backward -I/usr/include/x86_64-linux-gnu -I/usr/include -I/usr/include -I/usr/include/ -I/usr/include -I/usr/include -I/usr/include -I/usr/include/hiprand -I/usr/include -I/opt/rocm-7.2.0/include -std=c++20
+raw_log=failure.log
