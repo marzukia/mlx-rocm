@@ -23,6 +23,8 @@ def main():
     results = Path(args.results_dir)
     logs = Path(args.log_dir)
     pins = load(Path(args.pins)) if args.pins else None
+    board_line = pins.get("board_line") if pins else None
+    board_arithmetic = pins.get("board_arithmetic") if pins else None
     failed = 0
     board = {}
     for path in sorted(results.glob("*.json")):
@@ -59,6 +61,7 @@ def main():
         if not layout_ok:
             reasons.append("WMMA_LAYOUT_MISSING")
         gate = payload.get("output_gate") or {}
+        pin = None
         if pins is not None:
             wheel = payload.get("wheel_so_md5")
             pin = pins.get("wheels", {}).get(wheel, {}).get(face) or {}
@@ -82,13 +85,34 @@ def main():
             "layout_ok": layout_ok,
             "failed_reasons": reasons,
         }
+        if pin:
+            board[face].update(
+                {
+                    "regression_label": pin.get("regression_label"),
+                    "accepted_idfull_match": pin.get("accepted_idfull_match"),
+                    "stream_bank_match": pin.get("stream_bank_match"),
+                    "pin_vintage_class": (
+                        "PIN_VINTAGE"
+                        if pin.get("regression_label")
+                        == "CORRECTNESS_REGRESSION_STREAM_MOVE"
+                        and not pin.get("accepted_idfull_match")
+                        else None
+                    ),
+                }
+            )
         print(
             f"FACE {face} flag={args.flag_name} value={args.flag_value} layout_ok={layout_ok} failed={len(reasons)} reasons={','.join(reasons) or 'NONE'}"
         )
     if failed:
         print(f"R170-BOARD-ABORT failed={failed}")
         raise SystemExit(2)
+    if board_line:
+        print(f"R170-BOARD-LINE {board_line}")
     if args.board_output:
+        if board_line:
+            board["_board_line"] = board_line
+        if board_arithmetic:
+            board["_board_arithmetic"] = board_arithmetic
         Path(args.board_output).write_text(
             json.dumps(board, indent=2, sort_keys=True) + "\n"
         )
