@@ -10,7 +10,7 @@ if [ -n "$(find "$OUT" -mindepth 1 -maxdepth 1 ! -name raw ! -name logs ! -name 
   printf 'R28-DRIVER-ABORT output_not_empty=%s\n' "$OUT"
   exit 2
 fi
-if [ -d "$R28_TARGET" ] && [ -n "$(ls -A "$R28_TARGET" 2>/dev/null)" ]; then
+if [ "${R28_REUSE_WHEEL:-0}" != "1" ] && [ -d "$R28_TARGET" ] && [ -n "$(ls -A "$R28_TARGET" 2>/dev/null)" ]; then
   printf 'R28-DRIVER-ABORT target_not_empty=%s\n' "$R28_TARGET"
   exit 2
 fi
@@ -65,17 +65,24 @@ log "R28-RESOLVED build=\"$R28_UV pip install --python $PY --no-deps --reinstall
 log "R28-RESOLVED profiler=\"$R28_PROFILER --kernel-trace -d $OUT/traces/<arm> -f csv -- <arm environment> $PY $R28_PROBE $R28_MODEL <arm> $OUT/raw/<arm>\""
 python3 "$R28_ANALYZER" --self-test 2>&1 | tee -a "$SESSION"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then log "R28-PLANTED-CASE-FAIL"; exit 2; fi
-log "R28-BUILD-START iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-BUILD_TIMEOUT=$(remaining)
-if [ "$BUILD_TIMEOUT" -le 0 ]; then log "R28-BUILD-ABORT cap_exceeded"; exit 124; fi
-CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm'
-CMAKE_ARGS="$CMAKE_ARGS" timeout "$BUILD_TIMEOUT" "$R28_UV" pip install --python "$PY" --no-deps --reinstall --target "$R28_TARGET" "$R28_REPO" >"$OUT/build.log" 2>&1
-build_rc=$?
-if [ "$build_rc" -ne 0 ]; then log "R28-BUILD-FAIL rc=$build_rc"; exit "$build_rc"; fi
-TARGET_SO=$R28_TARGET/mlx/lib/libmlx.so
-if [ ! -f "$TARGET_SO" ]; then log "R28-BUILD-FAIL missing_target_so"; exit 2; fi
-TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
-log "R28-BUILD-DONE target_md5=$TARGET_MD5 source_head=$actual_head"
+if [ "${R28_REUSE_WHEEL:-0}" = "1" ]; then
+  TARGET_SO=$R28_TARGET/mlx/lib/libmlx.so
+  if [ ! -f "$TARGET_SO" ]; then log "R28-BUILD-FAIL missing_reused_target_so"; exit 2; fi
+  TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
+  log "R28-BUILD-REUSE target_md5=$TARGET_MD5 source_head=$actual_head"
+else
+  log "R28-BUILD-START iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  BUILD_TIMEOUT=$(remaining)
+  if [ "$BUILD_TIMEOUT" -le 0 ]; then log "R28-BUILD-ABORT cap_exceeded"; exit 124; fi
+  CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm'
+  CMAKE_ARGS="$CMAKE_ARGS" timeout "$BUILD_TIMEOUT" "$R28_UV" pip install --python "$PY" --no-deps --reinstall --target "$R28_TARGET" "$R28_REPO" >"$OUT/build.log" 2>&1
+  build_rc=$?
+  if [ "$build_rc" -ne 0 ]; then log "R28-BUILD-FAIL rc=$build_rc"; exit "$build_rc"; fi
+  TARGET_SO=$R28_TARGET/mlx/lib/libmlx.so
+  if [ ! -f "$TARGET_SO" ]; then log "R28-BUILD-FAIL missing_target_so"; exit 2; fi
+  TARGET_MD5=$(md5sum "$TARGET_SO" | cut -d' ' -f1)
+  log "R28-BUILD-DONE target_md5=$TARGET_MD5 source_head=$actual_head"
+fi
 run_arm() {
   local label=$1 phase_array=() run_rc remaining_s
   if [ "$label" = instrumented ]; then phase_array=(R28_PHASE=1); else phase_array=(-u R28_PHASE); fi
@@ -85,12 +92,12 @@ run_arm() {
   log "R28-PHASE-START phase=$label iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   (
     cd "$R28_REPO" || exit 1
-    env -u FA_PROFILE "${phase_array[@]}" -u MLX_ROCM_DEQUANT_F32_PIN \
+    env -u FA_PROFILE -u MLX_ROCM_DEQUANT_F32_PIN "${phase_array[@]}" \
       TMPDIR=/var/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0 \
       PYTHONPATH="$R28_TARGET:$PYROOT${R28_DEPS:+:$R28_DEPS}" R28_REPO="$R28_REPO" R28_EXPECTED_SO_MD5="$TARGET_MD5" R28_REPS=3 \
       MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128=0 MLX_ROCM_ATTENTION_M128=0 MLX_ROCM_ATTENTION_SPLIT_KEY=0 \
       timeout "$remaining_s" "$R28_PROFILER" --kernel-trace -d "$OUT/traces/$label" -f csv -- \
-      env -u FA_PROFILE "${phase_array[@]}" -u MLX_ROCM_DEQUANT_F32_PIN \
+      env -u FA_PROFILE -u MLX_ROCM_DEQUANT_F32_PIN "${phase_array[@]}" \
       TMPDIR=/var/tmp HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0 \
       PYTHONPATH="$R28_TARGET:$PYROOT${R28_DEPS:+:$R28_DEPS}" R28_REPO="$R28_REPO" R28_EXPECTED_SO_MD5="$TARGET_MD5" R28_REPS=3 \
       MLX_ROCM_RETILE_ATTENTION=0 MLX_ROCM_R159=1 MLX_ROCM_ATTENTION_KEY_TILE_128=0 MLX_ROCM_ATTENTION_M128=0 MLX_ROCM_ATTENTION_SPLIT_KEY=0 \
