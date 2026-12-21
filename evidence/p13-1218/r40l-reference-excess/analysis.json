@@ -1,6 +1,7 @@
 {
-  "status": "R40L_NO_CARD_FILE_ONLY",
-  "r40k_basis": "STRUCK",
+  "status": "R40L_RULED_AMENDMENTS_APPLIED",
+  "operator_decision": "SHIP_AS_IS_OR_RE_POINT",
+  "standing_control": "CLASS_EXCESS_REQUIRES_LIKE_FROM_LIKE_SAME_BASIS_AND_VEHICLE",
   "derivation_artifact": {
     "script": "evidence/p13-1218/r146-reference/scripts/r146_analyze.py:197-204",
     "analysis": "evidence/p13-1218/r146-reference/analysis.json:5257-5263",
@@ -12,24 +13,28 @@
   "ranking": [
     {
       "class": "attention",
+      "label": "SCALED_CLASS_EXCESS",
+      "wall_saving": false,
+      "basis_note": "WALL_SCALED_CANDIDATE_MINUS_PROFILED_REFERENCE",
       "ours": 33.24,
       "ours_unit": "wall-ms",
       "reference": 9.444851000000002,
       "reference_unit": "profiled-GPU-ms/pass",
       "division": 3.5193779128966664,
       "excess": 23.795149000000002,
-      "excess_unit": "wall-ms",
+      "excess_unit": "ms",
       "need_coverage_percent": [92.10074701966248, 96.7479121772718]
     },
     {
       "class": "residual_other",
+      "label": "SCALED_CLASS_EXCESS",
       "ours": 19.45,
       "ours_unit": "wall-ms",
       "reference": 15.0526345,
       "reference_unit": "profiled-GPU-ms/pass",
       "division": 1.2921326163868524,
       "excess": 4.397365499999999,
-      "excess_unit": "wall-ms",
+      "excess_unit": "ms",
       "need_coverage_percent": [17.020303065490014, 17.879103476316324],
       "disposition": "NOT_RANKABLE_CURRENT_LEVER"
     },
@@ -37,20 +42,39 @@
       "class": "matrix",
       "ours": 66.14220333333331,
       "ours_unit": "profiled-GPU-ms/pass",
-      "reference": 66.01,
-      "reference_unit": "profiled-GPU-ms/pass",
-      "division": 1.0020027773569658,
-      "excess": 0.13220333333331,
-      "excess_unit": "profiled-GPU-ms/pass",
-      "need_coverage_percent": [0.5117020178561309, 0.5375211763907705],
-      "disposition": "AT_PARITY_NO_BANKED_HEADROOM"
+      "vehicles": [
+        {
+          "name": "R87",
+          "source": "evidence/p13-1218/r87-attempt1/kernel-table.json:cloudy_ruling_figures.reference_matrix_ms_per_pass",
+          "reference": 66.01,
+          "reference_unit": "profiled-GPU-ms/pass",
+          "division": 1.0020027773569658,
+          "excess": 0.13220333333331,
+          "percent_over_reference": 0.2002777356965763
+        },
+        {
+          "name": "R146",
+          "source": "evidence/p13-1218/r146-reference/analysis.json:pre_registered_reads.reference_kernel_ms_per_pass.matrix",
+          "reference": 62.09478400000002,
+          "reference_unit": "profiled-GPU-ms/pass",
+          "division": 1.0651813094854036,
+          "excess": 4.04741933333329,
+          "percent_over_reference": 6.518130948540362
+        }
+      ],
+      "excess_range_ms": [0.13220333333331, 4.04741933333329],
+      "percent_over_reference_range": [0.2002777356965763, 6.518130948540362],
+      "disposition": "TWO_VEHICLE_DISCLOSURE"
     }
   ],
   "wall_reconciliation": {
     "measured_wall_ms": 152.86351996473968,
     "rounded_wall_ms": 152.86,
     "r153_profiled_class_sum": 133.586323,
+    "cloudy_rederived_class_sum": 133.586322,
+    "class_sum_last_digit_discrepancy": 0.000001,
     "wall_minus_r153_class_sum_exact": 19.27719696473968,
+    "cloudy_rederived_wall_minus_sum": 19.277198,
     "wall_minus_matrix_and_raw_R154_attention_exact": 51.54282463140636,
     "wall_minus_matrix_and_raw_R154_attention_rounded": 51.53930466666668,
     "cloudy_quoted_attention_closed_wall_ms": 131.42,
@@ -58,8 +82,22 @@
     "rounded_wall_minus_cloudy_attention_gap_ms": 129.064851
   },
   "need_ms": [24.595, 25.836],
-  "funding_number_ms": 23.795149000000002,
-  "valid_members_reaching_need": 0,
+  "funding_number_ms": 131.42,
+  "scaled_class_excess_ms": 23.795149000000002,
+  "banked_path_to_80_with_margin": false,
+  "funding_arithmetic": {
+    "pinned_face_ms": 152.8635,
+    "pinned_face_percent_of_frozen_reference": 66.58,
+    "attention_to_reference_ms": 131.42,
+    "attention_to_reference_percent": 77.45,
+    "attention_status": "FAIL_BANKED",
+    "residual_to_reference_ms": 127.023,
+    "residual_to_reference_percent": 80.13,
+    "optimistic_scaled_basis_stack_percent": 81.64,
+    "best_honest_case_margin_percent": 0,
+    "assumption": "TWO_INDEPENDENT_CLASSES_BOTH_REACH_REFERENCE_EXACTLY",
+    "attention_live_member_closed_at_three_data_points": true
+  },
   "raw_R154_attention_not_used_for_funding": {
     "ours": 35.17849200000001,
     "reference": 9.444851000000002,

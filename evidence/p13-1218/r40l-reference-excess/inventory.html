@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><title>r40l-reference-excess</title></head><body><pre>
 # R40l reference-excess ranking
 
-STATUS: NO_CARD_FILE_ONLY; R40K_BASIS_STRUCK; R146_DERIVATION_FOUND_AS_CONTEXT; NO_BUILD_GPU_RUN_PR_MERGE; VLLM=UNTOUCHED; ANCHOR=UNCHANGED.
+STATUS: NO_CARD_FILE_ONLY; R40L_RULED_AMENDMENTS_APPLIED; OPERATOR_DECISION_PENDING; NO_BUILD_GPU_RUN_PR_MERGE; VLLM=UNTOUCHED; ANCHOR=UNCHANGED.
 
 ## Derivation artifact for 22.36
 
@@ -12,11 +12,11 @@ STATUS: NO_CARD_FILE_ONLY; R40K_BASIS_STRUCK; R146_DERIVATION_FOUND_AS_CONTEXT; 
 
 ## Ranking by banked excess against the reference
 
-Ranking on the Cloudy-supplied banked excess: attention 23.795149 ms, residual/other 4.3973655 ms, matrix 0.13220333333331 ms. No admissible remaining member reaches the 24.595 to 25.836 ms need.
+Ranking on Cloudy-supplied class excess: attention 23.795149 ms as SCALED_CLASS_EXCESS, residual/other 4.3973655 ms, and matrix with a two-vehicle excess range of 0.13 to 4.05 ms. No banked path clears 80 percent with margin.
 
-1. Attention, Cloudy banked excess. `33.24 wall-ms` from R146 `candidate_scaled_to_wall_ms.attention` versus `9.444851000000002 profiled-GPU-ms/pass` from R146 `reference_kernel_ms_per_pass.attention`. Numeric division: `33.24 / 9.444851000000002 = 3.519377913`, or 351.94 percent. Excess: `23.795149 wall-ms`, rounded to Cloudy&#x27;s 23.80 ms. Coverage of the need: 92.10 percent at 25.836 ms and 96.75 percent at 24.595 ms. This is rank 1 by the supplied excess, but it does not close the need.
+1. Attention, SCALED_CLASS_EXCESS (not a wall saving). `33.24 wall-ms` from R146 `candidate_scaled_to_wall_ms.attention` versus `9.444851000000002 profiled-GPU-ms/pass` from R146 `reference_kernel_ms_per_pass.attention`. Numeric division: `33.24 / 9.444851000000002 = 3.519377913`, or 351.94 percent. SCALED_CLASS_EXCESS: `23.795149 ms`, rounded to Cloudy&#x27;s 23.80 ms; it subtracts a wall-scaled candidate from a profiled reference. Coverage of the need: 92.10 percent at 25.836 ms and 96.75 percent at 24.595 ms. This is rank 1 by the supplied class excess, but the wall-basis funding result is the banked R154 closure of `131.42 ms = 77.45 percent`, still FAIL.
 2. Residual/other. `19.45 wall-ms` from R146 `candidate_scaled_to_wall_ms.other` versus `15.0526345 profiled-GPU-ms/pass` from R146 `reference_kernel_ms_per_pass.other`. Numeric division: `19.45 / 15.0526345 = 1.292132616`, or 129.21 percent. Excess: `4.3973655 wall-ms`. Coverage of the need: 17.02 to 17.88 percent. This is not a current funding lever because the scaled historical table has no matching current control counterpart.
-3. Matrix. `66.14220333333331 profiled-GPU-ms/pass` from R153 `class_gate.control_matrix_ms_per_pass` versus `66.01 profiled-GPU-ms/pass` from R87 `cloudy_ruling_figures.reference_matrix_ms_per_pass`. Division: `66.14220333333331 / 66.01 = 1.002002777`, or 100.20 percent. Excess: `0.13220333333331 profiled-GPU-ms/pass`, covering 0.51 to 0.54 percent of the need. The matrix class is AT PARITY and has no banked headroom. The former target `43.782203333333314 / 66.01 = 66.33 percent` would require beating the reference matrix time by about a third.
+3. Matrix, two-vehicle disclosure. Current control `66.14220333333331 profiled-GPU-ms/pass` from R153 `class_gate.control_matrix_ms_per_pass` is compared with R87 `cloudy_ruling_figures.reference_matrix_ms_per_pass=66.01` and R146 `reference_kernel_ms_per_pass.matrix=62.09478400000002`. Against R87, division is `1.002002777`, or 100.20 percent, and excess is `0.13220333333331 profiled-GPU-ms/pass`. Against R146, division is `1.065181309`, or 106.52 percent, and excess is `4.04741933333329 profiled-GPU-ms/pass`. The matrix excess is therefore the range `0.13 to 4.05 ms` (`0.20 to 6.52 percent` over the reference), never a single figure. Both readings preserve the conclusion. The former target `43.782203333333314 / 66.01 = 66.33 percent` would require beating the R87 reference matrix time by about a third.
 
 ## Wall and nesting reconciliation
 
@@ -30,8 +30,12 @@ Ranking on the Cloudy-supplied banked excess: attention 23.795149 ms, residual/o
 
 R154 raw attention gives `35.17849200000001 / 9.444851000000002 = 3.724621172` and an excess of `25.733641 profiled-GPU-ms/pass`. Its source is labelled `CONTAMINATED_FOR_CLASS_PRICING`, so it is not substituted for Cloudy&#x27;s banked 23.795149 ms scaled excess. No residual wall value is promoted to a lever without a matching reference table.
 
-FUNDING RESULT: no admissible remaining member reaches the 24.595 to 25.836 ms need.
+FUNDING RESULT: no banked path to clearing 80 percent with margin.
 
-FUNDING_NUMBER=23.795149 ms (attention); NEED_COVERAGE=92.10 percent of 25.836 ms and 96.75 percent of 24.595 ms; VALID_MEMBERS_REACHING_NEED=0. The old 22.36 ms figure covers 86.55 to 90.91 percent but is delisted for R40k ranking. Attention-only closure remains FAIL at Cloudy&#x27;s quoted 131.42 ms = 77.45 percent; matrix is AT PARITY; residual/other is below the need and not rankable.
+FUNDING ARITHMETIC: pinned face `152.8635 ms = 66.58 percent` of the frozen reference face; attention driven fully to reference lands `131.42 ms = 77.45 percent` (FAIL, banked); driving the residual class to reference as well lands `127.023 ms = 80.13 percent`; the optimistic scaled-basis stack lands `81.64 percent`.
+
+BEST HONEST CASE: lands on the 80 percent line with no margin and assumes two independent classes both reach reference exactly; attention&#x27;s live member is already closed at three data points.
+
+OPERATOR_DECISION=SHIP_AS_IS_OR_RE_POINT. No build, card, or PR until the operator answers. SCALED_CLASS_EXCESS=23.795149 ms is not a wall saving. The old 22.36 ms figure covers 86.55 to 90.91 percent but is delisted for R40k ranking.
 
 </pre></body></html>
