@@ -1,0 +1,80 @@
+{
+  "anchor_percentage": "NOT_PUBLISHED",
+  "build_elapsed_s": 49,
+  "build_rc": 0,
+  "card_cap_s": 480,
+  "card_elapsed_s": 89,
+  "flag": "MLX_ROCM_ATTENTION_M128",
+  "layout_gate": {
+    "candidate": {
+      "blocks_per_cu": 4,
+      "dynamic_smem": 16384,
+      "expected_wmma_launches_per_rep": 16,
+      "expected_wmma_workgroups": 192,
+      "global_scratch_bytes": 3145728,
+      "grid_bm": 128,
+      "grid_workgroups": 192,
+      "m128_value": 1,
+      "pass": true
+    },
+    "control": {
+      "blocks_per_cu": 4,
+      "dynamic_smem": 16384,
+      "expected_wmma_launches_per_rep": null,
+      "expected_wmma_workgroups": null,
+      "global_scratch_bytes": 6291456,
+      "grid_bm": 64,
+      "grid_workgroups": 384,
+      "m128_value": 0,
+      "pass": true
+    }
+  },
+  "measured_member": "BUILT_NEGATIVE",
+  "merge": "NOT_PERFORMED",
+  "pr": "NOT_OPENED",
+  "profile": {
+    "attention_bar_ms": 20.0,
+    "attention_candidate_ms": 32.61049100000001,
+    "attention_control_ms": 27.77293000000001,
+    "attention_leg_pass": false,
+    "class_leg_status": "PREMISE_FALSE_WMMA_COUNT",
+    "elapsed_s": 16,
+    "expected_wmma_launches_per_rep": 16,
+    "measured_candidate_wmma_grids": [
+      "3072 8 1"
+    ],
+    "measured_candidate_wmma_launches_per_rep": 31,
+    "untouched_class_differences_over_2": [],
+    "window_equal": "WINDOW_EQUAL",
+    "wmma_expectation_pass": false
+  },
+  "source_head": "9cf796c6183ade7a3a3dc8a987bfa4a300d6bc8f",
+  "terminal": "PREMISE_FALSE_WMMA_COUNT",
+  "wall": {
+    "all_identity_pins_pass": true,
+    "arms": 8,
+    "elapsed_s": 58,
+    "median_paired_saving_ms": -2.1617149468511343,
+    "paired_deltas_ms": [
+      -2.030696952715516,
+      -1.9511179998517036,
+      -2.2927329409867525,
+      -5.5714508052915335
+    ],
+    "pass": false,
+    "position_terms": {
+      "candidate": {
+        "first_mean_ms": 149.88680242095143,
+        "first_minus_second_ms": 1.8971929093822837,
+        "second_mean_ms": 147.98960951156914
+      },
+      "control": {
+        "first_mean_ms": 145.827894564718,
+        "first_minus_second_ms": -0.29762345366179943,
+        "second_mean_ms": 146.1255180183798
+      }
+    },
+    "steady_reps_per_arm": 9
+  },
+  "wheel_md5": "504767f4496259539d95da3abd2f7612"
+}

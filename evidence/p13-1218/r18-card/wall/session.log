@@ -1,0 +1,20 @@
+R18-WALL-START iso=2026-12-21T09:27:13Z cap_s=180 wheel_md5=504767f4496259539d95da3abd2f7612 head=9cf796c6183ade7a3a3dc8a987bfa4a300d6bc8f rounds=4 reps=10 fused_unpack=UNSET
+R18-WALL-PRE-ARM-ENV-DIFF status=PASS allowed=MLX_ROCM_ATTENTION_M128 control_flag=0 candidate_flag=1
+R18-WALL-ARM-START label=round1-control flag=MLX_ROCM_ATTENTION_M128 value=0 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round1-control rc=0
+R18-WALL-ARM-START label=round1-candidate flag=MLX_ROCM_ATTENTION_M128 value=1 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round1-candidate rc=0
+R18-WALL-ARM-START label=round2-candidate flag=MLX_ROCM_ATTENTION_M128 value=1 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round2-candidate rc=0
+R18-WALL-ARM-START label=round2-control flag=MLX_ROCM_ATTENTION_M128 value=0 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round2-control rc=0
+R18-WALL-ARM-START label=round3-control flag=MLX_ROCM_ATTENTION_M128 value=0 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round3-control rc=0
+R18-WALL-ARM-START label=round3-candidate flag=MLX_ROCM_ATTENTION_M128 value=1 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round3-candidate rc=0
+R18-WALL-ARM-START label=round4-candidate flag=MLX_ROCM_ATTENTION_M128 value=1 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round4-candidate rc=0
+R18-WALL-ARM-START label=round4-control flag=MLX_ROCM_ATTENTION_M128 value=0 fused_unpack=UNSET reps=10
+R18-WALL-ARM-DONE label=round4-control rc=0
+R18-WALL-FAIL reason=PAIRED_WALL_BAR
+R18-WALL-SESSION-DONE iso=2026-12-21T09:28:11Z elapsed_s=58 rc=1 failed=1 env_diff=PASS

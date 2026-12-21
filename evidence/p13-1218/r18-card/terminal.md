@@ -1,0 +1,6 @@
+R18 TERMINAL: PREMISE_FALSE_WMMA_COUNT; MEASURED_MEMBER=BUILT_NEGATIVE.
+Provenance: source head 9cf796c6183ade7a3a3dc8a987bfa4a300d6bc8f; wheel MD5 504767f4496259539d95da3abd2f7612; build rc=0 in 49 s with TMPDIR=/var/tmp.
+Admission: PASS in 15 s. Layout: dynamic_smem=16384 B, blocks_per_CU=4, grid_bm=128, grid_workgroups=192, global_scratch_bytes=3145728. Exactness: stream 3cb65cad, 8-token adc48af7, logits db90f032 all matched.
+Wall: FAIL in 58 s. Eight arms, one arm per process, n=9 steady reps each; every arm reproduced all identity pins. Median paired saving=-2.1617149468511343 ms; paired deltas=-2.030696952715516, -1.9511179998517036, -2.2927329409867525, -5.5714508052915335 ms. The >=8 ms bar and no-round-worse-than-(-2 ms) condition both fail.
+Profile: completed in 16 s. Attention control=27.77293000000001 ms, candidate=32.61049100000001 ms, candidate launches=95; the <=20 ms leg fails. Untouched matrix+other window gate=WINDOW_EQUAL with no class difference over 2 launches. The candidate launcher printed expected_wmma_launches_per_rep=16, but the measured WMMA count was 31 per rep on grid 3072 8 1; WMMA premise therefore fails.
+Card time: 89 s across admission, wall, and profiled sessions; below the 8 minute cap. No anchor percentage, PR, or merge is claimed. Raw artifacts and gate outputs are under admission/, wall/, profile/, and build/.
