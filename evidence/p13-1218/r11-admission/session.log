@@ -1,0 +1,106 @@
+R11-ADMISSION-START iso=2026-12-21T07:59:05Z cap_s=180 wheel_md5=76f3e7ceca3b34505ee8ae7c0783ab40 head=2da4db5ab187d290235e3857d60bbc983bf02ed7 reps=10 fused_unpack=UNSET
+R11-PRE-ARM-ENV-DIFF status=PASS allowed=MLX_ROCM_ATTENTION_KEY_TILE_128 control_flag=0 candidate_flag=1
+R11-ENV-FULL arm=control file=<HOME>/r11-admission/logs/control.env
+_=/usr/bin/env
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+HF_HUB_OFFLINE=1
+HOME=<HOME>
+LANG=en_US.UTF-8
+LOGNAME=<OPERATOR>
+MLX_ROCM_ATTENTION_KEY_TILE_128=0
+MLX_ROCM_QMM_PATH_TRACE=1
+MLX_ROCM_R159=1
+MLX_ROCM_RETILE_ATTENTION=0
+OLDPWD=<HOME>
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PWD=<HOME>/r162-window
+PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages:<HOME>/r162-build/deps
+PYTHONUNBUFFERED=1
+R11_DEPS=<HOME>/r162-build/deps
+R11_GATE=<HOME>/r174_route_gate.py
+R11_HEAD=2da4db5ab187d290235e3857d60bbc983bf02ed7
+R11_MD5=76f3e7ceca3b34505ee8ae7c0783ab40
+R11_MODEL=<HOME>/models/Phi-4-mini-instruct-q8full
+R11_PROBE=<HOME>/r170-identity-probe.py
+R11_PROMPT=<HOME>/r149-attention/phi4-prompt.json
+R11_REPO=<HOME>/r162-window
+R11_ROOT=<HOME>/r11-admission
+R11_VENV=<HOME>/r174-build-attempt2/venv
+R141_PROMPT_JSON=<HOME>/r149-attention/phi4-prompt.json
+R70_BINARY_SOURCE=R11_ADMISSION
+R70_EXPECTED_SO_MD5=76f3e7ceca3b34505ee8ae7c0783ab40
+R70_OUTPUT_GATE=1
+R70_REPO=<HOME>/r162-window
+R70_REPS=10
+R70_REQUIRE_RESIDENCY=1
+R89_PYROOT=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages
+ROCR_VISIBLE_DEVICES=0
+SHELL=/usr/bin/zsh
+SHLVL=1
+SSH_CLIENT=192.168.1.80 39200 22
+SSH_CONNECTION=192.168.1.80 39200 192.168.1.88 22
+TMPDIR=/var/tmp
+TRANSFORMERS_OFFLINE=1
+USER=<OPERATOR>
+XDG_RUNTIME_DIR=/run/user/1000
+XDG_SESSION_CLASS=user
+XDG_SESSION_ID=17085
+XDG_SESSION_TYPE=tty
+R11-ENV-FULL arm=candidate file=<HOME>/r11-admission/logs/candidate.env
+_=/usr/bin/env
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+HF_HUB_OFFLINE=1
+HOME=<HOME>
+LANG=en_US.UTF-8
+LOGNAME=<OPERATOR>
+MLX_ROCM_ATTENTION_KEY_TILE_128=1
+MLX_ROCM_QMM_PATH_TRACE=1
+MLX_ROCM_R159=1
+MLX_ROCM_RETILE_ATTENTION=0
+OLDPWD=<HOME>
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+PWD=<HOME>/r162-window
+PYTHONDONTWRITEBYTECODE=1
+PYTHONPATH=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages:<HOME>/r162-build/deps
+PYTHONUNBUFFERED=1
+R11_DEPS=<HOME>/r162-build/deps
+R11_GATE=<HOME>/r174_route_gate.py
+R11_HEAD=2da4db5ab187d290235e3857d60bbc983bf02ed7
+R11_MD5=76f3e7ceca3b34505ee8ae7c0783ab40
+R11_MODEL=<HOME>/models/Phi-4-mini-instruct-q8full
+R11_PROBE=<HOME>/r170-identity-probe.py
+R11_PROMPT=<HOME>/r149-attention/phi4-prompt.json
+R11_REPO=<HOME>/r162-window
+R11_ROOT=<HOME>/r11-admission
+R11_VENV=<HOME>/r174-build-attempt2/venv
+R141_PROMPT_JSON=<HOME>/r149-attention/phi4-prompt.json
+R70_BINARY_SOURCE=R11_ADMISSION
+R70_EXPECTED_SO_MD5=76f3e7ceca3b34505ee8ae7c0783ab40
+R70_OUTPUT_GATE=1
+R70_REPO=<HOME>/r162-window
+R70_REPS=10
+R70_REQUIRE_RESIDENCY=1
+R89_PYROOT=<HOME>/r174-build-attempt2/venv/lib/python3.14/site-packages
+ROCR_VISIBLE_DEVICES=0
+SHELL=/usr/bin/zsh
+SHLVL=1
+SSH_CLIENT=192.168.1.80 39200 22
+SSH_CONNECTION=192.168.1.80 39200 192.168.1.88 22
+TMPDIR=/var/tmp
+TRANSFORMERS_OFFLINE=1
+USER=<OPERATOR>
+XDG_RUNTIME_DIR=/run/user/1000
+XDG_SESSION_CLASS=user
+XDG_SESSION_ID=17085
+XDG_SESSION_TYPE=tty
+R11-ADMISSION-ARM-START label=control flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=0 fused_unpack=UNSET reps=10
+R11-ADMISSION-ARM-DONE label=control rc=0
+R11-ADMISSION-CONTROL median_ms=143.52070819586515 stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R11-ADMISSION-CONTROL-PASS
+R11-ADMISSION-ARM-START label=candidate flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=1 fused_unpack=UNSET reps=10
+R11-ADMISSION-ARM-DONE label=candidate rc=0
+R11-ROUTE-PRESENCE-PASS
+R11-ADMISSION-CANDIDATE stream=3cb65cad26f0a517 logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R11-ADMISSION-PASS
+R11-ADMISSION-SESSION-DONE iso=2026-12-21T07:59:20Z elapsed_s=15 rc=0 failed=0 env_diff=PASS
