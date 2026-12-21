@@ -1,6 +1,7 @@
 # evidence manifest; content-only identifier scrub; self-entries excluded
 
 28c385ffaa6b231d70f9d3c74f6c087b  analyze.log
+0ae61ac0e05d365e0a71d5ef9549137e  answer-key-pin.json
 fdefa3a0940ddfd55d667a599880064a  build/build.env
 ff789768ac2753f34c422516976b0f96  build/candidate-build.log
 dda3a9f5e9bd4e24894255896546e96e  build/candidate.head
@@ -11,14 +12,16 @@ d41d8cd98f00b204e9800998ecf8427e  build/dist-info-before.txt
 180b54be305d88a09cfd3650e85c500a  build/wheel.so.md5
 dd36de717028b1091783a9c053c2c35a  build/wheel.version
 e19043e446ab1d0d0aabad25aa72a511  command.txt
-f9adb6000b400498ea47eddee06498c7  final-status.json
-41b687bfa2e3f0681c94db2137875c86  identifier-scan.txt
+a30916f0cd6a083097667ffca07c3d38  exactness-addendum.json
+ab90f5e03664986fe47059f1989c5f43  final-status.json
+c7b02e23b9decfa6af333306d43415c3  identifier-scan.txt
+0f947ae84dad0ca77944684949780031  installed-code-control.log
 4a35039df01aab57ee2deed647545eec  logs/candidate-both.log
 c675f2363868d9337d09c3618004e1c2  logs/candidate-prefill.log
 2ffb70bacf3b8845b8eee0ce3b2a0045  logs/control-both.log
 b2562f085c52e7f7c093575bdeb0576e  logs/control-prefill.log
 2f0440885da9de4cb8e54c283676ee50  order.md
-b5b711b0c70c480de97c7dd387192af7  r153-analysis.json
+90af9670878dd9c1979174a7e1cd629b  r153-analysis.json
 b1006174b761e9f752c35efc3f6e6ba8  raw/candidate-both/phi4-mini-unprofiled.json
 5a017e0e83ef35239da56bd64cead402  raw/candidate-prefill/phi4-mini-unprofiled.json
 cb0e2784d2efc42c6cffc42a1a7ce63d  raw/control-both/phi4-mini-unprofiled.json
@@ -32,12 +35,14 @@ cb0e2784d2efc42c6cffc42a1a7ce63d  results/control-both.json
 19939240e15da598d156e2a442d8a74e  results/control-prefill.json
 897316929176464ebc9ad085f31e7284  results/control-prefill.rc
 772641f3a27f001cabf5879150f551bb  scripts/r153_analyze.py
+25d2e51a30bc2f0d24e73876ba56f51e  scripts/r153_exactness.py
+6a1be9cd1e2ef1d028857d717bd11635  scripts/r153_installed_check.py
 363ef77f28a8af0330dc11bd85233b3d  scripts/r153_probe.py
 172138e82c9f6bb7830d6b5ae0029fe3  scripts/r153_run.sh
-89a7b06b286aa789185722cac26f2834  scrub-manifest.json
+6307bc1c502980d3e6a4f273e7d5ef2d  scrub-manifest.json
 86dbc7c823a164a27011b92955e8b404  session.env
 b1ef53da973cc99882d2c0fae165391a  session.log
-44345fd93c0ea245536adb90bb1bb8f9  terminal.md
+bcb02cc984d3a6a3e78c67e742eb7543  terminal.md
 3812ca847abf072631b1eaedb51a7887  traces/candidate-prefill/host/2255512_agent_info.csv
 622dc745e333a7b6d5c8a3c1ec884957  traces/candidate-prefill/host/2255512_kernel_trace.csv
 3812ca847abf072631b1eaedb51a7887  traces/control-prefill/host/2255420_agent_info.csv

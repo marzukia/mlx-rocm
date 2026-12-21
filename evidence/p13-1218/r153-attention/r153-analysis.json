@@ -1,4 +1,63 @@
 {
+  "amendment": {
+    "answer_key_rows": [
+      {
+        "candidate_first_difference": null,
+        "candidate_match": true,
+        "candidate_tokens": 512,
+        "control_first_difference": null,
+        "control_match": true,
+        "control_tokens": 512,
+        "pin": "answer-key-pin.json",
+        "pin_tokens": 512
+      }
+    ],
+    "exactness_blocked": true,
+    "flag0_flag1": {
+      "512_token_stream_match": true,
+      "candidate_logits_sha256": "a4610e96484f84e87df6496c490e4719617e9577949d53b6532dc0a827bdb6ee",
+      "candidate_stream_sha": "58e53916347f3df2",
+      "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "control_stream_sha": "58e53916347f3df2",
+      "eight_token_logits_digest_match": false,
+      "eight_token_stream_match": true
+    },
+    "graded_shape": {
+      "mrun": 977,
+      "prompt_tokens": 978
+    },
+    "installed_code_control": [
+      {
+        "core_so_md5": "d1e936ff4f1df78e38c46354023ea8e1",
+        "core_so_path": "<HOME>/r153-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+        "flag_env": "<ABSENT>",
+        "flag_string_count_in_installed_core": 1,
+        "imported_mlx_path": "<HOME>/r153-attempt1/venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so",
+        "status": "IMPORT_CHECK_PASS",
+        "venv_path": "<HOME>/r153-attempt1/venv/bin/python",
+        "wheel_version": "0.32.3.dev20261221+226039ca"
+      },
+      {
+        "core_so_md5": "d1e936ff4f1df78e38c46354023ea8e1",
+        "core_so_path": "<HOME>/r153-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+        "flag_env": "1",
+        "flag_string_count_in_installed_core": 1,
+        "imported_mlx_path": "<HOME>/r153-attempt1/venv/lib/python3.14/site-packages/mlx/core.cpython-314-x86_64-linux-gnu.so",
+        "status": "IMPORT_CHECK_PASS",
+        "venv_path": "<HOME>/r153-attempt1/venv/bin/python",
+        "wheel_version": "0.32.3.dev20261221+226039ca"
+      }
+    ],
+    "route_label": "ROUTE_FUSED_UNPACK",
+    "status": "EXACTNESS_BLOCKED",
+    "wall_disposition": "CONTEXT_ONLY_EXACTNESS_BLOCKED; no percentage"
+  },
+  "amendment_gates": {
+    "answer_key_match": true,
+    "exactness_blocked": true,
+    "installed_code_control": true,
+    "wall_context_only": true
+  },
   "arm_validity": {
     "candidate-both": {
       "complete": true,
@@ -1205,6 +1264,7 @@
       ]
     }
   },
+  "pre_amendment_status": "R153_GATE_FAIL",
   "provenance": {
     "arms": {
       "candidate-both": {
@@ -1438,7 +1498,7 @@
     "product_change": "PACKED_OPT_IN",
     "vllm": "UNTOUCHED"
   },
-  "status": "R153_GATE_FAIL",
+  "status": "R153_EXACTNESS_BLOCKED",
   "wall_gate": {
     "accepted_set_range_ms": [
       152.378,

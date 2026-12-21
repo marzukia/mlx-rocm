@@ -1,5 +1,5 @@
 # R153 packed-read matrix candidate terminal
-STATUS: R153_GATE_FAIL; BUILD_PASS; MECHANISM_PASS; MATRIX_CLASS_FAIL; PHI4_WALL_FAIL_BASELINE_REGRESSION; IDENTITY_PRECISION_FAIL_C13; FINAL_SESSION_COMPLETE.
+STATUS: R153_EXACTNESS_BLOCKED; BUILD_PASS; MECHANISM_PASS; MATRIX_CLASS_FAIL; PHI4_WALL_CONTEXT_ONLY; IDENTITY_PRECISION_FAIL_C13; FINAL_SESSION_COMPLETE.
 PROVENANCE head=226039ca11b4d5e206bfad8ba7f80c86e0a93f57 wheel_so_md5=d1e936ff4f1df78e38c46354023ea8e1 build_rc=0 build_elapsed_s=37 run_elapsed_s=84 build_start_to_run_done_s=224 actual_build_plus_run_s=121.
 ARMS control-prefill, candidate-prefill, control-both, candidate-both: rc=0 valid=true complete=true reps=4 cold_excluded=1; all four raw result files are present.
 SESSION session.env rc=0 failed=0; session.log ends at the control-both start line and is preserved as PARTIAL; raw arm logs and results are complete; no rerun was performed.
@@ -12,3 +12,8 @@ ROUTE_COUNTERS control-both steady hits=[250,250,250] inserts=[0,0,0] evictions=
 DECODE REPORTED control_tok_s=72.60699438433183 candidate_tok_s=72.63708113051761 control_median_decode_ms=7037.889453116804 candidate_median_decode_ms=7034.974314039573 basis=derived from the preserved 512-token arms; no percentage is claimed.
 GATES provenance=True mechanism=True matrix_class_fall=False phi4_wall_acceptance=False stream_bit_identical=True route_counters_printed=True both_legs_measured=True precision_bit_exact=False.
 SCOPE build=true product_change=PACKED_OPT_IN answer_key_change=NONE pr=NONE merge=NONE vllm=UNTOUCHED anchor=UNCHANGED.
+AMENDMENT Cloudy 2026-12-21T03:06:52Z: installed-code control, exactness-first, per-rep staging counters, and ROUTE_FUSED_UNPACK wall label applied; no new GPU run.
+INSTALLED_CODE_CONTROL PASS modes=flag_absent,flag_alive wheel_version=0.32.3.dev20261221+226039ca core_so_md5=d1e936ff4f1df78e38c46354023ea8e1 flag_string_count_in_installed_core=1 import_check=PASS venv_path=<HOME>/r153-attempt1/venv/bin/python.
+EXACTNESS BLOCKED eight_token_stream_match=True eight_token_logits_digest_match=False 512_token_stream_match=True answer_key_pin=answer-key-pin.json control_answer_key_match=True candidate_answer_key_match=True first_difference=none.
+WALL DISPOSITION ROUTE_FUSED_UNPACK; CONTEXT_ONLY_EXACTNESS_BLOCKED; no percentage; the earlier accepted-set failure remains preserved as context.
+AMENDMENT_GATES installed_code_control=True answer_key_match=True exactness_blocked=True wall_context_only=true.

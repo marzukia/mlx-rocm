@@ -1,4 +1,10 @@
 {
+  "amendment_gates": {
+    "answer_key_match": true,
+    "exactness_blocked": true,
+    "installed_code_control": true,
+    "wall_context_only": true
+  },
   "gates": {
     "both_legs_measured": true,
     "matrix_class_fall": false,
@@ -9,6 +15,7 @@
     "route_counters_printed": true,
     "stream_bit_identical": true
   },
+  "pre_amendment_status": "R153_GATE_FAIL",
   "scope": {
     "answer_key_change": "NONE",
     "build": true,
@@ -17,5 +24,6 @@
     "product_change": "PACKED_OPT_IN",
     "vllm": "UNTOUCHED"
   },
-  "status": "R153_GATE_FAIL"
+  "status": "R153_EXACTNESS_BLOCKED",
+  "wall_disposition": "ROUTE_FUSED_UNPACK; CONTEXT_ONLY_EXACTNESS_BLOCKED; no percentage"
 }
