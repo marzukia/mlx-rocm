@@ -11,6 +11,6 @@ R116 identity token streams differ and logits digests differ. Max absolute logit
 R115 timer phase medians: prompt_build_ms=114.90419809706509, first_decode_enqueue_ms=1.880137948319316, first_token_sync_ms=13.949748128652573, allocator_cache_snapshot_ms=0.00786525197327137.
 Profiler trace_file_count=0; actual_vgpr=UNAVAILABLE; profiler_lds=UNAVAILABLE; untouched_class_ratios=UNAVAILABLE_NO_PROFILER_TRACES.
 
-R112 and R113 pages carry measured addenda and refreshed packet manifests. R114 remains the R111 primary bank. R117 consolidates the R104-R117 record set on candidate/r108-r109-zero-card without changing PR #14. PR #14 remains OPEN at ff7bb2589018cc079e375d65d5d44e89dc19fffc.
+R112 and R113 pages carry measured addenda and refreshed packet manifests. R114 remains the R111 primary bank. R117 consolidates the R104-R117 record set on candidate/r116-retile at e138ba52458830b8ce27b4ff06dd4ce88c76cdc3; candidate/r108-r109-zero-card is a side ref and is not the record. PR #14 remains OPEN at ff7bb2589018cc079e375d65d5d44e89dc19fffc.
 
-R117-SESSION-DONE failed=0 card_minutes=0
+R117-SESSION-DONE failed=0 card_minutes=0 scan_tip=e138ba52458830b8ce27b4ff06dd4ce88c76cdc3

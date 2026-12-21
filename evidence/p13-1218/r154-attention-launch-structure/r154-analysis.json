@@ -1,0 +1,171 @@
+{
+  "build": false,
+  "card_minutes": 0,
+  "caveats": [
+    "The class average includes two general logsumexp reductions; it is not a pure SDPA per-launch measurement.",
+    "The llama32 source partition is INSTRUMENT_FINDING with coverage outside 0.85-1.0; its launch counts are trace observations, not a published wall partition.",
+    "The phi4 source partition is CONTAMINATED_FOR_CLASS_PRICING; no new wall or speed claim is made.",
+    "The logsumexp caller is not annotated by the banked trace; LogSumExp::eval_gpu proves the reduction, not its Python caller."
+  ],
+  "faces": {
+    "llama32-3b": {
+      "actual_sdpa_launches": 83,
+      "actual_sdpa_ms": 26.658246,
+      "actual_sdpa_ms_per_launch": 0.32118368674698794,
+      "class_launches": 85,
+      "class_ms": 26.830446,
+      "class_ms_per_launch": 0.31565230588235293,
+      "class_to_reference_per_launch_ratio": 2.201600749664186,
+      "decomposition": {
+        "logsumexp": {
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "kind": "logsumexp",
+          "launches": 2,
+          "ms": 0.16620000000000001
+        },
+        "vector": {
+          "kernel": "void mlx::core::rocm::kernel_sdpav_1pass<__half, false, 128>(__half const*, __half const*, __half const*, __half*, __half const*, mlx::core::rocm::AttnParams)",
+          "kind": "vector",
+          "launches": 56,
+          "ms": 0.824566
+        },
+        "wmma": {
+          "kernel": "void mlx::core::rocm::kernel_sdpa_flash_wmma<__half, true, 128, 64, 64, 128>(__half const*, __half const*, __half const*, __half*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+          "kind": "wmma",
+          "launches": 27,
+          "ms": 25.833679999999998
+        }
+      },
+      "layers": 28,
+      "median_aggregation_note": "class rollup is the median of per-rep sums; kernel rows are sums of per-kernel medians",
+      "median_aggregation_residual_ms": 0.006000000000000116,
+      "prediction_remove_one_vector_per_layer": {
+        "actual_sdpa_launches": 55,
+        "class_launches": 57,
+        "logsumexp_launches": 2,
+        "precision_move": false,
+        "reference_parity_not_implied": true,
+        "required_attention_ms_reduction": 0.824566,
+        "required_logits_digest_match": true,
+        "required_token_stream_match": true
+      },
+      "reference_launches": 56,
+      "reference_ms": 8.028944,
+      "reference_ms_per_launch": 0.14337399999999997,
+      "source_arm": "control"
+    },
+    "phi4-mini": {
+      "actual_sdpa_launches": 95,
+      "actual_sdpa_ms": 34.92117000000001,
+      "actual_sdpa_ms_per_launch": 0.36759126315789487,
+      "class_launches": 97,
+      "class_ms": 35.17849200000001,
+      "class_ms_per_launch": 0.3626648659793816,
+      "class_to_reference_per_launch_ratio": 2.4574820103229174,
+      "decomposition": {
+        "logsumexp": {
+          "kernel": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+          "kind": "logsumexp",
+          "launches": 2,
+          "ms": 0.257322
+        },
+        "vector": {
+          "kernel": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+          "kind": "vector",
+          "launches": 64,
+          "ms": 0.9738490000000001
+        },
+        "wmma": {
+          "kernel": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+          "kind": "wmma",
+          "launches": 31,
+          "ms": 33.94732100000001
+        }
+      },
+      "layers": 32,
+      "median_aggregation_note": "class rollup is the median of per-rep sums; kernel rows are sums of per-kernel medians",
+      "median_aggregation_residual_ms": 2.0539125955565396e-15,
+      "prediction_remove_one_vector_per_layer": {
+        "actual_sdpa_launches": 63,
+        "class_launches": 65,
+        "logsumexp_launches": 2,
+        "precision_move": false,
+        "reference_parity_not_implied": true,
+        "required_attention_ms_reduction": 0.9738490000000001,
+        "required_logits_digest_match": true,
+        "required_token_stream_match": true
+      },
+      "reference_launches": 64,
+      "reference_ms": 9.444851000000002,
+      "reference_ms_per_launch": 0.14757579687500003,
+      "source_arm": "control"
+    }
+  },
+  "phi4_raw_trace_check": {
+    "counts_per_rep": [
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      },
+      {
+        "logsumexp": 2,
+        "vector": 64,
+        "wmma": 31
+      }
+    ],
+    "reps_checked": 10,
+    "rows_per_rep": 97,
+    "trace": "evidence/p13-1218/r149-attention/traces/shipped/shipped_kernel_trace.csv"
+  },
+  "prediction": {
+    "campaign": "BOTH_ATTENTION_AND_MATRIX_REQUIRED_ON_CURRENT_EVIDENCE",
+    "matrix_gap_removal": "NONE_PREDICTED_BY_THIS_ATTENTION_ONLY_READ",
+    "may_not_change": "bit-exact token stream and logits digest; no dtype or precision move",
+    "must_fall": "attention launch count and attention kernel-ms; the remaining per-launch cost must move toward the reference equivalent",
+    "restructure": "remove the second short-sequence vector SDPA launch per layer; retain the prefill WMMA and the first vector launch"
+  },
+  "product_change": "NONE",
+  "source_tip": "e138ba52458830b8ce27b4ff06dd4ce88c76cdc3",
+  "status": "READ_ONLY_ANALYSIS_BANKED_PENDING_CLOUDY_RULING"
+}
