@@ -1,0 +1,36 @@
+# evidence manifest; content-only identifier scrub; self-entries excluded
+
+d750e245c4ae669ce67fa5924e55098d  analysis.json
+b543b80f9135441b3881b51451f6ca99  analyze.log
+a053e8fc863e95fd522d23bd5d50efff  analyzer-bank.log
+b543b80f9135441b3881b51451f6ca99  analyzer-recheck.log
+81fd8e1e1d5b4920fa0339886c0ae1d3  bank-note.md
+466223dbb70d022ac81c115b86e33746  command.txt
+41b687bfa2e3f0681c94db2137875c86  identifier-scan.txt
+ebcf931fa66a1a86b4c1e444d4fd968c  identity_prompt.txt
+4fadfcf5b2f9831ca677c069654d4d4d  llama32-prompt.json
+3f60215233aafa0028e49ed36aefdb63  logs/anchor-form-result.log
+60107872e7e4bd2b73ca1cf707de3989  logs/reference-profiled-a-client.log
+897316929176464ebc9ad085f31e7284  logs/reference-profiled-a-client.rc
+5cdd2d6e5a9c057aa3cfd6d5f04abfa0  logs/reference-profiled-a-server.log
+937a83af22a3b523577a2033f5d6d7cb  order.md
+3ac2cd94664aeacc7dc2de4a3de08cfb  pre-rebank/analysis.json
+b543b80f9135441b3881b51451f6ca99  pre-rebank/analyze.log
+3e0f1d9179d3b2fbe38785b566a340af  pre-rebank/terminal.md
+74e401373dc9ac3dfd4bcc28177df19b  provenance.env
+897316929176464ebc9ad085f31e7284  raw/anchor-form/rc
+67e68c70ba832181fd7230e8c2fcbb36  raw/anchor-form/result.json
+39be49249925b88b8108e817d0713399  raw/anchor-form/run.log
+5532db9b4f45e6cd49ec3b3bd4a2ab9d  raw/reference-profiled-a.json
+994325c2a64b1756750faad295944986  results/profiled-a.json
+cd9d7a16f5ff45d8fa3a0726bc3005ae  scripts/r152_analyze.py
+e9e3a66c314037f31a906065f1dbcec5  scripts/r152_anchor_form.py
+c31d6442064c67ff6005f6a719a89acb  scripts/r152_client.py
+1e770d352c9ec710e56edbc35be4862c  scripts/r152_main.py
+5ae8918d342657337b3956396ce82051  scripts/r152_run.sh
+4c1a2b76cf0a5964954de2c006fdd129  scrub-manifest.json
+68ef947541697b14af949bf3da3178f4  session.env
+ed7ece91f9254f08bff57b9a978f21e1  session.log
+60e3acb70396f73538bc796df05b44c4  terminal.md
+3812ca847abf072631b1eaedb51a7887  traces/profiled-a/host/2253954_agent_info.csv
+741449562efe6845f2303e11b8d22fb5  traces/profiled-a/host/2253954_kernel_trace.csv

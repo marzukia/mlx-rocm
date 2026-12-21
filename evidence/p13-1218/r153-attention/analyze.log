@@ -1,0 +1,48 @@
+{
+  "class_gate": {
+    "basis": "three clean steady prefill passes; largest inter-kernel gap; cold and decode rows excluded",
+    "candidate_combined_fall": false,
+    "candidate_matrix_fall": false,
+    "candidate_matrix_ms_per_pass": 445.986554,
+    "candidate_unpack_ms_per_pass": 0.03253333333333333,
+    "control_matrix_ms_per_pass": 66.14220333333331,
+    "control_unpack_ms_per_pass": 0.03308033333333333,
+    "pass": false
+  },
+  "gates": {
+    "both_legs_measured": true,
+    "matrix_class_fall": false,
+    "mechanism": true,
+    "phi4_wall_acceptance": false,
+    "precision_bit_exact": false,
+    "provenance": true,
+    "route_counters_printed": true,
+    "stream_bit_identical": true
+  },
+  "identity_gate": {
+    "basis": "same-wheel unprofiled control-both/candidate-both output gate; profiled pair retained as context",
+    "note": "stream_bank_match=false on 512-token arms is expected because the pin is for the one-token form; direct same-form control/candidate comparison is used",
+    "pass": false,
+    "profiled_logits_digest_match": false,
+    "profiled_token_stream_match": true,
+    "unprofiled_logits_digest_match": false,
+    "unprofiled_token_stream_match": true
+  },
+  "mechanism_pass": true,
+  "status": "R153_GATE_FAIL",
+  "wall_gate": {
+    "accepted_set_range_ms": [
+      152.378,
+      157.832
+    ],
+    "basis": "unprofiled same-session prefill component; profiled pair is context",
+    "candidate_median_ms": 555.2004920318723,
+    "candidate_within_accepted_set": false,
+    "control_median_ms": 169.38427602872252,
+    "control_within_accepted_set": false,
+    "label_if_fail": "BASELINE_REGRESSION",
+    "pass": false,
+    "profiled_candidate_median_ms": 534.5862449612468,
+    "profiled_control_median_ms": 158.33631996065378
+  }
+}
