@@ -40,12 +40,13 @@ namespace mlx::core::rocm {
 // materialization (vs the dequant+rocBLAS path), so it both runs as a single
 // add_kernel_node graph node (no graph fragmentation) and avoids the dequant
 // memory traffic. 4 warps/block share the gathered x tile; grid-strides over M.
-template <typename T, typename ScaleT, int BITS, int GROUP_SIZE, bool HAS_BIAS>
+template <typename T, typename ScaleT, int BITS, int GROUP_SIZE, bool HAS_BIAS, bool ROW_REUSE = false>
 __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
     const T* __restrict__ x,
     const uint32_t* __restrict__ w,
     const ScaleT* __restrict__ scales,
     const ScaleT* __restrict__ biases,
+    const T* __restrict__ w_unpacked,
     T* __restrict__ out,
     int M, int N, int K) {
 #if ROCM_HAS_WMMA
@@ -89,48 +90,59 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
       // dequantize this warp's 32-col slab (one column per lane), BITS-generic
       {
         const int col = warp * BN_W + lane, n = wn0 + lane;
-        if (n < N) {
-          const int bg = kk / GROUP_SIZE;
-          const float scl = static_cast<float>(scales[n * Kg + bg]);
-          const float bia = HAS_BIAS ? static_cast<float>(biases[n * Kg + bg]) : 0.0f;
-          const uint32_t* wbase = &w[static_cast<int64_t>(n) * Kp + (kk * BITS) / 32];
-          if constexpr (BITS == 6) {
-            uint32_t wl[BK * 6 / 32];
+        if constexpr (ROW_REUSE) {
+          if (n < N) {
             #pragma unroll
-            for (int u = 0; u < (BK * 6 / 128); ++u)
-              reinterpret_cast<uint4*>(wl)[u] =
-                  *reinterpret_cast<const uint4*>(wbase + u * 4);
-            #pragma unroll
-            for (int k = 0; k < BK; ++k) {
-              const int b = k * 6, idx2 = b >> 5, off = b & 31;
-              const uint64_t w64 = uint64_t(wl[idx2]) |
-                  (uint64_t((idx2 + 1 < BK * 6 / 32) ? wl[idx2 + 1] : 0u) << 32);
-              const uint32_t q = uint32_t(w64 >> off) & 0x3Fu;
-              sB[k][col] = static_cast<T>(float(q) * scl + bia);
-            }
+            for (int k = 0; k < BK; ++k)
+              sB[k][col] = w_unpacked[static_cast<int64_t>(n) * K + kk + k];
           } else {
-            constexpr int WPER = 32 / BITS;
-            constexpr int U4S = (BK * BITS) / 128;
-            constexpr uint32_t QM = (1u << BITS) - 1u;
             #pragma unroll
-            for (int u = 0; u < U4S; ++u) {
-              const uint4 wv = *reinterpret_cast<const uint4*>(wbase + u * 4);
-              const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
+            for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
+          }
+        } else {
+          if (n < N) {
+            const int bg = kk / GROUP_SIZE;
+            const float scl = static_cast<float>(scales[n * Kg + bg]);
+            const float bia = HAS_BIAS ? static_cast<float>(biases[n * Kg + bg]) : 0.0f;
+            const uint32_t* wbase = &w[static_cast<int64_t>(n) * Kp + (kk * BITS) / 32];
+            if constexpr (BITS == 6) {
+              uint32_t wl[BK * 6 / 32];
               #pragma unroll
-              for (int q = 0; q < 4; ++q) {
-                const uint32_t wd = wp[q];
+              for (int u = 0; u < (BK * 6 / 128); ++u)
+                reinterpret_cast<uint4*>(wl)[u] =
+                    *reinterpret_cast<const uint4*>(wbase + u * 4);
+              #pragma unroll
+              for (int k = 0; k < BK; ++k) {
+                const int b = k * 6, idx2 = b >> 5, off = b & 31;
+                const uint64_t w64 = uint64_t(wl[idx2]) |
+                    (uint64_t((idx2 + 1 < BK * 6 / 32) ? wl[idx2 + 1] : 0u) << 32);
+                const uint32_t q = uint32_t(w64 >> off) & 0x3Fu;
+                sB[k][col] = static_cast<T>(float(q) * scl + bia);
+              }
+            } else {
+              constexpr int WPER = 32 / BITS;
+              constexpr int U4S = (BK * BITS) / 128;
+              constexpr uint32_t QM = (1u << BITS) - 1u;
+              #pragma unroll
+              for (int u = 0; u < U4S; ++u) {
+                const uint4 wv = *reinterpret_cast<const uint4*>(wbase + u * 4);
+                const uint32_t* wp = reinterpret_cast<const uint32_t*>(&wv);
                 #pragma unroll
-                for (int j = 0; j < WPER; ++j) {
-                  const int k = (u * 4 + q) * WPER + j;
-                  sB[k][col] = static_cast<T>(
-                      float((wd >> (BITS * j)) & QM) * scl + bia);
+                for (int q = 0; q < 4; ++q) {
+                  const uint32_t wd = wp[q];
+                  #pragma unroll
+                  for (int j = 0; j < WPER; ++j) {
+                    const int k = (u * 4 + q) * WPER + j;
+                    sB[k][col] = static_cast<T>(
+                        float((wd >> (BITS * j)) & QM) * scl + bia);
+                  }
                 }
               }
             }
+          } else {
+            #pragma unroll
+            for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
           }
-        } else {
-          #pragma unroll
-          for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
         }
       }
       __syncthreads();

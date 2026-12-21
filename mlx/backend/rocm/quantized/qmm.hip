@@ -4184,6 +4184,11 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       const char* e = std::getenv("MLX_ROCM_QMM_FUSED_UNPACK");
       return e && e[0] == '1' && e[1] == '\0';
     }();
+    static const bool row_reuse_env = [] {
+      const char* e = std::getenv("MLX_ROCM_QMM_ROW_REUSE");
+      return e && e[0] == '1' && e[1] == '\0';
+    }();
+    const bool row_reuse = row_reuse_env && bits_ != 6;
     auto hw_early = detect_rocm_hw_info(d);
     const bool want_wmma = fused_unpack_env || (wmma_qmm_env == 1) ||
         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
@@ -4206,44 +4211,59 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         std::fprintf(stderr, "[qmm-path] FUSED_UNPACK M=%d N=%d K=%d bits=%d\n",
                      Mrun, N, K, bits_);
       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
-        std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
-                     Mrun, N, K, bits_);
+        std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=%d\n",
+                     Mrun, N, K, bits_, row_reuse ? 1 : 0);
       dim3 block(128, 1, 1);
-      dim3 grid((Mrun + 63) / 64, (N + 127) / 128, 1);
+      dim3 grid(row_reuse ? 1 : (Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
       const bool is_fp16 = x.dtype() == float16;
-      auto launch = [&](auto bits_tag, auto hb_tag) {
+      array w_unpacked;
+      if (row_reuse) {
+        Shape w_unpacked_shape = w.shape();
+        w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
+        w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
+        w_unpacked = array(w_unpacked_shape, x.dtype(), nullptr, {});
+        w_unpacked.set_data(rocm::malloc_async(w_unpacked.nbytes(), enc));
+        affine_dequantize(w, scales, biases, w_unpacked, group_size_, bits_, enc, s);
+      }
+      auto launch = [&](auto bits_tag, auto hb_tag, auto row_tag) {
         constexpr int BITS = decltype(bits_tag)::value;
         constexpr bool HB = decltype(hb_tag)::value;
+        constexpr bool ROW_REUSE = decltype(row_tag)::value;
         if (is_fp16) {
-          // uplift v1.6 leg 2.1: fp16-scale 4-bit faces run the fused WMMA
-          // path (previously bf16-only gate -> dequant->fp16->GEMM fallback).
           enc.add_kernel_node(
-              &rocm::qmm_wmma_dense_kernel<__half, __half, BITS, 64, HB>,
+              &rocm::qmm_wmma_dense_kernel<__half, __half, BITS, 64, HB, ROW_REUSE>,
               grid, block, 0u,
               gpu_ptr<const __half>(xrun),
               gpu_ptr<const uint32_t>(w),
               gpu_ptr<const __half>(scales),
               static_cast<const __half*>(
                   hb ? gpu_ptr<const __half>(*biases) : nullptr),
+              row_reuse ? gpu_ptr<const __half>(w_unpacked) : nullptr,
               gpu_ptr<__half>(outrun),
               Mrun, N, K);
         } else {
           enc.add_kernel_node(
-              &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,
+              &rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB, ROW_REUSE>,
               grid, block, 0u,
               gpu_ptr<const hip_bfloat16>(xrun),
               gpu_ptr<const uint32_t>(w),
               gpu_ptr<const hip_bfloat16>(scales),
               static_cast<const hip_bfloat16*>(
                   hb ? gpu_ptr<const hip_bfloat16>(*biases) : nullptr),
+              row_reuse ? gpu_ptr<const hip_bfloat16>(w_unpacked) : nullptr,
               gpu_ptr<hip_bfloat16>(outrun),
               Mrun, N, K);
         }
       };
       auto by_bias = [&](auto bits_tag) {
-        if (hb) launch(bits_tag, std::true_type{});
-        else launch(bits_tag, std::false_type{});
+        if (row_reuse) {
+          if (hb) launch(bits_tag, std::true_type{}, std::true_type{});
+          else launch(bits_tag, std::false_type{}, std::true_type{});
+        } else {
+          if (hb) launch(bits_tag, std::true_type{}, std::false_type{});
+          else launch(bits_tag, std::false_type{}, std::false_type{});
+        }
       };
       if (bits_ == 4) by_bias(std::integral_constant<int, 4>{});
       else if (bits_ == 6) by_bias(std::integral_constant<int, 6>{});
