@@ -1,0 +1,168 @@
+{
+  "status": "R40Q_NO_CARD_FILE_ONLY_R159_DEFECT_READ",
+  "cope_check": "4238_BROKEN",
+  "r40o_and_r40p": "VOID_PENDING_RECORD_CORRECTION",
+  "no_build_gpu_run_pr_merge": true,
+  "vllm": "UNTOUCHED",
+  "anchor": "UNCHANGED",
+  "source_pair": {
+    "r159": "evidence/p13-1218/r40g-product-delta/raw/r159-flash.hip",
+    "r159_md5": "48860fa486e270d233d4ef09a010910b",
+    "r159_commit": "ba7c28dfcd769a49b804f5d7c5306606d000cd55",
+    "pr": "evidence/p13-1218/r40g-product-delta/raw/pr-flash.hip",
+    "pr_md5": "3c1e2a3874f41461ecde371febb03e75",
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "restored_head": "573233c96e954578636116f867351707b407f989",
+    "note": "R40i records the restored head taking the R159 flash file from ba7c28d and QMM from ff7bb258; the banked source pair is used because the commit object is not present locally."
+  },
+  "defect_site": {
+    "file": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "r159_lines": {
+      "template_block_dw": 113,
+      "device_dw": 130,
+      "host_dw_max": 697,
+      "host_smem": [
+        705,
+        706,
+        707
+      ],
+      "launch": [
+        796,
+        797,
+        798
+      ],
+      "register_rescale": [
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424
+      ],
+      "rescale_barrier": [
+        401,
+        402
+      ]
+    },
+    "pr_lines": {
+      "device_dw": 128,
+      "host_dw": 643,
+      "launch": 684,
+      "lds_rescale": [
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429
+      ],
+      "rescale_barrier": [
+        373,
+        374
+      ]
+    },
+    "numerical_change": "WIDTH_CONTRACT_MISMATCH",
+    "host_request_bytes": 16384,
+    "device_template_implied_bytes": 32768,
+    "dtype_width_change": false,
+    "source_level_reassociation_claimed": false,
+    "missing_barrier_at_named_site": false,
+    "prior_read": "evidence/p13-1218/r161-kernel-read/terminal.md"
+  },
+  "prediction": {
+    "text": "A real 64-wide two-chunk D=128 path with BLOCK_DW=64, Q_CHUNKS=N_DCHUNKS, Q_sh+dc*BLOCK_M*Q_PAD, and matching host smem must preserve pins and pass the output gate while retaining at least 12 ms of the measured route saving.",
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "source_head": "573233c96e954578636116f867351707b407f989",
+    "required_output_gate": "GENERATED_TOKEN_IDS_TOP1_AND_TOP1_MINUS_TOP10_MARGIN_IN_SAME_LOG",
+    "minimum_gain_ms": 12,
+    "falsifier": "OUTPUT_COLLAPSE_OR_GAIN_BELOW_12_MS"
+  },
+  "mechanism_bound": {
+    "route_level_measured_saving_ms": 14.52837,
+    "restored_flag_ms": 138.530489,
+    "shipping_ms": 153.058859,
+    "basis": "R40I_CHURN_FREE_STEADY_NINE_GRADED_978_TOKENS",
+    "bound_type": "MEASURED_ROUTE_LEVEL_CONTEXT_NOT_GUARANTEED_REPAIR_GAIN"
+  },
+  "closed_member_history": [
+    {
+      "name": "R94",
+      "member": "K-block scratch handoff",
+      "disposition": "MISSING_FENCE_HISTORY_NOT_CURRENT_DW_DEFECT",
+      "evidence": "evidence/p13-1218/r129-kblock-handoff/step1-verdict.md"
+    },
+    {
+      "name": "R106",
+      "member": "Matrix swing",
+      "disposition": "INSTRUMENT_WARNING_NOT_MATRIX_PROOF",
+      "control_ms_per_pass": 68.327991,
+      "candidate_ms_per_pass": 79.929999,
+      "launches": 125,
+      "evidence": [
+        "evidence/p13-1218/r109-matrix-path/page.md",
+        "evidence/p13-1218/r108-register-budget/page.md"
+      ]
+    },
+    {
+      "name": "R111",
+      "member": "Register-resident family",
+      "disposition": "CLOSED_AT_THREE_DATA_POINTS",
+      "evidence": "evidence/p13-1218/r37-step-b/terminal.md"
+    },
+    {
+      "name": "R37",
+      "member": "Register-resident port",
+      "disposition": "CLOSED_NOT_DELIVERABLE_WALL_NEGATIVE_AND_NOT_BIT_EXACT",
+      "fault_rc": 139,
+      "repair": "9ef251253ffb42bd22033c41cfca1efd49fdd78e",
+      "evidence": [
+        "evidence/p13-1218/r37-round2-fault/step-a.md",
+        "evidence/p13-1218/r37-step-b/terminal.md"
+      ]
+    }
+  ],
+  "r40r_after_cloudy_ruling": {
+    "card_run_authorized": false,
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "source_head": "573233c96e954578636116f867351707b407f989",
+    "shape": "GRADED_978_TOKENS",
+    "steady_n": 9,
+    "paired_arms": "TWO_BY_TWO",
+    "environment_empty_assertion": true,
+    "output_gate_in_same_log": true,
+    "pins_churn_counters_wheel_stamp_per_arm": true,
+    "one_result_file_per_run_plus_manifest": true,
+    "budget_seconds_approx": [
+      120,
+      240
+    ],
+    "hard_stop_seconds": 300,
+    "pre_registered_min_gain_ms": 12,
+    "live_candidate_rule": "GAIN_AT_LEAST_12_MS_AND_OUTPUT_GATE_PASS",
+    "dead_rule": "GAIN_BELOW_12_MS_OR_OUTPUT_STILL_COLLAPSES"
+  }
+}
