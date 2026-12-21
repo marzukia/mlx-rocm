@@ -1,0 +1,144 @@
+{
+  "classification": "OVERLAPPING",
+  "design_stage_bit_exactness_declaration": "DESIGN_STAGE_BIT_EXACTNESS_DECLARATION=FIRST: score-math reassociation requires pinned token ids, pinned stream, pinned logits, identical top-10 values, and all-11 bitwise cases before identity or wall arms; no build is authorised by this read.",
+  "falsifiable_prediction": "If OVERLAPPING is correct, a future authorised combined candidate will measure below 28.519591799999993 ms while preserving all output pins; a measured gain at or above that sum with identical pins would falsify the overlap classification and support STACKABLE.",
+  "members": {
+    "dw64_route": {
+      "measured_attempt_ms": 9.448478,
+      "presence_at_pr_tip": {
+        "BLOCK_DW": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "MLX_ROCM_R159": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "MLX_ROCM_RETILE_ATTENTION": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "Q_CHUNKS": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "RETILE_LAYOUT": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "launch_r159": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "launch_retile": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "sdpa_flash_wmma_smem_r159": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        },
+        "sdpa_flash_wmma_smem_retile": {
+          "mlx/": 0,
+          "rocm_subset": 0
+        }
+      },
+      "region": [
+        "candidate flash_attention_wmma.hip:181-182 Q_CHUNKS and KV_sh",
+        "candidate flash_attention_wmma.hip:240 and :299 Q_sh chunk offsets",
+        "candidate flash_attention_wmma.hip:635 and :712 R159 shared-memory selection",
+        "candidate flash_attention_wmma.hip:698 and :811-845 R159 environment and launch route"
+      ],
+      "source": "evidence/p13-1218/r40r-paired-2x2/PROVENANCE.md and candidate 49782295e401f0f9c8c5f781bae7672a0dc18115"
+    },
+    "fragment_structure": {
+      "ceiling_ms": 19.071113799999992,
+      "presence_at_pr_tip": {
+        "WT": {
+          "mlx/": 34,
+          "rocm_subset": 34
+        },
+        "frag_a": {
+          "mlx/": 207,
+          "rocm_subset": 20
+        },
+        "frag_acc": {
+          "mlx/": 10,
+          "rocm_subset": 10
+        },
+        "frag_b_col": {
+          "mlx/": 2,
+          "rocm_subset": 2
+        },
+        "frag_b_row": {
+          "mlx/": 2,
+          "rocm_subset": 2
+        },
+        "load_matrix_sync": {
+          "mlx/": 18,
+          "rocm_subset": 18
+        },
+        "rocwmma::mma_sync": {
+          "mlx/": 6,
+          "rocm_subset": 6
+        }
+      },
+      "region": [
+        "mlx/backend/rocm/flash_attention_wmma.hip:188-194 fragment declarations at PR tip",
+        "mlx/backend/rocm/flash_attention_wmma.hip:272-285 Q fragment load and mma_sync at PR tip",
+        "mlx/backend/rocm/flash_attention_wmma.hip:494-500 P fragment and mma_sync at PR tip"
+      ],
+      "source": "evidence/p13-1218/r22-fragment-read/read.md and evidence/p13-1218/r23-r22-ruling/ruling.md:11"
+    }
+  },
+  "naive_sum_context": {
+    "ask_ms": 25.63977,
+    "dw64_measured_attempt_ms": 9.448478,
+    "excess_over_ask_ms": 2.879821799999995,
+    "fragment_ceiling_ms": 19.071113799999992,
+    "label": "ESTIMATED_CEILING_NOT_A_SAVING",
+    "naive_sum_reaches_ask": true,
+    "note": "The sum is shown only as conditional arithmetic. OVERLAPPING means it is not a validated combined ceiling and does not establish that the ask is reached.",
+    "sum_ms": 28.519591799999993,
+    "valid_combined_ceiling": null
+  },
+  "reasoning": "The fragment/structure member changes fragment declarations and instruction decomposition. The dw64 route changes Q chunk staging, shared-memory sizing, and the launch template. Both converge on the same Q_sh/load_matrix_sync and WMMA launch region, so their savings cannot be assumed additive. They are not mutually exclusive because no shared mandatory flag is required, but the shared inner-loop region prevents a clean independent stack.",
+  "scope": {
+    "build": false,
+    "card": false,
+    "gpu": false,
+    "pr_merge": false,
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "vllm": "UNTOUCHED"
+  },
+  "shared_region": {
+    "candidate_lines": [
+      "candidate flash_attention_wmma.hip:182",
+      "candidate flash_attention_wmma.hip:240",
+      "candidate flash_attention_wmma.hip:299"
+    ],
+    "description": "Q_sh staging, load_matrix_sync, and the WMMA launch path are shared by both members.",
+    "pr_tip_lines": [
+      "mlx/backend/rocm/flash_attention_wmma.hip:178",
+      "mlx/backend/rocm/flash_attention_wmma.hip:274"
+    ],
+    "presence_at_pr_tip": {
+      "Q_sh": {
+        "mlx/": 19,
+        "rocm_subset": 19
+      },
+      "load_matrix_sync": {
+        "mlx/": 18,
+        "rocm_subset": 18
+      }
+    }
+  },
+  "sources": [
+    "evidence/p13-1218/r22-fragment-read/read.md",
+    "evidence/p13-1218/r23-r22-ruling/ruling.md",
+    "evidence/p13-1218/r40r-paired-2x2/PROVENANCE.md",
+    "PR tip ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+    "R40r candidate 49782295e401f0f9c8c5f781bae7672a0dc18115:mlx/backend/rocm/flash_attention_wmma.hip"
+  ],
+  "status": "R40U_FILE_ONLY_STACK_OVERLAP_READ"
+}
