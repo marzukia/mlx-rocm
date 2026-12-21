@@ -1,0 +1,21 @@
+R40W-BASE-PRESENCE PASS {"candidate_head": "a1d423ffbe81a6a53d98f073aa3fd68006e34ad8", "fa_profile": "OFF", "family_ceiling_not_arm_target": true, "parent_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674", "presence_counts": {"Q_CHUNKS": 0, "RETILE_LAYOUT": 0, "register_score": 0}, "product_diff": ["mlx/backend/rocm/flash_attention_wmma.hip"], "qmm_matches_pr": true, "register_score_count": 0, "scope_label": "ONE_INSTANCE_REDUNDANT_Q_FRAGMENT_LOADS_INSIDE_KEY_BLOCK_LOOP", "status": "PASS", "tmpdir": "/var/tmp", "tmpdir_root_filesystem": true}
+R40W-START iso=2026-12-21T23:23:47Z cap_s=420 candidate=a1d423ffbe81a6a53d98f073aa3fd68006e34ad8 pr=ff7bb2589018cc079e375d65d5d44e89dc19fffc
+R40W-CONFIGURE-START remaining_s=419
+R40W-BUILD-START remaining_s=412
+R40W-BUILD-GATES PASS rc=0 md5=bcb48af6b06283dbfc3e32eacf13363f symbols=45634
+R40W-BUILD-GATES PASS {"build_rc": 0, "candidate_wheel_md5": "bcb48af6b06283dbfc3e32eacf13363f", "cmake_configure_line": "-- Build files have been written to: <redacted-home>/r40w-fragment-hoist-build/temp.linux-x86_64-cpython-314/mlx.core", "parent_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "rocm_enabled_assertion": "-- ROCm backend using HIP architectures: gfx1201", "rocm_symbol_count": 45634, "source_head": "a1d423ffbe81a6a53d98f073aa3fd68006e34ad8", "status": "PASS", "tmpdir": "/var/tmp", "tmpdir_root_filesystem": true}
+R40W-BITWISE-ROUTE-GATE {"all_input_digests_match": true, "analysis": "<redacted-home>/r40w-fragment-hoist-session/sweep/analysis.json", "bad_case_proven": true, "bitwise_fail": 0, "bitwise_pass": 11, "board_route_marker": false, "candidate_route_marker": true, "cases": 11, "same_wheel": false, "status": "PASS"}
+R40W-ARM-RESULT {"arm": "r1-board", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.6274100393057, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r1-board rc=0 output_gate_fail=False
+R40W-ARM-RESULT {"arm": "r1-candidate-off", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.149923119694, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r1-candidate-off rc=0 output_gate_fail=False
+R40W-ARM-RESULT {"arm": "r1-candidate-on", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.3208969477564, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r1-candidate-on rc=0 output_gate_fail=False
+R40W-ARM-RESULT {"arm": "r2-candidate-on", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.16005607321858, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r2-candidate-on rc=0 output_gate_fail=False
+R40W-ARM-RESULT {"arm": "r2-candidate-off", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.54536517709494, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r2-candidate-off rc=0 output_gate_fail=False
+R40W-ARM-RESULT {"arm": "r2-board", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 148.80035119131207, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40W-ARM-DONE arm=r2-board rc=0 output_gate_fail=False
+R40W-ANALYSIS {"band_gate_pass": false, "default_route_c3_finding": false, "default_route_cost_ms": 0.7311369408853352, "instrument_finding": false, "primary_gain_ms": -0.6239693029783666, "status": "R40W_UNDER_12"}
+R40W-SESSION-DONE iso=2026-12-21T23:27:39Z elapsed_s=232 rc=0 failed=0 cap_stopped=0

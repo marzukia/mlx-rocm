@@ -1,0 +1,30 @@
+# R40w fragment-hoist evidence manifest
+
+0a78f8ea0f428d3b3ca0ce55bd6ab800  analysis.json
+63c8c12b1184e6cf51fcb30aba50f73b  arms/r1-board/arm-env.json
+54f6fa468a16e99ba0f03d21f226cb78  arms/r1-board/phi4-mini.json
+b6ec9b131a230b3571adb247e0c0696d  arms/r1-candidate-off/arm-env.json
+b997e4fcd4a507c9ae2d74802d123166  arms/r1-candidate-off/phi4-mini.json
+83f5e578e9850ba13cc725d541b29b78  arms/r1-candidate-on/arm-env.json
+0347c8ee6311ab20f71c18650d00c414  arms/r1-candidate-on/phi4-mini.json
+63c8c12b1184e6cf51fcb30aba50f73b  arms/r2-board/arm-env.json
+673fb3e654d8240b3a71d5a721e8605b  arms/r2-board/phi4-mini.json
+b6ec9b131a230b3571adb247e0c0696d  arms/r2-candidate-off/arm-env.json
+6203802d169045ec1a8cec03305a9ef7  arms/r2-candidate-off/phi4-mini.json
+83f5e578e9850ba13cc725d541b29b78  arms/r2-candidate-on/arm-env.json
+74596b2b89252eb0847e997f61f84748  arms/r2-candidate-on/phi4-mini.json
+16bad5f83e73f3af87f3e38034852978  base-presence.json
+635b33a336556f42075b5369bc323210  bitwise-gate.json
+2d709a592d79b2424a7528cba2227d0a  build-gates.json
+8711f0ed9115d42c5bf43296310efac8  build.env
+f6ec77d60fb0804fda7227d8bcdf0835  build.log
+3acdde7a69cfdc1275d608fb3c0dcad6  configure.log
+7d1aaa8780668798616eaafbbbcfe5c3  driver.log
+e99a9a487cf954773660d15fb29e2323  line-wrap.json
+02d14227dc5339d9edbab8345f9824cd  path-scan.json
+1a33733d498540b21519d18140814d4b  session.env
+2454aa4d350841dafac781a9b4168b88  sweep-analysis.json
+10aba9369311c0d926f0214606cad97e  sweep-board.log
+03a6413a8212611b48efc3ac2a8ac9e4  sweep-candidate.log
+e09fc0fa53658db888132ac7c357af47  sweep-compare.log
+67c71b5bc912ac0638c673725eda0311  terminal.md
