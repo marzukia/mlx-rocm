@@ -34,6 +34,7 @@ struct FAWmmaParams {
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  int r159; // 1 selects the register-resident rescale and halved staging path
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
@@ -110,7 +111,7 @@ template <
     int BLOCK_M = 64,
     int BLOCK_N = 64,
     int BLOCK_DW = 128>
-__global__ void __launch_bounds__(256)
+__global__ void __launch_bounds__(128, 4)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
         const T* __restrict__ K,
@@ -410,7 +411,18 @@ __global__ void __launch_bounds__(256)
     // memory. R142 keeps the requested batch and grows the re-tile launch
     // window so the complete two-wave staging fits after KV_sh. The
     // per-element scale is unchanged (bit-exact).
-    if (do_rescale) {
+    if (do_rescale && params.r159) {
+      // R159: scale each accumulator element in its register fragment. The
+      // lane/element mapping is the banked R136 mapping; multiplication order
+      // per element is unchanged and no O accumulator tile enters LDS.
+      for (int d = 0; d < D_TILES; d++) {
+        for (int e = 0; e < o_acc[d].num_elements; e++) {
+          const int local_row = (lane < 16) ? e : 8 + e;
+          o_acc[d].x[e] *= scale_reg[local_row];
+        }
+      }
+    }
+    if (do_rescale && !params.r159) {
       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
@@ -677,9 +689,12 @@ void sdpa_flash_wmma(
   constexpr int WT = 16;
   const char* retile_env = std::getenv("MLX_ROCM_RETILE_ATTENTION");
   const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
+  const char* r159_env = std::getenv("MLX_ROCM_R159");
+  const bool r159 = !retile && r159_env && r159_env[0] == '1' && r159_env[1] == '\0';
+  p.r159 = r159 ? 1 : 0;
   const int grid_bm = retile ? 32 : BM;
   const int grid_bn = retile ? 32 : BN;
-  const int dw_max = retile ? 64 : 128;
+  const int dw_max = retile ? 64 : (r159 ? 64 : 128);
   dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
@@ -688,20 +703,19 @@ void sdpa_flash_wmma(
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
-                    : sdpa_flash_wmma_smem(D);
+                    : sdpa_flash_wmma_smem(D, BM, BN, dw_max);
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : grid_bn;
   const int kv_pad = retile ? DW + 4 : DW;
   const int rescale_tile_f32 = WT * (WT + 4);
   const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
-  const int rescale_requested_batch = (D <= 64) ? 2 : 4;
-  const int rescale_kv_only_max_batch =
-      rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float));
-  const int rescale_staging_bytes =
-      2 * rescale_requested_batch * rescale_tile_f32 * (int)sizeof(float);
-  const int rescale_rounds =
-      ((D + WT - 1) / WT + rescale_requested_batch - 1) /
-      rescale_requested_batch;
+  const int rescale_requested_batch = r159 ? 0 : ((D <= 64) ? 2 : 4);
+  const int rescale_kv_only_max_batch = rescale_requested_batch ?
+      rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float)) : 0;
+  const int rescale_staging_bytes = rescale_requested_batch ?
+      2 * rescale_requested_batch * rescale_tile_f32 * (int)sizeof(float) : 0;
+  const int rescale_rounds = rescale_requested_batch ?
+      ((D + WT - 1) / WT + rescale_requested_batch - 1) / rescale_requested_batch : 0;
   static bool rescale_batch_printed[2][3] = {};
   const int rescale_arm = retile ? 1 : 0;
   const int rescale_dim_index = D <= 64 ? 0 : (D <= 128 ? 1 : 2);
