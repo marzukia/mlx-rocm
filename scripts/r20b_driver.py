@@ -170,6 +170,7 @@ class R20b:
         self.completed_phases = []
         self.lock_fd = None
         self.failed = 0
+        self.active_phase = None
 
     def log(self, message):
         line = f"{message}"
@@ -672,6 +673,7 @@ class R20b:
     def run_wall(self, split):
         phase = self.root / f"wall-split{split}"
         phase.mkdir(parents=True, exist_ok=True)
+        self.active_phase = f"wall-split{split}"
         self.log(f"R20B-PHASE-START phase=wall-split{split} status={STATUS}")
         self.write_env_pair(phase, split, "R20B_WALL", 10)
         for label, flag in (
@@ -709,6 +711,7 @@ class R20b:
             )
         self.analyze_wall(phase, split)
         self.log(f"R20B-PHASE-DONE phase=wall-split{split} status={STATUS}")
+        self.active_phase = None
         self.completed_phases.append(f"wall-split{split}")
         self.write_session()
 
@@ -769,6 +772,7 @@ class R20b:
             raise WindowUnequal(f"profile window unequal: {differences}")
 
     def run_profile(self, split):
+        self.active_phase = f"profile-split{split}"
         self.log(f"R20B-PHASE-START phase=profile-split{split} status={STATUS}")
         for attempt in (1, 2):
             phase = self.root / f"profile-split{split}-attempt{attempt}"
@@ -835,6 +839,7 @@ class R20b:
             self.log(f"R20B-PHASE-DONE phase=profile-split{split} status={STATUS}")
             self.completed_phases.append(f"profile-split{split}")
             self.write_session()
+            self.active_phase = None
             self.log(f"R20B-PROFILE-ANALYSIS split={split} status={STATUS}")
             return
         raise HardFailure(f"profile attempts exhausted for split={split}")
@@ -948,6 +953,7 @@ class R20b:
     def run_contingency(self):
         phase = self.root / "split4-contingency"
         phase.mkdir(parents=True, exist_ok=True)
+        self.active_phase = "split4-contingency"
         self.log(f"R20B-PHASE-START phase=split4-contingency status={STATUS}")
         self.write_env_pair(phase, 4, "R20B_CONTINGENCY", 2)
         for label, split, control in (
@@ -967,6 +973,7 @@ class R20b:
             )
         self.analyze_contingency(phase)
         self.log(f"R20B-PHASE-DONE phase=split4-contingency status={STATUS}")
+        self.active_phase = None
         self.completed_phases.append("split4-contingency")
         self.write_session()
 
@@ -1040,17 +1047,26 @@ def main():
         rc = 3
         driver.failed = 1
         driver.log(f"R20B-CAP-STOP {exc}")
+        driver.log(
+            f"R20B-PHASE-ABORT phase={driver.active_phase or 'sequence'} reason={exc} status={STATUS}"
+        )
         driver.terminal(rc)
     except HardFailure as exc:
         rc = 1
         driver.failed = 1
         driver.log(f"R20B-HARD-STOP {exc}")
+        driver.log(
+            f"R20B-PHASE-ABORT phase={driver.active_phase or 'sequence'} reason={exc} status={STATUS}"
+        )
         driver.terminal(rc)
     except Exception as exc:
         rc = 1
         driver.failed = 1
         traceback.print_exc()
         driver.log(f"R20B-ERROR {type(exc).__name__}: {exc}")
+        driver.log(
+            f"R20B-PHASE-ABORT phase={driver.active_phase or 'sequence'} reason={exc} status={STATUS}"
+        )
         driver.terminal(rc)
     finally:
         driver.write_session(rc)

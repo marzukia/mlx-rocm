@@ -1,0 +1,193 @@
+{
+  "gaps": {
+    "kernel_ms": 44.18349339999999,
+    "nonkernel_ms": 13.567605247713672,
+    "trace_rows_mean": 735.2,
+    "trace_rows_range": [
+      732,
+      739
+    ],
+    "wall_ms": 57.75109864771366
+  },
+  "ours": {
+    "class_launches_mean": {
+      "attention": 95,
+      "dense_gemm": 125,
+      "dequant": 3,
+      "matvec": 256,
+      "other": 1411.2
+    },
+    "kernel_ms_mean": 130.7236714,
+    "nonkernel_ms_mean": 19.895890151138758,
+    "source": "evidence/p13-1218/r6-steady/analysis.json",
+    "steady_reps": 5,
+    "trace_rows": [
+      1887,
+      1888,
+      1894,
+      1888,
+      1894
+    ],
+    "trace_rows_mean": 1890.2,
+    "trace_rows_median": 1888,
+    "wall_ms_mean": 150.61956155113876
+  },
+  "r20b_profile_counts": {
+    "split2-candidate": {
+      "kernel_classes": {
+        "attention": {
+          "duration_ms": 29.201978999999987,
+          "launches": 126
+        },
+        "dense_gemm": {
+          "duration_ms": 68.22675799999999,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.033561,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.152062999999998,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.143212999999978,
+          "launches": 1421
+        }
+      },
+      "source": "evidence/p13-1218/r20b-card/profile-split2-attempt2/results/analysis-candidate.json",
+      "total_kernel_ms": 132.757574,
+      "trace_rows": 1931,
+      "wall_ms": 202.35232985578477
+    },
+    "split2-control": {
+      "kernel_classes": {
+        "attention": {
+          "duration_ms": 27.988125999999987,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 67.90006300000002,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.034,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.150400000000003,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.238349999999958,
+          "launches": 1419
+        }
+      },
+      "source": "evidence/p13-1218/r20b-card/profile-split2-attempt2/results/analysis-control.json",
+      "total_kernel_ms": 131.310939,
+      "trace_rows": 1898,
+      "wall_ms": 194.4230159278959
+    },
+    "split4-candidate": {
+      "kernel_classes": {
+        "attention": {
+          "duration_ms": 29.518956000000006,
+          "launches": 126
+        },
+        "dense_gemm": {
+          "duration_ms": 68.54698800000001,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.033281000000000005,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.146879000000004,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.201590999999965,
+          "launches": 1421
+        }
+      },
+      "source": "evidence/p13-1218/r20b-card/profile-split4-attempt1/results/analysis-candidate.json",
+      "total_kernel_ms": 133.447695,
+      "trace_rows": 1931,
+      "wall_ms": 196.46105519495904
+    },
+    "split4-control": {
+      "kernel_classes": {
+        "attention": {
+          "duration_ms": 28.160298,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 73.99187099999996,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.033280000000000004,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.075313,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.282005000000012,
+          "launches": 1421
+        }
+      },
+      "source": "evidence/p13-1218/r20b-card/profile-split4-attempt1/results/analysis-control.json",
+      "total_kernel_ms": 137.542767,
+      "trace_rows": 1900,
+      "wall_ms": 210.76017105951905
+    }
+  },
+  "record_head": "a1aab33295f9689002fe5650cadca122d2b2820e",
+  "reference": {
+    "arm": "profiled-a",
+    "class_rollup": [
+      {
+        "class": "matrix",
+        "kernel_ms_per_pass": 62.095885000000024,
+        "launches_per_pass": 255,
+        "wall_ms_per_pass": 92.8684629034251
+      },
+      {
+        "class": "attention",
+        "kernel_ms_per_pass": 9.428890000000003,
+        "launches_per_pass": 64,
+        "wall_ms_per_pass": 92.8684629034251
+      },
+      {
+        "class": "other",
+        "kernel_ms_per_pass": 15.015190999999987,
+        "launches_per_pass": 836,
+        "wall_ms_per_pass": 92.8684629034251
+      },
+      {
+        "class": "total",
+        "kernel_ms_per_pass": 86.54017800000001,
+        "launches_per_pass": 1155,
+        "wall_ms_per_pass": 92.8684629034251
+      }
+    ],
+    "kernel_ms": 86.54017800000001,
+    "launches_per_pass": 1155,
+    "nonkernel_ms": 6.328284903425086,
+    "source": "evidence/p13-1218/r146-reference/analysis.json",
+    "wall_ms": 92.8684629034251
+  },
+  "ruler": {
+    "decode_floor_us_per_call": 11.77,
+    "prefill_floor_status": "NOT_MEASURED_IN_RECORD",
+    "proposal": "Measure host dispatch intervals at the phi4 prefill shape for 1-2 minutes of card before choosing a lever.",
+    "r17_approximate_excess_operations": 731,
+    "r17_decode_price_ms": 8.60387
+  },
+  "source_head": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; AWAIT_CLOUDY_RULING"
+}
