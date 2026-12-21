@@ -495,6 +495,17 @@ __global__ void __launch_bounds__(256)
         __threadfence();
         rocwmma::synchronize_workgroup();
 
+        if (params.pmode == 5 && tid == 0) {
+          const int k_iteration = k_start / BLOCK_N;
+          for (int row = 0; row < 4; row++) {
+            for (int col = 0; col < 16; col++) {
+              printf("R136-V y=%d h=%d kv_h=%d k=%d k_start=%d dc=%d d0=%d row=%d col=%d value=%.9g\n",
+                     blockIdx.y, bid_h, bid_kv_h, k_iteration, k_start, dc, d0,
+                     row, col, static_cast<float>(V_sh[row * KV_PAD + col]));
+            }
+          }
+        }
+
         for (int dl = 0; dl < DW_TILES; dl++) {
           const int dglobal = dc * DW_TILES + dl;
           if (dglobal >= D_TILES)
@@ -516,7 +527,8 @@ __global__ void __launch_bounds__(256)
     pbegin();
     __syncthreads();
     pend(7);
-    if (params.recursion_debug != nullptr && blockIdx.x == 0 && blockIdx.z == 0) {
+    if (params.recursion_debug != nullptr && params.pmode == 4 &&
+        blockIdx.x == 0 && blockIdx.z == 0) {
       const int k_iteration = k_start / BLOCK_N;
       constexpr int OT_PAD = WT + 4;
       for (int d = 0; d < D_TILES; d++) {
@@ -541,6 +553,44 @@ __global__ void __launch_bounds__(256)
               printf("R134-DUMP y=%d k=%d wave=%d row=%d d=%d col=%d max=%.9g sum=%.9g scale=%.9g value=%.9g\n",
                      blockIdx.y, k_iteration, wave, wave * WT + lane, d, column,
                      m_reg, l_reg, scale_reg, debug_tile[lane * OT_PAD + c]);
+            }
+          }
+        }
+      }
+    }
+    if (params.pmode == 5 && blockIdx.x == 0 && blockIdx.y == 0 && blockIdx.z == 0) {
+      const int k_iteration = k_start / BLOCK_N;
+      if (wave < 2) {
+        for (int d = 0; d < D_TILES; d++) {
+          for (int e = 0; e < o_acc[d].num_elements; e++) {
+            printf("R136-ACC y=%d h=%d k=%d k_start=%d wave=%d lane=%d d=%d e=%d value=%.9g\n",
+                   blockIdx.y, bid_h, k_iteration, k_start, wave, lane, d, e,
+                   o_acc[d].x[e]);
+          }
+        }
+      }
+      constexpr int OT_PAD = WT + 4;
+      for (int d = 0; d < D_TILES; d++) {
+        const size_t debug_index =
+            ((static_cast<size_t>(blockIdx.y) * params.debug_k_blocks + k_iteration) * 2 + wave) *
+                D_TILES + d;
+        float* debug_tile = params.recursion_debug + debug_index * (WT * OT_PAD);
+        rocwmma::store_matrix_sync(
+            debug_tile, o_acc[d], OT_PAD, rocwmma::mem_row_major);
+      }
+      __threadfence();
+      rocwmma::synchronize_workgroup();
+      if (lane == 0) {
+        for (int d = 0; d < D_TILES; d++) {
+          const size_t debug_index =
+              ((static_cast<size_t>(blockIdx.y) * params.debug_k_blocks + k_iteration) * 2 + wave) *
+                  D_TILES + d;
+          const float* debug_tile = params.recursion_debug + debug_index * (WT * OT_PAD);
+          for (int row = 0; row < 4; row++) {
+            for (int col = 0; col < D; col++) {
+              printf("R136-TILE y=%d h=%d k=%d k_start=%d wave=%d row=%d d=%d col=%d value=%.9g\n",
+                     blockIdx.y, bid_h, k_iteration, k_start, wave, wave * WT + row, d, col,
+                     debug_tile[row * OT_PAD + col]);
             }
           }
         }
@@ -682,7 +732,10 @@ void sdpa_flash_wmma(
   constexpr int WT = 16;
   const char* retile_env = std::getenv("MLX_ROCM_RETILE_ATTENTION");
   const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
-  const bool recursion_debug_enabled = retile && std::getenv("MLX_ROCM_FA_RECURSION_DEBUG") != nullptr;
+  const bool operand_debug_enabled =
+      retile && std::getenv("MLX_ROCM_FA_OPERAND_DEBUG") != nullptr;
+  const bool recursion_debug_enabled = retile &&
+      (std::getenv("MLX_ROCM_FA_RECURSION_DEBUG") != nullptr || operand_debug_enabled);
   const int grid_bm = retile ? 32 : BM;
   const int grid_bn = retile ? 32 : BN;
   const int dw_max = retile ? 64 : 128;
@@ -742,7 +795,7 @@ void sdpa_flash_wmma(
     enc.add_temporary(recursion_debug);
     p.recursion_debug = gpu_ptr<float>(recursion_debug);
     p.debug_k_blocks = debug_k_blocks;
-    p.pmode = 4;
+    p.pmode = operand_debug_enabled ? 5 : 4;
   }
 
   auto print_occupancy = [&](const void* kernel, int block_size, uint32_t dynamic_smem) {
