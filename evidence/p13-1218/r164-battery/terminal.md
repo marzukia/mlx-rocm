@@ -37,3 +37,4 @@ RETRY_ROUTES llama32-3b: 0:0/191/0:PATH_COLD,1:191/0/0:CACHE_ACTIVE,2:191/0/0:CA
 RETRY_MALLOC llama32-3b: ['[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=13392373344']; ERRORS=NONE
 RETRY_ATTEMPT2_ERRORS: ['LLVM ERROR: IO failure on output stream: Disk quota exceeded']
 RECORD: one result file per run is preserved under main/results and llama32-attempt3; MANIFEST.md covers the bank.
+RULING: Cloudy reclassified R164 as the flag-off baseline on wheel 3c4975f2878b4c9d4e5cfd0b78f4a7b8 because MLX_ROCM_R159 was at its default 0; the candidate-path board remains unmeasured except for the separately labelled phi4 and cross-build llama32 rows.
