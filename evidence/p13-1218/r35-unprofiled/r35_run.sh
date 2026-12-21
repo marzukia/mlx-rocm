@@ -24,7 +24,7 @@ printf 'R35-ARM-START epoch=%s iso=%s cap_s=120 wheel_md5=%s\n' "$start" "$(date
 (
   cd "$R35_REPO" || exit 1
   "${CMD[@]}"
-) >"$OUT/logs/arm.log" 2>&1
+) >"$OUT/logs/arm.log" 2>"$OUT/logs/arm.stderr.log"
 arm_rc=$?
 done=$(date +%s)
 elapsed=$((done-start))

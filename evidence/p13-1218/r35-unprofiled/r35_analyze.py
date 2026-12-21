@@ -1,18 +1,169 @@
 #!/usr/bin/env python3
-"""Validate and summarize the R35 unprofiled in-model arm."""
+"""Validate and summarize the R35 unprofiled in-model arm.
+
+The arm log can interleave stdout diagnostics with FAPHASE printf output.  The
+analyzer keeps the physical-line census, recovers shape labels only when the
+adjacent rows agree, and publishes partial-rep shares without hiding a failed
+self-gate.  FA_PROFILE shares are rankings, not wall prices.
+"""
 
 import json
 import re
 import statistics
 import sys
+from collections import defaultdict
 from pathlib import Path
 
-NAMES = ["Q+K stage", "S GEMM", "S store + flush", "softmax", "rescale", "P convert", "V stage", "O GEMM", "block sync", "finalize"]
+NAMES = [
+    "Q+K stage", "S GEMM", "S store + flush", "softmax", "rescale",
+    "P convert", "V stage", "O GEMM", "block sync", "finalize",
+]
 FBANK = [0.05, 21.26, 2.82, 20.05, 10.77, 9.55, 30.52, 0.42, 0.00, 4.56]
 ROWS_PER_LAUNCH = 128
 EXPECTED_FUSED = 31
 EXPECTED_DECODE = 64
 EXPECTED_LOGSUMEXP = 2
+NUMBER = re.compile(r"[-+]?(?:\d+\.\d+|\d+)(?:[eE][-+]?\d+)?")
+SHAPE = re.compile(r"FAPHASE D=(\d+) qL=(\d+) kL=(\d+):\s*(.*)$")
+DIAGNOSTIC_MARKERS = (
+    "[gemm-decide]", "[gemm-pipe]", "[wmma-layout]",
+    "[rescale-batch]", "[pin-debug]",
+)
+
+
+def parse_values(text):
+    # A concurrent diagnostic can be inserted before the remaining FAPHASE
+    # values.  Do not consume its M/N/K/dt/batch numbers as phase values.
+    for marker in DIAGNOSTIC_MARKERS:
+        text = text.split(marker, 1)[0]
+    values = [float(value) for value in NUMBER.findall(text)]
+    return values if len(values) == 10 else None
+
+
+def read_records(lines):
+    records = []
+    current_rep = None
+    for line_number, line in enumerate(lines, 1):
+        start = re.match(r"^R35-REP-START rep=(\d+)$", line)
+        if start:
+            current_rep = int(start.group(1))
+            continue
+        if re.match(r"^R35-REP-END rep=\d+", line):
+            current_rep = None
+            continue
+        if "FAPHASE" not in line:
+            continue
+        match = SHAPE.search(line)
+        shape = tuple(int(value) for value in match.group(1, 2, 3)) if match else None
+        values = parse_values(match.group(4)) if match else None
+        records.append({
+            "line": line_number,
+            "rep": current_rep,
+            "shape": shape,
+            "explicit_shape": shape,
+            "values": values,
+            "shape_inferred": False,
+        })
+
+    # Some physical lines contain only a fragment of a shape because another
+    # printf interleaved.  Infer only when the nearest known shapes on both
+    # sides agree; otherwise retain UNCLASSIFIED.
+    for index, record in enumerate(records):
+        if record["shape"] is not None:
+            continue
+        previous = next(
+            (records[i]["shape"] for i in range(index - 1, -1, -1)
+             if records[i]["shape"] is not None),
+            None,
+        )
+        following = next(
+            (records[i]["shape"] for i in range(index + 1, len(records))
+             if records[i]["shape"] is not None),
+            None,
+        )
+        if previous is not None and previous == following:
+            record["shape"] = previous
+            record["shape_inferred"] = True
+    return records
+
+
+def shape_name(shape):
+    if shape is None:
+        return "UNCLASSIFIED"
+    return "D=%d/qL=%d/kL=%d" % shape
+
+
+def shape_census(records, use_inferred=True):
+    census = defaultdict(lambda: {"faphase_rows": 0, "parseable_rows": 0, "shape_inferred_rows": 0})
+    for record in records:
+        shape = record["shape"] if use_inferred else record["explicit_shape"]
+        key = shape_name(shape)
+        entry = census[key]
+        entry["faphase_rows"] += 1
+        entry["parseable_rows"] += int(record["values"] is not None)
+        entry["shape_inferred_rows"] += int(bool(record["shape_inferred"]))
+    result = []
+    for key in sorted(census):
+        entry = census[key]
+        entry["shape"] = key
+        entry["launch_groups"] = entry["faphase_rows"] // ROWS_PER_LAUNCH
+        entry["partial_group_rows"] = entry["faphase_rows"] % ROWS_PER_LAUNCH
+        result.append(entry)
+    return result
+
+
+def shares(values):
+    total = sum(values)
+    if total <= 0:
+        return None
+    return [100.0 * value / total for value in values]
+
+
+def median_shares(rows):
+    if not rows:
+        return None
+    return {
+        name: statistics.median(row[index] for row in rows)
+        for index, name in enumerate(NAMES)
+    }
+
+
+def summarize_shape(rows, record):
+    rows = sorted(rows, key=lambda row: row["line"])
+    final_records = [rows[index + ROWS_PER_LAUNCH - 1]
+                     for index in range(0, len(rows) - ROWS_PER_LAUNCH + 1, ROWS_PER_LAUNCH)]
+    final_values = [row["values"] for row in final_records if row["values"] is not None]
+    share_rows = [shares(values) for values in final_values]
+    share_rows = [row for row in share_rows if row is not None]
+    basis = "last physical row of each complete 128-row launch group"
+    if not share_rows:
+        share_rows = [shares(row["values"]) for row in rows if row["values"] is not None]
+        share_rows = [row for row in share_rows if row is not None]
+        basis = "all parseable rows; no complete final row was parseable"
+    parse_failures = sum(row["values"] is None for row in rows)
+    nonzero = [row["line"] for row in rows if row["values"] is not None and row["values"][8] != 0.0]
+    return {
+        "shape": shape_name(rows[0]["shape"]),
+        "faphase_rows": len(rows),
+        "rows_counted_per_launch": ROWS_PER_LAUNCH,
+        "parseable_rows": sum(row["values"] is not None for row in rows),
+        "parse_failures": parse_failures,
+        "shape_inferred_rows": sum(row["shape_inferred"] for row in rows),
+        "launch_groups": len(rows) // ROWS_PER_LAUNCH,
+        "partial_group_rows": len(rows) % ROWS_PER_LAUNCH,
+        "fused_launch_count": len(rows) // ROWS_PER_LAUNCH,
+        "decode_path_launch_count": EXPECTED_DECODE,
+        "decode_path_count_provenance": "banked R6 route; R23 counter is residual-only",
+        "logsumexp_launch_count": EXPECTED_LOGSUMEXP,
+        "logsumexp_count_provenance": "banked R6 route; R35 has no profiler",
+        "share_row_basis": basis,
+        "share_rows_used": len(share_rows),
+        "median_column_shares_percent": median_shares(share_rows),
+        "nonzero_parseable_rows": nonzero,
+        "wall_ms": record.get("wall_ms"),
+        "gate": record.get("gate"),
+        "final_launch_rows": [row["values"] for row in final_records if row["values"] is not None],
+    }
 
 
 def main():
@@ -20,122 +171,117 @@ def main():
         raise SystemExit("usage: r35_analyze.py SESSION_DIR")
     root = Path(sys.argv[1])
     lines = (root / "logs/arm.log").read_text(errors="replace").splitlines()
-    rep_rows = {0: [], 1: [], 2: []}
-    all_rows = []
-    current = None
-    for line in lines:
-        start = re.match(r"^R35-REP-START rep=(\d+)$", line)
-        if start:
-            current = int(start.group(1))
-            continue
-        if re.match(r"^R35-REP-END rep=\d+", line):
-            current = None
-            continue
-        if not line.startswith("FAPHASE "):
-            continue
-        match = re.match(r"^FAPHASE D=(\d+) qL=(\d+) kL=(\d+):\s*(.*)$", line)
-        if not match:
-            raise RuntimeError(f"parse failure: {line}")
-        values = [float(value) for value in match.group(4).split()]
-        if len(values) != 10:
-            raise RuntimeError(f"expected 10 columns: {line}")
-        all_rows.append(values)
-        if current is not None:
-            rep_rows[current].append(values)
-    canary_pass = bool(all_rows) and all(row[8] == 0.0 for row in all_rows)
-    records = {}
-    metadata = []
-    structure_pass = canary_pass
+    records = read_records(lines)
+    parseable = [row for row in records if row["values"] is not None]
+    nonzero = [row["line"] for row in parseable if row["values"][8] != 0.0]
+    canary_pass = bool(records) and len(parseable) == len(records) and not nonzero
+
+    result_records = {}
     for rep in range(3):
         path = root / f"raw/rep-{rep}/result.json"
-        if not path.exists():
-            structure_pass = False
-            continue
-        record = json.loads(path.read_text())
-        records[rep] = record
-        rows = rep_rows[rep]
-        if len(rows) % ROWS_PER_LAUNCH:
-            structure_pass = False
-        final_rows = [rows[index * ROWS_PER_LAUNCH + ROWS_PER_LAUNCH - 1] for index in range(len(rows) // ROWS_PER_LAUNCH)]
-        fused = len(final_rows)
-        r23_launch = int(record.get("r23", {}).get("launch_count", 0))
-        decode = r23_launch - fused
-        row_meta = {
+        if path.exists():
+            result_records[rep] = json.loads(path.read_text())
+
+    per_rep = []
+    for rep, record in sorted(result_records.items()):
+        rep_rows = [row for row in records if row["rep"] == rep]
+        by_shape = defaultdict(list)
+        for row in rep_rows:
+            by_shape[row["shape"]].append(row)
+        shape_summaries = [summarize_shape(rows, record)
+                           for _, rows in sorted(by_shape.items(), key=lambda item: shape_name(item[0]))]
+        per_rep.append({
             "rep": rep,
-            "faphase_rows": len(rows),
-            "rows_counted_per_launch": ROWS_PER_LAUNCH,
-            "fused_launch_count": fused,
-            "r23_launch_count": r23_launch,
-            "decode_path_launch_count_derived": decode,
-            "logsumexp_launch_count_source": EXPECTED_LOGSUMEXP,
-            "logsumexp_count_provenance": "banked R6 route; R35 has no profiler",
-            "m_chunks": record.get("m_chunks"),
+            "record_present": True,
             "wall_ms": record.get("wall_ms"),
             "gate": record.get("gate"),
-            "shape": record.get("shape"),
-        }
-        metadata.append(row_meta)
-        if fused != EXPECTED_FUSED or decode != EXPECTED_DECODE or not record.get("gate", {}).get("pass"):
-            structure_pass = False
-        row_meta["final_launch_rows"] = final_rows
-    (root / "results").mkdir(parents=True, exist_ok=True)
-    (root / "results/pass-metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
-    if not structure_pass or len(records) != 3:
-        failure = {"status": "R35_GATE_FAIL", "canary_pass": canary_pass, "structure_pass": structure_pass, "records_present": sorted(records), "pass_metadata": metadata, "shares_banked": False}
-        (root / "results/phase-summary.json").write_text(json.dumps(failure, indent=2, sort_keys=True) + "\n")
-        print("R35-GATE-FAIL", json.dumps(failure, sort_keys=True))
-        return 2
-    final_rows = [row for rep in range(3) for row in metadata[rep]["final_launch_rows"]]
+            "r23_residual_launch_count": record.get("r23", {}).get("launch_count", 0),
+            "shape_classes": shape_summaries,
+        })
 
-    def shares(row):
-        total = sum(row)
-        return [100 * value / total for value in row] if total else [0.0] * 10
-
-    final_shares = [shares(row) for row in final_rows]
-    median_columns = [statistics.median(row[index] for row in final_shares) for index in range(10)]
-    per_rep = []
+    complete_arm = len(result_records) == 3
+    arm_gate_pass = bool(result_records) and all(
+        record.get("gate", {}).get("pass") is True for record in result_records.values()
+    )
+    structure_pass = canary_pass and complete_arm and arm_gate_pass
     for rep in range(3):
-        group = [shares(row) for row in metadata[rep]["final_launch_rows"]]
-        per_rep.append({"rep": rep, "median_column_shares_percent": [statistics.median(row[index] for row in group) for index in range(10)]})
-    classes = {"QK_pipeline": [1, 3, 4, 5], "PV_accumulation": [6, 7], "staging_finalize": [0, 2, 8, 9]}
-    class_medians = {name: statistics.median(sum(row[index] for index in indices) for row in final_shares) for name, indices in classes.items()}
-    movements = [median_columns[index] - bank for index, bank in enumerate(FBANK)]
-    named = [{"column": index, "phase": NAMES[index], "movement_points": movements[index]} for index in range(10) if abs(movements[index]) > 10]
-    single = [{"column": index, "phase": NAMES[index], "share_percent": median_columns[index]} for index in range(10) if median_columns[index] >= 40]
-    class_targets = [{"class": name, "share_percent": value} for name, value in class_medians.items() if value >= 40]
-    target = "QK_PIPELINE" if not single and not class_targets else (single[0]["phase"] if single else class_targets[0]["class"])
-    arm_env = (root / "results/arm.env").read_text()
-    driver_lines = (root / "logs/driver.log").read_text(errors="replace").splitlines()
-    resolved = next((line for line in driver_lines if line.startswith("R35-RESOLVED COMMAND ")), "")
+        rep_summary = next((item for item in per_rep if item["rep"] == rep), None)
+        if rep_summary is None or not rep_summary["shape_classes"]:
+            structure_pass = False
+            continue
+        for shape in rep_summary["shape_classes"]:
+            if shape["fused_launch_count"] != EXPECTED_FUSED or not shape["gate"].get("pass"):
+                structure_pass = False
+
+    gate_status = "R35_GATE_PASS" if complete_arm and arm_gate_pass and structure_pass else "R35_GATE_FAIL"
     summary = {
-        "status": "R35_UNPROFILED_IN_MODEL_SUMMARY",
-        "scope": {"aggregation": "aggregate across workgroups", "cycles": "cycles_not_wall", "share_rows": "last FAPHASE row per 128-row launch group", "profiler": "absent", "shape": "GRADED_IN_MODEL_CAUSAL"},
-        "canary": {"absolute_column": 136, "all_rows_zero": canary_pass, "faphase_rows_checked": len(all_rows)},
-        "wheel_pin_status": "SELF_ADMISSION_PASS",
-        "resolved_command": resolved,
-        "rocprofv3_absent": "rocprofv3" not in resolved,
-        "arm_elapsed": arm_env,
-        "pass_metadata": metadata,
-        "median_column_shares_percent": dict(zip(NAMES, median_columns)),
-        "per_rep_median_column_shares_percent": per_rep,
-        "class_median_shares_percent": class_medians,
-        "fbank_comparison": {"bank": "evidence/fbank-1218/report.md", "bank_columns_percent": FBANK, "movement_points": movements, "named_findings_over_10_points": named},
-        "single_column_at_or_above_40_percent": single,
-        "classes_at_or_above_40_percent": class_targets,
-        "target": target,
-        "price_basis_ms": "18.057157-19.055149",
-        "price_status": "TARGET_ONLY_NO_SAVING_FROM_CYCLES",
+        "status": "INSTRUMENT_INFLATED_STATE",
+        "gate_status": gate_status,
+        "phase_mix_status": "RANKING_ONLY_NOT_PRICE",
+        "n": len(result_records),
+        "n_reps_with_records": len(result_records),
+        "n_reps_with_parseable_rows": sum(
+            any(shape["median_column_shares_percent"] for shape in rep["shape_classes"])
+            for rep in per_rep
+        ),
+        "records_present": sorted(result_records),
+        "scope": {
+            "aggregation": "aggregate across workgroups",
+            "cycles": "cycles_not_wall",
+            "profiler": "absent",
+            "shape": "GRADED_IN_MODEL_CAUSAL",
+            "physical_line_census": "each line containing FAPHASE is one census record",
+            "shape_inference": "nearest known shapes on both sides agree; raw explicit census retained separately",
+        },
+        "canary": {
+            "absolute_column": 136,
+            "all_rows_zero": canary_pass,
+            "parseable_rows_all_zero": not nonzero,
+            "verification": "COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED",
+            "faphase_rows_checked": len(records),
+            "parse_failures": len(records) - len(parseable),
+            "parseable_rows": len(parseable),
+            "nonzero_parseable_rows": nonzero,
+        },
+        "raw_explicit_shape_census": shape_census(records, use_inferred=False),
+        "shape_census": shape_census(records, use_inferred=True),
+        "pass_metadata": per_rep,
+        "price_basis_ms": "27.502-28.500 graded attention class; context only",
+        "price_status": "NOT_PRICED; FA_PROFILE shares are a ranking, never a wall price",
     }
-    (root / "results/phase-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    for row in metadata:
-        printable = {key: value for key, value in row.items() if key != "final_launch_rows"}
-        print("R35-PASS-META", json.dumps(printable, sort_keys=True))
+    results = root / "results"
+    results.mkdir(parents=True, exist_ok=True)
+    (results / "phase-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    (results / "pass-metadata.json").write_text(json.dumps(per_rep, indent=2, sort_keys=True) + "\n")
+
+    arm_env = root / "results/arm.env"
+    if arm_env.exists():
+        summary["arm_env"] = arm_env.read_text()
+    driver = root / "logs/driver.log"
+    if driver.exists():
+        driver_lines = driver.read_text(errors="replace").splitlines()
+        resolved = next((line for line in driver_lines if line.startswith("R35-RESOLVED COMMAND ")), "")
+        summary["resolved_command"] = resolved
+        summary["rocprofv3_absent"] = "rocprofv3" not in resolved
+        (results / "phase-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+
+    print("R35-STATUS", json.dumps({
+        "status": summary["status"], "gate_status": gate_status,
+        "n": summary["n"], "phase_mix_status": summary["phase_mix_status"],
+    }, sort_keys=True))
     print("R35-CANARY", json.dumps(summary["canary"], sort_keys=True))
-    print("R35-CLASS-MEDIAN-SHARES", json.dumps(class_medians, sort_keys=True))
-    print("R35-NAMED-FINDINGS", json.dumps(named, sort_keys=True))
-    print("R35-TARGET", target)
-    print("R35-WHEEL-PIN-STATUS", summary["wheel_pin_status"])
-    return 0
+    print("R35-SHAPE-CENSUS", json.dumps(summary["shape_census"], sort_keys=True))
+    for rep in per_rep:
+        for shape in rep["shape_classes"]:
+            printable = {key: value for key, value in shape.items() if key != "final_launch_rows"}
+            printable["rep"] = rep["rep"]
+            print("R35-SHAPE-SHARES", json.dumps(printable, sort_keys=True))
+    print("R35-GATE", json.dumps({
+        "status": gate_status, "complete_arm": complete_arm,
+        "arm_gate_pass": arm_gate_pass, "structure_pass": structure_pass,
+        "records_present": sorted(result_records),
+    }, sort_keys=True))
+    return 0 if gate_status == "R35_GATE_PASS" and structure_pass else 2
 
 
 if __name__ == "__main__":
