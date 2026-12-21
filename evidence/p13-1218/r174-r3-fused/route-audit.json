@@ -1,0 +1,131 @@
+{
+  "arms": {
+    "candidate": {
+      "kernels": {
+        "affine_dequantize_packed_kernel": {
+          "duration_ms": 46.13306200000001,
+          "grid_x": [
+            "15728640",
+            "25165824",
+            "3001344",
+            "3072",
+            "50331648",
+            "614596608",
+            "9437184"
+          ],
+          "launches": 129,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "8",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmm_wmma": {
+          "duration_ms": 421.439096,
+          "grid_x": [
+            "128"
+          ],
+          "launches": 125,
+          "resource_tuples": [
+            [
+              "57344",
+              "0",
+              "248",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmv_wide_kernel": {
+          "duration_ms": 13.203679000000001,
+          "grid_x": [
+            "12288",
+            "20480",
+            "65536"
+          ],
+          "launches": 256,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "40",
+              "0",
+              "128"
+            ]
+          ]
+        }
+      },
+      "qmm_wmma_launches": 125,
+      "trace_files": [
+        "evidence/p13-1218/r174-r3-fused/traces/candidate/node-a/2315833_kernel_trace.csv"
+      ]
+    },
+    "control": {
+      "kernels": {
+        "affine_dequantize_packed_kernel": {
+          "duration_ms": 7.617282,
+          "grid_x": [
+            "3001344",
+            "3072",
+            "614596608"
+          ],
+          "launches": 4,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "8",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmm_wmma": {
+          "duration_ms": 466.58619699999986,
+          "grid_x": [
+            "2048"
+          ],
+          "launches": 125,
+          "resource_tuples": [
+            [
+              "57344",
+              "0",
+              "248",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmv_wide_kernel": {
+          "duration_ms": 12.621185,
+          "grid_x": [
+            "12288",
+            "20480",
+            "65536"
+          ],
+          "launches": 256,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "40",
+              "0",
+              "128"
+            ]
+          ]
+        }
+      },
+      "qmm_wmma_launches": 125,
+      "trace_files": [
+        "evidence/p13-1218/r174-r3-fused/traces/control/node-a/2315738_kernel_trace.csv"
+      ]
+    }
+  },
+  "method": "CSV DictReader by Kernel_Name header; duration=(End_Timestamp-Start_Timestamp)/1e6 ms; no last-column parsing",
+  "root": "evidence/p13-1218/r174-r3-fused",
+  "route_verdict": "FUSED_WMMA_PROVEN"
+}
