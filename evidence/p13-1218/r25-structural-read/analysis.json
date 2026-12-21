@@ -1,0 +1,485 @@
+{
+  "caveats": [
+    "Attention FLOPs are the banked R16 normalized-work input, not a new trace FLOP count.",
+    "Matvec, dequant, and other classes have no banked FLOP input and remain NOT_PRICED.",
+    "The R22 route price is a measured-route ceiling, not a measured candidate saving.",
+    "The K assignment for the two N=3072 routes is inferred from the two measured duration clusters; aggregate dense FLOPs does not depend on that assignment.",
+    "No anchor percentage, build, PR, merge, or new GPU run is claimed."
+  ],
+  "method": "Per-rep trace rows joined by start/end timestamps. Dense FLOPs use the banked shape log and actual per-rep launch counts. The two N=3072 routes are separated by their measured duration clusters, 31 short K=3072 rows and 31 long K=8192 rows per rep. Rates are FLOPs divided by measured route/class duration, never class-average cost times launch count.",
+  "provenance": {
+    "layers": 32,
+    "measured_gemm_m": 977,
+    "normalized_attention_work": "evidence/p13-1218/r16-parallel-decomposition/r16_price.json",
+    "r22_prior": "evidence/p13-1218/r22-fragment-read/price.json",
+    "raw": "evidence/p13-1218/r6-steady/raw/phi4-mini-unprofiled.json",
+    "source_head": "4dcfe616a825f284390d59f0a571ffb9281fb2ca",
+    "trace": "evidence/p13-1218/r6-steady/traces/arm/node-a/2317751_kernel_trace.csv",
+    "wheel_md5": "32c6a54a519db2284e904e3bfd73d6d8"
+  },
+  "r22_reprice": {
+    "build_proposal": "PENDING_CLOUDY",
+    "launch_reduction": 31,
+    "measured_candidate": null,
+    "prior_class_average_ceiling_ms_struck": 9.300001239999999,
+    "reference_route_crosscheck": {
+      "launch_reduction_times_reference_per_launch_ms": 4.574849703125,
+      "reference_attention_ms": 9.444851,
+      "reference_launches": 64,
+      "reference_per_launch_ms": 0.147575796875,
+      "status": "CROSS_IMPLEMENTATION_CONTEXT_ONLY"
+    },
+    "route": "measured WMMA prefill route",
+    "route_price_ms": 27.502008000000004,
+    "wmma_launches": 31,
+    "wmma_median_ms": 27.502008000000004,
+    "wmma_per_launch_ms": 0.8871615483870969
+  },
+  "reps": [
+    {
+      "attention_routes": {
+        "decode": {
+          "duration_ms": 0.9717649999999999,
+          "launches": 64
+        },
+        "logsumexp": {
+          "duration_ms": 0.25883999999999996,
+          "launches": 2
+        },
+        "wmma": {
+          "duration_ms": 27.483804999999993,
+          "launches": 31
+        }
+      },
+      "attention_tflops_per_s": 12.778054451624069,
+      "classes": {
+        "attention": {
+          "duration_ms": 28.45556999999998,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 65.42637700000003,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.0374,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.837700999999996,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.015277000000005,
+          "launches": 1408
+        }
+      },
+      "dense_flops_tflops": 6.128312254464,
+      "dense_routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 28.938852,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 105.35280549318266
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.031907,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 94.77068920591779
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.652095,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 73.81307431405871
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 9.803523,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 100.31907936769261
+        }
+      },
+      "dense_tflops_per_s": 93.66730263031371,
+      "evictions": 0,
+      "hits": 125,
+      "inserts": 0,
+      "rep": 1,
+      "resident_bytes": 6272581632,
+      "trace_rows": 1887
+    },
+    {
+      "attention_routes": {
+        "decode": {
+          "duration_ms": 0.9794860000000001,
+          "launches": 64
+        },
+        "logsumexp": {
+          "duration_ms": 0.259722,
+          "launches": 2
+        },
+        "wmma": {
+          "duration_ms": 27.655887999999997,
+          "launches": 31
+        }
+      },
+      "attention_tflops_per_s": 12.697819938094748,
+      "classes": {
+        "attention": {
+          "duration_ms": 28.635374000000006,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 65.81702800000001,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.03712,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.822097000000007,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.100781999999974,
+          "launches": 1409
+        }
+      },
+      "dense_flops_tflops": 6.128312254464,
+      "dense_routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 29.164098,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 104.53912361534377
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.068548,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 94.19847772745639
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.714737,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 73.589861313518
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 9.869645,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 99.64698851073165
+        }
+      },
+      "dense_tflops_per_s": 93.11134885130333,
+      "evictions": 0,
+      "hits": 125,
+      "inserts": 0,
+      "rep": 2,
+      "resident_bytes": 6272581632,
+      "trace_rows": 1888
+    },
+    {
+      "attention_routes": {
+        "decode": {
+          "duration_ms": 0.981485,
+          "launches": 64
+        },
+        "logsumexp": {
+          "duration_ms": 0.25864200000000004,
+          "launches": 2
+        },
+        "wmma": {
+          "duration_ms": 27.518207999999998,
+          "launches": 31
+        }
+      },
+      "attention_tflops_per_s": 12.758271568469178,
+      "classes": {
+        "attention": {
+          "duration_ms": 28.499692999999997,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 66.19231299999998,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.0358,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.894146000000006,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.058505000000064,
+          "launches": 1415
+        }
+      },
+      "dense_flops_tflops": 6.128312254464,
+      "dense_routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 29.477099,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 103.42908051949074
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.064468,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 94.26185175946185
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.693737,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 73.66454028946053
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 9.957009,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 98.77267379390739
+        }
+      },
+      "dense_tflops_per_s": 92.58344325366,
+      "evictions": 0,
+      "hits": 125,
+      "inserts": 0,
+      "rep": 3,
+      "resident_bytes": 6272581632,
+      "trace_rows": 1894
+    },
+    {
+      "attention_routes": {
+        "decode": {
+          "duration_ms": 0.9522820000000003,
+          "launches": 64
+        },
+        "logsumexp": {
+          "duration_ms": 0.25844,
+          "launches": 2
+        },
+        "wmma": {
+          "duration_ms": 27.479966000000005,
+          "launches": 31
+        }
+      },
+      "attention_tflops_per_s": 12.788535852388463,
+      "classes": {
+        "attention": {
+          "duration_ms": 28.43224799999999,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 66.96259099999997,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.03560000000000001,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.725862,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.014700999999974,
+          "launches": 1409
+        }
+      },
+      "dense_flops_tflops": 6.128312254464,
+      "dense_routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 30.079622,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 101.35729916925153
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.149026,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 92.9656149796732
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.685055,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 73.69545901502318
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 10.048888,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 97.86957541172714
+        }
+      },
+      "dense_tflops_per_s": 91.5184457910836,
+      "evictions": 0,
+      "hits": 125,
+      "inserts": 0,
+      "rep": 4,
+      "resident_bytes": 6272581632,
+      "trace_rows": 1888
+    },
+    {
+      "attention_routes": {
+        "decode": {
+          "duration_ms": 0.9751259999999998,
+          "launches": 64
+        },
+        "logsumexp": {
+          "duration_ms": 0.257841,
+          "launches": 2
+        },
+        "wmma": {
+          "duration_ms": 27.502008000000004,
+          "launches": 31
+        }
+      },
+      "attention_tflops_per_s": 12.768378408866564,
+      "classes": {
+        "attention": {
+          "duration_ms": 28.477134000000007,
+          "launches": 95
+        },
+        "dense_gemm": {
+          "duration_ms": 67.17283,
+          "launches": 125
+        },
+        "dequant": {
+          "duration_ms": 0.03768,
+          "launches": 3
+        },
+        "matvec": {
+          "duration_ms": 12.885500000000004,
+          "launches": 256
+        },
+        "other": {
+          "duration_ms": 23.00902799999997,
+          "launches": 1415
+        }
+      },
+      "dense_flops_tflops": 6.128312254464,
+      "dense_routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 30.383339,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 100.34411444877735
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.177308,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 92.53998402151875
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.451454,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 74.53722473600168
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 10.160729,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 96.7923071189085
+        }
+      },
+      "dense_tflops_per_s": 91.23200934758889,
+      "evictions": 0,
+      "hits": 125,
+      "inserts": 0,
+      "rep": 5,
+      "resident_bytes": 6272581632,
+      "trace_rows": 1894
+    }
+  ],
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R25_STRUCTURAL_READ",
+  "summary": {
+    "attention": {
+      "duration_ms": 28.477134000000007,
+      "launches": 95,
+      "normalized_work_tflops": 0.363606822912,
+      "tflops_per_s_median": 12.768378408866564
+    },
+    "attention_routes": {
+      "decode": {
+        "duration_ms": 0.9751259999999998,
+        "launches": 64,
+        "per_launch_ms": 0.015236343749999997
+      },
+      "logsumexp": {
+        "duration_ms": 0.25864200000000004,
+        "launches": 2,
+        "per_launch_ms": 0.12932100000000002
+      },
+      "wmma": {
+        "duration_ms": 27.502008000000004,
+        "launches": 31,
+        "per_launch_ms": 0.8871615483870969
+      }
+    },
+    "dense_gemm": {
+      "duration_ms": 66.19231299999998,
+      "flops_tflops_median": 6.128312254464,
+      "launches": 125,
+      "routes": {
+        "N=16384,K=3072": {
+          "duration_ms": 29.477099,
+          "flops": 3048789245952,
+          "launches": 31,
+          "tflops_per_s": 103.42908051949074
+        },
+        "N=3072,K=3072": {
+          "duration_ms": 6.068548,
+          "flops": 571647983616,
+          "launches": 31,
+          "tflops_per_s": 94.19847772745639
+        },
+        "N=3072,K=8192": {
+          "duration_ms": 20.685055,
+          "flops": 1524394622976,
+          "launches": 31,
+          "tflops_per_s": 73.69545901502318
+        },
+        "N=5120,K=3072": {
+          "duration_ms": 9.957009,
+          "flops": 983480401920,
+          "launches": 32,
+          "tflops_per_s": 98.77267379390739
+        }
+      },
+      "tflops_per_s_median": 92.58344325366
+    },
+    "dequant": {
+      "duration_ms": 0.03712,
+      "flops_tflops": null,
+      "launches": 3,
+      "status": "NOT_PRICED_NO_BANKED_FLOPS",
+      "tflops_per_s": null
+    },
+    "matvec": {
+      "duration_ms": 12.837700999999996,
+      "flops_tflops": null,
+      "launches": 256,
+      "status": "NOT_PRICED_NO_BANKED_FLOPS",
+      "tflops_per_s": null
+    },
+    "other": {
+      "duration_ms": 23.015277000000005,
+      "flops_tflops": null,
+      "launches": 1409,
+      "status": "NOT_PRICED_NO_BANKED_FLOPS",
+      "tflops_per_s": null
+    },
+    "steady_reps": 5
+  }
+}
