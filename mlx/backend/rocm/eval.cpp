@@ -4,13 +4,98 @@
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/event.h"
+#include "mlx/backend/rocm/r23_instrument.h"
 #include "mlx/primitives.h"
 #include "mlx/scheduler.h"
 
 #include <hip/hip_runtime.h>
+#include <atomic>
+#include <chrono>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+
+namespace {
+constexpr size_t R23_CAPACITY = 100000;
+std::atomic<bool> r23_enabled{false};
+std::atomic<uint64_t> r23_eval_count{0};
+std::atomic<uint64_t> r23_launch_count{0};
+uint64_t r23_eval_stamps[R23_CAPACITY];
+uint64_t r23_launch_stamps[R23_CAPACITY];
+
+inline uint64_t r23_now_ns() {
+  return static_cast<uint64_t>(
+      std::chrono::steady_clock::now().time_since_epoch().count());
+}
+} // namespace
+
+extern "C" MLX_API void mlx_r23_reset() {
+  r23_enabled.store(false, std::memory_order_relaxed);
+  r23_eval_count.store(0, std::memory_order_relaxed);
+  r23_launch_count.store(0, std::memory_order_relaxed);
+}
+
+extern "C" MLX_API void mlx_r23_start() {
+  mlx_r23_reset();
+  r23_enabled.store(true, std::memory_order_relaxed);
+}
+
+extern "C" MLX_API void mlx_r23_stop() {
+  r23_enabled.store(false, std::memory_order_relaxed);
+}
+
+extern "C" MLX_API void mlx_r23_dump(const char* path) {
+  if (path == nullptr) {
+    return;
+  }
+  FILE* handle = std::fopen(path, "w");
+  if (handle == nullptr) {
+    return;
+  }
+  const uint64_t eval_count = r23_eval_count.load(std::memory_order_relaxed);
+  const uint64_t launch_count =
+      r23_launch_count.load(std::memory_order_relaxed);
+  std::fprintf(
+      handle,
+      "R23_DUMP eval_count=%llu launch_count=%llu capacity=%zu\n",
+      static_cast<unsigned long long>(eval_count),
+      static_cast<unsigned long long>(launch_count),
+      R23_CAPACITY);
+  for (uint64_t i = 0; i < eval_count && i < R23_CAPACITY; ++i) {
+    std::fprintf(
+        handle,
+        "E %llu\n",
+        static_cast<unsigned long long>(r23_eval_stamps[i]));
+  }
+  for (uint64_t i = 0; i < launch_count && i < R23_CAPACITY; ++i) {
+    std::fprintf(
+        handle,
+        "L %llu\n",
+        static_cast<unsigned long long>(r23_launch_stamps[i]));
+  }
+  std::fclose(handle);
+}
+
+extern "C" MLX_API void mlx_r23_record_eval() {
+  if (!r23_enabled.load(std::memory_order_relaxed)) {
+    return;
+  }
+  const uint64_t index = r23_eval_count.fetch_add(1, std::memory_order_relaxed);
+  if (index < R23_CAPACITY) {
+    r23_eval_stamps[index] = r23_now_ns();
+  }
+}
+
+extern "C" MLX_API void mlx_r23_record_launch() {
+  if (!r23_enabled.load(std::memory_order_relaxed)) {
+    return;
+  }
+  const uint64_t index =
+      r23_launch_count.fetch_add(1, std::memory_order_relaxed);
+  if (index < R23_CAPACITY) {
+    r23_launch_stamps[index] = r23_now_ns();
+  }
+}
 
 namespace mlx::core::gpu {
 
@@ -54,6 +139,7 @@ static bool is_graph_split_op(const char* name) {
 }
 
 void eval(array& arr) {
+  mlx_r23_record_eval();
   auto outputs = arr.outputs();
   auto& encoder = rocm::get_command_encoder(arr.primitive().stream());
   const bool split =

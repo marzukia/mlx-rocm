@@ -4,6 +4,7 @@
 
 #include "mlx/array.h"
 #include "mlx/backend/rocm/lru_cache.h"
+#include "mlx/backend/rocm/r23_instrument.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/stream.h"
 
@@ -442,6 +443,7 @@ inline auto thrust_policy(hipStream_t stream) {
 // Template implementation (must be after Device is defined)
 template <typename F>
 void CommandEncoder::launch_kernel(F&& func) {
+  mlx_r23_record_launch();
   device_.make_current();
   // Residual ops not migrated to add_kernel_node (library GEMM, JIT module
   // kernels, memsets) can't be HIP graph kernel nodes. Graph-split:
