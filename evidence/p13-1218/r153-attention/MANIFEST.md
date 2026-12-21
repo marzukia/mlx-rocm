@@ -26,6 +26,7 @@ b1006174b761e9f752c35efc3f6e6ba8  raw/candidate-both/phi4-mini-unprofiled.json
 5a017e0e83ef35239da56bd64cead402  raw/candidate-prefill/phi4-mini-unprofiled.json
 cb0e2784d2efc42c6cffc42a1a7ce63d  raw/control-both/phi4-mini-unprofiled.json
 19939240e15da598d156e2a442d8a74e  raw/control-prefill/phi4-mini-unprofiled.json
+a6e0789250f66af0f657e448afdd4746  record-items.md
 b1006174b761e9f752c35efc3f6e6ba8  results/candidate-both.json
 897316929176464ebc9ad085f31e7284  results/candidate-both.rc
 5a017e0e83ef35239da56bd64cead402  results/candidate-prefill.json
@@ -39,10 +40,10 @@ cb0e2784d2efc42c6cffc42a1a7ce63d  results/control-both.json
 6a1be9cd1e2ef1d028857d717bd11635  scripts/r153_installed_check.py
 363ef77f28a8af0330dc11bd85233b3d  scripts/r153_probe.py
 172138e82c9f6bb7830d6b5ae0029fe3  scripts/r153_run.sh
-6307bc1c502980d3e6a4f273e7d5ef2d  scrub-manifest.json
+054ba91016d551056a2e48644e233486  scrub-manifest.json
 86dbc7c823a164a27011b92955e8b404  session.env
 b1ef53da973cc99882d2c0fae165391a  session.log
-bcb02cc984d3a6a3e78c67e742eb7543  terminal.md
+9d5f34a4fcb333667786dfee47426357  terminal.md
 3812ca847abf072631b1eaedb51a7887  traces/candidate-prefill/host/2255512_agent_info.csv
 622dc745e333a7b6d5c8a3c1ec884957  traces/candidate-prefill/host/2255512_kernel_trace.csv
 3812ca847abf072631b1eaedb51a7887  traces/control-prefill/host/2255420_agent_info.csv
