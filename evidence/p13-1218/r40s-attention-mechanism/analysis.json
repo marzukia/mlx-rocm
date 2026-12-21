@@ -1,0 +1,224 @@
+{
+  "kernel_rows": [
+    {
+      "basis": "R153 clean_trace control-prefill; three selected steady passes",
+      "grid_x": 3072,
+      "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+      "launches_per_pass": 31,
+      "mean_pass_ms": 55.309909000000005,
+      "mean_per_launch_ms": 1.7841906129032257,
+      "median_pass_ms": 34.041868,
+      "median_per_launch_ms": 1.092965,
+      "selected_launches": 93,
+      "selected_steady_passes": 3,
+      "side": "our_control_prefill",
+      "source": "evidence/p13-1218/r153-attention/r153-analysis.json and banked control-prefill trace"
+    },
+    {
+      "basis": "R87 trace-reference; corrected prefill population; ten passes",
+      "grid_x": 8192,
+      "included_in_corrected_prefill": true,
+      "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "launches": 320,
+      "launches_per_pass": 32.0,
+      "mean_pass_ms": 3.5688409,
+      "mean_per_launch_ms": 0.111526278125,
+      "median_pass_ms": 3.5742760000000002,
+      "median_per_launch_ms": 0.1116805,
+      "passes": 10,
+      "side": "reference_prefill_corrected",
+      "source": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/ and evidence/p13-1218/copes-4171/corrections.json",
+      "total_ms": 35.688409
+    },
+    {
+      "grid_x": 7680,
+      "included_in_corrected_prefill": false,
+      "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "label": "reference_decode_ext",
+      "launches": 320,
+      "launches_per_pass": 32.0,
+      "mean_pass_ms": 5.8305444,
+      "mean_per_launch_ms": 0.1822045125,
+      "median_per_launch_ms": 0.184581,
+      "passes": 10,
+      "reason": "DECODE_NOT_PREFILL",
+      "total_ms": 58.305444
+    },
+    {
+      "grid_x": 32,
+      "included_in_corrected_prefill": false,
+      "kernel_name": "void flash_attn_tile<128, 128, 2, 1, false, false, (ggml_type)1, (ggml_type)1, false, false>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+      "label": "reference_tile",
+      "launches": 64,
+      "launches_per_pass": 6.4,
+      "mean_pass_ms": 0.10018450000000001,
+      "mean_per_launch_ms": 0.015653828125,
+      "median_per_launch_ms": 0.00582,
+      "passes": 10,
+      "reason": "NOT_CORRECTED_PREFILL_POPULATION",
+      "total_ms": 1.001845
+    },
+    {
+      "grid_x": 256,
+      "included_in_corrected_prefill": false,
+      "kernel_name": "void flash_attn_combine_results<128>(float const*, HIP_vector_type<float, 2u> const*, float*, int)",
+      "label": "reference_combine",
+      "launches": 64,
+      "launches_per_pass": 6.4,
+      "mean_pass_ms": 0.041056300000000004,
+      "mean_per_launch_ms": 0.006415046875,
+      "median_per_launch_ms": 0.00242,
+      "passes": 10,
+      "reason": "NOT_CORRECTED_PREFILL_POPULATION",
+      "total_ms": 0.410563
+    }
+  ],
+  "mechanism_bounds": {
+    "attention_fixed_launch_median_ms": 30.5797725,
+    "attention_ordered_whole_class_ms": 30.473068,
+    "bound_type": "upper bound at fixed launch count; not a measured saving",
+    "formula": "our median pass 34.041868 - 31 * reference median per-launch 0.1116805",
+    "shared_context_not_additive": true
+  },
+  "ranking_stop": {
+    "statement": "Rank 1 reaches the remaining target. No other listed member has an independent measured member-specific bound reaching the target.",
+    "stop_rank": 1,
+    "threshold_ms": 16.191292
+  },
+  "re_tile": {
+    "disposition": "DEFECT_WITH_SITE_IN_HISTORICAL_R124; PORT_ABSENT_AT_PR_TIP; NOT_A_DESIGN_LIMIT_LABEL",
+    "evidence_commit": "be75e0a26fa0d036a5c188467ae22f17a36f58e7",
+    "next_candidate": "re-tile chunk-layout and full-width padding repair; no current measured bound",
+    "site": "mlx/backend/rocm/flash_attention_wmma.hip: Q_CHUNKS, Q_sh chunk offsets, and full-width padding",
+    "sweep": "3 pass / 8 fail; identity and wall NOT_RUN"
+  },
+  "scope": {
+    "anchor": "UNCHANGED",
+    "bank_commit": "b64c7e0d2060a910cdb6121effacdb40e2044193",
+    "build": false,
+    "card": false,
+    "gpu_run": false,
+    "pr_merge": false,
+    "pr_tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "record_branch": "candidate/r116-retile",
+    "vllm": "UNTOUCHED"
+  },
+  "sources": [
+    "evidence/p13-1218/r153-attention/r153-analysis.json",
+    "evidence/p13-1218/r87-attempt1/kernel-table.json",
+    "evidence/p13-1218/r87-attempt1/trace-reference/gpu/",
+    "evidence/p13-1218/copes-4171/corrections.json",
+    "evidence/p13-1218/r124-fullwidth-layout/terminal.md",
+    "evidence/p13-1218/r40p-attention-routes/presence.json"
+  ],
+  "statistic_control": {
+    "kernel_table": "median per-launch duration from banked profiled-GPU traces; prefill-only; same vehicle",
+    "our_median_pass_ms": 34.041868,
+    "reference_corrected_display_ms": 3.5688,
+    "reference_corrected_mean_per_pass_ms": 3.5688409,
+    "reference_median_pass_ms": 3.5742760000000002,
+    "target": "Cloudy ordered our median and corrected reference display; no cross-statistic ratio"
+  },
+  "status": "R40S_FILE_ONLY_ANALYSIS",
+  "structural_candidates": [
+    {
+      "bound_basis": "fixed-launch median upper bound",
+      "disposition": "PRESENT_WMMA; REFERENCE_PORT_ABSENT",
+      "mechanism_bound_ms": 30.5797725,
+      "name": "WMMA inner-loop and launch geometry",
+      "presence": {
+        "MLX_SDPA_NO_WMMA": 3,
+        "flash_attn_ext_f16": 0,
+        "kernel_sdpa_flash_wmma": 2,
+        "sdpa_flash_wmma": 23,
+        "supports_sdpa_flash_wmma": 8
+      },
+      "rank": 1,
+      "stop": true
+    },
+    {
+      "bitwise_gate": {
+        "fail": 8,
+        "identity": "NOT_RUN",
+        "pass": 3,
+        "wall": "NOT_RUN"
+      },
+      "disposition": "PORT_ABSENT",
+      "historical_site": "mlx/backend/rocm/flash_attention_wmma.hip at be75e0a26fa0d036a5c188467ae22f17a36f58e7",
+      "mechanism_bound_ms": "UNPRICED",
+      "name": "Re-tile layout and padding",
+      "next_candidate": "re-tile Q_CHUNKS and full-width padding repair",
+      "presence": {
+        "sdpa_flash_wmma_smem_retile": 0
+      },
+      "rank": 2
+    },
+    {
+      "disposition": "PORT_ABSENT",
+      "name": "R159 register-resident rescale and halved staging",
+      "pinned_tree_bound_ms": 0,
+      "port_bound_ms": "UNPRICED",
+      "presence": {
+        "MLX_ROCM_R159": 0,
+        "convert_acc_to_matrix_a": 0,
+        "params.r159": 0,
+        "register_score": 0
+      },
+      "rank": 3
+    },
+    {
+      "disposition": "PRESENT_SCALAR_ROUTE_WITH_RE_TILE_STAGING_ABSENT",
+      "mechanism_bound_ms": "UNPRICED",
+      "name": "Rescale staging and state",
+      "presence": {
+        "__shfl_sync": 2,
+        "scale_reg": 3
+      },
+      "rank": 4
+    },
+    {
+      "default_unprofiled_bound_ms": 0,
+      "disposition": "PRESENT_BUT_PROFILER_GATED",
+      "instrumented_bound_ms": "UNPRICED",
+      "name": "Phase synchronization and profiler",
+      "presence": {
+        "FA_PROFILE": 3,
+        "__threadfence": 6,
+        "threadfence": 6
+      },
+      "rank": 5
+    },
+    {
+      "disposition": "PRESENT",
+      "mechanism_bound_ms": "UNPRICED",
+      "name": "Synchronization",
+      "presence": {
+        "__threadfence": 6,
+        "threadfence": 6
+      },
+      "rank": 6
+    },
+    {
+      "disposition": "PRESENT_HOST_ABI",
+      "mechanism_bound_ms": "UNPRICED",
+      "name": "SMEM ABI",
+      "presence": {
+        "sdpa_flash_wmma_smem": 5
+      },
+      "rank": 7
+    }
+  ],
+  "target": {
+    "ask_ms": 25.63977,
+    "attention_ordered_gap_ms": 30.473068,
+    "attention_stack_bound_reaches_remaining": true,
+    "best_correct_route_ms": 9.448478,
+    "matrix_alone_cannot_close_remaining": true,
+    "matrix_median_gap_ms": 4.30419,
+    "note": "Whole-class hypothetical upper bound, not a measured route saving.",
+    "our_attention_median_ms": 34.041868,
+    "reference_corrected_prefill_display_ms": 3.5688,
+    "remaining_display_ms": 16.191,
+    "remaining_ms": 16.191292
+  }
+}
