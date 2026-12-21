@@ -11,7 +11,7 @@ Scope: banked numbers and source only. No card, build, GPU run, PR, or merge. PR
 
 ## Remaining members, ranked by banked millisecond bound
 
-1. Dense CIJK GEMM and its hipBLASLt route.
+1. Dense CIJK GEMM and its hipBLASLt route. BASIS_STRUCK_PENDING_R40L; reference bank: evidence/p13-1218/r87-attempt1/kernel-table.json; R40k ruling: matrix class AT PARITY with no banked headroom.
    - Presence: `hipblaslt_gemm=58`, `w_dequant=24`, and `dequant_cache=115` hits at the PR tip. The route is at `mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:527` and the QMM dequant-to-dense path at `mlx/backend/rocm/quantized/qmm.hip:4272-4555`.
    - Work on the pinned route: full-width dequantized weights feed the dense CIJK GEMM. This is the active control path; the read removes no work by itself.
    - Exactness declaration: the control reproduces stream `3cb65cad26f0a517` and logits `db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4`. The R153 candidate is `EXACTNESS_BLOCKED_C13`; C13 requires bit-exactness for any candidate.
