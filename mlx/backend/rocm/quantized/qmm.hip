@@ -4217,12 +4217,11 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       dim3 grid(row_reuse ? 1 : (Mrun + 63) / 64, (N + 127) / 128, 1);
       const bool hb = biases.has_value();
       const bool is_fp16 = x.dtype() == float16;
-      array w_unpacked;
+      Shape w_unpacked_shape = w.shape();
+      w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
+      w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
+      array w_unpacked(w_unpacked_shape, x.dtype(), nullptr, {});
       if (row_reuse) {
-        Shape w_unpacked_shape = w.shape();
-        w_unpacked_shape[w_unpacked_shape.size() - 2] = N;
-        w_unpacked_shape[w_unpacked_shape.size() - 1] = K;
-        w_unpacked = array(w_unpacked_shape, x.dtype(), nullptr, {});
         w_unpacked.set_data(rocm::malloc_async(w_unpacked.nbytes(), enc));
         affine_dequantize(w, scales, biases, w_unpacked, group_size_, bits_, enc, s);
       }
