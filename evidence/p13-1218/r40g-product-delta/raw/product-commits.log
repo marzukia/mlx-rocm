@@ -1,0 +1,15 @@
+226e445c87fcda3296b3f5746322af5ef7ddefc9 R116: add flag-gated re-tiled attention
+0cbec298809bf7b83394a88c99fb605111480433 R116: restore shipped smem overload
+50d449a38c783c882beea4e2107c3eeb8b553af9 R121: preserve re-tiled Q chunks
+530fb20a7a6f800cf2891488a063e39ce4d51aa0 R121: remove smem default arguments
+be75e0a26fa0d036a5c188467ae22f17a36f58e7 R124: restore full-width chunk padding
+8a1d3b77fa7adbf31b218972756ed2c8badb08d2 R129: restore K-block scratch handoff fence
+968725889c1950fa714056eab086f631db2bde35 R129: revert measured no-op fence
+176f37480ddf59fc6a8a5a957d3dd7f70ed14beb R131: use WMMA synchronization at K-block handoff
+8f1b30fd2c0d85b6947aceb8fc4ad1f93f7cb59e R131: revert measured no-op flush
+43715b5d398c0ab8ce8a7e56c8889bd81ec47854 R142: grow re-tile window for batch-four staging
+89b39a4b1fb1fa91523c153d5bbca00fe922ff36 R144: broadcast scale_old across lanes
+0eed94f7c1d65d5d397b2c2105a4e76f527c97d8 R150: wait for MMA at phase boundaries
+44a081276153432ed9e6d562363318114b9f998f R150 fallback: depend on accumulator at phase boundaries
+226039ca11b4d5e206bfad8ba7f80c86e0a93f57 R153: add opt-in packed fused-unpack path
+ba7c28dfcd769a49b804f5d7c5306606d000cd55 R159: gate halved attention staging path
