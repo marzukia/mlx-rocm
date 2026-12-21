@@ -1,0 +1,111 @@
+{
+  "acc_d0": {
+    "first_gross_k_by_row_group": {
+      "0-31": null,
+      "32-63": 1,
+      "64-127": null
+    },
+    "first_gross_k_overall": 1,
+    "iterations": [
+      {
+        "beyond_10x_floor_count": 0,
+        "beyond_floor_count": 1,
+        "k": 0,
+        "max_residual": 0.018710140209960535,
+        "not_bitwise_equal_count": 499,
+        "record_count": 512,
+        "row_group": "0-31"
+      },
+      {
+        "beyond_10x_floor_count": 0,
+        "beyond_floor_count": 8,
+        "k": 0,
+        "max_residual": 0.020534873133972176,
+        "not_bitwise_equal_count": 512,
+        "record_count": 512,
+        "row_group": "32-63"
+      },
+      {
+        "beyond_10x_floor_count": 256,
+        "beyond_floor_count": 259,
+        "k": 1,
+        "max_residual": 12.200498577392578,
+        "not_bitwise_equal_count": 512,
+        "record_count": 512,
+        "row_group": "32-63"
+      }
+    ],
+    "missing_reference_count": 0,
+    "record_count": 1536
+  },
+  "candidate_read": "RESCALE_AND_ACCUMULATE",
+  "case": "rows64",
+  "dump_line_counts": {
+    "acc": 1536,
+    "tile": 12288,
+    "v": 9216
+  },
+  "floor": 0.015625,
+  "fragment_to_tile_self_consistency": {
+    "acc_record_count": 1536,
+    "mismatch_count": 0,
+    "missing_tile_count": 0,
+    "note": "self-consistency only; not independent evidence of mapping correctness"
+  },
+  "input_digest_match": true,
+  "input_sha256": "bcae8d78d8234158eefa8f2c7670696d16aae2dc4701459a83720cff0e61bebb",
+  "malformed_dump_lines": {
+    "acc": 0,
+    "tile": 0,
+    "v": 0
+  },
+  "scope": {
+    "acc": "raw R136-ACC lines; d=0 only; explicit lane/element-to-row/column mapping",
+    "reference_builder": "r136_analyze.reference_states",
+    "row_groups": [
+      "0-31",
+      "32-63",
+      "64-127"
+    ],
+    "tile": "R136-TILE lines; all d; compared with independent reference, not used as proof of mapping correctness"
+  },
+  "tile_all_d": {
+    "first_gross_k_by_row_group": {
+      "0-31": null,
+      "32-63": 1,
+      "64-127": null
+    },
+    "first_gross_k_overall": 1,
+    "iterations": [
+      {
+        "beyond_10x_floor_count": 0,
+        "beyond_floor_count": 12,
+        "k": 0,
+        "max_residual": 0.018710140209960535,
+        "not_bitwise_equal_count": 3980,
+        "record_count": 4096,
+        "row_group": "0-31"
+      },
+      {
+        "beyond_10x_floor_count": 0,
+        "beyond_floor_count": 53,
+        "k": 0,
+        "max_residual": 0.02541655343014526,
+        "not_bitwise_equal_count": 4096,
+        "record_count": 4096,
+        "row_group": "32-63"
+      },
+      {
+        "beyond_10x_floor_count": 2192,
+        "beyond_floor_count": 2291,
+        "k": 1,
+        "max_residual": 17.06111049986084,
+        "not_bitwise_equal_count": 4096,
+        "record_count": 4096,
+        "row_group": "32-63"
+      }
+    ],
+    "missing_reference_count": 0,
+    "record_count": 12288
+  }
+}
