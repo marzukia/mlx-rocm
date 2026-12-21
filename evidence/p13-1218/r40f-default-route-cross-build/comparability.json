@@ -1,0 +1,44 @@
+{
+  "sessions": [
+    {
+      "session": "R40e battery/clean-cache/identity",
+      "MLX_ROCM_R159": "1",
+      "MLX_ROCM_QMM_PATH_TRACE": "1",
+      "DEFAULT_ROUTE": "NOT_PRINTED"
+    },
+    {
+      "session": "R40e phi4 paired arms",
+      "MLX_ROCM_R159": "ABSENT",
+      "MLX_ROCM_QMM_PATH_TRACE": "ABSENT",
+      "DEFAULT_ROUTE": "NOT_PRINTED"
+    },
+    {
+      "session": "R40f stage 1 default route",
+      "MLX_ROCM_R159": "ABSENT",
+      "MLX_ROCM_QMM_PATH_TRACE": "1",
+      "DEFAULT_ROUTE": "yes"
+    },
+    {
+      "session": "R40f stage 2 PR and R159",
+      "MLX_ROCM_R159": "1",
+      "MLX_ROCM_QMM_PATH_TRACE": "1",
+      "DEFAULT_ROUTE": "no"
+    }
+  ],
+  "trace_flag_in_r40e": {
+    "battery_clean_cache_identity": true,
+    "phi4_paired_arms": false
+  },
+  "cross_session_values_ms": {
+    "R40e_flag_on_battery_reference": 149.4292,
+    "R40f_stage2_PR_rerun": 154.49563402216882,
+    "R40f_stage1_default": 152.85220195073634
+  },
+  "averaged_across_sessions": false,
+  "trace_cost": {
+    "per_call_host_print": true,
+    "evidence": "std::getenv and std::fprintf(stderr, ...) in reached qmm.hip branches",
+    "pr_lines": ["mlx/backend/rocm/quantized/qmm.hip:4014-4020", "mlx/backend/rocm/quantized/qmm.hip:4198-4200"],
+    "r159_lines": ["mlx/backend/rocm/quantized/qmm.hip:4014-4020", "mlx/backend/rocm/quantized/qmm.hip:4205-4210"]
+  }
+}
