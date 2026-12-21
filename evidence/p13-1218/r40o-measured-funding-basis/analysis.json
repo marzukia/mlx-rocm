@@ -1,0 +1,138 @@
+{
+  "status": "R40O_NO_CARD_FILE_ONLY_MEASURED_FUNDING_BASIS",
+  "basis": "MEASURED_CLASS_TABLES_ONLY",
+  "supersedes": "PROJECTION_DERIVED",
+  "superseded_label": "PROJECTION_DERIVED_SUPERSEDED",
+  "operator_decision": "SHIP_VERSUS_FUND",
+  "no_build_card_gpu_run_pr_merge": true,
+  "vllm": "UNTOUCHED",
+  "anchor": "UNCHANGED",
+  "sources": {
+    "ours": "evidence/p13-1218/r153-attention/r153-analysis.json#control-prefill.classes",
+    "reference": "evidence/p13-1218/r146-reference/analysis.json#pre_registered_reads.reference_kernel_ms_per_pass",
+    "wall": "evidence/p13-1218/r40i-c9-restore/terminal.md:42",
+    "anchor_provenance": "harness/pins/llama-anchors-9070xt-1209.json",
+    "instrument_inflation": "Cloudy R40o ruling; measured +5.5 percent annotation",
+    "best_attention_route": "Cloudy R40o ruling"
+  },
+  "anchor_note": "Cloudy supplied 101.779 ms as the rounded display face. The banked anchor and its provenance are unchanged.",
+  "instrument_inflation": {
+    "percent": 5.5,
+    "label": "INSTRUMENT_INFLATION_PLUS_5.5_PERCENT_MEASURED",
+    "application": "LABELLED_ON_BOTH_WALL_BASIS_OUTCOMES"
+  },
+  "ours_profiled_gpu_ms_per_pass": {
+    "matrix": 66.14220333333331,
+    "attention": 55.309909000000005,
+    "copies_staging": 6.376390000000003,
+    "other": 5.724740333333334,
+    "weight_unpack": 0.03308033333333333
+  },
+  "reference_profiled_gpu_ms_per_pass": {
+    "matrix": 62.09478400000002,
+    "attention": 9.444851000000002,
+    "other": 15.0526345
+  },
+  "reconciliation": {
+    "ours_class_sum": 133.586323,
+    "reference_class_sum": 86.59226950000001,
+    "total_measured_excess_profiled_gpu_ms_per_pass": 46.99405349999998,
+    "total_measured_excess_display": 46.9941,
+    "wall_difference_ms": 51.08449999999999,
+    "ours_class_sum_percent_of_own_wall": 87.38928717450536,
+    "reference_class_sum_percent_of_own_wall": 85.07871908743456,
+    "display": "87.4 percent and 85.1 percent of their own walls",
+    "matched_classes": [
+      "matrix",
+      "attention",
+      "other"
+    ],
+    "ours_only_classes": [
+      "copies_staging",
+      "weight_unpack"
+    ],
+    "rounding_note": "Source-precision recomputation is retained; Cloudy display values use rounded class inputs."
+  },
+  "classes": [
+    {
+      "class": "matrix",
+      "ours_profiled_gpu_ms_per_pass": 66.14220333333331,
+      "reference_profiled_gpu_ms_per_pass": 62.09478400000002,
+      "ratio_percent": 106.51813094854037,
+      "excess_profiled_gpu_ms_per_pass": 4.047419333333295,
+      "display": "106.5 percent; excess +4.047 ms"
+    },
+    {
+      "class": "attention",
+      "ours_profiled_gpu_ms_per_pass": 55.309909000000005,
+      "reference_profiled_gpu_ms_per_pass": 9.444851000000002,
+      "ratio_percent": 585.6091218379198,
+      "excess_profiled_gpu_ms_per_pass": 45.865058000000005,
+      "share_of_total_measured_deficit_percent": 97.59757795738992,
+      "display": "585.6 percent; excess +45.865 ms; 97.6 percent of the total measured deficit"
+    },
+    {
+      "class": "other",
+      "ours_profiled_gpu_ms_per_pass": 5.724740333333334,
+      "reference_profiled_gpu_ms_per_pass": 15.0526345,
+      "ratio_percent": 38.03148434470613,
+      "excess_profiled_gpu_ms_per_pass": -9.327894166666667,
+      "display": "38.0 percent; BETTER by 9.328 ms"
+    }
+  ],
+  "wall_basis_outcomes": {
+    "metric": "frozen_reference_face_ms / landing_wall_ms * 100",
+    "pinned_wall_ms": 152.8635,
+    "frozen_reference_face_ms": 101.779,
+    "need_ms": [
+      24.595,
+      25.836
+    ],
+    "best_measured_attention_route": {
+      "saving_ms": 19.071,
+      "landing_wall_ms": 133.7925,
+      "percent_of_frozen_reference_face": 76.07227609918344,
+      "display_percent": 76.07,
+      "status": "FAIL_AGAINST_80_PERCENT_FLOOR",
+      "instrument_inflation_percent": 5.5
+    },
+    "attention_driven_to_reference": {
+      "saving_ms": 45.865058000000005,
+      "landing_wall_ms": 106.99844199999998,
+      "percent_of_frozen_reference_face": 95.12194579431355,
+      "display": "about 107 ms, roughly 95 percent",
+      "status": "FULL_REFERENCE_HYPOTHETICAL_NO_MEASURED_ROUTE_HAS_REACHED_IT",
+      "instrument_inflation_percent": 5.5
+    }
+  },
+  "numeric_ask": {
+    "required_lever_ms": [
+      24.595,
+      25.836
+    ],
+    "best_measured_ceiling_ms": 19.071,
+    "shortfall_ms": [
+      5.523999999999997,
+      6.764999999999997
+    ],
+    "required_beat_best_route_percent": [
+      28.965444916365147,
+      35.47270725184835
+    ],
+    "display": "FUND_BRANCH_REQUIRES_BEATING_BEST_MEASURED_ROUTE_BY_29_PERCENT_AT_LOW_END"
+  },
+  "retired_projection_derived_funding_figures": {
+    "label": "PROJECTION_DERIVED_SUPERSEDED",
+    "reason": "TYPED_CANDIDATE_CONSTANTS_33.24_AND_19.45",
+    "funding_wall_result_ms": 131.42,
+    "funding_wall_result_percent": 77.45,
+    "residual_to_reference_ms": 127.023,
+    "residual_to_reference_percent": 80.13,
+    "optimistic_scaled_basis_stack_percent": 81.64
+  },
+  "superseded_artifacts": [
+    "GATE-CHANGELOG.md R40L REFERENCE-EXCESS READ row",
+    "GATE-CHANGELOG.md R40L RULED + AMENDMENTS row",
+    "evidence/p13-1218/r40l-reference-excess/"
+  ]
+}
