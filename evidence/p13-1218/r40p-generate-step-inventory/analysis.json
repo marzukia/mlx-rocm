@@ -45,10 +45,22 @@
     "cross_session_drift_ms": 3.27759759966285,
     "observed_B_minus_A_ms": 17.00545335188507,
     "extra_token_term_ms": 6.561483140103519,
-    "work_with_clearing_offset_ms": 30.32835072372107,
-    "unpriced_after_token_and_clearing_offset_ms": 23.766867583617551,
+    "clearing_offset_label": "INSTRUMENT_CONFIGURATION_ARITHMETIC_NOT_B_ONLY_WORK",
     "O2_and_O3_labels": ["INSTRUMENT_CONFIGURATION_NOT_PRODUCT_STATE", "INSTRUMENT_CONFIGURATION_NOT_PRODUCT_STATE"],
     "stop_clause": "No further card spend on the residual until the operator settles which window grades the work; no fourth variant."
+  },
+  "cloudy_arithmetic_correction": {
+    "author": "CLOUDY",
+    "superseded_figures_deleted": true,
+    "observed_gap_fast_ms": 17.0055,
+    "shipping_gap_range_ms": [16.21, 17.69],
+    "second_token_ms": 6.5615,
+    "second_token_accounted_percent": 38.6,
+    "extra_post_yield_clear_analogue_ms": 7.1316,
+    "accounted_share_ms": 13.6931,
+    "accounted_fraction_percent": 80.5,
+    "remainder_ms": 3.3124,
+    "remainder_mechanism": "callbacks, generator teardown and extra stream/bookkeeping calls"
   },
   "prediction": {
     "text": "Suppressing only the post-chunk mx.clear_cache() in window A moves its median by 7.1316 ms.",

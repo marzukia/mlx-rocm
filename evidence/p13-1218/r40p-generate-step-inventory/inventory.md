@@ -32,7 +32,7 @@ Counts are for one 978-token phi4-mini prompt with `prefill_step_size=2048`, `kv
 | Generator drain and list-comprehension teardown | `harness-run.py:257`; `generate.py:489-493` | NO | YES | 0 / 1 | B resumes the generator after the first yield; host machinery is UNPRICED. |
 | Stream context entries | `generate.py:407,432`; `r115_probe.py:278` | YES | YES | 1 / 3 | B has the outer context and two `_step` contexts; host machinery is UNPRICED. |
 
-The B-only rows are the extra decode step and its async/logprob/sampler work, the post-yield clear, progress callbacks, generator drain and teardown, and the additional `_step` stream and quantization-hook calls. Shared rows are retained so the table does not double count the common prefill work. No row is assigned a measured share of the 23.7668 ms residual without a new paired measurement.
+The B-only rows are the extra decode step and its async/logprob/sampler work, the post-yield clear, progress callbacks, generator drain and teardown, and the additional `_step` stream and quantization-hook calls. Shared rows are retained so the table does not double count the common prefill work. No row is assigned a measured share of the corrected residual without a new paired measurement.
 
 The extra decode is asynchronous. This source read does not assert that its GPU work synchronizes before the B wall ends; the N2 control remains the only measured token-term context.
 
