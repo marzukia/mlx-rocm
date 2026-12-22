@@ -193,7 +193,7 @@ def main():
     stamp = {
         "reference_head": "9ad28c31f576d14d681ab4880dea4d61ad112af1",
         "remote_diff_rc": 0,
-        "files": {str(path.relative_to(LOCAL)): {"md5": hashlib.md5(path.read_bytes()).hexdigest(), "sha256": sha256(path)} for path in sorted((LOCAL / "reference").rglob("*")) if path.is_file()},
+        "files": {str(path.relative_to(LOCAL)): {"md5": hashlib.md5(path.read_bytes()).hexdigest(), "sha256": sha256(path)} for path in sorted((LOCAL / "reference").rglob("*")) if path.is_file() and path.name != "source-stamp.json"},
     }
     (OUT / "reference").mkdir(parents=True, exist_ok=True)
     (OUT / "reference/source-stamp.json").write_text(json.dumps(stamp, indent=2, sort_keys=True) + "\n")
