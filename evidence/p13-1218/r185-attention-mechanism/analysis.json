@@ -1,0 +1,139 @@
+{
+  "attention": {
+    "excess_ms_per_pass_display": 24.103,
+    "ours": {
+      "geometry": {
+        "Grid_Size_X": 3072,
+        "Grid_Size_Y": 16,
+        "Grid_Size_Z": 1,
+        "LDS_Block_Size": 0,
+        "Scratch_Size": 288,
+        "VGPR_Count": 240,
+        "Workgroup_Size_X": 128
+      },
+      "launches_per_pass": 31,
+      "ms_per_pass_by_record": [
+        34.380603,
+        34.406883,
+        34.330323,
+        34.183837
+      ],
+      "ms_per_pass_display": 34.325,
+      "ms_per_pass_raw_mean": 34.3254115
+    },
+    "ours_per_launch_ms_display": 1.1072580645161292,
+    "per_launch_ratio_display": 3.4662745122790195,
+    "reference": {
+      "geometry": {
+        "Grid_Size_X": 15872,
+        "Grid_Size_Y": 4,
+        "Grid_Size_Z": 1,
+        "LDS_Block_Size": 0,
+        "Scratch_Size": 232,
+        "VGPR_Count": 256,
+        "Workgroup_Size_X": 32
+      },
+      "launches_per_pass": 32,
+      "ms_per_pass_by_record": [
+        10.163894,
+        9.85941,
+        10.180376,
+        10.279017,
+        10.259975,
+        10.272376,
+        10.298216,
+        10.280535,
+        10.296936,
+        10.325737
+      ],
+      "ms_per_pass_display": 10.222,
+      "ms_per_pass_raw_mean": 10.2216472
+    },
+    "reference_per_launch_ms_display": 0.3194375,
+    "trace_lds_caveat": "LDS_Block_Size is a trace field; the ours runtime dynamic request comes from the launcher occupancy log and is not interchangeable with that field"
+  },
+  "basis": {
+    "execution_source_head": "0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2",
+    "ours_steady_records": 4,
+    "ours_window": "reps 1 through 4; cold rep 0 excluded",
+    "profiler_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "reference_records": 10,
+    "reference_window": "all 10 client records including warmup index 0, matching the ruling basis",
+    "rounding": "raw timestamp sums are retained; display values are rounded to three decimals and excess is subtracted from displayed values",
+    "source_head": "8125af89da04efeda9c314459edb220d06055fd0",
+    "wheel_md5": "a88cdbbfe172c16a45470531e94c22ef"
+  },
+  "controls": {
+    "build": "NOT_RUN",
+    "card": "NONE",
+    "decode": "FROZEN",
+    "gpu_run": "NOT_RUN",
+    "merge": "NOT_RUN",
+    "pr": "NOT_RUN",
+    "vllm": "UNTOUCHED"
+  },
+  "mechanism": {
+    "finding": "FIXED_TILE_AND_WORKGROUP_RESOURCE_SHAPE, NOT_LAUNCH_COUNT",
+    "fixed_by_us": "default instantiation 128/64/64/128 for D/BLOCK_M/BLOCK_N/BLOCK_DW, with KEY128=false, M_CHUNKS=1, SPLIT_COUNT=1 and a 128-thread four-wave launch",
+    "our_sites": [
+      "mlx/backend/rocm/flash_attention_wmma.hip:107-117",
+      "mlx/backend/rocm/flash_attention_wmma.hip:189-203",
+      "mlx/backend/rocm/flash_attention_wmma.hip:914-921",
+      "mlx/backend/rocm/flash_attention_wmma.hip:983-1019",
+      "mlx/backend/rocm/flash_attention_wmma.hip:1143-1152"
+    ],
+    "reference_sites": [
+      "evidence/p13-1218/reference-source/fattn-mma-f16.cuh:143-177",
+      "evidence/p13-1218/reference-source/fattn-mma-f16.cuh:1844-1845",
+      "evidence/p13-1218/reference-source/fattn-mma-f16.cuh:1931-1933",
+      "evidence/p13-1218/reference-source/fattn-mma-f16.cuh:2087-2114"
+    ],
+    "reference_varies": "measured instantiation 128/128/16/4 for DKQ/DV/ncols1/ncols2; the template varies these parameters and selects the MMA configuration"
+  },
+  "prediction": {
+    "candidate_resource_targets": {
+      "blocks_per_cu": 4,
+      "dynamic_lds_bytes_at_most": 16384,
+      "vgpr_at_most_at_128_threads": 128
+    },
+    "current_ms_per_pass_display": 34.325,
+    "expected_ms_per_pass": 17.1625,
+    "expected_reduction_ms_per_pass": 17.1625,
+    "falsifiers": [
+      "attention share above the expected value",
+      "a moved output digest",
+      "a missed resource target",
+      "a change outside the attention class"
+    ],
+    "graded_need_ms_per_pass": [
+      7.41,
+      8.92
+    ],
+    "id": "R185-PREDICTION-1",
+    "model": "inverse active blocks with a labelled 65536-register capacity budget; not a measured wall",
+    "reference_ms_per_pass_display": 10.222,
+    "requirements": [
+      "bit-identical token stream and logits",
+      "no precision change",
+      "matrix and decode classes unchanged",
+      "occupancy query and resource targets printed"
+    ],
+    "residual_to_reference_ms_per_pass": 6.9405,
+    "status": "NOT_MEASURED"
+  },
+  "resource_arithmetic": {
+    "launched_thread_ratio": 3.096774193548387,
+    "ours_blocks_per_cu": 2,
+    "ours_dynamic_lds_bytes": 32768,
+    "ours_launched_threads": 6291456,
+    "ours_register_demand_per_workgroup": 30720,
+    "ours_scratch_bytes": 288,
+    "ours_vgpr": 240,
+    "reference_launched_threads": 2031616,
+    "reference_register_demand_per_workgroup": 8192,
+    "reference_scratch_bytes": 232,
+    "register_demand_ratio": 3.75
+  },
+  "status": "FILE_ONLY_PREDICTION_NOT_MEASURED"
+}
