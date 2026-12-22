@@ -10,4 +10,4 @@ REMOTE_RAW=/var/tmp/r192-run-attempt1
 BANKED_RAW=attempt1/; personal paths and host directories are scrubbed content-only, with raw CSV bytes unchanged.
 DRIVER=scripts/r192_driver.py; PROBE=scripts/r192_probe.py; ANALYZER=scripts/r192_analyze.py; SCRUB=scripts/r192_scrub.py.
 The driver used the existing wheel and lane, took the GPU lock, set TMPDIR=/var/tmp, and wrote one result file per arm as each arm completed. The analyzer sorts rows by integer Dispatch_Id before window selection and aggregation.
-Fresh-clone proof is recorded separately in FRESH-CLONE.md after the bank commit.
+FRESH_CLONE_PROOF=FRESH-CLONE.md; PROOF_COMMIT=37ae598bfeaacc04caf29e8de975dfea2b98f7af; final mirror verification follows.
