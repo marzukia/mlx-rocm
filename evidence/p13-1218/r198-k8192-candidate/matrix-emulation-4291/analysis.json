@@ -1,0 +1,134 @@
+{
+  "array_description": "one down-projection output step across 3072 slots; not per-position",
+  "bank": {
+    "git_authorship": "UNCHANGED",
+    "input_capture": "/var/tmp/r198-matrix-emulation-input.npy",
+    "raw_source": "/var/tmp/r198-matrix-emulation",
+    "ruling": "RULING 4291",
+    "source_head": "ce2205140ae51cdf1dfc0e2ebe3e3f9a072b9e76"
+  },
+  "build_authorised": true,
+  "chunk_max_abs_dequant_error": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "device": "CPU",
+  "dtype": "float64",
+  "emulation_pass": true,
+  "fields": {
+    "above_8_steps": 0,
+    "candidate_argmax": 900,
+    "changed_elements": 0,
+    "control_argmax": 900,
+    "magnitude_ratio_p5": 1.0,
+    "magnitude_ratio_p95": 1.0,
+    "magnitude_ratio_spread": 1.0,
+    "mean_bfloat16_steps": 0.0,
+    "median_rank_zero_based": 31.5,
+    "random_rank_baseline": 1535.5,
+    "sign_flips": 0,
+    "top64_inside": 64,
+    "total_elements": 3072,
+    "winner_unchanged": true,
+    "worst_bfloat16_steps": 0.0,
+    "worst_rank_zero_based": 63
+  },
+  "gate_pass": true,
+  "merge": "sum of four unnormalized partial outputs in ascending K-chunk order",
+  "negative_control": {
+    "fields": {
+      "above_8_steps": 3072,
+      "candidate_argmax": 900,
+      "changed_elements": 3072,
+      "control_argmax": 900,
+      "magnitude_ratio_p5": 0.25,
+      "magnitude_ratio_p95": 0.25,
+      "magnitude_ratio_spread": 1.0,
+      "mean_bfloat16_steps": 192.0,
+      "median_rank_zero_based": 31.5,
+      "random_rank_baseline": 1535.5,
+      "sign_flips": 0,
+      "top64_inside": 64,
+      "total_elements": 3072,
+      "winner_unchanged": true,
+      "worst_bfloat16_steps": 192.0,
+      "worst_rank_zero_based": 63
+    },
+    "fired": true,
+    "gate_pass": false,
+    "merge": "mean of partials"
+  },
+  "output_slots": 3072,
+  "scope": {
+    "anchor": "UNCHANGED",
+    "build": "PENDING_EMULATION",
+    "decode": "FROZEN",
+    "gpu_card": "NOT_RUN",
+    "merge": "NONE",
+    "pr": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "site": {
+    "chunk_ranges_k": [
+      [
+        0,
+        2048
+      ],
+      [
+        2048,
+        4096
+      ],
+      [
+        4096,
+        6144
+      ],
+      [
+        6144,
+        8192
+      ]
+    ],
+    "file": "mlx/backend/rocm/quantized/qmm.hip",
+    "function": "dequant_rocblas_gemm",
+    "lines": "1529-1577",
+    "packed_column_ranges": [
+      [
+        0,
+        512
+      ],
+      [
+        512,
+        1024
+      ],
+      [
+        1024,
+        1536
+      ],
+      [
+        1536,
+        2048
+      ]
+    ],
+    "partial_combine_call_line": 1570,
+    "scale_group_ranges": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        96
+      ],
+      [
+        96,
+        128
+      ]
+    ]
+  },
+  "status": "PASS"
+}
