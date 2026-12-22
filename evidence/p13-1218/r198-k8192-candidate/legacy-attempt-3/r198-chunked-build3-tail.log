@@ -1,0 +1,200 @@
+/var/tmp/r198-lane/mlx/error.h:17:22: warning: ‘void std::atomic_store(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/memory:83,
+                 from /var/tmp/r198-lane/mlx/array.h:7:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:183:5: note: declared here
+  183 |     atomic_store(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::valid() const’:
+/var/tmp/r198-lane/mlx/error.h:21:32: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::store_if_valid(const mlx::core::Error*)’:
+/var/tmp/r198-lane/mlx/error.h:28:37: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::check()’:
+/var/tmp/r198-lane/mlx/error.h:39:36: warning: ‘std::shared_ptr<_Tp> std::atomic_exchange(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:225:5: note: declared here
+  225 |     atomic_exchange(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~~~~
+[ 98%] Building CXX object python/src/CMakeFiles/core.dir/print.cpp.o
+In file included from /var/tmp/r198-lane/mlx/event.h:8,
+                 from /var/tmp/r198-lane/mlx/array.h:14,
+                 from /var/tmp/r198-lane/mlx/linalg.h:8,
+                 from /var/tmp/r198-lane/python/src/linalg.cpp:11:
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::set_message(Message)’:
+/var/tmp/r198-lane/mlx/error.h:17:22: warning: ‘void std::atomic_store(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/memory:83,
+                 from /var/tmp/r198-lane/mlx/array.h:7:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:183:5: note: declared here
+  183 |     atomic_store(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::valid() const’:
+/var/tmp/r198-lane/mlx/error.h:21:32: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::store_if_valid(const mlx::core::Error*)’:
+/var/tmp/r198-lane/mlx/error.h:28:37: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::check()’:
+/var/tmp/r198-lane/mlx/error.h:39:36: warning: ‘std::shared_ptr<_Tp> std::atomic_exchange(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:225:5: note: declared here
+  225 |     atomic_exchange(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~~~~
+In file included from /var/tmp/r198-lane/mlx/event.h:8,
+                 from /var/tmp/r198-lane/mlx/array.h:14,
+                 from /var/tmp/r198-lane/python/src/trees.h:5,
+                 from /var/tmp/r198-lane/python/src/trees.cpp:3:
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::set_message(Message)’:
+/var/tmp/r198-lane/mlx/error.h:17:22: warning: ‘void std::atomic_store(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/memory:83,
+                 from /var/tmp/r198-lane/mlx/array.h:7:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:183:5: note: declared here
+  183 |     atomic_store(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::valid() const’:
+/var/tmp/r198-lane/mlx/error.h:21:32: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::store_if_valid(const mlx::core::Error*)’:
+/var/tmp/r198-lane/mlx/error.h:28:37: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::check()’:
+/var/tmp/r198-lane/mlx/error.h:39:36: warning: ‘std::shared_ptr<_Tp> std::atomic_exchange(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:225:5: note: declared here
+  225 |     atomic_exchange(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~~~~
+In file included from /var/tmp/r198-lane/mlx/event.h:8,
+                 from /var/tmp/r198-lane/mlx/array.h:14,
+                 from /var/tmp/r198-lane/python/src/utils.h:13,
+                 from /var/tmp/r198-lane/python/src/utils.cpp:3:
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::set_message(Message)’:
+/var/tmp/r198-lane/mlx/error.h:17:22: warning: ‘void std::atomic_store(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/memory:83,
+                 from /var/tmp/r198-lane/mlx/array.h:7:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:183:5: note: declared here
+  183 |     atomic_store(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::valid() const’:
+/var/tmp/r198-lane/mlx/error.h:21:32: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::store_if_valid(const mlx::core::Error*)’:
+/var/tmp/r198-lane/mlx/error.h:28:37: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::check()’:
+/var/tmp/r198-lane/mlx/error.h:39:36: warning: ‘std::shared_ptr<_Tp> std::atomic_exchange(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:225:5: note: declared here
+  225 |     atomic_exchange(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~~~~
+In file included from /var/tmp/r198-lane/mlx/event.h:8,
+                 from /var/tmp/r198-lane/mlx/array.h:14,
+                 from /var/tmp/r198-lane/mlx/utils.h:14,
+                 from /var/tmp/r198-lane/python/src/print.cpp:7:
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::set_message(Message)’:
+/var/tmp/r198-lane/mlx/error.h:17:22: warning: ‘void std::atomic_store(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |     ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/15/memory:83,
+                 from /var/tmp/r198-lane/mlx/array.h:7:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:183:5: note: declared here
+  183 |     atomic_store(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::valid() const’:
+/var/tmp/r198-lane/mlx/error.h:21:32: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                ~~~~~~~~~~~~~~~~^~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘bool mlx::core::Error::store_if_valid(const mlx::core::Error*)’:
+/var/tmp/r198-lane/mlx/error.h:28:37: warning: ‘std::shared_ptr<_Tp> std::atomic_load(const shared_ptr<_Tp>*) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:142:5: note: declared here
+  142 |     atomic_load(const shared_ptr<_Tp>* __p)
+      |     ^~~~~~~~~~~
+/var/tmp/r198-lane/mlx/error.h: In member function ‘void mlx::core::Error::check()’:
+/var/tmp/r198-lane/mlx/error.h:39:36: warning: ‘std::shared_ptr<_Tp> std::atomic_exchange(shared_ptr<_Tp>*, shared_ptr<_Tp>) [with _Tp = __cxx11::basic_string<char>]’ is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/shared_ptr_atomic.h:225:5: note: declared here
+  225 |     atomic_exchange(shared_ptr<_Tp>* __p, shared_ptr<_Tp> __r)
+      |     ^~~~~~~~~~~~~~~
+[100%] Linking CXX shared module /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/core.cpython-314-x86_64-linux-gnu.so
+/var/tmp/r198-chunked-build3-c10e36e9/mlx.core/_deps/nanobind-src/include/nanobind/stl/string.h:18:20: warning: type ‘struct type_caster’ violates the C++ One Definition Rule [-Wodr]
+   18 | template <> struct type_caster<std::string> {
+      |                    ^
+/var/tmp/r198-chunked-build3-c10e36e9/mlx.core/_deps/nanobind-src/include/nanobind/nb_cast.h:549:8: note: a type with different bases is defined in another translation unit
+  549 | struct type_caster : type_caster_base<Type> { };
+      |        ^
+[100%] Built target core
+Install the project...
+-- Install configuration: "Release"
+copying build/lib.linux-x86_64-cpython-314/mlx/core.cpython-314-x86_64-linux-gnu.so -> python/mlx
+copying /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXConfig.cmake -> /var/tmp/r198-lane/python/mlx/share/cmake/MLX
+copying /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXTargets.cmake -> /var/tmp/r198-lane/python/mlx/share/cmake/MLX
+copying /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXConfigVersion.cmake -> /var/tmp/r198-lane/python/mlx/share/cmake/MLX
+copying /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXTargets-release.cmake -> /var/tmp/r198-lane/python/mlx/share/cmake/MLX
+copying /var/tmp/r198-lane/build/lib.linux-x86_64-cpython-314/mlx/lib/libmlx.so -> /var/tmp/r198-lane/python/mlx/lib
+-- Install configuration: "Release"
+Traceback (most recent call last):
+  File "/var/tmp/r198-chunked-build3-c10e36e9/mlx.core/_deps/nanobind-src/src/stubgen.py", line 1760, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/r198-chunked-build3-c10e36e9/mlx.core/_deps/nanobind-src/src/stubgen.py", line 1680, in main
+    mod_imported = importlib.import_module(mod)
+  File "/usr/lib/python3.14/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 924, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 816, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1057, in create_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+ImportError: /var/tmp/r198-lane/python/src/../mlx/core.cpython-314-x86_64-linux-gnu.so: undefined symbol: _ZN3mlx4core25decode_arena_freeze_floorEv
