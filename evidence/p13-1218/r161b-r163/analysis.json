@@ -1,0 +1,145 @@
+{
+  "all_evidence_checks": true,
+  "checks": {
+    "logs": {
+      "driver_start_done": true,
+      "pr_start_done": true,
+      "reference_start_done": true,
+      "server_start_done": true
+    },
+    "pr_retile_off": {
+      "evictions_zero": true,
+      "output_gate_matches_result": true,
+      "pr_digest_and_head_present": true,
+      "pr_log_provenance_present": true,
+      "prompt_tokens_978": true,
+      "r159_unset": true,
+      "result_matches_raw_assessment": true,
+      "retile_off": true,
+      "stream_bank_match": true,
+      "valid_complete": true
+    },
+    "reference": {
+      "eight_distinct_tokens": true,
+      "eight_tokens": true,
+      "http_tokens_match": true,
+      "prediction_honored": true,
+      "prompt_n_978": true,
+      "reference_digest_present": true,
+      "reference_source_head_present": true,
+      "repeats_no": true,
+      "stream_digest_recomputed": true
+    },
+    "session": {
+      "all_log_checks": true,
+      "cap_not_stopped": true,
+      "decode_frozen": true,
+      "failed_zero": true,
+      "rc_zero": true,
+      "terminal_has_no_percentage": true,
+      "terminal_has_no_verdict_word": true,
+      "two_runs": true
+    }
+  },
+  "output_class_comparison": {
+    "fixed_candidate_first8": [
+      58,
+      5632,
+      382,
+      860,
+      2823,
+      3422,
+      5181,
+      395
+    ],
+    "fixed_candidate_matches_pr_retile_off": false,
+    "fixed_candidate_matches_reference": false,
+    "fixed_candidate_stream_sha": "598bd8ec5ebcbb73",
+    "operator_answer_key_question": "FIXED_CANDIDATE_DIFFERS_FROM_REFERENCE_AND_PR_RETILE_OFF",
+    "pr_retile_off_stream_sha": "adc48af7fc0a03dc",
+    "reference_matches_pr_retile_off": true,
+    "reference_stream_sha": "adc48af7fc0a03dc",
+    "third_output_class": true
+  },
+  "r161b": {
+    "distinct_count": 8,
+    "evictions_per_rep": "NA_REFERENCE_ENGINE",
+    "first8": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "llama_repo_head": "9ad28c31f576d14d681ab4880dea4d61ad112af1",
+    "prediction": "HOLDS",
+    "prompt_n": 978,
+    "reference_cli_md5": "ed1c14f381a2fc1a46ed058ded5f1854",
+    "reference_gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "repeats": "no",
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "r163": {
+    "evictions_per_rep": [
+      0
+    ],
+    "first8": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "matches_accepted_pr_adc48af7": true,
+    "matches_fixed_candidate_598bd8ec": false,
+    "output_class": "ACCEPTED_PR_ADC48AF7",
+    "pr_library_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "prompt_tokens": 978,
+    "r159_unset": true,
+    "retile_off": true,
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "scope": {
+    "anchor": "NONE",
+    "build": "NOT_RUN",
+    "decode": "FROZEN",
+    "label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED",
+    "merge": "NONE",
+    "pr": "NONE",
+    "r164": "HELD_PENDING_CLOUDY_RULING",
+    "vllm": "UNTOUCHED"
+  },
+  "session": {
+    "cap_s": "420",
+    "cap_stopped": "0",
+    "decode": "FROZEN",
+    "done_epoch": "1797926866",
+    "done_iso": "2026-12-22T08:07:46Z",
+    "elapsed_s": "13",
+    "failed": "0",
+    "fixed_candidate_library_md5": "55bcfe4403f4ec78ae1006ea76d79508",
+    "fixed_candidate_source_head": "61b9b3f1d62fa8ec3e213259f033ae1e0ae1f4db",
+    "llama_repo_head": "9ad28c31f576d14d681ab4880dea4d61ad112af1",
+    "no_percentage_in_terminal": "true",
+    "no_verdict_word_in_terminal": "true",
+    "not_run_count": "0",
+    "pr_library_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "r161b_rc": "0",
+    "r163_rc": "0",
+    "ran_count": "2",
+    "rc": "0",
+    "reference_cli_md5": "ed1c14f381a2fc1a46ed058ded5f1854",
+    "reference_gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "start_epoch": "1797926853",
+    "start_iso": "2026-12-22T08:07:33Z"
+  },
+  "status": "R161B_R163_ANALYSIS_COMPLETE"
+}
