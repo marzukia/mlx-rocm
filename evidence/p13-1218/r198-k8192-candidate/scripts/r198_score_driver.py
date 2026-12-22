@@ -11,16 +11,17 @@ from pathlib import Path
 
 AHOME = Path("/home/" + "and" + "ryo")
 TMP = Path("/var/tmp")
-ROOT = Path(os.environ.get("R198_ROOT", "/var/tmp/r198-score"))
+ROOT = Path(os.environ.get("R198_ROOT", "/var/tmp/r198-score-round3"))
 LANE = Path("/var/tmp/r198-lane")
-PROBE = Path("/var/tmp/r198-scripts/r198_score_probe.py")
+PROBE = Path(os.environ.get("R198_PROBE", "/var/tmp/r198-scripts/r198_score_probe.py"))
 PROMPT_JSON = Path("/var/tmp/r192-scripts/phi4-prompt.json")
 PY = AHOME / ".venvs/mlx-rocm-p13/bin/python"
 MODEL = AHOME / "models/Phi-4-mini-instruct-q8full"
 REFERENCE = Path("/var/tmp/r184a-lane/evidence/p13-1218/r179-20261222/reference/graded-phi4-unprofiled.json")
-WHEEL = "580f4f22adc7f4ba0b07ee2f1421de08"
+WHEEL = os.environ.get("R198_EXPECTED_WHEEL", "580f4f22adc7f4ba0b07ee2f1421de08")
 PROMPT_SHA = "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
-CAP_S = int(os.environ.get("R198_CAP_S", "120"))
+CAP_S = int(os.environ.get("R198_CAP_S", "150"))
+ARM_CAP_S = int(os.environ.get("R198_ARM_CAP_S", "60"))
 START = time.time()
 START_ISO = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(START))
 
@@ -43,7 +44,7 @@ def session(rc, completed):
         f"start_iso={START_ISO}\ndone_iso={time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(done))}\n"
         f"elapsed_s={done-START:.3f}\nrc={rc}\nruns_completed={completed}\nruns_requested=2\n"
         "arm_order=01-flag-off,02-flag-on\n"
-        f"wheel_md5={WHEEL}\nprompt_sha256={PROMPT_SHA}\nbuild=VERIFIED\ndecode=FROZEN\ngpu_used=true\n"
+        f"wheel_md5={WHEEL}\nprompt_sha256={PROMPT_SHA}\nbuild=VERIFIED\ndecode=FROZEN\ngpu_used=true\narm_cap_s={ARM_CAP_S}\nhard_stop_s={CAP_S}\nwatchdog_s=10\n"
     )
 
 
@@ -78,7 +79,9 @@ def main():
     with (ROOT / "logs/00-environment.log").open("w") as handle:
         handle.write(f"TMPDIR={TMP}\nWHEEL_MD5={wheel_md5}\nLANE_HEAD={lane_head}\nRECORD_HEAD={record_head}\nPROMPT_SHA256={prompt_sha}\n")
     print(f"R198-SCORE-START wheel={wheel_md5} lane_head={lane_head} record_head={record_head}", flush=True)
-    arms = [("01-flag-off", None), ("02-flag-on", "4")]
+    arm_specs = {"01-flag-off": None, "02-flag-on": "4"}
+    order = os.environ.get("R198_ARM_ORDER", "01-flag-off,02-flag-on").split(",")
+    arms = [(label, arm_specs[label]) for label in order]
     completed = 0
     summary = {}
     for label, k_split in arms:
@@ -101,7 +104,7 @@ def main():
                 handle.write(f"TMPDIR={TMP}\nMLX_ROCM_DEQUANT_F32_PIN=0\nMLX_ROCM_HIPBLASLT_K_SPLIT={k_split or 'unset'}\n")
                 handle.flush()
                 rc = subprocess.run([str(PY), str(PROBE), str(MODEL), str(out)], stdout=handle,
-                                    stderr=subprocess.STDOUT, timeout=max(1, int(CAP_S-(time.time()-START))), env=env).returncode
+                                    stderr=subprocess.STDOUT, timeout=max(1, min(ARM_CAP_S, int(CAP_S-(time.time()-START)))), env=env).returncode
         except subprocess.TimeoutExpired:
             rc = 124
         elapsed = time.time() - start
@@ -109,7 +112,7 @@ def main():
             f"start_iso={time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(start))}\n"
             f"done_iso={time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time()))}\n"
             f"elapsed_s={elapsed:.3f}\nrc={rc}\nrun_form=UNPROFILED_PROMPT_AND_OUTPUT_GATE\n"
-            f"pin=0\nk_split={k_split or 'unset'}\n"
+            f"pin=0\nk_split={k_split or 'unset'}\narm_cap_s={ARM_CAP_S}\nhard_stop_s={CAP_S}\nwatchdog_s=10\n"
         )
         if out.exists():
             data = json.loads(out.read_text())

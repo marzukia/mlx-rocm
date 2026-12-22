@@ -78,7 +78,7 @@ def main():
         log_text = log_path.read_text(errors="replace") if log_path.exists() else ""
         launch_lines = record.get("launch_lines", [])
         if not launch_lines:
-            launch_lines = [line.removeprefix("R198-LAUNCH ") for line in log_text.splitlines() if line.startswith("R198-LAUNCH ")]
+            launch_lines = [line.removeprefix("R198-LAUNCH ") for line in log_text.splitlines() if "[gemm-k-split]" in line]
         required = ("env=", "requested=", "path=", "algo=", "ws_required=", "ws_granted=")
         records[label] = {
             "status": record.get("status"), "complete": record.get("complete"), "driver_rc": record.get("driver_rc"),

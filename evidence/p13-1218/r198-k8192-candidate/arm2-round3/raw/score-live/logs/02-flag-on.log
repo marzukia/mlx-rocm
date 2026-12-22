@@ -1,0 +1,175 @@
+TMPDIR=/var/tmp
+MLX_ROCM_DEQUANT_F32_PIN=0
+MLX_ROCM_HIPBLASLT_K_SPLIT=4
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-k-split] requested=4 M=5120 N=978 K=3072
+[gemm-pipe] FILL M=5120 N=978 K=3072 dt=14
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=heuristic algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+[rescale-batch] retile=0 D=128 tile_floats=320 kv_sh_bytes=16384 requested_batch=4 kv_only_max_batch=6 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=16384 smem_bytes=32768
+[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0 r159_flag=MLX_ROCM_R159 r159_value=0 m128_flag=MLX_ROCM_ATTENTION_M128 m128_value=0 grid_bm=64 grid_workgroups=384
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] requested=4 M=3072 N=978 K=3072
+[gemm-pipe] FILL M=3072 N=978 K=3072 dt=14
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=heuristic algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] requested=4 M=16384 N=978 K=3072
+[gemm-pipe] FILL M=16384 N=978 K=3072 dt=14
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=heuristic algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=before-heuristic status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] requested=4 M=3072 N=978 K=8192
+[gemm-pipe] FILL M=3072 N=978 K=8192 dt=14
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=heuristic algo=35c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=0 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=0 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=35c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=0 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=35c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=0 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=35c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=timeout status=0 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=35c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=55c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=3072
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=55c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-k-split] env=4 requested=4 path=extension status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=16384 N=978 K=3072
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-k-split] env=4 requested=4 path=gemm-enter status=-1 algo=null ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=4 requested=4 path=enter status=-1 algo=35c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
