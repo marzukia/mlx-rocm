@@ -1,9 +1,8 @@
 # Evidence manifest (record branch copy: the ruling chain only; the run bank and its raw artifacts live on the candidate branch)
 
-REFERENCE_COMMIT=e9d56061adf7864819dc5c23463ad7216ffe36d7
-LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
+REFERENCE_COMMIT=00b9221c5f0d229ccef7a1dc3a6aac523e30e4f8
 MANIFEST_SOURCE=git ls-files after adding the ruling text on this branch
-PAYLOAD_FILES=13
+PAYLOAD_FILES=14
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env', 'score-screen/line-wrap.json', 'score-screen/path-scan.json']
 
 - evidence/p13-1218/r187-r188-attention-candidate/PROVENANCE.md
@@ -13,6 +12,7 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4286.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4288.md
+- evidence/p13-1218/r187-r188-attention-candidate/RULING-4289.md
 - evidence/p13-1218/r187-r188-attention-candidate/SOURCE-READ.md
 - evidence/p13-1218/r187-r188-attention-candidate/analysis.json
 - evidence/p13-1218/r187-r188-attention-candidate/predictions.json
