@@ -1,0 +1,38 @@
+{
+  "status": "READ_COMPLETE",
+  "ruling": "RULING 4283",
+  "candidate_source": "f740ae3db9cf2b1d207fe7d6d6037859cfd103a1",
+  "target_face": {
+    "query_heads": 24,
+    "kv_heads": 8,
+    "gqa_factor": 3,
+    "hardcoded_head_slots": 4
+  },
+  "combine": {
+    "algebraic_recurrence": "PASS",
+    "bit_exact": "NOT_GUARANTEED",
+    "source_lines": "580-607,637-680,778-789,842-892"
+  },
+  "head_mapping": {
+    "source_lines": "179-184,204-207,781-789,1018-1022,1061,1091",
+    "collision_query_heads": [3, 6, 9, 12, 15, 18, 21, 23],
+    "partial_index_omits_kv_head": true
+  },
+  "named_change": "GQA_DERIVED_HEAD_SLOTS",
+  "prediction": {
+    "stream_sha": "adc48af7fc0a03dc",
+    "token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675],
+    "condition": "one writer per partial-output slot per split"
+  },
+  "scope": {
+    "new_build": "NOT_RUN",
+    "timed_card": "NOT_RUN",
+    "decode": "FROZEN",
+    "pr": "NONE",
+    "merge": "NONE",
+    "anchor": "UNCHANGED",
+    "board_relabel": "NONE",
+    "vllm": "UNTOUCHED",
+    "speed_sentence": "NONE"
+  }
+}
