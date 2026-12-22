@@ -3984,9 +3984,21 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 // the 2.1 static policy (the WMMA arm). The MLX_ROCM_QMM_PREFILL_PATH
 // forced arms are REMOVED (the forced-path hang class, 4 instances 12-11:
 // 100% GPU + host idle, the forced arms never loaded the plugin).
+inline bool qmm_tiled_prefill_selected(int M, int bits, QuantizationMode mode) {
+  return M >= 64 && (bits == 4 || bits == 8) &&
+      mode == QuantizationMode::Affine &&
+      parse_warp_kernel_env("MLX_ROCM_QMV_USE_WARP", false);
+}
+
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
+  if (qmm_tiled_prefill_selected(Mrun, bits, QuantizationMode::Affine)) {
+    if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+      std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> TILED (MLX_ROCM_QMV_USE_WARP=1)\n",
+                   Mrun, N, K, bits);
+    return false;
+  }
   // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
   // exact-match on M is a design fragility - any prompt-length shift (979,
   // 980, a different prompt) misses and silently falls back to the WMMA policy
@@ -4092,6 +4104,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         mode_ == QuantizationMode::Nvfp4));
   bool should_prefer_dequant = should_use_dequant_gemm_path(
       M, N, K, batch_count, non_batched, transpose_, can_use_batched_qmv, d);
+  if (qmm_tiled_prefill_selected(M, bits_, mode_)) {
+    should_prefer_dequant = false;
+  }
 
   // 2.2 (uplift v1.6 leg 2.2, op order 12-10): decode M<=8 takes the
   // purpose-built qmv_wide path (packed 4-bit, ~175 GB/s measured) instead
