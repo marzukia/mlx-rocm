@@ -1,8 +1,8 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=1b8b183c8f6965e75b37dd45e949ee0598e037bc
+REFERENCE_COMMIT=bf7993d7e6dae8fd0001a23e02aba918c9d16873
 LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
-MANIFEST_SOURCE=git ls-files after commit 1b8b183c8f6965e75b37dd45e949ee0598e037bc
+MANIFEST_SOURCE=git ls-files after commit bf7993d7e6dae8fd0001a23e02aba918c9d16873
 PAYLOAD_FILES=27
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
 
