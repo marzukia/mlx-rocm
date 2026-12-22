@@ -1,0 +1,43 @@
+{
+  "array_description": "one output step across 200064 vocabulary slots; never per-position",
+  "array_elements": 200064,
+  "array_shape": [
+    200064
+  ],
+  "magnitude_ratio_band": {
+    "p5": 0.9950821457841911,
+    "p95": 1.0029435855988253,
+    "spread_ratio": 1.00790029230043
+  },
+  "note": "The RULING 4290 matrix bar separately requires all 64 leading positions; this page does not relabel the pin-off result as a matrix pass.",
+  "random_rank_baseline": 100031.5,
+  "rank_convention": "zero-based ranks; random baseline is the median of 0..N-1",
+  "rank_distribution": {
+    "control_top64_count": 64,
+    "control_top64_inside_candidate_top64": 63,
+    "median_rank_zero_based": 31.5,
+    "random_rank_baseline": 100031.5,
+    "worst_rank_zero_based": 64
+  },
+  "ruling": "RULING 4291",
+  "score_delta": {
+    "above_8_steps": 0,
+    "changed_elements": 200060,
+    "mean_bfloat16_steps": 0.4614436526513471,
+    "sign_flips": 0,
+    "total_elements": 200064,
+    "worst_bfloat16_steps": 6.082984123236735
+  },
+  "secondary_pin_off_array_identical": true,
+  "source_sha256": {
+    "logits_01-control.npy": "dcaeed7e7cce2c5d88d9f2074b430425b083400c0f7a6b521de9723c1e0e7f7b",
+    "logits_02-pin-off.npy": "6d61d33c2cfdbcb37fffdf2f90ddf35d57fecde464ae3e5f4425ecb89b5aed22",
+    "logits_03-pin-off.npy": "6d61d33c2cfdbcb37fffdf2f90ddf35d57fecde464ae3e5f4425ecb89b5aed22"
+  },
+  "status": "COMPUTED_FROM_STORED_ARRAYS",
+  "winner": {
+    "candidate_argmax": 976,
+    "control_argmax": 976,
+    "unchanged": true
+  }
+}
