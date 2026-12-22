@@ -1,0 +1,251 @@
+{
+  "asks_ms": [
+    22.5116,
+    25.6398
+  ],
+  "conclusion": "Data movement alone probably does not reach the operator line; revived ceilings are ceilings, not savings, and inconsistent room fits are not funded.",
+  "first_retest": {
+    "member": "R15 occupancy-neutral global V double buffer",
+    "reason": "Its closure rested only on a supplied-rate paper ceiling and it has an occupancy-neutral byte model; no measured wall is used."
+  },
+  "label": "CEILING_NOT_A_SAVING",
+  "models": [
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 16384 B per chunk; BF16 tile geometry; full-tile upper bound; no measured wall; occupancy cost excluded",
+      "bytes": 1530082099.2,
+      "corrected_ms": 2.701150521492737,
+      "funding_status": "REVIVED_BUT_NOT_SUFFICIENT_ALONE",
+      "headroom_vs_22.5116_ms": 19.810449478507266,
+      "headroom_vs_25.6398_ms": 22.938649478507266,
+      "id": "one_dw_slice",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R15 K prefetch component; R27 a-kv-lds-staging component",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "one DW slice / K prefetch component",
+      "rank": 1,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "BELOW_TRAFFIC_ROOM",
+      "supplied_ms": 0.8547944688268155
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 32768 B per chunk; BF16 K/V tile geometry; full-tile upper bound; no measured wall; occupancy cost excluded",
+      "bytes": 3060164198.4,
+      "corrected_ms": 5.402301042985474,
+      "funding_status": "REVIVED_BUT_NOT_SUFFICIENT_ALONE",
+      "headroom_vs_22.5116_ms": 17.109298957014527,
+      "headroom_vs_25.6398_ms": 20.237498957014527,
+      "id": "global_v_prefetch",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R15 global V double buffer; R27 a-kv-lds-staging component",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "occupancy-neutral global V double buffer",
+      "rank": 2,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "BELOW_TRAFFIC_ROOM",
+      "supplied_ms": 1.709588937653631
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 31 WMMA launches; 49152 B per chunk; full-tile upper bound; no measured wall",
+      "bytes": 4446801100.8,
+      "corrected_ms": 7.850218703088268,
+      "funding_status": "REVIVED_BUT_NOT_SUFFICIENT_ALONE",
+      "headroom_vs_22.5116_ms": 14.661381296911733,
+      "headroom_vs_25.6398_ms": 17.789581296911734,
+      "id": "minimal_sv_31",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 minimal_SV_subset 31-layer model",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "minimal S/V subset, 31 WMMA launches",
+      "rank": 3,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "BELOW_TRAFFIC_ROOM",
+      "supplied_ms": 2.484246425027933
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 49152 B per chunk; full-tile upper bound; no measured wall",
+      "bytes": 4590246297.6,
+      "corrected_ms": 8.103451564478213,
+      "funding_status": "REVIVED_BUT_NOT_SUFFICIENT_ALONE",
+      "headroom_vs_22.5116_ms": 14.408148435521788,
+      "headroom_vs_25.6398_ms": 17.536348435521788,
+      "id": "minimal_sv_32",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 minimal_SV_subset 32-layer model",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "minimal S/V subset, 32 layers",
+      "rank": 4,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "BELOW_TRAFFIC_ROOM",
+      "supplied_ms": 2.564383406480447
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 81920 B per chunk; full-tile S_global upper bound; causal reduction not assumed; R19 final-write component excluded",
+      "bytes": 7650410496,
+      "corrected_ms": 13.505752607463688,
+      "funding_status": "REVIVED_CANDIDATE_NOT_A_SAVING",
+      "headroom_vs_22.5116_ms": 9.005847392536314,
+      "headroom_vs_25.6398_ms": 12.134047392536313,
+      "id": "full_s_global",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R27 d-output-store-width",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "full-tile S_global output-store bound",
+      "rank": 5,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "WITHIN_TRAFFIC_ROOM",
+      "supplied_ms": 4.273972344134078
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 31 WMMA launches; 114688 B per chunk; full-tile upper bound; causal masking may reduce reads; occupancy cost excluded",
+      "bytes": 10375869235.2,
+      "corrected_ms": 18.317176973872627,
+      "funding_status": "NOT_FUNDED_INCONSISTENT",
+      "headroom_vs_22.5116_ms": 4.1944230261273745,
+      "headroom_vs_25.6398_ms": 7.322623026127374,
+      "id": "full_sv_31",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 full_SV_upper_bound 31-layer model",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "full S/V upper bound, 31 WMMA launches",
+      "rank": 6,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "INCONSISTENT_EXCEEDS_TRAFFIC_ROOM",
+      "supplied_ms": 5.796574991731844
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 114688 B per chunk; full-tile upper bound; causal masking may reduce reads; occupancy cost excluded",
+      "bytes": 10710574694.4,
+      "corrected_ms": 18.908053650449162,
+      "funding_status": "NOT_FUNDED_INCONSISTENT",
+      "headroom_vs_22.5116_ms": 3.6035463495508395,
+      "headroom_vs_25.6398_ms": 6.731746349550839,
+      "id": "full_sv_32",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 full_SV_upper_bound 32-layer model; R15 S/V round-trip elimination",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "full S/V upper bound, 32 layers",
+      "rank": 7,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "INCONSISTENT_EXCEEDS_TRAFFIC_ROOM",
+      "supplied_ms": 5.9835612817877095
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 31 WMMA launches; 131072 B per chunk; full-tile upper bound; causal masking may reduce reads; occupancy cost excluded",
+      "bytes": 11858136268.8,
+      "corrected_ms": 20.933916541568713,
+      "funding_status": "NOT_FUNDED_INCONSISTENT",
+      "headroom_vs_22.5116_ms": 1.577683458431288,
+      "headroom_vs_25.6398_ms": 4.705883458431288,
+      "id": "svk_31",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 SVK_upper_bound 31-layer model; R27 a-kv-lds-staging and c-online-softmax-rescale",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "full S/V+K upper bound, 31 WMMA launches",
+      "rank": 8,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "INCONSISTENT_EXCEEDS_TRAFFIC_ROOM",
+      "supplied_ms": 6.624657133407821
+    },
+    {
+      "assumptions": "384 workgroups; 7.6 causal-visible chunks; 32 layers; 131072 B per chunk; full-tile upper bound; causal masking may reduce reads; occupancy cost excluded",
+      "bytes": 12240656793.6,
+      "corrected_ms": 21.609204171941897,
+      "funding_status": "NOT_FUNDED_INCONSISTENT",
+      "headroom_vs_22.5116_ms": 0.9023958280581041,
+      "headroom_vs_25.6398_ms": 4.030595828058104,
+      "id": "svk_32",
+      "label": "CEILING_NOT_A_SAVING",
+      "members": "R32 SVK_upper_bound 32-layer model; R27 a-kv-lds-staging and c-online-softmax-rescale; R15 S/V+K elimination",
+      "multiplier": 3.16,
+      "multiplier_basis": "3.16 = 1790 / 566.5",
+      "name": "full S/V+K upper bound, 32 layers",
+      "rank": 9,
+      "rate_used_B_per_s": 566500000000.0,
+      "room_status": "INCONSISTENT_EXCEEDS_TRAFFIC_ROOM",
+      "supplied_ms": 6.838355750614524
+    }
+  ],
+  "multiplier_basis": "3.16 = 1790 / 566.5",
+  "rate_used_B_per_s": 566500000000.0,
+  "scope_exclusions": [
+    "R27 b-accumulation-fragment: R16 linear block-scaling basis, not a bytes-divided-by-rate ceiling; not recomputed.",
+    "R27 e-wave-scheduling-persistent and the split builds: measured-wall context is untouchable; R19 combine is not a standalone revived closure.",
+    "R39 P convert and R40y traffic model: prior bounds, not closures; their SUPPLIED_RATE_NOT_MEASURED corrections remain in evidence/p13-1218/r40z-resource-read/RATE-CORRECTIONS.md."
+  ],
+  "status": "R40AA_PAPER_CEILING_AUDIT_COMPLETE_NO_CARD",
+  "supplied_rate_B_per_s": 1790000000000.0,
+  "traffic_side_room_ms": [
+    8.8,
+    15.4
+  ],
+  "untouchable_measured_walls": [
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40-v2 unroll"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R37 register-resident"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40t re-tile"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40w fragment instance"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40x fragment instance"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40f regression"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40h regression"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "R40i regression"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "M-tile builds"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "split builds"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "batching prices"
+    },
+    {
+      "action": "UNTOUCHABLE_NOT_RECOMPUTED",
+      "basis": "MEASURED_WALL",
+      "member": "dispatch prices"
+    }
+  ]
+}
