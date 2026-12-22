@@ -1539,10 +1539,11 @@ static array chunked_view(
 }
 
 static array chunked_k_view(const array& src, int axis, int start, int count) {
+  const int ax = axis + (src.ndim() == 3 && src.shape(0) == 1 ? 1 : 0);
   Shape shape = src.shape();
   Strides strides = src.strides();
-  shape[axis] = count;
-  return chunked_view(src, shape, strides, src.offset() + start * strides[axis]);
+  shape[ax] = count;
+  return chunked_view(src, shape, strides, src.offset() + start * strides[ax]);
 }
 
 template <typename T>
@@ -1644,11 +1645,19 @@ static bool try_chunked_reduction(
     array bv = chunked_k_view(b, transpose_b ? 1 : 0, start, 2048);
     array cv = chunked_view(partial, Shape{M, N}, Strides{N, 1}, chunk * M * N);
     if (trace) {
+      const int a_axis = (transpose_a ? 0 : 1) + (a.ndim() == 3 && a.shape(0) == 1 ? 1 : 0);
+      const int b_axis = (transpose_b ? 1 : 0) + (b.ndim() == 3 && b.shape(0) == 1 ? 1 : 0);
       std::fprintf(stderr,
-                   "[chunked-reduction-chunk] call=%llu chunk=%d k_begin=%d k_end=%d packed_begin=%d packed_end=%d scale_group_begin=%d scale_group_end=%d scale_groups=32 group_size=64 aligned=true kernel=naive_gemm_tiled grid=%ux%u\n",
+                   "[chunked-reduction-chunk] call=%llu chunk=%d k_begin=%d k_end=%d packed_begin=%d packed_end=%d scale_group_begin=%d scale_group_end=%d scale_groups=32 group_size=64 aligned=true kernel=naive_gemm_tiled grid=%ux%u a_axis=%d a_stride=%lld a_offset=%lld a_shape=%s a_leading_stride=%lld b_axis=%d b_stride=%lld b_offset=%lld b_shape=%s b_leading_stride=%lld\n",
                    static_cast<unsigned long long>(id), chunk, start, start + 2048,
                    chunk * 512, (chunk + 1) * 512, chunk * 32, (chunk + 1) * 32,
-                   static_cast<unsigned>((N + 15) / 16), static_cast<unsigned>((M + 15) / 16));
+                   static_cast<unsigned>((N + 15) / 16), static_cast<unsigned>((M + 15) / 16),
+                   a_axis, static_cast<long long>(a.strides()[a_axis]),
+                   static_cast<long long>(start * a.strides()[a_axis]), shape_string(av).c_str(),
+                   static_cast<long long>(av.strides()[0]), b_axis,
+                   static_cast<long long>(b.strides()[b_axis]),
+                   static_cast<long long>(start * b.strides()[b_axis]), shape_string(bv).c_str(),
+                   static_cast<long long>(bv.strides()[0]));
     }
     rocm::naive_gemm(enc, av, bv, cv, M, N, 2048, transpose_a, lda,
                transpose_b, ldb, 1.0f, 0.0f);
