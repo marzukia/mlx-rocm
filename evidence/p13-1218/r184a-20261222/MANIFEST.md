@@ -8,6 +8,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 ## Payload
 
 - `ATTEMPTS.md`
+- `FRESH-CLONE.md`
 - `MACHINE-TIME.md`
 - `ORDER.md`
 - `PER-REP-SHAPE.csv`
@@ -15,6 +16,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `PROVENANCE.md`
 - `RUN-STAMPS.csv`
 - `TRAFFIC-ARITHMETIC.json`
+- `VERIFICATION.json`
 - `WHEEL-STAMP.json`
 - `analysis.json`
 - `line-wrap.json`
