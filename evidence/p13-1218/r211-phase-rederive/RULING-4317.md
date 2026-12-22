@@ -1,0 +1,8 @@
+# RULING 4317 record
+
+STATUS=C1_BUILT_NEGATIVE; CARD=ZERO_FOR_THIS_REDERIVATION; BUILD=NONE; DECODE=FROZEN; PR=#14_HEAD_ff7bb258_UNCHANGED; ANCHOR=UNCHANGED; VLLM=UNTOUCHED.
+C1_VERDICT=Cloudy recomputed the four raw-wall arms and ruled C1 a BUILT NEGATIVE, not a branch item. Round 1 OFF=104.6417 ms against ON=154.0612 ms (+49.42 ms); round 2 OFF=105.8145 ms against ON=154.2624 ms (+48.45 ms); rotation held; Cloudy describes the regression as roughly 46 percent slower. C1 stays on its branch, unmerged, with no C1 follow-up runs.
+HARNESS_RECORD=the R211 control medians belong to the 103.15-line family ruled NOT_RECONCILED against the graded board 134.6331-136.1432 ms at RULING 4301. The 4.6 ms bar is in graded-region milliseconds. Direction is decisive; magnitude belongs to the ruler. Any future bar must print the control median beside it.
+C2_C3_STATUS=FROZEN_NOT_REFUTED. Cloudy will not fund two more builds off the shape-only allocation whose per-repetition coverage minimum is 0.8035 and whose biggest slice has the wrong sign by 49 ms.
+ZERO_CARD_ORDER=from existing banks, produce attention phase shares with coverage inside 85-100 percent PER REPETITION, or state that no coverage-clean partition exists and name what it would take to get one. No new build is authorized by this order.
+PROVENANCE_CITATIONS=product commit 365d619a cites evidence/p13-1218/r211-multiply-tile-layout/PROVENANCE.md:5; that citation names evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md:22 and evidence/p13-1218/r187-r188-attention-candidate/ruling-4285/terminal.md:14 for run 02-gqa, source_head=1a939edcfeaee69ad7102d653fd9e8dc806983f8, wheel_md5=0c8bd99d481c7ba1e5c6afca919cf148. FORM=RETIRED_CANDIDATE, not shipped.
