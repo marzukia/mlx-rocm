@@ -1,0 +1,73 @@
+{
+  "elapsed_s": 18,
+  "gates": {
+    "anchor_sanity": {
+      "expected_tok_s": 9609.1,
+      "prompt_n": 978,
+      "source": "results/anchor-form.json",
+      "status": "PASS",
+      "tok_s": 9592.937714565964,
+      "tolerance": 0.05
+    },
+    "no_percentage_in_terminal": true,
+    "per_rep_coverage": {
+      "band": [
+        0.85,
+        1.0
+      ],
+      "max": 0.9331981912089394,
+      "min": 0.893806275574812,
+      "pass": true
+    },
+    "pooled_coverage": {
+      "band": [
+        0.85,
+        1.0
+      ],
+      "pass": true,
+      "ratio": 0.9264393988133685
+    },
+    "profiler_support_banner": true,
+    "resolved_tool_paths_and_digests": true,
+    "trace_row_count": {
+      "csv_count": 1,
+      "kernel_dispatch_rows": 12855,
+      "nonzero": true
+    },
+    "unsupported_device_absent": true,
+    "zero_row_gate": {
+      "analyzer_rc": 2,
+      "errors": [
+        "PROFILER_ZERO_ROWS",
+        "PROFILER_TRACE_CSV_COUNT_0",
+        "NO_SELECTED_RECORDS",
+        "COVERAGE_OUT_OF_BAND"
+      ],
+      "named_zero_row_reason_present": true,
+      "partition_published": false,
+      "status": "INSTRUMENT_FINDING"
+    }
+  },
+  "instrument_finding": true,
+  "partition_published": false,
+  "raw_result_files": [
+    "results/anchor-form.json",
+    "results/reference-profiled-a.json",
+    "results/trace-row-count.json"
+  ],
+  "raw_trace": {
+    "bank_md5": "08c147319e41830bdd7729b403b3962e",
+    "bank_path": "traces/profiled-a/<HOST>/2561021_kernel_trace.csv",
+    "original_md5": "08c147319e41830bdd7729b403b3962e",
+    "unchanged": true
+  },
+  "scope": {
+    "anchor_change": "NONE",
+    "merge": "NONE",
+    "pr": "NONE",
+    "product_change": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "session_rc": 2,
+  "status": "GATES_PASS_INSTRUMENT_FINDING"
+}
