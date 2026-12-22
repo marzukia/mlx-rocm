@@ -79,7 +79,9 @@ Denominator disclosure: the reference figure this would face (62.203942 ms for i
 
 ## 9. Machine time (from the bank's own stamps)
 
-Order 12:55:18Z; card 12:57:26Z → 12:59:12Z = 106 s; package 13:01:05Z; session 353 s against my 360 s stop. Runs: 5 attempts, 4 processes completed, 2 valid (wall-b, profiled-supported); wall-a's 4 s, profiled 5 s, profiled-retry 4 s all counted as spent. Card tonight: 527 + 106 = 633 s = 10 min 33 s. Lane ledger: 8,258 + 106 = 8,364 s.
+Order 12:55:18Z; card 12:57:26Z → 12:59:12Z = 106 s; package 13:01:05Z; session 353 s against my 360 s stop.
+
+UNRESOLVED, named not hidden: the doer's terminal also states "run wall crossed the 360 s advisory at 500 s", which contradicts the bank's own SESSION_ELAPSED_S=353 by 147 s. My figures above come from the bank's stamps (the artifact). The 500 s reading probably measures the fleet run wall (dispatch-to-termination) rather than the session clock, but that is a hypothesis, not a ruling. R184a's terminal must carry the phase-stamp list (order / card START / card DONE / package DONE / process-exit) so each elapsed figure names what it measures. Until it does, the R183 session figure is quoted as 353 s per the bank with this note beside it. Runs: 5 attempts, 4 processes completed, 2 valid (wall-b, profiled-supported); wall-a's 4 s, profiled 5 s, profiled-retry 4 s all counted as spent. Card tonight: 527 + 106 = 633 s = 10 min 33 s. Lane ledger: 8,258 + 106 = 8,364 s.
 
 ## 10. ORDERS
 
