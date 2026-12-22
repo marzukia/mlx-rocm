@@ -1,11 +1,12 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=d6ee0697da67f7f90cfd3fbdb8e3859deaf4cdf4
+REFERENCE_COMMIT=d18c844b2484bd658dbc52eb4b50abe63c2b7591
 LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
-MANIFEST_SOURCE=git ls-files after commit d6ee0697da67f7f90cfd3fbdb8e3859deaf4cdf4
-PAYLOAD_FILES=61
+MANIFEST_SOURCE=git ls-files after commit d18c844b2484bd658dbc52eb4b50abe63c2b7591
+PAYLOAD_FILES=62
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
 
+- evidence/p13-1218/r198-k8192-candidate/arm2-round3/HIPBLASLT-EXT-CONTRACT.md
 - evidence/p13-1218/r198-k8192-candidate/arm2-round3/PROVENANCE.md
 - evidence/p13-1218/r198-k8192-candidate/arm2-round3/RULING-4280-READ.md
 - evidence/p13-1218/r198-k8192-candidate/arm2-round3/analysis.json
