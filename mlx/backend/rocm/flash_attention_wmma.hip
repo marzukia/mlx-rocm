@@ -795,7 +795,7 @@ void sdpa_flash_wmma(
     constexpr int DD = decltype(dim_tag)::value;
     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
     enc.add_kernel_node_ex(
-        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
