@@ -12,6 +12,10 @@ MD5SUMS covers the payload, repair records, fresh-clone logs, and report. META_F
 - `REPAIR.csv`
 - `fresh-clone-a-bank.log`
 - `fresh-clone-a-legacy.log`
+- `fresh-clone-b-bank.log`
+- `fresh-clone-b-legacy.log`
+- `fresh-clone-b-path.log`
+- `fresh-clone-b-wrap.log`
 - `payload/attempt1/build.env`
 - `payload/attempt1/build.log`
 - `payload/attempt1/terminal.md`
