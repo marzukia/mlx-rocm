@@ -8,6 +8,8 @@ EXPECTED_PINS_MD5=cae31023519db3aa26ae732f507fdaf5
 
 CHURN_TESTS_PASS cold_rep_excluded big_face_state steady_gate_enforced
 STOP_TESTS_PASS void_continues instrument_stops memory_death_continues
+PLANTED_BAD_CASES_PASS
+PLANTED_BAD_CASE_EVIDENCE=PLANTED-BAD-CASES.txt
 PY_COMPILE_PASS
 
 The preserved attempt-2 payloads were used for the CHURN tests. Synthetic driver outcomes were used for the STOP tests. No GPU arm ran during preflight.
