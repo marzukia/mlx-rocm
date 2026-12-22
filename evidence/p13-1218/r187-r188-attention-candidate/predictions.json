@@ -1,0 +1,64 @@
+{
+  "acceptance_options": {
+    "byte_exact_rule": {
+      "byte_exact_condition": "Preserve full D=128, K-loop bounds, online-softmax accumulation, P@V accumulation, and combine reduction order so the current output digest is unchanged.",
+      "not_byte_exact_condition": "A stream-K or parallel-KV partition that changes partial-sum boundaries or fixup reduction reorders the sum and is C13 territory.",
+      "prediction": "NOT_BYTE_EXACT_FOR_REFERENCE_STYLE_SPLIT_COMBINE",
+      "pure_grid_control": "A grid-only change with unchanged reduction order could remain byte-exact and is a separate control."
+    },
+    "option_A_tolerance": {
+      "gate": "Report every delta in bfloat16 rounding steps against each element's own magnitude; no numeric tolerance is pre-approved.",
+      "prediction": "WORDS_EXPECTED_IDENTICAL; LOGITS_DELTAS_EXPECTED_NONZERO",
+      "stop": "Stop if words differ or the approved per-element delta gate fails."
+    },
+    "option_B_widened_store": {
+      "allocated_row_delta": "496*(16*4)-384*64=7168",
+      "byte_model": "7168*256=1835008 bytes per 256-byte row tensor; actual scratch and store traffic NOT_MEASURED",
+      "precision_ask": "NONE_ARGUMENT; PRICED_ONLY",
+      "prediction": "INCREASED_ALLOCATED_ROWS_AND_SCRATCH",
+      "status": "NOT_MEASURED"
+    }
+  },
+  "geometry": {
+    "allocated_row_delta": "496*(16*4)-384*64=7168",
+    "ours_allocated_rows": "384*64=24576",
+    "ours_workgroups": "(3072/128)*(16/1)*(1/1)=384",
+    "reference_allocated_rows": "496*(16*4)=31744",
+    "reference_workgroups": "(15872/32)*(4/4)*(1/1)=496",
+    "row_byte_model": "7168*256=1835008 bytes per 256-byte row tensor; actual scratch and store traffic NOT_MEASURED"
+  },
+  "prediction": {
+    "arithmetic": "34.325 - 10.222 = 24.103 ms/pass recovery; target attention share=10.222 ms/pass",
+    "expected_attention_ms_per_pass": 10.222,
+    "expected_recovery_ms_per_pass": 24.103,
+    "floor_note": "No measured copy-rate or instruction-throughput floor is banked; shape bytes and FLOPs are context, not a claimed hardware floor.",
+    "model": "REFERENCE_PARITY_NOT_OCCUPANCY_RATIO",
+    "ours_ms_per_pass": 34.325,
+    "reference_ms_per_pass": 10.222,
+    "status": "NOT_MEASURED"
+  },
+  "price": {
+    "if_authorized": {
+      "hard_stop_seconds": 120,
+      "score_screen": "2 attempts x 6 s = 12 s",
+      "timed_card": "8 attempts x 4.5 s + 24 s process/capture = 60 s",
+      "total": "12 + 60 = 72 s"
+    },
+    "stop_on": [
+      "Byte-exact rule selected and the candidate is not bit-exact: stop before profiled legs.",
+      "Option A selected and words differ or the approved per-element delta gate fails.",
+      "Route proof does not show the intended partition and combine path: ROUTE_NOT_TAKEN and no speed sentence.",
+      "Token identity, payload-floor, analyzer, manifest, or digest gate fails.",
+      "Any run fails or the 120 s hard stop is reached; report spent time.",
+      "The operator has not selected an acceptance option: no build or card starts."
+    ],
+    "under_this_order": {
+      "attempts": 0,
+      "build": "NOT_RUN",
+      "card": "NONE",
+      "gpu_run": "NOT_RUN",
+      "seconds": 0
+    }
+  },
+  "status": "NOT_MEASURED"
+}
