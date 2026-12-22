@@ -1575,7 +1575,7 @@ static bool try_chunked_reduction(
   if (M != 3072) return reject("M", 3072, M);
   if (N != 978) return reject("N", 978, N);
   if (K != 8192) return reject("K", 8192, K);
-  if (dtype != bfloat16) return reject("dtype", static_cast<long long>(bfloat16), static_cast<long long>(dtype));
+  if (dtype != bfloat16) return reject("dtype", static_cast<long long>(bfloat16.val()), static_cast<long long>(dtype.val()));
   if (transpose_a) return reject("transpose_a", 0, 1);
   if (!transpose_b) return reject("transpose_b", 1, 0);
   if (lda != K) return reject("lda", K, lda);
