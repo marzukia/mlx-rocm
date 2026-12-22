@@ -50,7 +50,7 @@ ec39c3de2768fad304321554336b00fa  raw/round2-A/phi4-mini.log
 201e0795ae6f7c7445d2e24e8d243d3d  results/preflight.env
 696b06dd901779c1e95f70214028f392  results/run-plan.json
 2efcd1c7a712e52d9669bb3e4ee6b050  results/session.env
-e8ab8ced656c0adc1891d36077069856  ruling.md
+3a9629180634d2f7561432e5ff72e790  ruling.md
 827fc065c4d507d7549af16a45b98846  scripts/r115_probe.py
 aef460982c88e490bb99bce61468a94c  scripts/r40m_analyze.py
 99dca35b64cf7df39d2d251fc966cdbc  scripts/r40m_driver.py
