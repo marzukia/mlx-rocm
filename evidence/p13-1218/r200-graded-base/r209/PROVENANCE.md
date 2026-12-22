@@ -1,0 +1,13 @@
+# R209 guarded final-build provenance
+
+SOURCE_HEAD=bad1cb18e140a53240fa9e5462a71642647c3a96; BASE_DIFF=qmm.hip only, 213 insertions at that commit; WHEEL_MD5=b859a41d3b8596054bd2fb89d83d13ba; DURABLE_COPY_MD5=b859a41d3b8596054bd2fb89d83d13ba; DURABLE_COPY=VERIFIED_ON_NEON.
+UNGUARDED_BUILD=STOPPED_FOR_CLOUDY_CAPACITY_GUARD; pre-guard log=provenance/r209-full-pre-guard.log; pre-guard provenance=provenance/r209-round-pre-guard-provenance.env.
+STOPPED_TREE_PROBE=start_iso=2026-12-22T22:42:20Z; done_iso=2026-12-22T22:44:20Z; elapsed_s=120; rc=124; no compiler error; classification=FULL_BUILD_NOT_BILLED_AS_PROBE.
+WARM_GUARDED_PROBE=start_iso=2026-12-22T22:44:27Z; done_iso=2026-12-22T22:45:00Z; elapsed_s=33; rc=0; build_temp=/var/tmp/r206-full-build.
+BUILD=start_iso=2026-12-22T22:45:08Z; done_iso=2026-12-22T22:48:06Z; elapsed_s=178; build_rc=0; wheel_md5=b859a41d3b8596054bd2fb89d83d13ba; build_temp=/var/tmp/r209-full-guard-build; scratch=/var/tmp/r209-full-guard-tmp; durable_copy_timestamp=2026-12-22T22:48:06.880203269Z.
+CONTROL=start_iso=2026-12-22T22:48:07Z; done_iso=2026-12-22T22:48:12Z; elapsed_s=5; rc=0; complete=true; output_gate=PASS; logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4; stream=adc48af7fc0a03dc; hits=125; evictions=253; effective_cap=8589934592; active_cache_peak=15648809768; malloc_failures=0; reserved_capacity_lines=0 because flag-off returns before the print.
+CANDIDATE=start_iso=2026-12-22T22:48:12Z; done_iso=2026-12-22T22:48:17Z; elapsed_s=5; rc=0; complete=true; output_gate=ERROR; error=RuntimeError [malloc_async] Unable to allocate 6012928 bytes (HBM full after cache reclaim); hits=121; evictions=0; effective_cap=6272581632; active_cache_peak=16265639416; malloc_failures=3; reserved_capacity_lines=1; fires=61 with rep0=31 inside timed rep at M=977 and rep90=30 after it at M=977.
+PRE_REGISTERED_READ=Cloudy R209 read (d); dies at one repetition anyway; split-K composition CLOSES as a built negative and campaign moves to attention. NO_BUILD_SEVEN=true; TIMED_LEGS=0; CARD=NOT_RUN; SPEED_FIGURE=NOT_REPORTED.
+FUTURE_PR_REVIEW=Cloudy requested an explicit lifetime/teardown decision for the function-lifetime static buffer and naming of M/N capacity pricing while N=3072 is already required.
+RAW_SOURCES=raw arm results/logs and provenance copied from Neon; durable-wheel MD5 record copied from the durable campaign evidence path. Text files were sanitized for fleet identifiers before commit.
+STOP=R209_BUILT_NEGATIVE_AWAITING_CLOUDY; Decode=FROZEN; PR=NONE; MERGE=NONE; ANCHOR=UNCHANGED; BOARD_RELABEL=NONE; VLLM=UNTOUCHED. No speed sentence; Cloudy computes percentages.
