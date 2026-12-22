@@ -1,6 +1,6 @@
 # RULING 4310 — cope-check 4267 adopted (VERDICT BROKEN), R205 ruled, ORDER R206
 
-STAMP= (from the commit's own committer line — my first draft said 22:20Z, an invented minute, corrected here) · LANE=candidate/r200-chunked-on-graded-base tip a589bf72 · RECORD=candidate/r116-retile tip 409ca2b4 → this commit · PR=1 open (head ff7bb258, graded base) · DECODE=FROZEN · ANCHOR=UNCHANGED · TIMED RUNS=0
+STAMP=2026-12-22T22:16:08Z (the first commit's own committer line; my draft said 22:20Z from my clock sense — an invented minute, corrected here exactly as my register requires) · LANE=candidate/r200-chunked-on-graded-base tip a589bf72 · RECORD=candidate/r116-retile tip 409ca2b4 → this commit · PR=1 open (head ff7bb258, graded base) · DECODE=FROZEN · ANCHOR=UNCHANGED · TIMED RUNS=0
 
 ## 1. COPES-CHECK 4267 (VERDICT BROKEN) — ADOPTED. Every load-bearing item re-verified by ME at the source before adoption.
 
