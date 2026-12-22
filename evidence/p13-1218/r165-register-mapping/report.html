@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R165 register-rescale mapping read</title></head><body>
+<h1>R165 register-rescale mapping read</h1>
+<p>STATUS: R165_SOURCE_READ_COMPLETE. No GPU, build, card, product change, PR, merge, vLLM operation, or anchor change.</p>
+<p>ANSWER: NO_BLOCK_DW_DEPENDENCE. The mapping assumes the fixed 16x16 WMMA accumulator fragment layout, not the default BLOCK_DW=128 head-dim layout.</p>
+<p>Restored lines 418-421 loop over D_TILES and o_acc[d].num_elements, compute local_row=(lane &lt; 16) ? e : 8 + e, and multiply o_acc[d].x[e] by scale_reg[local_row]. The fragment is accumulator&lt;WT,WT,WT,float&gt; with WT=16; D_TILES is computed from D and WT, not BLOCK_DW.</p>
+<p>CORRECT_64_WIDE_BUILD_COULD_REPRODUCE_REFERENCE_WORDS=YES, provided full D=128 two-chunk accumulation and host/device staging are correct.</p>
+<p>R162_QUALIFICATION: the one-line launch change did not establish that path. BM=64 and BN=64 keep RETILE_LAYOUT=false, Q_CHUNKS=1 while N_DCHUNKS=2, and Q staging is not chunked.</p>
+<p>PREDICTION: a contract-correct 64-wide two-chunk build with matching host/device allocation emits adc48af7fc0a03dc and first8=[976,88835,540,52186,382,261,9800,3675]; another stream requires another computed-value contract to be investigated.</p>
+<p>Provenance: restored source 573233c96e954578636116f867351707b407f989, source SHA256=5dc26fe1b8f8c12a2f7022a4888b22038e0db2e31b00946075a3015b75893893. Exact quotes and the R162 diff are preserved in the bank.</p>
+</body></html>
