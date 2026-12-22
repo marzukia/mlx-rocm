@@ -6,6 +6,12 @@
 
 #include <hip/hip_runtime.h>
 #include <hipblaslt/hipblaslt.h>
+#if __has_include(<hipblaslt/hipblaslt-ext.hpp>)
+#include <hipblaslt/hipblaslt-ext.hpp>
+#define MLX_ROCM_HAS_HIPBLASLT_EXT 1
+#else
+#define MLX_ROCM_HAS_HIPBLASLT_EXT 0
+#endif
 
 #include <cstdint>
 #include <cstdio>
@@ -44,6 +50,18 @@ inline void algo_hex_str(const hipblasLtMatmulAlgo_t& a, char* out33) {
   for (int i = 0; i < 16; ++i)
     std::snprintf(out33 + 2 * i, 3, "%02x", a.data[i]);
   out33[32] = 0;
+}
+
+static int requested_split_k() {
+  static const int value = [] {
+    const char* e = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
+    if (e == nullptr)
+      return 0;
+    char* end = nullptr;
+    long parsed = std::strtol(e, &end, 10);
+    return (end != e && parsed > 0 && parsed <= 65535) ? static_cast<int>(parsed) : 0;
+  }();
+  return value;
 }
 
 // Maximum workspace size for hipBLASLt algorithms (32 MB).
@@ -164,6 +182,53 @@ std::pair<void*, size_t> ensure_workspace(int device_id, size_t required) {
   }
   state.workspace_size = required;
   return {state.workspace, state.workspace_size};
+}
+
+static hipblasStatus_t matmul_with_requested_split(
+    hipblasLtHandle_t handle, int device_id, hipblasLtMatmulDesc_t desc,
+    const float* alpha, const void* a_ptr, hipblasLtMatrixLayout_t layout_a,
+    const void* b_ptr, hipblasLtMatrixLayout_t layout_b, const float* beta,
+    void* c_ptr, hipblasLtMatrixLayout_t layout_c, hipblasLtMatrixLayout_t layout_d,
+    const hipblasLtMatmulAlgo_t* algo, void* workspace, size_t workspace_size,
+    hipStream_t stream) {
+  auto fallback = [&]() -> hipblasStatus_t {
+    return hipblasLtMatmul(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
+                           beta, c_ptr, layout_c, c_ptr, layout_d, algo, workspace,
+                           workspace_size, stream);
+  };
+  const int split_k = requested_split_k();
+  if (split_k <= 0 || algo == nullptr)
+    return fallback();
+#if MLX_ROCM_HAS_HIPBLASLT_EXT
+  void* split_workspace = workspace;
+  size_t split_workspace_size = workspace_size;
+  if (split_workspace == nullptr) {
+    auto [pointer, size] = ensure_workspace(device_id, kMaxWorkspaceBytes);
+    split_workspace = pointer;
+    split_workspace_size = size;
+  }
+  try {
+    hipblaslt_ext::Gemm gemm(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
+                             beta, c_ptr, layout_c, c_ptr, layout_d);
+    gemm.setMaxWorkspaceBytes(kMaxWorkspaceBytes);
+    hipblaslt_ext::GemmTuning tuning;
+    tuning.setSplitK(static_cast<uint16_t>(split_k));
+    hipblasStatus_t status = gemm.initialize(*algo, tuning, split_workspace, true, stream);
+    if (status == HIPBLAS_STATUS_SUCCESS)
+      status = gemm.run(stream);
+    char ah[33];
+    algo_hex_str(*algo, ah);
+    std::fprintf(stderr,
+                 "[gemm-k-split] requested=%d algo=%s status=%d workspace=%zu\n",
+                 split_k, ah, (int)status, split_workspace_size);
+    return status;
+  } catch (...) {
+    std::fprintf(stderr, "[gemm-k-split] requested=%d exception=fallback\n", split_k);
+  }
+#else
+  (void)device_id;
+#endif
+  return fallback();
 }
 
 hipDataType to_hipblaslt_dtype(Dtype dtype) {
@@ -620,8 +685,9 @@ void hipblaslt_gemm_impl(
         ws_ptr = p;
         ws_actual = s;
       }
-      status = hipblasLtMatmul(
+      status = matmul_with_requested_split(
           handle,
+          device_id,
           pipe->desc,
           alpha,
           a_ptr,
@@ -1033,6 +1099,11 @@ void hipblaslt_gemm_impl(
     // and the tuning overhead causes warm prompt regression.
     // Enable with MLX_ROCM_HIPBLASLT_TUNE=1 for non-quantized models.
     static bool do_tune = std::getenv("MLX_ROCM_HIPBLASLT_TUNE") != nullptr;
+    const int requested_k_split = requested_split_k();
+    if (requested_k_split > 0) {
+      std::fprintf(stderr, "[gemm-k-split] requested=%d M=%d N=%d K=%d\n",
+                   requested_k_split, M, N, K);
+    }
 
     if (do_tune && returned_algo_count > 1) {
       double best_time = 1e30;
@@ -1273,8 +1344,9 @@ void hipblaslt_gemm_impl(
   }
 
   // --- Execute the matmul ---
-  status = hipblasLtMatmul(
+  status = matmul_with_requested_split(
       handle,
+      device_id,
       use_desc,
       alpha,
       a_ptr,
