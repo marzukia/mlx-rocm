@@ -13,6 +13,10 @@ rows = [
     ("R197 status", analysis["status"]),
     ("Leg-1 verdict", leg1["verdict"]),
     ("Leg-2 verdict", analysis["verdict"]),
+    ("Comparison", analysis["comparison_label"]),
+    ("Moved variable", analysis["gates"]["moved_variable"]),
+    ("Kernel identity changed", str(analysis["kernel_identity_changed"]).lower()),
+    ("Posture read", analysis["reads"]["posture"]),
     ("Runs", "2/2 complete; fresh server process per run"),
     ("Token identity", analysis["gates"]["token_identity"]),
     ("No cache", analysis["gates"]["no_cache"]),
@@ -23,7 +27,8 @@ rows = [
     ("Mean absolute delta", str(pair["mean_abs_delta"])),
     ("Worst element", json.dumps(worst, sort_keys=True)),
     ("Generated ids", f"C4={analysis['runs'][0]['generated_ids']}; C8={analysis['runs'][1]['generated_ids']}"),
-    ("Card elapsed", f"{analysis['scope']['card_elapsed_s']:.6f} s; hard stop {analysis['scope']['hard_stop_s']} s"),
+    ("Card attempt elapsed", f"{analysis['scope']['attempt_elapsed_s']:.6f} s"),
+    ("Total including prior", f"{analysis['scope']['card_elapsed_s']:.6f} s; hard stop {analysis['scope']['hard_stop_s']} s"),
     ("Scope", "decode=FROZEN; build=NOT_RUN; PR=NONE; merge=NONE; anchor=UNCHANGED; vLLM=UNTOUCHED"),
 ]
 items = "\n".join(f"<li><strong>{html.escape(k)}</strong>: {html.escape(v)}</li>" for k, v in rows)

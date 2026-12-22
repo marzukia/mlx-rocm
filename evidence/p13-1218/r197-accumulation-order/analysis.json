@@ -1,0 +1,222 @@
+{
+  "canonical_score_payload_identical": false,
+  "comparison_label": "CONFIG_VS_CONFIG",
+  "gates": {
+    "analyzer_firing": {
+      "bad_case": "C4 copy with token 0 perturbed by +1.0",
+      "changed_element_count": 1,
+      "empty_array_abort": true,
+      "empty_input_digest_abort": true,
+      "max_abs_delta": 1.0,
+      "status": "PASS"
+    },
+    "kernel_identity": "PASS",
+    "moved_variable": "PASS",
+    "no_cache": "PASS",
+    "payload_floor": "NOT_LIMITED",
+    "prompt_id_sequence_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "request_bodies_identical": true,
+    "source_bank": "PASS",
+    "token_identity": "PASS"
+  },
+  "kernel_identity_changed": true,
+  "no_speed_sentence": true,
+  "order": "RULING 4274 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
+  "pair": {
+    "bfloat16_view_changed_element_count": 148562,
+    "changed_element_count": 200064,
+    "float32_ulp": {
+      "greater_than_steps": {
+        ">1": 200064,
+        ">2": 200064,
+        ">4": 200063,
+        ">8": 200060
+      },
+      "max_ratio": 444754.0
+    },
+    "forms": [
+      "C4",
+      "C8"
+    ],
+    "max_abs_delta": 0.5838336944580078,
+    "mean_abs_delta": 0.1095179694413338,
+    "pair": "C4__C8",
+    "total_element_count": 200064,
+    "worst_element": {
+      "abs_delta": 0.5838336944580078,
+      "candidate": -29.29372215270996,
+      "control": -28.709888458251953,
+      "token_id": 22478
+    }
+  },
+  "raw_response_byte_identical": false,
+  "reads": {
+    "instrument_config_finding": "FIRED",
+    "kernel_identity_changed": "FIRED",
+    "posture": "NO_VERDICT_ON_POSTURE",
+    "score_moved": "FIRED",
+    "variable_moved": "FIRED"
+  },
+  "reference_score_array_byte_exact_at_payload_resolution": false,
+  "runs": [
+    {
+      "canonical_score_payload_sha256": "9dfa1e127aafe2cc929f736df47ea587e382e9bc6cddd602928eda25a06781ef",
+      "derived_tiling": {
+        "iter_k_at_full_prompt": 32,
+        "n_kv_basis": 1024,
+        "nbatch_fa": 32,
+        "ncols": 16,
+        "ncols1": 4,
+        "ncols2": 4,
+        "source": "reference/ggml/src/ggml-cuda/fattn.cu:228-318 and fattn-mma-f16.cuh:174-177,1939-1957"
+      },
+      "generated_ids": [
+        976
+      ],
+      "kernel_identity": {
+        "family": "MMA_F16",
+        "launch_count": 7808,
+        "name": "void flash_attn_ext_f16<128, 128, 4, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+        "projection_name": "void mul_mat_vec_q<(ggml_type)8, 4, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "trace_files": [
+          "evidence/p13-1218/r197-accumulation-order/runs/C4/kernel_trace.csv"
+        ]
+      },
+      "moved_variable": {
+        "effective_batch_values": [
+          4
+        ],
+        "expected_ubatch_count": 245,
+        "full_ubatches": 244,
+        "last_ubatch_rows": 2,
+        "moved_variable_gate": true,
+        "rows_per_ubatch_configured": 4,
+        "ubatch_count_server": 245
+      },
+      "n_batch": 4,
+      "n_ubatch": 4,
+      "no_cache": "fresh_server_process",
+      "payload_floor": {
+        "entries_decimal_spacing_greater_than_float32_ulp": 21,
+        "float32_ulp_at_max_abs": 3.814697265625e-06,
+        "max_implied_decimal_spacing": 0.1,
+        "max_significant_decimal_digits": 17,
+        "method": "raw JSON numeric lexemes; Decimal exponent spacing; float32 spacing from float32 cast",
+        "min_implied_decimal_spacing": 1e-16,
+        "min_significant_decimal_digits": 3,
+        "numeric_score_count": 200064,
+        "payload_floor_limited": false
+      },
+      "raw_response_bytes": 19491335,
+      "raw_response_sha256": "890ae2cde08ab6f9477b1a1eb7e94b0978d2537c9ecfdc92633c5d047babbaf9",
+      "request_body_sha256": "699be2a96fe8fb1705bbc231d21dd2934a78c0561e03624480909b62e63d1c16",
+      "request_id_sequence_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "response_prompt_n": 978,
+      "run": "C4",
+      "scores_dtype": "float64",
+      "scores_sha256": "4953ff02774a6123785692dfec4d9c62a1da885caf0639509e22a18841e4ec74",
+      "scores_shape": [
+        200064
+      ],
+      "server_log_prompt_ms_context": 2290.71,
+      "server_log_prompt_n": 978,
+      "server_pid": 2626610,
+      "server_start_iso": "2026-12-22T16:25:27Z",
+      "status": "COMPLETE",
+      "token_identity_gate": "PASS"
+    },
+    {
+      "canonical_score_payload_sha256": "27b215b81b680a6d270ea38e013b8d7822f95249d141096463c1ea9319be8a27",
+      "derived_tiling": {
+        "iter_k_at_full_prompt": 16,
+        "n_kv_basis": 1024,
+        "nbatch_fa": 64,
+        "ncols": 32,
+        "ncols1": 8,
+        "ncols2": 4,
+        "source": "reference/ggml/src/ggml-cuda/fattn.cu:228-318 and fattn-mma-f16.cuh:174-177,1939-1957"
+      },
+      "generated_ids": [
+        976
+      ],
+      "kernel_identity": {
+        "family": "MMA_F16",
+        "launch_count": 3904,
+        "name": "void flash_attn_ext_f16<128, 128, 8, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+        "projection_name": "void mul_mat_vec_q<(ggml_type)8, 8, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "trace_files": [
+          "evidence/p13-1218/r197-accumulation-order/runs/C8/kernel_trace.csv"
+        ]
+      },
+      "moved_variable": {
+        "effective_batch_values": [
+          8
+        ],
+        "expected_ubatch_count": 123,
+        "full_ubatches": 122,
+        "last_ubatch_rows": 2,
+        "moved_variable_gate": true,
+        "rows_per_ubatch_configured": 8,
+        "ubatch_count_server": 123
+      },
+      "n_batch": 8,
+      "n_ubatch": 8,
+      "no_cache": "fresh_server_process",
+      "payload_floor": {
+        "entries_decimal_spacing_greater_than_float32_ulp": 24,
+        "float32_ulp_at_max_abs": 3.814697265625e-06,
+        "max_implied_decimal_spacing": 0.1,
+        "max_significant_decimal_digits": 17,
+        "method": "raw JSON numeric lexemes; Decimal exponent spacing; float32 spacing from float32 cast",
+        "min_implied_decimal_spacing": 1e-16,
+        "min_significant_decimal_digits": 3,
+        "numeric_score_count": 200064,
+        "payload_floor_limited": false
+      },
+      "raw_response_bytes": 19490396,
+      "raw_response_sha256": "5444d25694ec7e8556ca813f6882293d728e6aebacd11d723ef8a009b93369e5",
+      "request_body_sha256": "699be2a96fe8fb1705bbc231d21dd2934a78c0561e03624480909b62e63d1c16",
+      "request_id_sequence_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "response_prompt_n": 978,
+      "run": "C8",
+      "scores_dtype": "float64",
+      "scores_sha256": "e54890f590a831de08e6979043c41c447d1927590b9c004e86a0807957565cca",
+      "scores_shape": [
+        200064
+      ],
+      "server_log_prompt_ms_context": 1321.69,
+      "server_log_prompt_n": 978,
+      "server_pid": 2626646,
+      "server_start_iso": "2026-12-22T16:25:36Z",
+      "status": "COMPLETE",
+      "token_identity_gate": "PASS"
+    }
+  ],
+  "scope": {
+    "anchor": "UNCHANGED",
+    "attempt_elapsed_s": 21.250857830047607,
+    "build": "NOT_RUN",
+    "card_elapsed_s": 31.697094678878784,
+    "decode": "FROZEN",
+    "gpu_run": "REFERENCE_ONLY",
+    "hard_stop_s": 180,
+    "merge": "NONE",
+    "pr": "NONE",
+    "prior_attempt_elapsed_s": 10.446236848831177,
+    "ruling": "RULING 4274",
+    "speed_sentence": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "status": "R197_ANALYSIS_COMPLETE",
+  "successful_attempt": {
+    "attempt_elapsed_s": 21.250857830047607,
+    "status": "COMPLETE",
+    "total_elapsed_s_including_prior": 31.697094678878784
+  },
+  "timing_context": {
+    "c4_prompt_ms": 2290.71,
+    "graded_denominator": false,
+    "note": "context only; no speed sentence"
+  },
+  "verdict": "CONFIG_VS_CONFIG_INSTRUMENT_FINDING"
+}

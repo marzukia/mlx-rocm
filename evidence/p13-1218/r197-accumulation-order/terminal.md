@@ -1,6 +1,6 @@
 # R197 terminal
 
-STATUS=LEG1_BANKED_LEG2_PENDING_RULING_4274
+STATUS=R197_COMPLETE
 LEG1_COMMIT=45126454d8039a4670611a6db8cff054173fe4ad
 LEG1_VERDICT=FORMS_NOT_ACCUMULATION_DISTINCT
 LEG1_FORMS=A,B_chunk1,B_chunk2
@@ -8,10 +8,34 @@ LEG1_CHECK=PASS
 R196_LABEL=FORMS_NOT_ACCUMULATION_DISTINCT
 REFERENCE_COMMIT=f10ff3b6aa41c29f3364f78391656225113374af
 BANKED_ATTENTION_SOURCES=reference/ggml/src/ggml-cuda/fattn-mma-f16.cuh,reference/ggml/src/ggml-cuda/fattn-common.cuh,reference/ggml/src/ggml-cuda/fattn.cu
-PRE_RULING_4274_RUNS=preserved_under_pre-ruling-4274
-RULING_4274_LEG2_STATUS=PENDING
+RULING_4274_LEG2_STATUS=COMPLETE
+RULING_4274_VERDICT=CONFIG_VS_CONFIG_INSTRUMENT_FINDING
+RULING_4274_COMPARISON=CONFIG_VS_CONFIG
+RULING_4274_POSTURE=NO_VERDICT_ON_POSTURE
+RULING_4274_CARD_ATTEMPT_S=21.250858
+RULING_4274_TOTAL_INCLUDING_PRIOR_S=31.697095
+RULING_4274_HARD_STOP_S=180
+GATE_TOKEN_IDENTITY=PASS
+GATE_NO_CACHE=PASS
+GATE_PAYLOAD_FLOOR=NOT_LIMITED
+GATE_ANALYZER_FIRING=PASS
+GATE_SOURCE_BANK=PASS
+GATE_MOVED_VARIABLE=PASS
+GENERATED_IDS_C4=[976]
+GENERATED_IDS_C8=[976]
+C4_SERVER_UBATCH_COUNT=245
+C8_SERVER_UBATCH_COUNT=123
+C4_NCOLS1_NCOLS_NBATCH_FA_ITER_K=4,16,32,32
+C8_NCOLS1_NCOLS_NBATCH_FA_ITER_K=8,32,64,16
+C4_KERNEL=flash_attn_ext_f16<128,128,4,4>
+C8_KERNEL=flash_attn_ext_f16<128,128,8,4>
+PAIR_C4_C8_CHANGED=200064/200064
+PAIR_C4_C8_MAX_ABS_DELTA=0.5838336944580078
+PAIR_C4_C8_MEAN_ABS_DELTA=0.1095179694413338
+PAIR_C4_C8_WORST_TOKEN=22478
+PRE_RULING_4274_EVIDENCE=preserved_under_pre-ruling-4274
 BUILD=NOT_RUN
-GPU_RUN=NOT_RUN
+GPU_RUN=REFERENCE_ONLY
 DECODE=FROZEN
 PR=NONE
 MERGE=NONE
@@ -19,4 +43,4 @@ ANCHOR=UNCHANGED
 VLLM=UNTOUCHED
 NO_SPEED_SENTENCE=true
 
-The three attention source files are banked at the reference commit with per-file SHA-256 sidecars. The earlier C4/C8 card is preserved under pre-ruling-4274 and is not used for the RULING 4274 verdict.
+Leg 1 found fixed projection K tiling and a constant 32 blocks per attention output tile in the R196 forms. The RULING 4274 card proved 245 versus 123 server ubatches and changed the attention kernel identity from ncols1=4 to ncols1=8. The score arrays moved in all 200064 elements. Because the kernel identity changed, the comparison is config-vs-config and no posture verdict is published. Full commands, kernel names, raw digests, and per-run evidence are in leg2-terminal.md and analysis.json. The report is report.html.

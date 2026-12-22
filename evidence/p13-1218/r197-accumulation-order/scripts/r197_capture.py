@@ -18,13 +18,14 @@ import numpy as np
 
 EXPECTED_PROMPT_SHA = "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
 EXPECTED_VOCAB = 200064
-CAP_S = int(os.environ.get("R197_CAP_S", "120"))
+CAP_S = int(os.environ.get("R197_CAP_S", "180"))
 PRIOR_ELAPSED_S = float(os.environ.get("R197_PRIOR_ELAPSED_S", "0"))
-OUT = Path(os.environ.get("R197_OUT", "/var/tmp/r197-reference"))
+OUT = Path(os.environ.get("R197_OUT", "/var/tmp/r197-ruling4274"))
 HOME = Path.home()
 SERVER = HOME / "llama.cpp/build-rocm/bin/llama-server"
 GGUF = HOME / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
 PROMPT = HOME / "r146-reference/phi4-prompt.json"
+PROFILER = Path(os.environ["R197_PROFILER"]) if os.environ.get("R197_PROFILER") else None
 RUNS = (("C4", "C", 4, 4), ("C8", "C", 8, 8))
 START = time.time()
 START_ISO = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(START))
@@ -78,6 +79,34 @@ def prompt_count_from_log(path):
         return None, None
     wall_ms, count = matches[-1]
     return int(count), float(wall_ms)
+
+
+def ubatch_evidence(path, ubatch, prompt_n):
+    lines = Path(path).read_text(errors="replace").splitlines()
+    starts = [i for i, line in enumerate(lines) if "new prompt" in line]
+    ends = [i for i, line in enumerate(lines) if "prompt eval time" in line]
+    start = starts[-1] if starts else 0
+    end = ends[-1] if ends else len(lines)
+    decode_lines = [line for line in lines[start:end] if "decode: n_batch (effective)" in line]
+    effective = []
+    for line in decode_lines:
+        match = re.search(r"n_batch \(effective\) = (\d+)", line)
+        if match:
+            effective.append(int(match.group(1)))
+    full, last = divmod(prompt_n, ubatch)
+    if last == 0:
+        full -= 1
+        last = ubatch
+    expected = (prompt_n + ubatch - 1) // ubatch
+    return {
+        "rows_per_ubatch_configured": ubatch,
+        "full_ubatches": full,
+        "last_ubatch_rows": last,
+        "expected_ubatch_count": expected,
+        "ubatch_count_server": len(decode_lines),
+        "effective_batch_values": sorted(set(effective)),
+        "moved_variable_gate": len(decode_lines) == expected and set(effective) == {ubatch},
+    }
 
 
 def numeric_floor(raw, candidates, scores, value_key):
@@ -149,9 +178,15 @@ def extract_payload(payload):
 
 def start_server(run_dir, port, batch, ubatch):
     log_path = run_dir / "server.log"
-    command = [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--parallel", "1",
-               "--batch-size", str(batch), "--ubatch-size", str(ubatch), "--port", str(port),
-               "--alias", "r197-reference", "-v"]
+    server_command = [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--parallel", "1",
+                      "--batch-size", str(batch), "--ubatch-size", str(ubatch), "--port", str(port),
+                      "--alias", "r197-reference", "-v"]
+    command = server_command
+    if PROFILER is not None:
+        trace_dir = run_dir / "traces"
+        trace_dir.mkdir(exist_ok=True)
+        command = [str(PROFILER), "--kernel-trace", "true", "--output-format", "csv",
+                   "--output-directory", str(trace_dir), "--"] + server_command
     env = os.environ.copy()
     env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1",
                PYTHONUNBUFFERED="1", ROCR_VISIBLE_DEVICES="0", TMPDIR="/var/tmp")
@@ -187,7 +222,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         raise SystemExit("R197-ABORT gpu.lock.1 held")
-    lock.write("r196-20261222\n")
+    lock.write("r197-ruling4274\n")
     lock.flush()
     provenance = {
         "session_start_iso": START_ISO,
@@ -195,6 +230,9 @@ def main():
         "prior_attempt_elapsed_s": PRIOR_ELAPSED_S,
         "vehicle": "reference_llama_server",
         "server_md5": digest(SERVER, "md5"),
+        "profiler_md5": digest(PROFILER, "md5") if PROFILER is not None else None,
+        "reference_commit": "f10ff3b6aa41c29f3364f78391656225113374af",
+        "ruling": "RULING 4274",
         "gguf_md5": digest(GGUF, "md5"),
         "prompt_sha256": prompt_sha,
         "prompt_tokens": len(ids),
@@ -218,7 +256,8 @@ def main():
             if remaining() <= 0:
                 raise RuntimeError("hard stop reached before run")
             proc, command = start_server(run_dir, port, batch, ubatch)
-            record.update(server_pid=proc.pid, server_command=command, no_cache="fresh_server_process")
+            record.update(server_pid=proc.pid, server_command=command, no_cache="fresh_server_process",
+                          trace_directory=str(run_dir / "traces") if PROFILER is not None else None)
             request = {"prompt": ids, "max_tokens": 1, "stream": False, "ignore_eos": True,
                        "temperature": 0, "cache_prompt": False, "n_probs": EXPECTED_VOCAB,
                        "post_sampling_probs": False}
@@ -238,6 +277,8 @@ def main():
             np.save(run_dir / "scores.npy", scores, allow_pickle=False)
             write_json(run_dir / "generated_ids.json", generated)
             log_prompt_n, log_prompt_ms = prompt_count_from_log(run_dir / "server.log")
+            moved = ubatch_evidence(run_dir / "server.log", ubatch, len(ids))
+            record["moved_variable"] = moved
             usage = payload.get("usage", {})
             verbose = payload.get("__verbose", {})
             timings = payload.get("timings", {})
@@ -260,7 +301,8 @@ def main():
             record["status"] = "COMPLETE" if token_gate else "VOID_TOKEN_IDENTITY"
             print(f"R197_RUN {label} status={record['status']} prompt_n={response_prompt_n} log_prompt_n={log_prompt_n} "
                   f"generated_ids={generated} scores={scores.size} raw_bytes={len(raw)} "
-                  f"payload_floor_limited={record['payload_floor']['payload_floor_limited']}", flush=True)
+                  f"payload_floor_limited={record['payload_floor']['payload_floor_limited']} "
+                  f"ubatch_count={moved['ubatch_count_server']} rows_per_ubatch={ubatch}", flush=True)
             if label == "C4" and log_prompt_ms is not None:
                 print(f"R197_TIMING_CONTEXT C4_prompt_ms={log_prompt_ms}", flush=True)
         except Exception as exc:
