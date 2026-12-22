@@ -635,7 +635,7 @@ __global__ void __launch_bounds__(128, 4)
       }
     }
     if (do_rescale && !params.r159) {
-      constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
+      constexpr int TILES_PER_BATCH = (BLOCK_M == 16 && SPLIT_COUNT == 1) ? 1 : ((D <= 64) ? 2 : 4);
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
@@ -1003,6 +1003,9 @@ void sdpa_flash_wmma(
   int split_count = reference_partition ? 4 : (split_env ? std::atoi(split_env) : 1);
   if (!reference_partition && (split_count < 1 || split_count > 4)) split_count = 1;
   const bool split_active = reference_partition || (split_count > 1 && !retile && r159 && !key128 && !m128);
+  const char* multiply_tile_env = std::getenv("MLX_ROCM_MULTIPLY_TILE_LAYOUT");
+  const bool multiply_tile_layout = !reference_partition && !retile && !r159 && !key128 && !m128 && !split_active &&
+      multiply_tile_env && multiply_tile_env[0] == '1' && multiply_tile_env[1] == '\0';
   const int key_bn = key128 ? 128 : 64;
   if (key128) {
     std::fprintf(stderr,
@@ -1010,7 +1013,7 @@ void sdpa_flash_wmma(
   }
   p.r159 = r159 ? 1 : 0;
   p.reference_partition = reference_partition ? 1 : 0;
-  const int grid_bm = reference_partition ? 16 : (retile ? 32 : (m128 ? 128 : BM));
+  const int grid_bm = reference_partition ? 16 : (retile ? 32 : (m128 ? 128 : (multiply_tile_layout ? 16 : BM)));
   const int grid_bn = reference_partition ? 64 : (retile ? 32 : key_bn);
   const int chunk_bm = reference_partition ? 16 : (m128 ? 64 : grid_bm);
   const int dw_max = reference_partition ? 128 : (retile ? 64 : (r159 ? 64 : 128));
@@ -1025,13 +1028,14 @@ void sdpa_flash_wmma(
   int smem = reference_partition ? sdpa_flash_wmma_smem(D, 16, grid_bn, dw_max)
                     : retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
                     : (r159 ? sdpa_flash_wmma_smem_r159(D, BM, key128 ? 64 : key_bn, dw_max)
-                            : sdpa_flash_wmma_smem(D, BM, key_bn, dw_max));
+                            : (multiply_tile_layout ? sdpa_flash_wmma_smem(D, 16, key_bn, dw_max)
+                                                    : sdpa_flash_wmma_smem(D, BM, key_bn, dw_max)));
   const int DW = D < dw_max ? D : dw_max;
   const int score_pad = retile ? grid_bn + 4 : (key128 ? 64 : grid_bn);
   const int kv_pad = retile ? DW + 4 : DW;
   const int rescale_tile_f32 = WT * (WT + 4);
   const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
-  const int rescale_requested_batch = r159 ? 0 : ((D <= 64) ? 2 : 4);
+  const int rescale_requested_batch = r159 ? 0 : (multiply_tile_layout ? 1 : ((D <= 64) ? 2 : 4));
   const int rescale_kv_only_max_batch = rescale_requested_batch ?
       rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float)) : 0;
   const int rescale_staging_bytes = rescale_requested_batch ?
@@ -1095,6 +1099,11 @@ void sdpa_flash_wmma(
                  kv_heads, p.gqa_factor, p.gqa_factor, query_head_slots, H, query_tiles,
                  output_tiles, workgroups, launched_workgroups, launched_workgroups * 16,
                  split_count, exact_pairing ? "true" : "false", exact_pairing ? "false" : "true");
+  }
+  if (multiply_tile_layout) {
+    std::fprintf(stderr,
+                 "[attention-multiply-tile-layout] flag=MLX_ROCM_MULTIPLY_TILE_LAYOUT value=1 query_rows=16 grid_bm=%d grid_workgroups=%zu launched_workgroups=%zu split_count=1\n",
+                 grid_bm, workgroups, launched_workgroups);
   }
   if (m128) {
     std::fprintf(stderr,
@@ -1165,6 +1174,18 @@ void sdpa_flash_wmma(
     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
     enc.add_kernel_node_ex(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
+        grid, block, static_cast<uint32_t>(smem),
+        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+  };
+
+  auto launch_multiply_tile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+    using DT = decltype(type_tag);
+    constexpr bool C = decltype(causal_tag)::value;
+    constexpr int DD = decltype(dim_tag)::value;
+    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 16, BN>), block.x, smem);
+    enc.add_kernel_node_ex(
+        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 16, BN>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
@@ -1264,6 +1285,12 @@ void sdpa_flash_wmma(
       if (D == 64) launch_split(tt, ct, std::integral_constant<int, 64>());
       else if (D == 128) launch_split(tt, ct, std::integral_constant<int, 128>());
       else if (D == 256) launch_split(tt, ct, std::integral_constant<int, 256>());
+      return;
+    }
+    if (multiply_tile_layout) {
+      if (D == 64)  launch_multiply_tile(tt, ct, std::integral_constant<int, 64>());
+      else if (D == 128) launch_multiply_tile(tt, ct, std::integral_constant<int, 128>());
+      else if (D == 256) launch_multiply_tile(tt, ct, std::integral_constant<int, 256>());
       return;
     }
     if (m128) {
