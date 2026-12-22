@@ -1,0 +1,56 @@
+{
+  "status": "FILE_ONLY_PRE_FLIGHT",
+  "ruling": "RULING 4289",
+  "target": {
+    "mechanism": "hand-written chunked reduction inside our own kernel",
+    "shape": {"M": 3072, "N": 978, "K": 8192},
+    "selector_family": "API_UNSUPPORTED_FOR_K8192_SHAPE_FAMILY"
+  },
+  "source_context": [
+    "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:580-655",
+    "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:765-1035",
+    "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1165-1177",
+    "mlx/backend/rocm/quantized/qmm.hip:1529-1577",
+    "mlx/backend/rocm/quantized/qmm.hip:4605-4617"
+  ],
+  "prediction": {
+    "projection_win_ms": 6.023,
+    "status": "TARGET_NOT_MEASURED",
+    "speed_sentence": "NONE"
+  },
+  "mandatory_gates": [
+    "same-wheel flag-off control and fresh process per arm with rotated order and frozen 978-token prompt identity",
+    "target-shape route proof with path, algorithm identity, workspace required/granted, and launch counts",
+    "word and stream comparison; words-identical alone is insufficient",
+    "score-delta board with changed count, mean and worst bfloat16 steps, count above eight, and absolute-delta fields",
+    "winner/rank check with argmax position and best, worst, and median ranks of the control leading positions",
+    "magnitude-ratio band and sign-flip count reported beside the winner/rank check",
+    "any winner movement is dead regardless of speed; a magnitude-ratio band wider than a few percent is dead",
+    "per-run walls, raw evidence, committed git-ls-files manifest, md5sum rc=0, and no untracked files"
+  ],
+  "pre_registered_reads": {
+    "a": "all gates pass; Cloudy may order the timed card and the accuracy ruling remains required",
+    "b": "words differ; built negative and stop at the first reproduction",
+    "c": "winner moves or magnitude-ratio band exceeds a few percent; dead regardless of speed",
+    "d": "route proof fails; instrument failure and no counted result",
+    "e": "crash or timeout; stop, print stamps, count time as spent, and make no speed sentence"
+  },
+  "price": {
+    "build": "NOT_ORDERED",
+    "card": "NOT_RUN",
+    "expected_at_go": "build plus approximately one to two minutes of card",
+    "hard_stop": "TO_BE_SET_AT_GO"
+  },
+  "scope": {
+    "file_only": true,
+    "gpu_run": "NOT_RUN",
+    "decode": "FROZEN",
+    "pr": "NONE",
+    "merge": "NONE",
+    "anchor": "UNCHANGED",
+    "board_relabel": "NONE",
+    "vllm": "UNTOUCHED",
+    "speed_sentence": "NONE",
+    "anchor_percentage": "NONE"
+  }
+}
