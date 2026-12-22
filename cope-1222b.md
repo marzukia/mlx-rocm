@@ -268,3 +268,11 @@ floor, with the decode rows (20.752292 ms / 7,671,644,160 B) shown beside it.
 - STREAM-AUDIT.json `expected_launches_per_rep` already carries fused_attention=31, so the "31" is both
   the pre-registered expectation and the observed value: the expectation is not an independent witness,
   though my own window count above is.
+
+## Post-card verification (this run, after the sections above were written)
+
+`git ls-remote origin` after pushing this card: refs/heads/candidate/r116-retile =
+a1e9c45afabc10e9ba74c6a832e0447c2ef4f75a, i.e. GitHub holds the audited tip. A11 upgrades from
+CANNOT TELL to YES on the landing (the commit is on GitHub); the clock time 11:57:07Z is still
+unsourced in any banked artifact. This card's own branch cope/1222b = d673e69c is a new branch, no pull
+request opened, worktree left with zero untracked files.
