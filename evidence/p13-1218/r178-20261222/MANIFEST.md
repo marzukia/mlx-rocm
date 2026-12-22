@@ -1,9 +1,20 @@
-# R178 bank manifest
+# R178 evidence manifest
 
-- BOUND-ARITHMETIC.md MD5=732683bc7fe23dcd35ba50d393a2c664
-- DISPATCH-LIST.csv MD5=24b6733891dae9d0bc7f2bc0a3889b74
-- NOT-AVAILABLE.md MD5=79c8b74bba6a975413de4f62ea3b9826
-- PROVENANCE.md MD5=a9a66fd1754d869621ab9953b9751fe6
-- analysis.json MD5=d028279d100a32e7c13acd8926b205a8
-- scripts/r178_analysis.py MD5=08942605c9836af948566aa2f9deb02e
-- scripts/run-r178.sh MD5=ed8f5efd846fefb5debf1aabdf206458
+MD5SUMS covers the payload. META_FILES=FILE-COUNT.txt, MANIFEST.md, MD5SUMS, path-scan.json, line-wrap.json, verification.json.
+
+- `BOUND-ARITHMETIC.md`
+- `DISPATCH-LIST.csv`
+- `NOT-AVAILABLE.md`
+- `PACKAGE-PROVENANCE.json`
+- `PROVENANCE.md`
+- `STREAM-AUDIT.json`
+- `analysis.json`
+- `logs/driver-result.json`
+- `logs/driver.raw.stdout`
+- `report.html`
+- `scripts/r178_analysis.py`
+- `scripts/r178_report.py`
+- `scripts/r178_stream_audit.py`
+- `scripts/run-r178.sh`
+- `session.env`
+- `terminal.md`

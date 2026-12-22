@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R178 file-only evidence</title></head><body>
+
+<h1>R178 file-only evidence</h1>
+
+<p>WIN_CLAIM=NONE CARD=NONE BUILD=NOT_RUN DECODE=FROZEN DRIVER_MD5=08942605c9836af948566aa2f9deb02e BRANCH_TIP_EQUALITY=PASS</p>
+
+<h2>Prefill-row multiply dispatch</h2>
+
+<p>DISPATCH-LIST.csv lists the choice-map rows and the source-capable or observed routes with file:line and shape predicates. The tracked affine q8 prefill rows use Cijk_ dequant/GEMM.</p>
+
+<table><tr><th>M</th><th>N</th><th>K</th><th>algorithm</th><th>selection</th><th>source</th><th>prefill reachable</th></tr>
+
+<tr><td>512</td><td>5120</td><td>3072</td><td>qmm_prefill_choice_WMMA</td><td>WMMA</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>WMMA</td></tr>
+
+<tr><td>977</td><td>5120</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>978</td><td>5120</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>512</td><td>16384</td><td>3072</td><td>qmm_prefill_choice_WMMA</td><td>WMMA</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>WMMA</td></tr>
+
+<tr><td>977</td><td>16384</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>978</td><td>16384</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>512</td><td>3072</td><td>3072</td><td>qmm_prefill_choice_WMMA</td><td>WMMA</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>WMMA</td></tr>
+
+<tr><td>977</td><td>3072</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>978</td><td>3072</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>512</td><td>3072</td><td>8192</td><td>qmm_prefill_choice_WMMA</td><td>WMMA</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>WMMA</td></tr>
+
+<tr><td>977</td><td>3072</td><td>8192</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>978</td><td>3072</td><td>8192</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>512</td><td>200064</td><td>3072</td><td>qmm_prefill_choice_WMMA</td><td>WMMA</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>WMMA</td></tr>
+
+<tr><td>977</td><td>200064</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>978</td><td>200064</td><td>3072</td><td>qmm_prefill_choice_DEQUANT</td><td>DEQUANT</td><td>mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210</td><td>DEQUANT</td></tr>
+
+<tr><td>977</td><td>5120</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>978</td><td>5120</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>977</td><td>16384</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>978</td><td>16384</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>977</td><td>3072</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>978</td><td>3072</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>977</td><td>3072</td><td>8192</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>978</td><td>3072</td><td>8192</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>977</td><td>200064</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>978</td><td>200064</td><td>3072</td><td>dequant_rocblas_Cijk</td><td>OBSERVED_PREFILL</td><td>mlx/backend/rocm/quantized/qmm.hip:4322-4326;4403-4475;4614-4633</td><td>DEQUANT_GEMM</td></tr>
+
+<tr><td>1-8</td><td>tracked</td><td>tracked</td><td>qmv_wide_kernel</td><td>DECODE_ONLY</td><td>mlx/backend/rocm/quantized/qmm.hip:4103-4110;4789-4823</td><td>NOT_AVAILABLE_ABOVE_DECODE_BAND</td></tr>
+
+<tr><td>977/978</td><td>tracked</td><td>tracked</td><td>qmv_tiled_kernel</td><td>SOURCE_CAPABLE_NOT_SELECTED</td><td>mlx/backend/rocm/quantized/qmm.hip:4884-4931</td><td>NOT_SELECTED_IN_TRACKED_TRACE</td></tr>
+
+<tr><td>977/978</td><td>tracked</td><td>tracked</td><td>qmv_warp_shared_kernel</td><td>SOURCE_CAPABLE_NOT_SELECTED</td><td>mlx/backend/rocm/quantized/qmm.hip:4937-5088</td><td>NOT_SELECTED_IN_TRACKED_TRACE</td></tr>
+
+<tr><td>977/978</td><td>tracked</td><td>tracked</td><td>qmv_fp8_gemv_kernel</td><td>NOT_REACHABLE_FOR_AFFINE_Q8</td><td>mlx/backend/rocm/quantized/qmm.hip:4945;5121-5144</td><td>NOT_AVAILABLE_FOR_TRACKED_AFFINE_Q8</td></tr>
+
+<tr><td>1</td><td>200064</td><td>3072</td><td>gemv_single</td><td>OBSERVED_DECODE_LM_HEAD</td><td>mlx/backend/rocm/matmul.cpp:790-804;mlx/backend/rocm/gemms/gemv.hip:350-352</td><td>NOT_AVAILABLE_AT_PREFILL_ROWS</td></tr>
+
+</table>
+
+<h2>Packed above decode band</h2>
+
+<p>STATUS=NOT_AVAILABLE for the tracked affine q8 prefill dispatch. qmv_wide is restricted to M=1..8; other source-capable packed routes are labelled NOT_SELECTED rather than hidden.</p>
+
+<h2>Labelled bound arithmetic</h2>
+
+<p>BASELINE exact_row_sum_ms=89.821974 cloudy_published_rounded_ms=89.8212 rounding_difference_ms=0.000773999999992725</p>
+
+<p>WEIGHT_ONLY packed_weight_bytes_per_pass=10810942464.0 pooled_qmv_weight_GB_per_s=488.20722497296583 projected_ms_per_pass=22.144167294121157</p>
+
+<p>LOGICAL logical_bytes_per_pass=27900987994.0 pooled_qmv_logical_GB_per_s=1495.4028067180352 projected_ms_per_pass_at_qmv_logical_rate=18.657841130601046 projected_ms_per_pass_at_weight_rate=57.14988752070394</p>
+
+<p>GRADED_RULER rescale_factor=0.6536 weight_projection_equivalent_ms=14.473427743437588; this is a conversion, not a measured saving.</p>
+
+<h2>Package provenance</h2>
+
+<p>mlx-lm version=0.32.2 installed generate path=&lt;HOME&gt;/.venvs/mlx-rocm/lib/python3.14/site-packages/mlx_lm/generate.py MD5=b6d0fc6763a7cabedff830e8ea7ab1e7</p>
+
+<p>modeling_phi3 path=&lt;HOME&gt;/models/Phi-4-mini-instruct-q8full/modeling_phi3.py MD5=9a7b2286e751066858ac8562458f14c1; read copy matches model source=true and installed Transformers copy=false.</p>
+
+<p>Neither read copy has a same-named path in the a0bdc99d tree; generate matches the installed mlx-lm copy, and modeling_phi3 matches the model-source copy rather than the installed Transformers copy.</p>
+
+</body></html>

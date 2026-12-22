@@ -8,6 +8,10 @@
     "qmv_median_ms": 13.053002,
     "rounding_difference_ms": 0.000773999999992725
   },
+  "branch_tip_equality": true,
+  "branch_tip_file": "evidence/p13-1218/r178-20261222/scripts/r178_analysis.py",
+  "build": "NOT_RUN",
+  "card": "NONE",
   "choice_map": [
     {
       "K": 3072,
@@ -211,6 +215,7 @@
     "pooled_qmv_weight_GB_per_s": 488.20722497296583,
     "projected_ms_per_pass": 22.144167294121157
   },
+  "decode": "FROZEN",
   "dequant": {
     "GB_per_s": 81.54744789438483,
     "bytes_per_pass": 3007488.0,
@@ -230,7 +235,28 @@
       "ms_total": 71.712063
     }
   },
-  "launcher_md5": "ed8f5efd846fefb5debf1aabdf206458",
+  "launcher_md5": "1c6aad5eb647c23aa929c61d10c0f292",
+  "package_provenance": {
+    "installed_generate_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+    "installed_generate_path": "<HOME>/.venvs/mlx-rocm/lib/python3.14/site-packages/mlx_lm/generate.py",
+    "installed_transformers_modeling_phi3_md5": "283aa1fdd254a2ac9b354bbf52f78066",
+    "installed_transformers_modeling_phi3_path": "<HOME>/.venvs/mlx-rocm/lib/python3.14/site-packages/transformers/models/phi3/modeling_phi3.py",
+    "installed_transformers_version": "5.27.1",
+    "local_python_probe": "ModuleNotFoundError; targeted remote lookup found the matching installed copy",
+    "mlx_lm_package": "mlx-lm",
+    "modeling_phi3_md5": "9a7b2286e751066858ac8562458f14c1",
+    "modeling_phi3_path": "<HOME>/models/Phi-4-mini-instruct-q8full/modeling_phi3.py",
+    "read_generate_matches_installed": true,
+    "read_generate_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+    "read_generate_path": "/tmp/r177-model/mlx_lm_generate.py",
+    "read_modeling_phi3_matches_installed_transformers": false,
+    "read_modeling_phi3_matches_model_source": true,
+    "read_modeling_phi3_md5": "9a7b2286e751066858ac8562458f14c1",
+    "read_modeling_phi3_path": "/tmp/r177-model/modeling_phi3.py",
+    "tree_comparison": "Neither read copy has a same-named path in the a0bdc99d tree; generate matches the installed mlx-lm copy, and modeling_phi3 matches the model-source copy rather than the installed Transformers copy.",
+    "tree_path_match": "NONE_AT_BASE",
+    "version": "0.32.2"
+  },
   "qmv": {
     "down": {
       "GB_per_s": 480.70591002207885,
@@ -299,6 +325,7 @@
       "ms_total": 19.376925
     }
   },
+  "rescale_factor": 0.6536,
   "rows": {
     "cijk": 1125,
     "dequant": 27,
@@ -316,5 +343,146 @@
     "log": "85860d43c83f625a29861001b3422100",
     "raw": "08c661e75a2acd0f957db0bf6e4a653a",
     "trace": "f270384c62b11371198b58098833d195"
-  }
+  },
+  "streaming_audit": {
+    "branch_tip_commit_at_run": "cdd4f9d71fe9ec67e74ff6f8239ae921022d033b",
+    "branch_tip_equality": true,
+    "branch_tip_file": "evidence/p13-1218/r178-20261222/scripts/r178_analysis.py",
+    "branch_tip_md5": "08942605c9836af948566aa2f9deb02e",
+    "driver_md5": "08942605c9836af948566aa2f9deb02e",
+    "expected_launches_per_rep": {
+      "Cijk": 125,
+      "dequant": 3,
+      "fused_attention": 31,
+      "gemv_single": 2,
+      "qmv_wide": 256,
+      "vector_attention": 64
+    },
+    "launcher_md5": "1c6aad5eb647c23aa929c61d10c0f292",
+    "observed_grids": {
+      "Cijk": [
+        "163840x1x1",
+        "524288x1x1",
+        "98304x1x1"
+      ],
+      "dequant": [
+        "3001344x1x1",
+        "3072x1x1"
+      ],
+      "fused_attention": [
+        "3072x16x1"
+      ],
+      "gemv_single": [
+        "400128x16x1"
+      ],
+      "qmv_wide": [
+        "12288x8x1",
+        "20480x8x1",
+        "65536x8x1"
+      ],
+      "vector_attention": [
+        "24576x1x1"
+      ]
+    },
+    "observed_kernel_count": {
+      "Cijk": 1,
+      "dequant": 1,
+      "fused_attention": 1,
+      "gemv_single": 1,
+      "qmv_wide": 1,
+      "vector_attention": 1
+    },
+    "observed_launches_per_rep": {
+      "1": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "2": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "3": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "4": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "5": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "6": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "7": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "8": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      },
+      "9": {
+        "Cijk": 125,
+        "dequant": 3,
+        "fused_attention": 31,
+        "gemv_single": 2,
+        "qmv_wide": 256,
+        "vector_attention": 64
+      }
+    },
+    "source_hashes": {
+      "log": "85860d43c83f625a29861001b3422100",
+      "raw": "08c661e75a2acd0f957db0bf6e4a653a",
+      "trace": "f270384c62b11371198b58098833d195"
+    },
+    "steady_reps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "streaming_parser": "csv.DictReader over the unchanged kernel trace; nine harness rep windows"
+  },
+  "win_claim": "NONE"
 }
