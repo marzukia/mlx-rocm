@@ -315,6 +315,11 @@ def main():
             f"READ_C_EXCLUDING_CONDITION={exclusion_record['excluding_condition']} "
             f"FILE_LINE={exclusion_record['file_line']} GATE_CONTEXT={exclusion_record['gate_context']}"
         )
+        lines.append(
+            f"GATE_EXCLUDING_CONDITION={exclusion_record.get('gate_excluding_condition', 'NOT_APPLICABLE')} "
+            f"GATE_FILE_LINE={exclusion_record.get('gate_file_line', exclusion_record['gate_context'])}"
+        )
+    lines.append("WALL_SCOPE=ROUTE_NOT_OBSERVED_NO_SPEED_ITEM")
     lines.append(f"READS=" + json.dumps(reads, sort_keys=True))
     lines.append("NO_BOARD_RELABEL NO_PR NO_BUILD")
     (OUT / "terminal.md").write_text("\n".join(lines) + "\n")
@@ -336,12 +341,30 @@ def main():
         )) + "</tr>"
         for pair in pairs
     )
+    attempt_elapsed = 0
+    for attempt in ("attempt1", "attempt2"):
+        path = ROOT / "attempts" / attempt / "results/session.env"
+        if path.exists():
+            for line in path.read_text().splitlines():
+                if line.startswith("elapsed_s="):
+                    attempt_elapsed += int(line.split("=", 1)[1])
+    total_elapsed = attempt_elapsed + int(session.get("elapsed_s", "0"))
+    exclusion_text = ""
+    if exclusion_record:
+        exclusion_text = (
+            f"Read (c) excluding condition: {html.escape(exclusion_record['excluding_condition'])} "
+            f"at {html.escape(exclusion_record['file_line'])}; gate context "
+            f"{html.escape(exclusion_record['gate_context'])}. "
+            f"Gate excluding condition: {html.escape(exclusion_record.get('gate_excluding_condition', 'NOT_APPLICABLE'))}."
+        )
     report = f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>R179 paired QMV route test</title></head><body>
 <h1>R179 paired QMV route test</h1>
 <p>Status: R179_ANALYZED. Primary read: {html.escape(primary)}. Build: NOT_RUN. Decode: FROZEN.</p>
 <p>Actual session elapsed: {html.escape(session.get('elapsed_s', 'NOT_AVAILABLE'))} s; cap: {html.escape(session.get('cap_s', 'NOT_AVAILABLE'))} s; cap stopped: {html.escape(session.get('cap_stopped', 'NOT_AVAILABLE'))}.</p>
 <p>Output gate: {'PASS' if output_pass else 'FAIL'}. Route proof: {'PASS' if route_pass else 'FAIL'}. Wall numbers are void when the output gate fails.</p>
+<p>Final valid session elapsed: {html.escape(session.get('elapsed_s', 'NOT_AVAILABLE'))} s. Total GPU session time across the instrument attempts: {total_elapsed} s. See ATTEMPTS.md.</p>
+<p>Wall scope: route not observed; no speed item is claimed. {exclusion_text}</p>
 <table><thead><tr><th>Arm</th><th>Status</th><th>Wheel MD5</th><th>Median ms</th><th>Tiled launches per rep</th><th>Logits checksum match</th></tr></thead><tbody>{rows}</tbody></table>
 <table><thead><tr><th>Session</th><th>Off median ms</th><th>On median ms</th><th>Off minus on ms</th><th>6 ms bar</th><th>Wall valid</th></tr></thead><tbody>{pair_rows}</tbody></table>
 <p>Reads (a)-(d): {html.escape(json.dumps(reads, sort_keys=True))}.</p>

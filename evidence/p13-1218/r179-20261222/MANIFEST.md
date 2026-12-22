@@ -1,63 +1,88 @@
-# R179 partial-bank manifest
+# R179 evidence manifest
 
-- ATTEMPTS.md MD5=12b74d8d0d653671c7fc2c1dedc2badd
-- RULING-4256.md MD5=555aff73a762e187d92174867d41e830
-- analysis.json MD5=296a987a90c495c867182c13655014c3
-- attempts/attempt1/logs/driver.log MD5=5d13ccdb45432d78c98787de58aae4f7
-- attempts/attempt1/logs/session1-off.log MD5=12462d60cec971319c4f774adefb18ca
-- attempts/attempt1/logs/session1-on.log MD5=bca6cc386a4c493a8effd6b9eb5d991e
-- attempts/attempt1/logs/session2-off.log MD5=92bc57b663f494f36fadd9860ce7358b
-- attempts/attempt1/logs/session2-on.log MD5=de05e52e799534571947a2e6312ec82a
-- attempts/attempt1/reference/graded-phi4.json MD5=6bae0246279c3cbd15384bff0c68092d
-- attempts/attempt1/results/run-plan.json MD5=44f1ab71d1ad4313cd707b77bdf98d2f
-- attempts/attempt1/results/session.env MD5=7fb8c54fd4bfcde5f271043e5965f5d0
-- attempts/attempt1/results/session1-off.json MD5=a86e11ec98ca049ce3f629b68544d864
-- attempts/attempt1/results/session1-on.json MD5=6db007ba6287e3787fc470ac227b24a2
-- attempts/attempt1/results/session2-off.json MD5=c51e147919eef3d1d6eee5b0431fa23c
-- attempts/attempt1/results/session2-on.json MD5=bd6a426c201a41275b38b4fb7229e105
-- attempts/attempt2/logs/driver.log MD5=16fbdf96d07e98d0204d9a1bd63d4221
-- attempts/attempt2/logs/session1-off.log MD5=f110ed765a65bbf32b713ae301aa88c8
-- attempts/attempt2/logs/session1-on.log MD5=e258185dbba1c752d8dcba1b9392eab5
-- attempts/attempt2/logs/session2-off.log MD5=f170d391251554564fc180df8021a371
-- attempts/attempt2/logs/session2-on.log MD5=1ca5353797e606af71f5941df833d11e
-- attempts/attempt2/reference/graded-phi4.json MD5=6bae0246279c3cbd15384bff0c68092d
-- attempts/attempt2/results/run-plan.json MD5=96c99b0a5aeec327bbc0c19cdf57076c
-- attempts/attempt2/results/session.env MD5=e228a92061a4243ee80f53323cbb217c
-- attempts/attempt2/results/session1-off.json MD5=7e5dde847f40d35acccfdfa6b2f7de8d
-- attempts/attempt2/results/session1-on.json MD5=11a7f374d4507791ad9ad78e87140f54
-- attempts/attempt2/results/session2-off.json MD5=73a7a013fae5c225bd2e912ca2a59e15
-- attempts/attempt2/results/session2-on.json MD5=7c90ac1b7dcdccc5d5b9e759f5d64981
-- attempts/scrub-manifest.json MD5=cd9ebd031b70d8c9f5f34f6c64b83d52
-- logs/driver.log MD5=ebb679d875db9ce0776150fa490fdd93
-- logs/session1-off.log MD5=84e166a53a7fc646dc3db2809ef7cd66
-- logs/session1-on.log MD5=f1c0bdb41aa06a63833a1fb50513a427
-- logs/session2-off.log MD5=66548d8d3da1c60b058bb067b5eafb63
-- logs/session2-on.log MD5=396ad0842e9621310e50c0d92dcda894
-- reference/graded-phi4-unprofiled.json MD5=cd708e43342af0ba4e39ea9f5bcb6f37
-- reference/graded-phi4.json MD5=34b15f6906aaf195f83c94bd4bbd5407
-- report.html MD5=0068fb0e75747b9d4f415041e92c5c30
-- results/logits_session1-off.npy MD5=bfd1ea37eca60d2810646fdc90194093
-- results/logits_session1-on.npy MD5=bfd1ea37eca60d2810646fdc90194093
-- results/logits_session2-off.npy MD5=bfd1ea37eca60d2810646fdc90194093
-- results/logits_session2-on.npy MD5=bfd1ea37eca60d2810646fdc90194093
-- results/run-plan.json MD5=96c99b0a5aeec327bbc0c19cdf57076c
-- results/session.env MD5=97c3c853542bfcb4f59416ab62d9ac43
-- results/session1-off.json MD5=9e0c1b64bbe34e8e68680fec91a9e686
-- results/session1-on.json MD5=63f44e6e6d03d855fcfe64a08922fef1
-- results/session2-off.json MD5=4b957f1f72e71ab9144cfc571a4470fc
-- results/session2-on.json MD5=708b16c55e14de3e415b04737a77ebf3
-- route-counters.json MD5=aba3dfb392d6e8c2d475556a2ef0c690
-- scripts/r179_analyze.py MD5=c27449875d70391037b4d89cd2ee6a94
-- scripts/r179_driver.py MD5=b257eb243f1bccad672ad508a34c514f
-- scripts/r179_probe.py MD5=8ef7f1d06ffba63b6df5cc708edbddbc
-- scripts/r179_scrub.py MD5=7a698053e9dd495f926cb6dfd1082158
-- scrub-manifest.json MD5=7683c5ccddd2bbd7370a1ef5f980a875
-- terminal.md MD5=0a0d8ae1fd2529e5c03211b36270edb8
-- traces/session1-off/<HOST>/2571709_agent_info.csv MD5=3812ca847abf072631b1eaedb51a7887
-- traces/session1-off/<HOST>/2571709_kernel_trace.csv MD5=bfaab03019b6e0aa51f71c8cc05d3179
-- traces/session1-on/<HOST>/2571787_agent_info.csv MD5=3812ca847abf072631b1eaedb51a7887
-- traces/session1-on/<HOST>/2571787_kernel_trace.csv MD5=a6142262766635b0c4063341986276e0
-- traces/session2-off/<HOST>/2571939_agent_info.csv MD5=3812ca847abf072631b1eaedb51a7887
-- traces/session2-off/<HOST>/2571939_kernel_trace.csv MD5=1617350295b6acb18bc1e710841070b7
-- traces/session2-on/<HOST>/2571863_agent_info.csv MD5=3812ca847abf072631b1eaedb51a7887
-- traces/session2-on/<HOST>/2571863_kernel_trace.csv MD5=0e8e8acb83a5e7f1db723fc87bfe14b6
+BASE=9cedc895686f76560e075473667242cac0498bef
+DECODE=FROZEN BUILD=NOT_RUN PR=NOT_RUN BOARD_RELABEL=NOT_RUN
+
+MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total and coverage.
+
+## Payload
+
+- `ATTEMPTS.md`
+- `DIGEST-RUN.md`
+- `FRESH-CLONE.md`
+- `MACHINE-TIME.md`
+- `ORDER.md`
+- `PROVENANCE.md`
+- `RULING-4256.md`
+- `SESSION-START.txt`
+- `WHEEL-STAMPS.csv`
+- `analysis.json`
+- `attempts/attempt1/logs/driver.log`
+- `attempts/attempt1/logs/session1-off.log`
+- `attempts/attempt1/logs/session1-on.log`
+- `attempts/attempt1/logs/session2-off.log`
+- `attempts/attempt1/logs/session2-on.log`
+- `attempts/attempt1/reference/graded-phi4.json`
+- `attempts/attempt1/results/run-plan.json`
+- `attempts/attempt1/results/session.env`
+- `attempts/attempt1/results/session1-off.json`
+- `attempts/attempt1/results/session1-on.json`
+- `attempts/attempt1/results/session2-off.json`
+- `attempts/attempt1/results/session2-on.json`
+- `attempts/attempt2/logs/driver.log`
+- `attempts/attempt2/logs/session1-off.log`
+- `attempts/attempt2/logs/session1-on.log`
+- `attempts/attempt2/logs/session2-off.log`
+- `attempts/attempt2/logs/session2-on.log`
+- `attempts/attempt2/reference/graded-phi4.json`
+- `attempts/attempt2/results/run-plan.json`
+- `attempts/attempt2/results/session.env`
+- `attempts/attempt2/results/session1-off.json`
+- `attempts/attempt2/results/session1-on.json`
+- `attempts/attempt2/results/session2-off.json`
+- `attempts/attempt2/results/session2-on.json`
+- `attempts/scrub-manifest.json`
+- `line-wrap.json`
+- `logs/driver.log`
+- `logs/fresh-clone-a.log`
+- `logs/session1-off.log`
+- `logs/session1-on.log`
+- `logs/session2-off.log`
+- `logs/session2-on.log`
+- `path-scan.json`
+- `reference/graded-phi4-unprofiled.json`
+- `reference/graded-phi4.json`
+- `report.html`
+- `results/logits_session1-off.npy`
+- `results/logits_session1-on.npy`
+- `results/logits_session2-off.npy`
+- `results/logits_session2-on.npy`
+- `results/run-plan.json`
+- `results/session.env`
+- `results/session1-off.json`
+- `results/session1-on.json`
+- `results/session2-off.json`
+- `results/session2-on.json`
+- `route-counters.json`
+- `scripts/r179_analyze.py`
+- `scripts/r179_driver.py`
+- `scripts/r179_package.py`
+- `scripts/r179_probe.py`
+- `scripts/r179_scrub.py`
+- `scrub-manifest.json`
+- `terminal.md`
+- `traces/session1-off/<HOST>/2571709_agent_info.csv`
+- `traces/session1-off/<HOST>/2571709_kernel_trace.csv`
+- `traces/session1-on/<HOST>/2571787_agent_info.csv`
+- `traces/session1-on/<HOST>/2571787_kernel_trace.csv`
+- `traces/session2-off/<HOST>/2571939_agent_info.csv`
+- `traces/session2-off/<HOST>/2571939_kernel_trace.csv`
+- `traces/session2-on/<HOST>/2571863_agent_info.csv`
+- `traces/session2-on/<HOST>/2571863_kernel_trace.csv`
+- `verification.json`
+
+## Metadata
+
+- `FILE-COUNT.txt`
+- `MANIFEST.md`
+- `MD5SUMS`

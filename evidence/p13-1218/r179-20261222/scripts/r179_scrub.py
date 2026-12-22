@@ -19,11 +19,15 @@ REPLACEMENTS = [
     (HOST, "<HOST>"),
     (MODELS, "<MODELS>"),
 ]
+manifest_path = ROOT / "scrub-manifest.json"
+prior = {}
+if manifest_path.exists():
+    prior = json.loads(manifest_path.read_text())
 manifest = {
     "content_only": True,
     "git_authorship": "UNCHANGED",
-    "raw_csv_content_modified": False,
-    "files": [],
+    "raw_csv_content_modified": prior.get("raw_csv_content_modified", False),
+    "files": prior.get("files", []),
 }
 for path in sorted(ROOT.rglob("*")):
     if not path.is_file() or path.suffix == ".npy":
@@ -43,9 +47,14 @@ for path in sorted(ROOT.rglob("*")):
         if path.suffix == ".csv":
             manifest["raw_csv_content_modified"] = True
         path.write_text(text)
-        manifest["files"].append(
-            {"path": str(path.relative_to(ROOT)), "replacements": counts}
-        )
+        relative = str(path.relative_to(ROOT))
+        for entry in manifest["files"]:
+            if entry["path"] == relative:
+                for old, count in counts.items():
+                    entry["replacements"][old] = entry["replacements"].get(old, 0) + count
+                break
+        else:
+            manifest["files"].append({"path": relative, "replacements": counts})
 for path in sorted(ROOT.rglob("*"), reverse=True):
     if path.is_dir() and HOST in path.name:
         path.rename(path.with_name(path.name.replace(HOST, "<HOST>")))
