@@ -1,0 +1,1857 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+R179-REP {"error": null, "label": "session2-on", "qmm_path_lines": 440, "rep": 0, "wall_ms": 4402.980933}
+R179-REP {"error": null, "label": "session2-on", "qmm_path_lines": 440, "rep": 1, "wall_ms": 4154.211248}
+R179-REP {"error": null, "label": "session2-on", "qmm_path_lines": 440, "rep": 2, "wall_ms": 4164.31408}
+R179-REP {"error": null, "label": "session2-on", "qmm_path_lines": 440, "rep": 3, "wall_ms": 4166.709307}
+R179-REP {"error": null, "label": "session2-on", "qmm_path_lines": 440, "rep": 4, "wall_ms": 4169.820519}
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=977 N=3072 K=3072 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=977 N=3072 K=8192 grid=(977,64)
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=977 N=5120 K=3072
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=5120 K=3072
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=3072
+[qmm-path] TILED_KERNEL M=978 N=3072 K=3072 grid=(978,64)
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=16384 K=3072
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> TILED (MLX_ROCM_QMV_USE_WARP=1)
+[qmm-path] QMV M=978 N=3072 K=8192
+[qmm-path] TILED_KERNEL M=978 N=3072 K=8192 grid=(978,64)
+R179-ARM-DONE label=session2-on rc=0 output_gate=FAIL median_ms=4166.709307
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=10399851808

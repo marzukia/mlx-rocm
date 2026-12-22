@@ -1,0 +1,40 @@
+{
+  "build": "COMPLETED",
+  "build_record": "build/build.env",
+  "cap_s": 360,
+  "common_env": {
+    "MLX_ROCM_QMM_PATH_TRACE": "1",
+    "MLX_ROCM_RETILE_ATTENTION": "0"
+  },
+  "decode": "FROZEN",
+  "order": [
+    {
+      "arms": [
+        "off",
+        "on"
+      ],
+      "session": "session1"
+    },
+    {
+      "arms": [
+        "on",
+        "off"
+      ],
+      "session": "session2"
+    }
+  ],
+  "output_gate": "eight-token stream plus last-logits SHA256 against the unprofiled graded reference",
+  "prompt_tokens": 978,
+  "qmm_prefill_m": 977,
+  "reference": "reference/graded-phi4-unprofiled.json",
+  "reference_regime": "UNPROFILED",
+  "reps_per_arm": 5,
+  "route_proof": "launch-site [qmm-path] TILED_KERNEL records in each unprofiled rep; no profiler",
+  "selector_env": "MLX_ROCM_QMV_USE_WARP",
+  "session_record": "results/session.env",
+  "source_head": "4149b57fe13e6d1d4c5fc95b1d0b39acdf3b0277",
+  "status": "COMPLETED",
+  "timed_runs_completed": 4,
+  "wall_statistic": "median_of_all_five_prompt_only_reps",
+  "wheel_md5": "a88cdbbfe172c16a45470531e94c22ef"
+}
