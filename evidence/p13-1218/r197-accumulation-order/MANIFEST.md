@@ -1,16 +1,20 @@
-# R197 evidence manifest
+# Evidence manifest
 
 REFERENCE_COMMIT=f10ff3b6aa41c29f3364f78391656225113374af
 
-PAYLOAD_FILES=65
+PAYLOAD_FILES=67
+IGNORED_PYC_EXCLUDED=true
 
-MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total and meta-file coverage.
+MD5SUMS covers every file except MD5SUMS itself and ignored __pycache__ files. FILE-COUNT.txt records total and meta-file coverage.
 
+- COMPARISON-4275.md
 - ORDER.md
 - PROVENANCE.md
 - RULING-4274.md
+- RULING-4275.md
 - analysis.json
 - analyzer-firing.json
+- comparison-4275.json
 - leg1-check.json
 - leg1-verdict.json
 - leg2-terminal.md
@@ -60,14 +64,13 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - runs/C8/scores.npy
 - runs/C8/server.log
 - runs/C8/trace-manifest.json
-- scripts/__pycache__/r197_analyze.cpython-313.pyc
-- scripts/__pycache__/r197_capture.cpython-313.pyc
 - scripts/r197_analyze.py
 - scripts/r197_capture.py
 - scripts/r197_leg1_check.py
 - scripts/r197_package.py
 - scripts/r197_report.py
 - scripts/r197_ruling4274_analyze.py
+- scripts/r197_ruling4275.py
 - scrub-manifest.json
 - summary.json
 - terminal.md

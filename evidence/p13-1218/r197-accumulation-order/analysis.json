@@ -1,6 +1,6 @@
 {
   "canonical_score_payload_identical": false,
-  "comparison_label": "CONFIG_VS_CONFIG",
+  "comparison_label": "ACCUMULATION_DISTINCT",
   "gates": {
     "analyzer_firing": {
       "bad_case": "C4 copy with token 0 perturbed by +1.0",
@@ -21,7 +21,7 @@
   },
   "kernel_identity_changed": true,
   "no_speed_sentence": true,
-  "order": "RULING 4274 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
+  "order": "RULING 4275; accepted RULING 4274 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
   "pair": {
     "bfloat16_view_changed_element_count": 148562,
     "changed_element_count": 200064,
@@ -41,6 +41,23 @@
     "max_abs_delta": 0.5838336944580078,
     "mean_abs_delta": 0.1095179694413338,
     "pair": "C4__C8",
+    "relative": {
+      "elements_above_steps": {
+        "1": 81565,
+        "2": 16144,
+        "4": 921,
+        "8": 5
+      },
+      "generated_ids": [
+        976
+      ],
+      "max_relative_delta": 0.034999436954436094,
+      "mean_bfloat16_steps": 1.0582242614670754,
+      "mean_relative_delta": 0.004133688521355763,
+      "method": "abs(delta)/abs(control element), then relative delta / 2^-8; normal-value bfloat16 relative step",
+      "words_identical": true,
+      "worst_bfloat16_steps": 8.95985586033564
+    },
     "total_element_count": 200064,
     "worst_element": {
       "abs_delta": 0.5838336944580078,
@@ -51,13 +68,65 @@
   },
   "raw_response_byte_identical": false,
   "reads": {
-    "instrument_config_finding": "FIRED",
+    "instrument_config_finding": "SUPERSEDED_BY_RULING_4275",
     "kernel_identity_changed": "FIRED",
-    "posture": "NO_VERDICT_ON_POSTURE",
-    "score_moved": "FIRED",
+    "posture": "PARTITION_SENSITIVE",
+    "score_moved": "FIRED_READ_I",
     "variable_moved": "FIRED"
   },
   "reference_score_array_byte_exact_at_payload_resolution": false,
+  "ruling4275": {
+    "algorithm": "same",
+    "basis": "Reference payload=log-probabilities; blocked candidate payloads=logits. Each delta is relative to that element's own magnitude; bfloat16 step=2^-8 for normal values. Do not compare absolute deltas across payload bases.",
+    "comparison_table": {
+      "basis": "Reference payload=log-probabilities; blocked candidate payloads=logits. Each delta is relative to that element's own magnitude; bfloat16 step=2^-8 for normal values. Do not compare absolute deltas across payload bases.",
+      "rows": [
+        {
+          "case": "reference reconfiguration C4/C8",
+          "elements_above_8": 5,
+          "generated_ids": [
+            976
+          ],
+          "mean_bfloat16_steps": 1.0582242614670754,
+          "payload": "log-probabilities",
+          "source": "R197 saved arrays; Cloudy RULING 4275",
+          "words_identical": true,
+          "worst_bfloat16_steps": 8.95985586033564
+        },
+        {
+          "case": "blocked candidate 1",
+          "elements_above_8": 5,
+          "mean_bfloat16_steps": 0.76,
+          "payload": "logits",
+          "source": "Cloudy RULING 4275; candidate values are ruling data",
+          "words_identical": true,
+          "worst_bfloat16_steps": 10.2
+        },
+        {
+          "case": "blocked candidate 2",
+          "elements_above_8": 0,
+          "mean_bfloat16_steps": 0.84,
+          "payload": "logits",
+          "source": "Cloudy RULING 4275; candidate values are ruling data",
+          "words_identical": true,
+          "worst_bfloat16_steps": 6.6
+        }
+      ]
+    },
+    "iteration_counts": [
+      32,
+      16
+    ],
+    "kernel_family": "flash_attn_ext_f16",
+    "read_score_moved": "READ_I_QUOTABLE",
+    "record": "a71c6649e3294341acc87da68180ecc17488ca99",
+    "status": "ACCEPTED",
+    "supersedes": [
+      "CONFIG_VS_CONFIG",
+      "NO_VERDICT_ON_POSTURE"
+    ],
+    "verdict_regraded": true
+  },
   "runs": [
     {
       "canonical_score_payload_sha256": "9dfa1e127aafe2cc929f736df47ea587e382e9bc6cddd602928eda25a06781ef",
@@ -203,7 +272,7 @@
     "merge": "NONE",
     "pr": "NONE",
     "prior_attempt_elapsed_s": 10.446236848831177,
-    "ruling": "RULING 4274",
+    "ruling": "RULING 4275",
     "speed_sentence": "NONE",
     "vllm": "UNTOUCHED"
   },
@@ -213,10 +282,15 @@
     "status": "COMPLETE",
     "total_elapsed_s_including_prior": 31.697094678878784
   },
+  "superseded_reads": {
+    "comparison_label": "CONFIG_VS_CONFIG",
+    "posture": "NO_VERDICT_ON_POSTURE",
+    "verdict": "CONFIG_VS_CONFIG_INSTRUMENT_FINDING"
+  },
   "timing_context": {
     "c4_prompt_ms": 2290.71,
     "graded_denominator": false,
     "note": "context only; no speed sentence"
   },
-  "verdict": "CONFIG_VS_CONFIG_INSTRUMENT_FINDING"
+  "verdict": "REFERENCE_PARTITION_SENSITIVE"
 }

@@ -8,10 +8,10 @@ LEG1_CHECK=PASS
 R196_LABEL=FORMS_NOT_ACCUMULATION_DISTINCT
 REFERENCE_COMMIT=f10ff3b6aa41c29f3364f78391656225113374af
 BANKED_ATTENTION_SOURCES=reference/ggml/src/ggml-cuda/fattn-mma-f16.cuh,reference/ggml/src/ggml-cuda/fattn-common.cuh,reference/ggml/src/ggml-cuda/fattn.cu
-RULING_4274_LEG2_STATUS=COMPLETE
-RULING_4274_VERDICT=CONFIG_VS_CONFIG_INSTRUMENT_FINDING
-RULING_4274_COMPARISON=CONFIG_VS_CONFIG
-RULING_4274_POSTURE=NO_VERDICT_ON_POSTURE
+RULING_4275_LEG2_STATUS=ACCEPTED
+RULING_4275_VERDICT=REFERENCE_PARTITION_SENSITIVE
+RULING_4275_COMPARISON=ACCUMULATION_DISTINCT
+RULING_4275_POSTURE=PARTITION_SENSITIVE
 RULING_4274_CARD_ATTEMPT_S=21.250858
 RULING_4274_TOTAL_INCLUDING_PRIOR_S=31.697095
 RULING_4274_HARD_STOP_S=180
@@ -43,4 +43,19 @@ ANCHOR=UNCHANGED
 VLLM=UNTOUCHED
 NO_SPEED_SENTENCE=true
 
-Leg 1 found fixed projection K tiling and a constant 32 blocks per attention output tile in the R196 forms. The RULING 4274 card proved 245 versus 123 server ubatches and changed the attention kernel identity from ncols1=4 to ncols1=8. The score arrays moved in all 200064 elements. Because the kernel identity changed, the comparison is config-vs-config and no posture verdict is published. Full commands, kernel names, raw digests, and per-run evidence are in leg2-terminal.md and analysis.json. The report is report.html.
+Leg 1 found fixed projection K tiling and a constant 32 blocks per attention output tile in the R196 forms. The RULING 4274 card proved 245 versus 123 server ubatches and changed the attention kernel identity from ncols1=4 to ncols1=8. The score arrays moved in all 200064 elements. Cloudy RULING 4275 accepts the card and re-grades the result as partition-sensitive: the same kernel family and algorithm use different accumulation orders. Full commands, kernel names, raw digests, and per-run evidence are in leg2-terminal.md and analysis.json. The report is report.html.
+
+RULING_4275_RECORD=a71c6649e3294341acc87da68180ecc17488ca99
+RULING_4274_VERDICT_SUPERSEDED=CONFIG_VS_CONFIG_INSTRUMENT_FINDING
+RULING_4274_COMPARISON_SUPERSEDED=CONFIG_VS_CONFIG
+RULING_4274_POSTURE_SUPERSEDED=NO_VERDICT_ON_POSTURE
+
+# RULING 4275 comparison
+
+Reference payload=log-probabilities; blocked candidate payloads=logits. Each delta is relative to that element's own magnitude; bfloat16 step=2^-8 for normal values. Do not compare absolute deltas across payload bases.
+
+| reference reconfiguration (log-probabilities) | blocked candidate 1 (logits) | blocked candidate 2 (logits) | words |
+|---|---|---|---|
+| 1.058 mean / 8.96 worst / 5 above 8 | 0.76 mean / 10.2 worst / 5 above 8 | 0.84 mean / 6.6 worst / 0 above 8 | identical in all three cases |
+
+Candidate values are quoted from Cloudy RULING 4275. The reference row is recomputed from the banked C4/C8 arrays.

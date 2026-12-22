@@ -1,12 +1,11 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>R197 accumulation-order record</title></head>
-<body><h1>R197 accumulation-order record</h1><p>Reference-only leg 1 and conditional leg 2. No speed sentence is published.</p><ul><li><strong>R197 status</strong>: R197_ANALYSIS_COMPLETE</li>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R197 accumulation-order record</title></head><body><h1>R197 accumulation-order record</h1><p>Reference-only leg 1 and conditional leg 2. No speed sentence is published.</p><ul><li><strong>Ruling</strong>: a71c6649e3294341acc87da68180ecc17488ca99</li>
+<li><strong>R197 status</strong>: R197_ANALYSIS_COMPLETE</li>
 <li><strong>Leg-1 verdict</strong>: FORMS_NOT_ACCUMULATION_DISTINCT</li>
-<li><strong>Leg-2 verdict</strong>: CONFIG_VS_CONFIG_INSTRUMENT_FINDING</li>
-<li><strong>Comparison</strong>: CONFIG_VS_CONFIG</li>
+<li><strong>Leg-2 verdict</strong>: REFERENCE_PARTITION_SENSITIVE</li>
+<li><strong>Comparison</strong>: ACCUMULATION_DISTINCT</li>
 <li><strong>Moved variable</strong>: PASS</li>
 <li><strong>Kernel identity changed</strong>: true</li>
-<li><strong>Posture read</strong>: NO_VERDICT_ON_POSTURE</li>
+<li><strong>Posture read</strong>: PARTITION_SENSITIVE</li>
 <li><strong>Runs</strong>: 2/2 complete; fresh server process per run</li>
 <li><strong>Token identity</strong>: PASS</li>
 <li><strong>No cache</strong>: PASS</li>
@@ -19,5 +18,4 @@
 <li><strong>Generated ids</strong>: C4=[976]; C8=[976]</li>
 <li><strong>Card attempt elapsed</strong>: 21.250858 s</li>
 <li><strong>Total including prior</strong>: 31.697095 s; hard stop 180 s</li>
-<li><strong>Scope</strong>: decode=FROZEN; build=NOT_RUN; PR=NONE; merge=NONE; anchor=UNCHANGED; vLLM=UNTOUCHED</li></ul>
-<p>Evidence: evidence/p13-1218/r197-accumulation-order/. Raw response bytes and score arrays are banked with the record.</p></body></html>
+<li><strong>Scope</strong>: decode=FROZEN; build=NOT_RUN; PR=NONE; merge=NONE; anchor=UNCHANGED; vLLM=UNTOUCHED</li></ul><h2>RULING 4275 comparison</h2><table><tr><th>case</th><th>payload</th><th>mean bfloat16 steps</th><th>worst bfloat16 steps</th><th>elements above 8</th><th>words identical</th></tr><tr><td>reference reconfiguration C4/C8</td><td>log-probabilities</td><td>1.0582242614670754</td><td>8.95985586033564</td><td>5</td><td>True</td></tr><tr><td>blocked candidate 1</td><td>logits</td><td>0.76</td><td>10.2</td><td>5</td><td>True</td></tr><tr><td>blocked candidate 2</td><td>logits</td><td>0.84</td><td>6.6</td><td>0</td><td>True</td></tr></table><p><strong>Basis:</strong> Reference payload=log-probabilities; blocked candidate payloads=logits. Each delta is relative to that element&#x27;s own magnitude; bfloat16 step=2^-8 for normal values. Do not compare absolute deltas across payload bases.</p><p>Evidence: evidence/p13-1218/r197-accumulation-order/. Raw response bytes and score arrays are banked with the record.</p></body></html>

@@ -1,0 +1,35 @@
+{
+  "basis": "Reference payload=log-probabilities; blocked candidate payloads=logits. Each delta is relative to that element's own magnitude; bfloat16 step=2^-8 for normal values. Do not compare absolute deltas across payload bases.",
+  "rows": [
+    {
+      "case": "reference reconfiguration C4/C8",
+      "elements_above_8": 5,
+      "generated_ids": [
+        976
+      ],
+      "mean_bfloat16_steps": 1.0582242614670754,
+      "payload": "log-probabilities",
+      "source": "R197 saved arrays; Cloudy RULING 4275",
+      "words_identical": true,
+      "worst_bfloat16_steps": 8.95985586033564
+    },
+    {
+      "case": "blocked candidate 1",
+      "elements_above_8": 5,
+      "mean_bfloat16_steps": 0.76,
+      "payload": "logits",
+      "source": "Cloudy RULING 4275; candidate values are ruling data",
+      "words_identical": true,
+      "worst_bfloat16_steps": 10.2
+    },
+    {
+      "case": "blocked candidate 2",
+      "elements_above_8": 0,
+      "mean_bfloat16_steps": 0.84,
+      "payload": "logits",
+      "source": "Cloudy RULING 4275; candidate values are ruling data",
+      "words_identical": true,
+      "worst_bfloat16_steps": 6.6
+    }
+  ]
+}
