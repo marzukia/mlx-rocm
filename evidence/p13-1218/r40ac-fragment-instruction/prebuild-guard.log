@@ -1,0 +1,18 @@
+PRE-BUILD-GUARD source=<HOME>/r40ac-candidate/mlx/backend/rocm/flash_attention_wmma.hip
+CONDITIONAL_INCLUDE_GUARDS
+19: #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
+20: #define ROCM_FA_WMMA 1
+22: #else
+23: #define ROCM_FA_WMMA 0
+24: #endif
+124: #if ROCM_FA_WMMA
+576: #endif // ROCM_FA_WMMA
+DEVICE_GUARD_RANGE=124-576
+SYMBOL fragment_hoist declaration line=36 class=HOST_SAFE_STRUCT_MEMBER CONTAINED_IN_DEVICE_GUARD=False text=int fragment_hoist; // 1 selects the R40ac register-resident Q fragment path
+SYMBOL params.fragment_hoist device use line=225 class=DEVICE_CONTAINED CONTAINED_IN_DEVICE_GUARD=True text=const bool fragment_hoist = params.fragment_hoist != 0;
+SYMBOL device fragment_hoist declaration line=225 class=DEVICE_CONTAINED CONTAINED_IN_DEVICE_GUARD=True text=const bool fragment_hoist = params.fragment_hoist != 0;
+SYMBOL q_frag_hoisted declaration line=226 class=DEVICE_CONTAINED CONTAINED_IN_DEVICE_GUARD=True text=frag_a q_frag_hoisted[DW_TILES];
+SYMBOL q_selected declaration line=287 class=DEVICE_CONTAINED CONTAINED_IN_DEVICE_GUARD=True text=const frag_a& q_selected = fragment_hoist ? q_frag_hoisted[d] : q_frag;
+SYMBOL fragment_hoist_env declaration line=635 class=HOST_SAFE_HOST_CODE CONTAINED_IN_DEVICE_GUARD=False text=const char* fragment_hoist_env = std::getenv("MLX_ROCM_FRAGMENT_INSTRUCTION");
+SYMBOL r40ac marker line=671 class=HOST_SAFE_HOST_CODE CONTAINED_IN_DEVICE_GUARD=False text=std::fprintf(stderr, "[r40ac-fragment-instruction] fragment_instruction=%d\n", fragment_hoist ? 1 : 0);
+PRE-BUILD-GUARD PASS
