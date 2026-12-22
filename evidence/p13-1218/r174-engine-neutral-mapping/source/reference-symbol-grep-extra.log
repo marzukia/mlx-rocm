@@ -1,0 +1,57 @@
+ggml/src/ggml-cuda/upscale.cu:3:static __global__ void upscale_f32(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:25:static __global__ void upscale_f32_bilinear(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:86:static __global__ void upscale_f32_bilinear_antialias(const float * src0, float * dst,
+ggml/src/ggml-cuda/upscale.cu:170:static __global__ void upscale_f32_bicubic(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:218:static void upscale_f32_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:226:    upscale_f32<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne10, ne11, ne12, ne13, sf0, sf1, sf2, sf3);
+ggml/src/ggml-cuda/upscale.cu:229:static void upscale_f32_bilinear_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:239:        upscale_f32_bilinear_antialias<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:241:        upscale_f32_bilinear<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:245:static void upscale_f32_bicubic_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:254:    upscale_f32_bicubic<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:282:        upscale_f32_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3], dst->ne[0], dst->ne[1], dst->ne[2], dst->ne[3], sf0, sf1, sf2, sf3, stream);
+ggml/src/ggml-cuda/upscale.cu:285:        upscale_f32_bilinear_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3],
+ggml/src/ggml-cuda/upscale.cu:289:        upscale_f32_bicubic_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3],
+ggml/src/ggml-cuda/fattn-common.cuh:391:static __device__ __forceinline__ void quantize_q8_1_to_shared(
+ggml/src/ggml-cuda/fattn-vec.cuh:184:                    quantize_q8_1_to_shared<float2, nthreads_quantize>
+ggml/src/ggml-cuda/norm.cu:127:static __global__ void rms_norm_f32(const T *     x,
+ggml/src/ggml-cuda/norm.cu:495:        ggml_cuda_kernel_launch(rms_norm_f32<T, BLOCK_SIZE, VPT, VEC, do_multiply, do_add, do_scale, T_add>, launch_params, \
+ggml/src/ggml-cuda/norm.cu:504:static void rms_norm_f32_dispatch(
+ggml/src/ggml-cuda/norm.cu:558:static void rms_norm_f32_cuda(
+ggml/src/ggml-cuda/norm.cu:563:    rms_norm_f32_dispatch</*do_multiply*/false, /*do_add*/false, do_scale>(
+ggml/src/ggml-cuda/norm.cu:600:        rms_norm_f32_cuda(x_t, dst, ncols, nrows, nchannels, nsamples, stride_row, stride_channel, stride_sample, eps, stream);
+ggml/src/ggml-cuda/norm.cu:610:        rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/false, /*do_scale*/false>(
+ggml/src/ggml-cuda/norm.cu:622:            rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/true, /*do_scale*/false, float>(
+ggml/src/ggml-cuda/norm.cu:629:            rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/true, /*do_scale*/false, T>(
+ggml/src/ggml-cuda/norm.cu:814:        rms_norm_f32_cuda(src0, dst_d, ne00, ne01, ne02, ne03, s01, s02, s03, eps, stream);
+ggml/src/ggml-cuda/norm.cu:841:    rms_norm_f32_cuda<true>(src0, dst_d, ne00, ne01, ne02, ne03, s01, s02, s03, eps, stream, scale);
+ggml/src/ggml-cuda/getrows.cu:73:static __global__ void k_get_rows_float(
+ggml/src/ggml-cuda/getrows.cu:105:static __global__ void k_get_rows_float_vec(
+ggml/src/ggml-cuda/getrows.cu:272:            ggml_cuda_kernel_launch(k_get_rows_float_vec<dst_t>, launch_params,
+ggml/src/ggml-cuda/getrows.cu:286:    ggml_cuda_kernel_launch(k_get_rows_float<src0_t, dst_t>, launch_params,
+ggml/src/ggml-cuda/set-rows.cu:8:static __global__ void k_set_rows_quant(const src_t * __restrict__ src0,
+ggml/src/ggml-cuda/set-rows.cu:117:        k_set_rows_quant<src_t, idx_t, block_type, qk, quantize_func><<<grid_size, block_size, 0, stream>>>(
+ggml/src/ggml-cuda/set-rows.cu:124:static __global__ void k_set_rows(const src_t * src0_ptr,
+ggml/src/ggml-cuda/set-rows.cu:223:        ggml_cuda_kernel_launch(k_set_rows<src_t, idx_t, dst_t>, launch_params,
+ggml/src/ggml-cuda/binbcast.cu:35:static __global__ void k_bin_bcast(const src0_t *         src0,
+ggml/src/ggml-cuda/binbcast.cu:107:static __global__ void k_bin_bcast_unravel(const src0_t *         src0,
+ggml/src/ggml-cuda/binbcast.cu:346:                ggml_cuda_kernel_launch(k_bin_bcast_unravel<bin_op, src0_t, src1_t, dst_t, type_for_index<const src1_t *, I>...>, launch_params,
+ggml/src/ggml-cuda/binbcast.cu:361:                ggml_cuda_kernel_launch(k_bin_bcast<bin_op, src0_t, src1_t, dst_t, type_for_index<const src1_t *, I>...>, launch_params,
+ggml/src/ggml-cuda/rope.cu:126:static __global__ void rope_neox(const T *            x,
+ggml/src/ggml-cuda/rope.cu:420:static void rope_neox_cuda(const T *            x,
+ggml/src/ggml-cuda/rope.cu:454:        ggml_cuda_kernel_launch(rope_neox<forward, false, T, D>, launch_params,
+ggml/src/ggml-cuda/rope.cu:458:        ggml_cuda_kernel_launch(rope_neox<forward, true, T, D>, launch_params,
+ggml/src/ggml-cuda/rope.cu:652:            rope_neox_cuda<forward, float, float>((const float *) src0_d, (float *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:657:            rope_neox_cuda<forward, float, half>((const float *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:662:            rope_neox_cuda<forward, half, half>((const half *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:667:            rope_neox_cuda<forward, nv_bfloat16, nv_bfloat16>((const nv_bfloat16 *) src0_d, (nv_bfloat16 *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:672:            rope_neox_cuda<forward, nv_bfloat16, half>((const nv_bfloat16 *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/quantize.cu:106:static __global__ void quantize_q8_1(
+ggml/src/ggml-cuda/quantize.cu:664:    ggml_cuda_kernel_launch(quantize_q8_1<src_t>, launch_params, x, vy, ne00, s01, s02, s03, ne0, ne1, ne2_fastdiv);
+ggml/src/ggml-cuda/scale.cu:8:static __global__ void scale_f32(const T * x, T * dst, const float scale, const float bias, const uint32_t k,
+ggml/src/ggml-cuda/scale.cu:31:static void scale_f32_cuda(const T * x, T * dst, const float scale, const float bias, const ggml_tensor * src0, const ggml_tensor * t, cudaStream_t stream) {
+ggml/src/ggml-cuda/scale.cu:42:    ggml_cuda_kernel_launch(scale_f32<T>, launch_params, x, dst, scale, bias, (uint32_t) k, ne0, ne1, ne2,
+ggml/src/ggml-cuda/scale.cu:61:        scale_f32_cuda((const nv_bfloat16 *) src0->data, (nv_bfloat16 *) dst->data, scale, bias, src0, dst, stream);
+ggml/src/ggml-cuda/scale.cu:63:        scale_f32_cuda((const float *) src0->data, (float *) dst->data, scale, bias, src0, dst, stream);
+ggml/src/ggml-cuda/unary.cu:323:static __global__ void unary_gated_op_kernel(const T * x, const T * g, T * dst, const int64_t k, const int64_t n, const int64_t o0, const int64_t o1) {
+ggml/src/ggml-cuda/unary.cu:343:    ggml_cuda_kernel_launch(unary_gated_op_kernel<op, T>, launch_params, x, g, dst, k, n, o0, o1);

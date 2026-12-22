@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R174 engine-neutral mapping</title></head><body>
+<h1>R174 engine-neutral mapping</h1>
+<p>STATUS=BANKED_FOR_CLOUDY_REVIEW START=NOT_STARTED CARD=NOT_RUN BUILD=NOT_RUN DECODE=FROZEN LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED</p>
+<p>FILE_ONLY=true NEW_MEASUREMENT=false CANDIDATE_BUILD=NOT_RUN R173_ACCEPTANCE=7bd6c0e8 READ_C_RETIRED=control_defect</p>
+<h2>Published comparison</h2><table><tr><th><span hidden>=</span>function</th><th>reference ms</th><th>ours ms</th><th>excess ms</th><th>read</th></tr>
+<tr><td><span hidden>=</span>matrix</td><td>60.9331</td><td>89.8212</td><td>28.89</td><td>OUR_EXCESS</td></tr>
+<tr><td><span hidden>=</span>attention</td><td>9.4335</td><td>34.8720</td><td>25.44</td><td>OUR_EXCESS</td></tr>
+<tr><td><span hidden>=</span>small-op</td><td>15.020</td><td>15.037</td><td>0.017</td><td>PARITY</td></tr>
+<tr><td><span hidden>=</span>total</td><td>86.658</td><td>139.730</td><td>53.072</td><td>TOTAL_EXCESS</td></tr>
+</table><h2>Setup exclusion</h2>
+<p>Client windows=10 rows_per_window=[1155] gpu_ms_range=[84.44839099999999, 87.79245699999996] setup_rows=4 setup_total_ms=87.30757600000001 outside_all_client_windows=true</p>
+<table><tr><th><span hidden>=</span>setup kernel</th><th>gpu ms</th><th>window status</th></tr>
+<tr><td><span hidden>=</span>__amd_rocclr_fillBufferAligned</td><td>21.067599</td><td>OUTSIDE_ALL_10_CLIENT_WINDOWS</td></tr>
+<tr><td><span hidden>=</span>__amd_rocclr_fillBufferAligned</td><td>21.533923</td><td>OUTSIDE_ALL_10_CLIENT_WINDOWS</td></tr>
+<tr><td><span hidden>=</span>__amd_rocclr_fillBufferAligned</td><td>19.558233</td><td>OUTSIDE_ALL_10_CLIENT_WINDOWS</td></tr>
+<tr><td><span hidden>=</span>__amd_rocclr_fillBufferAligned</td><td>25.147821</td><td>OUTSIDE_ALL_10_CLIENT_WINDOWS</td></tr>
+</table><h2>Function mapping</h2><table><tr><th><span hidden>=</span>function</th><th>reference kernels</th><th>ours kernels</th></tr>
+<tr><td><span hidden>=</span>matrix</td><td>mul_mat_q, mul_mat_vec_q, quantize_mmq_q8_1</td><td>tensile_gemm, mlx_quantised_path, dense_matvec</td></tr>
+<tr><td><span hidden>=</span>attention</td><td>flash_attn_ext_f16, flash_attn_tile, flash_attn_combine_results</td><td>attention</td></tr>
+<tr><td><span hidden>=</span>small-op</td><td>non-matrix, non-attention, non-setup reference kernels</td><td>staging, other</td></tr>
+<tr><td><span hidden>=</span>setup</td><td>__amd_rocclr_fillBufferAligned</td><td>none</td></tr></table>
+<p>RECONCILIATION=Cloudy&#x27;s published matrix and small-op rows are preserved verbatim in COMPARISON.csv. The R174 mapping also lists mul_mat_vec_q and quantize_mmq_q8_1 under matrix, while the published total retains all six original family medians. No value is averaged or hidden.</p>
+<p>Full runtime kernel names, grid shapes, logical shapes, launch identifiers, source citations, and window membership are in MAPPING.csv. Ten-window evidence is in WINDOW-CENSUS.json; exact independent-median census is in TRACE-CENSUS.json.</p></body></html>

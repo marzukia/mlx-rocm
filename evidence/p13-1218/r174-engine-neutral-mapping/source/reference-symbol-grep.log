@@ -1,0 +1,306 @@
+ggml/src/ggml-cuda/fattn.cu:916:    const ggml_cuda_flash_attn_ext_f16_extra_data f16_extra =
+ggml/src/ggml-cuda/ggml-cuda.cu:2239:    // If src0 is a temporary compute buffer it may have some padding that needs to be cleared for mul_mat_vec_q or mul_mat_q.
+ggml/src/ggml-cuda/ggml-cuda.cu:2281:        const bool fold = scale_fold && ggml_cuda_should_fuse_mul_mat_vec_q(dst);
+ggml/src/ggml-cuda/ggml-cuda.cu:2282:        ggml_cuda_mul_mat_vec_q(ctx, src0, src1, nullptr, dst, fold ? &fusion : nullptr);
+ggml/src/ggml-cuda/ggml-cuda.cu:2286:        ggml_cuda_mul_mat_q_few(ctx, src0, src1, nullptr, dst, scale_fold ? &fusion : nullptr);
+ggml/src/ggml-cuda/ggml-cuda.cu:2290:        ggml_cuda_mul_mat_q(ctx, src0, src1, nullptr, dst, scale_fold ? &fusion : nullptr);
+ggml/src/ggml-cuda/ggml-cuda.cu:2374:                    const bool fold = scale_fold && ggml_cuda_should_fuse_mul_mat_vec_q(dst);
+ggml/src/ggml-cuda/ggml-cuda.cu:2375:                    ggml_cuda_mul_mat_vec_q(ctx, src0, src1, ids, dst, fold ? &fusion : nullptr);
+ggml/src/ggml-cuda/ggml-cuda.cu:2385:            ggml_cuda_mul_mat_q_few(ctx, src0, src1, ids, dst);
+ggml/src/ggml-cuda/ggml-cuda.cu:2390:            ggml_cuda_mul_mat_q(ctx, src0, src1, ids, dst, scale_fold ? &fusion : nullptr);
+ggml/src/ggml-cuda/mmq-few.cuh:9:void ggml_cuda_mul_mat_q_few(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids, ggml_tensor * dst,
+ggml/src/ggml-cuda/fattn-tile.cuh:391:static __device__ __forceinline__ void flash_attn_tile_iter_KQ(
+ggml/src/ggml-cuda/fattn-tile.cuh:468:static __device__ __forceinline__ void flash_attn_tile_iter(
+ggml/src/ggml-cuda/fattn-tile.cuh:520:        flash_attn_tile_iter_KQ<warp_size, nwarps, ncols1, ncols2, DKQ, nbatch_fa, nbatch_K, use_logit_softcap, oob_check, bias_indexed, use_sparse>(
+ggml/src/ggml-cuda/fattn-tile.cuh:525:        flash_attn_tile_iter_KQ<warp_size, nwarps, ncols1, ncols2, DKQ, nbatch_fa, nbatch_K_last, use_logit_softcap, oob_check, bias_indexed, use_sparse>(
+ggml/src/ggml-cuda/fattn-tile.cuh:708:static __global__ void flash_attn_tile(
+ggml/src/ggml-cuda/fattn-tile.cuh:902:            flash_attn_tile_iter<warp_size, nwarps, ncols1, ncols2, DKQ, DV, nbatch_fa, nbatch_K, use_logit_softcap, oob_check, bias_indexed, use_sparse>
+ggml/src/ggml-cuda/fattn-tile.cuh:909:            flash_attn_tile_iter<warp_size, nwarps, ncols1, ncols2, DKQ, DV, nbatch_fa, nbatch_K, use_logit_softcap, oob_check, bias_indexed, use_sparse>
+ggml/src/ggml-cuda/fattn-tile.cuh:917:            flash_attn_tile_iter<warp_size, nwarps, ncols1, ncols2, DKQ, DV, nbatch_fa, nbatch_K, use_logit_softcap, oob_check, bias_indexed, use_sparse>
+ggml/src/ggml-cuda/fattn-tile.cuh:1109:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, 1, ncols2, use_logit_softcap, false, type_K, type_V, false, true>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1124:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1139:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1151:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1163:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1175:            fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/fattn-tile.cuh:1186:        fattn_kernel_t fattn_kernel = flash_attn_tile<DKQ, DV, cols_per_block/ncols2, ncols2, use_logit_softcap, bias_indexed, type_K, type_V, use_kv_rows>;
+ggml/src/ggml-cuda/mmq.cu:8:static void ggml_cuda_mul_mat_q_switch_type(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream, const ggml_prec prec_src1) {
+ggml/src/ggml-cuda/mmq.cu:11:            mul_mat_q_case<GGML_TYPE_Q1_0, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:14:            mul_mat_q_case<GGML_TYPE_Q2_0, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:17:            mul_mat_q_case<GGML_TYPE_Q4_0, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:20:            mul_mat_q_case<GGML_TYPE_Q4_1, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:23:            mul_mat_q_case<GGML_TYPE_Q5_0, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:26:            mul_mat_q_case<GGML_TYPE_Q5_1, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:29:            mul_mat_q_case<GGML_TYPE_Q8_0, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:33:            mul_mat_q_case<GGML_TYPE_Q2_K, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:36:            mul_mat_q_case<GGML_TYPE_Q3_K, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:39:            mul_mat_q_case<GGML_TYPE_Q4_K, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:42:            mul_mat_q_case<GGML_TYPE_Q5_K, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:45:            mul_mat_q_case<GGML_TYPE_Q6_K, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:49:            mul_mat_q_case<GGML_TYPE_IQ1_S, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:52:            mul_mat_q_case<GGML_TYPE_IQ2_XXS, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:55:            mul_mat_q_case<GGML_TYPE_IQ2_XS, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:58:            mul_mat_q_case<GGML_TYPE_IQ2_S, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:61:            mul_mat_q_case<GGML_TYPE_IQ3_XXS, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:64:            mul_mat_q_case<GGML_TYPE_IQ3_S, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:67:            mul_mat_q_case<GGML_TYPE_IQ4_XS, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:70:            mul_mat_q_case<GGML_TYPE_IQ4_NL, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:76:                mul_mat_q_case<GGML_TYPE_MXFP4, GGML_PREC_Q4>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:79:            mul_mat_q_case<GGML_TYPE_MXFP4, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:83:                mul_mat_q_case<GGML_TYPE_NVFP4, GGML_PREC_Q4>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:86:            mul_mat_q_case<GGML_TYPE_NVFP4, GGML_PREC_Q8>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cu:170:void ggml_cuda_mul_mat_q(
+ggml/src/ggml-cuda/mmq.cu:296:                quantize_mmq_q8_1_cuda(src1->data, src1->type, nullptr, src1_q8_1.get(), src0->type, ne10, s11, s12, s13, ne10_padded,
+ggml/src/ggml-cuda/mmq.cu:315:        ggml_cuda_mul_mat_q_switch_type(ctx, args, stream, prec_src1);
+ggml/src/ggml-cuda/mmq.cu:377:            quantize_mmq_q8_1_cuda(src1->data, src1->type, ids_src1.get(), src1_q8_1.get(), src0->type, ne10, s11, s12, s13,
+ggml/src/ggml-cuda/mmq.cu:397:    ggml_cuda_mul_mat_q_switch_type(ctx, args, stream, prec_src1);
+ggml/src/ggml-cuda/mmq.cu:540:    // Same tile width as ggml_cuda_mul_mat_q; the fused kernel has no fallback and writes I/2 output rows per tile.
+ggml/src/ggml-cuda/mmq.cu:549:    // Same condition as launch_mul_mat_q uses to run the stream-k kernel with one block per tile.
+ggml/src/ggml-cuda/mmvq.cu:724:static __global__ void mul_mat_vec_q(
+ggml/src/ggml-cuda/mmvq.cu:997:static __global__ void mul_mat_vec_q_moe(
+ggml/src/ggml-cuda/mmvq.cu:1170:static void mul_mat_vec_q_switch_fusion(
+ggml/src/ggml-cuda/mmvq.cu:1184:            ggml_cuda_kernel_launch(mul_mat_vec_q<type, c_ncols_dst, true, small_k, halve_iters>, launch_params,
+ggml/src/ggml-cuda/mmvq.cu:1195:    ggml_cuda_kernel_launch(mul_mat_vec_q<type, c_ncols_dst, false, small_k, halve_iters>, launch_params,
+ggml/src/ggml-cuda/mmvq.cu:1202:static void mul_mat_vec_q_moe_launch(
+ggml/src/ggml-cuda/mmvq.cu:1220:        ggml_cuda_kernel_launch(mul_mat_vec_q_moe<type, rows_per_block, true>, launch_params,
+ggml/src/ggml-cuda/mmvq.cu:1226:        ggml_cuda_kernel_launch(mul_mat_vec_q_moe<type, rows_per_block, false>, launch_params,
+ggml/src/ggml-cuda/mmvq.cu:1235:static void mul_mat_vec_q_switch_ncols_dst(
+ggml/src/ggml-cuda/mmvq.cu:1326:        mul_mat_vec_q_moe_launch<type>(
+ggml/src/ggml-cuda/mmvq.cu:1351:                mul_mat_vec_q_switch_fusion<type, c_ncols_dst, c_small_k, c_halve_iters>(
+ggml/src/ggml-cuda/mmvq.cu:1369:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1377:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1385:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1393:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1401:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1409:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1417:            mul_mat_vec_q_switch_fusion<type, c_ncols_dst>(vx, vy, ids, fusion, dst, ncols_x, nchannels_y_fd, stride_row_x, stride_col_y, stride_col_dst,
+ggml/src/ggml-cuda/mmvq.cu:1426:static void mul_mat_vec_q_switch_type(
+ggml/src/ggml-cuda/mmvq.cu:1436:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q1_0>
+ggml/src/ggml-cuda/mmvq.cu:1442:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q2_0>
+ggml/src/ggml-cuda/mmvq.cu:1448:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q4_0>
+ggml/src/ggml-cuda/mmvq.cu:1454:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q4_1>
+ggml/src/ggml-cuda/mmvq.cu:1460:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q5_0>
+ggml/src/ggml-cuda/mmvq.cu:1466:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q5_1>
+ggml/src/ggml-cuda/mmvq.cu:1472:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q8_0>
+ggml/src/ggml-cuda/mmvq.cu:1478:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_MXFP4>
+ggml/src/ggml-cuda/mmvq.cu:1484:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_NVFP4>
+ggml/src/ggml-cuda/mmvq.cu:1490:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q2_K>
+ggml/src/ggml-cuda/mmvq.cu:1496:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q3_K>
+ggml/src/ggml-cuda/mmvq.cu:1502:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q4_K>
+ggml/src/ggml-cuda/mmvq.cu:1508:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q5_K>
+ggml/src/ggml-cuda/mmvq.cu:1514:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q6_K>
+ggml/src/ggml-cuda/mmvq.cu:1520:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ2_XXS>
+ggml/src/ggml-cuda/mmvq.cu:1526:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ2_XS>
+ggml/src/ggml-cuda/mmvq.cu:1532:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ2_S>
+ggml/src/ggml-cuda/mmvq.cu:1538:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ3_XXS>
+ggml/src/ggml-cuda/mmvq.cu:1544:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ1_S>
+ggml/src/ggml-cuda/mmvq.cu:1550:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ1_M>
+ggml/src/ggml-cuda/mmvq.cu:1556:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ4_NL>
+ggml/src/ggml-cuda/mmvq.cu:1562:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ4_XS>
+ggml/src/ggml-cuda/mmvq.cu:1568:            mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_IQ3_S>
+ggml/src/ggml-cuda/mmvq.cu:1578:void ggml_cuda_mul_mat_vec_q(
+ggml/src/ggml-cuda/mmvq.cu:1704:    mul_mat_vec_q_switch_type(
+ggml/src/ggml-cuda/mmvq.cu:1711:void ggml_cuda_op_mul_mat_vec_q(
+ggml/src/ggml-cuda/mmvq.cu:1735:    mul_mat_vec_q_switch_type(
+ggml/src/ggml-cuda/upscale.cu:3:static __global__ void upscale_f32(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:25:static __global__ void upscale_f32_bilinear(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:86:static __global__ void upscale_f32_bilinear_antialias(const float * src0, float * dst,
+ggml/src/ggml-cuda/upscale.cu:170:static __global__ void upscale_f32_bicubic(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:218:static void upscale_f32_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:226:    upscale_f32<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne10, ne11, ne12, ne13, sf0, sf1, sf2, sf3);
+ggml/src/ggml-cuda/upscale.cu:229:static void upscale_f32_bilinear_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:239:        upscale_f32_bilinear_antialias<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:241:        upscale_f32_bilinear<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:245:static void upscale_f32_bicubic_cuda(const float * x, float * dst,
+ggml/src/ggml-cuda/upscale.cu:254:    upscale_f32_bicubic<<<num_blocks, CUDA_UPSCALE_BLOCK_SIZE,0,stream>>>(x, dst, nb00, nb01, nb02, nb03, ne00_src, ne01_src, ne10_dst, ne11_dst, ne12_dst, ne13_dst, sf0, sf1, sf2, sf3, pixel_offset);
+ggml/src/ggml-cuda/upscale.cu:282:        upscale_f32_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3], dst->ne[0], dst->ne[1], dst->ne[2], dst->ne[3], sf0, sf1, sf2, sf3, stream);
+ggml/src/ggml-cuda/upscale.cu:285:        upscale_f32_bilinear_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3],
+ggml/src/ggml-cuda/upscale.cu:289:        upscale_f32_bicubic_cuda(src0_d, dst_d, src0->nb[0], src0->nb[1], src0->nb[2], src0->nb[3],
+ggml/src/ggml-cuda/fattn-common.cuh:78:struct ggml_cuda_flash_attn_ext_f16_extra_data {
+ggml/src/ggml-cuda/fattn-common.cuh:84:static inline ggml_cuda_flash_attn_ext_f16_extra_data ggml_cuda_flash_attn_ext_get_f16_extra_data(
+ggml/src/ggml-cuda/fattn-common.cuh:96:    ggml_cuda_flash_attn_ext_f16_extra_data data = {};
+ggml/src/ggml-cuda/fattn-common.cuh:1252:static __global__ void flash_attn_combine_results(
+ggml/src/ggml-cuda/fattn-common.cuh:1352:    const ggml_cuda_flash_attn_ext_f16_extra_data f16_extra =
+ggml/src/ggml-cuda/fattn-common.cuh:1689:        ggml_cuda_kernel_launch(flash_attn_combine_results<DV>, launch_params,
+ggml/src/ggml-cuda/vecdotq.cuh:107:// MMVQ = mul_mat_vec_q, MMQ = mul_mat_q
+ggml/src/ggml-cuda/quantize.cuh:21:void quantize_mmq_q8_1_cuda(
+ggml/src/ggml-cuda/norm.cu:127:static __global__ void rms_norm_f32(const T *     x,
+ggml/src/ggml-cuda/norm.cu:495:        ggml_cuda_kernel_launch(rms_norm_f32<T, BLOCK_SIZE, VPT, VEC, do_multiply, do_add, do_scale, T_add>, launch_params, \
+ggml/src/ggml-cuda/norm.cu:504:static void rms_norm_f32_dispatch(
+ggml/src/ggml-cuda/norm.cu:558:static void rms_norm_f32_cuda(
+ggml/src/ggml-cuda/norm.cu:563:    rms_norm_f32_dispatch</*do_multiply*/false, /*do_add*/false, do_scale>(
+ggml/src/ggml-cuda/norm.cu:600:        rms_norm_f32_cuda(x_t, dst, ncols, nrows, nchannels, nsamples, stride_row, stride_channel, stride_sample, eps, stream);
+ggml/src/ggml-cuda/norm.cu:610:        rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/false, /*do_scale*/false>(
+ggml/src/ggml-cuda/norm.cu:622:            rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/true, /*do_scale*/false, float>(
+ggml/src/ggml-cuda/norm.cu:629:            rms_norm_f32_dispatch</*do_multiply*/true, /*do_add*/true, /*do_scale*/false, T>(
+ggml/src/ggml-cuda/norm.cu:814:        rms_norm_f32_cuda(src0, dst_d, ne00, ne01, ne02, ne03, s01, s02, s03, eps, stream);
+ggml/src/ggml-cuda/norm.cu:841:    rms_norm_f32_cuda<true>(src0, dst_d, ne00, ne01, ne02, ne03, s01, s02, s03, eps, stream, scale);
+ggml/src/ggml-cuda/getrows.cu:73:static __global__ void k_get_rows_float(
+ggml/src/ggml-cuda/getrows.cu:105:static __global__ void k_get_rows_float_vec(
+ggml/src/ggml-cuda/getrows.cu:272:            ggml_cuda_kernel_launch(k_get_rows_float_vec<dst_t>, launch_params,
+ggml/src/ggml-cuda/getrows.cu:286:    ggml_cuda_kernel_launch(k_get_rows_float<src0_t, dst_t>, launch_params,
+ggml/src/ggml-cuda/mmvq.cuh:11:void ggml_cuda_mul_mat_vec_q(ggml_backend_cuda_context & ctx,
+ggml/src/ggml-cuda/mmvq.cuh:14:void ggml_cuda_op_mul_mat_vec_q(
+ggml/src/ggml-cuda/fusion.cuh:7:bool ggml_cuda_should_fuse_mul_mat_vec_q(const ggml_tensor * tensor);
+ggml/src/ggml-cuda/set-rows.cu:8:static __global__ void k_set_rows_quant(const src_t * __restrict__ src0,
+ggml/src/ggml-cuda/set-rows.cu:117:        k_set_rows_quant<src_t, idx_t, block_type, qk, quantize_func><<<grid_size, block_size, 0, stream>>>(
+ggml/src/ggml-cuda/set-rows.cu:124:static __global__ void k_set_rows(const src_t * src0_ptr,
+ggml/src/ggml-cuda/set-rows.cu:223:        ggml_cuda_kernel_launch(k_set_rows<src_t, idx_t, dst_t>, launch_params,
+ggml/src/ggml-cuda/binbcast.cu:35:static __global__ void k_bin_bcast(const src0_t *         src0,
+ggml/src/ggml-cuda/binbcast.cu:107:static __global__ void k_bin_bcast_unravel(const src0_t *         src0,
+ggml/src/ggml-cuda/binbcast.cu:346:                ggml_cuda_kernel_launch(k_bin_bcast_unravel<bin_op, src0_t, src1_t, dst_t, type_for_index<const src1_t *, I>...>, launch_params,
+ggml/src/ggml-cuda/binbcast.cu:361:                ggml_cuda_kernel_launch(k_bin_bcast<bin_op, src0_t, src1_t, dst_t, type_for_index<const src1_t *, I>...>, launch_params,
+ggml/src/ggml-cuda/rope.cu:126:static __global__ void rope_neox(const T *            x,
+ggml/src/ggml-cuda/rope.cu:420:static void rope_neox_cuda(const T *            x,
+ggml/src/ggml-cuda/rope.cu:454:        ggml_cuda_kernel_launch(rope_neox<forward, false, T, D>, launch_params,
+ggml/src/ggml-cuda/rope.cu:458:        ggml_cuda_kernel_launch(rope_neox<forward, true, T, D>, launch_params,
+ggml/src/ggml-cuda/rope.cu:652:            rope_neox_cuda<forward, float, float>((const float *) src0_d, (float *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:657:            rope_neox_cuda<forward, float, half>((const float *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:662:            rope_neox_cuda<forward, half, half>((const half *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:667:            rope_neox_cuda<forward, nv_bfloat16, nv_bfloat16>((const nv_bfloat16 *) src0_d, (nv_bfloat16 *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/rope.cu:672:            rope_neox_cuda<forward, nv_bfloat16, half>((const nv_bfloat16 *) src0_d, (half *) dst_d, ne00, ne01, ne02, s01, s02,
+ggml/src/ggml-cuda/mmq-few.cu:10:// mul_mat_q_few for NVIDIA uses the int8 MMA fragment layout and cp.async, mul_mat_q_few_wmma for RDNA the WMMA layout. Not on MUSA.
+ggml/src/ggml-cuda/mmq-few.cu:687:static __global__ void mul_mat_q_few(
+ggml/src/ggml-cuda/mmq-few.cu:943:// The lanes decode their rows straight from global memory. A ring as in mul_mat_q_few, filled through registers without cp.async, was slower.
+ggml/src/ggml-cuda/mmq-few.cu:1220:static __global__ void mul_mat_q_few_wmma(
+ggml/src/ggml-cuda/mmq-few.cu:1294:static void launch_mul_mat_q_few(const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1303:    CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q_few<type, ncg, nmt, has_ids, fp4>), nbytes_shared);
+ggml/src/ggml-cuda/mmq-few.cu:1311:    ggml_cuda_kernel_launch(mul_mat_q_few<type, ncg, nmt, has_ids, fp4>, params,
+ggml/src/ggml-cuda/mmq-few.cu:1330:static void launch_mul_mat_q_few_tall(const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1334:            launch_mul_mat_q_few<type, 2, 2, false, fp4>(src0, src1, dst, src1_q, y_scale, x_scale, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1338:    launch_mul_mat_q_few<type, 2, 1, false, fp4>(src0, src1, dst, src1_q, y_scale, x_scale, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1342:static void launch_mul_mat_q_few_switch_ncg(const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1346:            launch_mul_mat_q_few<type, 1, 1, true>(src0, src1, dst, src1_q, y_scale, x_scale, stream, pairs, npairs_max);
+ggml/src/ggml-cuda/mmq-few.cu:1354:            launch_mul_mat_q_few<type, 1, 1, false, fp4>(src0, src1, dst, src1_q, y_scale, x_scale, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1357:            launch_mul_mat_q_few_tall<type, fp4>(src0, src1, dst, src1_q, y_scale, x_scale, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1360:            launch_mul_mat_q_few<type, 3, 1, false, fp4>(src0, src1, dst, src1_q, y_scale, x_scale, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1368:static void launch_mul_mat_q_few_wmma(const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1377:    ggml_cuda_kernel_launch(mul_mat_q_few_wmma<type, half>, params,
+ggml/src/ggml-cuda/mmq-few.cu:1385:static void launch_mul_mat_q_few_wmma_switch_ncols(const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1388:        launch_mul_mat_q_few_wmma<type, true>(src0, src1, dst, src1_q, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1390:        launch_mul_mat_q_few_wmma<type, false>(src0, src1, dst, src1_q, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1428:static void ggml_cuda_mul_mat_q_few_wmma(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, ggml_tensor * dst) {
+ggml/src/ggml-cuda/mmq-few.cu:1443:            launch_mul_mat_q_few_wmma_switch_ncols<GGML_TYPE_Q4_K>(src0, src1, dst, src1_q.get(), stream);
+ggml/src/ggml-cuda/mmq-few.cu:1446:            launch_mul_mat_q_few_wmma_switch_ncols<GGML_TYPE_Q5_K>(src0, src1, dst, src1_q.get(), stream);
+ggml/src/ggml-cuda/mmq-few.cu:1449:            launch_mul_mat_q_few_wmma_switch_ncols<GGML_TYPE_Q6_K>(src0, src1, dst, src1_q.get(), stream);
+ggml/src/ggml-cuda/mmq-few.cu:1452:            launch_mul_mat_q_few_wmma_switch_ncols<GGML_TYPE_IQ4_NL>(src0, src1, dst, src1_q.get(), stream);
+ggml/src/ggml-cuda/mmq-few.cu:1469:void ggml_cuda_mul_mat_q_few(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids, ggml_tensor * dst,
+ggml/src/ggml-cuda/mmq-few.cu:1482:        ggml_cuda_mul_mat_q_few_wmma(ctx, src0, src1, dst);
+ggml/src/ggml-cuda/mmq-few.cu:1507:        launch_mul_mat_q_few_switch_ncg<GGML_TYPE_F8_E4M3>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, nullptr, 0, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1519:        launch_mul_mat_q_few_switch_ncg<GGML_TYPE_NVFP4, true>(src0, src1, dst, src1_q.get(), y_scale.get(), x_scale_d, nullptr, 0, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1554:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_Q8_0>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1557:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_Q3_K>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1560:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_Q4_K>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1563:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_Q5_K>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1566:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_Q6_K>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1569:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_IQ3_S>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1572:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_IQ4_NL>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1575:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_IQ4_XS>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1578:            launch_mul_mat_q_few_switch_ncg<GGML_TYPE_NVFP4>(src0, src1, dst, src1_q.get(), nullptr, x_scale_d, pairs.get(), npairs_max, ncg, stream);
+ggml/src/ggml-cuda/mmq-few.cu:1703:void ggml_cuda_mul_mat_q_few(ggml_backend_cuda_context & ctx, const ggml_tensor * src0, const ggml_tensor * src1, const ggml_tensor * ids, ggml_tensor * dst,
+ggml/src/ggml-cuda/quantize.cu:539:static __global__ void quantize_mmq_q8_1(
+ggml/src/ggml-cuda/quantize.cu:677:static void quantize_mmq_q8_1_cuda(
+ggml/src/ggml-cuda/quantize.cu:690:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_D4, false>
+ggml/src/ggml-cuda/quantize.cu:694:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_DS4, false>
+ggml/src/ggml-cuda/quantize.cu:698:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_D2S6, false>
+ggml/src/ggml-cuda/quantize.cu:706:void quantize_mmq_q8_1_cuda(
+ggml/src/ggml-cuda/quantize.cu:711:        quantize_mmq_q8_1_cuda(x_t, ids, vy, type_src0, ne00, s01, s02, s03, ne0, ne1, ne2, ne3, stream);
+ggml/src/ggml-cuda/quantize.cu:730:    // as in quantize_mmq_q8_1: the sum of the quantized values; the int warp_reduce_sum reduces the whole warp on Ampere+
+ggml/src/ggml-cuda/quantize.cu:1161:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_D4, true><<<num_blocks, block_size, 0, stream>>>(
+ggml/src/ggml-cuda/quantize.cu:1165:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_DS4, true><<<num_blocks, block_size, 0, stream>>>(
+ggml/src/ggml-cuda/quantize.cu:1169:            quantize_mmq_q8_1<src_t, MMQ_Q8_1_DS_LAYOUT_D2S6, true><<<num_blocks, block_size, 0, stream>>>(
+ggml/src/ggml-cuda/scale.cu:8:static __global__ void scale_f32(const T * x, T * dst, const float scale, const float bias, const uint32_t k,
+ggml/src/ggml-cuda/scale.cu:31:static void scale_f32_cuda(const T * x, T * dst, const float scale, const float bias, const ggml_tensor * src0, const ggml_tensor * t, cudaStream_t stream) {
+ggml/src/ggml-cuda/scale.cu:42:    ggml_cuda_kernel_launch(scale_f32<T>, launch_params, x, dst, scale, bias, (uint32_t) k, ne0, ne1, ne2,
+ggml/src/ggml-cuda/scale.cu:61:        scale_f32_cuda((const nv_bfloat16 *) src0->data, (nv_bfloat16 *) dst->data, scale, bias, src0, dst, stream);
+ggml/src/ggml-cuda/scale.cu:63:        scale_f32_cuda((const float *) src0->data, (float *) dst->data, scale, bias, src0, dst, stream);
+ggml/src/ggml-cuda/mmq.cuh:938:static __device__ __forceinline__ void mul_mat_q_process_tile(
+ggml/src/ggml-cuda/mmq.cuh:956:    extern __shared__ int data_mul_mat_q[];
+ggml/src/ggml-cuda/mmq.cuh:957:    int * tile_y = data_mul_mat_q + J;
+ggml/src/ggml-cuda/mmq.cuh:1019:// The mul_mat_q kernel implements "stream-k" work partitioning as described in https://arxiv.org/abs/2301.03598
+ggml/src/ggml-cuda/mmq.cuh:1024:static __global__ void mul_mat_q(
+ggml/src/ggml-cuda/mmq.cuh:1084:        // Row tiles innermost for MoE, see launch_mul_mat_q.
+ggml/src/ggml-cuda/mmq.cuh:1142:        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, has_fusion>
+ggml/src/ggml-cuda/mmq.cuh:1228:        mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
+ggml/src/ggml-cuda/mmq.cuh:1304:    mul_mat_q_process_tile<type, J, fallback, fixup, prec_src1, false>
+ggml/src/ggml-cuda/mmq.cuh:1311:static constexpr __device__ int mul_mat_q_stream_k_fixup_nthreads() {
+ggml/src/ggml-cuda/mmq.cuh:1322:__launch_bounds__((mul_mat_q_stream_k_fixup_nthreads<type, J, fallback, prec_src1>()), 1)
+ggml/src/ggml-cuda/mmq.cuh:1323:static __global__ void mul_mat_q_stream_k_fixup(
+ggml/src/ggml-cuda/mmq.cuh:1329:    constexpr int nwarps          = mul_mat_q_stream_k_fixup_nthreads<type, J, fallback, prec_src1>() / warp_size;
+ggml/src/ggml-cuda/mmq.cuh:1483:static void launch_mul_mat_q(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) {
+ggml/src/ggml-cuda/mmq.cuh:1496:    CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, fallback, prec_src1, has_fusion>), nbytes_shared);
+ggml/src/ggml-cuda/mmq.cuh:1498:    const int I_dst = has_fusion ? config.I/2 : config.I; // Rows of dst per tile, see mul_mat_q.
+ggml/src/ggml-cuda/mmq.cuh:1525:        mul_mat_q<type, J, fallback, prec_src1, has_fusion><<<block_nums_xy_tiling, block_dims, nbytes_shared, stream>>>
+ggml/src/ggml-cuda/mmq.cuh:1553:        CUDA_SET_SHARED_MEMORY_LIMIT((mul_mat_q<type, J, fallback, prec_src1, has_fusion, true>), nbytes_shared);
+ggml/src/ggml-cuda/mmq.cuh:1554:        mul_mat_q<type, J, fallback, prec_src1, has_fusion, true><<<block_nums_xy_tiling, block_dims, nbytes_shared, stream>>>
+ggml/src/ggml-cuda/mmq.cuh:1588:    mul_mat_q<type, J, fallback, prec_src1, has_fusion><<<block_nums_stream_k, block_dims, nbytes_shared, stream>>>
+ggml/src/ggml-cuda/mmq.cuh:1601:    mul_mat_q_stream_k_fixup<type, J, fallback, prec_src1><<<block_nums_fixup, block_dims_fixup, 0, stream>>>
+ggml/src/ggml-cuda/mmq.cuh:1608:void mul_mat_q_switch_J(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) {
+ggml/src/ggml-cuda/mmq.cuh:1611:            launch_mul_mat_q<type,   8, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1614:            launch_mul_mat_q<type,  16, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1617:            launch_mul_mat_q<type,  24, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1620:            launch_mul_mat_q<type,  32, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1623:            launch_mul_mat_q<type,  40, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1626:            launch_mul_mat_q<type,  48, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1629:            launch_mul_mat_q<type,  56, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1632:            launch_mul_mat_q<type,  64, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1635:            launch_mul_mat_q<type,  72, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1638:            launch_mul_mat_q<type,  80, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1641:            launch_mul_mat_q<type,  88, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1644:            launch_mul_mat_q<type,  96, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1647:            launch_mul_mat_q<type, 104, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1650:            launch_mul_mat_q<type, 112, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1653:            launch_mul_mat_q<type, 120, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1656:            launch_mul_mat_q<type, 128, fallback, prec_src1, has_fusion>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1665:static void mul_mat_q_switch_fusion(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) {
+ggml/src/ggml-cuda/mmq.cuh:1668:            mul_mat_q_switch_J<type, fallback, prec_src1, true>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1673:    mul_mat_q_switch_J<type, fallback, prec_src1, false>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1677:void mul_mat_q_case(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) {
+ggml/src/ggml-cuda/mmq.cuh:1680:        mul_mat_q_switch_fusion<type, fallback, prec_src1>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1683:        mul_mat_q_switch_fusion<type, fallback, prec_src1>(ctx, args, stream);
+ggml/src/ggml-cuda/mmq.cuh:1688:    template void mul_mat_q_case<type, GGML_PREC_Q8>(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) \
+ggml/src/ggml-cuda/mmq.cuh:1692:    template void mul_mat_q_case<type, GGML_PREC_Q4>(ggml_backend_cuda_context & ctx, const mmq_args & args, cudaStream_t stream) \
+ggml/src/ggml-cuda/mmq.cuh:1724:void ggml_cuda_mul_mat_q(
+ggml/src/ggml-cuda/unary.cu:323:static __global__ void unary_gated_op_kernel(const T * x, const T * g, T * dst, const int64_t k, const int64_t n, const int64_t o0, const int64_t o1) {
+ggml/src/ggml-cuda/unary.cu:343:    ggml_cuda_kernel_launch(unary_gated_op_kernel<op, T>, launch_params, x, g, dst, k, n, o0, o1);
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:417:static __device__ __forceinline__ void flash_attn_ext_f16_load_mask(
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:507:static __device__ __forceinline__ void flash_attn_ext_f16_iter(
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:583:            flash_attn_ext_f16_load_mask<ncols1, nwarps, nbatch_fa, use_cp_async, oob_check, use_sparse>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:931:                flash_attn_ext_f16_load_mask<ncols1, nwarps, nbatch_fa, use_cp_async, oob_check, use_sparse>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1163:static __device__ __forceinline__ void flash_attn_ext_f16_process_tile(
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1348:    // With multi-stage loading the K/V block order is rotated, see flash_attn_ext_f16.
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1364:            flash_attn_ext_f16_load_mask<ncols1, nwarps, nbatch_fa, use_cp_async, oob_check, use_sparse>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1378:            flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1388:        flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1399:            flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1408:        flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1419:            flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1428:        flash_attn_ext_f16_iter
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:1846:static __global__ void flash_attn_ext_f16(
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2004:            flash_attn_ext_f16_process_tile<DKQ, DV, ncols1, ncols2, nwarps, use_logit_softcap, V_is_K_view, use_sparse, needs_fixup, is_fixup, T_K, T_V>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2009:            flash_attn_ext_f16_process_tile<DKQ, DV, ncols1, ncols2, nwarps, use_logit_softcap, V_is_K_view, use_sparse, needs_fixup, is_fixup, T_K, T_V>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2057:    flash_attn_ext_f16_process_tile<DKQ, DV, ncols1, ncols2, nwarps, use_logit_softcap, V_is_K_view, use_sparse, needs_fixup, is_fixup, T_K, T_V>
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2102:    // KV tile strides must match flash_attn_ext_f16_iter / _process_tile.
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2134:                fattn_kernel = flash_attn_ext_f16<DKQ, DV, ncols1, ncols2, use_logit_softcap, V_is_K_view, use_sparse_kernel, type_K, type_V>;
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2144:                fattn_kernel = flash_attn_ext_f16<DKQ, DV, ncols1, ncols2, use_logit_softcap, V_is_K_view, use_sparse_kernel, type_K, type_V>;
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2156:            fattn_kernel = flash_attn_ext_f16<DKQ, DV, ncols1, ncols2, use_logit_softcap, V_is_K_view, use_sparse_kernel, type_K, type_V>;
+ggml/src/ggml-cuda/fattn-mma-f16.cuh:2167:        fattn_kernel = flash_attn_ext_f16<DKQ, DV, ncols1, ncols2, use_logit_softcap, V_is_K_view, use_sparse_kernel, type_K, type_V>;
+ggml/src/ggml-cuda/fusion.cu:151:bool ggml_cuda_should_fuse_mul_mat_vec_q(const ggml_tensor * tensor) {
+ggml/src/ggml-cuda/fusion.cu:161:    bool use_mul_mat_vec_q = ggml_cuda_should_use_mmvq(src0->type, cc, src1->ne[1]) && !bad_padding_clear &&
+ggml/src/ggml-cuda/fusion.cu:182:    return use_mul_mat_vec_q;
+ggml/src/ggml-cuda/fusion.cu:239:static bool ggml_cuda_mul_mat_q_fusion_matches(const ggml_tensor * up, const ggml_tensor * gate, const ggml_tensor * glu, const int device) {
+ggml/src/ggml-cuda/fusion.cu:257:    // The fused kernel runs both MUL_MATs at one src1 precision, see ggml_cuda_mul_mat_q.
+ggml/src/ggml-cuda/fusion.cu:271:static bool ggml_cuda_should_fuse_mul_mat_q(const ggml_tensor * up, const ggml_tensor * gate, const ggml_tensor * glu) {
+ggml/src/ggml-cuda/fusion.cu:283:    if (!ggml_cuda_mul_mat_q_fusion_matches(up, gate, glu, device) || bad_padding_clear(up->src[0]) || bad_padding_clear(gate->src[0])) {
+ggml/src/ggml-cuda/fusion.cu:287:    // The batch size checks are done here, not in ggml_cuda_mul_mat_q_fusion_matches.
+ggml/src/ggml-cuda/fusion.cu:1986:            ggml_cuda_should_fuse_mul_mat_vec_q(cgraph->nodes[i + 2]->src[1])) {
+ggml/src/ggml-cuda/fusion.cu:1999:            ggml_cuda_mul_mat_vec_q(*cuda_ctx, up->src[0], up->src[1], up->src[2], routed, &fusion);
+ggml/src/ggml-cuda/fusion.cu:2288:            if (ggml_cuda_should_fuse_mul_mat_vec_q(up_n)) {
+ggml/src/ggml-cuda/fusion.cu:2298:                ggml_cuda_mul_mat_vec_q(*cuda_ctx, src0, src1, ids, glu, &fusion_data);
+ggml/src/ggml-cuda/fusion.cu:2333:            if (ggml_cuda_should_fuse_mul_mat_vec_q(up)) {
+ggml/src/ggml-cuda/fusion.cu:2341:                ggml_cuda_mul_mat_vec_q(*cuda_ctx, src0, src1, ids, glu, &fusion_data);
+ggml/src/ggml-cuda/fusion.cu:2347:            if (ggml_cuda_should_fuse_mul_mat_q(up, gate, glu)) {
+ggml/src/ggml-cuda/fusion.cu:2356:                ggml_cuda_mul_mat_q(*cuda_ctx, src0, src1, ids, glu, &fusion_data);
+ggml/src/ggml-cuda/fusion.cu:2421:        if (ggml_cuda_should_fuse_mul_mat_vec_q(mm_node)) {
+ggml/src/ggml-cuda/fusion.cu:2422:            ggml_cuda_mul_mat_vec_q(*cuda_ctx, src0, src1, ids, bias_node, &fusion_data);
+ggml/src/ggml-cuda/fusion.cu:2550:            if (ok && ggml_cuda_mul_mat_q_fusion_matches(up, gate, glu, cuda_ctx->device)) {

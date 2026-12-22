@@ -1,0 +1,9 @@
+R174-START=NOT_STARTED
+STATUS=BANKED_FOR_CLOUDY_REVIEW
+CARD=NOT_RUN BUILD=NOT_RUN DECODE=FROZEN LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED
+FILE_ONLY=true NEW_MEASUREMENT=false CANDIDATE_BUILD=NOT_RUN
+MAPPING reference_rows=52 ours_rows=44 functions=matrix,attention,small-op,setup
+WINDOW_CENSUS windows=10 rows_per_window=1155 setup_rows=4 setup_total_ms=87.307576 outside_all_client_windows=true
+COMPARISON matrix=60.9331-vs-89.8212 excess=28.89 attention=9.4335-vs-34.8720 excess=25.44 small_op=15.020-vs-15.037 parity totals=86.658-vs-139.730
+R173_ACCEPTANCE=7bd6c0e8 READ_C_RETIRED=control_defect
+FULL_ROWS=MAPPING.csv; CENSUS=WINDOW-CENSUS.json; EXACT_CENSUS=TRACE-CENSUS.json

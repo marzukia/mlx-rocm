@@ -1,0 +1,202 @@
+{
+  "client_windows": [
+    {
+      "coverage_ratio": 0.7073416598942744,
+      "end_ns": 1655916505098011,
+      "gpu_ms": 87.79245699999996,
+      "http_wall_ms": 124.116055900231,
+      "index": 0,
+      "kernel_rows": 1155,
+      "start_ns": 1655916380979681,
+      "warmup": true
+    },
+    {
+      "coverage_ratio": 0.8938062755748117,
+      "end_ns": 1655916599647710,
+      "gpu_ms": 84.44839099999999,
+      "http_wall_ms": 94.48176110163331,
+      "index": 1,
+      "kernel_rows": 1155,
+      "start_ns": 1655916505164657,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9290672473964203,
+      "end_ns": 1655916691976934,
+      "gpu_ms": 85.73720299999991,
+      "http_wall_ms": 92.28309709578753,
+      "index": 2,
+      "kernel_rows": 1155,
+      "start_ns": 1655916599692435,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.926450525684047,
+      "end_ns": 1655916785575332,
+      "gpu_ms": 86.64047400000007,
+      "http_wall_ms": 93.51872722618282,
+      "index": 3,
+      "kernel_rows": 1155,
+      "start_ns": 1655916692055894,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9329815834287122,
+      "end_ns": 1655916878481028,
+      "gpu_ms": 86.64560500000005,
+      "http_wall_ms": 92.86957699805498,
+      "index": 4,
+      "kernel_rows": 1155,
+      "start_ns": 1655916785610969,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9331981912089377,
+      "end_ns": 1655916971392965,
+      "gpu_ms": 86.67261199999982,
+      "http_wall_ms": 92.87696098908782,
+      "index": 5,
+      "kernel_rows": 1155,
+      "start_ns": 1655916878515222,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9301572748260786,
+      "end_ns": 1655917064687527,
+      "gpu_ms": 86.7203699999999,
+      "http_wall_ms": 93.23194297030568,
+      "index": 6,
+      "kernel_rows": 1155,
+      "start_ns": 1655916971454742,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.930996867611516,
+      "end_ns": 1655917157930492,
+      "gpu_ms": 86.75035800000003,
+      "http_wall_ms": 93.18007505498827,
+      "index": 7,
+      "kernel_rows": 1155,
+      "start_ns": 1655917064749745,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9309693497264244,
+      "end_ns": 1655917251124985,
+      "gpu_ms": 86.72865499999989,
+      "http_wall_ms": 93.1595170404762,
+      "index": 8,
+      "kernel_rows": 1155,
+      "start_ns": 1655917157964757,
+      "warmup": false
+    },
+    {
+      "coverage_ratio": 0.9308524788330941,
+      "end_ns": 1655917344317183,
+      "gpu_ms": 86.71013800000004,
+      "http_wall_ms": 93.1513209361583,
+      "index": 9,
+      "kernel_rows": 1155,
+      "start_ns": 1655917251165151,
+      "warmup": false
+    }
+  ],
+  "gpu_ms_range": [
+    84.44839099999999,
+    87.79245699999996
+  ],
+  "rows_per_window": [
+    1155
+  ],
+  "rule": "A kernel outside every client window is setup, never per-pass cost.",
+  "setup_outside_all_client_windows": true,
+  "setup_row_count": 4,
+  "setup_rows": [
+    {
+      "client_windows": "NONE",
+      "engine": "reference",
+      "function": "setup",
+      "gpu_ms": 21.067599,
+      "grid_shape": "8192x1x1",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "launch_start_ns": 1655915854324880,
+      "logical_shape": "",
+      "pooled_gpu_ms": 21.067599,
+      "raw_launch_count": 1,
+      "source_family": "setup_memop",
+      "source_file": "ROCCLR_RUNTIME",
+      "source_line": "",
+      "source_quote": "Runtime kernel name preserved in the tracked R173 trace",
+      "value_basis": "SINGLE_LAUNCH_OUTSIDE_CLIENT_WINDOWS",
+      "window_status": "OUTSIDE_ALL_10_CLIENT_WINDOWS"
+    },
+    {
+      "client_windows": "NONE",
+      "engine": "reference",
+      "function": "setup",
+      "gpu_ms": 21.533923,
+      "grid_shape": "8192x1x1",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "launch_start_ns": 1655916020393824,
+      "logical_shape": "",
+      "pooled_gpu_ms": 21.533923,
+      "raw_launch_count": 1,
+      "source_family": "setup_memop",
+      "source_file": "ROCCLR_RUNTIME",
+      "source_line": "",
+      "source_quote": "Runtime kernel name preserved in the tracked R173 trace",
+      "value_basis": "SINGLE_LAUNCH_OUTSIDE_CLIENT_WINDOWS",
+      "window_status": "OUTSIDE_ALL_10_CLIENT_WINDOWS"
+    },
+    {
+      "client_windows": "NONE",
+      "engine": "reference",
+      "function": "setup",
+      "gpu_ms": 19.558233,
+      "grid_shape": "8192x1x1",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "launch_start_ns": 1655916042662331,
+      "logical_shape": "",
+      "pooled_gpu_ms": 19.558233,
+      "raw_launch_count": 1,
+      "source_family": "setup_memop",
+      "source_file": "ROCCLR_RUNTIME",
+      "source_line": "",
+      "source_quote": "Runtime kernel name preserved in the tracked R173 trace",
+      "value_basis": "SINGLE_LAUNCH_OUTSIDE_CLIENT_WINDOWS",
+      "window_status": "OUTSIDE_ALL_10_CLIENT_WINDOWS"
+    },
+    {
+      "client_windows": "NONE",
+      "engine": "reference",
+      "function": "setup",
+      "gpu_ms": 25.147821,
+      "grid_shape": "8192x1x1",
+      "kernel_name": "__amd_rocclr_fillBufferAligned",
+      "launch_start_ns": 1655916067046641,
+      "logical_shape": "",
+      "pooled_gpu_ms": 25.147821,
+      "raw_launch_count": 1,
+      "source_family": "setup_memop",
+      "source_file": "ROCCLR_RUNTIME",
+      "source_line": "",
+      "source_quote": "Runtime kernel name preserved in the tracked R173 trace",
+      "value_basis": "SINGLE_LAUNCH_OUTSIDE_CLIENT_WINDOWS",
+      "window_status": "OUTSIDE_ALL_10_CLIENT_WINDOWS"
+    }
+  ],
+  "setup_total_ms": 87.30757600000001,
+  "steady_comparison_windows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "trace_md5": "08c147319e41830bdd7729b403b3962e",
+  "window_count": 10
+}
