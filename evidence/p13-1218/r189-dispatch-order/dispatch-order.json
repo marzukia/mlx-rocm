@@ -1,0 +1,93 @@
+{
+  "analyzer": "scripts/r184a_analyze.py",
+  "attempt": "attempt1",
+  "banked_matched_class": {
+    "gflop_per_pass": 6134.584836096,
+    "ours_ms_per_pass": 68.02744799999999,
+    "ours_rate_tflops": 90.17808276588592,
+    "reference_ms_per_pass": 59.74836925,
+    "reference_over_ours_rate": 1.1385657693075864,
+    "reference_rate_tflops": 102.6736781790241
+  },
+  "boundary_caveat": "The gap separates the clusters, but individual rep4 rows cross the auditor's approximate range boundaries; no row is hidden or averaged away.",
+  "change": "selected() sorts window-selected rows by int(Dispatch_Id) before reference shape keying and ours greedy matching",
+  "class_totals_unchanged": true,
+  "combined_3072_launch_count": 248,
+  "file_order_inversions": {
+    "ours_Cijk": {
+      "adjacent_inversions": 434,
+      "rows": 878
+    },
+    "reference_mul_mat_q": {
+      "adjacent_inversions": 68,
+      "rows": 1260
+    }
+  },
+  "largest_adjacent_duration_gap_ms": 0.438004,
+  "largest_gap_bounds_ms": [
+    0.208042,
+    0.646046
+  ],
+  "per_rep_cluster_evidence": {
+    "rep1/3072x978x3072": {
+      "count": 31,
+      "max_ms": 0.202122,
+      "mean_ms": 0.19927148387096774,
+      "min_ms": 0.195202
+    },
+    "rep1/3072x978x8192": {
+      "count": 31,
+      "max_ms": 0.702367,
+      "mean_ms": 0.6708360645161291,
+      "min_ms": 0.649886
+    },
+    "rep2/3072x978x3072": {
+      "count": 31,
+      "max_ms": 0.202962,
+      "mean_ms": 0.20024964516129032,
+      "min_ms": 0.197882
+    },
+    "rep2/3072x978x8192": {
+      "count": 31,
+      "max_ms": 0.709966,
+      "mean_ms": 0.672343,
+      "min_ms": 0.652726
+    },
+    "rep3/3072x978x3072": {
+      "count": 31,
+      "max_ms": 0.202842,
+      "mean_ms": 0.19956961290322578,
+      "min_ms": 0.196122
+    },
+    "rep3/3072x978x8192": {
+      "count": 31,
+      "max_ms": 0.700886,
+      "mean_ms": 0.6711533870967742,
+      "min_ms": 0.651207
+    },
+    "rep4/3072x978x3072": {
+      "count": 31,
+      "max_ms": 0.208042,
+      "mean_ms": 0.2036638387096774,
+      "min_ms": 0.198602
+    },
+    "rep4/3072x978x8192": {
+      "count": 31,
+      "max_ms": 0.692926,
+      "mean_ms": 0.671841064516129,
+      "min_ms": 0.646046
+    }
+  },
+  "r189_matched_class": {
+    "gflop_per_pass": 6134.584836096,
+    "ours_ms_per_pass": 68.02744799999999,
+    "ours_rate_tflops": 90.17808276588592,
+    "reference_ms_per_pass": 59.74836925,
+    "reference_over_ours_rate": 1.1385657693075864,
+    "reference_rate_tflops": 102.6736781790241
+  },
+  "read_a_ours_rows": "ours K=3072 and K=8192 rows moved to the separated clusters; rep4 boundary outliers retained",
+  "read_b": "NOT_FIRED: ours rows did not stay at the banked mixture means",
+  "read_c": "NOT_FIRED under the analyzer basis: matched-class totals are identical",
+  "reference_basis_caveat": "The analyzer retains its existing warmup exclusion and matched-prefix-per-shape reference rule. Its reference values are not the auditor's all-10-record values; no denominator was changed in R189."
+}
