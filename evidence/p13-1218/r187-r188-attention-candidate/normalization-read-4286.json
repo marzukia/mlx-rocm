@@ -1,0 +1,30 @@
+{
+  "status": "READ_COMPLETE",
+  "ruling": "RULING 4286",
+  "source": "1a939edcfeaee69ad7102d653fd9e8dc806983f8",
+  "named_site": "mlx/backend/rocm/flash_attention_wmma.hip:876-892",
+  "partial_production": "mlx/backend/rocm/flash_attention_wmma.hip:778-789",
+  "normalization_shape": "unnormalized partials + global-max rescale of numerator and denominator + one final division",
+  "matrix_inheritance": "YES_IF_THE_HAND_WRITTEN_CHUNKED_REDUCTION_USES_THE_SAME_PARTIAL_PROTOCOL",
+  "verdict": "NO_SITE_CAN_BE_NAMED_FOR_THE_MEASURED_DEFECT",
+  "measured_observations": {
+    "median_magnitude_ratio": 0.2330,
+    "sign_flip_percent": 19.0
+  },
+  "discriminating_prediction": "If a future change at the named site is the cause, preserving unnormalized partials and the global-max single division moves the median ratio from 0.2330 toward 1.0000; a ratio near 0.2330 exonerates the site.",
+  "family": "CLOSED_FOR_GATE_PURPOSES",
+  "member_three": "UNBUILT",
+  "scope": {
+    "card": "ZERO",
+    "build": "ZERO",
+    "matrix_build": "NOT_STARTED",
+    "scrub": "RULING_4284_QUEUED",
+    "decode": "FROZEN",
+    "pr": "NONE",
+    "merge": "NONE",
+    "anchor": "UNCHANGED",
+    "board_relabel": "NONE",
+    "vllm": "UNTOUCHED",
+    "speed_sentence": "NONE"
+  }
+}
