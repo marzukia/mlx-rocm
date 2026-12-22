@@ -1,0 +1,141 @@
+{
+  "card": {},
+  "card_allowed": false,
+  "card_failed": false,
+  "screen": {
+    "01-control": {
+      "cold_excluded_median_ms": 103.1556385,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "median_ms": 103.192804,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "walls_ms": [
+        690.428583,
+        103.415235,
+        103.118473,
+        102.851717,
+        103.192804
+      ]
+    },
+    "02-chunked": {
+      "cold_excluded_median_ms": 102.82403049999999,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "median_ms": 102.82651,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "walls_ms": [
+        674.336511,
+        103.122039,
+        102.821551,
+        102.443805,
+        102.82651
+      ]
+    }
+  },
+  "screen_decision": {
+    "accuracy_pass": true,
+    "card_allowed": false,
+    "delta_board": {
+      "above_8_steps": 0,
+      "array_description": "one output step across 200064 vocabulary slots; never per-position",
+      "candidate_argmax": 976,
+      "changed_elements": 0,
+      "containment_and_ratio_are_reported_evidence": true,
+      "control_argmax": 976,
+      "gate_pass": true,
+      "hard_gate": "winner_unchanged+zero_above8+mean_worst_tolerance",
+      "magnitude_ratio_p5": 1.0,
+      "magnitude_ratio_p95": 1.0,
+      "magnitude_ratio_spread": 1.0,
+      "mean_bfloat16_steps": 0.0,
+      "median_rank_zero_based": 31.5,
+      "random_rank_baseline": 100031.5,
+      "rank_convention": "zero-based ranks; random baseline is the median of 0..N-1",
+      "sign_flips": 0,
+      "top64_count": 64,
+      "top64_inside": 64,
+      "total_elements": 200064,
+      "winner_unchanged": true,
+      "worst_bfloat16_steps": 0.0,
+      "worst_rank_zero_based": 63
+    },
+    "route_evidence": "MISSING",
+    "route_proof": "FAIL",
+    "screen": {
+      "01-control": {
+        "cold_excluded_median_ms": 103.1556385,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "median_ms": 103.192804,
+        "output_gate": "FAIL",
+        "stream_sha": "adc48af7fc0a03dc",
+        "walls_ms": [
+          690.428583,
+          103.415235,
+          103.118473,
+          102.851717,
+          103.192804
+        ]
+      },
+      "02-chunked": {
+        "cold_excluded_median_ms": 102.82403049999999,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "median_ms": 102.82651,
+        "output_gate": "FAIL",
+        "stream_sha": "adc48af7fc0a03dc",
+        "walls_ms": [
+          674.336511,
+          103.122039,
+          102.821551,
+          102.443805,
+          102.82651
+        ]
+      }
+    },
+    "status": "ROUTE_PROOF_FAIL",
+    "words_match": true
+  }
+}
