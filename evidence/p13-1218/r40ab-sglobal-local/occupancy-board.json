@@ -32,8 +32,15 @@
     "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"
   ],
   "probe_rc": 0,
-  "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
+  "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL_SUPPLIED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth SUPPLIED_RATE_NOT_MEASURED\nTRAFFIC_MODEL_MEASURED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=566500000000 added_ms_best_case=11.3724 assumptions=causal_average_and_measured_bandwidth MEASURED_COPY_RATE SUPPLIED_RATE_NOT_MEASURED\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
   "raw_log": "<HOME>/r40ab-session/occupancy/board.log",
   "status": "PASS",
-  "target": "<HOME>/r72-pr-target-20261221"
+  "target": "<HOME>/r72-pr-target-20261221",
+  "traffic_rate_correction": {
+    "label": "SUPPLIED_RATE_NOT_MEASURED",
+    "measured_B_per_s": 566500000000,
+    "measured_added_ms": 11.3724,
+    "supplied_B_per_s": 1790000000000,
+    "supplied_added_ms": 3.599
+  }
 }

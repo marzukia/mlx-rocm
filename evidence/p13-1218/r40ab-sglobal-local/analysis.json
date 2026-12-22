@@ -1325,7 +1325,7 @@
         -9.853587951511145
       ]
     },
-    "default_route_cost_candidate_off_minus_board_ms": {
+    "default_route_delta_candidate_off_minus_board_ms_context": {
       "median_gain_ms": 1.6596140922047198,
       "round_gains_ms": [
         2.558968379162252,
@@ -1341,10 +1341,11 @@
     }
   },
   "decode": "FROZEN",
-  "default_route_band_ms": 0.25189807638525963,
+  "default_route_assessment": "UNRESOLVED_WITHIN_BOARD_BAND; round gains disagree; no branch-cost sentence",
+  "default_route_band_ms": 2.0506,
   "default_route_band_ratio_to_face_wall": 0.0016586363204864445,
-  "default_route_c3_finding": true,
-  "default_route_cost_ms": 1.6596140922047198,
+  "default_route_c3_finding": "UNRESOLVED_WITHIN_BOARD_BAND",
+  "default_route_delta_ms_context": 1.6596140922047198,
   "expected_wall_session": "5-6 minutes",
   "face_wall_ms": 151.87058987794444,
   "family_ceiling_not_arm_target": true,
@@ -1389,10 +1390,17 @@
         "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"
       ],
       "probe_rc": 0,
-      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
+      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL_SUPPLIED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth SUPPLIED_RATE_NOT_MEASURED\nTRAFFIC_MODEL_MEASURED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=566500000000 added_ms_best_case=11.3724 assumptions=causal_average_and_measured_bandwidth MEASURED_COPY_RATE SUPPLIED_RATE_NOT_MEASURED\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
       "raw_log": "<HOME>/r40ab-session/occupancy/board.log",
       "status": "PASS",
-      "target": "<HOME>/r72-pr-target-20261221"
+      "target": "<HOME>/r72-pr-target-20261221",
+      "traffic_rate_correction": {
+        "label": "SUPPLIED_RATE_NOT_MEASURED",
+        "measured_B_per_s": 566500000000,
+        "measured_added_ms": 11.3724,
+        "supplied_B_per_s": 1790000000000,
+        "supplied_added_ms": 3.599
+      }
     },
     "candidate-off": {
       "admission": {
@@ -1428,10 +1436,17 @@
         "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"
       ],
       "probe_rc": 0,
-      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
+      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL_SUPPLIED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth SUPPLIED_RATE_NOT_MEASURED\nTRAFFIC_MODEL_MEASURED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=566500000000 added_ms_best_case=11.3724 assumptions=causal_average_and_measured_bandwidth MEASURED_COPY_RATE SUPPLIED_RATE_NOT_MEASURED\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
       "raw_log": "<HOME>/r40ab-session/occupancy/candidate-off.log",
       "status": "PASS",
-      "target": "<HOME>/r40ab-target"
+      "target": "<HOME>/r40ab-target",
+      "traffic_rate_correction": {
+        "label": "SUPPLIED_RATE_NOT_MEASURED",
+        "measured_B_per_s": 566500000000,
+        "measured_added_ms": 11.3724,
+        "supplied_B_per_s": 1790000000000,
+        "supplied_added_ms": 3.599
+      }
     },
     "candidate-on": {
       "admission": {
@@ -1467,10 +1482,17 @@
         "OCCUPANCY config=new smem_bytes=49152 blocks=1 hip_error=0 message=no error"
       ],
       "probe_rc": 0,
-      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=49152 blocks=1 hip_error=0 message=no error\n",
+      "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL_SUPPLIED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth SUPPLIED_RATE_NOT_MEASURED\nTRAFFIC_MODEL_MEASURED block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=566500000000 added_ms_best_case=11.3724 assumptions=causal_average_and_measured_bandwidth MEASURED_COPY_RATE SUPPLIED_RATE_NOT_MEASURED\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=49152 blocks=1 hip_error=0 message=no error\n",
       "raw_log": "<HOME>/r40ab-session/occupancy/candidate-on.log",
       "status": "PASS",
-      "target": "<HOME>/r40ab-target"
+      "target": "<HOME>/r40ab-target",
+      "traffic_rate_correction": {
+        "label": "SUPPLIED_RATE_NOT_MEASURED",
+        "measured_B_per_s": 566500000000,
+        "measured_added_ms": 11.3724,
+        "supplied_B_per_s": 1790000000000,
+        "supplied_added_ms": 3.599
+      }
     }
   },
   "occupancy_read": {
@@ -1483,6 +1505,15 @@
   "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
   "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
   "primary_comparison": "candidate_off_minus_candidate_on",
+  "reevaluation_record": {
+    "arms_re_ran": false,
+    "arms_reused": true,
+    "clock_basis": "last_pre_finalizer_artifact_mtime",
+    "done_iso": "2026-12-22T00:57:58.302791755Z",
+    "elapsed_s": 0.302791755,
+    "start_iso": "2026-12-22T00:57:58Z",
+    "wall_pair_source": "original session 2026-12-22T00:50:22Z to 2026-12-22T00:54:12Z"
+  },
   "retracted_invented_number_bytes": 3145728,
   "scope_label": "ONE_INSTANCE_LOCAL_SCORE_TILE",
   "shape": "graded_978_token",
