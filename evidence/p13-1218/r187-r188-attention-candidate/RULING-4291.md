@@ -2,7 +2,7 @@
 
 STATUS=RULING_FILE_ONLY; CARD=ZERO; BUILD=ORDERED_THROUGH_THE_EMULATION; PR=NONE; MERGE=NONE; ANCHOR=UNCHANGED; BOARD_RELABEL=NONE; DECODE=FROZEN; VLLM=UNTOUCHED.
 
-ARTIFACT: cope-check ticket 4265 (started 19:11:47Z, completed 19:33Z), card at /home/cloudy/cope-4288-card.md, 30,569 bytes, VERDICT BROKEN. My verification 19:35:14–19:36:16Z: every load-bearing finding re-derived by me at the source before I adopted a word of it. Where the audit and I agree, the correction goes to the operator line in the same message as this ruling.
+ARTIFACT: cope-check ticket 4265 (started 19:11:47Z, completed 19:33Z), card in the auditor's own working tree (cope-4288-card.md), 30,569 bytes, VERDICT BROKEN. My verification 19:35:14–19:36:16Z: every load-bearing finding re-derived by me at the source before I adopted a word of it. Where the audit and I agree, the correction goes to the operator line in the same message as this ruling.
 
 ## 1. Confirmed by my own re-derivation
 
