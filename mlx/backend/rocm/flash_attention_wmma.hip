@@ -36,7 +36,7 @@ struct FAWmmaParams {
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
   int r159; // 1 selects the register-resident rescale and halved staging path
-  int reference_partition; // 1 selects the 16-row by 4-head-slot reference grid
+  int reference_partition; // 1 selects the 16-row GQA-derived reference grid
   int split_index_override; // reference split launch index; default uses blockIdx.z
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
   float* partial_o; // split-key unnormalized partial O, float32
@@ -201,7 +201,7 @@ __global__ void __launch_bounds__(128, 4)
   constexpr int SCORE_FLOATS = CHUNK_M * S_PAD;
   constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
   constexpr size_t V_STRIDE = STAGING_FLOATS;
-  const int head_slots = params.reference_partition ? 4 : 1;
+  const int head_slots = params.reference_partition ? params.gqa_factor : 1;
   const size_t block_linear =
       ((static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
        static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x) * head_slots + head_slot;
@@ -1019,7 +1019,7 @@ void sdpa_flash_wmma(
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
   // wavefront, so the launched block width must track the device warp size.
-  dim3 block((chunk_bm / WT) * d.warp_size(), reference_partition ? 4 : 1);
+  dim3 block((chunk_bm / WT) * d.warp_size(), reference_partition ? p.gqa_factor : 1);
 
   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
   int smem = reference_partition ? sdpa_flash_wmma_smem(D, 16, grid_bn, dw_max)
@@ -1057,8 +1057,9 @@ void sdpa_flash_wmma(
   const size_t v_floats = ((size_t)(key128 ? 64 : grid_bn) * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
+  const size_t launched_workgroups = workgroups * (reference_partition ? p.gqa_factor : 1);
   const size_t scratch_stride = staging_floats;
-  const size_t scratch_floats = workgroups * (reference_partition ? 4 : 1) * scratch_stride;
+  const size_t scratch_floats = launched_workgroups * scratch_stride;
   array scratch({(int)scratch_floats}, float32, nullptr, {});
   scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
   enc.add_temporary(scratch);
@@ -1087,9 +1088,13 @@ void sdpa_flash_wmma(
     const int kv_heads = (int)k.shape(1);
     const size_t query_tiles = (qL + 15) / 16;
     const size_t output_tiles = query_tiles * kv_heads;
+    const size_t query_head_slots = (size_t)kv_heads * (size_t)p.gqa_factor;
+    const bool exact_pairing = p.gqa_factor > 0 && query_head_slots == (size_t)H;
     std::fprintf(stderr,
-                 "[attention-reference-partition] flag=MLX_ROCM_REFERENCE_PARTITION value=1 query_rows=16 head_slots=4 kv_heads=%d query_tiles=%zu expected_output_tiles=%zu grid_workgroups=%zu allocated_rows=%zu split_count=%d\n",
-                 kv_heads, query_tiles, output_tiles, workgroups, output_tiles * 64, split_count);
+                 "[attention-reference-partition] flag=MLX_ROCM_REFERENCE_PARTITION value=1 query_rows=16 kv_heads=%d head_slots=%d derived_slots=%d slots_x_kv_heads=%zu query_heads=%d query_tiles=%zu expected_output_tiles=%zu grid_workgroups=%zu launched_workgroups=%zu allocated_rows=%zu split_count=%d exact_pairing=%s clamp_can_fire=%s\n",
+                 kv_heads, p.gqa_factor, p.gqa_factor, query_head_slots, H, query_tiles,
+                 output_tiles, workgroups, launched_workgroups, launched_workgroups * 16,
+                 split_count, exact_pairing ? "true" : "false", exact_pairing ? "false" : "true");
   }
   if (m128) {
     std::fprintf(stderr,
