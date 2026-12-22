@@ -1,0 +1,33 @@
+{
+  "status": "FILE_ONLY_SOURCE_READ_COMPLETE",
+  "reference_commit": "f10ff3b6aa41c29f3364f78391656225113374af",
+  "verdict": "FORMS_NOT_ACCUMULATION_DISTINCT",
+  "projection": {
+    "reorders": false,
+    "loop": "ggml/src/ggml-cuda/mmq.cuh:976-1009: kb0 advances by blocks_per_iter=ITER_K/qk; ITER_K is the compile-time K_vram config.",
+    "fixed_tiling": "ggml/src/ggml-cuda/mmq.cuh:1075-1077 and 1142-1145: the RDNA4 Q8_0/J=128/fallback=false config takes the fixed-tiling branch with stream_k=false.",
+    "batch_dependent": "ggml/src/ggml-cuda/mmq.cu:255-275: ne11 selects J_best and ntj, changing output tiles and grid shape, not the K-loop bounds.",
+    "config": "ggml/src/ggml-cuda/mmq-config-rdna4.cuh:83-90: Q8_0 configs use MMQ_ITER_K=256 and stream_k=false; the banked trace names mul_mat_q<(ggml_type)8,128,false,(ggml_prec)30,false,false>."
+  },
+  "attention": {
+    "reorders": false,
+    "kernel": "flash_attn_ext_f16<128,128,16,4>",
+    "nbatch_fa": 64,
+    "loop": "ggml/src/ggml-cuda/fattn-mma-f16.cuh:1939-1957: iter_k=ceil(ne11/nbatch_fa), iter_j=ceil(Q rows/ncols1), and kbc/kb0 bounds are derived from gridDim.x.",
+    "tiling": "ggml/src/ggml-cuda/fattn-common.cuh:1456-1459 and 1534-1554: Q rows change ntiles_dst and stream-k grid arithmetic; the banked forms have the same 32 blocks per output tile.",
+    "forms": [
+      {"form": "A", "ubatch_rows": 978, "ntiles_dst": 496, "trace_grid_x": 15872, "blocks_per_tile": 32},
+      {"form": "B1", "ubatch_rows": 512, "ntiles_dst": 256, "trace_grid_x": 8192, "blocks_per_tile": 32},
+      {"form": "B2", "ubatch_rows": 466, "ntiles_dst": 240, "trace_grid_x": 7680, "blocks_per_tile": 32}
+    ],
+    "kernel_selection": "ggml/src/ggml-cuda/fattn.cu:266-318 selects ncols2=4 for gqa_ratio=3; lines 228-263 select ncols1=16 for all three row counts; fattn-mma-f16.cuh:174-177 gives nbatch_fa=64 for ncols=64."
+  },
+  "smallest_accumulation_distinct_setting": {
+    "parameter": "n_batch=n_ubatch",
+    "forms": [4, 8],
+    "proof": "At ncols2=4, four rows select ncols1=4, ncols=16 and nbatch_fa=32; eight rows select ncols1=8, ncols=32 and nbatch_fa=64. fattn-mma-f16.cuh:1939 makes iter_k=ceil(n_kv/nbatch_fa) different, so the KV scan tiling and online-softmax accumulation boundaries change."
+  },
+  "r196_label": "FORMS_NOT_ACCUMULATION_DISTINCT",
+  "leg2": "required: two fresh-server runs at n_batch=n_ubatch=4 and n_batch=n_ubatch=8",
+  "scope": "decode=FROZEN; build=NOT_RUN; PR=NONE; merge=NONE; anchor=UNCHANGED; vLLM=UNTOUCHED; no speed sentence"
+}

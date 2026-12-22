@@ -1,0 +1,3 @@
+# R197 order
+
+Cloudy RULING 4273 at evidence/p13-1218/r196-reference-score-arrays/RULING-4273.md orders a file-only leg 1 before a conditional two-run leg 2. Leg 1 must identify whether the R196 ubatch split changes the projection K-reduction or the attention KV scan, name the dependent loop bounds and tiling, and name a concrete accumulation-distinct parameter setting. Leg 2 uses the same 978 token ids and R196 capture gates with fresh server processes and raw response bytes. Decode remains FROZEN. No build, PR, merge, anchor change, or vLLM operation is authorized. No speed sentence is published.
