@@ -9,6 +9,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 ## Payload
 
 - `AUDITOR-BASIS.md`
+- `FRESH-CLONE.md`
 - `ORDER.md`
 - `PER-SHAPE-DIFF.csv`
 - `PROVENANCE.md`
