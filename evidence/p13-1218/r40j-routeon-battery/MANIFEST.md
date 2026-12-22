@@ -1,9 +1,7 @@
-# R40j route-ON battery evidence manifest
-
-MD5SUMS contains the pre-publication digests. Raw originals remain on the host.
+# r40j-routeon-battery evidence manifest
 
 55fabd290a768403dcdef0af622806c8  MACHINE-TIME.md
-df44aa0cd6b2527fcc7d5d103bf65586  RECORD-CORRECTIONS.md
+4f5d02861c216735b7c7a179f7e0a3f4  RECORD-CORRECTIONS.md
 4304934fd53cd5a898ee618150b436e5  attempt1/analysis.json
 9c819ee3b6af381608d38b989400a410  attempt1/control-restored-on.json
 35cc6283d98564d0f331bf6123835a99  attempt1/control-restored-on.log
@@ -83,7 +81,7 @@ aa4f1f46dc2eec19c76fea14edb29036  attempt2/results/acceptance.env
 7c960b90436c86172ce62e4ccb21924e  attempt2/results/run-plan.json
 2f75b7db7c8dbe78a29fe9c60e3ee99a  attempt2/results/session.env
 d665c5622b240598c2a34a652534bce1  attempt2/terminal.md
-282dfdacf9759bca71850332ad5b2775  attempt2-ruling.md
+2c61e7b25f8cea1a31064d3a9188a0ea  attempt2-ruling.md
 5ec43a5b3fe2a00030c5b0e4e0e3b642  attempt3/battery/round1/gemma-4-e4b-raw/gemma-4-e4b-unprofiled.json
 f417ea0aef76e537158fdab7e5275c51  attempt3/battery/round1/gemma-4-e4b.log
 76c5c288990802e88d71bb82ecb6d85d  attempt3/battery/round1/llama31-8b-raw/llama31-8b-unprofiled.json
@@ -164,4 +162,4 @@ f048ab81c314ac77b8cbfa3889e19112  combined-analysis.json
 e99a9a487cf954773660d15fb29e2323  line-wrap.json
 b818789630a9b104af292a590b2deda8  path-scan.json
 441bde60788b04b1086e0de8492fe021  repair-ruling.md
-3c37d8b7896ffbf496ffe38cf83dd806  ruling.md
+765b86e0be0edc08bc1ea155defd7438  ruling.md

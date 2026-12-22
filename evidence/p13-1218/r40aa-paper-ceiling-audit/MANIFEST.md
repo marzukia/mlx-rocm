@@ -1,4 +1,6 @@
-# R40aa paper-ceiling audit evidence manifest
+# r40aa-paper-ceiling-audit evidence manifest
 
-13add4f8b282a93cf0db563044226e7e  audit.json
-713bc6dafefbc3bac8425bc808713979  terminal.md
+51647e601032b55b64afbd39725e5852  audit.json
+e99a9a487cf954773660d15fb29e2323  line-wrap.json
+be822194f2e8e44ea7fbe8b7c15ff03f  path-scan.json
+6829b9b310525ba07f51779c38b7a37d  terminal.md
