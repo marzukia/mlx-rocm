@@ -1,0 +1,155 @@
+{
+  "cold_excluded_median_ms": 176.477061,
+  "complete": true,
+  "face": "phi4-mini",
+  "flag": "MLX_ROCM_QMV_USE_WARP",
+  "flag_on": false,
+  "job_form": "PROMPT_ONLY_MAX_TOKENS_0_PLUS_UNTIMED_OUTPUT_GATE",
+  "label": "profiled-supported",
+  "median_ms": 192.215853,
+  "output_gate": {
+    "error": null,
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "logits_checksum_match": true,
+    "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "reference_logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "reference_stream_sha": "adc48af7fc0a03dc",
+    "status": "PASS",
+    "stream_sha": "adc48af7fc0a03dc",
+    "token_stream_match": true
+  },
+  "output_gate_passed": true,
+  "path_trace": "MLX_ROCM_QMM_PATH_TRACE=1",
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "prompt_tokens": 978,
+  "reference": {
+    "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "source": "<TMP>/r183-lane/evidence/p13-1218/r179-20261222/reference/graded-phi4.json",
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "repo_head": "8300edc0c4b506f6fa6a6f62ce1d7cb7eece954b",
+  "reps": [
+    {
+      "end_ns": 1666007795124783,
+      "error": null,
+      "generated_token_ids": [],
+      "label": "profiled-supported",
+      "path_counts": {
+        "qmm:DEQUANT": 125,
+        "qmm:DEQUANT-EMM": 125,
+        "qmm:PREFILL-SELECT": 125,
+        "qmm:QMV": 128
+      },
+      "prompt_tokens": 978,
+      "qmm_path_lines": 503,
+      "qmv_m_values": {
+        "1": 128
+      },
+      "rep": 0,
+      "start_ns": 1666006514202898,
+      "stream_sha": "e3b0c44298fc1c14",
+      "wall_ms": 1280.921885
+    },
+    {
+      "end_ns": 1666007937494172,
+      "error": null,
+      "generated_token_ids": [],
+      "label": "profiled-supported",
+      "path_counts": {
+        "qmm:DEQUANT": 125,
+        "qmm:DEQUANT-EMM": 125,
+        "qmm:PREFILL-SELECT": 125,
+        "qmm:QMV": 128
+      },
+      "prompt_tokens": 978,
+      "qmm_path_lines": 503,
+      "qmv_m_values": {
+        "1": 128
+      },
+      "rep": 1,
+      "start_ns": 1666007795385055,
+      "stream_sha": "e3b0c44298fc1c14",
+      "wall_ms": 142.109117
+    },
+    {
+      "end_ns": 1666008098462807,
+      "error": null,
+      "generated_token_ids": [],
+      "label": "profiled-supported",
+      "path_counts": {
+        "qmm:DEQUANT": 125,
+        "qmm:DEQUANT-EMM": 125,
+        "qmm:PREFILL-SELECT": 125,
+        "qmm:QMV": 128
+      },
+      "prompt_tokens": 978,
+      "qmm_path_lines": 503,
+      "qmv_m_values": {
+        "1": 128
+      },
+      "rep": 2,
+      "start_ns": 1666007937724538,
+      "stream_sha": "e3b0c44298fc1c14",
+      "wall_ms": 160.738269
+    },
+    {
+      "end_ns": 1666008298343225,
+      "error": null,
+      "generated_token_ids": [],
+      "label": "profiled-supported",
+      "path_counts": {
+        "qmm:DEQUANT": 125,
+        "qmm:DEQUANT-EMM": 125,
+        "qmm:PREFILL-SELECT": 125,
+        "qmm:QMV": 128
+      },
+      "prompt_tokens": 978,
+      "qmm_path_lines": 503,
+      "qmv_m_values": {
+        "1": 128
+      },
+      "rep": 3,
+      "start_ns": 1666008098683575,
+      "stream_sha": "e3b0c44298fc1c14",
+      "wall_ms": 199.65965
+    },
+    {
+      "end_ns": 1666008490775588,
+      "error": null,
+      "generated_token_ids": [],
+      "label": "profiled-supported",
+      "path_counts": {
+        "qmm:DEQUANT": 125,
+        "qmm:DEQUANT-EMM": 125,
+        "qmm:PREFILL-SELECT": 125,
+        "qmm:QMV": 128
+      },
+      "prompt_tokens": 978,
+      "qmm_path_lines": 503,
+      "qmv_m_values": {
+        "1": 128
+      },
+      "rep": 4,
+      "start_ns": 1666008298559735,
+      "stream_sha": "e3b0c44298fc1c14",
+      "wall_ms": 192.215853
+    }
+  ],
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "status": "COMPLETE",
+  "wheel_path": "<TMP>/r181-target/mlx/lib/libmlx.so",
+  "wheel_so_md5": "a88cdbbfe172c16a45470531e94c22ef"
+}
