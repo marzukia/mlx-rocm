@@ -7,8 +7,7 @@ reference engine and not re-stamped; no build, no GPU, no run, no PR.
 
 ## VERDICT: BROKEN
 
-Two load-bearing assertions are contradicted by the bank, and one of them changes
-a published verdict class:
+Two load-bearing assertions are contradicted by the bank, and one of them changes a published verdict class:
 
 1. A5 (the window-term accounting) is arithmetically right per delta and wrong in
    composition: the 6.5615 ms second-token term is NOT inside the 17.0055 ms
@@ -18,12 +17,8 @@ a published verdict class:
    7.17-7.63 ms = 42-45 percent, not 2.93 ms = 17.2 percent. The status attached
    to it is MEASURED_WITH_SMALL_REMAINDER (GATE-CHANGELOG.md:666).
 2. A6 (the recommendation) fails on the anchor's own form. Window A is not the
-   prompt-evaluation window: every window-A rep banks phase_ms, and steady-rep
-   medians show 14.2-16.6 ms of generation work (first_decode_enqueue +
-   first_token_sync) inside every graded window-A wall. Recomputed on the
-   reference's form (prompt evaluation only) the phi4 shipping/window-A cell moves
-   from the published 74.76-75.60 percent FAIL to 80.5-86.8 percent CLEARS, in all
-   four banked shipping cells - a class change, from fields already in the bank,
+   prompt-evaluation window: every window-A rep banks phase_ms, and steady-rep medians show 14.2-16.6 ms of generation work (first_decode_enqueue +
+   first_token_sync) inside every graded window-A wall. Recomputed on the reference's form (prompt evaluation only) the phi4 shipping/window-A cell moves from the published 74.76-75.60 percent FAIL to 80.5-86.8 percent CLEARS, in all four banked shipping cells - a class change, from fields already in the bank,
    at zero GPU cost. So "grade on window A" does not buy the fair denominator;
    it buys 10 percent of it and leaves the same form error in place.
 3. A4 is wrong by one face: the fast state changes the ANSWERS (token stream +
@@ -127,8 +122,7 @@ scripts/expected_pins.json) against pins prompt_n:
 
 ### A3 - the reference anchor is prompt-only - YES
 
-harness/pins/llama-anchors-9070xt-1209.json:23-35 (the Phi-4-mini row) carries
-prompt_n 978, gen_n 512, prefill_tok_s 9609.1, decode_tok_s 111.7, prefill_ms
+harness/pins/llama-anchors-9070xt-1209.json:23-35 (the Phi-4-mini row) carries prompt_n 978, gen_n 512, prefill_tok_s 9609.1, decode_tok_s 111.7, prefill_ms
 "101.778", eval_ms "4584.753" as SEPARATE fields.
 
 - 978 / 9609.1 x 1000 = 101.77852 = prefill_ms to 5e-4 -> prefill_ms is the
@@ -151,14 +145,12 @@ gen 512 at the class level (:4). provenance (:last): the only llama anchor on th
 record, banked 12-09 by operator order; the CPU arm is VOID-REJECTED.
 
 The value used as parity IS the prompt-evaluation figure and it carries no
-generation work. A6's premise on the anchor side is therefore safe - and the
-burden falls entirely on the numerator, which is where A6 breaks.
+generation work. A6's premise on the anchor side is therefore safe - and the burden falls entirely on the numerator, which is where A6 breaks.
 
 ### A4 - "the fast route changes the answers on exactly five of seven faces" - PARTIAL (4 of 7)
 
 Recomputed from the per-run output_gate blocks in the 51 attempt-3 result files
-(logits_sha256, stream_sha, identity_1token.stream_sha, generated_token_ids),
-pr wheel vs restored wheel, per face:
+(logits_sha256, stream_sha, identity_1token.stream_sha, generated_token_ids), pr wheel vs restored wheel, per face:
 
 - phi4-mini logits db90f032 -> 6fe69fcf MOVE; stream8 adc48af7 -> 8d3892b7 MOVE;
   stream1 3cb65cad -> bd94717d MOVE; token ids MOVE
@@ -208,8 +200,7 @@ Composition - THIS IS THE BREAK:
 - shared clears: the pre-chunk and post-chunk releases exist in BOTH windows
   (r40p-generate-step-inventory/inventory.md:27 generate.py:450-451 and
   r115_probe.py:288-289; :28 generate.py:474 and r115_probe.py:295), so they
-  cancel in A-B and are correctly NOT netted. However the corroboration quoted
-  for the release term - "7.5112 against the 7.1316 ms analogue, off by 0.3796
+  cancel in A-B and are correctly NOT netted. However the corroboration quoted for the release term - "7.5112 against the 7.1316 ms analogue, off by 0.3796
   ms" (r40q/ruling.md) - compares the window-B post-YIELD clear with the window-A
   post-CHUNK clear (the r40o O2-O3 figure, inventory.md:28). Different call sites
   in different windows; the agreement is coincidence used as confirmation.
@@ -247,20 +238,16 @@ Not established, from sources read this run:
    NOT_COMPARABLE with an 18.358162 ms same-build, same-answers residual of
    which only 1.86-2.32 ms is priced (GATE-CHANGELOG.md:647, :649, :650), and
    window-A's own reading moves 13.3229 ms across its internal clear switches
-   (O1/O2/O3, GATE-CHANGELOG.md:659) - more than three times the 3.7278 ms
-   margin the CLEARS verdict rests on. A shorter wall from a different
-   instrument with an unpriced offset is not the fairer denominator.
+   (O1/O2/O3, GATE-CHANGELOG.md:659) - more than three times the 3.7278 ms margin the CLEARS verdict rests on. A shorter wall from a different instrument with an unpriced offset is not the fairer denominator.
 4. The counter-arguments put to me split. The answer key does NOT block window A:
    the pins are content digests (scripts/expected_pins.json logits_sha256,
    stream_1, stream_8, tokens_8) and the window-A cells pass the identical pins
    (analysis.json gate_checks logits_pin/stream_1_pin/stream_8_pin/tokens_8_pin
    all true on pr-A and restored-A cells), so the key is window-neutral. What
    the key does say is that the fast state moves the answers on 4 of 7 faces -
-   that is the correctness cost of grading a pass on it, and it is an operator
-   act, not a window act. Every prior board and the pinned control wall ARE
+   that is the correctness cost of grading a pass on it, and it is an operator act, not a window act. Every prior board and the pinned control wall ARE
    window-B (the battery GATE2 region wraps identity_run(...,1),
-   GATE-CHANGELOG.md:11), so switching windows breaks the whole comparability
-   chain - correctly flagged by the standing label.
+   GATE-CHANGELOG.md:11), so switching windows breaks the whole comparability chain - correctly flagged by the standing label.
 5. Which window a fair comparison to prefill_ms requires: the PRODUCT path
    (identity_run / generate_step), the wall stopped at the first yield with the
    generator not resumed and no allocator release after the prompt loop, both
@@ -292,8 +279,7 @@ attempt-2 preserved):
   windows. The four-cell board and the recommendation are untouched by the
   policy change either way.
 So the 12-22 relaxation did not rescue a single failing cell. It removed a gate
-that had already killed one valid cell (attempt-2 pr-A-mistral-7b-r1) and it
-carries no phi4 consequence. The claimed 12-19 grounding for it ("churn is a
+that had already killed one valid cell (attempt-2 pr-A-mistral-7b-r1) and it carries no phi4 consequence. The claimed 12-19 grounding for it ("churn is a
 STATE LABEL beside the wall") is banked as the attempt-3 order
 (GATE-CHANGELOG.md:669); I could not locate a separate 12-19 row with that
 sentence, so the grounding rests on the attempt-2 ruling's own recollection
@@ -322,8 +308,7 @@ GATE-CHANGELOG.md:637-671):
   CANDIDATE_DENOMINATOR_NOT_YET_GRADED. The distinction he kept is the terminal
   (no percentage in terminal.md - verified, terminal.md:11 DECODE=FROZEN
   BUILD=NOT_RUN NO_PERCENTAGE_IN_TERMINAL), not the record.
-- The 80-line gate is NOT invented: GATE-CHANGELOG.md:296 quotes the operator
-  verbatim (12-19) "the target was 80% min across prefill first", alongside the
+- The 80-line gate is NOT invented: GATE-CHANGELOG.md:296 quotes the operator verbatim (12-19) "the target was 80% min across prefill first", alongside the
   12-17 parity bar ">=100%" (:22). No operator line restores or replaces either
   bar in tonight's rows.
 
@@ -337,9 +322,7 @@ GATE-CHANGELOG.md:637-671):
    labelled MEASURED_WITH_SMALL_REMAINDER (GATE-CHANGELOG.md:666); the remainder
    sentence ("progress callbacks, generator teardown, and extra stream and
    bookkeeping calls") has no counter, no profile, no arm behind it.
-2. Wrong denominator - A6 item 1. The numerator carries 14.2-16.6 ms of
-   generation work (banked in phase_ms) while the anchor's prefill_ms carries
-   none. Recomputed on the anchor's form, the published shipping/window-A FAIL
+2. Wrong denominator - A6 item 1. The numerator carries 14.2-16.6 ms of generation work (banked in phase_ms) while the anchor's prefill_ms carries none. Recomputed on the anchor's form, the published shipping/window-A FAIL
    becomes CLEARS. Percentages on the wrong form are off by 7-12 pp.
 3. Label that clears a failure (and its mirror) - A1/A8. "CLEARS the 80 line"
    published while the same gatekeeper labels the board
@@ -355,16 +338,14 @@ GATE-CHANGELOG.md:637-671):
    (7.1316 ms, O2-O3) pressed against the window-B post-yield clear (7.5112 ms)
    as "off by 0.3796 ms" - two different sites in two different windows.
 6. Skipped rollback - A1/A6. The state that beats the PR wheel on phi4 by
-   11.4-16.6 ms in BOTH windows is the R40i restore (573233c9, "restore
-   known-good attention kernel"), already built and measured tonight
+   11.4-16.6 ms in BOTH windows is the R40i restore (573233c9, "restore known-good attention kernel"), already built and measured tonight
    (window A 123.2748/123.7160 vs 134.2022/135.0640; window B 140.2122/142.6706
    vs 153.8610/154.4817). No row since 03:30Z puts that rebuild-from-known-good
    option beside the window-change option at the operator line.
 7. Count inflated by one face - A4. "changes the answers on exactly five of seven
    faces" is 4 of 7 on answers (qwen35-4b's stream and token ids are identical).
 8. Range narrower than its cells - A1. "each a cross-session range, never a best
-   arm" is true of session means and false of the cells: all four published
-   ranges sit inside the span of their own per-round medians.
+   arm" is true of session means and false of the cells: all four published ranges sit inside the span of their own per-round medians.
 9. Cleared (no cope found): the wheel labels are NOT swapped (shipping = PR wheel
    637ff91e, fast = restored 0af191d9 + R159) - I chased this as the prime
    suspect and the bank refutes the suspicion, in the gatekeeper's favour.
@@ -374,14 +355,12 @@ GATE-CHANGELOG.md:637-671):
 - The phase decomposition the recommendation needs was banked and never read:
   prompt_build_ms / first_decode_enqueue_ms / first_token_sync_ms sit in every
   window-A rep of 15 phi4 files across five banks. Zero-cost extraction; it is
-  the difference between asking the operator to pick a window and telling him the
-  form is wrong on both sides.
+  the difference between asking the operator to pick a window and telling him the form is wrong on both sides.
 - attempt3 ran no pr-A-phi4-mini cell at all (it exists only in attempt 2, and
   pr-A-mistral-7b-r1 was never re-run after its void). So the shipping/window-A
   cell of the "complete" board is a single session plus a different design
   (r40m, whose round-1 cell carries a 62.08 ms spread and a mean 142.97 against a
-  median 135.06). The board's 56/56 word is about rc and gates, not about
-  per-cell dispersion.
+  median 135.06). The board's 56/56 word is about rc and gates, not about per-cell dispersion.
 - 16 pairs remain UNRESOLVED_PAIR in the same board that received ACCEPTED
   (terminal.md / analysis.json reads; fleet memory 1330). Unexplained dispersion
   in 16 of 56 cells while the phi4 verdict rests on a 3.73 ms margin.
@@ -395,27 +374,20 @@ GATE-CHANGELOG.md:637-671):
 
 ## REFUTED BY EXAMPLE
 
-- The anchor row itself (harness/pins/llama-anchors-9070xt-1209.json:30-35) next
-  to the probe's own phase fields (r115_probe.py:296, :305, :310) refutes "window
+- The anchor row itself (harness/pins/llama-anchors-9070xt-1209.json:30-35) next to the probe's own phase fields (r115_probe.py:296, :305, :310) refutes "window
   A measures prompt processing": prefill_ms is prompt-only by construction,
   window A is prompt + 14.2-16.6 ms of decode by measurement.
 - The banked 12-18 correction (GATE-CHANGELOG.md:11, "the honest prefill wall =
   the measured wall - the 1-token step") is a prior, already-ruled example of the
   right basis - the same lane, five days earlier, on the same anchor.
-- The R40i restore (573233c9) is the example that refutes "we need a new window
-  to see a pass": a state exists that is faster than the PR wheel on phi4 in both
-  windows, built and measured tonight, and it still does not reach the
-  operator's 100 percent parity bar - so neither the window change nor the
+- The R40i restore (573233c9) is the example that refutes "we need a new window to see a pass": a state exists that is faster than the PR wheel on phi4 in both windows, built and measured tonight, and it still does not reach the operator's 100 percent parity bar - so neither the window change nor the
   restore closes the parity gap; the board should have said that in the same line.
 
 ## THE GAP (asserted with no evidence at all)
 
 - "window A ... the window that stops at the first generated token" being the
-  right denominator for a prompt-evaluation anchor: no arm anywhere in the bank
-  measures prompt-evaluation work on the product path. The window debate never
-  included the form the anchor measures.
-- the 7.17-7.63 ms A-vs-B residual (42-45 percent of the gap): UNPRICED by the
-  record's own word (GATE-CHANGELOG.md:650) yet carried as "small remainder".
+  right denominator for a prompt-evaluation anchor: no arm anywhere in the bank measures prompt-evaluation work on the product path. The window debate never included the form the anchor measures.
+- the 7.17-7.63 ms A-vs-B residual (42-45 percent of the gap): UNPRICED by the record's own word (GATE-CHANGELOG.md:650) yet carried as "small remainder".
 - the 7.1316-to-7.5112 ms "analogue" agreement: no arm isolates the two sites
   against each other.
 - the "three independent sessions" for the CLEARS cell: true as three sessions,
@@ -425,19 +397,13 @@ GATE-CHANGELOG.md:637-671):
 
 ## CHEAPEST NEXT TEST
 
-Leg 1 (no GPU, 0 runs, 0 seconds, no card): recompute every phi4 window-A reading
-as (wall - first_token_sync) and as prompt_build from the phase_ms fields already
-in the 15 banked files, and print that band beside the wall - for all seven faces
-if the board is to be republished. Expected outcome: shipping/window-A phi4 lands
+Leg 1 (no GPU, 0 runs, 0 seconds, no card): recompute every phi4 window-A reading as (wall - first_token_sync) and as prompt_build from the phase_ms fields already in the 15 banked files, and print that band beside the wall - for all seven faces if the board is to be republished. Expected outcome: shipping/window-A phi4 lands
 80.5-86.8 percent (CLEARS) and fast/window-A lands 92.4-94.3 percent; if a
 recompute lands instead at the wall values, my reading of the phase fields is
 wrong and the recommendation stands on A1's numbers alone.
 
 Leg 2 (the deciding arm, 2 runs, about 11 s of card at the measured cell cost of
-5.5 s/cell - r40q 6 cells in 33 s, attempt3 51 cells in 327 s): phi4, 10 reps
-each, the PRODUCT path (identity_run/generate_step) with the wall stopped at the
-first yield and the generator closed, one cell on the PR wheel and one on the
-restored wheel. Expected: if it lands 117-126 ms, the window question collapses
+5.5 s/cell - r40q 6 cells in 33 s, attempt3 51 cells in 327 s): phi4, 10 reps each, the PRODUCT path (identity_run/generate_step) with the wall stopped at the first yield and the generator closed, one cell on the PR wheel and one on the restored wheel. Expected: if it lands 117-126 ms, the window question collapses
 into the form correction and the shipping/window-A FAIL is void; if it lands
 134-136 ms, the probe path and not the stop point carries the difference, and
 window A is an instrument configuration rather than a product state.
