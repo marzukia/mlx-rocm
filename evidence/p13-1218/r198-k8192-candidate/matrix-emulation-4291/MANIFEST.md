@@ -1,8 +1,8 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=9ee650e31738f39f868425c664a37292ae59f81b
+REFERENCE_COMMIT=87b43382445ee95601f24ff800ddd102de0cae25
 MANIFEST_SOURCE=git ls-files at this commit (manifest and digest list regenerated in the same commit as the ruling text)
-PAYLOAD_FILES=16
+PAYLOAD_FILES=17
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
 
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/PROVENANCE.md
@@ -12,6 +12,7 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/RULING-4295.md
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/RULING-4296.md
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/RULING-4297.md
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/RULING-4298.md
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/SITE-READ.md
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/analysis.json
 - evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/capture_down_input.py
