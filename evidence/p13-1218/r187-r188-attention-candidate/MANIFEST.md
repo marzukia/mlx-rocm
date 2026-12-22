@@ -1,17 +1,20 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=bf7993d7e6dae8fd0001a23e02aba918c9d16873
+REFERENCE_COMMIT=928d1c82a53340933d7e8166b013579b0b8d6df0
 LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
-MANIFEST_SOURCE=git ls-files after commit bf7993d7e6dae8fd0001a23e02aba918c9d16873
-PAYLOAD_FILES=27
+MANIFEST_SOURCE=git ls-files after commit 928d1c82a53340933d7e8166b013579b0b8d6df0
+PAYLOAD_FILES=30
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
 
 - evidence/p13-1218/r187-r188-attention-candidate/BUILD-PROVENANCE.md
 - evidence/p13-1218/r187-r188-attention-candidate/BUILD-RESULT.env
+- evidence/p13-1218/r187-r188-attention-candidate/COMBINE-READ-4283.md
 - evidence/p13-1218/r187-r188-attention-candidate/PROVENANCE.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4282.md
+- evidence/p13-1218/r187-r188-attention-candidate/RULING-4283.md
 - evidence/p13-1218/r187-r188-attention-candidate/SOURCE-READ.md
 - evidence/p13-1218/r187-r188-attention-candidate/analysis.json
+- evidence/p13-1218/r187-r188-attention-candidate/combine-read-4283.json
 - evidence/p13-1218/r187-r188-attention-candidate/predictions.json
 - evidence/p13-1218/r187-r188-attention-candidate/report.html
 - evidence/p13-1218/r187-r188-attention-candidate/score-screen/PROVENANCE.md
