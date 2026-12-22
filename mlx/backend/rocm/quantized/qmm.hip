@@ -1593,9 +1593,9 @@ static bool try_chunked_reduction(
                       rocm::gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
   if (trace) {
     std::fprintf(stderr,
-                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1529 partial_grid=192x62x4 merge_grid=%ux%u observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
+                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1529 partial_grid=192x62x4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
                  static_cast<unsigned long long>(id), merge_grid.x, merge_grid.y,
-                 partial.nbytes());
+                 static_cast<size_t>(merge_grid.x) * merge_grid.y, partial.nbytes(), partial.nbytes());
   }
   return true;
 }
