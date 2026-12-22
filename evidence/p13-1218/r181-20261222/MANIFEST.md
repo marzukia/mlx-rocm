@@ -8,6 +8,8 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 ## Payload
 
 - `ATTEMPTS.md`
+- `DIGEST-RUN.md`
+- `FRESH-CLONE.md`
 - `MACHINE-TIME.md`
 - `ORDER.md`
 - `PROVENANCE.md`
@@ -22,6 +24,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `build/session-driver.log`
 - `line-wrap.json`
 - `logs/driver.log`
+- `logs/fresh-clone-g.log`
 - `logs/session1-off.log`
 - `logs/session1-on.log`
 - `logs/session2-off.log`
@@ -47,6 +50,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `scripts/r181_run.sh`
 - `scrub-manifest.json`
 - `terminal.md`
+- `verification.json`
 
 ## Metadata
 
