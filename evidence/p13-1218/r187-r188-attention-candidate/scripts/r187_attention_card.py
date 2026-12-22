@@ -8,6 +8,7 @@ OUT = Path(__file__).resolve().parents[1]
 change = {
     "name": "REFERENCE_STYLE_16_ROW_X_4_HEAD_SLOT_PARTITION",
     "status": "PROPOSED_NOT_BUILT",
+    "environment": "MLX_ROCM_REFERENCE_PARTITION=1; split_count=4; grid=kv_heads*ceil(qL/16)*B; head_slots=4",
     "sites": [
         {"path": "mlx/backend/rocm/flash_attention_wmma.hip", "lines": "983-1014", "change": "Replace the fixed 64-row, one-head, no-split host partition with a 16-row, four-head-slot, split-KV partition; preserve BN=64 and DW=128."},
         {"path": "mlx/backend/rocm/flash_attention_wmma.hip", "lines": "1167-1169", "change": "Add the matching launch and combine path for the new partition; do not reuse the closed 32x32x64 retile route."},
@@ -97,7 +98,7 @@ analysis = {
 terminal = f"""# R187/R188 attention candidate card
 
 STATUS=FILE_ONLY_ATTENTION_CANDIDATE_CARD; BUILD=NOT_RUN; CARD=NONE; GPU_RUN=NOT_RUN; DECODE=FROZEN; NO_SPEED_SENTENCE.
-CHANGE={change['name']}; SITES=mlx/backend/rocm/flash_attention_wmma.hip:983-1014 and :1167-1169; STATUS=PROPOSED_NOT_BUILT.
+CHANGE={change['name']}; SITES=mlx/backend/rocm/flash_attention_wmma.hip:983-1014 and :1167-1169; STATUS=PROPOSED_NOT_BUILT; IMPLEMENTATION=MLX_ROCM_REFERENCE_PARTITION=1; SPLIT_LAUNCHES=4; GRID=kv_heads*ceil(qL/16)*B.
 GEOMETRY=reference_workgroups=496; ours_workgroups=384; reference_allocated_rows=31744; ours_allocated_rows=24576; allocated_row_delta=7168.
 PREDICTION={prediction['arithmetic']}; STATUS=NOT_MEASURED; MODEL=REFERENCE_PARITY_NOT_OCCUPANCY_RATIO.
 ACCEPTANCE_BYTE_EXACT_RULE={options['byte_exact_rule']['prediction']}; BYTE_EXACT_CONDITION={options['byte_exact_rule']['byte_exact_condition']}
@@ -112,6 +113,7 @@ NO_SPEED_SENTENCE; Cloudy computes every percentage.
 source = """# R187/R188 source read
 
 - Our host fixes the 64-row/64-column default and derives the launch grid at mlx/backend/rocm/flash_attention_wmma.hip:983-1014; the launch templates are at :1167-1169.
+- The candidate implementation uses MLX_ROCM_REFERENCE_PARTITION=1, four split launches, and a two-dimensional head-slot block; the host prints expected output tiles and allocated rows before timing.
 - R190 work-equivalence records reference 496 workgroups versus ours 384 and names the reference 16-query-row by 4-head-slot partition with stream-K/parallel-KV decomposition and a combine path.
 - R185 records ours=34.325 ms/pass and reference=10.222 ms/pass; its occupancy-ratio prediction was refuted, so this card uses direct reference-parity arithmetic rather than an occupancy ratio.
 - R197 records REFERENCE_PARTITION_SENSITIVE and ACCUMULATION_DISTINCT; exactness therefore remains a gate, not an assumption.

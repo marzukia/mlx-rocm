@@ -20,6 +20,7 @@
     }
   },
   "change": {
+    "environment": "MLX_ROCM_REFERENCE_PARTITION=1; split_count=4; grid=kv_heads*ceil(qL/16)*B; head_slots=4",
     "name": "REFERENCE_STYLE_16_ROW_X_4_HEAD_SLOT_PARTITION",
     "sites": [
       {
