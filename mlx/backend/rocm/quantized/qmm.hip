@@ -1589,8 +1589,8 @@ static bool try_chunked_reduction(
   }
   dim3 merge_grid((N + 255) / 256, M);
   enc.add_kernel_node(&chunked_merge_kernel<hip_bfloat16>, merge_grid,
-                      dim3(256), 0u, rocm::gpu_ptr<const hip_bfloat16>(partial),
-                      rocm::gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
+                      dim3(256), 0u, gpu_ptr<const hip_bfloat16>(partial),
+                      gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
   if (trace) {
     std::fprintf(stderr,
                  "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1529 partial_grid=192x62x4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
