@@ -1,0 +1,115 @@
+{
+  "abort": {
+    "actual_env_lines": [
+      "MLX_ROCM_VARS=EMPTY",
+      "ASSERTION=PASS",
+      "DEFAULT_ROUTE=yes"
+    ],
+    "cause": "wrapper passed route flag to the R40i driver route on API; actual environment was empty",
+    "condition": "arm log must contain MLX_ROCM_R159=1 before timed reps",
+    "exit_code": 6,
+    "expected": "MLX_ROCM_R159=1",
+    "gate": "ROUTE_ENV_PRESENCE"
+  },
+  "arm": {
+    "comparison": "CHURNED_DO_NOT_COMPARE_AGAINST_CHURN_FREE_RECORDS",
+    "complete": true,
+    "face": "phi4-mini",
+    "rc": 0,
+    "repo_head": "573233c96e954578636116f867351707b407f989",
+    "steady_median_ms": 151.3502299785614,
+    "steady_n": 9,
+    "valid": true,
+    "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+  },
+  "churn": {
+    "label": "CHURNED",
+    "qmm_dcache_stats": {
+      "cache_bytes_peak": "8638169088",
+      "effective_cap": "8589934592",
+      "evict_freed_bytes": "0",
+      "evict_freed_calls": "0",
+      "evict_freed_entries": "0",
+      "hits": "1250",
+      "insert_bytes": "12715032576",
+      "inserts": "253",
+      "lru_evict_bytes": "12715032576",
+      "lru_evictions": "253",
+      "max_bytes_effective": "3147825152",
+      "packed_read_tiles": "0",
+      "reinserts": "0",
+      "residency_headroom_target": "0",
+      "resident_bytes": "0",
+      "resident_entries": "0",
+      "scratch_bytes_peak": "0",
+      "scratch_pool_bytes": "0",
+      "scratch_uses": "0",
+      "weak_drop_bytes": "0",
+      "weak_drops": "0"
+    },
+    "reason": "final lru_evictions=253 and active_cache_peak=16141006328",
+    "rocm_alloc_stats": {
+      "active_cache_peak": "16141006328",
+      "cache_reclaimed_bytes": "15292522904",
+      "evict_freed_calls": "0",
+      "malloc_failures": "0"
+    }
+  },
+  "coverage": {
+    "battery_faces_present": 0,
+    "control_arms_present": 1,
+    "not_run_faces": [
+      "llama32-3b",
+      "phi4-mini",
+      "mistral-7b",
+      "llama31-8b",
+      "gemma-4-e4b",
+      "qwen35-4b",
+      "nemotron-e4b"
+    ],
+    "planned_arms": 16,
+    "present_arms": 1
+  },
+  "occupancy": {
+    "blocks_per_CU": 2,
+    "dynamic_smem": 32768,
+    "raw_lines": [
+      "blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0"
+    ],
+    "registers": 240
+  },
+  "pins": {
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "pin_vintage": "GRADED_ANSWER_KEY_SUPERSEDED_BY_R40I_MOVED_PINS",
+    "route_state": "FLAG_ABSENT_NULL",
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "session": {
+    "build": "NOT_RUN",
+    "cap_s": "420",
+    "cap_stopped": "0",
+    "decode": "FROZEN",
+    "done_epoch": "1797904182",
+    "done_iso": "2026-12-22T01:49:42Z",
+    "elapsed_s": "7",
+    "failed": "1",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "rc": "6",
+    "restored_source_head": "573233c96e954578636116f867351707b407f989",
+    "restored_wheel_md5": "0af191d941185962de2ba32eb3b8503f",
+    "start_epoch": "1797904175",
+    "start_iso": "2026-12-22T01:49:35Z"
+  },
+  "status": "R40J_ATTEMPT1_VOID_AS_EXECUTED"
+}
