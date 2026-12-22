@@ -13,6 +13,7 @@
 #define MLX_ROCM_HAS_HIPBLASLT_EXT 0
 #endif
 
+#include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -190,14 +191,29 @@ static hipblasStatus_t matmul_with_requested_split(
     const void* b_ptr, hipblasLtMatrixLayout_t layout_b, const float* beta,
     void* c_ptr, hipblasLtMatrixLayout_t layout_c, void* d_ptr,
     hipblasLtMatrixLayout_t layout_d, const hipblasLtMatmulAlgo_t* algo,
-    void* workspace, size_t workspace_size,
+    void* workspace, size_t workspace_size, size_t workspace_required,
     hipStream_t stream) {
-  auto fallback = [&]() -> hipblasStatus_t {
-    return hipblasLtMatmul(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
-                           beta, c_ptr, layout_c, d_ptr, layout_d, algo, workspace,
-                           workspace_size, stream);
-  };
   const int split_k = requested_split_k();
+  const char* split_env = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
+  static std::atomic<bool> fallback_printed{false};
+  auto print_launch = [&](const char* path, hipblasStatus_t status) {
+    char ah[33] = "null";
+    if (algo != nullptr)
+      algo_hex_str(*algo, ah);
+    std::fprintf(stderr,
+                 "[gemm-k-split] env=%s requested=%d path=%s status=%d algo=%s "
+                 "ws_required=%zu ws_granted=%zu\n",
+                 split_env != nullptr ? split_env : "unset", split_k, path,
+                 (int)status, ah, workspace_required, workspace_size);
+  };
+  auto fallback = [&]() -> hipblasStatus_t {
+    hipblasStatus_t status = hipblasLtMatmul(
+        handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b, beta, c_ptr,
+        layout_c, d_ptr, layout_d, algo, workspace, workspace_size, stream);
+    if (split_k > 0 || !fallback_printed.exchange(true))
+      print_launch("fallback", status);
+    return status;
+  };
   if (split_k <= 0 || algo == nullptr)
     return fallback();
 #if MLX_ROCM_HAS_HIPBLASLT_EXT
@@ -217,14 +233,10 @@ static hipblasStatus_t matmul_with_requested_split(
     hipblasStatus_t status = gemm.initialize(*algo, tuning, split_workspace, true, stream);
     if (status == HIPBLAS_STATUS_SUCCESS)
       status = gemm.run(stream);
-    char ah[33];
-    algo_hex_str(*algo, ah);
-    std::fprintf(stderr,
-                 "[gemm-k-split] requested=%d algo=%s status=%d workspace=%zu\n",
-                 split_k, ah, (int)status, split_workspace_size);
+    print_launch("extension", status);
     return status;
   } catch (...) {
-    std::fprintf(stderr, "[gemm-k-split] requested=%d exception=fallback\n", split_k);
+    print_launch("extension-exception", static_cast<hipblasStatus_t>(-1));
   }
 #else
   (void)device_id;
@@ -703,6 +715,7 @@ void hipblaslt_gemm_impl(
           &pipe->heuristic.algo,
           ws_ptr,
           ws_actual,
+          ws_needed,
           stream);
       if (status == HIPBLAS_STATUS_SUCCESS) {
         // A2 decision point (the pipe fast path): the chosen algo identity
@@ -1362,6 +1375,7 @@ void hipblaslt_gemm_impl(
       &heuristic.algo,
       ws_ptr,
       ws_actual,
+      ws_needed,
       stream);
 
   // One retry with a fresh exact-size heuristic if the cached algo is bad
