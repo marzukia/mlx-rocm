@@ -3,10 +3,12 @@
   "combine_read_final_write_B_per_layer": 31463424,
   "combine_read_final_write_B_per_pass": 975366144,
   "combine_read_final_write_ms": 0.544897287150838,
+  "combine_read_final_write_ms_at_measured_rate": 1.751535662818909,
   "conservative_candidate_ms": 14.840836397765363,
   "extra_scratch_B_per_layer": 6291456,
   "extra_scratch_B_per_pass": 195035136,
   "extra_scratch_bandwidth_equivalent_ms": 0.10895817653631286,
+  "extra_scratch_bandwidth_equivalent_ms_at_measured_rate": 0.35023872656250005,
   "gate_need_shortfall_ms": 0.5056873977653638,
   "ideal_main_ms": 13.86,
   "inputs": {
@@ -32,11 +34,37 @@
   },
   "priced_ceiling": "12.879163602_MS >= 8_MS",
   "priced_saving_ms": 12.879163602234636,
+  "rate_correction": {
+    "bounds": [
+      {
+        "bytes": 1755697152,
+        "measured_rate_ms": 3.152832599075318,
+        "source_field": "with_partial_writes_B_per_pass",
+        "supplied_rate_ms": 0.9808363977653631
+      },
+      {
+        "bytes": 975366144,
+        "measured_rate_ms": 1.751535662818909,
+        "source_field": "combine_read_final_write_B_per_pass",
+        "supplied_rate_ms": 0.544897287150838
+      },
+      {
+        "bytes": 195035136,
+        "measured_rate_ms": 0.35023872656250005,
+        "source_field": "extra_scratch_B_per_pass",
+        "supplied_rate_ms": 0.10895817653631286
+      }
+    ],
+    "measured_rate_B_per_s": 556863422598.1176,
+    "status": "SUPPLIED_RATE_NOT_MEASURED",
+    "supplied_rate_B_per_s": 1790000000000
+  },
   "reference_parity_candidate_ms": 10.425687397765364,
   "reference_parity_saving_ms": 17.294312602234637,
   "source_head": "4ff8c982db4315b55ec9031ab97ca130be7fe296",
   "status": "PRICED_MEMBER_IDENTIFIED; NO_CARD; NO_BUILD; MEASURED_CANDIDATE=NONE",
   "with_partial_writes_B_per_layer": 56635392,
   "with_partial_writes_B_per_pass": 1755697152,
-  "with_partial_writes_ms": 0.9808363977653631
+  "with_partial_writes_ms": 0.9808363977653631,
+  "with_partial_writes_ms_at_measured_rate": 3.152832599075318
 }

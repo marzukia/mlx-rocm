@@ -13,6 +13,8 @@
     "primary_branch": "UNPRICED_BETWEEN_BANDS",
     "primary_model": "full_SV_upper_bound at the R15 supplied 32-layer model",
     "primary_price_ms": 5.9835612817877095,
+    "primary_price_ms_at_measured_rate": 19.233755100000003,
+    "primary_price_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
     "r28_attempt_4": "FROZEN_DOWNSTREAM_OF_R32"
   },
   "fraction_accounting": {
@@ -37,6 +39,8 @@
   "models": [
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "PRICED_SHORT",
       "description": "S write + one S read + V write + one V read; R15 Cloudy subset",
       "layers": 31,
@@ -45,11 +49,14 @@
       "per_layer_B": 143445196.8,
       "per_pass_B": 4446801100.8,
       "price_ms": 2.484246425027933,
+      "price_ms_at_measured_rate": 7.985442965625,
       "round_trip_multiple_of_scratch_per_launch": 22.8,
       "scratch_fraction_of_round_trip": 0.043859649122807015
     },
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "PRICED_SHORT",
       "description": "S write + one S read + V write + one V read; R15 Cloudy subset",
       "layers": 32,
@@ -58,11 +65,14 @@
       "per_layer_B": 143445196.8,
       "per_pass_B": 4590246297.6,
       "price_ms": 2.564383406480447,
+      "price_ms_at_measured_rate": 8.243037900000001,
       "round_trip_multiple_of_scratch_per_launch": 22.8,
       "scratch_fraction_of_round_trip": 0.043859649122807015
     },
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "UNPRICED_BETWEEN_BANDS",
       "description": "Full-tile S_global + V_global traffic from the source access model",
       "layers": 31,
@@ -71,11 +81,14 @@
       "per_layer_B": 334705459.2,
       "per_pass_B": 10375869235.2,
       "price_ms": 5.796574991731844,
+      "price_ms_at_measured_rate": 18.632700253125,
       "round_trip_multiple_of_scratch_per_launch": 53.2,
       "scratch_fraction_of_round_trip": 0.018796992481203006
     },
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "UNPRICED_BETWEEN_BANDS",
       "description": "Full-tile S_global + V_global traffic from the source access model",
       "layers": 32,
@@ -84,11 +97,14 @@
       "per_layer_B": 334705459.2,
       "per_pass_B": 10710574694.4,
       "price_ms": 5.9835612817877095,
+      "price_ms_at_measured_rate": 19.233755100000003,
       "round_trip_multiple_of_scratch_per_launch": 53.2,
       "scratch_fraction_of_round_trip": 0.018796992481203006
     },
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "UNPRICED_BETWEEN_BANDS",
       "description": "Full S/V traffic plus two K global-to-LDS loads",
       "layers": 31,
@@ -97,11 +113,14 @@
       "per_layer_B": 382520524.8,
       "per_pass_B": 11858136268.8,
       "price_ms": 6.624657133407821,
+      "price_ms_at_measured_rate": 21.294514575,
       "round_trip_multiple_of_scratch_per_launch": 60.8,
       "scratch_fraction_of_round_trip": 0.01644736842105263
     },
     {
       "bandwidth_B_per_s": 1790000000000.0,
+      "bandwidth_B_per_s_measured": 556863422598.1176,
+      "bandwidth_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
       "branch": "UNPRICED_BETWEEN_BANDS",
       "description": "Full S/V traffic plus two K global-to-LDS loads",
       "layers": 32,
@@ -110,6 +129,7 @@
       "per_layer_B": 382520524.8,
       "per_pass_B": 12240656793.6,
       "price_ms": 6.838355750614525,
+      "price_ms_at_measured_rate": 21.9814344,
       "round_trip_multiple_of_scratch_per_launch": 60.8,
       "scratch_fraction_of_round_trip": 0.01644736842105263
     }
@@ -119,6 +139,55 @@
     "r25_launch_denominator": "evidence/p13-1218/r25-structural-read/analysis.json",
     "r9_layout_proof": "evidence/p13-1218/r28-phase-bank/attempt3/logs/control.log",
     "source": "mlx/backend/rocm/flash_attention_wmma.hip"
+  },
+  "rate_correction": {
+    "bounds": [
+      {
+        "bytes": 4446801100.8,
+        "layers": 31,
+        "measured_rate_ms": 7.985442965625,
+        "model": "minimal_SV_subset",
+        "supplied_rate_ms": 2.484246425027933
+      },
+      {
+        "bytes": 4590246297.6,
+        "layers": 32,
+        "measured_rate_ms": 8.243037900000001,
+        "model": "minimal_SV_subset",
+        "supplied_rate_ms": 2.564383406480447
+      },
+      {
+        "bytes": 10375869235.2,
+        "layers": 31,
+        "measured_rate_ms": 18.632700253125,
+        "model": "full_SV_upper_bound",
+        "supplied_rate_ms": 5.796574991731844
+      },
+      {
+        "bytes": 10710574694.4,
+        "layers": 32,
+        "measured_rate_ms": 19.233755100000003,
+        "model": "full_SV_upper_bound",
+        "supplied_rate_ms": 5.9835612817877095
+      },
+      {
+        "bytes": 11858136268.8,
+        "layers": 31,
+        "measured_rate_ms": 21.294514575,
+        "model": "SVK_upper_bound",
+        "supplied_rate_ms": 6.624657133407821
+      },
+      {
+        "bytes": 12240656793.6,
+        "layers": 32,
+        "measured_rate_ms": 21.9814344,
+        "model": "SVK_upper_bound",
+        "supplied_rate_ms": 6.838355750614525
+      }
+    ],
+    "measured_rate_B_per_s": 556863422598.1176,
+    "status": "SUPPLIED_RATE_NOT_MEASURED",
+    "supplied_rate_B_per_s": 1790000000000
   },
   "source_checks": {
     "r15_supplied_inputs": true,

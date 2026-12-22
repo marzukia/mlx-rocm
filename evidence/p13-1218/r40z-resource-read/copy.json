@@ -5,11 +5,14 @@
     "assumptions": "Q/K/V/O full-width BF16 weights read once per layer; BF16 Q/K/V/O activations; causal average 8 key blocks per 64-row tile; no attention-matrix materialization; no profiler overhead; K/V tile=64x128; 16 row tiles; 24 query heads; 32 layers",
     "avg_key_blocks": 8,
     "blocks_per_call": 384,
+    "floor_ms_at_measured_rate": 9.367473682617188,
     "floor_ms_at_reference_1.79_TB_s": 2.914191874860335,
     "kv_read_bytes_causal_average": 3221225472,
     "kv_tile_bytes_K_plus_V_BF16": 32768,
+    "measured_bandwidth_B_per_s": 556863422598.1176,
     "minimum_bytes": 5216403456,
     "output_write_bytes": 192282624,
+    "packed_q8_floor_ms_at_measured_rate": 7.921326682617188,
     "packed_q8_floor_ms_at_reference_1.79_TB_s": 2.464300049162011,
     "packed_q8_total_alternative_bytes": 4411097088,
     "packed_q8_weight_alternative_bytes": 805306368,
@@ -17,6 +20,7 @@
     "row_tiles": 16,
     "scope": "full_32_layer_prefill_pass",
     "shape": "q=1x24x978x128 k/v=1x8x978x128 causal=true",
+    "supplied_rate_status": "SUPPLIED_RATE_NOT_MEASURED",
     "weight_bytes_full_width_BF16": 1610612736,
     "weight_elements_per_layer": 25165824
   },
@@ -24,6 +28,25 @@
   "done_perf_counter_ns": 1620847684117009,
   "population": "single_contiguous_copy",
   "profiler": "NONE",
+  "rate_correction": {
+    "bounds": [
+      {
+        "bytes": 5216403456,
+        "measured_rate_ms": 9.367473682617188,
+        "name": "attention_full_width_BF16",
+        "supplied_rate_ms": 2.914191874860335
+      },
+      {
+        "bytes": 4411097088,
+        "measured_rate_ms": 7.921326682617188,
+        "name": "attention_packed_q8_alternative",
+        "supplied_rate_ms": 2.464300049162011
+      }
+    ],
+    "measured_rate_B_per_s": 556863422598.1176,
+    "status": "SUPPLIED_RATE_NOT_MEASURED",
+    "supplied_rate_B_per_s": 1790000000000
+  },
   "reference_card_rate_B_per_s": 1790000000000,
   "start_perf_counter_ns": 1620847676404225,
   "status": "PASS",

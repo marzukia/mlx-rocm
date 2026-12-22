@@ -21,3 +21,4 @@ READ B - P convert:
 - Discriminating prediction: a future non-register structure must reduce conversion count while preserving bit-exact logits and both streams. A dtype change or any logits move rejects it under C13.
 
 CLOSE CONDITION: the S GEMM member is absent from the built-negative list and has its exactness filter declared at design, so the attention-family priced-and-exhausted report is not triggered yet. P convert has no independent surviving member. R39 authorizes no build, card, PR, merge, anchor percentage, decode, or vLLM change.
+- SUPPLIED_RATE_NOT_MEASURED correction: the same 292,552,704 B at 556,863,422,598.1176 B/s is 0.52535808984375 ms; the original 0.1634372648044693 ms used the supplied 1.79e12 B/s rate.
