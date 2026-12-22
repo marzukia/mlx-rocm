@@ -1,0 +1,40 @@
+/home/operator/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/setuptools/dist.py:332: InformationOnly: Normalizing '0.32.3.dev20261222+00337838' to '0.32.3.dev20261222+337838'
+  self.metadata.version = self._normalize_version(self.metadata.version)
+running build_ext
+-- Building MLX for x86_64 processor on Linux
+-- Setting CMAKE_HIP_ARCHITECTURES to: gfx1201
+-- Found HIP compiler: /usr/bin/hipcc
+-- Accelerate not found, using default backend.
+-- Lapack lib /usr/lib/x86_64-linux-gnu/libopenblas.so-lm-ldl
+-- Lapack include /usr/include
+-- Blas lib /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Blas include /usr/include/x86_64-linux-gnu
+-- Downloading json
+-- Using the multi-header code from /var/tmp/r198-ruling4295-full-00337838/mlx.core/_deps/json-src/include/
+-- Downloading gguflib
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- hip::amdhip64 is SHARED_LIBRARY
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- ROCm backend using HIP architectures: gfx1201
+-- ROCm WMMA support: ON
+-- HIP include flags: -I/var/tmp/r198-lane;-I/usr/include;-I/usr/include/c++/15;-I/usr/include/x86_64-linux-gnu/c++/15;-I/usr/include/c++/15/backward;-I/usr/include/x86_64-linux-gnu;-I/usr/include;-I/usr/include;-I/usr/include/;-I/usr/include;-I/usr/include;-I/usr/include;-I/usr/include/hiprand;-I/usr/include;-I/opt/rocm-7.2.0/include
+-- MLX ROCm: RDNA4 (wave32) — MLX_HOST_WARP_SIZE=32 (override with -DMLX_HOST_WARP_SIZE= if needed)
+-- ROCm libraries: rocblas=/usr/lib/x86_64-linux-gnu/librocblas.so.5.6, hiprand=/usr/lib/x86_64-linux-gnu/libhiprand.so.1.1, amdhip64=/usr/lib/x86_64-linux-gnu/libamdhip64.so, hiprtc=/usr/lib/x86_64-linux-gnu/libhiprtc.so, hipblaslt=/usr/lib/x86_64-linux-gnu/libhipblaslt.so
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- Building Python bindings.
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /var/tmp/r198-ruling4295-full-00337838/mlx.core
+[  1%] Built target cpu_compiled_preamble
+[  1%] Built target mlx_version
+[ 23%] Built target mlx_rocm_kernels_lib
+[ 24%] Built target gguflib
+[ 32%] Built target nanobind-static
+[ 87%] Built target mlx
+[100%] Built target core
+Install the project...
+-- Install configuration: "Release"
+-- Install configuration: "Release"
+Secondary CUID not available: AMDCUID support not enabled.
