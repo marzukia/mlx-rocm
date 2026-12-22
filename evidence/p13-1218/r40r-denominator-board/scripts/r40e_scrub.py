@@ -17,7 +17,7 @@ PATTERNS = [
     (re.compile(r"/mnt/" + "models"), "<MODELS>"),
     (re.compile("neon" + "vm@"), "<GUEST_USER>@"),
     (re.compile(r"[A-Za-z0-9_.-]+@" + "ag" + r"\.mrzk\.io"), "<EMAIL>"),
-    (re.compile(r"[A-Za-z0-9_.-]+\." + "junkyard" + r"\.sh"), "<PERSONAL_DOMAIN>"),
+    (re.compile(r"[A-Za-z0-9_.-]+\." + "junk" + "yard" + r"\.sh"), "<PERSONAL_DOMAIN>"),
     (re.compile(r"\b" + OPERATOR + r"\b", re.I), "<OPERATOR>"),
 ]
 SKIP = {

@@ -16,7 +16,7 @@ e2e8402e65467b4164bb7dd3acf4ae1b  logs/driver.log
 85860d43c83f625a29861001b3422100  logs/profiled.log
 85f4dce0546e19eee26f39035090dc4e  logs/unprofiled.log
 ccf05d6c1b81b5a7aeb0a03d86ce9b42  order.md
-b85330fd19ab63d9524fafd6b2bd0c94  path-scan.json
+ea477163b358d595aad93474096fde18  path-scan.json
 08c661e75a2acd0f957db0bf6e4a653a  raw/phi4-mini-profiled.json
 9a668a5e837caf69abd2a06d2c1d9874  raw/phi4-mini-unprofiled.json
 3571d855de80b0f9042fef9eaa1a98cf  report.html
@@ -29,7 +29,7 @@ e5267aad899ef37e8c863d9daae7913a  results/session.env
 b0dc04f888e44cc625aafdf0df1b2125  results/start.env
 9a668a5e837caf69abd2a06d2c1d9874  results/unprofiled.json
 897316929176464ebc9ad085f31e7284  results/unprofiled.rc
-2394dd1d657aafcf584580978587d34d  scripts/r168_pr_analyze.py
+76ab67ccf86cb08d17c72ca1b2fb5e32  scripts/r168_pr_analyze.py
 36297b12f1641cb27ab6c82f4b68824c  scripts/r168_pr_driver.sh
 bc8d230366dd4188893865784dfb667f  scripts/r168_pr_probe.py
 d3d07725079b8412c84133959959a5a1  scrub-manifest.json

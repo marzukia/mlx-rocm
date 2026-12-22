@@ -276,7 +276,7 @@ ec79c30b35adde210ba9809092063f63  results/session.env
 cae31023519db3aa26ae732f507fdaf5  scripts/expected_pins.json
 a000331642195c939c6a850417ff4fb9  scripts/prompt_override_runner.py
 827fc065c4d507d7549af16a45b98846  scripts/r115_probe.py
-25dfde01fe8188e066bcc189495f07a7  scripts/r40e_scrub.py
+3855c36bf5760674c0110ddf1bfefb74  scripts/r40e_scrub.py
 b2c21a7153fddc1eb001cdd3861e5d0f  scripts/r40r_driver.py
 a65a1f9e76eb35f3fd5529983c3762d9  scripts/r40r_preflight_test.py
 5d146fba2cac726ffa50c913740d6821  scripts/r70_probe.py

@@ -171,6 +171,9 @@ def main():
         coverage = gpu_total / profile_total if profile_total else None
         if coverage is None or not 0.85 <= coverage <= 1.0:
             errors.append("COVERAGE_OUT_OF_BAND")
+    coverage_values = [rep["coverage_ratio"] for rep in per_rep]
+    if any(value is None or not 0.85 <= value <= 1.0 for value in coverage_values):
+        errors.append("PER_REP_COVERAGE_OUT_OF_BAND")
     class_rollup = rollup(per_rep, "class_rows", "class") if per_rep else []
     kernel_rollup = rollup(per_rep, "kernel_rows", "kernel_name") if per_rep else []
     quant_rollup = []
@@ -187,6 +190,8 @@ def main():
     result = {
         "status": status,
         "partition_published": status == "PARTITION",
+        "partition_label": "SHAPE_ONLY" if errors else "BUDGET",
+        "budget_published": not errors,
         "face": FACE,
         "wheel_md5": EXPECTED_WHEEL,
         "errors": errors,
@@ -209,6 +214,8 @@ def main():
     lines = [
         f"STATUS: {status}",
         f"PARTITION_PUBLISHED: {str(result['partition_published']).lower()}",
+        f"PARTITION_LABEL: {result['partition_label']}",
+        f"BUDGET_PUBLISHED: {str(result['budget_published']).lower()}",
         f"FACE: {FACE}",
         f"WHEEL_MD5: {EXPECTED_WHEEL}",
         f"REPO_HEAD: {plain.get('repo_head')}",

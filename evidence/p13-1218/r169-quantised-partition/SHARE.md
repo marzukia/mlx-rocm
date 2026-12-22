@@ -1,26 +1,20 @@
-# R169 corrected class-share table
+# R172 family-share table
 
-STATUS: BANKED_FOR_CLOUDY_REVIEW; LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED; ABSOLUTES=INSTRUMENT_SESSION
-SESSION_UNPROFILED_WALL_MS=152.1125810686499; GRADED_PR_WALL_MS=136.46441895980388; DIFFERENCE_MS=15.648162108846009
+STATUS=SHAPE_ONLY; BUDGET=NOT_PUBLISHED; LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED
+R35_LABEL=independent medians, do not sum to 100 percent
+REP1_COVERAGE=0.8297140709067459 OUTSIDE_BAND=0.85-1.0; POOLED_COVERAGE=0.8696580983453631; MEDIAN_PER_REP_COVERAGE=0.8753081730230077
 
-The dense_tensile row is the accepted R168 matrix_dense rollup relabelled. The mlx_quantised row contains only affine_dequantize_packed_kernel. Staging is reduced by that kernel so each value has one class. Shares use the session's own unprofiled wall; the per-rep column uses each rep's own wall.
+The six rows are independent medians from harness rep windows. They are not a coverage total and do not sum to 100 percent. The summing column is supplied separately for audit; it is not a gate denominator.
 
-| class | median kernel ms per pass | median launches per pass | share of session unprofiled wall | median share of own unprofiled wall |
+| family | median kernel ms per steady rep | median launches per steady rep | sum of kernel medians ms | share of session unprofiled wall |
 |---|---:|---:|---:|---:|
-| dense_tensile | 90.14502500000012 | 383 | 0.5926204418247087 | 0.5930069450290255 |
-| mlx_quantised | 0.036719999999999996 | 3 | 0.00024140015074379615 | 0.0002395930102735818 |
-| attention | 34.871985999999964 | 97 | 0.22925116223136005 | 0.22730327660004385 |
-| dequant_staging | 7.649490999999997 | 736 | 0.05028835186583092 | 0.050022475633854376 |
-| other | 7.3873690000000085 | 675 | 0.04856514134531723 | 0.048545248115468106 |
-| total_kernel | 139.7805360000001 | 1894 | 0.9189281716080787 | 0.924102435468497 |
+| tensile_gemm | 69.03296200000001 | 125 | 68.488843 | 0.4538280891364585 |
+| attention | 34.87198599999996 | 97 | 34.865102 | 0.22925116223136002 |
+| mlx_quantised_path | 13.089162000000007 | 259 | 13.097129 | 0.08604917428948722 |
+| dense_matvec | 7.6992899999999995 | 2 | 7.6992899999999995 | 0.05061573438508176 |
+| staging | 7.6494909999999905 | 736 | 7.624563 | 0.05028835186583088 |
+| other | 7.38736900000001 | 675 | 7.384731 | 0.048565141345317246 |
 
-Full CSV census, separate from the per-rep denominator:
+SUM_OF_FAMILY_INDEPENDENT_MEDIANS_MS=139.73026; SUM_OF_KERNEL_MEDIANS_MS=139.159658; neither is a coverage total.
 
-| kernel family | rows | GPU ms | share of full-session GPU ms | percent |
-|---|---:|---:|---:|---:|
-| Cijk_ | 1503 | 830.6791309999995 | 0.45005119093847773 | 45.00511909384777 |
-| affine_dequantize_packed_kernel | 295 | 86.25772400000001 | 0.04673331731243714 | 4.673331731243715 |
-
-Wall difference banked: session unprofiled=152.1125810686499 ms versus graded PR=136.46441895980388 ms; difference=15.648162108846009 ms. Cross-session absolutes are not graded-wall measurements.
-
-Cloudy card-total correction: 6 min 18 s (378 s). Raw CSV and R168 digests are unchanged.
+Raw analyzer output is preserved in analyzer-analysis.json and analyzer-terminal.md. The raw trace MD5 is unchanged. No card, build, PR, merge, anchor change or vLLM change is made.

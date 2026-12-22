@@ -1,0 +1,41 @@
+{
+  "detector": "evidence/p13-1218/r171-tree-hygiene/scripts/r171_tree_hygiene.py::scan_tree",
+  "detector_md5": "24c6fb216d78c8ba04ddc21b0320e5c2",
+  "patterns": {
+    "agent_home": {
+      "parts": [
+        "/home/",
+        "jim",
+        "my"
+      ],
+      "regex_source": "\"/home/\" + \"jim\" + \"my\""
+    },
+    "personal_domain": {
+      "flags": "ignorecase",
+      "parts": [
+        "junk",
+        "yard"
+      ],
+      "regex_source": "\"junk\" + \"yard\""
+    },
+    "repository_slug": {
+      "flags": "ignorecase",
+      "parts": [
+        "marz",
+        "ukia"
+      ],
+      "regex_source": "\"marz\" + \"ukia\""
+    }
+  },
+  "post_counts": {
+    "agent_home": 0,
+    "personal_domain": 0,
+    "repository_slug": 5
+  },
+  "pre_counts": {
+    "agent_home": 7,
+    "personal_domain": 2,
+    "repository_slug": 5
+  },
+  "scope": "git ls-files --cached --others --exclude-standard; files <= 10000000 bytes; content occurrences"
+}

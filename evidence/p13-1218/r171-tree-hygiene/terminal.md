@@ -1,0 +1,11 @@
+R171-START iso=2026-12-22T09:38:45.624857Z
+STATUS=PASS
+CARD=NOT_RUN BUILD=NOT_RUN DECODE=FROZEN LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED
+TARGETS_CHANGED=9 REPLACEMENTS=9
+TREE_COUNT agent_home=0 personal_domain=0 repository_slug=5
+NOT_ACTIONABLE repository_slug=5
+MD5_BANKS_VERIFIED=8
+DIGEST_PAIRS=digest-pairs.json; TREE_SCAN=tree-scan.json; git authorship untouched
+DETECTOR=evidence/p13-1218/r171-tree-hygiene/scripts/r171_tree_hygiene.py::scan_tree
+PATTERN_SET=pattern-set.json
+SHIPPED_DETECTOR_HIT_LINES=4 SHIPPED_LANE_AUTHORED_LINES=0
