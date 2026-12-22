@@ -136,7 +136,8 @@ def main():
     token_gate = "PASS" if records and all(r["prompt_tokens"] == 978 and r["prompt_sha256"] == PROMPT_SHA for r in records.values()) else "FAIL"
     card_labels = list(summary.get("card", {}))
     card_completed = sum(bool(records.get(label, {}).get("complete")) for label in card_labels)
-    screen_complete = all(records.get(label, {}).get("complete") for label in ("01-control", "02-gqa"))
+    screen_completed_count = sum(bool(records.get(label, {}).get("complete")) for label in ("01-control", "02-gqa"))
+    screen_complete = screen_completed_count == 2
     if not screen_complete or (decision.get("card_allowed") and card_completed < 8):
         status = "CRASH_TIMEOUT"
     elif decision.get("route_proof") != "PASS":
@@ -153,14 +154,17 @@ def main():
         per_run[label] = {"complete": record["complete"], "driver_rc": record["driver_rc"],
                           "output_gate": record["output_gate"].get("status"), "walls_ms": walls,
                           "median_ms": record["median_ms"], "cold_excluded_median_ms": record["cold_excluded_median_ms"]}
+    screen_labels = list(summary.get("screen", {}))
+    screen_per_run = {label: per_run[label] for label in screen_labels if label in per_run}
+    card_per_run = {label: per_run[label] for label in card_labels if label in per_run}
     analysis = {
         "status": status, "ruling": "RULING 4285", "source_head": "1a939edcfeaee69ad7102d653fd9e8dc806983f8",
         "wheel_md5": decision.get("wheel_md5") or json.loads((OUT / "raw/results/01-control.json").read_text()).get("wheel_md5"),
         "route_proof": "PASS" if route_ok else "FAIL", "route_evidence": route_line,
         "words_match": words_match, "expected_stream": EXPECTED_STREAM,
-        "screen": {"driver_decision": decision, "delta_board": board, "word_gate": "PASS" if words_match else "FAIL"},
+        "screen": {"driver_decision": decision, "delta_board": board, "word_gate": "PASS" if words_match else "FAIL", "per_run": screen_per_run},
         "card": {"allowed": decision.get("card_allowed"), "requested": 8 if decision.get("card_allowed") else 0,
-                 "completed": card_completed, "order": card_labels, "per_run": per_run},
+                 "completed": card_completed, "order": card_labels, "per_run": card_per_run},
         "reads": {
             "a": "FIRED" if words_match else "NOT_FIRED",
             "b": "FIRED_BUILT_NEGATIVE" if screen_complete and route_ok and not words_match else "NOT_FIRED",
@@ -183,7 +187,7 @@ def main():
     lines = [
         "# R187/R188 RULING 4285 terminal",
         "",
-        f"STATUS={status}; SCREEN=2/2; CARD={card_completed}/8; BUILD=VERIFIED; DECODE=FROZEN; NO_SPEED_SENTENCE.",
+        f"STATUS={status}; SCREEN={screen_completed_count}/2; CARD={card_completed}/8; BUILD=VERIFIED; DECODE=FROZEN; NO_SPEED_SENTENCE.",
         f"WHEEL={analysis['wheel_md5']}; SOURCE=1a939edcfeaee69ad7102d653fd9e8dc806983f8.",
         f"ROUTE_PROOF={'PASS' if route_ok else 'FAIL'}; EVIDENCE={route_line}.",
         f"WORD_GATE={'PASS' if words_match else 'FAIL'}; EXPECTED_STREAM={EXPECTED_STREAM}; CONTROL_STREAM={control_gate.get('stream_sha')}; CANDIDATE_STREAM={candidate_gate.get('stream_sha')}.",
