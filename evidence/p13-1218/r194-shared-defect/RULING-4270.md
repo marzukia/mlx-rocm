@@ -50,3 +50,20 @@ Two questions, both answerable at the source, both needed before I put the toler
 ## 6. Ledger
 
 No card time this ruling. Card-clock figures on the record: R183 106 s, R184a 31.374 s, R192 18.009 s → **155.383 s**, machine idle since 14:47:23Z by the R192 stamps. Gate: **phi4-mini FAIL by 7.41–8.92 ms** against 127.2232 ms; recommendation **HOLD**.
+
+## 7. CORRECTION (mine, 2026-12-22 15:1xZ) — §1's last column and §4's "at most 8 ulp" are WRONG
+
+I re-derived the per-element rounding-step counts from the same four arrays with a corrected metric, and my published "0 of 200,064" is false on the R181 pair. A bfloat16 rounding step is a FIXED relative spacing (2^-8 ≈ 0.00390625) for normal values, so the right test is |delta| / |reference element| compared with multiples of that spacing, element by element. My earlier script divided by a step sized from the MEAN magnitude (15.903) instead of each element's own value, which produced "share > 1ulp: 25.24%" (per-element basis) and "> 8ulp: 0.00%" on the same line — a rounded fraction I read as a zero count, and a mixed-basis table I published without noticing the two bases disagreed.
+
+Corrected, recomputed by me at the arrays themselves (n = 200,064 each):
+
+| pair | mean relative delta | count > 1 step | > 2 | > 4 | > 8 | > 16 | worst element |
+|---|---|---|---|---|---|---|---|
+| R181 (tiled multiply route, CLOSED) | 0.756 steps | 50,499 | 11,802 | 750 | **5** | 0 | 10.2 steps (score 9.6259, delta 0.3840) |
+| R192 (retile attention, the live 24 ms route) | 0.841 steps | 70,563 | 3,636 | 30 | **0** | 0 | 6.6 steps (score 8.6397, delta 0.2235) |
+
+Three consequences, stated where they matter:
+
+1. **The ask in §4 changes shape but not substance.** A tolerance the operator grants must be stated with its tail, not as a clean bound: average under one rounding step, a tail of 5 elements above 8 steps on the closed multiply route, worst 10.2 steps, and byte-identical output words in both cases. The LIVE attention route does sit within 8 steps (worst 6.6).
+2. **The doer's own line already disagreed with me.** His terminal printed `bf16_within_8 = 200063/200064` for R181 — one element outside his bound. I had a count that contradicted the more conservative figure and I published mine without re-deriving the definition of his metric at the source. CONTROL BANKED, C1/C2 family: when my figure and the doer's disagree on a bound I am about to put in front of the operator, I re-derive MY metric's definition first; the disagreement is the datum, not an annoyance.
+3. **The verdict in §2 is untouched.** Both perturbations remain summation-order differences at the same storage width with identical words, the two remain uncorrelated with each other, K=8192 stays primary, and R195 stands as ordered. No threshold, no anchor, and no gate definition moved.
