@@ -1,0 +1,78 @@
+{
+  "mechanism": {
+    "name": "WIDTH_CONTRACT_MISMATCH",
+    "numeric_differences": {
+      "barrier": "both contain __threadfence and rocwmma::synchronize_workgroup at the named rescale site; missing barrier is not the named cause",
+      "rescale": "restored register fragment scale_reg[local_row] versus PR LDS store/scale/reload with scalar scale_reg",
+      "softmax": "both retain cooperative wave-32 online softmax and l_reg=old_l*scale_old+local_sum; no source-level reorder claimed",
+      "tile_boundary": "restored RETILE_LAYOUT is limited to BM32/BN32/BLOCK_DW64; the R159 non-re-tile launch does not override BLOCK_DW",
+      "width_contract": "host dw_max=64 versus device BLOCK_DW=128 at D=128; host Q/K/V request=16384 B versus device 32768 B region"
+    },
+    "quotes": {
+      "pr_host": "  constexpr int BM = 64, BN = 64;\n  constexpr int WT = 16;\n  dim3 grid(H, (qL + BM - 1) / BM, B);\n  // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),\n  // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole\n  // wavefront, so the launched block width must track the device warp size.\n  dim3 block((BM / WT) * d.warp_size());\n\n  // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.\n  int smem = sdpa_flash_wmma_smem(D);\n  const int DW = D < 128 ? D : 128;\n  const size_t score_floats = (size_t)BM * BN;\n  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);",
+      "pr_rescale": "      if (lane == r_local) {\n        m_reg = new_m;\n        l_reg = old_l * scale_old + local_sum;\n        scale_reg = scale_old;\n      }\n    }\n    __threadfence();\n    rocwmma::synchronize_workgroup();\n    pend(3);\n    pbegin();\n    // A scale of one is a bit-exact no-op, so the rescale can stay unconditional\n    // without a workgroup flag in shared or global memory.\n    const bool do_rescale = true;\n\n    // ---- Rescale O accumulators by scale_old (conditional + batched) ----\n    // Since the fragment layout is opaque, store\u2192scale\u2192reload via shared\n    // memory. ATTN lever: the 2-wave batch (the 4-wave batch's 20.5KB footprint\n    // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits\n    // the KV_sh region next to the V buffer (the Q_sh region)). The\n    // per-element scale is unchanged (bit-exact).\n    if (do_rescale) {\n      constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;\n      constexpr int OT_PAD = WT + 4;\n      constexpr int TILE_F32 = WT * OT_PAD;\n      constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;\n      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region\n      // (K is dead after the S GEMM; the Q_sh region must stay the hoisted Q\n      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh\n      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).\n      float* o_tmp = reinterpret_cast<float*>(KV_sh);\n\n      for (int wp = 0; wp < 2; wp++) {\n        for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {\n          const int t0 = b * TILES_PER_BATCH;\n          const int tn = min(TILES_PER_BATCH, D_TILES - t0);\n          const bool in_pair = (wave == 2 * wp) || (wave == 2 * wp + 1);\n          if (in_pair) {\n            for (int t = 0; t < tn; t++)\n              rocwmma::store_matrix_sync(\n                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],\n                  OT_PAD, rocwmma::mem_row_major);\n          }\n          rocwmma::synchronize_workgroup();\n\n          // Scale rows (16 threads per wave, all tiles of the batch)\n          if (in_pair && lane < WT) {\n            int row = wave * WT + lane;\n            float s = scale_reg;\n            for (int t = 0; t < tn; t++)\n              for (int c = 0; c < WT; c++)\n                o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;\n          }\n          // The scalar RMW above writes LDS; the load_matrix_sync below is a\n          // WMMA-unit read. A plain __syncthreads() does not flush the\n          // scalar-to-matrix-unit visibility (the same requirement the S-store\n          // flush above documents in the opposite direction): the rescale\n          // readout was timing-dependent (the pin-class vs 67/478-class\n          // divergence, RCA 12-17). The workgroup sync carries the flush.\n          rocwmma::synchronize_workgroup();",
+      "restored_host": "  const char* r159_env = std::getenv(\"MLX_ROCM_R159\");\n  const bool r159 = !retile && r159_env && r159_env[0] == '1' && r159_env[1] == '\\0';\n  p.r159 = r159 ? 1 : 0;\n  const int grid_bm = retile ? 32 : BM;\n  const int grid_bn = retile ? 32 : BN;\n  const int dw_max = retile ? 64 : (r159 ? 64 : 128);\n  dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);\n  // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),\n  // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole\n  // wavefront, so the launched block width must track the device warp size.\n  dim3 block((grid_bm / WT) * d.warp_size());\n\n  // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.\n  int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)\n                    : sdpa_flash_wmma_smem(D, BM, BN, dw_max);\n  const int DW = D < dw_max ? D : dw_max;",
+      "restored_launch": "  auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {\n    using DT = decltype(type_tag);\n    constexpr bool C = decltype(causal_tag)::value;\n    constexpr int DD = decltype(dim_tag)::value;\n    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);\n    enc.add_kernel_node_ex(\n        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,\n        grid, block, static_cast<uint32_t>(smem),\n        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),\n        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);",
+      "restored_rescale": "    if (do_rescale && params.r159) {\n      // R159: scale each accumulator element in its register fragment. The\n      // lane/element mapping is the banked R136 mapping; multiplication order\n      // per element is unchanged and no O accumulator tile enters LDS.\n      for (int d = 0; d < D_TILES; d++) {\n        for (int e = 0; e < o_acc[d].num_elements; e++) {\n          const int local_row = (lane < 16) ? e : 8 + e;\n          o_acc[d].x[e] *= scale_reg[local_row];\n        }\n      }\n    }",
+      "restored_softmax": "    // Cooperative wave-32 online softmax. Lane r_local owns row r_local's\n    // m/l/scale state in registers; all lanes participate in the reductions.\n    constexpr float LOG2E = 1.4426950408889634f;\n    constexpr int VALS_PER_LANE = BLOCK_N / 32; // 2 for BLOCK_N=64\n    #pragma unroll 1\n    for (int r_local = 0; r_local < WT; ++r_local) {\n      int row = wave * WT + r_local;\n      int q_idx = q_start + row;\n      bool valid = q_idx < params.qL;\n      float local_max = -1e30f;\n      #pragma unroll\n      for (int k = 0; k < VALS_PER_LANE; ++k) {\n        int j = lane + k * 32;\n        bool use = valid && (k_start + j) < params.kL;\n        if constexpr (do_causal)\n          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));\n        if (use)\n          local_max = fmaxf(local_max, S_global[row * S_PAD + j]);\n      }\n      local_max = fmaxf(local_max, __shfl_xor(local_max, 1));\n      local_max = fmaxf(local_max, __shfl_xor(local_max, 2));\n      local_max = fmaxf(local_max, __shfl_xor(local_max, 4));\n      local_max = fmaxf(local_max, __shfl_xor(local_max, 8));\n      local_max = fmaxf(local_max, __shfl_xor(local_max, 16));\n      float old_m = (lane == r_local) ? m_reg : 0.0f;\n      old_m = __shfl_sync(__activemask(), old_m, r_local);\n      float old_l = (lane == r_local) ? l_reg : 0.0f;\n      old_l = __shfl_sync(__activemask(), old_l, r_local);\n      float new_m = fmaxf(old_m, local_max);\n      float scale_old =\n          (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;\n\n      float local_sum = 0.0f;\n      #pragma unroll\n      for (int k = 0; k < VALS_PER_LANE; ++k) {\n        int j = lane + k * 32;\n        bool use = valid && (k_start + j) < params.kL;\n        if constexpr (do_causal)\n          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));\n        if (use) {\n          float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);\n          S_global[row * S_PAD + j] = p;\n          local_sum += p;\n        } else {\n          S_global[row * S_PAD + j] = 0.0f;\n        }\n      }\n      local_sum += __shfl_xor(local_sum, 1);\n      local_sum += __shfl_xor(local_sum, 2);\n      local_sum += __shfl_xor(local_sum, 4);\n      local_sum += __shfl_xor(local_sum, 8);\n      local_sum += __shfl_xor(local_sum, 16);\n\n      if (lane == r_local) {\n        m_reg = new_m;\n        l_reg = old_l * scale_old + local_sum;\n      }\n      // R144: broadcast each row's scale to every lane and retain it for\n      // that row's later rescale.\n      scale_reg[r_local] = __shfl_sync(__activemask(), scale_old, r_local);\n    }\n    __threadfence();\n    rocwmma::synchronize_workgroup();",
+      "restored_template": "template <\n    typename T,\n    bool do_causal,\n    int D,\n    int BLOCK_M = 64,\n    int BLOCK_N = 64,\n    int BLOCK_DW = 128>\n__global__ void __launch_bounds__(128, 4)\n    kernel_sdpa_flash_wmma(\n        const T* __restrict__ Q,\n        const T* __restrict__ K,\n        const T* __restrict__ V,\n        T* __restrict__ O,\n        // Optional logsumexp output (float32), shape [B,H,qL,1]. Null \u2192 skip.\n        // Written as LSE_i = m_i + log(l_i) for FlashAttention-2 VJP.\n        float* __restrict__ LSE,\n        float* scratch,\n        const FAWmmaParams params) {\n#if ROCM_FA_WMMA\n  constexpr int WT = 16; // WMMA tile size\n  // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is\n  // capped at the D=128 layout for any head dim (D=256 needs two slices). This\n  // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.\n  constexpr int DW = (BLOCK_DW < D) ? BLOCK_DW : D;\n  constexpr int N_DCHUNKS = (D + DW - 1) / DW;\n  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);"
+    },
+    "statement": "The revert selects a 64-wide host path while the non-re-tile device template still defaults to 128-wide storage. The changed register-resident rescale consumes that mismatched tile contract; the softmax accumulation sequence and the named rescale fence are not new."
+  },
+  "numeric_evidence": {
+    "different_logit_positions": 200064,
+    "max_abs_logit_delta": 41.062904357910156,
+    "mean_abs_logit_delta": 15.525927,
+    "pr_first8": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "pr_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "pr_stream_sha": "adc48af7fc0a03dc",
+    "restored_first8": [
+      705,
+      5130,
+      258,
+      279,
+      705,
+      5130,
+      258,
+      279
+    ],
+    "restored_logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+    "restored_stream_sha": "8d3892b72d6fff2d",
+    "source": "banked R40q/COPE-1221b output comparison and R160 raw output; no new GPU measurement in R161a",
+    "top10_value_collapse": "41.258446 -> 11.465701"
+  },
+  "prediction": "R161b will generate eight distinct tokens and print REPEATS=no on the frozen reference vehicle with the same gguf and 978-token prompt. A repeated four-token cycle would falsify uniqueness to the reverted kernel and support shared reference behaviour.",
+  "provenance": {
+    "diff_file": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "diff_numstat": [
+      "169\t37\tmlx/backend/rocm/flash_attention_wmma.hip"
+    ],
+    "diff_sha256": "500a84213e41b96c01a47309cb7ba9edbe2955948ce7a453c5eea50ea330afe5",
+    "pr_library_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "provenance_read": "read-only git diff/git show plus Neon md5sum and git rev-parse; no GPU process",
+    "restored_library_md5": "0af191d941185962de2ba32eb3b8503f",
+    "restored_source_head": "573233c96e954578636116f867351707b407f989"
+  },
+  "scope": {
+    "anchor_change": "NONE",
+    "build": false,
+    "card": false,
+    "gpu": false,
+    "merge": "NONE",
+    "pr": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "scrub_item_2c": "scripts/r20b_scrub.py already carries DOMAIN as the one-line split \"junk\" + \"yard\\\\.sh\"; no additional helper edit",
+  "start_iso": "2026-12-22T07:47:44Z",
+  "status": "R161A_SOURCE_READ_COMPLETE"
+}
