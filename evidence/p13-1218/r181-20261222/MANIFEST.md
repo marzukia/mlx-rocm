@@ -1,6 +1,6 @@
-# R179 evidence manifest
+# R181 evidence manifest
 
-BASE=4149b57fe13e6d1d4c5fc95b1d0b39acdf3b0277
+BASE=21751aa4d3d639127e615e79f7ba07ef188c2474
 DECODE=FROZEN BUILD=COMPLETED PR=NOT_RUN BOARD_RELABEL=NOT_RUN
 
 MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total and coverage.
@@ -13,6 +13,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `MACHINE-TIME.md`
 - `ORDER.md`
 - `PROVENANCE.md`
+- `REFERENCE-EQUIVALENCE.json`
 - `RULING-4258.md`
 - `SESSION-START.txt`
 - `WHEEL-STAMPS.csv`
@@ -31,6 +32,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `logs/session2-on.log`
 - `path-scan.json`
 - `reference/graded-phi4-unprofiled.json`
+- `reference/unprofiled.json`
 - `report.html`
 - `results/logits_session1-off.npy`
 - `results/logits_session1-on.npy`

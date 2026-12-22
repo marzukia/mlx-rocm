@@ -52,9 +52,9 @@ def main():
     files = sorted(path for path in ROOT.rglob("*") if path.is_file())
     payload = [path for path in files if path.name not in META]
     manifest_lines = [
-        "# R179 evidence manifest",
+        "# R181 evidence manifest",
         "",
-        "BASE=4149b57fe13e6d1d4c5fc95b1d0b39acdf3b0277",
+        "BASE=21751aa4d3d639127e615e79f7ba07ef188c2474",
         "DECODE=FROZEN BUILD=COMPLETED PR=NOT_RUN BOARD_RELABEL=NOT_RUN",
         "",
         "MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total and coverage.",
