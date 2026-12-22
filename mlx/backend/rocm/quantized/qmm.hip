@@ -41,6 +41,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <string>
 #include <list>
 #include <map>
 #include <mutex>
@@ -1528,6 +1529,10 @@ void dequant_fp8_gemm(
 
 static array chunked_view(
     const array& src, Shape shape, Strides strides, int64_t offset) {
+  if (src.ndim() == 3 && src.shape(0) == 1) {
+    shape.erase(shape.begin());
+    strides.erase(strides.begin());
+  }
   array out(shape, src.dtype(), nullptr, {});
   out.set_data(src.buffer(), src.data_size(), strides, src.flags(), offset, [](auto) {});
   return out;
@@ -1563,6 +1568,18 @@ static bool try_chunked_reduction(
   const bool trace = std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr;
   static std::atomic<uint64_t> call_id{0};
   const uint64_t id = call_id.fetch_add(1);
+  auto batch_view_ok = [](const array& x) {
+    return x.ndim() == 2 || (x.ndim() == 3 && x.shape(0) == 1);
+  };
+  auto shape_string = [](const array& x) {
+    std::string out = "[";
+    for (size_t i = 0; i < x.ndim(); ++i) {
+      if (i != 0) out += ",";
+      out += std::to_string(x.shape(i));
+    }
+    out += "]";
+    return out;
+  };
   if (K == 8192 && trace) {
     char mismatch[256] = "none";
     auto add_mismatch = [&](const char* field) {
@@ -1579,16 +1596,20 @@ static bool try_chunked_reduction(
     if (lda != K) add_mismatch("lda");
     if (ldb != K) add_mismatch("ldb");
     if (ldc != N) add_mismatch("ldc");
-    if (a.ndim() != 2) add_mismatch("a_ndim");
+    if (!batch_view_ok(a)) add_mismatch("a_shape");
     if (b.ndim() != 2) add_mismatch("b_ndim");
-    if (c.ndim() != 2) add_mismatch("c_ndim");
+    if (!batch_view_ok(c)) add_mismatch("c_shape");
     if (mismatch[0] == '\0') std::strcpy(mismatch, "none");
+    const std::string a_shape = shape_string(a);
+    const std::string b_shape = shape_string(b);
+    const std::string c_shape = shape_string(c);
     std::fprintf(stderr,
-                 "[chunked-probe] call=%llu M=%d N=%d K=%d dtype=%d transpose_a=%d transpose_b=%d lda=%d ldb=%d ldc=%d a_ndim=%zu b_ndim=%zu c_ndim=%zu alpha=%.9g beta=%.9g flag=%d mismatch=%s\n",
+                 "[chunked-probe] call=%llu M=%d N=%d K=%d dtype=%d transpose_a=%d transpose_b=%d lda=%d ldb=%d ldc=%d a_ndim=%zu b_ndim=%zu c_ndim=%zu alpha=%.9g beta=%.9g flag=%d a_shape=%s b_shape=%s c_shape=%s mismatch=%s\n",
                  static_cast<unsigned long long>(id), M, N, K, static_cast<int>(dtype.val()),
                  transpose_a ? 1 : 0, transpose_b ? 1 : 0, lda, ldb, ldc,
                  a.ndim(), b.ndim(), c.ndim(), alpha, beta,
-                 flag != nullptr && flag[0] == '1' && flag[1] == '\0' ? 1 : 0, mismatch);
+                 flag != nullptr && flag[0] == '1' && flag[1] == '\0' ? 1 : 0,
+                 a_shape.c_str(), b_shape.c_str(), c_shape.c_str(), mismatch);
   }
   if (flag == nullptr || flag[0] != '1' || flag[1] != '\0') return false;
   auto reject = [&](const char* field, long long expected, long long observed) {
@@ -1608,9 +1629,9 @@ static bool try_chunked_reduction(
   if (lda != K) return reject("lda", K, lda);
   if (ldb != K) return reject("ldb", K, ldb);
   if (ldc != N) return reject("ldc", N, ldc);
-  if (a.ndim() != 2) return reject("a_ndim", 2, static_cast<long long>(a.ndim()));
+  if (!batch_view_ok(a)) return reject("a_shape", 1, static_cast<long long>(a.ndim() == 3 ? a.shape(0) : a.ndim()));
   if (b.ndim() != 2) return reject("b_ndim", 2, static_cast<long long>(b.ndim()));
-  if (c.ndim() != 2) return reject("c_ndim", 2, static_cast<long long>(c.ndim()));
+  if (!batch_view_ok(c)) return reject("c_shape", 1, static_cast<long long>(c.ndim() == 3 ? c.shape(0) : c.ndim()));
   enc.set_input_array(a);
   enc.set_input_array(b);
   enc.set_output_array(c);
