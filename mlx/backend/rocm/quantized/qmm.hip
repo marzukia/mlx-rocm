@@ -37,6 +37,7 @@
 #define ROCM_HAS_WMMA 0
 #endif
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <cstdio>
 #include <cstdlib>
@@ -1568,7 +1569,10 @@ static bool try_chunked_reduction(
   const char* flag = std::getenv("MLX_ROCM_CHUNKED_REDUCTION");
   const bool trace = std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr;
   static std::atomic<uint64_t> call_id{0};
+  static std::atomic<bool> dump_done{false};
   const uint64_t id = call_id.fetch_add(1);
+  const char* rep_env = std::getenv("MLX_ROCM_REP_INDEX");
+  const int rep_index = rep_env != nullptr ? std::atoi(rep_env) : -1;
   auto batch_view_ok = [](const array& x) {
     return x.ndim() == 2 || (x.ndim() == 3 && x.shape(0) == 1);
   };
@@ -1588,7 +1592,7 @@ static bool try_chunked_reduction(
       if (mismatch[0] != '\0') std::strncat(mismatch, ",", sizeof(mismatch) - std::strlen(mismatch) - 1);
       std::strncat(mismatch, field, sizeof(mismatch) - std::strlen(mismatch) - 1);
     };
-    if (M != 978) add_mismatch("M");
+    if (M != 977 && M != 978) add_mismatch("M");
     if (N != 3072) add_mismatch("N");
     if (K != 8192) add_mismatch("K");
     if (dtype != bfloat16) add_mismatch("dtype");
@@ -1621,7 +1625,7 @@ static bool try_chunked_reduction(
     }
     return false;
   };
-  if (M != 978) return reject("M", 978, M);
+  if (M != 977 && M != 978) return reject("M", 977, M);
   if (N != 3072) return reject("N", 3072, N);
   if (K != 8192) return reject("K", 8192, K);
   if (dtype != bfloat16) return reject("dtype", static_cast<long long>(bfloat16.val()), static_cast<long long>(dtype.val()));
@@ -1666,16 +1670,54 @@ static bool try_chunked_reduction(
   const hip_bfloat16* partial_ptr = gpu_ptr<const hip_bfloat16>(partial);
   hip_bfloat16* merge_dest_ptr = gpu_ptr<hip_bfloat16>(c);
   void* c_ptr = gpu_ptr<void>(c);
+  std::array<hip_bfloat16, 256> host_partial{};
+  std::array<hip_bfloat16, 64> host_c{};
+  std::array<hip_bfloat16, 64> host_out{};
+  const bool do_dump = trace && rep_index >= 0 && rep_index < 5 && M == 977 && !dump_done.exchange(true);
+  if (do_dump) {
+    hipStream_t hs = static_cast<hipStream_t>(enc.stream());
+    for (int chunk = 0; chunk < 4; ++chunk) {
+      CHECK_HIP_ERROR(hipMemcpyAsync(host_partial.data() + chunk * 64,
+                                     partial_ptr + chunk * M * N,
+                                     64 * sizeof(hip_bfloat16), hipMemcpyDeviceToHost, hs));
+    }
+    CHECK_HIP_ERROR(hipMemcpyAsync(host_c.data(), c_ptr, 64 * sizeof(hip_bfloat16),
+                                   hipMemcpyDeviceToHost, hs));
+    CHECK_HIP_ERROR(hipStreamSynchronize(hs));
+  }
   enc.add_kernel_node(&chunked_merge_kernel<hip_bfloat16>, merge_grid,
                       dim3(256), 0u, partial_ptr, merge_dest_ptr, M, N, alpha, beta);
+  if (do_dump) {
+    hipStream_t hs = static_cast<hipStream_t>(enc.stream());
+    CHECK_HIP_ERROR(hipMemcpyAsync(host_out.data(), merge_dest_ptr, 64 * sizeof(hip_bfloat16),
+                                   hipMemcpyDeviceToHost, hs));
+    CHECK_HIP_ERROR(hipStreamSynchronize(hs));
+    auto print_buffer = [&](const char* name, const hip_bfloat16* values) {
+      std::fprintf(stderr,
+                   "R206-DUMP call=%llu rep=%d M=%d buffer=%s partial_ptr=%p c_ptr=%p values=",
+                   static_cast<unsigned long long>(id), rep_index, M, name,
+                   static_cast<const void*>(partial_ptr), c_ptr);
+      for (int i = 0; i < 64; ++i) {
+        if (i != 0) std::fprintf(stderr, ",");
+        std::fprintf(stderr, "%.9g", static_cast<float>(values[i]));
+      }
+      std::fprintf(stderr, "\n");
+    };
+    for (int chunk = 0; chunk < 4; ++chunk) {
+      print_buffer(chunk == 0 ? "partial0" : chunk == 1 ? "partial1" : chunk == 2 ? "partial2" : "partial3",
+                   host_partial.data() + chunk * 64);
+    }
+    print_buffer("c_pre", host_c.data());
+    print_buffer("merged", host_out.data());
+  }
   if (trace) {
     std::fprintf(stderr,
-                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=%ux%ux4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu c_ptr=%p partial_ptr=%p merge_dest_ptr=%p merge_eq_c=%d\n",
+                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=%ux%ux4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu c_ptr=%p partial_ptr=%p merge_dest_ptr=%p merge_eq_c=%d rep_index=%d M=%d\n",
                  static_cast<unsigned long long>(id), static_cast<unsigned>((N + 15) / 16),
                  static_cast<unsigned>((M + 15) / 16), merge_grid.x, merge_grid.y,
                  static_cast<size_t>(merge_grid.x) * merge_grid.y, partial.nbytes(), partial.nbytes(),
                  c_ptr, static_cast<const void*>(partial_ptr), static_cast<void*>(merge_dest_ptr),
-                 merge_dest_ptr == c_ptr);
+                 merge_dest_ptr == c_ptr, rep_index, M);
   }
   return true;
 }
