@@ -1,19 +1,18 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=3a3682b8ba2b714f81e06f6d659a114b75c7778d
-MANIFEST_SOURCE=git ls-files after commit 3a3682b8ba2b714f81e06f6d659a114b75c7778d
-PAYLOAD_FILES=10
-TRACKED_FILES_AT_TIP=17
-META_FILES=7
+REFERENCE_COMMIT=cd888af8e219653167d2dc551912547bbc998fda
+MANIFEST_SOURCE=git ls-files after commit cd888af8e219653167d2dc551912547bbc998fda
+PAYLOAD_FILES=11
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
 
-- PROVENANCE.md
-- SITE-READ.md
-- analysis.json
-- capture_down_input.py
-- emulate.py
-- raw/candidate.npy
-- raw/input.npy
-- raw/partials.npy
-- raw/reference.npy
-- raw/result.json
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/PROVENANCE.md
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/RULING-4292.md
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/SITE-READ.md
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/analysis.json
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/capture_down_input.py
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/emulate.py
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/raw/candidate.npy
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/raw/input.npy
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/raw/partials.npy
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/raw/reference.npy
+- evidence/p13-1218/r198-k8192-candidate/matrix-emulation-4291/raw/result.json
