@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-AHOME = Path("/home/andryo")
+AHOME = Path(os.environ["R198_AHOME"])
 TMP = Path("/var/tmp")
 ROOT = Path(os.environ.get("R198_ROOT", "/var/tmp/r198-arm1"))
 LANE = Path("/var/tmp/r184a-lane")
