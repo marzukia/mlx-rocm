@@ -256,13 +256,21 @@
     },
     "r40p_correction": "ALREADY_BANKED_UNDER_CLOUDY",
     "r40r_order": {
-      "arm_count_status": "CLARIFICATION_REQUESTED",
-      "cap_s": 900,
-      "complete_board_arms": 56,
-      "expected": "5-6 minutes",
-      "named_bound": "28 arms x ~20 s",
-      "ordered_arms": 28,
-      "standing_label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED"
+      "arm_count_status": "CONFIRMED_BY_CLOUDY",
+      "cap_mid_grid": "PRINT_RAN_AND_NOT_RAN_NO_FULL_GRID_RERUN",
+      "confirmed_arms": 56,
+      "continue_on_memory_death": true,
+      "correction_author": "CLOUDY",
+      "expected": "7-10 minutes",
+      "memory_death_faces": [
+        "mistral-7b",
+        "llama31-8b"
+      ],
+      "named_bound": "56 arms x ~15 s = 840 s plus 40 percent slack",
+      "original_ordered_arms": 28,
+      "read_e": "PARTIAL_BOARD",
+      "standing_label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED",
+      "wall_timeout_s": 1200
     },
     "read_a": "FIRED_BOTH_WHEELS",
     "shipping_accounting": {
