@@ -1,12 +1,10 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=8741435f040f103f9ea10f54ef6573f862a3b8f7
+REFERENCE_COMMIT=3da059ccb0b026cd73fb351dacd5281d94192755
 LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
-MANIFEST_SOURCE=git ls-files after commit 8741435f040f103f9ea10f54ef6573f862a3b8f7
-PAYLOAD_FILES=51
-TRACKED_FILES=62
-META_FILES=11
-META_EXCLUDED=['evidence/p13-1218/r187-r188-attention-candidate/FILE-COUNT.txt', 'evidence/p13-1218/r187-r188-attention-candidate/MANIFEST.md', 'evidence/p13-1218/r187-r188-attention-candidate/MD5SUMS', 'evidence/p13-1218/r187-r188-attention-candidate/line-wrap.json', 'evidence/p13-1218/r187-r188-attention-candidate/path-scan.json', 'evidence/p13-1218/r187-r188-attention-candidate/reference-commit.json', 'evidence/p13-1218/r187-r188-attention-candidate/ruling-4285/line-wrap.json', 'evidence/p13-1218/r187-r188-attention-candidate/ruling-4285/path-scan.json', 'evidence/p13-1218/r187-r188-attention-candidate/score-screen/line-wrap.json', 'evidence/p13-1218/r187-r188-attention-candidate/score-screen/path-scan.json', 'evidence/p13-1218/r187-r188-attention-candidate/verification.env']
+MANIFEST_SOURCE=git ls-files after commit 3da059ccb0b026cd73fb351dacd5281d94192755
+PAYLOAD_FILES=53
+META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env', 'ruling-4285/line-wrap.json', 'ruling-4285/path-scan.json', 'score-screen/line-wrap.json', 'score-screen/path-scan.json']
 
 - evidence/p13-1218/r187-r188-attention-candidate/BUILD-PROVENANCE-4285.md
 - evidence/p13-1218/r187-r188-attention-candidate/BUILD-PROVENANCE.md
@@ -17,6 +15,8 @@ META_EXCLUDED=['evidence/p13-1218/r187-r188-attention-candidate/FILE-COUNT.txt',
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4282.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4283.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4285.md
+- evidence/p13-1218/r187-r188-attention-candidate/RULING-4286.md
+- evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md
 - evidence/p13-1218/r187-r188-attention-candidate/SOURCE-READ.md
 - evidence/p13-1218/r187-r188-attention-candidate/analysis.json
 - evidence/p13-1218/r187-r188-attention-candidate/combine-read-4283.json
