@@ -1,0 +1,35 @@
+{
+  "package": "mlx-lm",
+  "version": "0.32.2",
+  "generate_py_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+  "source_files": {
+    "source/installed-generate.py": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+    "source/r115_probe.py": "827fc065c4d507d7549af16a45b98846",
+    "source/r70_probe.py": "5d146fba2cac726ffa50c913740d6821",
+    "source/harness-run.py": "aa8c62bc9d01b2f6cb4fa75436e33b17"
+  },
+  "remote_read": "Installed site-packages source and METADATA were read; no package code was executed for this inventory.",
+  "prompt": {
+    "face": "phi4-mini",
+    "tokens": 978,
+    "prefill_step_size": 2048,
+    "prefill_chunks": 1,
+    "prefill_chunk_tokens": 977,
+    "tail_tokens": 1,
+    "kv_bits": null,
+    "logits_processors": null,
+    "window_b_max_tokens": 1
+  },
+  "windows": {
+    "A": "r115_probe.py:265-311, timed_identity_run",
+    "B": "r70_probe.py:330-344 -> harness/run.py:252-257 -> installed generate_step"
+  },
+  "execution": {
+    "gpu": false,
+    "build": false,
+    "card": false,
+    "decode": "FROZEN",
+    "vllm": "UNTOUCHED",
+    "anchor": "UNCHANGED"
+  }
+}

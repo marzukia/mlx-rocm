@@ -3,6 +3,7 @@
 MD5SUMS contains the pre-publication digests. Raw originals remain on the host.
 
 4e2e79ba5616d472681113d8730da0c2  BOARD-TABLE.md
+b094e96ff34ad315facb24fe6913190c  CLOUDY-RULING.md
 99c236a85f939eaea5b13804dc3450b2  MACHINE-TIME.md
 a800d0e6f4813923767e8b35cf9ed7d9  analysis.json
 e99a9a487cf954773660d15fb29e2323  line-wrap.json

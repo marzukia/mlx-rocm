@@ -1,0 +1,61 @@
+{
+  "status": "R40P-GENERATE-STEP-INVENTORY; NO_CARD_FILE_ONLY; NO_GPU; NO_BUILD; NO_PERCENTAGE_CLAIM",
+  "tag": "R40P-GENERATE-STEP-INVENTORY",
+  "counting_scope": "Explicit calls in the two source paths, not operations hidden inside model or cache implementations. Counts are for one 978-token phi4-mini prompt with prefill_step_size=2048, kv_bits=None, no logits processors, window B max_tokens=1, and default cache-release environment.",
+  "counts": {
+    "prefill_chunks": 1,
+    "tail_tokens": 1,
+    "model_calls": {"A": 2, "B": 3},
+    "prompt_cache_creations": {"A": 1, "B": 1},
+    "cache_state_evals": {"A": 1, "B": 1},
+    "first_token_async_evals": {"A": 1, "B": 1},
+    "extra_decode_async_evals": {"A": 0, "B": 1},
+    "first_token_sync_evals": {"A": 1, "B": 1},
+    "quantize_hook_calls": {"A": 1, "B": 3},
+    "actual_quantize_hook_work": {"A": 0, "B": 0},
+    "clear_cache_calls_default": {"A": 2, "B": 3},
+    "window_A_clear_counts": {
+      "O1": {"pre_chunk": 1, "post_chunk": 1, "total": 2},
+      "O2": {"pre_chunk": 0, "post_chunk": 1, "total": 1},
+      "O3": {"pre_chunk": 0, "post_chunk": 0, "total": 0}
+    },
+    "progress_callback_calls": {"A": 0, "B": 3},
+    "stream_context_entries": {"A": 1, "B": 3},
+    "generator_drains": {"A": 0, "B": 1},
+    "logits_processor_calls": {"A": 0, "B": 0},
+    "logprob_normalization_sampler_squeeze": {"A": 1, "B": 2}
+  },
+  "b_only_steps": [
+    "Extra decode _step(y) and its model call at installed-generate.py:482-483",
+    "Extra decode async eval at installed-generate.py:483",
+    "Extra decode logprob normalization, sampler, squeeze, and quantize hook at installed-generate.py:426-430",
+    "Post-yield allocator clear at installed-generate.py:490-491",
+    "Progress callback calls at installed-generate.py:437,467,486",
+    "Generator drain and list-comprehension teardown at harness-run.py:257 and installed-generate.py:489-493",
+    "Additional _step stream context and quantize hook calls at installed-generate.py:407,426"
+  ],
+  "line_reference_correction": "The exact banked r70_probe.py has the pre-rep clear at line 246 and the line-324 clear on the dry-run return path. The timed wall starts at line 330. The source inventory uses the actual lines in the preserved driver.",
+  "r40o_cloudy_arithmetic": {
+    "tag": "R40O-CLEARS",
+    "O1_mean_ms": 118.76007891260087,
+    "O2_mean_ms": 112.56877542473376,
+    "O3_mean_ms": 105.43718154076487,
+    "O1_minus_O3_ms": 13.322897371836,
+    "window_A_two_session_range_ms": [118.76007891260087, 122.03767651226372],
+    "cross_session_drift_ms": 3.27759759966285,
+    "observed_B_minus_A_ms": 17.00545335188507,
+    "extra_token_term_ms": 6.561483140103519,
+    "work_with_clearing_offset_ms": 30.32835072372107,
+    "unpriced_after_token_and_clearing_offset_ms": 23.766867583617551,
+    "O2_and_O3_labels": ["INSTRUMENT_CONFIGURATION_NOT_PRODUCT_STATE", "INSTRUMENT_CONFIGURATION_NOT_PRODUCT_STATE"],
+    "stop_clause": "No further card spend on the residual until the operator settles which window grades the work; no fourth variant."
+  },
+  "prediction": {
+    "text": "Suppressing only the post-chunk mx.clear_cache() in window A moves its median by 7.1316 ms.",
+    "Y_ms": 7.13159388396889,
+    "basis": "R40O-CLEARS O2-minus-O3 arithmetic delta; O2 and O3 are instrument configurations, not product states.",
+    "tolerance_ms": 3,
+    "fall_through": "A paired median shift outside the tolerance falsifies the prediction; any churn or pin move makes the arm VOID.",
+    "card_status": "NOT_RELEASED"
+  }
+}
