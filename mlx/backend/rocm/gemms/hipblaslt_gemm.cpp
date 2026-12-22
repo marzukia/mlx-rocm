@@ -199,6 +199,7 @@ static hipblasStatus_t matmul_with_requested_split(
   const int split_k = requested_split_k();
   const char* split_env = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
   static std::atomic<bool> fallback_printed{false};
+  static std::atomic<bool> watchdog_started{false};
   auto print_launch = [&](const char* path, hipblasStatus_t status) {
     char ah[33] = "null";
     if (algo != nullptr)
@@ -210,7 +211,7 @@ static hipblasStatus_t matmul_with_requested_split(
                  (int)status, ah, workspace_required, workspace_size, M, N, K);
   };
   auto start_watchdog = [&]() -> std::shared_ptr<std::atomic<bool>> {
-    if (split_k <= 0 || K != 8192)
+    if (split_k <= 0 || K != 8192 || watchdog_started.exchange(true))
       return nullptr;
     auto done = std::make_shared<std::atomic<bool>>(false);
     std::string env_copy = split_env != nullptr ? split_env : "unset";
@@ -276,6 +277,30 @@ static hipblasStatus_t matmul_with_requested_split(
     hipblasStatus_t status = gemm.initialize(*algo, tuning, split_workspace, true, stream);
     if (status == HIPBLAS_STATUS_SUCCESS)
       status = gemm.run(stream);
+    bool completion_timeout = false;
+    if (status == HIPBLAS_STATUS_SUCCESS && split_k > 0 && K == 8192) {
+      hipEvent_t completion = nullptr;
+      if (hipEventCreate(&completion) == hipSuccess) {
+        hipError_t event_status = hipEventRecord(completion, stream);
+        if (event_status == hipSuccess) {
+          auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+          while (std::chrono::steady_clock::now() < deadline) {
+            event_status = hipEventQuery(completion);
+            if (event_status == hipSuccess)
+              break;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+          }
+          completion_timeout = event_status != hipSuccess;
+        }
+        hipEventDestroy(completion);
+      }
+    }
+    if (completion_timeout) {
+      if (call_done)
+        call_done->store(true);
+      print_launch("timeout", status);
+      return status;
+    }
     if (call_done)
       call_done->store(true);
     print_launch("extension", status);
