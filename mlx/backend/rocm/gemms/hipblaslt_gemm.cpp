@@ -188,12 +188,13 @@ static hipblasStatus_t matmul_with_requested_split(
     hipblasLtHandle_t handle, int device_id, hipblasLtMatmulDesc_t desc,
     const float* alpha, const void* a_ptr, hipblasLtMatrixLayout_t layout_a,
     const void* b_ptr, hipblasLtMatrixLayout_t layout_b, const float* beta,
-    void* c_ptr, hipblasLtMatrixLayout_t layout_c, hipblasLtMatrixLayout_t layout_d,
-    const hipblasLtMatmulAlgo_t* algo, void* workspace, size_t workspace_size,
+    void* c_ptr, hipblasLtMatrixLayout_t layout_c, void* d_ptr,
+    hipblasLtMatrixLayout_t layout_d, const hipblasLtMatmulAlgo_t* algo,
+    void* workspace, size_t workspace_size,
     hipStream_t stream) {
   auto fallback = [&]() -> hipblasStatus_t {
     return hipblasLtMatmul(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
-                           beta, c_ptr, layout_c, c_ptr, layout_d, algo, workspace,
+                           beta, c_ptr, layout_c, d_ptr, layout_d, algo, workspace,
                            workspace_size, stream);
   };
   const int split_k = requested_split_k();
@@ -209,7 +210,7 @@ static hipblasStatus_t matmul_with_requested_split(
   }
   try {
     hipblaslt_ext::Gemm gemm(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
-                             beta, c_ptr, layout_c, c_ptr, layout_d);
+                             beta, c_ptr, layout_c, d_ptr, layout_d);
     gemm.setMaxWorkspaceBytes(kMaxWorkspaceBytes);
     hipblaslt_ext::GemmTuning tuning;
     tuning.setSplitK(static_cast<uint16_t>(split_k));
