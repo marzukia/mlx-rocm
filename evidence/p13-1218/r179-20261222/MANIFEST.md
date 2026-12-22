@@ -14,6 +14,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `ORDER.md`
 - `PROVENANCE.md`
 - `RULING-4256.md`
+- `RUN-TIMES.csv`
 - `SESSION-START.txt`
 - `WHEEL-STAMPS.csv`
 - `analysis.json`
@@ -69,6 +70,7 @@ MD5SUMS covers every file except MD5SUMS itself. FILE-COUNT.txt records total an
 - `scripts/r179_package.py`
 - `scripts/r179_probe.py`
 - `scripts/r179_scrub.py`
+- `scripts/r179_stop.py`
 - `scrub-manifest.json`
 - `terminal.md`
 - `traces/session1-off/<HOST>/2571709_agent_info.csv`
