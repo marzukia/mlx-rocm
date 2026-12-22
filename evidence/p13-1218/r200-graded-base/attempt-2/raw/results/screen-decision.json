@@ -1,0 +1,141 @@
+{
+  "accuracy_pass": true,
+  "card_allowed": false,
+  "delta_board": {
+    "above_8_steps": 0,
+    "array_description": "one output step across 200064 vocabulary slots; never per-position",
+    "candidate_argmax": 976,
+    "changed_elements": 0,
+    "containment_and_ratio_are_reported_evidence": true,
+    "control_argmax": 976,
+    "gate_pass": true,
+    "hard_gate": "winner_unchanged+zero_above8+mean_worst_tolerance",
+    "magnitude_ratio_p5": 1.0,
+    "magnitude_ratio_p95": 1.0,
+    "magnitude_ratio_spread": 1.0,
+    "mean_bfloat16_steps": 0.0,
+    "median_rank_zero_based": 31.5,
+    "random_rank_baseline": 100031.5,
+    "rank_convention": "zero-based ranks; random baseline is the median of 0..N-1",
+    "sign_flips": 0,
+    "top64_count": 64,
+    "top64_inside": 64,
+    "total_elements": 200064,
+    "winner_unchanged": true,
+    "worst_bfloat16_steps": 0.0,
+    "worst_rank_zero_based": 63
+  },
+  "probe_readout": {
+    "01-control": {
+      "count": 218,
+      "mismatch_strings": [
+        "M,a_ndim,c_ndim",
+        "a_ndim,c_ndim"
+      ],
+      "target_count": 32,
+      "target_examples": [
+        "[chunked-probe] call=753 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=0 mismatch=a_ndim,c_ndim",
+        "[chunked-probe] call=757 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=0 mismatch=a_ndim,c_ndim"
+      ]
+    },
+    "02-chunked": {
+      "count": 218,
+      "mismatch_strings": [
+        "M,a_ndim,c_ndim",
+        "a_ndim,c_ndim"
+      ],
+      "target_count": 32,
+      "target_examples": [
+        "[chunked-probe] call=753 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=1 mismatch=a_ndim,c_ndim",
+        "[chunked-probe] call=757 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=1 mismatch=a_ndim,c_ndim"
+      ]
+    }
+  },
+  "reconciliation": false,
+  "reconciliation_detail": {
+    "baseline_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "baseline_stream_sha": "adc48af7fc0a03dc",
+    "control_logits_sha256": "fa9481807e1b8f01502dd875cc315c7dffeb4a11b4226c46d9aacb1017494089",
+    "control_stream_sha": "adc48af7fc0a03dc",
+    "expected_tokens": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "job_form": "identity_run_gen_tokens_1",
+    "match": false
+  },
+  "route_evidence": "[chunked-reduction-reject] call=0 field=M expected=978 observed=977",
+  "route_proof": "FAIL",
+  "screen": {
+    "01-control": {
+      "cold_excluded_median_ms": 144.0741605,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "job_form": "identity_run_gen_tokens_1",
+      "logits_checksum_match": false,
+      "median_ms": 145.830196,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "token_stream_match": true,
+      "walls_ms": [
+        787.141965,
+        139.049054,
+        142.318125,
+        145.830196,
+        147.331953
+      ]
+    },
+    "02-chunked": {
+      "cold_excluded_median_ms": 265.431485,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "job_form": "identity_run_gen_tokens_1",
+      "logits_checksum_match": false,
+      "median_ms": 376.258091,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "token_stream_match": true,
+      "walls_ms": [
+        768.187535,
+        138.667899,
+        154.604879,
+        420.785619,
+        376.258091
+      ]
+    }
+  },
+  "status": "ROUTE_PROOF_FAIL",
+  "trace_counts": {
+    "chunk": 0,
+    "fire": 0,
+    "probe": 218,
+    "reject": 878
+  },
+  "words_match": true
+}
