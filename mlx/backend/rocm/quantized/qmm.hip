@@ -1640,6 +1640,17 @@ static bool try_chunked_reduction(
   enc.set_input_array(a);
   enc.set_input_array(b);
   enc.set_output_array(c);
+  constexpr int64_t reserved_partial_bytes = 4LL * 978 * 3072 * static_cast<int64_t>(sizeof(hip_bfloat16));
+  const int64_t required_partial_bytes = 4LL * M * N * static_cast<int64_t>(sizeof(hip_bfloat16));
+  if (required_partial_bytes > reserved_partial_bytes) {
+    return reject("partial_capacity", reserved_partial_bytes, required_partial_bytes);
+  }
+  static std::atomic<bool> capacity_printed{false};
+  if (trace && !capacity_printed.exchange(true)) {
+    std::fprintf(stderr,
+                 "[chunked-reduction-capacity] reserved_rows=978 reserved_bytes=%lld required_bytes=%lld\n",
+                 static_cast<long long>(reserved_partial_bytes), static_cast<long long>(required_partial_bytes));
+  }
   static array partial({4 * 978 * 3072}, dtype, nullptr, {});
   static std::once_flag partial_once;
   std::call_once(partial_once, [&] {
