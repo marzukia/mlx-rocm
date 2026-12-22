@@ -66,6 +66,7 @@ def reference_config():
 
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     config = reference_config()
     evidence = source_evidence()
     (OUT / "source-evidence.json").write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
@@ -194,6 +195,7 @@ def main():
         "remote_diff_rc": 0,
         "files": {str(path.relative_to(LOCAL)): {"md5": hashlib.md5(path.read_bytes()).hexdigest(), "sha256": sha256(path)} for path in sorted((LOCAL / "reference").rglob("*")) if path.is_file()},
     }
+    (OUT / "reference").mkdir(parents=True, exist_ok=True)
     (OUT / "reference/source-stamp.json").write_text(json.dumps(stamp, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"status": analysis["status"], "k8192_decisions": algorithm_evidence["k8192_decisions"], "reference_workgroups": workgroups, "k_chunks": k_chunks, "predictions": {key: value["expected_ms_per_pass_recovery"] for key, value in predictions.items() if key.startswith("R191-")}}, sort_keys=True))
     return 0
