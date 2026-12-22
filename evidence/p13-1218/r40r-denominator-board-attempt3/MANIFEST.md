@@ -272,6 +272,7 @@ b3a4605828fa08b6d4138a0468caf624  raw/restored-B-qwen35-4b-r2/results/gates.json
 cf9484e73904b900bac1999f8f54288b  report.html
 5461e7fce532dd03deeaea6e1e5b4e16  results/run-plan.json
 ec79c30b35adde210ba9809092063f63  results/session.env
+3e85bbdfe8c9df555c619f8b227c3560  ruling.md
 cae31023519db3aa26ae732f507fdaf5  scripts/expected_pins.json
 a000331642195c939c6a850417ff4fb9  scripts/prompt_override_runner.py
 827fc065c4d507d7549af16a45b98846  scripts/r115_probe.py
