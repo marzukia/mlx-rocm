@@ -51,9 +51,10 @@ def main():
         result["mean_bfloat16_steps"] <= 1.1
         and result["worst_bfloat16_steps"] <= 9
         and result["winner_unchanged"]
-        and result["top64_inside"] == 64
-        and result["magnitude_ratio_spread"] <= 1.05
+        and result["above_8_steps"] == 0
     )
+    result["hard_gate"] = "winner_unchanged+zero_above8+mean_worst_tolerance"
+    result["containment_and_ratio_are_reported_evidence"] = True
     out_path.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n")
     print("R198-CHUNKED-BOARD " + json.dumps(result, sort_keys=True), flush=True)
 

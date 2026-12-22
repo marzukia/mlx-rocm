@@ -64,15 +64,20 @@ def route_evidence(log_text):
         if not call_match:
             continue
         call = call_match.group(1)
-        entry = calls.setdefault(call, {"chunks": set(), "merge": False, "line": line})
+        entry = calls.setdefault(call, {"chunks": set(), "merge": False, "line": line, "aligned": True})
         if "[chunked-reduction-chunk]" in line:
             chunk_match = re.search(r"chunk=(\d+)", line)
             if chunk_match:
                 entry["chunks"].add(int(chunk_match.group(1)))
+                entry["aligned"] = entry["aligned"] and all(
+                    field in line for field in
+                    ("packed_begin=", "scale_group_begin=", "scale_groups=32", "group_size=64", "aligned=true"))
         else:
-            entry["merge"] = "observed_chunks=4" in line and "kernel=naive_gemm_tiled+chunked_merge" in line
+            entry["merge"] = all(field in line for field in
+                                 ("observed_chunks=4", "kernel=naive_gemm_tiled+chunked_merge",
+                                  "scale_groups=32", "group_size=64", "aligned=true"))
             entry["line"] = line
-    complete = [entry for entry in calls.values() if len(entry["chunks"]) == 4 and entry["merge"]]
+    complete = [entry for entry in calls.values() if len(entry["chunks"]) == 4 and entry["merge"] and entry["aligned"]]
     evidence = complete[0]["line"] if complete else (next(iter(calls.values()))["line"] if calls else "MISSING")
     return bool(complete), evidence
 

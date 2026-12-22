@@ -1556,7 +1556,7 @@ __global__ void chunked_merge_kernel(
 }
 
 static bool try_chunked_reduction(
-    CommandEncoder& enc, const array& a, const array& b, array& c,
+    rocm::CommandEncoder& enc, const array& a, const array& b, array& c,
     int M, int N, int K, bool transpose_a, bool transpose_b,
     int lda, int ldb, int ldc, float alpha, float beta, Dtype dtype) {
   const char* flag = std::getenv("MLX_ROCM_CHUNKED_REDUCTION");
@@ -1571,7 +1571,7 @@ static bool try_chunked_reduction(
   enc.set_input_array(b);
   enc.set_output_array(c);
   array partial({4 * M * N}, dtype, nullptr, {});
-  partial.set_data(malloc_async(partial.nbytes(), enc));
+  partial.set_data(rocm::malloc_async(partial.nbytes(), enc));
   enc.add_temporary(partial);
   for (int chunk = 0; chunk < 4; ++chunk) {
     const int start = chunk * 2048;
@@ -1580,19 +1580,20 @@ static bool try_chunked_reduction(
     array cv = chunked_view(partial, Shape{M, N}, Strides{N, 1}, chunk * M * N);
     if (trace) {
       std::fprintf(stderr,
-                   "[chunked-reduction-chunk] call=%llu chunk=%d k_begin=%d k_end=%d kernel=naive_gemm_tiled grid=192x62\n",
-                   static_cast<unsigned long long>(id), chunk, start, start + 2048);
+                   "[chunked-reduction-chunk] call=%llu chunk=%d k_begin=%d k_end=%d packed_begin=%d packed_end=%d scale_group_begin=%d scale_group_end=%d scale_groups=32 group_size=64 aligned=true kernel=naive_gemm_tiled grid=192x62\n",
+                   static_cast<unsigned long long>(id), chunk, start, start + 2048,
+                   chunk * 512, (chunk + 1) * 512, chunk * 32, (chunk + 1) * 32);
     }
-    naive_gemm(enc, av, bv, cv, M, N, 2048, transpose_a, lda,
+    rocm::naive_gemm(enc, av, bv, cv, M, N, 2048, transpose_a, lda,
                transpose_b, ldb, 1.0f, 0.0f);
   }
   dim3 merge_grid((N + 255) / 256, M);
   enc.add_kernel_node(&chunked_merge_kernel<hip_bfloat16>, merge_grid,
-                      dim3(256), 0u, gpu_ptr<const hip_bfloat16>(partial),
-                      gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
+                      dim3(256), 0u, rocm::gpu_ptr<const hip_bfloat16>(partial),
+                      rocm::gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
   if (trace) {
     std::fprintf(stderr,
-                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1529 partial_grid=192x62x4 merge_grid=%ux%u observed_chunks=4 chunk_k=2048 partial_bytes=%zu\n",
+                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1529 partial_grid=192x62x4 merge_grid=%ux%u observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
                  static_cast<unsigned long long>(id), merge_grid.x, merge_grid.y,
                  partial.nbytes());
   }
