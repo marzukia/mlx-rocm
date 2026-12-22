@@ -1,0 +1,71 @@
+R40AC-BASE-PRESENCE PASS {"candidate_head": "c5aa8a21c106d0f5dbd29d1a42571bfd5a40037a", "fa_profile": "OFF", "family_ceiling_not_arm_target": true, "parent_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674", "presence_counts": {"Q_CHUNKS": 0, "RETILE_LAYOUT": 0, "register_score": 0}, "product_diff": ["mlx/backend/rocm/flash_attention_wmma.hip"], "qmm_matches_pr": true, "register_score_count": 0, "scope_label": "ONE_INSTANCE_FRAGMENT_INSTRUCTION_FORM_SCORE_MULTIPLY", "status": "PASS", "tmpdir": "/var/tmp", "tmpdir_root_filesystem": true}
+R40AC-START iso=2026-12-22T01:06:32Z cap_s=420 candidate=c5aa8a21c106d0f5dbd29d1a42571bfd5a40037a pr=ff7bb2589018cc079e375d65d5d44e89dc19fffc
+R40AC-INSTALLED-LIB-MD5 path=<HOME>/r40ac-target/mlx/lib/libmlx.so md5=MISSING source=file
+R40AC-CONFIGURE-START remaining_s=420
+R40AC-BUILD-START remaining_s=411
+R40AC-BUILD-GATES PASS rc=0 md5=657365dd528845f6eb01d09a55aeff2b symbols=45634
+R40AC-BUILD-GATES PASS {"build_rc": 0, "candidate_wheel_md5": "657365dd528845f6eb01d09a55aeff2b", "cmake_configure_line": "-- Build files have been written to: <HOME>/r40ac-build/temp.linux-x86_64-cpython-314/mlx.core", "parent_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "rocm_enabled_assertion": "-- ROCm backend using HIP architectures: gfx1201", "rocm_symbol_count": 45634, "source_head": "c5aa8a21c106d0f5dbd29d1a42571bfd5a40037a", "status": "PASS", "tmpdir": "/var/tmp", "tmpdir_root_filesystem": true}
+R40AC-CENSUS-FIRST {"arm": "board", "kernel_attributes": ["KERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error"], "occupancy": ["OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error", "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"]}
+R40AC-CENSUS-FIRST {"arm": "candidate-off", "kernel_attributes": ["KERNEL_ATTRIBUTES num_regs=109 shared_size_bytes=0 local_size_bytes=416 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error"], "occupancy": ["OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error", "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"]}
+R40AC-CENSUS-FIRST {"arm": "candidate-on", "kernel_attributes": ["KERNEL_ATTRIBUTES num_regs=109 shared_size_bytes=0 local_size_bytes=416 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error"], "occupancy": ["OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error", "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"]}
+R40AC-OCCUPANCY-CENSUS-FIRST PASS {"dynamic_smem_limit_bytes": 32768, "transition": "2->2"}
+R40AC-BITWISE-ROUTE-GATE {"all_input_digests_match": true, "analysis": "<HOME>/r40ac-session/sweep/analysis.json", "bad_case_proven": true, "bitwise_fail": 0, "bitwise_pass": 11, "board_bad_case_proven": true, "board_inert_flag": true, "board_layout_lines": ["[wmma-layout] dynamic_smem=16384 local_shared_bytes=16384 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0"], "board_route_marker": false, "candidate_route_marker": true, "cases": 11, "env_capability": {"board": {"actual_mlx_rocm_vars": {"MLX_ROCM_FRAGMENT_INSTRUCTION": "1"}, "capability_source": "wheel_binary_flag_presence", "expected_mlx_rocm_vars": {}, "inert_flag": true, "wheel_reads_flag": false}, "candidate": {"actual_mlx_rocm_vars": {"MLX_ROCM_FRAGMENT_INSTRUCTION": "1"}, "capability_source": "wheel_binary_flag_presence", "expected_mlx_rocm_vars": {"MLX_ROCM_FRAGMENT_INSTRUCTION": "1"}, "inert_flag": false, "wheel_reads_flag": true}}, "mechanism_proof_pass": true, "same_wheel": false, "status": "PASS"}
+R40AC-EXCEPTION RuntimeError: signal 15
+Traceback (most recent call last):
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 824, in <module>
+    rc = main()
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 814, in main
+    run_walls()
+    ~~~~~~~~~^^
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 720, in run_walls
+    rc = run_arm(f'{round_name}-{name}', repo, target, wheel, route)
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 504, in run_arm
+    rc = run_process_with_capability([PY, PROBE, 'phi4-mini', MODEL, raw, 'unprofiled'], env, root / 'phi4-mini.log', repo, left, header, env_record['capability_derived_expected'], env_record['inert_flag'])
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 228, in run_process_with_capability
+    proc = subprocess.run(['timeout', str(timeout_s)] + [str(value) for value in command], cwd=str(cwd), env=env, stdout=handle, stderr=subprocess.STDOUT, timeout=timeout_s + 5, check=False)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2179, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1279, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2078, in _wait
+    time.sleep(delay)
+    ~~~~~~~~~~^^^^^^^
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 820, in <lambda>
+    signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f'signal {signum}')))
+                                                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/r40ac-tools/r40ac_driver.py", line 820, in <genexpr>
+    signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f'signal {signum}')))
+RuntimeError: signal 15
+
+R40AC-EXCEPTION-LAST-FRAME File "<HOME>/r40ac-tools/r40ac_driver.py", line 820, in <genexpr>
+R40AC-SESSION-DONE iso=2026-12-22T01:09:49Z elapsed_s=197 rc=1 failed=1 cap_stopped=0
+R40AC-BASE-PRESENCE PASS {"candidate_head": "c5aa8a21c106d0f5dbd29d1a42571bfd5a40037a", "fa_profile": "OFF", "family_ceiling_not_arm_target": true, "parent_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc", "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674", "presence_counts": {"Q_CHUNKS": 0, "RETILE_LAYOUT": 0, "register_score": 0}, "product_diff": ["mlx/backend/rocm/flash_attention_wmma.hip"], "qmm_matches_pr": true, "register_score_count": 0, "scope_label": "ONE_INSTANCE_FRAGMENT_INSTRUCTION_FORM_SCORE_MULTIPLY", "status": "PASS", "tmpdir": "/var/tmp", "tmpdir_root_filesystem": true}
+R40AC-CONTINUATION-START iso=2026-12-22T01:14:02Z cap_s=420 wheel=657365dd528845f6eb01d09a55aeff2b build_skipped=true bitwise_reused=11/11
+R40AC-ARM-RESULT {"arm": "r1-board", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.3396491277963, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r1-board rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r1-candidate-off", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.88424093462527, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r1-candidate-off rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r1-candidate-on", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.73075494728982, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r1-candidate-on rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r2-candidate-on", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 151.02208615280688, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r2-candidate-on rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r2-candidate-off", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 151.03137493133545, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r2-candidate-off rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r2-board", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 151.65367093868554, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r2-board rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ANALYSIS {"band_gate_pass": false, "default_route_assessment": "UNRESOLVED_WITHIN_BOARD_BAND", "default_route_delta_ms_context": -0.038852100260555744, "instrument_finding": false, "primary_gain_ms": -0.4186126170679927, "status": "R40AC_UNDER_12"}
+R40AC-EXTRA-PAIR START reason=UNRESOLVED_WITHIN_3X_BAND no_second_build=true
+R40AC-ARM-RESULT {"arm": "r3-candidate-on", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 149.96004500426352, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r3-candidate-on rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ARM-RESULT {"arm": "r3-candidate-off", "complete": true, "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4", "median_ms": 150.9400198701769, "output_gate_pass": true, "rc": 0, "steady_n": 9, "stream_sha": "adc48af7fc0a03dc", "valid": true}
+R40AC-ARM-DONE arm=r3-candidate-off rc=0 output_gate_fail=False route_proof=PASS
+R40AC-ANALYSIS {"band_gate_pass": false, "default_route_assessment": "UNRESOLVED_WITHIN_BOARD_BAND", "default_route_delta_ms_context": -0.038852100260555744, "instrument_finding": false, "primary_gain_ms": 0.009288778528571129, "status": "R40AC_UNDER_12"}
+R40AC-SESSION-DONE iso=2026-12-22T01:14:51Z elapsed_s=49 rc=0 failed=0 cap_stopped=0
