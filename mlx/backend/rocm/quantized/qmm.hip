@@ -1663,15 +1663,19 @@ static bool try_chunked_reduction(
                transpose_b, ldb, 1.0f, 0.0f);
   }
   dim3 merge_grid((N + 255) / 256, M);
+  const hip_bfloat16* partial_ptr = gpu_ptr<const hip_bfloat16>(partial);
+  hip_bfloat16* merge_dest_ptr = gpu_ptr<hip_bfloat16>(c);
+  void* c_ptr = gpu_ptr<void>(c);
   enc.add_kernel_node(&chunked_merge_kernel<hip_bfloat16>, merge_grid,
-                      dim3(256), 0u, gpu_ptr<const hip_bfloat16>(partial),
-                      gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
+                      dim3(256), 0u, partial_ptr, merge_dest_ptr, M, N, alpha, beta);
   if (trace) {
     std::fprintf(stderr,
-                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=%ux%ux4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
+                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=%ux%ux4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu c_ptr=%p partial_ptr=%p merge_dest_ptr=%p merge_eq_c=%d\n",
                  static_cast<unsigned long long>(id), static_cast<unsigned>((N + 15) / 16),
                  static_cast<unsigned>((M + 15) / 16), merge_grid.x, merge_grid.y,
-                 static_cast<size_t>(merge_grid.x) * merge_grid.y, partial.nbytes(), partial.nbytes());
+                 static_cast<size_t>(merge_grid.x) * merge_grid.y, partial.nbytes(), partial.nbytes(),
+                 c_ptr, static_cast<const void*>(partial_ptr), static_cast<void*>(merge_dest_ptr),
+                 merge_dest_ptr == c_ptr);
   }
   return true;
 }
