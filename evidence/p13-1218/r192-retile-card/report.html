@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R192 retile card</title></head><body>
+<h1>R192 retile card</h1>
+<p>STATUS=NUMERICAL_DEFECT and ROUTE_NOT_TAKEN. Decode is frozen. No rebuild, PR, merge, board relabel, or vLLM change was made.</p>
+<p>All four ordered arms completed in 18.009 seconds on wheel a88cdbbf. Both profiled arms have 100% coverage: 124 of 124 expected steady main rows, with 94 remainder rows disclosed.</p>
+<p>Route proof fails the ordered gate. Control has 384 workgroups. Retile prints grid_workgroups=744 and the trace unit rule also gives 744, not the required 768. Retile dynamic_smem is 18944 bytes and blocks_per_CU is 3.</p>
+<p>Raw main-kernel sums are 34.26020025 ms/pass for control and 49.42991075 ms/pass for retile. No speed sentence is made; Cloudy computes any speed statement.</p>
+<p>Read (c) fires as an instrument finding: the flag reached the prompt path but did not produce the ordered workgroup count. Read (d) fires as a numerical defect. Token streams match, but logits checksums do not.</p>
+<p>Profiled logits differ in 200062 of 200064 elements, with maximum absolute delta 0.6694698334 and mean absolute delta 0.08178083564. Unprofiled logits differ in 200063 elements, with maximum absolute delta 0.3186511993 and mean absolute delta 0.04931223341.</p>
+<p>Reads (a) and (b) are not evaluated because the route is not taken. Read (c) is FIRED_INSTRUMENT_FINDING and read (d) is FIRED_NUMERICAL_DEFECT. The primary route remains PENDING_CLOUDY.</p>
+<p>Raw results, traces, logs, numerical deltas, source citations, and package digests are preserved in this bank. Fresh-clone proof is recorded separately.</p>
+</body></html>
