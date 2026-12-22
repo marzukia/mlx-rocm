@@ -9,7 +9,7 @@ from pathlib import Path
 
 OPERATOR = "andr" + "yo"
 HOST = "marz" + "uki"
-DOMAIN = "junkyard" + ".sh"
+DOMAIN = "junk" + "yard\\.sh"
 EMAIL_DOMAIN = "ag" + ".mrzk" + ".io"
 
 
