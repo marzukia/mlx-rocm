@@ -22,3 +22,4 @@ R206_DUMP_1=start_iso=2026-12-22T22:22:49Z; done_iso=2026-12-22T22:22:56Z; elaps
 R206_REPAIR_1=start_iso=2026-12-22T22:23:33Z; done_iso=2026-12-22T22:23:39Z; elapsed_s=6; rc=2; dump_lines=6; rep_stamps=0,1; error=HBM_full_after_cache_reclaim; evidence=r206/repair/.
 R206_ONE_REP_1=start_iso=2026-12-22T22:23:51Z; done_iso=2026-12-22T22:23:56Z; elapsed_s=5; rc=0; complete=true; dump_lines=6; rep_stamp=0; output_gate_error=HBM_full_after_cache_reclaim; evidence=r206/one/.
 R206_CAPTURE_1=start_iso=2026-12-22T22:24:12Z; done_iso=2026-12-22T22:24:16Z; elapsed_s=4; rc=0; complete=true; output_gate=FAIL; accuracy_gate=FAIL; card_runs=0; evidence=r206/capture/.
+R207_ONE_REP_1=start_iso=2026-12-22T22:26:36Z; done_iso=2026-12-22T22:26:41Z; elapsed_s=5; rc=0; complete=true; dump_lines=6; rep_stamp=0; pin=UNSET; wheel_md5=c5ec1e884b7e5abd14424c99960949b3; output_gate_error=HBM_full_after_cache_reclaim; card_runs=0; speed_figure=NOT_REPORTED; evidence=r207/.
