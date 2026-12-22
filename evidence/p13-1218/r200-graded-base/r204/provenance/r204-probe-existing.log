@@ -1,0 +1,198 @@
+running build_ext
+-- Building MLX for x86_64 processor on Linux
+-- Setting CMAKE_HIP_ARCHITECTURES to: gfx1201
+-- Found HIP compiler: /usr/bin/hipcc
+-- Accelerate not found, using default backend.
+-- Lapack lib /usr/lib/x86_64-linux-gnu/libopenblas.so-lm-ldl
+-- Lapack include /usr/include
+-- Blas lib /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Blas include /usr/include/x86_64-linux-gnu
+-- Downloading json
+-- Using the multi-header code from /var/tmp/r203-full-build/mlx.core/_deps/json-src/include/
+-- Downloading gguflib
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- hip::amdhip64 is SHARED_LIBRARY
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- ROCm backend using HIP architectures: gfx1201
+-- ROCm WMMA support: ON
+-- HIP include flags: -I/var/tmp/r200-lane;-I/usr/include;-I/usr/include/c++/15;-I/usr/include/x86_64-linux-gnu/c++/15;-I/usr/include/c++/15/backward;-I/usr/include/x86_64-linux-gnu;-I/usr/include;-I/usr/include;-I/usr/include/;-I/usr/include;-I/usr/include;-I/usr/include;-I/usr/include/hiprand;-I/usr/include;-I/opt/rocm-7.2.0/include
+-- MLX ROCm: RDNA4 (wave32) — MLX_HOST_WARP_SIZE=32 (override with -DMLX_HOST_WARP_SIZE= if needed)
+-- ROCm libraries: rocblas=/usr/lib/x86_64-linux-gnu/librocblas.so.5.6, hiprand=/usr/lib/x86_64-linux-gnu/libhiprand.so.1.1, amdhip64=/usr/lib/x86_64-linux-gnu/libamdhip64.so, hiprtc=/usr/lib/x86_64-linux-gnu/libhiprtc.so, hipblaslt=/usr/lib/x86_64-linux-gnu/libhipblaslt.so
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- Building Python bindings.
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /var/tmp/r203-full-build/mlx.core
+[  1%] Building CXX object mlx/CMakeFiles/mlx_version.dir/version.cpp.o
+[  1%] Built target cpu_compiled_preamble
+[  1%] Compiling HIP source /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip
+[  2%] Built target gguflib
+[  9%] Built target nanobind-static
+[  9%] Built target mlx_version
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:17:10: warning: 'atomic_store<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:181:5: note: 'atomic_store<std::basic_string<char>>' has been explicitly marked deprecated here
+  181 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:21:21: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:28:26: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:39:21: warning: 'atomic_exchange<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:223:5: note: 'atomic_exchange<std::basic_string<char>>' has been explicitly marked deprecated here
+  223 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+4 warnings generated when compiling for gfx1201.
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:17:10: warning: 'atomic_store<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:181:5: note: 'atomic_store<std::basic_string<char>>' has been explicitly marked deprecated here
+  181 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:21:21: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:28:26: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r200-lane/mlx/backend/rocm/quantized/qmm.hip:3:
+In file included from /var/tmp/r200-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r200-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r200-lane/mlx/array.h:14:
+In file included from /var/tmp/r200-lane/mlx/event.h:8:
+/var/tmp/r200-lane/mlx/error.h:39:21: warning: 'atomic_exchange<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:223:5: note: 'atomic_exchange<std::basic_string<char>>' has been explicitly marked deprecated here
+  223 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+4 warnings generated when compiling for host.
+[  9%] Creating static library from HIP objects
+[ 32%] Built target mlx_rocm_kernels_lib
+[ 32%] Linking CXX shared library libmlx.so
+[ 87%] Built target mlx
+[ 87%] Linking CXX shared module /var/tmp/r200-lane/build/lib.linux-x86_64-cpython-314/mlx/core.cpython-314-x86_64-linux-gnu.so
+/var/tmp/r203-full-build/mlx.core/_deps/nanobind-src/include/nanobind/stl/string.h:18:20: warning: type ‘struct type_caster’ violates the C++ One Definition Rule [-Wodr]
+   18 | template <> struct type_caster<std::string> {
+      |                    ^
+/var/tmp/r203-full-build/mlx.core/_deps/nanobind-src/include/nanobind/nb_cast.h:549:8: note: a type with different bases is defined in another translation unit
+  549 | struct type_caster : type_caster_base<Type> { };
+      |        ^
+[100%] Built target core
+Install the project...
+-- Install configuration: "Release"
+copying build/lib.linux-x86_64-cpython-314/mlx/core.cpython-314-x86_64-linux-gnu.so -> python/mlx
+copying /var/tmp/r200-lane/build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXConfigVersion.cmake -> /var/tmp/r200-lane/python/mlx/share/cmake/MLX
+copying /var/tmp/r200-lane/build/lib.linux-x86_64-cpython-314/mlx/lib/libmlx.so -> /var/tmp/r200-lane/python/mlx/lib
+-- Install configuration: "Release"
+Secondary CUID not available: AMDCUID support not enabled.
