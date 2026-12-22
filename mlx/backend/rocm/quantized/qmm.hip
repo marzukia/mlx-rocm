@@ -4911,6 +4911,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       int grid_y = (n_tiles < persistent_y) ? n_tiles : persistent_y;
       if (grid_y < 1) grid_y = 1;
       dim3 tiled_grid(M, grid_y);
+      if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+        std::fprintf(stderr, "[qmm-path] TILED_KERNEL M=%d N=%d K=%d grid=(%d,%d)\n",
+                     M, N, K, tiled_grid.x, tiled_grid.y);
 
       #define LAUNCH_TILED(T, ScaleT, BITS_V, GS_V) \
         enc.add_kernel_node( \
