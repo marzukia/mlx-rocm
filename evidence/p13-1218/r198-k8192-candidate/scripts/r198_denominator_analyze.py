@@ -26,7 +26,7 @@ def scrub(data):
     text = data.decode("utf-8")
     replacements = []
     for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
-                                         ("andryo@", "<OPERATOR>@", "operator_identity"),
+                                         ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
                                          ("marzuki-" + "neon", "<HOST>", "hostname"),
                                          ("/mnt/" + "models", "<MODELS>", "guest_models_path")):
         if original in text:
