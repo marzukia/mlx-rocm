@@ -1526,6 +1526,128 @@ void dequant_fp8_gemm(
   });
 }
 
+static array chunked_view(
+    const array& src, Shape shape, Strides strides, int64_t offset) {
+  array out(shape, src.dtype(), nullptr, {});
+  out.set_data(src.buffer(), src.data_size(), strides, src.flags(), offset, [](auto) {});
+  return out;
+}
+
+static array chunked_k_view(const array& src, int axis, int start, int count) {
+  Shape shape = src.shape();
+  Strides strides = src.strides();
+  shape[axis] = count;
+  return chunked_view(src, shape, strides, src.offset() + start * strides[axis]);
+}
+
+template <typename T>
+__global__ void chunked_merge_kernel(
+    const T* __restrict__ partial, T* __restrict__ out, int M, int N,
+    float alpha, float beta) {
+  const int row = blockIdx.y;
+  const int col = blockIdx.x * blockDim.x + threadIdx.x;
+  if (row >= M || col >= N) return;
+  float sum = 0.0f;
+  for (int chunk = 0; chunk < 4; ++chunk) {
+    sum += static_cast<float>(partial[(chunk * M + row) * N + col]);
+  }
+  const float old = static_cast<float>(out[row * N + col]);
+  out[row * N + col] = static_cast<T>(alpha * sum + beta * old);
+}
+
+static bool try_chunked_reduction(
+    rocm::CommandEncoder& enc, const array& a, const array& b, array& c,
+    int M, int N, int K, bool transpose_a, bool transpose_b,
+    int lda, int ldb, int ldc, float alpha, float beta, Dtype dtype) {
+  const char* flag = std::getenv("MLX_ROCM_CHUNKED_REDUCTION");
+  const bool trace = std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr;
+  static std::atomic<uint64_t> call_id{0};
+  const uint64_t id = call_id.fetch_add(1);
+  if (K == 8192 && trace) {
+    char mismatch[256] = "none";
+    auto add_mismatch = [&](const char* field) {
+      if (std::strcmp(mismatch, "none") == 0) mismatch[0] = '\0';
+      if (mismatch[0] != '\0') std::strncat(mismatch, ",", sizeof(mismatch) - std::strlen(mismatch) - 1);
+      std::strncat(mismatch, field, sizeof(mismatch) - std::strlen(mismatch) - 1);
+    };
+    if (M != 978) add_mismatch("M");
+    if (N != 3072) add_mismatch("N");
+    if (K != 8192) add_mismatch("K");
+    if (dtype != bfloat16) add_mismatch("dtype");
+    if (transpose_a) add_mismatch("transpose_a");
+    if (!transpose_b) add_mismatch("transpose_b");
+    if (lda != K) add_mismatch("lda");
+    if (ldb != K) add_mismatch("ldb");
+    if (ldc != N) add_mismatch("ldc");
+    if (a.ndim() != 2) add_mismatch("a_ndim");
+    if (b.ndim() != 2) add_mismatch("b_ndim");
+    if (c.ndim() != 2) add_mismatch("c_ndim");
+    if (mismatch[0] == '\0') std::strcpy(mismatch, "none");
+    std::fprintf(stderr,
+                 "[chunked-probe] call=%llu M=%d N=%d K=%d dtype=%d transpose_a=%d transpose_b=%d lda=%d ldb=%d ldc=%d a_ndim=%zu b_ndim=%zu c_ndim=%zu alpha=%.9g beta=%.9g flag=%d mismatch=%s\n",
+                 static_cast<unsigned long long>(id), M, N, K, static_cast<int>(dtype.val()),
+                 transpose_a ? 1 : 0, transpose_b ? 1 : 0, lda, ldb, ldc,
+                 a.ndim(), b.ndim(), c.ndim(), alpha, beta,
+                 flag != nullptr && flag[0] == '1' && flag[1] == '\0' ? 1 : 0, mismatch);
+  }
+  if (flag == nullptr || flag[0] != '1' || flag[1] != '\0') return false;
+  auto reject = [&](const char* field, long long expected, long long observed) {
+    if (trace) {
+      std::fprintf(stderr,
+                   "[chunked-reduction-reject] call=%llu field=%s expected=%lld observed=%lld\n",
+                   static_cast<unsigned long long>(id), field, expected, observed);
+    }
+    return false;
+  };
+  if (M != 978) return reject("M", 978, M);
+  if (N != 3072) return reject("N", 3072, N);
+  if (K != 8192) return reject("K", 8192, K);
+  if (dtype != bfloat16) return reject("dtype", static_cast<long long>(bfloat16.val()), static_cast<long long>(dtype.val()));
+  if (transpose_a) return reject("transpose_a", 0, 1);
+  if (!transpose_b) return reject("transpose_b", 1, 0);
+  if (lda != K) return reject("lda", K, lda);
+  if (ldb != K) return reject("ldb", K, ldb);
+  if (ldc != N) return reject("ldc", N, ldc);
+  if (a.ndim() != 2) return reject("a_ndim", 2, static_cast<long long>(a.ndim()));
+  if (b.ndim() != 2) return reject("b_ndim", 2, static_cast<long long>(b.ndim()));
+  if (c.ndim() != 2) return reject("c_ndim", 2, static_cast<long long>(c.ndim()));
+  enc.set_input_array(a);
+  enc.set_input_array(b);
+  enc.set_output_array(c);
+  array partial({4 * M * N}, dtype, nullptr, {});
+  partial.set_data(rocm::malloc_async(partial.nbytes(), enc));
+  enc.add_temporary(partial);
+  for (int chunk = 0; chunk < 4; ++chunk) {
+    const int start = chunk * 2048;
+    array av = chunked_k_view(a, transpose_a ? 0 : 1, start, 2048);
+    array bv = chunked_k_view(b, transpose_b ? 1 : 0, start, 2048);
+    array cv = chunked_view(partial, Shape{M, N}, Strides{N, 1}, chunk * M * N);
+    if (trace) {
+      std::fprintf(stderr,
+                   "[chunked-reduction-chunk] call=%llu chunk=%d k_begin=%d k_end=%d packed_begin=%d packed_end=%d scale_group_begin=%d scale_group_end=%d scale_groups=32 group_size=64 aligned=true kernel=naive_gemm_tiled grid=%ux%u\n",
+                   static_cast<unsigned long long>(id), chunk, start, start + 2048,
+                   chunk * 512, (chunk + 1) * 512, chunk * 32, (chunk + 1) * 32,
+                   static_cast<unsigned>((N + 15) / 16), static_cast<unsigned>((M + 15) / 16));
+    }
+    rocm::naive_gemm(enc, av, bv, cv, M, N, 2048, transpose_a, lda,
+               transpose_b, ldb, 1.0f, 0.0f);
+  }
+  dim3 merge_grid((N + 255) / 256, M);
+  enc.add_kernel_node(&chunked_merge_kernel<hip_bfloat16>, merge_grid,
+                      dim3(256), 0u, gpu_ptr<const hip_bfloat16>(partial),
+                      gpu_ptr<hip_bfloat16>(c), M, N, alpha, beta);
+  if (trace) {
+    std::fprintf(stderr,
+                 "[chunked-reduction] call=%llu kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=%ux%ux4 merge_grid=%ux%u merge_workgroups=%zu merge_read_bytes=%zu partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=%zu\n",
+                 static_cast<unsigned long long>(id), static_cast<unsigned>((N + 15) / 16),
+                 static_cast<unsigned>((M + 15) / 16), merge_grid.x, merge_grid.y,
+                 static_cast<size_t>(merge_grid.x) * merge_grid.y, partial.nbytes(), partial.nbytes());
+  }
+  return true;
+}
+
+
+
 void dequant_rocblas_gemm(
     rocm::CommandEncoder& enc,
     bool transpose_a,
@@ -1542,6 +1664,8 @@ void dequant_rocblas_gemm(
     array& c,
     int ldc,
     Dtype dtype) {
+  if (try_chunked_reduction(enc, a, b, c, M, N, K, transpose_a, transpose_b,
+                            lda, ldb, ldc, alpha, beta, dtype)) return;
   const void* a_ptr = gpu_ptr<void>(a);
   const void* b_ptr = gpu_ptr<void>(b);
   void* c_ptr = gpu_ptr<void>(c);
