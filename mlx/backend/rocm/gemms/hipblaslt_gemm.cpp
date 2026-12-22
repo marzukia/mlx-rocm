@@ -674,6 +674,13 @@ void hipblaslt_gemm_impl(
     const void* bias_ptr = nullptr,
     int epilogue_i = 1 /* HIPBLASLT_EPILOGUE_DEFAULT */) {
   hipblasStatus_t status;
+  const char* split_env_at_entry = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
+  if (K == 8192 && split_env_at_entry != nullptr) {
+    std::fprintf(stderr,
+                 "[gemm-k-split] env=%s requested=%d path=gemm-enter status=-1 "
+                 "algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
+                 split_env_at_entry, requested_split_k(), M, N, K);
+  }
   if (std::getenv("MLX_ROCM_GEMM_IMPL_TRACE") != nullptr) {
     static std::set<std::string> seen;
     std::string kk = std::to_string(M) + "," + std::to_string(N) + "," +
@@ -1137,6 +1144,12 @@ void hipblaslt_gemm_impl(
   }
 
   if (!cache_hit) {
+    if (K == 8192 && std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT") != nullptr) {
+      std::fprintf(stderr,
+                   "[gemm-k-split] env=%s requested=%d path=before-heuristic "
+                   "status=-1 algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
+                   std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT"), requested_split_k(), M, N, K);
+    }
     status = hipblasLtMatmulAlgoGetHeuristic(
         handle,
         matmul_guard.desc,
