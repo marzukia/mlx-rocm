@@ -1,7 +1,8 @@
 # Evidence manifest; md5 checks are in MD5SUMS
 
+6736b898651dc37799de57f57c21ab7e  MACHINE-TIME.md
 ab6f48d3e596809c5df9b16e05d96ac3  analysis-terminal.md
-c9305063ae63306eaf9200cc30418cfb  analysis.json
+77f0e1919fddf4269a2e1032408f5965  analysis.json
 85095ace7bd5f64837fae6a174fb36a0  diff-hunk.txt
 e305fb3c1bad66a7c43d6f8c7b33d544  inventory.html
 ded1b6f829e5402131b165b64a890fe4  inventory.md
@@ -40,7 +41,7 @@ c9b83afdf227b755eabda86ca1bfc09d  raw/pr-r1-suppressed/phi4-mini.log
 897316929176464ebc9ad085f31e7284  raw/pr-r1-suppressed/results/phi4-mini.rc
 e7b306e856b8d474d1f6f582f41c1101  results/run-plan.json
 425f1b2a6e147d69079a9bcfec005eb6  results/session.env
-67b6ba54b93d60d17765098e62db152e  ruling.md
+38f2b35eff61e8ebad49b59961447500  ruling.md
 8de9b412dcb5c37f8de3fea5184b741f  scripts/r40q-stamped-generate.py
 60db94ceb5d43bf1e9024620dddd7f67  scripts/r40q_driver.py
 eb1a05a97acfa40afeea9a01301fd838  scripts/r40q_launcher.py

@@ -7,3 +7,15 @@ AUTHOR=CLOUDY arithmetic correction: the prior offset-added figures are deleted.
 R40q result: six paired window-B arms completed in 33 seconds with all gates passing. Fast control-minus-suppressed deltas are 8.710615104064345 ms and 6.311750039458275 ms; the PR delta is 6.006974959746003 ms. Read (a) fired on both wheels. The ordered accounted fraction is 80.5 percent and the remainder is 3.3124 ms. Decode remains frozen, and no build, PR, merge, or vLLM change was made.
 
 Evidence: `inventory.md`, `analysis.json`, `analysis-terminal.md`, `raw/`, and `diff-hunk.txt`.
+
+## Cloudy R40q verification and R40r order
+
+Cloudy verified and published R40q at `8f1e7428`; Cloudy's own checks were 50 files, 47 MD5 checks passing, zero identifier hits, and clean wrap. Cloudy verified `R40Q_GUARD_FIRED_EXECUTED` in all three suppressed arms, evictions zero in every rep, cache peak 6.2726 GB in all six arms, and flat suppressed non-cache-active bytes of 6.7874 GB. The NIT is addressed by adding `MACHINE-TIME.md`; the stamps remain in `terminal.md` and `results/session.env`.
+
+R40q RULED: read (a) fired on both wheels. Fast control-minus-suppressed deltas are 8.7106 ms and 6.3118 ms, mean 7.5112 ms against the 7.1316 ms analogue, off by 0.3796 ms. The PR delta is 6.0070 ms, off by -1.1246 ms. The board window's extra memory release is a real measured term of about 6.0-8.7 ms per round.
+
+WINDOW-GAP ACCOUNTING: fast state gap 17.0055 ms = second generated token 6.5615 ms (38.6 percent) + extra release 7.5112 ms (44.2 percent) = 14.0727 ms accounted (82.8 percent), remainder 2.9328 ms. Shipping gap 17.6903 ms = 6.7420 ms (38.1 percent) + 6.0070 ms (34.0 percent) = 12.7490 ms accounted (72.1 percent), remainder 4.9413 ms. The remainder is progress callbacks, generator teardown, extra stream and hook calls. Status: MEASURED_WITH_SMALL_REMAINDER.
+
+INSTRUMENT LABELS: suppressed-window-B reads 130.9898/131.4592 ms (fast) and 147.1150 ms (shipping) are INSTRUMENT CONFIGURATIONS, not performance claims. O2/O3 remain INSTRUMENT CONFIGURATIONS, not product states. The R40p correction remains banked under Cloudy's name.
+
+R40r GO: 28 arms are ordered with an expected 5-6 minutes and `wall_timeout=900 s` with the named bound `28 arms x ~20 s`; stop at any failed gate and report actual elapsed. The complete board is both wheels x two windows x seven faces x two rounds, which is 56 arms. A clarification request was sent to Cloudy and piboy; the board is labeled `CANDIDATE_DENOMINATOR_NOT_YET_GRADED` and uses the new tag `R40R-DENOMINATOR-BOARD` to avoid the earlier R40r bank. Window A uses the R115 driver with `R115_TIMER_ARM=1`; window B uses the preserved R70 driver MD5 `5d146fba2cac726ffa50c913740d6821`. Shipping uses PR wheel `637ff91e27b1ed966bec41335bd6e674`; fast uses restored wheel `0af191d941185962de2ba32eb3b8503f` with `MLX_ROCM_R159=1`. No percentage is printed in the terminal; Cloudy computes them.
