@@ -34,8 +34,30 @@
     "cap_s": 420,
     "decode": "FROZEN"
   },
+  "pre_arm_additions": {
+    "legs": ["board wheel 637ff91e27b1ed966bec41335bd6e674", "candidate wheel flag-off", "candidate wheel flag-on"],
+    "primary_comparison": "candidate_off_minus_candidate_on",
+    "route_proof": "PASS on all six arms",
+    "occupancy": {"board_num_regs": 164, "board_blocks_per_cu": 2, "candidate_on_num_regs": 164, "candidate_on_blocks_per_cu": 1, "transition": "2->1"}
+  },
+  "retraction": {
+    "invented_number_bytes": 3145728,
+    "label": "RETRACTED_INVENTED_NUMBER",
+    "corrected_statement": "SINGLE_MECHANISM: only the S tile moves from global scratch to LDS; global scratch remains 6291456 B for V staging in both modes",
+    "source": "Cloudy fleet say correction link L3R1rziSlJTW"
+  },
+  "result": {
+    "status": "R40AB_UNDER_12",
+    "primary_gain_ms": -8.262115181423724,
+    "mechanism_classification": "MEASURED_NEGATIVE_EXPLAINED_BY_OCCUPANCY",
+    "bitwise_pass": 11,
+    "bitwise_fail": 0,
+    "original_elapsed_s": 230,
+    "candidate_wheel_md5": "9a7a9bf13bc9f685bcb77475e3a2ef9f"
+  },
   "record_items": [
     "Bank this correction with manifest, digests, file count, path scan, and line wrap.",
-    "Rename evidence/p13-1218/r40aa-paper-ceiling-audit/README.md to terminal.md."
+    "Rename evidence/p13-1218/r40aa-paper-ceiling-audit/README.md to terminal.md.",
+    "Carry the retracted 3145728 B claim and the corrected single-mechanism statement in the R40ab bank."
   ]
 }

@@ -1,0 +1,12 @@
+# R40ab local score tile evidence manifest
+
+bdd8019cb31705df66388afc1b8fe685  analysis.json
+5bc111778f2d2a3736206007310ebc54  bitwise-gate.json
+9aee34ed4d4c969c8120cc2cfc9f0baa  build-gates.json
+ecb8a7a78a4ee3bacebbbacd618912f8  build.env
+b522b8c0c1a99d53db35410a2566d816  occupancy-board.json
+f6bfa818f4b88cde8d987c31e53c1f47  occupancy-candidate-off.json
+b887f6cc0246dc8ccf2d15073bf4c675  occupancy-candidate-on.json
+d88c35e2751021463719c3a7b0061fc7  reevaluation.env
+b085b24735f1951d454a63a7662a1bf5  session.env
+6bfcc550e440d97dfb26a9aa1a8d1478  terminal.md

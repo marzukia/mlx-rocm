@@ -1,0 +1,39 @@
+{
+  "admission": {
+    "dynamic_smem_limit_bytes": 65536,
+    "expected_smem_bytes": 32768,
+    "minimum_blocks_per_cu": 1,
+    "observed_blocks_per_cu": [
+      1,
+      2
+    ],
+    "observed_smem_bytes": [
+      60420,
+      32768
+    ],
+    "status": "PASS"
+  },
+  "arm": "candidate-off",
+  "base_dynamic_smem_bytes": 32768,
+  "candidate_dynamic_smem_bytes": 49152,
+  "dynamic_smem_bytes": 32768,
+  "expected_wheel_md5": "9a7a9bf13bc9f685bcb77475e3a2ef9f",
+  "global_scratch_allocation_bytes": {
+    "off": 6291456,
+    "on": 6291456
+  },
+  "installed_library_md5": "9a7a9bf13bc9f685bcb77475e3a2ef9f",
+  "kernel_attributes": [
+    "KERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error"
+  ],
+  "objcopy_rc": 0,
+  "occupancy": [
+    "OCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error",
+    "OCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error"
+  ],
+  "probe_rc": 0,
+  "raw": "Secondary CUID not available: AMDCUID support not enabled.\nMODULE_LOAD error=0 message=no error\nKERNEL_SYMBOL _ZN3mlx4core4rocm22kernel_sdpa_flash_wmmaI12hip_bfloat16Lb1ELi128ELi64ELi64EEEvPKT_S6_S6_PS4_PfS8_NS1_12FAWmmaParamsE\nKERNEL_ATTRIBUTES num_regs=164 shared_size_bytes=0 local_size_bytes=288 max_threads_per_block=256 max_dynamic_shared_size_bytes=65536 hip_error=0 message=no error\nOCCUPANCY_DERIVED num_regs=164 threads_per_block=256 register_file=65536 blocks_per_CU=1 formula=65536/(num_regs*256)\nTRAFFIC_MODEL block_m=64 d=128 accumulator_bytes=32768 store_load_bytes_per_key_block=65536 avg_key_blocks=8 query_heads=24 row_tiles=16 blocks_per_call=384 layers=32 traffic_bytes_per_call=201326592 traffic_bytes_per_prompt=6442450944 bandwidth_bytes_per_s=1790000000000 added_ms_best_case=3.599 assumptions=causal_average_and_measured_bandwidth\nGLOBAL_LOAD_STORE_COUNTERS=NOT_EXPOSED\nOCCUPANCY config=current smem_bytes=60420 blocks=1 hip_error=0 message=no error\nOCCUPANCY config=new smem_bytes=32768 blocks=2 hip_error=0 message=no error\n",
+  "raw_log": "<HOME>/r40ab-session/occupancy/candidate-off.log",
+  "status": "PASS",
+  "target": "<HOME>/r40ab-target"
+}
