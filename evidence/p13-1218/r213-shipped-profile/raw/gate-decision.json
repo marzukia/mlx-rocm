@@ -1,0 +1,79 @@
+{
+  "anchor": "UNCHANGED",
+  "both_gates_pass": false,
+  "coverage_gate": {
+    "band": [
+      0.85,
+      1.0
+    ],
+    "status": "PASS"
+  },
+  "coverage_ratio": 0.9258413247842535,
+  "decode": "FROZEN",
+  "errors": [],
+  "kernel_rows": 310,
+  "multiplies_share": 0.4130669269158595,
+  "per_rep_coverage": [
+    0.937688846605826,
+    0.9390012727995375,
+    0.9269739138103338,
+    0.9213337107958804,
+    0.9180007610025288,
+    0.9222510876330345,
+    0.9222867713370786,
+    0.9224814741101954,
+    0.9233558017131455
+  ],
+  "pr": "UNCHANGED",
+  "reconciliation": {
+    "all_phase_cycles_per_pass": 99050854.276632,
+    "all_phase_ms_per_pass": 59.09679410967719,
+    "all_phase_reconciliation_ratio": 1.001371260178316,
+    "arm": "shipped-retry",
+    "calibration_cycles_per_ms": 1676078.3011816924,
+    "calibration_samples": 279,
+    "class_attention_ms_per_pass": 59.01586800000003,
+    "counted_stage_cycles_per_pass": 68810216.171939,
+    "counted_stage_ms_per_pass": 41.05429688065614,
+    "coverage_ratio": 0.9258413247842535,
+    "errors": [],
+    "per_rep_coverage_min": 0.9180007610025288,
+    "reconciliation_band": [
+      0.9,
+      1.1
+    ],
+    "reconciliation_ratio": 0.6956484462900066,
+    "reconciliation_status": "FAIL"
+  },
+  "share_budget": false,
+  "softmax_rescale_share": 0.28162891063607015,
+  "stage_rollup": [
+    {
+      "cycles_per_pass": 40735669.375,
+      "launch_count_per_pass": 31,
+      "phase_indices": [
+        1
+      ],
+      "stage": "score_multiply"
+    },
+    {
+      "cycles_per_pass": 27895584.1875,
+      "launch_count_per_pass": 31,
+      "phase_indices": [
+        3,
+        4
+      ],
+      "stage": "softmax_plus_rescale"
+    },
+    {
+      "cycles_per_pass": 178962.609439,
+      "launch_count_per_pass": 31,
+      "phase_indices": [
+        7
+      ],
+      "stage": "output_multiply"
+    }
+  ],
+  "status": "GATE_FAIL",
+  "wall_claim": false
+}

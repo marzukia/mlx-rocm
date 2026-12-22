@@ -1,0 +1,6 @@
+# R213 order record
+
+ORDER=R213; ONE re-attempt; BUILD=NONE; CARD_BUDGET_S=10; DECODE=FROZEN; PR=#14_HEAD_ff7bb258_UNCHANGED; ANCHOR=UNCHANGED; VLLM=UNTOUCHED.
+CONDITION=Cloudy accepted R212 as an instrument finding but refused to close the attention class because the disk-quota error was an environment condition. The remedy is the banked root-filesystem temp directory. The second-gate-failure condition had not been reached because R212 produced no rows to judge.
+REQUIRED=BEFORE_RUN free-space and quota evidence; profiler temp output on the root filesystem; one re-attempt with no build; per-repetition coverage 85-100 percent AND stage reconciliation 0.90-1.10; shares only, with the approximately 5.5 percent profiling-inflation caveat and no wall claim.
+READS=both gates pass makes shares a budget and Cloudy re-prices C2/C3 against the 4.6-6.6 ms residual. Rows exist but either gate fails is the second failure, closing the attention class for tonight as unfundable and naming the library-counter route instead of another profiler attempt. The same quota error with the temp path moved is an environment fault with evidence and NO third attempt tonight. If quota cannot be cleared cheaply, name a machine-ops item and do not route around it.
