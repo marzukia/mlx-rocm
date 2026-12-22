@@ -1,9 +1,9 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=395169b58ec4c02a5bf392ba5afc9760d2378a72
+REFERENCE_COMMIT=b09de2f3c1a705074f0fcd640084b24fd617e9f6
 LEG1_REFERENCE_COMMIT=5dd1c3182e7821622b417fb1faffd02581f73a04
-MANIFEST_SOURCE=git ls-files after commit 395169b58ec4c02a5bf392ba5afc9760d2378a72
-PAYLOAD_FILES=56
+MANIFEST_SOURCE=git ls-files after commit b09de2f3c1a705074f0fcd640084b24fd617e9f6
+PAYLOAD_FILES=57
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env', 'ruling-4285/line-wrap.json', 'ruling-4285/path-scan.json', 'score-screen/line-wrap.json', 'score-screen/path-scan.json']
 
 - evidence/p13-1218/r187-r188-attention-candidate/BUILD-PROVENANCE-4285.md
@@ -19,6 +19,7 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4286.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md
 - evidence/p13-1218/r187-r188-attention-candidate/RULING-4288.md
+- evidence/p13-1218/r187-r188-attention-candidate/RULING-4289.md
 - evidence/p13-1218/r187-r188-attention-candidate/SOURCE-READ.md
 - evidence/p13-1218/r187-r188-attention-candidate/analysis.json
 - evidence/p13-1218/r187-r188-attention-candidate/combine-read-4283.json
