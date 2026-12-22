@@ -14,14 +14,17 @@
 #endif
 
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <memory>
 #include <mutex>
 #include <set>
 #include <string>
+#include <thread>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -192,7 +195,7 @@ static hipblasStatus_t matmul_with_requested_split(
     void* c_ptr, hipblasLtMatrixLayout_t layout_c, void* d_ptr,
     hipblasLtMatrixLayout_t layout_d, const hipblasLtMatmulAlgo_t* algo,
     void* workspace, size_t workspace_size, size_t workspace_required,
-    hipStream_t stream) {
+    int M, int N, int K, hipStream_t stream) {
   const int split_k = requested_split_k();
   const char* split_env = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
   static std::atomic<bool> fallback_printed{false};
@@ -202,15 +205,52 @@ static hipblasStatus_t matmul_with_requested_split(
       algo_hex_str(*algo, ah);
     std::fprintf(stderr,
                  "[gemm-k-split] env=%s requested=%d path=%s status=%d algo=%s "
-                 "ws_required=%zu ws_granted=%zu\n",
+                 "ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
                  split_env != nullptr ? split_env : "unset", split_k, path,
-                 (int)status, ah, workspace_required, workspace_size);
+                 (int)status, ah, workspace_required, workspace_size, M, N, K);
+  };
+  auto start_watchdog = [&]() -> std::shared_ptr<std::atomic<bool>> {
+    if (split_k <= 0 || K != 8192)
+      return nullptr;
+    auto done = std::make_shared<std::atomic<bool>>(false);
+    std::string env_copy = split_env != nullptr ? split_env : "unset";
+    char ah[33] = "null";
+    if (algo != nullptr)
+      algo_hex_str(*algo, ah);
+    std::string algo_copy = ah;
+    try {
+      std::thread([done, env_copy, split_k, M, N, K, algo_copy,
+                   workspace_required, workspace_size]() {
+        std::this_thread::sleep_for(std::chrono::seconds(10));
+        if (!done->load()) {
+          std::fprintf(stderr,
+                       "[gemm-k-split] env=%s requested=%d path=timeout status=-1 "
+                       "algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
+                       env_copy.c_str(), split_k, algo_copy.c_str(), workspace_required,
+                       workspace_size, M, N, K);
+        }
+      }).detach();
+    } catch (...) {
+      std::fprintf(stderr,
+                   "[gemm-k-split] env=%s requested=%d path=watchdog-unavailable "
+                   "status=-1 algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
+                   env_copy.c_str(), split_k, algo_copy.c_str(), workspace_required,
+                   workspace_size, M, N, K);
+    }
+    return done;
   };
   auto fallback = [&]() -> hipblasStatus_t {
+    bool first_fallback = !fallback_printed.exchange(true);
+    bool trace = K == 8192 || split_k > 0 || first_fallback;
+    auto call_done = trace ? start_watchdog() : nullptr;
+    if (trace)
+      print_launch("enter", static_cast<hipblasStatus_t>(-1));
     hipblasStatus_t status = hipblasLtMatmul(
         handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b, beta, c_ptr,
         layout_c, d_ptr, layout_d, algo, workspace, workspace_size, stream);
-    if (split_k > 0 || !fallback_printed.exchange(true))
+    if (call_done)
+      call_done->store(true);
+    if (trace)
       print_launch("fallback", status);
     return status;
   };
@@ -224,7 +264,10 @@ static hipblasStatus_t matmul_with_requested_split(
     split_workspace = pointer;
     split_workspace_size = size;
   }
+  std::shared_ptr<std::atomic<bool>> call_done;
   try {
+    call_done = start_watchdog();
+    print_launch("enter", static_cast<hipblasStatus_t>(-1));
     hipblaslt_ext::Gemm gemm(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
                              beta, c_ptr, layout_c, d_ptr, layout_d);
     gemm.setMaxWorkspaceBytes(kMaxWorkspaceBytes);
@@ -233,9 +276,13 @@ static hipblasStatus_t matmul_with_requested_split(
     hipblasStatus_t status = gemm.initialize(*algo, tuning, split_workspace, true, stream);
     if (status == HIPBLAS_STATUS_SUCCESS)
       status = gemm.run(stream);
+    if (call_done)
+      call_done->store(true);
     print_launch("extension", status);
     return status;
   } catch (...) {
+    if (call_done)
+      call_done->store(true);
     print_launch("extension-exception", static_cast<hipblasStatus_t>(-1));
   }
 #else
@@ -716,6 +763,9 @@ void hipblaslt_gemm_impl(
           ws_ptr,
           ws_actual,
           ws_needed,
+          M,
+          N,
+          K,
           stream);
       if (status == HIPBLAS_STATUS_SUCCESS) {
         // A2 decision point (the pipe fast path): the chosen algo identity
@@ -1376,6 +1426,9 @@ void hipblaslt_gemm_impl(
       ws_ptr,
       ws_actual,
       ws_needed,
+      M,
+      N,
+      K,
       stream);
 
   // One retry with a fresh exact-size heuristic if the cached algo is bad
