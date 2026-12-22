@@ -1,0 +1,19 @@
+# R40y evidence manifest
+
+084588ad29d5f473e04356c40600c1fb  launch.pid
+c20183ae11a7e01e1939aec56b6f29fc  logs/build.log
+5c16f8291c60a25cff7da02637ba675e  logs/configure.log
+d41d8cd98f00b204e9800998ecf8427e  logs/driver-stderr.log
+7168fa3729c4389bae87aba216faf396  logs/driver-stdout.log
+cc0bbe233fd781a7fadfbe27db5dca67  logs/driver.log
+45f4ec7921dba12de6f8c1efe166e698  logs/launch.log
+add6039da7d8bed9407040862e2924d0  occupancy/board-md5.log
+a3443e0d6bcc8d4b4bd1cd659cc94660  occupancy/board.log
+51930eaed58155c0602e4b8bac9103ee  occupancy/candidate-md5.log
+441717788d497d1aa66da64af68beb70  occupancy/candidate.log
+bc46453b11f4b01e0e3184616c663a19  results/build-gates.json
+9205e4b45a2495fca6185332c1857c0c  results/build.env
+1b24e25b699857a667d2a27e65be4a9f  results/occupancy-admission.json
+c6051197fc4f3d9bad9a180137372add  results/preflight.json
+f37d5d712f418956b983e70e8c8e9b7f  results/session.env
+9039432f90e037edc7529a0f8a79ea90  terminal.md

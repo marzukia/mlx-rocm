@@ -1,0 +1,61 @@
+-- The C compiler identification is GNU 15.3.0
+-- The CXX compiler identification is GNU 15.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building MLX for x86_64 processor on Linux
+-- Setting CMAKE_HIP_ARCHITECTURES to: gfx1201
+-- Found HIP compiler: /usr/bin/hipcc
+-- Accelerate not found, using default backend.
+-- Looking for sgemm_
+-- Looking for sgemm_ - not found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Looking for cheev_
+-- Looking for cheev_ - found
+-- Found LAPACK: /usr/lib/x86_64-linux-gnu/libopenblas.so;-lm;-ldl
+-- Lapack lib /usr/lib/x86_64-linux-gnu/libopenblas.so-lm-ldl
+-- Lapack include /usr/include
+-- Blas lib /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Blas include /usr/include/x86_64-linux-gnu
+-- Downloading json
+-- Using the multi-header code from <HOME>/r40y-acc-build2/temp.linux-x86_64-cpython-314/mlx.core/_deps/json-src/include/
+-- Downloading gguflib
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- hip::amdhip64 is SHARED_LIBRARY
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- ROCm backend using HIP architectures: gfx1201
+-- ROCm WMMA support: ON
+-- HIP include flags: -I<HOME>/r40y-acc-residency;-I/usr/include;-I/usr/include/c++/15;-I/usr/include/x86_64-linux-gnu/c++/15;-I/usr/include/c++/15/backward;-I/usr/include/x86_64-linux-gnu;-I/usr/include;-I/usr/include;-I/usr/include/;-I/usr/include;-I/usr/include;-I/usr/include;-I/usr/include/hiprand;-I/usr/include;-I/opt/rocm-7.2.0/include
+-- MLX ROCm: RDNA4 (wave32) — MLX_HOST_WARP_SIZE=32 (override with -DMLX_HOST_WARP_SIZE= if needed)
+-- ROCm libraries: rocblas=/usr/lib/x86_64-linux-gnu/librocblas.so.5.6, hiprand=/usr/lib/x86_64-linux-gnu/libhiprand.so.1.1, amdhip64=/usr/lib/x86_64-linux-gnu/libamdhip64.so, hiprtc=/usr/lib/x86_64-linux-gnu/libhiprtc.so, hipblaslt=/usr/lib/x86_64-linux-gnu/libhipblaslt.so
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- Building Python bindings.
+-- Found Python: <HOME>/.venvs/mlx-rocm-p13/bin/python (found suitable version "3.14.8", minimum required is "3.10") found components: Interpreter Development.Module
+-- Performing Test NB_HAS_MTLS_GNU2
+-- Performing Test NB_HAS_MTLS_GNU2 - Success
+CMake Deprecation Warning at <HOME>/r40y-acc-build2/temp.linux-x86_64-cpython-314/mlx.core/_deps/doctest-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Configuring done (7.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: <HOME>/r40y-acc-build2/temp.linux-x86_64-cpython-314/mlx.core
