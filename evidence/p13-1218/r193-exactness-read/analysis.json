@@ -1,0 +1,301 @@
+{
+  "basis": {
+    "execution_source_head": "0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2",
+    "r192_analysis": "evidence/p13-1218/r192-retile-card/attempt1/analysis.json",
+    "record_branch": "candidate/r116-retile",
+    "source_sha256": "8865b2b107400532e24ad325e429f38bb77fba3c9c8cb46dac14ee364ced1b0f",
+    "wheel_md5": "a88cdbbfe172c16a45470531e94c22ef"
+  },
+  "candidate_causes": [
+    {
+      "assessment": "PRIMARY_DEFECT",
+      "discriminating_prediction": "If this is the defect, a contract-consistent 32x64x64 build must make the unprofiled logits checksum equal the control before any profiled leg.",
+      "evidence": [
+        "The retile launch changes BLOCK_N from 64 to 32 at lines 1006 and 1167-1169.",
+        "The K loop at lines 443-447 and the online-softmax update at lines 547-606 therefore run a different number of reduction boundaries.",
+        "R192 prints the same requested_batch=4, staging_bytes=10240, and rounds=2 for control and retile, so those allocation fields do not explain the score move."
+      ],
+      "id": "a",
+      "name": "rescale / online-softmax batching",
+      "smallest_partial_change": "Change the logical K tile from 32 to 64 and update the launch, grid, padding, and shared-memory contracts together.",
+      "status": "NOT_MEASURED",
+      "tile_shape_to_build": "32x64x64"
+    },
+    {
+      "assessment": "NOT_SUFFICIENT",
+      "discriminating_prediction": "If padding alone is the defect, that unpadded 32x32x64 build must make the unprofiled logits checksum equal the control.",
+      "evidence": [
+        "load_tile zeroes padding columns at lines 95-105.",
+        "WMMA loads use explicit Q_PAD, KV_PAD, S_PAD, and P_PAD leading dimensions at lines 501-514 and 739-743.",
+        "The banked R124 and R40t padding-repair sweeps still have eight launched failures, so padding restoration did not restore bitwise equality."
+      ],
+      "id": "b",
+      "name": "K/V and score padding",
+      "smallest_partial_change": "Remove only the +4 padding while leaving the 32x32x64 tile, K loop, D chunks, and rescale path unchanged.",
+      "status": "NOT_MEASURED",
+      "tile_shape_to_build": "32x32x64 with unpadded strides"
+    },
+    {
+      "assessment": "NOT_PROVEN_SOLE_CAUSE",
+      "discriminating_prediction": "If D chunking alone is the defect, that 32x32x128 build must make the unprofiled logits checksum equal the control.",
+      "evidence": [
+        "The retile host selects dw_max=64 at line 1008 and the launch hardcodes BLOCK_DW=64 at lines 1167-1169, while the default selects 128.",
+        "The QK loop at lines 473-518 and the P@V loop at lines 720-743 carry accumulators across D chunks.",
+        "The R165 source read qualifies a correct 64-wide two-chunk build as capable of reproducing reference words, so chunking alone is not a sufficient named explanation."
+      ],
+      "id": "c",
+      "name": "D-chunking",
+      "smallest_partial_change": "Make a contract-consistent 32x32x128 instantiation and update the host dw_max, launch template, and smem helper together.",
+      "status": "NOT_MEASURED",
+      "tile_shape_to_build": "32x32x128 with matching host allocation"
+    }
+  ],
+  "computed": {
+    "kL_978_default_BN64_blocks": 16,
+    "kL_978_retile_BN32_blocks": 31,
+    "qL_977_retile_M32_row_tiles": 31,
+    "qL_977_retile_workgroups_at_24_heads": 744,
+    "r192_rescale_fields": {
+      "control_and_retile_printed_same": true,
+      "requested_batch": 4,
+      "rounds": 2,
+      "staging_bytes": 10240
+    }
+  },
+  "conclusion": "The retile route is closed on evidence. No candidate build or score screen has run, so every restoring shape remains a discriminating prediction rather than a measured result. The next campaign is K=8192, and any future configuration-level candidate must pass the unprofiled score-equality screen before a profiled leg.",
+  "controls": {
+    "anchor": "UNCHANGED",
+    "build": "NOT_RUN",
+    "card": "NONE",
+    "decode": "FROZEN",
+    "gpu_run": "NOT_RUN",
+    "merge": "NOT_RUN",
+    "pr": "NOT_RUN",
+    "vllm": "UNTOUCHED"
+  },
+  "finding": {
+    "label": "RETILE_ROUTE_CLOSED_ON_EVIDENCE",
+    "mechanism": "CONFIGURATION_DEPENDENT_ACCUMULATION_ORDER",
+    "not_sufficient": "(b) +4 padding and the rescale allocation fields",
+    "primary_campaign": "K=8192",
+    "primary_candidate": "(a) K-block online-softmax reduction order",
+    "secondary_candidate": "(c) D-chunk accumulation order",
+    "statement": "No named single-cause partial change is proven to restore score equality while keeping the current 32x32x64 retile. The source shows a configuration-dependent accumulation contract at the K-block, D-chunk, online-softmax, and P@V loops. The retile route is closed on evidence, and K=8192 is the primary campaign."
+  },
+  "no_speed_sentence": true,
+  "prior_diagnostic_pointers": {
+    "r134_first_divergence": [
+      {
+        "beyond_floor_counts": {
+          "max": 0,
+          "scale": 0,
+          "sum": 0,
+          "value": 2431
+        },
+        "case": "heads_single",
+        "first_divergence": {
+          "col": 0,
+          "d": 0,
+          "floor": 0.0078125,
+          "k": 0,
+          "max": 0.0216848142,
+          "quantity": "value",
+          "residual": 0.009885549545288086,
+          "residuals": {
+            "max": 4.450874391270787e-11,
+            "scale": 0.0,
+            "sum": 4.526367192170255e-08,
+            "value": 0.009885549545288086
+          },
+          "row": 1,
+          "scale": 0.0,
+          "sum": 31.3755074,
+          "value": 2.60911512,
+          "wave": 0,
+          "y": 2
+        }
+      },
+      {
+        "beyond_floor_counts": {
+          "max": 0,
+          "scale": 0,
+          "sum": 0,
+          "value": 263
+        },
+        "case": "rows64",
+        "first_divergence": {
+          "col": 2,
+          "d": 0,
+          "floor": 0.015625,
+          "k": 0,
+          "max": 0.0199513547,
+          "quantity": "value",
+          "residual": 0.018559515476226807,
+          "residuals": {
+            "max": 3.737538147030595e-09,
+            "scale": 0.0,
+            "sum": 4.851074209000217e-08,
+            "value": 0.018559515476226807
+          },
+          "row": 17,
+          "scale": 0.0,
+          "sum": 31.3736897,
+          "value": 0.524795532,
+          "wave": 1,
+          "y": 1
+        }
+      }
+    ],
+    "r136_fragment_and_operand_read": [
+      {
+        "accumulator_beyond_floor_count": 20865,
+        "candidate_read": "FRAGMENT_OUTPUT_MAPPING",
+        "case": "heads_single",
+        "fragment_to_tile_unmatched_count": 0,
+        "staged_v_mismatch_count": 0
+      },
+      {
+        "accumulator_beyond_floor_count": 2356,
+        "candidate_read": "FRAGMENT_OUTPUT_MAPPING",
+        "case": "rows64",
+        "fragment_to_tile_unmatched_count": 0,
+        "staged_v_mismatch_count": 0
+      }
+    ],
+    "r142_terminal": "evidence/p13-1218/r142-window/terminal.md",
+    "r144_terminal": "evidence/p13-1218/r144-window/terminal.md",
+    "r165_qualification": "A correct 64-wide build could reproduce the reference words if it preserves full D=128 two-chunk accumulation and matches host/device staging. The R162 one-line BLOCK_DW=64 launch change did not prove that path: with BM=64 and BN=64, RETILE_LAYOUT remains false, Q_CHUNKS remains 1 while N_DCHUNKS is 2, and the Q staging destination is not chunked."
+  },
+  "r192_evidence": {
+    "profiled_changed_elements": 200062,
+    "profiled_max_abs_delta": 0.6694698333740234,
+    "unprofiled_changed_elements": 200063,
+    "unprofiled_control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "unprofiled_max_abs_delta": 0.3186511993408203,
+    "unprofiled_retile_logits_sha256": "f3338be5d2df500d44869a08f513eae8ae633621832baf55144d8436560551a8",
+    "unprofiled_total_elements": 200064
+  },
+  "r40t_evidence": {
+    "all_input_digests_match": true,
+    "flag0_assertion": {
+      "assertion": "FAIL_VOID",
+      "reason": "driver set MLX_ROCM_RETILE_ATTENTION=0 while the expected environment was empty"
+    },
+    "same_wheel": true,
+    "selected_cases": [
+      {
+        "bitwise_equal": true,
+        "case": "rows32",
+        "input_shapes": {
+          "k": [
+            1,
+            8,
+            32,
+            128
+          ],
+          "q": [
+            1,
+            24,
+            32,
+            128
+          ],
+          "v": [
+            1,
+            8,
+            32,
+            128
+          ]
+        },
+        "max_abs": 0.0
+      },
+      {
+        "bitwise_equal": false,
+        "case": "rows64",
+        "input_shapes": {
+          "k": [
+            1,
+            8,
+            64,
+            128
+          ],
+          "q": [
+            1,
+            24,
+            64,
+            128
+          ],
+          "v": [
+            1,
+            8,
+            64,
+            128
+          ]
+        },
+        "max_abs": 0.4033203125
+      },
+      {
+        "bitwise_equal": false,
+        "case": "d64",
+        "input_shapes": {
+          "k": [
+            1,
+            8,
+            978,
+            64
+          ],
+          "q": [
+            1,
+            24,
+            978,
+            64
+          ],
+          "v": [
+            1,
+            8,
+            978,
+            64
+          ]
+        },
+        "max_abs": 0.2998046875
+      },
+      {
+        "bitwise_equal": false,
+        "case": "d128",
+        "input_shapes": {
+          "k": [
+            1,
+            8,
+            978,
+            128
+          ],
+          "q": [
+            1,
+            24,
+            978,
+            128
+          ],
+          "v": [
+            1,
+            8,
+            978,
+            128
+          ]
+        },
+        "max_abs": 0.425537109375
+      }
+    ]
+  },
+  "source_sites": [
+    "mlx/backend/rocm/flash_attention_wmma.hip:95-105 zeroes load_tile padding",
+    "mlx/backend/rocm/flash_attention_wmma.hip:137-148 selects DW, D chunks, and retile pads",
+    "mlx/backend/rocm/flash_attention_wmma.hip:443-447 sizes and advances the K-block loop by BLOCK_N",
+    "mlx/backend/rocm/flash_attention_wmma.hip:473-518 accumulates QK over D chunks",
+    "mlx/backend/rocm/flash_attention_wmma.hip:547-606 updates online-softmax state per K block",
+    "mlx/backend/rocm/flash_attention_wmma.hip:632-677 rescales O accumulators per K block",
+    "mlx/backend/rocm/flash_attention_wmma.hip:720-743 accumulates P@V over D chunks",
+    "mlx/backend/rocm/flash_attention_wmma.hip:930-945 sizes retile shared memory",
+    "mlx/backend/rocm/flash_attention_wmma.hip:983-1031 selects default and retile host geometry",
+    "mlx/backend/rocm/flash_attention_wmma.hip:1163-1172 instantiates the 32x32x64 retile kernel"
+  ],
+  "status": "FILE_ONLY_SOURCE_READ_COMPLETE"
+}

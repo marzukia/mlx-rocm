@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R193 exactness read</title></head><body>
+<h1>R193 exactness read</h1>
+<p>STATUS=FILE_ONLY_SOURCE_READ_COMPLETE. Decode is frozen. No card, build, GPU run, PR, merge, board relabel, anchor change, or vLLM operation was made.</p>
+
+<p>Finding: the retile route is closed on evidence. The named defect is configuration-dependent accumulation order, not the rescale allocation fields or the +4 padding alone. K=8192 is the primary campaign.</p>
+
+<p>Source read: mlx/backend/rocm/flash_attention_wmma.hip at execution head 0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2, SHA256 8865b2b107400532e24ad325e429f38bb77fba3c9c8cb46dac14ee364ced1b0f. The exact opened lines are preserved in source-excerpt.hip.</p>
+
+<p>Primary mechanism: the retile launch changes the K tile from 64 to 32. The K loop and online-softmax update therefore cross a different number of floating-point reduction boundaries. R192 prints the same rescale batch, staging bytes, and rounds for control and retile, so those fields do not explain the score move.</p>
+
+<p>Candidate (a) prediction, not measured: a contract-consistent 32x64x64 build must make the unprofiled logits checksum equal the control before any profiled leg. Candidate (b) prediction, not measured: removing only the +4 padding must make that checksum equal if padding alone is the defect. Candidate (c) prediction, not measured: a contract-consistent 32x32x128 build must make that checksum equal if D chunking alone is the defect.</p>
+
+<p>R192 evidence: unprofiled logits changed in 200063 of 200064 elements, with maximum absolute delta 0.3186511993408203. The banked R40t same-wheel sweep has rows32 bitwise equal and rows64 different; its flag0 environment assertion is preserved as a caveat.</p>
+
+<p>Prior diagnostics are context, not new measurements. R134 localizes the first beyond-floor value to partial O at k=0. R136 finds staged V matches while the accumulator tile remains beyond the floor. R142 and R144 retain the strict-sweep failures. R165 qualifies a correct two-chunk build rather than proving the current retile exact.</p>
+
+<p>Conclusion: no named single-cause partial change is proven to restore score equality while keeping the current 32x32x64 retile. Every restoring shape remains a discriminating prediction. Any future configuration-level candidate must pass the unprofiled score-equality screen before a profiled leg. No speed sentence is made.</p>
+</body></html>
