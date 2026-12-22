@@ -16,7 +16,7 @@ PROJECTION_WMMA_PATH=mlx/backend/rocm/quantized/qmm_wmma_kernel.hip
 PROJECTION_ACCUMULATION=float32 at :70 and :200; accumulator fragments are declared at :73 and :203 and updated at :149 and :244.
 PROJECTION_SCORE_STORE=float32 shared sC at :67 and :197; WMMA stores are at :158 and :253.
 PROJECTION_OUTPUT_ROUNDING=static_cast<T>(sC) at :164 and :259; the bf16 launch is selected at mlx/backend/rocm/quantized/qmm.hip:4253.
-PROJECTION_HIPBLASLT_PATH=mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:575 uses HIP_R_32F and :793 uses HIPBLAS_COMPUTE_32F; the bf16 caller is at mlx/backend/rocm/quantized/qmm.hip:1570.
+PROJECTION_HIPBLASLT_PATH=mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:575 uses HIP_R_32F and :793 uses HIPBLAS_COMPUTE_32F; the explicit bf16 caller and data hint are at mlx/backend/rocm/quantized/qmm.hip:1685 and :1691.
 PROJECTION_VERDICT=float32 accumulation with dtype rounding at store; not bfloat16 throughout.
 
 OVERALL=NOT_BF16_THROUGHOUT; FLOAT32_ACCUMULATION_WITH_DTYPE_ROUNDING_AT_STORE.

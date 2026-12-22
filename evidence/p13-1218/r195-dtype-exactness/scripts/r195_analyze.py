@@ -131,7 +131,8 @@ def main():
         "projection_hipblaslt": {
             "compute_descriptor": evidence(hipblaslt, "&matmul_guard.desc, HIPBLAS_COMPUTE_32F"),
             "scale_type": evidence(hipblaslt, "hipDataType scale_type = HIP_R_32F"),
-            "caller": evidence(qmm, "rocm::hipblaslt_gemm_raw("),
+            "caller": evidence(qmm, "rocm::hipblaslt_gemm_raw(", occurrence=1),
+            "bf16_data_hint": evidence(qmm, "2 = bfloat16"),
             "verdict": "HIPBLASLT_COMPUTE_32F_WITH_BF16_DATA_AND_OUTPUT",
         },
         "overall": "NOT_BF16_THROUGHOUT; FLOAT32_ACCUMULATION_WITH_DTYPE_ROUNDING_AT_STORE",

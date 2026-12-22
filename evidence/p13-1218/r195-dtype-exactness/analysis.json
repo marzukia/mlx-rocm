@@ -263,8 +263,13 @@
     },
     "overall": "NOT_BF16_THROUGHOUT; FLOAT32_ACCUMULATION_WITH_DTYPE_ROUNDING_AT_STORE",
     "projection_hipblaslt": {
+      "bf16_data_hint": {
+        "line": 1691,
+        "path": "mlx/backend/rocm/quantized/qmm.hip",
+        "text": "2,   // 2 = bfloat16 (mapped in impl)"
+      },
       "caller": {
-        "line": 1570,
+        "line": 1685,
         "path": "mlx/backend/rocm/quantized/qmm.hip",
         "text": "rocm::hipblaslt_gemm_raw("
       },
