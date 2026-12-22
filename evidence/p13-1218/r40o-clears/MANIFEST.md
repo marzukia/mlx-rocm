@@ -1,0 +1,49 @@
+# R40o allocator-clear evidence manifest
+
+MD5SUMS contains the pre-publication digests. Raw originals remain on the host.
+
+4e2e79ba5616d472681113d8730da0c2  BOARD-TABLE.md
+99c236a85f939eaea5b13804dc3450b2  MACHINE-TIME.md
+a800d0e6f4813923767e8b35cf9ed7d9  analysis.json
+e99a9a487cf954773660d15fb29e2323  line-wrap.json
+ad76fd616e71b0eb8e44c475f1dcd1ac  logs/driver.log
+72e414c3f3b7a9b102f8e0d03bf8475c  path-scan.json
+14e2177a1639c57507e1544f182d729e  raw/o1r1/phi4-mini-raw/phi4-mini-unprofiled.json
+241c90f5623dafc0c2bf164faed32f1a  raw/o1r1/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o1r1/results/gates.json
+14e2177a1639c57507e1544f182d729e  raw/o1r1/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o1r1/results/phi4-mini.rc
+2403fa04655fc9489eb4c0681230865d  raw/o1r2/phi4-mini-raw/phi4-mini-unprofiled.json
+ceab32be0d3ca90d3b398e1570ddeaad  raw/o1r2/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o1r2/results/gates.json
+2403fa04655fc9489eb4c0681230865d  raw/o1r2/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o1r2/results/phi4-mini.rc
+0b17472abb599200428b3ed202838ee4  raw/o2r1/phi4-mini-raw/phi4-mini-unprofiled.json
+67fff9dd0ff82abffb40cef17e8a88ca  raw/o2r1/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o2r1/results/gates.json
+0b17472abb599200428b3ed202838ee4  raw/o2r1/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o2r1/results/phi4-mini.rc
+ec1a3fe4681df95519bfb4b6b65fe8f6  raw/o2r2/phi4-mini-raw/phi4-mini-unprofiled.json
+51ec2d628f99628c47e2967630664a88  raw/o2r2/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o2r2/results/gates.json
+ec1a3fe4681df95519bfb4b6b65fe8f6  raw/o2r2/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o2r2/results/phi4-mini.rc
+f8e86cf1fdd2afd3e33261c8efbe6565  raw/o3r1/phi4-mini-raw/phi4-mini-unprofiled.json
+ce27349f1845eaaf319aacc5c964ef2b  raw/o3r1/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o3r1/results/gates.json
+f8e86cf1fdd2afd3e33261c8efbe6565  raw/o3r1/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o3r1/results/phi4-mini.rc
+b93246c5168c16474d16c6bb13a650c0  raw/o3r2/phi4-mini-raw/phi4-mini-unprofiled.json
+1b0a0dd144edf4bdff25ae5f6ef4169e  raw/o3r2/phi4-mini.log
+352dd9c45fc0b418cbac6756ab3b16bc  raw/o3r2/results/gates.json
+b93246c5168c16474d16c6bb13a650c0  raw/o3r2/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  raw/o3r2/results/phi4-mini.rc
+da86efcaadd0c8bb3aa83c29d879fa61  results/preflight.env
+4ccb06b04813e38c84d4ae779351be16  results/run-plan.json
+4cff4521946d39852ee93ff37c6ac590  results/session.env
+25107e295586ba30a9dd2bb0b7a99f3f  ruling.md
+827fc065c4d507d7549af16a45b98846  scripts/r115_probe.py
+ecc2f33d6afd4e9e592906cb1eff0306  scripts/r115_probe_env_guard.py
+25d272c839ed4e0e72034f9de04755fa  scripts/r40o_analyze.py
+d68c289602fb7c9c1a284db8e8f29779  scripts/r40o_driver.py
+35005637d9851639eeee0425162b3f98  terminal.md

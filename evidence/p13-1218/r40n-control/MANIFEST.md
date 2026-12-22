@@ -96,7 +96,7 @@ ccd05005f77250f5e3a4a12275508aff  raw/p2r2-n2-b1/results/phi4-mini.json
 48ebd9ddf1d189a94d8243f60b19ba14  results/preflight.env
 5ef6548344f5ceae7e5a49f05cf56219  results/run-plan.json
 ae879c6e849b530fe8bf66b0f86f3eff  results/session.env
-9033c05598fb96139af2f3616eb95b35  ruling.md
+f3315271bc1e1d4f0ae7a82180d5db09  ruling.md
 827fc065c4d507d7549af16a45b98846  scripts/r115_probe.py
 e1854425c094db2cf38247d2a1cff579  scripts/r40n_analyze.py
 b169ea7c1cc5fb29ecc15647dbed8442  scripts/r40n_b2_wrapper.py

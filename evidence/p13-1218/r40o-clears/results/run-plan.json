@@ -1,0 +1,59 @@
+{
+  "arms": [
+    {
+      "label": "o1r1",
+      "round": 1,
+      "variant": "O1"
+    },
+    {
+      "label": "o2r1",
+      "round": 1,
+      "variant": "O2"
+    },
+    {
+      "label": "o3r1",
+      "round": 1,
+      "variant": "O3"
+    },
+    {
+      "label": "o3r2",
+      "round": 2,
+      "variant": "O3"
+    },
+    {
+      "label": "o2r2",
+      "round": 2,
+      "variant": "O2"
+    },
+    {
+      "label": "o1r2",
+      "round": 2,
+      "variant": "O1"
+    }
+  ],
+  "build": "NOT_RUN",
+  "cap_s": 420,
+  "decode": "FROZEN",
+  "drivers": {
+    "O1": {
+      "md5": "827fc065c4d507d7549af16a45b98846",
+      "path": "<HOME>/r40o-clears-20261222/scripts/r115_probe.py"
+    },
+    "O2": {
+      "md5": "827fc065c4d507d7549af16a45b98846",
+      "path": "<HOME>/r40o-clears-20261222/scripts/r115_probe.py"
+    },
+    "O3": {
+      "md5": "ecc2f33d6afd4e9e592906cb1eff0306",
+      "path": "<HOME>/r40o-clears-20261222/scripts/r115_probe_env_guard.py"
+    }
+  },
+  "guard_line": "if os.environ.get(\"MLX_ROCM_PREFILL_CACHE_RELEASE\", \"1\") != \"0\": mx.clear_cache()",
+  "python_only": true,
+  "restored_source_head": "573233c96e954578636116f867351707b407f989",
+  "restored_wheel_md5": "0af191d941185962de2ba32eb3b8503f",
+  "route": "MLX_ROCM_R159=1",
+  "status": "STARTED",
+  "steady_n": 9,
+  "tmpdir": "/var/tmp"
+}
