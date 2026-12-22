@@ -1,0 +1,19 @@
+# R194 provenance
+
+RECORD_BRANCH=candidate/r116-retile
+ATTEMPT=attempt1
+CPU_ONLY=true
+R193_RULING=evidence/p13-1218/r193-exactness-read/RULING-4269.md
+ARRAY_R181_OFF=evidence/p13-1218/r181-20261222/results/logits_session1-off.npy sha256=dcaeed7e7cce2c5d88d9f2074b430425b083400c0f7a6b521de9723c1e0e7f7b output_gate_logits_sha256=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+ARRAY_R181_ON=evidence/p13-1218/r181-20261222/results/logits_session1-on.npy sha256=c797d78dafd98fcb13224ee742ace4142ab9e9dc80aa8fd449b7ad7fb07a6e16 output_gate_logits_sha256=595668569464e2a360d746a18c91d41b54109dc2affeb7650666d8a5c5bd41ea
+ARRAY_R192_RET=evidence/p13-1218/r192-retile-card/attempt1/results/logits_03-retile-unprofiled.npy sha256=240e6d9815aaa7b2c8c9bf697cbb63d0237e6d2cb6fd824d9a4e5bdb0aa0a835 output_gate_logits_sha256=f3338be5d2df500d44869a08f513eae8ae633621832baf55144d8436560551a8
+ARRAY_R192_CONTROL=evidence/p13-1218/r192-retile-card/attempt1/results/logits_04-control-unprofiled.npy sha256=dcaeed7e7cce2c5d88d9f2074b430425b083400c0f7a6b521de9723c1e0e7f7b output_gate_logits_sha256=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+BUILD=NOT_RUN
+GPU_RUN=NOT_RUN
+DECODE=FROZEN
+CARD=NONE
+PR=NOT_RUN
+MERGE=NOT_RUN
+VLLM=UNTOUCHED
+
+The analyzer reads only banked arrays and their metadata. Git authorship is not rewritten.
