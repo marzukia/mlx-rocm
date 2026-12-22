@@ -1,0 +1,152 @@
+{
+  "arms": [
+    {
+      "banked_logits_match": true,
+      "banked_stream_match": true,
+      "label": "session1-off",
+      "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "machine_elapsed_s": 6.0,
+      "max_ms": 1103.227023,
+      "median_ms": 158.978858,
+      "min_ms": 146.449749,
+      "printed_route": "[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)",
+      "raw_output_gate_status": "FAIL",
+      "raw_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "route_observed": false,
+      "spread_ms": 956.7772739999999,
+      "status": "COMPLETE",
+      "stream_sha": "adc48af7fc0a03dc",
+      "tiled_launches_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+    },
+    {
+      "banked_logits_match": true,
+      "banked_stream_match": true,
+      "label": "session1-on",
+      "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "machine_elapsed_s": 5.0,
+      "max_ms": 1071.043163,
+      "median_ms": 155.145337,
+      "min_ms": 140.500142,
+      "printed_route": "[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)",
+      "raw_output_gate_status": "FAIL",
+      "raw_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "route_observed": false,
+      "spread_ms": 930.5430210000001,
+      "status": "COMPLETE",
+      "stream_sha": "adc48af7fc0a03dc",
+      "tiled_launches_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+    },
+    {
+      "banked_logits_match": true,
+      "banked_stream_match": true,
+      "label": "session2-on",
+      "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "machine_elapsed_s": 5.0,
+      "max_ms": 1067.189154,
+      "median_ms": 152.465092,
+      "min_ms": 140.320763,
+      "printed_route": "[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)",
+      "raw_output_gate_status": "FAIL",
+      "raw_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "route_observed": false,
+      "spread_ms": 926.868391,
+      "status": "COMPLETE",
+      "stream_sha": "adc48af7fc0a03dc",
+      "tiled_launches_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+    },
+    {
+      "banked_logits_match": true,
+      "banked_stream_match": true,
+      "label": "session2-off",
+      "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "machine_elapsed_s": 5.0,
+      "max_ms": 1076.996797,
+      "median_ms": 152.598684,
+      "min_ms": 140.569694,
+      "printed_route": "[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)",
+      "raw_output_gate_status": "FAIL",
+      "raw_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "route_observed": false,
+      "spread_ms": 936.427103,
+      "status": "COMPLETE",
+      "stream_sha": "adc48af7fc0a03dc",
+      "tiled_launches_per_rep": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+    }
+  ],
+  "build": "NOT_RUN",
+  "controls": {
+    "no_board_relabel": true,
+    "no_build": true,
+    "no_cap_change": true,
+    "no_pr": true,
+    "no_rerun": true
+  },
+  "decode": "FROZEN",
+  "output_gate": {
+    "checksum_moved": false,
+    "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "provenance": "Raw arm JSON status=FAIL against /var/tmp/r179-20261222-valid/reference/graded-phi4.json (db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4); this terminal compares every arm to the banked reference above.",
+    "reference": "evidence/p13-1218/r179-20261222/reference/graded-phi4.json",
+    "status": "PASS",
+    "stream_sha": "adc48af7fc0a03dc",
+    "token_stream_moved": false
+  },
+  "paired_walls": [
+    {
+      "off_minus_on_ms": 3.8335209999999904,
+      "session": "session1"
+    },
+    {
+      "off_minus_on_ms": 0.13359199999999305,
+      "session": "session2"
+    }
+  ],
+  "primary_read": "c",
+  "reads": {
+    "a": "NOT_FIRED",
+    "b": "NOT_FIRED",
+    "c": "FIRED",
+    "d": "NOT_FIRED"
+  },
+  "route": {
+    "excluding_condition": "force_dequant_gemm || should_prefer_dequant",
+    "file_line": "mlx/backend/rocm/quantized/qmm.hip:4326",
+    "gate_context": "mlx/backend/rocm/quantized/qmm.hip:4884",
+    "proof": "FAIL"
+  },
+  "session": {
+    "cap_s": 300,
+    "cap_stopped": 0,
+    "elapsed_s": 21,
+    "timed_runs_completed": 4
+  },
+  "status": "R179_PARTIAL_BANK"
+}
