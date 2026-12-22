@@ -1,0 +1,227 @@
+{
+  "algorithm_evidence": {
+    "all_decision_lines": 625,
+    "interpretation": "The selected heuristic reports zero workspace bytes. The wrapper does not attempt an allocation for that algorithm; this is not evidence that every possible K-split algorithm was queried or denied.",
+    "k8192_decisions": 155,
+    "k8192_path_counts": {
+      "pin_first": 1,
+      "pipe": 154
+    },
+    "k8192_reachability": "UNPROVEN_NO_EXPLICIT_K_SPLIT_SELECTOR",
+    "records": 5,
+    "source": "evidence/p13-1218/r184a-20261222/results/02-ours-profiled.json gemm_decide",
+    "unique_algorithms": [
+      "1ea80100000000000000000000000000"
+    ],
+    "ws_granted_values": [
+      0
+    ],
+    "ws_needed_values": [
+      0
+    ],
+    "ws_ptr_values": [
+      "null"
+    ]
+  },
+  "basis": {
+    "ours_k3072_ms_per_pass": 6.221348,
+    "ours_k8192_ms_per_pass": 20.81784475,
+    "reference_k8192_ms_per_pass": 14.7946985,
+    "source": "evidence/p13-1218/r189-dispatch-order/PER-SHAPE-DIFF.csv"
+  },
+  "caveats": [
+    "No build or new GPU run was performed for R191.",
+    "The source proves the selected wrapper path and the reference native tile; it does not prove that hipBLASLt offers a K-split algorithm for N=978.",
+    "The four-way K-split prediction is an explicit ideal model with zero fixup overhead, not a measured recovery.",
+    "The reference config header is vendored at the named reference HEAD; git authorship is unchanged."
+  ],
+  "controls": {
+    "build": "NOT_RUN",
+    "card": "NONE",
+    "decode": "FROZEN",
+    "gpu_run": "NOT_RUN",
+    "merge": "NOT_RUN",
+    "pr": "NOT_RUN",
+    "vllm": "UNTOUCHED"
+  },
+  "predictions": {
+    "R191-PREDICTION-1": {
+      "arithmetic": "20.81784475 - 14.7946985 = 6.023146249999998",
+      "basis": "R189 accepted per-shape values; prediction only",
+      "expected_ms_per_pass_recovery": 6.023146249999998,
+      "mechanism": "tile/split retune to the reference native configuration",
+      "target_ms_per_pass": 14.7946985
+    },
+    "R191-PREDICTION-2": {
+      "arithmetic": "new=6.221348+(20.81784475-6.221348)/4=9.870472187499999; recovery=20.81784475-9.870472187499999=10.9473725625",
+      "expected_ms_per_pass_recovery": 10.9473725625,
+      "fixup_budget_to_reference_ms_per_pass": 4.924226312500002,
+      "ideal_new_ms_per_pass": 9.870472187499999,
+      "mechanism": "workspace-granting four-way K-split of only the incremental K delta",
+      "model_caveat": "The K=3072 baseline and the K delta are measured; four-way scaling and zero fixup overhead are the pre-build model, not measurements."
+    },
+    "build": "NOT_RUN",
+    "status": "NOT_MEASURED"
+  },
+  "reference_config": {
+    "I": 128,
+    "J": 128,
+    "K_vram": 256,
+    "fallback": false,
+    "nthreads": 256,
+    "occupancy": 2,
+    "source": "reference/config/mmq-config-rdna4.cuh:90",
+    "stream_k": false
+  },
+  "shape_arithmetic": {
+    "K_vram": 256,
+    "M_N_K": [
+      3072,
+      978,
+      8192
+    ],
+    "additional_k_chunks": 20,
+    "grid_note": "Both K=3072 and K=8192 reference rows have grid 256x192x1; ours has 98304x1x1 for both. The extra reduction stays inside the same workgroup shape.",
+    "grid_workitems": [
+      256,
+      192,
+      1
+    ],
+    "k_chunks": 32,
+    "k_chunks_at_K_3072": 12,
+    "native_tiling": true,
+    "nti": 24,
+    "ntj": 8,
+    "nwarps": 8,
+    "q8_blocks": 256,
+    "q8_blocks_at_K_3072": 96,
+    "qk": 32,
+    "stream_k": false,
+    "threads_per_workgroup": 256,
+    "trace_grid_workitems": [
+      256,
+      192,
+      1
+    ],
+    "trace_workgroup": [
+      32,
+      8,
+      1
+    ],
+    "warp_size": 32,
+    "workgroups": 192
+  },
+  "source_evidence": [
+    {
+      "fact": "The per-device pool preallocates 32 MB; ensure_workspace returns null and zero only when required is zero or allocation fails.",
+      "lines": "96-166",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "std::pair<void*, size_t> ensure_workspace(int device_id, size_t required)",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "The pinned path queries one canonical 5120x1024x3072 heuristic and stores heuristics[0].workspaceSize.",
+      "lines": "433-520",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "p.workspaceSize = heuristics[0].workspaceSize;",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "The general heuristic path advertises a 32 MB maximum and requests up to eight algorithms.",
+      "lines": "765-779",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "static constexpr int kMaxAlgos = 8;",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "Pin-first reuses the pinned algorithm and skips the per-shape heuristic query.",
+      "lines": "987-1005",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "heuristic.workspaceSize = p->workspaceSize;",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "The wrapper reads heuristic.workspaceSize and calls ensure_workspace only when it is positive.",
+      "lines": "1165-1177",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "size_t ws_needed = heuristic.workspaceSize;",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "The decision log prints the selected algorithm and the requested and actually granted workspace values.",
+      "lines": "1250-1270",
+      "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+      "required": "[gemm-decide] M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s",
+      "side": "ours",
+      "verified": true
+    },
+    {
+      "fact": "MMQ_ITER_K is 256 logical K values.",
+      "lines": "11-12",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/mmq.cuh",
+      "required": "#define MMQ_ITER_K             256",
+      "side": "reference",
+      "verified": true
+    },
+    {
+      "fact": "Q8_0 has a 32-value block.",
+      "lines": "251-255",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/ggml-common.h",
+      "required": "#define QK8_0 32",
+      "side": "reference",
+      "verified": true
+    },
+    {
+      "fact": "The matching Q8_0/J=128/fallback=false case uses 256 threads, I=J=128, K_vram=MMQ_ITER_K, stream_k=false.",
+      "lines": "90",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/config/mmq-config-rdna4.cuh",
+      "required": "CASE(GGML_TYPE_Q8_0, 256, 2, 128, 128, GGML_CUDA_MMQ_SRAM_LAYOUT_Q8_0, MMQ_ITER_K, false, false);",
+      "side": "reference",
+      "verified": true
+    },
+    {
+      "fact": "The host derives the tile grid from I and J and the block from warp size and nwarps.",
+      "lines": "1489-1509",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/mmq.cuh",
+      "required": "const dim3 block_nums_xy_tiling = rows_innermost ? dim3(nti, args.ntj, ntzw) : dim3(args.ntj, nti, ntzw);",
+      "side": "reference",
+      "verified": true
+    },
+    {
+      "fact": "When stream_k is false, the host takes the native tiled launch and returns.",
+      "lines": "1523-1529",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/mmq.cuh",
+      "required": "if (has_fusion || !config.stream_k) {",
+      "side": "reference",
+      "verified": true
+    },
+    {
+      "fact": "Each native-tile workgroup loops over K_vram chunks and accumulates the dot products.",
+      "lines": "969-1006",
+      "path": "evidence/p13-1218/r191-k8192-mechanism/reference/mmq.cuh",
+      "required": "for (int kb0 = kb0_start; kb0 < kb0_stop; kb0 += blocks_per_iter) {",
+      "side": "reference",
+      "verified": true
+    }
+  ],
+  "status": "FILE_ONLY_SOURCE_PREDICTION_NOT_MEASURED",
+  "workspace_path": {
+    "allocation_attempted_for_selected_algorithm": false,
+    "allocation_failure": false,
+    "general_heuristic_max_algorithms": 8,
+    "general_heuristic_max_workspace_bytes": 33554432,
+    "k_split_reachability": "UNPROVEN_NO_EXPLICIT_K_SPLIT_SELECTOR",
+    "pinned_query_algorithm_count": 1,
+    "pinned_query_shape": [
+      5120,
+      1024,
+      3072
+    ],
+    "selected_algorithm_reports_zero_workspace": true
+  }
+}

@@ -1,0 +1,18 @@
+# R190 attention work equivalence
+
+STATUS=FILE_ONLY_WORK_EQUIVALENCE_ANALYSIS; DECODE=FROZEN; BUILD=NOT_RUN; GPU_RUN=NOT_RUN; CARD=NONE; PR=NOT_RUN; MERGE=NOT_RUN; VLLM=UNTOUCHED.
+MODEL=24 query heads, 8 KV heads, GQA factor 3, head dimension 128, 32 layers; source is reference/model-config.json.
+OURS_SOURCE=mlx/backend/rocm/flash_attention_wmma.hip:960-970 sets gqa_factor=H/k.shape(1); :180-181 maps bid_kv_h=bid_h/gqa_factor; :983-1014 fixes the default 64-row query tile and 64-row K tile; :443-457 and :555-562 implement the causal skip and key<=kL-qL+query mask.
+REFERENCE_SOURCE=evidence/p13-1218/reference-source/fattn-mma-f16.cuh:1935-1941 derives GQA and tile counts; :1978-2006 maps z_KV and zt_gqa to global Q heads and passes the mask and KV bound; evidence/p13-1218/reference-source/fattn-common.cuh:1475-1494 can scan the supplied mask to derive KV_max.
+ORDERED_977_ROW_SHAPE=valid output rows 23448; reference 62 query tiles, one GQA tile, 8 KV heads, 496 output tiles of 16x4 slots, 31744 allocated slots, 8296 padding slots; ours 16 query tiles times 24 heads, 24576 allocated rows, 1128 padding rows.
+ORDERED_977_ROW_KV=both use 64-value K tiles and 16 full K blocks; maximum causal-visible K/V length is 977 and the visible range is 1 through 977. Reference nbatch_fa=64 is the vendored RDNA config case at fattn-mma-f16.cuh:177; ours k_valid=min(64,kL-k_start) is at flash_attention_wmma.hip:457.
+BANKED_978_ROW_PROBE=the result metadata says 978; the same tile arithmetic gives 23472 valid rows, 8272 reference padding slots, and 1104 ours padding rows. Both shapes are retained because the trace grid cannot distinguish them.
+LOGICAL_JOB_MATCH=true; this means the same logical causal Q/K/V/O attention shape, head count, GQA mapping, head dimension, and causal visibility. It does not mean identical executed instructions.
+IMPLEMENTATION_WORK_EQUIVALENT=false; the reference uses 16 query rows by 4 head slots per output tile with stream-K/parallel K/V decomposition and a combine path, while ours uses 64 query rows by one head per workgroup with no split and global scratch/rescale work.
+BYTE_ARITHMETIC_977=each valid Q/K/V/O tensor is 6002688 bytes; QKV is 18008064 bytes and QKV+O is 24010752 bytes. Causal score pairs are 11466072 and causal score-plus-PV FLOPs are 5870628864; these are shape arithmetic, not measured traffic or instructions.
+GEOMETRY_CORRECTION=rocprof Grid_Size fields are work-item counts. Reference workgroups=(15872/32)*(4/4)*(1/1)=496; ours workgroups=(3072/128)*(16/1)*(1/1)=384. Both workgroups have 128 threads. The unbanked draft's 1984 reference count came from dividing only Grid_Size_X and is corrected here.
+OBSERVED_GEOMETRY=reference main trace grid is 15872x4x1 with workgroup 32x4x1, hence 496 workgroups and 63488 launched threads; ours main trace grid is 3072x16x1 with workgroup 128x1x1, hence 384 workgroups and 49152 launched threads.
+OUTSIDE_REFERENCE=flash_attn_tile 64 and flash_attn_combine_results 64; reference main has zero outside-window launches; session attention-like outside total is 128 with zero unclassified rows.
+OUTSIDE_OURS=kernel_sdpav_1pass 288, logsumexp_kernel 9, and kernel_sdpa_flash_wmma 63 in two groups of 31 and 32; session attention-like outside total is 360 with zero unclassified rows.
+WINDOW_RULE=before a work-normalized ratio, charge reference tile and combine launches to the reference window or exclude them symmetrically; charge ours vector, logsumexp, and both outside WMMA groups to our window or exclude them symmetrically; use identical logical rows, heads, GQA mapping, causal mask, and window boundaries.
+DURATION_RATIO_WORK_NORMALIZED=false; no speed sentence is made. The 3.358x figure remains a duration ratio until the window rule is applied.

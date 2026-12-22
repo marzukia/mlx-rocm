@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R191 K=8192 mechanism</title></head><body>
+<h1>R191 K=8192 mechanism</h1>
+<p>FILE_ONLY_SOURCE_PREDICTION_NOT_MEASURED. Decode is frozen. Build and GPU run are not run. No card, PR, merge, board relabel, or vLLM change.</p>
+<p>The bank contains 155 K=8192 algorithm decisions: 154 pipe and one pin_first. All use the same algorithm and report zero requested and granted workspace with a null pointer.</p>
+<p>The wrapper's zero value is the selected heuristic's workspace requirement, not an allocation failure. The general heuristic path can request eight algorithms with a 32 MB maximum, but no explicit K-split selector exists in the wrapper. K-split reachability for N=978 is unproven.</p>
+<p>The reference trace matches native MMQ tiling with I=128, J=128, 256 threads, K_vram=256, and stream_k=false. The 3072x978x8192 shape uses 192 workgroups and 32 K-chunks per workgroup, versus 12 at K=3072.</p>
+<p>R191-PREDICTION-1 is NOT_MEASURED: matching the reference tile predicts 6.02314625 ms/pass recovery.</p>
+<p>R191-PREDICTION-2 is NOT_MEASURED: an ideal four-way split of the incremental K delta predicts 10.9473725625 ms/pass recovery before fixup overhead.</p>
+<p>Source citations, algorithm records, shape arithmetic, prediction arithmetic, reference HEAD, and package digests are preserved in this bank.</p>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "R191-PREDICTION-1": {
+    "arithmetic": "20.81784475 - 14.7946985 = 6.023146249999998",
+    "basis": "R189 accepted per-shape values; prediction only",
+    "expected_ms_per_pass_recovery": 6.023146249999998,
+    "mechanism": "tile/split retune to the reference native configuration",
+    "target_ms_per_pass": 14.7946985
+  },
+  "R191-PREDICTION-2": {
+    "arithmetic": "new=6.221348+(20.81784475-6.221348)/4=9.870472187499999; recovery=20.81784475-9.870472187499999=10.9473725625",
+    "expected_ms_per_pass_recovery": 10.9473725625,
+    "fixup_budget_to_reference_ms_per_pass": 4.924226312500002,
+    "ideal_new_ms_per_pass": 9.870472187499999,
+    "mechanism": "workspace-granting four-way K-split of only the incremental K delta",
+    "model_caveat": "The K=3072 baseline and the K delta are measured; four-way scaling and zero fixup overhead are the pre-build model, not measurements."
+  },
+  "build": "NOT_RUN",
+  "status": "NOT_MEASURED"
+}
