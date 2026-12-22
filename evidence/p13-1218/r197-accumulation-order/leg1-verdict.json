@@ -1,6 +1,7 @@
 {
   "status": "FILE_ONLY_SOURCE_READ_COMPLETE",
   "reference_commit": "f10ff3b6aa41c29f3364f78391656225113374af",
+  "banked_source_manifest": "reference/SOURCE-MANIFEST.json",
   "verdict": "FORMS_NOT_ACCUMULATION_DISTINCT",
   "projection": {
     "reorders": false,
@@ -12,13 +13,18 @@
   "attention": {
     "reorders": false,
     "kernel": "flash_attn_ext_f16<128,128,16,4>",
+    "banked_sources": [
+      "reference/ggml/src/ggml-cuda/fattn-mma-f16.cuh",
+      "reference/ggml/src/ggml-cuda/fattn-common.cuh",
+      "reference/ggml/src/ggml-cuda/fattn.cu"
+    ],
     "nbatch_fa": 64,
     "loop": "ggml/src/ggml-cuda/fattn-mma-f16.cuh:1939-1957: iter_k=ceil(ne11/nbatch_fa), iter_j=ceil(Q rows/ncols1), and kbc/kb0 bounds are derived from gridDim.x.",
     "tiling": "ggml/src/ggml-cuda/fattn-common.cuh:1456-1459 and 1534-1554: Q rows change ntiles_dst and stream-k grid arithmetic; the banked forms have the same 32 blocks per output tile.",
     "forms": [
       {"form": "A", "ubatch_rows": 978, "ntiles_dst": 496, "trace_grid_x": 15872, "blocks_per_tile": 32},
-      {"form": "B1", "ubatch_rows": 512, "ntiles_dst": 256, "trace_grid_x": 8192, "blocks_per_tile": 32},
-      {"form": "B2", "ubatch_rows": 466, "ntiles_dst": 240, "trace_grid_x": 7680, "blocks_per_tile": 32}
+      {"form": "B_chunk1", "ubatch_rows": 512, "ntiles_dst": 256, "trace_grid_x": 8192, "blocks_per_tile": 32},
+      {"form": "B_chunk2", "ubatch_rows": 466, "ntiles_dst": 240, "trace_grid_x": 7680, "blocks_per_tile": 32}
     ],
     "kernel_selection": "ggml/src/ggml-cuda/fattn.cu:266-318 selects ncols2=4 for gqa_ratio=3; lines 228-263 select ncols1=16 for all three row counts; fattn-mma-f16.cuh:174-177 gives nbatch_fa=64 for ncols=64."
   },

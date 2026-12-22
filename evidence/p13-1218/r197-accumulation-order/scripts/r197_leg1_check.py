@@ -7,11 +7,11 @@ ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "evidence/p13-1218/r197-accumulation-order"
 TRACES = {
     "A": ROOT / "evidence/p13-1218/r184a-20261222/traces/01-reference-profiled",
-    "B1": ROOT / "evidence/p13-1218/r146-reference/attempt3/traces/profiled-a",
-    "B2": ROOT / "evidence/p13-1218/r146-reference/attempt3/traces/profiled-b",
+    "B_chunk1": ROOT / "evidence/p13-1218/r146-reference/attempt3/traces/profiled-a",
+    "B_chunk2": ROOT / "evidence/p13-1218/r146-reference/attempt3/traces/profiled-b",
 }
-ROWS = {"A": 978, "B1": 512, "B2": 466}
-EXPECTED_GRID_X = {"A": 15872, "B1": 8192, "B2": 7680}
+ROWS = {"A": 978, "B_chunk1": 512, "B_chunk2": 466}
+EXPECTED_GRID_X = {"A": 15872, "B_chunk1": 8192, "B_chunk2": 7680}
 
 
 def one_csv(directory):
