@@ -1,0 +1,204 @@
+{
+  "card": {},
+  "card_allowed": false,
+  "card_failed": false,
+  "screen": {
+    "01-control": {
+      "cold_excluded_median_ms": 152.8201995,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "job_form": "identity_run_gen_tokens_1",
+      "logits_checksum_match": false,
+      "median_ms": 153.901192,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "token_stream_match": true,
+      "walls_ms": [
+        781.69002,
+        139.049854,
+        157.39468,
+        153.901192,
+        151.739207
+      ]
+    },
+    "02-chunked": {
+      "cold_excluded_median_ms": 148.7908335,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "job_form": "identity_run_gen_tokens_1",
+      "logits_checksum_match": false,
+      "median_ms": 149.226758,
+      "output_gate": "FAIL",
+      "stream_sha": "adc48af7fc0a03dc",
+      "token_stream_match": true,
+      "walls_ms": [
+        768.306301,
+        138.845457,
+        165.462791,
+        149.226758,
+        148.354909
+      ]
+    }
+  },
+  "screen_decision": {
+    "accuracy_pass": false,
+    "card_allowed": false,
+    "delta_board": {
+      "above_8_steps": 200060,
+      "array_description": "one output step across 200064 vocabulary slots; never per-position",
+      "candidate_argmax": 35037,
+      "changed_elements": 200064,
+      "containment_and_ratio_are_reported_evidence": true,
+      "control_argmax": 976,
+      "gate_pass": false,
+      "hard_gate": "winner_unchanged+zero_above8+mean_worst_tolerance",
+      "magnitude_ratio_p5": -0.5430604640164475,
+      "magnitude_ratio_p95": 0.2599498855664015,
+      "magnitude_ratio_spread": -0.4786757696257713,
+      "mean_bfloat16_steps": 275.846615090831,
+      "median_rank_zero_based": 2118.5,
+      "random_rank_baseline": 100031.5,
+      "rank_convention": "zero-based ranks; random baseline is the median of 0..N-1",
+      "sign_flips": 123141,
+      "top64_count": 64,
+      "top64_inside": 0,
+      "total_elements": 200064,
+      "winner_unchanged": false,
+      "worst_bfloat16_steps": 946.040386626286,
+      "worst_rank_zero_based": 157783
+    },
+    "probe_readout": {
+      "01-control": {
+        "count": 218,
+        "mismatch_strings": [
+          "M",
+          "none"
+        ],
+        "target_count": 32,
+        "target_examples": [
+          "[chunked-probe] call=753 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=0 a_shape=[1,978,8192] b_shape=[3072,8192] c_shape=[1,978,3072] mismatch=none",
+          "[chunked-probe] call=757 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=0 a_shape=[1,978,8192] b_shape=[3072,8192] c_shape=[1,978,3072] mismatch=none"
+        ]
+      },
+      "02-chunked": {
+        "count": 218,
+        "mismatch_strings": [
+          "M",
+          "none"
+        ],
+        "target_count": 32,
+        "target_examples": [
+          "[chunked-probe] call=753 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=1 a_shape=[1,978,8192] b_shape=[3072,8192] c_shape=[1,978,3072] mismatch=none",
+          "[chunked-probe] call=757 M=978 N=3072 K=8192 dtype=12 transpose_a=0 transpose_b=1 lda=8192 ldb=8192 ldc=3072 a_ndim=3 b_ndim=2 c_ndim=3 alpha=1 beta=0 flag=1 a_shape=[1,978,8192] b_shape=[3072,8192] c_shape=[1,978,3072] mismatch=none"
+        ]
+      }
+    },
+    "reconciliation": false,
+    "reconciliation_detail": {
+      "baseline_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "baseline_stream_sha": "adc48af7fc0a03dc",
+      "control_logits_sha256": "fa9481807e1b8f01502dd875cc315c7dffeb4a11b4226c46d9aacb1017494089",
+      "control_stream_sha": "adc48af7fc0a03dc",
+      "expected_tokens": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "job_form": "identity_run_gen_tokens_1",
+      "match": false
+    },
+    "route_evidence": "[chunked-reduction] call=753 kernel=naive_gemm_tiled+chunked_merge site=qmm.hip:1558 partial_grid=192x62x4 merge_grid=12x978 merge_workgroups=11736 merge_read_bytes=24035328 partial_store=bfloat16 observed_chunks=4 chunk_k=2048 scale_groups=32 group_size=64 aligned=true partial_bytes=24035328 c_ptr=0x7b2f04200000 partial_ptr=0x7b2efb400000 merge_dest_ptr=0x7b2f04200000 merge_eq_c=1",
+    "route_proof": "PASS",
+    "screen": {
+      "01-control": {
+        "cold_excluded_median_ms": 152.8201995,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "job_form": "identity_run_gen_tokens_1",
+        "logits_checksum_match": false,
+        "median_ms": 153.901192,
+        "output_gate": "FAIL",
+        "stream_sha": "adc48af7fc0a03dc",
+        "token_stream_match": true,
+        "walls_ms": [
+          781.69002,
+          139.049854,
+          157.39468,
+          153.901192,
+          151.739207
+        ]
+      },
+      "02-chunked": {
+        "cold_excluded_median_ms": 148.7908335,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "job_form": "identity_run_gen_tokens_1",
+        "logits_checksum_match": false,
+        "median_ms": 149.226758,
+        "output_gate": "FAIL",
+        "stream_sha": "adc48af7fc0a03dc",
+        "token_stream_match": true,
+        "walls_ms": [
+          768.306301,
+          138.845457,
+          165.462791,
+          149.226758,
+          148.354909
+        ]
+      }
+    },
+    "status": "ACCURACY_GATE_FAIL",
+    "trace_counts": {
+      "chunk": 128,
+      "fire": 32,
+      "probe": 218,
+      "reject": 846
+    },
+    "words_match": true
+  }
+}
