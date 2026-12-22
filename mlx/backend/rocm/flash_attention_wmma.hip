@@ -694,7 +694,7 @@ void sdpa_flash_wmma(
   p.r159 = r159 ? 1 : 0;
   const int grid_bm = retile ? 32 : BM;
   const int grid_bn = retile ? 32 : BN;
-  const int dw_max = retile ? 64 : (r159 ? 64 : 128);
+  const int dw_max = retile ? 64 : 128;
   dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
