@@ -5,8 +5,7 @@ Auditor read every source named below in this run; no figure below is copied fro
 
 VERDICT: BROKEN
 
-Direction survives (the pull-request build still misses the 80 percent line on phi4-mini, and neither bank
-makes a win claim), but three load-bearing clauses are contradicted by the artifacts they cite:
+Direction survives (the pull-request build still misses the 80 percent line on phi4-mini, and neither bank makes a win claim), but three load-bearing clauses are contradicted by the artifacts they cite:
 (1) A3's "prompt-time" 89.821974 ms block is 23.1 percent decode-phase rows, and 70.96 percent of the
 volume priced into its 22.14 ms bound is decode work that already runs at that very rate;
 (2) A9's "cannot be funded through any existing packed kernel" is contradicted by r178 DISPATCH-LIST.csv
@@ -107,9 +106,7 @@ The analyzer's own source at the base gives the mechanism:
 `return 0 if status == "PARTITION" else 2` and :266 `status = "PARTITION" if not errors and not
 instrument_finding else "INSTRUMENT_FINDING"`. errors=[] and instrument_finding=true, so rc=2 is the
 designed exit, not a crash. The reason is recorded, not a label: reference-analyzer-rerun.json
-reads/read_c lists FIRED with different_fields per family (mlx_quantised_path and other: family_share,
-kernel_ms_per_pass, launches_per_pass, wall_ms_per_pass, coverage_ratio, kernel_name, grid_shape) and
-share_ratio 7.4749743 (60.933095 reference vs 13.089162 ours) - a named field. Coverage pooled
+reads/read_c lists FIRED with different_fields per family (mlx_quantised_path and other: family_share, kernel_ms_per_pass, launches_per_pass, wall_ms_per_pass, coverage_ratio, kernel_name, grid_shape) and share_ratio 7.4749743 (60.933095 reference vs 13.089162 ours) - a named field. Coverage pooled
 0.9264394 in band 0.85-1.00 (per-rep min 0.8938063, max 0.9331982). Anchor sanity PASS:
 9592.937714565964 / 9609.1 = 0.998318 -> 0.168 percent deviation, inside tolerance 0.05.
 The original R173 run also ended rc=2 with STATUS=INSTRUMENT_FINDING (r173-reference-partition/
@@ -122,8 +119,7 @@ exit came from :346, not from an exception.
 Against the ruling: logs/reference-analyzer-rerun.log is 0 bytes because r177_launcher.sh:18-19 redirects
 stdout+stderr of a script whose only print sits on the exception path, and whose report is written to
 analysis.json and terminal.md by write_text -
-an empty log is the designed outcome, so calling it a record defect buys a fix for nothing. Separate
-naming defect I did find: logs/reference-analyzer.rc is written by the RERUN (launcher :20), yet AUDIT-
+an empty log is the designed outcome, so calling it a record defect buys a fix for nothing. Separate naming defect I did find: logs/reference-analyzer.rc is written by the RERUN (launcher :20), yet AUDIT-
 CARD.md:7 says the original analyzer's status and rc are preserved - they are preserved, but in the r173
 bank, not in that file.
 
