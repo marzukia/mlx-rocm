@@ -75,7 +75,7 @@ def stamps():
         'wheel_md5': WHEEL,
         'gguf_sha256': sha256(GGUF),
         'gguf_md5': provenance['gguf_md5'],
-        'gguf_md5_source': 'evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json',
+        'gguf_md5_source': 'evidence/p13-1218/r146-reference/attempt2/provenance.env',
         'gguf_sha256_source': 'banked HF blob stamp 26188c6050d525376a88b04514c236c5e28a36730f1e936f2a00314212b7ba42',
         'prompt_sha256': prompt_sha,
         'prompt_tokens': len(prompt),

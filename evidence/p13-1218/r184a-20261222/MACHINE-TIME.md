@@ -7,9 +7,9 @@ CARD_ELAPSED_S=31.374
 SESSION_STOP_S=360
 CAP_NOT_RAISED=true
 FOLLOW_ON=ONE_ITEM_PER_RUN
-PACKAGE_DONE=2026-12-22T13:37:47Z
-PROCESS_EXIT=2026-12-22T13:37:47Z
-SESSION_ELAPSED_S=1532.262437
-ACTUAL_ELAPSED_S=1532.262437
+PACKAGE_DONE=2026-12-22T13:38:58Z
+PROCESS_EXIT=2026-12-22T13:38:58Z
+SESSION_ELAPSED_S=1603.581635
+ACTUAL_ELAPSED_S=1603.581635
 
 The phase stamps name separate clocks. The final card elapsed is the launcher interval only; package and process-exit stamps are filled at delivery. Earlier attempts and follow-on runs are not hidden by the final card interval.

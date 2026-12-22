@@ -12,4 +12,4 @@ UNMATCHED reference_extra_launches=4 rule=matched-prefix-per-shape
 TRAFFIC full_width_read_bytes_per_pass=6357516288.0 formula=banked_insert_bytes/2 full_width_weight_write_bytes_estimate=8151920640 formula=2*packed_model_file_bytes
 READS a=NOT_FIRED b=FIRED c=NOT_FIRED
 NO SPEED SENTENCE; Cloudy computes. decode=FROZEN build=NOT_RUN PR=NOT_RUN BOARD_RELABEL=NOT_RUN
-PHASE order=2026-12-22T13:12:15Z card_start=2026-12-22T13:32:30Z card_done=2026-12-22T13:33:01Z package_done=2026-12-22T13:37:47Z process_exit=2026-12-22T13:37:47Z session_elapsed_s=1532.262437
+PHASE order=2026-12-22T13:12:15Z card_start=2026-12-22T13:32:30Z card_done=2026-12-22T13:33:01Z package_done=2026-12-22T13:38:58Z process_exit=2026-12-22T13:38:58Z session_elapsed_s=1603.581635

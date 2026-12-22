@@ -213,6 +213,7 @@ def main():
         "anchor": {"expected_tok_s": EXPECTED_TOK_S, "tolerance": TOLERANCE,
                    "source": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json; copied, not re-stamped"},
         "method": "summed KERNEL_DISPATCH durations over steady windows; per-shape GFLOP=2*M*N*K; reference extra launches excluded by matched-prefix rule",
+        "class_rate_basis": "sum of matched per-shape GFLOP divided by sum of matched per-shape durations; no average of per-shape rates",
         "reference_steady_windows_available": len(reference_records_available),
         "paired_steady_windows": len(reference_records),
         "ours_steady_windows": len(ours_records),
