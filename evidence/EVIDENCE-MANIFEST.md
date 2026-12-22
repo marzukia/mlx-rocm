@@ -1,4 +1,5 @@
 # evidence manifest (POST-CLEANUP active regime; the scrubbed tracked copy; content-only scrub = the operator home prefix neutralized to $HOME; the manifest itself is excluded)
+# FRESH-CLONE DIGEST CHECK 2026-12-22: every bank must run md5sum -c MD5SUMS in a fresh clone of the pushed commit and bank the raw output and exit code; authoring-worktree output does not count.
 # REGIME PAIR: the PRE-CLEANUP digest for every entry changed by the black, isort, or clang-format waves is preserved as a comment immediately above its active line. The pre-wave manifest remains in git history. md5sum -c reads only the active lines.
 # SCRUB WAVE 2026-12-20 REGIME PAIR: each PRE-SCRUB digest is preserved as a comment immediately above its active POST-SCRUB line; content-only substitutions, git authorship unchanged.
 a3942621f76ca886512371e9b4574124  ./cap-test-1218/churn_a_build.log
