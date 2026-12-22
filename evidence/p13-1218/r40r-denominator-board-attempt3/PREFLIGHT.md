@@ -1,0 +1,13 @@
+# R40r attempt-3 preflight
+
+DRIVER_MD5=db8fd36d235d8d8ecc611a67579cbf2f
+WINDOW_A_PROBE_MD5=827fc065c4d507d7549af16a45b98846
+WINDOW_B_PROBE_MD5=5d146fba2cac726ffa50c913740d6821
+WRAPPER_MD5=a000331642195c939c6a850417ff4fb9
+EXPECTED_PINS_MD5=cae31023519db3aa26ae732f507fdaf5
+
+CHURN_TESTS_PASS cold_rep_excluded big_face_state steady_gate_enforced
+STOP_TESTS_PASS void_continues instrument_stops memory_death_continues
+PY_COMPILE_PASS
+
+The preserved attempt-2 payloads were used for the CHURN tests. Synthetic driver outcomes were used for the STOP tests. No GPU arm ran during preflight.
