@@ -3,6 +3,8 @@
 MD5SUMS covers the payload. META_FILES=FILE-COUNT.txt, MANIFEST.md, MD5SUMS, path-scan.json, line-wrap.json, verification.json.
 
 - `BOUND-ARITHMETIC.md`
+- `DIGEST-PAIRS.csv`
+- `DIGEST-PAIRS.md`
 - `DISPATCH-LIST.csv`
 - `FRESH-CLONE.md`
 - `NOT-AVAILABLE.md`
