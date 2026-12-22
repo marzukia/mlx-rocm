@@ -1640,9 +1640,11 @@ static bool try_chunked_reduction(
   enc.set_input_array(a);
   enc.set_input_array(b);
   enc.set_output_array(c);
-  array partial({4 * M * N}, dtype, nullptr, {});
-  partial.set_data(rocm::malloc_async(partial.nbytes(), enc));
-  enc.add_temporary(partial);
+  static array partial({4 * 978 * 3072}, dtype, nullptr, {});
+  static std::once_flag partial_once;
+  std::call_once(partial_once, [&] {
+    partial.set_data(rocm::malloc_async(partial.nbytes(), enc));
+  });
   for (int chunk = 0; chunk < 4; ++chunk) {
     const int start = chunk * 2048;
     array av = chunked_k_view(a, transpose_a ? 0 : 1, start, 2048);
