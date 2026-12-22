@@ -1,0 +1,364 @@
+{
+  "order": "R195 CHASE; file only; no card, build, GPU run, PR, merge, or speed sentence",
+  "reference_self_exactness": {
+    "banks": [
+      {
+        "array_files": [
+          "evidence/p13-1218/r184a-20261222/results/logits_02-ours-profiled.npy",
+          "evidence/p13-1218/r184a-20261222/results/logits_03-ours-unprofiled-a.npy",
+          "evidence/p13-1218/r184a-20261222/results/logits_04-ours-unprofiled-b.npy"
+        ],
+        "bank": "R184a_reference_arm",
+        "json_files_with_score_or_logits_keys": [
+          {
+            "keys": [
+              "output_gate.last_logits_shape",
+              "output_gate.logits_checksum_match",
+              "output_gate.logits_sha256",
+              "output_gate.reference_logits_sha256",
+              "reference.logits_sha256"
+            ],
+            "path": "evidence/p13-1218/r184a-20261222/results/02-ours-profiled.json"
+          },
+          {
+            "keys": [
+              "output_gate.last_logits_shape",
+              "output_gate.logits_checksum_match",
+              "output_gate.logits_sha256",
+              "output_gate.reference_logits_sha256",
+              "reference.logits_sha256"
+            ],
+            "path": "evidence/p13-1218/r184a-20261222/results/03-ours-unprofiled-a.json"
+          },
+          {
+            "keys": [
+              "output_gate.last_logits_shape",
+              "output_gate.logits_checksum_match",
+              "output_gate.logits_sha256",
+              "output_gate.reference_logits_sha256",
+              "reference.logits_sha256"
+            ],
+            "path": "evidence/p13-1218/r184a-20261222/results/04-ours-unprofiled-b.json"
+          }
+        ],
+        "path": "evidence/p13-1218/r184a-20261222",
+        "reference_array_files": [],
+        "score_payload_present": false
+      },
+      {
+        "array_files": [],
+        "bank": "R146_anchor_form_bank",
+        "json_files_with_score_or_logits_keys": [],
+        "path": "evidence/p13-1218/r146-reference",
+        "reference_array_files": [],
+        "score_payload_present": false
+      }
+    ],
+    "blocking_artifact": "REFERENCE_SCORE_ARRAY_NOT_BANKED",
+    "blocking_artifacts": [
+      "evidence/p13-1218/r184a-20261222/results/01-reference-profiled.json",
+      "evidence/p13-1218/r184a-20261222/scripts/r184a_reference_client.py",
+      "evidence/p13-1218/r146-reference/scripts/r146_client.py",
+      "evidence/p13-1218/r146-reference/scripts/r146_anchor_form.py",
+      "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json"
+    ],
+    "checksum_observation": {
+      "interpretation": "CHECKSUM_METADATA_ONLY; NOT_A_SUBSTITUTE_FOR_REFERENCE_SCORE_ARRAYS",
+      "profiled_reference_logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "source_files": [
+        "evidence/p13-1218/r184a-20261222/results/02-ours-profiled.json",
+        "evidence/p13-1218/r184a-20261222/results/03-ours-unprofiled-a.json"
+      ],
+      "unprofiled_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4"
+    },
+    "forms_and_pass_size_evidence": [
+      {
+        "bank": "R184a_reference_arm",
+        "form": "prompt_only_max_tokens_0",
+        "pass_size_evidence": {
+          "log": "evidence/p13-1218/r184a-20261222/logs/01-reference-profiled-server.log",
+          "n_batch_values": [
+            "1024"
+          ],
+          "n_ubatch_values": [
+            "1024"
+          ]
+        },
+        "result": "evidence/p13-1218/r184a-20261222/results/01-reference-profiled.json",
+        "result_contains_score_array": false,
+        "result_keys": [
+          "cap_s",
+          "card_start_iso",
+          "client_rc",
+          "gguf_md5",
+          "gguf_md5_source",
+          "gguf_sha256",
+          "gguf_sha256_source",
+          "profiler_md5",
+          "profiler_path",
+          "prompt_sha256",
+          "prompt_tokens",
+          "records",
+          "reference_cli_md5",
+          "reference_server_md5",
+          "request_form",
+          "run_form",
+          "source_head",
+          "status",
+          "vehicle",
+          "wheel_md5",
+          "wheel_so_md5"
+        ],
+        "score_array_present": false
+      },
+      {
+        "bank": "R146_anchor_form_bank",
+        "form": "prompt_only_max_tokens_1",
+        "pass_size_evidence": {
+          "log": "evidence/p13-1218/r146-reference/attempt3/logs/reference-profiled-a-server.log",
+          "n_batch_values": [
+            "2048"
+          ],
+          "n_ubatch_values": [
+            "512"
+          ]
+        },
+        "result": "evidence/p13-1218/r146-reference/attempt3/raw/reference-profiled-a.json",
+        "result_contains_score_array": false,
+        "result_keys": [
+          "prompt_sha256",
+          "records",
+          "request_form"
+        ],
+        "score_array_present": false
+      },
+      {
+        "bank": "R146_anchor_form_bank",
+        "form": "generation_attached_cli_n512_threads8",
+        "pass_size_evidence": {
+          "log": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/run.log",
+          "n_batch_values": [
+            "2048"
+          ],
+          "n_ubatch_values": [
+            "512"
+          ]
+        },
+        "result": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json",
+        "result_contains_score_array": false,
+        "result_keys": [
+          "expected_tok_s",
+          "form",
+          "generation_tokens",
+          "lower_tok_s",
+          "prompt_ms",
+          "prompt_n",
+          "source_log",
+          "status",
+          "threads",
+          "tok_s",
+          "tolerance",
+          "upper_tok_s"
+        ],
+        "score_array_present": false
+      }
+    ],
+    "pairs": [
+      {
+        "changed_element_count": "NOT_COMPUTABLE",
+        "forms": [
+          "prompt_only_max_tokens_0",
+          "prompt_only_max_tokens_1"
+        ],
+        "max_abs_delta": "NOT_COMPUTABLE",
+        "pair": "R184a_reference__R146_profiled",
+        "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
+        "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS"
+      },
+      {
+        "changed_element_count": "NOT_COMPUTABLE",
+        "forms": [
+          "prompt_only_max_tokens_1",
+          "generation_attached_cli_n512_threads8"
+        ],
+        "max_abs_delta": "NOT_COMPUTABLE",
+        "pair": "R146_profiled__R146_anchor_form",
+        "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
+        "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS"
+      }
+    ],
+    "reference_byte_exact_against_itself": "NOT_ESTABLISHED",
+    "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS",
+    "substitution_rule": "OURS_LOGITS_WERE_NOT_USED_AS_REFERENCE_SCORES"
+  },
+  "scope": {
+    "build": "NOT_RUN",
+    "card": "NONE",
+    "gpu_run": "NOT_RUN",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "source_read": {
+    "attention": {
+      "accumulator_type": {
+        "line": 210,
+        "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+        "text": "using frag_acc   = rocwmma::fragment<rocwmma::accumulator, WT, WT, WT, float>;"
+      },
+      "branch_note": "KEY128 lines 287-321 and default/retile lines 469-528 use the same float accumulator and float score store; P converts to T at lines 684-697.",
+      "output_rounding_both_branches": [
+        {
+          "line": 697,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "KV_sh[r * P_PAD + half * CHUNK_N + c] = static_cast<T>(S_global[r * S_PAD + half * CHUNK_N + c]);"
+        }
+      ],
+      "score_accumulator_both_branches": [
+        {
+          "line": 287,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "frag_acc s_acc[CHUNK_TILES];"
+        },
+        {
+          "line": 469,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "frag_acc s_acc[N_TILES];"
+        }
+      ],
+      "score_mma_both_branches": [
+        {
+          "line": 312,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);"
+        },
+        {
+          "line": 514,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);"
+        }
+      ],
+      "score_store_allocation": {
+        "line": 203,
+        "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+        "text": "float* S_global = scratch + block_linear * V_STRIDE;"
+      },
+      "score_store_both_branches": [
+        {
+          "line": 321,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,"
+        },
+        {
+          "line": 527,
+          "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+          "text": "S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,"
+        }
+      ],
+      "scratch_allocation": {
+        "line": 1053,
+        "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+        "text": "array scratch({(int)scratch_floats}, float32, nullptr, {});"
+      },
+      "verdict": "FLOAT32_ACCUMULATION_AND_SCORE_STORE; BF16_OUTPUT_ROUNDING_WHEN_T_IS_BF16"
+    },
+    "overall": "NOT_BF16_THROUGHOUT; FLOAT32_ACCUMULATION_WITH_DTYPE_ROUNDING_AT_STORE",
+    "projection_hipblaslt": {
+      "caller": {
+        "line": 1570,
+        "path": "mlx/backend/rocm/quantized/qmm.hip",
+        "text": "rocm::hipblaslt_gemm_raw("
+      },
+      "compute_descriptor": {
+        "line": 793,
+        "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+        "text": "&matmul_guard.desc, HIPBLAS_COMPUTE_32F, scale_type);"
+      },
+      "scale_type": {
+        "line": 575,
+        "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+        "text": "hipDataType scale_type = HIP_R_32F;"
+      },
+      "verdict": "HIPBLASLT_COMPUTE_32F_WITH_BF16_DATA_AND_OUTPUT"
+    },
+    "projection_wmma": {
+      "accumulator": [
+        {
+          "line": 73,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "frag_acc cf[MT][NT];"
+        },
+        {
+          "line": 203,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "frag_acc cf[MT][NT];"
+        }
+      ],
+      "accumulator_type": [
+        {
+          "line": 70,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "using frag_acc = rocwmma::fragment<rocwmma::accumulator, WM, WN, WK, float>;"
+        },
+        {
+          "line": 200,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "using frag_acc = rocwmma::fragment<rocwmma::accumulator, WM, WN, WK, float>;"
+        }
+      ],
+      "mma": [
+        {
+          "line": 149,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "rocwmma::mma_sync(cf[mt][t], af[mt], bf, cf[mt][t]);"
+        },
+        {
+          "line": 244,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "rocwmma::mma_sync(cf[mt][t], af[mt], bf, cf[mt][t]);"
+        }
+      ],
+      "output_rounding": [
+        {
+          "line": 164,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "out[static_cast<int64_t>(row) * N + n0 + c] = static_cast<T>(sC[r][c]);"
+        },
+        {
+          "line": 259,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "out[static_cast<int64_t>(row) * N + n0 + c] = static_cast<T>(sC[r][c]);"
+        }
+      ],
+      "production_launch": {
+        "line": 4253,
+        "path": "mlx/backend/rocm/quantized/qmm.hip",
+        "text": "&rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, BITS, 64, HB>,"
+      },
+      "shared_score_store": [
+        {
+          "line": 67,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "__shared__ float sC[BM][BN];"
+        },
+        {
+          "line": 197,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "__shared__ float sC[BM][BN];"
+        }
+      ],
+      "store": [
+        {
+          "line": 158,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "rocwmma::store_matrix_sync(&sC[mt * WM][warp * BN_W + t * WN], cf[mt][t], BN,"
+        },
+        {
+          "line": 253,
+          "path": "mlx/backend/rocm/quantized/qmm_wmma_kernel.hip",
+          "text": "rocwmma::store_matrix_sync(&sC[mt * WM][warp * BN_W + t * WN], cf[mt][t], BN,"
+        }
+      ],
+      "verdict": "FLOAT32_ACCUMULATION_AND_SHARED_SCORE_STORE; BF16_OUTPUT_ROUNDING_WHEN_T_IS_BF16"
+    }
+  }
+}
