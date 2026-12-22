@@ -30,6 +30,7 @@ ARM_CAP_S = int(os.environ.get("R198_CHUNKED_ARM_CAP_S", "30"))
 START = time.time()
 START_ISO = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(START))
 STATE = {"screen_completed": 0, "card_completed": 0, "screen_status": "NOT_RUN", "card_status": "NOT_RUN", "card_allowed": False, "card_failed": False}
+CARD_AUTO = os.environ.get("R200_CARD_AUTO", "1") == "1"
 
 
 def md5(path):
@@ -90,6 +91,14 @@ def trace_counts(log_text):
         "fire": log_text.count("[chunked-reduction] call="),
         "reject": log_text.count("[chunked-reduction-reject]"),
     }
+
+
+def probe_readout(log_text):
+    lines = [line for line in log_text.splitlines() if "[chunked-probe]" in line]
+    mismatches = sorted({line.split("mismatch=", 1)[1] for line in lines if "mismatch=" in line})
+    target = [line for line in lines if "M=978 N=3072 K=8192" in line]
+    return {"count": len(lines), "mismatch_strings": mismatches,
+            "target_count": len(target), "target_examples": target[:2]}
 
 
 def main():
@@ -173,7 +182,7 @@ def main():
             data = {"status": "ERROR", "complete": False, "driver_rc": rc, "error": "missing result file",
                     "phase": phase, "chunked_reduction": 1 if chunked else 0}
             write_json(out, data)
-        print(f"R198-CHUNKED-ARM-DONE label={label} phase={phase} rc={rc} complete={data.get('complete')} output_gate={data.get('output_gate', {}).get('status')} elapsed_s={elapsed:.3f}", flush=True)
+        print(f"R198-CHUNKED-ARM-DONE label={label} phase={phase} rc={rc} complete={data.get('complete')} output_gate={data.get('output_gate', {}).get('status')}", flush=True)
         return data
 
     def arm_summary(data):
@@ -214,6 +223,17 @@ def main():
             STATE["screen_completed"] += 1
         else:
             break
+        if label == "01-control":
+            control_probe_count = trace_counts(logs[label].read_text(errors="replace"))["probe"]
+            if control_probe_count == 0:
+                decision = {"status": "CONTROL_PROBE_NULL", "control_probe_count": 0, "card_allowed": False}
+                write_json(ROOT / "results/screen-decision.json", decision)
+                STATE["screen_status"] = "CONTROL_PROBE_NULL"
+                STATE["card_status"] = "NOT_RUN_CONTROL_PROBE_NULL"
+                write_json(ROOT / "results/driver-summary.json", {"screen_decision": decision})
+                session(1)
+                print(f"R200-CONTROL-PROBE-NULL count=0 results={ROOT / 'results'}", flush=True)
+                return 1
     decision = {"status": "CRASH_TIMEOUT", "route_proof": "FAIL", "words_match": False,
                 "accuracy_pass": False, "card_allowed": False, "screen": {}}
     if STATE["screen_completed"] == 2:
@@ -235,6 +255,8 @@ def main():
         board = board_for("02-chunked")
         accuracy_pass = bool(board and board.get("gate_pass"))
         counts = trace_counts(logs["02-chunked"].read_text(errors="replace"))
+        control_readout = probe_readout(logs["01-control"].read_text(errors="replace"))
+        candidate_readout = probe_readout(logs["02-chunked"].read_text(errors="replace"))
         decision = {
             "status": "SCREEN_COMPLETE", "route_proof": "PASS" if route_ok else "FAIL",
             "route_evidence": route_line, "words_match": words_match,
@@ -248,6 +270,7 @@ def main():
                 "job_form": control.get("job_form"), "match": reconciliation,
             },
             "trace_counts": counts,
+            "probe_readout": {"01-control": control_readout, "02-chunked": candidate_readout},
             "accuracy_pass": accuracy_pass, "delta_board": board,
             "card_allowed": bool(route_ok and words_match and accuracy_pass and reconciliation),
             "screen": {"01-control": arm_summary(control), "02-chunked": arm_summary(candidate)},
@@ -265,13 +288,16 @@ def main():
         STATE["screen_status"] = decision["status"]
         STATE["card_allowed"] = decision["card_allowed"]
         write_json(ROOT / "results/screen-decision.json", decision)
+        print(f"R200-RECONCILIATION status={'RECONCILED' if reconciliation else 'NOT_RECONCILED'} stream={control_gate.get('stream_sha')} tokens={control_gate.get('generated_token_ids')} logits={control_gate.get('logits_sha256')}", flush=True)
+        for arm, readout in (("01-control", control_readout), ("02-chunked", candidate_readout)):
+            print(f"R200-PROBE-READOUT arm={arm} count={readout['count']} mismatches={readout['mismatch_strings']} target_count={readout['target_count']}", flush=True)
         print(f"R198-CHUNKED-SCREEN-DECISION status={decision['status']} route_proof={decision['route_proof']} words_match={words_match} accuracy_pass={accuracy_pass} reconciliation={reconciliation} probe={counts['probe']} fire={counts['fire']}", flush=True)
     else:
         STATE["screen_status"] = "CRASH_TIMEOUT"
         write_json(ROOT / "results/screen-decision.json", decision)
 
     card_data = {}
-    if STATE["card_allowed"]:
+    if STATE["card_allowed"] and CARD_AUTO:
         STATE["card_status"] = "RUNNING"
         card_specs = [("03-control", False), ("04-chunked", True), ("05-chunked", True), ("06-control", False),
                       ("07-control", False), ("08-chunked", True), ("09-chunked", True), ("10-control", False)]
@@ -298,13 +324,15 @@ def main():
                 STATE["card_failed"] = True
                 break
         STATE["card_status"] = "GATE_FAIL" if STATE["card_failed"] else ("COMPLETE" if STATE["card_completed"] == 8 else "CRASH_TIMEOUT")
+    elif STATE["card_allowed"]:
+        STATE["card_status"] = "NOT_RUN_AWAITING_CLOUDY"
     else:
         STATE["card_status"] = "NOT_RUN_SCREEN_GATE"
     summary = {"screen": {label: arm_summary(data) for label, data in screen_data.items()},
                "card": {label: arm_summary(data) for label, data in card_data.items()},
                "screen_decision": decision, "card_allowed": STATE["card_allowed"], "card_failed": STATE["card_failed"]}
     write_json(ROOT / "results/driver-summary.json", summary)
-    card_ok = not STATE["card_allowed"] or (STATE["card_completed"] == 8 and not STATE["card_failed"])
+    card_ok = not STATE["card_allowed"] or (not CARD_AUTO) or (STATE["card_completed"] == 8 and not STATE["card_failed"])
     rc = 0 if STATE["screen_completed"] == 2 and card_ok else 1
     session(rc)
     print(f"R198-CHUNKED-SUMMARY status={'COMPLETE' if rc == 0 else 'INCOMPLETE'} screen={STATE['screen_completed']}/2 card={STATE['card_completed']}/8 card_allowed={STATE['card_allowed']} card_failed={STATE['card_failed']} elapsed_s={time.time() - START:.3f} results={ROOT / 'results'}", flush=True)
