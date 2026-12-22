@@ -1,0 +1,16 @@
+R162-BUILD-START iso=2026-12-22T07:56:39Z phase=venv
+R162-COMMAND=["<HOME>/.local/bin/uv", "venv", "--python", "/usr/bin/python3.14", "<HOME>/r162-width-build-20261222/venv"]
+Using CPython 3.14.8 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: r162-width-build-20261222/venv
+Activate with: source r162-width-build-20261222/venv/bin/activate
+R162-BUILD-DONE phase=venv rc=0
+R162-BUILD-START iso=2026-12-22T07:56:39Z phase=wheel head=61b9b3f1d62fa8ec3e213259f033ae1e0ae1f4db
+R162-COMMAND=["timeout", "420", "<HOME>/.local/bin/uv", "pip", "install", "--python", "<HOME>/r162-width-build-20261222/venv/bin/python", "--no-deps", "--reinstall", "<HOME>/r72-packed-read-v2-pr"]
+Using Python 3.14.8 environment at: <HOME>/r162-width-build-20261222/venv
+Resolved 1 package in 515ms
+   Building mlx @ file://<HOME>/r72-packed-read-v2-pr
+      Built mlx @ file://<HOME>/r72-packed-read-v2-pr
+Prepared 1 package in 44.48s
+Installed 1 package in 1ms
+ + mlx==0.32.3.dev20261222+61b9b3f1 (from file://<HOME>/r72-packed-read-v2-pr)
+R162-BUILD-DONE phase=wheel rc=0
