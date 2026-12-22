@@ -1,0 +1,127 @@
+{
+  "card": {},
+  "card_allowed": false,
+  "screen": {
+    "01-control": {
+      "cold_excluded_median_ms": 105.1442255,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "median_ms": 105.402775,
+      "output_gate": "PASS",
+      "stream_sha": "adc48af7fc0a03dc",
+      "walls_ms": [
+        694.591572,
+        105.402775,
+        104.885676,
+        104.785647,
+        105.715198
+      ]
+    },
+    "02-gqa": {
+      "cold_excluded_median_ms": 121.786519,
+      "complete": true,
+      "driver_rc": 0,
+      "generated_token_ids": [
+        1022,
+        220,
+        18,
+        220,
+        19,
+        220,
+        20,
+        220
+      ],
+      "median_ms": 122.856547,
+      "output_gate": "FAIL",
+      "stream_sha": "de564b4a6b5c596a",
+      "walls_ms": [
+        695.404081,
+        120.320521,
+        120.716491,
+        122.856547,
+        123.877489
+      ]
+    }
+  },
+  "screen_decision": {
+    "card_allowed": false,
+    "delta_board": {
+      "changed_element_count": 200064,
+      "elements_above_8_steps": 200059,
+      "max_abs_delta": 42.01825714111328,
+      "mean_abs_delta": 13.611682914094473,
+      "mean_bfloat16_steps": 214.55343472621755,
+      "mean_relative": 0.8380993543992873,
+      "total_element_count": 200064,
+      "worst_bfloat16_steps": 892.2862552566152,
+      "worst_step_abs_delta": 22.640928745269775
+    },
+    "delta_board_ready": true,
+    "route_evidence": "[attention-reference-partition] flag=MLX_ROCM_REFERENCE_PARTITION value=1 query_rows=16 kv_heads=8 head_slots=3 derived_slots=3 slots_x_kv_heads=24 query_heads=24 query_tiles=62 expected_output_tiles=496 grid_workgroups=496 launched_workgroups=1488 allocated_rows=23808 split_count=4 exact_pairing=true clamp_can_fire=false",
+    "route_proof": "PASS",
+    "screen": {
+      "01-control": {
+        "cold_excluded_median_ms": 105.1442255,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "median_ms": 105.402775,
+        "output_gate": "PASS",
+        "stream_sha": "adc48af7fc0a03dc",
+        "walls_ms": [
+          694.591572,
+          105.402775,
+          104.885676,
+          104.785647,
+          105.715198
+        ]
+      },
+      "02-gqa": {
+        "cold_excluded_median_ms": 121.786519,
+        "complete": true,
+        "driver_rc": 0,
+        "generated_token_ids": [
+          1022,
+          220,
+          18,
+          220,
+          19,
+          220,
+          20,
+          220
+        ],
+        "median_ms": 122.856547,
+        "output_gate": "FAIL",
+        "stream_sha": "de564b4a6b5c596a",
+        "walls_ms": [
+          695.404081,
+          120.320521,
+          120.716491,
+          122.856547,
+          123.877489
+        ]
+      }
+    },
+    "status": "WORDS_DIFFER_BUILT_NEGATIVE",
+    "words_match": false
+  }
+}
