@@ -56,13 +56,13 @@ struct R216RecordParams {
 };
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
-inline unsigned long long r216_device_begin(const R216RecordParams& p) {
+__device__ inline unsigned long long r216_device_begin(const R216RecordParams& p) {
   if (p.records == nullptr || p.counters == nullptr) return 0;
   if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return 0;
   return static_cast<unsigned long long>(wall_clock64());
 }
 
-inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
+__device__ inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
   if (p.records == nullptr || p.counters == nullptr) return;
   if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return;
   const unsigned long long end_ns = static_cast<unsigned long long>(wall_clock64());
