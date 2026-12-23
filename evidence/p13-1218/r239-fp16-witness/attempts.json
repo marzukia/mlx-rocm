@@ -1,0 +1,103 @@
+{
+  "anchor_percentage": "NOT_RUN",
+  "attempts": [
+    {
+      "actual_arms": 4,
+      "attempt": 1,
+      "closing_control_separate": true,
+      "elapsed_s": 34.672730163205415,
+      "other_card_occupant_reported": 2565177,
+      "outlier_counts": {
+        "closing-pin-on-llama31": 0,
+        "pin-off-llama31": 0,
+        "pin-on-llama31": 0,
+        "warmup-pin-on-llama31": 0
+      },
+      "output_move": [
+        "pin-off-llama31"
+      ],
+      "screening_class": "A_MEASURED_LIVE",
+      "status": "COMPLETE",
+      "steady_reps": [
+        3,
+        21,
+        21,
+        21
+      ],
+      "target_occupants": 0,
+      "warmup_discarded": true,
+      "witness_a": "DIFFERS",
+      "witness_b": "EXPECTED_PAIR"
+    }
+  ],
+  "attention_class": "NOT_RUN",
+  "board_complete": true,
+  "percentage": "NOT_RUN",
+  "read_evaluation": {
+    "reads": {
+      "a": {
+        "condition": "witness A differs AND witness B matches expected pair",
+        "condition_met": true,
+        "outcome": "MEASURED_LIVE"
+      },
+      "b": {
+        "condition": "witness A identical but digest moves",
+        "condition_met": false,
+        "outcome": "NOT_MET",
+        "responsible_site": "NOT_RUN"
+      },
+      "c": {
+        "condition": "digest identical between states",
+        "condition_met": false,
+        "outcome": "NOT_MET"
+      },
+      "d": {
+        "condition": "pin-on arm fails to reproduce 61910038",
+        "condition_met": false,
+        "outcome": "PASS"
+      },
+      "e": {
+        "condition": "closing pin-on deviation > 3 per cent",
+        "condition_met": false,
+        "outcome": "PASS"
+      }
+    },
+    "screening_class": "A_MEASURED_LIVE",
+    "state_witness": {
+      "witness_a": {
+        "arm_algo_counts": {
+          "closing-pin-on-llama31": {
+            "4e240200000000000000000000000000": 5253
+          },
+          "pin-off-llama31": {
+            "2a230200000000000000000000000000": 1534,
+            "4e240200000000000000000000000000": 3719
+          },
+          "pin-on-llama31": {
+            "4e240200000000000000000000000000": 5253
+          }
+        },
+        "distinct_hexes_differ": true,
+        "printable": true,
+        "responsible_site_if_identical": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1150",
+        "status": "DIFFERS"
+      },
+      "witness_b": {
+        "digest_identical_between_states": false,
+        "expected_pair_match": true,
+        "expected_pin_off_sha256": "0cf157f224c2d57bc7c9d1d42c989d8881e752404ab25983bc83d26b9057dda6",
+        "expected_pin_on_sha256": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+        "pin_off_sha256": [
+          "0cf157f224c2d57bc7c9d1d42c989d8881e752404ab25983bc83d26b9057dda6"
+        ],
+        "pin_on_sha256": [
+          "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+          "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5"
+        ],
+        "status": "EXPECTED_PAIR"
+      }
+    },
+    "status": "EVALUATED"
+  },
+  "status": "COMPLETE"
+}

@@ -1,0 +1,260 @@
+{
+  "arms": [
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/prompt_override_runner.py",
+          "llama31-8b",
+          "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+          "/var/tmp/r239-runs/warmup-pin-on-llama31",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/r239_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "4",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "warmup-pin-on-llama31",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "discarded": true,
+        "face": "llama31-8b",
+        "label": "warmup-pin-on-llama31",
+        "phase": "warm-up",
+        "pin_state": "ON",
+        "reps": 4,
+        "steady_required": 3
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/prompt_override_runner.py",
+          "llama31-8b",
+          "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+          "/var/tmp/r239-runs/pin-on-llama31",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/r239_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pin-on-llama31",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "face": "llama31-8b",
+        "label": "pin-on-llama31",
+        "phase": "paired",
+        "pin_state": "ON",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/prompt_override_runner.py",
+          "llama31-8b",
+          "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+          "/var/tmp/r239-runs/pin-off-llama31",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "0",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/r239_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pin-off-llama31",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+        "pin_state": "OFF",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "candidate",
+        "face": "llama31-8b",
+        "label": "pin-off-llama31",
+        "phase": "paired",
+        "pin_state": "OFF",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/prompt_override_runner.py",
+          "llama31-8b",
+          "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+          "/var/tmp/r239-runs/closing-pin-on-llama31",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r239-fp16-witness/evidence/p13-1218/r239-fp16-witness/scripts/r239_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "closing-pin-on-llama31",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "face": "llama31-8b",
+        "label": "closing-pin-on-llama31",
+        "phase": "final-control",
+        "pin_state": "ON",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    }
+  ],
+  "error": null,
+  "memory_floor_bytes": 12000000000,
+  "parser_self_test": {
+    "bad_memory_fields_present": false,
+    "deliberate_bad_case_refused": true,
+    "field_removed": "generated_token_ids",
+    "source": "reps_data",
+    "valid_case_pass": true,
+    "valid_memory_fields_present": true
+  },
+  "status": "PASS"
+}
