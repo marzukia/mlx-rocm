@@ -11,7 +11,7 @@ from pathlib import Path
 
 HOME_DIR = Path(os.environ['HOME'])
 ROOT = HOME_DIR / 'tmp-r29/r217-runs'
-REPO = Path('/var/tmp/r216-lane')
+REPO = Path('/var/tmp/r217-lane')
 TARGET = REPO / 'python'
 PY = HOME_DIR / '.venvs/mlx-rocm-p13/bin/python'
 PYROOT = HOME_DIR / '.venvs/mlx-rocm-p13/lib/python3.14/site-packages'
