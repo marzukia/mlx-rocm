@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=366
+PAYLOAD_FILES=367
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R258.md
@@ -152,6 +152,7 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - r259-rotated-bundle/scripts/r40e_scrub.py
 - r260-decision/COUNTER-READ.md
 - r260-decision/INDEPENDENT-VERIFICATION.json
+- r260-decision/INSTALLED-CACHE-READ.md
 - r260-decision/R260-A.json
 - r260-decision/R260-A.log
 - r260-decision/R260-B.json
