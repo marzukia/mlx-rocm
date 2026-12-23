@@ -1,0 +1,23 @@
+# R220 matrix-rate zero-card page
+
+STATUS=ZERO_CARD_PAGE_FOR_CLOUDY_RULE; NO_BUILD; PAGE_DUE=2026-12-23T03:15Z; DECODE=FROZEN; PR14=OPEN_ff7bb258_UNCHANGED; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+RESIDENCY_CONSTRAINT=per-workgroup local share must stay at or below 32768 B; any candidate needing more must name the residency cost in its own price or is rejected at the gate.
+EXCLUDED_BUILT_NEGATIVES=score-tile staging at this tile size (R219c: bit-exact but -11.919524999999993 ms per pass) and the chunked K=8192 route on correctness. Neither is re-opened by this page.
+
+## Root read
+
+- OURS_DISPATCH=mlx/backend/rocm/quantized/qmm.hip:4160-4225 selects the fused WMMA route; qmm.hip:4343-4518 materializes `w_dequant` and calls `affine_dequantize_tiled_64`, `affine_dequantize`, or `fp_dequantize`; qmm.hip:4530 calls `dequant_rocblas_gemm`. The library host path is mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:527, with heuristic selection at :788-800 and pin injection at :1120-1155.
+- OURS_KERNEL=mlx/backend/rocm/quantized/qmm_wmma_kernel.hip:44-67 defines a 64x128x64 tile, four warps and 128 threads, WMMA 16x16x16 fragments, and `sX`, `sB`, `sC` shared arrays. The K loop and `mma_sync` are at :72-149. The arrays total 57344 B: 8192 B for `sX`, 16384 B for `sB`, and 32768 B for `sC`.
+- REFERENCE_TRACE=evidence/p13-1218/r85-kernel-adjudication/kernel-adjudication.json names the dense reference `Cijk...MT64x64x64_MI16x16x1...`; evidence/p13-1218/r62-gqa-rollback/terminal.md records dense Cijk `LDS_Block_Size=25600 B`, VGPR 256, and 128-thread blocks. The reference host selects library algorithms at hipblaslt_gemm.cpp:788-800 and injects pinned algorithms at :1120-1155. R99 records that the reference fuses dequant into its multiply; ours has both fused WMMA and materialized dequant-plus-rocBLAS paths.
+
+## Priced differences and predictions
+
+- MATRIX_DEQUANT=R99 clean basis gives FIX matrix 67.462801 ms/pass versus REFERENCE 60.684175 ms/pass, a +6.778625 ms/pass gap, 0.178625 ms above the 6.6 ms high end of the residual. FIX weight unpack/dequant is 0.033076 ms/pass versus REFERENCE 2.891587 ms/pass, a -2.858511 ms/pass difference and not a gain. PREDICTION=fusing dequant into the consumer removes separate materialization and reduces the matrix gap by at least 4.6 ms with bit-exact output; if it does not, selection and staging are not dominant.
+- COPY_STAGING=R99 gives FIX copies/staging 6.339289 ms/pass versus REFERENCE 0.624971 ms/pass, a +5.714318 ms/pass gap inside the residual. The layout-fused candidate reads the existing strided BF16 source directly and removes 285 launches and 6.307222 ms/pass gross. Its predicted copies/staging is 0.032067 ms/pass; inclusive matrix-plus-staging residual is 6.185721 ms/pass, while the simpler matrix-attribution residual is 0.471403 ms/pass and is an assumption, not a measurement. PREDICTION=direct strided reads preserve values, dtypes, and accumulation order and produce bit-exact output with a saving of at least 4.6 ms; otherwise the mechanism is rejected.
+- TILE_REGISTER_INSTRUCTION=OURS uses a 64x128x64 tile and WMMA 16x16x16; the reference trace names a 64x64x64 tile and MI16x16x1. R85 normalized qmm_wmma_dense rows give a total gap of 17.0298 to 88.5983 ms per 31-launch pass against the 77 to 87 TFLOP/s reference band. The shape populations differ, so this is a total gap, not an instruction-class allocation. PREDICTION=changing only instruction class while retaining the 57344 B shared layout leaves the gap above 6.6 ms; a fall to 6.6 ms or below with bit-exact output identifies instruction class as dominant.
+- RESIDENCY=OURS requests 57344 B, so floor(65536/57344)=1 workgroup; at 32768 B, floor(65536/32768)=2. The R219c measurement moved from 32768 B to 49152 B and produced -11.919524999999993 ms per pass with co-residency halved. That measurement is a direction and bound, not a qmm occupancy measurement. PREDICTION=a candidate at or below 32768 B restores two-workgroup residency without changing arithmetic; any larger footprint must include a measured residency price or be rejected.
+
+## Disposition
+
+R220_REQUEST=Cloudy rule on the layout-fused staging page. No build, no card, and no speed claim is made here. If the page is rejected, the campaign returns to the accuracy trade of 2.31 to 2.78 ms at 76.3 to 76.9 per cent, which needs the operator's tolerance call and no machine time.
+SOURCE_EVIDENCE=evidence/p13-1218/r85-kernel-adjudication/terminal.md and kernel-adjudication.json; evidence/p13-1218/r99-matrix-clean-basis/terminal.md; evidence/p13-1218/r62-gqa-rollback/terminal.md; evidence/p13-1218/r219c-result/RESULT.md; evidence/p13-1218/r219c-ruling-4332/RULING-4332.md.
