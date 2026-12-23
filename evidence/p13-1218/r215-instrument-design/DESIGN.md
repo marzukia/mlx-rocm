@@ -43,3 +43,17 @@ CANDIDATE_RUN=attention launches only in their own process pass when dead_clock 
 TICK_FIGURE=the analyzer computes the smallest non-zero gap between consecutive sorted device clock values in the candidate run as the clock tick lower bound and publishes it beside every share. If the tick exceeds 1 per cent of the attention interval union, the instrument is too coarse and says so.
 
 R216C_ORDER=NO_REBUILD on durable library fingerprint 82584aa6896de84fa323984c00279cec. Run flag-off paired control, instrument-on candidate, and second instrument-on pass for record-count cross-check. Hard card stop=60 s; first failed gate stops with actual elapsed. Every ratio publishes coverage and tick bound beside it.
+
+## RULING 4326 R217 launch protocol
+
+OWNER=FIRST_TO_LAST_BLOCK. Each block thread zero atomically increments a per-launch arrival counter in its launch-sequence slot; the first arrival writes start and the last completion writes end. Arrival and completion arrays are zero-initialized once with no reset path. One record per launch remains, with no host commit or device synchronize inside the timed loop. Every record prints grid dimensions and total block count beside the span.
+
+CALIBRATION=the final record prints device counter advance over host steady-clock advance and the resulting tick size in nanoseconds. Device duration fields are labelled counter units; host timestamps remain nanoseconds. The tick comes from two back-to-back wall_clock64 reads inside one kernel, not from differences between separate records.
+
+CAPACITY=65536 records at 88 bytes each, or 5,767,168 bytes, with per-launch arrival and completion arrays zero-initialized once. Requested versus delivered records and overflow remain gates.
+
+R217_GATES=dead-clock over the real attention population; no-op floor arm in its own process below 10,000 units; requested versus delivered with overflow zero; paired pass-wall inflation at or below 1.0 ms; per-class wall ceiling; then the unit-corrected union read. Output stream and answer must match the flag-off control.
+
+R217_READS=union below 24.103 ms per pass means the instrument works and the banked excess is contradicted; 24.103 through 70 ms publishes the phase-free class share beside coverage and wave figures; above 70 ms means spans still double count and the instrument is dead a third time. Floor at or above 10,000 units, inflation above 1.0 ms, overflow above zero, or changed output voids the run regardless of ratio.
+
+R217_PRICE=one build plus three model runs and the separate no-op floor arm; hard card stop=120 s; first failed gate stops with actual elapsed.

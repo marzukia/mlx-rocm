@@ -16,6 +16,7 @@
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_runtime.h>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cstdio>
@@ -39,6 +40,12 @@ struct R216Record {
   unsigned long long host_launch_ns;
   unsigned long long launch_seq;
   unsigned long long class_id;
+  unsigned long long tick_start_ns;
+  unsigned long long tick_end_ns;
+  unsigned long long grid_x;
+  unsigned long long grid_y;
+  unsigned long long grid_z;
+  unsigned long long total_blocks;
 };
 
 struct R216CounterBlock {
@@ -49,37 +56,65 @@ struct R216CounterBlock {
 struct R216RecordParams {
   R216Record* records;
   R216CounterBlock* counters;
+  unsigned long long* arrivals;
+  unsigned long long* completions;
   unsigned long long capacity;
   unsigned long long host_launch_ns;
   unsigned long long launch_seq;
   unsigned long long class_id;
+  unsigned int grid_x;
+  unsigned int grid_y;
+  unsigned int grid_z;
+  unsigned int total_blocks;
 };
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
-__device__ inline unsigned long long r216_device_begin(const R216RecordParams& p) {
-  if (p.records == nullptr || p.counters == nullptr) return 0;
-  if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return 0;
-  return static_cast<unsigned long long>(wall_clock64());
-}
-
-__device__ inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
-  if (p.records == nullptr || p.counters == nullptr) return;
-  if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return;
-  const unsigned long long end_ns = static_cast<unsigned long long>(wall_clock64());
-  const unsigned long long slot = atomicAdd(&p.counters->slot, 1ULL);
+__device__ inline bool r216_slot_valid(const R216RecordParams& p, unsigned long long& slot) {
+  if (p.records == nullptr || p.counters == nullptr || p.arrivals == nullptr || p.completions == nullptr) return false;
+  if (threadIdx.x != 0) return false;
+  slot = p.launch_seq - 1;
   if (slot >= p.capacity) {
     atomicAdd(&p.counters->overflow, 1ULL);
-    return;
+    return false;
   }
-  p.records[slot] = R216Record{start_ns, end_ns, p.host_launch_ns, p.launch_seq, p.class_id};
+  return true;
+}
+
+__device__ inline void r216_device_begin(const R216RecordParams& p) {
+  unsigned long long slot = 0;
+  if (!r216_slot_valid(p, slot)) return;
+  const unsigned long long arrival = atomicAdd(&p.arrivals[slot], 1ULL);
+  if (arrival != 0) return;
+  const unsigned long long tick_start = static_cast<unsigned long long>(wall_clock64());
+  const unsigned long long tick_end = static_cast<unsigned long long>(wall_clock64());
+  R216Record& record = p.records[slot];
+  record.tick_start_ns = tick_start;
+  record.tick_end_ns = tick_end;
+  record.start_ns = tick_end;
+  record.host_launch_ns = p.host_launch_ns;
+  record.launch_seq = p.launch_seq;
+  record.class_id = p.class_id;
+  record.grid_x = p.grid_x;
+  record.grid_y = p.grid_y;
+  record.grid_z = p.grid_z;
+  record.total_blocks = p.total_blocks;
+}
+
+__device__ inline void r216_device_end(const R216RecordParams& p) {
+  unsigned long long slot = 0;
+  if (!r216_slot_valid(p, slot)) return;
+  const unsigned long long completion = atomicAdd(&p.completions[slot], 1ULL);
+  if (completion != p.total_blocks - 1) return;
+  p.records[slot].end_ns = static_cast<unsigned long long>(wall_clock64());
+  atomicAdd(&p.counters->slot, 1ULL);
 }
 #endif
 
 __global__ void kernel_r216_noop(const R216RecordParams p) {
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
-  if (blockIdx.x == 0 && blockIdx.y == 0 && blockIdx.z == 0 && threadIdx.x == 0) {
-    const unsigned long long start_ns = r216_device_begin(p);
-    r216_device_end(p, start_ns);
+  if (threadIdx.x == 0) {
+    r216_device_begin(p);
+    r216_device_end(p);
   }
 #endif
 }
@@ -88,11 +123,9 @@ struct FAWmmaParams {
   int B, H, D, qL, kL, gqa_factor;
   float scale;
   int64_t Q_strides[3], K_strides[3], V_strides[3], O_strides[3];
-  // Optional LSE output strides for shape [B, H, qL, 1] (float32). Unused when
-  // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
-  int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
-  const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
+  int pmode;
+  const float* dbg;
   R216RecordParams r216;
 };
 
@@ -101,6 +134,8 @@ constexpr size_t R216_CAPACITY = 65536;
 struct R216HostState {
   R216Record* device_records = nullptr;
   R216CounterBlock* device_counters = nullptr;
+  unsigned long long* device_arrivals = nullptr;
+  unsigned long long* device_completions = nullptr;
   size_t capacity = R216_CAPACITY;
   std::atomic<unsigned long long> requested{0};
   bool ready = false;
@@ -131,13 +166,28 @@ inline void r216_ensure_init(R216HostState& s) {
     s.device_records = nullptr;
     return;
   }
-  hipError_t memset_status = hipMemset(s.device_counters, 0, sizeof(R216CounterBlock));
-  if (memset_status != hipSuccess) {
-    std::fprintf(stderr, "[r216-init-error] memset_error=%d %s\n", static_cast<int>(memset_status), hipGetErrorString(memset_status));
+  hipError_t arrival_status = hipMalloc(reinterpret_cast<void**>(&s.device_arrivals), 2 * s.capacity * sizeof(unsigned long long));
+  if (arrival_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-init-error] arrivals_error=%d %s\n", static_cast<int>(arrival_status), hipGetErrorString(arrival_status));
     (void)hipFree(s.device_records);
     (void)hipFree(s.device_counters);
     s.device_records = nullptr;
     s.device_counters = nullptr;
+    return;
+  }
+  s.device_completions = s.device_arrivals + s.capacity;
+  hipError_t records_clear = hipMemset(s.device_records, 0, s.capacity * sizeof(R216Record));
+  hipError_t counters_clear = hipMemset(s.device_counters, 0, sizeof(R216CounterBlock));
+  hipError_t arrivals_clear = hipMemset(s.device_arrivals, 0, 2 * s.capacity * sizeof(unsigned long long));
+  if (records_clear != hipSuccess || counters_clear != hipSuccess || arrivals_clear != hipSuccess) {
+    std::fprintf(stderr, "[r216-init-error] memset records=%d counters=%d arrivals=%d\n", static_cast<int>(records_clear), static_cast<int>(counters_clear), static_cast<int>(arrivals_clear));
+    (void)hipFree(s.device_records);
+    (void)hipFree(s.device_counters);
+    (void)hipFree(s.device_arrivals);
+    s.device_records = nullptr;
+    s.device_counters = nullptr;
+    s.device_arrivals = nullptr;
+    s.device_completions = nullptr;
     return;
   }
   s.ready = true;
@@ -145,7 +195,7 @@ inline void r216_ensure_init(R216HostState& s) {
     std::atexit(r216_dump_records);
     s.registered = true;
   }
-  std::fprintf(stderr, "[r216-init] capacity=%zu record_bytes=%zu clock=wall_clock64\n", s.capacity, s.capacity * sizeof(R216Record));
+  std::fprintf(stderr, "[r216-init] capacity=%zu record_bytes=%zu clock=wall_clock64 owner=FIRST_TO_LAST_BLOCK\n", s.capacity, s.capacity * sizeof(R216Record));
 }
 
 inline unsigned long long r216_host_ns() {
@@ -158,9 +208,7 @@ inline void r216_dump_records() {
   hipError_t sync_status = hipDeviceSynchronize();
   R216CounterBlock counters{};
   hipError_t copy_status = hipSuccess;
-  if (sync_status == hipSuccess) {
-    copy_status = hipMemcpy(&counters, s.device_counters, sizeof(counters), hipMemcpyDeviceToHost);
-  }
+  if (sync_status == hipSuccess) copy_status = hipMemcpy(&counters, s.device_counters, sizeof(counters), hipMemcpyDeviceToHost);
   if (sync_status != hipSuccess || copy_status != hipSuccess) {
     std::fprintf(stderr, "[r216-final-error] sync_error=%d copy_error=%d\n", static_cast<int>(sync_status), static_cast<int>(copy_status));
     return;
@@ -180,7 +228,8 @@ inline void r216_dump_records() {
   unsigned long long zero_duration = 0;
   unsigned long long attention_records = 0;
   unsigned long long noop_records = 0;
-  unsigned long long floor_duration_ns = 0;
+  unsigned long long floor_duration_units = 0;
+  unsigned long long device_min = ~0ULL, device_max = 0, host_min = ~0ULL, host_max = 0;
   for (size_t i = 0; i < records.size(); ++i) {
     const auto& r = records[i];
     if (r.end_ns <= r.start_ns) {
@@ -191,17 +240,28 @@ inline void r216_dump_records() {
       all_start_identical = all_start_identical && r.start_ns == records[0].start_ns;
       all_end_identical = all_end_identical && r.end_ns == records[0].end_ns;
     }
-    if (r.class_id == 1) ++attention_records;
+    if (r.class_id == 1) {
+      ++attention_records;
+      device_min = std::min(device_min, r.start_ns);
+      device_max = std::max(device_max, r.end_ns);
+      host_min = std::min(host_min, r.host_launch_ns);
+      host_max = std::max(host_max, r.host_launch_ns);
+    }
     if (r.class_id == 255) {
       ++noop_records;
-      if (s.floor_mode && floor_duration_ns == 0) floor_duration_ns = r.end_ns - r.start_ns;
+      if (s.floor_mode && floor_duration_units == 0) floor_duration_units = r.end_ns - r.start_ns;
     }
   }
   if (all_start_identical || all_end_identical) dead_clock = true;
-  std::fprintf(stderr, "[r216-final] requested_launch_count=%llu delivered_record_count=%llu overflow_count=%llu capacity=%zu dead_clock=%d zero_duration_records=%llu all_start_identical=%d all_end_identical=%d attention_records=%llu noop_records=%llu floor_duration_ns=%llu\n", s.requested.load(), delivered, counters.overflow, s.capacity, dead_clock ? 1 : 0, zero_duration, all_start_identical ? 1 : 0, all_end_identical ? 1 : 0, attention_records, noop_records, floor_duration_ns);
+  const unsigned long long device_advance = device_max > device_min ? device_max - device_min : 0;
+  const unsigned long long host_advance = host_max > host_min ? host_max - host_min : 0;
+  const double device_host_ratio = host_advance > 0 ? static_cast<double>(device_advance) / static_cast<double>(host_advance) : 0.0;
+  const double tick_size_ns = device_host_ratio > 0.0 ? 1.0 / device_host_ratio : 0.0;
+  std::fprintf(stderr, "[r216-calibration] device_advance_units=%llu host_advance_ns=%llu device_host_ratio=%.12f tick_size_ns=%.9f\n", device_advance, host_advance, device_host_ratio, tick_size_ns);
+  std::fprintf(stderr, "[r216-final] requested_launch_count=%llu delivered_record_count=%llu overflow_count=%llu capacity=%zu dead_clock=%d zero_duration_records=%llu all_start_identical=%d all_end_identical=%d attention_records=%llu noop_records=%llu floor_duration_units=%llu device_unit=COUNTER_UNITS\n", s.requested.load(), delivered, counters.overflow, s.capacity, dead_clock ? 1 : 0, zero_duration, all_start_identical ? 1 : 0, all_end_identical ? 1 : 0, attention_records, noop_records, floor_duration_units);
   for (size_t i = 0; i < records.size(); ++i) {
     const auto& r = records[i];
-    std::fprintf(stderr, "[r216-record] slot=%zu launch_seq=%llu class_id=%llu host_launch_ns=%llu start_ns=%llu end_ns=%llu duration_ns=%llu\n", i, r.launch_seq, r.class_id, r.host_launch_ns, r.start_ns, r.end_ns, r.end_ns - r.start_ns);
+    std::fprintf(stderr, "[r216-record] slot=%zu launch_seq=%llu class_id=%llu host_launch_ns=%llu grid_x=%llu grid_y=%llu grid_z=%llu total_blocks=%llu start_units=%llu end_units=%llu duration_units=%llu tick_start_units=%llu tick_end_units=%llu tick_duration_units=%llu\n", i, r.launch_seq, r.class_id, r.host_launch_ns, r.grid_x, r.grid_y, r.grid_z, r.total_blocks, r.start_ns, r.end_ns, r.end_ns - r.start_ns, r.tick_start_ns, r.tick_end_ns, r.tick_end_ns - r.tick_start_ns);
   }
 }
 
@@ -213,6 +273,8 @@ inline void r216_prepare_params(FAWmmaParams& p) {
   if (!s.ready) return;
   p.r216.records = s.device_records;
   p.r216.counters = s.device_counters;
+  p.r216.arrivals = s.device_arrivals;
+  p.r216.completions = s.device_completions;
   p.r216.capacity = s.capacity;
   p.r216.host_launch_ns = r216_host_ns();
   p.r216.launch_seq = sequence;
@@ -228,19 +290,18 @@ inline void r216_noop_floor_impl() {
   R216RecordParams p{};
   p.records = s.device_records;
   p.counters = s.device_counters;
+  p.arrivals = s.device_arrivals;
+  p.completions = s.device_completions;
   p.capacity = s.capacity;
   p.host_launch_ns = r216_host_ns();
   p.launch_seq = sequence;
   p.class_id = 255;
+  p.grid_x = p.grid_y = p.grid_z = p.total_blocks = 1;
   void* args[] = {&p};
   hipError_t launch_status = hipLaunchKernel((const void*)kernel_r216_noop, dim3(1), dim3(1), args, 0, hipStreamDefault);
-  if (launch_status != hipSuccess) {
-    std::fprintf(stderr, "[r216-floor-error] launch_error=%d %s\n", static_cast<int>(launch_status), hipGetErrorString(launch_status));
-  }
+  if (launch_status != hipSuccess) std::fprintf(stderr, "[r216-floor-error] launch_error=%d %s\n", static_cast<int>(launch_status), hipGetErrorString(launch_status));
   hipError_t sync_status = hipDeviceSynchronize();
-  if (sync_status != hipSuccess) {
-    std::fprintf(stderr, "[r216-floor-error] sync_error=%d %s\n", static_cast<int>(sync_status), hipGetErrorString(sync_status));
-  }
+  if (sync_status != hipSuccess) std::fprintf(stderr, "[r216-floor-error] sync_error=%d %s\n", static_cast<int>(sync_status), hipGetErrorString(sync_status));
 }
 
 // Helper: collaborative load from global to shared memory
@@ -327,7 +388,7 @@ __global__ void __launch_bounds__(256)
         float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
-  const unsigned long long r216_start_ns = r216_device_begin(params.r216);
+  r216_device_begin(params.r216);
   constexpr int WT = 16; // WMMA tile size
   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
@@ -376,7 +437,7 @@ __global__ void __launch_bounds__(256)
   const int lane = tid % WAVE;
 
   if (q_start >= params.qL) {
-    r216_device_end(params.r216, r216_start_ns);
+    r216_device_end(params.r216);
     return;
   }
 
@@ -770,7 +831,7 @@ __global__ void __launch_bounds__(256)
            params.dbg[133], params.dbg[134], params.dbg[135],
            params.dbg[136], params.dbg[137]);
   }
-  r216_device_end(params.r216, r216_start_ns);
+  r216_device_end(params.r216);
 #endif // ROCM_FA_WMMA
 }
 
@@ -888,6 +949,10 @@ void sdpa_flash_wmma(
   }
 
   r216_prepare_params(p);
+  p.r216.grid_x = grid.x;
+  p.r216.grid_y = grid.y;
+  p.r216.grid_z = grid.z;
+  p.r216.total_blocks = static_cast<unsigned int>(workgroups);
 
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
