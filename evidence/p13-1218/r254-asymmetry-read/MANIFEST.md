@@ -1,11 +1,12 @@
 # Evidence manifest
 
-PAYLOAD_FILES=18
+PAYLOAD_FILES=19
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R254.md
 - RESULT.md
 - RULING-4370.md
+- RULING-4371.md
 - scripts/r254_analysis.py
 - scripts/r40e_scrub.py
 - source/PROVENANCE.json
