@@ -2,6 +2,7 @@
 """Recompute and publish the preserved R255c attempt without using the card."""
 
 import contextlib
+import copy
 import importlib.util
 import io
 import json
@@ -96,19 +97,38 @@ def self_test_r255b_unused():
     return {"known_good": "PASS", "planted_bad": "PASS", "s3_counter": "PASS", "reference_absent": "PASS"}
 
 
+def apply_ruling_4374(evaluation):
+    amended = copy.deepcopy(evaluation)
+    read_c = amended.get("reads", {}).get("c", {})
+    if read_c.get("null_arms"):
+        read_c["outcome"] = "INSTRUMENT_STRIPS_KNOB"
+        read_c["knob_family_status"] = "OPEN_INSTRUMENT_FIX_REQUIRED"
+        read_c["residency_question_status"] = "OPEN"
+        read_c["amendment"] = "RULING-4374"
+        amended["knob_family_status"] = "OPEN_INSTRUMENT_FIX_REQUIRED"
+        amended["residency_question_open"] = True
+        amended["amendment"] = "RULING-4374"
+    return amended
+
+
 def main():
     root, phases = load_phases()
     if not phases:
         raise RuntimeError("NO_PHASE_RESULTS")
     tests = self_test()
-    evaluation = driver.evaluate(phases)
+    original_evaluation = driver.evaluate(phases)
     analysis_path = root / "analysis.json"
     stored = json.loads(analysis_path.read_text()) if analysis_path.exists() else {}
     stored_evaluation = stored.get("read_evaluation")
-    match = stored_evaluation is None or stored_evaluation == evaluation
+    match = stored_evaluation is None or stored_evaluation == original_evaluation
     if not match:
         raise RuntimeError("EVALUATOR_MISMATCH")
-    recomputed = {"status": evaluation.get("status"), "read_evaluation": evaluation, "arm_values": evaluation.get("arm_values", {}), "invalid_arms": evaluation.get("invalid_arms", []), "selftest": tests, "recomputation_match": match, "source_analysis": str(analysis_path)}
+    amendment = os.environ.get("R255C_AMENDMENT") == "1"
+    evaluation = apply_ruling_4374(original_evaluation) if amendment else original_evaluation
+    if amendment:
+        assert evaluation["reads"]["c"]["outcome"] == "INSTRUMENT_STRIPS_KNOB"
+        tests["ruling_4374"] = "PASS"
+    recomputed = {"status": evaluation.get("status"), "read_evaluation": evaluation, "original_read_evaluation": original_evaluation, "arm_values": evaluation.get("arm_values", {}), "invalid_arms": evaluation.get("invalid_arms", []), "selftest": tests, "recomputation_match": match, "amendment": "RULING-4374" if amendment else None, "source_analysis": str(analysis_path)}
     (root / "analysis-recomputed.json").write_text(json.dumps(recomputed, indent=2, sort_keys=True) + "\n")
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
@@ -127,9 +147,9 @@ def main():
     lines += ["", "## Disjunctive reads", ""]
     for letter in "abcde":
         lines.append(f"- {letter}: {json.dumps(evaluation.get('reads', {}).get(letter, {}), sort_keys=True)}")
-    lines += ["", "## Provenance", "", f"- Recomputed artifact: analysis-recomputed.json. Stored analysis: {analysis_path.name}.", "- Decode: FROZEN. Anchors: UNCHANGED. vLLM: UNTOUCHED. PR: UNCHANGED. No percentage is published from this round.", ""]
+    lines += ["", "## Provenance", "", f"- Recomputed artifact: analysis-recomputed.json. Stored analysis: {analysis_path.name}.", f"- Analysis amendment: {'RULING-4374' if amendment else 'NONE'}.", "- Decode: FROZEN. Anchors: UNCHANGED. vLLM: UNTOUCHED. PR: UNCHANGED. No percentage is published from this round.", ""]
     (root / "RESULT.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"status": evaluation.get("status"), "recomputation_match": match, "selftest": tests, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
+    print(json.dumps({"status": evaluation.get("status"), "recomputation_match": match, "selftest": tests, "amendment": "RULING-4374" if amendment else None, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
     return 0
 
 

@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=104
+PAYLOAD_FILES=133
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R255.md
@@ -91,6 +91,35 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - r255b-attempt1/opening.log
 - r255b-attempt1/run-plan.json
 - r255b-attempt1/session.log
+- r255c-attempt1/RESULT.md
+- r255c-attempt1/S3b-1.json
+- r255c-attempt1/S3b-1.log
+- r255c-attempt1/S3b-1/phi4-mini-unprofiled.json
+- r255c-attempt1/S3b-2.json
+- r255c-attempt1/S3b-2.log
+- r255c-attempt1/S3b-2/phi4-mini-unprofiled.json
+- r255c-attempt1/S3b-3.json
+- r255c-attempt1/S3b-3.log
+- r255c-attempt1/S3b-3/phi4-mini-unprofiled.json
+- r255c-attempt1/S3b-4.json
+- r255c-attempt1/S3b-4.log
+- r255c-attempt1/S3b-4/phi4-mini-unprofiled.json
+- r255c-attempt1/S5-OFF.json
+- r255c-attempt1/S5-OFF.log
+- r255c-attempt1/S5-OFF/phi4-mini-unprofiled.json
+- r255c-attempt1/S5-ON.json
+- r255c-attempt1/S5-ON.log
+- r255c-attempt1/S5-ON/phi4-mini-unprofiled.json
+- r255c-attempt1/S6-TAIL-server.log
+- r255c-attempt1/S6-TAIL.json
+- r255c-attempt1/TERMINAL.md
+- r255c-attempt1/analysis-recomputed.json
+- r255c-attempt1/analysis.json
+- r255c-attempt1/driver-output.log
+- r255c-attempt1/dry-run.json
+- r255c-attempt1/opening.log
+- r255c-attempt1/run-plan.json
+- r255c-attempt1/session.log
 - scripts/answer_check.py
 - scripts/prompt_override_runner.py
 - scripts/r115_probe.py
