@@ -33,3 +33,13 @@ AMENDMENT_A=the built source reads the device-wide steady clock with wall_clock6
 AMENDMENT_B=the record buffer capacity is 65536 records, or 2,621,440 bytes, stated before the runs. Every final record prints requested_launch_count, delivered_record_count, overflow_count, and capacity. Overflow above zero or delivered records below the requested launch count voids the run.
 
 AMENDMENT_C=the analyzer computes the maximum number of instrumented attention launches overlapping in time within each pass from the raw records. It also computes the union of those intervals for the wall-share ratio and prints attention_work_total_ns and max_overlap_launches beside the union wall total. When overlap exceeds one, the work total is published beside the overlap figure and is never substituted for a single wall share.
+
+## RULING 4325 binding definitions
+
+FLOOR_RUN=no-op class alone passes when floor duration is under 10,000 ns; zero is allowed and expected, and dead_clock carries no information in this population and may not abort.
+
+CANDIDATE_RUN=attention launches only in their own process pass when dead_clock is 0 and at least one attention record has non-zero duration. All-zero attention durations are the only genuine dead-clock read; a zero-duration record beside live attention records does not define a dead clock.
+
+TICK_FIGURE=the analyzer computes the smallest non-zero gap between consecutive sorted device clock values in the candidate run as the clock tick lower bound and publishes it beside every share. If the tick exceeds 1 per cent of the attention interval union, the instrument is too coarse and says so.
+
+R216C_ORDER=NO_REBUILD on durable library fingerprint 82584aa6896de84fa323984c00279cec. Run flag-off paired control, instrument-on candidate, and second instrument-on pass for record-count cross-check. Hard card stop=60 s; first failed gate stops with actual elapsed. Every ratio publishes coverage and tick bound beside it.
