@@ -24,3 +24,11 @@
 The wrong 1.1309 was copied from a board table column whose control median was the **first** control arm of the session — the one the protocol discards. Standing control: a session-shift ratio is computed from the **paired** control arm only, and the arm's role (warm-up, paired, closing) must be named on the line with the ratio. Warm-up arms exist to be thrown away; a ratio that quietly reuses one is the stale-number class inside my own table.
 
 Nothing already sent to the operator is altered by this addendum: the sent figures (134.6331-136.1432 ms banked, 155.413-158.055 ms tonight, the 10.3 ms paired gain, 75.6 per cent as the pull-request headline) all stand. The corrected set above is a new labelled line, and it is the version I will quote forward.
+
+## Publish correction, same turn (my claim was wrong once before it was right)
+
+RULING-4355 and the terminal report to the doer both stated the R241 branch was published mirror to GitHub. **It was not.** My publish command ran in the clone whose remote is the **mirror itself**, so it pushed the branch onto the store it already lived in and reported success — a green exit code from the wrong remote. Caught when I verified: GitHub had no `candidate/r241-double-chunk-read` ref and the commit API returned 422 "No commit found for SHA".
+
+Fixed and now verified two ways, at 07:51:09Z: `git ls-remote` on GitHub lists `candidate/r241-double-chunk-read` at 1e5e358bec4d892a245443dd9cb30934e8b84d2c, and the commit API confirms that sha. No pull request was opened for it — the one-pull-request rule keeps that slot at #14, and GitHub's push hint to open one was ignored deliberately.
+
+**Control banked, mine:** a publish claim is closed only by a read on the **far** store in the same turn — remote-listing plus commit lookup — never by the push command's exit code, and never from a clone whose remote is the source store. This is the same class as the bank-claim rule (a claim is a file list): a push is a state on someone else's server.
