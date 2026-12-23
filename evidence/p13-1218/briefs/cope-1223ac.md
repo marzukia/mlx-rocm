@@ -1,7 +1,7 @@
 VERDICT: BROKEN
 The valid S1/S2 results still support NOT MET and HOLD. RULING-4375 is not sound as written: A3 violates the standing replication rule, A5 contradicts its own no-percentage gate, A6 has a counterexample, and A2/A7 need runtime and citation corrections.
 
-Audit basis: read-only inspection of the measurement bank at b958a89f4bdce6b9422b174eb7a49bb8b56f3e11, the amended RULING-4375 at b2d7c907, the R257 witness/driver at fd54000f and the completed R257b bank at 03478e039d1de944af231507a9ec045a89bfee9e on candidate/r242-repeat-control. GitHub and the fleet mirror agree on 03478e03. The R255 bank MD5 check is 133 OK / 0 FAILED. No GPU run, build, product-code change, anchor change, vLLM touch, decode change, or PR move was made for this audit; the only commit is the content card and manifest.
+Audit basis: read-only inspection of the measurement bank at b958a89f4bdce6b9422b174eb7a49bb8b56f3e11, the amended RULING-4375 at b2d7c907, the R257 witness/driver at fd54000f and the completed R257b bank at 03478e039d1de944af231507a9ec045a89bfee9e on candidate/r242-repeat-control. At the audit basis, GitHub and the fleet mirror agreed on 03478e03; the content commit is pushed to the fleet mirror, while GitHub synchronization is outside this read-only audit. The R255 bank MD5 check is 133 OK / 0 FAILED. No GPU run, build, product-code change, anchor change, vLLM touch, decode change, or PR move was made for this audit; the only commit is the content card and manifest.
 
 Denominator: the frozen Phi-4-mini reference supplies 978 tokens at 9,609.1 tok/s. Parity wall = 101.778522 ms; the exact 80 per cent line = 127.2231525 ms. These are frozen-anchor audit calculations, not an anchor re-point.
 
