@@ -12,7 +12,7 @@ CACHE=$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx_lm/
 BOARD=$REPO/evidence/p13-1218/reading_board.py
 BOARD_RUN=$REPO/evidence/p13-1218/reading_board_run.sh
 BOARD_FINALIZE=$REPO/evidence/p13-1218/reading_board_finalize.py
-WRAPPER=$REPO/scripts/r264_probe.py
+WRAPPER=$REPO/scripts/r266_probe.py
 R266_RUNNER=$(readlink -f "$0")
 R266_FINALIZE=$REPO/scripts/r266_finalize.py
 BRIEF=$REPO/evidence/p13-1218/briefs/r266.md
@@ -64,11 +64,14 @@ resolve_model_dir() {
 if [ "${DRY:-0}" = "1" ]; then
     echo "R266-DRY repo=$REPO out=$OUT py=$PY model=$MODEL_SRC lock=$LOCK_PATH hard_stop=300 attempts=1"
     dry_rc=0
+    probe_md5=$(md5sum "$WRAPPER" 2>/dev/null | awk '{print $1}')
+    echo "R266-DRY PROBE path=$WRAPPER md5=$probe_md5"
+    if [ ! -s "$WRAPPER" ] || [ -z "$probe_md5" ]; then dry_rc=1; fi
     for item in \
         "board:$BOARD:evidence/p13-1218/reading_board.py" \
         "board_run:$BOARD_RUN:evidence/p13-1218/reading_board_run.sh" \
         "board_finalize:$BOARD_FINALIZE:evidence/p13-1218/reading_board_finalize.py" \
-        "wrapper:$WRAPPER:scripts/r264_probe.py" \
+        "wrapper:$WRAPPER:scripts/r266_probe.py" \
         "runner:$R266_RUNNER:scripts/r266_run.sh" \
         "finalizer:$R266_FINALIZE:scripts/r266_finalize.py" \
         "brief:$BRIEF:evidence/p13-1218/briefs/r266.md"; do
@@ -129,7 +132,7 @@ for item in \
     "board:$BOARD:evidence/p13-1218/reading_board.py" \
     "board_run:$BOARD_RUN:evidence/p13-1218/reading_board_run.sh" \
     "board_finalize:$BOARD_FINALIZE:evidence/p13-1218/reading_board_finalize.py" \
-    "wrapper:$WRAPPER:scripts/r264_probe.py" \
+    "wrapper:$WRAPPER:scripts/r266_probe.py" \
     "runner:$R266_RUNNER:scripts/r266_run.sh" \
     "finalizer:$R266_FINALIZE:scripts/r266_finalize.py" \
     "brief:$BRIEF:evidence/p13-1218/briefs/r266.md"; do
