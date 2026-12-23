@@ -1,0 +1,583 @@
+#!/usr/bin/env python3
+"""R255 redirect-off/on instrument-state control on window A."""
+
+import fcntl
+import importlib.util
+import json
+import os
+import statistics
+import subprocess
+import time
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("r255_r242_base", SCRIPT_DIR / "r242_driver.py")
+r = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(r)
+answer_spec = importlib.util.spec_from_file_location("r255_answer_check", SCRIPT_DIR / "answer_check.py")
+answer = importlib.util.module_from_spec(answer_spec)
+answer_spec.loader.exec_module(answer)
+
+WINDOW_A_DRIVER_MD5 = "827fc065c4d507d7549af16a45b98846"
+CANDIDATE_WHEEL = "2c9dfd4e5611b5defd39e3d745d4c95d"
+CANDIDATE_REPO = Path("/var/tmp/r230-lane")
+CANDIDATE_PYROOT = CANDIDATE_REPO / "python"
+CANDIDATE_HEAD = "17b7e4953e37187595d783d51704f4fb879998e1"
+SCRATCH_REPO = Path("/var/tmp/r255-scratch-lane")
+SCRATCH_PYROOT = SCRATCH_REPO / "python"
+SCRATCH_HEAD = "8bac277c222991fa1e2e129857ba4425910c5013"
+SCRATCH_SESSION = Path("/var/tmp/r255-scratch-session.env")
+LOCK_PATH = Path("/var/tmp/gpu.lock.1")
+CACHE_ROOT = Path("/var/tmp/r255-cache")
+REFERENCE_CWD = Path("/var/tmp/r255-reference-cwd")
+XDG_CACHE = Path("/var/tmp/r255-xdg-cache")
+HF_HOME = Path("/var/tmp/r255-hf-home")
+HF_HUB_CACHE = Path("/var/tmp/r255-hf-cache")
+BRACKET_MISSING = False
+
+r.ROOT = Path(os.environ.get("R255_RUN_ROOT", "/var/tmp/r255-runs"))
+r.PROBE = Path(os.environ.get("R255_PROBE", str(SCRIPT_DIR / "r115_probe.py")))
+r.REFERENCE_CWD = str(REFERENCE_CWD)
+r.BANKED_FILE = Path(os.environ.get("R255_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json")))
+r.CAP_S = float(os.environ.get("R255_CAP_S", "300"))
+r.PHASE_CAP_S = float(os.environ.get("R255_PHASE_CAP_S", "90"))
+PHASE_CAP_CONFIG = r.PHASE_CAP_S
+REFERENCE_FACE_MS = 101.778522
+FIRST_REP_LEVEL_MS = 121.8757
+PLATEAU_BAND_MS = (128.7, 128.9)
+r.REFERENCE_FACE_MS = REFERENCE_FACE_MS
+r.PORT = int(os.environ.get("R255_PORT", "59999"))
+
+base_control_env = r.control_env
+INHERITED_ENV = base_control_env()
+ENV_DIFF_BY_LABEL = {}
+CARD_SLEEP_S = 0.0
+
+
+def our_env(label, arm, reps):
+    env = base_control_env()
+    env.update({
+        "R70_REPO": str(r.CONTROL_REPO), "R70_EXPECTED_SO_MD5": r.CONTROL_WHEEL,
+        "R70_BINARY_SOURCE": "R255_" + label, "R70_REPS": str(reps), "R70_OUTPUT_GATE": "1",
+        "R70_REQUIRE_RESIDENCY": "0", "MLX_ROCM_QMM_PATH_TRACE": "1", "MLX_ROCM_LAYOUT_FUSED_STAGING": "1",
+        "R40R_PROBE_PATH": str(r.PROBE), "R115_TIMER_ARM": "1",
+        "R89_PYROOT": str(r.AHOME / ".venvs/mlx-rocm-p13/lib/python3.14/site-packages"),
+        "R255_LABEL": label, "R255_ARM": arm, "R255_REGION": "A",
+    })
+    if label.startswith("S3-"):
+        env["MLX_ROCM_QMM_DEQUANT_CACHE_SIZE"] = "0"
+    if label.startswith("S4-"):
+        env["MLX_ROCM_QMM_SCRATCH_MODE"] = "1"
+    if label == "S5-OFF":
+        for key in ("LLAMA_CACHE", "HF_HOME", "HF_HUB_CACHE"):
+            env.pop(key, None)
+        env["XDG_CACHE_HOME"] = "/var/tmp/cache"
+    else:
+        env.update({"LLAMA_CACHE": str(CACHE_ROOT), "XDG_CACHE_HOME": str(XDG_CACHE), "HF_HOME": str(HF_HOME), "HF_HUB_CACHE": str(HF_HUB_CACHE)})
+    keys = ("TMPDIR", "XDG_CACHE_HOME", "HF_HOME", "LLAMA_CACHE", "PYTHONPATH")
+    diff = {key: {"inherited": INHERITED_ENV.get(key), "resolved": env.get(key)} for key in keys}
+    ENV_DIFF_BY_LABEL[label] = diff
+    redirect = "OFF" if label == "S5-OFF" else "ON"
+    r.log(f"R255-ENV-DIFF phase={label} redirect={redirect} wheel_md5={r.CONTROL_WHEEL} repo_head={r.CONTROL_HEAD} diff={json.dumps(diff, sort_keys=True)}")
+    return env
+
+
+r.our_env = our_env
+
+
+def poll_settled(phase, pre_stop_free):
+    previous = None
+    equal_samples = 0
+    snapshot = None
+    for sample in range(1, 51):
+        snapshot = r.device_snapshot()
+        free = snapshot.get("free_bytes")
+        r.log(f"R255-VRAM-SAMPLE phase={phase} sample={sample} pre_stop_free={pre_stop_free} free_bytes={free} target_occupants={json.dumps(snapshot.get('target_occupants', []), sort_keys=True)}")
+        equal_samples = equal_samples + 1 if previous == free else 0
+        previous = free
+        if sample >= 10 and equal_samples >= 5:
+            break
+        if sample < 50:
+            time.sleep(0.2)
+    settled = sample >= 10 and equal_samples >= 5
+    r.log(f"R255-VRAM-SETTLED phase={phase} samples={sample} pre_stop_free={pre_stop_free} free_bytes={snapshot.get('free_bytes') if snapshot else None} settled={int(settled)}")
+    if not settled:
+        raise RuntimeError(f"VRAM_NOT_SETTLED:{phase}")
+    return snapshot
+
+
+r.poll_settled = poll_settled
+base_our_phase = r.our_phase
+
+
+def our_phase_with_witness(label, arm, reps, steady_required):
+    with LOCK_PATH.open("a") as handle:
+        handle.write(f"r255-phase-{label}\n")
+        handle.flush()
+    r.log(f"R255-LOCK-APPEND status=SUCCEEDED phase={label} lock={LOCK_PATH}")
+    pre = r.guard(label + "-pre-arm")
+    r.log(f"R255-PRE-ARM-OCCUPANTS phase={label} {json.dumps(pre, sort_keys=True)}")
+    r.poll_settled(label + "-pre-arm", pre.get("free_bytes"))
+    return base_our_phase(label, arm, reps, steady_required)
+
+
+r.our_phase = our_phase_with_witness
+base_r255_phase = r.our_phase
+
+
+def our_phase_r255(label, arm, reps, steady_required):
+    try:
+        result = base_r255_phase(label, arm, reps, steady_required)
+    except Exception as exc:
+        r.log(f"R255-PHASE-DONE phase={label} status=ERROR error={type(exc).__name__}: {exc}")
+        raise
+    log_path = r.ROOT / f"{label}.log"
+    text = log_path.read_text(errors="replace") if log_path.exists() else ""
+    produced = r.ROOT / label / "phi4-mini-unprofiled.json"
+    try:
+        payload = json.loads(produced.read_text()) if produced.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        payload = {}
+    counter_keys = ("cache_peak", "effective_cap", "hits", "inserts", "evictions", "resident_entries", "resident_bytes", "non_cache_active_bytes", "active_after_bytes", "active_before_bytes", "allocator_cache_after_bytes", "allocator_cache_snapshot_ms", "peak_after_bytes", "scratch_pool_bytes", "scratch_uses", "scratch_bytes_peak", "cap", "card_total_bytes", "packed_model_file_bytes", "residency_headroom_bytes", "residency_headroom_target")
+    repetitions = []
+    for item in payload.get("reps", []) or []:
+        phase = item.get("phase_ms") or {}
+        wall = item.get("wall_ms")
+        fields = ("prompt_build_ms", "first_decode_enqueue_ms", "first_token_sync_ms")
+        closure = wall - sum(phase.get(key) for key in fields) if isinstance(wall, (int, float)) and all(isinstance(phase.get(key), (int, float)) for key in fields) else None
+        record = {"rep": item.get("rep"), "cold": bool(item.get("cold")), "region": "A", "wall_ms": wall, "closure_residual_ms": closure}
+        record.update({key: phase.get(key) for key in fields})
+        record.update({key: item.get(key) for key in counter_keys})
+        repetitions.append(record)
+    steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
+    closure_max = max((abs(item["closure_residual_ms"]) for item in steady), default=None)
+    closure_pass = len(steady) == steady_required and closure_max is not None and closure_max <= 0.14
+    identity = result.get("identity") or {}
+    algorithms = sorted(set(re.findall(r"\[gemm-decide\].*?\balgo=([0-9a-fA-F]+)", text)))
+    result["r255_repetitions"] = repetitions
+    result["closure_max_steady_ms"] = closure_max
+    result["closure_gate_pass"] = closure_pass
+    result["algorithm_ids"] = algorithms
+    result["library_exit_code"] = result.get("rc")
+    result["exit_code_captured"] = True
+    result["arm_kind"] = "candidate"
+    if identity.get("status") != "MATCH" or not closure_pass:
+        result["status"] = "GATE_FAIL"
+        result["error"] = "R255_IDENTITY_OR_CLOSURE_GATE"
+    result["result_sha256"] = r.result_digest(result)
+    (r.ROOT / f"{label}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    r.log(f"R255-PHASE-DONE phase={label} status={result.get('status')} rc={result.get('rc')} identity={identity.get('status')} closure_max_steady_ms={closure_max} closure_gate_pass={closure_pass} algorithm_ids={json.dumps(algorithms)}")
+    return result
+
+
+r.our_phase = our_phase_r255
+
+
+ARM_SPECS = {
+    "S6-HEAD": {"kind": "reference", "vehicle": "control", "arm": "reference", "reps": 14, "steady": 11},
+    "S1-1": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S1-2": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S1-3": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S1-4": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S2": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 28, "steady": 27},
+    "S3-1": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S3-2": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S3-3": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S3-4": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S4-1": {"kind": "candidate", "vehicle": "scratch", "arm": "scratch", "reps": 10, "steady": 9},
+    "S4-2": {"kind": "candidate", "vehicle": "scratch", "arm": "scratch", "reps": 10, "steady": 9},
+    "S5-ON": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S5-OFF": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9},
+    "S6-TAIL": {"kind": "reference", "vehicle": "control", "arm": "reference", "reps": 14, "steady": 11},
+}
+ALL_LABELS = tuple(ARM_SPECS)
+PROCESS_COUNT = len(ALL_LABELS)
+ORIGINAL_CONTROL = (r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD)
+
+
+def scratch_wheel_md5():
+    if not SCRATCH_SESSION.exists():
+        return None
+    values = {}
+    for line in SCRATCH_SESSION.read_text().splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            values[key] = value
+    if values.get("build_rc") != "0" or values.get("config_gate") != "PASS" or values.get("import_gate") != "PASS":
+        return None
+    return values.get("wheel_md5")
+
+
+def set_vehicle(label):
+    spec = ARM_SPECS[label]
+    if spec["vehicle"] == "scratch":
+        wheel = scratch_wheel_md5()
+        if wheel is None:
+            raise RuntimeError("SCRATCH_BUILD_NOT_READY")
+        r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD = SCRATCH_REPO, SCRATCH_PYROOT, wheel, SCRATCH_HEAD
+    elif spec["vehicle"] == "candidate":
+        r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD = CANDIDATE_REPO, CANDIDATE_PYROOT, CANDIDATE_WHEEL, CANDIDATE_HEAD
+    else:
+        r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD = ORIGINAL_CONTROL
+    return spec
+
+
+def preflight_vehicle():
+    for label, expected_head, expected_wheel, repo, pyroot in (
+        ("candidate", CANDIDATE_HEAD, CANDIDATE_WHEEL, CANDIDATE_REPO, CANDIDATE_PYROOT),
+        ("scratch", SCRATCH_HEAD, scratch_wheel_md5(), SCRATCH_REPO, SCRATCH_PYROOT),
+    ):
+        if expected_wheel is None:
+            raise RuntimeError(f"SCRATCH_BUILD_NOT_READY:{label}")
+        actual_head = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+        if actual_head != expected_head or subprocess.check_output(["git", "-C", str(repo), "status", "--porcelain"], text=True).strip():
+            raise RuntimeError(f"VEHICLE_SOURCE_STATE_MISMATCH:{label}:{actual_head}")
+        library = pyroot / "mlx/lib/libmlx.so"
+        if not library.exists() or r.md5_file(library) != expected_wheel:
+            raise RuntimeError(f"VEHICLE_WHEEL_MISMATCH:{label}")
+
+
+def launch_schedule():
+    spaced = {"S1-2", "S1-3", "S1-4", "S3-2", "S3-3", "S3-4", "S4-2"}
+    return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 90 if label in spaced else 0} for index, label in enumerate(ALL_LABELS)}
+
+
+def dry_run():
+    commands = {}
+    environment_diffs = {}
+    wheel_witnesses = {}
+    for label, spec in ARM_SPECS.items():
+        set_vehicle(label)
+        our_env(label, spec["arm"], spec["reps"])
+        environment_diffs[label] = ENV_DIFF_BY_LABEL[label]
+        commands[label] = r.reference_command() if spec["kind"] == "reference" else r.our_command(label)
+        wheel_witnesses[label] = {"wheel_md5": r.CONTROL_WHEEL, "repo_head": r.CONTROL_HEAD, "repo": str(r.CONTROL_REPO), "pyroot": str(r.CONTROL_PYROOT)}
+    r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD = ORIGINAL_CONTROL
+    snapshot = r.device_snapshot()
+    free = snapshot.get("free_bytes")
+    status, error = "PASS", None
+    if not isinstance(free, int) or free < r.MEMORY_FLOOR_BYTES:
+        status, error = "STOP_DEVICE_FLOOR", f"DEVICE_FLOOR:{free}"
+    elif snapshot.get("target_occupants"):
+        status, error = "STOP_FOREIGN_OCCUPANT", f"TARGET_OCCUPANTS:{json.dumps(snapshot['target_occupants'], sort_keys=True)}"
+    schedule = launch_schedule()
+    r.log(f"R255-DRY-RUN-COUNT process_count={PROCESS_COUNT} hard_stop_active_card_s={r.CAP_S}")
+    r.log(f"R255-DRY-RUN-LAUNCH-SCHEDULE {json.dumps(schedule, sort_keys=True)}")
+    for label, command in commands.items():
+        witness = wheel_witnesses[label]
+        r.log(f"R255-DRY-RUN-RESOLVED phase={label} command={json.dumps(command)} wheel_md5={witness['wheel_md5']} repo_head={witness['repo_head']} launch={json.dumps(schedule[label], sort_keys=True)} window_a_driver={r.PROBE} window_a_driver_md5={WINDOW_A_DRIVER_MD5} environment_diff={json.dumps(environment_diffs[label], sort_keys=True)}")
+    r.log(f"R255-DRY-RUN-DEVICE {json.dumps(snapshot, sort_keys=True)}")
+    return {"status": status, "error": error, "commands": commands, "environment_diffs": environment_diffs, "wheel_witnesses": wheel_witnesses, "process_count": PROCESS_COUNT, "launch_schedule": schedule, "candidate_wheel_md5": CANDIDATE_WHEEL, "scratch_wheel_md5": scratch_wheel_md5(), "window_a_driver": str(r.PROBE), "window_a_driver_md5": WINDOW_A_DRIVER_MD5, "resolved_interpreter": str(r.PY), "prompt_n": 978, "device_pre_session": snapshot}
+
+
+def values(item):
+    walls = [value for value in item.get("walls_ms", []) if isinstance(value, (int, float))]
+    if not walls:
+        return {"median_ms": None, "se_ms": None, "spread_ms": None, "walls_ms": walls}
+    median = statistics.median(walls)
+    se = statistics.stdev(walls) / (len(walls) ** 0.5) if len(walls) > 1 else 0.0
+    return {"median_ms": median, "se_ms": se, "spread_ms": max(walls) - min(walls), "walls_ms": walls}
+
+
+def slope_t(walls):
+    if len(walls) < 4:
+        return {"slope_ms_per_rep": None, "se": None, "t": None}
+    xs = list(range(len(walls)))
+    x_mean = statistics.mean(xs)
+    y_mean = statistics.mean(walls)
+    denominator = sum((x - x_mean) ** 2 for x in xs)
+    slope = sum((x - x_mean) * (y - y_mean) for x, y in zip(xs, walls)) / denominator
+    residual = sum((y - (y_mean + slope * (x - x_mean))) ** 2 for x, y in zip(xs, walls))
+    se = (residual / (len(walls) - 2) / denominator) ** 0.5 if len(walls) > 2 and denominator else None
+    return {"slope_ms_per_rep": slope, "se": se, "t": slope / se if se else None}
+
+
+def evaluate(phases):
+    by_label = {item["label"]: item for item in phases}
+    invalid = []
+    for label, spec in ARM_SPECS.items():
+        item = by_label.get(label)
+        if item is None or item.get("status") != "COMPLETE":
+            invalid.append(label)
+            continue
+        if spec["kind"] == "candidate":
+            if (item.get("identity") or {}).get("status") != "MATCH" or item.get("closure_gate_pass") is not True or item.get("rc") != 0:
+                invalid.append(label)
+        elif item.get("rc", 0 if item.get("status") == "COMPLETE" else 1) != 0:
+            invalid.append(label)
+    arm_values = {label: values(item) for label, item in by_label.items()}
+    if invalid:
+        reads = {letter: {"condition_met": False, "outcome": "VOID_AS_EXECUTED"} for letter in "abcdefg"}
+        reads["g"] = {"condition_met": True, "outcome": "ARMS_EXCLUDED", "invalid_arms": invalid}
+        return {"status": "VOID_AS_EXECUTED", "invalid_arms": invalid, "arm_values": arm_values, "reads": reads}
+    def median(label):
+        return arm_values[label]["median_ms"]
+    def se(label):
+        return arm_values[label]["se_ms"]
+    s1_labels = [f"S1-{index}" for index in range(1, 5)]
+    s3_labels = [f"S3-{index}" for index in range(1, 5)]
+    s4_labels = ["S4-1", "S4-2"]
+    s1_medians = [median(label) for label in s1_labels]
+    s3_medians = [median(label) for label in s3_labels]
+    s4_medians = [median(label) for label in s4_labels]
+    first_level = by_label["S2"]["walls_ms"][0] if by_label["S2"].get("walls_ms") else FIRST_REP_LEVEL_MS
+    read_a = all(abs(value - first_level) <= 3 for value in s3_medians)
+    read_b = all(PLATEAU_BAND_MS[0] - 3 <= value <= PLATEAU_BAND_MS[1] + 3 for value in s3_medians)
+    s4_lands = all(abs(value - 128.9090) <= 3 for value in s4_medians)
+    s4_steps = {}
+    for label in s4_labels:
+        walls = by_label[label].get("walls_ms") or []
+        s4_steps[label] = slope_t(walls[1:]) if len(walls) > 1 else slope_t(walls)
+    s4_step_removed = all(item["t"] is not None and abs(item["t"]) < 3 for item in s4_steps.values())
+    read_c = s4_lands or s4_step_removed
+    s1_spread = max(s1_medians) - min(s1_medians)
+    s1_outcome = "STABILITY_LEAD_SUPPORT" if s1_spread < 2 else ("ASYMMETRY_LEAD_DIES" if s1_spread >= 4 else "UNRESOLVED")
+    on_median, off_median = median("S5-ON"), median("S5-OFF")
+    on_se, off_se = se("S5-ON"), se("S5-OFF")
+    redirect_delta = abs(on_median - off_median)
+    redirect_relative = redirect_delta / max(abs(on_median), abs(off_median)) if max(abs(on_median), abs(off_median)) else None
+    redirect_matters = redirect_delta >= 2 and redirect_delta > on_se and redirect_delta > off_se
+    environment_closed = redirect_relative is not None and redirect_relative <= 0.02
+    reference_deviations = {label: abs(median(label) - r.REFERENCE_FACE_MS) / r.REFERENCE_FACE_MS for label in ("S6-HEAD", "S6-TAIL")}
+    context_only = any(value > 0.05 for value in reference_deviations.values())
+    reads = {
+        "a": {"condition_met": read_a, "outcome": "RESIDENCY_IS_PLATEAU_COST" if read_a else "RESIDENCY_NOT_PLATEAU_COST", "first_level_ms": first_level, "s3_medians_ms": s3_medians, "differences_ms": [value - first_level for value in s3_medians]},
+        "b": {"condition_met": read_b, "outcome": "RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE", "plateau_band_ms": list(PLATEAU_BAND_MS), "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3], "s3_medians_ms": s3_medians},
+        "c": {"condition_met": read_c, "outcome": "NAMED_SITE_SUPPORTED" if read_c else "NAMED_SITE_REFUTED", "lands_within_3ms": s4_lands, "step_removed": s4_step_removed, "s4_medians_ms": s4_medians, "s4_steps": s4_steps},
+        "d": {"condition_met": s1_spread < 2, "outcome": s1_outcome, "s1_medians_ms": s1_medians, "spread_ms": s1_spread, "asymmetry_lead_dies": s1_spread >= 4},
+        "e": {"condition_met": redirect_matters, "outcome": "REDIRECT_MATTERS_IN_SESSION" if redirect_matters else ("ENVIRONMENT_QUESTION_CLOSED" if environment_closed else "UNRESOLVED"), "redirect_delta_ms": redirect_delta, "redirect_relative_difference": redirect_relative, "on_se_ms": on_se, "off_se_ms": off_se, "environment_question_closed": environment_closed},
+        "f": {"condition_met": context_only, "outcome": "CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE", "reference_deviations_fraction": reference_deviations, "anchor_face_ms": r.REFERENCE_FACE_MS},
+        "g": {"condition_met": False, "outcome": "NO_INVALID_ARMS", "invalid_arms": []},
+    }
+    return {"status": "EVALUATED", "reads": reads, "arm_values": arm_values, "round_label": "DISJUNCTIVE_VARIATION_SOURCES", "grade_publishes": False, "percentage_from_round": "NOT_PUBLISHED", "context_only": context_only}
+
+
+def terminal_report(phases, evaluation):
+    by_label = {item["label"]: item for item in phases}
+    for label in ALL_LABELS:
+        item = by_label.get(label)
+        if item is None:
+            r.log(f"R255-TERMINAL-ARM phase={label} rc=NOT_RUN median_ms=NOT_RUN spread_ms=NOT_RUN status=NOT_RUN")
+            continue
+        identity = (item.get("identity") or {}).get("status", "NOT_APPLICABLE_REFERENCE")
+        r.log(f"R255-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={item.get('median_ms', 'NOT_RUN')} spread_ms={item.get('spread_ms', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} closure_gate_pass={item.get('closure_gate_pass', True)} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} repo_head={item.get('control_head', 'NOT_RUN')}")
+        walls = item.get("walls_ms")
+        if not isinstance(walls, list):
+            walls = [record.get("wall_ms") for record in item.get("r255_repetitions", []) if isinstance(record.get("wall_ms"), (int, float))]
+        r.log(f"R255-TERMINAL-WALLS phase={label} wall_array_ms={json.dumps(walls)}")
+    for letter in "abcdefg":
+        r.log(f"R255-READ {letter} {json.dumps(evaluation.get('reads', {}).get(letter, {}), sort_keys=True)}")
+
+
+
+def write_analysis(status, error, phases, dry, evaluation, started, done, elapsed, stop_reason, final_settled=None):
+    analysis = {
+        "status": status,
+        "error": error,
+        "cause_line": "CAUSE=UNNAMED",
+        "session_label": "R255",
+        "session": {
+            "start_iso": started,
+            "done_iso": done,
+            "elapsed_s": elapsed,
+            "executed_phase_order": list(r.EXECUTED_PHASES),
+        },
+        "actual_elapsed_s": elapsed,
+        "hard_stop_s": r.CAP_S,
+        "phase_cap_s": r.PHASE_CAP_S,
+        "phases": phases,
+        "read_evaluation": evaluation,
+        "dry_run": dry,
+        "final_settled": final_settled,
+        "reference_face_ms": r.REFERENCE_FACE_MS,
+        "bank_range_ms": [r.BANK_LOW_MS, r.BANK_HIGH_MS],
+        "reference_server_md5": r.REFERENCE_SERVER_MD5,
+        "gguf_md5": r.GGUF_MD5,
+        "control_wheel_md5": r.CONTROL_WHEEL,
+        "window_a_driver_md5": WINDOW_A_DRIVER_MD5,
+        "percentage": "NOT_RUN",
+        "anchor_percentage": "NOT_RUN",
+        "decode": "FROZEN",
+        "anchors": "UNCHANGED",
+        "vllm": "UNTOUCHED",
+        "pr": "UNCHANGED",
+    }
+    (r.ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    return analysis
+
+
+def opening_report():
+    import subprocess
+    lines = [f"R255-OPENING lock_path={LOCK_PATH}"]
+    try:
+        with LOCK_PATH.open("a") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            handle.write("r255-candidate-state\n")
+            handle.flush()
+        lines.append(f"R255-LOCK-APPEND status=SUCCEEDED lock_path={LOCK_PATH}")
+    except Exception as exc:
+        lines.append(f"R255-LOCK-APPEND status=FAILED lock_path={LOCK_PATH} error={type(exc).__name__}: {exc}")
+        print("\n".join(lines), flush=True)
+        raise
+    cache_paths = {"LLAMA_CACHE": str(CACHE_ROOT), "XDG_CACHE_HOME": str(XDG_CACHE), "HF_HOME": str(HF_HOME), "HF_HUB_CACHE": str(HF_HUB_CACHE), "TMPDIR": "/var/tmp", "REFERENCE_CWD": str(REFERENCE_CWD)}
+    lines.append("R255-CACHE-PATHS " + json.dumps(cache_paths, sort_keys=True))
+    print("\n".join(lines), flush=True)
+    printed_count = len(lines)
+    pre = r.guard("pre-arm")
+    r.log(f"R255-PRE-ARM-OCCUPANTS {json.dumps(pre, sort_keys=True)}")
+    r.poll_settled("pre-arm", pre.get("free_bytes"))
+    commands = [("DF_HOME", ["df", "-h", str(r.AHOME)]), ("QUOTA_REPORT", ["sh", "-c", "quota 2>&1; getquota 2>&1"]), ("HOME_SIZE", ["du", "-sh", str(r.AHOME)]), ("HOME_FIVE_LARGEST", ["sh", "-c", f"du -sh {r.AHOME}/* 2>/dev/null | sort -h | tail -5"])]
+    for label, command in commands:
+        try:
+            proc = subprocess.run(command, capture_output=True, text=True, timeout=25)
+            lines.append(f"R255-{label} rc={proc.returncode}\n{(proc.stdout + proc.stderr).strip()}")
+        except Exception as exc:
+            lines.append(f"R255-{label} error={type(exc).__name__}: {exc}")
+    print("\n".join(lines[printed_count:]), flush=True)
+    Path(os.environ.get("R255_OPENING_LOG", "/var/tmp/r255-opening.log")).write_text("\n".join(lines) + "\n")
+
+
+def _main():
+    global CARD_SLEEP_S
+    CARD_SLEEP_S = 0.0
+    r.preflight()
+    preflight_vehicle()
+    if r.md5_file(r.PROBE) != WINDOW_A_DRIVER_MD5:
+        raise RuntimeError("WINDOW_A_DRIVER_MD5_MISMATCH")
+    r.BANKED = json.loads(r.BANKED_FILE.read_text())
+    payload = r.prompt_ids()
+    r.ROOT.mkdir(parents=True)
+    r.SESSION_LOG = r.ROOT / "session.log"
+    r.log(f"R255-IDENTITY-GATE prompt_n={payload['prompt_tokens']} prompt_sha256={payload['prompt_sha256']}")
+    dry = dry_run()
+    (r.ROOT / "dry-run.json").write_text(json.dumps(dry, indent=2, sort_keys=True) + "\n")
+    if dry["status"] != "PASS":
+        write_analysis(dry["status"], dry.get("error"), [], dry, {"status": "NOT_EVALUATED"}, None, None, 0.0, None)
+        return 1
+    if os.environ.get("R255_DRY_RUN_ONLY") == "1":
+        write_analysis("DRY_RUN_PASS", None, [], dry, {"status": "NOT_EVALUATED"}, None, None, 0.0, None)
+        r.log("R255-DRY-RUN-PASS")
+        return 0
+    r.START_ISO = r.iso_now()
+    r.START_MONO = time.monotonic()
+    r.EXECUTED_PHASES.clear()
+    def remaining_active():
+        return max(0.0, r.CAP_S - ((time.monotonic() - r.START_MONO) - CARD_SLEEP_S))
+    r.remaining = remaining_active
+    base_phase_remaining = r.phase_remaining
+    def active_phase_remaining(started):
+        return max(0.0, min(base_phase_remaining(started), remaining_active()))
+    r.phase_remaining = active_phase_remaining
+    schedule = launch_schedule()
+    run_plan = {"start_iso": r.START_ISO, "cap_s": r.CAP_S, "phase_cap_s": PHASE_CAP_CONFIG, "executed_phase_order": list(ALL_LABELS), "arm_specs": ARM_SPECS, "process_count": PROCESS_COUNT, "launch_schedule": schedule, "reference_warmups_discarded": 3, "reference_measured_repetitions": 11, "control_wheel_md5": ORIGINAL_CONTROL[2], "control_head": ORIGINAL_CONTROL[3], "candidate_wheel_md5": CANDIDATE_WHEEL, "candidate_head": CANDIDATE_HEAD, "scratch_wheel_md5": scratch_wheel_md5(), "scratch_head": SCRATCH_HEAD, "window_a_driver": str(r.PROBE), "window_a_driver_md5": WINDOW_A_DRIVER_MD5, "prompt_sha256": payload["prompt_sha256"], "prompt_n": 978, "lock_path": str(LOCK_PATH), "environment_diffs": dry["environment_diffs"], "wheel_witnesses": dry["wheel_witnesses"], "cause_line": "CAUSE=UNNAMED"}
+    (r.ROOT / "run-plan.json").write_text(json.dumps(run_plan, indent=2, sort_keys=True) + "\n")
+    lock = LOCK_PATH.open("a")
+    try:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("GPU_LOCK")
+        lock.write("r255-candidate-state\n")
+        lock.flush()
+        r.log(f"R255-SESSION-START iso={r.START_ISO} cap_s={r.CAP_S} phase_cap_s={PHASE_CAP_CONFIG} process_count={PROCESS_COUNT}")
+        phases = []
+        stop_reason = None
+        for label, spec in ARM_SPECS.items():
+            sleep_seconds = schedule[label]["launcher_sleep_before_s"]
+            if sleep_seconds:
+                sleep_started = time.monotonic()
+                r.log(f"R255-LAUNCH-SLEEP phase={label} seconds={sleep_seconds} start_iso={r.iso_now()}")
+                time.sleep(sleep_seconds)
+                CARD_SLEEP_S += time.monotonic() - sleep_started
+            if remaining_active() <= 0:
+                stop_reason = "CARD_HARD_STOP"
+                break
+            set_vehicle(label)
+            r.EXECUTED_PHASES.append(label)
+            r.log(f"R255-LAUNCH phase={label} iso={r.iso_now()} wheel_md5={r.CONTROL_WHEEL} repo_head={r.CONTROL_HEAD}")
+            try:
+                if spec["kind"] == "reference":
+                    result = r.reference_phase(label, payload["ids"], 3, 11)
+                    result["arm_kind"] = "reference"
+                    result["identity"] = {"status": "NOT_APPLICABLE_REFERENCE"}
+                    result["closure_gate_pass"] = True
+                    result["rc"] = 0 if result.get("status") == "COMPLETE" else 1
+                    result["library_exit_code"] = result["rc"]
+                    result["exit_code_captured"] = True
+                    result["result_sha256"] = r.result_digest(result)
+                    (r.ROOT / f"{label}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+                    r.log(f"R255-PHASE-DONE phase={label} status={result.get('status')} rc={result['rc']}")
+                else:
+                    result = r.our_phase(label, spec["arm"], spec["reps"], spec["steady"])
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"
+                result = {"label": label, "status": "GATE_FAIL", "error": error, "rc": 1, "identity": {"status": "NOT_EVALUABLE"}, "closure_gate_pass": False, "walls_ms": [], "arm_kind": spec["kind"]}
+                result["result_sha256"] = r.result_digest(result)
+                (r.ROOT / f"{label}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+                r.log(f"R255-PHASE-DONE phase={label} status=GATE_FAIL rc=1 error={error}")
+            phases.append(result)
+            if spec["kind"] == "candidate" and (result.get("identity") or {}).get("status") == "MATCH":
+                try:
+                    bad_answer = answer.answer_bad(result)
+                except Exception as exc:
+                    bad_answer = True
+                    r.log(f"R255-ANSWER-CHECK-ERROR phase={label} error={type(exc).__name__}: {exc}")
+                if bad_answer:
+                    r.log(f"R255-ANSWER-IDENTITY-MISMATCH phase={label} evaluator={json.dumps(answer.comparison_lines(result), sort_keys=True)}")
+                    stop_reason = f"ANSWER_CHECK_FAIL:{label}"
+                    break
+            if result.get("status") != "COMPLETE":
+                stop_reason = f"FIRST_FAILED_PHASE:{label}"
+                break
+        evaluation = evaluate(phases)
+        terminal_report(phases, evaluation)
+        if evaluation.get("status") == "VOID_AS_EXECUTED":
+            status = "VOID_AS_EXECUTED"
+        elif stop_reason or evaluation.get("status") != "EVALUATED":
+            status = "GATE_FAIL"
+        else:
+            status = "COMPLETE"
+        done_iso = r.iso_now()
+        wall_elapsed = time.monotonic() - r.START_MONO
+        active_elapsed = wall_elapsed - CARD_SLEEP_S
+        r.log(f"R255-SESSION-DONE iso={done_iso} wall_elapsed_s={wall_elapsed:.6f} active_card_elapsed_s={active_elapsed:.6f} launcher_sleep_s={CARD_SLEEP_S:.6f} executed_phase_order={json.dumps(r.EXECUTED_PHASES)}")
+        analysis = write_analysis(status, stop_reason, phases, dry, evaluation, r.START_ISO, done_iso, wall_elapsed, stop_reason)
+        analysis["environment_diffs"] = dry["environment_diffs"]
+        analysis["lock_path"] = str(LOCK_PATH)
+        analysis["control_wheel_md5"] = ORIGINAL_CONTROL[2]
+        analysis["candidate_wheel_md5"] = CANDIDATE_WHEEL
+        analysis["scratch_wheel_md5"] = scratch_wheel_md5()
+        analysis["wheel_witnesses"] = dry["wheel_witnesses"]
+        analysis["process_count"] = PROCESS_COUNT
+        analysis["launch_schedule"] = launch_schedule()
+        analysis["launcher_sleep_s"] = CARD_SLEEP_S
+        analysis["active_card_elapsed_s"] = active_elapsed
+        analysis["wall_elapsed_s"] = wall_elapsed
+        analysis["reference_warmups_discarded"] = 3
+        analysis["reference_measured_repetitions"] = 11
+        (r.ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+        r.log(f"R255-RESULT {json.dumps({'status': status, 'error': stop_reason, 'wall_elapsed_s': wall_elapsed, 'active_card_elapsed_s': active_elapsed, 'phases': r.EXECUTED_PHASES}, sort_keys=True)}")
+        return 0 if status == "COMPLETE" else 1
+    finally:
+        fcntl.flock(lock, fcntl.LOCK_UN)
+        lock.close()
+
+
+
+def main():
+    try:
+        opening_report()
+        return _main()
+    except Exception as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        r.ROOT.mkdir(parents=True, exist_ok=True)
+        r.SESSION_LOG = r.ROOT / "session.log"
+        r.log(f"R255-FIRST-COMMAND-ERROR {error}")
+        (r.ROOT / "first-command-error.txt").write_text(error + "\n")
+        if not (r.ROOT / "analysis.json").exists():
+            write_analysis("GATE_FAIL", error, [], {"status": "NOT_RUN"}, {"status": "NOT_EVALUATED"}, None, None, 0.0, None)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

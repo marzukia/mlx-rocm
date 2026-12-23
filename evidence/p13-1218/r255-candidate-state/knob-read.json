@@ -1,0 +1,49 @@
+{
+  "build": {
+    "build_rc": 0,
+    "config_gate": "PASS",
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "elapsed_s": 180,
+    "import_gate": "PASS",
+    "original_candidate_wheel_unchanged": true,
+    "required_for": "S4 only",
+    "session_record": "build/session.env",
+    "source_head": "8bac277c222991fa1e2e129857ba4425910c5013",
+    "symbol_gate": "PASS",
+    "wheel_md5": "ebeaf5f451e0dc3f22de7e7de6b9d949"
+  },
+  "cause_line": "CAUSE=UNNAMED",
+  "paths_read": [
+    "source/qmm-original.hip",
+    "source/qmm-scratch.hip",
+    "source/PROVENANCE.json",
+    "scripts/r255_remote_build.sh",
+    "build/session.env"
+  ],
+  "residency": {
+    "knob": "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE=0",
+    "mechanism": "A zero capacity makes the outer cache block false, so each cache miss takes the full allocation path and steady hits remain zero.",
+    "quotes": [
+      "mlx/backend/rocm/quantized/qmm.hip:882-899: dequant_cache_capacity reads MLX_ROCM_QMM_DEQUANT_CACHE_SIZE and returns the parsed value.",
+      "mlx/backend/rocm/quantized/qmm.hip:4350-4352: cache_cap and cache_max_bytes gate the cache block.",
+      "mlx/backend/rocm/quantized/qmm.hip:1012-1055: MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES is the alternate byte-cap override."
+    ],
+    "reachable_without_rebuild": true
+  },
+  "scratch_mode": {
+    "authorized_change": "candidate/r255-scratch-knob commit 8bac277c222991fa1e2e129857ba4425910c5013 adds MLX_ROCM_QMM_SCRATCH_MODE=1 at qmm.hip:969-975 and 4400-4401.",
+    "existing_predicates": [
+      "mlx/backend/rocm/quantized/qmm.hip:1000-1009: dequant_cache_cap_grow sets the exceeds-bound state from cumulative insert bytes.",
+      "mlx/backend/rocm/quantized/qmm.hip:1109-1117: dequant_cache_scratch_needed returns false for the byte-cap env override and otherwise tests the growth bound.",
+      "mlx/backend/rocm/quantized/qmm.hip:4390-4394: scratch_mode is packed_read_eligible AND dequant_cache_scratch_needed; no direct environment override exists."
+    ],
+    "quotes": [
+      "scratch qmm.hip:969-975: dequant_cache_scratch_mode_override reads MLX_ROCM_QMM_SCRATCH_MODE.",
+      "scratch qmm.hip:4400-4401: scratch_mode is the override OR the existing packed-read predicate."
+    ],
+    "reachable_without_rebuild": false,
+    "reason": "The existing growth-bound path is stateful and did not fire in the tracked R253 arms. S4 requires a deterministic forced-scratch knob."
+  },
+  "status": "COMPLETE",
+  "step": "ZERO-CARD-KNOB-READ"
+}
