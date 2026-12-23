@@ -1,0 +1,61 @@
+# Evidence manifest
+
+PAYLOAD_FILES=56
+META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
+
+- BRIEF-R253.md
+- PATH-MAP.json
+- RESULT.md
+- RULING-4369.md
+- TERMINAL.md
+- attempt1/L1A/phi4-mini-unprofiled.json
+- attempt1/L1A.json
+- attempt1/L1A.log
+- attempt1/L1B/phi4-mini-unprofiled.json
+- attempt1/L1B.json
+- attempt1/L1B.log
+- attempt1/L2-1/phi4-mini-unprofiled.json
+- attempt1/L2-1.json
+- attempt1/L2-1.log
+- attempt1/L2-2/phi4-mini-unprofiled.json
+- attempt1/L2-2.json
+- attempt1/L2-2.log
+- attempt1/L2-3/phi4-mini-unprofiled.json
+- attempt1/L2-3.json
+- attempt1/L2-3.log
+- attempt1/L2-4/phi4-mini-unprofiled.json
+- attempt1/L2-4.json
+- attempt1/L2-4.log
+- attempt1/L2-5/phi4-mini-unprofiled.json
+- attempt1/L2-5.json
+- attempt1/L2-5.log
+- attempt1/L2-6/phi4-mini-unprofiled.json
+- attempt1/L2-6.json
+- attempt1/L2-6.log
+- attempt1/L2-7/phi4-mini-unprofiled.json
+- attempt1/L2-7.json
+- attempt1/L2-7.log
+- attempt1/L2-8/phi4-mini-unprofiled.json
+- attempt1/L2-8.json
+- attempt1/L2-8.log
+- attempt1/analysis.json
+- attempt1/driver-output.log
+- attempt1/dry-run.json
+- attempt1/gpu.lock.1
+- attempt1/leg1-wall-arrays.json
+- attempt1/opening.log
+- attempt1/run-plan.json
+- attempt1/session.log
+- banked-board.json
+- dry-run-only/attempt1/analysis.json
+- dry-run-only/attempt1/driver-output.log
+- dry-run-only/attempt1/dry-run.json
+- dry-run-only/attempt1/opening.log
+- dry-run-only/attempt1/session.log
+- scripts/answer_check.py
+- scripts/prompt_override_runner.py
+- scripts/r115_probe.py
+- scripts/r242_driver.py
+- scripts/r242_prompt_ids.py
+- scripts/r253_driver.py
+- scripts/r40e_scrub.py
