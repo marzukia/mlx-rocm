@@ -42,3 +42,8 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - scripts/r252_driver.py
 - scripts/r252_terminal.py
 - scripts/r40e_scrub.py
+
+## RULING-4369 digest regimes
+
+- PRE-CORRECTION a5eff694: 8020644645ca6add5f635360d1d6bfa8.
+- COUNT-CORRECTION c48e75d6 and this refresh: 78d2615ea81bc505a0d0a182d26f369d.
