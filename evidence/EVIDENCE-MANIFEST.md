@@ -7373,9 +7373,9 @@ dd00da955310e1e97e9856b8c5c36209  ./p13-1218/briefs/cope-1223ac.md
 3287b8924265412ed183f76ae1261919  ./p13-1218/briefs/cope-1223ad.md
 ce996b1762d9dd2eb3d4763ceea47f76  ./p13-1218/r258-state-uniform/RULING-4378.md
 f922e3ccaf4d0aa49548731df42ceaa7  ./p13-1218/r258-state-uniform/BRIEF-R259.md
-4a38bbc8e1e5130a400efa2f8791a377  ./p13-1218/r258-state-uniform/r259-rotated-bundle/FILE-COUNT.txt
-70391a0e575f1e8209d49007eee0cdb0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MANIFEST.md
-3657a2e9bb93eabe98660f4b062ec5e4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MD5SUMS
+951ee7255dacb75c07fcba1d55529d6d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/FILE-COUNT.txt
+019147094c5eb6a351b5cf98c55e06d0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MANIFEST.md
+5aa7a28d5eca23881fc674127fe87721  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MD5SUMS
 8c1b49b12bca1f5662d2236dca254e13  ./p13-1218/r258-state-uniform/r259-rotated-bundle/banked-board.json
 4bb24c900b8d52857bd44725d5cff1f0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/line-wrap.json
 d3c7da7b81443cae519fa01fdaed4940  ./p13-1218/r258-state-uniform/r259-rotated-bundle/path-scan.json
@@ -7386,7 +7386,8 @@ a000331642195c939c6a850417ff4fb9  ./p13-1218/r258-state-uniform/r259-rotated-bun
 3fc73a9585b9180014b036a7fd8034c8  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r115_probe.py
 f4c07e75585370d0edd1c6abad74f81a  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r242_driver.py
 555fc25380cd88f211ec8fe493357ab7  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r242_prompt_ids.py
-ec2380218e0dbca5c7c08e95305afdf7  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_driver.py
-9633ba23f1a9a4e6aefedfa42403df68  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
+5ed751ee079712859eebadc58fcf11d2  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_driver.py
+840370cc0a7d6165541889d1495c6c95  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
+c75fe55525d97f2653cbc7a4fd60162f  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_terminal.py
 3855c36bf5760674c0110ddf1bfefb74  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r40e_scrub.py
-1464c21d4b2455154fa05d25a0b0bfac  ./p13-1218/r258-state-uniform/r259-rotated-bundle/verification.env
+8cf86fa1fa63a17ada8a48f49bbc4bc3  ./p13-1218/r258-state-uniform/r259-rotated-bundle/verification.env

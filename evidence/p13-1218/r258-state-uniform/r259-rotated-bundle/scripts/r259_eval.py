@@ -501,9 +501,19 @@ def terminal_report(phases, evaluation, log, all_labels):
         log(f"R258-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={values.get('median_ms', 'NOT_RUN')} spread_ms={values.get('spread_ms', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} repo_head={item.get('control_head', 'NOT_RUN')} mechanism={json.dumps(item.get('r255_mechanism', {}), sort_keys=True)}")
         if item.get("r255_repetitions") is not None:
             log(f"R258-TERMINAL-REPETITIONS phase={label} records={json.dumps(item.get('r255_repetitions', []), sort_keys=True)}")
+            for record in item.get("r255_repetitions", []):
+                if record.get("cold"):
+                    log(f"R259-COLD-CLOSURE phase={label} rep={record.get('rep')} closure_residual_ms={record.get('closure_residual_ms')}")
         if item.get("whole_process_dcache_stats"):
             log(f"R258-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
     read_names = ("R259", "R259B") if is_r259 else ("R258d", "R258a", "R258b")
     for name in read_names:
         log(f"R258-READ {name} {json.dumps(evaluation.get('reads', {}).get(name, {}), sort_keys=True)}")
+    if is_r259:
+        read = evaluation.get("reads", {}).get("R259", {})
+        log(f"R259-PAIR-DIFFERENCES {json.dumps(read.get('pair_differences', []), sort_keys=True)}")
+        log(f"R259-MEDIAN-PAIR-DIFFERENCE ms={read.get('median_pair_difference_ms')}")
+        log(f"R259-PAIR-DIFFERENCE-RANGE ms={read.get('range_ms')}")
+        log(f"R259-SIGN-COUNT {json.dumps(read.get('sign_count', {}), sort_keys=True)}")
+        log(f"R259-PUBLICATION {read.get('publication')}")
     log(f"{'R259' if is_r259 else 'R258'}-PUBLICATION REFERENCE_LICENCE_WITHHELD FROZEN_ANCHOR_CONTEXT=79.690850 per cent")
