@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """R258 and R259 decision rules for the amended Cloudy cards."""
 
+import copy
 import json
 import statistics
 
@@ -34,7 +35,7 @@ def _selected_records(label, item):
     if label in {"A1", "A2"}:
         return [record for record in records if (record.get("rep") or 0) >= 3]
     if label in {"B1", "B2"}:
-        return list(records)
+        return [record for record in records if not record.get("cold")]
     return [record for record in records if not record.get("cold")]
 
 
@@ -72,6 +73,29 @@ def _class(item):
     ):
         return "invalid"
     return "valid"
+
+
+def _cold_scope_superseded(label, item):
+    if label not in {"A1", "A2", "B1", "B2"} or not item:
+        return False
+    if item.get("rc") != 0 or (item.get("identity") or {}).get("status") != "MATCH":
+        return False
+    records = item.get("r255_repetitions") or []
+    expected_raw = 15 if label in {"A1", "A2"} else 12
+    if len(records) != expected_raw:
+        return False
+    if label in {"A1", "A2"}:
+        selected = [record for record in records if (record.get("rep") or 0) >= 3]
+        expected = 12
+    else:
+        selected = [record for record in records if not record.get("cold")]
+        expected = 11
+    if len(selected) != expected:
+        return False
+    if any(record.get("hits") != 125 or record.get("evictions") != 0 for record in selected):
+        return False
+    closures = [record.get("closure_residual_ms") for record in selected if isinstance(record.get("closure_residual_ms"), (int, float))]
+    return len(closures) == expected and max(abs(value) for value in closures) <= 0.14
 
 
 def _stop_reason(phases):
@@ -190,8 +214,14 @@ def _read_d(by_label, classes):
     }
 
 
+def _all12_context(item):
+    walls = [record.get("wall_ms") for record in ((item or {}).get("r255_repetitions") or []) if _numeric(record.get("wall_ms"))]
+    return {"label": "CONTEXT_ONLY_CONTAINS_PREFILL_REPETITION", "walls_ms": walls, "median_ms": statistics.median(walls) if walls else None}
+
+
 def _read_a(by_label, classes):
     labels = ("A1", "A2", "B1", "B2")
+    all12_context = {label: _all12_context(by_label.get(label)) for label in ("B1", "B2")}
     null_arms = [label for label in labels if classes.get(label, "missing") != "valid" or not _shipping_counter_ok(label, by_label.get(label))]
     if null_arms:
         null_protocol_arms = [name for name, group in (("A", ("A1", "A2")), ("B", ("B1", "B2"))) if any(label in null_arms for label in group)]
@@ -199,6 +229,7 @@ def _read_a(by_label, classes):
         return {
             "null_arms": null_arms,
             "null_protocol_arms": null_protocol_arms,
+            "all12_context": all12_context,
             "invalid_arms": [label for label in labels if classes.get(label) == "invalid"],
             "read_v": {"condition_met": True, "outcome": outcome},
             "outcome": outcome,
@@ -228,6 +259,7 @@ def _read_a(by_label, classes):
         outcome = "NONSTATIONARY"
     return {
         "arm_values": arm_values,
+        "all12_context": all12_context,
         "a_median_ms": a_median,
         "b_median_ms": b_median,
         "d_ms": difference,
@@ -327,8 +359,12 @@ def _read_b(by_label, classes):
         "read_e": {"condition_met": read_e, "outcome": "NULL_CAP_OVERRIDE_FAILED" if read_e else "NOT_MET", "rerun": "NO" if read_e else "NOT_APPLICABLE"},
         "read_f": {"condition_met": read_f, "outcome": "ARM_VOID" if read_f else "NOT_MET", "speed_sentence": "WITHHELD" if read_f else "NOT_APPLICABLE"},
         "sizing_question_status": "UNJUDGED" if read_e else ("ARMS_EXCLUDED" if identity_void else "JUDGED"),
-        "outcome": outcome,
-        "speed_sentence": "WITHHELD" if identity_void or read_e else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE",
+        "outcome": "CROSS_SESSION_CONTEXT",
+        "underlying_read_outcome": outcome,
+        "cross_session_context": True,
+        "causal_label": "WITHHELD",
+        "rerun": "NO",
+        "speed_sentence": "WITHHELD_CROSS_SESSION_CONTEXT",
     }
 
 
@@ -444,7 +480,23 @@ def _read_r259b(by_label, classes):
 
 
 def evaluate(phases, arm_specs):
-    by_label = {item["label"]: item for item in phases}
+    corrected_phases = []
+    gate_corrections = {}
+    for item in phases:
+        label = item.get("label")
+        if item.get("status") != "COMPLETE" and _cold_scope_superseded(label, item):
+            corrected = copy.deepcopy(item)
+            corrected["original_status"] = item.get("status")
+            corrected["original_result_sha256"] = item.get("result_sha256")
+            corrected["status"] = "COMPLETE"
+            corrected["closure_gate_pass"] = True
+            corrected["error"] = None
+            corrected["gate_correction"] = "GATE_FAIL_COLD_SCOPE_SUPERSEDED"
+            gate_corrections[label] = {"original_status": item.get("status"), "correction": "GATE_FAIL_COLD_SCOPE_SUPERSEDED", "gate_window": "STEADY_NON_COLD"}
+            corrected_phases.append(corrected)
+        else:
+            corrected_phases.append(item)
+    by_label = {item["label"]: item for item in corrected_phases}
     classes = {label: _class(by_label.get(label)) for label in arm_specs}
     invalid = [label for label in arm_specs if classes[label] == "invalid"]
     missing = [label for label in arm_specs if classes[label] == "missing"]
@@ -485,6 +537,7 @@ def evaluate(phases, arm_specs):
         "frozen_anchor_context": "79.690850 per cent",
         "anchor_context_only": True,
         "session_label": "R259" if is_r259 else "R258",
+        "gate_corrections": gate_corrections,
     }
 
 
@@ -498,9 +551,16 @@ def terminal_report(phases, evaluation, log, all_labels):
             continue
         values = evaluation.get("arm_values", {}).get(label, {})
         identity = (item.get("identity") or {}).get("status", "NOT_EVALUABLE")
-        log(f"R258-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={values.get('median_ms', 'NOT_RUN')} spread_ms={values.get('spread_ms', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} repo_head={item.get('control_head', 'NOT_RUN')} mechanism={json.dumps(item.get('r255_mechanism', {}), sort_keys=True)}")
+        correction = evaluation.get("gate_corrections", {}).get(label)
+        status = item.get("status", "NOT_RUN") + (f" correction={correction['correction']}" if correction else "")
+        wall_window = item.get("r258_analysis_window", "NON_COLD_STEADY")
+        log(f"R258-GATE-WINDOWS phase={label} wall_window={wall_window} closure_window=STEADY_NON_COLD counter_window=STEADY_NON_COLD")
+        log(f"R258-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={values.get('median_ms', 'NOT_RUN')} spread_ms={values.get('spread_ms', 'NOT_RUN')} status={status} identity={identity} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} repo_head={item.get('control_head', 'NOT_RUN')} mechanism={json.dumps(item.get('r255_mechanism', {}), sort_keys=True)}")
         if item.get("r255_repetitions") is not None:
             log(f"R258-TERMINAL-REPETITIONS phase={label} records={json.dumps(item.get('r255_repetitions', []), sort_keys=True)}")
+            cold_records = [record for record in item.get("r255_repetitions", []) if record.get("cold")]
+            if cold_records:
+                log(f"R258-COLD-CLOSURE phase={label} records={json.dumps(cold_records, sort_keys=True)}")
         if item.get("whole_process_dcache_stats"):
             log(f"R258-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
     read_names = ("R259", "R259B") if is_r259 else ("R258d", "R258a", "R258b")

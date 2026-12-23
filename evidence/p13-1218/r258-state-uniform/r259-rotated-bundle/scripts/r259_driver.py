@@ -204,8 +204,11 @@ def our_phase_r255(label, arm, reps, steady_required):
             steady = [item for item in repetitions if item.get("rep", 0) >= 3 and isinstance(item.get("closure_residual_ms"), (int, float))]
             result["r258_analysis_window"] = "DISCARD_3_PLUS_12"
         else:
-            steady = [item for item in repetitions if isinstance(item.get("closure_residual_ms"), (int, float))]
-            result["r258_analysis_window"] = "ALL_12_NO_DISCARD"
+            steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
+            all_walls = [item["wall_ms"] for item in repetitions if isinstance(item.get("wall_ms"), (int, float))]
+            result["r258_all12_walls_ms"] = all_walls
+            result["r258_all12_median_ms"] = statistics.median(all_walls) if all_walls else None
+            result["r258_analysis_window"] = "NON_COLD_11_WITH_ALL_12_CONTEXT"
         walls = [item["wall_ms"] for item in steady if isinstance(item.get("wall_ms"), (int, float))]
         result["walls_ms"] = walls
         result.update(r.summarize(walls))

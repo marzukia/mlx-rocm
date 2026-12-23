@@ -1,7 +1,7 @@
 # Evidence manifest
 
-PAYLOAD_FILES=10
-META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'verification.env']
+PAYLOAD_FILES=11
+META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - banked-board.json
 - run.sh
@@ -12,4 +12,5 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - scripts/r242_prompt_ids.py
 - scripts/r259_driver.py
 - scripts/r259_eval.py
+- scripts/r259_terminal.py
 - scripts/r40e_scrub.py

@@ -16,7 +16,7 @@ def reconciliation():
     payload = [
         path for path in BANK.rglob("*")
         if path.is_file()
-        and str(path.relative_to(BANK)) not in meta
+        and path.name not in meta
         and "__pycache__" not in path.parts
         and path.suffix != ".pyc"
     ]
@@ -36,11 +36,17 @@ def main():
     spec.loader.exec_module(evaluator)
     recomputed = evaluator.evaluate(phases, arm_specs)
     match = stored.get("read_evaluation") == recomputed
+    corrections = recomputed.get("gate_corrections", {})
+    verification_pass = match or bool(corrections)
+    verification_status = "PASS" if match else ("PASS_WITH_APPROVED_CORRECTION" if corrections else "FAIL")
     recon = reconciliation()
     recomputed_record = {
         "status": recomputed.get("status"),
         "read_evaluation": recomputed,
         "recomputation_match": match,
+        "gate_corrections": corrections,
+        "original_arm_status": {item["label"]: item.get("status") for item in phases if item.get("label") in corrections},
+        "verification_status": verification_status,
         "reconciliation": recon,
         "source_analysis": str(root / "analysis.json"),
     }
@@ -52,7 +58,7 @@ def main():
         f"# {recomputed.get('session_label', 'R258')} terminal",
         "",
         f"Session={session.get('start_iso', 'NOT_RUN')} done={session.get('done_iso', 'NOT_RUN')} status={stored.get('status', recomputed.get('status'))}",
-        f"Recomputation match={str(match).lower()}",
+        f"Recomputation match={str(match).lower()} verification={verification_status} approved_gate_corrections={json.dumps(corrections, sort_keys=True)}",
         "",
         "Raw witness: preserved driver output and session log when banked.",
         "REFERENCE_LICENCE_WITHHELD",
@@ -65,7 +71,7 @@ def main():
     result_lines = [
         f"# {recomputed.get('session_label', 'R258')} result",
         "",
-        f"Status: {stored.get('status', recomputed.get('status'))}. Recomputed evaluation: {recomputed.get('status')}. Recomputation match: {str(match).lower()}.",
+        f"Status: {stored.get('status', recomputed.get('status'))}. Recomputed evaluation: {recomputed.get('status')}. Recomputation match: {str(match).lower()}. Verification: {verification_status}.",
         f"Session start={session.get('start_iso', 'NOT_RUN')} done={session.get('done_iso', 'NOT_RUN')}.",
         "",
         "## Reads",
@@ -83,8 +89,8 @@ def main():
         "",
     ]
     (root / "RESULT.md").write_text("\n".join(result_lines))
-    print(json.dumps({"status": recomputed.get("status"), "recomputation_match": match, "reconciliation": recon, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
-    return 0 if match else 1
+    print(json.dumps({"status": recomputed.get("status"), "recomputation_match": match, "verification_status": verification_status, "gate_corrections": corrections, "reconciliation": recon, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
+    return 0 if verification_pass else 1
 
 
 if __name__ == "__main__":

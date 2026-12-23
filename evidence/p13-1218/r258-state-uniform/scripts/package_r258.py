@@ -12,7 +12,7 @@ def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     payload = sorted(
         path for path in root.rglob("*")
-        if path.is_file() and str(path.relative_to(root)) not in META and "__pycache__" not in path.parts and path.suffix != ".pyc"
+        if path.is_file() and path.name not in META and "__pycache__" not in path.parts and path.suffix != ".pyc"
     )
     names = [str(path.relative_to(root)) for path in payload]
     (root / "MANIFEST.md").write_text(
