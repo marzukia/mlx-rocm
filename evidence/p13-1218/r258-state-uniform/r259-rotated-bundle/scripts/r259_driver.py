@@ -214,6 +214,9 @@ def our_phase_r255(label, arm, reps, steady_required):
         result.update(r.summarize(walls))
     else:
         steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
+    for item in repetitions:
+        if item.get("cold"):
+            r.log(f"R259-COLD-CLOSURE phase={label} rep={item.get('rep')} closure_residual_ms={item.get('closure_residual_ms')}")
     closure_records = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
     if label in {"A1", "A2"}:
         closure_records = [item for item in steady if isinstance(item.get("closure_residual_ms"), (int, float))]
