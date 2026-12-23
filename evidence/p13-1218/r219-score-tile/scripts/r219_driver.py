@@ -108,6 +108,8 @@ def invoke(label, local_score, runs, rounds):
         data.update(wheel_md5=WHEEL_MD5, lane_head=lane_head, source_head=SOURCE_HEAD,
                     driver_rc=rc, elapsed_s=run_elapsed, local_score=int(local_score),
                     instrument='OFF', run= RUNS, round=rounds[-1] if rounds else 0)
+        data['layout_lines'] = [line for line in log_path.read_text(errors='replace').splitlines()
+                                if '[wmma-layout]' in line]
         write_json(out, data)
     else:
         data = {'status': 'ERROR', 'complete': False, 'driver_rc': rc,
@@ -152,7 +154,7 @@ def summary(data):
         'spread_ms': max(walls) - min(walls) if walls else None,
         'walls_ms': walls, 'output_gate': data.get('output_gate', {}).get('status'),
         'local_score': data.get('local_score'), 'instrument': data.get('instrument'),
-        'elapsed_s': data.get('elapsed_s'),
+        'layout_lines': data.get('layout_lines', []), 'elapsed_s': data.get('elapsed_s'),
     }
 
 
@@ -167,7 +169,7 @@ def round_summary(round_number, control, candidate):
         'paired_saving_ms': saving,
         'paired_saving_cold_excluded_ms': control_summary['cold_excluded_median_ms'] - candidate_summary['cold_excluded_median_ms'],
     }
-    log(f'[r219-round] round={round_number} order={result["order"]} control_median_ms={control_summary["median_ms"]} candidate_median_ms={candidate_summary["median_ms"]} paired_saving_ms={saving} control_spread_ms={control_summary["spread_ms"]} candidate_spread_ms={candidate_summary["spread_ms"]}')
+    log(f'[r219-round] round={round_number} order={result["order"]} control_median_ms={control_summary["median_ms"]} candidate_median_ms={candidate_summary["median_ms"]} paired_saving_ms={saving} control_spread_ms={control_summary["spread_ms"]} candidate_spread_ms={candidate_summary["spread_ms"]} control_layout={control_summary["layout_lines"]} candidate_layout={candidate_summary["layout_lines"]}')
     if saving < 0:
         raise StopGate('REGRESSION', f'round={round_number} paired_saving_ms={saving}')
     return result

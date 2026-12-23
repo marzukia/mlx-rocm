@@ -590,15 +590,12 @@ bool supports_sdpa_flash_wmma(
 // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
 // the footprint is capped at the D=128 layout regardless of D. Callers compare
 // this against the running device's LDS budget before selecting the kernel.
-int sdpa_flash_wmma_smem(int D, bool local_score) {
+int sdpa_flash_wmma_smem(int D) {
   constexpr int BM = 64, BN = 64;
   const int DW = (D < 128) ? D : 128;
-  // Q and K/P are unpadded. The score tile stays in LDS for its whole life;
-  // V and all online-softmax state remain outside LDS.
-  const int score_floats = BM * BN;
-  const int v_floats = (BN * DW * (int)sizeof(uint16_t) + (int)sizeof(float) - 1) / (int)sizeof(float);
-  const int staging_floats = score_floats > v_floats ? score_floats : v_floats;
-  return (BM + BN) * DW * (int)sizeof(uint16_t) + (local_score ? staging_floats * (int)sizeof(float) : 0);
+  // Q and K/P are unpadded. The base footprint excludes the optional local
+  // score tile, which the host adds only when R219_LOCAL_SCORE is set.
+  return (BM + BN) * DW * (int)sizeof(uint16_t);
 }
 
 void sdpa_flash_wmma(
@@ -646,12 +643,13 @@ void sdpa_flash_wmma(
 
   // Q and K/P use unpadded LDS tiles. Global scratch holds the flag-off score tile and V.
   const bool local_score = std::getenv("R219_LOCAL_SCORE") != nullptr;
-  int smem = sdpa_flash_wmma_smem(D, local_score);
-  p.score_mode = local_score ? 1 : 0;
   const int DW = D < 128 ? D : 128;
   const size_t score_floats = (size_t)BM * BN;
   const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
+  int smem = sdpa_flash_wmma_smem(D);
+  if (local_score) smem += static_cast<int>(staging_floats * sizeof(float));
+  p.score_mode = local_score ? 1 : 0;
   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
   const size_t scratch_floats = workgroups * staging_floats;
   array scratch({(int)scratch_floats}, float32, nullptr, {});
