@@ -1,0 +1,8 @@
+# R214 library-counter provenance
+
+ORDER=R214; ONE build; no external profiler; no dtype change; no algorithm change; decode=FROZEN; PR=#14_HEAD_ff7bb258_UNCHANGED; ANCHOR=UNCHANGED; VLLM=UNTOUCHED.
+BASE=8d12ca745738e92fc58af4110e184721f8e3ead3; PRODUCT_DELTA=R214_COUNTERS=1 enables aggregate atomic phase counters and sampled host wall timing; CODE_INSERTIONS=141; CODE_DELETIONS=1; LOOP_ALGORITHM=UNCHANGED; INSTRUMENT_FORK=NONE.
+COUNTER_MAP=multiply loop phases 1 and 7 -> slot 0; softmax/rescale phases 3 and 4 -> slot 1; combine kernel -> slot 2; other phases -> slot 3; total cycles -> slot 4; phase events -> slot 5. All blocks use atomicAdd so the aggregate is not block-zero-only.
+SAMPLED_COST=every 16th host attention call commits the encoder and synchronizes the device; the sample and final records print sampled_call_count, sampled_windows, sampled_wall_ms, amortised_cost_per_call_ms, cycles_per_ms, estimated_total_wall_ms, and all phase counters. The final record is emitted at process exit.
+GATES=the instrument must print sampled-call count and amortised cost per call. Aggregate counter wall must reconcile to the graded pass wall on the same wheel in the same unprofiled session within 0.90-1.10. A failure is an instrument finding and publishes no shares. A third in-code reconciliation failure closes the attention class as a measurement limit. Counters that require an algorithm fork stop before timing.
+BUILD_REQUIREMENT=compile-only probe first, then one full build with the proven ROCm arguments; copy the built library to a durable path and stamp its MD5 before the arms run.

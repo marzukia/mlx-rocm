@@ -15,6 +15,8 @@
 
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_runtime.h>
+#include <chrono>
+#include <cstdio>
 #include <cstdlib>
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
@@ -41,7 +43,115 @@ struct FAWmmaParams {
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
   float* partial_o; // split-key unnormalized partial O, float32
   float* partial_meta; // split-key interleaved m/l state, float32
+  unsigned long long* counters; // R214 aggregate phase counters; null when off
 };
+
+struct R214CounterState {
+  unsigned long long* device = nullptr;
+  unsigned long long host[6] = {};
+  unsigned long long calls = 0;
+  unsigned long long sampled_windows = 0;
+  double sampled_wall_ms = 0.0;
+  unsigned long long last_sample_cycles = 0;
+  double cycles_per_ms = 0.0;
+  std::chrono::steady_clock::time_point last_sample_time{};
+  bool ready = false;
+  bool registered = false;
+};
+
+inline R214CounterState& r214_counter_state() {
+  static R214CounterState state;
+  return state;
+}
+
+inline void r214_counter_dump() {
+  R214CounterState& s = r214_counter_state();
+  if (!s.ready) return;
+  hipError_t sync_status = hipDeviceSynchronize();
+  int copy_status = 0;
+  if (sync_status == hipSuccess) {
+    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipDeviceToHost);
+  }
+  if (sync_status != hipSuccess || copy_status != 0) {
+    std::fprintf(stderr, "[r214-counter-error] sync_error=%d copy_error=%d\n",
+                 static_cast<int>(sync_status), copy_status);
+  }
+  if (s.sampled_windows > 0 && s.last_sample_time != std::chrono::steady_clock::time_point{}) {
+    const double final_wall_ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - s.last_sample_time).count();
+    const unsigned long long final_cycles = s.host[4] - s.last_sample_cycles;
+    if (final_wall_ms > 0.0 && final_cycles > 0) {
+      s.cycles_per_ms = final_cycles / final_wall_ms;
+    }
+  }
+  const double amortised = s.sampled_windows > 0 ?
+      s.sampled_wall_ms / (s.sampled_windows * 16.0) : 0.0;
+  const double estimated = s.cycles_per_ms > 0.0 ?
+      s.host[4] / s.cycles_per_ms : 0.0;
+  std::fprintf(stderr,
+      "[r214-counter-final] sampled_call_count=%llu sampled_windows=%llu sampled_wall_ms=%.6f amortised_cost_per_call_ms=%.6f cycles_per_ms=%.6f estimated_total_wall_ms=%.6f multiply_cycles=%llu softmax_rescale_cycles=%llu combine_cycles=%llu other_cycles=%llu total_cycles=%llu phase_events=%llu\n",
+      s.calls, s.sampled_windows, s.sampled_wall_ms, amortised, s.cycles_per_ms,
+      estimated, s.host[0], s.host[1], s.host[2], s.host[3], s.host[4], s.host[5]);
+}
+
+inline void r214_counter_init(R214CounterState& s) {
+  if (s.ready) return;
+  hipError_t malloc_status = hipMalloc(reinterpret_cast<void**>(&s.device),
+                                       6 * sizeof(unsigned long long));
+  if (malloc_status != hipSuccess) {
+    std::fprintf(stderr, "[r214-counter-init] malloc_error=%d %s\n",
+                 static_cast<int>(malloc_status), hipGetErrorString(malloc_status));
+    return;
+  }
+  hipError_t memset_status = hipMemset(s.device, 0, 6 * sizeof(unsigned long long));
+  if (memset_status != hipSuccess) {
+    std::fprintf(stderr, "[r214-counter-init] memset_error=%d %s\n",
+                 static_cast<int>(memset_status), hipGetErrorString(memset_status));
+    hipFree(s.device);
+    s.device = nullptr;
+    return;
+  }
+  s.ready = true;
+  if (!s.registered) {
+    std::atexit(r214_counter_dump);
+    s.registered = true;
+  }
+}
+
+inline void r214_counter_sample(CommandEncoder& enc, R214CounterState& s) {
+  if (!s.ready) return;
+  ++s.calls;
+  if (s.calls % 16 != 0) return;
+  const auto start = std::chrono::steady_clock::now();
+  enc.commit();
+  hipError_t sync_status = hipDeviceSynchronize();
+  const auto end = std::chrono::steady_clock::now();
+  int copy_status = 0;
+  if (sync_status == hipSuccess) {
+    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipDeviceToHost);
+  }
+  if (sync_status != hipSuccess || copy_status != 0) {
+    std::fprintf(stderr, "[r214-counter-error] call=%llu sync_error=%d copy_error=%d\n",
+                 s.calls, static_cast<int>(sync_status), copy_status);
+    return;
+  }
+  const double wall_ms = std::chrono::duration<double, std::milli>(end - start).count();
+  ++s.sampled_windows;
+  s.sampled_wall_ms += wall_ms;
+  const unsigned long long total_cycles = s.host[4];
+  const unsigned long long window_cycles = total_cycles - s.last_sample_cycles;
+  if (wall_ms > 0.0 && window_cycles > 0) {
+    s.cycles_per_ms = window_cycles / wall_ms;
+  }
+  s.last_sample_cycles = total_cycles;
+  s.last_sample_time = end;
+  const double amortised = s.sampled_wall_ms / (s.sampled_windows * 16.0);
+  const double estimated = s.cycles_per_ms > 0.0 ? total_cycles / s.cycles_per_ms : 0.0;
+  std::fprintf(stderr,
+      "[r214-counter-sample] sampled_call_count=%llu sampled_windows=%llu sampled_wall_ms=%.6f amortised_cost_per_call_ms=%.6f cycles_per_ms=%.6f estimated_total_wall_ms=%.6f multiply_cycles=%llu softmax_rescale_cycles=%llu combine_cycles=%llu other_cycles=%llu total_cycles=%llu phase_events=%llu\n",
+      s.calls, s.sampled_windows, s.sampled_wall_ms, amortised, s.cycles_per_ms,
+      estimated, s.host[0], s.host[1], s.host[2], s.host[3], s.host[4], s.host[5]);
+}
 
 // Helper: collaborative load from global to shared memory
 // Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
@@ -174,6 +284,7 @@ __global__ void __launch_bounds__(128, 4)
   // 9 finalize.
   const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
   const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+  const bool counter_write = params.counters != nullptr;
   uint64_t pstart = 0;
 
   const int bid_b = blockIdx.z % params.B;
@@ -225,7 +336,7 @@ __global__ void __launch_bounds__(128, 4)
 
   // R150 fallback: make the phase boundary depend on the accumulator registers.
   volatile float phase_sink = 0.0f;
-  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+  auto pbegin = [&]() { if (prof_write || counter_write) pstart = clock64(); };
   auto pend = [&](int ph) {
     if (prof_write) {
       __threadfence();
@@ -238,6 +349,13 @@ __global__ void __launch_bounds__(128, 4)
       phase_sink = sink;
       __threadfence();
       const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
+    }
+    if (counter_write) {
+      const unsigned long long elapsed = clock64() - pstart;
+      const int slot = (ph == 1 || ph == 7) ? 0 : ((ph == 3 || ph == 4) ? 1 : 3);
+      atomicAdd(&params.counters[slot], elapsed);
+      atomicAdd(&params.counters[4], elapsed);
+      atomicAdd(&params.counters[5], 1);
     }
   };
 
@@ -839,6 +957,16 @@ kernel_sdpa_flash_wmma_combine(
   const int b = blockIdx.z;
   const int d = threadIdx.x;
   if (d >= D) return;
+  const bool counter_write = params.counters != nullptr;
+  const uint64_t counter_start = counter_write ? clock64() : 0;
+  auto counter_end = [&]() {
+    if (counter_write) {
+      const unsigned long long elapsed = clock64() - counter_start;
+      atomicAdd(&params.counters[2], elapsed);
+      atomicAdd(&params.counters[4], elapsed);
+      atomicAdd(&params.counters[5], 1);
+    }
+  };
   int nonempty = 0;
   int only = -1;
   float max_m = -1e30f;
@@ -860,6 +988,7 @@ kernel_sdpa_flash_wmma_combine(
   if (nonempty == 0) {
     dst[0] = static_cast<T>(0.0f);
     if (lse_dst != nullptr) *lse_dst = -1e30f;
+    counter_end();
     return;
   }
   if (nonempty == 1) {
@@ -871,6 +1000,7 @@ kernel_sdpa_flash_wmma_combine(
     const float inv_l = 1.0f / l;
     dst[0] = static_cast<T>(src[0] * inv_l);
     if (lse_dst != nullptr) *lse_dst = max_m + logf(l);
+    counter_end();
     return;
   }
   float numerator = 0.0f;
@@ -890,6 +1020,7 @@ kernel_sdpa_flash_wmma_combine(
   }
   dst[0] = static_cast<T>(denominator > 0.0f ? numerator / denominator : 0.0f);
   if (lse_dst != nullptr) *lse_dst = max_m + logf(denominator);
+  counter_end();
 }
 
 } // namespace rocm
@@ -1107,6 +1238,12 @@ void sdpa_flash_wmma(
                  split_count, split_count, workgroups, smem);
   }
 
+  const char* r214_env = std::getenv("R214_COUNTERS");
+  const bool r214_enabled = r214_env && r214_env[0] == '1' && r214_env[1] == '\0';
+  R214CounterState& r214_state = r214_counter_state();
+  if (r214_enabled) r214_counter_init(r214_state);
+  p.counters = (r214_enabled && r214_state.ready) ? r214_state.device : nullptr;
+
   enc.set_input_array(q);
   enc.set_input_array(k);
   enc.set_input_array(v);
@@ -1299,6 +1436,9 @@ void sdpa_flash_wmma(
   } else {
     if (do_causal) dispatch_dim(__half(), std::true_type());
     else dispatch_dim(__half(), std::false_type());
+  }
+  if (p.counters != nullptr) {
+    r214_counter_sample(enc, r214_state);
   }
 }
 
