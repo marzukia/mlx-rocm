@@ -31,7 +31,7 @@ printf 'R261-RECORD-TIP %s\n' "$RECORD_TIP" | tee -a "$LOG"
 md5_status=0
 while IFS='|' read -r file expected; do
   [ -z "$file" ] && continue
-  runtime="$SCRIPT_DIR/scripts/$file"
+  runtime="$SCRIPT_DIR/$file"
   if [ ! -f "$runtime" ]; then
     printf 'R261-EXECUTED-MD5 file=%s runtime_md5=MISSING record_md5=%s match=false\n' "$file" "$expected" | tee -a "$LOG"
     md5_status=1
