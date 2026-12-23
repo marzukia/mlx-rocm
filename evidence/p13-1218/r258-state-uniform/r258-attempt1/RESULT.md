@@ -13,4 +13,7 @@ Session start=2026-12-23T14:27:21Z done=2026-12-23T14:35:00Z.
 
 - Recomputed artifact: analysis-recomputed.json. Stored analysis: /srv/fleetwork/work/r253-count/evidence/p13-1218/r258-state-uniform/r258-attempt1/analysis.json.
 - Decode: FROZEN. Anchors: UNCHANGED. vLLM: UNTOUCHED. PR: UNCHANGED.
-- Reconciliation: payload_files=91 manifest_lines=91 match=true.
+- Reconciliation: payload_files=93 manifest_lines=93 match=true
+- RULING-4380: R258a corrected A stat=129.130468 ms, B stat=129.096315 ms, D=+0.034153 ms; PROTOCOL_UNIFORM read retained, protocol conclusion WITHHELD_NONSTATIONARY.
+- RULING-4380: R258b corrected outcome=NO_DETECTABLE_CAP_EFFECT_WITHIN_ORDER_TERM; median=-0.045320 ms, order flip=2.159578 ms; bounded negative buys no time.
+

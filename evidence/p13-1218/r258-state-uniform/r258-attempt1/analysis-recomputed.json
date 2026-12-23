@@ -719,9 +719,61 @@
   },
   "recomputation_match": false,
   "reconciliation": {
-    "manifest_lines": 91,
+    "manifest_lines": 93,
     "match": true,
-    "payload_files": 91
+    "payload_files": 93
+  },
+  "ruling_4380_corrections": {
+    "R258a": {
+      "corrected_cells": {
+        "a_stat_ms": 129.130468,
+        "all12_context_label": "CONTEXT_ONLY_CONTAINS_PREFILL_REPETITION",
+        "b_stat_ms": 129.096315,
+        "d_ms": 0.034153,
+        "protocol_conclusion": "WITHHELD_NONSTATIONARY",
+        "read_i": "PROTOCOL_UNIFORM"
+      },
+      "original_cells": {
+        "a_median_ms": 128.95023392047733,
+        "b_median_ms": 128.72354045975953,
+        "d_ms": 0.22669346071779728,
+        "outcome": "NONSTATIONARY",
+        "protocol_conclusion": "WITHHELD_NONSTATIONARY"
+      },
+      "original_cells_preserved": true
+    },
+    "R258b": {
+      "corrected_cells": {
+        "causal_label": "BOUNDED_NEGATIVE_NO_STRONGER_CAUSAL_LABEL",
+        "effective_cap_witness": "UNPOPULATED_ON_ENV_OVERRIDE_PATH",
+        "median_pair_difference_ms": -0.04532,
+        "order_flip_ms": 2.159578,
+        "outcome": "NO_DETECTABLE_CAP_EFFECT_WITHIN_ORDER_TERM",
+        "round_differences_ms": [
+          -1.125109,
+          1.034469
+        ],
+        "satisfiable_witness": {
+          "cap": 6272581632,
+          "resident_bytes": 6272581632,
+          "resident_entries": 125,
+          "steady_evictions": 0,
+          "steady_hits": 125
+        },
+        "sizing_question_status": "CLOSED_BOUNDED_NEGATIVE_BUYS_NO_TIME"
+      },
+      "original_cells": {
+        "e_ms": -0.04711444489657879,
+        "outcome": "CROSS_SESSION_CONTEXT",
+        "rotation_flip_ms": 2.1595777943730354,
+        "round_differences_ms": [
+          -1.1251089163124561,
+          1.0344688780605793
+        ],
+        "underlying_read_outcome": "NULL_CAP_OVERRIDE_FAILED"
+      },
+      "original_cells_preserved": true
+    }
   },
   "source_analysis": "/srv/fleetwork/work/r253-count/evidence/p13-1218/r258-state-uniform/r258-attempt1/analysis.json",
   "status": "EVALUATED",
