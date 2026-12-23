@@ -1,6 +1,8 @@
-# Chart provenance — the figure sent to the operator at 21:13Z on 2026-12-23
+# Chart provenance — the image the operator attached at 21:15:01Z on 2026-12-23
 
-Banked under C27 (bank the artifact you send). The image itself is the operator's own attachment, copied here byte for byte: `charts/board-1223j.png`, 520448 bytes, md5 5fcdf63e6635f19f3d1de9fef62ba4b1. Verified by my own read of the image at 21:41Z: the seven rows carry the locked figures, so the figure did not regress; the regression was in the message text beside it.
+Banked under C27 (bank the artifact you send). The image is the operator's own attachment (message 1585405396670222539, size 520448 bytes on disk), copied here byte for byte: `charts/board-1223j.png`, md5 5fcdf63e6635f19f3d1de9fef62ba4b1.
+
+**Identification, corrected by audit 4334 at 22:16Z: I cannot prove this image is the 21:13Z send.** Its footer set matches neither the generator state before the operator's order nor the state after it, so the earlier title line ("the figure sent at 21:13Z") was an unsupported identification and is replaced by what is provable — this is the file he attached himself at 21:15:01Z, in the message asking why mistral downgraded. Two other corrections the same audit forced, banked here so they cannot drift: a locked row did move between two banked cuts (the blocked face prints 78.3 per cent, 130.005 ms, on one chart and 79.0 per cent, 128.909 ms, on this one), and the uncorrected cross-build figures (the 140.915 / 128.725 / 122.4 projection block) are printed in this image's own footer, not merely in my message text. And the one thing that may dissolve the original complaint: in this image mistral's prefill row is 104.6 per cent and green; the only mistral figure under 80 anywhere in it is its frozen decode row at 78.7 per cent.
 
 Rows as displayed, each with its own ruler. All prefill rows come from the shipping build, library digest 2c9dfd4e5611b5defd39e3d745d4c95d.
 
