@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=49
+PAYLOAD_FILES=56
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R255.md
@@ -34,6 +34,11 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - dry-run-only/knob-witness/dry-run.json
 - dry-run-only/knob-witness/opening.log
 - dry-run-only/knob-witness/session.log
+- dry-run-only/r255b-final/analysis.json
+- dry-run-only/r255b-final/driver-output.log
+- dry-run-only/r255b-final/dry-run.json
+- dry-run-only/r255b-final/opening.log
+- dry-run-only/r255b-final/session.log
 - dry-run-only/reference-cwd-fix/analysis.json
 - dry-run-only/reference-cwd-fix/driver-output.log
 - dry-run-only/reference-cwd-fix/dry-run.json
@@ -48,6 +53,8 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - scripts/r255_driver.py
 - scripts/r255_remote_build.sh
 - scripts/r255_terminal.py
+- scripts/r255b_driver.py
+- scripts/r255b_terminal.py
 - scripts/r40e_scrub.py
 - source/PROVENANCE.json
 - source/qmm-original.hip
