@@ -1,0 +1,89 @@
+{
+  "anchor_percentage": "NOT_RUN",
+  "attempts": [
+    {
+      "actual_arms": 6,
+      "attempt": 1,
+      "closing_control_separate": true,
+      "elapsed_s": 53.748508335091174,
+      "other_card_occupant_reported": 2565177,
+      "outlier_counts": {
+        "closing-pin-on-llama31": 0,
+        "pair-1a-pin-on-llama31": 0,
+        "pair-1b-pin-off-llama31": 0,
+        "pair-2a-pin-off-llama31": 0,
+        "pair-2b-pin-on-llama31": 0,
+        "warmup-pin-on-llama31": 0
+      },
+      "output_move": [
+        "pair-1b-pin-off-llama31",
+        "pair-2a-pin-off-llama31"
+      ],
+      "partner_digest": "PASS",
+      "position_term_ms": 2.9679225269882465,
+      "screening_class": "C_UNRESOLVED",
+      "speed_sentence_allowed": false,
+      "status": "COMPLETE",
+      "steady_reps": [
+        3,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "target_occupants": 0,
+      "warmup_discarded": true
+    }
+  ],
+  "attention_class": "NOT_RUN",
+  "board_complete": true,
+  "percentage": "NOT_RUN",
+  "read_evaluation": {
+    "partner_digest": {
+      "actual_by_label": {
+        "closing-pin-on-llama31": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+        "pair-1a-pin-on-llama31": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+        "pair-1b-pin-off-llama31": "0cf157f224c2d57bc7c9d1d42c989d8881e752404ab25983bc83d26b9057dda6",
+        "pair-2a-pin-off-llama31": "0cf157f224c2d57bc7c9d1d42c989d8881e752404ab25983bc83d26b9057dda6",
+        "pair-2b-pin-on-llama31": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+        "warmup-pin-on-llama31": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5"
+      },
+      "expected_pin_off_sha256": "0cf157f224c2d57bc7c9d1d42c989d8881e752404ab25983bc83d26b9057dda6",
+      "expected_pin_on_sha256": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+      "failed_arms": [],
+      "status": "PASS"
+    },
+    "reads": {
+      "a": {
+        "condition": "delta negative AND absolute delta exceeds P and 5 sem",
+        "condition_met": false,
+        "outcome": "NOT_MET"
+      },
+      "b": {
+        "condition": "delta positive AND delta exceeds P and 5 sem",
+        "condition_met": false,
+        "outcome": "NOT_MET"
+      },
+      "c": {
+        "condition": "delta smaller than P or under 5 sem in either direction",
+        "condition_met": true,
+        "outcome": "UNRESOLVED"
+      },
+      "d": {
+        "condition": "closing pin-on deviation > 3 per cent",
+        "condition_met": false,
+        "outcome": "PASS"
+      },
+      "e": {
+        "condition": "any arm differs from its state partner digest",
+        "condition_met": false,
+        "outcome": "PASS"
+      }
+    },
+    "screening_class": "C_UNRESOLVED",
+    "speed_sentence_allowed": false,
+    "status": "EVALUATED"
+  },
+  "status": "COMPLETE"
+}
