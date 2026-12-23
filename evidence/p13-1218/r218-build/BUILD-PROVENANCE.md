@@ -1,0 +1,9 @@
+# R218 build provenance
+
+STATUS=BANKED_BEFORE_RUNS; MODEL_RUNS=0; FLOOR_RUNS=0; SOURCE_HEAD=d63622c1aebea4b173bf4021d2e613672573a3cc; BUILD_RC=0; CONFIG_GATE=PASS; DECODE=FROZEN; PR14=OPEN_ff7bb258_UNCHANGED; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+PRODUCT_DELTA=versus graded base ff7bb2589018cc079e375d65d5d44e89dc19fffc, only mlx/backend/rocm/flash_attention_wmma.hip changed: 354 insertions and 26 deletions; attention file 1033 lines versus 705. The pre-build line is preserved in provenance/r218-product-delta.txt.
+CONFIGURATION_PROOF=backend=ROCm; amdgpu_architecture=gfx1201; prefix_path=/opt/rocm; wmma_dependency_path=/opt/rocm/lib/cmake/rocwmma; MLX_BUILD_ROCM=ON; ROCm WMMA support=ON; rocwmma_DIR=/opt/rocm/lib/cmake/rocwmma. The build script checked the log and cache and returned config_gate=PASS.
+FULL_BUILD=start_iso=2026-12-23T02:08:48Z; done_iso=2026-12-23T02:11:46Z; elapsed_s=178; build_rc=0; wheel_md5=c62be88762a61e4ff3ffbb19c8576d25; durable_md5=c62be88762a61e4ff3ffbb19c8576d25; durable_path=<HOME>/mlx-rocm/evidence/r218-1218/libmlx.so.
+COMPILE_PROBE=start_iso=2026-12-23T02:08:33Z; done_iso=2026-12-23T02:08:43Z; elapsed_s=10; rc=0; object_exists=yes; object_md5=68d09b982b36972bb9df5a86cf2726ac; object_bytes=1166880. Raw log and session record are preserved.
+DRIVER=scripts/r218-driver.py runs the no-op floor arm in its own process before the three model runs and writes results/floor.env with start_iso, done_iso, elapsed_s, and rc. It parses unit-suffixed record fields, calibrates counter units with the printed tick, checks the 10 per cent phase-sum gate, and carries wall_claim=false and speed_claim=NOT_MEASURED_WITH_INSTRUMENT_ON.
+NEXT=floor arm, flag-off control, instrument-on candidate, second instrument-on pass; hard card stop=120 s; first failed gate stops with actual elapsed.
