@@ -21,6 +21,7 @@ if [ "$SESSION" = "2" ] && [ -f "$SCRIPT_DIR/../r262-session1-analysis.json" ]; 
   export R262_OTHER_ANALYSIS="$SCRIPT_DIR/../r262-session1-analysis.json"
 fi
 export TMPDIR=/var/tmp
+export R255_CAP_S=450
 unset R255_DRY_RUN_ONLY
 LOG=/var/tmp/r262-launch.log
 RECORD_TIP_FILE="$SCRIPT_DIR/../record-tip"
