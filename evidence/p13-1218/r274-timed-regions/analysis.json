@@ -1,0 +1,26 @@
+{
+  "card_seconds": 0,
+  "discriminating_prediction": {
+    "intervention": "Match B to A by removing the pre-yield next-token _step/async eval and the post-yield cache release from the timed path, leaving the prompt loop, sampler, and first-token wait unchanged.",
+    "prediction": "B's wall moves by approximately 17.5 ms toward A. If the drivers remain separated beyond the pooled three-sigma band in R275, the ruler is the cause and the answer-key re-pointing belongs to the operator."
+  },
+  "loaded": {
+    "cache_py_md5": "b42ec192015b9ec61f8645eed49922f7",
+    "eight_token_digest": "adc48af7fc0a03dc61fd2322b23ee53bd6b0a3f47bb8be235a6fc271d7e83c15",
+    "generate_py_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+    "harness_run_md5": "aa8c62bc9d01b2f6cb4fa75436e33b17",
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "prompt_tokens": 978,
+    "r115_probe_md5": "827fc065c4d507d7549af16a45b98846",
+    "r269_probe_md5": "26e587ddb5cf688e4087817fb62eef38",
+    "wheel_so_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+  },
+  "percentage": "NOT_COMPUTED",
+  "region_difference": {
+    "A_returns_before": "R115 returns [token], phases immediately after the first-token wait at line 311.",
+    "B_includes": "The generator's pre-yield next-token _step/async eval at lines 481-483 and post-yield mx.clear_cache() at line 491 are inside the exhausted list-comprehension timed region.",
+    "shared": "Both programs use the same shipping wheel, prompt digest, 977-token actual prompt batch, greedy sampler, first-token wait, and prompt-loop cache-release calls.",
+    "verdict": "DIFFERENT"
+  },
+  "status": "RULER_QUESTION_OPEN_PENDING_R275"
+}

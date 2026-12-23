@@ -1,0 +1,809 @@
+{
+  "card_seconds": 0,
+  "discriminating_prediction": {
+    "intervention": "Match B to A by removing the pre-yield next-token _step/async eval and the post-yield cache release from the timed path, leaving the prompt loop, sampler, and first-token wait unchanged.",
+    "prediction": "B's wall moves by approximately 17.5 ms toward A. If the drivers remain separated beyond the pooled three-sigma band in R275, the ruler is the cause and the answer-key re-pointing belongs to the operator."
+  },
+  "loaded": {
+    "cache_py_md5": "b42ec192015b9ec61f8645eed49922f7",
+    "eight_token_digest": "adc48af7fc0a03dc61fd2322b23ee53bd6b0a3f47bb8be235a6fc271d7e83c15",
+    "generate_py_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7",
+    "harness_run_md5": "aa8c62bc9d01b2f6cb4fa75436e33b17",
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "prompt_tokens": 978,
+    "r115_probe_md5": "827fc065c4d507d7549af16a45b98846",
+    "r269_probe_md5": "26e587ddb5cf688e4087817fb62eef38",
+    "wheel_so_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+  },
+  "percentage": "NOT_COMPUTED",
+  "program_A": {
+    "inside": [
+      "Prompt loop at lines 284-295; actual batch is 977 tokens for this 978-token prompt, with configured cap 2048.",
+      "Cache quantization call and cache-state eval at lines 291-292; kv_bits=None makes quantization a no-op.",
+      "Conditional and unconditional memory-release calls at lines 288-289 and 295.",
+      "Final model call, logsumexp, greedy sampler, async eval, and first-token wait at lines 298-310."
+    ],
+    "lines": [
+      {
+        "line": 265,
+        "text": "def timed_identity_run(model, tok, ids, gen_tokens):"
+      },
+      {
+        "line": 266,
+        "text": "    if gen_tokens != 1:"
+      },
+      {
+        "line": 267,
+        "text": "        raise ValueError(\"R115 timed path is only for one-token reps\")"
+      },
+      {
+        "line": 268,
+        "text": "    import mlx.core as mx"
+      },
+      {
+        "line": 269,
+        "text": ""
+      },
+      {
+        "line": 270,
+        "text": "    generate = importlib.import_module(\"mlx_lm.generate\")"
+      },
+      {
+        "line": 271,
+        "text": "    phases = {}"
+      },
+      {
+        "line": 272,
+        "text": "    quantize_cache_fn = functools.partial("
+      },
+      {
+        "line": 273,
+        "text": "        generate.maybe_quantize_kv_cache,"
+      },
+      {
+        "line": 274,
+        "text": "        quantized_kv_start=5000,"
+      },
+      {
+        "line": 275,
+        "text": "        kv_group_size=64,"
+      },
+      {
+        "line": 276,
+        "text": "        kv_bits=None,"
+      },
+      {
+        "line": 277,
+        "text": "    )"
+      },
+      {
+        "line": 278,
+        "text": "    with mx.stream(generate.generation_stream):"
+      },
+      {
+        "line": 279,
+        "text": "        started = time.perf_counter()"
+      },
+      {
+        "line": 280,
+        "text": "        prompt = mx.array(list(ids), dtype=mx.int32)"
+      },
+      {
+        "line": 281,
+        "text": "        prompt_cache = generate.make_prompt_cache(model)"
+      },
+      {
+        "line": 282,
+        "text": "        total_prompt_tokens = len(prompt)"
+      },
+      {
+        "line": 283,
+        "text": "        prompt_processed_tokens = 0"
+      },
+      {
+        "line": 284,
+        "text": "        while total_prompt_tokens - prompt_processed_tokens > 1:"
+      },
+      {
+        "line": 285,
+        "text": "            remaining = (total_prompt_tokens - prompt_processed_tokens) - 1"
+      },
+      {
+        "line": 286,
+        "text": "            n_to_process = min(2048, remaining)"
+      },
+      {
+        "line": 287,
+        "text": "            processed = prompt[:n_to_process]"
+      },
+      {
+        "line": 288,
+        "text": "            if os.environ.get(\"MLX_ROCM_PREFILL_CACHE_RELEASE\", \"1\") != \"0\":"
+      },
+      {
+        "line": 289,
+        "text": "                mx.clear_cache()"
+      },
+      {
+        "line": 290,
+        "text": "            model(processed[None], cache=prompt_cache)"
+      },
+      {
+        "line": 291,
+        "text": "            quantize_cache_fn(prompt_cache)"
+      },
+      {
+        "line": 292,
+        "text": "            mx.eval([c.state for c in prompt_cache])"
+      },
+      {
+        "line": 293,
+        "text": "            prompt_processed_tokens += n_to_process"
+      },
+      {
+        "line": 294,
+        "text": "            prompt = prompt[n_to_process:]"
+      },
+      {
+        "line": 295,
+        "text": "            mx.clear_cache()"
+      },
+      {
+        "line": 296,
+        "text": "        phases[\"prompt_build_ms\"] = (time.perf_counter() - started) * 1000"
+      },
+      {
+        "line": 297,
+        "text": ""
+      },
+      {
+        "line": 298,
+        "text": "        started = time.perf_counter()"
+      },
+      {
+        "line": 299,
+        "text": "        logits = model(prompt[None], cache=prompt_cache)"
+      },
+      {
+        "line": 300,
+        "text": "        logits = logits[:, -1, :]"
+      },
+      {
+        "line": 301,
+        "text": "        logprobs = logits - mx.logsumexp(logits, keepdims=True)"
+      },
+      {
+        "line": 302,
+        "text": "        y = generate.greedy_sampler(logprobs)"
+      },
+      {
+        "line": 303,
+        "text": "        logprobs = logprobs.squeeze(0)"
+      },
+      {
+        "line": 304,
+        "text": "        mx.async_eval(y, logprobs)"
+      },
+      {
+        "line": 305,
+        "text": "        phases[\"first_decode_enqueue_ms\"] = (time.perf_counter() - started) * 1000"
+      },
+      {
+        "line": 306,
+        "text": ""
+      },
+      {
+        "line": 307,
+        "text": "        started = time.perf_counter()"
+      },
+      {
+        "line": 308,
+        "text": "        mx.eval(y)"
+      },
+      {
+        "line": 309,
+        "text": "        token = int(y.item())"
+      },
+      {
+        "line": 310,
+        "text": "        phases[\"first_token_sync_ms\"] = (time.perf_counter() - started) * 1000"
+      },
+      {
+        "line": 311,
+        "text": "    return [token], phases"
+      }
+    ],
+    "name": "original R115 timed-identity path",
+    "outside": [
+      "Model loading, tokenizer/encode, counter and holder observations, and the separate eight-token output gate after timed repetitions."
+    ],
+    "source": "evidence/p13-1218/r251-pair-repeats/scripts/r115_probe.py"
+  },
+  "program_B": {
+    "inside": [
+      "Harness bracket at run.py:252-257 delegates to generate_step with max_tokens=gen_tokens.",
+      "generate_step prompt loop at lines 438-474; configured prefill_step_size=2048, actual batch 977 for this prompt.",
+      "Sampler selection at line 394 and sampler call at line 429; first-token wait at line 485.",
+      "Pre-yield next-token computation and async eval at lines 481-483 because max_tokens=1 does not skip the n=0 next-step branch.",
+      "Post-yield memory-release call at line 491 when the list comprehension exhausts the generator at n=0."
+    ],
+    "lines": [
+      {
+        "line": 252,
+        "text": "def identity_run(model, tokenizer, ids_prompt, gen_tokens):"
+      },
+      {
+        "line": 253,
+        "text": "    import mlx.core as mx"
+      },
+      {
+        "line": 254,
+        "text": "    from mlx_lm.generate import generate_step"
+      },
+      {
+        "line": 255,
+        "text": ""
+      },
+      {
+        "line": 256,
+        "text": "    out = mx.array(list(ids_prompt), dtype=mx.int32)"
+      },
+      {
+        "line": 257,
+        "text": "    return [int(tok) for tok, _ in generate_step(out, model, max_tokens=gen_tokens)]"
+      },
+      {
+        "line": 314,
+        "text": "def generate_step("
+      },
+      {
+        "line": 315,
+        "text": "    prompt: mx.array,"
+      },
+      {
+        "line": 316,
+        "text": "    model: nn.Module,"
+      },
+      {
+        "line": 317,
+        "text": "    stream: mx.Stream | mx.ThreadLocalStream = generation_stream,"
+      },
+      {
+        "line": 318,
+        "text": "    *,"
+      },
+      {
+        "line": 319,
+        "text": "    max_tokens: int = 256,"
+      },
+      {
+        "line": 320,
+        "text": "    sampler: Optional[Sampler] = None,"
+      },
+      {
+        "line": 321,
+        "text": "    logits_processors: Optional[List[LogitsProcessor]] = None,"
+      },
+      {
+        "line": 322,
+        "text": "    max_kv_size: Optional[int] = None,"
+      },
+      {
+        "line": 323,
+        "text": "    prompt_cache: Optional[Any] = None,"
+      },
+      {
+        "line": 324,
+        "text": "    prefill_step_size: int = 2048,"
+      },
+      {
+        "line": 325,
+        "text": "    kv_bits: Optional[int] = None,"
+      },
+      {
+        "line": 326,
+        "text": "    kv_group_size: int = 64,"
+      },
+      {
+        "line": 327,
+        "text": "    quantized_kv_start: int = DEFAULT_QUANTIZED_KV_START,"
+      },
+      {
+        "line": 328,
+        "text": "    prompt_progress_callback: Optional[Callable[[int, int], None]] = None,"
+      },
+      {
+        "line": 329,
+        "text": "    input_embeddings: Optional[mx.array] = None,"
+      },
+      {
+        "line": 330,
+        "text": ") -> Generator[Tuple[mx.array, mx.array], None, None]:"
+      },
+      {
+        "line": 376,
+        "text": "    tokens = None"
+      },
+      {
+        "line": 377,
+        "text": ""
+      },
+      {
+        "line": 378,
+        "text": "    # Create the KV cache for generation"
+      },
+      {
+        "line": 379,
+        "text": "    if prompt_cache is None:"
+      },
+      {
+        "line": 380,
+        "text": "        prompt_cache = make_prompt_cache("
+      },
+      {
+        "line": 381,
+        "text": "            model,"
+      },
+      {
+        "line": 382,
+        "text": "            max_kv_size=max_kv_size,"
+      },
+      {
+        "line": 383,
+        "text": "        )"
+      },
+      {
+        "line": 384,
+        "text": ""
+      },
+      {
+        "line": 385,
+        "text": "    prompt_progress_callback = prompt_progress_callback or (lambda *_: None)"
+      },
+      {
+        "line": 386,
+        "text": ""
+      },
+      {
+        "line": 387,
+        "text": "    quantize_cache_fn = functools.partial("
+      },
+      {
+        "line": 388,
+        "text": "        maybe_quantize_kv_cache,"
+      },
+      {
+        "line": 389,
+        "text": "        quantized_kv_start=quantized_kv_start,"
+      },
+      {
+        "line": 390,
+        "text": "        kv_group_size=kv_group_size,"
+      },
+      {
+        "line": 391,
+        "text": "        kv_bits=kv_bits,"
+      },
+      {
+        "line": 392,
+        "text": "    )"
+      },
+      {
+        "line": 393,
+        "text": ""
+      },
+      {
+        "line": 394,
+        "text": "    sampler = sampler or greedy_sampler"
+      },
+      {
+        "line": 395,
+        "text": ""
+      },
+      {
+        "line": 396,
+        "text": "    def _model_call(input_tokens: mx.array, input_embeddings: Optional[mx.array]):"
+      },
+      {
+        "line": 397,
+        "text": "        if input_embeddings is not None:"
+      },
+      {
+        "line": 398,
+        "text": "            return model("
+      },
+      {
+        "line": 399,
+        "text": "                input_tokens, cache=prompt_cache, input_embeddings=input_embeddings"
+      },
+      {
+        "line": 400,
+        "text": "            )"
+      },
+      {
+        "line": 401,
+        "text": "        else:"
+      },
+      {
+        "line": 402,
+        "text": "            return model(input_tokens, cache=prompt_cache)"
+      },
+      {
+        "line": 403,
+        "text": ""
+      },
+      {
+        "line": 404,
+        "text": "    def _step(input_tokens: mx.array, input_embeddings: Optional[mx.array] = None):"
+      },
+      {
+        "line": 405,
+        "text": "        nonlocal tokens"
+      },
+      {
+        "line": 406,
+        "text": ""
+      },
+      {
+        "line": 407,
+        "text": "        with mx.stream(stream):"
+      },
+      {
+        "line": 408,
+        "text": "            logits = _model_call("
+      },
+      {
+        "line": 409,
+        "text": "                input_tokens=input_tokens[None],"
+      },
+      {
+        "line": 410,
+        "text": "                input_embeddings=("
+      },
+      {
+        "line": 411,
+        "text": "                    input_embeddings[None] if input_embeddings is not None else None"
+      },
+      {
+        "line": 412,
+        "text": "                ),"
+      },
+      {
+        "line": 413,
+        "text": "            )"
+      },
+      {
+        "line": 414,
+        "text": ""
+      },
+      {
+        "line": 415,
+        "text": "            logits = logits[:, -1, :]"
+      },
+      {
+        "line": 416,
+        "text": ""
+      },
+      {
+        "line": 417,
+        "text": "            if logits_processors and len(input_tokens) > 0:"
+      },
+      {
+        "line": 418,
+        "text": "                tokens = ("
+      },
+      {
+        "line": 419,
+        "text": "                    mx.concat([tokens, input_tokens])"
+      },
+      {
+        "line": 420,
+        "text": "                    if tokens is not None"
+      },
+      {
+        "line": 421,
+        "text": "                    else input_tokens"
+      },
+      {
+        "line": 422,
+        "text": "                )"
+      },
+      {
+        "line": 423,
+        "text": "                for processor in logits_processors:"
+      },
+      {
+        "line": 424,
+        "text": "                    logits = processor(tokens, logits)"
+      },
+      {
+        "line": 425,
+        "text": ""
+      },
+      {
+        "line": 426,
+        "text": "            quantize_cache_fn(prompt_cache)"
+      },
+      {
+        "line": 427,
+        "text": ""
+      },
+      {
+        "line": 428,
+        "text": "            logprobs = logits - mx.logsumexp(logits, keepdims=True)"
+      },
+      {
+        "line": 429,
+        "text": "            sampled = sampler(logprobs)"
+      },
+      {
+        "line": 430,
+        "text": "            return sampled, logprobs.squeeze(0)"
+      },
+      {
+        "line": 432,
+        "text": "    with mx.stream(stream):"
+      },
+      {
+        "line": 433,
+        "text": "        total_prompt_tokens = ("
+      },
+      {
+        "line": 434,
+        "text": "            len(input_embeddings) if input_embeddings is not None else len(prompt)"
+      },
+      {
+        "line": 435,
+        "text": "        )"
+      },
+      {
+        "line": 436,
+        "text": "        prompt_processed_tokens = 0"
+      },
+      {
+        "line": 437,
+        "text": "        prompt_progress_callback(prompt_processed_tokens, total_prompt_tokens)"
+      },
+      {
+        "line": 438,
+        "text": "        while total_prompt_tokens - prompt_processed_tokens > 1:"
+      },
+      {
+        "line": 439,
+        "text": "            remaining = (total_prompt_tokens - prompt_processed_tokens) - 1"
+      },
+      {
+        "line": 440,
+        "text": "            n_to_process = min(prefill_step_size, remaining)"
+      },
+      {
+        "line": 441,
+        "text": "            processed = prompt[:n_to_process]"
+      },
+      {
+        "line": 442,
+        "text": "            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF ="
+      },
+      {
+        "line": 443,
+        "text": "            # the pre-fix path untouched - the env gate, the"
+      },
+      {
+        "line": 444,
+        "text": "            # in-session paired control on the same binary): the"
+      },
+      {
+        "line": 445,
+        "text": "            # allocator's cached-block release at the prefill"
+      },
+      {
+        "line": 446,
+        "text": "            # boundary (the named call: mx.clear_cache() - after"
+      },
+      {
+        "line": 447,
+        "text": "            # calling this, get_cache_memory should return 0). The"
+      },
+      {
+        "line": 448,
+        "text": "            # release cost and the re-grow both land in the measured"
+      },
+      {
+        "line": 449,
+        "text": "            # window (the battery's timed region)."
+      },
+      {
+        "line": 450,
+        "text": "            if os.environ.get(\"MLX_ROCM_PREFILL_CACHE_RELEASE\", \"1\") != \"0\":"
+      },
+      {
+        "line": 451,
+        "text": "                mx.clear_cache()"
+      },
+      {
+        "line": 452,
+        "text": "            _model_call("
+      },
+      {
+        "line": 453,
+        "text": "                input_tokens=processed[None],"
+      },
+      {
+        "line": 454,
+        "text": "                input_embeddings=("
+      },
+      {
+        "line": 455,
+        "text": "                    input_embeddings[:n_to_process][None]"
+      },
+      {
+        "line": 456,
+        "text": "                    if input_embeddings is not None"
+      },
+      {
+        "line": 457,
+        "text": "                    else None"
+      },
+      {
+        "line": 458,
+        "text": "                ),"
+      },
+      {
+        "line": 459,
+        "text": "            )"
+      },
+      {
+        "line": 460,
+        "text": "            quantize_cache_fn(prompt_cache)"
+      },
+      {
+        "line": 461,
+        "text": "            mx.eval([c.state for c in prompt_cache])"
+      },
+      {
+        "line": 462,
+        "text": "            if logits_processors and len(processed) > 0:"
+      },
+      {
+        "line": 463,
+        "text": "                tokens = ("
+      },
+      {
+        "line": 464,
+        "text": "                    mx.concat([tokens, processed]) if tokens is not None else processed"
+      },
+      {
+        "line": 465,
+        "text": "                )"
+      },
+      {
+        "line": 466,
+        "text": "            prompt_processed_tokens += n_to_process"
+      },
+      {
+        "line": 467,
+        "text": "            prompt_progress_callback(prompt_processed_tokens, total_prompt_tokens)"
+      },
+      {
+        "line": 468,
+        "text": "            prompt = prompt[n_to_process:]"
+      },
+      {
+        "line": 469,
+        "text": "            input_embeddings = ("
+      },
+      {
+        "line": 470,
+        "text": "                input_embeddings[n_to_process:]"
+      },
+      {
+        "line": 471,
+        "text": "                if input_embeddings is not None"
+      },
+      {
+        "line": 472,
+        "text": "                else input_embeddings"
+      },
+      {
+        "line": 473,
+        "text": "            )"
+      },
+      {
+        "line": 474,
+        "text": "            mx.clear_cache()"
+      },
+      {
+        "line": 475,
+        "text": ""
+      },
+      {
+        "line": 476,
+        "text": "        y, logprobs = _step(input_tokens=prompt, input_embeddings=input_embeddings)"
+      },
+      {
+        "line": 477,
+        "text": "        mx.async_eval(y, logprobs)"
+      },
+      {
+        "line": 478,
+        "text": ""
+      },
+      {
+        "line": 479,
+        "text": "        n = 0"
+      },
+      {
+        "line": 480,
+        "text": "        while True:"
+      },
+      {
+        "line": 481,
+        "text": "            if n != max_tokens:"
+      },
+      {
+        "line": 482,
+        "text": "                next_y, next_logprobs = _step(y)"
+      },
+      {
+        "line": 483,
+        "text": "                mx.async_eval(next_y, next_logprobs)"
+      },
+      {
+        "line": 484,
+        "text": "            if n == 0:"
+      },
+      {
+        "line": 485,
+        "text": "                mx.eval(y)"
+      },
+      {
+        "line": 486,
+        "text": "                prompt_progress_callback(total_prompt_tokens, total_prompt_tokens)"
+      },
+      {
+        "line": 487,
+        "text": "            if n == max_tokens:"
+      },
+      {
+        "line": 488,
+        "text": "                break"
+      },
+      {
+        "line": 489,
+        "text": "            yield y.item(), logprobs"
+      },
+      {
+        "line": 490,
+        "text": "            if n % 256 == 0:"
+      },
+      {
+        "line": 491,
+        "text": "                mx.clear_cache()"
+      },
+      {
+        "line": 492,
+        "text": "            y, logprobs = next_y, next_logprobs"
+      },
+      {
+        "line": 493,
+        "text": "            n += 1"
+      }
+    ],
+    "name": "R269 observation probe calling harness identity_run",
+    "outside": [
+      "Model loading, tokenizer/encode, counter and holder observations outside the timer, and the separate eight-token output gate after timed repetitions."
+    ],
+    "sources": [
+      "scripts/r269_probe.py",
+      "harness/run.py",
+      "mlx_lm/generate.py"
+    ]
+  },
+  "region_difference": {
+    "A_returns_before": "R115 returns [token], phases immediately after the first-token wait at line 311.",
+    "B_includes": "The generator's pre-yield next-token _step/async eval at lines 481-483 and post-yield mx.clear_cache() at line 491 are inside the exhausted list-comprehension timed region.",
+    "shared": "Both programs use the same shipping wheel, prompt digest, 977-token actual prompt batch, greedy sampler, first-token wait, and prompt-loop cache-release calls.",
+    "verdict": "DIFFERENT"
+  },
+  "status": "RULER_QUESTION_OPEN_PENDING_R275"
+}
