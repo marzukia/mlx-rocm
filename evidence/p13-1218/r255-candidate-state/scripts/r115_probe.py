@@ -339,6 +339,19 @@ def main():
     mx.clear_cache()
     mx.set_default_device(mx.gpu)
     card_total = card_total_bytes()
+    r257_knob = os.environ.get("R257_RESIDENCY_KNOB", "")
+    knob_name = "NONE"
+    knob_value = "ABSENT"
+    if r257_knob:
+        try:
+            knob_name, knob_value = r257_knob.split("=", 1)
+        except ValueError as exc:
+            raise RuntimeError("R257_RESIDENCY_KNOB requires NAME=VALUE") from exc
+        if knob_name not in {"MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE"}:
+            raise RuntimeError(f"unsupported R257 knob: {knob_name}")
+        os.environ[knob_name] = knob_value
+        knob_value = os.environ.get(knob_name, "ABSENT")
+    print(f"R115-KNOB-AT-LOAD name={knob_name} value={knob_value} so_md5={wheel_md5}", flush=True)
     model, tok, model_dir = R.load_engine(model_src)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
