@@ -1,0 +1,386 @@
+{
+  "arms": [
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/warmup-pin-on-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "4",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "warmup-pin-on-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "discarded": true,
+        "face": "phi4-mini",
+        "label": "warmup-pin-on-phi4",
+        "phase": "warm-up",
+        "pin_state": "ON",
+        "reps": 4,
+        "steady_required": 3
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/pair-1a-pin-on-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pair-1a-pin-on-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "face": "phi4-mini",
+        "label": "pair-1a-pin-on-phi4",
+        "pair_id": 1,
+        "phase": "paired",
+        "pin_state": "ON",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/pair-1b-pin-off-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "0",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pair-1b-pin-off-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "OFF",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "candidate",
+        "face": "phi4-mini",
+        "label": "pair-1b-pin-off-phi4",
+        "pair_id": 1,
+        "phase": "paired",
+        "pin_state": "OFF",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/pair-2a-pin-off-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "0",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pair-2a-pin-off-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "OFF",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "candidate",
+        "face": "phi4-mini",
+        "label": "pair-2a-pin-off-phi4",
+        "pair_id": 2,
+        "phase": "paired",
+        "pin_state": "OFF",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/pair-2b-pin-on-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "pair-2b-pin-on-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "face": "phi4-mini",
+        "label": "pair-2b-pin-on-phi4",
+        "pair_id": 2,
+        "phase": "paired",
+        "pin_state": "ON",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    },
+    {
+      "device": {
+        "free_bytes": 16886804480,
+        "occupants": [
+          {
+            "cu_occupancy": "unknown",
+            "gpus": "1",
+            "pid": 2565177,
+            "process": "python",
+            "sdma_used_bytes": 0,
+            "vram_used_bytes": 148963328
+          }
+        ],
+        "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+        "source": "sysfs card0 + rocm-smi --showpids --csv",
+        "target": "GPU[0]/card0",
+        "target_occupants": [],
+        "total_bytes": 17095983104,
+        "used_bytes": 209178624
+      },
+      "resolved": {
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/prompt_override_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r238-runs/closing-pin-on-phi4",
+          "unprofiled"
+        ],
+        "cwd": "/var/tmp/r230-lane",
+        "env": {
+          "MLX_ROCM_DEQUANT_F32_PIN": "default",
+          "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
+          "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+          "R140_PROMPT_JSON": null,
+          "R141_PROMPT_JSON": null,
+          "R40R_PROBE_PATH": "<HOME>/r238-price-confirm/evidence/p13-1218/r238-price-confirm/scripts/r238_probe.py",
+          "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "R70_OUTPUT_GATE": "1",
+          "R70_REPO": "/var/tmp/r230-lane",
+          "R70_REPS": "22",
+          "ROCR_VISIBLE_DEVICES": "0"
+        },
+        "label": "closing-pin-on-phi4",
+        "memory_floor_bytes": 12000000000,
+        "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "pin_state": "ON",
+        "prompt_override": null,
+        "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+      },
+      "spec": {
+        "arm": "control",
+        "face": "phi4-mini",
+        "label": "closing-pin-on-phi4",
+        "phase": "final-control",
+        "pin_state": "ON",
+        "reps": 22,
+        "steady_required": 21
+      },
+      "would_start": true
+    }
+  ],
+  "error": null,
+  "memory_floor_bytes": 12000000000,
+  "parser_self_test": {
+    "bad_memory_fields_present": false,
+    "deliberate_bad_case_refused": true,
+    "field_removed": "generated_token_ids",
+    "source": "reps_data",
+    "valid_case_pass": true,
+    "valid_memory_fields_present": true
+  },
+  "status": "PASS"
+}

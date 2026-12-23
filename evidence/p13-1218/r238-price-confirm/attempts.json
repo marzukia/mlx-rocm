@@ -1,0 +1,73 @@
+{
+  "anchor_percentage": "NOT_RUN",
+  "attempts": [
+    {
+      "actual_arms": 6,
+      "attempt": 1,
+      "closing_control_separate": true,
+      "determinism": "PASS",
+      "elapsed_s": 45.15830842289142,
+      "other_card_occupant_reported": 2565177,
+      "output_move": [
+        "pair-1b-pin-off-phi4",
+        "pair-2a-pin-off-phi4"
+      ],
+      "screening_class": "B_ABOUT_TWO_MS_UNCONFIRMED",
+      "status": "COMPLETE",
+      "steady_reps": [
+        3,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "target_occupants": 0,
+      "warmup_discarded": true
+    }
+  ],
+  "attention_class": "NOT_RUN",
+  "board_complete": true,
+  "percentage": "NOT_RUN",
+  "read_evaluation": {
+    "conditions": {
+      "closing_deviation_gt_3": false,
+      "determinism_fail": false,
+      "margin_3_to_5": true,
+      "margin_ge_5": false,
+      "margin_le_3": false,
+      "median_difference_gt_1_5": false,
+      "sign_flip": false
+    },
+    "reads": {
+      "a": {
+        "condition": "pooled margin >= 5 sem",
+        "condition_met": false,
+        "outcome": "NOT_MET"
+      },
+      "b": {
+        "condition": "pooled margin 3 to 5 sem",
+        "condition_met": true,
+        "outcome": "ABOUT_TWO_MS_UNCONFIRMED"
+      },
+      "c": {
+        "condition": "margin <= 3 sem, sign flip, or median difference > 1.5 ms",
+        "condition_met": false,
+        "outcome": "NOT_MET"
+      },
+      "d": {
+        "condition": "two pin-off arms produce different logits digests",
+        "condition_met": false,
+        "outcome": "PASS"
+      },
+      "e": {
+        "condition": "closing pin-on deviation > 3 per cent",
+        "condition_met": false,
+        "outcome": "PASS"
+      }
+    },
+    "screening_class": "B_ABOUT_TWO_MS_UNCONFIRMED",
+    "status": "EVALUATED"
+  },
+  "status": "COMPLETE"
+}
