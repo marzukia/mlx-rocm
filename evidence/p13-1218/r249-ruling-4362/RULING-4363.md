@@ -1,6 +1,6 @@
 # RULING-4363 — R249 never started, and the reason is not the doer: the card box refuses a lock-file write with a per-user disk quota
 
-Reported by the doer at 10:52Z (his card: "R249 has not started. Reason: the card-box GPU lock append failed with `zsh:1: write failed: disk quota exceeded` while opening `/home/andryo/gpu.lock.1` in append mode. `df` shows 771G available on `/` and `/var/tmp`, and the file-size limit is unlimited. I am checking the per-user quota before the dry run. No arms have run and no R249 bank exists.")
+Reported by the doer at 10:52Z (his card: "R249 has not started. Reason: the card-box GPU lock append failed with `zsh:1: write failed: disk quota exceeded` while opening `<HOME>/gpu.lock.1` (the operator home path, scrubbed here per the tree-scope rule) in append mode. `df` shows 771G available on `/` and `/var/tmp`, and the file-size limit is unlimited. I am checking the per-user quota before the dry run. No arms have run and no R249 bank exists.")
 
 ## 1. What this corrects in my own record
 
