@@ -100,7 +100,7 @@ def invoke(label, candidate, instrument):
     gate = data.get("output_gate", {})
     data.update({
         "label": label, "candidate": int(candidate), "instrument": int(instrument),
-        "wheel_md5": WHEEL, "source_head": HEAD, "driver_rc": rc, "elapsed_s": elapsed,
+        "wheel_md5": WHEEL, "source_head": HEAD, "driver_rc": rc, "rc": rc, "elapsed_s": elapsed,
         "run_form": data.get("job_form"), "trace_counts": trace_counts(trace),
         "histogram_general_copies": histogram(log_path),
         "dequant_route": "[qmm-path] PREFILL-SELECT" in log_path.read_text(errors="replace") and "-> DEQUANT" in log_path.read_text(errors="replace"),
