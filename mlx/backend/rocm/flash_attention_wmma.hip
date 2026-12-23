@@ -16,6 +16,13 @@
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_runtime.h>
 
+#include <atomic>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <mutex>
+#include <vector>
+
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define ROCM_FA_WMMA 1
 #include <rocwmma/rocwmma.hpp>
@@ -26,6 +33,57 @@
 namespace mlx::core {
 namespace rocm {
 
+struct R216Record {
+  unsigned long long start_ns;
+  unsigned long long end_ns;
+  unsigned long long host_launch_ns;
+  unsigned long long launch_seq;
+  unsigned long long class_id;
+};
+
+struct R216CounterBlock {
+  unsigned long long slot;
+  unsigned long long overflow;
+};
+
+struct R216RecordParams {
+  R216Record* records;
+  R216CounterBlock* counters;
+  unsigned long long capacity;
+  unsigned long long host_launch_ns;
+  unsigned long long launch_seq;
+  unsigned long long class_id;
+};
+
+#if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
+inline unsigned long long r216_device_begin(const R216RecordParams& p) {
+  if (p.records == nullptr || p.counters == nullptr) return 0;
+  if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return 0;
+  return static_cast<unsigned long long>(wall_clock64());
+}
+
+inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
+  if (p.records == nullptr || p.counters == nullptr) return;
+  if (blockIdx.x != 0 || blockIdx.y != 0 || blockIdx.z != 0 || threadIdx.x != 0) return;
+  const unsigned long long end_ns = static_cast<unsigned long long>(wall_clock64());
+  const unsigned long long slot = atomicAdd(&p.counters->slot, 1ULL);
+  if (slot >= p.capacity) {
+    atomicAdd(&p.counters->overflow, 1ULL);
+    return;
+  }
+  p.records[slot] = R216Record{start_ns, end_ns, p.host_launch_ns, p.launch_seq, p.class_id};
+}
+#endif
+
+__global__ void kernel_r216_noop(const R216RecordParams p) {
+#if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
+  if (blockIdx.x == 0 && blockIdx.y == 0 && blockIdx.z == 0 && threadIdx.x == 0) {
+    const unsigned long long start_ns = r216_device_begin(p);
+    r216_device_end(p, start_ns);
+  }
+#endif
+}
+
 struct FAWmmaParams {
   int B, H, D, qL, kL, gqa_factor;
   float scale;
@@ -35,7 +93,155 @@ struct FAWmmaParams {
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
+  R216RecordParams r216;
 };
+
+constexpr size_t R216_CAPACITY = 65536;
+
+struct R216HostState {
+  R216Record* device_records = nullptr;
+  R216CounterBlock* device_counters = nullptr;
+  size_t capacity = R216_CAPACITY;
+  std::atomic<unsigned long long> requested{0};
+  bool ready = false;
+  bool registered = false;
+  bool floor_mode = false;
+};
+
+inline R216HostState& r216_host_state() {
+  static R216HostState state;
+  return state;
+}
+
+inline void r216_dump_records();
+
+inline void r216_ensure_init(R216HostState& s) {
+  static std::mutex mutex;
+  std::lock_guard<std::mutex> lock(mutex);
+  if (s.ready) return;
+  hipError_t record_status = hipMalloc(reinterpret_cast<void**>(&s.device_records), s.capacity * sizeof(R216Record));
+  if (record_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-init-error] records_error=%d %s\n", static_cast<int>(record_status), hipGetErrorString(record_status));
+    return;
+  }
+  hipError_t counter_status = hipMalloc(reinterpret_cast<void**>(&s.device_counters), sizeof(R216CounterBlock));
+  if (counter_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-init-error] counters_error=%d %s\n", static_cast<int>(counter_status), hipGetErrorString(counter_status));
+    (void)hipFree(s.device_records);
+    s.device_records = nullptr;
+    return;
+  }
+  hipError_t memset_status = hipMemset(s.device_counters, 0, sizeof(R216CounterBlock));
+  if (memset_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-init-error] memset_error=%d %s\n", static_cast<int>(memset_status), hipGetErrorString(memset_status));
+    (void)hipFree(s.device_records);
+    (void)hipFree(s.device_counters);
+    s.device_records = nullptr;
+    s.device_counters = nullptr;
+    return;
+  }
+  s.ready = true;
+  if (!s.registered) {
+    std::atexit(r216_dump_records);
+    s.registered = true;
+  }
+  std::fprintf(stderr, "[r216-init] capacity=%zu record_bytes=%zu clock=wall_clock64\n", s.capacity, s.capacity * sizeof(R216Record));
+}
+
+inline unsigned long long r216_host_ns() {
+  return static_cast<unsigned long long>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+
+inline void r216_dump_records() {
+  R216HostState& s = r216_host_state();
+  if (!s.ready) return;
+  hipError_t sync_status = hipDeviceSynchronize();
+  R216CounterBlock counters{};
+  hipError_t copy_status = hipSuccess;
+  if (sync_status == hipSuccess) {
+    copy_status = hipMemcpy(&counters, s.device_counters, sizeof(counters), hipMemcpyDeviceToHost);
+  }
+  if (sync_status != hipSuccess || copy_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-final-error] sync_error=%d copy_error=%d\n", static_cast<int>(sync_status), static_cast<int>(copy_status));
+    return;
+  }
+  const unsigned long long delivered = counters.slot < s.capacity ? counters.slot : s.capacity;
+  std::vector<R216Record> records(delivered);
+  if (delivered > 0) {
+    copy_status = hipMemcpy(records.data(), s.device_records, delivered * sizeof(R216Record), hipMemcpyDeviceToHost);
+    if (copy_status != hipSuccess) {
+      std::fprintf(stderr, "[r216-final-error] records_copy_error=%d\n", static_cast<int>(copy_status));
+      return;
+    }
+  }
+  bool dead_clock = delivered == 0;
+  bool all_start_identical = delivered > 1;
+  bool all_end_identical = delivered > 1;
+  unsigned long long zero_duration = 0;
+  unsigned long long attention_records = 0;
+  unsigned long long noop_records = 0;
+  unsigned long long floor_duration_ns = 0;
+  for (size_t i = 0; i < records.size(); ++i) {
+    const auto& r = records[i];
+    if (r.end_ns <= r.start_ns) {
+      dead_clock = true;
+      ++zero_duration;
+    }
+    if (i > 0) {
+      all_start_identical = all_start_identical && r.start_ns == records[0].start_ns;
+      all_end_identical = all_end_identical && r.end_ns == records[0].end_ns;
+    }
+    if (r.class_id == 1) ++attention_records;
+    if (r.class_id == 255) {
+      ++noop_records;
+      if (s.floor_mode && floor_duration_ns == 0) floor_duration_ns = r.end_ns - r.start_ns;
+    }
+  }
+  if (all_start_identical || all_end_identical) dead_clock = true;
+  std::fprintf(stderr, "[r216-final] requested_launch_count=%llu delivered_record_count=%llu overflow_count=%llu capacity=%zu dead_clock=%d zero_duration_records=%llu all_start_identical=%d all_end_identical=%d attention_records=%llu noop_records=%llu floor_duration_ns=%llu\n", s.requested.load(), delivered, counters.overflow, s.capacity, dead_clock ? 1 : 0, zero_duration, all_start_identical ? 1 : 0, all_end_identical ? 1 : 0, attention_records, noop_records, floor_duration_ns);
+  for (size_t i = 0; i < records.size(); ++i) {
+    const auto& r = records[i];
+    std::fprintf(stderr, "[r216-record] slot=%zu launch_seq=%llu class_id=%llu host_launch_ns=%llu start_ns=%llu end_ns=%llu duration_ns=%llu\n", i, r.launch_seq, r.class_id, r.host_launch_ns, r.start_ns, r.end_ns, r.end_ns - r.start_ns);
+  }
+}
+
+inline void r216_prepare_params(FAWmmaParams& p) {
+  if (std::getenv("R216_INSTRUMENT") == nullptr) return;
+  R216HostState& s = r216_host_state();
+  r216_ensure_init(s);
+  const unsigned long long sequence = s.requested.fetch_add(1) + 1;
+  if (!s.ready) return;
+  p.r216.records = s.device_records;
+  p.r216.counters = s.device_counters;
+  p.r216.capacity = s.capacity;
+  p.r216.host_launch_ns = r216_host_ns();
+  p.r216.launch_seq = sequence;
+  p.r216.class_id = 1;
+}
+
+inline void r216_noop_floor_impl() {
+  R216HostState& s = r216_host_state();
+  s.floor_mode = true;
+  r216_ensure_init(s);
+  const unsigned long long sequence = s.requested.fetch_add(1) + 1;
+  if (!s.ready) return;
+  R216RecordParams p{};
+  p.records = s.device_records;
+  p.counters = s.device_counters;
+  p.capacity = s.capacity;
+  p.host_launch_ns = r216_host_ns();
+  p.launch_seq = sequence;
+  p.class_id = 255;
+  void* args[] = {&p};
+  hipError_t launch_status = hipLaunchKernel((const void*)kernel_r216_noop, dim3(1), dim3(1), args, 0, hipStreamDefault);
+  if (launch_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-floor-error] launch_error=%d %s\n", static_cast<int>(launch_status), hipGetErrorString(launch_status));
+  }
+  hipError_t sync_status = hipDeviceSynchronize();
+  if (sync_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-floor-error] sync_error=%d %s\n", static_cast<int>(sync_status), hipGetErrorString(sync_status));
+  }
+}
 
 // Helper: collaborative load from global to shared memory
 // Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
@@ -121,6 +327,7 @@ __global__ void __launch_bounds__(256)
         float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
+  const unsigned long long r216_start_ns = r216_device_begin(params.r216);
   constexpr int WT = 16; // WMMA tile size
   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
@@ -168,7 +375,10 @@ __global__ void __launch_bounds__(256)
   const int wave = tid / WAVE;
   const int lane = tid % WAVE;
 
-  if (q_start >= params.qL) return;
+  if (q_start >= params.qL) {
+    r216_device_end(params.r216, r216_start_ns);
+    return;
+  }
 
   // ---- Shared memory layout ----
   // Q and K/P use unpadded LDS tiles. Scores and V use the temporary global
@@ -560,6 +770,7 @@ __global__ void __launch_bounds__(256)
            params.dbg[133], params.dbg[134], params.dbg[135],
            params.dbg[136], params.dbg[137]);
   }
+  r216_device_end(params.r216, r216_start_ns);
 #endif // ROCM_FA_WMMA
 }
 
@@ -676,6 +887,8 @@ void sdpa_flash_wmma(
     p.dbg = fa_dbg;
   }
 
+  r216_prepare_params(p);
+
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
@@ -703,3 +916,9 @@ void sdpa_flash_wmma(
 }
 
 } // namespace mlx::core
+
+extern "C" __attribute__((visibility("default"))) void r216_noop_floor() {
+#if !defined(__HIP_DEVICE_COMPILE__)
+  mlx::core::rocm::r216_noop_floor_impl();
+#endif
+}
