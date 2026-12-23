@@ -114,7 +114,7 @@ echo "R266-START $(date -u +%H:%M:%S) attempt=1 processes=8 hard_stop=300 model=
     echo "R266-WHEEL-SO-MD5 $(md5sum "$SO" | awk '{print $1}')"
     echo "R266-GENERATE-PY-MD5 $(md5sum "$GENERATE" | awk '{print $1}')"
     echo "R266-CACHE-PY-MD5 $(md5sum "$CACHE" | awk '{print $1}')"
-    echo "R266-CONFIG release=ON/OFF gen_tokens=0 reps=10 cold_excluded=1 lock=$LOCK_PATH"
+    echo "R266-CONFIG release=ON/OFF gen_tokens=0 reps=10 cold_excluded=1 churn_state_label=1 lock=$LOCK_PATH"
 } >> "$SESSION_RAW"
 if [ "$(md5sum "$SO" | awk '{print $1}')" != "$EXPECTED_SO" ] || [ "$(md5sum "$GENERATE" | awk '{print $1}')" != "$EXPECTED_GENERATE" ] || [ "$(md5sum "$CACHE" | awk '{print $1}')" != "$EXPECTED_CACHE" ]; then
     echo "R266-ABORT installed digest mismatch" >> "$SESSION_RAW"
@@ -177,7 +177,7 @@ while IFS=: read -r pid face session release; do
     cat "$EXECUTED_BLOCK" > "$OUT/$pid.log"
     echo "R266-PROCESS-START pid=$pid face=$face session=$session release=$release gen_tokens=0 model=$model_src resolved_path=$model_dir" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
     R264_RELEASE="$release" R264_GEN_TOKENS=0 R264_PROCESS_ID="$pid" R264_ARM="${face}-s${session}-release${release}" \
-        RB_REPO="$REPO" RB_REPS=10 TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 \
+        RB_REPO="$REPO" RB_REPS=10 RB_CHURN_STATE_LABEL=1 TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 \
         timeout 60 "$PY" "$WRAPPER" "$face" "$model_dir" "$OUT/$pid" >> "$OUT/$pid.log" 2>&1
     face_rc=$?
     if [ -f "$OUT/$pid/$face.json" ]; then

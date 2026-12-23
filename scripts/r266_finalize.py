@@ -43,11 +43,14 @@ def main():
         log_path = out / f"{pid}.log"
         data = json.loads(json_path.read_text()) if json_path.exists() else {}
         log = log_path.read_text(errors="replace") if log_path.exists() else ""
+        started = json_path.exists() or bool(log)
         reps = data.get("reps", []) or []
         errors = [rep for rep in reps if rep.get("error")]
         complete = bool(data.get("complete")) and not errors
-        death = not complete
-        death_rep = errors[0].get("rep") if errors else ("load" if not reps else max(rep.get("rep", 0) for rep in reps) + 1)
+        not_run = not started
+        valid = bool(data.get("valid"))
+        death = started and not complete
+        death_rep = None if not death else (errors[0].get("rep") if errors else ("load" if not reps else max(rep.get("rep", 0) for rep in reps) + 1))
         error_text = " | ".join(str(rep.get("error")) for rep in errors) or str(data.get("error", ""))
         combined_text = log + "\n" + error_text
         byte_counts = re.findall(r"unable to allocate (\d+) bytes", combined_text)
@@ -60,6 +63,9 @@ def main():
             "session": session_id,
             "setting": setting,
             "complete": complete,
+            "not_run": not_run,
+            "started": started,
+            "valid": valid,
             "death": death,
             "death_rep": death_rep,
             "failing_byte_count": byte_counts[-1] if byte_counts else "not_reported",
@@ -81,7 +87,9 @@ def main():
                 "face": face,
                 "setting": setting,
                 "processes_asked": len(members),
-                "processes_complete": sum(not item["death"] for item in members),
+                "processes_complete": sum(item["complete"] for item in members),
+                "processes_not_run": sum(item["not_run"] for item in members),
+                "processes_invalid": sum(item["started"] and not item["valid"] for item in members),
                 "deaths": sum(item["death"] for item in members),
                 "death_repetitions": [item["death_rep"] for item in members if item["death"]],
                 "failing_byte_counts": [item["failing_byte_count"] for item in members if item["death"]],
@@ -92,6 +100,9 @@ def main():
     for face in ("llama31-8b", "mistral-7b"):
         on = [processes[pid] for pid, f, _s, setting in SPECS if f == face and setting == "ON"]
         off = [processes[pid] for pid, f, _s, setting in SPECS if f == face and setting == "OFF"]
+        if any(item["not_run"] or (item["started"] and not item["valid"]) for item in on + off):
+            face_status[face] = "INSTRUMENT_FINDING"
+            continue
         on_deaths = any(item["death"] for item in on)
         off_deaths = any(item["death"] for item in off)
         if off_deaths:
@@ -103,7 +114,9 @@ def main():
         else:
             status = "UNRESOLVED"
         face_status[face] = status
-    if any(status == "DELETION_NOT_SAFE" for status in face_status.values()):
+    if any(status == "INSTRUMENT_FINDING" for status in face_status.values()):
+        deletion_status = "INSTRUMENT_FINDING"
+    elif any(status == "DELETION_NOT_SAFE" for status in face_status.values()):
         deletion_status = "NOT_SAFE_CONDITIONAL_RETURNS"
     elif all(status == "SAFER_MEASURED" for status in face_status.values()):
         deletion_status = "SAFER_MEASURED"
@@ -122,13 +135,13 @@ def main():
     for pid, face, session_id, setting in SPECS:
         item = processes[pid]
         lines.append(
-            "PROCESS pid=%s face=%s session=%s setting=%s complete=%s death=%s death_rep=%s failing_byte_count=%s malloc_failures=%s cache_peak_bytes=%s effective_cap_bytes=%s evictions=%s hits_total=%s inserts_total=%s rc=%s allocator_error=%s."
-            % (pid, face, session_id, setting, str(item["complete"]).lower(), str(item["death"]).lower(), item["death_rep"], item["failing_byte_count"], item["malloc_failures"], item["cache_peak"] if item["cache_peak"] is not None else "missing", item["effective_cap"] if item["effective_cap"] is not None else "missing", json.dumps(item["evictions"], separators=(",", ":")), item["hits_total"], item["inserts_total"], item["rc"], item["allocator_error"])
+            "PROCESS pid=%s face=%s session=%s setting=%s complete=%s not_run=%s valid=%s death=%s death_rep=%s failing_byte_count=%s malloc_failures=%s cache_peak_bytes=%s effective_cap_bytes=%s evictions=%s hits_total=%s inserts_total=%s rc=%s allocator_error=%s."
+            % (pid, face, session_id, setting, str(item["complete"]).lower(), str(item["not_run"]).lower(), str(item["valid"]).lower(), str(item["death"]).lower(), item["death_rep"], item["failing_byte_count"], item["malloc_failures"], item["cache_peak"] if item["cache_peak"] is not None else "missing", item["effective_cap"] if item["effective_cap"] is not None else "missing", json.dumps(item["evictions"], separators=(",", ":")), item["hits_total"], item["inserts_total"], item["rc"], item["allocator_error"])
         )
     for arm in arms.values():
         lines.append(
-            "ARM face=%s setting=%s processes_asked=%d processes_complete=%d deaths=%d death_repetitions=%s failing_byte_counts=%s malloc_failures=%s."
-            % (arm["face"], arm["setting"], arm["processes_asked"], arm["processes_complete"], arm["deaths"], json.dumps(arm["death_repetitions"]), json.dumps(arm["failing_byte_counts"]), json.dumps(arm["malloc_failures"]))
+            "ARM face=%s setting=%s processes_asked=%d processes_complete=%d processes_not_run=%d processes_invalid=%d deaths=%d death_repetitions=%s failing_byte_counts=%s malloc_failures=%s."
+            % (arm["face"], arm["setting"], arm["processes_asked"], arm["processes_complete"], arm["processes_not_run"], arm["processes_invalid"], arm["deaths"], json.dumps(arm["death_repetitions"]), json.dumps(arm["failing_byte_counts"]), json.dumps(arm["malloc_failures"]))
         )
     for face, status in face_status.items():
         lines.append(f"FACE_STATUS face={face} status={status}.")
