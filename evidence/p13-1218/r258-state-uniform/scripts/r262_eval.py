@@ -1,116 +1,139 @@
 #!/usr/bin/env python3
-"""R262 two-session decision round and 25-process margin evaluation."""
+"""Evaluate R262 sessions and the 25-process pooled margin."""
 
 import importlib.util
 import json
 import os
+import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True
 _spec = importlib.util.spec_from_file_location("r261_eval_for_r262", Path(__file__).with_name("r261_eval.py"))
-base = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(base)
+margin = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(margin)
 
-S1_LABELS = tuple(f"R262-S1-{index}" for index in range(1, 9))
-S2_LABELS = tuple(f"R262-S2-{index}" for index in range(1, 8))
-R259_LABELS = base.R259_LABELS
-R261_LABELS = base.R261_LABELS
+LINE_MS = margin.LINE_MS
+R259_LABELS = tuple(f"R259-BASE-{index}" for index in range(1, 6))
+R261_LABELS = tuple(f"R261-{index}" for index in range(1, 6))
 
 
-def _load(path, labels):
-    if not path or not Path(path).exists():
-        return {}, ["ANALYSIS_MISSING"]
-    stored = json.loads(Path(path).read_text())
-    by_label = {item.get("label"): item for item in stored.get("phases", [])}
-    processes = {label: base._process(by_label.get(label), 9) for label in labels}
+def _labels(session):
+    first, count = (1, 8) if session == "1" else (9, 7)
+    return tuple(f"R262-{index}" for index in range(first, first + count))
+
+
+def _analysis_phases(path):
+    if not path or not Path(path).is_file():
+        return []
+    try:
+        return json.loads(Path(path).read_text()).get("phases") or []
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def _root_phases(root):
+    if not root or not Path(root).is_dir():
+        return []
+    phases = []
+    for path in sorted(Path(root).glob("R262-*.json")):
+        try:
+            phases.append(json.loads(path.read_text()))
+        except (OSError, json.JSONDecodeError):
+            continue
+    return phases
+
+
+def _group(name, labels, phases):
+    by_label = {item.get("label"): item for item in phases if isinstance(item, dict)}
+    processes = {label: margin._process(by_label.get(label), 9) for label in labels}
     invalid = [label for label in labels if not processes[label]["valid"]]
-    return processes, invalid
+    result = {"name": name, "labels": list(labels), "valid": not invalid, "invalid_arms": invalid}
+    if not invalid:
+        result["stats"] = margin._session(processes, labels)
+    return result
 
 
-def _session_for(environment, labels):
-    return base._session(environment, labels)
+def _void(phases, arm_values, invalid, stop_reason):
+    return {
+        "status": "VOID_AS_EXECUTED",
+        "stop_reason": stop_reason or "UNEXECUTED_STATISTIC",
+        "invalid_arms": invalid,
+        "arm_values": arm_values,
+        "reads": {"R262": {"outcome": "UNEXECUTED_STATISTIC", "invalid_arms": invalid}},
+        "grade_publishes": False,
+        "percentage_from_round": "NOT_PUBLISHED",
+        "reference_licence": "REFERENCE_LICENCE_WITHHELD",
+        "session_label": os.environ.get("R258_SESSION_LABEL", "R262"),
+    }
 
 
 def evaluate(phases, arm_specs):
     session = os.environ.get("R262_SESSION", "1")
-    expected = S1_LABELS if session == "1" else S2_LABELS
-    other_expected = S2_LABELS if session == "1" else S1_LABELS
+    if session not in {"1", "2"}:
+        return _void(phases, {}, list(arm_specs), "R262_SESSION_INVALID")
     labels = list(arm_specs)
-    by_label = {item.get("label"): item for item in phases}
-    processes = {label: base._process(by_label.get(label), 9) for label in labels}
-    invalid = [label for label in expected if label not in processes or not processes[label]["valid"]]
-    invalid += [label for label in labels if label not in expected]
-    r259_processes, r259_invalid = _load(os.environ.get("R262_R259_ANALYSIS"), R259_LABELS)
-    r261_processes, r261_invalid = _load(os.environ.get("R262_R261_ANALYSIS"), R261_LABELS)
-    other_path = os.environ.get("R262_OTHER_ANALYSIS")
-    other_processes, other_invalid = _load(other_path, other_expected) if other_path else ({}, [])
-    stop_reason = base.base._stop_reason(phases)
-    if stop_reason or invalid or r259_invalid or r261_invalid or other_invalid or set(labels) != set(expected):
-        return {
-            "status": "VOID_AS_EXECUTED",
-            "stop_reason": stop_reason or "UNEXECUTED_STATISTIC",
-            "invalid_arms": invalid + r259_invalid + r261_invalid + other_invalid,
-            "arm_values": processes,
-            "reads": {"R262": {"outcome": "UNEXECUTED_STATISTIC"}},
-            "grade_publishes": False,
-            "percentage_from_round": "NOT_PUBLISHED",
-            "reference_licence": "REFERENCE_LICENCE_WITHHELD",
-            "session_label": f"R262-S{session}",
-        }
-    r259_session = _session_for(r259_processes, R259_LABELS)
-    r261_session = _session_for(r261_processes, R261_LABELS)
-    current_session = _session_for(processes, expected)
-    sessions = {"R259": r259_session, "R261": r261_session, f"R262-S{session}": current_session}
-    all_values = r259_session["plateau_medians_ms"] + r261_session["plateau_medians_ms"] + current_session["plateau_medians_ms"]
-    all_labels = list(R259_LABELS + R261_LABELS + expected)
-    if other_path:
-        other_session = _session_for(other_processes, other_expected)
-        sessions[f"R262-S{2 if session == '1' else 1}"] = other_session
-        all_values += other_session["plateau_medians_ms"]
-        all_labels += list(other_expected)
-        pool = base._stats(all_values)
-        pool.update({"labels": all_labels, "stall_count": sum(session["stall_count"] for session in sessions.values()), "status": "COMPLETE"})
-        outcome = pool["verdict"]
-        partial_pool = None
-    else:
-        other_session = None
-        partial_pool = base._stats(all_values)
-        partial_pool.update({"labels": all_labels, "status": "PENDING_OTHER_SESSION"})
-        pool = {"status": "PENDING_OTHER_SESSION", "n": len(all_values), "verdict": "PENDING_OTHER_SESSION"}
-        outcome = "PENDING_OTHER_SESSION"
-    mean_differences = {}
-    session_items = list(sessions.items())
-    for index, (left_name, left) in enumerate(session_items):
-        for right_name, right in session_items[index + 1:]:
-            mean_differences[f"{left_name}_vs_{right_name}"] = abs(left["mean_ms"] - right["mean_ms"])
-    extreme_span = max(all_values) - min(all_values)
+    by_label = {item.get("label"): item for item in phases if isinstance(item, dict)}
+    current = {label: margin._process(by_label.get(label), 9) for label in labels}
+    invalid = [label for label in labels if not current[label]["valid"]]
+    stop_reason = margin.base._stop_reason(phases)
+    if stop_reason or invalid:
+        return _void(phases, current, invalid, stop_reason)
+
+    root1 = os.environ.get("R262_SESSION1_ROOT")
+    root2 = os.environ.get("R262_SESSION2_ROOT")
+    group_inputs = (
+        ("R259", R259_LABELS, _analysis_phases(os.environ.get("R262_R259_ANALYSIS"))),
+        ("R261", R261_LABELS, _analysis_phases(os.environ.get("R262_R261_ANALYSIS"))),
+        ("R262-1", _labels("1"), phases if session == "1" else _root_phases(root1)),
+        ("R262-2", _labels("2"), phases if session == "2" else _root_phases(root2)),
+    )
+    groups = [_group(name, group_labels, group_phases) for name, group_labels, group_phases in group_inputs]
+    valid_groups = [group for group in groups if group["valid"]]
+    values = [value for group in valid_groups for value in group["stats"]["plateau_medians_ms"]]
+    pooled = margin._stats(values)
+    pooled["labels"] = [label for group in valid_groups for label in group["labels"]]
+    pooled["expected_n"] = 25
+    pooled["complete"] = len(valid_groups) == 4 and len(values) == 25
+    pooled["partial_verdict"] = pooled["verdict"]
+    if not pooled["complete"]:
+        pooled["verdict"] = "UNEXECUTED_STATISTIC"
+
+    means = [group["stats"]["mean_ms"] for group in valid_groups]
+    mean_difference = max(means) - min(means) if len(means) > 1 else None
+    extreme_span = max(values) - min(values) if len(values) > 1 else None
+    session_shift = {
+        "difference_of_session_means_ms": mean_difference,
+        "extreme_cross_session_span_ms": extreme_span,
+        "condition_met": extreme_span > 2 if extreme_span is not None else False,
+        "label": "BOTH_QUANTITIES_PRINTED",
+        "verdict_application": "NONE",
+    }
+    outcome = pooled["verdict"] if pooled["complete"] else "UNEXECUTED_STATISTIC"
     read = {
-        "pool": pool,
-        "partial_pool": partial_pool,
-        "sessions": sessions,
-        "session_shift_quantities": {
-            "difference_of_session_means_ms": mean_differences,
-            "extreme_cross_session_span_ms": extreme_span,
-            "application": "CLOUDY",
-        },
+        "pool": pooled,
+        "sessions": {group["name"]: group for group in groups},
+        "session_shift": session_shift,
         "outcome": outcome,
-        "line_ms": base.LINE_MS,
+        "pooled_verdict": pooled["verdict"],
+        "line_ms": LINE_MS,
         "three_sem_rule": True,
         "grade_publishes": False,
     }
     return {
         "status": "EVALUATED",
         "reads": {"R262": read},
-        "arm_values": processes,
+        "arm_values": current,
         "invalid_arms": invalid,
+        "session_invalid_arms": {group["name"]: group["invalid_arms"] for group in groups if not group["valid"]},
         "grade_publishes": False,
         "percentage_from_round": "NOT_PUBLISHED",
         "reference_licence": "REFERENCE_LICENCE_WITHHELD",
-        "session_label": f"R262-S{session}",
+        "session_label": os.environ.get("R258_SESSION_LABEL", "R262"),
     }
 
 
 def terminal_report(phases, evaluation, log, all_labels):
-    by_label = {item.get("label"): item for item in phases}
+    by_label = {item.get("label"): item for item in phases if isinstance(item, dict)}
     for label in all_labels:
         item = by_label.get(label)
         if item is None:
@@ -125,5 +148,9 @@ def terminal_report(phases, evaluation, log, all_labels):
             log(f"R262-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
     for name, read in evaluation.get("reads", {}).items():
         log(f"R262-READ {name} {json.dumps(read, sort_keys=True)}")
-    log(f"R262-RECONCILIATION requested_processes={len(all_labels)} delivered_processes={len(phases)}")
+    read = evaluation.get("reads", {}).get("R262", {})
+    shift = read.get("session_shift", {})
+    pool = read.get("pool", {})
+    log(f"R262-SESSION-SHIFT difference_of_session_means_ms={shift.get('difference_of_session_means_ms')} extreme_cross_session_span_ms={shift.get('extreme_cross_session_span_ms')}")
+    log(f"R262-RECONCILIATION requested_processes={len(all_labels)} delivered_processes={len(phases)} pooled_n={pool.get('n')} pooled_complete={pool.get('complete')}")
     log("R262-PUBLICATION REFERENCE_LICENCE_WITHHELD")
