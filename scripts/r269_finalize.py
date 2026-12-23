@@ -133,12 +133,23 @@ def main():
     identity_ok = identity_gate(rows, completeness_met)
     controls_in_band = completeness_met and identity_ok and sign_agrees and contrast is not None and combined is not None and abs(contrast) > 3 * combined and holder_status == "CLEAR"
     partial_completion = completeness_met and not complete
+    round3_free_bytes = holder_snapshots[0].get("vram_free_bytes") if holder_snapshots else None
+    state_delta_ms = off_median - 132.3943 if off_median is not None else None
+    within_three_sem = state_delta_ms is not None and abs(state_delta_ms) <= 3 * 0.4338
+    state_effect = "HEADROOM_IMMATERIAL_TO_WALL" if within_three_sem else "NAMED_STATE_EFFECT"
     on_death_reps = [rows[pid]["death_rep"] for pid in ON_PIDS if rows[pid]["death_rep"] is not None]
     off_death_reps = [rows[pid]["death_rep"] for pid in OFF_PIDS if rows[pid]["death_rep"] is not None]
     prior_on_death_reps = []
     prior_path = REPO / "evidence/p13-1218/r269-round2/analysis.json"
-    if prior_path.exists():
-        prior_on_death_reps = json.loads(prior_path.read_text()).get("on_death_reps", []) or []
+    prior_analysis = json.loads(prior_path.read_text()) if prior_path.exists() else {}
+    prior_on_death_reps = prior_analysis.get("on_death_reps", []) or []
+    prior_session_path = REPO / "evidence/p13-1218/r269-round2/session.log"
+    prior_free_bytes = None
+    if prior_session_path.exists():
+        for line in prior_session_path.read_text(errors="replace").splitlines():
+            if line.startswith("R269-HOLDER-SNAPSHOT "):
+                prior_free_bytes = json.loads(line.split(" ", 1)[1]).get("vram_free_bytes")
+                break
     different_death = bool(on_death_reps) and not off_death_reps and any(rep not in prior_on_death_reps for rep in on_death_reps)
     death_capability_datum = bool(on_death_reps) and not off_death_reps
     alike = any(rows[on]["death_rep"] is not None and rows[on]["death_rep"] == rows[off]["death_rep"] for on, off in PAIRS)
@@ -156,6 +167,7 @@ def main():
     first_suspect = json.dumps(holder_snapshots[0].get("holders", []), separators=(",", ":")) if holder_snapshots and status != "CLAIMED" else "none"
     lines.append("HOLDER_CONTAMINATION status=%s first_suspect=%s snapshots=%s." % (holder_status, first_suspect, json.dumps(holder_snapshots, separators=(",", ":"))))
     lines.append("PRE_REGISTERED_READ completeness_met=%s partial_completion=%s on_complete_processes=%d off_complete_processes=%d on_death_reps=%s off_death_reps=%s prior_on_death_reps=%s different_death=%s death_capability_datum=%s alike=%s near_band=rep>=8 read=%s." % (str(completeness_met).lower(), str(partial_completion).lower(), on_complete, off_complete, json.dumps(on_death_reps), json.dumps(off_death_reps), json.dumps(prior_on_death_reps), str(different_death).lower(), str(death_capability_datum).lower(), str(alike).lower(), status))
+    lines.append("STATE_COMPARISON round2_state=holder-present round3_state=holder-free-production-like round2_median_ms=132.394300 round2_sem_ms=0.433800 round3_median_ms=%s delta_ms=%s three_sem_ms=1.301400 within_three_sem=%s round2_session_start_free_bytes=%s round3_session_start_free_bytes=%s state_effect=%s." % (fmt(off_median), fmt(state_delta_ms), str(within_three_sem).lower(), prior_free_bytes, round3_free_bytes, state_effect))
     lines.append("RELEASE_CONTRAST on_median_ms=%s off_median_ms=%s contrast_ms=%s on_sem_ms=%s off_sem_ms=%s combined_sem_ms=%s three_sem_ms=%s sign_agrees=%s status=%s." % (fmt(on_median), fmt(off_median), fmt(contrast), fmt(on_sem), fmt(off_sem), fmt(combined), fmt(3 * combined if combined is not None else None), str(sign_agrees).lower(), status))
     identity_line = inspect.getsourcelines(identity_gate)[1]
     identity_source = inspect.getsource(identity_gate).strip().replace("\n", " ")
@@ -166,7 +178,7 @@ def main():
     effective_rc = run_rc or (0 if status == "CLAIMED" else 2)
     lines.append(f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed; build_comparison=not_computed.")
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    analysis = {"status": status, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "completeness_met": completeness_met, "partial_completion": partial_completion, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "prior_on_death_reps": prior_on_death_reps, "different_death": different_death, "death_capability_datum": death_capability_datum, "alike": alike, "fragile": fragile, "survivor_digests": survivor_digests, "dead_digests": dead_digests, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
+    analysis = {"status": status, "round2_reference_median_ms": 132.3943, "round2_reference_sem_ms": 0.4338, "state_delta_ms": state_delta_ms, "within_three_sem": within_three_sem, "state_effect": state_effect, "round2_session_start_free_bytes": prior_free_bytes, "round3_session_start_free_bytes": round3_free_bytes, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "completeness_met": completeness_met, "partial_completion": partial_completion, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "prior_on_death_reps": prior_on_death_reps, "different_death": different_death, "death_capability_datum": death_capability_datum, "alike": alike, "fragile": fragile, "survivor_digests": survivor_digests, "dead_digests": dead_digests, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
     (out / "analysis.json").write_text(json.dumps(analysis, indent=2, default=str) + "\n")
     print(f"R269-FINALIZE status={status} identity={'PASS' if identity_ok else 'FAIL'} run_rc={effective_rc}")
     return effective_rc
