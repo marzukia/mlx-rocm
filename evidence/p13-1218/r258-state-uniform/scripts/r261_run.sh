@@ -45,4 +45,4 @@ if [ "$md5_status" -ne 0 ]; then
   echo "R261-EXECUTED-MD5-ABORT named_file_mismatch=YES" | tee -a "$LOG"
   exit 73
 fi
-python3 "$SCRIPT_DIR/scripts/r258_driver.py" 2>&1 | tee -a "$LOG"
+python3 "$SCRIPT_DIR/r258_driver.py" 2>&1 | tee -a "$LOG"
