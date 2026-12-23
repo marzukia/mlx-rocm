@@ -89,7 +89,7 @@ def main():
                 "processes_asked": len(members),
                 "processes_complete": sum(item["complete"] for item in members),
                 "processes_not_run": sum(item["not_run"] for item in members),
-                "processes_invalid": sum(item["started"] and not item["valid"] for item in members),
+                "processes_invalid": sum(item["started"] and not item["valid"] and not item["death"] for item in members),
                 "deaths": sum(item["death"] for item in members),
                 "death_repetitions": [item["death_rep"] for item in members if item["death"]],
                 "failing_byte_counts": [item["failing_byte_count"] for item in members if item["death"]],
@@ -100,7 +100,7 @@ def main():
     for face in ("llama31-8b", "mistral-7b"):
         on = [processes[pid] for pid, f, _s, setting in SPECS if f == face and setting == "ON"]
         off = [processes[pid] for pid, f, _s, setting in SPECS if f == face and setting == "OFF"]
-        if any(item["not_run"] or (item["started"] and not item["valid"]) for item in on + off):
+        if any(item["not_run"] or (item["started"] and not item["valid"] and not item["death"]) for item in on + off):
             face_status[face] = "INSTRUMENT_FINDING"
             continue
         on_deaths = any(item["death"] for item in on)
