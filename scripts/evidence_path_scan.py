@@ -16,7 +16,7 @@ PATTERNS = {
     "guest_user": re.compile("neon" + "vm@"),
     "guest_lan": re.compile(r"192\.168\.122\.\d+"),
     "box_lan": re.compile(r"192\.168\.1\.\d+\b"),
-    "guest_models": re.compile(r"/mnt/" + "models"),
+    "guest_models": re.compile(r"/mnt/models"),
     "personal_domain": re.compile("junk" + "yard\\.sh", re.I),
     "personal_email": re.compile(r"[A-Za-z0-9_.-]+@ag\.mrzk\.io"),
 }
