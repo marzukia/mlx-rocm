@@ -1,0 +1,54 @@
+R250A-OPENING lock_path=/var/tmp/gpu.lock.1
+R250A-LOCK-APPEND status=SUCCEEDED lock_path=/var/tmp/gpu.lock.1
+R250A-DF_HOME rc=0
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.5T  702G  771G  48% /
+R250A-QUOTA_REPORT rc=127
+sh: 1: quota: not found
+sh: 1: getquota: not found
+R250A-HOME_SIZE rc=0
+618G	<HOME>
+R250A-HOME_FIVE_LARGEST rc=0
+15G	<HOME>/phi4-spec
+15G	<HOME>/phi4-weights.npz
+23G	<HOME>/qwen38
+81G	<HOME>/hf-qwen38
+180G	<HOME>/models
+R242-PROMPT-GATE prompt_n=978 prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da
+R250A-IDENTITY-GATE prompt_n=978 prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da
+R250A-DRY-RUN phase=P1 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r250a-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846
+R250A-DRY-RUN phase=P2 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r250a-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r250a-runs/P2", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r250a-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846
+R250A-DRY-RUN phase=P3 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r250a-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r250a-runs/P3", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r250a-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846
+R250A-DRY-RUN phase=P4 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r250a-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846
+R250A-DRY-RUN-DEVICE {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-GUARD phase=pre-arm {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R250A-PRE-ARM-OCCUPANTS {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R250A-VRAM-SAMPLE phase=pre-arm sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=pre-arm sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SETTLED phase=pre-arm samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R250A-SESSION-START iso=2026-12-23T11:25:31Z cap_s=120.0 phase_cap_s=120.0 executed_phase_order=P1,P2,P3,P4
+R242-GUARD phase=P1 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=P1 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 start_iso=2026-12-23T11:25:34Z
+R242-PHASE-ERROR phase=P1 RuntimeError: REFERENCE_SERVER_NOT_READY
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SAMPLE phase=P1-error-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R250A-VRAM-SETTLED phase=P1-error-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=P1 {"error": "RuntimeError: REFERENCE_SERVER_NOT_READY", "result_sha256": "ebb0f628b58980a8cac7e5e674247e3cdcce133af02465288bf587d3496034ea", "status": "GATE_FAIL"}
+R250A-SESSION-DONE iso=2026-12-23T11:25:37Z elapsed_s=5.487744 executed_phase_order=["P1"]
+R250A-RESULT {"elapsed_s": 5.487744461977854, "error": "FIRST_FAILED_PHASE:P1", "phases": ["P1"], "status": "GATE_FAIL"}
