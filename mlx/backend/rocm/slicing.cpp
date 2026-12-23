@@ -10,6 +10,7 @@
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/dtype_utils.h"
 
+#include <cstdlib>
 #include <numeric>
 #include <sstream>
 
@@ -26,6 +27,28 @@ void concatenate_gpu(
     sizes.push_back(p.shape(axis));
   }
   std::partial_sum(sizes.cbegin(), sizes.cend(), sizes.begin());
+
+  if (std::getenv("MLX_ROCM_LAYOUT_FUSED_STAGING") != nullptr &&
+      !inputs.empty()) {
+    const auto& first = inputs[0];
+    auto data = first.data_shared_ptr();
+    bool share = data != nullptr && first.data_size() == first.size();
+    int64_t expected_offset = first.offset();
+    if (share) {
+      for (const auto& item : inputs) {
+        if (item.data_shared_ptr() != data || item.offset() != expected_offset ||
+            item.strides() != out.strides() || item.data_size() != item.size()) {
+          share = false;
+          break;
+        }
+        expected_offset += item.size() * out.strides()[axis];
+      }
+      if (share && expected_offset * first.itemsize() <= first.buffer_size()) {
+        out.copy_shared_buffer(first, out.strides(), out.flags(), out.size());
+        return;
+      }
+    }
+  }
 
   out.set_data(allocator::malloc(out.nbytes()));
 

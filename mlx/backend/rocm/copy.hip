@@ -1,6 +1,7 @@
 // Copyright © 2025 Apple Inc.
 
 #include "mlx/backend/common/utils.h"
+#include "mlx/backend/common/broadcasting.h"
 #include "mlx/backend/rocm/copy/copy.hpp"
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/kernel_utils.hpp"
@@ -51,6 +52,19 @@ CopyStats g_copy_stats;
 } // namespace
 
 void copy_gpu(const array& in, array& out, CopyType ctype, const Stream& s) {
+  if (std::getenv("MLX_ROCM_LAYOUT_FUSED_STAGING") != nullptr) {
+    if (ctype == CopyType::Scalar && in.data_size() == 1 &&
+        in.dtype() == out.dtype()) {
+      broadcast(in, out);
+      return;
+    }
+    if ((ctype == CopyType::General || ctype == CopyType::GeneralGeneral) &&
+        in.shape() == out.shape() && in.dtype() == out.dtype() &&
+        in.buffer_size() <= out.nbytes() + 16384) {
+      out.copy_shared_buffer(in);
+      return;
+    }
+  }
   auto& encoder = rocm::get_command_encoder(s);
   bool donated = set_copy_output_data(
       in, out, ctype, [&](auto n) { return mlx::core::rocm::malloc_async(n, encoder); });

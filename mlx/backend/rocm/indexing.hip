@@ -17,6 +17,7 @@
 #include <hip/hip_runtime.h>
 
 #include <cassert>
+#include <cstdlib>
 #include <numeric>
 #include <sstream>
 
@@ -1245,9 +1246,10 @@ void SliceUpdate::eval_gpu(const std::vector<array>& inputs, array& out) {
   }
 
   // Donate the input buffer when uniquely owned, else copy.
+  bool layout_fused = std::getenv("MLX_ROCM_LAYOUT_FUSED_STAGING") != nullptr;
   bool can_donate = in.data_shared_ptr() != nullptr &&
-      in.data_shared_ptr().use_count() == 1 && in.flags().contiguous &&
-      in.data_size() == in.size();
+      (in.data_shared_ptr().use_count() == 1 || layout_fused) &&
+      in.flags().contiguous && in.data_size() == in.size();
   if (can_donate) {
     out.copy_shared_buffer(in);
   } else {
