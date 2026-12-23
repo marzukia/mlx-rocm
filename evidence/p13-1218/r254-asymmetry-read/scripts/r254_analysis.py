@@ -145,7 +145,7 @@ def main():
     result = {
         "step": 1,
         "status": "COMPLETE",
-        "source": str(R253),
+        "source": "evidence/p13-1218/r253-drift-structure/attempt1",
         "steady_counts": counts,
         "fields": list(FIELDS),
         "table": table,
