@@ -1,0 +1,9 @@
+# R219 build/import failure provenance
+
+STATUS=BANKED_BEFORE_RUNS; MODEL_RUNS=0; SOURCE_HEAD=a440ece7fe1766269d51675092006486be7570bd; BUILD_RC=0; CONFIG_GATE=PASS; IMPORT_GATE=FAIL; DECODE=FROZEN; PR14=OPEN_ff7bb258_UNCHANGED; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+PRODUCT_DELTA=versus graded base ff7bb2589018cc079e375d65d5d44e89dc19fffc, only mlx/backend/rocm/flash_attention_wmma.hip changed: 24 insertions and 16 deletions; attention file 713 lines versus 705. The pre-build line is preserved in provenance/r219-product-delta.txt.
+CONFIGURATION_PROOF=backend=ROCm; amdgpu_architecture=gfx1201; prefix_path=/opt/rocm; wmma_dependency_path=/opt/rocm/lib/cmake/rocwmma; MLX_BUILD_ROCM=ON; ROCm WMMA support=ON; rocwmma_DIR=/opt/rocm/lib/cmake/rocwmma.
+FULL_BUILD=start_iso=2026-12-23T02:20:58Z; done_iso=2026-12-23T02:23:57Z; elapsed_s=179; build_rc=0; config_gate=PASS; wheel_md5=f65765878a7b379d0cb7bdb157841652; durable_md5=f65765878a7b379d0cb7bdb157841652; durable_path=<HOME>/mlx-rocm/evidence/r219-1218/libmlx.so.
+IMPORT_ERROR=ImportError: /var/tmp/r219-lane/python/src/../mlx/lib/libmlx.so: undefined symbol: _ZN3mlx4core20sdpa_flash_wmma_smemEi. The R219 change altered sdpa_flash_wmma_smem from one argument to two, while another translation unit still references the original one-argument symbol.
+COMPILE_PROBE=start_iso=2026-12-23T02:20:46Z; done_iso=2026-12-23T02:20:54Z; elapsed_s=8; rc=0; object_md5=32d971aa727d9519c0cd058a409a7023; object_bytes=747504. The compile-only probe passed; the full-library import gate failed afterward.
+NEXT=NO_MODEL_RUNS. Await Cloudy ruling on the ABI correction. Proposed correction: preserve the original one-argument sdpa_flash_wmma_smem(int) symbol and select the additional local footprint in the host call or a separate helper, then rebuild and repeat the import gate before the four graded runs.
