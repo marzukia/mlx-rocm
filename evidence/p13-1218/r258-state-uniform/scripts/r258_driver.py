@@ -155,6 +155,16 @@ def r258_counter_gate(label, repetitions, steady_required):
     else:
         steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
     counter_required = steady_required - 1 if label in {"B1", "B2"} else steady_required
+    if label.startswith(("R260-", "R261-")):
+        return len(steady) == steady_required and all(
+            item.get("hits") == 125
+            and item.get("evictions") == 0
+            and isinstance(item.get("resident_entries"), int)
+            and item.get("resident_entries") > 0
+            and isinstance(item.get("resident_bytes"), int)
+            and item.get("resident_bytes") > 0
+            for item in steady
+        )
     if _is_fixed_cap(label):
         capped = [item for item in repetitions if isinstance(item.get("effective_cap"), int)]
         return (
@@ -316,6 +326,11 @@ if os.environ.get("R260_MODE") == "1":
         "R260-B": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 41, "steady": 40, "round": 2, "pair": "R260", "start_order": 2},
         "R260-A": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 41, "steady": 40, "round": 1, "pair": "R260", "start_order": 1},
     }
+if os.environ.get("R261_MODE") == "1":
+    ARM_SPECS = {
+        f"R261-{index}": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": index, "pair": "R261"}
+        for index in range(1, 6)
+    }
 ALL_LABELS = tuple(ARM_SPECS)
 PROCESS_COUNT = len(ALL_LABELS)
 ORIGINAL_CONTROL = (r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD)
@@ -364,6 +379,8 @@ def preflight_vehicle():
 
 
 def launch_schedule():
+    if os.environ.get("R261_MODE") == "1":
+        return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0 if index == 0 else 90} for index, label in enumerate(ALL_LABELS)}
     if os.environ.get("R260_MODE") == "1":
         return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0} for index, label in enumerate(ALL_LABELS)}
     if os.environ.get("R259_MODE") == "1":
