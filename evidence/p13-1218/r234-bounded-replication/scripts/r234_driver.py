@@ -191,7 +191,7 @@ def device_snapshot():
         for line in proc.stdout.splitlines():
             if not line.startswith('"PID'):
                 continue
-            row = next(csv.reader([line]))
+            row = next(csv.reader([line], skipinitialspace=True))
             if len(row) < 2:
                 continue
             fields = [item.strip() for item in row[1].split(",")]
