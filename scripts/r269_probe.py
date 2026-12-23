@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""R269 graded-window release pair with runtime provenance."""
+
+import hashlib
+import importlib
+import json
+import os
+import statistics
+import sys
+import time
+from pathlib import Path
+
+import mlx.core as mx
+
+REPO = Path(os.environ.get("R269_REPO", str(Path(__file__).resolve().parents[1]))).resolve()
+os.chdir(REPO)
+sys.path.insert(0, str(REPO / "harness"))
+import run as R
+
+EXPECTED_SO = os.environ.get("R269_EXPECTED_SO_MD5", "2c9dfd4e5611b5defd39e3d745d4c95d")
+EXPECTED_GENERATE = "b6d0fc6763a7cabedff830e8ea7ab1e7"
+EXPECTED_CACHE = "b42ec192015b9ec61f8645eed49922f7"
+N_REPS = int(os.environ.get("R269_REPS", "10"))
+
+
+def md5_file(path):
+    digest = hashlib.md5()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def stream_sha(tokens):
+    return hashlib.sha256((" ".join(map(str, tokens))).encode()).hexdigest()
+
+
+def source_line(path, needle):
+    for number, line in enumerate(Path(path).read_text().splitlines(), 1):
+        if needle in line:
+            return number
+    raise RuntimeError("source line not found: %s in %s" % (needle, path))
+
+
+def holder_check():
+    foreign = []
+    self_pid = os.getpid()
+    for maps in Path("/proc").glob("[0-9]*/maps"):
+        pid = int(maps.parent.name)
+        if pid == self_pid:
+            continue
+        try:
+            lines = maps.read_text().splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            if "libmlx.so" in line:
+                parts = line.split()
+                foreign.append({"pid": pid, "path": parts[-1] if len(parts) >= 6 else "unknown"})
+                break
+    print("R269-HOLDER-CHECK " + json.dumps({"status": "FAIL" if foreign else "PASS", "foreign_holders": foreign, "self_pid": self_pid}, sort_keys=True), flush=True)
+    if foreign:
+        raise RuntimeError("foreign libmlx holder before first repetition")
+
+
+def main():
+    if len(sys.argv) != 5 or sys.argv[1] != "phi4-mini" or sys.argv[4] not in {"0", "1"}:
+        raise SystemExit("usage: r269_probe.py phi4-mini MODEL_SRC OUT_DIR RELEASE")
+    face, model_src, out_dir, release = sys.argv[1:]
+    if N_REPS < 2:
+        raise RuntimeError("R269_REPS must be at least 2")
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    os.environ["MLX_ROCM_PREFILL_CACHE_RELEASE"] = release
+    so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
+    wheel_md5 = md5_file(so_path)
+    if wheel_md5 != EXPECTED_SO:
+        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+    holder_check()
+    mx.set_default_device(mx.gpu)
+    model, tok, model_dir = R.load_engine(model_src)
+    generate = importlib.import_module("mlx_lm.generate")
+    cache = importlib.import_module("mlx_lm.models.cache")
+    generate_path = Path(generate.__file__).resolve()
+    cache_path = Path(cache.__file__).resolve()
+    generate_md5 = md5_file(generate_path)
+    cache_md5 = md5_file(cache_path)
+    if generate_md5 != EXPECTED_GENERATE or cache_md5 != EXPECTED_CACHE:
+        raise RuntimeError("model-package digest mismatch")
+    text = (REPO / "harness/battery/identity_prompt.txt").read_text()
+    ids = R.encode(tok, text, chat=True)
+    if len(ids) != 978:
+        raise RuntimeError("prompt length mismatch: %d" % len(ids))
+    run_path = Path(R.__file__).resolve()
+    region_line = source_line(run_path, "def identity_run")
+    knob_line = source_line(generate_path, 'os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE"')
+    arm = "ON" if release == "1" else "OFF"
+    process_id = os.environ.get("R269_PROCESS_ID", "unknown")
+    env = {
+        "face": face,
+        "process_id": process_id,
+        "arm": arm,
+        "release_knob": os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE"),
+        "wheel_so_md5": wheel_md5,
+        "generate_py": str(generate_path),
+        "generate_py_md5": generate_md5,
+        "cache_py": str(cache_path),
+        "cache_py_md5": cache_md5,
+        "region_file": str(run_path),
+        "region_line": region_line,
+        "knob_file": str(generate_path),
+        "knob_line": knob_line,
+        "prompt_tokens": len(ids),
+        "prompt_sha256": hashlib.sha256((" ".join(map(str, ids))).encode()).hexdigest(),
+        "repo_head": __import__("subprocess").check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip(),
+        "device": str(mx.default_device()),
+    }
+    print("R269-ENV " + json.dumps(env, sort_keys=True), flush=True)
+    records = []
+    for rep in range(N_REPS):
+        started = time.perf_counter()
+        record = {"rep": rep, "cold": rep == 0, "release_knob": release}
+        try:
+            tokens = R.identity_run(model, tok, ids, 1)
+            record.update({"wall_ms": (time.perf_counter() - started) * 1000, "generated_token_ids": tokens, "stream_sha": stream_sha(tokens)})
+        except Exception as exc:
+            record.update({"wall_ms": (time.perf_counter() - started) * 1000, "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
+        records.append(record)
+        print("R269-REP " + json.dumps(record, sort_keys=True), flush=True)
+        if "error" in record:
+            break
+    steady = [record for record in records if not record["cold"] and "error" not in record]
+    walls = [record["wall_ms"] for record in steady]
+    gen8_sha = ""
+    gen8_error = ""
+    if len(records) == N_REPS and not any("error" in record for record in records):
+        try:
+            gen8_tokens = R.identity_run(model, tok, ids, 8)
+            gen8_sha = stream_sha(gen8_tokens)
+            print("R269-GEN8 " + json.dumps({"process_id": process_id, "arm": arm, "tokens": len(gen8_tokens), "stream_sha": gen8_sha}, sort_keys=True), flush=True)
+        except Exception as exc:
+            gen8_error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+    stable = bool(steady) and len({record.get("stream_sha") for record in steady}) == 1
+    valid = len(records) == N_REPS and len(steady) == N_REPS - 1 and stable and bool(gen8_sha) and not gen8_error
+    payload = dict(env)
+    payload.update({"reps": records, "steady": {"walls_ms": walls, "median_ms": statistics.median(walls) if walls else None, "spread_ms": max(walls) - min(walls) if walls else None}, "gen8_sha": gen8_sha, "gen8_error": gen8_error, "stream_stable": stable, "valid": valid})
+    (out / ("%s-%s.json" % (face, arm))).write_text(json.dumps(payload, indent=2) + "\n")
+    print("R269-FACE-DONE " + json.dumps({"process_id": process_id, "arm": arm, "valid": valid, "rc": 0 if valid else 2}, sort_keys=True), flush=True)
+    return 0 if valid else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
