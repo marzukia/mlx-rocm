@@ -3,6 +3,7 @@
 
 import ctypes
 import hashlib
+import importlib
 import json
 import os
 import statistics
@@ -98,8 +99,8 @@ def main():
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO_MD5:
         raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
-    from mlx_lm import generate as lm_generate
-    from mlx_lm.models import cache as lm_cache
+    lm_generate = importlib.import_module("mlx_lm.generate")
+    lm_cache = importlib.import_module("mlx_lm.models.cache")
 
     generate_path = Path(lm_generate.__file__).resolve()
     cache_path = Path(lm_cache.__file__).resolve()
