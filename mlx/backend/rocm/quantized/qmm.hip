@@ -966,6 +966,13 @@ inline bool& dequant_cache_env_override() {
   static bool e = false;
   return e;
 }
+inline bool& dequant_cache_scratch_mode_override() {
+  static bool e = []() {
+    const char* raw = std::getenv("MLX_ROCM_QMM_SCRATCH_MODE");
+    return raw != nullptr && *raw == '1';
+  }();
+  return e;
+}
 // G3 (the gain item, 12-18): the working-set allowance must not bind when
 // the weight set exceeds the bound. The bounded churn (the 8 GiB cap on a
 // 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
@@ -4390,8 +4397,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         const bool packed_read_eligible =
             mode_ == QuantizationMode::Affine && bits_ == 4 &&
             (x.dtype() == bfloat16 || x.dtype() == float16);
-        scratch_mode = packed_read_eligible &&
-            dequant_cache_scratch_needed(projected_bytes);
+        scratch_mode = dequant_cache_scratch_mode_override() ||
+            (packed_read_eligible && dequant_cache_scratch_needed(projected_bytes));
         if (scratch_mode) {
           dequant_cache_set_exceeds_bound() = true;
           dequant_cache_drain_for_scratch();
