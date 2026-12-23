@@ -1,0 +1,12 @@
+# R219b clean build and footprint provenance
+
+STATUS=BANKED_BEFORE_GRADED_RUNS; MODEL_RUNS=0; SOURCE_HEAD=cccb76a736ed522f657fe715d145e9b3f4f015c7; BUILD_RC=0; CONFIG_GATE=PASS; OBJECT_GATE=PASS; SYMBOL_GATE=PASS; IMPORT_GATE=PASS; BUILD_MODE=CLEAN; DECODE=FROZEN; PR14=OPEN_ff7bb258_UNCHANGED; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+PRODUCT_DELTA=versus graded base ff7bb2589018cc079e375d65d5d44e89dc19fffc, only mlx/backend/rocm/flash_attention_wmma.hip changed: 20 insertions and 14 deletions; attention file 711 lines versus 705. The pre-build line is preserved in provenance/r219b-product-delta.txt.
+BUILD_MODE=CLEAN; source_path=/var/tmp/r219b-lane/mlx/backend/rocm/flash_attention_wmma.hip; source_mtime=2026-12-23 02:28:08.140030056 +0000; object_path=<HOME>/tmp-r29/r219b-full-build/mlx.core/mlx/backend/rocm/hip_objs/flash_attention_wmma.o; object_mtime=2026-12-23 02:29:34.433079485 +0000. The fresh worktree and absent build directories are preserved in the build script.
+FULL_BUILD=start_iso=2026-12-23T02:28:41Z; done_iso=2026-12-23T02:31:39Z; elapsed_s=178; build_rc=0; config_gate=PASS; wheel_md5=99e7d9854d638cc9f2f8fa2a1fa8d5e8; durable_md5=99e7d9854d638cc9f2f8fa2a1fa8d5e8; durable_path=<HOME>/mlx-rocm/evidence/r219b-1218/libmlx.so.
+CONFIGURATION_PROOF=backend=ROCm; amdgpu_architecture=gfx1201; prefix_path=/opt/rocm; wmma_dependency_path=/opt/rocm/lib/cmake/rocwmma; MLX_BUILD_ROCM=ON; ROCm WMMA support=ON; rocwmma_DIR=/opt/rocm/lib/cmake/rocwmma.
+SYMBOL_SCAN=defined symbol 00000000024b2870 T mlx::core::sdpa_flash_wmma_smem(int); unresolved references count=0 for python/mlx/core.cpython-314-x86_64-linux-gnu.so and python/mlx/lib/libmlx.so. IMPORT_GATE=PASS. Raw scan is provenance/r219b-symbol-scan.txt.
+COMPILE_PROBE=start_iso=2026-12-23T02:28:08Z; done_iso=2026-12-23T02:28:16Z; elapsed_s=8; rc=0; object_md5=4e017110340e7edcf3f16c857d111e4c; object_bytes=747504.
+FOOTPRINT_PROBES=both rc=0. Flag-off: dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 score_mode=0. Flag-on: dynamic_smem=49152 local_shared_bytes=49152 per_workgroup_scratch_bytes=16384 score_mode=1. Raw logs are provenance/r219b-footprint-off.log and provenance/r219b-footprint-on.log.
+DRIVER=scripts/r219-driver.py points at /var/tmp/r219b-lane, runs the graded identity probe with instrument OFF, rotates control/candidate order between two rounds, checks bit-exact logits and token output, and captures each binary layout line beside the walls.
+NEXT=four graded runs; hard card stop=120 s; first failed gate stops with actual elapsed.

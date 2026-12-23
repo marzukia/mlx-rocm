@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 AHOME = Path('<HOME>')
-LANE = Path('/var/tmp/r219-lane')
+LANE = Path('/var/tmp/r219b-lane')
 ROOT = AHOME / 'tmp-r29/r219-runs'
 PROBE = AHOME / 'tmp-r29/r219_probe.py'
 REFERENCE = Path('/var/tmp/r184a-lane/evidence/p13-1218/r179-20261222/reference/graded-phi4-unprofiled.json')
