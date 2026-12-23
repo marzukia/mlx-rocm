@@ -1,0 +1,13 @@
+# R229 paired-wall defect
+
+STATUS=DEFECT_SLOWER_THAN_CONTROL; WALL_STATUS=COMPLETE; INSTRUMENT=OFF; ROUNDS=2; REPS_PER_ARM=5; ALL_ARMS_COMPLETE=true; ELAPSED_S=19.87431320711039; HARD_STOP_S=90; PRODUCT_CHANGE=NONE; PR14=OPEN_ff7bb258_UNCHANGED; DECODE=FROZEN; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+SAME_WHEELS=candidate 82d33f114b1b6928af8b227ecdf72675 at 37e2076cb0947f9a67c52fdf196bcda62aea7f23; control 637ff91e27b1ed966bec41335bd6e674 at ff7bb2589018cc079e375d65d5d44e89dc19fffc.
+ROUND_1=control median 153.3279699506238 ms/pass; candidate median 157.5892079854384 ms/pass; paired saving -4.261238034814596 ms/pass.
+ROUND_2=control median 154.39612697809935 ms/pass; candidate median 152.09981543011963 ms/pass; paired saving +2.2963115479797125 ms/pass.
+AGGREGATE=median of the two rotated paired differences = -0.9824632434174418 ms/pass; control median 153.86204846436158 ms/pass; candidate median 154.84451170777902 ms/pass. METHOD=paired harness wall, instrument OFF, five reps per arm, median of two per-round control-minus-candidate differences; denominator HARNESS_POPULATION_NOT_GRADED_BOARD.
+OUTPUT_GATE=all four arms returned rc=0, valid=true, complete=true, complete_arm=true, the expected eight token ids, stream adc48af7fc0a03dc, and logits db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4. Candidate reconciliation, identity, and presence checks passed in both candidate arms; the candidate layout retained 32768 B and printed block_size=128 declared_bound=128; flag value was 1.
+MEMORY=all four arms printed five per-repetition records. effective_cap=6272581632 bytes; card_total=17095983104 bytes; cache_peak=6272581632 bytes; evictions=0 for every printed rep; resident_bytes=6272581632 bytes. non_cache_active_bytes ranged from 6624085016 to 6767975800 bytes. The failed R228 rep-4 allocation did not recur in R229; these are memory-state observations, not a new geometry claim.
+ATTENTION_CLASS=NOT_RUN; CLASS_ATTRIBUTION=SUSPENDED; ROC profiler zero-card note is in ZERO-CARD-ROCPROFV3.md. GRADED_SEVEN_FACE_RERUN=NOT_RUN; GRADED_PERCENTAGE=NOT_RUN; ANCHOR_PERCENT=NOT_RUN; SPEED_CLAIM=PAIRED_HARNESS_WALL_ONLY.
+BOARD_ACTION=DEFECT_SLOWER_THAN_CONTROL; NEXT=DEFECT_SLOWER_THAN_CONTROL. The positive second round does not erase the negative first round or the negative aggregate. No CANDIDATE_A funding, accuracy trade, or board percentage is claimed by this result.
+LEDGER=R228 build 179 s (wheel 82d33f11); R228 gated card 23.226 s across two attempts with no walls; R229 card 19.87431320711039 s; evening card clock before R229 987.351 s = 16 min 27 s.
+RAW_EVIDENCE=runs/analysis.json, four run logs, and four per-run result JSON files. Tracked copies are scrubbed; raw originals remain on the host.
