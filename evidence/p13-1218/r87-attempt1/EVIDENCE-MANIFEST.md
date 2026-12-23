@@ -13,7 +13,7 @@
 # PRE-CLEANUP 48e08edda77199cdfee479dc0154e1c5  ./MANIFEST.md
 # PRE-CLEANUP f69eeb63fae631f7edd78308fbae1264  ./MANIFEST.md
 # PRE-R91 4b4b0725cf40354e106175ef691fc803  ./MANIFEST.md
-17b240369aabe06833dde5f6c1cd14a8  ./MANIFEST.md
+8c5dd393af077264905b7030b1366aab  ./MANIFEST.md
 
 # PRE-CLEANUP e910f4021e1ea96b9c3c74fc95dffed4  ./RECORD-NOTES.md
 05508b32336932e380a61032de870b4c  ./RECORD-NOTES.md
@@ -57,7 +57,7 @@ d4e4eb62f18ce06e48b040ad9c3ad1a2  ./logs/reference-profiled-server.log
 
 ffbacd4cf0fad1f61c8a13bfecb73510  ./provenance.json
 
-5d146fba2cac726ffa50c913740d6821  ./r70_probe.py
+f4a67d6740ad92e0c317bd5eda02986c  ./r70_probe.py
 
 # PRE-CLEANUP de6676540bbf571e2f3e79297f671313  ./r87_analyze.py
 349d4bc4fc186c7e6c27242ed4164389  ./r87_analyze.py

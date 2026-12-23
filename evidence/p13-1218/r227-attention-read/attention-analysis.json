@@ -1,0 +1,73 @@
+{
+  "candidates": {
+    "A_REFERENCE_EXT_Q_IN_REG_16x4": {
+      "ceiling_bytes": 32768,
+      "fund": true,
+      "fund_reason": "Matches the primary 64-launch reference decomposition and tests the per-launch gap directly without mixing the auxiliary tile population.",
+      "name": "REFERENCE_EXT_Q_IN_REG_16x4",
+      "prediction": "ATTENTION_CLASS<=33.906646888888886 ms/pass with identical stream and logits; implied per-launch<=1.0937628028673834 ms",
+      "proposed_local_share_bytes": 19712,
+      "residency_arithmetic": "raw LDS blocks=floor(65536/19712)=3; register blocks=floor(65536/(128*256))=2; reference occupancy cap=2; effective co-residency=2, no occupancy gain claimed",
+      "source": "fattn-mma-f16.cuh:177,1844-1846,2087-2115"
+    },
+    "B_REFERENCE_TILE_2x32_64_THREAD": {
+      "ceiling_bytes": 32768,
+      "fund": false,
+      "name": "REFERENCE_TILE_2x32_64_THREAD",
+      "not_funded_reason": "Auxiliary tile population and the R68 BM=32 output-gate failure make this a sensitivity, not the funded primary candidate.",
+      "prediction": "ATTENTION_CLASS<=32.119985166666666 ms/pass under the labeled 2-to-8 occupancy model; falsified if final VGPR>128 or effective co-residency<8",
+      "proposed_local_share_bytes": 5632,
+      "residency_arithmetic": "raw LDS blocks=floor(65536/5632)=11; register blocks=floor(65536/(64*128))=8; reference occupancy cap=8; effective co-residency=8",
+      "source": "fattn-tile.cuh:280,706-708,779-835"
+    }
+  },
+  "clean_basis": {
+    "fix_launches_per_pass": 31,
+    "fix_ms_per_launch": 1.3815047383512544,
+    "fix_ms_per_pass": 42.82664688888889,
+    "population_note": "The 31-launch FIX and 64-launch REFERENCE populations are not blended or differenced as if they were the same launch count.",
+    "reference_launches_per_pass": 64,
+    "reference_ms_per_launch": 0.14708606076388886,
+    "reference_ms_per_pass": 9.413507888888887
+  },
+  "dead_routes": {
+    "R211_tile_layout": "Paired gains=-49.419497500 and -48.447913000 ms; candidate walls are about 153 ms versus about 105 ms control, about 46 percent slower.",
+    "additional_R68_BM32": "Output gate failed: stream ef2c736bce554072 versus adc48af7fc0a03dc; no wall scored.",
+    "chunked_K_8192": "Excluded by RULING 4338; the R26a2/R26a3/R26a5 matrix-shape records are already in the lane.",
+    "score_tile_local_staging": "R219c regression=-11.919524999999993 ms; local share=49152 B; no second round."
+  },
+  "fund": "A_REFERENCE_EXT_Q_IN_REG_16x4",
+  "if_no_candidate_prices": "NO_MEASURED_CANDIDATE_PRICE_ABOVE_NEED; A and B are predictions, not measurements. If the next order declines the build, the only live item is the accuracy trade at the operators call at no machine cost.",
+  "prices": {
+    "gross_per_launch_price_ceiling_ms_per_pass": 38.266979005208334,
+    "model_note": "Packing and occupancy figures are sensitivities, not measured attributions. The 8.51 ms score-traffic figure is the R219 estimate; R219c measured a regression instead of that saving.",
+    "need_ms_per_pass": [
+      7.41,
+      8.92
+    ],
+    "packing_sensitivity_ms_per_pass": {
+      "240_reference_ext_blocks": 16.059992583333333,
+      "256_reference_ext_blocks": 14.275548962962965
+    },
+    "per_launch_gap_ms": 1.2344186775873656,
+    "prize_ms_per_pass": [
+      24,
+      33
+    ],
+    "register_occupancy_model_ms_per_pass": {
+      "current_to_ext_no_change": 0.0,
+      "current_to_tile_2_to_8": 32.119985166666666
+    },
+    "score_tile_traffic_estimate_ms_per_pass": 8.51,
+    "total_attention_gap_ms_per_pass": 33.413139
+  },
+  "source_reads": {
+    "fix_kernel": "mlx/backend/rocm/flash_attention_wmma.hip:106-150,173-215,242-310,590-595,633-654,679-687",
+    "fix_trace": "evidence/p13-1218/r87-attempt1/trace-fix/gpu/2082501_kernel_trace.csv: grid=(3072,16,1), workgroup=(128,1,1), VGPR=160; actual blocks=(3072/128)*16=384",
+    "reference_ext": "<REFERENCE>/fattn-mma-f16.cuh:143-177,301-330,373-379,1844-1846,2077-2115,2176-2178 and <REFERENCE>/fattn-common.cuh:1504-1506,1586-1588,1619-1620",
+    "reference_ext_trace": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv: flash_attn_ext_f16 grid=(8192,4,1) or (7680,4,1), workgroup=(32,4,1), VGPR=256; actual blocks=256 or 240",
+    "reference_tile": "<REFERENCE>/fattn-tile.cuh:280,706-708,779-835 and <REFERENCE>/fattn-common.cuh:1504-1506,1586-1588,1619-1620",
+    "reference_tile_trace": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv: flash_attn_tile grid=(32,16,24), workgroup=(32,2,1), VGPR=128, LDS=5632; actual blocks=12288; auxiliary geometry, not added to the 9.413508 ms clean-basis total"
+  },
+  "status": "R227_ZERO_CARD_ATTENTION_READ"
+}

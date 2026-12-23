@@ -109,6 +109,9 @@ def invoke(label, candidate, instrument, reps, round_number=None):
     data = json.loads(result_path.read_text()) if result_path.exists() else {"complete": False}
     gate = data.get("output_gate", {})
     text = log_path.read_text(errors="replace")
+    median_ms = data.get("steady", {}).get("median_ms")
+    if median_ms is None:
+        median_ms = "NOT_RUN"
     data.update({
         "label": label, "candidate": int(candidate), "instrument": int(instrument),
         "round": round_number, "wheel_md5": WHEEL, "source_head": HEAD,
@@ -117,7 +120,7 @@ def invoke(label, candidate, instrument, reps, round_number=None):
         "shape_rows": shape_counts(log_path),
         "generated_token_ids": gate.get("generated_token_ids"), "stream_sha": gate.get("stream_sha"),
         "logits_sha256": gate.get("logits_sha256"),
-        "median_ms": data.get("steady", {}).get("median_ms"),
+        "median_ms": median_ms,
         "dequant_route": "[qmm-path] PREFILL-SELECT" in text and "-> DEQUANT" in text,
     })
     data["result_sha256"] = result_digest(data)
@@ -221,7 +224,7 @@ def main():
             else:
                 board = "BRANCH_ITEM"
             result = {"status": "COMPLETE", "instrument": "OFF", "runs": runs, "rounds": rounds,
-                      "shape_rows": shape_report, "paired_saving_median_ms": median_saving,
+                      "wall_status": "COMPLETE", "shape_rows": shape_report, "paired_saving_median_ms": median_saving,
                       "paired_saving_spread_ms": max(savings) - min(savings), "board_action": board,
                       "elapsed_s": time.monotonic() - START, "card_limit_s": CARD_LIMIT_S,
                       "decode": "FROZEN", "pr": "UNCHANGED", "anchor": "UNCHANGED", "vllm": "UNTOUCHED"}
@@ -229,7 +232,9 @@ def main():
             log(f"[r226-result] {json.dumps({k: result[k] for k in ('status', 'paired_saving_median_ms', 'board_action', 'elapsed_s')}, sort_keys=True)}")
             return 0
         except Exception as exc:
-            result = {"status": "GATE_FAIL", "error": str(exc), "runs": runs, "rounds": rounds,
+            result = {"status": "GATE_FAIL", "error": str(exc), "runs": runs,
+                      "rounds": rounds if rounds else "NOT_RUN",
+                      "wall_status": "COMPLETE" if rounds else "NOT_RUN",
                       "elapsed_s": time.monotonic() - START, "card_limit_s": CARD_LIMIT_S}
             (ROOT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
             log(f"[r226-gate-fail] {json.dumps(result, sort_keys=True)}")
