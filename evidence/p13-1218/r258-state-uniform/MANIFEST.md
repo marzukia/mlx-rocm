@@ -8,3 +8,4 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - R258C-COUNTER-READ.md
 - R258C-READ.md
 - RULING-4378.md
+- RULING-4379.md
