@@ -1,12 +1,14 @@
 # Evidence manifest
 
-PAYLOAD_FILES=23
+PAYLOAD_FILES=25
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - ASSET-RESOLUTION.md
 - BRIEF-R242.md
 - BRIEF-R242b.md
+- CANCELLATION.md
 - RESULT.md
+- RULING-4356.md
 - asset-search-neon-all.txt
 - asset-search-neon.txt
 - attempt1/O/phi4-mini-unprofiled.json
