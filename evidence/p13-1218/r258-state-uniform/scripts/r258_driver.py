@@ -353,6 +353,8 @@ def preflight_vehicle():
 
 
 def launch_schedule():
+    if os.environ.get("R259_MODE") == "1":
+        return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0 if index == 0 else 90} for index, label in enumerate(ALL_LABELS)}
     spaced = {"B1", "B2", "A2"}
     return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 90 if label in spaced else 0} for index, label in enumerate(ALL_LABELS)}
 

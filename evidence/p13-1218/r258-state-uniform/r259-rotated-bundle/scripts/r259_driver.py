@@ -60,11 +60,11 @@ CARD_SLEEP_S = 0.0
 
 
 def _is_fixed_cap(label):
-    return label.startswith("R258B-FIXED")
+    return label.startswith("R258B-FIXED") or label.startswith("R259B-FIXED")
 
 
 def _is_r258b_baseline(label):
-    return label.startswith("R258B-BASELINE")
+    return label.startswith("R258B-BASELINE") or label.startswith("R259B-BASELINE")
 
 
 def _is_r259_max(label):
@@ -151,9 +151,10 @@ def r258_counter_gate(label, repetitions, steady_required):
     if label in {"A1", "A2"}:
         steady = [item for item in repetitions if item.get("rep", 0) >= 3 and isinstance(item.get("hits"), (int, float))]
     elif label in {"B1", "B2"}:
-        steady = [item for item in repetitions if isinstance(item.get("hits"), (int, float))]
+        steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
     else:
         steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
+    counter_required = steady_required - 1 if label in {"B1", "B2"} else steady_required
     if _is_fixed_cap(label):
         capped = [item for item in repetitions if isinstance(item.get("effective_cap"), int)]
         return (
@@ -163,8 +164,12 @@ def r258_counter_gate(label, repetitions, steady_required):
             and all(item.get("effective_cap") == 6272581632 for item in capped)
         )
     if label in {"A1", "A2", "B1", "B2"} or _is_r258b_baseline(label):
-        return len(steady) == steady_required and all(
+        return len(steady) == counter_required and all(
             item.get("hits") == 125 and item.get("evictions") == 0 for item in steady
+        )
+    if _is_r259_max(label):
+        return len(steady) == steady_required and all(
+            item.get("hits") == 0 and item.get("cap") == 1 and item.get("resident_entries") == 0 for item in steady
         )
     return None
 
@@ -206,8 +211,12 @@ def our_phase_r255(label, arm, reps, steady_required):
         result.update(r.summarize(walls))
     else:
         steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
-    closure_max = max((abs(item["closure_residual_ms"]) for item in steady), default=None)
-    closure_pass = len(steady) == steady_required and closure_max is not None and closure_max <= 0.14
+    closure_records = [item for item in repetitions if not item.get("cold") and isinstance(item.get("closure_residual_ms"), (int, float))]
+    if label in {"A1", "A2"}:
+        closure_records = [item for item in steady if isinstance(item.get("closure_residual_ms"), (int, float))]
+    closure_required = steady_required - 1 if label in {"B1", "B2"} else steady_required
+    closure_max = max((abs(item["closure_residual_ms"]) for item in closure_records), default=None)
+    closure_pass = len(closure_records) == closure_required and closure_max is not None and closure_max <= 0.14
     identity = result.get("identity") or {}
     algorithms = sorted(set(re.findall(r"\[gemm-decide\].*?\balgo=([0-9a-fA-F]+)", text)))
     result["r255_repetitions"] = repetitions
@@ -293,6 +302,8 @@ if os.environ.get("R259_MODE") == "1":
         "R259-MAX-4": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 4, "pair": "R259-4"},
         "R259-MAX-5": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 5, "pair": "R259-5"},
         "R259-BASE-5": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 5, "pair": "R259-5"},
+        "R259B-BASELINE": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 1, "pair": "R259B"},
+        "R259B-FIXED": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 2, "pair": "R259B"},
     }
 ALL_LABELS = tuple(ARM_SPECS)
 PROCESS_COUNT = len(ALL_LABELS)

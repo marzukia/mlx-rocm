@@ -31,7 +31,7 @@ def main():
     run_plan = json.loads((root / "run-plan.json").read_text())
     phases = stored["phases"]
     arm_specs = run_plan["arm_specs"]
-    spec = importlib.util.spec_from_file_location("r258_eval_for_terminal", HERE / "r258_eval.py")
+    spec = importlib.util.spec_from_file_location("r258_eval_for_terminal", HERE / os.environ.get("R258_EVAL_MODULE", "r258_eval.py"))
     evaluator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(evaluator)
     recomputed = evaluator.evaluate(phases, arm_specs)

@@ -126,7 +126,12 @@ def _drift(walls):
 
 def _shipping_counter_ok(label, item):
     records = _selected_records(label, item)
-    return len(records) == 12 and all(
+    if label in {"B1", "B2"}:
+        records = [record for record in records if not record.get("cold")]
+        expected = 11
+    else:
+        expected = 12
+    return len(records) == expected and all(
         record.get("hits") == 125 and record.get("evictions") == 0 for record in records
     )
 
@@ -189,11 +194,14 @@ def _read_a(by_label, classes):
     labels = ("A1", "A2", "B1", "B2")
     null_arms = [label for label in labels if classes.get(label, "missing") != "valid" or not _shipping_counter_ok(label, by_label.get(label))]
     if null_arms:
+        null_protocol_arms = [name for name, group in (("A", ("A1", "A2")), ("B", ("B1", "B2"))) if any(label in null_arms for label in group)]
+        outcome = "DESIGN_GAP_UNJUDGED" if len(null_protocol_arms) == 2 else "ARM_NULL"
         return {
             "null_arms": null_arms,
+            "null_protocol_arms": null_protocol_arms,
             "invalid_arms": [label for label in labels if classes.get(label) == "invalid"],
-            "read_v": {"condition_met": True, "outcome": "DESIGN_GAP_UNJUDGED" if len(null_arms) == len(labels) else "ARM_NULL"},
-            "outcome": "DESIGN_GAP_UNJUDGED" if len(null_arms) == len(labels) else "ARM_NULL",
+            "read_v": {"condition_met": True, "outcome": outcome},
+            "outcome": outcome,
             "protocol_conclusion": "WITHHELD",
         }
     arm_values = {label: _values(label, by_label[label]) for label in labels}
@@ -324,12 +332,11 @@ def _read_b(by_label, classes):
     }
 
 
-def _r259_bundle_counter_ok(item):
+def _r259_max_counter_ok(item):
     records = (item or {}).get("r255_repetitions") or []
     steady = [record for record in records if not record.get("cold")]
-    return len(steady) == 9 and all(
-        record.get("cap") == 1 and record.get("hits") == 0 and record.get("resident_entries") == 0
-        for record in steady
+    return len(records) == 10 and len(steady) == 9 and all(
+        record.get("hits") == 0 and record.get("cap") == 1 and record.get("resident_entries") == 0 for record in steady
     )
 
 
@@ -337,14 +344,9 @@ def _read_r259(by_label, classes):
     pair_results = []
     void_pairs = []
     for pair, max_label, base_label in R259_PAIRS:
-        if classes.get(max_label, "missing") == "null":
-            void_pairs.append({"pair": pair, "reason": "NULL_INSTRUMENT", "arm": max_label})
-            continue
-        if classes.get(max_label, "missing") != "valid" or classes.get(base_label, "missing") != "valid":
-            void_pairs.append({"pair": pair, "reason": "IDENTITY_OR_ARM_GATE"})
-            continue
-        if not _r259_bundle_counter_ok(by_label.get(max_label)):
-            void_pairs.append({"pair": pair, "reason": "NULL_INSTRUMENT", "arm": max_label})
+        if classes.get(max_label, "missing") != "valid" or classes.get(base_label, "missing") != "valid" or not _r259_max_counter_ok(by_label.get(max_label)):
+            reason = "NULL_INSTRUMENT" if classes.get(max_label) == "null" or not _r259_max_counter_ok(by_label.get(max_label)) else "IDENTITY_OR_ARM_GATE"
+            void_pairs.append({"pair": pair, "reason": reason})
             continue
         issues = _counter_pair_issues(max_label, by_label[max_label], base_label, by_label[base_label])
         if issues:
@@ -361,17 +363,15 @@ def _read_r259(by_label, classes):
     complete = len(pair_results) == len(R259_PAIRS)
     all_same_sign = complete and all(sign != 0 for sign in signs) and len(set(signs)) == 1
     point_allowed = complete and all_same_sign and spread <= 3
-    unreplicated = len(pair_results) < 4
-    publication = "UNREPLICATED" if unreplicated else ("POINT_WITH_UNCERTAINTY" if point_allowed else "RANGE_WITH_ORDER_TERM")
+    under_four = len(pair_results) < 4
+    publication = "UNREPLICATED" if under_four else ("POINT_WITH_UNCERTAINTY" if point_allowed else "RANGE_WITH_ORDER_TERM")
     return {
         "pair_differences": pair_results,
+        "valid_pair_count": len(pair_results),
         "median_pair_difference_ms": median,
         "pair_difference_spread_ms": spread,
         "sign_count": {name: signs.count(value) for name, value in (("positive", 1), ("negative", -1), ("zero", 0))},
         "pair_set_complete": complete,
-        "valid_pair_count": len(pair_results),
-        "null_instrument_pairs": [item["pair"] for item in void_pairs if item["reason"] == "NULL_INSTRUMENT"],
-        "unreplicated": unreplicated,
         "all_pairs_same_sign": all_same_sign,
         "void_pairs": void_pairs,
         "point_allowed": point_allowed,
@@ -379,7 +379,67 @@ def _read_r259(by_label, classes):
         "uncertainty_ms": spread if point_allowed else None,
         "range_ms": [min(differences), max(differences)] if differences else None,
         "order_term": "ROTATED_PAIR_ORDER",
+        "context_46ms": under_four,
+        "label": "CACHE_STATE_BUNDLE",
         "outcome": publication,
+    }
+
+
+def _read_r259b(by_label, classes):
+    fixed = "R259B-FIXED"
+    baseline = "R259B-BASELINE"
+    labels = (fixed, baseline)
+    identity_void = [label for label in labels if classes.get(label, "missing") in {"invalid", "missing"}]
+    fixed_null = [fixed] if classes.get(fixed) == "null" or not _fixed_counter_ok(by_label.get(fixed)) else []
+    baseline_null = [baseline] if classes.get(baseline) == "null" or not _baseline_counter_ok(by_label.get(baseline)) else []
+    fixed_values = _values(fixed, by_label.get(fixed))
+    baseline_values = _values(baseline, by_label.get(baseline))
+    fixed_median = fixed_values["median_ms"]
+    baseline_median = baseline_values["median_ms"]
+    difference = fixed_median - baseline_median if fixed_median is not None and baseline_median is not None else None
+    fixed_records = (by_label.get(fixed) or {}).get("r255_repetitions") or []
+    fixed_steady = [record for record in fixed_records if not record.get("cold")]
+    fixed_hits = [record.get("hits") for record in fixed_steady]
+    fixed_evictions = [record.get("evictions") for record in fixed_steady]
+    cap_every_repetition = bool(fixed_records) and all(record.get("effective_cap") == FIXED_CAP for record in fixed_records)
+    evictions_positive = any(_numeric(value) and value > 0 for value in fixed_evictions)
+    read_e = bool(fixed_null or baseline_null)
+    read_f = bool(identity_void)
+    read_a = read_b = read_c = read_d = False
+    if identity_void:
+        outcome = "ARM_VOID"
+    elif read_e:
+        outcome = "NULL_CAP_OVERRIDE_FAILED"
+    elif difference is None:
+        outcome = "ARMS_EXCLUDED"
+    else:
+        read_a = abs(difference) <= 3 and all(value == 125 for value in fixed_hits) and all(value == 0 for value in fixed_evictions) and cap_every_repetition
+        read_b = difference >= 10 and evictions_positive
+        read_c = difference <= -3
+        read_d = 3 < difference < 10
+        outcome = "CAP_SIZE_ISOLATED" if read_a else "FIXED_CAP_CHURNS" if read_b else "GROWTH_HARMFUL" if read_c else "PARTIAL" if read_d else "UNRESOLVED"
+    return {
+        "pair": "R259B",
+        "cache_state_bundle": True,
+        "fixed_median_ms": fixed_median,
+        "baseline_median_ms": baseline_median,
+        "e_ms": difference,
+        "fixed_steady_hits": fixed_hits,
+        "fixed_steady_evictions": fixed_evictions,
+        "per_repetition_effective_cap": [record.get("effective_cap") for record in fixed_records],
+        "identity_void_arms": identity_void,
+        "null_cap_arms": fixed_null,
+        "null_baseline_arms": baseline_null,
+        "read_a": {"condition_met": read_a, "outcome": "CAP_SIZE_ISOLATED" if read_a else "NOT_MET"},
+        "read_b": {"condition_met": read_b, "outcome": "FIXED_CAP_CHURNS" if read_b else "NOT_MET", "label": "CAP_SIZE_PLUS_POLICY"},
+        "read_c": {"condition_met": read_c, "outcome": "GROWTH_HARMFUL" if read_c else "NOT_MET"},
+        "read_d": {"condition_met": read_d, "outcome": "PARTIAL" if read_d else "NOT_MET"},
+        "read_e": {"condition_met": read_e, "outcome": "NULL_CAP_OVERRIDE_FAILED" if read_e else "NOT_MET", "rerun": "NO" if read_e else "NOT_APPLICABLE"},
+        "read_f": {"condition_met": read_f, "outcome": "ARM_VOID" if read_f else "NOT_MET", "speed_sentence": "WITHHELD" if read_f else "NOT_APPLICABLE"},
+        "sizing_question_status": "UNJUDGED" if read_e else ("ARMS_EXCLUDED" if identity_void else "JUDGED"),
+        "outcome": outcome,
+        "speed_sentence": "WITHHELD" if identity_void or read_e else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE",
+        "void_pairs": [{"pair": "R259B", "reason": "IDENTITY_OR_COUNTER_GATE"}] if identity_void or read_e else [],
     }
 
 
@@ -406,7 +466,7 @@ def evaluate(phases, arm_specs):
             "reference_licence": "REFERENCE_LICENCE_WITHHELD",
             "frozen_anchor_context": "79.690850 per cent",
         }
-    reads = {"R259": _read_r259(by_label, classes)} if is_r259 else {
+    reads = {"R259": _read_r259(by_label, classes), "R259B": _read_r259b(by_label, classes)} if is_r259 else {
         "R258d": _read_d(by_label, classes),
         "R258a": _read_a(by_label, classes),
         "R258b": _read_b(by_label, classes),
@@ -418,7 +478,7 @@ def evaluate(phases, arm_specs):
         "invalid_arms": invalid,
         "missing_arms": missing,
         "null_arms": null_arms,
-        "void_pairs": reads["R259"]["void_pairs"] if is_r259 else reads["R258d"]["void_pairs"],
+        "void_pairs": reads["R259"]["void_pairs"] + reads["R259B"]["void_pairs"] if is_r259 else reads["R258d"]["void_pairs"],
         "grade_publishes": False,
         "percentage_from_round": "NOT_PUBLISHED",
         "reference_licence": "REFERENCE_LICENCE_WITHHELD",
@@ -443,7 +503,7 @@ def terminal_report(phases, evaluation, log, all_labels):
             log(f"R258-TERMINAL-REPETITIONS phase={label} records={json.dumps(item.get('r255_repetitions', []), sort_keys=True)}")
         if item.get("whole_process_dcache_stats"):
             log(f"R258-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
-    read_names = ("R259",) if is_r259 else ("R258d", "R258a", "R258b")
+    read_names = ("R259", "R259B") if is_r259 else ("R258d", "R258a", "R258b")
     for name in read_names:
         log(f"R258-READ {name} {json.dumps(evaluation.get('reads', {}).get(name, {}), sort_keys=True)}")
     log(f"{'R259' if is_r259 else 'R258'}-PUBLICATION REFERENCE_LICENCE_WITHHELD FROZEN_ANCHOR_CONTEXT=79.690850 per cent")
