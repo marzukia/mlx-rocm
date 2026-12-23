@@ -1,12 +1,13 @@
 # Evidence manifest
 
-PAYLOAD_FILES=44
+PAYLOAD_FILES=45
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R257.md
 - R257A-WITNESS.md
 - RESULT.md
 - RULING-4376.md
+- RULING-4377.md
 - TERMINAL.md
 - banked-board.json
 - dry-run-only/final/analysis.json
