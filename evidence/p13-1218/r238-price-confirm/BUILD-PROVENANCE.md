@@ -1,0 +1,3 @@
+# R238 build and instrument provenance
+
+BASE_BRANCH=candidate/r237-pin-state; BASE_TIP=3b166d1540ae85ef3d4ec6ff9718580a988c9086; RECORD_TIP=b153c02c27e029ea226e015f896a65615aff845b; BUILD=REUSED; REBUILD=NONE; CANDIDATE_WHEEL_MD5=2c9dfd4e5611b5defd39e3d745d4c95d; CANDIDATE_BUILD_SOURCE=25fb6c5091e9fed0d2beae8a1b774bba15e55cca; CANDIDATE_PROBE_HEAD=17b7e4953e37187595d783d51704f4fb879998e1. R238 derives its driver and probe from the R237 instrument and changes evidence only. The card-box run must use the driver by repository path on the R238 branch, not a copied /tmp driver. Product delta is empty; PR #14 remains at ff7bb258.
