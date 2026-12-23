@@ -34,9 +34,10 @@ def fmt(value):
     return f"{value:.6f}" if isinstance(value, (int, float)) else "missing"
 
 
-def identity_gate(rows, complete):
-    digests = sorted({row["gen8_sha"] for row in rows.values()})
-    return complete and len(digests) == 1 and bool(digests[0]) and digests[0] != hashlib.sha256(b"").hexdigest()
+def identity_gate(rows, completeness_met):
+    survivors = [row for row in rows.values() if row["complete_process"]]
+    digests = sorted({row["gen8_sha"] for row in survivors})
+    return completeness_met and len(survivors) >= 4 and len(digests) == 1 and bool(digests[0]) and digests[0] != hashlib.sha256(b"").hexdigest()
 
 
 def main():
@@ -93,9 +94,9 @@ def main():
             "valid": bool(data.get("valid")),
             "rc": rc_match.group(1) if rc_match else "missing",
         }
-    lines = ["# R269 ROUND 2 graded-window release-pair terminal", ""] + provenance
+    lines = ["# R269 ROUND 3 graded-window release-pair terminal", ""] + provenance
     lines += [
-        "CONFIGURATION brief_md5=" + md5(REPO / "evidence/p13-1218/briefs/r269-round2.md") + "; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; releases=1,0,0,1,1,0; cold_excluded=1.",
+        "CONFIGURATION brief_md5=" + md5(REPO / "evidence/p13-1218/briefs/r269-round3.md") + "; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; releases=1,0,0,1,1,0; cold_excluded=1.",
         f"SESSION active_card_elapsed_s={elapsed} run_rc={run_rc}.",
         "HARNESS=identity_run graded window; WINDOW=ten repetitions with cold excluded; percentages=not_computed.",
         "",
@@ -126,19 +127,27 @@ def main():
         pair_contrasts.append(on_value - off_value if isinstance(on_value, (int, float)) and isinstance(off_value, (int, float)) else None)
     complete = all(rows[pid]["valid"] and rows[pid]["complete_process"] and len(rows[pid]["walls"]) == 9 and rows[pid]["release"] == EXPECTED_RELEASE[pid] for pid in PIDS)
     sign_agrees = bool(pair_contrasts) and all(value is not None and value != 0 for value in pair_contrasts) and (all(value > 0 for value in pair_contrasts) or all(value < 0 for value in pair_contrasts))
-    identity_ok = identity_gate(rows, complete)
-    controls_in_band = complete and identity_ok and sign_agrees and contrast is not None and combined is not None and abs(contrast) > 3 * combined and holder_status == "CLEAR"
     on_complete = sum(rows[pid]["complete_process"] for pid in ON_PIDS)
     off_complete = sum(rows[pid]["complete_process"] for pid in OFF_PIDS)
+    completeness_met = on_complete >= 2 and off_complete >= 2
+    identity_ok = identity_gate(rows, completeness_met)
+    controls_in_band = completeness_met and identity_ok and sign_agrees and contrast is not None and combined is not None and abs(contrast) > 3 * combined and holder_status == "CLEAR"
+    partial_completion = completeness_met and not complete
     on_death_reps = [rows[pid]["death_rep"] for pid in ON_PIDS if rows[pid]["death_rep"] is not None]
     off_death_reps = [rows[pid]["death_rep"] for pid in OFF_PIDS if rows[pid]["death_rep"] is not None]
+    prior_on_death_reps = []
+    prior_path = REPO / "evidence/p13-1218/r269-round2/analysis.json"
+    if prior_path.exists():
+        prior_on_death_reps = json.loads(prior_path.read_text()).get("on_death_reps", []) or []
+    different_death = bool(on_death_reps) and not off_death_reps and any(rep not in prior_on_death_reps for rep in on_death_reps)
+    death_capability_datum = bool(on_death_reps) and not off_death_reps
     alike = any(rows[on]["death_rep"] is not None and rows[on]["death_rep"] == rows[off]["death_rep"] for on, off in PAIRS)
     fragile = sum(1 for rep in on_death_reps if isinstance(rep, int) and rep >= 8) >= 2
     if holder_status != "CLEAR":
         status = "INSTRUMENT_FINDING"
     elif alike:
         status = "INSTRUMENT_OR_ENVIRONMENT"
-    elif fragile:
+    elif different_death or fragile:
         status = "CAPABILITY_FINDING"
     elif controls_in_band:
         status = "CLAIMED"
@@ -146,16 +155,18 @@ def main():
         status = "INSTRUMENT_FINDING"
     first_suspect = json.dumps(holder_snapshots[0].get("holders", []), separators=(",", ":")) if holder_snapshots and status != "CLAIMED" else "none"
     lines.append("HOLDER_CONTAMINATION status=%s first_suspect=%s snapshots=%s." % (holder_status, first_suspect, json.dumps(holder_snapshots, separators=(",", ":"))))
-    lines.append("PRE_REGISTERED_READ on_complete_processes=%d off_complete_processes=%d on_death_reps=%s off_death_reps=%s alike=%s near_band=rep>=8 read=%s." % (on_complete, off_complete, json.dumps(on_death_reps), json.dumps(off_death_reps), str(alike).lower(), status))
+    lines.append("PRE_REGISTERED_READ completeness_met=%s partial_completion=%s on_complete_processes=%d off_complete_processes=%d on_death_reps=%s off_death_reps=%s prior_on_death_reps=%s different_death=%s death_capability_datum=%s alike=%s near_band=rep>=8 read=%s." % (str(completeness_met).lower(), str(partial_completion).lower(), on_complete, off_complete, json.dumps(on_death_reps), json.dumps(off_death_reps), json.dumps(prior_on_death_reps), str(different_death).lower(), str(death_capability_datum).lower(), str(alike).lower(), status))
     lines.append("RELEASE_CONTRAST on_median_ms=%s off_median_ms=%s contrast_ms=%s on_sem_ms=%s off_sem_ms=%s combined_sem_ms=%s three_sem_ms=%s sign_agrees=%s status=%s." % (fmt(on_median), fmt(off_median), fmt(contrast), fmt(on_sem), fmt(off_sem), fmt(combined), fmt(3 * combined if combined is not None else None), str(sign_agrees).lower(), status))
     identity_line = inspect.getsourcelines(identity_gate)[1]
     identity_source = inspect.getsource(identity_gate).strip().replace("\n", " ")
     lines.append("IDENTITY_GATE file=scripts/r269_finalize.py line=%d source=%s" % (identity_line, identity_source))
-    lines.append("IDENTITY status=%s digests=%s." % ("PASS" if identity_ok else "FAIL", json.dumps(sorted({row["gen8_sha"] for row in rows.values()}), separators=(",", ":"))))
+    survivor_digests = sorted({row["gen8_sha"] for row in rows.values() if row["complete_process"]})
+    dead_digests = sorted({row["gen8_sha"] for row in rows.values() if not row["complete_process"]})
+    lines.append("IDENTITY status=%s survivor_digests=%s dead_digests=%s." % ("PASS" if identity_ok else "FAIL", json.dumps(survivor_digests, separators=(",", ":")), json.dumps(dead_digests, separators=(",", ":"))))
     effective_rc = run_rc or (0 if status == "CLAIMED" else 2)
     lines.append(f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed; build_comparison=not_computed.")
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    analysis = {"status": status, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "alike": alike, "fragile": fragile, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
+    analysis = {"status": status, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "completeness_met": completeness_met, "partial_completion": partial_completion, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "prior_on_death_reps": prior_on_death_reps, "different_death": different_death, "death_capability_datum": death_capability_datum, "alike": alike, "fragile": fragile, "survivor_digests": survivor_digests, "dead_digests": dead_digests, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
     (out / "analysis.json").write_text(json.dumps(analysis, indent=2, default=str) + "\n")
     print(f"R269-FINALIZE status={status} identity={'PASS' if identity_ok else 'FAIL'} run_rc={effective_rc}")
     return effective_rc

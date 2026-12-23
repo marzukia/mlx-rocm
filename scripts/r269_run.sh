@@ -14,7 +14,7 @@ PROBE=$REPO/scripts/r269_probe.py
 RUNNER=$(readlink -f "$0")
 FINALIZE=$REPO/scripts/r269_finalize.py
 HOST_DEVICE_PROBE=$REPO/scripts/host_device_probe.py
-BRIEF=$REPO/evidence/p13-1218/briefs/r269-round2.md
+BRIEF=$REPO/evidence/p13-1218/briefs/r269-round3.md
 LOCK_PATH=${LOCK_PATH-/var/tmp/gpu.lock.1}
 EXPECTED_SO=2c9dfd4e5611b5defd39e3d745d4c95d
 EXPECTED_GENERATE=b6d0fc6763a7cabedff830e8ea7ab1e7
@@ -49,7 +49,7 @@ instrument_items() {
         "finalizer:$FINALIZE:scripts/r269_finalize.py" \
         "host_device_probe:$HOST_DEVICE_PROBE:scripts/host_device_probe.py" \
         "graded_driver:$REPO/harness/run.py:harness/run.py" \
-        "brief:$BRIEF:evidence/p13-1218/briefs/r269-round2.md"
+        "brief:$BRIEF:evidence/p13-1218/briefs/r269-round3.md"
 }
 if [ "${DRY:-0}" = "1" ]; then
     echo "R269-DRY repo=$REPO out=$OUT py=$PY shipping_pyroot=$SHIPPING_PYROOT lock=$LOCK_PATH hard_stop=300 attempts=1"
