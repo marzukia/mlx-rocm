@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=339
+PAYLOAD_FILES=348
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R258.md
@@ -188,6 +188,15 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - r261-margin/r261-attempt1/runtime/scripts/r261_run.sh
 - r261-margin/r261-attempt1/runtime/scripts/r40e_scrub.py
 - r261-margin/r261-attempt1/session.log
+- r262-decision/TERMINAL.md
+- r262-decision/analysis-s1.json
+- r262-decision/analysis-s2.json
+- r262-decision/bank-time-s1.json
+- r262-decision/bank-time-s2.json
+- r262-decision/cap300-R262-S1-1.json
+- r262-decision/cap300-session.log
+- r262-decision/executed-md5.txt
+- r262-decision/launch.log
 - r262-margin/ANALYZER-COMPARISON.json
 - r262-margin/ANALYZER-FORK.md
 - r262-margin/RESULT.md

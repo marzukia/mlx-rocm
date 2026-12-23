@@ -7404,12 +7404,12 @@ dd00da955310e1e97e9856b8c5c36209  ./p13-1218/briefs/cope-1223ac.md
 e59bb35c78bda637948529af4866228b  ./p13-1218/r258-state-uniform/BRIEF-R258.md
 70ec626465278eede533e7543a09d737  ./p13-1218/r258-state-uniform/BRIEF-R259.md
 de55cc5a250fb943ec5b9ea29a652ced  ./p13-1218/r258-state-uniform/BRIEF-R260.md
-# PRE-UPDATE df9e97d13dbd76f533027913dc1eac34  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
-f6b8521fed1947c78b879a4bd789e699  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
-# PRE-UPDATE 673761f557ac43fda886ed616b14e056  ./p13-1218/r258-state-uniform/MANIFEST.md
-0720d83961921df369d6e9e8bde04bf8  ./p13-1218/r258-state-uniform/MANIFEST.md
-# PRE-UPDATE 819be6a6bc140a24d92c61cf2d3bc34e  ./p13-1218/r258-state-uniform/MD5SUMS
-4eac97e8d482116200a9c142785beb00  ./p13-1218/r258-state-uniform/MD5SUMS
+# PRE-UPDATE f6b8521fed1947c78b879a4bd789e699  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+d70bffda94d21117bd794e13790c9d3e  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+# PRE-UPDATE 0720d83961921df369d6e9e8bde04bf8  ./p13-1218/r258-state-uniform/MANIFEST.md
+8ad5ca768d339463e3e280c082aacea1  ./p13-1218/r258-state-uniform/MANIFEST.md
+# PRE-UPDATE 4eac97e8d482116200a9c142785beb00  ./p13-1218/r258-state-uniform/MD5SUMS
+17a58385b6d7634b10667543416798c4  ./p13-1218/r258-state-uniform/MD5SUMS
 4febafafccc6e3516adf1e9393c34bcc  ./p13-1218/r258-state-uniform/R258C-COUNTER-READ.md
 6907e7b819b1ff19e005fca64fd0df81  ./p13-1218/r258-state-uniform/R258C-READ.md
 ce996b1762d9dd2eb3d4763ceea47f76  ./p13-1218/r258-state-uniform/RULING-4378.md
@@ -7652,9 +7652,9 @@ b7759279fd168822c366d32218c6d5ae  ./p13-1218/r258-state-uniform/r262-margin/ANAL
 e97b74382ac7d26ad4eb1fe7e1bd0aa4  ./p13-1218/r258-state-uniform/r262-margin/ANALYZER-FORK.md
 91efeb0bc747f9fad507fef1a944a4c3  ./p13-1218/r258-state-uniform/r262-margin/FILE-COUNT.txt
 181ed57b8ebcb327d10a97b90f2a9ec4  ./p13-1218/r258-state-uniform/r262-margin/MANIFEST.md
-58972188b2bdb80ce94225be41862612  ./p13-1218/r258-state-uniform/r262-margin/MD5SUMS
-66b2b8ed803fb545ba8eab315e1cf497  ./p13-1218/r258-state-uniform/r262-margin/RESULT.md
-f4f9960dec6e6e52a7ee0652bb88e815  ./p13-1218/r258-state-uniform/r262-margin/TERMINAL.md
+ddd73d59e20dc5dcdb02b40869a1fef2  ./p13-1218/r258-state-uniform/r262-margin/MD5SUMS
+44ed800653c423a7325cc65251d2d84e  ./p13-1218/r258-state-uniform/r262-margin/RESULT.md
+ccb41d652d0d576d7da59a721a080b50  ./p13-1218/r258-state-uniform/r262-margin/TERMINAL.md
 1afe10cfacd2dabcee44784ae57e6f33  ./p13-1218/r258-state-uniform/r262-margin/driver-output-session2.log
 f2def38e6d11fae53eeea33969bcb55f  ./p13-1218/r258-state-uniform/r262-margin/driver-output.log
 4bb24c900b8d52857bd44725d5cff1f0  ./p13-1218/r258-state-uniform/r262-margin/line-wrap.json
@@ -7818,3 +7818,15 @@ d243c198e10cb9bca38545ef5ad0fcf7  ./p13-1218/r258-state-uniform/r262-margin/sess
 f4f54553d980ff1f26303bd64e79567d  ./p13-1218/r258-state-uniform/scripts/r262_driver.py
 ebe7c9ad8752b3d06bf3af1c72580691  ./p13-1218/r258-state-uniform/scripts/r262_eval.py
 60914074208cd8aca39be9981d160d4f  ./p13-1218/r258-state-uniform/scripts/r262_run.sh
+
+c3ce0cf245ab18c599936e43478169bd  ./p13-1218/r258-state-uniform/r262-decision/FILE-COUNT.txt
+6d598c6937a6efaa5f83444bf8cc66cf  ./p13-1218/r258-state-uniform/r262-decision/MD5SUMS
+4b0bef0f54cb70d5d376e35c0fbbca89  ./p13-1218/r258-state-uniform/r262-decision/TERMINAL.md
+8dc7ca210527301390f97833079d6373  ./p13-1218/r258-state-uniform/r262-decision/analysis-s1.json
+1363d3adcf117e3edcff5185545208b8  ./p13-1218/r258-state-uniform/r262-decision/analysis-s2.json
+b6f3c313ac9e9d20c62fd29507ed0e7c  ./p13-1218/r258-state-uniform/r262-decision/bank-time-s1.json
+d6ace244ca01cdd6ec7bf7e139f36bdd  ./p13-1218/r258-state-uniform/r262-decision/bank-time-s2.json
+664e4a45bf71bb4dd3cea025da0a346c  ./p13-1218/r258-state-uniform/r262-decision/cap300-R262-S1-1.json
+76a93989e1f66a6653e4a51d2fde3dca  ./p13-1218/r258-state-uniform/r262-decision/cap300-session.log
+f40a679f3a88a4f94009deb4a8cc1984  ./p13-1218/r258-state-uniform/r262-decision/executed-md5.txt
+3ddc1314bd211576e638574f9cf20140  ./p13-1218/r258-state-uniform/r262-decision/launch.log
