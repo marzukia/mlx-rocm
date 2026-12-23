@@ -74,11 +74,12 @@ def our_env(label, arm, reps):
         env["XDG_CACHE_HOME"] = "/var/tmp/cache"
     else:
         env.update({"LLAMA_CACHE": str(CACHE_ROOT), "XDG_CACHE_HOME": str(XDG_CACHE), "HF_HOME": str(HF_HOME), "HF_HUB_CACHE": str(HF_HUB_CACHE)})
-    keys = ("TMPDIR", "XDG_CACHE_HOME", "HF_HOME", "LLAMA_CACHE", "PYTHONPATH")
+    keys = ("TMPDIR", "XDG_CACHE_HOME", "HF_HOME", "LLAMA_CACHE", "PYTHONPATH", "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE", "MLX_ROCM_QMM_SCRATCH_MODE")
     diff = {key: {"inherited": INHERITED_ENV.get(key), "resolved": env.get(key)} for key in keys}
     ENV_DIFF_BY_LABEL[label] = diff
     redirect = "OFF" if label == "S5-OFF" else "ON"
-    r.log(f"R255-ENV-DIFF phase={label} redirect={redirect} wheel_md5={r.CONTROL_WHEEL} repo_head={r.CONTROL_HEAD} diff={json.dumps(diff, sort_keys=True)}")
+    mechanism = {key: env.get(key) for key in ("MLX_ROCM_QMM_DEQUANT_CACHE_SIZE", "MLX_ROCM_QMM_SCRATCH_MODE") if key in env}
+    r.log(f"R255-ENV-DIFF phase={label} redirect={redirect} wheel_md5={r.CONTROL_WHEEL} repo_head={r.CONTROL_HEAD} mechanism={json.dumps(mechanism, sort_keys=True)} diff={json.dumps(diff, sort_keys=True)}")
     return env
 
 
