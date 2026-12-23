@@ -60,14 +60,14 @@ def main():
     session = stored.get("session", {})
     header = [f"# R255 terminal", "", f"Session={session.get('start_iso', 'NOT_RUN')} done={session.get('done_iso', 'NOT_RUN')} status={stored.get('status', evaluation.get('status'))}", "", "Raw witness: attempt1/driver-output.log and attempt1/session.log when banked.", ""]
     (root / "TERMINAL.md").write_text("\n".join(header + output.getvalue().splitlines()) + "\n")
-    lines = ["# R255 candidate-state result", "", f"Status: {stored.get('status', evaluation.get('status'))}. Recomputed evaluation: {evaluation.get('status')}. Selftest: {tests}.", "", "## Arm terminal", ""]
+    lines = ["# R255 candidate-state result", "", f"Status: {stored.get('status', evaluation.get('status'))}. Recomputed evaluation: {evaluation.get('status')}. Selftest: {tests}. Cause: UNNAMED.", f"Session start={session.get('start_iso', 'NOT_RUN')} done={session.get('done_iso', 'NOT_RUN')}.", "", "## Arm terminal", ""]
     for label in driver.ALL_LABELS:
         item = next((item for item in phases if item.get("label") == label), None)
         if item is None:
             lines.append(f"- {label}: NOT_RUN")
             continue
         values = evaluation.get("arm_values", {}).get(label, {})
-        lines.append(f"- {label}: rc={item.get('rc', 'NOT_RUN')} median_ms={values.get('median_ms', item.get('median_ms', 'NOT_RUN'))} spread_ms={values.get('spread_ms', item.get('spread_ms', 'NOT_RUN'))} status={item.get('status')} identity={(item.get('identity') or {}).get('status', 'NOT_APPLICABLE_REFERENCE')}")
+        lines.append(f"- {label}: rc={item.get('rc', 'NOT_RUN')} median_ms={values.get('median_ms', item.get('median_ms', 'NOT_RUN'))} spread_ms={values.get('spread_ms', item.get('spread_ms', 'NOT_RUN'))} status={item.get('status')} identity={(item.get('identity') or {}).get('status', 'NOT_APPLICABLE_REFERENCE')} error={item.get('error')}")
     lines += ["", "## Disjunctive reads", ""]
     for letter in "abcdefg":
         lines.append(f"- {letter}: {json.dumps(evaluation.get('reads', {}).get(letter, {}), sort_keys=True)}")

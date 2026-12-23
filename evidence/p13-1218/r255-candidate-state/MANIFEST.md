@@ -1,15 +1,43 @@
 # Evidence manifest
 
-PAYLOAD_FILES=20
+PAYLOAD_FILES=48
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R255.md
 - KNOB-READ.md
+- RESULT.md
 - RULING-4371.md
+- TERMINAL.md
+- attempt1/RESULT.md
+- attempt1/S6-HEAD-server.log
+- attempt1/S6-HEAD.json
+- attempt1/TERMINAL.md
+- attempt1/analysis-recomputed.json
+- attempt1/analysis.json
+- attempt1/driver-output.log
+- attempt1/dry-run.json
+- attempt1/opening.log
+- attempt1/run-plan.json
+- attempt1/session.log
 - banked-board.json
 - build/build.log
 - build/driver-output.log
 - build/session.env
+- dry-run-only/initial/analysis.json
+- dry-run-only/initial/driver-output.log
+- dry-run-only/initial/dry-run.json
+- dry-run-only/initial/opening.log
+- dry-run-only/initial/session.log
+- dry-run-only/knob-witness/analysis.json
+- dry-run-only/knob-witness/driver-output.log
+- dry-run-only/knob-witness/dry-run.json
+- dry-run-only/knob-witness/opening.log
+- dry-run-only/knob-witness/session.log
+- dry-run-only/reference-cwd-fix/analysis.json
+- dry-run-only/reference-cwd-fix/driver-output.log
+- dry-run-only/reference-cwd-fix/dry-run.json
+- dry-run-only/reference-cwd-fix/opening.log
+- dry-run-only/reference-cwd-fix/session.log
 - knob-read.json
 - scripts/answer_check.py
 - scripts/prompt_override_runner.py
