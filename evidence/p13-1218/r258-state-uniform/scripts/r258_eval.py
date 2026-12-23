@@ -566,6 +566,16 @@ def terminal_report(phases, evaluation, log, all_labels):
                         log(f"R259-COLD-CLOSURE phase={label} rep={record.get('rep')} closure_residual_ms={record.get('closure_residual_ms')}")
         if item.get("whole_process_dcache_stats"):
             log(f"R258-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
+    if is_r259:
+        for label in all_labels:
+            if not (label.startswith("R259-") or label.startswith("R259B-")):
+                continue
+            values = evaluation.get("arm_values", {}).get(label, {})
+            drift = _drift(values.get("walls_ms") or [])
+            if label.startswith("R259-MAX") or label.startswith("R259-BASE"):
+                kind = "ON" if label.startswith("R259-MAX") else "OFF"
+                log(f"R259-ON-OFF-MEDIAN phase={label} label={kind} median_ms={values.get('median_ms')}")
+            log(f"R259-ARM-SLOPE phase={label} slope_ms_per_rep={drift.get('slope_ms_per_rep')} se={drift.get('se')}")
     read_names = ("R259", "R259B") if is_r259 else ("R258d", "R258a", "R258b")
     for name in read_names:
         log(f"R258-READ {name} {json.dumps(evaluation.get('reads', {}).get(name, {}), sort_keys=True)}")

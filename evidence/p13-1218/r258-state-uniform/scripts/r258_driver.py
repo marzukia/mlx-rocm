@@ -311,6 +311,11 @@ if os.environ.get("R259_MODE") == "1":
         "R259B-BASELINE": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 1, "pair": "R259B"},
         "R259B-FIXED": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": 2, "pair": "R259B"},
     }
+if os.environ.get("R260_MODE") == "1":
+    ARM_SPECS = {
+        "R260-B": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 41, "steady": 40, "round": 2, "pair": "R260", "start_order": 2},
+        "R260-A": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 41, "steady": 40, "round": 1, "pair": "R260", "start_order": 1},
+    }
 ALL_LABELS = tuple(ARM_SPECS)
 PROCESS_COUNT = len(ALL_LABELS)
 ORIGINAL_CONTROL = (r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD)
@@ -359,6 +364,8 @@ def preflight_vehicle():
 
 
 def launch_schedule():
+    if os.environ.get("R260_MODE") == "1":
+        return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0} for index, label in enumerate(ALL_LABELS)}
     if os.environ.get("R259_MODE") == "1":
         return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0 if index == 0 else 90} for index, label in enumerate(ALL_LABELS)}
     spaced = {"B1", "B2", "A2"}

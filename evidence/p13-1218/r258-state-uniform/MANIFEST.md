@@ -1,10 +1,11 @@
 # Evidence manifest
 
-PAYLOAD_FILES=93
+PAYLOAD_FILES=154
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R258.md
 - BRIEF-R259.md
+- BRIEF-R260.md
 - R258C-COUNTER-READ.md
 - R258C-READ.md
 - RULING-4378.md
@@ -76,7 +77,65 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - r258-attempt1/run-plan.json
 - r258-attempt1/session.log
 - r259-rotated-bundle/banked-board.json
+- r259-rotated-bundle/r259-attempt2/PATH-WITNESS.log
+- r259-rotated-bundle/r259-attempt2/R259-BASE-1/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-1.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-1.log
+- r259-rotated-bundle/r259-attempt2/R259-BASE-2/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-2.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-2.log
+- r259-rotated-bundle/r259-attempt2/R259-BASE-3/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-3.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-3.log
+- r259-rotated-bundle/r259-attempt2/R259-BASE-4/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-4.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-4.log
+- r259-rotated-bundle/r259-attempt2/R259-BASE-5/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-5.json
+- r259-rotated-bundle/r259-attempt2/R259-BASE-5.log
+- r259-rotated-bundle/r259-attempt2/R259-MAX-1/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-1.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-1.log
+- r259-rotated-bundle/r259-attempt2/R259-MAX-2/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-2.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-2.log
+- r259-rotated-bundle/r259-attempt2/R259-MAX-3/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-3.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-3.log
+- r259-rotated-bundle/r259-attempt2/R259-MAX-4/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-4.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-4.log
+- r259-rotated-bundle/r259-attempt2/R259-MAX-5/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-5.json
+- r259-rotated-bundle/r259-attempt2/R259-MAX-5.log
+- r259-rotated-bundle/r259-attempt2/R259B-BASELINE/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259B-BASELINE.json
+- r259-rotated-bundle/r259-attempt2/R259B-BASELINE.log
+- r259-rotated-bundle/r259-attempt2/R259B-FIXED/phi4-mini-unprofiled.json
+- r259-rotated-bundle/r259-attempt2/R259B-FIXED.json
+- r259-rotated-bundle/r259-attempt2/R259B-FIXED.log
+- r259-rotated-bundle/r259-attempt2/RESULT.md
+- r259-rotated-bundle/r259-attempt2/RUNTIME-MD5.json
+- r259-rotated-bundle/r259-attempt2/TERMINAL.md
+- r259-rotated-bundle/r259-attempt2/analysis-recomputed.json
+- r259-rotated-bundle/r259-attempt2/analysis.json
+- r259-rotated-bundle/r259-attempt2/driver-output.log
+- r259-rotated-bundle/r259-attempt2/dry-run.json
+- r259-rotated-bundle/r259-attempt2/opening.log
+- r259-rotated-bundle/r259-attempt2/run-plan.json
+- r259-rotated-bundle/r259-attempt2/session.log
 - r259-rotated-bundle/run.sh
+- r259-rotated-bundle/runtime/banked-board.json
+- r259-rotated-bundle/runtime/run.sh
+- r259-rotated-bundle/runtime/scripts/answer_check.py
+- r259-rotated-bundle/runtime/scripts/prompt_override_runner.py
+- r259-rotated-bundle/runtime/scripts/r115_probe.py
+- r259-rotated-bundle/runtime/scripts/r242_driver.py
+- r259-rotated-bundle/runtime/scripts/r242_prompt_ids.py
+- r259-rotated-bundle/runtime/scripts/r259_driver.py
+- r259-rotated-bundle/runtime/scripts/r259_eval.py
+- r259-rotated-bundle/runtime/scripts/r259_terminal.py
+- r259-rotated-bundle/runtime/scripts/r40e_scrub.py
 - r259-rotated-bundle/scripts/answer_check.py
 - r259-rotated-bundle/scripts/prompt_override_runner.py
 - r259-rotated-bundle/scripts/r115_probe.py
@@ -95,4 +154,6 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - scripts/r258_driver.py
 - scripts/r258_eval.py
 - scripts/r258_terminal.py
+- scripts/r260_eval.py
+- scripts/r260_run.sh
 - scripts/r40e_scrub.py

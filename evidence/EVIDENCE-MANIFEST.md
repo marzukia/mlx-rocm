@@ -7394,14 +7394,22 @@ dd00da955310e1e97e9856b8c5c36209  ./p13-1218/briefs/cope-1223ac.md
 # PRE-UPDATE 50fa2c890b5edac5444323784eff1350  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
 # PRE-UPDATE 776431823ba94405a8d5ac11675740d5  ./p13-1218/r258-state-uniform/scripts/r258_driver.py
 # PRE-UPDATE 50fa2c890b5edac5444323784eff1350  ./p13-1218/r258-state-uniform/scripts/r258_eval.py
+# PRE-UPDATE b6262d3d8437e42b803de9aded6b0dcc  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+# PRE-UPDATE 9cc3a34cf2b48da1fe3882dcfef89004  ./p13-1218/r258-state-uniform/MANIFEST.md
+# PRE-UPDATE 8e3e4cc2e8f36f18df859ffb30f5d6a2  ./p13-1218/r258-state-uniform/MD5SUMS
+# PRE-UPDATE eb46688ef10f34c43a75515b42c5132b  ./p13-1218/r258-state-uniform/r258-attempt1/RESULT.md
+# PRE-UPDATE ee7f23d08bd1d6d1d72dce34caf90151  ./p13-1218/r258-state-uniform/r258-attempt1/TERMINAL.md
+# PRE-UPDATE 6e37f33291f8bb84937216f9f7621119  ./p13-1218/r258-state-uniform/r258-attempt1/analysis-recomputed.json
+# PRE-UPDATE 6a4d4ea172255d0cb21962518ad69775  ./p13-1218/r258-state-uniform/verification.env
 e59bb35c78bda637948529af4866228b  ./p13-1218/r258-state-uniform/BRIEF-R258.md
 70ec626465278eede533e7543a09d737  ./p13-1218/r258-state-uniform/BRIEF-R259.md
-# PRE-UPDATE b6262d3d8437e42b803de9aded6b0dcc  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
-847dbf1b6808b72f2c4c80b2b81cb9b2  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
-# PRE-UPDATE 9cc3a34cf2b48da1fe3882dcfef89004  ./p13-1218/r258-state-uniform/MANIFEST.md
-bf7dd77003e7781fb279189b5ac959c5  ./p13-1218/r258-state-uniform/MANIFEST.md
-# PRE-UPDATE 8e3e4cc2e8f36f18df859ffb30f5d6a2  ./p13-1218/r258-state-uniform/MD5SUMS
-6b4da30cccf00e8de0eabf1ee7ee0ff2  ./p13-1218/r258-state-uniform/MD5SUMS
+de55cc5a250fb943ec5b9ea29a652ced  ./p13-1218/r258-state-uniform/BRIEF-R260.md
+# PRE-UPDATE 847dbf1b6808b72f2c4c80b2b81cb9b2  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+d2387440c1a965b755df28a6d4105a86  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+# PRE-UPDATE bf7dd77003e7781fb279189b5ac959c5  ./p13-1218/r258-state-uniform/MANIFEST.md
+e65fe8c0ea6dcc516e978952dfb0d1d5  ./p13-1218/r258-state-uniform/MANIFEST.md
+# PRE-UPDATE 6b4da30cccf00e8de0eabf1ee7ee0ff2  ./p13-1218/r258-state-uniform/MD5SUMS
+9cc2ff715fe65ab7004a3468ed403463  ./p13-1218/r258-state-uniform/MD5SUMS
 4febafafccc6e3516adf1e9393c34bcc  ./p13-1218/r258-state-uniform/R258C-COUNTER-READ.md
 6907e7b819b1ff19e005fca64fd0df81  ./p13-1218/r258-state-uniform/R258C-READ.md
 ce996b1762d9dd2eb3d4763ceea47f76  ./p13-1218/r258-state-uniform/RULING-4378.md
@@ -7465,11 +7473,8 @@ c84e931dc332e2b14d6e376e8ec6feb5  ./p13-1218/r258-state-uniform/r258-attempt1/R2
 f568f7333d67e481f51cc85971e8d5d0  ./p13-1218/r258-state-uniform/r258-attempt1/R258B-FIXED-2.json
 fcf43dbda8185b47208e3ee65bc6128e  ./p13-1218/r258-state-uniform/r258-attempt1/R258B-FIXED-2.log
 cda19b6a4668012613f60900919a4648  ./p13-1218/r258-state-uniform/r258-attempt1/RECORD-CORRECTIONS.md
-# PRE-UPDATE eb46688ef10f34c43a75515b42c5132b  ./p13-1218/r258-state-uniform/r258-attempt1/RESULT.md
 abcc64fb0af103a1566c9e2354da9438  ./p13-1218/r258-state-uniform/r258-attempt1/RESULT.md
-# PRE-UPDATE ee7f23d08bd1d6d1d72dce34caf90151  ./p13-1218/r258-state-uniform/r258-attempt1/TERMINAL.md
 87063ea5fe5cf0a67305d901d7970e1d  ./p13-1218/r258-state-uniform/r258-attempt1/TERMINAL.md
-# PRE-UPDATE 6e37f33291f8bb84937216f9f7621119  ./p13-1218/r258-state-uniform/r258-attempt1/analysis-recomputed.json
 20989385b72a4a1a7894dafce430c1b1  ./p13-1218/r258-state-uniform/r258-attempt1/analysis-recomputed.json
 ba7dd987d7657b1ae47c3cb33bc4ed47  ./p13-1218/r258-state-uniform/r258-attempt1/analysis.json
 6bd4b72c8705b45a3a1216e0990e1eb0  ./p13-1218/r258-state-uniform/r258-attempt1/driver-output.log
@@ -7477,24 +7482,89 @@ ba7dd987d7657b1ae47c3cb33bc4ed47  ./p13-1218/r258-state-uniform/r258-attempt1/an
 d2300f11e010f33ad565f3b2bc6e8b12  ./p13-1218/r258-state-uniform/r258-attempt1/opening.log
 131629c25558a5f0f77f7a054e478d16  ./p13-1218/r258-state-uniform/r258-attempt1/run-plan.json
 d019bbbd034cb460f391a5c13dfcffa9  ./p13-1218/r258-state-uniform/r258-attempt1/session.log
-27184dac96b9b934618f17afde563e97  ./p13-1218/r258-state-uniform/r259-rotated-bundle/FILE-COUNT.txt
-65699c1c35571d7f2623a50c33198378  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MANIFEST.md
-58d896a8ea9d07fefb8520d38ef12a7e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MD5SUMS
+# PRE-UPDATE 27184dac96b9b934618f17afde563e97  ./p13-1218/r258-state-uniform/r259-rotated-bundle/FILE-COUNT.txt
+7c3f459d722c3b4d739dcf6718d1910a  ./p13-1218/r258-state-uniform/r259-rotated-bundle/FILE-COUNT.txt
+# PRE-UPDATE 65699c1c35571d7f2623a50c33198378  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MANIFEST.md
+0056cf0b29310dd108581ead9a9a86c2  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MANIFEST.md
+# PRE-UPDATE 58d896a8ea9d07fefb8520d38ef12a7e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MD5SUMS
+df11a604f2f252199cb1725581408b4d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/MD5SUMS
 8c1b49b12bca1f5662d2236dca254e13  ./p13-1218/r258-state-uniform/r259-rotated-bundle/banked-board.json
 4bb24c900b8d52857bd44725d5cff1f0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/line-wrap.json
-d3c7da7b81443cae519fa01fdaed4940  ./p13-1218/r258-state-uniform/r259-rotated-bundle/path-scan.json
+# PRE-UPDATE d3c7da7b81443cae519fa01fdaed4940  ./p13-1218/r258-state-uniform/r259-rotated-bundle/path-scan.json
+b6113282f54e7c321db0cc2a55c9ba9d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/path-scan.json
+9489ccfc34dd565a1c40dbd660af2e12  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/PATH-WITNESS.log
+910d3901168b8fcfeac30481de00a0ff  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-1/phi4-mini-unprofiled.json
+5a2e6efe0ceedd89c4b5d7b79cf0a490  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-1.json
+dbbc54cea07f6957f45c5c83711dd818  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-1.log
+1d3a471390dea6c465e7171ba8fc93d8  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-2/phi4-mini-unprofiled.json
+fbaed7c38f793934a434d69b44c82830  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-2.json
+14a743b231e4c739515c29cf02de7873  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-2.log
+bc9211985466492c1da2664d8495d073  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-3/phi4-mini-unprofiled.json
+f8033cf6bd9a67eb13dc67e2af48dac9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-3.json
+7a8e6376e731d1e389f50c5af552a49f  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-3.log
+88e8f5c8483b1c13b24c0aeb20db6ce2  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-4/phi4-mini-unprofiled.json
+58a16614b95b7fc09e920a201776a77f  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-4.json
+7b94144dac11dc7322efb6c074b85957  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-4.log
+b7056cc842e44c13c01eed69fdf2f85e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-5/phi4-mini-unprofiled.json
+16b0947cd169b81d2d32ef7d884dc9e5  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-5.json
+daa1bdf7d487fdb70bf3ec023299ad9a  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-BASE-5.log
+d4e5bf022fc4403e98ab1405bba922d9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-1/phi4-mini-unprofiled.json
+8972d71520c986334ef6b3c7a59f42b3  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-1.json
+9401901f5b0795da9e6652117e67dad4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-1.log
+ef336bc6de7d56b0446152aeac9bb407  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-2/phi4-mini-unprofiled.json
+2414efc17bd8dce521cf961219d5fe3d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-2.json
+65e43c976693008f52f2dcc873f8b7f6  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-2.log
+3200e53701e20c0ef422785b40e4785c  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-3/phi4-mini-unprofiled.json
+203eeaa54930881afb5766df7e21b05c  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-3.json
+8f2dd4bdbfe43c99200dce7020d34080  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-3.log
+b9c232015dc47ae0cba82d3a79183ee4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-4/phi4-mini-unprofiled.json
+751d8f81fe9814478941205640b05474  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-4.json
+87bdd0e3e25dd929a6c0ec48ff69a3cb  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-4.log
+e0166aefdbd71e0ead54986a247e4ec4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-5/phi4-mini-unprofiled.json
+46f4836ed33a2e3211cf46890cc8ad55  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-5.json
+bcc4fc0cdb837dd52b136e56e7e8de69  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259-MAX-5.log
+2f79478204a2456e7dba6ccfc30f5135  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-BASELINE/phi4-mini-unprofiled.json
+219dce76d03997e3adc280a7c2bf6d6e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-BASELINE.json
+a50ee2e91a047e1345d47703e0b86644  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-BASELINE.log
+bd2213095af1522cd9b3ca50e9a1b999  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-FIXED/phi4-mini-unprofiled.json
+d84ab3632db7c52e4f600563f528cde4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-FIXED.json
+9fd311f35dd3be934a5b536b68617bd9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/R259B-FIXED.log
+eee101a7c3fa9576906b6085748a14cb  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/RESULT.md
+618ff92b71b6165f9cb39b0a4a8297c6  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/RUNTIME-MD5.json
+03bf1e2a7623c315f857b15c4d75867f  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/TERMINAL.md
+d9632d673dc52322c4cf315cd956d43c  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/analysis-recomputed.json
+a8b714455959c48d6b4d2bf31123081d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/analysis.json
+c9b86509f76291704c4aacd3d31c3a74  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/driver-output.log
+b1c4ed915705efcdfc5514324f6279a5  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/dry-run.json
+d2300f11e010f33ad565f3b2bc6e8b12  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/opening.log
+952c3f89ebfc94840a9c0e2bf88d01e4  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/run-plan.json
+08bb82a32405800455d1ca804117c69d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/r259-attempt2/session.log
 b16bbd93ff1c3eca7f273209124a166e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/reference-commit.json
 558e8a1fa5b98842bd78f44a33c18d2e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/run.sh
+8c1b49b12bca1f5662d2236dca254e13  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/banked-board.json
+558e8a1fa5b98842bd78f44a33c18d2e  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/run.sh
+119d293c30f2112b06aaaaf044c19a92  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/answer_check.py
+a000331642195c939c6a850417ff4fb9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/prompt_override_runner.py
+3fc73a9585b9180014b036a7fd8034c8  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r115_probe.py
+f4c07e75585370d0edd1c6abad74f81a  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r242_driver.py
+555fc25380cd88f211ec8fe493357ab7  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r242_prompt_ids.py
+5ed751ee079712859eebadc58fcf11d2  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r259_driver.py
+840370cc0a7d6165541889d1495c6c95  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r259_eval.py
+c75fe55525d97f2653cbc7a4fd60162f  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r259_terminal.py
+3855c36bf5760674c0110ddf1bfefb74  ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r40e_scrub.py
 119d293c30f2112b06aaaaf044c19a92  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/answer_check.py
 a000331642195c939c6a850417ff4fb9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/prompt_override_runner.py
 3fc73a9585b9180014b036a7fd8034c8  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r115_probe.py
 f4c07e75585370d0edd1c6abad74f81a  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r242_driver.py
 555fc25380cd88f211ec8fe493357ab7  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r242_prompt_ids.py
 63e7623e7e213e6e87e3ed90c9ecc312  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_driver.py
-f1f80f2b989bfe1475a8dcda5bad916d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
-383b21985110583d1609ca8ea54fbafc  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_terminal.py
+# PRE-UPDATE f1f80f2b989bfe1475a8dcda5bad916d  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
+7eb22dd7d498441bd5f50903ab1bdac9  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_eval.py
+# PRE-UPDATE 383b21985110583d1609ca8ea54fbafc  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_terminal.py
+9fe060e65c70e18d470aa3b0e525bd0c  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r259_terminal.py
 3855c36bf5760674c0110ddf1bfefb74  ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r40e_scrub.py
-63734f64fb6f5a8a8b256a43b12e10b0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/verification.env
+# PRE-UPDATE 63734f64fb6f5a8a8b256a43b12e10b0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/verification.env
+3d2fccdbf11961f0d0c3108ce33575b0  ./p13-1218/r258-state-uniform/r259-rotated-bundle/verification.env
 09b5250ee220da12ca04961cd835410b  ./p13-1218/r258-state-uniform/reference-commit.json
 119d293c30f2112b06aaaaf044c19a92  ./p13-1218/r258-state-uniform/scripts/answer_check.py
 a42d8270c8a77bd4983ba184495b3ee8  ./p13-1218/r258-state-uniform/scripts/package_r258.py
@@ -7502,10 +7572,16 @@ a000331642195c939c6a850417ff4fb9  ./p13-1218/r258-state-uniform/scripts/prompt_o
 3fc73a9585b9180014b036a7fd8034c8  ./p13-1218/r258-state-uniform/scripts/r115_probe.py
 f4c07e75585370d0edd1c6abad74f81a  ./p13-1218/r258-state-uniform/scripts/r242_driver.py
 555fc25380cd88f211ec8fe493357ab7  ./p13-1218/r258-state-uniform/scripts/r242_prompt_ids.py
-63e7623e7e213e6e87e3ed90c9ecc312  ./p13-1218/r258-state-uniform/scripts/r258_driver.py
-f1f80f2b989bfe1475a8dcda5bad916d  ./p13-1218/r258-state-uniform/scripts/r258_eval.py
-383b21985110583d1609ca8ea54fbafc  ./p13-1218/r258-state-uniform/scripts/r258_terminal.py
+# PRE-UPDATE 63e7623e7e213e6e87e3ed90c9ecc312  ./p13-1218/r258-state-uniform/scripts/r258_driver.py
+66dd7f47381541f6eaf078f7a71d5e7e  ./p13-1218/r258-state-uniform/scripts/r258_driver.py
+# PRE-UPDATE f1f80f2b989bfe1475a8dcda5bad916d  ./p13-1218/r258-state-uniform/scripts/r258_eval.py
+7eb22dd7d498441bd5f50903ab1bdac9  ./p13-1218/r258-state-uniform/scripts/r258_eval.py
+# PRE-UPDATE 383b21985110583d1609ca8ea54fbafc  ./p13-1218/r258-state-uniform/scripts/r258_terminal.py
+9fe060e65c70e18d470aa3b0e525bd0c  ./p13-1218/r258-state-uniform/scripts/r258_terminal.py
+bf952bc9133f56493272dcbbede50da0  ./p13-1218/r258-state-uniform/scripts/r260_eval.py
+07a5e52173408f3cf3c4f09c822b96b3  ./p13-1218/r258-state-uniform/scripts/r260_run.sh
 3855c36bf5760674c0110ddf1bfefb74  ./p13-1218/r258-state-uniform/scripts/r40e_scrub.py
-08b850f0230612e5d3b62f0e444e58af  ./p13-1218/r258-state-uniform/scrub-manifest.json
-# PRE-UPDATE 6a4d4ea172255d0cb21962518ad69775  ./p13-1218/r258-state-uniform/verification.env
-f7576b750327e6c8815ad6b169338b83  ./p13-1218/r258-state-uniform/verification.env
+# PRE-UPDATE 08b850f0230612e5d3b62f0e444e58af  ./p13-1218/r258-state-uniform/scrub-manifest.json
+cc9b777470a9f7c6c343566e984700ce  ./p13-1218/r258-state-uniform/scrub-manifest.json
+# PRE-UPDATE f7576b750327e6c8815ad6b169338b83  ./p13-1218/r258-state-uniform/verification.env
+b3e1e192c77f336009f198a445fd2fc1  ./p13-1218/r258-state-uniform/verification.env
