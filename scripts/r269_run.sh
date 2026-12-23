@@ -165,7 +165,7 @@ while IFS=: read -r pid release; do
         cp "$OUT/$pid/phi4-mini-$arm.json" "$OUT/$pid.json"
     fi
     echo "R269-PROCESS-DONE pid=$pid rc=$face_rc" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
-    grep -a '^R269-' "$OUT/$pid.log" >> "$SESSION_RAW" || true
+    grep -a '^R269-' "$OUT/$pid.log" | grep -v -E '^R269-(HOST|DEVICE|DEVICE-CHECKSUM|EXECUTED|HOLDER-SNAPSHOT)' >> "$SESSION_RAW" || true
     post_process_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')
     echo "R269-PROCESS-POSTWHEEL pid=$pid path=$SHIPPING_SO wheel_md5=$post_process_wheel expected=$EXPECTED_SO" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
     if [ "$post_process_wheel" != "$EXPECTED_SO" ] || [ "$face_rc" -ne 0 ]; then
