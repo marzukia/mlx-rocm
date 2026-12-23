@@ -1,10 +1,8 @@
-# cope-1223aa audit card
-
 VERDICT: WEAK
 
 The HOLD direction follows. The audit is not HELD because several load-bearing assertions need correction or a stronger label.
 
-Audit basis: read-only inspection of marzukia/mlx-rocm candidate/r242-repeat-control at afb41adea231d8f0dfaeb97f55d23e813b607bd2, verified on GitHub and the fleet mirror. Cloudy's amendment names ancestor 5a7e86e642a03bbb7e856bb7d79e2ef61d9a6518; the current tip is newer. No GPU run, build, model load, anchor change, vLLM touch, push, or PR was made.
+Audit basis: read-only inspection of marzukia/mlx-rocm candidate/r242-repeat-control at 610b71020aa17ae09bb3969d31fe2d8dbfbc894d, verified on GitHub and the fleet mirror. Cloudy's amendment names ancestor 5a7e86e642a03bbb7e856bb7d79e2ef61d9a6518; the current tip is newer. No GPU run, build, model load, anchor change, or vLLM touch was made. This amendment is a content commit on candidate/r242-repeat-control.
 
 Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.1 tok/s. Parity wall = 978 / 9609.1 * 1000 = 101.778522 ms. Percent = (978 / wall_seconds) / 9609.1 * 100. The 80 per cent line is 127.2232 ms.
 
@@ -17,10 +15,10 @@ Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.
 - Source: evidence/p13-1218/r252-env-state-control/attempt1/E1.json, E2.json, E3.json and E1b.json, fields rc, identity.status, death_list and library_md5.
 - Finding: all four arms have rc=0, identity.status=MATCH and death_list=[]. E1, E2 and E1b use wheel 637ff91e27b1ed966bec41335bd6e674; E3 uses 2c9dfd4e5611b5defd39e3d745d4c95d.
 
-### A2 - Bank integrity: PARTLY, WITH A CURRENT-TIP FAILURE
+### A2 - Bank integrity: PARTLY, WITH A HISTORICAL FAILURE NOW REPAIRED
 
 - Source: an independent archive of a5eff694, the current MD5SUMS files, path-scan.json and line-wrap.json.
-- Finding: at a5eff694 the R252 bank has 38 OK, 0 FAILED, 46 files and wrap rc=0. At current afb41ade it has 38 OK, 1 FAILED and 47 files; RULING-4369.md is the mismatch after c48e75d changed it without refreshing the checksum. The current R253 bank has 57 OK, 0 FAILED, 65 files and wrap rc=0. Independent scanning of the R252 and R253 banks returned zero identifier hits.
+- Finding: at a5eff694 the R252 bank has 38 OK, 0 FAILED, 46 files and wrap rc=0. At afb41ade it had 38 OK, 1 FAILED and 47 files because c48e75d changed RULING-4369.md without refreshing the checksum. At current 610b7102 the refreshed manifest has 39 OK, 0 FAILED and 47 files. The current R253 bank has 57 OK, 0 FAILED, 65 files and wrap rc=0. Independent scanning of the R252 and R253 banks returned zero identifier hits.
 
 ### A3 - Medians and standard errors: YES
 
@@ -67,10 +65,11 @@ Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.
 - Source: the measured candidate arms above, R253's control-only design, and the current R254 still-unnamed list.
 - Finding: HOLD is the conservative and supported call. Both measured candidate central estimates remain above 127.2232 ms. The projections are derived, R253 ran no candidate arm, and the candidate's own ramp and between-process spread remain unmeasured. The evidence does not support shipping a measured pass.
 
-### A12 - Pooled leg-1 fit: ARITHMETIC YES; LABEL SUPPORTED-ONE-ARM
+### A12 - Pooled leg-1 fit and STEP shape: ARITHMETIC YES; LABEL SUPPORTED-ONE-ARM / STEP
 
 - Source: r253-drift-structure/attempt1/leg1-wall-arrays.json.
 - Finding: L1A slope = +0.305767 ms/rep, SE 0.082435, t = 3.709195; L1B = +0.153420, SE 0.085888, t = 1.786282. A common-intercept OLS fit over all 54 steady repetitions gives +0.229594, SE 0.059338, t = 3.869250. Only L1A meets the pre-registered |t| >= 3 test. L1A's half-median difference is 2.973108 ms, below 3 ms, so Cloudy's phrase both tests is also wrong even though the disjunctive read fires. Two process arms are not 54 independent process replicates. Use SUPPORTED-ONE-ARM, not CONFIRMED.
+- STEP amendment: recomputing from r253_repetitions shows the first steady repetition is faster than the median of later steady repetitions in 10 of 10 arms; first-minus-later-median ranges from -12.101599 to -5.346260 ms. Excluding rep 1 leaves only L1A with |t| >= 3 (t = 3.043106); L1B has t = 0.952057 and all eight L2 arms are below 3. The dominant shape is STEP with residual within-arm drift UNRESOLVED, not a confirmed linear ramp.
 
 ### A13 - Leg-2 statistics and resolution: STATISTICS YES; CONCLUSION STRONGER THAN THE DATA
 
@@ -89,8 +88,8 @@ Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.
 
 ## Copes found
 
-- Stale target: the amendment names 5a7e86e while GitHub and the mirror are at afb41ade.
-- Stale checksum: the current R252 bank fails one MD5 entry after the RULING-4369 edit.
+- Stale target: the amendment names 5a7e86e while GitHub and the mirror are at 610b7102.
+- Historical stale checksum: the R252 bank failed one MD5 entry after the RULING-4369 edit; 610b7102 refreshed the digest and the current bank passes.
 - Session mislabel: RULING-4369 calls E1 and E1b different sessions; the bank records one R252 session.
 - Overstrong labels: environment invariance, confirmed drift, CONFIRMED position dependence and stability asymmetry exceed the evidence.
 - Arithmetic and test-label errors: A9's rate and percentage, and A12's claim that both L1A tests fire.
@@ -98,7 +97,7 @@ Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.
 
 ## Refuted by example
 
-- Current R254 STEP 2 refutes a packed-read-only explanation: it records the same qmm blob at control and candidate heads and identifies the attention-kernel difference instead.
+- RULING-4371 and R254 STEP 2 refute a packed-read-only explanation: they record the same qmm blob at control and candidate heads and identify the flash_attention_wmma.hip Q-in-registers diff instead.
 - R253 L2-4 refutes the unscoped claim that no control median today is inside the publishing band.
 - R251's candidate process span of 1.008059 ms refutes treating the 0.184147 ms cross-session agreement as proof of stability.
 
@@ -107,15 +106,15 @@ Denominator: the excluded frozen Phi-4-mini anchor supplies 978 tokens at 9,609.
 - No in-session candidate redirect ON/OFF pair.
 - No candidate 27-repetition ramp and no candidate series of at least four spaced processes.
 - No position-matched candidate/control pairs at matched repetition positions.
-- No clean R252 checksum manifest at the current tip.
+- Future banked-file edits must refresh the manifest in the same commit.
 
 ## Cheapest next test
 
-- Run Cloudy's ordered R255 in-session, alternating, position-matched candidate/control design, including the 27-repetition arms and at least four spaced candidate processes. Cloudy prices this at 7-9 minutes of card; this audit ran no new arm. If the candidate clears 127.2232 ms by more than three SE and the paired differences and ramps remain stable, the HOLD can be re-evaluated. If the candidate ramp or between-process spread exceeds the gap, HOLD remains and no projection may be promoted to a pass.
+- Run Cloudy's ordered R255 in-session, alternating, position-matched candidate/control design, including the 27-repetition arms, at least four spaced candidate processes, the residency discriminator, the forced-scratch-mode test and an in-session redirect ON/OFF pair. RULING-4371 prices 15 processes at 130-170 seconds of card with a 300 second hard stop and one attempt; this audit ran no new arm. If the candidate clears 127.2232 ms by more than three SE and the paired differences and step shape remain stable, the HOLD can be re-evaluated. If the candidate step or between-process spread exceeds the gap, HOLD remains and no projection may be promoted to a pass.
 
 ## Check lines
 
-- Format and lint: pre-commit run --all-files at afb41ade returned rc=1. clang-format, black and isort modified files; cmake-format passed. The scratch clone was restored, so no formatting change is retained from this audit.
+- Format and lint: pre-commit run --all-files at 610b7102 returned rc=1. clang-format, black and isort modified files; cmake-format passed. The scratch clone was restored, so no formatting change is retained from this audit.
 - Line wrap: the R252 and R253 banks return rc=0. The card Markdown and HTML return rc=0.
 - Identifier scan: the R252 and R253 banks return zero hits. The card returns zero hits.
-- Worktree: clean. No push, PR, build, GPU run or anchor change.
+- Worktree: clean after the content commit. No PR, build, GPU run or anchor change.
