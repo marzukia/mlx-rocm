@@ -1,0 +1,32 @@
+# READING-LEG BOARD attempt2 run manifest
+# Tracked-copy digests:
+480e6f1499c7ca1b9f6e6f6bdb302caf  dry-run.log
+ec469c65a0095c94d7ea50edeed4ead7  executed.log
+83ed27d9af97f91ae48561b4b9b7149e  finalize.log
+a3afe37e0215c4b0736df605928a3f50  gemma-4-e4b.json
+2b2ab594e0af1e50921d60d7323832b3  gemma-4-e4b.log
+16badc18c506e5d3a77c894d6cf60dc6  llama31-8b.json
+061ce3edb0a6eb25f40ff346250cec2a  llama31-8b.log
+e2061691512ff849d4a15dea430230a7  llama32-3b.json
+54379216a7f236bb4ca8a206b22adf78  llama32-3b.log
+9997b24f455af671006f8a62a9411ccf  mistral-7b.json
+077c744c581b26f69c082d0e5b749a92  mistral-7b.log
+be36a41b9f13ac54e4d07453c30417c0  nemotron-e4b.json
+307a329395daf39f2d4eac61c1f02f4d  nemotron-e4b.log
+92db2d2e1b2ebce54653902cbefa8792  phi4-mini.json
+1545a78422808a461ea4fd1c41e6cc45  phi4-mini.log
+03cf3e52c3fd51a25ce34c020bee8440  qwen35-4b.json
+d5285d11b22315b5ce285ca9bf50c86d  qwen35-4b.log
+b5ae89a12031c29a7c54523d6ee30344  session.log
+7da9bf93aa5ecfc270929149336367d4  terminal.md
+# Provenance (hashes only):
+tool_md5=9b371a8ca64586f119482ec79b8ee90f
+finalize_md5=c2bd9f850f2b2c4189cf3b4cc7631c7f
+runner_md5=388d9e7c01679c26268bb454c6d19fd4
+wheel_so_md5=7f741814096164ab1883328c11882965
+generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7
+cache_py_md5=b42ec192015b9ec61f8645eed49922f7
+prompt_md5=ebcf931fa66a1a86b4c1e444d4fd968c
+run_rc=1
+active_card_elapsed_s=40
+patch_remains_installed=true
