@@ -1,0 +1,17 @@
+# R230 Candidate A result
+
+STATUS=COMPLETE; BOARD_ACTION=GRADED_SEVEN_FACE_RERUN; WALL_STATUS=COMPLETE; BUILD_RC=0; PRESENCE=PASS; IDENTITY=PASS; OUTPUT_MOVE=NONE; ATTENTION_CLASS=NOT_RUN; GRADED_SEVEN_FACE_RERUN=NOT_RUN; GRADED_PERCENTAGE=NOT_RUN; ANCHOR_PERCENT=NOT_RUN; PR14=OPEN_ff7bb258_UNCHANGED; DECODE=FROZEN; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+BUILD_ELAPSED_S=178; ATTEMPT1_GATE_ELAPSED_S=4.61668989690952; ATTEMPT2_CARD_ELAPSED_S=45.71182885300368; CARD_HARD_STOP_S=120; ONE_CORRECTION_ROUND_USED=true; THIRD_RUN=NONE.
+CANDIDATE_WHEEL_MD5=2c9dfd4e5611b5defd39e3d745d4c95d; BUILD_SOURCE_HEAD=25fb6c5091e9fed0d2beae8a1b774bba15e55cca; PROBE_REPO_HEAD=17b7e4953e37187595d783d51704f4fb879998e1; CONTROL_WHEEL_MD5=637ff91e27b1ed966bec41335bd6e674; CONTROL_SOURCE_HEAD=ff7bb2589018cc079e375d65d5d44e89dc19fffc.
+PRESENCE=candidate printed dynamic_smem=19712, local_shared_bytes=19712, q_in_reg=1, block_size=128, declared_bound=256, mask_bytes=2304, occupancy_gain=0; the share is below the 32768 B ceiling. The corrected probe printed flag value 1 in every attempt-2 run. Attempt 1 preserved the original probe's missing-flag presence failure; no wall round ran in that attempt.
+IDENTITY=the presence screen and all eight wall arms returned rc=0, valid=true, complete=true, the expected eight token ids, stream adc48af7fc0a03dc, and logits db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4. Candidate reconciliation and identity passed.
+ROUND_1=control median 155.46408807858825 ms/pass; candidate median 143.87763757258654; paired saving 11.586450506001711 ms/pass.
+ROUND_2=control median 155.24913102854043; candidate median 143.62753345631063; paired saving 11.621597572229803 ms/pass.
+ROUND_3=control median 154.72040546592325; candidate median 144.00766347534955; paired saving 10.712741990573704 ms/pass.
+ROUND_4=control median 152.22800557967275; candidate median 147.81663555186242; paired saving 4.411370027810335 ms/pass.
+AGGREGATE=median paired saving 11.149596248287708 ms/pass; round-to-round spread=max-min=7.2102275444194674 ms; control median 154.98476824723184 ms/pass; candidate median 143.94265052396804 ms/pass. METHOD=median of four rotated per-round control-minus-candidate differences, instrument OFF, five reps per arm; denominator HARNESS_POPULATION_NOT_GRADED_BOARD.
+MEMORY=all eight wall arms printed five per-repetition records. effective_cap=6272581632 bytes; card_total=17095983104 bytes; cache_peak=6272581632 bytes; evictions=0 for every printed rep; resident_bytes=6272581632 bytes. Wall-arm non_cache_active_bytes ranged from 6596246408 to 6774427064 bytes. No incomplete arm median was accepted.
+BAR=median saving 11.149596248287708 ms/pass is at or above 6.6 ms/pass, so the ordered action is GRADED_SEVEN_FACE_RERUN. The board re-run itself has not run; no percentage against the 80 per cent line and no anchor percentage is claimed. ATTENTION_CLASS remains NOT_RUN and class attribution remains DECLARED UNAVAILABLE; the accepted zero-card rocprofv3 note is included.
+NEXT=GRADED_SEVEN_FACE_RERUN; no fifth wall round was run without a ruling.
+LEDGER=R229 cost 19.874 s and no build; evening card clock before R230 1007.225 s = 16 min 47 s. R230 build 178 s and correction-run card 45.71182885300368 s.
+RAW_EVIDENCE=attempt1/analysis.json and its presence artifacts; attempt2/analysis.json, nine logs, and nine per-run result JSON files; build-evidence/build.log, build-driver-output.txt, r230-session.env, and symbol-scan.txt. Tracked copies are scrubbed; raw originals remain on the host.

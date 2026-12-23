@@ -1,0 +1,92 @@
+{
+  "anchor": "UNCHANGED",
+  "attention_class": {
+    "reason": "unprofiled; class attribution suspended per RULING 4341",
+    "status": "NOT_RUN"
+  },
+  "board_action": "NOT_RUN",
+  "card_limit_s": 120.0,
+  "class_attribution": "SUSPENDED",
+  "decode": "FROZEN",
+  "denominator_label": "HARNESS_POPULATION_NOT_GRADED_BOARD",
+  "elapsed_s": 4.61668989690952,
+  "error": "PRESENCE {\"block_size_128\": true, \"declared_bound_256\": true, \"flag_actual_1\": false, \"local_share_19712\": true, \"occupancy_gain_0\": true, \"q_in_reg_1\": true, \"share_at_or_below_32768\": true}",
+  "graded_percentage": "NOT_RUN",
+  "median_paired_saving_ms_per_pass": "NOT_RUN",
+  "next": "RULING_REQUIRED",
+  "paired_wall_saving_ms_per_pass": "NOT_RUN",
+  "pr": "UNCHANGED",
+  "round_savings_ms": "NOT_RUN",
+  "round_spread_ms": "NOT_RUN",
+  "rounds": [],
+  "runs": [
+    {
+      "arm": "candidate",
+      "attention_class": {
+        "reason": "unprofiled",
+        "status": "NOT_RUN"
+      },
+      "candidate": 1,
+      "complete": true,
+      "complete_arm": true,
+      "dequant_route": true,
+      "elapsed_s": 4.22404450410977,
+      "flag_lines": [],
+      "flag_value_actual": "ABSENT",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "label": "presence-reconcile",
+      "layout_lines": [
+        "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0"
+      ],
+      "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": "NOT_RUN",
+      "memory": {
+        "all_reps_present": true,
+        "cap_stated": true,
+        "card_total_bytes": 17095983104,
+        "effective_cap_bytes": 6272581632,
+        "expected_reps": 1,
+        "memory_fields_present": true,
+        "per_rep": [
+          {
+            "active_after_bytes": null,
+            "allocator_cache_after_bytes": null,
+            "cache_peak": 6272581632,
+            "card_total_bytes": 17095983104,
+            "effective_cap": 6272581632,
+            "error": null,
+            "evictions": 0,
+            "non_cache_active_bytes": 6626182168,
+            "rep": 0,
+            "resident_bytes": 6272581632,
+            "wall_ms": 771.28312503919
+          }
+        ],
+        "reps_printed": 1
+      },
+      "rc": 0,
+      "result_sha256": "a1bbc40386d2c7c9becb2f7036939a01983ab781cbe505edb3d074a4d3386256",
+      "round": null,
+      "run_form": "identity_run_gen_tokens_1",
+      "source_head": "25fb6c5091e9fed0d2beae8a1b774bba15e55cca",
+      "stream_sha": "adc48af7fc0a03dc",
+      "trace_files": [],
+      "valid": true,
+      "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+    }
+  ],
+  "speed_claim": "NONE",
+  "status": "GATE_FAIL",
+  "vllm": "UNTOUCHED",
+  "wall_status": "NOT_RUN"
+}

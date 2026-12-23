@@ -1,0 +1,11 @@
+R230_BASE_CLAUSE
+ mlx/backend/rocm/flash_attention_wmma.hip | 69 +++++++++++++++++++------------
+ 1 file changed, 42 insertions(+), 27 deletions(-)
+R230-BUILD-DONE start=2026-12-23T04:48:15Z done=2026-12-23T04:51:13Z elapsed_s=178 build_rc=0 config_gate=PASS symbol_gate=PASS import_gate=PASS wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d core_md5=446b2524e095173b0aa5e4412bebf499
+UNRESOLVED_SYMBOL_SCAN file=/var/tmp/r230-lane/python/mlx/lib/libmlx.so
+UNRESOLVED_SYMBOL_SCAN file=/var/tmp/r230-lane/python/mlx/core.cpython-314-x86_64-linux-gnu.so
+                 U mlx::core::broadcast_to(mlx::core::array const&, mlx::core::SmallVector<int, 10ul, std::allocator<int> > const&, std::variant<std::monostate, mlx::core::Stream, mlx::core::ThreadLocalStream, mlx::core::Device, mlx::core::Device::DeviceType>)
+                 U mlx::core::broadcast_arrays(std::vector<mlx::core::array, std::allocator<mlx::core::array> > const&, std::variant<std::monostate, mlx::core::Stream, mlx::core::ThreadLocalStream, mlx::core::Device, mlx::core::Device::DeviceType>)
+                 U mlx::core::broadcast_shapes(mlx::core::SmallVector<int, 10ul, std::allocator<int> > const&, mlx::core::SmallVector<int, 10ul, std::allocator<int> > const&)
+Secondary CUID not available: AMDCUID support not enabled.
+IMPORT_GATE=PASS

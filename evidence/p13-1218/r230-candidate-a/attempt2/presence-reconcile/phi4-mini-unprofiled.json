@@ -1,0 +1,184 @@
+{
+  "arm": "candidate",
+  "attention_class": {
+    "reason": "unprofiled",
+    "status": "NOT_RUN"
+  },
+  "binary_source": "R230_presence-reconcile",
+  "candidate": 1,
+  "card_total_bytes": 17095983104,
+  "complete": true,
+  "complete_arm": true,
+  "counter_layout_valid": true,
+  "counter_offsets": {
+    "cache_peak": 131644048,
+    "cap": 131644056,
+    "effective_cap": 131644432,
+    "evictions": 131644008,
+    "hits": 131643960,
+    "inserts": 131643984,
+    "residency_headroom_target": 131644080,
+    "resident_bytes": 131644072,
+    "resident_entries": 131644064,
+    "scratch_bytes_peak": 131644104,
+    "scratch_pool_bytes": 131644088,
+    "scratch_uses": 131644096
+  },
+  "dequant_route": true,
+  "driver_rc": 0,
+  "elapsed_s": 4.42580501595512,
+  "face": "phi4-mini",
+  "flag_lines": [
+    "R70-FLAG {\"flag\": \"MLX_ROCM_LAYOUT_FUSED_STAGING\", \"value\": \"1\"}"
+  ],
+  "flag_value_actual": "1",
+  "generated_token_ids": [
+    976,
+    88835,
+    540,
+    52186,
+    382,
+    261,
+    9800,
+    3675
+  ],
+  "job_form": "identity_run_gen_tokens_1",
+  "label": "presence-reconcile",
+  "layout_lines": [
+    "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0"
+  ],
+  "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+  "median_ms": "NOT_RUN",
+  "memory": {
+    "all_reps_present": true,
+    "cap_stated": true,
+    "card_total_bytes": 17095983104,
+    "effective_cap_bytes": 6272581632,
+    "expected_reps": 1,
+    "memory_fields_present": true,
+    "per_rep": [
+      {
+        "active_after_bytes": null,
+        "allocator_cache_after_bytes": null,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "non_cache_active_bytes": 6624318552,
+        "rep": 0,
+        "resident_bytes": 6272581632,
+        "wall_ms": 762.0249970350415
+      }
+    ],
+    "reps_printed": 1
+  },
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "output_gate": {
+    "count": 8,
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "identity_1token": {
+      "generated_token_ids": [
+        976
+      ],
+      "stream_sha": "3cb65cad26f0a517"
+    },
+    "identity_8token": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "last_logits_shape": [
+        1,
+        200064
+      ],
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "stream_sha": "adc48af7fc0a03dc"
+    },
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "packed_container_file_bytes": 4076012395,
+  "packed_model_file_bytes": 4075960320,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "prompt_tokens": 978,
+  "rc": 0,
+  "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "reps": [
+    {
+      "active_after_bytes": 12901203064,
+      "active_before_bytes": 4076150792,
+      "allocator_cache_after_bytes": 56879792,
+      "cache_peak": 6272581632,
+      "cap": 3107979264,
+      "card_total_bytes": 17095983104,
+      "cold": true,
+      "effective_cap": 6272581632,
+      "end_ns": 1723202213457972,
+      "evictions": 0,
+      "generated_token_ids": [
+        976
+      ],
+      "hits": 0,
+      "inserts": 125,
+      "non_cache_active_bytes": 6624318552,
+      "packed_model_file_bytes": 4075960320,
+      "peak_after_bytes": 14188245336,
+      "rep": 0,
+      "residency_headroom_bytes": 0,
+      "residency_headroom_target": 0,
+      "resident_bytes": 6272581632,
+      "resident_entries": 125,
+      "scratch_bytes_peak": 0,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "start_ns": 1723201451434648,
+      "stream_sha": "3cb65cad26f0a517",
+      "wall_ms": 762.0249970350415
+    }
+  ],
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "result_sha256": "9b1aa38892d000d9a5b3fcb0ccadac9c6ccee2e8474d83526ea337289fa772a4",
+  "round": null,
+  "run_form": "identity_run_gen_tokens_1",
+  "scope": {
+    "answer_key_change": "NONE",
+    "engine_change": "NONE",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "source_head": "25fb6c5091e9fed0d2beae8a1b774bba15e55cca",
+  "steady": {
+    "median_ms": "NOT_RUN",
+    "n": 0,
+    "spread_ms": "NOT_RUN",
+    "walls_ms": "NOT_RUN"
+  },
+  "stream_bank_match": true,
+  "stream_sha": "adc48af7fc0a03dc",
+  "stream_stable": true,
+  "trace_files": [],
+  "valid": true,
+  "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "wheel_so_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+}
