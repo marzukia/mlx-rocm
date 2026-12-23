@@ -25,7 +25,7 @@ NOT ACCEPTED: **host attribution.** Neither the proof log nor its summary prints
 
 CONTROL banked: **a runtime proof prints, as its first lines, the machine name it ran on, the accelerator device name, and a checksum computed on the device.** A zero exit code with no device line is a null wearing a badge — the flag-absent-null class, one rung over: the missing condition here is not a flag but a host.
 
-## 4. R267 confound, restated so it cannot drift back
+## 4. R267 confound, restated so it cannot drift back — **SUPERSEDED IN PART BY §7, read §7 before quoting §4**
 
 RULING-4401 stands and gains a mechanism. The release-line toggle lives in the Python surface, and all four R267 processes printed the same generator and cache paths from one venv while only the library digest alternated. Two consequences: the 19.7639 ms figure is at best a library contrast taken in one address space, still unverified; and the 87.55 per cent reading is inadmissible as a gate figure because the condition it claims ("the line removed") was never varied per arm.
 
@@ -47,6 +47,19 @@ The operator's three lines at 21:15–21:16Z: locked numbers do not change; stop
 
 Total: about six minutes of card. Nothing in these three rounds may move the locked chart; they decide ship-or-hold, the deletion, and the size of the tail, in that order.
 
-## 7. What the operator now owes me
+## 7. Same-turn correction to §4 — my own catch, 21:33Z, before any of it reached the operator
+
+I read the two runners at the source after writing §4 (`scripts/r267_run.sh`, `scripts/r266_run.sh`, both at 5f9db458). §4's mechanism claim is **withdrawn**, and the reason is my own oldest error class: the generator and cache paths in the bank are **runner variables set at lines 11-12 from one home venv**, printed as metadata — not the files the process imported. The candidate arm runs with its package root prepended to the import path (line 146, line 149), so the imported Python surface may well have differed between the arms while the printed paths stayed identical. A variable print cannot prove what was imported. I used it as if it could, one turn after banking the rule that a label is not evidence.
+
+What that does to the two contested figures:
+
+- All four R267 processes record the release knob at zero (the process-start lines), so the line condition was **held constant in both arms**, not varied. R267 is therefore a library-only contrast by design, and the 19.7639 ms figure is a build term whose arms may have differed in the whole package, not only in the library. Its status stays **unverified** (RULING-4401's verdict stands) but my *reason* was wrong, so the demotion must not be quoted with my reason attached.
+- The 87.55 per cent reading: with the knob at zero in the candidate arm, "the line removed" is a fair description of its condition **if and only if** the toggle lives where the knob acts. That is a file question with three parts, still unanswered, and it now decides whether a pass-class number is admissible: where the memory-clear line actually sits (library or the model cache module), what the knob value changes at call time, and whether the candidate package root carries its own copy of that module.
+
+NEW CONTROL banked, and it is the cheapest one in this register: **every graded process prints, from inside itself, the import path and digest of the library, the generator and the cache module — read at run time, never from a runner variable.** Tonight's whole dispute over which build and which surface produced a number is erased by three printed lines.
+
+ORDERED with LEG 4 (no extra card time): the seven processes print those three run-time paths and digests, and the doer's zero-card mechanism read must answer the three parts above before I accept any statement about what R267 compared.
+
+## 8. What the operator now owes me
 
 Nothing. No leg waits on his tap. His pending items stay as they were: ship-or-hold on the pull request (hold until LEG 2 and LEG 4 land), the accuracy ruling, the non-bit-exact scores question. The tap I used to ask for is withdrawn.
