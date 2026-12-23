@@ -1,0 +1,3 @@
+# R239 build and instrument provenance
+
+BASE_BRANCH=candidate/r238-price-confirm; BASE_TIP=3f74c535155a83b66cca4ab48074255bec88c3d9; RECORD_TIP=90252a8b187e0f8d4ad342c11d951037ba52009a; BUILD=REUSED; REBUILD=NONE; CANDIDATE_WHEEL_MD5=2c9dfd4e5611b5defd39e3d745d4c95d; CANDIDATE_BUILD_SOURCE=25fb6c5091e9fed0d2beae8a1b774bba15e55cca; CANDIDATE_PROBE_HEAD=17b7e4953e37187595d783d51704f4fb879998e1. R239 derives its driver and probe from the R238 instrument and changes evidence only. The card-box run must use the driver by repository path on the R239 branch, not a copied /tmp driver. Product delta is empty; PR #14 remains at ff7bb258.
