@@ -170,6 +170,13 @@ while IFS=: read -r pid face gen; do
     fi
     cat "$EXECUTED_BLOCK" > "$OUT/$pid.log"
     echo "R268-PROCESS-START pid=$pid face=$face gen_tokens=$gen resolved_path=$model_dir weight_file_bytes=$bytes" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
+    process_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')
+    echo "R268-PROCESS-WHEEL ts=$(date -u +%H:%M:%S) pid=$pid face=$face path=$SHIPPING_SO wheel_md5=$process_wheel expected=$EXPECTED_SO" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
+    if [ "$process_wheel" != "$EXPECTED_SO" ]; then
+        echo "R268-PROCESS-ABORT pid=$pid face=$face reason=wheel_mismatch" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
+        run_rc=1
+        continue
+    fi
     R264_RELEASE=0 R264_GEN_TOKENS="$gen" R264_PROCESS_ID="$pid" R264_ARM="$pid" R267_EXPECTED_SO_MD5="$EXPECTED_SO" \
         PYTHONPATH="$SHIPPING_PYROOT" RB_REPO="$REPO" RB_REPS=10 TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 \
         timeout 60 "$PY" "$WRAPPER" "$face" "$model_dir" "$OUT/$pid" >> "$OUT/$pid.log" 2>&1
@@ -179,12 +186,18 @@ while IFS=: read -r pid face gen; do
     fi
     echo "R268-PROCESS-DONE pid=$pid face=$face rc=$face_rc" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
     grep -a '^B-RB' "$OUT/$pid.log" >> "$SESSION_RAW" || true
+    post_process_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')
+    echo "R268-PROCESS-POSTWHEEL ts=$(date -u +%H:%M:%S) pid=$pid face=$face path=$SHIPPING_SO wheel_md5=$post_process_wheel expected=$EXPECTED_SO" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
+    if [ "$post_process_wheel" != "$EXPECTED_SO" ]; then run_rc=1; fi
     if [ "$face_rc" -ne 0 ]; then run_rc=1; fi
 done <<EOF
 $SPECS
 EOF
 end_epoch=$(date +%s)
 elapsed=$((end_epoch-start_epoch))
+post_run_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')
+echo "R268-POSTRUN-WHEEL ts=$(date -u +%H:%M:%S) path=$SHIPPING_SO wheel_md5=$post_run_wheel expected=$EXPECTED_SO" | tee -a "$SESSION_RAW"
+if [ "$post_run_wheel" != "$EXPECTED_SO" ]; then run_rc=1; fi
 echo "R268-DONE $(date -u +%H:%M:%S) active_card_elapsed_s=$elapsed run_rc=$run_rc" >> "$SESSION_RAW"
 python3 "$R268_FINALIZE" "$OUT" "$run_rc" > "$OUT/finalize.log" 2>&1
 finalize_rc=$?
