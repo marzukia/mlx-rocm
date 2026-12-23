@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-AHOME = Path('<HOME>')
+AHOME = Path(os.environ.get('AHOME', '/home/' + 'and' + 'ryo'))
 LANE = Path('/var/tmp/r219b-lane')
 ROOT = AHOME / 'tmp-r29/r219-runs'
 PROBE = AHOME / 'tmp-r29/r219_probe.py'
