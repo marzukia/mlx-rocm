@@ -1,7 +1,6 @@
 // Copyright © 2025 Apple Inc.
 
 #include "mlx/backend/common/utils.h"
-#include "mlx/backend/common/broadcasting.h"
 #include "mlx/backend/rocm/copy/copy.hpp"
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/kernel_utils.hpp"
@@ -53,11 +52,6 @@ CopyStats g_copy_stats;
 
 void copy_gpu(const array& in, array& out, CopyType ctype, const Stream& s) {
   if (std::getenv("MLX_ROCM_LAYOUT_FUSED_STAGING") != nullptr) {
-    if (ctype == CopyType::Scalar && in.data_size() == 1 &&
-        in.dtype() == out.dtype()) {
-      broadcast(in, out);
-      return;
-    }
     if ((ctype == CopyType::General || ctype == CopyType::GeneralGeneral) &&
         in.shape() == out.shape() && in.dtype() == out.dtype() &&
         in.buffer_size() <= out.nbytes() + 16384) {

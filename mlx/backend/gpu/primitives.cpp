@@ -11,7 +11,6 @@
 #endif
 
 #include <cassert>
-#include <cstdlib>
 
 #if defined(MLX_USE_CUDA)
 #define MLX_PROFILER_RANGE(message) nvtx3::scoped_range r(message)
@@ -151,10 +150,11 @@ void DynamicSliceUpdate::eval_gpu(
   // fully-materialized buffer the in-place donation is the intended semantics,
   // so force it while a graph is being captured.
   auto s = stream();
-  bool layout_fused = std::getenv("MLX_ROCM_LAYOUT_FUSED_STAGING") != nullptr;
-  bool can_donate = in.data_shared_ptr() != nullptr && in.flags().contiguous &&
-      in.data_size() == in.size() &&
-      (in.data_shared_ptr().use_count() == 1 || layout_fused
+  // Layout safety proof: the staging flag cannot waive ownership or layout.
+  // Graph capture remains the original, separate ownership exception.
+  bool layout_safe = in.flags().contiguous && in.data_size() == in.size();
+  bool can_donate = in.data_shared_ptr() != nullptr && layout_safe &&
+      (in.data_shared_ptr().use_count() == 1
 #if defined(MLX_USE_ROCM)
        || mlx::core::rocm::graph_active()
 #endif
