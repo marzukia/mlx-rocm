@@ -22,7 +22,7 @@ CONTROL_REPO = Path(os.environ.get("R237_CONTROL_REPO", str(AHOME / "r72-pr-cont
 CANDIDATE_PYROOT = Path(os.environ.get("R237_CANDIDATE_PYROOT", str(REPO / "python")))
 CONTROL_PYROOT = Path(os.environ.get("R237_CONTROL_PYROOT", str(AHOME / "r72-pr-target-20261221")))
 PY = AHOME / ".venvs/mlx-rocm-p13/bin/python"
-PROBE = Path(os.environ.get("R237_PROBE", str(REPO / "evidence/p13-1218/r87-attempt1/r70_probe.py")))
+PROBE = Path(os.environ.get("R237_PROBE", str(SCRIPT_DIR / "r237_probe.py")))
 WRAPPER = Path(os.environ.get("R237_WRAPPER", str(SCRIPT_DIR / "prompt_override_runner.py")))
 BANKED_FILE = Path(os.environ.get("R237_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json")))
 CANDIDATE_WHEEL = "2c9dfd4e5611b5defd39e3d745d4c95d"
@@ -136,7 +136,7 @@ def base_env(config, face, label, reps):
         "R70_REQUIRE_RESIDENCY": "0", "MLX_ROCM_QMM_PATH_TRACE": "1",
         "MLX_ROCM_LAYOUT_FUSED_STAGING": "1", "R40R_PROBE_PATH": str(PROBE), "R237_LABEL": label,
         "MLX_ROCM_DEQUANT_F32_PIN_DEBUG": "1",
-        "MLX_ROCM_DEQUANT_F32_PIN": "0" if "pin-off" in label else "1",
+        "MLX_ROCM_DEQUANT_F32_PIN": "0" if "pin-off" in label else "default",
     })
     if face in PROMPT_OVERRIDES:
         env["R140_PROMPT_JSON"] = str(PROMPT_OVERRIDES[face])
