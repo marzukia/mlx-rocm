@@ -11,7 +11,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(os.environ.get("RB_REPO", str(Path(__file__).resolve().parents[2])))
 os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 
@@ -19,6 +19,8 @@ import mlx.core as mx
 import run as R
 
 EXPECTED_SO_MD5 = "7f741814096164ab1883328c11882965"
+EXPECTED_GENERATE_MD5 = "b6d0fc6763a7cabedff830e8ea7ab1e7"
+EXPECTED_CACHE_MD5 = "b42ec192015b9ec61f8645eed49922f7"
 N_REPS = int(os.environ.get("RB_REPS", "10"))
 CONTINUE_ON_ERROR = os.environ.get("RB_CONTINUE_ON_ERROR") == "1"
 CHURN_STATE_LABEL = os.environ.get("RB_CHURN_STATE_LABEL") == "1"
@@ -88,24 +90,41 @@ def main():
         "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
     ):
         os.environ.pop(name, None)
+    os.environ["MLX_ROCM_PREFILL_CACHE_RELEASE"] = "0"
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     B("RB-FACE-START", "face=%s" % face)
     model, tok, model_dir = R.load_engine(model_src)
     so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO_MD5:
         raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+    from mlx_lm import generate as lm_generate
+    from mlx_lm.models import cache as lm_cache
+
+    generate_path = Path(lm_generate.__file__).resolve()
+    cache_path = Path(lm_cache.__file__).resolve()
+    generate_md5 = md5_file(generate_path)
+    cache_md5 = md5_file(cache_path)
+    if generate_md5 != EXPECTED_GENERATE_MD5:
+        raise RuntimeError("generate.py md5 mismatch: %s" % generate_md5)
+    if cache_md5 != EXPECTED_CACHE_MD5:
+        raise RuntimeError("models/cache.py md5 mismatch: %s" % cache_md5)
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     weights = weight_file_bytes(model_dir)
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"
         % (
             face,
             model_src,
             model_dir,
             wheel_md5,
+            generate_path,
+            generate_md5,
+            cache_path,
+            cache_md5,
             len(ids),
             N_REPS,
             weights,
@@ -116,18 +135,22 @@ def main():
     for rep in range(N_REPS):
         before = snapshot()
         active_before = mx.get_active_memory()
+        cache_before = mx.get_cache_memory()
         t0 = time.perf_counter()
         try:
-            tokens = R.identity_run(model, tok, ids, 1)
+            tokens = R.identity_run(model, tok, ids, 0)
         except Exception as exc:
             wall_ms = (time.perf_counter() - t0) * 1000
             after = snapshot()
+            cache_after = mx.get_cache_memory()
             record = {
                 "rep": rep,
                 "cold": rep == 0,
                 "wall_ms": wall_ms,
                 "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
                 "evictions": after["evictions"] - before["evictions"],
+                "cache_memory_before_bytes": cache_before,
+                "cache_memory_after_bytes": cache_after,
             }
             records.append(record)
             B(
@@ -141,6 +164,7 @@ def main():
         wall_ms = (time.perf_counter() - t0) * 1000
         after = snapshot()
         active_after = mx.get_active_memory()
+        cache_after = mx.get_cache_memory()
         record = {
             "rep": rep,
             "cold": rep == 0,
@@ -153,12 +177,14 @@ def main():
             "effective_cap": after["effective_cap"],
             "active_before_bytes": active_before,
             "active_after_bytes": active_after,
+            "cache_memory_before_bytes": cache_before,
+            "cache_memory_after_bytes": cache_after,
             "stream_sha": sha_stream(tokens),
         }
         records.append(record)
         B(
             "RB-REP",
-            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
+            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d cache_memory_before_bytes=%d cache_memory_after_bytes=%d stream_sha=%s"
             % (
                 face,
                 rep,
@@ -172,6 +198,8 @@ def main():
                 record["effective_cap"],
                 active_before,
                 active_after,
+                cache_before,
+                cache_after,
                 record["stream_sha"],
             ),
         )
@@ -216,6 +244,12 @@ def main():
         "model_src": model_src,
         "resolved_model": str(model_dir),
         "wheel_so_md5": wheel_md5,
+        "generate_py": str(generate_path),
+        "generate_py_md5": generate_md5,
+        "cache_py": str(cache_path),
+        "cache_py_md5": cache_md5,
+        "release_knob": "0",
+        "gen_tokens": 0,
         "prompt_tokens": len(ids),
         "weight_file_bytes": weights,
         "active_loaded_bytes": active_loaded,

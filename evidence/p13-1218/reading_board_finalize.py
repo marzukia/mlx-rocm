@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 FACES = [
+    "phi4-mini",
     "gemma-4-e4b",
     "llama31-8b",
     "nemotron-e4b",
@@ -18,6 +19,7 @@ FACES = [
 ]
 REPO = Path(__file__).resolve().parents[2]
 ANCHOR_MODELS = {
+    "phi4-mini": "Phi-4-mini",
     "gemma-4-e4b": "Gemma 4 E4B it",
     "llama31-8b": "Llama-3.1-8B-Instruct",
     "nemotron-e4b": "NVIDIA Nemotron 3.5 Bolt E4B",
@@ -71,6 +73,15 @@ def face_timing(session):
                 elapsed += 24 * 3600
             timing[done.group(2)] = {"rc": int(done.group(3)), "elapsed_s": elapsed}
     return timing
+
+
+def cache_peak(data):
+    values = [
+        rep.get("cache_peak")
+        for rep in data.get("reps", [])
+        if isinstance(rep.get("cache_peak"), int)
+    ]
+    return max(values) if values else "missing"
 
 
 def denominator_missing(face):
@@ -128,13 +139,18 @@ def main():
         if data.get("valid") and data.get("steady", {}).get("n") == 9:
             passed += 1
             lines.append(
-                "FACE %s status=PASS median_ms=%.3f spread_ms=%.3f evictions=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."
+                "FACE %s status=PASS median_ms=%.3f spread_ms=%.3f evictions=%s cache_peak=%s wheel_so_md5=%s generate_py_md5=%s cache_py_md5=%s release=%s gen_tokens=%s model=%s rc=%s elapsed_s=%s."
                 % (
                     face,
                     data["steady"]["median_ms"],
                     data["steady"]["spread_ms"],
                     data.get("evictions", []),
+                    cache_peak(data),
                     data.get("wheel_so_md5", "missing"),
+                    data.get("generate_py_md5", "missing"),
+                    data.get("cache_py_md5", "missing"),
+                    data.get("release_knob", "missing"),
+                    data.get("gen_tokens", "missing"),
                     data.get("model_src", "missing"),
                     rc,
                     elapsed,
@@ -142,17 +158,17 @@ def main():
             )
         elif data.get("churned"):
             lines.append(
-                "FACE %s status=DIFFERENT_STATE evictions=%s rc=%s elapsed_s=%s."
-                % (face, data.get("evictions", []), rc, elapsed)
+                "FACE %s status=DIFFERENT_STATE evictions=%s cache_peak=%s rc=%s elapsed_s=%s."
+                % (face, data.get("evictions", []), cache_peak(data), rc, elapsed)
             )
         else:
             error = str(data.get("error", "invalid or incomplete")).replace("\n", " ")
             lines.append(
-                "FACE %s status=ERROR error=%s rc=%s elapsed_s=%s."
-                % (face, error, rc, elapsed)
+                "FACE %s status=ERROR error=%s cache_peak=%s rc=%s elapsed_s=%s."
+                % (face, error, cache_peak(data), rc, elapsed)
             )
     lines.append(
-        "BOARD PASS_FACES=%d/6 run_rc=%s; no anchor percentage is computed here."
+        "BOARD PASS_FACES=%d/7 run_rc=%s; no anchor percentage is computed here."
         % (passed, run_rc)
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
@@ -173,6 +189,7 @@ def main():
     manifest_lines += [
         "# Provenance (hashes only):",
         "tool_md5=%s" % md5(tool),
+        "finalize_md5=%s" % md5(Path(__file__).resolve()),
         "wheel_so_md5=%s" % md5(so),
         "prompt_md5=%s" % md5(prompt),
         "run_rc=%s" % run_rc,
