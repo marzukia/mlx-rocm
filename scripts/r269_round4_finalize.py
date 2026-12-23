@@ -16,6 +16,8 @@ REFERENCE_MEDIAN_MS = 140.4289
 REFERENCE_THREE_SIGMA_MS = 4.03
 UNTREATED_SEM_MS = 0.7048
 UNTREATED_MEDIAN_MS = 140.4289
+ROUND2_UNTREATED_MEDIAN_MS = 132.394266
+ROUND2_UNTREATED_SEM_MS = 0.433845590150458
 
 
 def md5(path):
@@ -58,6 +60,9 @@ def main():
     holder_named = False
     drift_bytes = None
     drift_threshold_bytes = None
+    round2_untreated_threshold_bytes = None
+    card_total = None
+    threshold_source_line = next((line_number for line_number, line in enumerate(Path(__file__).read_text().splitlines(), 1) if "drift_threshold_bytes = card_total *" in line), "missing")
     if len(holder_snapshots) >= 2:
         before = holder_snapshots[0]
         after = holder_snapshots[-1]
@@ -69,6 +74,7 @@ def main():
             drift_bytes = abs(after_used - before_used)
         if card_total is not None:
             drift_threshold_bytes = card_total * (3 * UNTREATED_SEM_MS / UNTREATED_MEDIAN_MS)
+            round2_untreated_threshold_bytes = card_total * (3 * ROUND2_UNTREATED_SEM_MS / ROUND2_UNTREATED_MEDIAN_MS)
         if holder_named:
             holder_status = "CONTAMINATED"
         elif drift_bytes is None or drift_threshold_bytes is None:
@@ -112,6 +118,7 @@ def main():
     first_suspect = json.dumps(holder_snapshots[0].get("holders", []), separators=(",", ":")) if holder_snapshots and status == "INSTRUMENT_FINDING" else "none"
     lines.append("REPRODUCIBILITY reference_median_ms=%.6f reference_three_sigma_ms=%.6f round4_median_ms=%s delta_ms=%s within_band=%s read=%s." % (REFERENCE_MEDIAN_MS, REFERENCE_THREE_SIGMA_MS, fmt(median_of_medians), fmt(delta), str(within_band).lower(), read))
     lines.append("CONTAMINATION_GUARD holder_named=%s drift_bytes=%s drift_threshold_bytes=%s threshold_basis=3*0.7048ms/140.4289ms*card_total status=%s." % (str(holder_named).lower(), drift_bytes, drift_threshold_bytes, holder_status))
+    lines.append(f"CONTAMINATION_DERIVATION file=scripts/r269_round4_finalize.py line={threshold_source_line} inputs=launch:RULING-4406:sem_ms={UNTREATED_SEM_MS},median_ms={UNTREATED_MEDIAN_MS};round2_bank:evidence/p13-1218/r269-round2/:untreated_arm=OFF:pids=p2,p3,p6:median_ms={ROUND2_UNTREATED_MEDIAN_MS},sem_ms={ROUND2_UNTREATED_SEM_MS};card_total_bytes={card_total};multiplier=3;launch_arithmetic=card_total_bytes*(3*{UNTREATED_SEM_MS}/{UNTREATED_MEDIAN_MS})={drift_threshold_bytes};round2_untreated_arithmetic=card_total_bytes*(3*{ROUND2_UNTREATED_SEM_MS}/{ROUND2_UNTREATED_MEDIAN_MS})={round2_untreated_threshold_bytes};threshold_at_launch_unchanged=true.")
     lines.append("HOLDER_SNAPSHOTS %s." % json.dumps(holder_snapshots, separators=(",", ":")))
     identity_line = inspect.getsourcelines(identity_gate)[1]
     identity_source = inspect.getsource(identity_gate).strip().replace("\n", " ")
@@ -120,7 +127,7 @@ def main():
     effective_rc = run_rc or (0 if status in {"STATE_EFFECT_CONFIRMED", "VOLATILE_RUN_TO_RUN"} else 2)
     lines.append(f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed; build_comparison=not_computed.")
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    analysis = {"status": status, "read": read, "reference_median_ms": REFERENCE_MEDIAN_MS, "reference_three_sigma_ms": REFERENCE_THREE_SIGMA_MS, "round4_median_of_medians_ms": median_of_medians, "round4_pooled_median_ms": pooled_median, "between_process_sem_ms": between_sem, "delta_ms": delta, "within_band": within_band, "holder_status": holder_status, "holder_named": holder_named, "drift_bytes": drift_bytes, "drift_threshold_bytes": drift_threshold_bytes, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "identity_status": "PASS" if identity_ok else "FAIL", "complete": complete, "processes": rows}
+    analysis = {"status": status, "read": read, "reference_median_ms": REFERENCE_MEDIAN_MS, "reference_three_sigma_ms": REFERENCE_THREE_SIGMA_MS, "round4_median_of_medians_ms": median_of_medians, "round4_pooled_median_ms": pooled_median, "between_process_sem_ms": between_sem, "delta_ms": delta, "within_band": within_band, "holder_status": holder_status, "holder_named": holder_named, "drift_bytes": drift_bytes, "drift_threshold_bytes": drift_threshold_bytes, "contamination_derivation": {"file": "scripts/r269_round4_finalize.py", "line": threshold_source_line, "card_total_bytes": card_total, "multiplier": 3, "launch_inputs": {"source": "RULING-4406", "sem_ms": UNTREATED_SEM_MS, "median_ms": UNTREATED_MEDIAN_MS}, "round2_untreated_inputs": {"source": "evidence/p13-1218/r269-round2/", "arm": "OFF", "pids": ["p2", "p3", "p6"], "median_ms": ROUND2_UNTREATED_MEDIAN_MS, "sem_ms": ROUND2_UNTREATED_SEM_MS}, "launch_threshold_bytes": drift_threshold_bytes, "round2_untreated_threshold_bytes": round2_untreated_threshold_bytes, "threshold_at_launch_unchanged": True}, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "identity_status": "PASS" if identity_ok else "FAIL", "complete": complete, "processes": rows}
     (out / "analysis.json").write_text(json.dumps(analysis, indent=2, default=str) + "\n")
     print(f"R269-FINALIZE status={status} identity={'PASS' if identity_ok else 'FAIL'} run_rc={effective_rc}")
     return effective_rc
