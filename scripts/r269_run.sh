@@ -128,6 +128,12 @@ cleanup() {
 }
 trap cleanup EXIT
 echo "R269-HOLDER-CHECK lock=$LOCK_PATH status=ACQUIRED" | tee -a "$SESSION_RAW"
+if ! PROVENANCE_PREFIX=R269 python3 "$HOST_DEVICE_PROBE" --holder phase=before > "$OUT/holder-before.log" 2>&1; then
+    cat "$OUT/holder-before.log" | tee -a "$SESSION_RAW"
+    echo "R269-ABORT holder_before" | tee -a "$SESSION_RAW"
+    exit 1
+fi
+cat "$OUT/holder-before.log" | tee -a "$SESSION_RAW" "$EXECUTED_BLOCK"
 run_rc=0
 start_epoch=$(date +%s)
 while IFS=: read -r pid release; do
@@ -149,7 +155,7 @@ while IFS=: read -r pid release; do
         run_rc=1
         break
     fi
-    R269_PROCESS_ID="$pid" R269_RELEASE="$release" R269_REPS=10 R269_EXPECTED_SO_MD5="$EXPECTED_SO" \
+    R269_PROCESS_ID="$pid" R269_RELEASE="$release" R269_REPS=10 R269_EXPECTED_SO_MD5="$EXPECTED_SO" R269_ALLOW_FOREIGN_HOLDER=1 \
         PYTHONPATH="$SHIPPING_PYROOT" TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 \
         timeout 60 "$PY" "$PROBE" phi4-mini "$MODEL_SRC" "$OUT/$pid" "$release" >> "$OUT/$pid.log" 2>&1
     face_rc=$?
@@ -169,6 +175,13 @@ while IFS=: read -r pid release; do
 done <<EOF
 $SPECS
 EOF
+if ! PROVENANCE_PREFIX=R269 python3 "$HOST_DEVICE_PROBE" --holder phase=after > "$OUT/holder-after.log" 2>&1; then
+    cat "$OUT/holder-after.log" | tee -a "$SESSION_RAW"
+    echo "R269-HOLDER-ABORT after" | tee -a "$SESSION_RAW"
+    run_rc=1
+else
+    cat "$OUT/holder-after.log" | tee -a "$SESSION_RAW"
+fi
 end_epoch=$(date +%s)
 elapsed=$((end_epoch-start_epoch))
 post_run_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')

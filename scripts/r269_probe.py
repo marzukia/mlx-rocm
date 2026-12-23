@@ -58,8 +58,10 @@ def holder_check():
                 parts = line.split()
                 foreign.append({"pid": pid, "path": parts[-1] if len(parts) >= 6 else "unknown"})
                 break
-    print("R269-HOLDER-CHECK " + json.dumps({"status": "FAIL" if foreign else "PASS", "foreign_holders": foreign, "self_pid": self_pid}, sort_keys=True), flush=True)
-    if foreign:
+    allow_foreign = os.environ.get("R269_ALLOW_FOREIGN_HOLDER") == "1"
+    status = "FAIL" if foreign and not allow_foreign else ("ALLOWED" if foreign else "PASS")
+    print("R269-HOLDER-CHECK " + json.dumps({"status": status, "foreign_holders": foreign, "self_pid": self_pid, "allow_foreign": allow_foreign}, sort_keys=True), flush=True)
+    if foreign and not allow_foreign:
         raise RuntimeError("foreign libmlx holder before first repetition")
 
 
