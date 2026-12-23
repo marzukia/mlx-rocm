@@ -82,9 +82,20 @@ def main():
         if line.startswith("R278-HOLDER-SNAPSHOT "):
             holder_snapshots.append(json.loads(line.split(" ", 1)[1]))
     holder_status = (
-        "CONTAMINATED"
-        if any(snapshot.get("holders") for snapshot in holder_snapshots)
-        else "CLEAR"
+        "MISSING"
+        if not holder_snapshots
+        else (
+            "CONTAMINATED"
+            if any(snapshot.get("holders") for snapshot in holder_snapshots)
+            else "CLEAR"
+        )
+    )
+    probe_status = (
+        "PASS"
+        if "R278-HOST " in session
+        and "R278-DEVICE " in session
+        and "R268-PROBE-ABORT" not in session
+        else "FAIL"
     )
     medians = [row["median_ms"] for row in rows.values()]
     median = statistics.median(medians)
@@ -97,7 +108,11 @@ def main():
         change_read = "IMPROVEMENT_ON_ANSWER_KEY_REGION"
     instrument_status = (
         "COMPLETE"
-        if run_rc == 0 and complete and identity and holder_status == "CLEAR"
+        if run_rc == 0
+        and complete
+        and identity
+        and holder_status == "CLEAR"
+        and probe_status == "PASS"
         else "INSTRUMENT_FINDING"
     )
     analysis = {
@@ -108,6 +123,7 @@ def main():
         "complete": complete,
         "identity_status": "PASS" if identity else "FAIL",
         "holder_list_status": holder_status,
+        "probe_status": probe_status,
         "acceptance": {
             "gate_line_ms": GATE_LINE_MS,
             "reference_median_ms": REFERENCE_MEDIAN_MS,
@@ -126,7 +142,7 @@ def main():
     lines = [
         "# R278 line-REMOVED driver-A control",
         "",
-        f"STATUS={instrument_status}; GATE={gate_status}; CHANGE_READ={change_read}; COMPLETE={str(complete).lower()}; IDENTITY={'PASS' if identity else 'FAIL'}; HOLDER_LIST={holder_status}; PERCENTAGE=NOT_COMPUTED.",
+        f"STATUS={instrument_status}; GATE={gate_status}; CHANGE_READ={change_read}; COMPLETE={str(complete).lower()}; IDENTITY={'PASS' if identity else 'FAIL'}; HOLDER_LIST={holder_status}; PROBE={probe_status}; PERCENTAGE=NOT_COMPUTED.",
         f"MEDIAN_OF_PROCESS_MEDIANS_MS={median}; GATE_LINE_MS={GATE_LINE_MS}; REFERENCE_MEDIAN_MS={REFERENCE_MEDIAN_MS}; NEUTRAL_BAND_MS={NEUTRAL_BAND_MS}.",
     ]
     for pid, row in rows.items():
