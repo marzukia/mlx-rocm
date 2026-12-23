@@ -34,6 +34,8 @@ XDG_CACHE = Path("/var/tmp/r255-xdg-cache")
 HF_HOME = Path("/var/tmp/r255-hf-home")
 HF_HUB_CACHE = Path("/var/tmp/r255-hf-cache")
 BRACKET_MISSING = False
+for path in (CACHE_ROOT, REFERENCE_CWD, XDG_CACHE, HF_HOME, HF_HUB_CACHE):
+    path.mkdir(parents=True, exist_ok=True)
 
 r.ROOT = Path(os.environ.get("R255_RUN_ROOT", "/var/tmp/r255-runs"))
 r.PROBE = Path(os.environ.get("R255_PROBE", str(SCRIPT_DIR / "r115_probe.py")))
