@@ -1,0 +1,3 @@
+# R233 correction 1
+
+ATTEMPT_1=one control drift-before arm; rc=124 at the 480 s hard stop; five printed repetitions followed by HSA MemoryRegion::BlockAllocator::alloc failed and HSA_STATUS_ERROR_MEMORY_FAULT; identity gate unevaluable; median NOT_RUN; no other GPU arm started. ATTEMPT_1_MACHINE_TIME_S=480.40199913899414. GPU memory was checked after the failure and showed 209178624 B used. CORRECTION_1=rerun the same 16-arm protocol once with fresh run root /var/tmp/r233-runs-2; candidate wheel, control wheel, source heads, identity gates, memory limits, and hard stop unchanged. NO_THIRD_RUN=PLANNED.
