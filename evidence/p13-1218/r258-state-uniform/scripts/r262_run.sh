@@ -57,4 +57,4 @@ if [ "$md5_status" -ne 0 ]; then
   echo "R262-EXECUTED-MD5-ABORT session=$SESSION named_file_mismatch=YES" | tee -a "$LOG"
   exit 73
 fi
-python3 "$SCRIPT_DIR/r258_driver.py" 2>&1 | tee -a "$LOG"
+python3 "$SCRIPT_DIR/r262_driver.py" 2>&1 | tee -a "$LOG"
