@@ -1,0 +1,9 @@
+# Evidence manifest
+
+REFERENCE_COMMIT=8ef108d4d8ae824d104f67ac8f6040b8773f854e
+PAYLOAD_FILES=1
+TRACKED_FILES_AT_TIP=6
+META_FILES=5
+META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'verification.env']
+
+- READ-R241.md
