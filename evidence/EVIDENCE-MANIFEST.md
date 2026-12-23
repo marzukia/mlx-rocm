@@ -7405,11 +7405,17 @@ e59bb35c78bda637948529af4866228b  ./p13-1218/r258-state-uniform/BRIEF-R258.md
 70ec626465278eede533e7543a09d737  ./p13-1218/r258-state-uniform/BRIEF-R259.md
 de55cc5a250fb943ec5b9ea29a652ced  ./p13-1218/r258-state-uniform/BRIEF-R260.md
 # PRE-UPDATE f6b8521fed1947c78b879a4bd789e699  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
-d70bffda94d21117bd794e13790c9d3e  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+# PRE-UPDATE d70bffda94d21117bd794e13790c9d3e  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+# PRE-UPDATE 3b0a01f57f86d7975761b38b75eff7bd  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
+5834ed9acb6f089760b4e2b73ade0e90  ./p13-1218/r258-state-uniform/FILE-COUNT.txt
 # PRE-UPDATE 0720d83961921df369d6e9e8bde04bf8  ./p13-1218/r258-state-uniform/MANIFEST.md
-8ad5ca768d339463e3e280c082aacea1  ./p13-1218/r258-state-uniform/MANIFEST.md
+# PRE-UPDATE 8ad5ca768d339463e3e280c082aacea1  ./p13-1218/r258-state-uniform/MANIFEST.md
+# PRE-UPDATE d314a050079be96acc2e3fd946d756ad  ./p13-1218/r258-state-uniform/MANIFEST.md
+9fbb85cb03e09efb76e55c63b338d7d1  ./p13-1218/r258-state-uniform/MANIFEST.md
 # PRE-UPDATE 4eac97e8d482116200a9c142785beb00  ./p13-1218/r258-state-uniform/MD5SUMS
-17a58385b6d7634b10667543416798c4  ./p13-1218/r258-state-uniform/MD5SUMS
+# PRE-UPDATE 17a58385b6d7634b10667543416798c4  ./p13-1218/r258-state-uniform/MD5SUMS
+# PRE-UPDATE 7aec26be585fa3f05b3ddf4d5a691699  ./p13-1218/r258-state-uniform/MD5SUMS
+9b675ab95fa373c6748326998cfaf9ed  ./p13-1218/r258-state-uniform/MD5SUMS
 4febafafccc6e3516adf1e9393c34bcc  ./p13-1218/r258-state-uniform/R258C-COUNTER-READ.md
 6907e7b819b1ff19e005fca64fd0df81  ./p13-1218/r258-state-uniform/R258C-READ.md
 ce996b1762d9dd2eb3d4763ceea47f76  ./p13-1218/r258-state-uniform/RULING-4378.md
@@ -7830,3 +7836,28 @@ d6ace244ca01cdd6ec7bf7e139f36bdd  ./p13-1218/r258-state-uniform/r262-decision/ba
 76a93989e1f66a6653e4a51d2fde3dca  ./p13-1218/r258-state-uniform/r262-decision/cap300-session.log
 f40a679f3a88a4f94009deb4a8cc1984  ./p13-1218/r258-state-uniform/r262-decision/executed-md5.txt
 3ddc1314bd211576e638574f9cf20140  ./p13-1218/r258-state-uniform/r262-decision/launch.log
+17edbb070f538fde3a778be46918bf20  ./p13-1218/r258-state-uniform/RULING-4383.md
+fc68d125161f1b047fa08788fa6ff4f5  ./p13-1218/r258-state-uniform/RULING-4384.md
+# PRE-UPDATE 8cd31b3d84a825bca8804a9e090a2544  ./p13-1218/r258-state-uniform/r260-decision/FILE-COUNT.txt
+188b0ff26918c176cde44084ac276c67  ./p13-1218/r258-state-uniform/r260-decision/FILE-COUNT.txt
+# PRE-UPDATE 34d339e3895f6cf8613b12ef5f0a4a34  ./p13-1218/r258-state-uniform/r260-decision/INDEPENDENT-VERIFICATION.json
+c1d24b16f6ac58fee327fea5746b596f  ./p13-1218/r258-state-uniform/r260-decision/INDEPENDENT-VERIFICATION.json
+# PRE-UPDATE 0927f78b61a0cb5a88beebb88dce2816  ./p13-1218/r258-state-uniform/r260-decision/MD5SUMS
+e85daa641e4453ba3cc34ddd7c0fb8f0  ./p13-1218/r258-state-uniform/r260-decision/MD5SUMS
+bd310e973fe0a288b983b6665c3b2627  ./p13-1218/r258-state-uniform/r260-decision/R260-A.json
+f888ebd822c3aa5f6b3871f5acefd450  ./p13-1218/r258-state-uniform/r260-decision/R260-A.log
+ea0b9f1bc75ac5f2e9b977ae208c626b  ./p13-1218/r258-state-uniform/r260-decision/R260-B.json
+96ad7e4d12a80b4b6f28dae966b53177  ./p13-1218/r258-state-uniform/r260-decision/R260-B.log
+9603b6f2bedb64a81f9eeeade446296b  ./p13-1218/r258-state-uniform/r260-decision/TERMINAL.md
+# PRE-UPDATE ba9ea51bd16b476e81626ac5afdce278  ./p13-1218/r258-state-uniform/r260-decision/VERIFICATION.md
+3c54290bf99dbfc2c30dda080707f0d5  ./p13-1218/r258-state-uniform/r260-decision/VERIFICATION.md
+4d003c7f74f02228c3af1c5dea3f218b  ./p13-1218/r258-state-uniform/r260-decision/analysis.json
+44958f0ceb9916c73f6dc30c92dfe681  ./p13-1218/r258-state-uniform/r260-decision/dry-run.json
+682eae8af44abc273a5ba1afe668a728  ./p13-1218/r258-state-uniform/r260-decision/executed-md5.txt
+1f137e016c9a7ac7ae5dd29ce19e64c0  ./p13-1218/r258-state-uniform/r260-decision/launch.log
+d2300f11e010f33ad565f3b2bc6e8b12  ./p13-1218/r258-state-uniform/r260-decision/opening.log
+af604318fdf2b2fb2ddd763895493111  ./p13-1218/r258-state-uniform/r260-decision/run-plan.json
+5e491b97dc852980a2587b81258a0ac2  ./p13-1218/r258-state-uniform/r260-decision/scrub-manifest.json
+6e6fdae13910b58fca96abcf7bc13e27  ./p13-1218/r258-state-uniform/r260-decision/session.log
+b5ab6d07dbd05d922426b8c6b06941a8  ./p13-1218/r258-state-uniform/RULING-4385.md
+b2069b5420b3f2ada62655f621ad34cf  ./p13-1218/r258-state-uniform/r260-decision/COUNTER-READ.md

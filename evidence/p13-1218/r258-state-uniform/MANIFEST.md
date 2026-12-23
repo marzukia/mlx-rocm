@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=348
+PAYLOAD_FILES=366
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R258.md
@@ -13,6 +13,9 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - RULING-4380.md
 - RULING-4381.md
 - RULING-4382.md
+- RULING-4383.md
+- RULING-4384.md
+- RULING-4385.md
 - banked-board.json
 - r258-attempt1/A1/phi4-mini-unprofiled.json
 - r258-attempt1/A1.json
@@ -147,6 +150,21 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - r259-rotated-bundle/scripts/r259_eval.py
 - r259-rotated-bundle/scripts/r259_terminal.py
 - r259-rotated-bundle/scripts/r40e_scrub.py
+- r260-decision/COUNTER-READ.md
+- r260-decision/INDEPENDENT-VERIFICATION.json
+- r260-decision/R260-A.json
+- r260-decision/R260-A.log
+- r260-decision/R260-B.json
+- r260-decision/R260-B.log
+- r260-decision/TERMINAL.md
+- r260-decision/VERIFICATION.md
+- r260-decision/analysis.json
+- r260-decision/dry-run.json
+- r260-decision/executed-md5.txt
+- r260-decision/launch.log
+- r260-decision/opening.log
+- r260-decision/run-plan.json
+- r260-decision/session.log
 - r261-margin/r261-attempt1/R261-1/phi4-mini-unprofiled.json
 - r261-margin/r261-attempt1/R261-1.json
 - r261-margin/r261-attempt1/R261-1.log
