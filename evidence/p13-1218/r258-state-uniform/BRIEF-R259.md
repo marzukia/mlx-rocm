@@ -6,7 +6,7 @@ Bank: `evidence/p13-1218/r258-state-uniform/r259-rotated-bundle/`.
 
 ## Design
 
-Five rotated pairs, ten processes, one process per arm, spaced ~90 s apart, wheel `2c9dfd4e5611b5defd39e3d74c95d` (candidate graded build), no-knob baseline versus `MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=1`. Arm order alternates per pair: pair 1 bundle-first, pair 2 baseline-first, and so on. Nine steady repetitions per arm, cold repetition discarded, the load-time knob witness line mandatory (an arm without it is NULL before any wall is quoted).
+Five rotated pairs plus the timing-note fixed-cap pair, twelve processes, one process per arm, spaced ~90 s apart, wheel `2c9dfd4e5611b5defd39e3d74c95d` (candidate graded build), no-knob baseline versus `MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=1`. Arm order alternates per pair: pair 1 bundle-first, pair 2 baseline-first, and so on. Nine steady repetitions per arm, cold repetition discarded, the load-time knob witness line mandatory (an arm without it is NULL before any wall is quoted).
 
 ## Required prints per arm
 
@@ -20,6 +20,10 @@ per-repetition walls, `hits`, `inserts`, `evictions`, `resident_entries`, `cap`,
 4. Any pair whose bundle arm does not report `cap=1` with steady `hits=0` and `resident_entries=0` is `NULL_INSTRUMENT`, excluded from the statistics, and counted in the reconciliation. Fewer than four valid pairs means `UNREPLICATED` and the 46 ms figure stays context.
 5. Any pair whose identity gate is not `MATCH` voids that arm only (per-arm exclusion, RULING-4375 item 5).
 6. Label discipline: the effect is a **cache-state bundle** (retention AND growth policy change together at `qmm.hip:992-1057`), never "residency". Scratch is not a confound here (`scratch_uses=0` in all R257b arms) and must be re-printed per arm.
+
+## Timing-note addition
+
+Cloudy's 2026-12-23 14:27Z timing note makes the earlier lone R258b fixed-cap attempt final as CROSS_SESSION_CONTEXT with no causal label and orders no re-run. Fold a same-session no-knob baseline then fixed-cap `MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=6272581632` pair into this R259 session as processes 11 and 12. The five R259 bundle pairs remain the publication statistic; the added pair is reported separately as a cap-size-versus-growth diagnostic. Total R259: 12 processes, approximately 105 seconds of measuring, one attempt.
 
 ## Bounds
 
