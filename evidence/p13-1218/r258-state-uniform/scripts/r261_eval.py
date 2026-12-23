@@ -175,7 +175,7 @@ def evaluate(phases, arm_specs):
     pooled["stall_count"] = r259_session["stall_count"] + r261_session["stall_count"]
     shift = abs(r259_session["spread_ms"] - r261_session["spread_ms"]) > 2
     newer = _stats(r261_session["plateau_medians_ms"])
-    verdict = newer["verdict"] if shift else pooled["verdict"]
+    verdict = pooled["verdict"]
     read = {
         "pool": pooled,
         "r259_session": r259_session,
@@ -185,8 +185,9 @@ def evaluate(phases, arm_specs):
             "label": "SESSION_SHIFT_PRESENT" if shift else "NONE",
             "r259_spread_ms": r259_session["spread_ms"],
             "r261_spread_ms": r261_session["spread_ms"],
-            "verdict_session": "R261" if shift else "POOLED",
+            "verdict_session": "CLOUDY" if shift else "POOLED",
             "newer_session_verdict": newer["verdict"] if shift else None,
+            "verdict_application": "CLOUDY" if shift else "ANALYZER",
         },
         "outcome": verdict,
         "pooled_verdict": pooled["verdict"],
@@ -194,7 +195,7 @@ def evaluate(phases, arm_specs):
         "three_sem_rule": True,
         "grade_publishes": False,
     }
-    return {
+    result = {
         "status": "EVALUATED",
         "reads": {"R261": read},
         "arm_values": processes,
@@ -205,6 +206,15 @@ def evaluate(phases, arm_specs):
         "reference_licence": "REFERENCE_LICENCE_WITHHELD",
         "session_label": "R261",
     }
+    if os.environ.get("R261_RECORD_CORRECTION") == "1":
+        result["gate_corrections"] = {
+            "session_shift_verdict": {
+                "original": "ANALYZER_APPLIED",
+                "correction": "CLOUDY_APPLIES_SESSION_SHIFT",
+                "reason": "Cloudy 2026-12-23 deliverable condition",
+            }
+        }
+    return result
 
 
 def terminal_report(phases, evaluation, log, all_labels):
