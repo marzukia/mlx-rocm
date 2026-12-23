@@ -273,12 +273,10 @@ def check_inflation(control, candidate):
 
 
 def check_tick_coarseness(analysis):
-    for row in analysis['passes']:
-        union_ns = row['attention_union_ns']
-        tick_ns = row['clock_tick_lower_bound_ns']
-        if union_ns > 0 and tick_ns > 0.01 * union_ns:
-            raise StopGate('CLOCK_TICK', f'rep={row["rep"]} tick_ns={tick_ns} union_ns={union_ns}')
-    log('[r216b-tick] status=PASS')
+    coarse = any(row['attention_union_ns'] > 0 and row['clock_tick_lower_bound_ns'] > 0.01 * row['attention_union_ns'] for row in analysis['passes'])
+    analysis['clock_coarse'] = coarse
+    log(f'[r216b-tick] status={"COARSE" if coarse else "PASS"} disclosure=1')
+    return coarse
 
 
 def check_wall_ceiling(analysis):
@@ -315,11 +313,16 @@ def ratio_read(analysis, payload):
     else:
         status = 'NO_PUBLISH'
         share_budget = False
-    log(f'[r216b-ratio-read] status={status} share_budget={str(share_budget).lower()} phase_split_status={analysis["phase_split_status"]}')
+    coarse = bool(analysis.get('clock_coarse', False))
+    if coarse and status == 'CREDIBLE':
+        status = 'COARSE_INSTRUMENT'
+        share_budget = False
+    log(f'[r216b-ratio-read] status={status} share_budget={str(share_budget).lower()} clock_coarse={str(coarse).lower()} phase_split_status={analysis["phase_split_status"]}')
     return {'status': status, 'share_budget': share_budget, 'ratio_median': ratio,
             'ratio_aggregate': analysis['ratio_aggregate'], 'excess_floor': floor,
             'device_coverage_aggregate': analysis['device_coverage_aggregate'],
             'clock_tick_lower_bound_ns': analysis['clock_tick_lower_bound_ns'],
+            'clock_coarse': coarse,
             'phase_split_status': analysis['phase_split_status']}
 
 
