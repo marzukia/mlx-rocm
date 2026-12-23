@@ -34,14 +34,17 @@
 namespace mlx::core {
 namespace rocm {
 
+constexpr unsigned int R216_PHASE_COUNT = 10;
+
 struct R216Record {
-  unsigned long long start_ns;
-  unsigned long long end_ns;
+  unsigned long long start_units;
+  unsigned long long end_units;
   unsigned long long host_launch_ns;
   unsigned long long launch_seq;
   unsigned long long class_id;
-  unsigned long long tick_start_ns;
-  unsigned long long tick_end_ns;
+  unsigned long long phase_id;
+  unsigned long long tick_start_units;
+  unsigned long long tick_end_units;
   unsigned long long grid_x;
   unsigned long long grid_y;
   unsigned long long grid_z;
@@ -69,10 +72,11 @@ struct R216RecordParams {
 };
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
-__device__ inline bool r216_slot_valid(const R216RecordParams& p, unsigned long long& slot) {
+__device__ inline bool r216_slot_valid(const R216RecordParams& p, unsigned int phase, unsigned long long& slot) {
   if (p.records == nullptr || p.counters == nullptr || p.arrivals == nullptr || p.completions == nullptr) return false;
   if (threadIdx.x != 0) return false;
-  slot = p.launch_seq - 1;
+  if (p.class_id == 255) slot = p.launch_seq - 1;
+  else slot = (p.launch_seq - 1) * R216_PHASE_COUNT + phase;
   if (slot >= p.capacity) {
     atomicAdd(&p.counters->overflow, 1ULL);
     return false;
@@ -80,32 +84,34 @@ __device__ inline bool r216_slot_valid(const R216RecordParams& p, unsigned long 
   return true;
 }
 
-__device__ inline void r216_device_begin(const R216RecordParams& p) {
+__device__ inline void r216_device_begin(const R216RecordParams& p, unsigned int phase) {
   unsigned long long slot = 0;
-  if (!r216_slot_valid(p, slot)) return;
+  if (!r216_slot_valid(p, phase, slot)) return;
   const unsigned long long arrival = atomicAdd(&p.arrivals[slot], 1ULL);
   if (arrival != 0) return;
   const unsigned long long tick_start = static_cast<unsigned long long>(wall_clock64());
   const unsigned long long tick_end = static_cast<unsigned long long>(wall_clock64());
   R216Record& record = p.records[slot];
-  record.tick_start_ns = tick_start;
-  record.tick_end_ns = tick_end;
-  record.start_ns = tick_end;
+  record.tick_start_units = tick_start;
+  record.tick_end_units = tick_end;
+  record.start_units = tick_end;
   record.host_launch_ns = p.host_launch_ns;
   record.launch_seq = p.launch_seq;
   record.class_id = p.class_id;
+  record.phase_id = phase;
   record.grid_x = p.grid_x;
   record.grid_y = p.grid_y;
   record.grid_z = p.grid_z;
   record.total_blocks = p.total_blocks;
 }
 
-__device__ inline void r216_device_end(const R216RecordParams& p) {
+__device__ inline void r216_device_end(const R216RecordParams& p, unsigned int phase, bool final) {
   unsigned long long slot = 0;
-  if (!r216_slot_valid(p, slot)) return;
+  if (!r216_slot_valid(p, phase, slot)) return;
+  if (!final) return;
   const unsigned long long completion = atomicAdd(&p.completions[slot], 1ULL);
   if (completion != p.total_blocks - 1) return;
-  p.records[slot].end_ns = static_cast<unsigned long long>(wall_clock64());
+  p.records[slot].end_units = static_cast<unsigned long long>(wall_clock64());
   atomicAdd(&p.counters->slot, 1ULL);
 }
 #endif
@@ -113,8 +119,8 @@ __device__ inline void r216_device_end(const R216RecordParams& p) {
 __global__ void kernel_r216_noop(const R216RecordParams p) {
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
   if (threadIdx.x == 0) {
-    r216_device_begin(p);
-    r216_device_end(p);
+    r216_device_begin(p, 0);
+    r216_device_end(p, 0, true);
   }
 #endif
 }
@@ -166,7 +172,7 @@ inline void r216_ensure_init(R216HostState& s) {
     s.device_records = nullptr;
     return;
   }
-  hipError_t arrival_status = hipMalloc(reinterpret_cast<void**>(&s.device_arrivals), 2 * s.capacity * sizeof(unsigned long long));
+  hipError_t arrival_status = hipMalloc(reinterpret_cast<void**>(&s.device_arrivals), R216_PHASE_COUNT * 2 * s.capacity * sizeof(unsigned long long));
   if (arrival_status != hipSuccess) {
     std::fprintf(stderr, "[r216-init-error] arrivals_error=%d %s\n", static_cast<int>(arrival_status), hipGetErrorString(arrival_status));
     (void)hipFree(s.device_records);
@@ -175,10 +181,10 @@ inline void r216_ensure_init(R216HostState& s) {
     s.device_counters = nullptr;
     return;
   }
-  s.device_completions = s.device_arrivals + s.capacity;
+  s.device_completions = s.device_arrivals + R216_PHASE_COUNT * s.capacity;
   hipError_t records_clear = hipMemset(s.device_records, 0, s.capacity * sizeof(R216Record));
   hipError_t counters_clear = hipMemset(s.device_counters, 0, sizeof(R216CounterBlock));
-  hipError_t arrivals_clear = hipMemset(s.device_arrivals, 0, 2 * s.capacity * sizeof(unsigned long long));
+  hipError_t arrivals_clear = hipMemset(s.device_arrivals, 0, R216_PHASE_COUNT * 2 * s.capacity * sizeof(unsigned long long));
   if (records_clear != hipSuccess || counters_clear != hipSuccess || arrivals_clear != hipSuccess) {
     std::fprintf(stderr, "[r216-init-error] memset records=%d counters=%d arrivals=%d\n", static_cast<int>(records_clear), static_cast<int>(counters_clear), static_cast<int>(arrivals_clear));
     (void)hipFree(s.device_records);
@@ -214,13 +220,19 @@ inline void r216_dump_records() {
     return;
   }
   const unsigned long long delivered = counters.slot < s.capacity ? counters.slot : s.capacity;
-  std::vector<R216Record> records(delivered);
-  if (delivered > 0) {
-    copy_status = hipMemcpy(records.data(), s.device_records, delivered * sizeof(R216Record), hipMemcpyDeviceToHost);
-    if (copy_status != hipSuccess) {
-      std::fprintf(stderr, "[r216-final-error] records_copy_error=%d\n", static_cast<int>(copy_status));
-      return;
-    }
+  std::vector<R216Record> all_records(s.capacity);
+  copy_status = hipMemcpy(all_records.data(), s.device_records, s.capacity * sizeof(R216Record), hipMemcpyDeviceToHost);
+  if (copy_status != hipSuccess) {
+    std::fprintf(stderr, "[r216-final-error] records_copy_error=%d\n", static_cast<int>(copy_status));
+    return;
+  }
+  std::vector<R216Record> records;
+  records.reserve(delivered);
+  for (const auto& record : all_records) {
+    if (record.start_units != 0 || record.end_units != 0) records.push_back(record);
+  }
+  if (records.size() != delivered) {
+    std::fprintf(stderr, "[r216-final-error] record_population_mismatch=delivered:%llu occupied:%zu\n", delivered, records.size());
   }
   bool dead_clock = delivered == 0;
   bool all_start_identical = delivered > 1;
@@ -232,24 +244,24 @@ inline void r216_dump_records() {
   unsigned long long device_min = ~0ULL, device_max = 0, host_min = ~0ULL, host_max = 0;
   for (size_t i = 0; i < records.size(); ++i) {
     const auto& r = records[i];
-    if (r.end_ns <= r.start_ns) {
+    if (r.end_units <= r.start_units) {
       dead_clock = true;
       ++zero_duration;
     }
     if (i > 0) {
-      all_start_identical = all_start_identical && r.start_ns == records[0].start_ns;
-      all_end_identical = all_end_identical && r.end_ns == records[0].end_ns;
+      all_start_identical = all_start_identical && r.start_units == records[0].start_units;
+      all_end_identical = all_end_identical && r.end_units == records[0].end_units;
     }
     if (r.class_id == 1) {
       ++attention_records;
-      device_min = std::min(device_min, r.start_ns);
-      device_max = std::max(device_max, r.end_ns);
+      device_min = std::min(device_min, r.start_units);
+      device_max = std::max(device_max, r.end_units);
       host_min = std::min(host_min, r.host_launch_ns);
       host_max = std::max(host_max, r.host_launch_ns);
     }
     if (r.class_id == 255) {
       ++noop_records;
-      if (s.floor_mode && floor_duration_units == 0) floor_duration_units = r.end_ns - r.start_ns;
+      if (s.floor_mode && floor_duration_units == 0) floor_duration_units = r.end_units - r.start_units;
     }
   }
   if (all_start_identical || all_end_identical) dead_clock = true;
@@ -257,11 +269,12 @@ inline void r216_dump_records() {
   const unsigned long long host_advance = host_max > host_min ? host_max - host_min : 0;
   const double device_host_ratio = host_advance > 0 ? static_cast<double>(device_advance) / static_cast<double>(host_advance) : 0.0;
   const double tick_size_ns = device_host_ratio > 0.0 ? 1.0 / device_host_ratio : 0.0;
+  const unsigned long long requested_records = s.floor_mode ? s.requested.load() : s.requested.load() * R216_PHASE_COUNT;
   std::fprintf(stderr, "[r216-calibration] device_advance_units=%llu host_advance_ns=%llu device_host_ratio=%.12f tick_size_ns=%.9f\n", device_advance, host_advance, device_host_ratio, tick_size_ns);
-  std::fprintf(stderr, "[r216-final] requested_launch_count=%llu delivered_record_count=%llu overflow_count=%llu capacity=%zu dead_clock=%d zero_duration_records=%llu all_start_identical=%d all_end_identical=%d attention_records=%llu noop_records=%llu floor_duration_units=%llu device_unit=COUNTER_UNITS\n", s.requested.load(), delivered, counters.overflow, s.capacity, dead_clock ? 1 : 0, zero_duration, all_start_identical ? 1 : 0, all_end_identical ? 1 : 0, attention_records, noop_records, floor_duration_units);
+  std::fprintf(stderr, "[r216-final] requested_launch_count=%llu requested_record_count=%llu delivered_record_count=%llu overflow_count=%llu capacity=%zu dead_clock=%d zero_duration_records=%llu all_start_identical=%d all_end_identical=%d attention_records=%llu noop_records=%llu floor_duration_units=%llu device_unit=COUNTER_UNITS\n", s.requested.load(), requested_records, delivered, counters.overflow, s.capacity, dead_clock ? 1 : 0, zero_duration, all_start_identical ? 1 : 0, all_end_identical ? 1 : 0, attention_records, noop_records, floor_duration_units);
   for (size_t i = 0; i < records.size(); ++i) {
     const auto& r = records[i];
-    std::fprintf(stderr, "[r216-record] slot=%zu launch_seq=%llu class_id=%llu host_launch_ns=%llu grid_x=%llu grid_y=%llu grid_z=%llu total_blocks=%llu start_units=%llu end_units=%llu duration_units=%llu tick_start_units=%llu tick_end_units=%llu tick_duration_units=%llu\n", i, r.launch_seq, r.class_id, r.host_launch_ns, r.grid_x, r.grid_y, r.grid_z, r.total_blocks, r.start_ns, r.end_ns, r.end_ns - r.start_ns, r.tick_start_ns, r.tick_end_ns, r.tick_end_ns - r.tick_start_ns);
+    std::fprintf(stderr, "[r216-record] slot=%zu launch_seq=%llu class_id=%llu phase_id=%llu host_launch_ns=%llu grid_x=%llu grid_y=%llu grid_z=%llu total_blocks=%llu start_units=%llu end_units=%llu duration_units=%llu tick_start_units=%llu tick_end_units=%llu tick_duration_units=%llu\n", i, r.launch_seq, r.class_id, r.phase_id, r.host_launch_ns, r.grid_x, r.grid_y, r.grid_z, r.total_blocks, r.start_units, r.end_units, r.end_units - r.start_units, r.tick_start_units, r.tick_end_units, r.tick_end_units - r.tick_start_units);
   }
 }
 
@@ -388,7 +401,6 @@ __global__ void __launch_bounds__(256)
         float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
-  r216_device_begin(params.r216);
   constexpr int WT = 16; // WMMA tile size
   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
@@ -424,9 +436,16 @@ __global__ void __launch_bounds__(256)
   // 9 finalize.
   const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
   const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+  const bool r216_phase_record = params.r216.records != nullptr;
   uint64_t pstart = 0;
-  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
-  auto pend = [&](int ph) { if (prof_write) const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart); };
+  auto pbegin = [&](int ph) {
+    if (prof_write) pstart = clock64();
+    if (r216_phase_record) r216_device_begin(params.r216, ph);
+  };
+  auto pend = [&](int ph, bool final) {
+    if (prof_write) const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
+    if (r216_phase_record) r216_device_end(params.r216, ph, final);
+  };
 
   const int bid_b = blockIdx.z;
   const int bid_h = blockIdx.x;
@@ -437,7 +456,12 @@ __global__ void __launch_bounds__(256)
   const int lane = tid % WAVE;
 
   if (q_start >= params.qL) {
-    r216_device_end(params.r216);
+    if (r216_phase_record) {
+      for (int ph = 0; ph < R216_PHASE_COUNT; ++ph) {
+        pbegin(ph);
+        pend(ph, true);
+      }
+    }
     return;
   }
 
@@ -492,23 +516,38 @@ __global__ void __launch_bounds__(256)
   // applied at its site).
   rocwmma::synchronize_workgroup();
 
+  if (params.kL == 0 && r216_phase_record) {
+    for (int ph = 0; ph < 8; ++ph) {
+      pbegin(ph);
+      pend(ph, true);
+    }
+  }
+
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
-    pbegin();
-
     // Causal skip: if entire K block is after all queries' causal limits
     if constexpr (do_causal) {
       int last_q = q_start + min(BLOCK_M, params.qL - q_start) - 1;
       int max_k_allowed = (params.kL - params.qL) + last_q;
-      if (k_start > max_k_allowed) break;
+      if (k_start > max_k_allowed) {
+        if (r216_phase_record) {
+          for (int ph = 0; ph < 8; ++ph) {
+            pbegin(ph);
+            pend(ph, true);
+          }
+        }
+        break;
+      }
     }
 
+    const bool last_k = (k_start + BLOCK_N >= params.kL);
+    pbegin(0);
     int k_valid = min(BLOCK_N, params.kL - k_start);
 
     const T* K_base = K + bid_b * params.K_strides[0]
                         + bid_kv_h * params.K_strides[1]
                         + k_start * params.K_strides[2];
-    pend(0);
+    pend(0, last_k);
 
     // ---- S = Q @ K^T via WMMA, accumulated over the head dim in DW slices ----
     // Each wave computes S[wave*16 : (wave+1)*16, 0:BLOCK_N]. For D>DW the Q/K
@@ -558,8 +597,8 @@ __global__ void __launch_bounds__(256)
         }
         __syncthreads();
       }
-      pend(1);
-      pbegin();
+      pend(1, last_k);
+      pbegin(2);
 
       // Scale and store S to shared memory
       for (int n = 0; n < N_TILES; n++) {
@@ -580,8 +619,8 @@ __global__ void __launch_bounds__(256)
     // why L<=16 (single wave of real query rows) passed while L>=32 diverged.
     __threadfence();
     rocwmma::synchronize_workgroup();
-    pend(2);
-    pbegin();
+    pend(2, last_k);
+    pbegin(3);
     // Cooperative wave-32 online softmax. Lane r_local owns row r_local's
     // m/l/scale state in registers; all lanes participate in the reductions.
     constexpr float LOG2E = 1.4426950408889634f;
@@ -643,8 +682,8 @@ __global__ void __launch_bounds__(256)
     }
     __threadfence();
     rocwmma::synchronize_workgroup();
-    pend(3);
-    pbegin();
+    pend(3, last_k);
+    pbegin(4);
     // A scale of one is a bit-exact no-op, so the rescale can stay unconditional
     // without a workgroup flag in shared or global memory.
     const bool do_rescale = true;
@@ -705,8 +744,8 @@ __global__ void __launch_bounds__(256)
           __syncthreads();
         }
       }
-      pend(4);
-      pbegin();
+      pend(4, last_k);
+      pbegin(5);
     }
 
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
@@ -731,8 +770,8 @@ __global__ void __launch_bounds__(256)
     // carries the scalar-to-matrix-unit flush.
     __threadfence();
     rocwmma::synchronize_workgroup();
-    pend(5);
-    pbegin();
+    pend(5, last_k);
+    pbegin(6);
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
     // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
@@ -774,14 +813,20 @@ __global__ void __launch_bounds__(256)
         }
       }
     }
-    pend(6);
-    pbegin();
+    pend(6, last_k);
+    pbegin(7);
     __syncthreads();
-    pend(7);
+    pend(7, last_k);
   } // end K/V loop
 
+  if (r216_phase_record) {
+    pbegin(8);
+    __syncthreads();
+    pend(8, true);
+  }
+
   // ---- Finalize: normalize O and write to global ----
-  pbegin();
+  pbegin(9);
   {
     float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
     constexpr int OT_PAD = WT + 4;
@@ -823,7 +868,7 @@ __global__ void __launch_bounds__(256)
       }
     }
   }
-  pend(9);
+  pend(9, true);
   if (prof_print) {
     printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
            D, params.qL, params.kL, params.dbg[128], params.dbg[129],
@@ -831,7 +876,6 @@ __global__ void __launch_bounds__(256)
            params.dbg[133], params.dbg[134], params.dbg[135],
            params.dbg[136], params.dbg[137]);
   }
-  r216_device_end(params.r216);
 #endif // ROCM_FA_WMMA
 }
 
