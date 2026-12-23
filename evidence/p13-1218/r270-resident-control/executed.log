@@ -1,0 +1,16 @@
+R269-HOST host=<HOST>
+R269-DEVICE index=0 name=AMD Radeon RX 9070 XT device_id=0x7550 guid=36626 gfx=gfx1201
+R269-DEVICE-CHECKSUM algorithm=md5 canonical=AMD Radeon RX 9070 XT|0x7550|36626|gfx1201 checksum=e1c98196a8bdbab5949d024884e61b58
+R269-EXECUTED label=probe path=/var/tmp/r270-live-068422ca/scripts/r269_probe.py md5=26e587ddb5cf688e4087817fb62eef38 tracked_md5=26e587ddb5cf688e4087817fb62eef38 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=runner path=/var/tmp/r270-live-068422ca/scripts/r270_run.sh md5=d4397a5d5957cf10fef8d3e2e77c1da9 tracked_md5=d4397a5d5957cf10fef8d3e2e77c1da9 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=finalizer path=/var/tmp/r270-live-068422ca/scripts/r270_finalize.py md5=ceabc1db263de6c6b8939c6452ec8f0e tracked_md5=ceabc1db263de6c6b8939c6452ec8f0e head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=host_device_probe path=/var/tmp/r270-live-068422ca/scripts/host_device_probe.py md5=521455d6b44bdf739916687486133e56 tracked_md5=521455d6b44bdf739916687486133e56 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=graded_driver path=/var/tmp/r270-live-068422ca/harness/run.py md5=aa8c62bc9d01b2f6cb4fa75436e33b17 tracked_md5=aa8c62bc9d01b2f6cb4fa75436e33b17 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=brief path=/var/tmp/r270-live-068422ca/evidence/p13-1218/briefs/r270.md md5=09b37201f9ff3b66d1a1b9be1ea8ac07 tracked_md5=09b37201f9ff3b66d1a1b9be1ea8ac07 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+R269-EXECUTED label=resident path=/var/tmp/r270-live-068422ca/scripts/r270_resident.py md5=9b9f82cbcf7f32b5aced9710312d69f0 tracked_md5=9b9f82cbcf7f32b5aced9710312d69f0 head=068422ca24be750d37cb1852fc96a2195f782e18 match=true
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+R270-RESIDENT-READY pid=2931917 venv=<HOME>/.venvs/mlx-rocm-p13/bin/python bytes=209178624 start_iso=2026-12-23T22:38:08.070184+00:00
+R270-RESIDENT-START pid=2931917 venv=<HOME>/.venvs/mlx-rocm-p13/bin/python script=/var/tmp/r270-live-068422ca/scripts/r270_resident.py bytes=209178624 start_iso=2026-12-23T22:38:08Z
+R269-HOLDER-SNAPSHOT {"holders": [{"cmdline": "<HOME>/.venvs/mlx-rocm-p13/bin/python /var/tmp/r270-live-068422ca/scripts/r270_resident.py ", "owner": "<OPERATOR>", "pid": 2931917}], "phase": "phase=before", "vram_free_bytes": 16585240576, "vram_total_bytes": 17095983104, "vram_used_bytes": 510742528}
+R269-HOLDER-SNAPSHOT {"holders": [], "phase": "phase=after_teardown", "vram_free_bytes": 17034584064, "vram_total_bytes": 17095983104, "vram_used_bytes": 61399040}
