@@ -57,6 +57,10 @@ def numeric_median(values):
     return statistics.median(values) if values else None
 
 
+def snapshot_phase(snapshot):
+    return str(snapshot.get("phase", "")).removeprefix("phase=")
+
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit("usage: r276_finalize.py OUT RUN_RC")
@@ -132,15 +136,15 @@ def main():
             continue
         pid = payload.get("pid")
         for phase in ("rung_" + rung + "_before", "rung_" + rung + "_after"):
-            matching = [item for item in snapshots if item.get("phase") == phase]
+            matching = [item for item in snapshots if snapshot_phase(item) == phase]
             if not matching:
                 resident_ok = False
                 continue
             holders = matching[-1].get("holders") or []
             if not holders or any(holder.get("pid") != pid for holder in holders):
                 resident_ok = False
-    initial = [item for item in snapshots if item.get("phase") == "before"]
-    teardown = [item for item in snapshots if item.get("phase") == "after_teardown"]
+    initial = [item for item in snapshots if snapshot_phase(item) == "before"]
+    teardown = [item for item in snapshots if snapshot_phase(item) == "after_teardown"]
     initial_clear = bool(initial) and not (initial[-1].get("holders") or [])
     after_teardown_clear = bool(teardown) and not (teardown[-1].get("holders") or [])
     holder_status = (
