@@ -70,7 +70,7 @@ inline void r214_counter_dump() {
   hipError_t sync_status = hipDeviceSynchronize();
   int copy_status = 0;
   if (sync_status == hipSuccess) {
-    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipDeviceToHost);
+    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipMemcpyDeviceToHost);
   }
   if (sync_status != hipSuccess || copy_status != 0) {
     std::fprintf(stderr, "[r214-counter-error] sync_error=%d copy_error=%d\n",
@@ -107,7 +107,7 @@ inline void r214_counter_init(R214CounterState& s) {
   if (memset_status != hipSuccess) {
     std::fprintf(stderr, "[r214-counter-init] memset_error=%d %s\n",
                  static_cast<int>(memset_status), hipGetErrorString(memset_status));
-    hipFree(s.device);
+    (void)hipFree(s.device);
     s.device = nullptr;
     return;
   }
@@ -128,7 +128,7 @@ inline void r214_counter_sample(CommandEncoder& enc, R214CounterState& s) {
   const auto end = std::chrono::steady_clock::now();
   int copy_status = 0;
   if (sync_status == hipSuccess) {
-    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipDeviceToHost);
+    copy_status = hipMemcpy(s.host, s.device, sizeof(s.host), hipMemcpyDeviceToHost);
   }
   if (sync_status != hipSuccess || copy_status != 0) {
     std::fprintf(stderr, "[r214-counter-error] call=%llu sync_error=%d copy_error=%d\n",
@@ -1240,8 +1240,8 @@ void sdpa_flash_wmma(
 
   const char* r214_env = std::getenv("R214_COUNTERS");
   const bool r214_enabled = r214_env && r214_env[0] == '1' && r214_env[1] == '\0';
-  R214CounterState& r214_state = r214_counter_state();
-  if (r214_enabled) r214_counter_init(r214_state);
+  rocm::R214CounterState& r214_state = rocm::r214_counter_state();
+  if (r214_enabled) rocm::r214_counter_init(r214_state);
   p.counters = (r214_enabled && r214_state.ready) ? r214_state.device : nullptr;
 
   enc.set_input_array(q);
@@ -1438,7 +1438,7 @@ void sdpa_flash_wmma(
     else dispatch_dim(__half(), std::false_type());
   }
   if (p.counters != nullptr) {
-    r214_counter_sample(enc, r214_state);
+    rocm::r214_counter_sample(enc, r214_state);
   }
 }
 
