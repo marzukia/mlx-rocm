@@ -34,6 +34,7 @@ struct FAWmmaParams {
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  int score_mode; // 0 = global score tile, 1 = local score tile
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
@@ -171,8 +172,8 @@ __global__ void __launch_bounds__(256)
   if (q_start >= params.qL) return;
 
   // ---- Shared memory layout ----
-  // Q and K/P use unpadded LDS tiles. Scores and V use the temporary global
-  // scratch buffer. The online-softmax state stays in per-lane registers.
+  // Q and K/P use LDS. The score tile and V use the selected staging path.
+  // The online-softmax state stays in per-lane registers.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
   T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
@@ -181,7 +182,9 @@ __global__ void __launch_bounds__(256)
   const size_t block_linear =
       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
-  float* S_global = scratch + block_linear * STAGING_FLOATS;
+  float* S_global = reinterpret_cast<float*>(scratch + block_linear * STAGING_FLOATS);
+  float* S_local = reinterpret_cast<float*>(KV_sh + BLOCK_N * KV_PAD);
+  float* S_tile = params.score_mode ? S_local : S_global;
   T* V_global = reinterpret_cast<T*>(S_global);
 
   // Fragment types
@@ -295,7 +298,7 @@ __global__ void __launch_bounds__(256)
         for (int e = 0; e < s_acc[n].num_elements; e++)
           s_acc[n].x[e] *= params.scale;
         rocwmma::store_matrix_sync(
-            S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+            S_tile + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
             rocwmma::mem_row_major);
       }
     }
@@ -328,7 +331,7 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use)
-          local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
+          local_max = fmaxf(local_max, S_tile[row * S_PAD + j]);
       }
       local_max = fmaxf(local_max, __shfl_xor(local_max, 1));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 2));
@@ -351,11 +354,11 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use) {
-          float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
-          S_global[row * S_PAD + j] = p;
+          float p = exp2f((S_tile[row * S_PAD + j] - new_m) * LOG2E);
+          S_tile[row * S_PAD + j] = p;
           local_sum += p;
         } else {
-          S_global[row * S_PAD + j] = 0.0f;
+          S_tile[row * S_PAD + j] = 0.0f;
         }
       }
       local_sum += __shfl_xor(local_sum, 1);
@@ -451,7 +454,7 @@ __global__ void __launch_bounds__(256)
         if (idx < total) {
           int r = idx / BLOCK_N;
           int c = idx % BLOCK_N;
-          KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
+          KV_sh[r * P_PAD + c] = static_cast<T>(S_tile[r * S_PAD + c]);
         }
       }
     }
@@ -587,12 +590,15 @@ bool supports_sdpa_flash_wmma(
 // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
 // the footprint is capped at the D=128 layout regardless of D. Callers compare
 // this against the running device's LDS budget before selecting the kernel.
-int sdpa_flash_wmma_smem(int D) {
+int sdpa_flash_wmma_smem(int D, bool local_score) {
   constexpr int BM = 64, BN = 64;
   const int DW = (D < 128) ? D : 128;
-  // Q and K/P are unpadded. Scores, V, and all online-softmax state are outside
-  // LDS, so the D=128 workgroup requests exactly 32,768 B.
-  return (BM + BN) * DW * (int)sizeof(uint16_t);
+  // Q and K/P are unpadded. The score tile stays in LDS for its whole life;
+  // V and all online-softmax state remain outside LDS.
+  const int score_floats = BM * BN;
+  const int v_floats = (BN * DW * (int)sizeof(uint16_t) + (int)sizeof(float) - 1) / (int)sizeof(float);
+  const int staging_floats = score_floats > v_floats ? score_floats : v_floats;
+  return (BM + BN) * DW * (int)sizeof(uint16_t) + (local_score ? staging_floats * (int)sizeof(float) : 0);
 }
 
 void sdpa_flash_wmma(
@@ -638,8 +644,10 @@ void sdpa_flash_wmma(
   // wavefront, so the launched block width must track the device warp size.
   dim3 block((BM / WT) * d.warp_size());
 
-  // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
-  int smem = sdpa_flash_wmma_smem(D);
+  // Q and K/P use unpadded LDS tiles. Global scratch holds the flag-off score tile and V.
+  const bool local_score = std::getenv("R219_LOCAL_SCORE") != nullptr;
+  int smem = sdpa_flash_wmma_smem(D, local_score);
+  p.score_mode = local_score ? 1 : 0;
   const int DW = D < 128 ? D : 128;
   const size_t score_floats = (size_t)BM * BN;
   const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
@@ -651,7 +659,7 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes());
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 score_mode=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), p.score_mode);
     layout_printed = true;
   }
 
