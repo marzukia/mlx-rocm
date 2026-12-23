@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """R269 graded-window release pair with runtime provenance."""
 
+import ctypes
 import hashlib
 import importlib
 import json
 import os
 import statistics
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -65,6 +67,50 @@ def holder_check():
         raise RuntimeError("foreign libmlx holder before first repetition")
 
 
+def so_base():
+    for line in open("/proc/self/maps"):
+        if "libmlx.so" in line:
+            return int(line.split()[0].split("-")[0], 16)
+    raise RuntimeError("libmlx.so not in /proc/self/maps")
+
+
+def load_alloc_offsets(path):
+    names = {
+        "mlx::core::rocm::alloc_malloc_failures": "malloc_failures",
+        "mlx::core::rocm::alloc_active_cache_peak": "active_cache_peak",
+        "mlx::core::rocm::alloc_evict_freed_calls": "evict_freed_calls",
+        "mlx::core::rocm::alloc_cache_reclaimed_bytes": "cache_reclaimed_bytes",
+    }
+    output = subprocess.check_output(["nm", "-C", str(path)], text=True)
+    found = {}
+    for line in output.splitlines():
+        parts = line.split(None, 2)
+        if len(parts) == 3 and parts[2] in names:
+            found[names[parts[2]]] = int(parts[0], 16)
+    missing = [name for name in names.values() if name not in found]
+    if missing:
+        raise RuntimeError("allocator symbols missing: %s" % ",".join(missing))
+    return found
+
+
+def card_free_bytes():
+    proc = subprocess.run(["/opt/rocm/bin/rocm-smi", "--showmeminfo", "vram"], text=True, capture_output=True)
+    if proc.returncode != 0:
+        raise RuntimeError("rocm-smi memory probe failed")
+    total = None
+    used = None
+    for line in proc.stdout.splitlines():
+        if not line.startswith("GPU[0]"):
+            continue
+        if "VRAM Total Memory (B):" in line:
+            total = int(line.rsplit(" ", 1)[1])
+        elif "VRAM Total Used Memory (B):" in line:
+            used = int(line.rsplit(" ", 1)[1])
+    if total is None or used is None:
+        raise RuntimeError("VRAM counters missing")
+    return total - used
+
+
 def main():
     if len(sys.argv) != 5 or sys.argv[1] != "phi4-mini" or sys.argv[4] not in {"0", "1"}:
         raise SystemExit("usage: r269_probe.py phi4-mini MODEL_SRC OUT_DIR RELEASE")
@@ -79,6 +125,12 @@ def main():
     if wheel_md5 != EXPECTED_SO:
         raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
     holder_check()
+    alloc_offsets = load_alloc_offsets(so_path)
+    alloc_base = so_base()
+
+    def alloc_snapshot():
+        return {name: ctypes.c_uint64.from_address(alloc_base + offset).value for name, offset in alloc_offsets.items()}
+
     mx.set_default_device(mx.gpu)
     model, tok, model_dir = R.load_engine(model_src)
     generate = importlib.import_module("mlx_lm.generate")
@@ -120,6 +172,8 @@ def main():
     print("R269-ENV " + json.dumps(env, sort_keys=True), flush=True)
     records = []
     for rep in range(N_REPS):
+        alloc_before = alloc_snapshot()
+        free_before = card_free_bytes()
         started = time.perf_counter()
         record = {"rep": rep, "cold": rep == 0, "release_knob": release}
         try:
@@ -127,6 +181,12 @@ def main():
             record.update({"wall_ms": (time.perf_counter() - started) * 1000, "generated_token_ids": tokens, "stream_sha": stream_sha(tokens)})
         except Exception as exc:
             record.update({"wall_ms": (time.perf_counter() - started) * 1000, "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
+        alloc_after = alloc_snapshot()
+        free_after = card_free_bytes()
+        failure_delta = alloc_after["malloc_failures"] - alloc_before["malloc_failures"]
+        if failure_delta < 0:
+            raise RuntimeError("allocation failure counter decreased")
+        record.update({"free_card_memory_before_bytes": free_before, "free_card_memory_after_bytes": free_after, "allocation_failures_before": alloc_before["malloc_failures"], "allocation_failures_after": alloc_after["malloc_failures"], "allocation_failures_delta": failure_delta, "active_cache_peak_bytes": alloc_after["active_cache_peak"], "cache_reclaimed_bytes": alloc_after["cache_reclaimed_bytes"]})
         records.append(record)
         print("R269-REP " + json.dumps(record, sort_keys=True), flush=True)
         if "error" in record:

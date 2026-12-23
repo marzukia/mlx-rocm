@@ -14,7 +14,7 @@ PROBE=$REPO/scripts/r269_probe.py
 RUNNER=$(readlink -f "$0")
 FINALIZE=$REPO/scripts/r269_finalize.py
 HOST_DEVICE_PROBE=$REPO/scripts/host_device_probe.py
-BRIEF=$REPO/evidence/p13-1218/briefs/r269.md
+BRIEF=$REPO/evidence/p13-1218/briefs/r269-round2.md
 LOCK_PATH=${LOCK_PATH-/var/tmp/gpu.lock.1}
 EXPECTED_SO=2c9dfd4e5611b5defd39e3d745d4c95d
 EXPECTED_GENERATE=b6d0fc6763a7cabedff830e8ea7ab1e7
@@ -168,9 +168,12 @@ while IFS=: read -r pid release; do
     grep -a '^R269-' "$OUT/$pid.log" | grep -v -E '^R269-(HOST|DEVICE|DEVICE-CHECKSUM|EXECUTED|HOLDER-SNAPSHOT)' >> "$SESSION_RAW" || true
     post_process_wheel=$(md5sum "$SHIPPING_SO" 2>/dev/null | awk '{print $1}')
     echo "R269-PROCESS-POSTWHEEL pid=$pid path=$SHIPPING_SO wheel_md5=$post_process_wheel expected=$EXPECTED_SO" | tee -a "$OUT/$pid.log" "$SESSION_RAW"
-    if [ "$post_process_wheel" != "$EXPECTED_SO" ] || [ "$face_rc" -ne 0 ]; then
+    if [ "$post_process_wheel" != "$EXPECTED_SO" ]; then
         run_rc=1
         break
+    fi
+    if [ "$face_rc" -ne 0 ]; then
+        run_rc=1
     fi
 done <<EOF
 $SPECS
