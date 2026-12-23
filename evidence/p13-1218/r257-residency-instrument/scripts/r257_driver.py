@@ -47,6 +47,8 @@ r.PHASE_CAP_S = float(os.environ.get("R255_PHASE_CAP_S", "90"))
 PHASE_CAP_CONFIG = r.PHASE_CAP_S
 REFERENCE_FACE_MS = 101.778522
 FIRST_REP_LEVEL_MS = 121.8757
+BANKED_GRADED_MEDIAN_MS = 127.716699
+BANKED_GRADED_SEM_MS = 0.067829
 PLATEAU_BAND_MS = (127.5, 130.2)
 r.REFERENCE_FACE_MS = REFERENCE_FACE_MS
 r.PORT = int(os.environ.get("R255_PORT", "59999"))
@@ -139,7 +141,7 @@ def s3_counter_gate(label, repetitions, steady_required):
     if label != "R257-MAX":
         return None
     steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
-    return len(steady) == steady_required and all(item.get("hits") == 0 for item in steady)
+    return len(steady) == steady_required and all(item.get("hits") == 0 and item.get("cap") == 1 and item.get("resident_entries") == 0 for item in steady)
 
 
 def our_phase_r255(label, arm, reps, steady_required):
@@ -383,26 +385,36 @@ def evaluate(phases):
     def se(label):
         return arm_values[label]["se_ms"]
     max_valid = "R257-MAX" not in invalid and "R257-MAX" not in null_arms
-    default_valid = "R257-DEFAULT" not in invalid and "R257-DEFAULT" not in null_arms
     baseline_valid = "R257-BASELINE" not in invalid and "R257-BASELINE" not in null_arms
     max_median = median("R257-MAX") if max_valid else None
     read_a = max_valid and abs(max_median - FIRST_REP_LEVEL_MS) <= 3
     read_b = max_valid and PLATEAU_BAND_MS[0] - 3 <= max_median <= PLATEAU_BAND_MS[1] + 3
-    control_median = baseline_median = control_se = baseline_se = delta = combined_sem = None
-    state_term = False
-    if default_valid and baseline_valid:
-        control_median, baseline_median = median("R257-DEFAULT"), median("R257-BASELINE")
-        control_se, baseline_se = se("R257-DEFAULT"), se("R257-BASELINE")
-        delta = abs(control_median - baseline_median)
-        combined_sem = (control_se ** 2 + baseline_se ** 2) ** 0.5
-        state_term = delta > combined_sem
-    control_outcome = "SHARED_CARD_STATE_TERM" if state_term else ("NO_STATE_TERM_DETECTED" if default_valid and baseline_valid else "ARMS_EXCLUDED")
+    if not max_valid:
+        reads = {letter: {"condition_met": False, "outcome": "UNJUDGED"} for letter in "abc"}
+        return {"status": "VOID_AS_EXECUTED", "stop_reason": "INSTRUMENT_FIX_FAILED", "invalid_arms": invalid, "null_arms": null_arms, "arm_values": arm_values, "reads": reads, "instrument_fix_proven": False, "residency_question_status": "UNJUDGED"}
+    baseline_control_pass = False
+    if baseline_valid:
+        baseline_item = by_label["R257-BASELINE"]
+        steady = [item for item in baseline_item.get("r255_repetitions", []) if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
+        baseline_control_pass = len(steady) == ARM_SPECS["R257-BASELINE"]["steady"] and all(item.get("cap") == 3107979264 and item.get("effective_cap") == 6272581632 and item.get("hits") == 125 for item in steady) and PLATEAU_BAND_MS[0] <= median("R257-BASELINE") <= PLATEAU_BAND_MS[1]
+    if not baseline_control_pass:
+        reads = {letter: {"condition_met": False, "outcome": "NO_CONTROL"} for letter in "abc"}
+        return {"status": "VOID_AS_EXECUTED", "stop_reason": "NO_CONTROL", "invalid_arms": invalid, "null_arms": null_arms, "arm_values": arm_values, "reads": reads, "instrument_fix_proven": True, "residency_question_status": "UNJUDGED"}
+    baseline_median = median("R257-BASELINE")
+    baseline_se = se("R257-BASELINE")
+    delta = abs(baseline_median - BANKED_GRADED_MEDIAN_MS)
+    combined_sem = (baseline_se ** 2 + BANKED_GRADED_SEM_MS ** 2) ** 0.5
+    state_term = delta > combined_sem
+    control_outcome = "SHARED_CARD_STATE_TERM" if state_term else "NO_STATE_TERM_DETECTED"
     reads = {
         "a": {"condition_met": read_a, "outcome": "RESIDENCY_IS_PLATEAU_STEP" if read_a else ("RESIDENCY_NOT_PLATEAU_STEP" if max_valid else "UNJUDGED"), "max_median_ms": max_median, "first_level_ms": FIRST_REP_LEVEL_MS, "null_arms": null_arms, "invalid_arms": invalid},
         "b": {"condition_met": read_b, "outcome": "RESIDENCY_NOT_PLATEAU_STEP" if read_b else ("PLATEAU_HAS_ANOTHER_CAUSE" if max_valid else "UNJUDGED"), "plateau_band_ms": list(PLATEAU_BAND_MS), "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3], "max_median_ms": max_median, "null_arms": null_arms, "invalid_arms": invalid},
-        "c": {"condition_met": state_term, "outcome": control_outcome, "control_median_ms": control_median, "baseline_median_ms": baseline_median, "delta_ms": delta, "combined_sem_ms": combined_sem, "control_se_ms": control_se, "baseline_se_ms": baseline_se, "invalid_arms": invalid},
+        "c": {"condition_met": state_term, "outcome": control_outcome, "baseline_median_ms": baseline_median, "banked_graded_median_ms": BANKED_GRADED_MEDIAN_MS, "delta_ms": delta, "combined_sem_ms": combined_sem, "baseline_se_ms": baseline_se, "banked_graded_sem_ms": BANKED_GRADED_SEM_MS, "baseline_control_pass": True, "invalid_arms": invalid},
     }
-    return {"status": "EVALUATED", "reads": reads, "arm_values": arm_values, "invalid_arms": invalid, "null_arms": null_arms, "residency_question_status": "UNJUDGED" if null_arms else "OPEN", "round_label": "LOAD_WITNESS_PER_ARM_EXCLUSION", "grade_publishes": False, "percentage_from_round": "NOT_PUBLISHED"}
+    if read_a:
+        reads["a"]["lever"] = "STOP_MATERIALIZING_FULL_WIDTH_COPY"
+        reads["a"]["cost_note"] = "resident full-width copy COSTS about 6 ms"
+    return {"status": "EVALUATED", "reads": reads, "arm_values": arm_values, "invalid_arms": invalid, "null_arms": null_arms, "instrument_fix_proven": True, "residency_question_status": "PLATEAU_STEP" if read_a else "NOT_PLATEAU_STEP", "round_label": "LOAD_WITNESS_PER_ARM_EXCLUSION", "grade_publishes": False, "percentage_from_round": "NOT_PUBLISHED"}
 
 
 def evaluate_r255c_unused(phases):
@@ -558,7 +570,9 @@ def terminal_report(phases, evaluation):
             r.log(f"R255-TERMINAL-ARM phase={label} rc=NOT_RUN median_ms=NOT_RUN spread_ms=NOT_RUN status=NOT_RUN")
             continue
         identity = (item.get("identity") or {}).get("status", "NOT_APPLICABLE_REFERENCE")
-        r.log(f"R255-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={item.get('median_ms', 'NOT_RUN')} spread_ms={item.get('spread_ms', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} closure_gate_pass={item.get('closure_gate_pass', True)} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} library_md5={item.get('library_md5', item.get('reference_server_md5', 'NOT_RUN'))} repo_head={item.get('control_head', 'NOT_RUN')} mechanism={json.dumps(item.get('r255_mechanism', {}), sort_keys=True)}")
+        mechanism = dict(item.get("r255_mechanism", {}))
+        mechanism["arm_label"] = {"R257-MAX": "BYTE_CAP_FIX", "R257-DEFAULT": "CAPPED_NO_GROWTH_STATE", "R257-BASELINE": "CONTROL_OF_CONTROL"}.get(label, "UNKNOWN")
+        r.log(f"R255-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} median_ms={item.get('median_ms', 'NOT_RUN')} spread_ms={item.get('spread_ms', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} closure_gate_pass={item.get('closure_gate_pass', True)} wheel_md5={item.get('control_wheel_md5', 'NOT_RUN')} library_md5={item.get('library_md5', item.get('reference_server_md5', 'NOT_RUN'))} repo_head={item.get('control_head', 'NOT_RUN')} mechanism={json.dumps(mechanism, sort_keys=True)}")
         walls = item.get("walls_ms")
         if not isinstance(walls, list):
             walls = [record.get("wall_ms") for record in item.get("r255_repetitions", []) if isinstance(record.get("wall_ms"), (int, float))]

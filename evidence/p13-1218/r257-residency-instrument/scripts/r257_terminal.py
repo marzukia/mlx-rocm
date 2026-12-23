@@ -15,6 +15,9 @@ BANK = HERE.parent
 spec = importlib.util.spec_from_file_location("r257_driver_for_analysis", HERE / "r257_driver.py")
 driver = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(driver)
+legacy_spec = importlib.util.spec_from_file_location("r257_legacy_driver_for_analysis", HERE / "r257_legacy_driver.py")
+legacy = importlib.util.module_from_spec(legacy_spec)
+legacy_spec.loader.exec_module(legacy)
 
 
 def load_phases():
@@ -33,7 +36,9 @@ def self_test():
         walls = [130.0] * spec["steady"]
         item = {"label": label, "status": "COMPLETE", "rc": 0, "identity": {"status": "MATCH"}, "closure_gate_pass": True, "walls_ms": walls, "control_wheel_md5": "test", "control_head": "test", "r257_load_witness_pass": True}
         if label == "R257-MAX":
-            item["r255_repetitions"] = [{"cold": False, "hits": 0} for _ in range(spec["steady"])]
+            item["r255_repetitions"] = [{"cold": False, "hits": 0, "cap": 1, "resident_entries": 0} for _ in range(spec["steady"])]
+        if label == "R257-BASELINE":
+            item["r255_repetitions"] = [{"cold": False, "hits": 125, "cap": 3107979264, "effective_cap": 6272581632, "resident_entries": 125} for _ in range(spec["steady"])]
         phases.append(item)
     good = driver.evaluate(phases)
     assert good["status"] == "EVALUATED"
@@ -50,11 +55,12 @@ def self_test():
     null_case = [dict(item) for item in phases]
     for item in null_case:
         if item["label"] == "R257-MAX":
-            item["r255_repetitions"] = [{"cold": False, "hits": 125} for _ in range(driver.ARM_SPECS["R257-MAX"]["steady"])]
+            item["r255_repetitions"] = [{"cold": False, "hits": 125, "cap": 1, "resident_entries": 0} for _ in range(driver.ARM_SPECS["R257-MAX"]["steady"])]
     null_evaluation = driver.evaluate(null_case)
-    assert null_evaluation["status"] == "EVALUATED" and null_evaluation["null_arms"] == ["R257-MAX"]
+    assert null_evaluation["status"] == "VOID_AS_EXECUTED" and null_evaluation["stop_reason"] == "INSTRUMENT_FIX_FAILED"
+    assert null_evaluation["null_arms"] == ["R257-MAX"]
     assert null_evaluation["reads"]["a"]["outcome"] == "UNJUDGED"
-    return {"known_good": "PASS", "planted_bad": "PASS", "load_witness": "PASS", "leg_failure": "PASS", "s3_counter": "PASS"}
+    return {"known_good": "PASS", "planted_bad": "PASS", "load_witness": "PASS", "leg_failure": "PASS", "s3_counter": "PASS", "instrument_fix_failure": "PASS"}
 
 
 def self_test_r255c_unused():
@@ -154,20 +160,21 @@ def main():
     if not phases:
         raise RuntimeError("NO_PHASE_RESULTS")
     tests = self_test()
-    original_evaluation = driver.evaluate(phases)
+    rules_amended = os.environ.get("R257_RULES") == "1"
+    analysis_driver = legacy if rules_amended else driver
+    original_evaluation = analysis_driver.evaluate(phases)
     analysis_path = root / "analysis.json"
     stored = json.loads(analysis_path.read_text()) if analysis_path.exists() else {}
     stored_evaluation = stored.get("read_evaluation")
     match = stored_evaluation is None or stored_evaluation == original_evaluation
     if not match:
         raise RuntimeError("EVALUATOR_MISMATCH")
-    amendment = os.environ.get("R255C_AMENDMENT") == "1"
-    evaluation = apply_ruling_4374(original_evaluation) if amendment else original_evaluation
-    if amendment:
-        assert evaluation["reads"]["c"]["outcome"] == "INSTRUMENT_STRIPS_KNOB"
-        tests["ruling_4374"] = "PASS"
+    evaluation = driver.evaluate(phases) if rules_amended else original_evaluation
+    if rules_amended:
+        assert evaluation["reads"]["c"]["baseline_control_pass"] is True
+        tests["r257_rules"] = "PASS"
     reconciliation_info = reconciliation()
-    recomputed = {"status": evaluation.get("status"), "read_evaluation": evaluation, "original_read_evaluation": original_evaluation, "arm_values": evaluation.get("arm_values", {}), "invalid_arms": evaluation.get("invalid_arms", []), "selftest": tests, "recomputation_match": match, "amendment": "RULING-4374" if amendment else None, "reconciliation": reconciliation_info, "source_analysis": str(analysis_path)}
+    recomputed = {"status": evaluation.get("status"), "read_evaluation": evaluation, "original_read_evaluation": original_evaluation, "arm_values": evaluation.get("arm_values", {}), "invalid_arms": evaluation.get("invalid_arms", []), "selftest": tests, "recomputation_match": match, "rule_amendment": "CLOUDY_R257_RULES" if rules_amended else None, "reconciliation": reconciliation_info, "source_analysis": str(analysis_path)}
     (root / "analysis-recomputed.json").write_text(json.dumps(recomputed, indent=2, sort_keys=True) + "\n")
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
@@ -186,13 +193,13 @@ def main():
     lines += ["", "## Disjunctive reads", ""]
     for letter in "abc":
         lines.append(f"- {letter}: {json.dumps(evaluation.get('reads', {}).get(letter, {}), sort_keys=True)}")
-    lines += ["", "## Provenance", "", f"- Recomputed artifact: analysis-recomputed.json. Stored analysis: {analysis_path.name}.", f"- Analysis amendment: {'RULING-4374' if amendment else 'NONE'}.", "- Decode: FROZEN. Anchors: UNCHANGED. vLLM: UNTOUCHED. PR: UNCHANGED. No percentage is published from this round.", ""]
+    lines += ["", "## Provenance", "", f"- Recomputed artifact: analysis-recomputed.json. Stored analysis: {analysis_path.name}.", f"- Rule amendment: {'CLOUDY_R257_RULES' if rules_amended else 'NONE'}.", "- Decode: FROZEN. Anchors: UNCHANGED. vLLM: UNTOUCHED. PR: UNCHANGED. No percentage is published from this round.", ""]
     (root / "RESULT.md").write_text("\n".join(lines) + "\n")
     with (root / "TERMINAL.md").open("a") as handle:
         handle.write(f"R257-RECONCILIATION payload_files={reconciliation_info['payload_files']} manifest_lines={reconciliation_info['manifest_lines']} match={str(reconciliation_info['match']).lower()}\n")
     with (root / "RESULT.md").open("a") as handle:
         handle.write(f"- Reconciliation: payload_files={reconciliation_info['payload_files']} manifest_lines={reconciliation_info['manifest_lines']} match={str(reconciliation_info['match']).lower()}\n")
-    print(json.dumps({"status": evaluation.get("status"), "recomputation_match": match, "selftest": tests, "amendment": "RULING-4374" if amendment else None, "reconciliation": reconciliation_info, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
+    print(json.dumps({"status": evaluation.get("status"), "recomputation_match": match, "selftest": tests, "rule_amendment": "CLOUDY_R257_RULES" if rules_amended else None, "reconciliation": reconciliation_info, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
     return 0
 
 
