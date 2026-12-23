@@ -155,7 +155,7 @@ def r258_counter_gate(label, repetitions, steady_required):
     else:
         steady = [item for item in repetitions if not item.get("cold") and isinstance(item.get("hits"), (int, float))]
     counter_required = steady_required - 1 if label in {"B1", "B2"} else steady_required
-    if label.startswith(("R260-", "R261-")):
+    if label.startswith(("R260-", "R261-", "R262-")):
         return len(steady) == steady_required and all(
             item.get("hits") == 125
             and item.get("evictions") == 0
@@ -331,6 +331,14 @@ if os.environ.get("R261_MODE") == "1":
         f"R261-{index}": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": index, "pair": "R261"}
         for index in range(1, 6)
     }
+if os.environ.get("R262_MODE") == "1":
+    session = os.environ.get("R262_SESSION", "1")
+    prefix = "R262-S1" if session == "1" else "R262-S2"
+    count = 8 if session == "1" else 7
+    ARM_SPECS = {
+        f"{prefix}-{index}": {"kind": "candidate", "vehicle": "candidate", "arm": "candidate", "reps": 10, "steady": 9, "round": index, "pair": "R262"}
+        for index in range(1, count + 1)
+    }
 ALL_LABELS = tuple(ARM_SPECS)
 PROCESS_COUNT = len(ALL_LABELS)
 ORIGINAL_CONTROL = (r.CONTROL_REPO, r.CONTROL_PYROOT, r.CONTROL_WHEEL, r.CONTROL_HEAD)
@@ -379,6 +387,8 @@ def preflight_vehicle():
 
 
 def launch_schedule():
+    if os.environ.get("R262_MODE") == "1":
+        return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0 if index == 0 else 90} for index, label in enumerate(ALL_LABELS)}
     if os.environ.get("R261_MODE") == "1":
         return {label: {"launch_index": index + 1, "launcher_sleep_before_s": 0 if index == 0 else 90} for index, label in enumerate(ALL_LABELS)}
     if os.environ.get("R260_MODE") == "1":
