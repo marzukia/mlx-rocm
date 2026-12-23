@@ -1,0 +1,23 @@
+# COPES-CHECK brief (re-scoped 12-23 10:27Z) — audit my published 12-23 ruling set, 4356 through 4361
+
+Mode: read-only, no card time, fresh session, treat everything I told the operator today as an unconfirmed data point and re-derive from the artifacts. Verdict: WEAK or BROKEN with named findings. Card file: `evidence/p13-1218/cope-1223z/cope-card.md`.
+
+## What I published today, in the operator's line (attack these)
+
+- **A1** Headline **75.6 per cent** = the pull-request build, window A, the 12-22 in-band board, walls **134.6331-136.1432 ms**, measured at **9** steady repetitions. Attack: name the file and line that fixes the bank's repetition count at 9, and name who set the publishing band **131.9404-138.8661 ms** (me, or an operator line?). If the band is mine, say whether using it to decide "in band" is a gate I invented (C10).
+- **A2** Window-A paired gains **+12.2206 / +13.3267 / +14.6650 ms (median 13.3267)**, described as matched-repetition, same-process paired differences in which "the ramp cancels". Attack: recompute from the raw per-repetition lines at the same repetition indices, and test whether "the ramp cancels" is measured or asserted — the candidate climbed +3.436 / +3.748 / +7.278 ms across its own arms while the control climbed +6.485 / +8.541 / -1.951, so the two ramps are NOT equal and the cancellation is a claim.
+- **A3** My cause ruling: the 5-8 per cent cross-session shift is my protocol, not the machine, evidenced by the reference yardstick moving **0.011 ms** between its two phases and **+1.0 per cent** against its own 12-19 same-form bank. Attack: does a two-phase bracket on the reference bound OUR region's state at all; is +1.0 per cent a stability measurement or an n=11 median compared to a single older reading; and is the 90.4325 ms same-form figure the correct denominator for a run in the server-plus-one-token form?
+- **A4** The plateau: control reps 1-3 median **133.13 ms** versus reps 10-12 **146.83 ms** with "byte-identical counters". Attack: list EVERY printed counter and check each — and note that R248's own corrected round prints `non_cache_active_bytes` climbing **6,535,323,656 → 6,536,126,472 → 6,536,929,288 → 6,537,732,104** (+802,816 per repetition) while R245's arm printed the same value flat at 6,534,520,840 in all 21 reps. Say whether that difference falsifies either my flat-counter claim or my wrapper-finding.
+- **A5** The first in-band wall: **133.24469421058893 ms** at 3 steady repetitions, labelled wrapped-runner, accepted as sound because the arm-level answer gate passed and the captured row digest `b4255eeb…` reproduces the 12-19 bank. Attack: verify both digests at their source files, and decide whether the 12-19 `b4255eeb` bank is the same object (a `(1, 200064)` logits row hashed from host bytes) as the field this lane called `logits_sha256` in the 12-22/12-23 arms, or whether I have aligned two different computations by coincidence of name.
+- **A6** **THE PROTOCOL QUESTION.** I moved the graded protocol from 21 repetitions back to 9, and I will grade the gate decision on a 9-repetition wall. Attack: was 21 ever an operator ruling, and does restoring the bank's count need his line, or is my board item (file item 12-23, "the graded protocol is the bank's 9-repetition count until the operator rules otherwise") an unapproved gate definition (C2/C10)? Name which it is.
+- **A7** My estimates line: **81.8-84.8 per cent** published as corrections, never as a pass, with the measurement still pending. Attack: recompute both ratio and additive forms from the banked absolutes, and check the labels in the messages that carried them.
+- **A8** Machine time: **100 runs, 2,517.141 s = 41 min 57.1 s, four compiles**. Attack: recompute from the logs' own START/DONE lines including voided attempts, and re-count the runs with your definition named.
+- **A9** Record health: verify with your own `md5sum -c` at the tips I cite (record `fa1ee83cb`, banks `22fc34d83`, `823b08fdf`), the file counts I claim, and the tree-scope identifier counts I published (personal path 1, hostname 8 in split literals, tailnet/domain/email 0, private address 5 upstream lines).
+
+## Exclusions (do not re-litigate without evidence)
+
+The frozen anchors and their values; the operator's ruler rulings (his 12-23 lines in `evidence/p13-1218/operator-orders/2026-12-23.md`); the decode freeze; vLLM.
+
+## Standing instructions
+
+Every finding cites a file and a line. Recompute any figure you quote from absolutes. Attack items I did not list, especially anything in today's operator messages that I characterised. If a falsifying datum is one grep, say so — that is the lane's failure class.
