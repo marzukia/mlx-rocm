@@ -385,7 +385,6 @@ def main():
         log(f"[r231-result] {json.dumps({'status': analysis['status'], 'error': stop_reason, 'elapsed_s': elapsed, 'executed_order': executed_order}, sort_keys=True)}")
         return 0 if candidate_complete else 1
     finally:
-        import fcntl
         fcntl.flock(lock, fcntl.LOCK_UN)
         lock.close()
 
