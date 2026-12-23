@@ -1,12 +1,13 @@
 # Evidence manifest
 
-PAYLOAD_FILES=56
+PAYLOAD_FILES=57
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R253.md
 - PATH-MAP.json
 - RESULT.md
 - RULING-4369.md
+- RULING-4370.md
 - TERMINAL.md
 - attempt1/L1A/phi4-mini-unprofiled.json
 - attempt1/L1A.json
