@@ -1,0 +1,3 @@
+# R240 build and instrument provenance
+
+BASE_BRANCH=candidate/r239-fp16-witness; BASE_TIP=e3fe2621c24ff902c8c1a364e74ed3df4edd5e30; RECORD_TIP=dc3316d28d2f2c04526acef3d69cbf1eaaa05e60; BUILD=REUSED; REBUILD=NONE; CANDIDATE_WHEEL_MD5=2c9dfd4e5611b5defd39e3d745d4c95d; CANDIDATE_BUILD_SOURCE=25fb6c5091e9fed0d2beae8a1b774bba15e55cca; CANDIDATE_PROBE_HEAD=17b7e4953e37187595d783d51704f4fb879998e1. R240 derives its driver and probe from the R239 instrument and changes evidence only. The card-box run must use the driver by repository path on the R240 branch, not a copied /tmp driver. Product delta is empty; PR #14 remains at ff7bb258.
