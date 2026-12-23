@@ -37,7 +37,7 @@ def main():
     run_rc = int(sys.argv[2])
     session_path = out / "session.log"
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
-    provenance = [line for line in session.splitlines() if line.startswith(("R268-HOST ", "R268-DEVICE ", "R268-DEVICE-CHECKSUM "))]
+    provenance = [line for line in session.splitlines() if line.startswith(("R269-HOST ", "R269-DEVICE ", "R269-DEVICE-CHECKSUM "))]
     elapsed_match = re.search(r"R269-DONE .*active_card_elapsed_s=(\d+)", session)
     elapsed = elapsed_match.group(1) if elapsed_match else "missing"
     rows = {}

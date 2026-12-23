@@ -54,7 +54,7 @@ instrument_items() {
 if [ "${DRY:-0}" = "1" ]; then
     echo "R269-DRY repo=$REPO out=$OUT py=$PY shipping_pyroot=$SHIPPING_PYROOT lock=$LOCK_PATH hard_stop=300 attempts=1"
     dry_rc=0
-    if ! python3 "$HOST_DEVICE_PROBE"; then dry_rc=1; fi
+    if ! PROVENANCE_PREFIX=R269 python3 "$HOST_DEVICE_PROBE"; then dry_rc=1; fi
     while IFS=: read -r label path rel; do
         check_tracked "$label" "$path" "$rel" || dry_rc=1
     done < <(instrument_items)
@@ -84,7 +84,7 @@ SESSION_RAW=$OUT/session.log
 EXECUTED_BLOCK=$OUT/executed.log
 : > "$EXECUTED_BLOCK"
 : > "$SESSION_RAW"
-if ! python3 "$HOST_DEVICE_PROBE" > "$OUT/probe.log" 2>&1; then
+if ! PROVENANCE_PREFIX=R269 python3 "$HOST_DEVICE_PROBE" > "$OUT/probe.log" 2>&1; then
     cat "$OUT/probe.log" | tee -a "$SESSION_RAW"
     echo "R269-ABORT host_device_probe" | tee -a "$SESSION_RAW"
     exit 1

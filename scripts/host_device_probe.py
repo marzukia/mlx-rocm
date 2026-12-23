@@ -13,6 +13,7 @@ ROCM_SMI = "/opt/rocm/bin/rocm-smi"
 
 def main():
     expected_box = os.environ.get("BOX_NAME", "")
+    prefix = os.environ.get("PROVENANCE_PREFIX", "R268")
     host = platform.node()
     if expected_box and host != expected_box:
         print("R268-PROBE-ABORT host_mismatch expected=%s actual=%s" % (expected_box, host), file=sys.stderr)
@@ -37,9 +38,9 @@ def main():
     gfx = fields.get("GFX Version", "not_reported")
     canonical = "|".join((device, device_id, guid, gfx))
     checksum = hashlib.md5(canonical.encode()).hexdigest()
-    print("R268-HOST host=%s" % host)
-    print("R268-DEVICE index=0 name=%s device_id=%s guid=%s gfx=%s" % (device, device_id, guid, gfx))
-    print("R268-DEVICE-CHECKSUM algorithm=md5 canonical=%s checksum=%s" % (canonical, checksum))
+    print("%s-HOST host=%s" % (prefix, host))
+    print("%s-DEVICE index=0 name=%s device_id=%s guid=%s gfx=%s" % (prefix, device, device_id, guid, gfx))
+    print("%s-DEVICE-CHECKSUM algorithm=md5 canonical=%s checksum=%s" % (prefix, canonical, checksum))
     return 0
 
 
