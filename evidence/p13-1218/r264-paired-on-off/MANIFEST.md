@@ -1,0 +1,25 @@
+# R264 paired ON/OFF manifest
+
+CONFIGURATION installed generate.py remains untracked md5=b6d0fc6763a7cabedff830e8ea7ab1e7; patch_remains_installed=true.
+SESSION active_card_elapsed_s=41 run_rc=2.
+ACCEPTANCE gain requires positive paired contrast above three combined SEM and consistent sign across all nine ON/OFF pairs; gen8 requires non-empty byte-identical digests; zero cache_peak or any eviction is not_measured.
+
+PROVENANCE
+brief_md5=ab940f317e93c283d0ca408de11ebfd1
+reading_board_md5=9b371a8ca64586f119482ec79b8ee90f
+reading_board_run_md5=388d9e7c01679c26268bb454c6d19fd4
+reading_board_finalize_md5=c2bd9f850f2b2c4189cf3b4cc7631c7f
+wrapper_md5=ddc884c1a0f52e314d5cb3f5e92ebaec
+runner_md5=839d58c395e92b65c4971b1f5e2b250c
+finalizer_md5=a6e098dd54d7fe90b65201984cb51fc7
+wheel_so_md5=7f741814096164ab1883328c11882965
+generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7
+cache_py_md5=b42ec192015b9ec61f8645eed49922f7
+
+VERIFICATION
+md5_entries=24
+file_count=25
+path_operator_family_hits=0
+path_broad_home_hits=0
+persona_hits=0
+line_wrap_hits=0
