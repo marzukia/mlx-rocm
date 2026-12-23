@@ -178,5 +178,15 @@
     }
   ],
   "method": "content-only path and identifier neutralization; git authorship untouched; raw originals remain on the host",
-  "path_renames": []
+  "path_renames": [],
+  "post_scrub_corrections": {
+    "files": {
+      "MANIFEST.md": "41fd3cc082911b91a9782a687f3ce4dd",
+      "analysis.json": "4a09ed1cb98edeb22e6f7d97971b04c6",
+      "finalize.log": "54cf8b368c81f0db8654124626359adf",
+      "terminal.md": "e9bcbbc5083feb0ebaad73409083c8ba"
+    },
+    "finalizer_head": "c470aa2f0ad10e2395c08dbd4289577f5329e321",
+    "reason": "RULING-4408 required state label, allocation size, and per-repetition churn fields"
+  }
 }

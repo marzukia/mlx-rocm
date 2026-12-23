@@ -2,7 +2,8 @@
 
 EVIDENCE_DIR=evidence/p13-1218/r266-survival-control-attempt2
 EXECUTED_HEAD=97885bcae321dffd5752089ac2a41ac5a2b2e8b1
-FINALIZER_HEAD=ec905a6b0993e51e7bf99ce47734d0ee250c5f6e
+FINALIZER_HEAD=c470aa2f0ad10e2395c08dbd4289577f5329e321
+FINALIZER_CORRECTION=RULING-4408 required state label, failing allocation size, and per-repetition churn fields; prior finalizer outputs remain preserved.
 BRIEF_MD5=c01b8d0d32f2bb6fcd2f422a34faaecd
 WHEEL_SO_MD5=7f741814096164ab1883328c11882965
 STATUS=UNPROVEN
