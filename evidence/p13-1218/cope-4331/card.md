@@ -247,3 +247,12 @@ the PR stays whatever it is now: an UNRESOLVED r251 reading that nobody may move
    combined sems of a single term and the board-minus-graded residual stays under the measured 3.0859 ms
    same-wheel drift. Expected if it does not: the board window, not the knob, owns the gap and no board
    percentage may ever be quoted as a gate figure again.
+
+## Addendum - every denominator the "37x" could have meant (recomputed, A4/cope list)
+
+contrast 19.763907 ms divided by each sem the bank prints: combined_sem 0.789736 = 25.03x;
+board_sem 0.650827 = 30.37x; candidate_sem 0.447333 = 44.18x; three_sem 2.369208 = 8.34x;
+p1 sem 0.669002 = 29.54x; p2 sem 0.967205 = 20.43x. No printed denominator yields 37.
+The nearest thing to a 37-class figure is a different quantity: the 12.66068 ms candidate gap divided by
+the LOCKED r251 standard error 0.31804755800480633 = 39.81x - and that gap is the one A5 shows cannot be
+attributed to anything, so a multiplier built on it is inflated twice over.
