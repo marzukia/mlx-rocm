@@ -1,0 +1,18 @@
+# R268 shipping-board terminal
+
+R268-HOST host=<HOST>
+R268-DEVICE index=0 name=AMD Radeon RX 9070 XT device_id=0x7550 guid=36626 gfx=gfx1201
+R268-DEVICE-CHECKSUM algorithm=md5 canonical=AMD Radeon RX 9070 XT|0x7550|36626|gfx1201 checksum=e1c98196a8bdbab5949d024884e61b58
+CONFIGURATION brief_md5=335f2f6dbaf8fab549b5b25153c6f8c2; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; release=0; cold_excluded=1.
+SESSION active_card_elapsed_s=52 run_rc=0.
+HARNESS=R267 wrapper; WINDOW=ten repetitions with cold excluded; percentages=not_computed.
+
+PROCESS pid=phi4 face=phi4-mini wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=978 median_ms=117.245683 spread_ms=48.573102 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=gemma face=gemma-4-e4b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=982 median_ms=164.734220 spread_ms=5.347123 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=llama31 face=llama31-8b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=1022 median_ms=215.733235 spread_ms=9.415193 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=llama32 face=llama32-3b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=1022 median_ms=106.784790 spread_ms=3.372124 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=mistral face=mistral-7b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=1079 median_ms=237.719616 spread_ms=8.226663 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=nemotron face=nemotron-e4b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=982 median_ms=164.819321 spread_ms=1.968557 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=qwen35 face=qwen35-4b wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=1005 median_ms=246.046429 spread_ms=34.251921 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=e3b0c44298fc1c14 valid=true counter_layout_valid=true rc=0.
+PROCESS pid=phi4gen8 face=phi4-mini wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d generate_py_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=8 prompt_tokens=978 median_ms=233.952805 spread_ms=7.436969 evictions=[0,0,0,0,0,0,0,0,0,0] cache_peak=not_measured generation_digest=adc48af7fc0a03dc valid=true counter_layout_valid=true rc=0.
+TERMINAL run_rc=0; milliseconds_primary=true; percentages=not_computed.
