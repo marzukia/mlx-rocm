@@ -1,0 +1,117 @@
+{
+  "arm": "control",
+  "arm_bound_s": 90.0,
+  "banked_logits_reproduced": false,
+  "complete": false,
+  "complete_arm": false,
+  "death_list": [],
+  "device_post_fault": {
+    "free_bytes": 16886738944,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "source": "sysfs card0 + rocm-smi --showpids --csv",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209244160
+  },
+  "device_pre_arm": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "source": "sysfs card0 + rocm-smi --showpids --csv",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "discarded": true,
+  "elapsed_s": 0.6683230109047145,
+  "end_iso": "2026-12-23T06:21:13Z",
+  "face": "phi4-mini",
+  "face_status": "IDENTITY_UNEVALUABLE",
+  "failed_arm": true,
+  "generated_token_ids": null,
+  "hsa_exception": false,
+  "identity": {
+    "checks": {
+      "logits": false,
+      "prompt_sha": false,
+      "prompt_tokens": false,
+      "stream_1": false,
+      "stream_8": false,
+      "tokens_8": false
+    },
+    "evaluable": false,
+    "output_move": null,
+    "provenance_checks": {
+      "repo_head": false,
+      "wheel": false
+    },
+    "status": "IDENTITY_UNEVALUABLE"
+  },
+  "incomplete_reasons": [
+    "RC_1",
+    "RESULT_NOT_COMPLETE",
+    "REPETITION_COUNT",
+    "MEMORY_RECORDS",
+    "IDENTITY_UNEVALUABLE",
+    "PIN_STATE_UNPRINTED"
+  ],
+  "label": "warmup-pin-on-phi4",
+  "last_three_walls_ms": [],
+  "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "logits_sha256": null,
+  "median_absolute_deviation_ms": "NOT_RUN",
+  "median_ms": "NOT_RUN",
+  "memory": {
+    "all_reps_present": false,
+    "cap_stated": false,
+    "card_total_bytes": null,
+    "effective_cap_bytes": null,
+    "expected_reps": 4,
+    "memory_fields_present": false,
+    "per_rep": [],
+    "reps_printed": 0
+  },
+  "order_index": 1,
+  "phase": "warm-up",
+  "pin_state": {
+    "binary_printed": false,
+    "expected": "ON",
+    "observed_enabled_values": []
+  },
+  "pin_state_printed": false,
+  "probe_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "rc": 1,
+  "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "reps": [],
+  "result_sha256": "15c757c497777dea877584abbbc197a50258d4ba0db0835aa23b23cc1e7af461",
+  "run_form": null,
+  "source_head": "25fb6c5091e9fed0d2beae8a1b774bba15e55cca",
+  "spread_ms": "NOT_RUN",
+  "start_iso": "2026-12-23T06:21:12Z",
+  "statistic_included": false,
+  "steady_n": 0,
+  "stream_sha": null,
+  "timeout_reason": null,
+  "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+}
