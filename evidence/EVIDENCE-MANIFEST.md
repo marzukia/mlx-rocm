@@ -7368,3 +7368,5 @@ f5cc8d20ae4f7c6b39f4d64fd76a610b  ./p13-1218/r92-zero-card/r92_analyze.py
 4371cce49dc381db6dfd28fb413d993c  ./p13-1218/r92-zero-card/terminal.md
 fcc746a2905f16aefb2d29e0b4ac2496  ./p13-1218/r93-identifier-scan.py
 766d1adff323969aa169ff01c7772272  ./p13-1218/r93-scope.json
+
+f67976ba33fa6c10cfd79f360ca64561  ./p13-1218/briefs/cope-1223ac.md
