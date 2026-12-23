@@ -109,7 +109,7 @@ template <
     int D,
     int BLOCK_M = 64,
     int BLOCK_N = 64>
-__global__ void __launch_bounds__(256)
+__global__ void __launch_bounds__(128)
     kernel_sdpa_flash_wmma(
         const T* __restrict__ Q,
         const T* __restrict__ K,
@@ -651,7 +651,7 @@ void sdpa_flash_wmma(
   enc.add_temporary(scratch);
   static bool layout_printed = false;
   if (!layout_printed) {
-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes());
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 block_size=%u declared_bound=128\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), (unsigned)block.x);
     layout_printed = true;
   }
 
