@@ -1,0 +1,202 @@
+{
+  "attempt2": {
+    "captured_count": 13,
+    "captured_digests": [
+      {
+        "index": 0,
+        "log_line": 4699,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "serialized": true
+      },
+      {
+        "index": 1,
+        "log_line": 4700,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "serialized": true
+      },
+      {
+        "index": 2,
+        "log_line": 4701,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "serialized": true
+      },
+      {
+        "index": 3,
+        "log_line": 4702,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "serialized": true
+      },
+      {
+        "index": 4,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 5,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 6,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 7,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 8,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 9,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 10,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 11,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      },
+      {
+        "index": 12,
+        "log_line": 4703,
+        "logits_sha256": "NOT_SERIALIZED",
+        "serialized": false
+      }
+    ],
+    "expected_from_observed_log": 4,
+    "pass": false
+  },
+  "corrected": {
+    "captured_count": 4,
+    "captured_digests": [
+      {
+        "index": 0,
+        "log_line": 4703,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "source": "greedy_sampler"
+      },
+      {
+        "index": 1,
+        "log_line": 4704,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "source": "greedy_sampler"
+      },
+      {
+        "index": 2,
+        "log_line": 4705,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "source": "greedy_sampler"
+      },
+      {
+        "index": 3,
+        "log_line": 4706,
+        "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+        "source": "greedy_sampler"
+      }
+    ],
+    "expected_from_observed_log": 4,
+    "pass": true
+  },
+  "planted_bad_case": {
+    "gate": {
+      "captured_count": 3,
+      "captured_digests": [
+        {
+          "index": 0,
+          "log_line": null,
+          "logits_sha256": "planted-0",
+          "source": "planted"
+        },
+        {
+          "index": 1,
+          "log_line": null,
+          "logits_sha256": "planted-1",
+          "source": "planted"
+        },
+        {
+          "index": 2,
+          "log_line": null,
+          "logits_sha256": "planted-2",
+          "source": "planted"
+        }
+      ],
+      "expected_from_observed_log": 4,
+      "pass": false
+    },
+    "resolved_commands": [
+      {
+        "arm_id": "A1",
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "/var/tmp/r248-driver/scripts/r248_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r248-dry-run-corrected/A1-control-window-A-phi4-mini",
+          "unprofiled"
+        ]
+      },
+      {
+        "arm_id": "A2",
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "/var/tmp/r248-driver/scripts/r248_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r248-dry-run-corrected/A2-control-window-A-phi4-mini",
+          "unprofiled"
+        ]
+      },
+      {
+        "arm_id": "A3",
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "/var/tmp/r248-driver/scripts/r248_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r248-dry-run-corrected/A3-control-window-A-phi4-mini",
+          "unprofiled"
+        ]
+      },
+      {
+        "arm_id": "A4",
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "/var/tmp/r248-driver/scripts/r248_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r248-dry-run-corrected/A4-control-window-A-phi4-mini",
+          "unprofiled"
+        ]
+      },
+      {
+        "arm_id": "A5",
+        "command": [
+          "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+          "/var/tmp/r248-driver/scripts/r248_runner.py",
+          "phi4-mini",
+          "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "/var/tmp/r248-dry-run-corrected/A5-candidate-window-A-phi4-mini",
+          "unprofiled"
+        ]
+      }
+    ]
+  }
+}

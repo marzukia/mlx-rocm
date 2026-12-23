@@ -1,12 +1,16 @@
 # Evidence manifest
 
-PAYLOAD_FILES=41
+PAYLOAD_FILES=70
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R248.md
+- CAPTURE-ONLY.md
+- GATE-AUDIT.md
 - PRE-RULING.md
+- RESULT.md
 - RULING-4359.md
 - RULING-4360.md
+- TERMINAL.md
 - attempt1/A1-control-window-A-phi4-mini.log
 - attempt1/A1-control-window-A-phi4-mini/phi4-mini-unprofiled.json
 - attempt1/A1-control-window-A-phi4-mini/r248-full.json
@@ -25,7 +29,26 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - attempt2/results/A1-control-window-A-phi4-mini.json
 - attempt2/run-plan.json
 - attempt2/session.log
+- attempt3/A1-control-window-A-phi4-mini.log
+- attempt3/A1-control-window-A-phi4-mini/phi4-mini-unprofiled.json
+- attempt3/A1-control-window-A-phi4-mini/r248-full.json
+- attempt3/analysis.json
+- attempt3/driver-output.log
+- attempt3/dry-run.json
+- attempt3/results/A1-control-window-A-phi4-mini.json
+- attempt3/run-plan.json
+- attempt3/session.log
 - banked-board.json
+- capture-audit.json
+- corrected-round-1/A1-control-window-A-phi4-mini.log
+- corrected-round-1/A1-control-window-A-phi4-mini/phi4-mini-unprofiled.json
+- corrected-round-1/A1-control-window-A-phi4-mini/r248-full.json
+- corrected-round-1/analysis.json
+- corrected-round-1/driver-output.log
+- corrected-round-1/dry-run.json
+- corrected-round-1/results/A1-control-window-A-phi4-mini.json
+- corrected-round-1/run-plan.json
+- corrected-round-1/session.log
 - dry-run-only/attempt1/analysis.json
 - dry-run-only/attempt1/driver-output.log
 - dry-run-only/attempt1/dry-run.json
@@ -34,8 +57,14 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - dry-run-only/attempt2/driver-output.log
 - dry-run-only/attempt2/dry-run.json
 - dry-run-only/attempt2/session.log
-- scripts/__pycache__/r248_driver.cpython-313.pyc
-- scripts/__pycache__/r248_runner.cpython-313.pyc
+- dry-run-only/attempt3/analysis.json
+- dry-run-only/attempt3/driver-output.log
+- dry-run-only/attempt3/dry-run.json
+- dry-run-only/attempt3/session.log
+- dry-run-only/corrected/driver-output.log
+- dry-run-only/corrected/dry-run.json
+- dry-run-only/corrected/planted-bad-case.json
+- dry-run-only/corrected/session.log
 - scripts/r115_probe.py
 - scripts/r236_driver.py
 - scripts/r244_driver.py
