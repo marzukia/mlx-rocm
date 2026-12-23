@@ -1,6 +1,6 @@
 # Evidence manifest
 
-PAYLOAD_FILES=95
+PAYLOAD_FILES=96
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R255.md
@@ -8,6 +8,7 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - RESULT.md
 - RULING-4371.md
 - RULING-4372.md
+- RULING-4373.md
 - TERMINAL.md
 - attempt1/RESULT.md
 - attempt1/S6-HEAD-server.log
