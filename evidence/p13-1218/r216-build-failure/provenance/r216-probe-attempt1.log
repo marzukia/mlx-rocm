@@ -1,0 +1,182 @@
+In file included from /var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:9:
+In file included from /var/tmp/r216-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r216-lane/mlx/array.h:14:
+In file included from /var/tmp/r216-lane/mlx/event.h:8:
+/var/tmp/r216-lane/mlx/error.h:17:10: warning: 'atomic_store<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   17 |     std::atomic_store(&message_, std::move(msg));
+      |          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:181:5: note: 'atomic_store<std::basic_string<char>>' has been explicitly marked deprecated here
+  181 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:9:
+In file included from /var/tmp/r216-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r216-lane/mlx/array.h:14:
+In file included from /var/tmp/r216-lane/mlx/event.h:8:
+/var/tmp/r216-lane/mlx/error.h:21:21: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   21 |     auto msg = std::atomic_load(&message_);
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:9:
+In file included from /var/tmp/r216-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r216-lane/mlx/array.h:14:
+In file included from /var/tmp/r216-lane/mlx/event.h:8:
+/var/tmp/r216-lane/mlx/error.h:28:26: warning: 'atomic_load<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   28 |       Message msg = std::atomic_load(&ptr->message_);
+      |                          ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:140:5: note: 'atomic_load<std::basic_string<char>>' has been explicitly marked deprecated here
+  140 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+In file included from /var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:9:
+In file included from /var/tmp/r216-lane/mlx/backend/gpu/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/copy.h:5:
+In file included from /var/tmp/r216-lane/mlx/backend/common/utils.h:9:
+In file included from /var/tmp/r216-lane/mlx/array.h:14:
+In file included from /var/tmp/r216-lane/mlx/event.h:8:
+/var/tmp/r216-lane/mlx/error.h:39:21: warning: 'atomic_exchange<std::basic_string<char>>' is deprecated: use 'std::atomic<std::shared_ptr<T>>' instead [-Wdeprecated-declarations]
+   39 |     auto msg = std::atomic_exchange(&message_, {});
+      |                     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/c++/15/bits/shared_ptr_atomic.h:223:5: note: 'atomic_exchange<std::basic_string<char>>' has been explicitly marked deprecated here
+  223 |     _GLIBCXX20_DEPRECATED_SUGGEST("std::atomic<std::shared_ptr<T>>")
+      |     ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:144:45: note: expanded from macro '_GLIBCXX20_DEPRECATED_SUGGEST'
+  144 | # define _GLIBCXX20_DEPRECATED_SUGGEST(ALT) _GLIBCXX_DEPRECATED_SUGGEST(ALT)
+      |                                             ^
+/usr/lib/gcc/x86_64-linux-gnu/15/../../../../include/x86_64-linux-gnu/c++/15/bits/c++config.h:112:19: note: expanded from macro '_GLIBCXX_DEPRECATED_SUGGEST'
+  112 |   __attribute__ ((__deprecated__ ("use '" ALT "' instead")))
+      |                   ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:62:42: error: no matching function for call to 'wall_clock64'
+   62 |   return static_cast<unsigned long long>(wall_clock64());
+      |                                          ^~~~~~~~~~~~
+/usr/include/hip/amd_detail/amd_device_functions.h:649:64: note: candidate function not viable: call to __device__ function from __host__ function
+  649 | __device__ inline __attribute__((always_inline)) long long int wall_clock64() {
+      |                                                                ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:68:69: error: no matching function for call to 'wall_clock64'
+   68 |   const unsigned long long end_ns = static_cast<unsigned long long>(wall_clock64());
+      |                                                                     ^~~~~~~~~~~~
+/usr/include/hip/amd_detail/amd_device_functions.h:649:64: note: candidate function not viable: call to __device__ function from __host__ function
+  649 | __device__ inline __attribute__((always_inline)) long long int wall_clock64() {
+      |                                                                ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:69:35: error: no matching function for call to 'atomicAdd'
+   69 |   const unsigned long long slot = atomicAdd(&p.counters->slot, 1ULL);
+      |                                   ^~~~~~~~~
+/usr/include/hip/amd_detail/amd_hip_atomic.h:205:23: note: candidate function not viable: call to __device__ function from __host__ function
+  205 | __device__ inline int atomicAdd(int* address, int val) {
+      |                       ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:215:32: note: candidate function not viable: call to __device__ function from __host__ function
+  215 | __device__ inline unsigned int atomicAdd(unsigned int* address, unsigned int val) {
+      |                                ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:225:33: note: candidate function not viable: call to __device__ function from __host__ function
+  225 | __device__ inline unsigned long atomicAdd(unsigned long* address, unsigned long val) {
+      |                                 ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:235:38: note: candidate function not viable: call to __device__ function from __host__ function
+  235 | __device__ inline unsigned long long atomicAdd(unsigned long long* address,
+      |                                      ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:247:25: note: candidate function not viable: call to __device__ function from __host__ function
+  247 | __device__ inline float atomicAdd(float* address, float val) {
+      |                         ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:268:26: note: candidate function not viable: call to __device__ function from __host__ function
+  268 | __device__ inline double atomicAdd(double* address, double val) {
+      |                          ^
+/usr/include/hip/amd_detail/amd_hip_fp16.h:893:26: note: candidate function not viable: call to __device__ function from __host__ function
+  893 | inline __device__ __half atomicAdd(__half* const address, const __half value) {
+      |                          ^
+/usr/include/hip/amd_detail/amd_hip_fp16.h:899:27: note: candidate function not viable: call to __device__ function from __host__ function
+  899 | inline __device__ __half2 atomicAdd(__half2* const address, const __half2 value) {
+      |                           ^
+/usr/include/hip/amd_detail/amd_hip_bf16.h:1907:34: note: candidate function not viable: call to __device__ function from __host__ function
+ 1907 | inline __device__ __hip_bfloat16 atomicAdd(__hip_bfloat16* address, __hip_bfloat16 value) {
+      |                                  ^
+/usr/include/hip/amd_detail/amd_hip_bf16.h:1916:40: note: candidate function not viable: call to __device__ function from __host__ function
+ 1916 | __BF16_DEVICE_STATIC__ __hip_bfloat162 atomicAdd(__hip_bfloat162* address, __hip_bfloat162 value) {
+      |                                        ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:71:5: error: no matching function for call to 'atomicAdd'
+   71 |     atomicAdd(&p.counters->overflow, 1ULL);
+      |     ^~~~~~~~~
+/usr/include/hip/amd_detail/amd_hip_atomic.h:205:23: note: candidate function not viable: call to __device__ function from __host__ function
+  205 | __device__ inline int atomicAdd(int* address, int val) {
+      |                       ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:215:32: note: candidate function not viable: call to __device__ function from __host__ function
+  215 | __device__ inline unsigned int atomicAdd(unsigned int* address, unsigned int val) {
+      |                                ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:225:33: note: candidate function not viable: call to __device__ function from __host__ function
+  225 | __device__ inline unsigned long atomicAdd(unsigned long* address, unsigned long val) {
+      |                                 ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:235:38: note: candidate function not viable: call to __device__ function from __host__ function
+  235 | __device__ inline unsigned long long atomicAdd(unsigned long long* address,
+      |                                      ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:247:25: note: candidate function not viable: call to __device__ function from __host__ function
+  247 | __device__ inline float atomicAdd(float* address, float val) {
+      |                         ^
+/usr/include/hip/amd_detail/amd_hip_atomic.h:268:26: note: candidate function not viable: call to __device__ function from __host__ function
+  268 | __device__ inline double atomicAdd(double* address, double val) {
+      |                          ^
+/usr/include/hip/amd_detail/amd_hip_fp16.h:893:26: note: candidate function not viable: call to __device__ function from __host__ function
+  893 | inline __device__ __half atomicAdd(__half* const address, const __half value) {
+      |                          ^
+/usr/include/hip/amd_detail/amd_hip_fp16.h:899:27: note: candidate function not viable: call to __device__ function from __host__ function
+  899 | inline __device__ __half2 atomicAdd(__half2* const address, const __half2 value) {
+      |                           ^
+/usr/include/hip/amd_detail/amd_hip_bf16.h:1907:34: note: candidate function not viable: call to __device__ function from __host__ function
+ 1907 | inline __device__ __hip_bfloat16 atomicAdd(__hip_bfloat16* address, __hip_bfloat16 value) {
+      |                                  ^
+/usr/include/hip/amd_detail/amd_hip_bf16.h:1916:40: note: candidate function not viable: call to __device__ function from __host__ function
+ 1916 | __BF16_DEVICE_STATIC__ __hip_bfloat162 atomicAdd(__hip_bfloat162* address, __hip_bfloat162 value) {
+      |                                        ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:81:41: error: no matching function for call to 'r216_device_begin'
+   81 |     const unsigned long long start_ns = r216_device_begin(p);
+      |                                         ^~~~~~~~~~~~~~~~~
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:59:27: note: candidate function not viable: call to __host__ function from __global__ function
+   59 | inline unsigned long long r216_device_begin(const R216RecordParams& p) {
+      |                           ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:82:5: error: no matching function for call to 'r216_device_end'
+   82 |     r216_device_end(p, start_ns);
+      |     ^~~~~~~~~~~~~~~
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:65:13: note: candidate function not viable: call to __host__ function from __global__ function
+   65 | inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
+      |             ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:330:44: error: no matching function for call to 'r216_device_begin'
+  330 |   const unsigned long long r216_start_ns = r216_device_begin(params.r216);
+      |                                            ^~~~~~~~~~~~~~~~~
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:59:27: note: candidate function not viable: call to __host__ function from __global__ function
+   59 | inline unsigned long long r216_device_begin(const R216RecordParams& p) {
+      |                           ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:379:5: error: no matching function for call to 'r216_device_end'
+  379 |     r216_device_end(params.r216, r216_start_ns);
+      |     ^~~~~~~~~~~~~~~
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:65:13: note: candidate function not viable: call to __host__ function from __global__ function
+   65 | inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
+      |             ^
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:773:3: error: no matching function for call to 'r216_device_end'
+  773 |   r216_device_end(params.r216, r216_start_ns);
+      |   ^~~~~~~~~~~~~~~
+/var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip:65:13: note: candidate function not viable: call to __host__ function from __global__ function
+   65 | inline void r216_device_end(const R216RecordParams& p, unsigned long long start_ns) {
+      |             ^
+4 warnings and 9 errors generated when compiling for gfx1201.
+failed to execute:/usr/lib/rocm/llvm/bin/clang++  --offload-arch=gfx1201 -O3  -c -x hip /var/tmp/r216-lane/mlx/backend/rocm/flash_attention_wmma.hip -o "<HOME>/tmp-r29/r216-probe/flash_attention_wmma.o" -fPIC -DMLX_USE_ROCM -I/var/tmp/r216-lane -I/usr/include -I/usr/include/c++/15 -I/usr/include/x86_64-linux-gnu/c++/15 -I/usr/include/c++/15/backward -I/usr/include/x86_64-linux-gnu -I/usr/include -I/usr/include/ -I/usr/include/hiprand -I/opt/rocm-7.2.0/include -std=c++20
