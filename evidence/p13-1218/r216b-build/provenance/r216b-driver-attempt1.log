@@ -1,0 +1,29 @@
+[r216b-run-start] run=1 timeout_s=119 command=<HOME>/.venvs/mlx-rocm-p13/bin/python
+Traceback (most recent call last):
+  File "/var/tmp/r216-lane/evidence/p13-1218/r216b-build/scripts/r216b_driver.py", line 344, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/var/tmp/r216-lane/evidence/p13-1218/r216b-build/scripts/r216b_driver.py", line 312, in main
+    run_floor()
+    ~~~~~~~~~^^
+  File "/var/tmp/r216-lane/evidence/p13-1218/r216b-build/scripts/r216b_driver.py", line 89, in run_floor
+    rc = invoke([str(PY), '-c', code], log_path, env)
+  File "/var/tmp/r216-lane/evidence/p13-1218/r216b-build/scripts/r216b_driver.py", line 73, in invoke
+    result = subprocess.run(command, cwd=REPO, env=env, stdout=handle,
+                            stderr=subprocess.STDOUT, timeout=remaining())
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '<HOME>/.venvs/mlx-rocm-p13/bin/python'

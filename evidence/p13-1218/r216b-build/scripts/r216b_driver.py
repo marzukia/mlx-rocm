@@ -9,14 +9,15 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path('<HOME>/tmp-r29/r216b-runs')
+HOME_DIR = Path(os.environ['HOME'])
+ROOT = HOME_DIR / 'tmp-r29/r216b-runs'
 REPO = Path('/var/tmp/r216-lane')
 TARGET = REPO / 'python'
-PY = Path('<HOME>/.venvs/mlx-rocm-p13/bin/python')
-PYROOT = Path('<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages')
+PY = HOME_DIR / '.venvs/mlx-rocm-p13/bin/python'
+PYROOT = HOME_DIR / '.venvs/mlx-rocm-p13/lib/python3.14/site-packages'
 PROBE = Path('/var/tmp/r214-lane/evidence/p13-1218/r150-attention/scripts/r70_probe.py')
 PROMPT = Path('/var/tmp/r214-lane/evidence/p13-1218/r150-attention/phi4-prompt.json')
-MODEL = Path('<HOME>/models/Phi-4-mini-instruct-q8full')
+MODEL = HOME_DIR / 'models/Phi-4-mini-instruct-q8full'
 WHEEL_MD5 = '82584aa6896de84fa323984c00279cec'
 SOURCE_HEAD = '1037c6c69aa538fbcaba01d0a0957637db5e1456'
 CARD_LIMIT_S = 120
@@ -47,8 +48,8 @@ def log(message):
 def base_env():
     env = os.environ.copy()
     env.update({
-        'HOME': '<HOME>', 'TMPDIR': '<HOME>/tmp-r29',
-        'XDG_CACHE_HOME': '<HOME>/tmp-r29/cache',
+        'HOME': str(HOME_DIR), 'TMPDIR': str(HOME_DIR / 'tmp-r29'),
+        'XDG_CACHE_HOME': str(HOME_DIR / 'tmp-r29/cache'),
         'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
         'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1',
         'ROCR_VISIBLE_DEVICES': '0', 'PYTHONPATH': f'{TARGET}:{PYROOT}',
