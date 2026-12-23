@@ -49,7 +49,7 @@ instrument_items() {
         "finalizer:$FINALIZE:scripts/r269_finalize.py" \
         "host_device_probe:$HOST_DEVICE_PROBE:scripts/host_device_probe.py" \
         "graded_driver:$REPO/harness/run.py:harness/run.py" \
-        "brief:$BRIEF:evidence/p13-1218/briefs/r269.md"
+        "brief:$BRIEF:evidence/p13-1218/briefs/r269-round2.md"
 }
 if [ "${DRY:-0}" = "1" ]; then
     echo "R269-DRY repo=$REPO out=$OUT py=$PY shipping_pyroot=$SHIPPING_PYROOT lock=$LOCK_PATH hard_stop=300 attempts=1"
