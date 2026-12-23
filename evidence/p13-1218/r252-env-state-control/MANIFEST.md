@@ -1,11 +1,12 @@
 # Evidence manifest
 
-PAYLOAD_FILES=38
+PAYLOAD_FILES=39
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
 - BRIEF-R252.md
 - RESULT.md
 - RULING-4368.md
+- RULING-4369.md
 - TERMINAL.md
 - attempt1/E1.json
 - attempt1/E1.log
