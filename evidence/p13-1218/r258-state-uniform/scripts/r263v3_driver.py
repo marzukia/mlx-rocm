@@ -30,7 +30,12 @@ def _guarded_log(message):
     try:
         print(message, flush=True)
     except BrokenPipeError:
-        pass
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, 1)
+            os.close(devnull)
+        except OSError:
+            pass
 
 
 r.log = _guarded_log
