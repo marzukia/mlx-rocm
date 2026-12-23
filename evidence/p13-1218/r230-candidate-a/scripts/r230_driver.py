@@ -24,6 +24,7 @@ CONTROL_WHEEL = "637ff91e27b1ed966bec41335bd6e674"
 CONTROL_HEAD = "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
 WHEEL = os.environ.get("R230_WHEEL_MD5", "")
 HEAD = os.environ.get("R230_SOURCE_HEAD", "")
+BUILD_HEAD = os.environ.get("R230_BUILD_HEAD", HEAD)
 EXPECTED_TOKENS = [976, 88835, 540, 52186, 382, 261, 9800, 3675]
 EXPECTED_STREAM = "adc48af7fc0a03dc"
 EXPECTED_LOGITS = "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4"
@@ -105,7 +106,8 @@ def invoke(label, arm, round_number, reps=5):
     repo = REPO if candidate else CONTROL_REPO
     pyroot = REPO / "python" if candidate else CONTROL_PYROOT
     wheel = WHEEL if candidate else CONTROL_WHEEL
-    head = HEAD if candidate else CONTROL_HEAD
+    build_head = BUILD_HEAD if candidate else CONTROL_HEAD
+    repo_head = HEAD if candidate else CONTROL_HEAD
     lib = CANDIDATE_LIB if candidate else CONTROL_LIB
     out = ROOT / label
     log_path = ROOT / f"{label}.log"
@@ -158,7 +160,7 @@ def invoke(label, arm, round_number, reps=5):
         median_ms = "NOT_RUN"
     data.update({
         "label": label, "arm": arm, "candidate": int(candidate), "round": round_number,
-        "wheel_md5": wheel, "source_head": head, "library_md5": md5_file(lib),
+        "wheel_md5": wheel, "source_head": build_head, "repo_head": repo_head, "library_md5": md5_file(lib),
         "driver_rc": rc, "rc": rc, "elapsed_s": elapsed, "run_form": data.get("job_form"),
         "generated_token_ids": gate.get("generated_token_ids"), "stream_sha": gate.get("stream_sha"),
         "logits_sha256": gate.get("logits_sha256"), "median_ms": median_ms,
@@ -172,7 +174,7 @@ def invoke(label, arm, round_number, reps=5):
     result_path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
     record = {key: data.get(key) for key in (
         "label", "arm", "candidate", "round", "rc", "elapsed_s", "complete", "complete_arm", "valid",
-        "run_form", "generated_token_ids", "stream_sha", "logits_sha256", "median_ms", "wheel_md5", "source_head",
+        "run_form", "generated_token_ids", "stream_sha", "logits_sha256", "median_ms", "wheel_md5", "source_head", "repo_head",
         "library_md5", "result_sha256", "flag_value_actual", "layout_lines", "flag_lines", "trace_files",
         "attention_class", "dequant_route", "memory")}
     log(f"[r230-memory] {json.dumps({'label': label, 'memory': memory}, sort_keys=True)}")
@@ -219,7 +221,7 @@ def reconcile(record):
     checks = {
         "run_form": record["run_form"] == "identity_run_gen_tokens_1",
         "wheel": record["wheel_md5"] == WHEEL and record["library_md5"] == WHEEL,
-        "source": record["source_head"] == HEAD,
+        "source": record["source_head"] == BUILD_HEAD and record["repo_head"] == HEAD,
         "token_stream": record["generated_token_ids"] == reference.get("generated_token_ids") and record["stream_sha"] == reference.get("stream_sha"),
         "logits": record["logits_sha256"] == reference.get("logits_sha256"),
     }

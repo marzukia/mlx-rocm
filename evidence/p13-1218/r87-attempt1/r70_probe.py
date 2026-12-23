@@ -289,9 +289,21 @@ def main():
                 "reps": N_REPS,
                 "cold_excluded": 1,
                 "default_pin": True,
+                "layout_fused_staging": os.environ.get("MLX_ROCM_LAYOUT_FUSED_STAGING", "ABSENT"),
                 "cache_env_absent": True,
                 "device": str(mx.default_device()),
                 "card_total_bytes": card_total,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
+    print(
+        "R70-FLAG "
+        + json.dumps(
+            {
+                "flag": "MLX_ROCM_LAYOUT_FUSED_STAGING",
+                "value": os.environ.get("MLX_ROCM_LAYOUT_FUSED_STAGING", "ABSENT"),
             },
             sort_keys=True,
         ),
@@ -508,12 +520,13 @@ def main():
         "prompt_tokens": len(ids),
         "prompt_sha256": prompt_sha(ids),
         "job_form": "identity_run_gen_tokens_1",
+        "flag_value_actual": os.environ.get("MLX_ROCM_LAYOUT_FUSED_STAGING", "ABSENT"),
         "reps": records,
         "steady": {
             "n": len(walls),
-            "median_ms": median_ms,
-            "spread_ms": max(walls) - min(walls) if walls else None,
-            "walls_ms": walls,
+            "median_ms": median_ms if walls else "NOT_RUN",
+            "spread_ms": max(walls) - min(walls) if walls else "NOT_RUN",
+            "walls_ms": walls if walls else "NOT_RUN",
         },
         "stream_stable": stream_stable,
         "stream_bank_match": stream_bank_match,
