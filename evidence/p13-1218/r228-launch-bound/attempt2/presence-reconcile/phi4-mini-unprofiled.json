@@ -1,0 +1,159 @@
+{
+  "arm": "candidate",
+  "attention_class": {
+    "reason": "no CSV",
+    "status": "NOT_RUN"
+  },
+  "binary_source": "R228_presence-reconcile",
+  "candidate": 1,
+  "card_total_bytes": 17095983104,
+  "complete": true,
+  "counter_layout_valid": true,
+  "counter_offsets": {
+    "cache_peak": 131619472,
+    "cap": 131619480,
+    "effective_cap": 131619856,
+    "evictions": 131619432,
+    "hits": 131619384,
+    "inserts": 131619408,
+    "residency_headroom_target": 131619504,
+    "resident_bytes": 131619496,
+    "resident_entries": 131619488,
+    "scratch_bytes_peak": 131619528,
+    "scratch_pool_bytes": 131619512,
+    "scratch_uses": 131619520
+  },
+  "dequant_route": true,
+  "driver_rc": 0,
+  "elapsed_s": 5.074724087957293,
+  "face": "phi4-mini",
+  "flag_lines": [
+    "R70-FLAG {\"flag\": \"MLX_ROCM_LAYOUT_FUSED_STAGING\", \"value\": \"1\"}"
+  ],
+  "flag_value_actual": "1",
+  "generated_token_ids": [
+    976,
+    88835,
+    540,
+    52186,
+    382,
+    261,
+    9800,
+    3675
+  ],
+  "job_form": "identity_run_gen_tokens_1",
+  "label": "presence-reconcile",
+  "layout_lines": [
+    "[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 block_size=128 declared_bound=128"
+  ],
+  "library_md5": "82d33f114b1b6928af8b227ecdf72675",
+  "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+  "median_ms": "NOT_RUN",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "output_gate": {
+    "count": 8,
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "identity_1token": {
+      "generated_token_ids": [
+        976
+      ],
+      "stream_sha": "3cb65cad26f0a517"
+    },
+    "identity_8token": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "last_logits_shape": [
+        1,
+        200064
+      ],
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "stream_sha": "adc48af7fc0a03dc"
+    },
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "stream_sha": "adc48af7fc0a03dc"
+  },
+  "packed_container_file_bytes": 4076012395,
+  "packed_model_file_bytes": 4075960320,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "prompt_tokens": 978,
+  "rc": 0,
+  "repo_head": "37e2076cb0947f9a67c52fdf196bcda62aea7f23",
+  "reps": [
+    {
+      "active_after_bytes": 12920077432,
+      "active_before_bytes": 4076150792,
+      "allocator_cache_after_bytes": 1287109872,
+      "cache_peak": 6272581632,
+      "cap": 3107979264,
+      "card_total_bytes": 17095983104,
+      "cold": true,
+      "effective_cap": 6272581632,
+      "end_ns": 1721892352859294,
+      "evictions": 0,
+      "generated_token_ids": [
+        976
+      ],
+      "hits": 0,
+      "inserts": 125,
+      "non_cache_active_bytes": 6643176536,
+      "packed_model_file_bytes": 4075960320,
+      "peak_after_bytes": 14207445416,
+      "rep": 0,
+      "residency_headroom_bytes": 0,
+      "residency_headroom_target": 0,
+      "resident_bytes": 6272581632,
+      "resident_entries": 125,
+      "scratch_bytes_peak": 0,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "start_ns": 1721891603824604,
+      "stream_sha": "3cb65cad26f0a517",
+      "wall_ms": 749.0361230447888
+    }
+  ],
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "result_sha256": "3e8a299ab8304a647cf12e82d1c522946fdbe398d6ece43e47de016145650e1a",
+  "round": null,
+  "run_form": "identity_run_gen_tokens_1",
+  "scope": {
+    "answer_key_change": "NONE",
+    "engine_change": "NONE",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "source_head": "37e2076cb0947f9a67c52fdf196bcda62aea7f23",
+  "steady": {
+    "median_ms": "NOT_RUN",
+    "n": 0,
+    "spread_ms": "NOT_RUN",
+    "walls_ms": "NOT_RUN"
+  },
+  "stream_bank_match": true,
+  "stream_sha": "adc48af7fc0a03dc",
+  "stream_stable": true,
+  "trace_files": [],
+  "valid": true,
+  "wheel_md5": "82d33f114b1b6928af8b227ecdf72675",
+  "wheel_so_md5": "82d33f114b1b6928af8b227ecdf72675"
+}

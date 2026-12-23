@@ -1,0 +1,53 @@
+{
+  "card_limit_s": 150.0,
+  "denominator_label": "HARNESS_POPULATION_NOT_GRADED_BOARD",
+  "elapsed_s": 12.279457502067089,
+  "error": "RUN_INCOMPLETE label=r1-control rc=2",
+  "graded_percentage": "NOT_RUN",
+  "rounds": "NOT_RUN",
+  "runs": [
+    {
+      "arm": "candidate",
+      "attention_class": {
+        "reason": "no CSV",
+        "status": "NOT_RUN"
+      },
+      "candidate": 1,
+      "complete": true,
+      "dequant_route": true,
+      "elapsed_s": 5.421735220123082,
+      "flag_lines": [
+        "R70-FLAG {\"flag\": \"MLX_ROCM_LAYOUT_FUSED_STAGING\", \"value\": \"1\"}"
+      ],
+      "flag_value_actual": "1",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "label": "presence-reconcile",
+      "layout_lines": [
+        "[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 block_size=128 declared_bound=128"
+      ],
+      "library_md5": "82d33f114b1b6928af8b227ecdf72675",
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": "NOT_RUN",
+      "rc": 0,
+      "result_sha256": "1ee9195fa0dde4de7277eec0bff99931ccdd5f5836ff443adde2105c74546bec",
+      "round": null,
+      "run_form": "identity_run_gen_tokens_1",
+      "source_head": "37e2076cb0947f9a67c52fdf196bcda62aea7f23",
+      "stream_sha": "adc48af7fc0a03dc",
+      "trace_files": [],
+      "wheel_md5": "82d33f114b1b6928af8b227ecdf72675"
+    }
+  ],
+  "speed_claim": "NONE",
+  "status": "GATE_FAIL",
+  "wall_status": "NOT_RUN"
+}

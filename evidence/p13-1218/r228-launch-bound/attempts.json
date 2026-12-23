@@ -1,0 +1,32 @@
+{
+  "status": "GATE_FAIL",
+  "build": {
+    "source_head": "37e2076cb0947f9a67c52fdf196bcda62aea7f23",
+    "wheel_md5": "82d33f114b1b6928af8b227ecdf72675",
+    "elapsed_s": 179,
+    "rc": 0
+  },
+  "control_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+  "attempts": [
+    {
+      "attempt": 1,
+      "gate_elapsed_s": 12.279457502067089,
+      "control_error": "R70-OUTPUT-ERROR: [malloc_async] Unable to allocate 32014336 bytes (HBM full after cache reclaim)",
+      "control_rc": 2,
+      "walls": "NOT_RUN"
+    },
+    {
+      "attempt": 2,
+      "gate_elapsed_s": 10.94734968803823,
+      "correction": "wall arms unprofiled; presence screen remains profiled",
+      "control_error": "rep 4: [malloc_async] Unable to allocate 32014336 bytes (HBM full after cache reclaim)",
+      "control_rc": 2,
+      "control_complete": false,
+      "walls": "NOT_RUN"
+    }
+  ],
+  "attention_class": "NOT_RUN",
+  "reason": "no CSV in any profiled trace directory",
+  "speed_claim": "NONE",
+  "graded_percentage": "NOT_RUN"
+}

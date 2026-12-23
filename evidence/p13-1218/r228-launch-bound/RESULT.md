@@ -1,0 +1,10 @@
+# R228 control-OOM gate failure
+
+STATUS=R228_CONTROL_OOM_GATE_FAIL; BUILD_RC=0; PRESENCE=PASS; RECONCILIATION=PASS; IDENTITY_CANDIDATE=PASS; CONTROL_OOM=REP4; WALLS=NOT_RUN; ATTENTION_CLASS=NOT_RUN; SPEED_CLAIM=NONE; PR14=OPEN_ff7bb258_UNCHANGED; DECODE=FROZEN; ANCHORS=UNCHANGED; VLLM=UNTOUCHED.
+BUILD_ELAPSED_S=179; ATTEMPT1_GATE_ELAPSED_S=12.279457502067089; ATTEMPT2_GATE_ELAPSED_S=10.94734968803823. Actual elapsed is reported separately; no total is presented as a card measurement.
+ATTEMPT1=profiled control stopped at rc=2 after R70-OUTPUT-ERROR RuntimeError: [malloc_async] Unable to allocate 32014336 bytes (HBM full after cache reclaim). The candidate presence/reconciliation/identity screen passed.
+ATTEMPT2=one correction round changed wall arms to unprofiled as ordered. The control output gate returned the expected eight ids, stream adc48af7fc0a03dc, and logits db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4, but rep 4 failed with the same 32014336-byte HBM allocation error; complete=false and rc=2. No complete five-rep control arm exists.
+PRESENCE=candidate layout line retained dynamic_smem=32768 and local_shared_bytes=32768 and printed block_size=128 declared_bound=128 in both attempts. The child printed R70-FLAG with value 1. Candidate reconciliation and identity passed in both attempts.
+ATTENTION_CLASS=NOT_RUN because every profiled trace directory had zero CSV files. No attention-class value, paired wall saving, graded-board percentage, or seven-face board re-run is claimed.
+STOP_REASON=the first control arm failed before a complete rotated pair. One correction round was used; no third run, no memory-limit change, no gate change, and no silent rep exclusion was made. Candidate A is not automatically funded by this infrastructure failure; the next ruling is required.
+RAW_EVIDENCE=attempt1/analysis.json and attempt1 logs/results; attempt2/analysis.json and attempt2 logs/results; build provenance under build/. Raw originals remain on the host; tracked copies are scrubbed.

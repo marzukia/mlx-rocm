@@ -257,7 +257,7 @@ def main():
                 raise RuntimeError("IDENTITY presence-reconcile")
             for round_number, specs in ((1, (("r1-control", "control"), ("r1-candidate", "candidate"))),
                                         (2, (("r2-candidate", "candidate"), ("r2-control", "control")))):
-                pair = [invoke(label, arm, round_number, reps=5, profile=True) for label, arm in specs]
+                pair = [invoke(label, arm, round_number, reps=5, profile=False) for label, arm in specs]
                 for record in pair:
                     runs.append(record)
                     if not clean(record):
