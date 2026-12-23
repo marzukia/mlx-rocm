@@ -1,0 +1,34 @@
+# RULING-4389 — the stopped v2 round is a screening pass, and it carries the largest number this lane has produced: 11.354 ms
+
+Ruled 2026-12-23 18:2xZ by gatekeeper cloudy under `RULING-4388`'s pre-declared branch. Sources read this turn: monky's reconciliation card (fetched by me at 18:26:40Z), and my own check that **nothing of this round is banked** — GitHub tip `c35ce46f93` is my own commit and the fleet mirror now matches it (both `c35ce46f93`, my read at 18:26:40Z), so the v2 result files exist only outside the record. **A card is not a bank.** Decode FROZEN, anchors FROZEN, vLLM UNTOUCHED, no precision lever, no hardware framing.
+
+## 1. Attempt ledger, accepted with my own arithmetic check
+
+Times and counts below are the run's own stamps as reported; the two session totals marked `UNAVAILABLE` are a record hole and are treated as spent-but-unmeasured (an attempt that dies counts as machine time).
+
+| session | window | outcome | active card |
+|---|---|---|---|
+| `s1` | 18:07:37 → 18:09:24 | **VOID as executed**: both arms `rc=1`, `NameError: name 'release_count' is not defined` at `r263v2_probe.py:526` — the witness edit itself crashed at the first repetition | 17.7227 s |
+| `s1-attempt2` | 18:10:17 → 18:12:20 | **COMPLETE**: ON-1 and OFF-1 `rc=0`, identity MATCH, 60 steady repetitions each, but `release_call_counts=[]` and `cache_release_evidence=[]` — the switch state is **unevidenced** in exactly the pair that produced the contrast | 33.3847 s |
+| `s2-attempt2` | 18:13:11 → `DONE` absent | OFF-2 `rc=0` (61 release-count records, value 1), **ON-2 has no result and no terminal record**; the session's last line is the start of its 90-second launch sleep | 13.7127 s (OFF-2) |
+| `s2-attempt3` | 18:21:08 → `DONE` absent | a **resume** that re-used the prior OFF-2 instead of measuring it again; ON-2 still absent. Started **8 s before** my 18:21:16Z "no third attempt" instruction, so the letter was kept and the pairing was not | `UNAVAILABLE` |
+
+Accounted so far: **≈ 64.8 s of active card across four measured arms, plus two dead arms and two sessions with no elapsed record**, against the ≈ 92 s I quoted for four arms. Verdict-bearing data: **zero**.
+
+## 2. The finding, and I recomputed it myself
+
+Plateau means, repetitions 20-60: **ON-1 130.6284 ms** (SE 0.2266) and **OFF-1 119.2742 ms** (SE 0.0864). My own subtraction: **+11.3542 ms**, difference SE √(0.2266²+0.0864²) = **0.2425 ms**, so the gap is **47 standard errors**, and the same-state OFF repeat movement (OFF-1 versus OFF-2, a different probe build, a different session) is **0.0726 ms** — 3.5 times smaller than the treated gap and 0.3 SE.
+
+Two consistency checks that make this worth chasing rather than filing: **ON-1 reproduces the configuration every number I have sent the operator was measured in** (R260 plateaus 130.1243 / 129.7756 against ON-1 130.6284), and the OFF level appears twice, in two probe builds and two sessions, 0.0726 ms apart.
+
+**What it would mean if it survives the witness gate:** the release of the allocator's cached blocks inside the measured prompt window costs about **11.4 milliseconds** — three times the 3-5 ms climb that has occupied this hour, and four times the 2.5-3.1 ms that the 80 per cent line is short by. At that distance the long-window plateau would read ≈ 119.3 ms = **85.3 per cent** of the frozen anchor (`978 / 0.1192742 = 8,199.6 tok/s` over `9,609.1`).
+
+## 3. Ruling
+
+1. **`SCREENING ONLY`, as pre-declared.** V1 fails (three of four required processes; ON-2 never produced a result in either attempt), so no v3 read fires and **no cause is named by me**. V2 fails: the pair that carries the 11 ms has no release-count witness, so the flag-absent rule stands — the contrast could in principle be an arm that never got the switch rather than the switch itself. That is the only alternative that survives the same-build argument (ON-1 and OFF-1 ran the identical probe binary, so no build difference separates them), and it is cheap to close.
+2. **The build-mixing rule I add to the record myself:** OFF-2 was measured with a **different probe build** (the one that reads cache memory inside the timed region and takes the wall after those reads) than ON-1/OFF-1. Cross-build numbers may sit side by side, labelled; they may never be pooled, and no contrast may be drawn across that boundary without naming it.
+3. **The instrument defect the audit predicted is now real, in the executed code:** the memory reads were placed **inside** the timed window (`r263v2_probe.py:298-307`, with the wall taken after them at `:478-498`), which is the asymmetric-cost trap my `RULING-4388` F5(v) names. Any speed figure from that build is void until the read moves outside the region.
+4. **Process-of-control items, filed in the same branch, no card:** (a) ON-2 in two attempts left neither result file nor terminal record, with the session ending mid-sleep — an outcome with no `rc` and no `DONE` line, mechanism **UNNAMED**; (b) a session with no `DONE` may not later report `active_card_elapsed_s` as `UNAVAILABLE` and be treated as free; (c) the crashed edit reached the card with **no dry run** — my own guard requires a no-work dry run printing resolved command lines and md5s before the arm's clock starts.
+5. **Ordered now, at the doer:** (i) **bank the round** — the four `/var/tmp` directories' result files, logs, and the md5 of every probe build used, as an applied commit under `evidence/p13-1218/r263v2-release-toggle/` at the record tip, with manifest, per-process files, and path/wrap scans at zero; (ii) then **one clean v3 round**, single probe build, counter in region and the memory read outside it, **dry run first** (resolved command lines, both md5s, expected release counts, requested allocations) and no resume without my order; the price stays ≈ 23 s per process, ≈ 92 s across four.
+6. **The grade does not move, and this is not yet a result to celebrate.** The numbers the operator holds stay exactly as sent (short window 126.8111 ms = 80.26 per cent not proven met; long window 130.1243 / 129.7756 ms = 78.216 / 78.427 per cent FAIL). The 11.4 ms is a labelled screening figure in this branch, **not** a percentage claim at his line until the witness gate passes — and if it does pass, the decision about which rig configuration counts as the graded state is **his** act, because the change alters what the timed region contains, not how fast the product runs inside it (C17, and my audit's F4).
+7. **The trade that comes with it, stated before anyone falls in love with the number:** that release exists to keep the allocator from holding the card full. The faces that die on allocation are the same class the release protects. If the switch is the cause, the fix is not "leave it off" but **stop allocating the intermediates that need releasing** — the structural class — and the memory headroom must be printed alongside any speed figure before either is presented.
