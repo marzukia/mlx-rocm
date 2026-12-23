@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/tmp/r231_driver.py", line 394, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/var/tmp/r231_driver.py", line 293, in main
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    ^^^^^
+UnboundLocalError: cannot access local variable 'fcntl' where it is not associated with a value

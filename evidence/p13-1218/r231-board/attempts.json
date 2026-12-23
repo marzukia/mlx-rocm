@@ -1,0 +1,25 @@
+{
+  "status": "CANDIDATE_BOARD_COMPLETE",
+  "control_phase_status": "STOPPED_FOURTH_DEVIATION",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "PRE_GPU_DRIVER_ERROR",
+      "error": "UnboundLocalError: fcntl local binding before initial lock call",
+      "gpu_arms_started": 0
+    },
+    {
+      "attempt": 2,
+      "correction": "removed redundant inner fcntl import; fresh run root; wheel reused",
+      "status": "COMPLETE",
+      "elapsed_s": 63.76978917000815,
+      "executed_face_order": ["phi4-mini", "gemma-4-e4b", "nemotron-e4b", "qwen35-4b", "llama32-3b", "mistral-7b", "llama31-8b"],
+      "deviation_faces": ["phi4-mini", "gemma-4-e4b", "nemotron-e4b", "qwen35-4b", "llama31-8b"],
+      "control_pairs": 0,
+      "output_move": "qwen35-4b"
+    }
+  ],
+  "percentage": "NOT_RUN",
+  "anchor_percentage": "NOT_RUN",
+  "attention_class": "NOT_RUN"
+}
