@@ -53,12 +53,14 @@ def main():
         death_rep = None if not death else (errors[0].get("rep") if errors else ("load" if not reps else max(rep.get("rep", 0) for rep in reps) + 1))
         error_text = " | ".join(str(rep.get("error")) for rep in errors) or str(data.get("error", ""))
         combined_text = log + "\n" + error_text
-        byte_counts = re.findall(r"unable to allocate (\d+) bytes", combined_text)
+        byte_counts = re.findall(r"unable to allocate (\d+) bytes", combined_text, flags=re.IGNORECASE)
         mallocs = re.findall(r"malloc_failures=(\d+)", combined_text)
         allocator_lines = [line for line in log.splitlines() if any(token in line for token in ("malloc_async", "unable to allocate", "LLVM ERROR", "Disk quota"))]
         rc_match = re.search(r"R266-PROCESS-DONE pid=" + pid + r" rc=(\d+)", session)
         processes[pid] = {
             "pid": pid,
+            "data": data,
+            "churn_state_label": bool(data.get("churn_state_label")),
             "face": face,
             "session": session_id,
             "setting": setting,
@@ -135,9 +137,11 @@ def main():
     for pid, face, session_id, setting in SPECS:
         item = processes[pid]
         lines.append(
-            "PROCESS pid=%s face=%s session=%s setting=%s complete=%s not_run=%s valid=%s death=%s death_rep=%s failing_byte_count=%s malloc_failures=%s cache_peak_bytes=%s effective_cap_bytes=%s evictions=%s hits_total=%s inserts_total=%s rc=%s allocator_error=%s."
-            % (pid, face, session_id, setting, str(item["complete"]).lower(), str(item["not_run"]).lower(), str(item["valid"]).lower(), str(item["death"]).lower(), item["death_rep"], item["failing_byte_count"], item["malloc_failures"], item["cache_peak"] if item["cache_peak"] is not None else "missing", item["effective_cap"] if item["effective_cap"] is not None else "missing", json.dumps(item["evictions"], separators=(",", ":")), item["hits_total"], item["inserts_total"], item["rc"], item["allocator_error"])
+            "PROCESS pid=%s face=%s session=%s setting=%s churn_state_label=%s complete=%s not_run=%s valid=%s death=%s death_rep=%s failing_byte_count=%s malloc_failures=%s cache_peak_bytes=%s effective_cap_bytes=%s evictions=%s hits_total=%s inserts_total=%s rc=%s allocator_error=%s."
+            % (pid, face, session_id, setting, str(item["churn_state_label"]).lower(), str(item["complete"]).lower(), str(item["not_run"]).lower(), str(item["valid"]).lower(), str(item["death"]).lower(), item["death_rep"], item["failing_byte_count"], item["malloc_failures"], item["cache_peak"] if item["cache_peak"] is not None else "missing", item["effective_cap"] if item["effective_cap"] is not None else "missing", json.dumps(item["evictions"], separators=(",", ":")), item["hits_total"], item["inserts_total"], item["rc"], item["allocator_error"])
         )
+        for rep in item["data"].get("reps", []) or []:
+            lines.append("REP pid=%s rep=%s wall_ms=%s evictions=%s hits=%s inserts=%s cache_peak_bytes=%s error=%s." % (pid, rep.get("rep", "missing"), rep.get("wall_ms", "missing"), rep.get("evictions", "missing"), rep.get("hits", "missing"), rep.get("inserts", "missing"), rep.get("cache_peak", "missing"), json.dumps(rep.get("error", ""), separators=(",", ":"))))
     for arm in arms.values():
         lines.append(
             "ARM face=%s setting=%s processes_asked=%d processes_complete=%d processes_not_run=%d processes_invalid=%d deaths=%d death_repetitions=%s failing_byte_counts=%s malloc_failures=%s."
