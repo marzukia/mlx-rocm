@@ -39,6 +39,9 @@ def main():
     run_rc = int(sys.argv[2])
     session_path = out / "session.log"
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
+    host_line = next((line for line in session.splitlines() if line.startswith("R268-HOST ")), "R268-HOST missing")
+    device_line = next((line for line in session.splitlines() if line.startswith("R268-DEVICE ")), "R268-DEVICE missing")
+    checksum_line = next((line for line in session.splitlines() if line.startswith("R268-DEVICE-CHECKSUM ")), "R268-DEVICE-CHECKSUM missing")
     match = re.search(r"R268-DONE .*active_card_elapsed_s=(\d+)", session)
     elapsed = match.group(1) if match else "missing"
     rows = {}
@@ -60,6 +63,7 @@ def main():
             "evictions": data.get("evictions", []),
             "wheel": data.get("wheel_so_md5", "missing"),
             "generate": data.get("generate_py_md5", "missing"),
+            "cache": data.get("cache_py_md5", "missing"),
             "release": data.get("release_knob", "missing"),
             "generation_digest": digests[0] if len(digests) == 1 else "not_available",
             "valid": bool(data.get("valid")),
@@ -69,6 +73,9 @@ def main():
     lines = [
         "# R268 shipping-board terminal",
         "",
+        host_line,
+        device_line,
+        checksum_line,
         "CONFIGURATION brief_md5=" + md5(REPO / "evidence/p13-1218/briefs/r268-shipping-board.md") + "; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; release=0; cold_excluded=1.",
         f"SESSION active_card_elapsed_s={elapsed} run_rc={run_rc}.",
         "HARNESS=R267 wrapper; WINDOW=ten repetitions with cold excluded; percentages=not_computed.",
@@ -77,8 +84,8 @@ def main():
     for pid, face, gen in SPECS:
         row = rows[pid]
         lines.append(
-            "PROCESS pid=%s face=%s wheel_so_md5=%s generate_py_md5=%s release=%s gen_tokens=%s prompt_tokens=%s median_ms=%s spread_ms=%s evictions=%s cache_peak=not_measured generation_digest=%s valid=%s counter_layout_valid=%s rc=%s."
-            % (pid, face, row["wheel"], row["generate"], row["release"], gen, row["prompt_tokens"], fmt(row["median"]), fmt(row["spread"]), json.dumps(row["evictions"], separators=(",", ":")), row["generation_digest"], str(row["valid"]).lower(), str(row["counter_layout_valid"]).lower(), row["rc"])
+            "PROCESS pid=%s face=%s wheel_so_md5=%s generate_py_md5=%s cache_py_md5=%s release=%s gen_tokens=%s prompt_tokens=%s median_ms=%s spread_ms=%s evictions=%s cache_peak=not_measured generation_digest=%s valid=%s counter_layout_valid=%s rc=%s."
+            % (pid, face, row["wheel"], row["generate"], row["cache"], row["release"], gen, row["prompt_tokens"], fmt(row["median"]), fmt(row["spread"]), json.dumps(row["evictions"], separators=(",", ":")), row["generation_digest"], str(row["valid"]).lower(), str(row["counter_layout_valid"]).lower(), row["rc"])
         )
     all_present = all((out / f"{pid}.json").exists() for pid, _face, _gen in SPECS)
     effective_rc = run_rc or (0 if all_present else 2)

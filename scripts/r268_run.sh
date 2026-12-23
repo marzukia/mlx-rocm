@@ -16,6 +16,7 @@ BOARD_FINALIZE=$REPO/evidence/p13-1218/reading_board_finalize.py
 WRAPPER=$REPO/scripts/r267_probe.py
 R268_RUNNER=$(readlink -f "$0")
 R268_FINALIZE=$REPO/scripts/r268_finalize.py
+HOST_DEVICE_PROBE=$REPO/scripts/host_device_probe.py
 BRIEF=$REPO/evidence/p13-1218/briefs/r268-shipping-board.md
 LOCK_PATH=${LOCK_PATH-/var/tmp/gpu.lock.1}
 EXPECTED_SO=2c9dfd4e5611b5defd39e3d745d4c95d
@@ -79,11 +80,13 @@ instrument_items() {
         "r267_finalizer:$REPO/scripts/r267_finalize.py:scripts/r267_finalize.py" \
         "runner:$R268_RUNNER:scripts/r268_run.sh" \
         "finalizer:$R268_FINALIZE:scripts/r268_finalize.py" \
+        "host_device_probe:$HOST_DEVICE_PROBE:scripts/host_device_probe.py" \
         "brief:$BRIEF:evidence/p13-1218/briefs/r268-shipping-board.md"
 }
 if [ "${DRY:-0}" = "1" ]; then
     echo "R268-DRY repo=$REPO out=$OUT py=$PY shipping_pyroot=$SHIPPING_PYROOT lock=$LOCK_PATH hard_stop=300 attempts=1"
     dry_rc=0
+    if ! python3 "$HOST_DEVICE_PROBE"; then dry_rc=1; fi
     while IFS=: read -r label path rel; do
         check_tracked "$label" "$path" "$rel" || dry_rc=1
     done < <(instrument_items)
@@ -112,7 +115,14 @@ mkdir -p "$OUT"
 SESSION_RAW=$OUT/session.log
 EXECUTED_BLOCK=$OUT/executed.log
 : > "$EXECUTED_BLOCK"
-echo "R268-START $(date -u +%H:%M:%S) attempt=1 processes=8 hard_stop=300 shipping=2c9dfd4e" > "$SESSION_RAW"
+: > "$SESSION_RAW"
+if ! python3 "$HOST_DEVICE_PROBE" > "$OUT/probe.log" 2>&1; then
+    cat "$OUT/probe.log" | tee -a "$SESSION_RAW"
+    echo "R268-ABORT host_device_probe" | tee -a "$SESSION_RAW"
+    exit 1
+fi
+cat "$OUT/probe.log" | tee -a "$SESSION_RAW" "$EXECUTED_BLOCK"
+echo "R268-START $(date -u +%H:%M:%S) attempt=1 processes=8 hard_stop=300 shipping=2c9dfd4e" >> "$SESSION_RAW"
 {
     echo "R268-BRIEF-MD5 $(md5sum "$BRIEF" | awk '{print $1}')"
     echo "R268-WHEEL-SO-MD5 $(md5sum "$SHIPPING_SO" | awk '{print $1}')"
