@@ -1,8 +1,8 @@
 # Evidence manifest
 
-REFERENCE_COMMIT=9bcd79309c8541fdd4470a69b4ad29e56f9c9ad7
-PAYLOAD_FILES=16
-TRACKED_FILES_AT_TIP=24
+REFERENCE_COMMIT=9e497abf0087b7d6a13735efb0c8626b08fdd297
+PAYLOAD_FILES=17
+TRACKED_FILES_AT_TIP=25
 META_FILES=8
 META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
 
@@ -21,4 +21,5 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - reconcile.json
 - reconcile.log
 - reconciliation.json
+- scripts/r223_driver.py
 - symbol-scan.txt
