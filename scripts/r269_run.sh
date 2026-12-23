@@ -25,6 +25,23 @@ p3:0
 p4:1
 p5:1
 p6:0"
+ROUND=${R269_ROUND:-3}
+FINALIZE_REL=scripts/r269_finalize.py
+BRIEF_REL=evidence/p13-1218/briefs/r269-round3.md
+PROCESS_COUNT=6
+CONFIG_RELEASES=1,0,0,1,1,0
+if [ "$ROUND" = "4" ]; then
+    FINALIZE=$REPO/scripts/r269_round4_finalize.py
+    FINALIZE_REL=scripts/r269_round4_finalize.py
+    BRIEF=$REPO/evidence/p13-1218/briefs/r269-round4.md
+    BRIEF_REL=evidence/p13-1218/briefs/r269-round4.md
+    SPECS="p1:1
+p2:1
+p3:1"
+    PROCESS_COUNT=3
+    CONFIG_RELEASES=1,1,1
+fi
+export R269_ROUND="$ROUND"
 if [ -z "$BOX_NAME" ]; then
     echo "R269-ABORT BOX_NAME must come from the environment"
     exit 1
@@ -46,10 +63,10 @@ instrument_items() {
     printf '%s\n' \
         "probe:$PROBE:scripts/r269_probe.py" \
         "runner:$RUNNER:scripts/r269_run.sh" \
-        "finalizer:$FINALIZE:scripts/r269_finalize.py" \
+        "finalizer:$FINALIZE:$FINALIZE_REL" \
         "host_device_probe:$HOST_DEVICE_PROBE:scripts/host_device_probe.py" \
         "graded_driver:$REPO/harness/run.py:harness/run.py" \
-        "brief:$BRIEF:evidence/p13-1218/briefs/r269-round3.md"
+        "brief:$BRIEF:$BRIEF_REL"
 }
 if [ "${DRY:-0}" = "1" ]; then
     echo "R269-DRY repo=$REPO out=$OUT py=$PY shipping_pyroot=$SHIPPING_PYROOT lock=$LOCK_PATH hard_stop=300 attempts=1"
@@ -90,13 +107,13 @@ if ! PROVENANCE_PREFIX=R269 python3 "$HOST_DEVICE_PROBE" > "$OUT/probe.log" 2>&1
     exit 1
 fi
 cat "$OUT/probe.log" | tee -a "$SESSION_RAW" "$EXECUTED_BLOCK"
-echo "R269-START $(date -u +%H:%M:%S) attempt=1 processes=6 hard_stop=300 model=phi4-mini" >> "$SESSION_RAW"
+echo "R269-START $(date -u +%H:%M:%S) attempt=1 processes=$PROCESS_COUNT hard_stop=300 model=phi4-mini" >> "$SESSION_RAW"
 {
     echo "R269-BRIEF-MD5 $(md5sum "$BRIEF" | awk '{print $1}')"
     echo "R269-WHEEL-SO-MD5 $(md5sum "$SHIPPING_SO" | awk '{print $1}')"
     echo "R269-GENERATE-PY-MD5 $(md5sum "$GENERATE" | awk '{print $1}')"
     echo "R269-CACHE-PY-MD5 $(md5sum "$CACHE" | awk '{print $1}')"
-    echo "R269-CONFIG releases=1,0,0,1,1,0 reps=10 cold_excluded=1 gen8=1 lock=$LOCK_PATH"
+    echo "R269-CONFIG releases=$CONFIG_RELEASES reps=10 cold_excluded=1 gen8=1 lock=$LOCK_PATH"
 } >> "$SESSION_RAW"
 if [ "$(md5sum "$SHIPPING_SO" | awk '{print $1}')" != "$EXPECTED_SO" ] || [ "$(md5sum "$GENERATE" | awk '{print $1}')" != "$EXPECTED_GENERATE" ] || [ "$(md5sum "$CACHE" | awk '{print $1}')" != "$EXPECTED_CACHE" ]; then
     echo "R269-ABORT installed digest mismatch" | tee -a "$SESSION_RAW"

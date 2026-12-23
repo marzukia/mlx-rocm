@@ -56,11 +56,28 @@ def main():
                 pass
     holder_status = "MISSING"
     holder_contaminated = False
+    holder_named = False
+    drift_bytes = None
+    drift_threshold_bytes = None
     if len(holder_snapshots) >= 2:
         before = holder_snapshots[0]
         after = holder_snapshots[-1]
-        holder_contaminated = any(before.get(key) != after.get(key) for key in ("vram_used_bytes", "vram_free_bytes"))
-        holder_status = "CONTAMINATED" if holder_contaminated else "CLEAR"
+        holder_named = any(snapshot.get("holders") for snapshot in holder_snapshots)
+        before_used = before.get("vram_used_bytes")
+        after_used = after.get("vram_used_bytes")
+        card_total = after.get("vram_total_bytes")
+        if before_used is not None and after_used is not None:
+            drift_bytes = abs(after_used - before_used)
+        if card_total is not None:
+            drift_threshold_bytes = card_total * (3 * 0.7048 / 140.4289)
+        if holder_named:
+            holder_contaminated = True
+            holder_status = "CONTAMINATED"
+        elif drift_bytes is None or drift_threshold_bytes is None:
+            holder_status = "MISSING"
+        else:
+            holder_contaminated = drift_bytes > drift_threshold_bytes
+            holder_status = "CONTAMINATED" if holder_contaminated else "CLEAR"
     provenance = list(dict.fromkeys(line for line in session.splitlines() if line.startswith(("R269-HOST ", "R269-DEVICE ", "R269-DEVICE-CHECKSUM "))))
     elapsed_match = re.search(r"R269-DONE .*active_card_elapsed_s=(\d+)", session)
     elapsed = elapsed_match.group(1) if elapsed_match else "missing"
@@ -166,6 +183,7 @@ def main():
         status = "INSTRUMENT_FINDING"
     first_suspect = json.dumps(holder_snapshots[0].get("holders", []), separators=(",", ":")) if holder_snapshots and status != "CLAIMED" else "none"
     lines.append("HOLDER_CONTAMINATION status=%s first_suspect=%s snapshots=%s." % (holder_status, first_suspect, json.dumps(holder_snapshots, separators=(",", ":"))))
+    lines.append("CONTAMINATION_GUARD holder_named=%s drift_bytes=%s drift_threshold_bytes=%s threshold_basis=3*0.7048ms/140.4289ms*card_total status=%s." % (str(holder_named).lower(), drift_bytes, drift_threshold_bytes, holder_status))
     lines.append("PRE_REGISTERED_READ completeness_met=%s partial_completion=%s on_complete_processes=%d off_complete_processes=%d on_death_reps=%s off_death_reps=%s prior_on_death_reps=%s different_death=%s death_capability_datum=%s alike=%s near_band=rep>=8 read=%s." % (str(completeness_met).lower(), str(partial_completion).lower(), on_complete, off_complete, json.dumps(on_death_reps), json.dumps(off_death_reps), json.dumps(prior_on_death_reps), str(different_death).lower(), str(death_capability_datum).lower(), str(alike).lower(), status))
     lines.append("STATE_COMPARISON round2_state=holder-present round3_state=holder-free-production-like round2_median_ms=132.394300 round2_sem_ms=0.433800 round3_median_ms=%s delta_ms=%s three_sem_ms=1.301400 within_three_sem=%s round2_session_start_free_bytes=%s round3_session_start_free_bytes=%s state_effect=%s." % (fmt(off_median), fmt(state_delta_ms), str(within_three_sem).lower(), prior_free_bytes, round3_free_bytes, state_effect))
     lines.append("RELEASE_CONTRAST on_median_ms=%s off_median_ms=%s contrast_ms=%s on_sem_ms=%s off_sem_ms=%s combined_sem_ms=%s three_sem_ms=%s sign_agrees=%s status=%s." % (fmt(on_median), fmt(off_median), fmt(contrast), fmt(on_sem), fmt(off_sem), fmt(combined), fmt(3 * combined if combined is not None else None), str(sign_agrees).lower(), status))
@@ -178,7 +196,7 @@ def main():
     effective_rc = run_rc or (0 if status == "CLAIMED" else 2)
     lines.append(f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed; build_comparison=not_computed.")
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    analysis = {"status": status, "round2_reference_median_ms": 132.3943, "round2_reference_sem_ms": 0.4338, "state_delta_ms": state_delta_ms, "within_three_sem": within_three_sem, "state_effect": state_effect, "round2_session_start_free_bytes": prior_free_bytes, "round3_session_start_free_bytes": round3_free_bytes, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "completeness_met": completeness_met, "partial_completion": partial_completion, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "prior_on_death_reps": prior_on_death_reps, "different_death": different_death, "death_capability_datum": death_capability_datum, "alike": alike, "fragile": fragile, "survivor_digests": survivor_digests, "dead_digests": dead_digests, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
+    analysis = {"status": status, "holder_named": holder_named, "drift_bytes": drift_bytes, "drift_threshold_bytes": drift_threshold_bytes, "round2_reference_median_ms": 132.3943, "round2_reference_sem_ms": 0.4338, "state_delta_ms": state_delta_ms, "within_three_sem": within_three_sem, "state_effect": state_effect, "round2_session_start_free_bytes": prior_free_bytes, "round3_session_start_free_bytes": round3_free_bytes, "controls_in_band": controls_in_band, "first_suspect": first_suspect, "identity_status": "PASS" if identity_ok else "FAIL", "holder_status": holder_status, "holder_contaminated": holder_contaminated, "holder_snapshots": holder_snapshots, "active_card_elapsed_s": elapsed, "on_complete_processes": on_complete, "off_complete_processes": off_complete, "completeness_met": completeness_met, "partial_completion": partial_completion, "on_death_reps": on_death_reps, "off_death_reps": off_death_reps, "prior_on_death_reps": prior_on_death_reps, "different_death": different_death, "death_capability_datum": death_capability_datum, "alike": alike, "fragile": fragile, "survivor_digests": survivor_digests, "dead_digests": dead_digests, "on_median_ms": on_median, "off_median_ms": off_median, "contrast_ms": contrast, "on_sem_ms": on_sem, "off_sem_ms": off_sem, "combined_sem_ms": combined, "pair_contrasts_ms": pair_contrasts, "complete": complete, "sign_agrees": sign_agrees, "processes": rows}
     (out / "analysis.json").write_text(json.dumps(analysis, indent=2, default=str) + "\n")
     print(f"R269-FINALIZE status={status} identity={'PASS' if identity_ok else 'FAIL'} run_rc={effective_rc}")
     return effective_rc
