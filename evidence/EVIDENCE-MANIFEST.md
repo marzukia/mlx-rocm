@@ -7586,4 +7586,8 @@ cc9b777470a9f7c6c343566e984700ce  ./p13-1218/r258-state-uniform/scrub-manifest.j
 # PRE-UPDATE f7576b750327e6c8815ad6b169338b83  ./p13-1218/r258-state-uniform/verification.env
 b3e1e192c77f336009f198a445fd2fc1  ./p13-1218/r258-state-uniform/verification.env
 
+<<<<<<< HEAD
 e4927bbd3d77a7ffd94f6552f79f049a  ./p13-1218/briefs/cope-1223ae.md
+=======
+7ea893f42e678731b7bf0436c684ac1a  ./p13-1218/briefs/cope-1223ae.md
+>>>>>>> 13b5850d0d8a626c93fe45378a2a3006003b20ae

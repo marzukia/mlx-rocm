@@ -58,6 +58,6 @@ pr_url: https://github.com/marzukia/mlx-rocm/pull/14
 - `pre-commit run --all-files`: FAIL (rc=1) at the delivered content commit in a scratch worktree; check-yaml and cmake-format passed, while clang-format, black, and isort modified pre-existing files. Scratch changes were removed.
 - `ruff check`: FAIL on the full delivered tree (5,055 errors). `ruff format --check`: FAIL (494 files would be reformatted). These are pre-existing tree results; this review adds no Python.
 - Targeted tests: PASS — 4 targeted arithmetic/line-wrap tests passed; no GPU test or build was run.
-- Persona-leak check: PR #14 diff = 0 hits; this content commit = 0 hits. The separate candidate commit-metadata scope after the PR head contains 14 operator-identity occurrences in 7 commits; those metadata occurrences are not PR-diff content hits.
+- Persona-leak check: PR #14 diff = 0 hits; all new commits since verified head 3930cce7, including this content commit, = 0 hits. The separate pre-existing candidate commit-metadata scope after the PR head contains 14 operator-identity occurrences in 7 commits; those metadata occurrences are not PR-diff content hits.
 - Line-wrap check: PR body = 0 hits (rc=0). Changed PR markdown/text/html documents = 1 hit (rc=1), the intentional `r78-addendum/wrap-bad-case.md` detector case. This card = 0 hits.
 - Worktree: no untracked files at exit. PR URL: `pr_url` above.
