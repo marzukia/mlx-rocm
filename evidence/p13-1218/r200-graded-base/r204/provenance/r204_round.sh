@@ -14,7 +14,7 @@ printf 'start_iso=%s\nsource_head=%s\nbuild_temp=%s\nscratch=%s\nround_box_s=360
 cd "$lane" || exit 5
 remaining=$((deadline_epoch-$(date +%s)))
 if test "$remaining" -le 1; then echo 'round_deadline_before_build' > /var/tmp/r204-round-provenance.env; exit 4; fi
-env TMPDIR="$scratch" TMP="$scratch" CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DCMAKE_PREFIX_PATH=/opt/rocm -Drocwmma_DIR=/opt/rocm/lib/cmake/rocwmma' timeout "$remaining" /home/operator/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$temp" > /var/tmp/r204-full.log 2>&1
+env TMPDIR="$scratch" TMP="$scratch" CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DCMAKE_PREFIX_PATH=/opt/rocm -Drocwmma_DIR=/opt/rocm/lib/cmake/rocwmma' timeout "$remaining" <HOME>/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$temp" > /var/tmp/r204-full.log 2>&1
 build_rc=$?
 build_done=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 build_done_epoch=$(date +%s)
@@ -34,7 +34,7 @@ screen_start_epoch=$(date +%s)
 remaining=$((deadline_epoch-$(date +%s)))
 if test "$remaining" -le 1; then echo 'round_deadline_before_screen' > /var/tmp/r204-round-provenance.env; exit 7; fi
 cd "$lane" || exit 8
-env R200_CARD_AUTO=0 R198_CHUNKED_ROOT="$root" R198_CHUNKED_WHEEL="$md5" R198_CHUNKED_RECORD_HEAD="$head" R198_CHUNKED_LANE="$lane" R198_CHUNKED_PROBE="$lane/evidence/p13-1218/r200-graded-base/scripts/r200_probe.py" R198_CHUNKED_BOARD="$lane/evidence/p13-1218/r200-graded-base/scripts/r200_board.py" R198_CHUNKED_CAP_S=150 R198_CHUNKED_ARM_CAP_S=30 timeout "$remaining" /home/operator/.venvs/mlx-rocm-p13/bin/python evidence/p13-1218/r200-graded-base/scripts/r200_driver.py > /var/tmp/r204-screen.log 2>&1
+env R200_CARD_AUTO=0 R198_CHUNKED_ROOT="$root" R198_CHUNKED_WHEEL="$md5" R198_CHUNKED_RECORD_HEAD="$head" R198_CHUNKED_LANE="$lane" R198_CHUNKED_PROBE="$lane/evidence/p13-1218/r200-graded-base/scripts/r200_probe.py" R198_CHUNKED_BOARD="$lane/evidence/p13-1218/r200-graded-base/scripts/r200_board.py" R198_CHUNKED_CAP_S=150 R198_CHUNKED_ARM_CAP_S=30 timeout "$remaining" <HOME>/.venvs/mlx-rocm-p13/bin/python evidence/p13-1218/r200-graded-base/scripts/r200_driver.py > /var/tmp/r204-screen.log 2>&1
 screen_rc=$?
 screen_done=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 screen_done_epoch=$(date +%s)
