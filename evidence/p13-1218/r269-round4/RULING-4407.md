@@ -25,9 +25,15 @@ Consequence for the ship case, stated as measured: the change buys 6.7 to 7.8 mi
 
 The new contamination threshold is **accepted**, and not because it clears my override: it is derived from measured scatter, printed before the run, and reproducible by hand — card memory times three times the untreated arm's between-process standard error divided by that arm's median wall (17,095,983,104 × 3 × 0.7048 / 140.4289 = 257,409,597.847 bytes), with an independent alternative from round 2's untreated arm at 168,066,573 bytes. The observed drift was 1,200,128 bytes, 0.7 per cent of the smaller of the two, so the flag would have been vacuous under either derivation. The launch value did not change after the numbers landed, and the original round-3 bank is unedited.
 
+## Addendum, same turn, my own catch before anyone else makes it
+
+The 9.040 ms is a **between-session difference whose cause is not yet separated**. Round 2 is the only holder-present session, and it cannot be repeated now that the process is gone, so what I can prove is: the old state read 148.3271 ms in that session and 139.2872 ms across two clean sessions, a gap far outside either session's own noise. What I have **not** excluded is ordinary session drift: this lane's own register banks 8 to 10 per cent cross-session movement on this face, and 9.040 ms on 148 ms is 6.1 per cent — inside that historical band. My wording above ("it was material") therefore claimed causation one step further than the data supports, and C19 is exactly the control I broke: I named no discriminating comparison.
+
+ORDERED as R270, the cheap test that settles it, after LEG 4 and before LEG 2 (about 45 seconds of card, six processes): put a resident process of comparable size back on the card on purpose, run the old state three times and the fixed state three times, and compare against the two states' already-banked clean numbers. Reads fixed now: holder present reproduces the old state above roughly 146 ms while the fixed state stays near 132.6 ms → the sensitivity is real, caused, and quotable as a capability argument; the old state lands back near 139 ms → the 9.040 ms was session drift, and the correct sentence is that the fix tightens the spread without any proven sensitivity difference. Either result is useful; only one is flattering, and I will print whichever lands.
+
 ## Status and next
 
 - Grade on the banked ruler: **FAIL, 76.76 per cent, 5.374 ms short.** Ship-or-hold: **hold.**
-- Card tonight, from the banks' own stamps: **4 attempts, 114 seconds, 16 measured processes** (7 s + 41 s + 44 s + 22 s).
+- Card tonight, from the banks' own stamps: **4 attempts, 114 seconds, 16 measured processes** (7 s + 41 s + 44 s + 22 s). R270 adds about 45 seconds if the causal claim is to be banked rather than asserted.
 - Running now: LEG 4, the seven-face board on the shipping build, record-only, eight runs about two minutes. Then LEG 2 survival (eight runs, one minute) and LEG 3 size (twelve runs, two to three minutes). About four and a half minutes of card left in the queue.
 - After LEG 4 I rule whether any other face crosses the 80 per cent line because of this change; the locked chart does not move either way.
