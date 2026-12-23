@@ -98,6 +98,7 @@ R263V2_CORE_PATH = Path(mx.__file__).resolve()
 R263V2_CORE_STUB_PATH = R263V2_CORE_PATH.parent / "core" / "__init__.pyi"
 R263V2_CORE_MD5 = md5_file(R263V2_CORE_PATH)
 R263V2_STUB_MD5 = md5_file(R263V2_CORE_STUB_PATH)
+R263V3_RECORD_PROBE_REL = "scripts/r263v3_probe.py"
 
 
 def so_path():
@@ -325,6 +326,44 @@ def timed_identity_run(model, tok, ids, gen_tokens):
     return [token], phases
 
 
+def tracked_probe_witness(executed_probe):
+    record_repo_value = os.environ.get("R263V3_RECORD_REPO")
+    if not record_repo_value:
+        raise RuntimeError("R263V3_RECORD_REPO is required")
+    record_repo = Path(record_repo_value).resolve()
+    relative = os.environ.get("R263V3_RECORD_PROBE_REL", R263V3_RECORD_PROBE_REL)
+    record_head = subprocess.check_output(
+        ["git", "-C", str(record_repo), "rev-parse", "HEAD"], text=True
+    ).strip()
+    tracked_bytes = subprocess.check_output(
+        ["git", "-C", str(record_repo), "show", f"HEAD:{relative}"]
+    )
+    tracked_md5 = hashlib.md5(tracked_bytes).hexdigest()
+    runtime_md5 = md5_file(executed_probe)
+    witness = {
+        "record_repo": str(record_repo),
+        "record_head": record_head,
+        "tracked_probe_path": relative,
+        "tracked_probe_md5": tracked_md5,
+        "executed_probe_path": str(executed_probe),
+        "executed_probe_md5": runtime_md5,
+        "tracked_probe_match": runtime_md5 == tracked_md5,
+    }
+    print("R263V3-TRACKED " + json.dumps(witness, sort_keys=True), flush=True)
+    expected_head = os.environ.get("R263V3_RECORD_HEAD")
+    if expected_head and record_head != expected_head:
+        raise RuntimeError(
+            f"R263V3_RECORD_HEAD_MISMATCH file={executed_probe} "
+            f"expected={expected_head} actual={record_head}"
+        )
+    if runtime_md5 != tracked_md5:
+        raise RuntimeError(
+            f"R263V3_TRACKED_PROBE_MISMATCH file={executed_probe} "
+            f"runtime_md5={runtime_md5} tracked_md5={tracked_md5} head={record_head}"
+        )
+    return witness
+
+
 def main():
     if len(sys.argv) != 5 or sys.argv[1] not in FACES or sys.argv[4] != "unprofiled":
         raise SystemExit("usage: r70_probe.py FACE MODEL_SRC OUT_DIR unprofiled")
@@ -383,6 +422,7 @@ def main():
         ),
         flush=True,
     )
+    tracked_probe_witness(executed_probe)
     import run as R
 
     for name in (
@@ -472,6 +512,7 @@ def main():
     )
     if os.environ.get("R72_G3_DRY_RUN", "0") == "1":
         if os.environ.get("R263V3_WITNESS_DRY_RUN", "0") == "1":
+            witness_cache_before_bytes = mx.get_cache_memory()
             witness_started = time.perf_counter()
             _, witness_phases = timed_identity_run(model, tok, ids, 1)
             witness_wall_ms = (time.perf_counter() - witness_started) * 1000
@@ -493,6 +534,7 @@ def main():
                         "expected_release_count": expected_release_count,
                         "release_call_count": actual_release_count,
                         "wall_ms": witness_wall_ms,
+                        "cache_memory_before_region_bytes": witness_cache_before_bytes,
                         "cache_memory_after_region_bytes": witness_cache_bytes,
                     },
                     sort_keys=True,
@@ -534,12 +576,14 @@ def main():
         _reset_snapshot_clock()
         before = snapshot()
         active_before = mx.get_active_memory()
+        cache_memory_before_region_bytes = mx.get_cache_memory()
         started = time.perf_counter()
         start_ns = time.monotonic_ns()
         record = {
             "rep": rep,
             "cold": rep == 0,
             "active_before_bytes": active_before,
+            "cache_memory_before_region_bytes": cache_memory_before_region_bytes,
             "start_ns": start_ns,
         }
         phase_times = {}
