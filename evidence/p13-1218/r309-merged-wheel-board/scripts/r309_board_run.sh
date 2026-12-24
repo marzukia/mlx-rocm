@@ -40,6 +40,7 @@ export MLX_ROCM_PREFILL_CACHE_RELEASE=0
 source_head=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || printf 'unknown')
 record_head=$R309_RECORD_HEAD
 MLX_VERSION=$("$PY" -c 'import mlx.core as mx; print(mx.__version__)' 2>/dev/null || printf 'unknown')
+export R309_MLX_VERSION="$MLX_VERSION"
 check_tracked() {
     label=$1
     path=$2
