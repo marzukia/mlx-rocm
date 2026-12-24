@@ -177,6 +177,7 @@ __global__ void __launch_bounds__(256)
   // at D=128; scores and V remain in temporary global scratch.
   extern __shared__ char smem[];
   T* Q_sh = reinterpret_cast<T*>(smem);
+  // R168 re-author: Candidate A already reuses one Q chunk through this alias.
   T* KV_sh = Q_sh;
   constexpr size_t MASK_BYTES = 2304;
   char* mask_sh = smem + BLOCK_N * KV_PAD * sizeof(T);
@@ -600,7 +601,9 @@ int sdpa_flash_wmma_smem(int D) {
   const int DW = (D < 128) ? D : 128;
   const int Q_PAD = DW + 8;
   const int KV_PAD = DW + 8;
-  const size_t q_bytes = BM * Q_PAD * sizeof(uint16_t);
+  // R168 re-author: Q fragments are hoisted before K/V, so one Q chunk is enough.
+  const int Q_CHUNKS = 1;
+  const size_t q_bytes = BM * Q_PAD * Q_CHUNKS * sizeof(uint16_t);
   const size_t kv_bytes = BN * KV_PAD * sizeof(uint16_t);
   const size_t mask_bytes = 2304;
   const size_t total = kv_bytes + mask_bytes;
