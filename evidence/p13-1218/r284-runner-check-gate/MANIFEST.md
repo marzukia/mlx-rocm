@@ -13,3 +13,5 @@ Every case returned finalizer exit 2, published `UNRESOLVED`, named its failed b
 `threshold-check.json` records a known-good synthetic case, the 1.5 ms yardstick failure, and the percentage failure.
 
 `provenance.json` records before and after runner digests and the unchanged frozen probe digest.
+
+`formatter.json` records the pinned Black 26.1.0 and isort 7.0.0 checks from clean worktree `2ea5761a`; both exited 0.
