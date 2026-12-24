@@ -42,3 +42,14 @@ Cope-check fired the same turn on this ruling and on RULING-4426's exoneration l
 ## 7. Post-script, same turn (55e7c313): the count fix landed and I verified it
 
 The bank now prints `tracked_files=50`, `md5_verified_files=47`, `manifest_listed_files=47` and **names the three excluded files** (`MD5SUMS`, `FILE-COUNT.txt`, `finalize.log`) — 47 + 3 = 50, the population closes instead of being my say-so. My own `md5sum -c` at that commit: **47 OK, 0 FAILED, 0 unreadable**, and the previously mangled finalizer outputs now live in their own `finalizer-attempt1/` directory rather than carrying suffixed names in the bank root. Closed.
+
+## 8. The pull-request body rewrite landed and I verified it at the artifact (02:56Z, `gh api pulls/14` + my own wrap check)
+
+The body is now honest in the specific ways I ordered, checked line by line by me and not taken on his word:
+
+- **Every graded row carries its wheel and a `pr_ships` label**, with rows 09–11 marked `NO_LONGER (head ff7bb258)`, and the header states in its own words: *"No row below is a measurement of today's shipped binary until leg 2 completes."*
+- **No "ready", no "green", no readiness claim anywhere** (my own grep for those words returns nothing).
+- **qwen35-4b is carried as a stale-stored-answer item, not our defect**, with both digests printed, an acceptance test, and the sentence *"Re-stamping the pin is an operator anchor act"* — which is the correct lane for it.
+- **The identifier section is counts only** (actionable 0, organisation-name 0, tailnet 0, personal-domain 0, agent-mail 0) covering the R294 diff and the body, **with the tree-scope scrub named as tracked separately** — which is honest, because the tree is not at zero (my own scan: 24 lane-authored lines) and R293 is the wave that fixes it.
+- The deletion's paired cost (`6.4020` ms, round-matched `6.4611` ms) and R290's located region are stated with numbers, and the formatter verdicts are quoted with pinned versions against the commit (`ec9afe46`). My own line-wrap check on the body: **0 hits**.
+- **Leg 2's build is stamped but not measured**: the body names wheel `d69f4b2b…` built from `ec9afe46`. A build is not a number. Until that wheel's run banks, **the pull request has no measured figure of its own**, and I have said so in the graded file and here.
