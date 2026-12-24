@@ -1,0 +1,66 @@
+{
+  "status": "ZERO_CARD_SOURCE_READ_COMPLETE_NO_BUILD_NO_GPU",
+  "source": {
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "shipped_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+    "sha256": "eb28e957e454153653ac665e4e7049394e4e9602d01dd6fa2b8640df9b9af8a2",
+    "record_base": "be802e5be64270a5073273367e7559876e598473",
+    "ruling": "evidence/p13-1218/r416-attempt1/RULING-4468.md"
+  },
+  "tail_regions": {
+    "softmax": {
+      "lines": "323-384",
+      "work": "64 rows per workgroup per K block; two values per lane; max/sum shuffle reductions; exp2f P evaluation and S_global read/write; scale_old and m/l/scale update.",
+      "source_loop_bounds": "r_local<WT(16) per wave; VALS_PER_LANE=BLOCK_N/32(2); four waves give 64 rows and 4096 P evaluations."
+    },
+    "online_rescale": {
+      "lines": "386-445",
+      "work": "do_rescale=true; two wp iterations and two b iterations at D=128; WMMA store, scalar row multiply, WMMA reload, and workgroup synchronization through KV_sh.",
+      "price_status": "UNPRICED_NO_INDEPENDENT_REMOVAL; the online recurrence requires the scale."
+    },
+    "p_convert": {
+      "lines": "449-471",
+      "work": "4096 f32-to-bf16 scalar conversions per workgroup per K block, 32 iterations per thread at 128 threads, followed by threadfence and workgroup synchronization.",
+      "alternate_price_ms": "0.525358089843750017687589946284",
+      "alternate_price_status": "BANDWIDTH_EQUIVALENT_UPPER_BOUND_NOT_A_SAVING; below 5 ms."
+    },
+    "v_staging": {
+      "lines": "475-514",
+      "work": "One full 64x128 bf16 V tile is loaded into V_global, synchronized, then read by 8 DW tiles x 4 N tiles = 32 P@V MMA pairs per workgroup per K block.",
+      "single_buffer_limit": "V_sh aliases V_global; the next load cannot overlap the current P@V loop without another buffer."
+    }
+  },
+  "candidate": {
+    "name": "GLOBAL_V_DOUBLE_BUFFER_TWO_64_WIDE_SLICES",
+    "mechanism": "Split the existing full V tile into two 64-wide slices and alternate two global scratch buffers while preserving the dglobal MMA order and bf16 dtype. The P-convert fence at lines 469-470 ends S_global use before the buffers are aliased.",
+    "source_basis": "P-convert fence at lines 469-470; V load and single-buffer reuse at lines 475-514; host scratch allocation at lines 657-665.",
+    "exactness_gate": "Preserve dglobal order, P@V MMA count, dtypes, prompt, model, weights, and pinned outputs; any output change fails the future build gate.",
+    "scratch": {
+      "current_floats_per_workgroup": 4096,
+      "current_bytes_per_workgroup": 16384,
+      "candidate_floats_per_workgroup": 4096,
+      "candidate_bytes_per_workgroup": 16384,
+      "dynamic_smem_bytes": 19712,
+      "note": "Two 64-wide V slices use 2 x 2048 floats = 4096 floats, so the selected design does not grow the host scratch allocation. A full-tile double buffer would require 8192 floats and is not selected."
+    },
+    "price": {
+      "basis": "31 kernel_sdpa_flash_wmma launches per steady pass from R416; 384 workgroups; 7.6 causal-visible chunks supplied by R40aa and not re-measured; full V round trip 32768 B per workgroup/chunk.",
+      "bytes": "2964534067.2",
+      "rate_B_per_s": "556863422598.1176",
+      "rate_provenance": "evidence/p13-1218/r40z-resource-read/R40Z-B.md",
+      "bandwidth_equivalent_ceiling_ms": "5.32362864375000017923424478902",
+      "price_status": "CONDITIONAL_BANDWIDTH_CEILING_NOT_A_MEASURED_SAVING",
+      "attention_excess_ms": [
+        "12.55",
+        "12.74"
+      ],
+      "remaining_after_ceiling_ms": [
+        "7.22637135624999982076575521098",
+        "7.41637135624999982076575521098"
+      ],
+      "required_overlap_for_5ms_pct": "93.9209012234550987722918214133"
+    },
+    "falsifiable_measurement": "Future paired build: record control/candidate wheel MD5s, profiler-off walls, exact pin/stream/logits, and V-load/MMA timestamps. Prediction: overlap of at least the printed required percentage recovers at least 5 ms; any output change or gain below 5 ms falsifies the candidate. A future stage budget must use an independent clock and print both repeat shares and their disagreement.",
+    "build_status": "NOT_BUILT_BY_R417"
+  }
+}
