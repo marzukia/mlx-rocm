@@ -216,7 +216,7 @@ for pair in "$PR_SO:$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_SO:$CAND_PYROOT/mlx/lib
 done
 write_elapsed
 mkdir -p "$OUT/driver"
-cp "$SCRIPT_DIR/r294_run.sh" "$SCRIPT_DIR/r294_observer.py" "$SCRIPT_DIR/r294_finalize.py" "$SCRIPT_DIR/r279_wrapper.py" "$SCRIPT_DIR/r279_yardstick.py" "$OUT/driver/"
+cp "$SCRIPT_DIR/r294_run.sh" "$SCRIPT_DIR/r294_observer.py" "$SCRIPT_DIR/r294_finalize.py" "$SCRIPT_DIR/bank_scrub.py" "$SCRIPT_DIR/r279_wrapper.py" "$SCRIPT_DIR/r279_yardstick.py" "$OUT/driver/"
 mkdir -p "$OUT/build"
 cp /var/tmp/r294-build-session.env /var/tmp/r294-build.log /var/tmp/r294-build-console.log /var/tmp/r294-symbol-scan.txt /var/tmp/r294_remote_build.sh "$OUT/build/"
 python3 "$FINALIZE" "$OUT" "$run_rc" > "$OUT/finalize.log" 2>&1

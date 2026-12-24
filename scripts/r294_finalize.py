@@ -9,6 +9,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from bank_scrub import scrub_bank
+
 EXPECTED_SO = "d69f4b2b0309397d38f26a4fcab4aa26"
 EXPECTED_GEN8 = "adc48af7fc0a03dc61fd2322b23ee53bd6b0a3f47bb8be235a6fc271d7e83c15"
 EXPECTED_PROMPT = "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
@@ -301,6 +303,11 @@ def main():
     (out / "provenance.json").write_text(
         json.dumps(provenance, indent=2, sort_keys=True) + "\n"
     )
+    scrub = scrub_bank(out)
+    with (out / "terminal.md").open("a") as handle:
+        handle.write(
+            f"TREE_SCOPE occurrences={scrub['tree_scope']['occurrences']}; files={scrub['tree_scope']['files']}; scrubbed_files={len(scrub['changes'])}.\n"
+        )
     manifest_files = sorted(
         path
         for path in out.rglob("*")

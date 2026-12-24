@@ -1,6 +1,6 @@
 # R294 leg 2 bank
 
-Raw process and build records are preserved. Driver, launcher, and build copies carry MD5 records.
+Raw process and build records are preserved. Driver, launcher, and build copies carry MD5 records. Content-only identifier substitution is recorded in scrub-manifest.json.
 
 - analysis.json
 - build/r294-build-console.log
@@ -23,6 +23,7 @@ Raw process and build records are preserved. Driver, launcher, and build copies 
 - pr_off_3/process.log
 - pr_off_3.json
 - provenance.json
+- scrub-manifest.json
 - session.log
 - terminal.md
 - yardstick_end/client.log

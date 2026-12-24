@@ -28,7 +28,8 @@ SERVER=${SERVER:-$HOME/llama.cpp/build-rocm/bin/llama-server}
 GGUF=${GGUF:-$HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf}
 LOCK_PATH=${LOCK_PATH:-/var/tmp/gpu.lock.1}
 PORT=${PORT:-59997}
-HARD_STOP=${HARD_STOP:-150}
+PROCESS_HARD_STOP=${PROCESS_HARD_STOP:-90}
+SESSION_HARD_STOP=${SESSION_HARD_STOP:-600}
 PR_SO=${PR_SO:-d69f4b2b0309397d38f26a4fcab4aa26}
 CAND_SO=$PR_SO
 EXPECTED_FROZEN=827fc065c4d507d7549af16a45b98846
@@ -65,7 +66,7 @@ weight_bytes() {
 }
 if [ "${DRY:-0}" = "1" ]; then
     dry_rc=0
-    printf 'R297-DRY repo=%s record_head=%s out=%s processes=6 composition=six_faces_off release_knob=%s hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$HARD_STOP"
+    printf 'R297-DRY repo=%s record_head=%s out=%s processes=6 composition=six_faces_off release_knob=%s process_hard_stop=%s session_hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$PROCESS_HARD_STOP" "$SESSION_HARD_STOP"
     for path in "$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_PYROOT/mlx/lib/libmlx.so" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
         if [ ! -f "$path" ]; then printf 'R297-DRY-ABORT missing=%s\n' "$path"; dry_rc=1; else printf 'R297-DRY-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')"; fi
     done
@@ -110,7 +111,7 @@ SESSION=$OUT/session.log
 : > "$SESSION"
 export BOX_NAME TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ROCR_VISIBLE_DEVICES=0
 live_head=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || printf 'unknown')
-printf 'R297-START iso=%s repo=%s live_head=%s record_head=%s out=%s processes=6 composition=six_faces_off release_knob=%s process_count_basis=detailed_line_14 hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$HARD_STOP" | tee -a "$SESSION"
+printf 'R297-START iso=%s repo=%s live_head=%s record_head=%s out=%s processes=6 composition=six_faces_off release_knob=%s process_count_basis=detailed_line_14 process_hard_stop=%s session_hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$PROCESS_HARD_STOP" "$SESSION_HARD_STOP" | tee -a "$SESSION"
 if ! PROVENANCE_PREFIX=R297 python3 "$HOST_DEVICE_PROBE" 2>&1 | tee -a "$SESSION"; then printf 'R297-ABORT host_device_probe\n' | tee -a "$SESSION"; exit 1; fi
 for path in "$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_PYROOT/mlx/lib/libmlx.so" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
     if [ ! -f "$path" ]; then printf 'R297-ABORT missing=%s\n' "$path" | tee -a "$SESSION"; exit 1; fi
@@ -138,6 +139,7 @@ stop_server() {
 }
 run_yardstick() {
     phase=$1
+    if [ $(( $(date +%s)-start_epoch )) -ge "$SESSION_HARD_STOP" ]; then printf 'R297-SESSION-STOP phase=%s reason=session_hard_stop\n' "$phase" | tee -a "$SESSION"; stopped=1; run_rc=1; return 1; fi
     dir=$OUT/yardstick_$phase
     mkdir -p "$dir"
     read_vram
@@ -171,7 +173,7 @@ run_yardstick() {
 run_process() {
     local pid=$1 face=$2 wheel=$3 release=$4 position=$5
     local wheel_root expected source model_dir bytes process_dir log arm post_wheel
-    if [ $(( $(date +%s)-start_epoch )) -ge "$HARD_STOP" ]; then printf 'R297-STOP pid=%s reason=hard_stop\n' "$pid" | tee -a "$SESSION"; stopped=1; run_rc=1; return 1; fi
+    if [ $(( $(date +%s)-start_epoch )) -ge "$SESSION_HARD_STOP" ]; then printf 'R297-SESSION-STOP pid=%s reason=session_hard_stop\n' "$pid" | tee -a "$SESSION"; stopped=1; run_rc=1; return 1; fi
     if [ "$wheel" = "pr" ]; then wheel_root=$PR_PYROOT; expected=$PR_SO; else wheel_root=$CAND_PYROOT; expected=$CAND_SO; fi
     source=$(model_for_face "$face"); model_dir=$(resolve_model_dir "$source"); bytes=$(weight_bytes "$model_dir")
     if [ "$bytes" -eq 0 ] || [ "$bytes" -gt 12000000000 ]; then printf 'R297-PROCESS-ABORT pid=%s face=%s reason=model_budget bytes=%s\n' "$pid" "$face" "$bytes" | tee -a "$SESSION"; run_rc=1; return 1; fi
@@ -187,7 +189,7 @@ run_process() {
     export R70_REPO="$REPO" R70_EXPECTED_SO_MD5="$expected" R70_REPS=10 R70_OUTPUT_GATE=1 R70_REQUIRE_RESIDENCY=0 R70_BINARY_SOURCE=R297_attribution
     export R115_TIMER_ARM=1 MLX_ROCM_PREFILL_CACHE_RELEASE="$release"
     printf 'R297-DRIVER pid=%s wrapper=%s observation_md5=%s frozen_md5=%s pythonpath=%s\n' "$pid" "$WRAPPER" "$(md5sum "$OBS_PROBE" | awk '{print $1}')" "$(md5sum "$FROZEN_PROBE" | awk '{print $1}')" "$wheel_root:$DEP_PYROOT:$P13_PYROOT" | tee -a "$log" "$SESSION"
-    PYTHONPATH="$wheel_root:$DEP_PYROOT:$P13_PYROOT" timeout 90 "$PY" "$WRAPPER" "$face" "$model_dir" "$process_dir" "$release" >> "$log" 2>&1
+    PYTHONPATH="$wheel_root:$DEP_PYROOT:$P13_PYROOT" timeout "$PROCESS_HARD_STOP" "$PY" "$WRAPPER" "$face" "$model_dir" "$process_dir" "$release" >> "$log" 2>&1
     face_rc=$?
     if [ -f "$process_dir/$face-$arm.json" ]; then cp "$process_dir/$face-$arm.json" "$OUT/$pid.json"; fi
     deaths=$(grep -ac '"error"' "$log" || true)
@@ -221,7 +223,7 @@ for pair in "$PR_SO:$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_SO:$CAND_PYROOT/mlx/lib
 done
 write_elapsed
 mkdir -p "$OUT/driver"
-cp "$SCRIPT_DIR/r297_run.sh" "$SCRIPT_DIR/r297_observer.py" "$SCRIPT_DIR/r297_finalize.py" "$SCRIPT_DIR/r279_wrapper.py" "$SCRIPT_DIR/r279_yardstick.py" "$OUT/driver/"
+cp "$SCRIPT_DIR/r297_run.sh" "$SCRIPT_DIR/r297_observer.py" "$SCRIPT_DIR/r297_finalize.py" "$SCRIPT_DIR/bank_scrub.py" "$SCRIPT_DIR/r279_wrapper.py" "$SCRIPT_DIR/r279_yardstick.py" "$OUT/driver/"
 mkdir -p "$OUT/build"
 cp /var/tmp/r294-build-session.env /var/tmp/r294-build.log /var/tmp/r294-build-console.log /var/tmp/r294-symbol-scan.txt /var/tmp/r294_remote_build.sh "$OUT/build/"
 python3 "$FINALIZE" "$OUT" "$run_rc" > "$OUT/finalize.log" 2>&1

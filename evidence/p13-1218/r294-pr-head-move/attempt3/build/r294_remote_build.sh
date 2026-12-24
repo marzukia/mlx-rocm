@@ -18,7 +18,7 @@ if ! flock -n 9; then
 fi
 printf '%s\n' 'r294-pr-head-build' >&9
 ulimit -c 0
-export HOME=/home/andryo TMPDIR=/var/tmp XDG_CACHE_HOME=/var/tmp/cache
+export HOME=<HOME> TMPDIR=/var/tmp XDG_CACHE_HOME=/var/tmp/cache
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)
 export CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DCMAKE_PREFIX_PATH=/opt/rocm -Drocwmma_DIR=/opt/rocm/lib/cmake/rocwmma'
@@ -36,7 +36,7 @@ printf '%s\n' 'R294_BASE_CLAUSE'
 git diff --stat ff7bb2589018cc079e375d65d5d44e89dc19fffc..HEAD -- mlx/ python/ scripts/
 START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 START_EPOCH=$(date +%s)
-timeout 240s /home/andryo/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$BUILD" >"$LOG" 2>&1
+timeout 240s <HOME>/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$BUILD" >"$LOG" 2>&1
 BUILD_RC=$?
 DONE_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 DONE_EPOCH=$(date +%s)
@@ -66,13 +66,13 @@ GENERATE_MD5=missing
 CACHE_MD5=missing
 if [ "$BUILD_RC" -eq 0 ] && [ -n "$LIB" ] && [ -n "$CORE" ]; then
   mkdir -p "$DEP"
-  cp -a /home/andryo/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm "$DEP/"
-  /home/andryo/.venvs/mlx-rocm-p13/bin/python "$REPO/scripts/p7_overlay.py" /home/andryo/.venvs/mlx-rocm-p13/bin/python "$DEP/mlx_lm/generate.py" >>"$SCAN" 2>&1
+  cp -a <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm "$DEP/"
+  <HOME>/.venvs/mlx-rocm-p13/bin/python "$REPO/scripts/p7_overlay.py" <HOME>/.venvs/mlx-rocm-p13/bin/python "$DEP/mlx_lm/generate.py" >>"$SCAN" 2>&1
   OVERLAY_RC=$?
   if [ "$OVERLAY_RC" -eq 0 ]; then
     GENERATE_MD5=$(md5sum "$DEP/mlx_lm/generate.py" | cut -d' ' -f1)
     CACHE_MD5=$(md5sum "$DEP/mlx_lm/models/cache.py" | cut -d' ' -f1)
-    PYTHONPATH="$REPO/python:$DEP:/home/andryo/.venvs/mlx-rocm-p13/lib/python3.14/site-packages" /home/andryo/.venvs/mlx-rocm-p13/bin/python -c 'import mlx.core as mx; import mlx_lm.generate; print("IMPORT_GATE=PASS")' >>"$SCAN" 2>&1
+    PYTHONPATH="$REPO/python:$DEP:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages" <HOME>/.venvs/mlx-rocm-p13/bin/python -c 'import mlx.core as mx; import mlx_lm.generate; print("IMPORT_GATE=PASS")' >>"$SCAN" 2>&1
     if [ "$?" -eq 0 ]; then IMPORT_GATE=PASS; fi
   fi
 fi

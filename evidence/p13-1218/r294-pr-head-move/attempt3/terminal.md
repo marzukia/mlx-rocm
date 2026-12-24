@@ -38,3 +38,4 @@ REP pid=pr_off_3; rep=7; wall_ms=115.13502500019968; wall_unit=ms; allocation_fa
 REP pid=pr_off_3; rep=8; wall_ms=116.22740095481277; wall_unit=ms; allocation_failures_delta=0; error=None.
 REP pid=pr_off_3; rep=9; wall_ms=115.3586390428245; wall_unit=ms; allocation_failures_delta=0; error=None.
 TERMINAL run_rc=0; milliseconds_primary=true; anchor_math=not_computed.
+TREE_SCOPE occurrences=0; files=0; scrubbed_files=12.

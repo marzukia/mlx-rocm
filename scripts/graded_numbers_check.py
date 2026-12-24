@@ -170,6 +170,23 @@ def main():
                     % (tag, product_head, actual_label, expected_label),
                     fails,
                 )
+        build_head = fields.get("build_head")
+        run_head = fields.get("run_head")
+        if build_head:
+            expected_build_wheel = WHEEL_BY_HEAD.get(build_head)
+            if (
+                expected_build_wheel is None
+                or fields.get("wheel") != expected_build_wheel
+            ):
+                fail(
+                    "row %s build head %r does not match the claimed wheel"
+                    % (tag, build_head),
+                    fails,
+                )
+            if not git_commit_exists(build_head):
+                fail("row %s build head does not exist: %s" % (tag, build_head), fails)
+        if run_head and not git_commit_exists(run_head):
+            fail("row %s run head does not exist: %s" % (tag, run_head), fails)
         bank = fields.get("bank", "")
         if bank and not os.path.exists(bank):
             fail(
