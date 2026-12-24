@@ -32,3 +32,9 @@ The earlier figure on this same binary (123.3337 ms, 82.52 per cent) was measure
 ## 5. Machine time, from the run's own stamps
 
 This measurement spent **47 s across 3 processes** (03:55:33Z → 03:56:20Z). Tonight's banked total is now **833 s = 13 minutes 53 seconds of card over 62 measured processes** across eleven banks that print elapsed lines. This ruling spent none.
+
+## 6. Addendum at 04:25Z — the doer fixed defect 1 in the interval, verified by my own hand; defects 2 and 3 are still open
+
+His bank head `6bc6b24c` is on the record branch (my own ancestry check) and adds the build provenance. My own `md5sum -c` against a fresh extraction at that head: **29 OK, 0 failures**, with all five build artifacts present — so his card's "29 OK / 0 FAILED" claim, which failed my run an hour ago, is now true at the artifact, and **the pull request's wheel is tied to a banked build record, not only to its own stamp.** Defect 1 CLOSED.
+
+**Still open, file work, no card:** `FILE-COUNT.txt` is still a bare "29" with no population line, and the answer sheet still has **12 rows with no entry for this measurement** (the checker confirms 12 rows, 0 failures) — so the pass is readable from my ruling but not yet from the sheet that is supposed to be the answer surface. Row 13 (this wheel, the shipped default setting, its head, its bank and raw pattern, both yardstick offsets) and the band relabel remain ordered, and R297 (the six-face board on this same binary) sits behind them.
