@@ -149,11 +149,26 @@ def main():
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(manifest_lines) + "\n")
     metadata = {"MD5SUMS", "FILE-COUNT.txt", "MANIFEST.md", "identifier-check.json", "scrub-manifest.json"}
+    raw_list = []
+    for path in sorted(raw.iterdir()):
+        if path.is_file():
+            raw_list.append(
+                {
+                    "raw_path": "raw/" + path.name,
+                    "raw_md5": md5(path),
+                    "bank_path": path.name,
+                    "regime": "pre-scrub raw retained outside the bank; scrubbed copy banked",
+                }
+            )
+    (out / "raw-file-list.json").write_text(json.dumps(raw_list, indent=2, sort_keys=True) + "\n")
+    (out / "REGIME.md").write_text(
+        "# Bank regime\n\nThe raw/ directory is pre-scrub and is excluded from the bank. Root files are scrubbed copies. raw-file-list.json records each raw path and MD5 beside the scrubbed bank path.\n"
+    )
     occurrences = 0
     files_with_hits = set()
     patterns = identifier_patterns()
     for path in sorted(out.rglob("*")):
-        if not path.is_file() or path.name in metadata:
+        if not path.is_file() or path.name in metadata or raw in path.parents:
             continue
         text = path.read_text(errors="replace")
         for pattern in patterns:
@@ -163,15 +178,18 @@ def main():
                 files_with_hits.add(path.relative_to(out).as_posix())
     identifier = {"hit_count": occurrences, "file_count": len(files_with_hits), "files": sorted(files_with_hits)}
     (out / "identifier-check.json").write_text(json.dumps(identifier, indent=2, sort_keys=True) + "\n")
-    scrub_manifest = {"raw_to_scrubbed": tracked_names, "identifier_hit_count": occurrences}
+    scrub_manifest = {"raw_to_scrubbed": tracked_names, "identifier_hit_count": occurrences, "raw_regime": "raw/ excluded; raw-file-list.json records raw MD5s"}
     (out / "scrub-manifest.json").write_text(json.dumps(scrub_manifest, indent=2, sort_keys=True) + "\n")
-    files = sorted(path for path in out.rglob("*") if path.is_file() and path.name != "MD5SUMS")
+    file_count_path = out / "FILE-COUNT.txt"
+    files = {path for path in out.rglob("*") if path.is_file() and path.name != "MD5SUMS" and raw not in path.parents}
+    files.add(file_count_path)
+    files = sorted(files)
+    (file_count_path).write_text(
+        "tracked_files=%d\nmd5_verified_files=%d\nmanifest_listed_files=%d\nidentifier_hit_count=%d\n"
+        % (len([p for p in files if p.name not in metadata]), len(files), len(tracked_names), occurrences)
+    )
     checksum_lines = ["%s  %s" % (md5(path), path.relative_to(out).as_posix()) for path in files]
     (out / "MD5SUMS").write_text("\n".join(checksum_lines) + "\n")
-    (out / "FILE-COUNT.txt").write_text(
-        "tracked_files=%d\nmd5_verified_files=%d\nmanifest_listed_files=%d\nidentifier_hit_count=%d\n"
-        % (len([p for p in files if p.name not in metadata]), len(checksum_lines), len(tracked_names), occurrences)
-    )
     print("R309-FINALIZE identifier_hits=%d identifier_files=%d md5_files=%d" % (occurrences, len(files_with_hits), len(checksum_lines)))
     return 2 if occurrences else 0
 

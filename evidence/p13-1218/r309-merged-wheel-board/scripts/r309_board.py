@@ -7,6 +7,7 @@ import importlib
 import json
 import os
 import statistics
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -69,6 +70,62 @@ def so_base():
 BASE = so_base()
 
 
+class CounterLayout(ctypes.Structure):
+    _fields_ = [
+        ("hits", ctypes.c_long),
+        ("weak_drops", ctypes.c_long),
+        ("weak_drop_bytes", ctypes.c_long),
+        ("inserts", ctypes.c_long),
+        ("insert_bytes", ctypes.c_long),
+        ("reinserts", ctypes.c_long),
+        ("lru_evictions", ctypes.c_long),
+        ("lru_evict_bytes", ctypes.c_long),
+        ("evict_freed_calls", ctypes.c_long),
+        ("evict_freed_entries", ctypes.c_long),
+        ("evict_freed_bytes", ctypes.c_long),
+        ("cache_bytes_peak", ctypes.c_long),
+        ("max_bytes_effective", ctypes.c_size_t),
+        ("resident_entries", ctypes.c_long),
+        ("resident_bytes", ctypes.c_long),
+        ("residency_headroom_target", ctypes.c_long),
+        ("scratch_pool_bytes", ctypes.c_size_t),
+        ("scratch_uses", ctypes.c_long),
+        ("scratch_bytes_peak", ctypes.c_long),
+    ]
+
+
+def load_counter_offsets():
+    library = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
+    output = subprocess.check_output(["nm", "-C", str(library)], text=True)
+    counter_base = None
+    effective_cap = None
+    for line in output.splitlines():
+        parts = line.split(None, 2)
+        if len(parts) != 3:
+            continue
+        try:
+            address = int(parts[0], 16)
+        except ValueError:
+            continue
+        if "dequant_cache_counters()::c" in parts[2]:
+            counter_base = address
+        if "dequant_cache_effective_cap()::c" in parts[2]:
+            effective_cap = address
+    if counter_base is None or effective_cap is None:
+        raise RuntimeError("required counter symbols missing")
+    return {
+        "hits": counter_base + CounterLayout.hits.offset,
+        "inserts": counter_base + CounterLayout.inserts.offset,
+        "evictions": counter_base + CounterLayout.lru_evictions.offset,
+        "cache_peak": counter_base + CounterLayout.cache_bytes_peak.offset,
+        "cap": counter_base + CounterLayout.max_bytes_effective.offset,
+        "effective_cap": effective_cap,
+    }
+
+
+COUNTER_OFFSETS = load_counter_offsets()
+
+
 def snapshot():
     return {
         name: ctypes.c_uint64.from_address(BASE + offset).value
@@ -119,7 +176,7 @@ def main():
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=symbol-loader"
         % (
             face,
             model_src,
@@ -248,6 +305,7 @@ def main():
         "source_head": SOURCE_HEAD,
         "record_head": RECORD_HEAD,
         "mlx_version": MLX_VERSION,
+        "counter_offsets": COUNTER_OFFSETS,
         "model_src": model_src,
         "resolved_model": str(model_dir),
         "wheel_so_md5": wheel_md5,
