@@ -1,0 +1,452 @@
+{
+  "builds": 0,
+  "card_seconds": 0,
+  "classification_by_output_state": {
+    "built-negative": {
+      "ANSWERS_MOVED": 13,
+      "GRADED_PIN_IDENTICAL": 13,
+      "NOT_RECORDED": 3
+    },
+    "built-positive": {
+      "ANSWERS_MOVED": 6,
+      "GRADED_PIN_IDENTICAL": 2
+    },
+    "genuinely unbuilt": {
+      "ANSWERS_MOVED": 1,
+      "NOT_RECORDED": 8
+    }
+  },
+  "classification_counts": {
+    "built-negative": 29,
+    "built-positive": 8,
+    "genuinely unbuilt": 9
+  },
+  "method": "GRADED_PIN_IDENTICAL requires an explicit graded-pin/output-gate pass or matching digest comparison; ANSWERS_MOVED requires an explicit moved output, failed exactness/identity gate, or differing digest; NOT_RECORDED is used when the row has no candidate output or exactness result. Speed classifications are copied unchanged.",
+  "output_state_counts": {
+    "ANSWERS_MOVED": 20,
+    "GRADED_PIN_IDENTICAL": 15,
+    "NOT_RECORDED": 11
+  },
+  "proof_references_validated": 48,
+  "row_count": 46,
+  "rows": [
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-2.710798871703446",
+      "proof": "evidence/p13-1218/r12b-r14-ruling/ruling.md:1-1",
+      "row_id": "R277-001",
+      "structure": "key-tile x2 / R12b"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-4.245875286869705",
+      "proof": "evidence/p13-1218/r12b-r14-ruling/ruling.md:1-1",
+      "row_id": "R277-002",
+      "structure": "serialized key128 layout / R14"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-2.1617149468511343",
+      "proof": "evidence/p13-1218/r271-attention-lever/RULING-4413.md:7-7",
+      "row_id": "R277-003",
+      "structure": "M128 128-row re-tile / R18"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "1.319705042988062",
+      "proof": "evidence/p13-1218/r20-contingency/terminal.md:2-2",
+      "row_id": "R277-004",
+      "structure": "split-key x2 / R20b"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "1.9120610086247325",
+      "proof": "evidence/p13-1218/r20b-card/wall-split4/wall-analysis-SPEED_DATUM_EXACTNESS_PENDING_CLOUDY.json:57-68",
+      "row_id": "R277-005",
+      "structure": "split-key x4 / R20b"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-10.789184016175568",
+      "proof": "evidence/p13-1218/r37-step-b/terminal.md:9-9",
+      "row_id": "R277-006",
+      "structure": "register-resident score port / R37"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-5.177918472327292",
+      "proof": "git:0d6ffe9:evidence/p13-1218/r40-sgemm-unroll-v2/results/r40-analysis.json:31-42",
+      "row_id": "R277-007",
+      "structure": "S GEMM D-loop unroll / R40-v2"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-0.6239693029783666",
+      "proof": "evidence/p13-1218/r40w-fragment-hoist/analysis.json:3-3",
+      "row_id": "R277-008",
+      "structure": "Q fragment hoist / R40w"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "0.1463250955566764",
+      "proof": "evidence/p13-1218/r40x-pv-hoist/attempt2/results/analysis.json:3-3",
+      "row_id": "R277-009",
+      "structure": "P/V fragment hoist / R40x"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r40y-acc-residency/README.md:5-5",
+      "row_id": "R277-010",
+      "structure": "accumulator residency / R40y"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-8.262115181423724",
+      "proof": "evidence/p13-1218/r40ab-sglobal-local/analysis.json:3-3",
+      "row_id": "R277-011",
+      "structure": "S global-to-local score tile / R40ab"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "0.009288778528571129",
+      "proof": "evidence/p13-1218/r40ac-fragment-instruction/ruling.md:1-1",
+      "row_id": "R277-012",
+      "structure": "fragment instruction form / R40ac"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r159-run/terminal.md:11-11",
+      "row_id": "R277-013",
+      "structure": "R159 register rescale and halved staging"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "17.178385751321912",
+      "proof": "evidence/p13-1218/r40k-paired-phi4/ruling.md:10-10",
+      "row_id": "R277-014",
+      "structure": "known-good restore / R40i"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "15.50721749663353",
+      "proof": "evidence/p13-1218/r160-paired-confirmation/attempt2/raw/restored-A-phi4-mini-r1/results/phi4-mini.json:851-852; evidence/p13-1218/r160-paired-confirmation/attempt2/scripts/expected_pins.json:184-201",
+      "row_id": "R277-015",
+      "structure": "restored host path / R160"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "11.91809051670134",
+      "proof": "evidence/p13-1218/r162-width-contract/analysis.json:2-2",
+      "row_id": "R277-016",
+      "structure": "width-fixed instantiation / R162"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "1.7526139272376895",
+      "proof": "evidence/p13-1218/r166-host-allocation/analysis.json:2-2",
+      "row_id": "R277-017",
+      "structure": "honest host allocation / R166"
+    },
+    {
+      "classification": "built-positive",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "6.317206891253591",
+      "proof": "evidence/p13-1218/r167-inherited-sweep/GATE-CHANGELOG-ROWS.md:13-13",
+      "row_id": "R277-018",
+      "structure": "reused Q chunk / R168"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-23.53",
+      "proof": "evidence/p13-1218/r187-r188-attention-candidate/RULING-4283.md:11-11",
+      "row_id": "R277-019",
+      "structure": "aliased four-slot reference partition / R187"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-17.4538",
+      "proof": "evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md:15-15",
+      "row_id": "R277-020",
+      "structure": "bijection-corrected three-slot partition / R187"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-15.8536975",
+      "proof": "evidence/p13-1218/r192-retile-card/attempt1/analysis.json:21-21",
+      "row_id": "R277-021",
+      "structure": "re-tile numerical defect / R192"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-11.919524999999993",
+      "proof": "git:51c8dd87:evidence/p13-1218/r219c-result/final/results/reconciliation.json:2-32",
+      "row_id": "R277-022",
+      "structure": "score-tile local share / R219c"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "16.107904",
+      "proof": "git:9e497abf:evidence/p13-1218/r223-staging-build/RESULT.md:8-9",
+      "row_id": "R277-023",
+      "structure": "staging fold / R223"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "git:2a5dbd6a:evidence/p13-1218/r226-build/RESULT.md:5-5",
+      "row_id": "R277-024",
+      "structure": "staging fold / R226"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-44.375567231327295",
+      "proof": "evidence/p13-1218/r58-gqa/terminal.md:8-8",
+      "row_id": "R277-025",
+      "structure": "GQA K/V sharing / R58"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r160-occupancy/r160-analysis.json:40-40",
+      "row_id": "R277-026",
+      "structure": "config-driven WMMA M-tile / R68"
+    },
+    {
+      "classification": "built-negative",
+      "family": "attention",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r41b-quant-routed/analysis.json:50-50",
+      "row_id": "R277-027",
+      "structure": "exact-420 dequant route / R41"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "attention",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r147-d256/terminal.md:17-17",
+      "row_id": "R277-028",
+      "structure": "float32-P staging build"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "attention",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r147-d256/terminal.md:17-17",
+      "row_id": "R277-029",
+      "structure": "GPU re-tile reproducing shipped summation order"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r181-20261222/RULING-4259.md:9-9",
+      "row_id": "R277-030",
+      "structure": "qmv_warp_shared_kernel"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "attention",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r187-r188-attention-candidate/RULING-4288.md:27-27",
+      "row_id": "R277-031",
+      "structure": "reference partition with correct combine magnitudes"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "attention",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r200-graded-base/RULING-4316.md:12-12",
+      "row_id": "R277-032",
+      "structure": "C2 and C3 attention candidates"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-375.7809",
+      "proof": "git:b754198d:evidence/p13-1218/r220-ruling-4333/RULING-4333.md:26-26",
+      "row_id": "R277-033",
+      "structure": "fused unpack / R110"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "385.81621600314975",
+      "proof": "evidence/p13-1218/r153-attention/r153-analysis.json:15-22",
+      "row_id": "R277-034",
+      "structure": "packed fused unpack / R153"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r169-matrix/analysis.json:24-28",
+      "row_id": "R277-035",
+      "structure": "row-reuse weight slab / R169"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "0.6800468545407057",
+      "proof": "evidence/p13-1218/r174-r4/paired-wall-analysis.json:16-27",
+      "row_id": "R277-036",
+      "structure": "row-reuse route / R174"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-4005.4285110000005",
+      "proof": "evidence/p13-1218/r181-20261222/analysis.json:17-17",
+      "row_id": "R277-037",
+      "structure": "tiled QMV prefill route / R181"
+    },
+    {
+      "classification": "built-positive",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "2.3108820000000065",
+      "proof": "evidence/p13-1218/r198-k8192-candidate/arm1/analysis.json:72-72",
+      "row_id": "R277-038",
+      "structure": "pin-off accuracy option / R198 arm 1"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r198-k8192-candidate/arm2-score-screen/analysis.json:74-105",
+      "row_id": "R277-039",
+      "structure": "K-split selector / R198 arm 2"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "git:409ca2b4:evidence/p13-1218/r200-graded-base/RULING-4308.md:28-28",
+      "row_id": "R277-040",
+      "structure": "chunked K=8192 reduction / R200-R209"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "git:b61558ed:evidence/p13-1218/r200-graded-base/RULING-4315.md:12-12",
+      "row_id": "R277-041",
+      "structure": "shared partial buffer / R209"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "GRADED_PIN_IDENTICAL",
+      "paired_gain_ms": "-49.4195",
+      "proof": "git:fcceb6dd:evidence/p13-1218/r200-graded-base/RULING-4317.md:14-14",
+      "row_id": "R277-042",
+      "structure": "C1 16-row multiply tile / R211"
+    },
+    {
+      "classification": "built-negative",
+      "family": "quantised-multiply",
+      "output_state": "ANSWERS_MOVED",
+      "paired_gain_ms": "-2.0019",
+      "proof": "evidence/p13-1218/r237-ruling-4349/RULING-4349.md:20-20",
+      "row_id": "R277-043",
+      "structure": "pin state / R237"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:3-3; evidence/p13-1218/r40k-quantized-multiply/inventory.md:19-19",
+      "row_id": "R277-044",
+      "structure": "legal packed-row re-author"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:8-8",
+      "row_id": "R277-045",
+      "structure": "WMMA row-reuse port"
+    },
+    {
+      "classification": "genuinely unbuilt",
+      "family": "quantised-multiply",
+      "output_state": "NOT_RECORDED",
+      "paired_gain_ms": "NOT_RUN",
+      "proof": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:7-7",
+      "row_id": "R277-046",
+      "structure": "fused-unpack port"
+    }
+  ],
+  "runs": 0,
+  "source_inventory": "evidence/p13-1218/r277-prior-build-inventory/inventory.csv",
+  "source_inventory_sha256": "51fb39daa5ad7c6c143dbcd9bb2b7a933739ba8b1f5ce9549613d3b44e036931",
+  "status": "BANKED_FOR_CLOUDY_REVIEW"
+}

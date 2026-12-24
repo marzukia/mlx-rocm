@@ -1,0 +1,47 @@
+row_id,family,structure,paired_gain_ms,output_state,proof
+R277-001,attention,key-tile x2 / R12b,-2.710798871703446,GRADED_PIN_IDENTICAL,evidence/p13-1218/r12b-r14-ruling/ruling.md:1-1
+R277-002,attention,serialized key128 layout / R14,-4.245875286869705,GRADED_PIN_IDENTICAL,evidence/p13-1218/r12b-r14-ruling/ruling.md:1-1
+R277-003,attention,M128 128-row re-tile / R18,-2.1617149468511343,GRADED_PIN_IDENTICAL,evidence/p13-1218/r271-attention-lever/RULING-4413.md:7-7
+R277-004,attention,split-key x2 / R20b,1.319705042988062,ANSWERS_MOVED,evidence/p13-1218/r20-contingency/terminal.md:2-2
+R277-005,attention,split-key x4 / R20b,1.9120610086247325,ANSWERS_MOVED,evidence/p13-1218/r20b-card/wall-split4/wall-analysis-SPEED_DATUM_EXACTNESS_PENDING_CLOUDY.json:57-68
+R277-006,attention,register-resident score port / R37,-10.789184016175568,ANSWERS_MOVED,evidence/p13-1218/r37-step-b/terminal.md:9-9
+R277-007,attention,S GEMM D-loop unroll / R40-v2,-5.177918472327292,GRADED_PIN_IDENTICAL,git:0d6ffe9:evidence/p13-1218/r40-sgemm-unroll-v2/results/r40-analysis.json:31-42
+R277-008,attention,Q fragment hoist / R40w,-0.6239693029783666,GRADED_PIN_IDENTICAL,evidence/p13-1218/r40w-fragment-hoist/analysis.json:3-3
+R277-009,attention,P/V fragment hoist / R40x,0.1463250955566764,GRADED_PIN_IDENTICAL,evidence/p13-1218/r40x-pv-hoist/attempt2/results/analysis.json:3-3
+R277-010,attention,accumulator residency / R40y,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r40y-acc-residency/README.md:5-5
+R277-011,attention,S global-to-local score tile / R40ab,-8.262115181423724,GRADED_PIN_IDENTICAL,evidence/p13-1218/r40ab-sglobal-local/analysis.json:3-3
+R277-012,attention,fragment instruction form / R40ac,0.009288778528571129,GRADED_PIN_IDENTICAL,evidence/p13-1218/r40ac-fragment-instruction/ruling.md:1-1
+R277-013,attention,R159 register rescale and halved staging,NOT_RUN,ANSWERS_MOVED,evidence/p13-1218/r159-run/terminal.md:11-11
+R277-014,attention,known-good restore / R40i,17.178385751321912,ANSWERS_MOVED,evidence/p13-1218/r40k-paired-phi4/ruling.md:10-10
+R277-015,attention,restored host path / R160,15.50721749663353,ANSWERS_MOVED,evidence/p13-1218/r160-paired-confirmation/attempt2/raw/restored-A-phi4-mini-r1/results/phi4-mini.json:851-852; evidence/p13-1218/r160-paired-confirmation/attempt2/scripts/expected_pins.json:184-201
+R277-016,attention,width-fixed instantiation / R162,11.91809051670134,ANSWERS_MOVED,evidence/p13-1218/r162-width-contract/analysis.json:2-2
+R277-017,attention,honest host allocation / R166,1.7526139272376895,GRADED_PIN_IDENTICAL,evidence/p13-1218/r166-host-allocation/analysis.json:2-2
+R277-018,attention,reused Q chunk / R168,6.317206891253591,GRADED_PIN_IDENTICAL,evidence/p13-1218/r167-inherited-sweep/GATE-CHANGELOG-ROWS.md:13-13
+R277-019,attention,aliased four-slot reference partition / R187,-23.53,ANSWERS_MOVED,evidence/p13-1218/r187-r188-attention-candidate/RULING-4283.md:11-11
+R277-020,attention,bijection-corrected three-slot partition / R187,-17.4538,ANSWERS_MOVED,evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md:15-15
+R277-021,attention,re-tile numerical defect / R192,-15.8536975,ANSWERS_MOVED,evidence/p13-1218/r192-retile-card/attempt1/analysis.json:21-21
+R277-022,attention,score-tile local share / R219c,-11.919524999999993,GRADED_PIN_IDENTICAL,git:51c8dd87:evidence/p13-1218/r219c-result/final/results/reconciliation.json:2-32
+R277-023,attention,staging fold / R223,16.107904,ANSWERS_MOVED,git:9e497abf:evidence/p13-1218/r223-staging-build/RESULT.md:8-9
+R277-024,attention,staging fold / R226,NOT_RUN,GRADED_PIN_IDENTICAL,git:2a5dbd6a:evidence/p13-1218/r226-build/RESULT.md:5-5
+R277-025,attention,GQA K/V sharing / R58,-44.375567231327295,GRADED_PIN_IDENTICAL,evidence/p13-1218/r58-gqa/terminal.md:8-8
+R277-026,attention,config-driven WMMA M-tile / R68,NOT_RUN,ANSWERS_MOVED,evidence/p13-1218/r160-occupancy/r160-analysis.json:40-40
+R277-027,attention,exact-420 dequant route / R41,NOT_RUN,ANSWERS_MOVED,evidence/p13-1218/r41b-quant-routed/analysis.json:50-50
+R277-028,attention,float32-P staging build,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r147-d256/terminal.md:17-17
+R277-029,attention,GPU re-tile reproducing shipped summation order,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r147-d256/terminal.md:17-17
+R277-030,quantised-multiply,qmv_warp_shared_kernel,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r181-20261222/RULING-4259.md:9-9
+R277-031,attention,reference partition with correct combine magnitudes,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r187-r188-attention-candidate/RULING-4288.md:27-27
+R277-032,attention,C2 and C3 attention candidates,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r200-graded-base/RULING-4316.md:12-12
+R277-033,quantised-multiply,fused unpack / R110,-375.7809,ANSWERS_MOVED,git:b754198d:evidence/p13-1218/r220-ruling-4333/RULING-4333.md:26-26
+R277-034,quantised-multiply,packed fused unpack / R153,385.81621600314975,ANSWERS_MOVED,evidence/p13-1218/r153-attention/r153-analysis.json:15-22
+R277-035,quantised-multiply,row-reuse weight slab / R169,NOT_RUN,ANSWERS_MOVED,evidence/p13-1218/r169-matrix/analysis.json:24-28
+R277-036,quantised-multiply,row-reuse route / R174,0.6800468545407057,GRADED_PIN_IDENTICAL,evidence/p13-1218/r174-r4/paired-wall-analysis.json:16-27
+R277-037,quantised-multiply,tiled QMV prefill route / R181,-4005.4285110000005,ANSWERS_MOVED,evidence/p13-1218/r181-20261222/analysis.json:17-17
+R277-038,quantised-multiply,pin-off accuracy option / R198 arm 1,2.3108820000000065,ANSWERS_MOVED,evidence/p13-1218/r198-k8192-candidate/arm1/analysis.json:72-72
+R277-039,quantised-multiply,K-split selector / R198 arm 2,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r198-k8192-candidate/arm2-score-screen/analysis.json:74-105
+R277-040,quantised-multiply,chunked K=8192 reduction / R200-R209,NOT_RUN,ANSWERS_MOVED,git:409ca2b4:evidence/p13-1218/r200-graded-base/RULING-4308.md:28-28
+R277-041,quantised-multiply,shared partial buffer / R209,NOT_RUN,NOT_RECORDED,git:b61558ed:evidence/p13-1218/r200-graded-base/RULING-4315.md:12-12
+R277-042,quantised-multiply,C1 16-row multiply tile / R211,-49.4195,GRADED_PIN_IDENTICAL,git:fcceb6dd:evidence/p13-1218/r200-graded-base/RULING-4317.md:14-14
+R277-043,quantised-multiply,pin state / R237,-2.0019,ANSWERS_MOVED,evidence/p13-1218/r237-ruling-4349/RULING-4349.md:20-20
+R277-044,quantised-multiply,legal packed-row re-author,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r40k-quantized-multiply/inventory.md:3-3; evidence/p13-1218/r40k-quantized-multiply/inventory.md:19-19
+R277-045,quantised-multiply,WMMA row-reuse port,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r40k-quantized-multiply/inventory.md:8-8
+R277-046,quantised-multiply,fused-unpack port,NOT_RUN,NOT_RECORDED,evidence/p13-1218/r40k-quantized-multiply/inventory.md:7-7
