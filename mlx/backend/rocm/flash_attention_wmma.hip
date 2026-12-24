@@ -34,6 +34,8 @@ struct FAWmmaParams {
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  int identity_counter; // MLX_FA_IDENTITY_COUNTER: count all-rows identity chunks
+  int rescale_ablate; // MLX_FA_RESCALE_ABLATE: intentional wrong-output cost probe
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
@@ -205,6 +207,8 @@ __global__ void __launch_bounds__(256)
   float m_reg = -1e30f;
   float l_reg = 0.0f;
   float scale_reg = 0.0f;
+  int identity_chunks = 0;
+  int total_chunks = 0;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
                       + bid_h * params.Q_strides[1]
@@ -244,6 +248,11 @@ __global__ void __launch_bounds__(256)
     }
 
     int k_valid = min(BLOCK_N, params.kL - k_start);
+
+    if (params.identity_counter) {
+      ((int*)mask_sh)[0] = 1;
+      __syncthreads();
+    }
 
     const T* K_base = K + bid_b * params.K_strides[0]
                         + bid_kv_h * params.K_strides[1]
@@ -349,6 +358,9 @@ __global__ void __launch_bounds__(256)
       float old_l = (lane == r_local) ? l_reg : 0.0f;
       old_l = __shfl_sync(__activemask(), old_l, r_local);
       float new_m = fmaxf(old_m, local_max);
+      if (params.identity_counter && valid && new_m != old_m) {
+        ((int*)mask_sh)[0] = 0;
+      }
       float scale_old =
           (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;
 
@@ -393,7 +405,7 @@ __global__ void __launch_bounds__(256)
     // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
     // the KV_sh region next to the V buffer (the Q_sh region)). The
     // per-element scale is unchanged (bit-exact).
-    if (do_rescale) {
+    if (do_rescale && !params.rescale_ablate) {
       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
@@ -515,7 +527,18 @@ __global__ void __launch_bounds__(256)
     pbegin();
     __syncthreads();
     pend(7);
+    if (params.identity_counter) {
+      if (tid == 0) {
+        identity_chunks += ((int*)mask_sh)[0];
+        total_chunks += 1;
+      }
+      __syncthreads();
+    }
   } // end K/V loop
+  if (params.identity_counter && tid == 0) {
+    printf("[identity-workgroup] b=%d h=%d kv=%d q=%d identity=%d total=%d\n",
+           bid_b, bid_h, bid_kv_h, q_start, identity_chunks, total_chunks);
+  }
 
   // ---- Finalize: normalize O and write to global ----
   pbegin();
@@ -633,6 +656,8 @@ void sdpa_flash_wmma(
   p.B = B; p.H = H; p.D = D; p.qL = qL; p.kL = kL;
   p.gqa_factor = H / k.shape(1);
   p.scale = scale;
+  p.identity_counter = std::getenv("MLX_FA_IDENTITY_COUNTER") != nullptr;
+  p.rescale_ablate = std::getenv("MLX_FA_RESCALE_ABLATE") != nullptr;
   for (int i = 0; i < 3; i++) {
     p.Q_strides[i] = q.strides(i);
     p.K_strides[i] = k.strides(i);
