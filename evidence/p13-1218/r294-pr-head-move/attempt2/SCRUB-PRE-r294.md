@@ -1,0 +1,32 @@
+# PRE_SCRUB R294 digest list
+# Regime: content before the R294 identifier scrub; git authorship unchanged.
+
+225b29f50a52013ed6d8f2e7613e3f5f  analysis.json
+22749976cd3044c4b709d049c01ed055  build/r294-build-console.log
+8627af4ee9f045052a581d7e1b24cbc9  build/r294-build-session.env
+dc022e783796a0cdc606b8b19782c926  build/r294-build.log
+4777ea98e9a44136caa6115667ff3d13  build/r294-symbol-scan.txt
+a1145f08c45e12e09a1c5cfc537e9895  build/r294_remote_build.sh
+d60b1e868a119c9678dc7c88b8156814  driver/r279_wrapper.py
+946f7235f4e2f46970ee11a8a74b3baa  driver/r279_yardstick.py
+fc81522481f35df44be3b34c6c6d6a87  driver/r294_finalize.py
+8489397549e908ab357b6634e22ab4fe  driver/r294_observer.py
+8d855564be1cee61980bc2550427dd91  driver/r294_run.sh
+dc2e3df05c939078f151fd8c48752f42  pr_phi_1/phi4-mini-ON.json
+ea93ae68660641d1721f12dc6848dbee  pr_phi_1/process.log
+dc2e3df05c939078f151fd8c48752f42  pr_phi_1.json
+4346a2b70b4af0224697499ff3b62484  pr_phi_2/phi4-mini-ON.json
+5d34adaeedef5ee582231dd5508294ab  pr_phi_2/process.log
+4346a2b70b4af0224697499ff3b62484  pr_phi_2.json
+7e82f4040c662eb4b4e9707d23483d99  pr_phi_3/phi4-mini-ON.json
+f8405eb3c64beded511ec0404223c851  pr_phi_3/process.log
+7e82f4040c662eb4b4e9707d23483d99  pr_phi_3.json
+771e840eb0e2e9159fc57ef7591d4c71  provenance.json
+238787b5253d1ffe8b8e38eee9d7f411  session.log
+44aef1bec0ee83f2c5228a6a155d4697  terminal.md
+d78a3e736537fce4d35d3a9be3187fd9  yardstick_end/client.log
+696f1519f44152de69ec13c52ce5f379  yardstick_end/result.json
+bec1fd035e53e1f019292d021e780a02  yardstick_end/server.log
+a2473c5c1c1188d5d2971d86b0e2c011  yardstick_start/client.log
+99340f9076a8cb128dd5dedaa60e2e83  yardstick_start/result.json
+056384d855bd4ced5d14dae393f1306b  yardstick_start/server.log

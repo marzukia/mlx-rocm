@@ -1,0 +1,23 @@
+R294-PROCESS-START pid=pr_phi_1 face=phi4-mini wheel=pr wheel_md5=d69f4b2b0309397d38f26a4fcab4aa26 position=1 release_knob=1 resolved_release=ON live_head=39610a542d181971ae30643ca64691f7c7777d31 resolved_model=<OPERATOR_HOME>/models/Phi-4-mini-instruct-q8full weight_bytes=4076012395 reps=10 cold_excluded=1 timed_path=frozen_r115 generation_attached=1 max_tokens=1 active_card_elapsed_s=16
+R294-DRIVER pid=pr_phi_1 wrapper=/var/tmp/r294-scripts-5156a47a/r279_wrapper.py observation_md5=feb598a1907407c89e510a4b069b694a frozen_md5=827fc065c4d507d7549af16a45b98846 pythonpath=/var/tmp/r294-lane/python:/var/tmp/r294-python:/var/tmp/r269-live-39610a54
+Secondary CUID not available: AMDCUID support not enabled.
+R279-INSTRUMENT {"frozen_probe": "/var/tmp/r251-driver/scripts/r115_probe.py", "frozen_probe_md5": "827fc065c4d507d7549af16a45b98846", "generation_check_path": "original_harness_identity_run", "observation_probe": "/var/tmp/r294-scripts-5156a47a/r291_observer.py", "observation_probe_md5": "feb598a1907407c89e510a4b069b694a", "timed_path": "frozen_r115_timed_identity_run", "wheel_so": "/var/tmp/r294-lane/python/mlx/lib/libmlx.so", "wheel_so_md5": "d69f4b2b0309397d38f26a4fcab4aa26"}
+R269-HOLDER-CHECK {"allow_foreign": false, "foreign_holders": [], "self_pid": 2976527, "status": "PASS"}
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Traceback (most recent call last):
+  File "/var/tmp/r294-scripts-5156a47a/r279_wrapper.py", line 53, in <module>
+    sys.exit(observation.main())
+             ~~~~~~~~~~~~~~~~^^
+  File "/var/tmp/r294-scripts-5156a47a/r291_observer.py", line 211, in main
+    "dependency_generate_knob_line": source_line(
+                                     ~~~~~~~~~~~^
+        generate_path, 'os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE"'
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ),
+    ^
+  File "/var/tmp/r294-scripts-5156a47a/r291_observer.py", line 60, in source_line
+    raise RuntimeError(f"source line not found: {needle} in {path}")
+RuntimeError: source line not found: os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE" in /var/tmp/r294-python/mlx_lm/generate.py
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4076156784
+R294-PROCESS-DONE pid=pr_phi_1 face=phi4-mini wheel=pr rc=1 deaths=0 active_card_elapsed_s=20
