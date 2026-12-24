@@ -32,6 +32,8 @@ EXPECTED_GGUF=638ab78d9a60d636c768b0f0dbf9dcf7
 EXPECTED_GENERATE=b6d0fc6763a7cabedff830e8ea7ab1e7
 EXPECTED_CACHE=b42ec192015b9ec61f8645eed49922f7
 SHIPPING_SO=$SHIPPING_PYROOT/mlx/lib/libmlx.so
+HEADER_DIR=${HEADER_DIR:-/var/tmp/r283-headers-25fb6c50}
+CACHE_SNAPSHOT_SO=${CACHE_SNAPSHOT_SO:-$SCRIPT_DIR/r283_cache_probe.so}
 PAIR_SPECS="r283_on_1:phi4-mini:1 r283_off_1:phi4-mini:0 r283_off_2:phi4-mini:0 r283_on_2:phi4-mini:1 r283_on_3:phi4-mini:1 r283_off_3:phi4-mini:0"
 BOARD_FACES=""
 LEGACY_FACES=""
@@ -59,18 +61,21 @@ resolve_model_dir() {
 weight_bytes() {
     find -L "$1" -name '*.safetensors' -printf '%s\n' 2>/dev/null | awk '{s+=$1} END {print s+0}'
 }
+if [ ! -f "$HEADER_DIR/mlx/backend/rocm/allocator.h" ]; then printf 'R283-ABORT missing headers=%s\n' "$HEADER_DIR"; exit 1; fi
+if ! env TMPDIR=/var/tmp g++ -std=c++20 -shared -fPIC -I"$HEADER_DIR" "$SCRIPT_DIR/r283_cache_probe.cpp" -L"$SHIPPING_PYROOT/mlx/lib" -lmlx -Wl,-rpath,"$SHIPPING_PYROOT/mlx/lib" -o "$CACHE_SNAPSHOT_SO"; then printf 'R283-ABORT cache helper build\n'; exit 1; fi
+printf 'R283-CACHE-HELPER path=%s md5=%s\n' "$CACHE_SNAPSHOT_SO" "$(md5sum "$CACHE_SNAPSHOT_SO" | awk '{print $1}')"
 if [ "${DRY:-0}" = "1" ]; then
     dry_rc=0
-    printf 'R283-DRY repo=%s record_head=%s out=%s published_processes=33 computed_measured_processes=33 reference_phases=2 composition=paired_6+board_on_21+legacy_off_6 hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$HARD_STOP"
+    printf 'R283-DRY repo=%s record_head=%s out=%s published_processes=6 computed_measured_processes=6 reference_phases=0 composition=on_3+off_3 hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$HARD_STOP"
     if ! PROVENANCE_PREFIX=R283 python3 "$HOST_DEVICE_PROBE"; then dry_rc=1; fi
-    for path in "$SHIPPING_SO" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
+    for path in "$SHIPPING_SO" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE" "$CACHE_SNAPSHOT_SO" "$SCRIPT_DIR/r283_cache_probe.cpp"; do
         if [ ! -f "$path" ]; then printf 'R283-DRY-ABORT missing=%s\n' "$path"; dry_rc=1; else printf 'R283-DRY-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')"; fi
     done
     for pair in "$EXPECTED_SO:$SHIPPING_SO" "$EXPECTED_FROZEN:$FROZEN_PROBE" "$EXPECTED_SERVER:$SERVER" "$EXPECTED_GGUF:$GGUF" "$EXPECTED_GENERATE:$GENERATE" "$EXPECTED_CACHE:$CACHE"; do
         expected=${pair%%:*}; path=${pair#*:}
         if [ "$(md5sum "$path" 2>/dev/null | awk '{print $1}')" != "$expected" ]; then printf 'R283-DRY-ABORT digest path=%s expected=%s\n' "$path" "$expected"; dry_rc=1; fi
     done
-    for face in $BOARD_FACES; do
+    for face in phi4-mini; do
         source=$(model_for_face "$face"); dir=$(resolve_model_dir "$source"); bytes=$(weight_bytes "$dir")
         printf 'R283-DRY-MODEL face=%s source=%s resolved=%s weight_bytes=%s\n' "$face" "$source" "$dir" "$bytes"
         if [ "$bytes" -eq 0 ] || [ "$bytes" -gt 12000000000 ]; then dry_rc=1; fi
@@ -85,11 +90,11 @@ if [ -e "$OUT" ]; then printf 'R283-ABORT OUT already exists: %s\n' "$OUT"; exit
 mkdir -p "$OUT"
 SESSION=$OUT/session.log
 : > "$SESSION"
-export BOX_NAME TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ROCR_VISIBLE_DEVICES=0
+export BOX_NAME TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ROCR_VISIBLE_DEVICES=0 R283_CACHE_SNAPSHOT_SO="$CACHE_SNAPSHOT_SO"
 live_head=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || printf 'unknown')
-printf 'R283-START iso=%s repo=%s live_head=%s record_head=%s out=%s published_processes=33 measured_processes=33 reference_phases=2 composition=paired_6+board_on_21+legacy_off_6 hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$HARD_STOP" | tee -a "$SESSION"
+printf 'R283-START iso=%s repo=%s live_head=%s record_head=%s out=%s published_processes=6 measured_processes=6 reference_phases=0 composition=on_3+off_3 hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$HARD_STOP" | tee -a "$SESSION"
 if ! PROVENANCE_PREFIX=R283 python3 "$HOST_DEVICE_PROBE" 2>&1 | tee -a "$SESSION"; then printf 'R283-ABORT host_device_probe\n' | tee -a "$SESSION"; exit 1; fi
-for path in "$SHIPPING_SO" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
+for path in "$SHIPPING_SO" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE" "$CACHE_SNAPSHOT_SO" "$SCRIPT_DIR/r283_cache_probe.cpp"; do
     if [ ! -f "$path" ]; then printf 'R283-ABORT missing=%s\n' "$path" | tee -a "$SESSION"; exit 1; fi
     printf 'R283-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')" | tee -a "$SESSION"
 done
