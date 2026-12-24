@@ -13,7 +13,7 @@ The wheels did not use different interpreter executables. They did use different
 
 ## Bounded vehicle search
 
-The search ran on the card box, not hydrogen. Every root was searched with `MAX_DEPTH=12`: `<HOME>`, `/home/cloudy`, `/home/frank`, `/home/jimmy`, `/var/tmp`, and `/tmp`. The sibling home roots were absent on the card box. The complete raw records are `asset-search-neon.txt` and `asset-search-neon-all.txt`; the latter md5-checks every GGUF and exact `llama-server` binary found in `<HOME>`, `/var/tmp`, and `/tmp`.
+The search ran on the card box, not hydrogen. Every root was searched with `MAX_DEPTH=12`: `<HOME>`, `<PEER_HOME>`, `<PEER_HOME>`, `<JIMMY_HOME>`, `/var/tmp`, and `/tmp`. The sibling home roots were absent on the card box. The complete raw records are `asset-search-neon.txt` and `asset-search-neon-all.txt`; the latter md5-checks every GGUF and exact `llama-server` binary found in `<HOME>`, `/var/tmp`, and `/tmp`.
 
 Required hits:
 

@@ -8,4 +8,4 @@ The yardstick medians were 90.3655 ms at start and 90.947 ms at end. Offsets fro
 
 The first finalizer returned `INSTRUMENT_FINDING` because it compared the launcher release string with an integer. The raw card and all process results were unchanged. The finalizer was corrected and rerun without another card; the original finalizer outputs are preserved with `finalizer-attempt1` names. The corrected finalizer returned `COMPLETE` and the bank checksum verification passed.
 
-Raw bank: `evidence/p13-1218/r291-qwen35-attribution/attempt1/`. Persistent copy: `/home/jimmy/reports/r291-attempt1-20261224/`.
+Raw bank: `evidence/p13-1218/r291-qwen35-attribution/attempt1/`. Persistent copy: `<JIMMY_HOME>/reports/r291-attempt1-20261224/`.

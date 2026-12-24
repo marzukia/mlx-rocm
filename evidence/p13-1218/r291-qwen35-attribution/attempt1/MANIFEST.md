@@ -1,7 +1,12 @@
-# R291 two-wheel answer attribution bank
+# POST_SCRUB R293 manifest
+# PRE_SCRUB_REGIME=SCRUB-PRE-r293.md
+# POST_SCRUB_REGIME=MD5SUMS
+# Original metadata preserved with .pre-r293 suffixes; git authorship unchanged.
 
-Raw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records. Finalizer artifacts are in finalizer-attempt1/.
-
+- FILE-COUNT.pre-r293.txt
+- MANIFEST.pre-r293.md
+- MD5SUMS.pre-r293
+- SCRUB-PRE-r293.md
 - analysis.json
 - cand_phi_1/phi4-mini-ON.json
 - cand_phi_1/process.log

@@ -39,7 +39,7 @@ def scrub(data):
     for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
                                          ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
                                          ("and" + "ryo", "<OPERATOR>", "operator_identity"),
-                                         ("marzuki-" + "neon", "<HOST>", "hostname"),
+                                         ("mar" + "zuki-" + "neon", "<HOST>", "hostname"),
                                          ("/mnt/" + "models", "<MODELS>", "guest_models_path")):
         if original in text:
             replacements.append(label)

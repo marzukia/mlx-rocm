@@ -1,17 +1,21 @@
-# Evidence manifest
-
-PAYLOAD_FILES=44
-META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
+# POST_SCRUB R293 manifest
+# PRE_SCRUB_REGIME=SCRUB-PRE-r293.md
+# POST_SCRUB_REGIME=MD5SUMS
+# Original metadata preserved with .pre-r293 suffixes; git authorship unchanged.
 
 - ASSET-RESOLUTION.md
 - BRIEF-R246.md
+- FILE-COUNT.pre-r293.txt
+- MANIFEST.pre-r293.md
+- MD5SUMS.pre-r293
 - PROVENANCE-R246.md
 - RESULT.md
 - RULING-4358.md
+- SCRUB-PRE-r293.md
 - TERMINAL.md
+- attempt1/O/phi4-mini-unprofiled.json
 - attempt1/O.json
 - attempt1/O.log
-- attempt1/O/phi4-mini-unprofiled.json
 - attempt1/R1-server.log
 - attempt1/R1.json
 - attempt1/analysis.json
@@ -19,9 +23,9 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - attempt1/dry-run.json
 - attempt1/run-plan.json
 - attempt1/session.log
+- attempt2/O/phi4-mini-unprofiled.json
 - attempt2/O.json
 - attempt2/O.log
-- attempt2/O/phi4-mini-unprofiled.json
 - attempt2/R1-server.log
 - attempt2/R1.json
 - attempt2/R2-server.log
@@ -40,6 +44,9 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - dry-run-only/attempt2/driver-output.log
 - dry-run-only/attempt2/dry-run.json
 - dry-run-only/attempt2/session.log
+- line-wrap.json
+- path-scan.json
+- reference-commit.json
 - scripts/prompt_override_runner.py
 - scripts/r115_probe.py
 - scripts/r242_driver.py
@@ -47,3 +54,5 @@ META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'pa
 - scripts/r246_driver.py
 - scripts/r246_terminal.py
 - scripts/r40e_scrub.py
+- scrub-manifest.json
+- verification.env
