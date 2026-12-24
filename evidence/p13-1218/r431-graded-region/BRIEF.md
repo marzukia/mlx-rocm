@@ -1,0 +1,10 @@
+# R431 graded-region brief
+
+- Authority: Cloudy RULING-4484 and the 2026-12-24 22:26Z go-ahead for R431. Do not touch PR #21 or PR #14. Do not build without Cloudy's order.
+- Source: PR head 3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2. Use the installed PR wheel whose libmlx.so MD5 is 30e465268d539206082cfb8a48d07702. The source worktree is only a provenance reference; the installed library is the runtime library.
+- Design: nine arms and nine processes. The phi4-mini window-A control plus window-B treated arm forms one pair; the other seven arms are unpaired. Each arm has 11 timed repetitions, one cold excluded and 10 steady repetitions retained. The output gate is separate and is not counted as a timed repetition.
+- Arms: graded region identity_run gen_tokens=1 on phi4-mini, llama31-8b, gemma-4-e4b, nemotron-e4b, llama32-3b, mistral-7b, and qwen35-4b; phi4-mini gen_tokens=0 window-A arm; second phi4-mini gen_tokens=1 control repeat.
+- Count dictionary: PAIR = one control process plus one treated process (2 arms); ARM/PROCESS = one execution of one state of one instrument; REPETITION = one timed iteration inside an arm. The terminal states pairs, arms, processes, and repetitions explicitly.
+- Gates: dry gate prints each resolved command, model path, instrument digest, library digest, source head, and gen_tokens value. Every arm prints the installed libmlx.so MD5 before its first timing. Stop at any failed gate. Require 11 records, 10 steady walls, valid output, matching source and wheel digests, and the requested gen_tokens job form.
+- Read: use the frozen per-face anchor rates for the 80 per cent wall calculations, but print milliseconds and gate labels only in the terminal. Cloudy computes percentages. Name any measured window-A pass to window-B fail transition per face. The phi4-mini window-B median must be at or below 127.2232 ms for the send gate.
+- Price: nine arms, approximately 65-110 seconds expected; hard stop 600 seconds. Stop at any failed gate and report actual elapsed time from START/DONE stamps. No PR head move, merge, deploy, anchor change, or vLLM touch.

@@ -1,0 +1,30 @@
+R431_START iso=2026-12-24T22:28:53Z source_head=3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2 wheel_md5=30e465268d539206082cfb8a48d07702 arms=9 processes=9 repetitions_per_arm=11 session_bound=600
+R431_COUNT pairs=1 arms=9 processes=9 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 unpaired_arms=7 total_repetitions=99
+R431_ARM_START face=phi4-mini arm=B1 gen_tokens=1 wheel_md5=30e465268d539206082cfb8a48d07702 bound_s=90 dir=/var/tmp/r431-output/phi4-mini/B1
+R431_RUN face=phi4-mini arm=B1 gen_tokens=1 rc=0 dir=/var/tmp/r431-output/phi4-mini/B1
+R431_ARM_START face=llama31-8b arm=B gen_tokens=1 wheel_md5=30e465268d539206082cfb8a48d07702 bound_s=90 dir=/var/tmp/r431-output/llama31-8b/B
+R431_RUN face=llama31-8b arm=B gen_tokens=1 rc=0 dir=/var/tmp/r431-output/llama31-8b/B
+R431_ARM_START face=gemma-4-e4b arm=B gen_tokens=1 wheel_md5=30e465268d539206082cfb8a48d07702 bound_s=90 dir=/var/tmp/r431-output/gemma-4-e4b/B
+R431_RUN face=gemma-4-e4b arm=B gen_tokens=1 rc=0 dir=/var/tmp/r431-output/gemma-4-e4b/B
+R431_ARM_START face=nemotron-e4b arm=B gen_tokens=1 wheel_md5=30e465268d539206082cfb8a48d07702 bound_s=90 dir=/var/tmp/r431-output/nemotron-e4b/B
+R431_RUN face=nemotron-e4b arm=B gen_tokens=1 rc=0 dir=/var/tmp/r431-output/nemotron-e4b/B
+R431_ARM_START face=llama32-3b arm=B gen_tokens=1 wheel_md5=30e465268d539206082cfb8a48d07702 bound_s=90 dir=/var/tmp/r431-output/llama32-3b/B
+R431_RUN face=llama32-3b arm=B gen_tokens=1 rc=1 dir=/var/tmp/r431-output/llama32-3b/B
+R431_ARM face=phi4-mini arm=B1 gen_tokens=1 median_ms=136.522919056 steady_n=10 wheel_md5=30e465268d539206082cfb8a48d07702 gate80=FAIL shortfall_ms=9.299766003
+R431_ARM face=llama31-8b arm=B gen_tokens=1 median_ms=233.973608003 steady_n=10 wheel_md5=30e465268d539206082cfb8a48d07702 gate80=PASS shortfall_ms=0.000000000
+R431_ARM face=gemma-4-e4b arm=B gen_tokens=1 median_ms=184.301944915 steady_n=10 wheel_md5=30e465268d539206082cfb8a48d07702 gate80=PASS shortfall_ms=0.000000000
+R431_ARM face=nemotron-e4b arm=B gen_tokens=1 median_ms=185.943342512 steady_n=10 wheel_md5=30e465268d539206082cfb8a48d07702 gate80=PASS shortfall_ms=0.000000000
+R431_COUNT pairs=1 arms=9 processes=9 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 unpaired_arms=7 total_repetitions=99
+R431_STATUS=FAIL arms=9 processes=9 errors=11 elapsed_s=36 source_head=3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2 wheel_md5=30e465268d539206082cfb8a48d07702
+R431_ERROR llama32-3b/B: repo_head
+R431_ERROR llama32-3b/B: wheel_so_md5
+R431_ERROR llama32-3b/B: job_form
+R431_ERROR llama32-3b/B: valid_or_complete
+R431_ERROR llama32-3b/B: steady_n
+R431_ERROR llama32-3b/B: output_gate
+R431_ERROR llama32-3b/B: median_missing
+R431_ERROR mistral-7b/B: [Errno 2] No such file or directory: '/var/tmp/r431-output/mistral-7b/B/mistral-7b-unprofiled.json'
+R431_ERROR qwen35-4b/B: [Errno 2] No such file or directory: '/var/tmp/r431-output/qwen35-4b/B/qwen35-4b-unprofiled.json'
+R431_ERROR phi4-mini/A: [Errno 2] No such file or directory: '/var/tmp/r431-output/phi4-mini/A/phi4-mini-unprofiled.json'
+R431_ERROR phi4-mini/B2: [Errno 2] No such file or directory: '/var/tmp/r431-output/phi4-mini/B2/phi4-mini-unprofiled.json'
+R431_DONE iso=2026-12-24T22:29:29Z elapsed_s=36 rc=1
