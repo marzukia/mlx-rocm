@@ -64,6 +64,7 @@ STATE_ALIASES = {
 CANDIDATE_HEAD = "17b7e4953e37187595d783d51704f4fb879998e1"
 PRIOR_PR_HEAD = "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
 CURRENT_PR_HEAD = "ec9afe467ae670fef79f32ec77b04b861336b49a"
+SHIPPED_PR_HEAD = "2614117e101a6b4689c145fd4ba2f52808802af5"
 
 
 def expected_ship_label(head, state):
@@ -71,7 +72,7 @@ def expected_ship_label(head, state):
         return "NO"
     if head == PRIOR_PR_HEAD:
         return "NO_LONGER"
-    if head == CURRENT_PR_HEAD:
+    if head in (CURRENT_PR_HEAD, SHIPPED_PR_HEAD):
         return "YES_SHIPPED_DEFAULT" if state == "REMOVED" else "YES_WHEEL_ONLY"
     return None
 
