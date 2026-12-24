@@ -1,0 +1,172 @@
+{
+  "build_authorized": false,
+  "caveats": [
+    "The map proves source-line lineage, not binary disassembly or a new performance result.",
+    "R198 uses product commit 4149b57 from the R277 build ledger; 0be103d1 is its record/evidence commit.",
+    "No build is authorised by this map; Cloudy must review it before the next build."
+  ],
+  "counts": {
+    "ABSENT": 7,
+    "PRESENT": 1,
+    "REVERTED": 0
+  },
+  "method": "Git object content checks at each product commit and the shipping head; ancestry and PR-relative diffs are recorded separately. ABSENT means no matching structure in the shipping source, not a claimed revert commit.",
+  "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "rows": [
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "notes": "R277 split=2 paired gain; the split-key template, partial arrays, and combine kernel are absent from the shipping source.",
+      "product_commit": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+      "record_commit": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+      "row": "R20b-split2",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:106-113,698-700; forbidden identifiers have zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "4b779271:mlx/backend/rocm/flash_attention_wmma.hip:40-41,116,178,444-446,1060-1070,1197-1207",
+      "source_pattern_hits": 4,
+      "structure": "split-key x2 / R20b"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "notes": "R277 split=4 paired gain; the split-key template, partial arrays, and combine kernel are absent from the shipping source.",
+      "product_commit": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+      "record_commit": "4b7792718429bc4ef74401b2fe5d59f95b37df39",
+      "row": "R20b-split4",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:106-113,698-700; forbidden identifiers have zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "4b779271:mlx/backend/rocm/flash_attention_wmma.hip:40-41,116,178,444-446,1060-1070,1197-1207",
+      "source_pattern_hits": 4,
+      "structure": "split-key x4 / R20b"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "notes": "The restore branch is not an ancestor of the shipping head; the PR base and shipping head both carry the unconditional rescale path.",
+      "product_commit": "573233c96e954578636116f867351707b407f989",
+      "record_commit": "573233c96e954578636116f867351707b407f989",
+      "row": "R40i-restore",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:388-396,657,699; restore identifiers have zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "573233c9:mlx/backend/rocm/flash_attention_wmma.hip:37,107-115,181-182,414-425,705-706,798",
+      "source_pattern_hits": 3,
+      "structure": "known-good restore / R40i"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "notes": "The R160 restored-host structure is absent from the shipping source; no revert commit is claimed.",
+      "product_commit": "573233c96e954578636116f867351707b407f989",
+      "record_commit": "573233c96e954578636116f867351707b407f989",
+      "row": "R160-restored-host",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:388-396,657,699; restore identifiers have zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "573233c9:mlx/backend/rocm/flash_attention_wmma.hip:37,107-115,181-182,414-425,705-706,798",
+      "source_pattern_hits": 3,
+      "structure": "restored host path / R160"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "notes": "The sixth width argument is present at R162 line 798 and absent at the shipping launch.",
+      "product_commit": "61b9b3f1d62fa8ec3e213259f033ae1e0ae1f4db",
+      "record_commit": "61b9b3f1d62fa8ec3e213259f033ae1e0ae1f4db",
+      "row": "R162-width-fix",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:698-700; the launch has five template arguments",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "61b9b3f1:mlx/backend/rocm/flash_attention_wmma.hip:798",
+      "source_pattern_hits": 1,
+      "structure": "width-fixed instantiation / R162"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+      "notes": "The R166 host-allocation change is absent; the shipping source uses its R230 allocation directly.",
+      "product_commit": "d0535f545fc6d311cd8778e28666f9fc1322a501",
+      "record_commit": "d0535f545fc6d311cd8778e28666f9fc1322a501",
+      "row": "R166-host-allocation",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:657,699; dw_max and rescale_requested_batch have zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "d0535f54:mlx/backend/rocm/flash_attention_wmma.hip:694-697",
+      "source_pattern_hits": 1,
+      "structure": "honest host allocation / R166"
+    },
+    {
+      "classification": "ABSENT",
+      "family": "attention",
+      "merge_base": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "notes": "The R168 reused-Q-chunk branch is absent from the shipping source.",
+      "product_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "record_commit": "302af976edfd968fb74879b793f2ef7651f8d93a",
+      "row": "R168-q-chunk",
+      "shipping_diff_files_vs_pr": [
+        "mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/flash_attention_wmma.hip:106-113,178-182,698-700; REUSE_Q_CHUNK has zero hits",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 0,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "302af976:mlx/backend/rocm/flash_attention_wmma.hip:181-184,239,284,649-650",
+      "source_pattern_hits": 1,
+      "structure": "reused Q chunk / R168"
+    },
+    {
+      "classification": "PRESENT",
+      "family": "quantised-multiply",
+      "merge_base": "d4428f7d9473a36ad9015d6aa018ed0bcfb541ca",
+      "notes": "PRESENT: the pin-off option is inherited from the shared base; the R198 record commit is not the product commit. The wheel-a88cdb build stamp maps to product commit 4149b57 in R277's build ledger.",
+      "product_commit": "4149b57fe13e6d1d4c5fc95b1d0b39acdf3b0277",
+      "record_commit": "0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2",
+      "row": "R198-pin-off",
+      "shipping_diff_files_vs_pr": [],
+      "shipping_evidence": "25fb6c50:mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:394-411,988,1134-1155; the same kill-switch and call sites are present",
+      "shipping_forbidden_hits": 0,
+      "shipping_required_hits": 2,
+      "source_ancestor_of_shipping": false,
+      "source_evidence": "4149b57:mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:394-411,988,1134-1155; record head 0be103d1 is the R198 evidence commit",
+      "source_pattern_hits": 2,
+      "structure": "pin-off accuracy option / R198 arm 1"
+    }
+  ],
+  "shipping_source_head": "25fb6c5091e9fed0d2beae8a1b774bba15e55cca",
+  "shipping_source_proof": "evidence/p13-1218/r268-shipping-board/RUNTIME-PROOF.md",
+  "shipping_wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "status": "BANKED_FOR_CLOUDY_REVIEW",
+  "zero_card": true
+}
