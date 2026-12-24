@@ -1,0 +1,153 @@
+{
+  "source": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv at 2614117e101a6b4689c145fd4ba2f52808802af5",
+  "offset_ns": 1796278342890111012,
+  "passes": 10,
+  "request_window_validation": [
+    {
+      "index": 1,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 2,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 3,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 4,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 5,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 6,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 7,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 8,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    },
+    {
+      "index": 9,
+      "prefill_grid_8192_launches": 32,
+      "decode_grid_7680_launches": 32
+    }
+  ],
+  "groups": {
+    "flash_attn_tile": [
+      {
+        "grid": [
+          "32",
+          "16",
+          "24"
+        ],
+        "launches": 64,
+        "gpu_ms_total": 1.001845,
+        "gpu_ms_per_pass": 0.10018450000000001,
+        "ms_per_launch": 0.015653828125
+      }
+    ],
+    "flash_attn_combine_results": [
+      {
+        "grid": [
+          "256",
+          "24",
+          "1"
+        ],
+        "launches": 64,
+        "gpu_ms_total": 0.4105630000000001,
+        "gpu_ms_per_pass": 0.04105630000000001,
+        "ms_per_launch": 0.006415046875000002
+      }
+    ],
+    "flash_attn_ext_f16": [
+      {
+        "grid": [
+          "7680",
+          "4",
+          "1"
+        ],
+        "launches": 320,
+        "gpu_ms_total": 58.305443999999994,
+        "gpu_ms_per_pass": 5.830544399999999,
+        "ms_per_launch": 0.18220451249999997
+      },
+      {
+        "grid": [
+          "8192",
+          "4",
+          "1"
+        ],
+        "launches": 320,
+        "gpu_ms_total": 35.688409000000014,
+        "gpu_ms_per_pass": 3.5688409000000014,
+        "ms_per_launch": 0.11152627812500004
+      }
+    ]
+  },
+  "prefill": {
+    "grid": [
+      "8192",
+      "4",
+      "1"
+    ],
+    "launches": 320,
+    "gpu_ms_total": 35.688409000000014,
+    "gpu_ms_per_pass": 3.5688409000000014,
+    "ms_per_launch": 0.11152627812500004
+  },
+  "decode": {
+    "grid": [
+      "7680",
+      "4",
+      "1"
+    ],
+    "launches": 320,
+    "gpu_ms_total": 58.305443999999994,
+    "gpu_ms_per_pass": 5.830544399999999,
+    "ms_per_launch": 0.18220451249999997
+  },
+  "unassigned_flash_tile": {
+    "grid": [
+      "32",
+      "16",
+      "24"
+    ],
+    "launches": 64,
+    "gpu_ms_total": 1.001845,
+    "gpu_ms_per_pass": 0.10018450000000001,
+    "ms_per_launch": 0.015653828125
+  },
+  "excluded_combine": {
+    "grid": [
+      "256",
+      "24",
+      "1"
+    ],
+    "launches": 64,
+    "gpu_ms_total": 0.4105630000000001,
+    "gpu_ms_per_pass": 0.04105630000000001,
+    "ms_per_launch": 0.006415046875000002
+  },
+  "tracked_variants": {
+    "launches": 704,
+    "gpu_ms_total": 94.995698,
+    "gpu_ms_per_pass": 9.4995698
+  }
+}
