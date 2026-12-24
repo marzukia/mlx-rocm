@@ -1,0 +1,16 @@
+R309-SESSION-START iso=2026-12-24T21:23:27Z attempt=1 faces=7 reps=11 cold_excluded=1 steady_reps=10 per_face_bound=120 session_bound=900
+RB-START 21:23:27 attempt=1 faces=7 reps=11 cold_excluded=1 steady_reps=10 per_face_bound=120 session_bound=900 release=0 gen_tokens=0
+RB-TOOL-MD5 
+RB-FINALIZE-MD5 1dc478f5c612b4a0ffd62df3a496b763
+RB-RUNNER-MD5 47d5312abe588da350a137346c9fa188
+RB-WHEEL-SO-MD5 bcef4da3ccaaac8b82aa09d71307c2d0
+RB-GENERATE-PY-MD5 4ad7ae0aa223e98f799cccc0f0149a0f
+RB-CACHE-PY-MD5 b42ec192015b9ec61f8645eed49922f7
+RB-PROMPT-MD5 ebcf931fa66a1a86b4c1e444d4fd968c
+RB-CONFIG overrides=MLX_ROCM_PREFILL_CACHE_RELEASE=0 gen_tokens=0 source_head=88bccd9fb5fd575242236bd992eeb91e15114faf record_head=393244ce mlx_version=0.32.3.dev20261224+88bccd9 tmpdir=/var/tmp lock=/var/tmp/gpu.lock.1
+R309-EXECUTED label=runner path=/var/tmp/r427-tools/r427_board_run.sh md5=47d5312abe588da350a137346c9fa188 tracked_md5= record_head=393244ce match=false
+R309-EXECUTED label=probe path=/var/tmp/r427-tools/r309_board.py md5= tracked_md5= record_head=393244ce match=false
+R309-EXECUTED label=finalizer path=/var/tmp/r427-tools/r309_board_finalize.py md5=1dc478f5c612b4a0ffd62df3a496b763 tracked_md5= record_head=393244ce match=false
+R309-INSTALLED label=generate_py path=/var/tmp/r424-python3/mlx_lm/generate.py md5=4ad7ae0aa223e98f799cccc0f0149a0f expected=4ad7ae0aa223e98f799cccc0f0149a0f
+R309-INSTALLED label=cache_py path=/var/tmp/r424-python3/mlx_lm/models/cache.py md5=b42ec192015b9ec61f8645eed49922f7 expected=b42ec192015b9ec61f8645eed49922f7
+R309-ABORT tracked instrument mismatch record_head=393244ce

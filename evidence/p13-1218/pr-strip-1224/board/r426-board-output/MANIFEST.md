@@ -1,0 +1,10 @@
+# R309 merged-wheel board manifest
+source_head=fc11ae4bfe0fade56bf84dca5f863659d9944df7
+record_head=393244ce
+mlx_version=0.32.3.dev20261224+fc11ae4b
+tool_md5=0179065ddab5cc8b0a57f836810e9d65
+finalize_md5=1dc478f5c612b4a0ffd62df3a496b763
+wheel_so_md5=cd97cbb0ff0522c7c9981133effd04ba
+prompt_md5=ebcf931fa66a1a86b4c1e444d4fd968c
+run_rc=0
+scrubbed_files=18

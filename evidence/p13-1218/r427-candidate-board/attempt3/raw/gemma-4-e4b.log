@@ -1,0 +1,38 @@
+R309-FACE-LOG-START iso=2026-12-24T21:24:55Z face=gemma-4-e4b
+R309-EXECUTED label=runner path=/var/tmp/r427-tools3/r427_board_run.sh md5=80af9eaedbb85aeeeed64951220c95af tracked_md5=80af9eaedbb85aeeeed64951220c95af record_head=393244ce match=true
+R309-EXECUTED label=probe path=/var/tmp/r427-tools3/r427_board.py md5=0179065ddab5cc8b0a57f836810e9d65 tracked_md5=0179065ddab5cc8b0a57f836810e9d65 record_head=393244ce match=true
+R309-EXECUTED label=finalizer path=/var/tmp/r427-tools3/r309_board_finalize.py md5=1dc478f5c612b4a0ffd62df3a496b763 tracked_md5=1dc478f5c612b4a0ffd62df3a496b763 record_head=393244ce match=true
+R309-INSTALLED label=generate_py path=/var/tmp/r424-python3/mlx_lm/generate.py md5=4ad7ae0aa223e98f799cccc0f0149a0f expected=4ad7ae0aa223e98f799cccc0f0149a0f
+R309-INSTALLED label=cache_py path=/var/tmp/r424-python3/mlx_lm/models/cache.py md5=b42ec192015b9ec61f8645eed49922f7 expected=b42ec192015b9ec61f8645eed49922f7
+Secondary CUID not available: AMDCUID support not enabled.
+B-RB-FACE-START face=gemma-4-e4b ts=21:24:56.902
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+B-RB-ENV face=gemma-4-e4b model=<HOME>/models/gemma-4-e4b-it-4bit resolved_model=<HOME>/models/gemma-4-e4b-it-4bit wheel_so_md5=bcef4da3ccaaac8b82aa09d71307c2d0 generate_py=/var/tmp/r424-python3/mlx_lm/generate.py generate_py_md5=4ad7ae0aa223e98f799cccc0f0149a0f cache_py=/var/tmp/r424-python3/mlx_lm/models/cache.py cache_py_md5=b42ec192015b9ec61f8645eed49922f7 release=0 gen_tokens=0 prompt_tokens=982 prompt_sha256=313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3 reps=11 cold_excluded=1 weight_file_bytes=5146800534 active_loaded_bytes=4202135096 counter_layout=symbol-loader ts=21:25:00.628
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+B-RB-REP face=gemma-4-e4b rep=0 cold=True wall_ms=944.116 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=4202135096 active_after_bytes=6886496680 cache_memory_before_bytes=13344 cache_memory_after_bytes=1427548488 stream_sha=e3b0c44298fc1c14 ts=21:25:01.572
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=1 cold=False wall_ms=166.028 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=1427548488 cache_memory_after_bytes=86029032 stream_sha=e3b0c44298fc1c14 ts=21:25:01.738
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=2 cold=False wall_ms=164.537 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=86029032 cache_memory_after_bytes=311451480 stream_sha=e3b0c44298fc1c14 ts=21:25:01.903
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=3 cold=False wall_ms=165.579 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=311451480 cache_memory_after_bytes=213753656 stream_sha=e3b0c44298fc1c14 ts=21:25:02.068
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=4 cold=False wall_ms=165.327 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=213753656 cache_memory_after_bytes=343247208 stream_sha=e3b0c44298fc1c14 ts=21:25:02.234
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=5 cold=False wall_ms=164.877 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=343247208 cache_memory_after_bytes=121700104 stream_sha=e3b0c44298fc1c14 ts=21:25:02.399
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=6 cold=False wall_ms=163.633 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=121700104 cache_memory_after_bytes=343245160 stream_sha=e3b0c44298fc1c14 ts=21:25:02.562
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=7 cold=False wall_ms=164.028 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=343245160 cache_memory_after_bytes=315481944 stream_sha=e3b0c44298fc1c14 ts=21:25:02.726
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=8 cold=False wall_ms=164.974 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=315481944 cache_memory_after_bytes=149823272 stream_sha=e3b0c44298fc1c14 ts=21:25:02.891
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=9 cold=False wall_ms=164.213 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=149823272 cache_memory_after_bytes=293838680 stream_sha=e3b0c44298fc1c14 ts=21:25:03.056
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+B-RB-REP face=gemma-4-e4b rep=10 cold=False wall_ms=165.163 hits=0 inserts=0 evictions=0 cache_peak=0 cap=0 effective_cap=0 active_before_bytes=6886496680 active_after_bytes=6886496680 cache_memory_before_bytes=293838680 cache_memory_after_bytes=116454152 stream_sha=e3b0c44298fc1c14 ts=21:25:03.221
+B-RB-STEADY face=gemma-4-e4b n=10 median_ms=164.925 spread_ms=2.395 evictions=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] stream_stable=True valid=True ts=21:25:03.221
+B-RB-FACE-DONE face=gemma-4-e4b run_rc=0 valid=True ts=21:25:03.221
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=13748097392
+R309-FACE-LOG-DONE iso=2026-12-24T21:25:03Z face=gemma-4-e4b rc=0
