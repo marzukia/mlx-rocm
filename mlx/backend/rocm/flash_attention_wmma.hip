@@ -36,6 +36,7 @@ struct FAWmmaParams {
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
   int identity_counter; // MLX_FA_IDENTITY_COUNTER: count all-rows identity chunks
   int rescale_ablate; // MLX_FA_RESCALE_ABLATE: intentional wrong-output cost probe
+  int identity_skip; // MLX_FA_IDENTITY_SKIP: workgroup-uniform identity rescale skip
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
@@ -209,6 +210,7 @@ __global__ void __launch_bounds__(256)
   float scale_reg = 0.0f;
   int identity_chunks = 0;
   int total_chunks = 0;
+  bool identity_skip_chunk = false;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
                       + bid_h * params.Q_strides[1]
@@ -249,7 +251,7 @@ __global__ void __launch_bounds__(256)
 
     int k_valid = min(BLOCK_N, params.kL - k_start);
 
-    if (params.identity_counter) {
+    if (params.identity_counter || params.identity_skip) {
       ((int*)mask_sh)[0] = 1;
       __syncthreads();
     }
@@ -358,7 +360,7 @@ __global__ void __launch_bounds__(256)
       float old_l = (lane == r_local) ? l_reg : 0.0f;
       old_l = __shfl_sync(__activemask(), old_l, r_local);
       float new_m = fmaxf(old_m, local_max);
-      if (params.identity_counter && valid && new_m != old_m) {
+      if ((params.identity_counter || params.identity_skip) && valid && new_m != old_m) {
         ((int*)mask_sh)[0] = 0;
       }
       float scale_old =
@@ -398,6 +400,10 @@ __global__ void __launch_bounds__(256)
     // A scale of one is a bit-exact no-op, so the rescale can stay unconditional
     // without a workgroup flag in shared or global memory.
     const bool do_rescale = true;
+    if (params.identity_skip) {
+      __syncthreads();
+      identity_skip_chunk = k_start > 0 && ((int*)mask_sh)[0] != 0;
+    }
 
     // ---- Rescale O accumulators by scale_old (conditional + batched) ----
     // Since the fragment layout is opaque, store→scale→reload via shared
@@ -405,7 +411,7 @@ __global__ void __launch_bounds__(256)
     // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
     // the KV_sh region next to the V buffer (the Q_sh region)). The
     // per-element scale is unchanged (bit-exact).
-    if (do_rescale && !params.rescale_ablate) {
+    if (do_rescale && !params.rescale_ablate && !identity_skip_chunk) {
       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
       constexpr int TILE_F32 = WT * OT_PAD;
@@ -658,6 +664,8 @@ void sdpa_flash_wmma(
   p.scale = scale;
   p.identity_counter = std::getenv("MLX_FA_IDENTITY_COUNTER") != nullptr;
   p.rescale_ablate = std::getenv("MLX_FA_RESCALE_ABLATE") != nullptr;
+  p.identity_skip = std::getenv("MLX_FA_IDENTITY_SKIP") != nullptr;
+  std::fprintf(stderr, "[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=%d\n", p.identity_skip);
   for (int i = 0; i < 3; i++) {
     p.Q_strides[i] = q.strides(i);
     p.K_strides[i] = k.strides(i);
