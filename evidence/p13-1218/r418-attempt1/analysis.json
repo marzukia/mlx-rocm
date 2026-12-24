@@ -1,0 +1,128 @@
+{
+  "bank": "evidence/p13-1218/r418-attempt1",
+  "build": {
+    "build_cap_s": "240",
+    "build_rc": "0",
+    "build_temp": "/var/tmp/r418-build",
+    "cache_md5": "b42ec192015b9ec61f8645eed49922f7",
+    "config_gate": "PASS",
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "dependency_root": "/var/tmp/r418-python",
+    "done_iso": "2026-12-24T18:42:38Z",
+    "elapsed_s": "178",
+    "generate_md5": "4ad7ae0aa223e98f799cccc0f0149a0f",
+    "import_gate": "PASS",
+    "source_head": "ccc2f600332fbb57513ca84a301abe67f8845496",
+    "start_iso": "2026-12-24T18:39:40Z",
+    "symbol_gate": "PASS",
+    "wheel_md5": "0e3e5a8cba5f34d618877d01c96b2456"
+  },
+  "flag_commit": "ccc2f600332fbb57513ca84a301abe67f8845496",
+  "flag_truth": {
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "flag_grep_count_core": 0,
+    "flag_grep_count_lib": 1,
+    "lib_md5": "0e3e5a8cba5f34d618877d01c96b2456",
+    "wheel_version": "0.32.3.dev20261224+ccc2f60"
+  },
+  "lane_branch": "candidate/r418-v-double-buffer",
+  "layout_line": "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0",
+  "output_gate": {
+    "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "output_stream_sha": "adc48af7fc0a03dc",
+    "passing_comparisons": 5,
+    "status": "PASS"
+  },
+  "paired": {
+    "flag_off_process_medians_ms": [
+      112.55819990765303,
+      112.77068697381765
+    ],
+    "flag_off_standard_error_all_reps_context_ms": 0.26564006840286897,
+    "flag_off_standard_error_between_processes_ms": 0.10624353308230639,
+    "mean_pair_saving_ms": 0.018331920728087425,
+    "pair1": {
+      "off_run": "run1-off",
+      "on_run": "run2-on",
+      "saving_ms": -0.1615156652405858
+    },
+    "pair2": {
+      "off_run": "run4-off",
+      "on_run": "run3-on",
+      "saving_ms": 0.19817950669676065
+    },
+    "three_times_flag_off_standard_error_ms": 0.31873059924691916
+  },
+  "read": "Mean pair saving is below 2 ms and below 3x the flag-off between-process standard error; pair 1 has an ON arm slower than its pair; no speed claim.",
+  "runs": {
+    "run1-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 116.42036098055542,
+      "mean_ms": 113.00248859915882,
+      "median_ms": 112.55819990765303,
+      "min_ms": 112.1863410808146,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "repetitions_at_or_above_250_ms": 0,
+      "sample_sd_ms": 1.25100358055626,
+      "steady_repetitions": 10
+    },
+    "run2-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 116.51443014852703,
+      "mean_ms": 113.08853644877672,
+      "median_ms": 112.71971557289362,
+      "min_ms": 112.30224091559649,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "repetitions_at_or_above_250_ms": 0,
+      "sample_sd_ms": 1.2411001613004704,
+      "steady_repetitions": 10
+    },
+    "run3-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 115.42885494418442,
+      "mean_ms": 112.88512765895575,
+      "median_ms": 112.57250746712089,
+      "min_ms": 112.42654616944492,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "repetitions_at_or_above_250_ms": 0,
+      "sample_sd_ms": 0.9031472944876683,
+      "steady_repetitions": 10
+    },
+    "run4-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 116.29104614257812,
+      "mean_ms": 113.03879730403423,
+      "median_ms": 112.77068697381765,
+      "min_ms": 112.17477987520397,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "repetitions_at_or_above_250_ms": 0,
+      "sample_sd_ms": 1.1889717415706005,
+      "steady_repetitions": 10
+    }
+  },
+  "session": {
+    "R418_OUTPUT_GATE_DONE_UTC": "2026-12-24T18:44:24Z",
+    "R418_OUTPUT_GATE_START_UTC": "2026-12-24T18:44:14Z",
+    "R418_SESSION_DONE_UTC": "2026-12-24T18:44:48Z",
+    "R418_SESSION_ELAPSED_S": "24",
+    "R418_SESSION_START_UTC": "2026-12-24T18:44:24Z"
+  },
+  "source_base": "2614117e101a6b4689c145fd4ba2f52808802af5",
+  "stalls": {
+    "fisher_exact_two_sided_probability": 1.0,
+    "flag_off_count": 0,
+    "flag_off_total": 20,
+    "flag_on_count": 0,
+    "flag_on_total": 20,
+    "threshold_ms": 250
+  },
+  "verdict": "BUILT_NEGATIVE_BARRIER_BOUND_WITH_ONE_PAIR_REGRESSION"
+}

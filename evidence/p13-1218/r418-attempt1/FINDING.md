@@ -1,0 +1,11 @@
+# R418 attempt 1 bank
+- Source base: 2614117e101a6b4689c145fd4ba2f52808802af5; flag commit: ccc2f600332fbb57513ca84a301abe67f8845496; lane branch: candidate/r418-v-double-buffer at ccc2f600332fbb57513ca84a301abe67f8845496 on GitHub and the bare mirror; operator PR head restored to 2614117e.
+- Fresh lane worktree: /srv/fleetwork/work/r418-v-double-buffer created 2026-12-24T18:37:25Z; fresh record worktree: /srv/fleetwork/work/r418-record created 2026-12-24T18:46:44Z.
+- Build: PASS in 178 s; wheel MD5 0e3e5a8cba5f34d618877d01c96b2456; installed libmlx.so flag-string grep count 1 for both arms.
+- Layout: [wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0
+- Output gate: PASS in 5 comparisons; logits SHA256 db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4; output stream SHA adc48af7fc0a03dc.
+- Session: 2026-12-24T18:44:24Z to 2026-12-24T18:44:48Z; four runs, two processes per arm, cold excluded, ten steady repetitions per run.
+- Paired medians: pair 1 saving -0.161516 ms (ON slower); pair 2 saving 0.198180 ms; mean pair saving 0.018332 ms.
+- Noise: flag-off between-process standard error 0.106244 ms; 3x ruler 0.318731 ms; the mean saving is below 2 ms and below that ruler.
+- Stalls: flag-off 0/20 and flag-on 0/20 repetitions at or above 250 ms; Fisher exact two-sided probability 1.0.
+- Verdict: BUILT_NEGATIVE_BARRIER_BOUND_WITH_ONE_PAIR_REGRESSION; no speed claim.

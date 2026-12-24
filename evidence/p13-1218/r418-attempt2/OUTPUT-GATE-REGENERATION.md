@@ -1,0 +1,2 @@
+# Output-gate regeneration
+The driver left OUTPUT-GATE.txt empty after the run; the empty raw file is preserved as OUTPUT-GATE-EMPTY.txt. OUTPUT-GATE.txt was regenerated from the saved per-run JSON with scripts/r418_compare.py and scripts/r418_compare_shipped.py. All 15 comparisons pass: shipped control versus flag-off and flag-on, flag-off versus flag-on, four within-pair comparisons, and eight shipped-control comparisons against the timed runs.
