@@ -81,6 +81,19 @@ if [ "${DRY:-0}" = "1" ]; then
     printf 'R279-DRY-DONE rc=%s\n' "$dry_rc"
     exit "$dry_rc"
 fi
+start_epoch=$(date +%s)
+elapsed_written=0
+SESSION=
+write_elapsed() {
+    if [ "${elapsed_written:-0}" = "1" ]; then return 0; fi
+    elapsed_written=1
+    if [ -n "${SESSION:-}" ]; then
+        printf 'R279-DONE iso=%s active_card_elapsed_s=%s run_rc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(( $(date +%s)-start_epoch ))" "${run_rc:-1}" | tee -a "$SESSION"
+    else
+        printf 'R279-DONE iso=%s active_card_elapsed_s=%s run_rc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(( $(date +%s)-start_epoch ))" "${run_rc:-1}"
+    fi
+}
+trap write_elapsed EXIT
 if [ -e "$OUT" ]; then printf 'R279-ABORT OUT already exists: %s\n' "$OUT"; exit 1; fi
 mkdir -p "$OUT"
 SESSION=$OUT/session.log
@@ -109,7 +122,7 @@ cleanup() {
     stop_server
     if [ "${LOCKED:-0}" = "1" ]; then flock -u 9; LOCKED=0; fi
 }
-trap cleanup EXIT
+trap 'write_elapsed; cleanup' EXIT
 snapshot() { PROVENANCE_PREFIX=R279 python3 "$HOST_DEVICE_PROBE" --holder "phase=$1" 2>&1 | tee -a "$SESSION"; }
 read_vram() {
     VRAM_TOTAL=$(cat /sys/class/drm/card0/device/mem_info_vram_total)
@@ -181,7 +194,6 @@ run_process() {
 }
 run_rc=0
 stopped=0
-start_epoch=$(date +%s)
 snapshot before
 if ! run_yardstick start; then run_rc=1; stopped=1; fi
 if [ "$stopped" -eq 0 ]; then
@@ -216,7 +228,7 @@ snapshot after_teardown
 post_wheel=$(md5sum "$SHIPPING_SO" | awk '{print $1}')
 if [ "$post_wheel" != "$EXPECTED_SO" ]; then run_rc=1; fi
 printf 'R279-POSTWHEEL path=%s md5=%s\n' "$SHIPPING_SO" "$post_wheel" | tee -a "$SESSION"
-printf 'R279-DONE iso=%s active_card_elapsed_s=%s run_rc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(( $(date +%s)-start_epoch ))" "$run_rc" | tee -a "$SESSION"
+write_elapsed
 python3 "$FINALIZE" "$OUT" "$run_rc" > "$OUT/finalize.log" 2>&1
 finalize_rc=$?
 if [ "$finalize_rc" -ne 0 ]; then run_rc=1; fi

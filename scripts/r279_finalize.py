@@ -9,6 +9,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from r284_gate import evaluate as evaluate_r284_gate
+
 EXPECTED_SO = "2c9dfd4e5611b5defd39e3d745d4c95d"
 EXPECTED_FROZEN = "827fc065c4d507d7549af16a45b98846"
 EXPECTED_SERVER = "3c1f5c632b780f3ec521526ed8a96f6b"
@@ -269,9 +271,11 @@ def main():
                     "medians_ms": values,
                     "spread_ms": spread,
                     "count": len(values),
-                    "read": "UNRESOLVED"
-                    if len(values) < 3 or (spread is not None and spread > 2.11)
-                    else "REPRODUCED",
+                    "read": (
+                        "UNRESOLVED"
+                        if len(values) < 3 or (spread is not None and spread > 2.11)
+                        else "REPRODUCED"
+                    ),
                 }
             )
     paired = {
@@ -355,9 +359,6 @@ def main():
         "raw_file_md5": raw_md5,
         "anchor_math": "not_computed",
     }
-    (out / "analysis.json").write_text(
-        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
-    )
     lines = [
         "# R279 answer-key-region board terminal",
         "",
@@ -390,6 +391,31 @@ def main():
     lines.append("HOLDER_SNAPSHOTS " + json.dumps(snapshots, sort_keys=True))
     lines.append(
         f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed."
+    )
+    terminal_text = "\n".join(lines) + "\n"
+    gate_failures = evaluate_r284_gate(analysis, terminal_text)
+    gate_read = "UNRESOLVED" if gate_failures else "PASS"
+    if gate_failures:
+        status = "UNRESOLVED"
+        lines = [
+            re.sub(r"median_ms=[^;]+", "median_ms=UNRESOLVED", line) for line in lines
+        ]
+        lines = [
+            re.sub(r"medians_ms=\[[^\]]*\]", "medians_ms=UNRESOLVED", line)
+            for line in lines
+        ]
+        gate_lines = [
+            "GATE read=UNRESOLVED " + json.dumps(failure, sort_keys=True)
+            for failure in gate_failures
+        ]
+        lines[3:3] = gate_lines
+    else:
+        lines.insert(3, "GATE read=PASS")
+    analysis["status"] = status
+    analysis["gate_read"] = gate_read
+    analysis["gate_failures"] = gate_failures
+    (out / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
     )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     start_match = re.search(r"R279-START .*?record_head=([0-9a-f]+)", session)
@@ -435,11 +461,16 @@ def main():
                 "paired_read": paired["read"],
                 "death_count": len(deaths),
                 "active_card_elapsed_s": elapsed,
+                "gate_read": gate_read,
             },
             sort_keys=True,
         )
     )
-    return 0 if status in {"COMPLETE", "COMPLETE_SESSION_SHIFT"} else 2
+    return (
+        0
+        if not gate_failures and status in {"COMPLETE", "COMPLETE_SESSION_SHIFT"}
+        else 2
+    )
 
 
 if __name__ == "__main__":
