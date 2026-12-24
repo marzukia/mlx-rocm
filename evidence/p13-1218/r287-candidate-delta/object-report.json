@@ -1,0 +1,127 @@
+{
+  "ancestry_pass": true,
+  "candidate_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "candidate_wheel_provenance": {
+    "candidate_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+    "matching_lines": 6,
+    "source": "evidence/p13-1218/r255-candidate-state/TERMINAL.md",
+    "source_sha256": "73e0cd0607156989b7bb65a77a38eb2ad5306cc1cc19f493d2461fd0a36aec77",
+    "status": "PASS",
+    "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+  },
+  "files": [
+    {
+      "candidate_blob": "427e33283a91aac8bc43b035f499e4b9d0206792",
+      "deletions": "0",
+      "insertions": "7",
+      "path": "evidence/p13-1218/r230-candidate-a/CANDIDATE-A-DESIGN.md",
+      "pr_blob": null,
+      "scope": "record_or_probe",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "2f18d312046a994a4f2a8dca7fd9cf688dfd1588",
+      "deletions": "0",
+      "insertions": "5",
+      "path": "evidence/p13-1218/r230-candidate-a/CORRECTION-1.md",
+      "pr_blob": null,
+      "scope": "record_or_probe",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "e8caadc05852ba10e5076a28fdb1187aef7146f8",
+      "deletions": "0",
+      "insertions": "11",
+      "path": "evidence/p13-1218/r230-candidate-a/ORDER.md",
+      "pr_blob": null,
+      "scope": "record_or_probe",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "87847c91e7ce0e11f6bd5ee444da51e1e6df5858",
+      "deletions": "0",
+      "insertions": "1",
+      "path": "evidence/p13-1218/r230-candidate-a/RULING-4341.md",
+      "pr_blob": null,
+      "scope": "record_or_probe",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "b948d70aa969a5b8b7652907cadae0987336dcf3",
+      "deletions": "0",
+      "insertions": "340",
+      "path": "evidence/p13-1218/r230-candidate-a/scripts/r230_driver.py",
+      "pr_blob": null,
+      "scope": "record_or_probe",
+      "status": "A"
+    },
+    {
+      "candidate_blob": "74beae460fa117ff863e8558b402dd1011ca8ed3",
+      "deletions": "2",
+      "insertions": "2",
+      "path": "evidence/p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md",
+      "pr_blob": "5ef06f1dc3041040e42bc180b1982a18c4502539",
+      "scope": "record_or_probe",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "487ad3d635202adce60ac6ae58c8a28bfb9be12c",
+      "deletions": "1",
+      "insertions": "1",
+      "path": "evidence/p13-1218/r87-attempt1/MANIFEST.md",
+      "pr_blob": "bf83da085ca97f9a63ff7d11e4dcfaded4948bbf",
+      "scope": "record_or_probe",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "653136fb71f40d1bb84c76dee5631de09c2aa9e3",
+      "deletions": "3",
+      "insertions": "16",
+      "path": "evidence/p13-1218/r87-attempt1/r70_probe.py",
+      "pr_blob": "2182ab978859d2864a2a1351330a705ae464d814",
+      "scope": "record_or_probe",
+      "status": "M"
+    },
+    {
+      "candidate_blob": "414bb2cc5c6597c299af38c2a16a666c2e01fcc6",
+      "deletions": "27",
+      "insertions": "42",
+      "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+      "pr_blob": "773f4eef0f27fcf9c6e5e063c16e897dd2e081a1",
+      "scope": "product",
+      "status": "M"
+    }
+  ],
+  "findings": [
+    "WHOLE_TREE_DELTA_INCLUDES_RECORD_OR_PROBE_PATHS",
+    "ANSWER_KEY_STREAM_MISMATCH:qwen35-4b",
+    "R279_RAW_REPO_HEAD_DIFFERS_FROM_CANDIDATE_HEAD"
+  ],
+  "pr_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "product_delta": {
+    "changed_paths": [
+      "mlx/backend/rocm/flash_attention_wmma.hip"
+    ],
+    "expected_deletions": "27",
+    "expected_insertions": "42",
+    "qmm_blob_match": true,
+    "scope": "product source paths only",
+    "status": "PASS"
+  },
+  "r279_raw_repo_heads": [
+    "39610a542d181971ae30643ca64691f7c7777d31"
+  ],
+  "record_or_probe_paths": [
+    "evidence/p13-1218/r230-candidate-a/CANDIDATE-A-DESIGN.md",
+    "evidence/p13-1218/r230-candidate-a/CORRECTION-1.md",
+    "evidence/p13-1218/r230-candidate-a/ORDER.md",
+    "evidence/p13-1218/r230-candidate-a/RULING-4341.md",
+    "evidence/p13-1218/r230-candidate-a/scripts/r230_driver.py",
+    "evidence/p13-1218/r87-attempt1/EVIDENCE-MANIFEST.md",
+    "evidence/p13-1218/r87-attempt1/MANIFEST.md",
+    "evidence/p13-1218/r87-attempt1/r70_probe.py"
+  ],
+  "status": "COMPLETE_WITH_FINDINGS",
+  "whole_tree_changed_path_count": 9,
+  "whole_tree_only_attention": false
+}
