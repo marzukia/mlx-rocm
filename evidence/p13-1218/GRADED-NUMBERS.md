@@ -24,6 +24,9 @@ Ordered by the operator 2026-12-24, 00:33Z, msgId 1585456381341868174, verbatim:
 
 Row 09's `yardstick_delta_ms=0.000` is zero **by construction**: that session's own reference phases (91.267 / 91.393 ms) are the pair every later session is compared against, so it cannot be offset from itself. It is not a claim of perfect stability; the noon session's within-process scatter was 11.69–19.22 ms and its own audit called the run UNRESOLVED.
 
+| ROW 10 | face=phi4-mini | state=PRESENT | region=answer-key-A | wall_ms=133.5311 | prompt_tokens=978 | anchor_key=phi-4-mini | pct_of_anchor=76.22 | verdict_vs_80=FAIL | session=r289-attempt1 | yardstick_delta_ms=0.716 | spread_ms=0.310 | wheel=637ff91e27b1ed966bec41335bd6e674 | pr_ships=YES | bank=evidence/p13-1218/r289-pr-wheel/attempt1/ |
+| ROW 11 | face=phi4-mini | state=REMOVED | region=answer-key-A | wall_ms=127.1291 | prompt_tokens=978 | anchor_key=phi-4-mini | pct_of_anchor=80.06 | verdict_vs_80=UNRESOLVED | session=r289-attempt1 | yardstick_delta_ms=0.498 | spread_ms=0.128 | wheel=637ff91e27b1ed966bec41335bd6e674 | pr_ships=YES | bank=evidence/p13-1218/r289-pr-wheel/attempt1/ |
+
 ## Superseded numbers (kept visible, never deleted, and not machine-graded)
 
 > SUPERSEDED-01 phi4-mini `wall_ms=128.9090` `pct_of_anchor=78.95` (SE 0.3180, wheel 2c9dfd4e, region A, state PRESENT) — bank `evidence/p13-1218/r251-pair-repeats/RESULT.md`, session 2026-12-23 11:34Z. This is the row the operator locked. It is superseded for grading, not deleted, and the reason is its own audit line, verbatim from that bank: **"Raw three-SE decision: FAIL. Final decision: UNRESOLVED. Within-arm range: 24.782846914604306 ms; scatter unresolved: true"** with **"controls in band: false"**. That session declined to decide; tonight's session decides with tighter internals (six processes agreeing to 0.696 ms) and a yardstick inside 1.1 ms of that same noon pair.
@@ -31,6 +34,12 @@ Row 09's `yardstick_delta_ms=0.000` is zero **by construction**: that session's 
 > SUPERSEDED-02 phi4-mini `wall_ms=134.6331 – 136.1432` `pct_of_anchor=74.76 – 75.60` (shipping build, region A, state PRESENT) — banks `r40m` / `r40r`, 2026-12-22, labelled there as churned / configured-state readings.
 
 > NOT-GRADED phi4-mini `wall_ms=132.5972` `pct=76.76` — that figure came from the heavier region (the driver that also times an enqueued next step plus a post-yield cache release) and was struck as a gate figure by RULING-4416; it stands only as a measurement of that other region.
+
+### What R289 settled about the pull request's own binary (session 2026-12-24 01:11Z-01:17Z, 83 s of card, 6 graded processes, 0 deaths, output digest `adc48af7…` identical in all six)
+
+- Row 10 is the pull request **exactly as it stands**: **133.5311 ms = 76.22 per cent — FAIL, 6.3079 ms short** of the 127.2232 ms line.
+- Row 11 is the pull request **plus the memory-clear deletion and nothing else**: 127.1291 ms = **80.06 per cent**, which is **0.0941 ms inside the line — 2.3 standard errors of its own three-process median, and one tenth of that state's measured cross-session wander (0.52 ms)**. The honest word is **UNRESOLVED at the line**, not pass; a pass would be a coin toss decided by the last digit.
+- The paired deletion step measured inside this session is **6.4020 ms** (round-matched 6.4611 ms), the third independent confirmation of a ~6.2-6.7 ms cost, on a third session and a second binary.
 
 ## The build term, so nobody mixes the two again
 
