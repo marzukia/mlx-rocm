@@ -686,6 +686,7 @@ void sdpa_flash_wmma(
   p.gqa_factor = H / k.shape(1);
   p.scale = scale;
   p.v_double_buffer = std::getenv("MLX_FA_V_DOUBLE_BUFFER") != nullptr;
+  std::fprintf(stderr, "[wmma-flag] MLX_FA_V_DOUBLE_BUFFER=%d\n", p.v_double_buffer);
   for (int i = 0; i < 3; i++) {
     p.Q_strides[i] = q.strides(i);
     p.K_strides[i] = k.strides(i);
