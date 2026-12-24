@@ -1,0 +1,431 @@
+{
+  "status": "R411_MEASUREMENT_COMPLETE",
+  "source": {
+    "record": "f8c9604b78d22a4b293bfa46b863d6ab99c98d59",
+    "wheel_so_md5": "30e465268d539206082cfb8a48d07702",
+    "source_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+    "job_form": "identity_run_gen_tokens_0",
+    "prompt_tokens": 978,
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
+  },
+  "session": {
+    "profiled_start_utc": "2026-12-24T12:18:29Z",
+    "profiled_done_utc": "2026-12-24T12:18:37Z",
+    "profiled_elapsed_s": 8,
+    "inflation_start_utc": "2026-12-24T12:19:50Z",
+    "inflation_done_utc": "2026-12-24T12:19:55Z",
+    "inflation_elapsed_s": 5,
+    "hard_stop_s": 300,
+    "steady_windows": 3
+  },
+  "method": "Median of the three non-cold windows in one profiled session; non-matrix wall is measured wall minus measured matrix class. Exact kernel rows are enumerated, not inferred from a remainder.",
+  "profiled": {
+    "wall_ms": 126.93961709737778,
+    "matrix_ms": 65.88916200000001,
+    "nonmatrix_wall_ms": 61.050455097377764,
+    "class_medians": {
+      "attention": {
+        "launches_per_pass": 64,
+        "median_ms": 24.423311999999996,
+        "mean_ms": 24.38931166666667,
+        "values_ms": [
+          24.423311999999996,
+          24.42915200000001,
+          24.31547100000001
+        ]
+      },
+      "other": {
+        "launches_per_pass": 576,
+        "median_ms": 16.995289000000007,
+        "mean_ms": 16.988157000000008,
+        "values_ms": [
+          16.995289000000007,
+          16.971890000000005,
+          16.99729200000001
+        ]
+      },
+      "matrix": {
+        "launches_per_pass": 125,
+        "median_ms": 65.88916200000001,
+        "mean_ms": 65.87914566666666,
+        "values_ms": [
+          65.64407999999999,
+          66.10419499999996,
+          65.88916200000001
+        ]
+      },
+      "weight_unpack_dequant": {
+        "launches_per_pass": 2,
+        "median_ms": 0.035199999999999995,
+        "mean_ms": 0.03524,
+        "values_ms": [
+          0.03544,
+          0.035199999999999995,
+          0.03508
+        ]
+      },
+      "copies_staging": {
+        "launches_per_pass": 486,
+        "median_ms": 6.763020999999997,
+        "mean_ms": 6.761688333333332,
+        "values_ms": [
+          6.776499999999996,
+          6.763020999999997,
+          6.745544000000002
+        ]
+      }
+    },
+    "partition_shares": {
+      "matrix": 0.5190590889324583,
+      "nonmatrix": 0.4809409110675417
+    }
+  },
+  "inflation_control": {
+    "unprofiled_wall_ms": 113.48087689839303,
+    "inflation_abs_ms": 13.458740198984742,
+    "inflation_factor": 1.1185991910428683,
+    "corrected_matrix_ms": 58.903280574136346,
+    "corrected_nonmatrix_ms": 54.577596324256696
+  },
+  "reference": {
+    "source": "evidence/p13-1218/r87-attempt1/kernel-table.json at f8c9604b78d22a4b293bfa46b863d6ab99c98d59",
+    "matrix_ms": 66.00690499999986,
+    "total_kernel_ms": 99.52084649999986,
+    "nonmatrix_ms": 33.5139415,
+    "banked_profiler_inflation_factor": 1.055
+  },
+  "calculations": {
+    "raw_nonmatrix_excess_ms": 27.536513597377763,
+    "own_inflation_corrected_excess_ms": 21.063654824256695,
+    "both_profiled_rows_corrected_excess_ms": 22.810827129943895,
+    "alternative_unprofiled_wall_basis_excess_ms": 14.07777339839302,
+    "threshold_ms": 10.65,
+    "all_bases_above_threshold": true
+  },
+  "finding": "READ_A_TARGET_NON_MATRIX",
+  "largest_nonmatrix_member": {
+    "class": "attention",
+    "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+    "launches_per_pass": 31,
+    "profiled_median_ms": 23.779268999999996,
+    "own_corrected_median_ms": 21.258078130586362,
+    "share_of_profiled_wall": 0.18732740450728214,
+    "values_ms": [
+      23.779268999999996,
+      23.786992,
+      23.681471
+    ]
+  },
+  "nonmatrix_members": [
+    {
+      "class": "attention",
+      "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)",
+      "launches_per_pass": 31,
+      "profiled_median_ms": 23.779268999999996,
+      "own_corrected_median_ms": 21.258078130586362,
+      "share_of_profiled_wall": 0.18732740450728214,
+      "values_ms": [
+        23.779268999999996,
+        23.786992,
+        23.681471
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::qmv_wide_kernel<hip_bfloat16, hip_bfloat16, 64, 8>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int, bool)",
+      "launches_per_pass": 128,
+      "profiled_median_ms": 6.601539000000001,
+      "own_corrected_median_ms": 5.901612528295677,
+      "share_of_profiled_wall": 0.052005348298284494,
+      "values_ms": [
+        6.574057000000001,
+        6.601539000000001,
+        6.625306999999998
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launches_per_pass": 94,
+      "profiled_median_ms": 4.137258999999999,
+      "own_corrected_median_ms": 3.698607180417178,
+      "share_of_profiled_wall": 0.03259233874028649,
+      "values_ms": [
+        4.143292000000002,
+        4.137258999999999,
+        4.132695
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 3.847492,
+      "own_corrected_median_ms": 3.439562651938796,
+      "share_of_profiled_wall": 0.030309623488532476,
+      "values_ms": [
+        3.853011,
+        3.847492,
+        3.847092
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+      "launches_per_pass": 31,
+      "profiled_median_ms": 2.4201259999999998,
+      "own_corrected_median_ms": 2.1635327643529942,
+      "share_of_profiled_wall": 0.01906517488660357,
+      "values_ms": [
+        2.4332070000000003,
+        2.4201259999999998,
+        2.416206
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+      "launches_per_pass": 128,
+      "profiled_median_ms": 1.8150479999999998,
+      "own_corrected_median_ms": 1.6226080034152657,
+      "share_of_profiled_wall": 0.014298514849053328,
+      "values_ms": [
+        1.8170050000000009,
+        1.8150479999999998,
+        1.8121639999999997
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 126,
+      "profiled_median_ms": 1.4216819999999994,
+      "own_corrected_median_ms": 1.2709485322214185,
+      "share_of_profiled_wall": 0.011199671406834324,
+      "values_ms": [
+        1.4502849999999992,
+        1.4156429999999998,
+        1.4216819999999994
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+      "launches_per_pass": 128,
+      "profiled_median_ms": 1.3413250000000005,
+      "own_corrected_median_ms": 1.1991113624438485,
+      "share_of_profiled_wall": 0.010566638143953474,
+      "values_ms": [
+        1.3413250000000005,
+        1.3521999999999996,
+        1.3327260000000005
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+      "launches_per_pass": 127,
+      "profiled_median_ms": 0.8608410000000003,
+      "own_corrected_median_ms": 0.7695705547555775,
+      "share_of_profiled_wall": 0.006781499894864445,
+      "values_ms": [
+        0.8658029999999999,
+        0.8596810000000001,
+        0.8608410000000003
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+      "launches_per_pass": 127,
+      "profiled_median_ms": 0.711244,
+      "own_corrected_median_ms": 0.6358345381395353,
+      "share_of_profiled_wall": 0.005603010441211519,
+      "values_ms": [
+        0.711244,
+        0.7079610000000006,
+        0.71772
+      ]
+    },
+    {
+      "class": "attention",
+      "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+      "launches_per_pass": 32,
+      "profiled_median_ms": 0.51316,
+      "own_corrected_median_ms": 0.45875234320666874,
+      "share_of_profiled_wall": 0.004042551976553901,
+      "values_ms": [
+        0.5147619999999999,
+        0.51316,
+        0.50496
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 64,
+      "profiled_median_ms": 0.26316099999999987,
+      "own_corrected_median_ms": 0.23525942277381345,
+      "share_of_profiled_wall": 0.00207311953523638,
+      "values_ms": [
+        0.2727199999999999,
+        0.26116000000000006,
+        0.26316099999999987
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 32,
+      "profiled_median_ms": 0.14615999999999998,
+      "own_corrected_median_ms": 0.13066342365555908,
+      "share_of_profiled_wall": 0.0011514135881462277,
+      "values_ms": [
+        0.14544,
+        0.15332099999999999,
+        0.14615999999999998
+      ]
+    },
+    {
+      "class": "attention",
+      "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 0.12904,
+      "own_corrected_median_ms": 0.11535856724489153,
+      "share_of_profiled_wall": 0.0010165463150957118,
+      "values_ms": [
+        0.129281,
+        0.129,
+        0.12904
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+      "launches_per_pass": 64,
+      "profiled_median_ms": 0.11572100000000002,
+      "own_corrected_median_ms": 0.10345171078848493,
+      "share_of_profiled_wall": 0.00091162241265647,
+      "values_ms": [
+        0.11556000000000002,
+        0.11572100000000002,
+        0.11836
+      ]
+    },
+    {
+      "class": "weight_unpack_dequant",
+      "kernel_name": "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)",
+      "launches_per_pass": 2,
+      "profiled_median_ms": 0.035199999999999995,
+      "own_corrected_median_ms": 0.03146792906866229,
+      "share_of_profiled_wall": 0.0002772971969262946,
+      "values_ms": [
+        0.03544,
+        0.035199999999999995,
+        0.03508
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+      "launches_per_pass": 4,
+      "profiled_median_ms": 0.013601,
+      "own_corrected_median_ms": 0.012158957479058973,
+      "share_of_profiled_wall": 0.00010714543111916288,
+      "values_ms": [
+        0.014,
+        0.013000000000000001,
+        0.013601
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "__amd_rocclr_copyBuffer",
+      "launches_per_pass": 2,
+      "profiled_median_ms": 0.013319999999999999,
+      "own_corrected_median_ms": 0.011907750431664253,
+      "share_of_profiled_wall": 0.00010493178020051829,
+      "values_ms": [
+        0.01324,
+        0.013319999999999999,
+        0.01344
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+      "launches_per_pass": 2,
+      "profiled_median_ms": 0.00912,
+      "own_corrected_median_ms": 0.008153054349607957,
+      "share_of_profiled_wall": 7.184518283999452e-05,
+      "values_ms": [
+        0.009000000000000001,
+        0.00912,
+        0.009160000000000001
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 0.00568,
+      "own_corrected_median_ms": 0.0050777794633523245,
+      "share_of_profiled_wall": 4.4745684049470265e-05,
+      "values_ms": [
+        0.00564,
+        0.00568,
+        0.005721
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 0.00336,
+      "own_corrected_median_ms": 0.003003756865645037,
+      "share_of_profiled_wall": 2.6469277888419033e-05,
+      "values_ms": [
+        0.00356,
+        0.00328,
+        0.00336
+      ]
+    },
+    {
+      "class": "other",
+      "kernel_name": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 0.00184,
+      "own_corrected_median_ms": 0.0016449144740437107,
+      "share_of_profiled_wall": 1.4495080748419947e-05,
+      "values_ms": [
+        0.00184,
+        0.0018,
+        0.00188
+      ]
+    },
+    {
+      "class": "copies_staging",
+      "kernel_name": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+      "launches_per_pass": 1,
+      "profiled_median_ms": 0.00156,
+      "own_corrected_median_ms": 0.0013946014019066242,
+      "share_of_profiled_wall": 1.2289307591051693e-05,
+      "values_ms": [
+        0.00156,
+        0.00156,
+        0.00156
+      ]
+    }
+  ],
+  "candidate_price": {
+    "status": "UNPRICED_NO_VALID_CURRENT_PAIR",
+    "current_pair": null,
+    "build": "NOT_RUN",
+    "context_only": {
+      "source": "evidence/p13-1218/r40i-c9-restore/combined-terminal.md",
+      "pair": "R159 restored-flag versus pr-noflag",
+      "measured_difference_ms": 14.52836988028139,
+      "status": "VOID_OUTPUT_DEFECT_CROSS_VEHICLE"
+    }
+  }
+}
