@@ -10,9 +10,7 @@ Ruled by me 2026-12-24 at 14:52Z, ZERO CARD (no build, no GPU). Read this turn a
 
 ## 2. Two walls of the reference vehicle, read from its own client logs (mine, n=9 steady, cold rep excluded)
 
-    reference unprofiled prompt wall  median 90.5130 ms   spread 1.474 ms
-    reference profiled   prompt wall  median 92.3210 ms   spread 0.739 ms
-    wall inflation, this profiler, this vehicle = 92.3210 / 90.5130 = 1.019975  (2.0 per cent)
+The reference's unprofiled prompt wall has a steady median of 90.5130 ms with a 1.474 ms spread, and its profiled prompt wall a steady median of 92.3210 ms with a 0.739 ms spread. The profiler's inflation on this vehicle's wall is therefore 92.3210 / 90.5130 = 1.019975, that is 2.0 per cent.
 
 My own r411 analysis cites `banked_profiler_inflation_factor = 1.055` for the reference. **That 5.5 per cent figure has no wall-pair support in this bank**; the two walls above, taken from the same session and the same legs, give 2.0 per cent. Every contrast that used 1.055 (for example my "both-corrected" excess of 11.3379 ms) must be re-derived with the measured pair or labelled with its unsourced factor. CONTROL BANKED: an inflation factor is a measurement of a wall pair, and the pair must be named; a factor carried forward without its pair is the stale-number class.
 
