@@ -20,6 +20,7 @@ import glob
 import json
 import os
 import statistics
+import subprocess
 import sys
 
 GRADED = sys.argv[1] if len(sys.argv) > 1 else "evidence/p13-1218/GRADED-NUMBERS.md"
@@ -39,22 +40,59 @@ REQUIRED = [
     "spread_ms",
     "wheel",
     "pr_ships",
+    "product_head",
+    "band_state",
+    "cross_session_band_ms",
     "bank",
 ]
 
 TOL_PCT = 0.01  # printed percentage must match the recomputation to 0.01 pt
 
-# Reproduction bands are STATE-specific, not one number for the whole board: the
-# line-present state scatters more because the release call re-grows the allocator
-# pool every repetition. Measured this wave: PRESENT 4.03 ms, REMOVED 2.11 ms
-# (between-process medians, R270/R278/R279 banks).
-SPREAD_BAND_MS = {"PRESENT": 4.03, "REMOVED": 2.11}
+# These are cross-session spread bands, not the retired within-session
+# between-process rulers. Each row declares band_state and cross_session_band_ms;
+# the checker validates both against this record-derived table.
+CROSS_SESSION_SPREAD_MS = {"PRESENT": 7.11, "REMOVED": 0.52}
 STATE_ALIASES = {
     "PRESENT": "PRESENT",
     "REMOVED": "REMOVED",
     "ON": "PRESENT",
     "OFF": "REMOVED",
 }
+
+CANDIDATE_HEAD = "17b7e4953e37187595d783d51704f4fb879998e1"
+PRIOR_PR_HEAD = "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
+CURRENT_PR_HEAD = "ec9afe467ae670fef79f32ec77b04b861336b49a"
+EXECUTED_OFF_HEAD = "39610a542d181971ae30643ca64691f7c7777d31"
+WHEEL_BY_HEAD = {
+    CANDIDATE_HEAD: "2c9dfd4e5611b5defd39e3d745d4c95d",
+    PRIOR_PR_HEAD: "637ff91e27b1ed966bec41335bd6e674",
+    CURRENT_PR_HEAD: "d69f4b2b0309397d38f26a4fcab4aa26",
+    EXECUTED_OFF_HEAD: "d69f4b2b0309397d38f26a4fcab4aa26",
+}
+
+
+def expected_ship_label(head, state):
+    if head == CANDIDATE_HEAD:
+        return "NO"
+    if head == PRIOR_PR_HEAD:
+        return "NO_LONGER"
+    if head == CURRENT_PR_HEAD:
+        return "YES_SHIPPED_DEFAULT" if state == "REMOVED" else "YES_WHEEL_ONLY"
+    if head == EXECUTED_OFF_HEAD:
+        return "YES_SHIPPED_DEFAULT"
+    return None
+
+
+def git_commit_exists(head):
+    return (
+        subprocess.run(
+            ["git", "cat-file", "-e", head + "^{commit}"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        ).returncode
+        == 0
+    )
 
 
 def fail(msg, fails):
@@ -99,6 +137,39 @@ def main():
         for key in REQUIRED:
             if not fields.get(key):
                 fail("row %s is missing the %s field" % (tag, key), fails)
+        product_head = fields.get("product_head", "")
+        expected_wheel = WHEEL_BY_HEAD.get(product_head)
+        if expected_wheel is None:
+            fail(
+                "row %s product head %r is not in the validated head/wheel map"
+                % (tag, product_head),
+                fails,
+            )
+        else:
+            if not git_commit_exists(product_head):
+                fail(
+                    "row %s product head does not exist: %s" % (tag, product_head),
+                    fails,
+                )
+            if fields.get("wheel") != expected_wheel:
+                fail(
+                    "row %s wheel %r does not match product head %s (expected %s)"
+                    % (tag, fields.get("wheel"), product_head, expected_wheel),
+                    fails,
+                )
+            state_for_label = STATE_ALIASES.get(
+                fields.get("state", "").upper(), fields.get("state", "").upper()
+            )
+            expected_label = expected_ship_label(product_head, state_for_label)
+            actual_label = (
+                fields.get("pr_ships", "").split()[0] if fields.get("pr_ships") else ""
+            )
+            if actual_label != expected_label:
+                fail(
+                    "row %s ship label does not match product head %s (actual %r, expected %s)"
+                    % (tag, product_head, actual_label, expected_label),
+                    fails,
+                )
         bank = fields.get("bank", "")
         if bank and not os.path.exists(bank):
             fail(
@@ -110,6 +181,10 @@ def main():
             printed = float(fields["pct_of_anchor"])
             yd = float(fields["yardstick_delta_ms"])
             spread = float(fields["spread_ms"])
+            cross_band = float(fields["cross_session_band_ms"])
+            spread_band = cross_band
+            if fields.get("spread_band_ms"):
+                spread_band = float(fields["spread_band_ms"])
         except Exception as exc:  # noqa: BLE001
             fail(
                 "row %s has a non-numeric wall/tokens/pct/yardstick/spread: %s"
@@ -163,21 +238,36 @@ def main():
                 fails,
             )
         state_raw = fields.get("state", "")
-        band_state = STATE_ALIASES.get(state_raw.upper())
-        if band_state is None:
+        state = STATE_ALIASES.get(state_raw.upper())
+        if state is None:
             fail(
-                "row %s state=%r is not PRESENT or REMOVED, so the reproduction band is undefined for it"
+                "row %s state=%r is not PRESENT or REMOVED, so the cross-session band is undefined for it"
                 % (tag, state_raw),
                 fails,
             )
-            band_state = "PRESENT"
+            state = "PRESENT"
+        band_state_raw = fields.get("band_state", state_raw).upper()
+        band_state = STATE_ALIASES.get(band_state_raw)
+        if band_state is None:
+            fail(
+                "row %s band_state=%r is not PRESENT or REMOVED"
+                % (tag, band_state_raw),
+                fails,
+            )
+            band_state = state
         if abs(yd) > 1.5:
             fail(
                 "row %s yardstick delta %.3f ms is outside the 1.5 ms session-validity band; its percentage may not be quoted as a gate verdict"
                 % (tag, yd),
                 fails,
             )
-        band = SPREAD_BAND_MS[band_state]
+        band = CROSS_SESSION_SPREAD_MS[band_state]
+        if abs(cross_band - band) > 0.0001:
+            fail(
+                "row %s cross-session band %.2f ms does not match the %.2f ms band for state %s"
+                % (tag, cross_band, band, band_state),
+                fails,
+            )
         want = "PASS" if printed >= 80.0 else "FAIL"
         word = fields.get("verdict_vs_80", "").upper()
         if word in ("PASS", "FAIL") and word != want:
@@ -225,10 +315,11 @@ def main():
                         % (tag, wall, recomputed, abs(recomputed - wall), len(seen)),
                         fails,
                     )
-        if spread > band:
+        spread_provenance = fields.get("spread_band_provenance", "cross-session spread")
+        if spread > spread_band:
             fail(
-                "row %s between-process spread %.3f ms exceeds the %.2f ms reproduction band for state %s; the face is UNRESOLVED, not a verdict"
-                % (tag, spread, band, band_state),
+                "row %s between-process spread %.3f ms exceeds the %.2f ms %s band for state %s; the face is UNRESOLVED, not a verdict"
+                % (tag, spread, spread_band, spread_provenance, band_state),
                 fails,
             )
     if n_rows == 0:

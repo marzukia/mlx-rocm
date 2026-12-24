@@ -197,7 +197,7 @@ def main():
     aggregate = median(process_medians)
     reproduction_delta = aggregate - 115.7883 if aggregate is not None else None
     reproduction_band = (
-        reproduction_delta is not None and abs(reproduction_delta) <= 2.11
+        reproduction_delta is not None and abs(reproduction_delta) <= 0.52
     )
     digest_ok = all(row["gen8_sha"] == EXPECTED_GEN8 for row in rows.values())
     elapsed = done.get("active_card_elapsed_s")
@@ -235,7 +235,8 @@ def main():
         "aggregate_median_ms": aggregate,
         "candidate_reference_ms": 115.7883,
         "reproduction_delta_ms": reproduction_delta,
-        "reproduction_band_ms": 2.11,
+        "reproduction_band_ms": 0.52,
+        "reproduction_band_provenance": "cross-session REMOVED state wander; 2.11 ms is within-session between-process spread",
         "yardstick": {
             "start": start_yardstick,
             "end": end_yardstick,
@@ -259,7 +260,7 @@ def main():
         "",
         f"STATUS={status}; REPRODUCTION={analysis['fixed_reads']['reproduction']}; WHEEL_IDENTITY={analysis['fixed_reads']['wheel_identity']}; WALL_COLUMN={analysis['fixed_reads']['wall_column']}.",
         f"SESSION active_card_elapsed_s={elapsed} run_rc={run_rc}; DEATHS={len(deaths)}; COUNTER_FAILURES={counter_failures}.",
-        f"MEASUREMENT aggregate_median_ms={aggregate}; candidate_reference_ms=115.7883; reproduction_delta_ms={reproduction_delta}; band_ms=2.11.",
+        f"MEASUREMENT aggregate_median_ms={aggregate}; candidate_reference_ms=115.7883; reproduction_delta_ms={reproduction_delta}; cross_session_band_ms=0.52; within_session_spread_band_ms=2.11.",
         f"YARDSTICK start_median_ms={start_yardstick['median_ms']}; end_median_ms={end_yardstick['median_ms']}; start_offset_ms={start_offset}; end_offset_ms={end_offset}.",
     ]
     for pid, row in rows.items():
@@ -300,21 +301,35 @@ def main():
     (out / "provenance.json").write_text(
         json.dumps(provenance, indent=2, sort_keys=True) + "\n"
     )
-    files = sorted(
+    manifest_files = sorted(
         path
         for path in out.rglob("*")
         if path.is_file()
         and path.name
         not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
     )
-    (out / "MD5SUMS").write_text(
-        "".join(f"{md5(path)}  {path.relative_to(out).as_posix()}\n" for path in files)
-    )
-    (out / "FILE-COUNT.txt").write_text(f"{len(files)}\n")
     (out / "MANIFEST.md").write_text(
         "# R294 leg 2 bank\n\nRaw process and build records are preserved. Driver, launcher, and build copies carry MD5 records.\n\n"
-        + "\n".join(f"- {path.relative_to(out).as_posix()}" for path in files)
+        + "\n".join(f"- {path.relative_to(out).as_posix()}" for path in manifest_files)
         + "\n"
+    )
+    checksum_files = sorted(
+        path
+        for path in out.rglob("*")
+        if path.is_file()
+        and path.name not in {"MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
+    )
+    (out / "MD5SUMS").write_text(
+        "".join(
+            f"{md5(path)}  {path.relative_to(out).as_posix()}\n"
+            for path in checksum_files
+        )
+    )
+    (out / "FILE-COUNT.txt").write_text(
+        f"tracked_files={len(checksum_files) + 3}\n"
+        f"md5_verified_files={len(checksum_files)}\n"
+        f"manifest_listed_files={len(manifest_files)}\n"
+        "excluded_files=MD5SUMS,FILE-COUNT.txt,finalize.log\n"
     )
     print(
         json.dumps(

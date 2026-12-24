@@ -53,7 +53,7 @@ CASES = [
         "spread_over_band",
         "03",
         {"spread_ms": "9.999"},
-        "exceeds the 4.03 ms reproduction band",
+        "exceeds the 7.11 ms cross-session spread band",
     ),
     (
         "yardstick_drift",
@@ -88,6 +88,30 @@ CASES = [
         "bank path that does not exist",
     ),
     ("state_unknown", "08", {"state": "SOMETIMES"}, "is not PRESENT or REMOVED"),
+    (
+        "product_head_removed",
+        "02",
+        {"product_head": None},
+        "missing the product_head field",
+    ),
+    (
+        "wheel_head_mismatch",
+        "02",
+        {"wheel": "d69f4b2b0309397d38f26a4fcab4aa26"},
+        "does not match product head",
+    ),
+    (
+        "ship_label_mismatch",
+        "02",
+        {"pr_ships": "YES_WHEEL_ONLY"},
+        "ship label does not match product head",
+    ),
+    (
+        "cross_session_band_wrong",
+        "13",
+        {"cross_session_band_ms": "2.11"},
+        "cross-session band 2.11 ms does not match",
+    ),
 ]
 
 

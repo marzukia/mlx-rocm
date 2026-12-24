@@ -9,7 +9,7 @@ The pull request as it stands measures `133.5311` ms = **76.22 per cent, FAIL** 
 1. The attention change: `mlx/backend/rocm/flash_attention_wmma.hip` exactly as at candidate head `17b7e495` (42 in, 27 out).
 2. The memory-line default: `scripts/p7_overlay.py` exactly as at `66e0cbba` (default OFF = the line removed).
 
-**Acceptance test, printed not asserted:** `git diff --numstat <new head> 17b7e495 -- mlx/ python/ scripts/` must print **exactly one line — `scripts/p7_overlay.py` — and nothing at all under `mlx/` or `python/`** (that is the proof the product content is the proven candidate content, plus the committed memory-line default and nothing else). Also print: the new pull-request head sha; the overlay file's digest; the `black` (26.1.0) and `isort` verdict lines **at that head from a clean worktree**, quoting the tool's own output and the commit; the identifier scan as **counts only**; the line-wrap verdict on the pull-request body.
+**Acceptance test, printed not asserted:** `git diff --numstat <new head> 17b7e495 -- mlx/ python/ scripts/` must print **exactly one line — `scripts/p7_overlay.py` — and nothing at all under `mlx/` or `python/`** (that is the proof the product content is content-identical to the proven candidate content, plus the committed memory-line default and nothing else. The candidate commit is not an ancestor of the pull-request head: the lineage is content-identical and re-authored, not "the pull request contains the candidate commit"). Also print: the new pull-request head sha; the overlay file's digest; the `black` (26.1.0) and `isort` verdict lines **at that head from a clean worktree**, quoting the tool's own output and the commit; the identifier scan as **counts only**; the line-wrap verdict on the pull-request body.
 
 **Pull-request body:** the graded numbers with their build labels (the pull-request wheel's rows and the candidate rows side by side, never blended), the deletion's paired cost and its now-located mechanism (one sentence, no pattern list), and **qwen35-4b listed as an open named defect** with its acceptance test. **Do not write "ready", "merge-ready" or "green" anywhere** — the operator's rule is that he gets a verdict against his floor or nothing, and the pull request's own floor question is settled only after leg 2.
 
@@ -19,8 +19,8 @@ Three processes of the graded face (`phi4-mini`, region A, 978 tokens, cold excl
 
 Reads, fixed now:
 
-- **Within 2.11 ms of `115.7883` ms** → the pull request's own binary reproduces the candidate number; I publish `115.7883`-class as the pull request's figure, **87.90 per cent PASS** against the 127.2232 ms line, margin +11.43 ms, and the state's reproduction band is stated beside it.
-- **Outside 2.11 ms** → both figures print with their own sessions, wheels and spreads; nothing is averaged, and the pull request's number is the new one.
+- **Within the state's 0.52 ms cross-session band of `115.7883` ms** → the pull request's own binary reproduces the candidate number; I publish `115.7883`-class as the pull request's figure, **87.90 per cent PASS** against the 127.2232 ms line, margin +11.43 ms, and the state's reproduction band is stated beside it. The old `2.11 ms` value is retained only as the within-session between-process spread band, not as this cross-session test.
+- **Outside the state's 0.52 ms cross-session band** → both figures print with their own sessions, wheels and spreads; nothing is averaged, and the pull request's number is the new one.
 - **Eight-token digest not `adc48af7…`** → the build is not the build I think it is: VOID, name the wheel md5 that ran, re-run once.
 - A yardstick more than 1.5 ms from the noon pair (91.267 / 91.393 ms) invalidates the wall column; say so rather than quoting it.
 

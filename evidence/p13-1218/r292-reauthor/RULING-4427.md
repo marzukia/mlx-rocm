@@ -23,7 +23,7 @@ So the reused-Q-chunk lever is not "already ported and additive"; it is **inert 
 
 ## 3. What changes in the pool, stated narrowly
 
-- **The candidate pool for future builds drops from two rows to one**: `R166` at 1.75 ms is the only remaining measured, output-preserving, absent-from-shipping-source win. `R168` (6.32 ms) is struck from that pool by this code proof, and the strike is a built negative, not a "not yet tried".
+- **The candidate pool for future builds drops from two rows to zero**: `R166` at 1.75 ms is **proved not applicable at this head** by the kill-test accepted in RULING-4432. `R168` (6.32 ms) is struck from that pool by this code proof, and the strike is **proved not applicable at this head**, not a built negative and not a "not yet tried".
 - **The attention family is NOT closed**: nine members remain unbuilt (my own count from the lineage map), and this ruling kills one member's *portability*, not the family.
 - The three larger gains (17.18 / 15.51 / 11.92 ms) still move the answers and stay in his lane only as a consequence of a future accuracy decision — I am not putting an ask to him for them, per RULING-4425.
 
