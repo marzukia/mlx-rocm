@@ -47,6 +47,23 @@ def median(values):
     return statistics.median(values) if values else None
 
 
+def preserve_finalizer_attempt(out):
+    backup = out / "finalizer-attempt1"
+    if backup.exists():
+        return
+    backup.mkdir()
+    for name in (
+        "analysis.json",
+        "terminal.md",
+        "provenance.json",
+        "MANIFEST.md",
+        "MD5SUMS",
+    ):
+        source = out / name
+        if source.exists():
+            source.rename(backup / name)
+
+
 def parse_session(session):
     rc_by_pid = {}
     env_by_pid = {}
@@ -97,6 +114,7 @@ def main():
         raise SystemExit("usage: r291_finalize.py OUT RUN_RC")
     out = Path(sys.argv[1])
     run_rc = int(sys.argv[2])
+    preserve_finalizer_attempt(out)
     session_path = out / "session.log"
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
     rc_by_pid, env_by_pid, parse_errors, start, done = parse_session(session)
@@ -310,21 +328,34 @@ def main():
     (out / "provenance.json").write_text(
         json.dumps(provenance, indent=2, sort_keys=True) + "\n"
     )
-    files = sorted(
+    manifest_files = sorted(
         path
         for path in out.rglob("*")
         if path.is_file()
-        and path.name
-        not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
+        and path.relative_to(out).as_posix()
+        not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt"}
+    )
+    (out / "MANIFEST.md").write_text(
+        "# R291 two-wheel answer attribution bank\n\nRaw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records. Finalizer artifacts are in finalizer-attempt1/.\n\n"
+        + "\n".join(f"- {path.relative_to(out).as_posix()}" for path in manifest_files)
+        + "\n"
+    )
+    checksum_files = sorted(
+        path
+        for path in out.rglob("*")
+        if path.is_file()
+        and path.relative_to(out).as_posix()
+        not in {"MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
     )
     (out / "MD5SUMS").write_text(
-        "".join(f"{md5(path)}  {path.relative_to(out).as_posix()}\n" for path in files)
+        "".join(
+            f"{md5(path)}  {path.relative_to(out).as_posix()}\n"
+            for path in checksum_files
+        )
     )
-    (out / "FILE-COUNT.txt").write_text(f"{len(files)}\n")
-    (out / "MANIFEST.md").write_text(
-        "# R291 two-wheel answer attribution bank\n\nRaw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records.\n\n"
-        + "\n".join(f"- {path.relative_to(out).as_posix()}" for path in files)
-        + "\n"
+    tracked_files = len(checksum_files) + 3
+    (out / "FILE-COUNT.txt").write_text(
+        f"tracked_files={tracked_files}\nmd5_verified_files={len(checksum_files)}\nmanifest_listed_files={len(manifest_files)}\nexcluded_files=MD5SUMS,FILE-COUNT.txt,finalize.log\n"
     )
     print(
         json.dumps(

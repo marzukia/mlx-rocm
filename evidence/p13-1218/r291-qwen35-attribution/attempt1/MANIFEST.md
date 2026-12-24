@@ -1,10 +1,7 @@
 # R291 two-wheel answer attribution bank
 
-Raw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records.
+Raw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records. Finalizer artifacts are in finalizer-attempt1/.
 
-- MANIFEST.md-finalizer-attempt1md
-- MD5SUMS-finalizer-attempt1MD5SUMS
-- analysis-finalizer-attempt1json
 - analysis.json
 - cand_phi_1/phi4-mini-ON.json
 - cand_phi_1/process.log
@@ -20,11 +17,17 @@ Raw process attempts are preserved in this bank. Driver and launcher copies are 
 - cand_q_3.json
 - driver/r279_wrapper.py
 - driver/r279_yardstick.py
-- driver/r291_finalize-attempt1.py
 - driver/r291_finalize.py
 - driver/r291_observer.py
 - driver/r291_run.sh
-- finalize.log-finalizer-attempt1log
+- finalize.log
+- finalizer-attempt1/MANIFEST.md
+- finalizer-attempt1/MD5SUMS
+- finalizer-attempt1/analysis.json
+- finalizer-attempt1/finalize.log
+- finalizer-attempt1/provenance.json
+- finalizer-attempt1/r291_finalize.py
+- finalizer-attempt1/terminal.md
 - pr_phi_1/phi4-mini-ON.json
 - pr_phi_1/process.log
 - pr_phi_1.json
@@ -37,11 +40,9 @@ Raw process attempts are preserved in this bank. Driver and launcher copies are 
 - pr_q_3/process.log
 - pr_q_3/qwen35-4b-ON.json
 - pr_q_3.json
-- provenance-finalizer-attempt1json
 - provenance.json
 - session.log
 - terminal.md
-- terminal.md-finalizer-attempt1md
 - yardstick_end/client.log
 - yardstick_end/result.json
 - yardstick_end/server.log
