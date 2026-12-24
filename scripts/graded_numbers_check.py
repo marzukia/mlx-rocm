@@ -16,6 +16,7 @@ Exit codes are read from this script itself, never from a pipe:
 Usage: python3 scripts/graded_numbers_check.py [path/to/GRADED-NUMBERS.md]
 """
 
+import csv
 import glob
 import json
 import os
@@ -41,6 +42,7 @@ REQUIRED = [
     "wheel",
     "pr_ships",
     "product_head",
+    "build_record",
     "band_state",
     "cross_session_band_ms",
     "bank",
@@ -62,13 +64,6 @@ STATE_ALIASES = {
 CANDIDATE_HEAD = "17b7e4953e37187595d783d51704f4fb879998e1"
 PRIOR_PR_HEAD = "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
 CURRENT_PR_HEAD = "ec9afe467ae670fef79f32ec77b04b861336b49a"
-EXECUTED_OFF_HEAD = "39610a542d181971ae30643ca64691f7c7777d31"
-WHEEL_BY_HEAD = {
-    CANDIDATE_HEAD: "2c9dfd4e5611b5defd39e3d745d4c95d",
-    PRIOR_PR_HEAD: "637ff91e27b1ed966bec41335bd6e674",
-    CURRENT_PR_HEAD: "d69f4b2b0309397d38f26a4fcab4aa26",
-    EXECUTED_OFF_HEAD: "d69f4b2b0309397d38f26a4fcab4aa26",
-}
 
 
 def expected_ship_label(head, state):
@@ -78,8 +73,6 @@ def expected_ship_label(head, state):
         return "NO_LONGER"
     if head == CURRENT_PR_HEAD:
         return "YES_SHIPPED_DEFAULT" if state == "REMOVED" else "YES_WHEEL_ONLY"
-    if head == EXECUTED_OFF_HEAD:
-        return "YES_SHIPPED_DEFAULT"
     return None
 
 
@@ -100,15 +93,99 @@ def fail(msg, fails):
     print("FAIL " + msg)
 
 
+def read_build_record(path):
+    """Return source-head/wheel pairs from a banked JSON, CSV, or env record."""
+    pairs = set()
+    if path.endswith(".json"):
+        with open(path, encoding="utf-8") as handle:
+            document = json.load(handle)
+
+        def walk(value):
+            if isinstance(value, dict):
+                head = value.get("source_head") or value.get("candidate_head")
+                wheel = value.get("wheel_md5") or value.get("wheel_so_md5")
+                if head and wheel:
+                    pairs.add((str(head), str(wheel)))
+                for child in value.values():
+                    walk(child)
+            elif isinstance(value, list):
+                for child in value:
+                    walk(child)
+
+        walk(document)
+        return pairs
+    if path.endswith(".csv"):
+        with open(path, encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                head = (
+                    row.get("source_head")
+                    or row.get("candidate_head")
+                    or row.get("repo_head")
+                )
+                wheel = row.get("wheel_md5") or row.get("wheel_so_md5")
+                if head and wheel:
+                    pairs.add((head, wheel))
+        return pairs
+    values = {}
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if "=" in line:
+                key, value = line.rstrip("\n").split("=", 1)
+                values[key] = value
+    head = values.get("source_head") or values.get("candidate_head")
+    wheel = values.get("wheel_md5") or values.get("wheel_so_md5")
+    if head and wheel:
+        pairs.add((head, wheel))
+    return pairs
+
+
+def derive_expected_wheel(tag, fields, fails):
+    record = fields.get("build_record", "")
+    if not record:
+        return None
+    if not os.path.isfile(record):
+        fail(f"row {tag} build record does not exist: {record}", fails)
+        return None
+    try:
+        pairs = read_build_record(record)
+    except Exception as exc:  # noqa: BLE001
+        fail(f"row {tag} build record unreadable at {record}: {exc}", fails)
+        return None
+    build_head = fields.get("build_head") or fields.get("product_head", "")
+    wheels = {wheel for head, wheel in pairs if head == build_head}
+    if not wheels:
+        fail(
+            f"row {tag} build record {record} does not name build head {build_head}",
+            fails,
+        )
+        return None
+    if len(wheels) != 1:
+        fail(
+            f"row {tag} build record {record} has ambiguous wheels for build head {build_head}",
+            fails,
+        )
+        return None
+    expected = wheels.pop()
+    if fields.get("wheel") != expected:
+        fail(
+            "row {} wheel {!r} does not match product head {} through build record {} (expected {})".format(
+                tag, fields.get("wheel"), fields.get("product_head"), record, expected
+            ),
+            fails,
+        )
+    return expected
+
+
 def main():
     fails = []
     if not os.path.exists(GRADED):
         print("FAIL graded-numbers file not found: " + GRADED)
         return 2
     try:
-        anchors = json.load(open(ANCHORS))["rows"]
+        with open(ANCHORS, encoding="utf-8") as handle:
+            anchors = json.load(handle)["rows"]
     except Exception as exc:  # noqa: BLE001
-        print("FAIL anchor table unreadable at %s: %s" % (ANCHORS, exc))
+        print(f"FAIL anchor table unreadable at {ANCHORS}: {exc}")
         return 2
     rates = {}
     toks = {}
@@ -117,7 +194,8 @@ def main():
         toks[row["model"].lower()] = row.get("prompt_n", row.get("prompt_tokens"))
     unchecked = []
 
-    text = open(GRADED, encoding="utf-8").read()
+    with open(GRADED, encoding="utf-8") as handle:
+        text = handle.read()
     n_rows = 0
     for line in text.splitlines():
         if not line.startswith("| ROW "):
@@ -136,62 +214,48 @@ def main():
         tag = fields.get("ROW", "?")
         for key in REQUIRED:
             if not fields.get(key):
-                fail("row %s is missing the %s field" % (tag, key), fails)
+                fail(f"row {tag} is missing the {key} field", fails)
         product_head = fields.get("product_head", "")
-        expected_wheel = WHEEL_BY_HEAD.get(product_head)
-        if expected_wheel is None:
+        build_head = fields.get("build_head") or product_head
+        if build_head != product_head:
             fail(
-                "row %s product head %r is not in the validated head/wheel map"
-                % (tag, product_head),
+                f"row {tag} product head {product_head} does not match build head {build_head}",
                 fails,
             )
-        else:
-            if not git_commit_exists(product_head):
-                fail(
-                    "row %s product head does not exist: %s" % (tag, product_head),
-                    fails,
-                )
-            if fields.get("wheel") != expected_wheel:
-                fail(
-                    "row %s wheel %r does not match product head %s (expected %s)"
-                    % (tag, fields.get("wheel"), product_head, expected_wheel),
-                    fails,
-                )
-            state_for_label = STATE_ALIASES.get(
-                fields.get("state", "").upper(), fields.get("state", "").upper()
+        for label, head in (
+            ("product head", product_head),
+            ("build head", build_head),
+        ):
+            if head and not git_commit_exists(head):
+                fail(f"row {tag} {label} does not exist: {head}", fails)
+        derive_expected_wheel(tag, fields, fails)
+        state_for_label = STATE_ALIASES.get(
+            fields.get("state", "").upper(), fields.get("state", "").upper()
+        )
+        expected_label = expected_ship_label(product_head, state_for_label)
+        actual_label = (
+            fields.get("pr_ships", "").split()[0] if fields.get("pr_ships") else ""
+        )
+        if actual_label != expected_label:
+            fail(
+                f"row {tag} ship label does not match product head {product_head} (actual {actual_label!r}, expected {expected_label})",
+                fails,
             )
-            expected_label = expected_ship_label(product_head, state_for_label)
-            actual_label = (
-                fields.get("pr_ships", "").split()[0] if fields.get("pr_ships") else ""
-            )
-            if actual_label != expected_label:
-                fail(
-                    "row %s ship label does not match product head %s (actual %r, expected %s)"
-                    % (tag, product_head, actual_label, expected_label),
-                    fails,
-                )
-        build_head = fields.get("build_head")
         run_head = fields.get("run_head")
-        if build_head:
-            expected_build_wheel = WHEEL_BY_HEAD.get(build_head)
-            if (
-                expected_build_wheel is None
-                or fields.get("wheel") != expected_build_wheel
-            ):
-                fail(
-                    "row %s build head %r does not match the claimed wheel"
-                    % (tag, build_head),
-                    fails,
-                )
-            if not git_commit_exists(build_head):
-                fail("row %s build head does not exist: %s" % (tag, build_head), fails)
-        if run_head and not git_commit_exists(run_head):
-            fail("row %s run head does not exist: %s" % (tag, run_head), fails)
+        harness_head = fields.get("harness_head")
+        if bool(run_head) != bool(harness_head):
+            fail(f"row {tag} must name both run head and harness head", fails)
+        if run_head and harness_head and run_head != harness_head:
+            fail(
+                f"row {tag} harness head {harness_head} does not match run head {run_head}",
+                fails,
+            )
+        for label, head in (("run head", run_head), ("harness head", harness_head)):
+            if head and not git_commit_exists(head):
+                fail(f"row {tag} {label} does not exist: {head}", fails)
         bank = fields.get("bank", "")
         if bank and not os.path.exists(bank):
-            fail(
-                "row %s names a bank path that does not exist: %s" % (tag, bank), fails
-            )
+            fail(f"row {tag} names a bank path that does not exist: {bank}", fails)
         try:
             wall = float(fields["wall_ms"])
             tokens = int(fields["prompt_tokens"])
@@ -204,8 +268,7 @@ def main():
                 spread_band = float(fields["spread_band_ms"])
         except Exception as exc:  # noqa: BLE001
             fail(
-                "row %s has a non-numeric wall/tokens/pct/yardstick/spread: %s"
-                % (tag, exc),
+                f"row {tag} has a non-numeric wall/tokens/pct/yardstick/spread: {exc}",
                 fails,
             )
             continue
@@ -213,8 +276,7 @@ def main():
         matches = [(n, v, toks[n]) for n, v in rates.items() if key and key in n]
         if len(matches) != 1:
             fail(
-                "row %s anchor_key %r matches %d rows in the frozen anchor table (must be exactly 1, otherwise the denominator is not pinned)"
-                % (tag, key, len(matches)),
+                f"row {tag} anchor_key {key!r} matches {len(matches)} rows in the frozen anchor table (must be exactly 1, otherwise the denominator is not pinned)",
                 fails,
             )
             continue
@@ -223,15 +285,13 @@ def main():
         delta = our_tokens - int(anchor_tokens)
         if abs(delta) > 2:
             fail(
-                "row %s prompt_tokens=%s but the anchor row it divides by was banked at prompt_n=%s (delta %d, more than 2) - the two sides of the rate are different jobs"
-                % (tag, our_tokens, anchor_tokens, delta),
+                f"row {tag} prompt_tokens={our_tokens} but the anchor row it divides by was banked at prompt_n={anchor_tokens} (delta {delta}, more than 2) - the two sides of the rate are different jobs",
                 fails,
             )
             continue
         if delta != 0 and not fields.get("token_delta"):
             fail(
-                "row %s divides by an anchor banked at prompt_n=%s but measured %d tokens; the row must state token_delta=%+d so the denominator move is disclosed"
-                % (tag, anchor_tokens, our_tokens, delta),
+                f"row {tag} divides by an anchor banked at prompt_n={anchor_tokens} but measured {our_tokens} tokens; the row must state token_delta={delta:+d} so the denominator move is disclosed",
                 fails,
             )
             continue
@@ -241,8 +301,7 @@ def main():
             and fields.get("token_delta").lstrip("+-") != str(abs(delta))
         ):
             fail(
-                "row %s declares token_delta=%s but the anchor/row difference is %d"
-                % (tag, fields.get("token_delta"), abs(delta)),
+                f"row {tag} declares token_delta={fields.get('token_delta')} but the anchor/row difference is {abs(delta)}",
                 fails,
             )
             continue
@@ -250,16 +309,14 @@ def main():
         recomputed = 100.0 * ours / rate
         if abs(recomputed - printed) > TOL_PCT:
             fail(
-                "row %s prints %.2f per cent but the wall and anchor give %.2f per cent (off %.2f pt)"
-                % (tag, printed, recomputed, abs(recomputed - printed)),
+                f"row {tag} prints {printed:.2f} per cent but the wall and anchor give {recomputed:.2f} per cent (off {abs(recomputed - printed):.2f} pt)",
                 fails,
             )
         state_raw = fields.get("state", "")
         state = STATE_ALIASES.get(state_raw.upper())
         if state is None:
             fail(
-                "row %s state=%r is not PRESENT or REMOVED, so the cross-session band is undefined for it"
-                % (tag, state_raw),
+                f"row {tag} state={state_raw!r} is not PRESENT or REMOVED, so the cross-session band is undefined for it",
                 fails,
             )
             state = "PRESENT"
@@ -267,30 +324,28 @@ def main():
         band_state = STATE_ALIASES.get(band_state_raw)
         if band_state is None:
             fail(
-                "row %s band_state=%r is not PRESENT or REMOVED"
-                % (tag, band_state_raw),
+                f"row {tag} band_state={band_state_raw!r} is not PRESENT or REMOVED",
                 fails,
             )
             band_state = state
         if abs(yd) > 1.5:
             fail(
-                "row %s yardstick delta %.3f ms is outside the 1.5 ms session-validity band; its percentage may not be quoted as a gate verdict"
-                % (tag, yd),
+                f"row {tag} yardstick delta {yd:.3f} ms is outside the 1.5 ms session-validity band; its percentage may not be quoted as a gate verdict",
                 fails,
             )
         band = CROSS_SESSION_SPREAD_MS[band_state]
         if abs(cross_band - band) > 0.0001:
             fail(
-                "row %s cross-session band %.2f ms does not match the %.2f ms band for state %s"
-                % (tag, cross_band, band, band_state),
+                f"row {tag} cross-session band {cross_band:.2f} ms does not match the {band:.2f} ms band for state {band_state}",
                 fails,
             )
         want = "PASS" if printed >= 80.0 else "FAIL"
         word = fields.get("verdict_vs_80", "").upper()
         if word in ("PASS", "FAIL") and word != want:
             fail(
-                "row %s prints verdict_vs_80=%s but %.2f per cent against an 80 line is %s"
-                % (tag, fields.get("verdict_vs_80"), printed, want),
+                "row {} prints verdict_vs_80={} but {:.2f} per cent against an 80 line is {}".format(
+                    tag, fields.get("verdict_vs_80"), printed, want
+                ),
                 fails,
             )
         raw_glob = fields.get("raw_glob", "").strip()
@@ -301,13 +356,32 @@ def main():
             for pat in [g.strip() for g in raw_glob.split(",") if g.strip()]:
                 for path in sorted(glob.glob(pat)):
                     try:
-                        doc = json.load(open(path, encoding="utf-8"))
+                        with open(path, encoding="utf-8") as handle:
+                            doc = json.load(handle)
                     except Exception as exc:  # noqa: BLE001
                         fail(
-                            "row %s raw json unreadable at %s: %s" % (tag, path, exc),
+                            f"row {tag} raw json unreadable at {path}: {exc}",
                             fails,
                         )
                         continue
+                    raw_wheel = (
+                        doc.get("wheel_so_md5") if isinstance(doc, dict) else None
+                    )
+                    if raw_wheel and raw_wheel != fields.get("wheel"):
+                        fail(
+                            "row {} raw wheel {} does not match claimed wheel {} at {}".format(
+                                tag, raw_wheel, fields.get("wheel"), path
+                            ),
+                            fails,
+                        )
+                    raw_repo_head = (
+                        doc.get("repo_head") if isinstance(doc, dict) else None
+                    )
+                    if run_head and raw_repo_head and raw_repo_head != run_head:
+                        fail(
+                            f"row {tag} raw repo head {raw_repo_head} does not match run head {run_head} at {path}",
+                            fails,
+                        )
                     reps = doc.get("reps") if isinstance(doc, dict) else None
                     steady = (
                         [r["wall_ms"] for r in reps if not r.get("cold")]
@@ -316,27 +390,24 @@ def main():
                     )
                     if not steady:
                         fail(
-                            "row %s raw json at %s has no steady repetitions"
-                            % (tag, path),
+                            f"row {tag} raw json at {path} has no steady repetitions",
                             fails,
                         )
                         continue
                     seen.append(statistics.median(steady))
             if not seen:
-                fail("row %s raw_glob %r matched no files" % (tag, raw_glob), fails)
+                fail(f"row {tag} raw_glob {raw_glob!r} matched no files", fails)
             else:
                 recomputed = statistics.median(seen)
                 if abs(recomputed - wall) > 0.001:
                     fail(
-                        "row %s prints wall_ms=%.4f but the raw jsons it names median to %.4f ms (off %.4f) over %d processes"
-                        % (tag, wall, recomputed, abs(recomputed - wall), len(seen)),
+                        f"row {tag} prints wall_ms={wall:.4f} but the raw jsons it names median to {recomputed:.4f} ms (off {abs(recomputed - wall):.4f}) over {len(seen)} processes",
                         fails,
                     )
         spread_provenance = fields.get("spread_band_provenance", "cross-session spread")
         if spread > spread_band:
             fail(
-                "row %s between-process spread %.3f ms exceeds the %.2f ms %s band for state %s; the face is UNRESOLVED, not a verdict"
-                % (tag, spread, spread_band, spread_provenance, band_state),
+                f"row {tag} between-process spread {spread:.3f} ms exceeds the {spread_band:.2f} ms {spread_provenance} band for state {band_state}; the face is UNRESOLVED, not a verdict",
                 fails,
             )
     if n_rows == 0:
@@ -344,15 +415,13 @@ def main():
         return 1
     if unchecked:
         print(
-            "NOTE %d row(s) have no raw_glob, so their walls are not reproducible from raw json by this check: %s"
-            % (len(unchecked), ", ".join(unchecked))
+            f"NOTE {len(unchecked)} row(s) have no raw_glob, so their walls are not reproducible from raw json by this check: {', '.join(unchecked)}"
         )
     if fails:
-        print("RESULT %d rows checked, %d failures" % (n_rows, len(fails)))
+        print(f"RESULT {n_rows} rows checked, {len(fails)} failures")
         return 1
     print(
-        "RESULT %d rows checked, 0 failures; percentages recomputed from the frozen anchor table, %d rows reproduced from their raw jsons"
-        % (n_rows, n_rows - len(unchecked))
+        f"RESULT {n_rows} rows checked, 0 failures; percentages recomputed from the frozen anchor table, {n_rows - len(unchecked)} rows reproduced from their raw jsons"
     )
     return 0
 

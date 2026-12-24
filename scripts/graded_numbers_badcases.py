@@ -9,8 +9,10 @@ on that copy, and requires both a non-zero exit and the expected reason fragment
 in the output. An empty file is planted too, so a vacuous pass cannot hide.
 
 Run from the repo root: python3 scripts/graded_numbers_badcases.py
+Focused wheel-to-source coverage: python3 scripts/graded_numbers_badcases.py --wheel-source-only
 """
 
+import json
 import os
 import re
 import subprocess
@@ -20,6 +22,16 @@ import tempfile
 CHECKER = "scripts/graded_numbers_check.py"
 GRADED = "evidence/p13-1218/GRADED-NUMBERS.md"
 B279 = "evidence/p13-1218/r279-region-a-board/attempt1/"
+CANDIDATE_HEAD = "17b7e4953e37187595d783d51704f4fb879998e1"
+CURRENT_PR_HEAD = "ec9afe467ae670fef79f32ec77b04b861336b49a"
+WHEEL_SOURCE_CASES = {
+    "wheel_head_mismatch",
+    "wheel_source_record_removed",
+    "wheel_source_record_absent",
+    "wheel_source_head_mismatch",
+    "harness_head_mismatch",
+    "wheel_source_record_tampered",
+}
 
 # (name, row tag, {key: new value}, expected reason fragment)
 # A value of None removes the field; a value starting with "@" appends it.
@@ -112,104 +124,166 @@ CASES = [
         {"cross_session_band_ms": "2.11"},
         "cross-session band 2.11 ms does not match",
     ),
+    (
+        "wheel_source_record_removed",
+        "02",
+        {"build_record": None},
+        "missing the build_record field",
+    ),
+    (
+        "wheel_source_record_absent",
+        "02",
+        {"build_record": "evidence/p13-1218/r287-candidate-delta/nosuch-record.json"},
+        "build record does not exist",
+    ),
+    (
+        "wheel_source_head_mismatch",
+        "13",
+        {"build_head": CANDIDATE_HEAD},
+        "does not name build head",
+    ),
+    (
+        "harness_head_mismatch",
+        "13",
+        {"harness_head": CURRENT_PR_HEAD},
+        "does not match run head",
+    ),
 ]
 
 
 def edit_row(text, tag, changes):
     """Rewrite one | ROW tag | line by replacing, appending, or removing fields."""
-    pat = r"^(\| ROW %s \|[^\n]*)$" % tag
-    m = re.search(pat, text, re.M)
+    pat = rf"^(\| ROW {tag} \|[^\n]*)$"
+    m = re.search(pat, text, re.MULTILINE)
     if not m:
-        raise AssertionError("row %s not found" % tag)
+        raise AssertionError(f"row {tag} not found")
     line = m.group(1)
     for key, val in changes.items():
         if val is None:
-            new = re.sub(r"\s*\|\s*%s=[^|]*" % re.escape(key), "", line)
-            assert new != line, "field %s absent from row %s" % (key, tag)
+            new = re.sub(rf"\s*\|\s*{re.escape(key)}=[^|]*", "", line)
+            assert new != line, f"field {key} absent from row {tag}"
             line = new
         elif val.startswith("@"):
-            assert "%s=" % key not in line, "field %s already in row %s" % (key, tag)
-            line = line.rstrip("|").rstrip() + " %s |" % val[1:]
+            assert f"{key}=" not in line, f"field {key} already in row {tag}"
+            line = line.rstrip("|").rstrip() + f" {val[1:]} |"
         else:
             new = re.sub(
-                r"%s=[^|]*" % re.escape(key),
-                "%s=%s" % (key, val),
+                rf"{re.escape(key)}=[^|]*",
+                f"{key}={val}",
                 line,
                 count=1,
             )
-            assert new != line, "field %s absent from row %s" % (key, tag)
+            assert new != line, f"field {key} absent from row {tag}"
             line = new
     return text[: m.start()] + line + text[m.end() :]
 
 
 def run(path, cwd):
     res = subprocess.run(
-        [sys.executable, CHECKER, path], capture_output=True, text=True, cwd=cwd
+        [sys.executable, CHECKER, path],
+        capture_output=True,
+        text=True,
+        cwd=cwd,
+        check=False,
     )
     return res.returncode, res.stdout + res.stderr
 
 
+def run_tampered_record_case(text, tmp, root):
+    source = "evidence/p13-1218/r287-candidate-delta/object-report.json"
+    with open(source, encoding="utf-8") as handle:
+        document = json.load(handle)
+    document["candidate_wheel_provenance"]["wheel_md5"] = (
+        "d69f4b2b0309397d38f26a4fcab4aa26"
+    )
+    record = os.path.join(tmp, "tampered-build-record.json")
+    with open(record, "w", encoding="utf-8") as handle:
+        json.dump(document, handle)
+    edited = edit_row(text, "02", {"build_record": record})
+    path = os.path.join(tmp, "GRADED-wheel-source-record-tampered.md")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(edited)
+    rc, out = run(path, root)
+    expect = "does not match product head"
+    if rc == 0 or expect not in out:
+        print(
+            f"FAIL case wheel_source_record_tampered: rc={rc} expected {expect!r}; output: {out.strip()[:300]}"
+        )
+        return False
+    print(f"FIRE {'wheel_source_record_tampered':<28} row 02 rc={rc} reason matched")
+    return True
+
+
 def main():
+    args = sys.argv[1:]
+    if args not in ([], ["--wheel-source-only"]):
+        print(
+            "usage: graded_numbers_badcases.py [--wheel-source-only]", file=sys.stderr
+        )
+        return 2
+    focused = bool(args)
+    cases = [case for case in CASES if not focused or case[0] in WHEEL_SOURCE_CASES]
     if not os.path.exists(GRADED):
-        print("FAIL graded file not found: %s" % GRADED)
+        print(f"FAIL graded file not found: {GRADED}")
         return 2
     if not os.path.exists(CHECKER):
-        print("FAIL checker not found: %s" % CHECKER)
+        print(f"FAIL checker not found: {CHECKER}")
         return 2
     root = os.getcwd()
-    text = open(GRADED, encoding="utf-8").read()
+    with open(GRADED, encoding="utf-8") as handle:
+        text = handle.read()
     problems = 0
     with tempfile.TemporaryDirectory(prefix="gnc-badcases-") as tmp:
-        for name, tag, changes, expect in CASES:
+        for name, tag, changes, expect in cases:
             try:
                 edited = edit_row(text, tag, changes)
             except AssertionError as exc:
-                print("FAIL case %s: %s" % (name, exc))
+                print(f"FAIL case {name}: {exc}")
                 problems += 1
                 continue
             if edited == text:
-                print("FAIL case %s: the edit changed nothing (vacuous case)" % name)
+                print(f"FAIL case {name}: the edit changed nothing (vacuous case)")
                 problems += 1
                 continue
-            path = os.path.join(tmp, "GRADED-%s.md" % name)
-            open(path, "w", encoding="utf-8").write(edited)
+            path = os.path.join(tmp, f"GRADED-{name}.md")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(edited)
             rc, out = run(path, root)
             if rc == 0:
-                print("FAIL case %s: the checker PASSED a planted defect" % name)
+                print(f"FAIL case {name}: the checker PASSED a planted defect")
                 problems += 1
                 continue
             if expect not in out:
                 print(
-                    "FAIL case %s: rc=%d but the expected reason %r is absent; output: %s"
-                    % (name, rc, expect, out.strip()[:300])
+                    f"FAIL case {name}: rc={rc} but the expected reason {expect!r} is absent; output: {out.strip()[:300]}"
                 )
                 problems += 1
                 continue
-            print("FIRE %-28s row %s rc=%d reason matched" % (name, tag, rc))
+            print(f"FIRE {name:<28} row {tag} rc={rc} reason matched")
         empty = os.path.join(tmp, "GRADED-empty.md")
-        open(empty, "w", encoding="utf-8").write("")
+        with open(empty, "w", encoding="utf-8"):
+            pass
         rc, _ = run(empty, root)
         if rc == 0:
             print("FAIL case empty_file: the checker passed an empty file")
             problems += 1
         else:
-            print("FIRE %-28s rc=%d" % ("empty_file", rc))
+            print(f"FIRE {'empty_file':<28} rc={rc}")
+        if not run_tampered_record_case(text, tmp, root):
+            problems += 1
 
     rc, out = run(GRADED, root)
     tail = out.strip().splitlines()[-1] if out.strip() else ""
-    print("CLEAN real file: rc=%d %s" % (rc, tail))
+    print(f"CLEAN real file: rc={rc} {tail}")
     if rc != 0:
         problems += 1
-    total = len(CASES) + 1
+    total = len(cases) + 2
     if problems:
         print(
-            "RESULT %d/%d planted bad cases fire, %d problems"
-            % (total - problems, total, problems)
+            f"RESULT {total - problems}/{total} planted bad cases fire, {problems} problems"
         )
         return 1
-    print(
-        "RESULT %d/%d planted bad cases fire and the real file passes" % (total, total)
-    )
+    print(f"RESULT {total}/{total} planted bad cases fire and the real file passes")
     return 0
 
 
