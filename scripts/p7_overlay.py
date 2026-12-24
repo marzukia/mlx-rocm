@@ -9,9 +9,9 @@ forward pass (_model_call in the prefill loop), inside the region
 the battery times, so the release cost and the re-grow both land in
 the measured window (the P3l/S1 arms released OUTSIDE the timer -
 that is why the board claim needs this run). GATE:
-MLX_ROCM_PREFILL_CACHE_RELEASE, default ON; OFF = the pre-fix path
-untouched (the env gate - the in-session paired control on the same
-binary: the flag is the only difference between the arms; the
+MLX_ROCM_PREFILL_CACHE_RELEASE, default OFF (the shipped choice); ON =
+the legacy paired control (the env gate - the in-session paired control on
+the same binary: the flag is the only difference between the arms; the
 libmlx is UNTOUCHED - the fix is a python-level call to the existing
 binding, so the wheel provenance = the libmlx digest + this file's
 md5, stamped per run by the driver).
@@ -41,7 +41,7 @@ MARKER = "P7-MLX-ROCM-PREFILL-CACHE-RELEASE"
 ANCHOR = """            _model_call(
                 input_tokens=processed[None],"""
 
-INJECT = """            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF =
+OLD_INJECT = """            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF =
             # the pre-fix path untouched - the env gate, the
             # in-session paired control on the same binary): the
             # allocator's cached-block release at the prefill
@@ -50,6 +50,28 @@ INJECT = """            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF =
             # release cost and the re-grow both land in the measured
             # window (the battery's timed region).
             if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") != "0":
+                mx.clear_cache()
+"""
+
+INJECT = """            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default OFF; ON =
+            # the legacy paired control - the env gate, the
+            # in-session paired control on the same binary): the
+            # allocator's cached-block release at the prefill
+            # boundary (the named call: mx.clear_cache() - after
+            # calling this, get_cache_memory should return 0). The
+            # release cost and the re-grow both land in the measured
+            # window (the battery's timed region).
+            _p7_release_knob = os.environ.get(
+                "MLX_ROCM_PREFILL_CACHE_RELEASE", "0"
+            )
+            print(
+                "P7-PREFILL-CACHE-RELEASE resolved="
+                + ("ON" if _p7_release_knob != "0" else "OFF")
+                + " knob="
+                + _p7_release_knob,
+                flush=True,
+            )
+            if _p7_release_knob != "0":
                 mx.clear_cache()
 """
 
@@ -76,31 +98,40 @@ def main():
     src = open(gen).read()
     md5_before = _md5(gen)
     print("P7-OVERLAY-GENMD5-BEFORE %s" % md5_before)
+    upgraded = False
     if MARKER in src:
-        print(
-            "P7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)"
-        )
-        print("P7-OVERLAY-DONE")
-        return
-    if ANCHOR not in src:
-        print(
-            "P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is %s)"
-            % gen
-        )
-        sys.exit(1)
-    if "import os" not in src.split("def ")[0]:
-        # the import block (the top of the file): add `import os` after `import json`
-        if "import json\nimport sys" in src:
-            src = src.replace(
-                "import json\nimport sys", "import json\nimport os\nimport sys", 1
-            )
-        else:
+        if INJECT in src:
             print(
-                "P7-OVERLAY-ABORT no import anchor for `import os` (the top block changed)"
+                "P7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)"
+            )
+            print("P7-OVERLAY-DONE")
+            return
+        if OLD_INJECT not in src:
+            print("P7-OVERLAY-ABORT unrecognised overlay block: %s" % gen)
+            sys.exit(1)
+        src = src.replace(OLD_INJECT, INJECT, 1)
+        upgraded = True
+        print("P7-OVERLAY-UPGRADE old default ON block replaced")
+    else:
+        if ANCHOR not in src:
+            print(
+                "P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is %s)"
+                % gen
             )
             sys.exit(1)
-        print("P7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)")
-    src = src.replace(ANCHOR, INJECT + ANCHOR, 1)
+        if "import os" not in src.split("def ")[0]:
+            # the import block (the top of the file): add `import os` after `import json`
+            if "import json\nimport sys" in src:
+                src = src.replace(
+                    "import json\nimport sys", "import json\nimport os\nimport sys", 1
+                )
+            else:
+                print(
+                    "P7-OVERLAY-ABORT no import anchor for `import os` (the top block changed)"
+                )
+                sys.exit(1)
+            print("P7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)")
+        src = src.replace(ANCHOR, INJECT + ANCHOR, 1)
     open(gen, "w").write(src)
     md5_after = _md5(gen)
     print("P7-OVERLAY-GENMD5-AFTER %s" % md5_after)
@@ -109,6 +140,7 @@ def main():
 
     py_compile.compile(gen, doraise=True)
     print("P7-OVERLAY-SYNTAX-OK")
+    print("P7-OVERLAY-UPGRADED" if upgraded else "P7-OVERLAY-PATCHED")
     print("P7-OVERLAY-DONE")
 
 
