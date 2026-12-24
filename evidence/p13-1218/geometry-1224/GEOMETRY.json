@@ -1,76 +1,123 @@
 {
-  "status": "ZERO_CARD_FILE_ONLY",
-  "session_start_utc": "2026-12-24T12:59:16Z",
-  "head_read": "73169d301fc3fd2f7ecd07643cba76905a6a8c85",
-  "sources": {
-    "ours": "evidence/p13-1218/r411-same-session/kernel-trace.csv",
-    "reference": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv"
-  },
-  "wheels": {
-    "ours": "30e465268d539206082cfb8a48d07702",
-    "our_source_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
-    "reference_vehicle": "llama.cpp r87 bank (12-20), 10 passes, same 978-token prompt job"
-  },
-  "launch_geometry": {
-    "ours": {
-      "kernel": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>",
-      "launches_in_trace": 124,
-      "passes": 4,
-      "launches_per_pass": 31,
-      "lds_block_size": 0,
-      "lds_distinct_values": ["0"],
-      "scratch_size_b": 288,
-      "vgpr": 192,
-      "accum_vgpr": 0,
-      "sgpr": 128,
-      "workgroup_threads": 128,
-      "grid_size_x": 3072,
-      "workgroups_per_launch": 24,
-      "profiled_ms_per_launch": 0.7752652,
-      "corrected_ms_per_launch": 0.6857445
-    },
-    "reference_prefill": {
-      "kernel": "void flash_attn_ext_f16<128, 128, 16, 4, false>",
-      "launches_in_trace": 320,
-      "passes": 10,
-      "launches_per_pass": 32,
-      "lds_block_size": 0,
-      "scratch_size_b": 232,
-      "vgpr": 256,
-      "workgroup_threads": 128,
-      "grid_size_x": 8192,
-      "workgroups_per_launch": 256,
-      "profiled_ms_per_launch": 0.1115263
-    },
-    "reference_decode": {
-      "kernel": "void flash_attn_ext_f16<128, 128, 16, 4, false>",
-      "launches_in_trace": 320,
-      "passes": 10,
-      "launches_per_pass": 32,
-      "lds_block_size": 0,
-      "scratch_size_b": 232,
-      "vgpr": 256,
-      "workgroup_threads": 128,
-      "grid_size_x": 7680,
-      "workgroups_per_launch": 240,
-      "profiled_ms_per_launch": 0.1822045
-    }
-  },
-  "derived": {
-    "workgroups_ratio_ref_over_ours_prefill": 10.6667,
-    "cost_per_launch_ratio_ours_over_ref_prefill": 6.1487,
-    "per_workgroup_efficiency_ratio_ours_over_ref": 1.7348,
-    "arithmetic": "10.6667 / 6.1487 = 1.7348; 0.6857445 / 0.1115263 = 6.1487; 8192 / 7680 basis: 256/24 = 10.6667"
-  },
-  "refuted": {
-    "claim": "52480 B local data share per workgroup against the 65536 B device line implies exactly one resident workgroup per compute unit (RULING-4460)",
-    "evidence": "LDS_Block_Size = 0 on all 124 launches of the same kernel in the shipped-wheel trace",
-    "consequence": "the halve-the-footprint-to-32768 target is VOID; the source declaration must be located at file:line or struck"
-  },
   "caveats": [
     "the 6.1487x cost contrast is cross-session; both-profiled 6.66x and both-corrected 6.28x bracket it",
     "the geometry ratios are launch-field counts, not timing figures",
     "equal-work rests on the same job with causal masking enabled on both sides; our kernel's causality is unconfirmed at file:line",
     "no wall percentage is claimed in this read; the graded board is unchanged"
-  ]
+  ],
+  "correction_14_05Z_RULING_4463": {
+    "cost_per_launch_ratio_ours_over_ref_corrected": 6.1487,
+    "deficit_class_after_correction": "per-workgroup EXECUTION efficiency (9.2232x corrected, 10.4285x both-profiled); call count and grid size closed; cause UNNAMED pending R416",
+    "footprint_at_shipped_defaults_bytes": 32768,
+    "footprint_formula": "sdpa_flash_wmma_smem(D=128, BM=64, BN=64, DW_MAX=128) = (64+64)*128*2 at flash_attention_wmma.hip:914-921",
+    "grid_fields_ours": {
+      "grid_workitems": [
+        3072,
+        16,
+        1
+      ],
+      "workgroup": [
+        128,
+        1,
+        1
+      ]
+    },
+    "grid_fields_reference_prefill": {
+      "grid_workitems": [
+        8192,
+        4,
+        1
+      ],
+      "workgroup": [
+        32,
+        4,
+        1
+      ]
+    },
+    "obsoleted_fields": [
+      "the pre-14:05Z workgroups_per_launch figure for ours (24) - grid.x workitems divided by workgroup width only",
+      "derived.per_workgroup_efficiency_ratio_ours_over_ref = 1.7348 (SUPERSEDED: the reference is 9.2232x more efficient per workgroup)",
+      "refuted: the LDS_Block_Size=0 refutation of the footprint claim (SUPERSEDED - that field is the STATIC shared size; this kernel takes shared memory dynamically, see r11-admission/logs/candidate.log:18 printing dynamic_smem=24576 with shared_size_bytes=0)"
+    ],
+    "per_workgroup_efficiency_ratio_ref_over_ours_both_profiled": 10.4285,
+    "per_workgroup_efficiency_ratio_ref_over_ours_corrected": 9.2232,
+    "r412_52480_status": "still unlocated; matches no default-path formula",
+    "reason": "RULING-4462 read only Grid_Size_X and treated it as a workgroup count; the launcher is three-dimensional (dim3 grid(H, ceil(qL/grid_bm), B*grid_split) at mlx/backend/rocm/flash_attention_wmma.hip:1017).",
+    "work_per_workgroup_ratio_ours_over_ref": 0.6667,
+    "workgroups_per_launch": {
+      "ours": 384,
+      "reference_decode": 240,
+      "reference_prefill": 256
+    }
+  },
+  "derived": {
+    "arithmetic": "10.6667 / 6.1487 = 1.7348; 0.6857445 / 0.1115263 = 6.1487; 8192 / 7680 basis: 256/24 = 10.6667",
+    "cost_per_launch_ratio_ours_over_ref_prefill": 6.1487,
+    "per_workgroup_efficiency_ratio_ours_over_ref": 1.7348,
+    "workgroups_ratio_ref_over_ours_prefill": 10.6667
+  },
+  "head_read": "73169d301fc3fd2f7ecd07643cba76905a6a8c85",
+  "launch_geometry": {
+    "ours": {
+      "accum_vgpr": 0,
+      "corrected_ms_per_launch": 0.6857445,
+      "grid_size_x": 3072,
+      "kernel": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>",
+      "launches_in_trace": 124,
+      "launches_per_pass": 31,
+      "lds_block_size": 0,
+      "lds_distinct_values": [
+        "0"
+      ],
+      "passes": 4,
+      "profiled_ms_per_launch": 0.7752652,
+      "scratch_size_b": 288,
+      "sgpr": 128,
+      "vgpr": 192,
+      "workgroup_threads": 128,
+      "workgroups_per_launch": 24
+    },
+    "reference_decode": {
+      "grid_size_x": 7680,
+      "kernel": "void flash_attn_ext_f16<128, 128, 16, 4, false>",
+      "launches_in_trace": 320,
+      "launches_per_pass": 32,
+      "lds_block_size": 0,
+      "passes": 10,
+      "profiled_ms_per_launch": 0.1822045,
+      "scratch_size_b": 232,
+      "vgpr": 256,
+      "workgroup_threads": 128,
+      "workgroups_per_launch": 240
+    },
+    "reference_prefill": {
+      "grid_size_x": 8192,
+      "kernel": "void flash_attn_ext_f16<128, 128, 16, 4, false>",
+      "launches_in_trace": 320,
+      "launches_per_pass": 32,
+      "lds_block_size": 0,
+      "passes": 10,
+      "profiled_ms_per_launch": 0.1115263,
+      "scratch_size_b": 232,
+      "vgpr": 256,
+      "workgroup_threads": 128,
+      "workgroups_per_launch": 256
+    }
+  },
+  "refuted": {
+    "claim": "52480 B local data share per workgroup against the 65536 B device line implies exactly one resident workgroup per compute unit (RULING-4460)",
+    "consequence": "the halve-the-footprint-to-32768 target is VOID; the source declaration must be located at file:line or struck",
+    "evidence": "LDS_Block_Size = 0 on all 124 launches of the same kernel in the shipped-wheel trace"
+  },
+  "session_start_utc": "2026-12-24T12:59:16Z",
+  "sources": {
+    "ours": "evidence/p13-1218/r411-same-session/kernel-trace.csv",
+    "reference": "evidence/p13-1218/r87-attempt1/trace-reference/gpu/2082629_kernel_trace.csv"
+  },
+  "status": "ZERO_CARD_FILE_ONLY",
+  "wheels": {
+    "our_source_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+    "ours": "30e465268d539206082cfb8a48d07702",
+    "reference_vehicle": "llama.cpp r87 bank (12-20), 10 passes, same 978-token prompt job"
+  }
 }
