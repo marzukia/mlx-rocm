@@ -1,0 +1,5 @@
+Additional continuation check; not the authorized R296 retry.
+command=ssh -o BatchMode=yes <OPERATOR>@<TAILNET> 'cd /var/tmp/r296-scripts-2450bfba && REPO=/var/tmp/r269-live-39610a54 OUT=/var/tmp/r296-attempt3-20261224 RECORD_HEAD=2450bfba8dc5bdbd5298a6f6e5608dd844a116d5 BOX_NAME=<HOST> bash ./r296_run.sh'
+output=launch/console.log
+dry_command=ssh -o BatchMode=yes <OPERATOR>@<TAILNET> 'cd /var/tmp/r296-scripts-2450bfba && DRY=1 REPO=/var/tmp/r269-live-39610a54 OUT=/var/tmp/r296-dry-2450bfba RECORD_HEAD=2450bfba8dc5bdbd5298a6f6e5608dd844a116d5 BOX_NAME=<HOST> bash ./r296_run.sh'
+dry_output=launch/dry-preflight.log
