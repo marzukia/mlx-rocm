@@ -7,5 +7,5 @@ BRIEF_MD5=9473ff8965291496a190293134aec32c
 WHEEL_SO_MD5=7f741814096164ab1883328c11882965
 STATUS=POSITION-CONTRIBUTED
 GRADE=PENDING_CLOUDY_RULING
-RAW_RETENTION=The raw LEG 3 attempt remains on Neon at /var/tmp/r265-size-3e270a75; tracked copies are content-scrubbed.
+RAW_RETENTION=The raw LEG 3 attempt remains on Thebox at /var/tmp/r265-size-3e270a75; tracked copies are content-scrubbed.
 FILES=See MD5SUMS for the complete digest list.

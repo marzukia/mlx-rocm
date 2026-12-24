@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve()
-REPLACEMENTS = [("/home/" + "andr" + "yo", "<HOME>"), ("/mnt/" + "models", "<MODELS>"), ("mar" + "zuki-" + "neon", "<HOST>")]
+REPLACEMENTS = [("/home/" + "andr" + "yo", "<HOME>"), ("/mnt/" + "models", "<MODELS>"), ("mar" + "zuki-" + "thebox", "<HOST>")]
 records = []
 for path in sorted(ROOT.rglob("*")):
     if not path.is_file() or path.suffix in {".csv", ".npy"}:
@@ -22,7 +22,7 @@ for path in sorted(ROOT.rglob("*")):
         path.write_text(updated)
         records.append({"path": str(path.relative_to(ROOT)), "replacements": counts})
 renames = []
-for directory in sorted(ROOT.glob("traces/*/mar" + "zuki-" + "neon")):
+for directory in sorted(ROOT.glob("traces/*/mar" + "zuki-" + "thebox")):
     target = directory.with_name("<HOST>")
     directory.rename(target)
     renames.append({"from": "traces/*/HOST_REMOVED", "to": str(target.relative_to(ROOT))})

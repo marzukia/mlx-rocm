@@ -24,7 +24,7 @@ PER_FACE_BOUND=${PER_FACE_BOUND:-120}
 SESSION_BOUND=${SESSION_BOUND:-900}
 DRY_BUDGET_BYTES=12000000000
 TRACKED_MANIFEST=${TRACKED_MANIFEST:-$TOOL_DIR/tracked.md5}
-BOX_NAME=${BOX_NAME:-neon}
+BOX_NAME=${BOX_NAME:-thebox}
 FACES="phi4-mini:$HOME/models/Phi-4-mini-instruct-q8full
 gemma-4-e4b:$HOME/models/gemma-4-e4b-it-4bit
 llama31-8b:mlx-community/Llama-3.1-8B-Instruct-4bit

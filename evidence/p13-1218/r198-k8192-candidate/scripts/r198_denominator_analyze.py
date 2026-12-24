@@ -27,7 +27,7 @@ def scrub(data):
     replacements = []
     for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
                                          ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
-                                         ("mar" + "zuki-" + "neon", "<HOST>", "hostname"),
+                                         ("mar" + "zuki-" + "thebox", "<HOST>", "hostname"),
                                          ("/mnt/" + "models", "<MODELS>", "guest_models_path")):
         if original in text:
             replacements.append(label)
@@ -110,7 +110,7 @@ def main():
     (OUT / "terminal.md").write_text("\n".join(lines) + "\n")
     (OUT / "PROVENANCE.md").write_text(f"""# R198 denominator provenance
 
-RAW_SOURCE=/var/tmp/r198-denominator on Neon; fetched copy={RAW}.
+RAW_SOURCE=/var/tmp/r198-denominator on Thebox; fetched copy={RAW}.
 INSTRUMENT=r70_probe.py at identity_run_gen_tokens_1; REPO_HEAD=0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2; WHEEL_MD5=a88cdbbfe172c16a45470531e94c22ef.
 START_ISO={START_ISO}; DONE_ISO={DONE_ISO}; ELAPSED_S={ELAPSED_S:.3f}; basis=remote artifact birth/modify timestamps.
 Text logs and JSON are scrubbed; git authorship is unchanged. No build, card percentage, PR, merge, anchor change, or vLLM operation.

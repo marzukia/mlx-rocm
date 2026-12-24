@@ -1,6 +1,6 @@
 # R283 — per-repetition allocator cache board
 
-Ordered by CLOUDY under RULING-4418 §5. Launch owner: JIMMY. One holder on Neon GPU[0], TMPDIR=/var/tmp. Price: about 40 seconds of card; hard stop 120 seconds. No percentages in the terminal.
+Ordered by CLOUDY under RULING-4418 §5. Launch owner: JIMMY. One holder on Thebox GPU[0], TMPDIR=/var/tmp. Price: about 40 seconds of card; hard stop 120 seconds. No percentages in the terminal.
 
 Run phi4-mini only in region A with the frozen r115 timed path and shipping wheel `2c9dfd4e5611b5defd39e3d745d4c95d`. Run three release-ON processes and three release-OFF processes, ten repetitions each with repetition 0 excluded from steady statistics. Use fresh processes and preserve every result.
 

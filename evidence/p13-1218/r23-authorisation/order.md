@@ -16,4 +16,4 @@ CLOUDY ANALYSIS CORRECTIONS AT 10:35:05Z: instrument self-cost must be printed p
 
 ATTEMPT 2: a fresh-worktree cold build was stopped at 157 s while still compiling CPU objects; no GPU run occurred. The abort record remains at remote `<HOME>/r23-prefill-attempt2/`.
 
-ATTEMPT 3: reuse the existing Neon build tree at `<HOME>/r162-window` for an incremental instrumented build. The source head remains 4b7792718429bc4ef74401b2fe5d59f95b37df39; the original source is restored after the build bank is captured.
+ATTEMPT 3: reuse the existing Thebox build tree at `<HOME>/r162-window` for an incremental instrumented build. The source head remains 4b7792718429bc4ef74401b2fe5d59f95b37df39; the original source is restored after the build bank is captured.

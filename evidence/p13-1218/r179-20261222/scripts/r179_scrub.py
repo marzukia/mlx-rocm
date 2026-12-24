@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
 OPERATOR = "andr" + "yo"
-HOST = "marz" + "uki-neon"
+HOST = "marz" + "uki-thebox"
 MODELS = "/mnt/" + "models"
 TAILNET = r"100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+"
 EMAIL = re.compile(r"[A-Za-z0-9_.-]+@ag\.mrzk\.io")

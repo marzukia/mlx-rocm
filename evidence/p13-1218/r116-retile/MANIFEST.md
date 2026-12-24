@@ -64,3 +64,9 @@ da8f9870be01e2c28e05ae6ad3693308  scripts/r116-run.sh
 0eca8aa3aa33c2a2fc2c20cf797e34a6  venv.log
 e50220bc1ad0cb3ac9b76eab1af9f883  wheel.so.md5
 66692bf26bba241fc81489bc55ee02f9  wheel.version
+
+## SCRUB-1224 PAIRED LIST (12-24 17:00Z)
+
+| file | pre_scrub_md5 | post_scrub_md5 |
+|---|---|---|
+| PROVENANCE.md | a536987c9b711b793468815470d74ccc | c7875b28f5513d4cd6a86ecc32866d9b |

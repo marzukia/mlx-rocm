@@ -25,7 +25,7 @@ Ruled 2026-12-23 ~13:49Z. Bank target: `evidence/p13-1218/r255-candidate-state/R
 
 **Ledger (assertion 7) accepted unchanged**: 10 phase processes executed (`S1-1…S1-4`, `S2`, `S3-1…S3-4`, `S4-1`), 4 planned arms `NOT_RUN`, wall 648.868934 s minus launcher sleep 540.001672 s = **108.867262 s active card**. My line reproduces.
 
-## Pre-registered amendment to R255c (running: launched 13:44:49Z, PID 2842477 on neon, 7 arms, 300 s cap)
+## Pre-registered amendment to R255c (running: launched 13:44:49Z, PID 2842477 on thebox, 7 arms, 300 s cap)
 
 Written **before** its numbers land, so it cannot drift:
 

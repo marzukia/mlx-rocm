@@ -29,7 +29,7 @@ def scrub(data):
     replacements = []
     for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
                                          ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
-                                         ("mar" + "zuki-" + "neon", "<HOST>", "hostname"),
+                                         ("mar" + "zuki-" + "thebox", "<HOST>", "hostname"),
                                          ("/mnt/" + "models", "<MODELS>", "guest_models_path")):
         if original in text:
             replacements.append(label)
@@ -180,7 +180,7 @@ def main():
     (OUT / "terminal.md").write_text("\n".join(lines) + "\n")
     provenance = f"""# R198 Arm 1 provenance
 
-RAW_SOURCE=/var/tmp/r198-arm1 on Neon; fetched copy={RAW}.
+RAW_SOURCE=/var/tmp/r198-arm1 on Thebox; fetched copy={RAW}.
 WHEEL_MD5=a88cdbbfe172c16a45470531e94c22ef; LANE_HEAD={analysis['lane_head']}; RECORD_HEAD={analysis['record_head']}.
 DRIVER=evidence/p13-1218/r198-k8192-candidate/scripts/r198_arm1_driver.py; ANALYZER=evidence/p13-1218/r198-k8192-candidate/scripts/r198_arm1_analyze.py.
 CARD_ELAPSED_S=16.560; RUNS=4/4; ARM_ORDER=01-control,02-pin-off,03-pin-off,04-control; TMPDIR=/var/tmp; GPU_LOCK=<HOME>/gpu.lock.1.

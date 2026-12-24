@@ -10,6 +10,6 @@ ATTENTION_FLOOR: scope is the full 32-layer prefill pass at `q=1x24x978x128`, `k
 
 PRE-REGISTERED READ: (b) applies because measured bandwidth is materially under 1.4 TB/s.
 
-NULL ATTEMPTS: sessions 1-5 used MLX array assignment and were invalid nulls from buffer donation or lazy evaluation; they remain on Neon and are not used as bandwidth evidence. The final direct HIP run used distinct device allocations and host read-back inside the timed region.
+NULL ATTEMPTS: sessions 1-5 used MLX array assignment and were invalid nulls from buffer donation or lazy evaluation; they remain on Thebox and are not used as bandwidth evidence. The final direct HIP run used distinct device allocations and host read-back inside the timed region.
 
 RATE CORRECTION: SUPPLIED_RATE_NOT_MEASURED. The supplied 1.79e12 B/s rate produced the attention floor 2.914191874860335 ms and the packed-q8 alternative 2.464300049162011 ms. At the measured 556863422598.1176 B/s rate, those same byte floors are 9.367473682617188 ms and 7.921326682617188 ms. The R39 P convert bound 0.1634372648044693 ms at the supplied rate is 0.52535808984375 ms at the measured rate. The R40y traffic-model bound 3.599 ms at the supplied rate is 11.569176000000002 ms at the measured rate.

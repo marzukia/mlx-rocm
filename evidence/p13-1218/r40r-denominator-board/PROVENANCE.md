@@ -8,6 +8,6 @@ DRIVERS: window A uses r115_probe.py md5 827fc065c4d507d7549af16a45b98846 with R
 
 PROMPT: llama32-3b uses the preserved frozen payload <HOME>/r140-partition/llama32-prompt.json, md5 461d23bee8cf94b8e12d586a06c168ba. The expected-pin payload md5 is cae31023519db3aa26ae732f507fdaf5. Other faces use the probe identity prompt.
 
-RAW: unmodified originals remain on Neon under r40r-denominator-board-attempt1-preflight-20261222, r40r-denominator-board-20261222, and r40r-denominator-board-20261222-attempt2. Local raw copies are under /tmp/r40r-raw. The bank contains content-only identifier neutralization; git authorship is untouched.
+RAW: unmodified originals remain on Thebox under r40r-denominator-board-attempt1-preflight-20261222, r40r-denominator-board-20261222, and r40r-denominator-board-20261222-attempt2. Local raw copies are under /tmp/r40r-raw. The bank contains content-only identifier neutralization; git authorship is untouched.
 
 SCOPE: no product code commit, PR, merge, anchor change, answer-key change, or vLLM change. The standing label is CANDIDATE_DENOMINATOR_NOT_YET_GRADED and the gate word is NONE_OPERATOR_DECIDES.

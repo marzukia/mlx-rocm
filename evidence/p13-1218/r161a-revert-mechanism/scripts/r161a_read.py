@@ -85,7 +85,7 @@ def main():
                 "diff_file": SOURCE,
                 "diff_sha256": diff_sha,
                 "diff_numstat": numstat,
-                "provenance_read": "read-only git diff/git show plus Neon md5sum and git rev-parse; no GPU process",
+                "provenance_read": "read-only git diff/git show plus Thebox md5sum and git rev-parse; no GPU process",
             },
             "mechanism": {
                 "name": "WIDTH_CONTRACT_MISMATCH",

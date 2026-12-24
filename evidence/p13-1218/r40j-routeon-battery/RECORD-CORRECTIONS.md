@@ -5,7 +5,7 @@ ATTEMPT2_TOP10_SCHEMA_DEFECT=TOP10_DELTA=NOT_RECORDED_BY_R168_PROBE on every fac
 ATTEMPT3_WALL_RULE=ATTEMPT2_WALLS_PRESERVED=True ATTEMPT3_WALLS_NOT_USED=True; capture cost is CROSS_SESSION_MEDIAN_DIFFERENCE_NOT_DIRECTLY_INSTRUMENTED.
 CAPTURE_CHECK=planted_mismatch_fired=True planted_max_abs_delta=1.0 identical_control_pass=True restored_vs_pr_max_abs_delta=41.062904357910156.
 INFRA=Cloudy reported disk quota exceeded at 2026-12-22T01:59:23Z; live <HOME> write probe=WRITE_OK; quota command unavailable; df state retained in infra-quota.json.
-FULL_LOGITS_RAW=attempt 3 last-logits.npy files retained on Neon and digested in attempt3/logits-md5.txt; binary files are not duplicated in this bank.
+FULL_LOGITS_RAW=attempt 3 last-logits.npy files retained on Thebox and digested in attempt3/logits-md5.txt; binary files are not duplicated in this bank.
 COPE_4241_CHURN_LABEL=every face CHURNED and CONFIGURED_STATE; published percentages and six-clear are not graded-state readings.
 COPE_4241_A9=A9 VOID; measured paired gains=17.178385751321912/15.3163/15.1751 ms.
 COPE_4241_BAR_12MS=INVENTED_BY_CLOUDY; need-basis funding outcome=ZERO.

@@ -64,3 +64,9 @@ bad2f0533ef828ffcd1fe6c98fb02b47  scripts/r70_probe.py
 346966d9dec14b21936d36b11d232d1c  scrub-manifest.json
 9f21371589e734bacfc31424b7550267  terminal.md
 # VOID_OUTPUT_DEFECT: Cloudy R40i ruling 2026-12-21T16:14:32Z; pointer=evidence/p13-1218/VOID-OUTPUT-DEFECT-RULING.md
+
+## SCRUB-1224 PAIRED LIST (12-24 17:00Z)
+
+| file | pre_scrub_md5 | post_scrub_md5 |
+|---|---|---|
+| scrub-manifest.json | 346966d9dec14b21936d36b11d232d1c | 22f8e35992d1cae7be834ac6f78f16de |

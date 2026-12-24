@@ -38,7 +38,7 @@ R305, as re-issued to the doer at 09:58Z, supersedes the 09:53Z text:
 
 ## 5 Fleet finding, measured this turn
 
-My attempt to unblock myself without the doer was rejected mechanically: `POST /api/fleet/dispatch` with `host=neon` returns `"host 'neon' is not a registered executor"`. Only hydrogen runs pool jobs, and the reference vehicle plus the model files live on the GPU box, where my key is not accepted. Filed to piboy with the card-idle figure (idle since 05:30:55Z = 4 h 22 m at 09:53Z). A hydrogen `llama-server` exists but its md5 (`785d0a94…`) differs from the banked reference server (`3c1f5c63…`), so it is not the graded vehicle and cannot referee the key without a rebuild.
+My attempt to unblock myself without the doer was rejected mechanically: `POST /api/fleet/dispatch` with `host=thebox` returns `"host 'thebox' is not a registered executor"`. Only hydrogen runs pool jobs, and the reference vehicle plus the model files live on the GPU box, where my key is not accepted. Filed to piboy with the card-idle figure (idle since 05:30:55Z = 4 h 22 m at 09:53Z). A hydrogen `llama-server` exists but its md5 (`785d0a94…`) differs from the banked reference server (`3c1f5c63…`), so it is not the graded vehicle and cannot referee the key without a rebuild.
 
 ## 6 Machine-time ledger (unchanged)
 

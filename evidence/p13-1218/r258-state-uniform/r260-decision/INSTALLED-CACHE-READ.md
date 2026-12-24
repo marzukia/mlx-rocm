@@ -1,6 +1,6 @@
 # Installed generate_step cache read
 
-- Source read on Neon: `<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/generate.py`, md5 `b6d0fc6763a7cabedff830e8ea7ab1e7`, size 79242 bytes. The resolved import path was checked with `PathFinder`; `/var/tmp/r230-lane/python` does not contain an `mlx_lm` package, so the venv file is the imported copy.
+- Source read on Thebox: `<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/generate.py`, md5 `b6d0fc6763a7cabedff830e8ea7ab1e7`, size 79242 bytes. The resolved import path was checked with `PathFinder`; `/var/tmp/r230-lane/python` does not contain an `mlx_lm` package, so the venv file is the imported copy.
 - Signature cache parameters and defaults: `generate.py:322` has `max_kv_size: Optional[int] = None`; `generate.py:323` has `prompt_cache: Optional[Any] = None`; `generate.py:325-327` has `kv_bits: Optional[int] = None`, `kv_group_size: int = 64`, and `quantized_kv_start: int = DEFAULT_QUANTIZED_KV_START` (documented default 5000 at `generate.py:352-353`).
 - Cache creation: `generate.py:378-383` reads `if prompt_cache is None:` and calls `make_prompt_cache(model, max_kv_size=max_kv_size)`. Thus each consumed `generate_step` invocation with no cache argument creates a cache for that invocation.
 - Reuse inside one invocation: `generate.py:396-402` defines `_model_call` and passes `cache=prompt_cache` to `model`; `generate.py:426` quantizes that same cache, and `generate.py:461` evaluates its states. This is reuse within one generation, not reuse across separate repetitions.

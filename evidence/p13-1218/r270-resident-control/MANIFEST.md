@@ -13,5 +13,5 @@ RESIDENT_REQUESTED_BYTES=209178624
 RESIDENT_START_ISO=2026-12-23T22:38:08Z
 RESIDENT_STOP_ISO=2026-12-23T22:38:50Z
 AFTER_TEARDOWN_HOLDERS=empty
-RAW_RETENTION=The raw R270 attempt remains on Neon at /var/tmp/r270-resident-068422ca; tracked copies are content-scrubbed.
+RAW_RETENTION=The raw R270 attempt remains on Thebox at /var/tmp/r270-resident-068422ca; tracked copies are content-scrubbed.
 FILES=See MD5SUMS for the complete digest list.

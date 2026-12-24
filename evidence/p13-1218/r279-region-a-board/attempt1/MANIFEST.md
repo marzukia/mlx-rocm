@@ -1,6 +1,6 @@
 # R279 answer-key-region board bank
 
-Raw attempts are preserved outside this tree at /var/tmp/r279-region-a-board-20261224-attempt1 on Neon and /tmp/r279-attempt1-bank on hydrogen. This bank contains content-scrubbed copies, finalizer output, scan results, and MD5 evidence. The finalizer recheck is in finalizer-recheck.log; no graded arm was repeated.
+Raw attempts are preserved outside this tree at /var/tmp/r279-region-a-board-20261224-attempt1 on Thebox and /tmp/r279-attempt1-bank on hydrogen. This bank contains content-scrubbed copies, finalizer output, scan results, and MD5 evidence. The finalizer recheck is in finalizer-recheck.log; no graded arm was repeated.
 
 - MANIFEST.md
 - analysis.json

@@ -13,7 +13,7 @@ PATTERNS = {
     "tailnet": re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
     "operator": re.compile(OPERATOR, re.I),
     "operator_home": re.compile("/home/" + OPERATOR),
-    "guest_user": re.compile("neon" + "vm@"),
+    "guest_user": re.compile("thebox" + "vm@"),
     "guest_lan": re.compile(r"192\.168\.122\.\d+"),
     "box_lan": re.compile(r"192\.168\.1\.\d+\b"),
     "guest_models": re.compile(r"/mnt/" + "models"),

@@ -1,6 +1,6 @@
 # R289 - PR wheel cost probe and frozen graded ruler
 
-Ordered by Cloudy under RULING-4422. One holder session on Neon GPU[0], TMPDIR=/var/tmp, about 70 seconds of card, hard stop 180 seconds. The root lock covers both instruments.
+Ordered by Cloudy under RULING-4422. One holder session on Thebox GPU[0], TMPDIR=/var/tmp, about 70 seconds of card, hard stop 180 seconds. The root lock covers both instruments.
 
 The pull request's own wheel is `637ff91e27b1ed966bec41335bd6e674`. The graded ruler uses the unchanged frozen probe md5 `827fc065c4d507d7549af16a45b98846`. The cost probe is a labelled variant, `cost probe, not the graded ruler`; its new md5 is stamped in the bank at launch and is never allowed to produce a gate number.
 

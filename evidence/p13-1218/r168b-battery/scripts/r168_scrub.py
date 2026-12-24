@@ -15,7 +15,7 @@ PATTERNS = [
     (re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"), "<TAILNET>"),
     (re.compile("192" + r"\.168\.122\.\d+"), "<GUEST_LAN>"),
     (re.compile(r"/mnt/" + "models"), "<MODELS>"),
-    (re.compile("neon" + "vm@"), "<GUEST_USER>@"),
+    (re.compile("thebox" + "vm@"), "<GUEST_USER>@"),
     (re.compile(r"[A-Za-z0-9_.-]+@" + "ag" + r"\.mrzk\.io"), "<EMAIL>"),
 ]
 

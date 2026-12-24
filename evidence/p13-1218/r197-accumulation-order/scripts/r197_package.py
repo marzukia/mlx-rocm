@@ -25,7 +25,7 @@ def scrub_text(data):
     replacements = []
     for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
                                          ("/mnt/" + "models", "<MODELS>", "guest_models_path"),
-                                         ("mar" + "zuki-" + "neon", "<HOST>", "hostname")):
+                                         ("mar" + "zuki-" + "thebox", "<HOST>", "hostname")):
         if original in text:
             replacements.append(label)
             text = text.replace(original, replacement)
@@ -39,7 +39,7 @@ def filter_traces(src, dst):
     selected = []
     source_hashes = {}
     for path in files:
-        source_hashes[path.name.replace("mar" + "zuki-" + "neon", "<HOST>")] = sha(path)
+        source_hashes[path.name.replace("mar" + "zuki-" + "thebox", "<HOST>")] = sha(path)
         with path.open(errors="replace", newline="") as handle:
             reader = csv.DictReader(handle)
             if reader.fieldnames is None:

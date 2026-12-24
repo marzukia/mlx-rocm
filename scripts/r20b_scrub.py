@@ -34,7 +34,7 @@ def main():
             "<TAILNET>",
         ),
         (re.compile(OPERATOR, re.I), "<OPERATOR>"),
-        (re.compile("neon" + "vm@"), "<GUEST_USER>@"),
+        (re.compile("thebox" + "vm@"), "<GUEST_USER>@"),
         (re.compile(r"192\.168\.122\.\d+"), "<GUEST_LAN>"),
         (re.compile(r"192\.168\.1\.\d+\b"), "<BOX_LAN>"),
         (re.compile(r"/mnt/" + "models"), "<MODELS>"),

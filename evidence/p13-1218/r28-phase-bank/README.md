@@ -1,6 +1,6 @@
 # R28 phase-measurement bank
 
-PROVENANCE: candidate/r116-retile commits d2e2b9d, 090f70a, 42e9a04, and ebbee79. Raw originals remain on Neon under the attempt directories; this bank carries content-scrubbed copies and regenerated manifests.
+PROVENANCE: candidate/r116-retile commits d2e2b9d, 090f70a, 42e9a04, and ebbee79. Raw originals remain on Thebox under the attempt directories; this bank carries content-scrubbed copies and regenerated manifests.
 
 ATTEMPT 1: VOID_AS_EXECUTED; driver rc=127; elapsed=189 s. The instrumented arm failed on the external env command form after the build. The control arm passed its output pins and layout stamps.
 

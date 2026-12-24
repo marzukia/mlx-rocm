@@ -9,4 +9,4 @@ GENERATE_PY_MD5=4ad7ae0aa223e98f799cccc0f0149a0f.
 CACHE_PY_MD5=b42ec192015b9ec61f8645eed49922f7.
 MLX_VERSION=0.32.3.dev20261224+2614117e.
 GATES config=PASS symbol=PASS import=PASS build_rc=0.
-RAW_REGIME=scrubbed copies; raw logs retained on Neon /var/tmp and listed in raw-file-list.json.
+RAW_REGIME=scrubbed copies; raw logs retained on Thebox /var/tmp and listed in raw-file-list.json.

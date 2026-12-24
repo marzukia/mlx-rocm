@@ -1,6 +1,6 @@
 # R35 unprofiled in-model terminal
 
-STATUS: INSTRUMENT_FINDING_ACCEPTED_BY_CLOUDY; VOID_AS_PHASE_MIX; R35_GATE_FAIL. One no-build, no-profiler card act ran on Neon at 2026-12-21T13:17:27Z for 4 s. Wheel MD5=50a0925663a0b98c6d6d47e49afdf8c6. rocprofv3 was absent from the resolved command.
+STATUS: INSTRUMENT_FINDING_ACCEPTED_BY_CLOUDY; VOID_AS_PHASE_MIX; R35_GATE_FAIL. One no-build, no-profiler card act ran on Thebox at 2026-12-21T13:17:27Z for 4 s. Wheel MD5=50a0925663a0b98c6d6d47e49afdf8c6. rocprofv3 was absent from the resolved command.
 
 SELF-GATE: rep 0 returned rc=2 after 182.002793998 ms. Logits db90f032, stream 3cb65cad26f0a517, and stream adc48af7fc0a03dc passed; wall_pass=false against 145.0205 ms with the 5.454 ms band. Reps 1 and 2 were not run. The arm stopped at the first failed rep.
 
@@ -12,7 +12,7 @@ RAW CENSUS: 19,968 physical lines contain FAPHASE. Explicit shape parsing finds 
 
 R35 PARTIAL SHARES: rep 0 alone is published with n=1. Its qL=977 class has S GEMM=40.00018467075033% and softmax=20.02730086233881%; these are partial instrumented rankings, not the R36 ranking basis and not prices. R36 uses Cloudy's named banked inflated-state values instead.
 
-RAW PRESERVATION: the tracked files are the <HOME> path-scrubbed copies. A fresh fetch of the five primary raw files from Neon matched the tracked copies after replacing the guest home prefix with <HOME>: arm.log, driver.log, rep-0/result.json, rep-0/r23.dump, and results/arm.env. The original failed analyzer output remains represented by the zero-byte original analysis log in the run history; the corrected output is banked separately in this commit.
+RAW PRESERVATION: the tracked files are the <HOME> path-scrubbed copies. A fresh fetch of the five primary raw files from Thebox matched the tracked copies after replacing the guest home prefix with <HOME>: arm.log, driver.log, rep-0/result.json, rep-0/r23.dump, and results/arm.env. The original failed analyzer output remains represented by the zero-byte original analysis log in the run history; the corrected output is banked separately in this commit.
 
 R36: the ordered no-build softmax structural read is at evidence/p13-1218/r36-softmax-read/read.md. No build or card is authorized by that read.
 

@@ -240,7 +240,7 @@ def main():
         if path.is_file() and path.name != "finalize.log" and path.suffix in {".json", ".log", ".md", ".txt"}:
             path.write_text(scrub(path.read_text(errors="replace"), home, box))
     path_patterns = [r"mar" + "zuki-", r"100\.(6[4-9]|[7-9][0-9]|1[0-9][0-9])\.", r"192\.168\.122\.", r"/mnt/" + "models", r"junkyard\.sh"]
-    persona_patterns = [r"and" + "ryo", r"neon" + "vm@", r"ag\.mrzk\.io"]
+    persona_patterns = [r"and" + "ryo", r"thebox" + "vm@", r"ag\.mrzk\.io"]
     path_hits, persona_hits, broad_hits = [], [], []
     for path in sorted(out.iterdir()):
         if not path.is_file() or path.name in {"path-scan.json", "persona-scan.json", "line-wrap.json", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}:

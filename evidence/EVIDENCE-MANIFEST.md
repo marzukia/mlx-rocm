@@ -7867,3 +7867,20 @@ af604318fdf2b2fb2ddd763895493111  ./p13-1218/r258-state-uniform/r260-decision/ru
 b5ab6d07dbd05d922426b8c6b06941a8  ./p13-1218/r258-state-uniform/RULING-4385.md
 b2069b5420b3f2ada62655f621ad34cf  ./p13-1218/r258-state-uniform/r260-decision/COUNTER-READ.md
 cec042c14f2748d7ceca50f50b881b98  ./p13-1218/r258-state-uniform/r260-decision/INSTALLED-CACHE-READ.md
+
+## SCRUB-1224 PAIRED LIST (12-24 17:00Z)
+
+| file | pre_scrub_md5 | post_scrub_md5 |
+|---|---|---|
+| ./p13-1218/briefs/reading-board.md | f46048ac32e89aa9d1663b6c0a3e4e68 | c00d29d1617062cf766052ddbff4b099 |
+| ./p13-1218/r258-state-uniform/R258C-READ.md | 6907e7b819b1ff19e005fca64fd0df81 | 3fc21317c86e9f0f7bf780c9a7d144e1 |
+| ./p13-1218/r258-state-uniform/r259-rotated-bundle/runtime/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/r259-rotated-bundle/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/r260-decision/INSTALLED-CACHE-READ.md | cec042c14f2748d7ceca50f50b881b98 | 5865c0d44681943e98d23b122e422770 |
+| ./p13-1218/r258-state-uniform/r260-decision/scrub-manifest.json | 5e491b97dc852980a2587b81258a0ac2 | d7160761e25059dda29548a6881c6677 |
+| ./p13-1218/r258-state-uniform/r261-margin/r261-attempt1/runtime/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/r262-margin/session1-runtime/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/r262-margin/session2-runtime/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/scripts/r40e_scrub.py | 3855c36bf5760674c0110ddf1bfefb74 | 2c274c4de8c90d08315e22f3448c670c |
+| ./p13-1218/r258-state-uniform/MD5SUMS | cfb295efee195183d627e3c41d161088 | 21cba161b4bcdafb4e5c05c51c0e5d63 |
+| ./p13-1218/r258-state-uniform/r260-decision/MD5SUMS | 5f198c766e860b5877f26fc2fcf9f3bd | 5393e1d8afc970d489570596596da619 |
