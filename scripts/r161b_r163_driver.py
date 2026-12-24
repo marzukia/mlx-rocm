@@ -6,9 +6,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import signal
 import socket
-import shutil
 import subprocess
 import time
 import traceback
@@ -17,7 +17,10 @@ from pathlib import Path
 
 HOME = Path.home()
 OUT = HOME / "r161b-r163-session-20261222"
-GGUF = HOME / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
+GGUF = (
+    HOME
+    / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
+)
 CLI = HOME / "llama.cpp/build-rocm/bin/llama-cli"
 SERVER = HOME / "llama.cpp/build-rocm/bin/llama-server"
 LLAMA_REPO = HOME / "llama.cpp"
@@ -69,7 +72,9 @@ def md5(path):
 
 
 def git_head(repo):
-    return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip()
 
 
 def remaining():
@@ -101,10 +106,24 @@ def base_env():
     for key in list(env):
         if key.startswith(("MLX_ROCM_", "R40R_", "R70_", "R162_")):
             del env[key]
-    for key in ("FA_PROFILE", "PYTHONPATH", "R115_TIMER_ARM", "R140_PROMPT_JSON", "R141_PROMPT_JSON"):
+    for key in (
+        "FA_PROFILE",
+        "PYTHONPATH",
+        "R115_TIMER_ARM",
+        "R140_PROMPT_JSON",
+        "R141_PROMPT_JSON",
+    ):
         env.pop(key, None)
-    env.update({"TMPDIR": "/var/tmp", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
-                "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1", "ROCR_VISIBLE_DEVICES": "0"})
+    env.update(
+        {
+            "TMPDIR": "/var/tmp",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONUNBUFFERED": "1",
+            "ROCR_VISIBLE_DEVICES": "0",
+        }
+    )
     return env
 
 
@@ -128,19 +147,37 @@ def finish(rc):
     mark_done("r161b", f"R161B-DONE iso={done_iso} rc={RC161B}")
     mark_done("r163", f"R163-DONE iso={done_iso} rc={RC163}")
     values = {
-        "start_iso": START_ISO, "start_epoch": str(START_EPOCH), "done_iso": done_iso,
-        "done_epoch": str(done_epoch), "elapsed_s": str(elapsed), "rc": str(rc),
-        "failed": str(FAILED), "cap_s": str(CAP_S), "cap_stopped": str(CAP_STOPPED),
-        "decode": "FROZEN", "ran_count": str(len(COMPLETED)), "not_run_count": str(2-len(COMPLETED)),
-        "r161b_rc": str(RC161B), "r163_rc": str(RC163),
-        "reference_cli_md5": md5(CLI), "reference_gguf_md5": md5(GGUF),
-        "llama_repo_head": git_head(LLAMA_REPO), "pr_source_head": PR_HEAD, "pr_library_md5": PR_MD5,
-        "fixed_candidate_source_head": FIXED_HEAD, "fixed_candidate_library_md5": FIXED_MD5,
-        "no_percentage_in_terminal": "true", "no_verdict_word_in_terminal": "true",
+        "start_iso": START_ISO,
+        "start_epoch": str(START_EPOCH),
+        "done_iso": done_iso,
+        "done_epoch": str(done_epoch),
+        "elapsed_s": str(elapsed),
+        "rc": str(rc),
+        "failed": str(FAILED),
+        "cap_s": str(CAP_S),
+        "cap_stopped": str(CAP_STOPPED),
+        "decode": "FROZEN",
+        "ran_count": str(len(COMPLETED)),
+        "not_run_count": str(2 - len(COMPLETED)),
+        "r161b_rc": str(RC161B),
+        "r163_rc": str(RC163),
+        "reference_cli_md5": md5(CLI),
+        "reference_gguf_md5": md5(GGUF),
+        "llama_repo_head": git_head(LLAMA_REPO),
+        "pr_source_head": PR_HEAD,
+        "pr_library_md5": PR_MD5,
+        "fixed_candidate_source_head": FIXED_HEAD,
+        "fixed_candidate_library_md5": FIXED_MD5,
+        "no_percentage_in_terminal": "true",
+        "no_verdict_word_in_terminal": "true",
     }
-    (OUT / "results/session.env").write_text("".join(f"{k}={v}\n" for k, v in values.items()))
+    (OUT / "results/session.env").write_text(
+        "".join(f"{k}={v}\n" for k, v in values.items())
+    )
     write_terminal(rc, done_iso, elapsed)
-    log(f"R161B-R163-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}")
+    log(
+        f"R161B-R163-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}"
+    )
 
 
 def prepare_scripts():
@@ -154,22 +191,25 @@ def prepare_scripts():
     if text.count(needle) != 1:
         raise RuntimeError("probe load site mismatch")
     instrument = needle + (
-        "    config_path = Path(model_dir) / \"config.json\"\n"
+        '    config_path = Path(model_dir) / "config.json"\n'
         "    model_config = json.loads(config_path.read_text())\n"
-        "    head_width = model_config[\"hidden_size\"] // model_config[\"num_attention_heads\"]\n"
-        "    print(\"R162-LOADED-HEAD-WIDTH \" + json.dumps({\n"
-        "        \"head_width\": head_width, \"hidden_size\": model_config[\"hidden_size\"],\n"
-        "        \"num_attention_heads\": model_config[\"num_attention_heads\"],\n"
-        "        \"model_dir\": str(model_dir),\n"
-        "        \"repo_head\": subprocess.check_output([\"git\", \"-C\", str(repo), \"rev-parse\", \"HEAD\"], text=True).strip(),\n"
-        "        \"wheel_so_md5\": wheel_md5,\n"
+        '    head_width = model_config["hidden_size"] // model_config["num_attention_heads"]\n'
+        '    print("R162-LOADED-HEAD-WIDTH " + json.dumps({\n'
+        '        "head_width": head_width, "hidden_size": model_config["hidden_size"],\n'
+        '        "num_attention_heads": model_config["num_attention_heads"],\n'
+        '        "model_dir": str(model_dir),\n'
+        '        "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),\n'
+        '        "wheel_so_md5": wheel_md5,\n'
         "    }, sort_keys=True), flush=True)\n"
     )
     PROBE.write_text(text.replace(needle, instrument))
     prompt = json.loads(PROMPT_JSON.read_text())
     if len(prompt["ids"]) != 978:
         raise RuntimeError("frozen prompt length mismatch")
-    if hashlib.sha256(" ".join(map(str, prompt["ids"])).encode()).hexdigest() != "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da":
+    if (
+        hashlib.sha256(" ".join(map(str, prompt["ids"])).encode()).hexdigest()
+        != "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
+    ):
         raise RuntimeError("frozen prompt hash mismatch")
 
 
@@ -177,20 +217,66 @@ def write_plan():
     global SERVER_PORT
     SERVER_PORT = free_port()
     port = SERVER_PORT
-    server_command = [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--port", str(port), "-v"]
-    client_command = [str(PY), str(OUT / "scripts/r161b_client.py"), str(port), str(PROMPT_JSON), str(OUT / "results/r161b.json")]
-    pr_command = [str(PY), str(WRAPPER), "phi4-mini", str(MODEL), str(OUT / "raw/r163/phi4-mini-raw"), "unprofiled"]
+    server_command = [
+        str(SERVER),
+        "-m",
+        str(GGUF),
+        "-ngl",
+        "99",
+        "-t",
+        "8",
+        "--port",
+        str(port),
+        "-v",
+    ]
+    client_command = [
+        str(PY),
+        str(OUT / "scripts/r161b_client.py"),
+        str(port),
+        str(PROMPT_JSON),
+        str(OUT / "results/r161b.json"),
+    ]
+    pr_command = [
+        str(PY),
+        str(WRAPPER),
+        "phi4-mini",
+        str(MODEL),
+        str(OUT / "raw/r163/phi4-mini-raw"),
+        "unprofiled",
+    ]
     payload = {
-        "status": "STARTED", "cap_s": CAP_S, "decode": "FROZEN",
-        "reference": {"server_command": server_command, "client_command": client_command,
-                      "cli_md5": md5(CLI), "gguf_md5": md5(GGUF), "llama_repo_head": git_head(LLAMA_REPO)},
-        "pr": {"command": pr_command, "repo": str(PR_REPO), "target": str(PR_TARGET),
-               "source_head": PR_HEAD, "library_md5": PR_MD5, "retile_env": "0", "r159_env": "unset"},
-        "fixed_candidate_for_comparison": {"source_head": FIXED_HEAD, "library_md5": FIXED_MD5,
-                                            "first8": FIXED_IDS, "stream_sha": FIXED_STREAM},
+        "status": "STARTED",
+        "cap_s": CAP_S,
+        "decode": "FROZEN",
+        "reference": {
+            "server_command": server_command,
+            "client_command": client_command,
+            "cli_md5": md5(CLI),
+            "gguf_md5": md5(GGUF),
+            "llama_repo_head": git_head(LLAMA_REPO),
+        },
+        "pr": {
+            "command": pr_command,
+            "repo": str(PR_REPO),
+            "target": str(PR_TARGET),
+            "source_head": PR_HEAD,
+            "library_md5": PR_MD5,
+            "retile_env": "0",
+            "r159_env": "unset",
+        },
+        "fixed_candidate_for_comparison": {
+            "source_head": FIXED_HEAD,
+            "library_md5": FIXED_MD5,
+            "first8": FIXED_IDS,
+            "stream_sha": FIXED_STREAM,
+        },
     }
-    (OUT / "results/run-plan.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
-    (OUT / "results/resolved-commands.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (OUT / "results/run-plan.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
+    (OUT / "results/resolved-commands.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
 
 
 def free_port():
@@ -200,7 +286,7 @@ def free_port():
 
 
 def write_client():
-    (OUT / "scripts/r161b_client.py").write_text('''#!/usr/bin/env python3
+    (OUT / "scripts/r161b_client.py").write_text("""#!/usr/bin/env python3
 import hashlib, json, sys, urllib.request
 from pathlib import Path
 port = int(sys.argv[1])
@@ -224,7 +310,7 @@ result = {"run": "R161b", "first8": tokens, "stream_sha": stream, "repeats": rep
 out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\\n")
 print(json.dumps({"first8": tokens, "stream_sha": stream, "repeats": repeats,
                   "prediction_honored": repeats == "no", "prompt_n": 978}, sort_keys=True))
-''')
+""")
 
 
 def stop_server():
@@ -255,19 +341,35 @@ def start_server():
     SERVER_DONE = False
     port = SERVER_PORT or free_port()
     SERVER_PORT = port
-    command = [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--port", str(port), "-v"]
+    command = [
+        str(SERVER),
+        "-m",
+        str(GGUF),
+        "-ngl",
+        "99",
+        "-t",
+        "8",
+        "--port",
+        str(port),
+        "-v",
+    ]
     path = OUT / "logs/r161b-server.log"
     with path.open("a") as handle:
-        handle.write(f"R161B-SERVER-START iso={START_ISO} port={port} command={json.dumps(command)}\n")
+        handle.write(
+            f"R161B-SERVER-START iso={START_ISO} port={port} command={json.dumps(command)}\n"
+        )
         handle.flush()
     SERVER_HANDLE = path.open("a")
-    SERVER_PROCESS = subprocess.Popen(command, cwd=HOME, env=BASE_ENV, stdout=SERVER_HANDLE,
-                                      stderr=subprocess.STDOUT)
+    SERVER_PROCESS = subprocess.Popen(
+        command, cwd=HOME, env=BASE_ENV, stdout=SERVER_HANDLE, stderr=subprocess.STDOUT
+    )
     for _ in range(300):
         if "listening on" in path.read_text(errors="replace"):
             return port
         if SERVER_PROCESS.poll() is not None:
-            raise RuntimeError(f"reference server exited rc={SERVER_PROCESS.returncode}")
+            raise RuntimeError(
+                f"reference server exited rc={SERVER_PROCESS.returncode}"
+            )
         if remaining() <= 0:
             CAP_STOPPED = 1
             raise TimeoutError("reference server startup cap")
@@ -280,10 +382,22 @@ def run_reference():
     run_log("r161b", f"R161B-START iso={START_ISO}")
     port = start_server()
     try:
-        command = [str(PY), str(OUT / "scripts/r161b_client.py"), str(port), str(PROMPT_JSON), str(OUT / "results/r161b.json")]
+        command = [
+            str(PY),
+            str(OUT / "scripts/r161b_client.py"),
+            str(port),
+            str(PROMPT_JSON),
+            str(OUT / "results/r161b.json"),
+        ]
         run_log("r161b", "R161B-COMMAND=" + json.dumps(command))
         try:
-            proc = subprocess.run(command, cwd=HOME, env=BASE_ENV, timeout=max(1, remaining()), check=False)
+            proc = subprocess.run(
+                command,
+                cwd=HOME,
+                env=BASE_ENV,
+                timeout=max(1, remaining()),
+                check=False,
+            )
             RC161B = proc.returncode
         except subprocess.TimeoutExpired:
             RC161B = 124
@@ -294,12 +408,26 @@ def run_reference():
         result = json.loads((OUT / "results/r161b.json").read_text())
         version = subprocess.check_output([str(CLI), "--version"], text=True)
         commit = re.search(r"commit ([0-9a-f]+)", version)
-        result.update({"cli_md5": md5(CLI), "gguf_md5": md5(GGUF), "llama_repo_head": git_head(LLAMA_REPO),
-                       "cli_build": version.strip(), "cli_commit": commit.group(1) if commit else "UNKNOWN"})
-        (OUT / "results/r161b.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        result.update(
+            {
+                "cli_md5": md5(CLI),
+                "gguf_md5": md5(GGUF),
+                "llama_repo_head": git_head(LLAMA_REPO),
+                "cli_build": version.strip(),
+                "cli_commit": commit.group(1) if commit else "UNKNOWN",
+            }
+        )
+        (OUT / "results/r161b.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
         COMPLETED.append("r161b")
-        run_log("r161b", f"R161B-OUTPUT first8={result['first8']} stream_sha={result['stream_sha']} repeats={result['repeats']} prediction_honored={str(result['prediction_honored']).lower()} evictions=NA_REFERENCE_ENGINE")
-        log(f"R161B-OUTPUT first8={result['first8']} stream_sha={result['stream_sha']} repeats={result['repeats']} prediction_honored={str(result['prediction_honored']).lower()}")
+        run_log(
+            "r161b",
+            f"R161B-OUTPUT first8={result['first8']} stream_sha={result['stream_sha']} repeats={result['repeats']} prediction_honored={str(result['prediction_honored']).lower()} evictions=NA_REFERENCE_ENGINE",
+        )
+        log(
+            f"R161B-OUTPUT first8={result['first8']} stream_sha={result['stream_sha']} repeats={result['repeats']} prediction_honored={str(result['prediction_honored']).lower()}"
+        )
     finally:
         stop_server()
         mark_done("r161b", f"R161B-DONE rc={RC161B}")
@@ -313,22 +441,49 @@ def run_pr():
     raw_out.mkdir(parents=True, exist_ok=True)
     results.mkdir(parents=True, exist_ok=True)
     env = BASE_ENV.copy()
-    env.update({"PYTHONPATH": f"{PR_TARGET}:{P13_PYROOT}", "R89_PYROOT": str(P13_PYROOT),
-                "R70_REPO": str(PR_REPO), "R70_EXPECTED_SO_MD5": PR_MD5,
-                "R70_BINARY_SOURCE": "R163_pr_retile_off", "R70_REQUIRE_RESIDENCY": "1",
-                "R70_REPS": "1", "R70_OUTPUT_GATE": "1", "R115_TIMER_ARM": "1",
-                "R40R_PROBE_PATH": str(PROBE), "R140_PROMPT_JSON": str(PROMPT_JSON),
-                "R141_PROMPT_JSON": str(PROMPT_JSON), "MLX_ROCM_RETILE_ATTENTION": "0"})
+    env.update(
+        {
+            "PYTHONPATH": f"{PR_TARGET}:{P13_PYROOT}",
+            "R89_PYROOT": str(P13_PYROOT),
+            "R70_REPO": str(PR_REPO),
+            "R70_EXPECTED_SO_MD5": PR_MD5,
+            "R70_BINARY_SOURCE": "R163_pr_retile_off",
+            "R70_REQUIRE_RESIDENCY": "1",
+            "R70_REPS": "1",
+            "R70_OUTPUT_GATE": "1",
+            "R115_TIMER_ARM": "1",
+            "R40R_PROBE_PATH": str(PROBE),
+            "R140_PROMPT_JSON": str(PROMPT_JSON),
+            "R141_PROMPT_JSON": str(PROMPT_JSON),
+            "MLX_ROCM_RETILE_ATTENTION": "0",
+        }
+    )
     env.pop("MLX_ROCM_R159", None)
-    command = [str(PY), str(WRAPPER), "phi4-mini", str(MODEL), str(raw_out), "unprofiled"]
+    command = [
+        str(PY),
+        str(WRAPPER),
+        "phi4-mini",
+        str(MODEL),
+        str(raw_out),
+        "unprofiled",
+    ]
     logfile = OUT / "logs/r163.log"
     with logfile.open("a") as handle:
-        handle.write(f"R163-PROVENANCE pr_head={PR_HEAD} pr_md5={PR_MD5} fixed_head={FIXED_HEAD} fixed_md5={FIXED_MD5} retile=0 r159=unset\n")
+        handle.write(
+            f"R163-PROVENANCE pr_head={PR_HEAD} pr_md5={PR_MD5} fixed_head={FIXED_HEAD} fixed_md5={FIXED_MD5} retile=0 r159=unset\n"
+        )
         handle.write("R163-COMMAND=" + json.dumps(command) + "\n")
         handle.flush()
         try:
-            proc = subprocess.run(command, cwd=PR_REPO, env=env, stdout=handle, stderr=subprocess.STDOUT,
-                                  timeout=max(1, remaining()), check=False)
+            proc = subprocess.run(
+                command,
+                cwd=PR_REPO,
+                env=env,
+                stdout=handle,
+                stderr=subprocess.STDOUT,
+                timeout=max(1, remaining()),
+                check=False,
+            )
             RC163 = proc.returncode
         except subprocess.TimeoutExpired:
             RC163 = 124
@@ -345,18 +500,40 @@ def run_pr():
         logits = gate.get("logits_sha256")
         expected = json.loads(EXPECTED_FILE.read_text())["phi4-mini"]["pr"]
         matches_fixed = ids == FIXED_IDS and stream == FIXED_STREAM
-        matches_accepted = ids == expected["tokens_8"] and stream == ACCEPTED_STREAM and logits == ACCEPTED_LOGITS
-        output_class = "FIXED_CANDIDATE_598BD8EC" if matches_fixed else ("ACCEPTED_PR_ADC48AF7" if matches_accepted else "THIRD_OUTPUT_CLASS")
+        matches_accepted = (
+            ids == expected["tokens_8"]
+            and stream == ACCEPTED_STREAM
+            and logits == ACCEPTED_LOGITS
+        )
+        output_class = (
+            "FIXED_CANDIDATE_598BD8EC"
+            if matches_fixed
+            else ("ACCEPTED_PR_ADC48AF7" if matches_accepted else "THIRD_OUTPUT_CLASS")
+        )
         assessment = dict(payload)
         assessment["r163_assessment"] = {
-            "retile_off": True, "r159_unset": True, "first8": ids, "stream_sha": stream,
-            "logits_sha256": logits, "evictions_per_rep": [rep.get("evictions") for rep in payload.get("reps") or []],
-            "matches_fixed_candidate_598bd8ec": matches_fixed, "matches_accepted_pr_adc48af7": matches_accepted,
+            "retile_off": True,
+            "r159_unset": True,
+            "first8": ids,
+            "stream_sha": stream,
+            "logits_sha256": logits,
+            "evictions_per_rep": [
+                rep.get("evictions") for rep in payload.get("reps") or []
+            ],
+            "matches_fixed_candidate_598bd8ec": matches_fixed,
+            "matches_accepted_pr_adc48af7": matches_accepted,
             "output_class": output_class,
         }
-        (results / "phi4-mini.json").write_text(json.dumps(assessment, indent=2, sort_keys=True) + "\n")
-        (OUT / "results/r163.json").write_text(json.dumps(assessment["r163_assessment"], indent=2, sort_keys=True) + "\n")
-        run_log("r163", f"R163-OUTPUT first8={ids} stream_sha={stream} logits_sha256={logits} evictions_per_rep={assessment['r163_assessment']['evictions_per_rep']} matches_fixed_candidate={str(matches_fixed).lower()} matches_accepted_pr={str(matches_accepted).lower()} output_class={output_class}")
+        (results / "phi4-mini.json").write_text(
+            json.dumps(assessment, indent=2, sort_keys=True) + "\n"
+        )
+        (OUT / "results/r163.json").write_text(
+            json.dumps(assessment["r163_assessment"], indent=2, sort_keys=True) + "\n"
+        )
+        run_log(
+            "r163",
+            f"R163-OUTPUT first8={ids} stream_sha={stream} logits_sha256={logits} evictions_per_rep={assessment['r163_assessment']['evictions_per_rep']} matches_fixed_candidate={str(matches_fixed).lower()} matches_accepted_pr={str(matches_accepted).lower()} output_class={output_class}",
+        )
         log(f"R163-OUTPUT first8={ids} stream_sha={stream} output_class={output_class}")
         if RC163 == 0:
             COMPLETED.append("r163")
@@ -369,7 +546,14 @@ def main():
     global LOCK_HANDLE, FAILED
     if (OUT / "results/session.env").exists():
         raise RuntimeError("prior R161b/R163 session output present")
-    for path in (GGUF, CLI, SERVER, PROMPT_TEXT, PROMPT_JSON, PR_TARGET / "mlx/lib/libmlx.so"):
+    for path in (
+        GGUF,
+        CLI,
+        SERVER,
+        PROMPT_TEXT,
+        PROMPT_JSON,
+        PR_TARGET / "mlx/lib/libmlx.so",
+    ):
         if not Path(path).exists():
             raise RuntimeError(f"required input missing: {path}")
     LOCK_HANDLE = (HOME / "gpu.lock.1").open("a")
@@ -402,8 +586,14 @@ def main():
 
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
-    signal.signal(signal.SIGINT, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
+    signal.signal(
+        signal.SIGTERM,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
+    signal.signal(
+        signal.SIGINT,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
     rc = 1
     try:
         rc = main()
@@ -418,6 +608,8 @@ if __name__ == "__main__":
     finally:
         try:
             stop_server()
+            if LOCK_HANDLE is not None:
+                fcntl.flock(LOCK_HANDLE, fcntl.LOCK_UN)
             finish(rc)
         finally:
             if LOCK_HANDLE is not None:

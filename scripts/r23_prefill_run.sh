@@ -18,6 +18,7 @@ phase_start() { ACTIVE_PHASE=$1; log "R23-PHASE-START phase=$1 iso=$(date -u +%Y
 phase_done() { log "R23-PHASE-DONE phase=$1 rc=$2"; ACTIVE_PHASE=""; }
 finish() {
   rc=$?
+  flock -u 9 2>/dev/null || true
   if [ -n "$ACTIVE_PHASE" ]; then
     log "R23-PHASE-ABORT phase=$ACTIVE_PHASE rc=$rc"
   fi

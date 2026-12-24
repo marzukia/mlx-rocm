@@ -59,8 +59,13 @@ ARMS = []
 for round_number in (1, 2, 3):
     order = ("restored", "pr") if round_number % 2 else ("pr", "restored")
     for wheel in order:
-        ARMS.append({"wheel": wheel, "round": round_number,
-                     "label": f"{wheel}-A-phi4-mini-r{round_number}"})
+        ARMS.append(
+            {
+                "wheel": wheel,
+                "round": round_number,
+                "label": f"{wheel}-A-phi4-mini-r{round_number}",
+            }
+        )
 
 
 def log(message):
@@ -94,17 +99,24 @@ def base_env():
     for key in list(env):
         if key.startswith(("MLX_ROCM_", "R40R_", "R160_", "R70_")):
             del env[key]
-    for key in ("FA_PROFILE", "PYTHONPATH", "R115_TIMER_ARM",
-                "R140_PROMPT_JSON", "R141_PROMPT_JSON"):
+    for key in (
+        "FA_PROFILE",
+        "PYTHONPATH",
+        "R115_TIMER_ARM",
+        "R140_PROMPT_JSON",
+        "R141_PROMPT_JSON",
+    ):
         env.pop(key, None)
-    env.update({
-        "TMPDIR": "/var/tmp",
-        "HF_HUB_OFFLINE": "1",
-        "TRANSFORMERS_OFFLINE": "1",
-        "PYTHONDONTWRITEBYTECODE": "1",
-        "PYTHONUNBUFFERED": "1",
-        "ROCR_VISIBLE_DEVICES": "0",
-    })
+    env.update(
+        {
+            "TMPDIR": "/var/tmp",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONUNBUFFERED": "1",
+            "ROCR_VISIBLE_DEVICES": "0",
+        }
+    )
     return env
 
 
@@ -119,29 +131,33 @@ def write_start_files():
         config = WHEELS[spec["wheel"]]
         raw_out = OUT / "raw" / spec["label"] / f"{FACE}-raw"
         command = [str(PY), str(WRAPPER), FACE, str(MODEL), str(raw_out), "unprofiled"]
-        resolved.append({
-            "label": spec["label"],
-            "wheel": spec["wheel"],
-            "round": spec["round"],
-            "command": command,
-            "cwd": str(config["repo"]),
-            "repo": str(config["repo"]),
-            "target": str(config["target"]),
-            "library": str(config["target"] / "mlx/lib/libmlx.so"),
-            "library_md5": config["md5"],
-            "source_head": config["head"],
-            "probe": str(PROBE),
-            "probe_md5": PROBE_MD5,
-            "wrapper": str(WRAPPER),
-            "wrapper_md5": WRAPPER_MD5,
-            "expected_pins": str(EXPECTED_FILE),
-            "expected_pins_md5": EXPECTED_MD5,
-            "prompt_override": str(PROMPT),
-            "reps_total": 21,
-            "steady_reps": 20,
-            "cold_excluded": 1,
-            "route": "MLX_ROCM_R159=1" if spec["wheel"] == "restored" else "PR_DEFAULT",
-        })
+        resolved.append(
+            {
+                "label": spec["label"],
+                "wheel": spec["wheel"],
+                "round": spec["round"],
+                "command": command,
+                "cwd": str(config["repo"]),
+                "repo": str(config["repo"]),
+                "target": str(config["target"]),
+                "library": str(config["target"] / "mlx/lib/libmlx.so"),
+                "library_md5": config["md5"],
+                "source_head": config["head"],
+                "probe": str(PROBE),
+                "probe_md5": PROBE_MD5,
+                "wrapper": str(WRAPPER),
+                "wrapper_md5": WRAPPER_MD5,
+                "expected_pins": str(EXPECTED_FILE),
+                "expected_pins_md5": EXPECTED_MD5,
+                "prompt_override": str(PROMPT),
+                "reps_total": 21,
+                "steady_reps": 20,
+                "cold_excluded": 1,
+                "route": (
+                    "MLX_ROCM_R159=1" if spec["wheel"] == "restored" else "PR_DEFAULT"
+                ),
+            }
+        )
     (OUT / "results/resolved-commands.json").write_text(
         json.dumps(resolved, indent=2, sort_keys=True) + "\n"
     )
@@ -150,21 +166,28 @@ def write_start_files():
         f"cap_s={CAP_S}\narm_count=6\nsteady_reps=20\ncold_excluded=1\n"
         "decode=FROZEN\nbuild=NOT_RUN\nstatus=STARTED\n"
     )
-    (OUT / "results/run-plan.json").write_text(json.dumps({
-        "status": "STARTED",
-        "build": "NOT_RUN",
-        "decode": "FROZEN",
-        "face": FACE,
-        "window": "A",
-        "cap_s": CAP_S,
-        "arm_count": 6,
-        "reps_total": 21,
-        "steady_reps": 20,
-        "cold_excluded": 1,
-        "tmpdir": "/var/tmp",
-        "rotation": "restored,pr; pr,restored; restored,pr",
-        "arms": resolved,
-    }, indent=2, sort_keys=True) + "\n")
+    (OUT / "results/run-plan.json").write_text(
+        json.dumps(
+            {
+                "status": "STARTED",
+                "build": "NOT_RUN",
+                "decode": "FROZEN",
+                "face": FACE,
+                "window": "A",
+                "cap_s": CAP_S,
+                "arm_count": 6,
+                "reps_total": 21,
+                "steady_reps": 20,
+                "cold_excluded": 1,
+                "tmpdir": "/var/tmp",
+                "rotation": "restored,pr; pr,restored; restored,pr",
+                "arms": resolved,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
     (OUT / "terminal.md").write_text(
         "# R160 paired confirmation terminal\n\n"
         "STATUS=R160_STARTED\n"
@@ -172,7 +195,9 @@ def write_start_files():
         "DECODE=FROZEN BUILD=NOT_RUN NO_PERCENTAGE_IN_TERMINAL=TRUE\n"
         "START_RECORD=results/start.env RESOLVED_COMMANDS=results/resolved-commands.json\n"
     )
-    log(f"R160-START iso={START_ISO} cap_s={CAP_S} arms=6 steady_reps=20 cold_excluded=1")
+    log(
+        f"R160-START iso={START_ISO} cap_s={CAP_S} arms=6 steady_reps=20 cold_excluded=1"
+    )
 
 
 def finish(rc):
@@ -221,7 +246,9 @@ def finish(rc):
         f"RAN_CELLS={','.join(RAN)}\nNOT_RUN_CELLS={','.join(not_run)}\nFAILED_CELLS={','.join(FAILED_CELLS)}\n"
         "DECODE=FROZEN BUILD=NOT_RUN NO_PERCENTAGE_IN_TERMINAL=TRUE STANDING_LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED\n"
     )
-    log(f"R160-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}")
+    log(
+        f"R160-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}"
+    )
 
 
 def prepare():
@@ -229,15 +256,20 @@ def prepare():
         raise RuntimeError("prior R160 session output present")
     for directory in (OUT, OUT / "logs", OUT / "results", OUT / "raw", OUT / "scripts"):
         directory.mkdir(parents=True, exist_ok=True)
-    for name, expected in (("r115_probe.py", PROBE_MD5),
-                           ("prompt_override_runner.py", WRAPPER_MD5),
-                           ("expected_pins.json", EXPECTED_MD5)):
+    for name, expected in (
+        ("r115_probe.py", PROBE_MD5),
+        ("prompt_override_runner.py", WRAPPER_MD5),
+        ("expected_pins.json", EXPECTED_MD5),
+    ):
         source = SOURCE_SCRIPTS / name
         if not source.is_file() or md5(source) != expected:
             raise RuntimeError(f"frozen script mismatch: {source}")
         shutil.copy2(source, OUT / "scripts" / name)
-    for path, expected in ((PROBE, PROBE_MD5), (WRAPPER, WRAPPER_MD5),
-                           (EXPECTED_FILE, EXPECTED_MD5)):
+    for path, expected in (
+        (PROBE, PROBE_MD5),
+        (WRAPPER, WRAPPER_MD5),
+        (EXPECTED_FILE, EXPECTED_MD5),
+    ):
         if md5(path) != expected:
             raise RuntimeError(f"staged script mismatch: {path}")
     if not MODEL.is_dir() or not PROMPT.is_file() or not PY.is_file():
@@ -252,7 +284,10 @@ def prepare():
     EXPECTED = json.loads(EXPECTED_FILE.read_text())[FACE]
     prompt = json.loads(PROMPT.read_text())
     prompt_expected = EXPECTED["pr"]
-    if prompt.get("prompt_tokens") != prompt_expected["prompt_tokens"] or prompt.get("prompt_sha256") != prompt_expected["prompt_sha256"]:
+    if (
+        prompt.get("prompt_tokens") != prompt_expected["prompt_tokens"]
+        or prompt.get("prompt_sha256") != prompt_expected["prompt_sha256"]
+    ):
         raise RuntimeError("frozen prompt does not match expected pins")
     global LOCK_HANDLE
     LOCK_HANDLE = (HOME / "gpu.lock.1").open("a")
@@ -281,13 +316,22 @@ def assess(payload, spec):
         "prompt_tokens": payload.get("prompt_tokens") == expected["prompt_tokens"],
         "logits_pin": gate.get("logits_sha256") == expected["logits_sha256"],
         "stream_1_pin": identity_1.get("stream_sha") == expected["stream_1"],
-        "stream_8_pin": (identity_8.get("stream_sha") or gate.get("stream_sha")) == expected["stream_8"],
-        "tokens_8_pin": (identity_8.get("generated_token_ids") or gate.get("generated_token_ids")) == expected["tokens_8"],
+        "stream_8_pin": (identity_8.get("stream_sha") or gate.get("stream_sha"))
+        == expected["stream_8"],
+        "tokens_8_pin": (
+            identity_8.get("generated_token_ids") or gate.get("generated_token_ids")
+        )
+        == expected["tokens_8"],
         "complete_valid": bool(payload.get("complete") and payload.get("valid")),
         "twenty_one_reps": len(reps) == 21,
         "twenty_steady_reps": len(steady) == 20,
-        "steady_evictions_zero": bool(steady) and all(rep.get("evictions") == 0 for rep in steady),
-        "phase_fields_present": bool(reps) and all(all(name in (rep.get("phase_ms") or {}) for name in phase_names) for rep in reps),
+        "steady_evictions_zero": bool(steady)
+        and all(rep.get("evictions") == 0 for rep in steady),
+        "phase_fields_present": bool(reps)
+        and all(
+            all(name in (rep.get("phase_ms") or {}) for name in phase_names)
+            for rep in reps
+        ),
         "job_form": payload.get("job_form") == "identity_run_gen_tokens_1",
         "output_gate_count": gate.get("count") == 8,
     }
@@ -312,21 +356,23 @@ def run_arm(spec):
     results.mkdir(parents=True, exist_ok=True)
     logfile = root / f"{FACE}.log"
     env = BASE_ENV.copy()
-    env.update({
-        "PYTHONPATH": f"{config['target']}:{PYROOT}",
-        "R89_PYROOT": str(PYROOT),
-        "R70_REPO": str(config["repo"]),
-        "R70_EXPECTED_SO_MD5": config["md5"],
-        "R70_BINARY_SOURCE": f"R160_{label}",
-        "R70_REQUIRE_RESIDENCY": "1",
-        "R70_REPS": "21",
-        "R70_OUTPUT_GATE": "1",
-        "R115_TIMER_ARM": "1",
-        "R160_LABEL": label,
-        "R40R_PROBE_PATH": str(PROBE),
-        "R140_PROMPT_JSON": str(PROMPT),
-        "R141_PROMPT_JSON": str(PROMPT),
-    })
+    env.update(
+        {
+            "PYTHONPATH": f"{config['target']}:{PYROOT}",
+            "R89_PYROOT": str(PYROOT),
+            "R70_REPO": str(config["repo"]),
+            "R70_EXPECTED_SO_MD5": config["md5"],
+            "R70_BINARY_SOURCE": f"R160_{label}",
+            "R70_REQUIRE_RESIDENCY": "1",
+            "R70_REPS": "21",
+            "R70_OUTPUT_GATE": "1",
+            "R115_TIMER_ARM": "1",
+            "R160_LABEL": label,
+            "R40R_PROBE_PATH": str(PROBE),
+            "R140_PROMPT_JSON": str(PROMPT),
+            "R141_PROMPT_JSON": str(PROMPT),
+        }
+    )
     if spec["wheel"] == "restored":
         env["MLX_ROCM_R159"] = "1"
     command = [str(PY), str(WRAPPER), FACE, str(MODEL), str(raw_out), "unprofiled"]
@@ -343,9 +389,15 @@ def run_arm(spec):
     log(f"R160-ARM-START label={label} remaining_s={left} wheel_md5={config['md5']}")
     try:
         with logfile.open("a") as handle:
-            proc = subprocess.run(command, cwd=str(config["repo"]), env=env,
-                                  stdout=handle, stderr=subprocess.STDOUT,
-                                  timeout=max(1, left), check=False)
+            proc = subprocess.run(
+                command,
+                cwd=str(config["repo"]),
+                env=env,
+                stdout=handle,
+                stderr=subprocess.STDOUT,
+                timeout=max(1, left),
+                check=False,
+            )
         rc = proc.returncode
     except subprocess.TimeoutExpired:
         with logfile.open("a") as handle:
@@ -372,16 +424,26 @@ def run_arm(spec):
             failures.append("instrument_death")
     else:
         status = "PASS" if rc == 0 and not failures else "VOID"
-    gates = {"rc_zero": rc == 0, "checks": checks, "failures": failures,
-             "status": status, "rc": rc, "instrument_death": instrument_death}
-    (results / "gates.json").write_text(json.dumps(gates, indent=2, sort_keys=True) + "\n")
+    gates = {
+        "rc_zero": rc == 0,
+        "checks": checks,
+        "failures": failures,
+        "status": status,
+        "rc": rc,
+        "instrument_death": instrument_death,
+    }
+    (results / "gates.json").write_text(
+        json.dumps(gates, indent=2, sort_keys=True) + "\n"
+    )
     RAN.append(label)
     if status != "PASS":
         FAILED += 1
         FAILED_CELLS.append(label)
     steady = (payload or {}).get("steady") or {}
-    log(f"R160-ARM-{status} label={label} rc={rc} steady_n={steady.get('n')} "
-        f"median_ms={steady.get('median_ms')} failures={failures}")
+    log(
+        f"R160-ARM-{status} label={label} rc={rc} steady_n={steady.get('n')} "
+        f"median_ms={steady.get('median_ms')} failures={failures}"
+    )
     if rc == 124 and CAP_STOPPED:
         return False
     return True
@@ -396,8 +458,14 @@ def main():
 
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
-    signal.signal(signal.SIGINT, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
+    signal.signal(
+        signal.SIGTERM,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
+    signal.signal(
+        signal.SIGINT,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
     rc = 1
     try:
         rc = main()
@@ -413,6 +481,8 @@ if __name__ == "__main__":
         rc = 1
     finally:
         try:
+            if LOCK_HANDLE is not None:
+                fcntl.flock(LOCK_HANDLE, fcntl.LOCK_UN)
             finish(rc)
         finally:
             if LOCK_HANDLE is not None:

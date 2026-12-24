@@ -123,14 +123,16 @@ def class_totals(payload):
     means = {}
     for category in ("attention", "matrix", "other"):
         means[category] = {
-            "launches": statistics.mean(row[category]["launches"] for row in totals)
-            if count
-            else None,
-            "duration_ms": statistics.mean(
-                row[category]["duration_ms"] for row in totals
-            )
-            if count
-            else None,
+            "launches": (
+                statistics.mean(row[category]["launches"] for row in totals)
+                if count
+                else None
+            ),
+            "duration_ms": (
+                statistics.mean(row[category]["duration_ms"] for row in totals)
+                if count
+                else None
+            ),
         }
     return count, means
 
@@ -1069,10 +1071,10 @@ def main():
         )
         driver.terminal(rc)
     finally:
-        driver.write_session(rc)
         if driver.lock_fd is not None:
             fcntl.flock(driver.lock_fd.fileno(), fcntl.LOCK_UN)
             driver.lock_fd.close()
+        driver.write_session(rc)
     return rc
 
 

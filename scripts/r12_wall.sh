@@ -37,6 +37,7 @@ ENV_DIFF=NOT_RUN
 log() { printf '%s\n' "$*" | tee -a "$ROOT/session.log"; }
 finish() {
   rc=$?
+  flock -u 9 2>/dev/null || true
   [ "$rc" -eq 0 ] || FAILED=1
   done_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   done_epoch=$(date +%s)
