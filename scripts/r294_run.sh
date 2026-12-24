@@ -38,6 +38,7 @@ EXPECTED_GENERATE=${EXPECTED_GENERATE:-4ad7ae0aa223e98f799cccc0f0149a0f}
 EXPECTED_CACHE=b42ec192015b9ec61f8645eed49922f7
 PROCESS_SPECS=${PROCESS_SPECS:-"pr_phi_1:phi4-mini:pr:1:1 pr_phi_2:phi4-mini:pr:1:2 pr_phi_3:phi4-mini:pr:1:3"}
 export R294_SPECS="${R294_SPECS:-$PROCESS_SPECS}"
+PROCESS_RELEASE=$(printf '%s\n' "$PROCESS_SPECS" | awk -F: 'NR == 1 {print $4}')
 model_for_face() {
     case "$1" in
         phi4-mini) printf '%s\n' "$PR_MODEL_SRC" ;;
@@ -59,7 +60,7 @@ weight_bytes() {
 }
 if [ "${DRY:-0}" = "1" ]; then
     dry_rc=0
-    printf 'R294-DRY repo=%s record_head=%s out=%s processes=3 composition=phi4_3 release_knob=1 hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$HARD_STOP"
+    printf 'R294-DRY repo=%s record_head=%s out=%s processes=3 composition=phi4_3 release_knob=%s hard_stop=%s\n' "$REPO" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$HARD_STOP"
     for path in "$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_PYROOT/mlx/lib/libmlx.so" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
         if [ ! -f "$path" ]; then printf 'R294-DRY-ABORT missing=%s\n' "$path"; dry_rc=1; else printf 'R294-DRY-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')"; fi
     done
@@ -104,7 +105,7 @@ SESSION=$OUT/session.log
 : > "$SESSION"
 export BOX_NAME TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ROCR_VISIBLE_DEVICES=0
 live_head=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || printf 'unknown')
-printf 'R294-START iso=%s repo=%s live_head=%s record_head=%s out=%s processes=3 composition=phi4_3 release_knob=1 process_count_basis=detailed_line_14 hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$HARD_STOP" | tee -a "$SESSION"
+printf 'R294-START iso=%s repo=%s live_head=%s record_head=%s out=%s processes=3 composition=phi4_3 release_knob=%s process_count_basis=detailed_line_14 hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$PROCESS_RELEASE" "$HARD_STOP" | tee -a "$SESSION"
 if ! PROVENANCE_PREFIX=R294 python3 "$HOST_DEVICE_PROBE" 2>&1 | tee -a "$SESSION"; then printf 'R294-ABORT host_device_probe\n' | tee -a "$SESSION"; exit 1; fi
 for path in "$PR_PYROOT/mlx/lib/libmlx.so" "$CAND_PYROOT/mlx/lib/libmlx.so" "$OBS_PROBE" "$WRAPPER" "$FROZEN_PROBE" "$HOST_DEVICE_PROBE" "$YARDSTICK" "$VRAM_POLL" "$FINALIZE" "$BRIEF" "$SERVER" "$GGUF" "$GENERATE" "$CACHE"; do
     if [ ! -f "$path" ]; then printf 'R294-ABORT missing=%s\n' "$path" | tee -a "$SESSION"; exit 1; fi
