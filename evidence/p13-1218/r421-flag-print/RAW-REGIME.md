@@ -1,0 +1,3 @@
+# Raw regime
+
+Raw files were copied from the paths in `RAW-FILE-LIST.json`. The copies were identifier-scrubbed; the raw MD5 values are preserved before scrubbing. The counter-arm bank copy also omits the disabled `output_gate` key, with the structural removal recorded in `scrub-manifest.json` and the raw MD5 preserved. OFF and ON are the two R421 invariance arms. The `counter-arm` directory is a counter arm, not a fourth invariance comparison. Its JSON has `counter_block_status=UNRESOLVED` and `valid=false`; the expected non-zero counter-check result is exit 2. Build records and scripts are provenance, not additional output comparisons.
