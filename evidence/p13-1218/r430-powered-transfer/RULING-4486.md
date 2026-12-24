@@ -3,10 +3,10 @@
 Verified by me at the committed bank of 9cf3d770 (git archive extraction; my own `md5sum -c` on MD5SUMS: 358 OK, 0 failed). Window from the run's own stamps: START 22:15:21Z -> DONE 22:22:56Z = 455 s of card, 64/64 arms rc=0, COUNT line pairs=32 arms=64 processes=64, library bcef4da3, source 88bccd9f. FLAG TRUTH verified by me per arm: 32/32 ON arms print flag_value=1 with skipped>0 and 32/32 OFF arms print flag_value=0 with skipped=0 — the flag-absent null did not fire. Attempt 1 (the count-gate stop) has a START line and no DONE line: about 355 s estimated from 49 completed arms at the measured 7.25 s per arm, counted as spent, its partials not re-used.
 
 1. MY OWN RECOMPUTE from the 640 raw steady walls, three estimators per face, matches the doer digit for digit (trimmed: phi4-mini +1.948059541, llama31-8b +1.707706765, qwen35-4b +2.473943867, mistral-7b +1.952994300):
-   phi4-mini    trimmed +1.9481 (sem 0.0812) 95pct [+1.756, +2.140] 8/8 positive pairs
-   llama31-8b   trimmed +1.7077 (sem 0.1242) 95pct [+1.414, +2.001] 8/8
-   qwen35-4b    trimmed +2.4739 (sem 0.8896) 95pct [+0.371, +4.577] 7/8
-   mistral-7b   trimmed +1.9530 (sem 0.1651) 95pct [+1.563, +2.343] 8/8
+   phi4_mini_trimmed = +1.9481, sem = 0.0812, 95pct = [+1.756, +2.140], positive_pairs = 8/8
+   llama31_8b_trimmed = +1.7077, sem = 0.1242, 95pct = [+1.414, +2.001], positive_pairs = 8/8
+   qwen35_4b_trimmed = +2.4739, sem = 0.8896, 95pct = [+0.371, +4.577], positive_pairs = 7/8
+   mistral_7b_trimmed = +1.9530, sem = 0.1651, 95pct = [+1.563, +2.343], positive_pairs = 8/8
    At the level statistic (median-of-medians across pairs) all four faces land within 0.12 ms of one another: +1.861 / +1.920 / +1.821 / +1.799 ms. 31 of 32 pairs positive. No face slower than its control: zero regression.
 2. CLASSIFICATION, ruled: FAIL stands — my pre-registered acceptance required the trimmed point estimate at or above 2.0 ms, and three faces miss it by 0.05 to 0.29 ms while the fourth is resolution-limited. No bar was moved after the numbers arrived, and phi4's own confidence interval straddles 2.0 (upper bound +2.140), so the honest sentence is "resolved just below the bar", not "at the bar" and not "below 1.9".
 3. THE SUBSTANCE, which the classification does not erase: the lever TRANSFERS. R428 (3 pairs, under-powered) could not say this; at 8 pairs per face the gain is confirmed on every face tested, at a size the machine resolves to within 0.2 ms. My prior "saturates at ~2.2 ms on phi4" is superseded as a cross-face statement: the consistent value is ~1.9 ms per prompt step, and phi4's 2.175 ms from R424 is a different pair structure (3 chunk windows against 2), with the opportunity ratio explaining the difference: 1.948 / 2.175 = 0.896 against the structural prediction 0.909.
