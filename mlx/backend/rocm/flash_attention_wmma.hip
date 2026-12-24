@@ -210,6 +210,9 @@ __global__ void __launch_bounds__(256)
   float scale_reg = 0.0f;
   int identity_chunks = 0;
   int total_chunks = 0;
+  int skipped_chunks = 0;
+  int rescale_executed_chunks = 0;
+  int skip_total_chunks = 0;
   bool identity_skip_chunk = false;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
@@ -238,6 +241,12 @@ __global__ void __launch_bounds__(256)
     rocwmma::synchronize_workgroup();
   }
 
+  // The Q-load workgroup syncs publish the initial identity mask without a
+  // new barrier. Each later mask is reset after the existing chunk sync.
+  if (params.identity_counter || params.identity_skip) {
+    ((int*)mask_sh)[0] = 1;
+  }
+
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
     pbegin();
@@ -250,11 +259,6 @@ __global__ void __launch_bounds__(256)
     }
 
     int k_valid = min(BLOCK_N, params.kL - k_start);
-
-    if (params.identity_counter || params.identity_skip) {
-      ((int*)mask_sh)[0] = 1;
-      __syncthreads();
-    }
 
     const T* K_base = K + bid_b * params.K_strides[0]
                         + bid_kv_h * params.K_strides[1]
@@ -395,15 +399,22 @@ __global__ void __launch_bounds__(256)
     }
     __threadfence();
     rocwmma::synchronize_workgroup();
+    if (params.identity_skip) {
+      identity_skip_chunk = ((int*)mask_sh)[0] != 0;
+      if (tid == 0) {
+        skip_total_chunks += 1;
+        if (identity_skip_chunk && !params.rescale_ablate) {
+          skipped_chunks += 1;
+        } else {
+          rescale_executed_chunks += 1;
+        }
+      }
+    }
     pend(3);
     pbegin();
     // A scale of one is a bit-exact no-op, so the rescale can stay unconditional
     // without a workgroup flag in shared or global memory.
     const bool do_rescale = true;
-    if (params.identity_skip) {
-      __syncthreads();
-      identity_skip_chunk = k_start > 0 && ((int*)mask_sh)[0] != 0;
-    }
 
     // ---- Rescale O accumulators by scale_old (conditional + batched) ----
     // Since the fragment layout is opaque, store→scale→reload via shared
@@ -540,10 +551,19 @@ __global__ void __launch_bounds__(256)
       }
       __syncthreads();
     }
+    if (params.identity_counter || params.identity_skip) {
+      ((int*)mask_sh)[0] = 1;
+    }
   } // end K/V loop
   if (params.identity_counter && tid == 0) {
     printf("[identity-workgroup] b=%d h=%d kv=%d q=%d identity=%d total=%d\n",
            bid_b, bid_h, bid_kv_h, q_start, identity_chunks, total_chunks);
+  }
+  if (params.identity_skip && tid == 0) {
+    printf("[identity-skip-summary] b=%d h=%d kv=%d q=%d skipped=%d executed=%d total=%d realized_fraction=%f\n",
+           bid_b, bid_h, bid_kv_h, q_start, skipped_chunks,
+           rescale_executed_chunks, skip_total_chunks,
+           skip_total_chunks ? (float)skipped_chunks / (float)skip_total_chunks : 0.0f);
   }
 
   // ---- Finalize: normalize O and write to global ----
