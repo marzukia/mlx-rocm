@@ -13,16 +13,12 @@ Ruled by me 2026-12-24 at 19:18Z at the pushed bank `89b22a0d` (`evidence/p13-12
 
 ## 2. The numbers, computed by me from the raws
 
-Six runs: two single-repetition gate runs plus four timed runs of 11 (10 steady after the cold exclusion), paired `run1-off / run2-on` and `run4-off / run3-on`.
+Six runs: two single-repetition gate runs plus four timed runs of 11 (10 steady after the cold exclusion), paired `run1-off / run2-on` and `run4-off / run3-on`. My own figures, all of them from the raw jsons:
 
-```
-OFF medians  112.5582 ms  112.7707 ms   between-process delta 0.2125 ms
-ON  medians  112.7197 ms  112.5725 ms   between-process delta 0.1472 ms
-pair 1 saving  -0.1615 ms        pair 2 saving  +0.1982 ms
-mean pair saving +0.0183 ms      sign agreement  NO
-OFF between-process standard error 0.1062 ms; 3x that = 0.3187 ms
-OFF within-process standard error  0.3956 / 0.3760 ms; pooled OFF steady span 4.2456 ms
-```
+- Flag-OFF process medians **112.5582 ms** and **112.7707 ms** — between-process delta 0.2125 ms.
+- Flag-ON process medians **112.7197 ms** and **112.5725 ms** — between-process delta 0.1472 ms.
+- Paired savings **−0.1615 ms** (pair 1) and **+0.1982 ms** (pair 2): mean **+0.0183 ms**, and the **signs disagree**.
+- Untouched-arm noise: between-process standard error **0.1062 ms** (3× = 0.3187 ms), within-process standard error 0.3956 and 0.3760 ms, pooled flag-OFF steady span 4.2456 ms.
 
 My own addition, because it decides the campaign and it is not in his terminal: with two pairs the standard error of the mean paired difference is `0.2542 / sqrt(2) = 0.1797 ms`, and the one-degree-of-freedom 95 per cent multiplier is 12.706, so the interval on the effect is **−2.28 to +2.32 ms**. A 5 ms saving sits **27 standard errors** outside it. Two pairs therefore already **exclude** the 5 ms bar within a session, and the amendment's power worry — cross-window sigma of up to 2.152 ms — does not apply to this comparison, because paired arms inside one process window track each other to 0.16 ms.
 
