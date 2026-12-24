@@ -620,7 +620,7 @@ __global__ void __launch_bounds__(256)
           float acc = bc[j] * vc[j * BLOCK_DV + dv] -
               bc[j] * expf(Gc[j]) * small3[dv * C + j];
           for (int i = 0; i < j; ++i) {
-            acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] *
+            acc -= bc[j] * expf(Gc[j] - Gc[i]) * small1[j * C + i] * 
                 W0b[i * BLOCK_DV + dv];
           }
           W0b[j * BLOCK_DV + dv] = acc;
