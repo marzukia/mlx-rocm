@@ -2,6 +2,12 @@
 
 Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
 
+## RULING-4444 session-bound deviation record (2026-12-24)
+
+| change | cause |
+|---|---|
+| **DEVIATION RECORD: r297 attempt1 and r294 attempt3 ran under the per-process bound only. Their session windows were 80 s and 47 s against a 600 s allowance. The current R297 tool carries separate per-process and session bounds and prints both; no session bound was retroactively applied to either bank. Per-session window/process-time lines and bank paths are banked at `evidence/p13-1218/r296-reference-run/MACHINE-TIME.md`.** | Cloudy RULING-4444 residue item; no gate threshold or anchor changed. |
+
 ## GRADED-NUMBERS file + machine check: the operator orders the record number fixed and the build hardened (12-24 00:33Z)
 
 | change | cause |
