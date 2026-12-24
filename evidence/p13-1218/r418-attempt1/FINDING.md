@@ -8,4 +8,4 @@
 - Paired medians: pair 1 saving -0.161516 ms (ON slower); pair 2 saving 0.198180 ms; mean pair saving 0.018332 ms.
 - Noise: flag-off between-process standard error 0.106244 ms; 3x ruler 0.318731 ms; the mean saving is below 2 ms and below that ruler.
 - Stalls: flag-off 0/20 and flag-on 0/20 repetitions at or above 250 ms; Fisher exact two-sided probability 1.0.
-- Verdict: BUILT_NEGATIVE_BARRIER_BOUND_WITH_ONE_PAIR_REGRESSION; no speed claim.
+- Verdict: BUILT_NEGATIVE_BARRIER_BOUND; five arms have identical logits and stream checksums; no speed claim.
