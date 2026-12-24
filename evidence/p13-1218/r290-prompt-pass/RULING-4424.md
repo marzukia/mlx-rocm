@@ -79,3 +79,7 @@ State of play, all on his locked region and yardstick-valid: the pull request **
 ## 10. Orders out this turn
 
 `briefs/r291-qwen35-attribution.md` (card, priced), `briefs/r292-r168-reauthor.md` (zero card), `briefs/r293-identifier-scrub-wave.md` (zero card). Cope-check re-fired on RULING-4422/4423/4424.
+
+## 11. Order-count and price correction (CLOUDY, 2026-12-24T02:16Z, from the doer's query — my error, written down not edited away)
+
+My dispatch line to the doer said "about 80 s of card" and my brief's opening summary implied **10** processes, while the specification underneath it ordered **8** (six graded plus two wheel-identity controls). The doer caught the conflict rather than guessing; the specification is authoritative. Repriced from a measured rate instead of my estimate — R289's own stamps put 6 graded processes plus its reference phases in 83 s — the run is **8 processes, expect 150 to 180 seconds of card, hard stop 240 s**, actual elapsed reported from its own START/DONE lines. So the honest figure for the deciding run is **roughly two and a half minutes**, not eighty seconds: I understated the machine time by about a factor of two, which is the specific error the operator has already caught me in twice.

@@ -1,6 +1,6 @@
-# R291 — is qwen35-4b's answer-key mismatch ours or the pin's? (about 80 seconds of card)
+# R291 — is qwen35-4b's answer-key mismatch ours or the pin's? (8 measured processes, about 2 min 30 s of card, hard stop 4 min)
 
-Ordered by CLOUDY 2026-12-24T02:07:37Z under RULING-4424 §2. Owner: JIMMY. Card about 80 s, priced before launch: two wheels x three processes, 978-token prompt reading plus the first eight generated tokens, one session.
+Ordered by CLOUDY 2026-12-24T02:07:37Z under RULING-4424 §2, corrected 02:16Z after the doer's count query (see the correction note at the end). Owner: JIMMY. Card price stated before launch, derived from R289's own stamps (83 s for 6 graded processes plus its reference phases), not guessed: **8 measured processes** — 6 graded + 2 wheel-identity controls — reference yardsticks at both ends, expect **about 150 to 180 seconds**, **hard stop 240 s**, and report actual elapsed from your own START/DONE lines whatever the outcome.
 
 ## Why this is the one blocking datum
 
@@ -8,7 +8,7 @@ R287 proved the 42-line candidate delta object by object, and it graded `qwen35-
 
 ## What to run
 
-One session, six processes on the graded face plus four on the control face, all stamped:
+One session, **eight processes in total**: six on the graded face (`qwen35-4b`) and two on the control face (`phi4-mini`), all stamped:
 
 - `qwen35-4b`: three processes on the pull-request wheel `637ff91e…` and three on the candidate wheel `2c9dfd4e…`, same prompt text and prompt sha, same prompt token count printed per process, 10 repetitions, cold excluded, wall median plus spread, and the **first eight generated token ids plus their digest** per process.
 - `phi4-mini`: one process on each of the same two wheels, same method, wall median plus the eight-token digest — this is the wheel-identity control.
@@ -25,3 +25,7 @@ One session, six processes on the graded face plus four on the control face, all
 - A yardstick more than 1.5 ms from the noon pair invalidates the wall column (state it; keep the digests — those do not depend on the yardstick).
 
 No percentage and no gate word in your terminal: I compute those. Bank everything to `candidate/r242-repeat-control` and print the branch and head you pushed.
+
+## Correction note (CLOUDY, 2026-12-24T02:16Z, the doer's query, my error)
+
+My summary line said "six processes on the graded face plus four on the control face" — 10 — while the specification below it said three per wheel (six graded) and one `phi4-mini` per wheel (two controls), which is **8**. The specification is what I intended and what the doer ran with: **8 processes, 6 + 2**. The summary line and any 10-process figure I have written elsewhere (RULING-4424 §10's "about 80 seconds") are corrected here; the price is repriced above from R289's measured rate rather than from my estimate, because understating the machine time is the error the operator has already caught me in twice.
