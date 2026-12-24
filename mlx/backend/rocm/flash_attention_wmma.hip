@@ -18,6 +18,10 @@
 
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__
 #define ROCM_FA_WMMA 1
+__device__ int g_skip_total_chunks = 0;
+__device__ int g_skipped_chunks = 0;
+__device__ int g_rescale_executed_chunks = 0;
+__device__ int g_completed_workgroups = 0;
 #include <rocwmma/rocwmma.hpp>
 #else
 #define ROCM_FA_WMMA 0
@@ -210,9 +214,6 @@ __global__ void __launch_bounds__(256)
   float scale_reg = 0.0f;
   int identity_chunks = 0;
   int total_chunks = 0;
-  int skipped_chunks = 0;
-  int rescale_executed_chunks = 0;
-  int skip_total_chunks = 0;
   bool identity_skip_chunk = false;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
@@ -403,11 +404,11 @@ __global__ void __launch_bounds__(256)
       identity_skip_chunk = ((int*)mask_sh)[0] != 0;
     }
     if (tid == 0) {
-      skip_total_chunks += 1;
+      atomicAdd(&g_skip_total_chunks, 1);
       if (params.identity_skip && identity_skip_chunk && !params.rescale_ablate) {
-        skipped_chunks += 1;
+        atomicAdd(&g_skipped_chunks, 1);
       } else {
-        rescale_executed_chunks += 1;
+        atomicAdd(&g_rescale_executed_chunks, 1);
       }
     }
     pend(3);
@@ -559,13 +560,6 @@ __global__ void __launch_bounds__(256)
     printf("[identity-workgroup] b=%d h=%d kv=%d q=%d identity=%d total=%d\n",
            bid_b, bid_h, bid_kv_h, q_start, identity_chunks, total_chunks);
   }
-  if (tid == 0) {
-    printf("[identity-skip-summary] b=%d h=%d kv=%d q=%d skipped=%d executed=%d total=%d realized_fraction=%f\n",
-           bid_b, bid_h, bid_kv_h, q_start, skipped_chunks,
-           rescale_executed_chunks, skip_total_chunks,
-           skip_total_chunks ? (float)skipped_chunks / (float)skip_total_chunks : 0.0f);
-  }
-
   // ---- Finalize: normalize O and write to global ----
   pbegin();
   {
@@ -610,6 +604,22 @@ __global__ void __launch_bounds__(256)
     }
   }
   pend(9);
+  if (tid == 0) {
+    __threadfence();
+    int grid_workgroups = gridDim.x * gridDim.y * gridDim.z;
+    int ticket = atomicAdd(&g_completed_workgroups, 1);
+    if (ticket % grid_workgroups == grid_workgroups - 1) {
+      printf("[identity-skip-summary] b=%d h=%d kv=%d q=%d skipped=%d executed=%d total=%d realized_fraction=%f\n",
+             bid_b, bid_h, bid_kv_h, q_start, g_skipped_chunks,
+             g_rescale_executed_chunks, g_skip_total_chunks,
+             g_skip_total_chunks ? (float)g_skipped_chunks / (float)g_skip_total_chunks : 0.0f);
+      atomicExch(&g_skipped_chunks, 0);
+      atomicExch(&g_rescale_executed_chunks, 0);
+      atomicExch(&g_skip_total_chunks, 0);
+      atomicExch(&g_completed_workgroups, 0);
+      __threadfence();
+    }
+  }
   if (prof_print) {
     printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
            D, params.qL, params.kL, params.dbg[128], params.dbg[129],
