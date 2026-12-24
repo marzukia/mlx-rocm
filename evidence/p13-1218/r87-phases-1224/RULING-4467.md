@@ -7,9 +7,12 @@ Ruled by me 2026-12-24 at 16:52Z, ZERO CARD (no build, no GPU). Source: `evidenc
 Eight clean single-request segments (one segment held two merged requests) show the same structure every time:
 
 ```text
-per request: launches about 1,155   window 90.21-91.06 ms   kernel sum 84.12-86.82 ms   coverage 92.38-95.68 per cent
-attention launches per request: 64 = 32 of grid_x 8192 and 32 of grid_x 7680
-timeline order inside a request: 32 x 8192 (0.00-44.70 ms), ONE transition, then 32 x 7680 (45.55-89.03 ms)
+request_launches          = about 1,155
+request_window_ms         = 90.21 - 91.06
+request_kernel_sum_ms     = 84.12 - 86.82
+request_coverage_pct      = 92.38 - 95.68
+attention_launches        = 64  ( 32 x grid_x=8192  +  32 x grid_x=7680 )
+timeline_order_ms         = 32 x 8192 in [0.00, 44.70] ; ONE transition ; 32 x 7680 in [45.55, 89.03]
 ```
 
 Two facts follow. First, the 7680-grid family sits **inside the same request window** as the 8192-grid family, immediately after it, and there is no third attention cluster anywhere in the request: so the record's label `DECODE grid_x=7680` (banked in `r87-attempt1/kernel-table.json` and accepted by me in RULING-4460 and RULING-4464) is WRONG. Both families are prompt work — the second one is the reference's continuation pass (its prefill runs in two chunks, so the second chunk sees a longer key-value history and gets a slightly smaller grid: 240 against 256 workgroups).
@@ -32,8 +35,9 @@ Against the **10.6545 ms** parity gap on the worst face, the attention family is
 Both engines measured on their own profiled request window and their own kernel sums:
 
 ```text
-reference: window 90.63 ms (median), kernels 86.71 ms, NON-KERNEL  +3.92 to +6.94 ms (median +4.15 ms), coverage 92.4-95.7 per cent
-ours:      window 126.94 ms, kernels 114.11 ms, NON-KERNEL +12.83 ms, coverage 89.89 per cent (corrected basis: 113.48 / 102.01 / +11.47)
+ref_window_ms      = 90.63 median      ref_kernel_ms = 86.71 median      ref_non_kernel_ms = +3.92 .. +6.94 (median +4.15)   ref_coverage_pct = 92.4 - 95.7
+our_window_ms      = 126.94            our_kernel_ms = 114.11            our_non_kernel_ms  = +12.83                          our_coverage_pct = 89.89
+our_corrected_ms   = 113.48 wall      our_corrected_kernel_ms = 102.01  our_corrected_non_kernel_ms = +11.47
 ```
 
 So the non-kernel class is a real second target: **7.4 to 8.7 ms of excess per pass** depending on the correction basis. It is NOT to be added to the attention excess — they are measured on different bases (kernel time against kernel time, wall-minus-kernel against wall-minus-kernel), and my own rule from the cope-4400 acceptances is that recombining one quantity under two labels is one measurement in two costumes, not two levers.
