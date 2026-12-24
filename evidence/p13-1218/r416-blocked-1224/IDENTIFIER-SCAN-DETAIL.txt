@@ -1,0 +1,17 @@
+Identifier scan, run by me at the box at 15:05Z.
+scope=diff (this bank) and scope=tree (all 0 tracked files at 8030943a)
+hostname         tree=0 diff=0 files=0
+tailnet          tree=0 diff=0 files=0
+operator         tree=0 diff=0 files=0
+operator_home    tree=0 diff=0 files=0
+guest_user       tree=0 diff=0 files=0
+guest_lan        tree=0 diff=0 files=0
+box_lan          tree=0 diff=0 files=0
+guest_models     tree=0 diff=0 files=0
+personal_domain  tree=0 diff=0 files=0
+personal_email   tree=0 diff=0 files=0
+FAMILY-SET TOTAL (the repo scanner's families): TREE=0 DIFF=0
+BOX-NAME FAMILY, whole-word, case-insensitive, lane-authored paths (evidence/, scripts/, harness/, 14,373 tracked files): TREE=157 matches in 121 files (evidence/ 152 in 116, scripts/ 5 in 5, harness/ 0), DIFF=0. Verified twice by independent tools this turn - a byte-count of grep -owl/-ow output and a python scan over the same file list, both 157/121 - because my first in-bank run printed zero for this family, which was a bug in that run, not a property of the tree (self-reported; a wrong zero costs as much as a wrong count).
+TRIAGE: 3 box_lan lines sit in upstream-shaped distributed sample code (counted not actionable, RULING-4456). One line in an r305 bank terminal carries the address and name families (open work item, R415 item 6). The box-name family is NOT in the repo scanner's pattern set, so every earlier tree figure I published today understates it; the 152/116 evidence-path count is ordered scrubbed content-only under the expanded R415 item 6. One hit in an upstream ARM SIMD header stays counted-not-actionable.
+hit_count (this bank's diff, repo scanner families) = 0
+hit_count (this bank's diff, box-name family) = 0
