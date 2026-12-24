@@ -21,12 +21,18 @@ def git(root, *args, text=True):
 
 
 def lines(text, start, end):
-    return "\n".join(text.splitlines()[start - 1:end])
+    return "\n".join(text.splitlines()[start - 1 : end])
 
 
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "evidence/p13-1218/r161a-revert-mechanism"
+    root = (
+        Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+    )
+    out = (
+        Path(sys.argv[2])
+        if len(sys.argv) > 2
+        else root / "evidence/p13-1218/r161a-revert-mechanism"
+    )
     for directory in (out, out / "logs"):
         directory.mkdir(parents=True, exist_ok=True)
     if (out / "result.json").exists():
@@ -44,7 +50,15 @@ def main():
     error = None
     result = None
     try:
-        diff = git(root, "diff", "--no-ext-diff", "--unified=12", f"{PR}..{RESTORED}", "--", SOURCE)
+        diff = git(
+            root,
+            "diff",
+            "--no-ext-diff",
+            "--unified=12",
+            f"{PR}..{RESTORED}",
+            "--",
+            SOURCE,
+        )
         names = git(root, "diff", "--name-only", f"{PR}..{RESTORED}").splitlines()
         numstat = git(root, "diff", "--numstat", f"{PR}..{RESTORED}").splitlines()
         if names != [SOURCE]:
@@ -76,7 +90,15 @@ def main():
         result = {
             "status": "R161A_SOURCE_READ_COMPLETE",
             "start_iso": start_iso,
-            "scope": {"gpu": False, "build": False, "card": False, "pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED", "anchor_change": "NONE"},
+            "scope": {
+                "gpu": False,
+                "build": False,
+                "card": False,
+                "pr": "NONE",
+                "merge": "NONE",
+                "vllm": "UNTOUCHED",
+                "anchor_change": "NONE",
+            },
             "provenance": {
                 "pr_source_head": PR,
                 "restored_source_head": RESTORED,
@@ -121,10 +143,12 @@ def main():
                 "top10_value_collapse": "41.258446 -> 11.465701",
             },
             "prediction": "R161b will generate eight distinct tokens and print REPEATS=no on the frozen reference vehicle with the same gguf and 978-token prompt. A repeated four-token cycle would falsify uniqueness to the reverted kernel and support shared reference behaviour.",
-            "scrub_item_2c": "scripts/r20b_scrub.py already carries DOMAIN as the one-line split \"junk\" + \"yard\\\\.sh\"; no additional helper edit",
+            "scrub_item_2c": 'scripts/r20b_scrub.py already carries DOMAIN as the one-line split "junk" + "yard\\\\.sh"; no additional helper edit',
         }
         status = result["status"]
-        (out / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        (out / "result.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
         mechanism_lines = [
             "# R161a revert mechanism",
             "",
@@ -156,14 +180,25 @@ def main():
             "```",
         ]
         (out / "mechanism.md").write_text("\n".join(mechanism_lines) + "\n")
-        log(f"R161A-PROVENANCE pr_head={PR} restored_head={RESTORED} pr_library_md5={PR_LIB} restored_library_md5={RESTORED_LIB} diff_sha256={diff_sha}")
-        log("R161A-NUMERIC pr_first8=[976,88835,540,52186,382,261,9800,3675] restored_first8=[705,5130,258,279,705,5130,258,279] different_logit_positions=200064 max_abs_logit_delta=41.062904357910156")
+        log(
+            f"R161A-PROVENANCE pr_head={PR} restored_head={RESTORED} pr_library_md5={PR_LIB} restored_library_md5={RESTORED_LIB} diff_sha256={diff_sha}"
+        )
+        log(
+            "R161A-NUMERIC pr_first8=[976,88835,540,52186,382,261,9800,3675] restored_first8=[705,5130,258,279,705,5130,258,279] different_logit_positions=200064 max_abs_logit_delta=41.062904357910156"
+        )
     except Exception as exc:
         error = f"{type(exc).__name__}: {exc}"
         log(f"R161A-ABORT {error}")
         log(traceback.format_exc())
-        result = {"status": "R161A_ABORT", "start_iso": start_iso, "error": error, "scope": {"gpu": False, "build": False}}
-        (out / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        result = {
+            "status": "R161A_ABORT",
+            "start_iso": start_iso,
+            "error": error,
+            "scope": {"gpu": False, "build": False},
+        }
+        (out / "result.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
     done_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     log(f"R161A-DONE iso={done_iso} status={status}")
     (out / "terminal.md").write_text(
@@ -175,7 +210,16 @@ def main():
     if error is not None:
         print(error, file=sys.stderr)
         return 1
-    print(json.dumps({"status": status, "result": str(out / "result.json"), "diff_sha256": result["provenance"]["diff_sha256"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "result": str(out / "result.json"),
+                "diff_sha256": result["provenance"]["diff_sha256"],
+            },
+            sort_keys=True,
+        )
+    )
     return 0
 
 

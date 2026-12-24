@@ -27,7 +27,11 @@ def main():
     parser.add_argument("roots", nargs="+")
     parser.add_argument("--output")
     args = parser.parse_args()
-    result = {"scope": "relative paths + file contents", "roots": args.roots, "classes": {}}
+    result = {
+        "scope": "relative paths + file contents",
+        "roots": args.roots,
+        "classes": {},
+    }
     total = 0
     for root_name in args.roots:
         root = Path(root_name)
@@ -46,7 +50,9 @@ def main():
                 item["content_occurrences"] += content_hits
     for item in result["classes"].values():
         item["files"] = sorted(item["files"])
-        item["total_occurrences"] = item["content_occurrences"] + item["path_occurrences"]
+        item["total_occurrences"] = (
+            item["content_occurrences"] + item["path_occurrences"]
+        )
         total += item["total_occurrences"]
     result["total_occurrences"] = total
     result["verdict"] = "PASS" if total == 0 else "FAIL"

@@ -51,7 +51,9 @@ for path in sorted(ROOT.rglob("*")):
         for entry in manifest["files"]:
             if entry["path"] == relative:
                 for old, count in counts.items():
-                    entry["replacements"][old] = entry["replacements"].get(old, 0) + count
+                    entry["replacements"][old] = (
+                        entry["replacements"].get(old, 0) + count
+                    )
                 break
         else:
             manifest["files"].append({"path": relative, "replacements": counts})
@@ -65,4 +67,12 @@ manifest_text = re.sub(TAILNET, "<TAILNET>", manifest_text)
 manifest_text = EMAIL.sub("<EMAIL>", manifest_text)
 manifest_text = DOMAIN.sub("<WEBDROP>", manifest_text)
 (ROOT / "scrub-manifest.json").write_text(manifest_text)
-print(json.dumps({"files_changed": len(manifest["files"]), "raw_csv_content_modified": manifest["raw_csv_content_modified"]}, sort_keys=True))
+print(
+    json.dumps(
+        {
+            "files_changed": len(manifest["files"]),
+            "raw_csv_content_modified": manifest["raw_csv_content_modified"],
+        },
+        sort_keys=True,
+    )
+)

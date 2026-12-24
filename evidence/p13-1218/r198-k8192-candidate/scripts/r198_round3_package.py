@@ -30,17 +30,21 @@ def sha(path):
 
 
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    Path(path).write_text(
+        json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    )
 
 
 def scrub(data):
     text = data.decode("utf-8")
     replacements = []
-    for original, replacement, label in (("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
-                                         ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
-                                         ("and" + "ryo", "<OPERATOR>", "operator_identity"),
-                                         ("mar" + "zuki-" + "thebox", "<HOST>", "hostname"),
-                                         ("/mnt/" + "models", "<MODELS>", "guest_models_path")):
+    for original, replacement, label in (
+        ("/home/" + "and" + "ryo", "<HOME>", "private_operational_identifier"),
+        ("and" + "ryo@", "<OPERATOR>@", "operator_identity"),
+        ("and" + "ryo", "<OPERATOR>", "operator_identity"),
+        ("mar" + "zuki-" + "thebox", "<HOST>", "hostname"),
+        ("/mnt/" + "models", "<MODELS>", "guest_models_path"),
+    ):
         if original in text:
             replacements.append(label)
             text = text.replace(original, replacement)
@@ -56,45 +60,78 @@ def copy_tree(source, destination, manifest):
         target.parent.mkdir(parents=True, exist_ok=True)
         if path.suffix == ".npy":
             shutil.copyfile(path, target)
-            manifest["files"].append({"path": str(relative), "sha256": sha(path), "replacements": []})
+            manifest["files"].append(
+                {"path": str(relative), "sha256": sha(path), "replacements": []}
+            )
         else:
             original = path.read_bytes()
             cleaned, replacements = scrub(original)
             target.write_bytes(cleaned)
-            manifest["files"].append({"path": str(relative), "original_sha256": hashlib.sha256(original).hexdigest(),
-                                      "scrubbed_sha256": sha(target), "replacements": replacements})
+            manifest["files"].append(
+                {
+                    "path": str(relative),
+                    "original_sha256": hashlib.sha256(original).hexdigest(),
+                    "scrubbed_sha256": sha(target),
+                    "replacements": replacements,
+                }
+            )
 
 
 def env(path):
     if not path.exists():
         return {}
-    return dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+    return dict(
+        line.split("=", 1) for line in path.read_text().splitlines() if "=" in line
+    )
 
 
 def run_record(root, label):
     result_path = root / "results" / f"{label}.json"
-    record = json.loads(result_path.read_text()) if result_path.exists() else {"status": "ERROR", "error": "missing result file"}
+    record = (
+        json.loads(result_path.read_text())
+        if result_path.exists()
+        else {"status": "ERROR", "error": "missing result file"}
+    )
     run_env = env(root / "results" / f"{label}.env")
     log_path = root / "logs" / f"{label}.log"
     log_text = log_path.read_text(errors="replace") if log_path.exists() else ""
     launch_lines = record.get("launch_lines", [])
     if not launch_lines:
-        launch_lines = [line.removeprefix("R198-LAUNCH ") for line in log_text.splitlines() if "[gemm-k-split]" in line]
+        launch_lines = [
+            line.removeprefix("R198-LAUNCH ")
+            for line in log_text.splitlines()
+            if "[gemm-k-split]" in line
+        ]
     target_lines = [line for line in launch_lines if "K=8192" in line]
     output = record.get("output_gate") or {}
     return {
-        "status": record.get("status"), "complete": record.get("complete"), "driver_rc": record.get("driver_rc", run_env.get("rc")),
-        "error": record.get("error"), "elapsed_s": run_env.get("elapsed_s"), "k_split": run_env.get("k_split"),
-        "output_gate": output.get("status"), "token_stream_match": output.get("token_stream_match"),
-        "median_ms": record.get("median_ms"), "launch_lines": launch_lines, "target_lines": target_lines,
-        "launch_count": len(launch_lines), "target_launch_count": len(target_lines),
+        "status": record.get("status"),
+        "complete": record.get("complete"),
+        "driver_rc": record.get("driver_rc", run_env.get("rc")),
+        "error": record.get("error"),
+        "elapsed_s": run_env.get("elapsed_s"),
+        "k_split": run_env.get("k_split"),
+        "output_gate": output.get("status"),
+        "token_stream_match": output.get("token_stream_match"),
+        "median_ms": record.get("median_ms"),
+        "launch_lines": launch_lines,
+        "target_lines": target_lines,
+        "launch_count": len(launch_lines),
+        "target_launch_count": len(target_lines),
         "timeout_count": sum("path=timeout" in line for line in target_lines),
-        "extension_status_count": sum("path=extension" in line for line in target_lines),
+        "extension_status_count": sum(
+            "path=extension" in line for line in target_lines
+        ),
         "enter_count": sum("path=enter" in line for line in target_lines),
         "fallback_count": sum("path=fallback" in line for line in target_lines),
         "last_target_lines": target_lines[-8:],
         "timeout_lines": [line for line in target_lines if "path=timeout" in line],
-        "token_identity_gate": "PASS" if record.get("prompt_tokens") == 978 and record.get("prompt_sha256") == PROMPT_SHA else ("NOT_RUN" if not record.get("prompt_tokens") else "FAIL"),
+        "token_identity_gate": (
+            "PASS"
+            if record.get("prompt_tokens") == 978
+            and record.get("prompt_sha256") == PROMPT_SHA
+            else ("NOT_RUN" if not record.get("prompt_tokens") else "FAIL")
+        ),
     }
 
 
@@ -103,10 +140,16 @@ def metrics(control, candidate):
     candidate = candidate.astype(np.float64)
     delta = np.abs(control - candidate)
     magnitude = np.abs(control)
-    relative = np.divide(delta, magnitude, out=np.zeros_like(delta), where=magnitude > 0)
+    relative = np.divide(
+        delta, magnitude, out=np.zeros_like(delta), where=magnitude > 0
+    )
     steps = relative * 256.0
-    return {"changed_element_count": int(np.count_nonzero(delta > 0)), "total_element_count": int(delta.size),
-            "mean_bfloat16_steps": float(np.mean(steps)), "worst_bfloat16_steps": float(np.max(steps))}
+    return {
+        "changed_element_count": int(np.count_nonzero(delta > 0)),
+        "total_element_count": int(delta.size),
+        "mean_bfloat16_steps": float(np.mean(steps)),
+        "worst_bfloat16_steps": float(np.max(steps)),
+    }
 
 
 def algorithm_workspace(lines):
@@ -127,7 +170,10 @@ def main():
         raise SystemExit(f"R198-ABORT existing_output={OUT}")
     (OUT / "raw").mkdir(parents=True)
     (OUT / "build").mkdir()
-    manifest = {"scope": "text logs and JSON scrubbed; npy arrays copied byte-for-byte", "files": []}
+    manifest = {
+        "scope": "text logs and JSON scrubbed; npy arrays copied byte-for-byte",
+        "files": [],
+    }
     for name, source in SCORE_SOURCES.items():
         copy_tree(source, OUT / "raw" / name, manifest)
     for name, source in BUILD_SOURCES.items():
@@ -135,8 +181,14 @@ def main():
         original = source.read_bytes()
         cleaned, replacements = scrub(original)
         target.write_bytes(cleaned)
-        manifest["files"].append({"path": f"build/{name}.env", "original_sha256": hashlib.sha256(original).hexdigest(),
-                                  "scrubbed_sha256": sha(target), "replacements": replacements})
+        manifest["files"].append(
+            {
+                "path": f"build/{name}.env",
+                "original_sha256": hashlib.sha256(original).hexdigest(),
+                "scrubbed_sha256": sha(target),
+                "replacements": replacements,
+            }
+        )
     diagnostic = Path("/tmp/r198-fd-diagnostic-remote")
     if diagnostic.exists():
         for name in ("fd-10.log", "fd-2.log", "run.log"):
@@ -147,34 +199,57 @@ def main():
                 original = source.read_bytes()
                 cleaned, replacements = scrub(original)
                 target.write_bytes(cleaned)
-                manifest["files"].append({"path": f"fd-diagnostic/{name}", "original_sha256": hashlib.sha256(original).hexdigest(),
-                                          "scrubbed_sha256": sha(target), "replacements": replacements})
+                manifest["files"].append(
+                    {
+                        "path": f"fd-diagnostic/{name}",
+                        "original_sha256": hashlib.sha256(original).hexdigest(),
+                        "scrubbed_sha256": sha(target),
+                        "replacements": replacements,
+                    }
+                )
     write_json(OUT / "scrub-manifest.json", manifest)
     attempts = []
     for name in SCORE_SOURCES:
         root = OUT / "raw" / name
         session = env(root / "results/session.env")
-        records = {label: run_record(root, label) for label in ("01-flag-off", "02-flag-on")}
-        attempts.append({"name": name, "wheel_md5": session.get("wheel_md5"), "arm_order": session.get("arm_order"),
-                         "elapsed_s": session.get("elapsed_s"), "runs_completed": session.get("runs_completed"),
-                         "records": records})
+        records = {
+            label: run_record(root, label) for label in ("01-flag-off", "02-flag-on")
+        }
+        attempts.append(
+            {
+                "name": name,
+                "wheel_md5": session.get("wheel_md5"),
+                "arm_order": session.get("arm_order"),
+                "elapsed_s": session.get("elapsed_s"),
+                "runs_completed": session.get("runs_completed"),
+                "records": records,
+            }
+        )
     latest = attempts[-1]
     off = latest["records"]["01-flag-off"]
     on = latest["records"]["02-flag-on"]
     off_algo_workspace = algorithm_workspace(off["target_lines"])
     on_algo_workspace = algorithm_workspace(on["target_lines"])
     same_algo_workspace = off_algo_workspace == on_algo_workspace
-    array = np.load(OUT / "raw/score-live/results/logits_01-flag-off.npy", allow_pickle=False)
+    array = np.load(
+        OUT / "raw/score-live/results/logits_01-flag-off.npy", allow_pickle=False
+    )
     bad = array.copy()
     bad[0, 0] += 1.0
     firing = metrics(array, bad)
     if firing["changed_element_count"] != 1:
         raise RuntimeError("R198 analyzer bad case did not fire")
-    r197 = json.loads((ROOT / "evidence/p13-1218/r197-accumulation-order/analysis.json").read_text())
+    r197 = json.loads(
+        (ROOT / "evidence/p13-1218/r197-accumulation-order/analysis.json").read_text()
+    )
     analysis = {
-        "status": "ROUND3_SCORE_SCREEN_INCOMPLETE", "ruling": "RULING 4279", "attempts": attempts,
+        "status": "ROUND3_SCORE_SCREEN_INCOMPLETE",
+        "ruling": "RULING 4279",
+        "attempts": attempts,
         "latest": {
-            "wheel_md5": latest["wheel_md5"], "flag_off": off, "flag_on": on,
+            "wheel_md5": latest["wheel_md5"],
+            "flag_off": off,
+            "flag_on": on,
             "target_comparison": {
                 "flag_off_target_launch_count": off["target_launch_count"],
                 "flag_on_target_launch_count": on["target_launch_count"],
@@ -198,11 +273,23 @@ def main():
             },
             "cloudy_verdict": "PENDING",
         },
-        "gates": {"token_identity": "INCOMPLETE", "payload_floor": r197["gates"]["payload_floor"],
-                  "analyzer_firing": "PASS", "analyzer_bad_case_changed_count": firing["changed_element_count"],
-                  "carried_analyzer_firing": r197["gates"]["analyzer_firing"]["status"]},
+        "gates": {
+            "token_identity": "INCOMPLETE",
+            "payload_floor": r197["gates"]["payload_floor"],
+            "analyzer_firing": "PASS",
+            "analyzer_bad_case_changed_count": firing["changed_element_count"],
+            "carried_analyzer_firing": r197["gates"]["analyzer_firing"]["status"],
+        },
         "card": "NOT_RUN_SCREEN_DID_NOT_PASS",
-        "scope": {"build": "VERIFIED", "decode": "FROZEN", "pr": "NONE", "merge": "NONE", "anchor": "UNCHANGED", "vllm": "UNTOUCHED", "speed_sentence": "NONE"},
+        "scope": {
+            "build": "VERIFIED",
+            "decode": "FROZEN",
+            "pr": "NONE",
+            "merge": "NONE",
+            "anchor": "UNCHANGED",
+            "vllm": "UNTOUCHED",
+            "speed_sentence": "NONE",
+        },
         "no_speed_sentence": True,
     }
     write_json(OUT / "analysis.json", analysis)
@@ -229,7 +316,9 @@ LATEST score source=wheel 96a1186156428a88f765cffa0c948ca0; PRODUCT_HEAD=af42883
 The flag-on run hit rc=124 at 60.214 s. Live stderr contains K=8192 enter and timeout lines, including path=timeout with status=-1 and status=0. The process was killed by the driver cap; no flag-on payload exists.
 gdb and perf could not attach under kernel ptrace/perf policy; the fd diagnostic captured the deleted temporary stderr file directly. Git authorship is unchanged.
 """)
-    print(f"R198_ROUND3_PACKAGE=COMPLETE attempts={len(attempts)} latest_timeouts={on['timeout_count']}")
+    print(
+        f"R198_ROUND3_PACKAGE=COMPLETE attempts={len(attempts)} latest_timeouts={on['timeout_count']}"
+    )
 
 
 if __name__ == "__main__":
