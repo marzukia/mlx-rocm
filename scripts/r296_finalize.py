@@ -38,6 +38,7 @@ def main():
         and result.get("prompt_tokens") == 1005
         and len(result.get("generated_token_ids") or []) == 32
         and bool(result.get("model_file_md5"))
+        and bool(result.get("source_model_file_md5"))
         and bool(result.get("server_md5"))
         and bool(result.get("build_id"))
         and bool(result.get("prompt_sha256"))
@@ -59,6 +60,9 @@ def main():
             "model_src",
             "model_file",
             "model_file_md5",
+            "source_model_file",
+            "source_model_file_md5",
+            "format_conversion",
             "server",
             "server_md5",
             "build_id",
@@ -74,7 +78,7 @@ def main():
         "# R296 leg 2 reference-engine generation",
         "",
         f"STATUS={status}; run_rc={run_rc}; timing_claim=none; anchor_math=not_computed.",
-        f"PROVENANCE model_file_md5={result.get('model_file_md5')}; server_md5={result.get('server_md5')}; build_id={result.get('build_id')}; prompt_tokens={result.get('prompt_tokens')}; prompt_sha256={result.get('prompt_sha256')}.",
+        f"PROVENANCE model_file_md5={result.get('model_file_md5')}; source_model_file_md5={result.get('source_model_file_md5')}; server_md5={result.get('server_md5')}; build_id={result.get('build_id')}; prompt_tokens={result.get('prompt_tokens')}; prompt_sha256={result.get('prompt_sha256')}."
         f"GENERATION token_ids={result.get('generated_token_ids')}; text={result.get('generated_text')}.",
     ]
     (out / "terminal.md").write_text("\n".join(lines) + "\n")

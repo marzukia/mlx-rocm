@@ -7,7 +7,8 @@ RECORD_HEAD=${RECORD_HEAD:?"RECORD_HEAD is required"}
 BOX_NAME=${BOX_NAME:?"BOX_NAME is required"}
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 MODEL_SRC=${MODEL_SRC:-$HOME/models/Qwen3.5-4B-4bit}
-MODEL_FILE=${MODEL_FILE:-$MODEL_SRC/model.safetensors}
+MODEL_FILE=${MODEL_FILE:-$HOME/.cache/huggingface/hub/models--unsloth--Qwen3.5-4B-GGUF/snapshots/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf}
+SOURCE_MODEL_FILE=${SOURCE_MODEL_FILE:-$MODEL_SRC/model.safetensors}
 SERVER=${SERVER:-$HOME/llama.cpp/build-rocm/bin/llama-server}
 LLAMA_REPO=${LLAMA_REPO:-$HOME/llama.cpp}
 PY=${PY:-$HOME/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python}
@@ -21,11 +22,11 @@ DEP_PYROOT=${DEP_PYROOT:-/var/tmp/r294-python}
 export PYTHONPATH="$PR_PYROOT:$DEP_PYROOT:$P13_PYROOT"
 if [ "${DRY:-0}" = "1" ]; then
     dry_rc=0
-    for path in "$MODEL_FILE" "$SERVER" "$HOST_DEVICE_PROBE" "$SCRIPT_DIR/r296_client.py" "$SCRIPT_DIR/r296_finalize.py" "$SCRIPT_DIR/bank_scrub.py"; do
+    for path in "$MODEL_FILE" "$SOURCE_MODEL_FILE" "$SERVER" "$HOST_DEVICE_PROBE" "$SCRIPT_DIR/r296_client.py" "$SCRIPT_DIR/r296_finalize.py" "$SCRIPT_DIR/bank_scrub.py"; do
         if [ ! -f "$path" ]; then printf 'R296-DRY-ABORT missing=%s\n' "$path"; dry_rc=1; else printf 'R296-DRY-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')"; fi
     done
     if [ "$dry_rc" -eq 0 ]; then
-        R296_REPO="$REPO" R296_MODEL_FILE="$MODEL_FILE" R296_SERVER="$SERVER" R296_LLAMA_REPO="$LLAMA_REPO" R296_DRY=1 \
+        R296_REPO="$REPO" R296_MODEL_FILE="$MODEL_FILE" R296_SOURCE_MODEL_FILE="$SOURCE_MODEL_FILE" R296_SERVER="$SERVER" R296_LLAMA_REPO="$LLAMA_REPO" R296_DRY=1 \
             "$PY" "$SCRIPT_DIR/r296_client.py" "$MODEL_SRC" "http://127.0.0.1:$PORT" "$OUT/dry" || dry_rc=$?
     fi
     printf 'R296-DRY-DONE rc=%s hard_stop=%s\n' "$dry_rc" "$HARD_STOP"
@@ -60,9 +61,9 @@ SESSION=$OUT/session.log
 : > "$SESSION"
 export BOX_NAME TMPDIR=/var/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ROCR_VISIBLE_DEVICES=0
 live_head=$(git -C "$REPO" rev-parse HEAD 2>/dev/null || printf 'unknown')
-printf 'R296-START iso=%s repo=%s live_head=%s record_head=%s out=%s model_src=%s model_file=%s server=%s hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$MODEL_SRC" "$MODEL_FILE" "$SERVER" "$HARD_STOP" | tee -a "$SESSION"
+printf 'R296-START iso=%s repo=%s live_head=%s record_head=%s out=%s model_src=%s model_file=%s source_model_file=%s server=%s hard_stop=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$REPO" "$live_head" "$RECORD_HEAD" "$OUT" "$MODEL_SRC" "$MODEL_FILE" "$SOURCE_MODEL_FILE" "$SERVER" "$HARD_STOP" | tee -a "$SESSION"
 if ! PROVENANCE_PREFIX=R296 python3 "$HOST_DEVICE_PROBE" 2>&1 | tee -a "$SESSION"; then printf 'R296-ABORT host_device_probe\n' | tee -a "$SESSION"; exit 1; fi
-for path in "$MODEL_FILE" "$SERVER" "$HOST_DEVICE_PROBE" "$SCRIPT_DIR/r296_client.py" "$SCRIPT_DIR/r296_finalize.py" "$SCRIPT_DIR/bank_scrub.py"; do
+for path in "$MODEL_FILE" "$SOURCE_MODEL_FILE" "$SERVER" "$HOST_DEVICE_PROBE" "$SCRIPT_DIR/r296_client.py" "$SCRIPT_DIR/r296_finalize.py" "$SCRIPT_DIR/bank_scrub.py"; do
     if [ ! -f "$path" ]; then printf 'R296-ABORT missing=%s\n' "$path" | tee -a "$SESSION"; exit 1; fi
     printf 'R296-FILE path=%s md5=%s\n' "$path" "$(md5sum "$path" | awk '{print $1}')" | tee -a "$SESSION"
 done
@@ -78,7 +79,7 @@ for server_i in $(seq 1 60); do
     sleep 1
 done
 if [ "$ready" -ne 1 ]; then printf 'R296-ABORT server_start\n' | tee -a "$SESSION"; exit 1; fi
-R296_REPO="$REPO" R296_MODEL_FILE="$MODEL_FILE" R296_SERVER="$SERVER" R296_LLAMA_REPO="$LLAMA_REPO" \
+R296_REPO="$REPO" R296_MODEL_FILE="$MODEL_FILE" R296_SOURCE_MODEL_FILE="$SOURCE_MODEL_FILE" R296_SERVER="$SERVER" R296_LLAMA_REPO="$LLAMA_REPO" \
     timeout 120 "$PY" "$SCRIPT_DIR/r296_client.py" "$MODEL_SRC" "http://127.0.0.1:$PORT" "$OUT" > "$OUT/client.log" 2>&1
 client_rc=$?
 cat "$OUT/client.log" >> "$SESSION"

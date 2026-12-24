@@ -37,8 +37,14 @@ def main():
         raise RuntimeError(f"reference prompt length is {len(ids)}, expected 1005")
     prompt_sha = hashlib.sha256((" ".join(map(str, ids))).encode()).hexdigest()
     model_file = Path(os.environ["R296_MODEL_FILE"])
+    source_model_file = Path(
+        os.environ.get(
+            "R296_SOURCE_MODEL_FILE", str(Path(model_src) / "model.safetensors")
+        )
+    )
     server = Path(os.environ["R296_SERVER"])
     model_md5 = md5_file(model_file)
+    source_model_md5 = md5_file(source_model_file)
     server_md5 = md5_file(server)
     build_id = subprocess.check_output(
         ["git", "-C", os.environ["R296_LLAMA_REPO"], "rev-parse", "HEAD"],
@@ -50,6 +56,9 @@ def main():
             "model_src": model_src,
             "model_file": str(model_file),
             "model_file_md5": model_md5,
+            "source_model_file": str(source_model_file),
+            "source_model_file_md5": source_model_md5,
+            "format_conversion": "GGUF Q4_K_M reference representation of the same source weights",
             "server": str(server),
             "server_md5": server_md5,
             "build_id": build_id,
@@ -68,6 +77,7 @@ def main():
                     "prompt_tokens": len(ids),
                     "prompt_sha256": prompt_sha,
                     "model_file_md5": model_md5,
+                    "source_model_file_md5": source_model_md5,
                     "server_md5": server_md5,
                     "build_id": build_id,
                 },
@@ -105,6 +115,9 @@ def main():
         "model_src": model_src,
         "model_file": str(model_file),
         "model_file_md5": model_md5,
+        "source_model_file": str(source_model_file),
+        "source_model_file_md5": source_model_md5,
+        "format_conversion": "GGUF Q4_K_M reference representation of the same source weights",
         "server": str(server),
         "server_md5": server_md5,
         "build_id": build_id,
