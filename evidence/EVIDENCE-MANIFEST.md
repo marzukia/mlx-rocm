@@ -7924,3 +7924,11 @@ e8d2e09fb4fdbb7bc23eb4778ca18b18  ./p13-1218/r418-attempt1/scripts/r418_remote_b
 59f28ea35a9420c6f68cd2092d53d968  ./p13-1218/r418-attempt1/scripts/r418_session.sh
 # RULING-4471
 0da599eccfc4b988c989d5cb36031a70  ./p13-1218/r419-items-1224/RULING-4471.md
+# R418 RESCALE READ
+1d12816eebd53fc330305f41dff3b58c  ./p13-1218/r418-rescale-read/CALCULATION.json
+cf9be7e441c2ecc0cc59fefe12b145db  ./p13-1218/r418-rescale-read/FILE-COUNT.txt
+a21266c3719dbf58146a9b074af769d6  ./p13-1218/r418-rescale-read/FINDING.md
+67bdebde38acbfe89619da61cbd58032  ./p13-1218/r418-rescale-read/MANIFEST.md
+69a3e7a247b0a4d404adaa08ff113300  ./p13-1218/r418-rescale-read/MD5SUMS
+b320f17e90c6564478fa1c9bc4c59dac  ./p13-1218/r418-rescale-read/SOURCE-EXCERPTS.json
+9028dcb8cffc8256b3d88167b05245bf  ./p13-1218/r418-rescale-read/STAMPS.txt

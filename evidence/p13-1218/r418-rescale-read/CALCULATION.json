@@ -1,0 +1,14 @@
+{
+  "shape": "D=128, BLOCK_N=64, four waves",
+  "batches_per_chunk": 4,
+  "wmma_tile_stores_per_workgroup_per_chunk": 32,
+  "wmma_tile_loads_per_workgroup_per_chunk": 32,
+  "scalar_multiplies_per_workgroup_per_chunk": 8192,
+  "workgroup_barriers_per_chunk": 12,
+  "v_stage_barriers_per_chunk": 8,
+  "barrier_ratio": 1.5,
+  "v_stage_cost_band_ms": [6.22, 7.11],
+  "predicted_rescale_cost_band_ms": [9.33, 10.665],
+  "label": "CEILING_NOT_A_SAVING",
+  "basis": "barrier-ratio estimate from the banked V-stage band; no stage timer, no build, no bytes moved"
+}
