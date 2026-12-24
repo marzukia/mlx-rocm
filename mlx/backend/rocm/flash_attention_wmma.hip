@@ -401,13 +401,13 @@ __global__ void __launch_bounds__(256)
     rocwmma::synchronize_workgroup();
     if (params.identity_skip) {
       identity_skip_chunk = ((int*)mask_sh)[0] != 0;
-      if (tid == 0) {
-        skip_total_chunks += 1;
-        if (identity_skip_chunk && !params.rescale_ablate) {
-          skipped_chunks += 1;
-        } else {
-          rescale_executed_chunks += 1;
-        }
+    }
+    if (tid == 0) {
+      skip_total_chunks += 1;
+      if (params.identity_skip && identity_skip_chunk && !params.rescale_ablate) {
+        skipped_chunks += 1;
+      } else {
+        rescale_executed_chunks += 1;
       }
     }
     pend(3);
@@ -559,7 +559,7 @@ __global__ void __launch_bounds__(256)
     printf("[identity-workgroup] b=%d h=%d kv=%d q=%d identity=%d total=%d\n",
            bid_b, bid_h, bid_kv_h, q_start, identity_chunks, total_chunks);
   }
-  if (params.identity_skip && tid == 0) {
+  if (tid == 0) {
     printf("[identity-skip-summary] b=%d h=%d kv=%d q=%d skipped=%d executed=%d total=%d realized_fraction=%f\n",
            bid_b, bid_h, bid_kv_h, q_start, skipped_chunks,
            rescale_executed_chunks, skip_total_chunks,
