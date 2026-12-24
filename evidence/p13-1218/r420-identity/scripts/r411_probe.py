@@ -109,7 +109,11 @@ def so_base():
 BASE = so_base()
 
 
+COUNTER_BLOCK_STATUS = "UNRESOLVED"
+
+
 def load_counter_offsets():
+    global COUNTER_BLOCK_STATUS
     symbols = {}
     output = subprocess.check_output(["nm", "-C", str(so_path())], text=True)
     for line in output.splitlines():
@@ -129,6 +133,7 @@ def load_counter_offsets():
         for name in COUNTER_SYMBOLS
         if name != "effective_cap" and COUNTER_SYMBOLS[name] not in symbols
     ]
+    fallback_used = bool(missing or optional_missing)
     if missing or optional_missing:
         counter_base = None
         for line in output.splitlines():
@@ -160,7 +165,33 @@ def load_counter_offsets():
             ]
     if missing:
         raise RuntimeError(f"required counter symbols missing: {missing}")
-    return {name: symbols.get(symbol) for name, symbol in COUNTER_SYMBOLS.items()}
+    COUNTER_BLOCK_STATUS = "UNRESOLVED" if fallback_used else "PASS"
+    resolved = {name: symbols.get(symbol) for name, symbol in COUNTER_SYMBOLS.items()}
+    addresses = [address for address in resolved.values() if address is not None]
+    print(
+        "R70-COUNTER-SYMBOLS "
+        + json.dumps({name: COUNTER_SYMBOLS[name] for name in sorted(resolved)}),
+        flush=True,
+    )
+    print(
+        "R70-COUNTER-SANITY "
+        + json.dumps(
+            {
+                "status": COUNTER_BLOCK_STATUS,
+                "reason": (
+                    "local symbols unresolved; offsets are not counter values"
+                    if fallback_used
+                    else "resolved counter symbols"
+                ),
+                "address_min": min(addresses) if addresses else None,
+                "address_max": max(addresses) if addresses else None,
+                "required_counters": sorted(REQUIRED_COUNTERS),
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
+    return resolved
 
 
 COUNTER_OFFSETS = load_counter_offsets()
@@ -254,7 +285,9 @@ def main():
     model, tok, model_dir = R.load_engine(model_src)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
-    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get("R141_PROMPT_JSON")
+    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
+        "R141_PROMPT_JSON"
+    )
     if prompt_override:
         prompt_payload = json.loads(Path(prompt_override).read_text())
         ids = prompt_payload["ids"]
@@ -355,7 +388,11 @@ def main():
             full_started = time.perf_counter()
             if GEN_TOKENS > 1:
                 tokens = R.identity_run(model, tok, ids, GEN_TOKENS)
-            full_wall_ms = (time.perf_counter() - full_started) * 1000 if GEN_TOKENS > 1 else prefill_wall_ms
+            full_wall_ms = (
+                (time.perf_counter() - full_started) * 1000
+                if GEN_TOKENS > 1
+                else prefill_wall_ms
+            )
             after = snapshot()
             record.update(
                 {
@@ -364,7 +401,11 @@ def main():
                     "prefill_wall_ms": prefill_wall_ms,
                     "full_wall_ms": full_wall_ms,
                     "decode_wall_ms": full_wall_ms - prefill_wall_ms,
-                    "decode_tok_s": (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms) if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms else None,
+                    "decode_tok_s": (
+                        (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms)
+                        if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms
+                        else None
+                    ),
                     "hits": after["hits"] - before["hits"],
                     "inserts": after["inserts"] - before["inserts"],
                     "evictions": after["evictions"] - before["evictions"],
@@ -451,7 +492,11 @@ def main():
     successful = [record for record in records if "error" not in record]
     walls = [record.get("prefill_wall_ms", record["wall_ms"]) for record in steady]
     full_walls = [record.get("full_wall_ms", record["wall_ms"]) for record in steady]
-    decode_walls = [record.get("decode_wall_ms") for record in steady if record.get("decode_wall_ms") is not None]
+    decode_walls = [
+        record.get("decode_wall_ms")
+        for record in steady
+        if record.get("decode_wall_ms") is not None
+    ]
     median_ms = statistics.median(walls) if walls else None
     median_full_ms = statistics.median(full_walls) if full_walls else None
     median_decode_ms = statistics.median(decode_walls) if decode_walls else None
@@ -465,16 +510,20 @@ def main():
         and banked_stream is not None
         and all(record.get("stream_sha") == banked_stream for record in successful)
     )
-    counter_layout_valid = bool(successful) and all(
-        all(key in record for key in REQUIRED_COUNTERS)
-        and (
-            not REQUIRE_RESIDENCY
-            or all(
-                record.get(key) is not None
-                for key in ("resident_entries", "resident_bytes")
+    counter_layout_valid = (
+        (COUNTER_BLOCK_STATUS == "PASS")
+        and bool(successful)
+        and all(
+            all(key in record for key in REQUIRED_COUNTERS)
+            and (
+                not REQUIRE_RESIDENCY
+                or all(
+                    record.get(key) is not None
+                    for key in ("resident_entries", "resident_bytes")
+                )
             )
+            for record in successful
         )
-        for record in successful
     )
     complete = len(records) == N_REPS and not any(
         "error" in record for record in records
@@ -533,6 +582,7 @@ def main():
         ).strip(),
         "wheel_so_md5": wheel_md5,
         "counter_offsets": COUNTER_OFFSETS,
+        "counter_block_status": COUNTER_BLOCK_STATUS,
         "packed_model_file_bytes": packed_bytes,
         "packed_container_file_bytes": container_bytes,
         "card_total_bytes": card_total,
@@ -549,7 +599,9 @@ def main():
             "decode_walls_ms": decode_walls,
             "median_full_ms": median_full_ms,
             "median_decode_ms": median_decode_ms,
-            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000 if median_decode_ms else None,
+            "decode_tok_s": (
+                (GEN_TOKENS - 1) / median_decode_ms * 1000 if median_decode_ms else None
+            ),
         },
         "stream_stable": stream_stable,
         "stream_bank_match": stream_bank_match,

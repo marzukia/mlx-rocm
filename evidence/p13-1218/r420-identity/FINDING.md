@@ -5,3 +5,5 @@
 - Wall ablation: off median 113.539287 ms; ablate median 109.296671 ms; median saving 4.242616 ms. Mean paired difference 3.6900006 ms with paired SE 0.2868471 ms. The ablate output hash differs intentionally; the off output matches the shipped control.
 - Label: COST_PROBE_OUTPUT_INTENTIONALLY_WRONG. The wall is the ruler; this is not a product speed claim and carries no anchor percentage.
 - Decision: opportunity is above the one-third stop line and the measured wall cost is above 2 ms. The rescale lever is alive for the next required gate; no additional build was started after this probe.
+- RULING-4474 item 1 acceptance: PASS. Opportunity fraction 0.7032238298545225; rescale/barrier wall-ablation mean paired cost 3.6900006234645844 ms and median saving 4.242616007104516 ms, with COST_PROBE_OUTPUT_INTENTIONALLY_WRONG and no anchor percentage. The shipped-control output gate remains PASS.
+- Counter instrument: the dequant counter block is UNRESOLVED under the R4474 probe fix and is not a cited input to this acceptance; the identity-workgroup counter and wall ablation are the load-bearing measurements.
