@@ -2,6 +2,13 @@
 
 Every change to the gate - battery text, scenarios, thresholds, gauntlet list, gate code - is recorded here with the order that caused it. A gate change without a log entry and a re-lock is a moved goal post and is a gate violation.
 
+## GRADED-NUMBERS file + machine check: the operator orders the record number fixed and the build hardened (12-24 00:33Z)
+
+| change | cause |
+|---|---|
+| **OPERATOR ORDER 12-24 00:33Z msgId 1585456381341868174, verbatim: "Fix the fucking number in the record, harden the build and chart png me so we don't slip back again" + "Cope check ton". NUMBER FIX: `evidence/p13-1218/GRADED-NUMBERS.md` becomes the single canonical home of every graded number, with region, release state, session, yardstick delta, between-process spread and bank path on every row. The phi4-mini gate row is set to the R279 yardstick-valid session: PRESENT (the state PR #14 ships) 121.8805 ms = 83.51 per cent PASS by 5.3427 ms, and REMOVED 115.7883 ms = 87.90 per cent PASS by 11.4349 ms; all seven faces PASS on the answer-key region in the same session (gemma 149.70, llama31 159.61, nemotron 128.05, llama32 111.31, llama31-tier mistral 102.21, qwen35 101.38 per cent). The operator's locked row 128.9090 ms = 78.95 per cent is MOVED TO SUPERSEDED with its own bank line quoted ("Final decision: UNRESOLVED; scatter unresolved: true; controls in band: false") - kept visible, never deleted. HARDENING: `scripts/graded_numbers_check.py` recomputes every printed percentage from the wall plus the frozen anchor table, refuses a row missing any gradeable field, refuses a session whose yardstick moved more than 1.5 ms, refuses a face whose between-process spread exceeds 2.11 ms, and checks that the named bank path exists; proven FIRING on seven planted bad cases plus an absent file (exit 2), and clean on the real file (8 rows, 0 failures, CI-pinned black 26.1.0 clean). STABILITY FINDING now on the same page as the numbers: state PRESENT wanders 7.11 ms across four internally-tight sessions (larger than tonight's 5.34 ms margin), state REMOVED reproduces to 0.52 ms across three sessions and 0.0094 ms within tonight - so the wander belongs to the memory-release line, mechanism named but unmeasured until R283 prints the allocator cache counters per repetition. No threshold, anchor or answer-key entry changed by my authority: the anchors stay frozen and re-pointing remains the operator's act.** | Operator order 12-24; Cloudy number fix, checker, planted-bad-case proof, record row. |
+
+
 ## RULING 4299 + 4300 controls: the build base joins the provenance set, and a score gate must name its run form (12-22 20:36Z, cloudy)
 
 | change | cause |
