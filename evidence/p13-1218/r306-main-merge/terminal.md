@@ -1,10 +1,8 @@
 # R306 origin/main merged onto the PR #14 head (git-only act)
 
 Order: merge origin/main into candidate/r72-packed-read-v2-pr at ec9afe467a, resolve the single
-GATE-CHANGELOG.md conflict by keeping both sides' entries, push the PR branch, print the three
-acceptance proofs, confirm CI started on the new head, identifier hit count on the merged tree.
-Scope limits honoured: no card work, no rebuild, no measurement, no merge of the pull request,
-no deploy, no new PR, vLLM untouched. Nothing under evidence/ was removed or moved on the PR
+GATE-CHANGELOG.md conflict by keeping both sides' entries, push the PR branch, print the three acceptance proofs, confirm CI started on the new head, identifier hit count on the merged tree.
+Scope limits honoured: no card work, no rebuild, no measurement, no merge of the pull request, no deploy, no new PR, vLLM untouched. Nothing under evidence/ was removed or moved on the PR
 branch (the decision on that is the operator's, pending).
 
 START 2026-12-24T10:21:46Z (UTC)
@@ -24,20 +22,13 @@ DONE 2026-12-24T10:41:00Z (UTC)
 auto-merged clean, so the merge was not aborted.
 
 The hunk shape: our side contributed the v1.13 down to v1.10 sections; main's side contributed
-0 lines inside the hunk, because main's decode-parity section (## v1.9, added whole by
-b5251cb7) already sits in our tree immediately after that hunk and the merge aligned it as
-common content. Keeping both sides therefore meant deleting only the three conflict-marker
-lines: our side entries first, main's decode-parity v1.9 entries following.
+0 lines inside the hunk, because main's decode-parity section (## v1.9, added whole by b5251cb7) already sits in our tree immediately after that hunk and the merge aligned it as common content. Keeping both sides therefore meant deleting only the three conflict-marker lines: our side entries first, main's decode-parity v1.9 entries following.
 
-Verified: every one of the 10 lines main added to GATE-CHANGELOG.md in b5251cb7 is present in
-the resolved file (MISSING_FROM_RESOLVED: 0). The resolved file equals our side's file byte for
-byte, so no line was reworded, deleted or invented. The two lines our side has and main does
-not (one banked findings link, one changelog sweep row) were removed on our own branch by an
+Verified: every one of the 10 lines main added to GATE-CHANGELOG.md in b5251cb7 is present in the resolved file (MISSING_FROM_RESOLVED: 0). The resolved file equals our side's file byte for byte, so no line was reworded, deleted or invented. The two lines our side has and main does not (one banked findings link, one changelog sweep row) were removed on our own branch by an
 earlier scrub commit (2e87d916), not by this merge; they predate b5251cb7 and are unchanged in
 that decision.
 
-The merge produced no content change anywhere in the tree: git diff ec9afe467a HEAD is empty,
-including evidence/ (0 paths).
+The merge produced no content change anywhere in the tree: git diff ec9afe467a HEAD is empty, including evidence/ (0 paths).
 
 ## Acceptance proof (a) library source untouched
 
@@ -92,9 +83,7 @@ The count is unchanged by this merge (the tree is identical to the pre-merge tre
 
 ## Gates run in this act
 
-    ruff check            on 154 tracked python files outside evidence/: 930 errors
-    ruff format --check   on the same set: 29 files would be reformatted, 125 already formatted
-    targeted tests        python/tests: test_fast_sdpa, test_fast_gated_delta, test_quantized
+    ruff check            on 154 tracked python files outside evidence/: 930 errors ruff format --check   on the same set: 29 files would be reformatted, 125 already formatted targeted tests        python/tests: test_fast_sdpa, test_fast_gated_delta, test_quantized
                           (cpu-device build, no rebuild performed): ran 79, errors 59, skipped 20
                           cause: python/tests/mlx_tests.py calls a helper name that the tracked
                           tree defines nowhere; that shape is identical at ec9afe467a, at HEAD
@@ -107,13 +96,10 @@ STEP 0  remote refs at start
 
 $ git ls-remote origin refs/heads/candidate/r72-packed-read-v2-pr refs/heads/main refs/heads/candidate/r242-repeat-control
 771549421a3ee1bd8cf5f12489ea99ece41a7681	refs/heads/candidate/r242-repeat-control
-2614117e101a6b4689c145fd4ba2f52808802af5	refs/heads/candidate/r72-packed-read-v2-pr
-b5251cb7736bb3e554ecbe60f8df6ca7377ef0d1	refs/heads/main
+2614117e101a6b4689c145fd4ba2f52808802af5	refs/heads/candidate/r72-packed-read-v2-pr b5251cb7736bb3e554ecbe60f8df6ca7377ef0d1	refs/heads/main
 STEP 1  checkout candidate/r72-packed-read-v2-pr at ec9afe467a
 
-$ git rev-parse ec9afe467ae670fef79f32ec77b04b861336b49a
-ec9afe467ae670fef79f32ec77b04b861336b49a
-checkout result at step 1: git rev-parse HEAD printed ec9afe467ae670fef79f32ec77b04b861336b49a (match, merge not yet run)
+$ git rev-parse ec9afe467ae670fef79f32ec77b04b861336b49a ec9afe467ae670fef79f32ec77b04b861336b49a checkout result at step 1: git rev-parse HEAD printed ec9afe467ae670fef79f32ec77b04b861336b49a (match, merge not yet run)
 
 $ git status --porcelain | wc -l
 0
@@ -121,8 +107,7 @@ $ git status --porcelain | wc -l
 $ git merge-base ec9afe467ae670fef79f32ec77b04b861336b49a origin/main
 49898b4e1a185f6b8d4cb999577532cb79140dc1
 
-$ git log --oneline ec9afe467ae670fef79f32ec77b04b861336b49a..origin/main
-b5251cb7 decode parity (op order 12-14): the decode lever + the shared MTP module + the MTP legs (#12)
+$ git log --oneline ec9afe467ae670fef79f32ec77b04b861336b49a..origin/main b5251cb7 decode parity (op order 12-14): the decode lever + the shared MTP module + the MTP legs (#12)
 STEP 2  git merge origin/main
 $ git merge origin/main
 Auto-merging GATE-CHANGELOG.md
@@ -251,8 +236,7 @@ HEAD calls=2
 ec9afe467ae670fef79f32ec77b04b861336b49a calls=2
 origin/main calls=2
 HEADS
-pre-merge head:  ec9afe467ae670fef79f32ec77b04b861336b49a
-new head:        2614117e101a6b4689c145fd4ba2f52808802af5
+pre-merge head:  ec9afe467ae670fef79f32ec77b04b861336b49a new head:        2614117e101a6b4689c145fd4ba2f52808802af5
 
 STEP 7b  same scan restricted to those two vendored files, per ref
 $ python3 /tmp/4383-hitcheck.py
