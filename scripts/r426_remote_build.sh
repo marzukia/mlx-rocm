@@ -20,7 +20,7 @@ if ! flock -n 9; then
 fi
 printf '%s\n' 'r426-stripped-build' >&9
 ulimit -c 0
-export HOME=/home/andryo TMPDIR=/var/tmp XDG_CACHE_HOME=/var/tmp/cache
+export HOME=<HOME> TMPDIR=/var/tmp XDG_CACHE_HOME=/var/tmp/cache
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 export CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)
 export CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DCMAKE_PREFIX_PATH=/opt/rocm -Drocwmma_DIR=/opt/rocm/lib/cmake/rocwmma'
@@ -42,7 +42,7 @@ DEP_GATE=PASS
 if [ "$GENERATE_MD5" != "$EXPECTED_GENERATE" ] || [ "$CACHE_MD5" != "$EXPECTED_CACHE" ]; then DEP_GATE=FAIL; fi
 START_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 START_EPOCH=$(date +%s)
-timeout 240s /home/andryo/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$BUILD" >"$LOG" 2>&1
+timeout 240s <HOME>/.venvs/mlx-rocm-p13/bin/python setup.py build_ext --inplace --build-temp "$BUILD" >"$LOG" 2>&1
 BUILD_RC=$?
 DONE_ISO=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 DONE_EPOCH=$(date +%s)
@@ -70,7 +70,7 @@ done
 if grep -Eq 'concatenate_gpu|SliceUpdate' "$SCAN"; then SYMBOL_GATE=FAIL; fi
 IMPORT_GATE=FAIL
 if [ "$BUILD_RC" -eq 0 ] && [ -n "$LIB" ] && [ -n "$CORE" ] && [ "$DEP_GATE" = PASS ]; then
-  if PYTHONPATH="$REPO/python:$DEP:/home/andryo/.venvs/mlx-rocm-p13/lib/python3.14/site-packages" /home/andryo/.venvs/mlx-rocm-p13/bin/python -c 'import mlx.core as mx; import mlx_lm.generate; print("IMPORT_GATE=PASS")' >>"$SCAN" 2>&1; then IMPORT_GATE=PASS; fi
+  if PYTHONPATH="$REPO/python:$DEP:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages" <HOME>/.venvs/mlx-rocm-p13/bin/python -c 'import mlx.core as mx; import mlx_lm.generate; print("IMPORT_GATE=PASS")' >>"$SCAN" 2>&1; then IMPORT_GATE=PASS; fi
 fi
 printf 'start_iso=%s\ndone_iso=%s\nelapsed_s=%s\nbuild_rc=%s\nconfig_gate=%s\nsymbol_gate=%s\ndependency_gate=%s\nimport_gate=%s\nsource_head=%s\nwheel_md5=%s\ncore_md5=%s\ngenerate_md5=%s\ncache_md5=%s\ndependency_root=%s\ndependency_source=/var/tmp/r309-python\nbuild_temp=%s\nbuild_cap_s=240\n' "$START_ISO" "$DONE_ISO" "$ELAPSED" "$BUILD_RC" "$CONFIG_GATE" "$SYMBOL_GATE" "$DEP_GATE" "$IMPORT_GATE" "$HEAD" "$WHEEL_MD5" "$CORE_MD5" "$GENERATE_MD5" "$CACHE_MD5" "$DEP" "$BUILD" >"$SESSION"
 printf 'R426-BUILD-DONE start=%s done=%s elapsed_s=%s build_rc=%s config_gate=%s symbol_gate=%s dependency_gate=%s import_gate=%s wheel_md5=%s core_md5=%s generate_md5=%s\n' "$START_ISO" "$DONE_ISO" "$ELAPSED" "$BUILD_RC" "$CONFIG_GATE" "$SYMBOL_GATE" "$DEP_GATE" "$IMPORT_GATE" "$WHEEL_MD5" "$CORE_MD5" "$GENERATE_MD5"
