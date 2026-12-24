@@ -3,6 +3,7 @@
 #include "mlx/backend/rocm/device.h"
 #include <algorithm>
 #include <atomic>
+#include "mlx/api.h"
 #include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/backend/rocm/worker.h"
@@ -12,6 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <future>
 #include <iostream>
 #include <map>
@@ -830,6 +832,17 @@ bool CommandEncoder::decode_capture_end_record(int slot) {
   slot &= 1;
   static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
   hipGraph_t g = nullptr;
+  // The taint-source read (the r5a3 end_record failure): the last error on
+  // this thread before the EndCapture - the 900 class if the capture was
+  // poisoned by a non-capturable call during the record eval.
+  if (dbg) {
+    hipError_t le = hipGetLastError();
+    fprintf(
+        stderr,
+        "[cap] pre-end last_error=%d (%s)\n",
+        (int)le,
+        hipGetErrorString(le));
+  }
   hipError_t ee = hipStreamEndCapture(stream_, &g);
   g_decode_capturing.store(false, std::memory_order_relaxed);
   if (ee != hipSuccess || !g) {
@@ -837,7 +850,11 @@ bool CommandEncoder::decode_capture_end_record(int slot) {
       (void)hipGraphDestroy(g);
     (void)hipGetLastError();
     if (dbg)
-      fprintf(stderr, "[cap] EndCapture failed: %s\n", hipGetErrorString(ee));
+      fprintf(
+          stderr,
+          "[cap] EndCapture failed: %d (%s)\n",
+          (int)ee,
+          hipGetErrorString(ee));
     return false;
   }
   size_t nn = 0;
@@ -1126,13 +1143,59 @@ void CommandEncoder::commit() {
 }
 
 void CommandEncoder::synchronize() {
-  (void)hipStreamSynchronize(stream_);
+  static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
+  auto dbg_ts = [](const char* tag) {
+    auto now = std::chrono::system_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                  now.time_since_epoch()) %
+        1000;
+    auto t = std::chrono::system_clock::to_time_t(now);
+    std::tm tm{};
+    gmtime_r(&t, &tm);
+    fprintf(
+        stderr,
+        "%02d:%02d:%02d.%03d %s",
+        tm.tm_hour,
+        tm.tm_min,
+        tm.tm_sec,
+        (int)ms.count(),
+        tag);
+  };
+  if (dbg)
+    dbg_ts(
+        "[sync] S1 enter (stream_capturing flag is VACUOUS - set_stream_capturing has no caller; the decode flag is g_decode_capturing, printed separately)\n");
+  hipError_t e1 = hipStreamSynchronize(stream_);
+  if (dbg) {
+    dbg_ts("[sync] S2 first hipStreamSynchronize: ");
+    fprintf(
+        stderr,
+        "rc=%d (%s / %s)\n",
+        (int)e1,
+        hipGetErrorName(e1),
+        hipGetErrorString(e1));
+  }
   auto p = std::make_shared<std::promise<void>>();
   std::future<void> f = p->get_future();
   add_completed_handler([p = std::move(p)]() { p->set_value(); });
+  if (dbg)
+    dbg_ts("[sync] S3 handler added\n");
   commit();
+  if (dbg)
+    dbg_ts("[sync] S4 committed\n");
   f.wait();
-  (void)hipStreamSynchronize(stream_);
+  if (dbg)
+    dbg_ts(
+        "[sync] S5 f.wait returned (the completed wait is the reason the S2 error is non-fatal)\n");
+  hipError_t e2 = hipStreamSynchronize(stream_);
+  if (dbg) {
+    dbg_ts("[sync] S6 second hipStreamSynchronize: ");
+    fprintf(
+        stderr,
+        "rc=%d (%s / %s)\n",
+        (int)e2,
+        hipGetErrorName(e2),
+        hipGetErrorString(e2));
+  }
   // Stream is fully drained. Non-cached (no-reuse) execs reference these Packs
   // until now; cached-exec Packs live in their ExecSlot (clr#138) and are NOT
   // in these vectors, so clearing here is safe.
@@ -1173,7 +1236,7 @@ bool graph_decode_mode() {
   }();
   return enabled && g_graph_decode_mode.load(std::memory_order_relaxed);
 }
-void set_graph_decode_mode(bool v) {
+MLX_API void set_graph_decode_mode(bool v) {
   g_graph_decode_mode.store(v, std::memory_order_relaxed);
 }
 
@@ -1230,20 +1293,22 @@ namespace mlx::core {
 long decode_inline_launch_count() {
   return rocm::g_inline_launches_.load(std::memory_order_relaxed);
 }
-// Full decode-step stream-capture bridge.
-bool decode_capture_begin() {
+// Full decode-step stream-capture bridge (MLX_API: the P13.2 python
+// bindings reference these - the default-hidden visibility would make
+// them local symbols in libmlx.so, the undefined-symbol import class).
+MLX_API bool decode_capture_begin() {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_begin();
 }
-bool decode_capture_end_record(int slot) {
+MLX_API bool decode_capture_end_record(int slot) {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_end_record(slot);
 }
-bool decode_capture_replay(int slot) {
+MLX_API bool decode_capture_replay(int slot) {
   return rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_replay(slot);
 }
-void decode_capture_destroy() {
+MLX_API void decode_capture_destroy() {
   rocm::get_command_encoder(default_stream(default_device()))
       .decode_capture_destroy();
 }

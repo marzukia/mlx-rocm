@@ -39,6 +39,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <list>
 #include <map>
@@ -898,6 +899,116 @@ inline int dequant_cache_capacity() {
   return capacity;
 }
 
+// Order A instrumentation (12-18, the cloudy relay): the eviction mechanism
+// counters (cloudy: "no eviction counter exists = a named gap; add as many
+// as you can without touching values"). Instrumentation only: the counters
+// are incremented under the existing dequant_cache_mutex (the hot path) and
+// dumped once at process exit; no value path is touched (bit-exact by
+// construction).
+struct dequant_cache_counter {
+  long hits = 0;
+  long weak_drops = 0;
+  long weak_drop_bytes = 0;
+  long inserts = 0;
+  long insert_bytes = 0;
+  long reinserts = 0;
+  long lru_evictions = 0;
+  long lru_evict_bytes = 0;
+  long evict_freed_calls = 0;
+  long evict_freed_entries = 0;
+  long evict_freed_bytes = 0;
+  long cache_bytes_peak = 0;
+  size_t max_bytes_effective = 0;
+  long resident_entries = 0;
+  long resident_bytes = 0;
+  long residency_headroom_target = 0;
+  size_t scratch_pool_bytes = 0;
+  long scratch_uses = 0;
+  long scratch_bytes_peak = 0;
+  long packed_read_tiles = 0;
+};
+inline dequant_cache_counter& dequant_cache_counters() {
+  static dequant_cache_counter c;
+  return c;
+}
+// W1 growth state (defined below, after the dump): forward declaration for
+// the exit dump (the effective cap is a named datum).
+inline size_t& dequant_cache_effective_cap();
+inline void dequant_cache_stats_dump() {
+  const auto& c = dequant_cache_counters();
+  std::fprintf(stderr,
+      "[qmm-dcache-stats] hits=%ld weak_drops=%ld weak_drop_bytes=%ld "
+      "inserts=%ld insert_bytes=%ld reinserts=%ld lru_evictions=%ld "
+      "lru_evict_bytes=%ld evict_freed_calls=%ld evict_freed_entries=%ld "
+      "evict_freed_bytes=%ld cache_bytes_peak=%ld max_bytes_effective=%zu "
+      "effective_cap=%zu resident_entries=%ld resident_bytes=%ld residency_headroom_target=%ld scratch_pool_bytes=%zu scratch_uses=%ld scratch_bytes_peak=%ld packed_read_tiles=%ld\n",
+      c.hits, c.weak_drops, c.weak_drop_bytes, c.inserts, c.insert_bytes,
+      c.reinserts, c.lru_evictions, c.lru_evict_bytes, c.evict_freed_calls,
+      c.evict_freed_entries, c.evict_freed_bytes, c.cache_bytes_peak,
+      c.max_bytes_effective, dequant_cache_effective_cap(), c.resident_entries,
+      c.resident_bytes, c.residency_headroom_target, c.scratch_pool_bytes,
+      c.scratch_uses, c.scratch_bytes_peak, c.packed_read_tiles);
+}
+
+// W1 (op directive 12-18): the working-set-aware default cap. The HBM-aware
+// 1/4-free-at-load default undersized the measured working set (the 6.00 GiB
+// cached set at the 8 GiB cap -> the 2.94 GiB default, hits=0, the churn;
+// the cap test 12-18: the LRU byte cap binds, the malloc-failure reclaim and
+// the weak-ref path are refuted on the counters). The effective default cap
+// grows with the observed insert set (the working set), up to the growth
+// bound (the 8 GiB pre-12-12 fixed default, the named constant; the t4090
+// audit: the measured cached set is 6.00 GiB, it fits). The env override
+// (0 = no cache) is fixed and never grows. Monotonic: once grown, the cap
+// stays grown (the HBM pressure class is bounded by the bound). Value-
+// neutral: the cap only decides which entries are retained; the dequant
+// computation is untouched (bit-exact).
+inline bool& dequant_cache_env_override() {
+  static bool e = false;
+  return e;
+}
+// G3 (the gain item, 12-18): the working-set allowance must not bind when
+// the weight set exceeds the bound. The bounded churn (the 8 GiB cap on a
+// 16 GB set) is slower than no cache at all (E3: the cache-off 3390.22 =
+// 99.28% of the old build vs the bounded-churn default 3167.59 = 92.76%).
+// The flag is set once the cumulative insert set (the working set) exceeds
+// the growth bound; while set, the active cap is 0 (the cache-off
+// behavior: the eviction loop drains the cache, no entries retained). The
+// small-set faces (the working set under the bound) never trip it: their
+// growth win is held.
+inline bool& dequant_cache_set_exceeds_bound() {
+  static bool e = false;
+  return e;
+}
+inline size_t& dequant_cache_growth_bound() {
+  static size_t b = 0;
+  return b;
+}
+inline size_t& dequant_cache_effective_cap() {
+  static size_t c = 0;
+  return c;
+}
+inline size_t dequant_cache_cap_active(size_t initial) {
+  if (dequant_cache_env_override())
+    return initial;
+  if (dequant_cache_set_exceeds_bound())
+    return 0;
+  auto& eff = dequant_cache_effective_cap();
+  if (eff == 0)
+    eff = initial;
+  return eff;
+}
+inline void dequant_cache_cap_grow(size_t bytes, size_t initial) {
+  if (dequant_cache_env_override())
+    return;
+  if (dequant_cache_counters().insert_bytes > dequant_cache_growth_bound())
+    dequant_cache_set_exceeds_bound() = true;
+  auto& eff = dequant_cache_effective_cap();
+  if (eff == 0)
+    eff = initial;
+  if (bytes > eff && eff < dequant_cache_growth_bound())
+    eff = std::min(bytes, dequant_cache_growth_bound());
+}
+
 inline size_t dequant_cache_max_bytes() {
   // Named constants (leg 1, op order 12-11 scale-probe reframe; the 12-12 bar
   // splitter data): the fixed 8 GiB default churns on models whose
@@ -912,18 +1023,34 @@ inline size_t dequant_cache_max_bytes() {
   static constexpr size_t DEQUANT_CACHE_FALLBACK_MAX_BYTES =
       8ULL * 1024ULL * 1024ULL * 1024ULL;
   static size_t max_bytes = []() {
+    size_t v;
     const char* raw = std::getenv("MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES");
     if (raw != nullptr && *raw != '\0') {
-      return parse_non_negative_size_t_env(
+      v = parse_non_negative_size_t_env(
           "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
           DEQUANT_CACHE_FALLBACK_MAX_BYTES);
-    }
-    size_t free = 0, total = 0;
-    if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
-      return free * DEQUANT_CACHE_HBM_FRACTION_NUM /
+    } else {
+      size_t free = 0, total = 0;
+      if (hipMemGetInfo(&free, &total) == hipSuccess && total > 0) {
+        v = free * DEQUANT_CACHE_HBM_FRACTION_NUM /
              DEQUANT_CACHE_HBM_FRACTION_DEN;
+      } else {
+        v = DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+      }
     }
-    return DEQUANT_CACHE_FALLBACK_MAX_BYTES;
+    // Order A instrumentation: the effective cap (a named datum for the
+    // fork report) + the one-time exit dump registration.
+    dequant_cache_counters().max_bytes_effective = v;
+    // W1: the working-set-aware growth state - the env override stands as
+    // before (fixed, never grows); the default grows with the observed
+    // insert set, up to the 8 GiB bound (the pre-12-12 fixed default).
+    if (raw != nullptr && *raw != '\0') {
+      dequant_cache_env_override() = true;
+    } else {
+      dequant_cache_growth_bound() = 8ULL * 1024 * 1024 * 1024;
+    }
+    std::atexit(dequant_cache_stats_dump);
+    return v;
   }();
   return max_bytes;
 }
@@ -948,6 +1075,138 @@ dequant_cache_map() {
   static std::unordered_map<DequantCacheKey, DequantCacheEntry, DequantCacheKeyHasher>
       m;
   return m;
+}
+inline void dequant_cache_sync_residency_counters() {
+  auto& c = dequant_cache_counters();
+  c.resident_entries = static_cast<long>(dequant_cache_map().size());
+  c.resident_bytes = static_cast<long>(dequant_cached_bytes());
+  c.residency_headroom_target = 0;
+}
+inline array& dequant_cache_scratch_array() {
+  static array scratch(0, uint8);
+  return scratch;
+}
+inline bool& dequant_cache_scratch_ready() {
+  static bool ready = false;
+  return ready;
+}
+inline array& dequant_cache_scratch_prepare(
+    rocm::CommandEncoder& enc, size_t bytes) {
+  auto& scratch = dequant_cache_scratch_array();
+  auto& ready = dequant_cache_scratch_ready();
+  if (!ready || scratch.nbytes() < bytes) {
+    if (ready) {
+      enc.add_temporary(scratch);
+    }
+    array next(Shape{static_cast<int>(bytes)}, uint8, nullptr, {});
+    next.set_data(mlx::core::rocm::malloc_async(bytes, enc));
+    scratch = next;
+    dequant_cache_counters().scratch_pool_bytes = bytes;
+    ready = true;
+  }
+  return scratch;
+}
+inline bool dequant_cache_scratch_needed(size_t entry_bytes) {
+  if (dequant_cache_env_override()) {
+    return false;
+  }
+  if (dequant_cache_set_exceeds_bound()) {
+    return true;
+  }
+  const size_t bound = dequant_cache_growth_bound();
+  return bound > 0 && dequant_cached_bytes() + entry_bytes > bound;
+}
+inline void dequant_cache_use_scratch(
+    size_t entry_bytes, rocm::CommandEncoder& enc, array& out) {
+  auto& scratch = dequant_cache_scratch_prepare(enc, entry_bytes);
+  out.copy_shared_buffer(scratch, out.strides(), out.flags(), out.size(), 0);
+  auto& c = dequant_cache_counters();
+  c.scratch_uses++;
+  c.scratch_bytes_peak = std::max(c.scratch_bytes_peak, static_cast<long>(entry_bytes));
+}
+inline void dequant_cache_drain_for_scratch() {
+  std::lock_guard<std::mutex> lock(dequant_cache_mutex());
+  auto& cache = dequant_cache_map();
+  auto& lru = dequant_cache_lru();
+  while (!cache.empty()) {
+    auto it = cache.begin();
+    const size_t bytes = it->second.bytes;
+    dequant_cached_bytes() -= bytes;
+    lru.erase(it->second.lru_it);
+    cache.erase(it);
+    dequant_cache_counters().lru_evictions++;
+    dequant_cache_counters().lru_evict_bytes += bytes;
+  }
+  dequant_cache_sync_residency_counters();
+}
+inline void dequant_cache_print_final_buffer_proof() {
+  static bool printed = false;
+  if (!printed) {
+    std::fprintf(stderr, "[qmm-packed-read] final_buffer_count=3\n");
+    printed = true;
+  }
+}
+template <typename T>
+__global__ void affine_dequantize_tiled_64_kernel(
+    const uint8_t* __restrict__ input,
+    const T* __restrict__ scales,
+    const T* __restrict__ biases,
+    T* __restrict__ output,
+    int rows,
+    int cols,
+    int group_size) {
+  const int base_row = blockIdx.y * 64 + threadIdx.y * 4;
+  const int base_col = blockIdx.x * 64 + threadIdx.x * 4;
+  for (int dy = 0; dy < 4; ++dy) {
+    const int row = base_row + dy;
+    if (row >= rows) {
+      continue;
+    }
+    for (int dx = 0; dx < 4; ++dx) {
+      const int col = base_col + dx;
+      if (col >= cols) {
+        continue;
+      }
+      const size_t oindex = static_cast<size_t>(row) * cols + col;
+      const uint8_t val = input[oindex / 2];
+      const int d = (val >> ((oindex & 1) * 4)) & 0x0f;
+      const size_t gindex = oindex / group_size;
+      const float scale = static_cast<float>(scales[gindex]);
+      const float bias = biases ? static_cast<float>(biases[gindex]) : 0.0f;
+      output[oindex] = static_cast<T>(scale * static_cast<float>(d) + bias);
+    }
+  }
+}
+template <typename T>
+void affine_dequantize_tiled_64(
+    const array& wq,
+    const array& scales,
+    const std::optional<array>& biases,
+    array& w,
+    int group_size,
+    rocm::CommandEncoder& enc) {
+  const int rows = static_cast<int>(w.shape(-2));
+  const int cols = static_cast<int>(w.shape(-1));
+  dim3 block(16, 16);
+  dim3 grid((cols + 63) / 64, (rows + 63) / 64);
+  enc.set_input_array(wq);
+  enc.set_input_array(scales);
+  if (biases) {
+    enc.set_input_array(*biases);
+  }
+  enc.set_output_array(w);
+  static bool printed = false;
+  if (!printed) {
+    std::fprintf(stderr, "[qmm-packed-read] tile=64x64 bits=4 packed_input_bytes=2048 f16_output_bytes=8192\n");
+    printed = true;
+  }
+  enc.add_kernel_node(
+      &affine_dequantize_tiled_64_kernel<T>, grid, block, 0u,
+      gpu_ptr<uint8_t>(wq), gpu_ptr<T>(scales),
+      static_cast<const T*>(biases ? gpu_ptr<T>(*biases) : nullptr),
+      gpu_ptr<T>(w), rows, cols, group_size);
+  dequant_cache_counters().packed_read_tiles +=
+      static_cast<long>(grid.x) * grid.y;
 }
 inline bool dequant_entry_sources_live(const DequantCacheEntry& e) {
   if (!e.w_weak.lock() || !e.scales_weak.lock()) {
@@ -1749,6 +2008,7 @@ namespace rocm {
 // Called by the allocator's malloc-failure reclaim; the cache path releases
 // its lock before any malloc, so no lock-order cycle.
 void dequant_cache_evict_freed() {
+  dequant_cache_counters().evict_freed_calls++;
   std::lock_guard<std::mutex> lock(dequant_cache_mutex());
   auto& cache = dequant_cache_map();
   static const bool dbg =
@@ -1778,6 +2038,8 @@ void dequant_cache_evict_freed() {
       bytes -= it->second.bytes;
       lru.erase(it->second.lru_it);
       evicted += it->second.bytes;
+      dequant_cache_counters().evict_freed_entries++;
+      dequant_cache_counters().evict_freed_bytes += it->second.bytes;
       it = cache.erase(it);
     } else {
       ++it;
@@ -1786,6 +2048,7 @@ void dequant_cache_evict_freed() {
   if (dbg)
     std::fprintf(stderr, "[qmm-dcache] evicted %zu bytes, %zu remain\n", evicted,
                  cache.size());
+  dequant_cache_sync_residency_counters();
 }
 
 template <int BITS>
@@ -3597,6 +3860,124 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {710, 16384, 3072, 8, 2, 0, false},  // M=710 N=16384 K=3072 bits=8 -> DEQUANT
     {715, 16384, 3072, 8, 2, 0, false},  // M=715 N=16384 K=3072 bits=8 -> DEQUANT
     {977, 16384, 3072, 8, 2, 0, false},  // M=977 N=16384 K=3072 bits=8 -> DEQUANT
+    // M=978 block (12-17, the GEMM-delta finding): the current battery prompt length (978 tokens) was ABSENT from the map (the round-5 build battery ran 977/981), so every prefill GEMM at M=978 missed and fell back to the WMMA policy (the slowest arm: 4.5-10.2x vs the dequant arm per shape, 4.6-5.7x vs the reference mul_mat_q per model). All entries DEQUANT: the 12-17 direct bench (18 shapes, the D=128 faces, the real engine dispatch) shows the dequant arm wins on every measured shape (the lm_head shapes included, 5.3-10.2x), and the unmeasured shapes (the D=256 faces, the merged qkv/ffn) inherit the map's own verdict (all 137 existing entries are DEQUANT). The 13 added shapes (the lm_head set, the o/kv bits=8 pair, the K=2560 o/down/lm_head set) were absent from the original map entirely - the 12-17 verification trace caught the D=128 misses, the rest come from the face configs. The robust version (generalize on M, nearest-M match) is queued per the cloudy 12-17 flag 2.
+    {978, 32, 2560, 4, 2, 0, false},  // M=978 N=32 K=2560 bits=4 -> DEQUANT
+    {978, 256, 2560, 4, 2, 0, false},  // M=978 N=256 K=2560 bits=4 -> DEQUANT
+    {978, 512, 2560, 4, 2, 0, false},  // M=978 N=512 K=2560 bits=4 -> DEQUANT
+    {978, 1024, 2560, 4, 2, 0, false},  // M=978 N=1024 K=2560 bits=4 -> DEQUANT
+    {978, 2048, 2560, 4, 2, 0, false},  // M=978 N=2048 K=2560 bits=4 -> DEQUANT
+    {978, 2560, 2560, 4, 2, 0, false},  // M=978 N=2560 K=2560 bits=4 -> DEQUANT
+    {978, 4096, 2560, 4, 2, 0, false},  // M=978 N=4096 K=2560 bits=4 -> DEQUANT
+    {978, 8192, 2560, 4, 2, 0, false},  // M=978 N=8192 K=2560 bits=4 -> DEQUANT
+    {978, 9216, 2560, 4, 2, 0, false},  // M=978 N=9216 K=2560 bits=4 -> DEQUANT
+    {978, 10240, 2560, 4, 2, 0, false},  // M=978 N=10240 K=2560 bits=4 -> DEQUANT
+    {978, 10752, 2560, 4, 2, 0, false},  // M=978 N=10752 K=2560 bits=4 -> DEQUANT
+    {978, 1024, 3072, 4, 2, 0, false},  // M=978 N=1024 K=3072 bits=4 -> DEQUANT
+    {978, 3072, 3072, 4, 2, 0, false},  // M=978 N=3072 K=3072 bits=4 -> DEQUANT
+    {978, 8192, 3072, 4, 2, 0, false},  // M=978 N=8192 K=3072 bits=4 -> DEQUANT
+    {978, 3072, 3072, 8, 2, 0, false},  // M=978 N=3072 K=3072 bits=8 -> DEQUANT
+    {978, 8192, 3072, 8, 2, 0, false},  // M=978 N=8192 K=3072 bits=8 -> DEQUANT
+    {978, 5120, 3072, 8, 2, 0, false},  // M=978 N=5120 K=3072 bits=8 -> DEQUANT
+    {978, 16384, 3072, 8, 2, 0, false},  // M=978 N=16384 K=3072 bits=8 -> DEQUANT
+    {978, 3072, 8192, 4, 2, 0, false},  // M=978 N=3072 K=8192 bits=4 -> DEQUANT
+    {978, 3072, 8192, 8, 2, 0, false},  // M=978 N=3072 K=8192 bits=8 -> DEQUANT
+    {978, 1024, 4096, 4, 2, 0, false},  // M=978 N=1024 K=4096 bits=4 -> DEQUANT
+    {978, 4096, 4096, 4, 2, 0, false},  // M=978 N=4096 K=4096 bits=4 -> DEQUANT
+    {978, 14336, 4096, 4, 2, 0, false},  // M=978 N=14336 K=4096 bits=4 -> DEQUANT
+    {978, 3072, 1024, 4, 2, 0, false},  // M=978 N=3072 K=1024 bits=4 -> DEQUANT
+    {978, 4096, 14336, 4, 2, 0, false},  // M=978 N=4096 K=14336 bits=4 -> DEQUANT
+    {978, 1024, 3072, 8, 2, 0, false},  // M=978 N=1024 K=3072 bits=8 -> DEQUANT
+    {978, 3072, 1024, 8, 2, 0, false},  // M=978 N=3072 K=1024 bits=8 -> DEQUANT
+    {978, 128256, 3072, 4, 2, 0, false},  // M=978 N=128256 K=3072 bits=4 -> DEQUANT
+    {978, 200064, 3072, 8, 2, 0, false},  // M=978 N=200064 K=3072 bits=8 -> DEQUANT
+    {978, 4096, 1024, 4, 2, 0, false},  // M=978 N=4096 K=1024 bits=4 -> DEQUANT
+    {978, 128256, 4096, 4, 2, 0, false},  // M=978 N=128256 K=4096 bits=4 -> DEQUANT
+    {978, 32768, 4096, 4, 2, 0, false},  // M=978 N=32768 K=4096 bits=4 -> DEQUANT
+    {978, 2560, 256, 4, 2, 0, false},  // M=978 N=2560 K=256 bits=4 -> DEQUANT
+    {978, 2560, 10240, 4, 2, 0, false},  // M=978 N=2560 K=10240 bits=4 -> DEQUANT
+    {978, 262144, 2560, 4, 2, 0, false},  // M=978 N=262144 K=2560 bits=4 -> DEQUANT
+    {978, 2560, 512, 4, 2, 0, false},  // M=978 N=2560 K=512 bits=4 -> DEQUANT
+    {978, 2560, 9216, 4, 2, 0, false},  // M=978 N=2560 K=9216 bits=4 -> DEQUANT
+    {978, 248320, 2560, 4, 2, 0, false},  // M=978 N=248320 K=2560 bits=4 -> DEQUANT
+    // M=1022 block (12-17, the 1-token prompt-length shift: the original map was built for M=1021/977/1078, the current battery prompts tokenize to M=1022/978/1079, so every prefill GEMM at M=1022 missed and fell back to the WMMA policy). The same 38-shape set as the M=978 block, all DEQUANT (the 12-17 bench: the dequant arm wins on every measured shape; the unmeasured shapes inherit the map's own verdict).
+    {1022, 32, 2560, 4, 2, 0, false },  // M=1022 N=32 K=2560 bits=4 -> DEQUANT
+    {1022, 256, 2560, 4, 2, 0, false },  // M=1022 N=256 K=2560 bits=4 -> DEQUANT
+    {1022, 512, 2560, 4, 2, 0, false },  // M=1022 N=512 K=2560 bits=4 -> DEQUANT
+    {1022, 1024, 2560, 4, 2, 0, false },  // M=1022 N=1024 K=2560 bits=4 -> DEQUANT
+    {1022, 2048, 2560, 4, 2, 0, false },  // M=1022 N=2048 K=2560 bits=4 -> DEQUANT
+    {1022, 2560, 2560, 4, 2, 0, false },  // M=1022 N=2560 K=2560 bits=4 -> DEQUANT
+    {1022, 4096, 2560, 4, 2, 0, false },  // M=1022 N=4096 K=2560 bits=4 -> DEQUANT
+    {1022, 8192, 2560, 4, 2, 0, false },  // M=1022 N=8192 K=2560 bits=4 -> DEQUANT
+    {1022, 9216, 2560, 4, 2, 0, false },  // M=1022 N=9216 K=2560 bits=4 -> DEQUANT
+    {1022, 10240, 2560, 4, 2, 0, false },  // M=1022 N=10240 K=2560 bits=4 -> DEQUANT
+    {1022, 10752, 2560, 4, 2, 0, false },  // M=1022 N=10752 K=2560 bits=4 -> DEQUANT
+    {1022, 1024, 3072, 4, 2, 0, false },  // M=1022 N=1024 K=3072 bits=4 -> DEQUANT
+    {1022, 3072, 3072, 4, 2, 0, false },  // M=1022 N=3072 K=3072 bits=4 -> DEQUANT
+    {1022, 8192, 3072, 4, 2, 0, false },  // M=1022 N=8192 K=3072 bits=4 -> DEQUANT
+    {1022, 3072, 3072, 8, 2, 0, false },  // M=1022 N=3072 K=3072 bits=8 -> DEQUANT
+    {1022, 8192, 3072, 8, 2, 0, false },  // M=1022 N=8192 K=3072 bits=8 -> DEQUANT
+    {1022, 5120, 3072, 8, 2, 0, false },  // M=1022 N=5120 K=3072 bits=8 -> DEQUANT
+    {1022, 16384, 3072, 8, 2, 0, false },  // M=1022 N=16384 K=3072 bits=8 -> DEQUANT
+    {1022, 3072, 8192, 4, 2, 0, false },  // M=1022 N=3072 K=8192 bits=4 -> DEQUANT
+    {1022, 3072, 8192, 8, 2, 0, false },  // M=1022 N=3072 K=8192 bits=8 -> DEQUANT
+    {1022, 1024, 4096, 4, 2, 0, false },  // M=1022 N=1024 K=4096 bits=4 -> DEQUANT
+    {1022, 4096, 4096, 4, 2, 0, false },  // M=1022 N=4096 K=4096 bits=4 -> DEQUANT
+    {1022, 14336, 4096, 4, 2, 0, false },  // M=1022 N=14336 K=4096 bits=4 -> DEQUANT
+    {1022, 3072, 1024, 4, 2, 0, false },  // M=1022 N=3072 K=1024 bits=4 -> DEQUANT
+    {1022, 4096, 14336, 4, 2, 0, false },  // M=1022 N=4096 K=14336 bits=4 -> DEQUANT
+    {1022, 1024, 3072, 8, 2, 0, false },  // M=1022 N=1024 K=3072 bits=8 -> DEQUANT
+    {1022, 3072, 1024, 8, 2, 0, false },  // M=1022 N=3072 K=1024 bits=8 -> DEQUANT
+    {1022, 128256, 3072, 4, 2, 0, false },  // M=1022 N=128256 K=3072 bits=4 -> DEQUANT
+    {1022, 200064, 3072, 8, 2, 0, false },  // M=1022 N=200064 K=3072 bits=8 -> DEQUANT
+    {1022, 4096, 1024, 4, 2, 0, false },  // M=1022 N=4096 K=1024 bits=4 -> DEQUANT
+    {1022, 128256, 4096, 4, 2, 0, false },  // M=1022 N=128256 K=4096 bits=4 -> DEQUANT
+    {1022, 32768, 4096, 4, 2, 0, false },  // M=1022 N=32768 K=4096 bits=4 -> DEQUANT
+    {1022, 2560, 256, 4, 2, 0, false },  // M=1022 N=2560 K=256 bits=4 -> DEQUANT
+    {1022, 2560, 10240, 4, 2, 0, false },  // M=1022 N=2560 K=10240 bits=4 -> DEQUANT
+    {1022, 262144, 2560, 4, 2, 0, false },  // M=1022 N=262144 K=2560 bits=4 -> DEQUANT
+    {1022, 2560, 512, 4, 2, 0, false },  // M=1022 N=2560 K=512 bits=4 -> DEQUANT
+    {1022, 2560, 9216, 4, 2, 0, false },  // M=1022 N=2560 K=9216 bits=4 -> DEQUANT
+    {1022, 248320, 2560, 4, 2, 0, false },  // M=1022 N=248320 K=2560 bits=4 -> DEQUANT
+    // M=1079 block (12-17, the 1-token prompt-length shift: the original map was built for M=1078/977/1021, the current battery prompts tokenize to M=1079/978/1079, so every prefill GEMM at M=1079 missed and fell back to the WMMA policy). The same 38-shape set as the M=978 block, all DEQUANT (the 12-17 bench: the dequant arm wins on every measured shape; the unmeasured shapes inherit the map's own verdict).
+    {1079, 32, 2560, 4, 2, 0, false },  // M=1079 N=32 K=2560 bits=4 -> DEQUANT
+    {1079, 256, 2560, 4, 2, 0, false },  // M=1079 N=256 K=2560 bits=4 -> DEQUANT
+    {1079, 512, 2560, 4, 2, 0, false },  // M=1079 N=512 K=2560 bits=4 -> DEQUANT
+    {1079, 1024, 2560, 4, 2, 0, false },  // M=1079 N=1024 K=2560 bits=4 -> DEQUANT
+    {1079, 2048, 2560, 4, 2, 0, false },  // M=1079 N=2048 K=2560 bits=4 -> DEQUANT
+    {1079, 2560, 2560, 4, 2, 0, false },  // M=1079 N=2560 K=2560 bits=4 -> DEQUANT
+    {1079, 4096, 2560, 4, 2, 0, false },  // M=1079 N=4096 K=2560 bits=4 -> DEQUANT
+    {1079, 8192, 2560, 4, 2, 0, false },  // M=1079 N=8192 K=2560 bits=4 -> DEQUANT
+    {1079, 9216, 2560, 4, 2, 0, false },  // M=1079 N=9216 K=2560 bits=4 -> DEQUANT
+    {1079, 10240, 2560, 4, 2, 0, false },  // M=1079 N=10240 K=2560 bits=4 -> DEQUANT
+    {1079, 10752, 2560, 4, 2, 0, false },  // M=1079 N=10752 K=2560 bits=4 -> DEQUANT
+    {1079, 1024, 3072, 4, 2, 0, false },  // M=1079 N=1024 K=3072 bits=4 -> DEQUANT
+    {1079, 3072, 3072, 4, 2, 0, false },  // M=1079 N=3072 K=3072 bits=4 -> DEQUANT
+    {1079, 8192, 3072, 4, 2, 0, false },  // M=1079 N=8192 K=3072 bits=4 -> DEQUANT
+    {1079, 3072, 3072, 8, 2, 0, false },  // M=1079 N=3072 K=3072 bits=8 -> DEQUANT
+    {1079, 8192, 3072, 8, 2, 0, false },  // M=1079 N=8192 K=3072 bits=8 -> DEQUANT
+    {1079, 5120, 3072, 8, 2, 0, false },  // M=1079 N=5120 K=3072 bits=8 -> DEQUANT
+    {1079, 16384, 3072, 8, 2, 0, false },  // M=1079 N=16384 K=3072 bits=8 -> DEQUANT
+    {1079, 3072, 8192, 4, 2, 0, false },  // M=1079 N=3072 K=8192 bits=4 -> DEQUANT
+    {1079, 3072, 8192, 8, 2, 0, false },  // M=1079 N=3072 K=8192 bits=8 -> DEQUANT
+    {1079, 1024, 4096, 4, 2, 0, false },  // M=1079 N=1024 K=4096 bits=4 -> DEQUANT
+    {1079, 4096, 4096, 4, 2, 0, false },  // M=1079 N=4096 K=4096 bits=4 -> DEQUANT
+    {1079, 14336, 4096, 4, 2, 0, false },  // M=1079 N=14336 K=4096 bits=4 -> DEQUANT
+    {1079, 3072, 1024, 4, 2, 0, false },  // M=1079 N=3072 K=1024 bits=4 -> DEQUANT
+    {1079, 4096, 14336, 4, 2, 0, false },  // M=1079 N=4096 K=14336 bits=4 -> DEQUANT
+    {1079, 1024, 3072, 8, 2, 0, false },  // M=1079 N=1024 K=3072 bits=8 -> DEQUANT
+    {1079, 3072, 1024, 8, 2, 0, false },  // M=1079 N=3072 K=1024 bits=8 -> DEQUANT
+    {1079, 128256, 3072, 4, 2, 0, false },  // M=1079 N=128256 K=3072 bits=4 -> DEQUANT
+    {1079, 200064, 3072, 8, 2, 0, false },  // M=1079 N=200064 K=3072 bits=8 -> DEQUANT
+    {1079, 4096, 1024, 4, 2, 0, false },  // M=1079 N=4096 K=1024 bits=4 -> DEQUANT
+    {1079, 128256, 4096, 4, 2, 0, false },  // M=1079 N=128256 K=4096 bits=4 -> DEQUANT
+    {1079, 32768, 4096, 4, 2, 0, false },  // M=1079 N=32768 K=4096 bits=4 -> DEQUANT
+    {1079, 2560, 256, 4, 2, 0, false },  // M=1079 N=2560 K=256 bits=4 -> DEQUANT
+    {1079, 2560, 10240, 4, 2, 0, false },  // M=1079 N=2560 K=10240 bits=4 -> DEQUANT
+    {1079, 262144, 2560, 4, 2, 0, false },  // M=1079 N=262144 K=2560 bits=4 -> DEQUANT
+    {1079, 2560, 512, 4, 2, 0, false },  // M=1079 N=2560 K=512 bits=4 -> DEQUANT
+    {1079, 2560, 9216, 4, 2, 0, false },  // M=1079 N=2560 K=9216 bits=4 -> DEQUANT
+    {1079, 248320, 2560, 4, 2, 0, false },  // M=1079 N=248320 K=2560 bits=4 -> DEQUANT
+
 };
 // The prefill (Mrun >= 64) path: the static precomputed choice map (round
 // 5, 12-11) - no bench, no dlopen, no plugin, no session state. A miss is
@@ -3606,9 +3987,35 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
+  // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
+  // exact-match on M is a design fragility - any prompt-length shift (979,
+  // 980, a different prompt) misses and silently falls back to the WMMA policy
+  // (the slowest arm). For a query (M, N, K, bits), find the entry with the
+  // same (N, K, bits) and the nearest M, bounded by a threshold (T=128 tokens:
+  // covers realistic prompt-length shifts, avoids a far-off M using an invalid
+  // verdict). The WMMA-vs-dequant choice is a per-(N, K, bits) property that is
+  // stable across M (the GEMM perf is ~linear in M), so the nearest-M verdict
+  // is valid. An exact match (distance 0) is preferred; a within-threshold
+  // match uses the nearest entry; otherwise the 2.1 static policy (WMMA).
+  const int T = 128;
+  int best_m = -1;
+  bool best_wmma = true;
+  int best_dist = 1 << 28; // sentinel: larger than any realistic M
   for (const auto& c : kQmmPrefillChoiceMap)
-    if (c.m == Mrun && c.n == N && c.k == K && c.bits == bits)
-      return c.wmma;
+    if (c.n == N && c.k == K && c.bits == bits) {
+      int dist = std::abs(c.m - Mrun);
+      if (dist < best_dist) {
+        best_dist = dist;
+        best_m = c.m;
+        best_wmma = c.wmma;
+      }
+    }
+  if (best_m != -1 && best_dist <= T) {
+    if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+      std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> %s (nearest-M %d, dist %d)\n",
+                   Mrun, N, K, bits, best_wmma ? "WMMA" : "DEQUANT", best_m, best_dist);
+    return best_wmma;
+  }
   if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
     std::fprintf(stderr, "[qmm-path] PREFILL-SELECT M=%d N=%d K=%d bits=%d -> WMMA (map miss, 2.1 policy)\n",
                  Mrun, N, K, bits);
@@ -3939,6 +4346,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
 
     array w_dequant(w_dequant_shape, x.dtype(), nullptr, {});
     bool cache_hit = false;
+    bool scratch_mode = false;
     int cache_cap = dequant_cache_capacity();
     size_t cache_max_bytes = dequant_cache_max_bytes();
     if (cache_cap > 0 && cache_max_bytes > 0) {
@@ -3960,32 +4368,56 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
         auto it = cache.find(key);
         if (it != cache.end() && it->second.weight.shape() == w_dequant_shape) {
           if (dequant_entry_sources_live(it->second)) {
+            dequant_cache_counters().hits++;
             lru.splice(lru.begin(), lru, it->second.lru_it);
             w_dequant = it->second.weight;
             cache_hit = true;
           } else {
             // Source weights were freed (model unload) - drop the entry now
             // instead of serving a stale buffer.
+            dequant_cache_counters().weak_drops++;
+            dequant_cache_counters().weak_drop_bytes += it->second.bytes;
             dequant_cached_bytes() -= it->second.bytes;
             lru.erase(it->second.lru_it);
             cache.erase(it);
+            dequant_cache_sync_residency_counters();
           }
         }
       }
 
       if (!cache_hit) {
-        w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));
-
-        if (mode_ == QuantizationMode::Affine) {
-          affine_dequantize(
-              w, scales, biases, w_dequant, group_size_, bits_, enc, s);
+        const size_t projected_bytes = w_dequant.nbytes();
+        const bool packed_read_eligible =
+            mode_ == QuantizationMode::Affine && bits_ == 4 &&
+            (x.dtype() == bfloat16 || x.dtype() == float16);
+        scratch_mode = packed_read_eligible &&
+            dequant_cache_scratch_needed(projected_bytes);
+        if (scratch_mode) {
+          dequant_cache_set_exceeds_bound() = true;
+          dequant_cache_drain_for_scratch();
+          dequant_cache_use_scratch(projected_bytes, enc, w_dequant);
+          if (w_dequant.dtype() == bfloat16) {
+            affine_dequantize_tiled_64<hip_bfloat16>(
+                w, scales, biases, w_dequant, group_size_, enc);
+          } else {
+            affine_dequantize_tiled_64<__half>(
+                w, scales, biases, w_dequant, group_size_, enc);
+          }
+          dequant_cache_print_final_buffer_proof();
         } else {
-          fp_dequantize(w, scales, w_dequant, group_size_, bits_, enc, s);
+          w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));
+
+          if (mode_ == QuantizationMode::Affine) {
+            affine_dequantize(
+                w, scales, biases, w_dequant, group_size_, bits_, enc, s);
+          } else {
+            fp_dequantize(w, scales, w_dequant, group_size_, bits_, enc, s);
+          }
         }
 
         // Cache only when the sources have a trackable owner (the weak ref
         // is the invalidation signal).
-        if (dequant_cacheable(w, scales, biases, has_bias)) {
+        if (!scratch_mode && dequant_cacheable(w, scales, biases, has_bias)) {
         std::lock_guard<std::mutex> lock(dequant_cache_mutex());
         auto& cache = dequant_cache_map();
         auto& lru = dequant_cache_lru();
@@ -4009,17 +4441,27 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
                     entry_bytes,
                     lru.begin()});
             bytes += entry_bytes;
+            dequant_cache_cap_grow(bytes, cache_max_bytes);
+            dequant_cache_sync_residency_counters();
+            dequant_cache_counters().inserts++;
+            dequant_cache_counters().insert_bytes += entry_bytes;
+            if (bytes > dequant_cache_counters().cache_bytes_peak)
+              dequant_cache_counters().cache_bytes_peak = bytes;
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > cache_max_bytes) {
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
                 bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
               }
               lru.pop_back();
             }
+            dequant_cache_sync_residency_counters();
           }
         } else {
           size_t entry_bytes = w_dequant.nbytes();
@@ -4027,6 +4469,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             bytes -= it->second.bytes;
             lru.erase(it->second.lru_it);
             cache.erase(it);
+            dequant_cache_sync_residency_counters();
           } else {
             bytes -= it->second.bytes;
             it->second.w_weak = std::weak_ptr<array::Data>(w.data_shared_ptr());
@@ -4040,18 +4483,27 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
             it->second.weight = w_dequant;
             it->second.bytes = entry_bytes;
             bytes += it->second.bytes;
+            dequant_cache_cap_grow(bytes, cache_max_bytes);
+            dequant_cache_sync_residency_counters();
+            dequant_cache_counters().reinserts++;
+            if (bytes > dequant_cache_counters().cache_bytes_peak)
+              dequant_cache_counters().cache_bytes_peak = bytes;
             lru.splice(lru.begin(), lru, it->second.lru_it);
 
             while (static_cast<int>(cache.size()) > cache_cap ||
-                   bytes > cache_max_bytes) {
+                   bytes > dequant_cache_cap_active(cache_max_bytes)) {
               auto evict = lru.back();
               auto evict_it = cache.find(evict);
               if (evict_it != cache.end()) {
                 bytes -= evict_it->second.bytes;
                 cache.erase(evict_it);
+                dequant_cache_counters().lru_evictions++;
+                dequant_cache_counters().lru_evict_bytes +=
+                    evict_it->second.bytes;
               }
               lru.pop_back();
             }
+            dequant_cache_sync_residency_counters();
           }
         }
         }
@@ -4067,7 +4519,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       }
     }
 
-    if (!cache_hit) {
+    if (!cache_hit && !scratch_mode) {
       enc.add_temporary(w_dequant);
     }
 

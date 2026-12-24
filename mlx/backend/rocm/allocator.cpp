@@ -6,6 +6,7 @@
 // slab freelist — only BufferCache + hipMallocAsync + 8-byte SmallSizePool.
 
 #include "mlx/backend/rocm/allocator.h"
+#include "mlx/api.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/device.h"
@@ -28,6 +29,9 @@
 namespace mlx::core {
 
 namespace rocm {
+
+// Defined in device.cpp. True during a full decode-step stream capture.
+extern std::atomic<bool> g_decode_capturing;
 
 constexpr int page_size = 16384;
 
@@ -395,8 +399,22 @@ void RocmAllocator::free_async(RocmBuffer& buf, void* stream_v) {
       stream = static_cast<hipStream_t>(free_streams_[buf.device]);
     }
     if (stream) {
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(
+            stderr,
+            "[free-cap] hipFreeAsync %zu bytes under capture\n",
+            buf.size);
+      }
       (void)hipFreeAsync(buf.data, stream);
     } else {
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(
+            stderr,
+            "[free-cap] hipFree %zu bytes under capture (no stream)\n",
+            buf.size);
+      }
       (void)hipFree(buf.data);
     }
   } else {
@@ -425,6 +443,32 @@ static void free_rocm_buffer_cb(RocmBuffer* buf) {
   allocator().free_rocm_buffer(buf);
 }
 
+// Order A instrumentation (12-18, the cloudy relay): the malloc-failure
+// churn counters (cloudy: "no eviction counter exists = a named gap; add as
+// many as you can without touching values"). Instrumentation only: atomic
+// counters at the existing malloc-failure / reclaim sites + one stderr line
+// at process exit; no value path is touched (bit-exact by construction).
+static std::atomic<long> alloc_malloc_failures{0};
+static std::atomic<long> alloc_evict_freed_calls{0};
+static std::atomic<long> alloc_cache_reclaimed_bytes{0};
+static std::atomic<long> alloc_active_cache_peak{0};
+static void alloc_stats_dump() {
+  std::fprintf(
+      stderr,
+      "[rocm-alloc-stats] malloc_failures=%ld evict_freed_calls=%ld "
+      "cache_reclaimed_bytes=%ld active_cache_peak=%ld\n",
+      (long)alloc_malloc_failures.load(),
+      (long)alloc_evict_freed_calls.load(),
+      (long)alloc_cache_reclaimed_bytes.load(),
+      (long)alloc_active_cache_peak.load());
+}
+static void alloc_stats_register() {
+  static std::atomic<bool> registered{false};
+  if (!registered.exchange(true)) {
+    std::atexit(alloc_stats_dump);
+  }
+}
+
 // CUDA: Buffer malloc(size) { return malloc_async(size, -1, nullptr); }
 Buffer RocmAllocator::malloc(size_t size) {
   if (!rocm_available()) {
@@ -443,6 +487,7 @@ Buffer RocmAllocator::malloc(size_t size) {
 
 // CUDA malloc_async — mirrored with hip names.
 Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
+  alloc_stats_register();
   if (decode_arena_.active && size > 0) {
     std::lock_guard lock(mutex_);
     if (RocmBuffer* b = arena_alloc(size)) {
@@ -505,6 +550,13 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
             data, size, is_managed, /*device=*/-1, nullptr, false, nullptr};
       }
       (void)hipSetDevice(device);
+      if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+          g_decode_capturing.load(std::memory_order_relaxed)) {
+        std::fprintf(
+            stderr,
+            "[malloc-cap] hipMallocAsync %zu bytes under capture\n",
+            size);
+      }
       hipError_t err = hipMallocAsync(&data, size, stream);
       if (err != hipSuccess || !data) {
         (void)hipGetLastError();
@@ -536,8 +588,29 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
             static_cast<int64_t>(need) - static_cast<int64_t>(hbm_cap);
         if (over > 0 && get_cache_memory() > 0) {
           // free_ callback → free_rocm_buffer → hipFreeAsync when pool path.
+          size_t before = get_cache_memory();
           buffer_cache_.release_cached_buffers(static_cast<size_t>(over));
+          alloc_cache_reclaimed_bytes +=
+              static_cast<long>(before - get_cache_memory());
+          // The taint-source discriminator (the r5a3 end_record failure):
+          // a reclaim under an open capture fires hipFreeAsync (the free_
+          // callback) on the capturing stream - the 900 class if not
+          // capturable. The print names the taint if the EndCapture failure
+          // follows it.
+          if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+              g_decode_capturing.load(std::memory_order_relaxed)) {
+            std::fprintf(
+                stderr,
+                "[reclaim-cap] under capture: reclaimed %zu bytes "
+                "(need=%zu over=%zu)\n",
+                before - get_cache_memory(),
+                need,
+                static_cast<size_t>(over));
+          }
         }
+        int64_t active_cache = get_active_memory() + get_cache_memory();
+        if (active_cache > alloc_active_cache_peak.load())
+          alloc_active_cache_peak = active_cache;
       };
 
       lock.lock();
@@ -546,11 +619,15 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
 
       buf = try_device_alloc();
       if (!buf) {
+        alloc_malloc_failures++;
         lock.lock();
         size_t want = std::max(size * 2, size_t(1) << 30);
         if (get_cache_memory() > 0) {
+          size_t before = get_cache_memory();
           buffer_cache_.release_cached_buffers(
               std::min(want, get_cache_memory()));
+          alloc_cache_reclaimed_bytes +=
+              static_cast<long>(before - get_cache_memory());
         }
         if (size <= static_cast<size_t>(small_block_size)) {
           buf = scalar_pool_.malloc();
@@ -558,18 +635,25 @@ Buffer RocmAllocator::malloc_async(size_t size, int device, void* stream_v) {
         lock.unlock();
         if (!buf) {
           buf = try_device_alloc();
+          if (!buf) {
+            alloc_malloc_failures++;
+          }
         }
         if (!buf) {
           // Last-resort reclaim: release dequant cache entries whose source
           // weights were freed (model unload) before giving up. The evicted
           // buffers land in buffer_cache_ (recycle policy) - reclaim them to
           // the HBM cap so the freed bytes actually return to free HBM.
+          alloc_evict_freed_calls++;
           dequant_cache_evict_freed();
           lock.lock();
           reclaim(size);
           lock.unlock();
           if (!buf) {
             buf = try_device_alloc();
+            if (!buf) {
+              alloc_malloc_failures++;
+            }
           }
           if (!buf) {
             if (std::getenv("MLX_ROCM_MALLOC_DEBUG") != nullptr)
@@ -1072,28 +1156,31 @@ size_t set_wired_limit(size_t) {
   return 0;
 }
 
-bool decode_arena_begin(size_t capacity, int device, void* stream) {
+// MLX_API: the P13.2 python bindings reference these - the
+// default-hidden visibility would make them local symbols in
+// libmlx.so, the undefined-symbol import class.
+MLX_API bool decode_arena_begin(size_t capacity, int device, void* stream) {
   return rocm::allocator().decode_arena_begin(capacity, device, stream);
 }
-void decode_arena_reset() {
+MLX_API void decode_arena_reset() {
   rocm::allocator().decode_arena_reset();
 }
-void decode_arena_freeze_floor() {
+MLX_API void decode_arena_freeze_floor() {
   rocm::allocator().decode_arena_freeze_floor();
 }
-void decode_arena_reset_to_floor() {
+MLX_API void decode_arena_reset_to_floor() {
   rocm::allocator().decode_arena_reset_to_floor();
 }
-void decode_arena_end() {
+MLX_API void decode_arena_end() {
   rocm::allocator().decode_arena_end();
 }
 bool decode_arena_active() {
   return rocm::allocator().decode_arena_active();
 }
-size_t decode_arena_high_water() {
+MLX_API size_t decode_arena_high_water() {
   return rocm::allocator().decode_arena_high_water();
 }
-bool decode_arena_overflowed() {
+MLX_API bool decode_arena_overflowed() {
   return rocm::allocator().decode_arena_overflowed();
 }
 
