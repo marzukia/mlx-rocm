@@ -7888,43 +7888,6 @@ b2069b5420b3f2ada62655f621ad34cf  ./p13-1218/r258-state-uniform/r260-decision/CO
 # R418 BANKS (89b22a0d)
 # R419 BANK (89b22a0d base)
 # R418 ATTEMPT 1 FIX (RULING-4472)
-49e8c12a095735574fa587974cc71485  ./p13-1218/r418-attempt1/BANK-STAMPS.txt
-49c141d1ddf5f6856cbf5f55be7cef2d  ./p13-1218/r418-attempt1/FILE-COUNT.txt
-d4727e2fcf3b663e931c5ee53d967535  ./p13-1218/r418-attempt1/FINDING.md
-7b972e45fd046efa6e45f54ee1fc9231  ./p13-1218/r418-attempt1/FLAG-TRUTH.txt
-3015bc248ad1e624503f51bfa1d6ee65  ./p13-1218/r418-attempt1/IDENTIFIER-HIT-COUNT.txt
-91d815f6683b677999c2830e338068b3  ./p13-1218/r418-attempt1/LOCK-STATE-INTERPRETATION.txt
-1457041b98fa50fb692e00e9442bdfcb  ./p13-1218/r418-attempt1/LOCK-STATE.txt
-6eb6103cd051f922e52ba5c721b4c044  ./p13-1218/r418-attempt1/MANIFEST.md
-0aac7b9046aba02bdf69670bc6260161  ./p13-1218/r418-attempt1/MD5SUMS
-5e6238bc9693e5b259338458f3156546  ./p13-1218/r418-attempt1/OUTPUT-GATE.txt
-bbb1e07d23032e1a858b050a5400fbfd  ./p13-1218/r418-attempt1/RAW-FILE-LIST.json
-23ac4d139b282bc775a95fc2b81e18e8  ./p13-1218/r418-attempt1/RAW-REGIME.md
-5809438ad50635ce02a84b1e9584caff  ./p13-1218/r418-attempt1/RECORD-FIXES.md
-b099f93f1a281feffbba17f6d44c2412  ./p13-1218/r418-attempt1/RESULTS.txt
-98dda7b498daf9d4afd1707fabcc8306  ./p13-1218/r418-attempt1/RULING-4472.md
-67cb8468e4a3dd0ef3fa1cecbf46b441  ./p13-1218/r418-attempt1/STAMPS.txt
-cb1ac83bd8e36cb37b2836a2b5ae0e4a  ./p13-1218/r418-attempt1/SUPERSEDED-BY-R418-AMENDMENT.md
-5f60e0a9bea4a420d45dc2e16b8d4c94  ./p13-1218/r418-attempt1/analysis.json
-5dc885f2cdddf14e9632fbc7899f88ee  ./p13-1218/r418-attempt1/build/build-session.env
-95295397358b47998e0fded444ee4383  ./p13-1218/r418-attempt1/build/build.log
-7aca0668639ec74d47d5fe2272dcfac2  ./p13-1218/r418-attempt1/build/symbol-scan.scan
-64a5a1f6570df605a9d80b49be6f139e  ./p13-1218/r418-attempt1/raw/gate-off/log
-17bbd59dab387fbed7e45705c35e8514  ./p13-1218/r418-attempt1/raw/gate-off/phi4-mini-unprofiled.json
-f07142085163e9b789a4864d888c584b  ./p13-1218/r418-attempt1/raw/gate-on/log
-4ee1e7e2291b536fb29b5b1d9092a39f  ./p13-1218/r418-attempt1/raw/gate-on/phi4-mini-unprofiled.json
-e75e5a6d32b2837eb99bd72bda2e73c2  ./p13-1218/r418-attempt1/raw/run1-off/log
-2fcc83c8735f16ca92efdc8ed943fb46  ./p13-1218/r418-attempt1/raw/run1-off/phi4-mini-unprofiled.json
-69a3f8da38ec8af78d2877a5f8e22f6b  ./p13-1218/r418-attempt1/raw/run2-on/log
-a2645a60298b62df691d7a733bdd9751  ./p13-1218/r418-attempt1/raw/run2-on/phi4-mini-unprofiled.json
-79926550472f019d2c72863e9d866531  ./p13-1218/r418-attempt1/raw/run3-on/log
-712f5f81c32167bc9d5937bb4d8c36ab  ./p13-1218/r418-attempt1/raw/run3-on/phi4-mini-unprofiled.json
-62fc4b987d2a1ef705c32f95f01c96c5  ./p13-1218/r418-attempt1/raw/run4-off/log
-34c1b742df6899ec249c57197902955d  ./p13-1218/r418-attempt1/raw/run4-off/phi4-mini-unprofiled.json
-153e6dcea5e6323fb80ce8b92250685f  ./p13-1218/r418-attempt1/scripts/r411_probe.py
-c4fdb8c868dd9cdc16b6188d7e19b18e  ./p13-1218/r418-attempt1/scripts/r418_compare.py
-e8d2e09fb4fdbb7bc23eb4778ca18b18  ./p13-1218/r418-attempt1/scripts/r418_remote_build.sh
-59f28ea35a9420c6f68cd2092d53d968  ./p13-1218/r418-attempt1/scripts/r418_session.sh
 # RULING-4471
 0da599eccfc4b988c989d5cb36031a70  ./p13-1218/r419-items-1224/RULING-4471.md
 # R418 RESCALE READ
@@ -7956,6 +7919,45 @@ a21266c3719dbf58146a9b074af769d6  ./p13-1218/r418-rescale-read/FINDING.md
 b320f17e90c6564478fa1c9bc4c59dac  ./p13-1218/r418-rescale-read/SOURCE-EXCERPTS.json
 9028dcb8cffc8256b3d88167b05245bf  ./p13-1218/r418-rescale-read/STAMPS.txt
 # R418 ATTEMPT 2 PROVENANCE FIX
+# r418-attempt1 DIGEST SCOPES
+49e8c12a095735574fa587974cc71485  ./p13-1218/r418-attempt1/BANK-STAMPS.txt
+49c141d1ddf5f6856cbf5f55be7cef2d  ./p13-1218/r418-attempt1/FILE-COUNT.txt
+d4727e2fcf3b663e931c5ee53d967535  ./p13-1218/r418-attempt1/FINDING.md
+7b972e45fd046efa6e45f54ee1fc9231  ./p13-1218/r418-attempt1/FLAG-TRUTH.txt
+3015bc248ad1e624503f51bfa1d6ee65  ./p13-1218/r418-attempt1/IDENTIFIER-HIT-COUNT.txt
+91d815f6683b677999c2830e338068b3  ./p13-1218/r418-attempt1/LOCK-STATE-INTERPRETATION.txt
+1457041b98fa50fb692e00e9442bdfcb  ./p13-1218/r418-attempt1/LOCK-STATE.txt
+6eb6103cd051f922e52ba5c721b4c044  ./p13-1218/r418-attempt1/MANIFEST.md
+53a232cdaca859f0e7172c31924af344  ./p13-1218/r418-attempt1/MD5SUMS
+5e6238bc9693e5b259338458f3156546  ./p13-1218/r418-attempt1/OUTPUT-GATE.txt
+8e6f2ff4dc77e01bfe4b1011f597705e  ./p13-1218/r418-attempt1/RAW-FILE-LIST.json
+1adad7668e5db7b30c308fe75190cb1d  ./p13-1218/r418-attempt1/RAW-REGIME.md
+5809438ad50635ce02a84b1e9584caff  ./p13-1218/r418-attempt1/RECORD-FIXES.md
+b099f93f1a281feffbba17f6d44c2412  ./p13-1218/r418-attempt1/RESULTS.txt
+98dda7b498daf9d4afd1707fabcc8306  ./p13-1218/r418-attempt1/RULING-4472.md
+67cb8468e4a3dd0ef3fa1cecbf46b441  ./p13-1218/r418-attempt1/STAMPS.txt
+cb1ac83bd8e36cb37b2836a2b5ae0e4a  ./p13-1218/r418-attempt1/SUPERSEDED-BY-R418-AMENDMENT.md
+5f60e0a9bea4a420d45dc2e16b8d4c94  ./p13-1218/r418-attempt1/analysis.json
+5dc885f2cdddf14e9632fbc7899f88ee  ./p13-1218/r418-attempt1/build/build-session.env
+95295397358b47998e0fded444ee4383  ./p13-1218/r418-attempt1/build/build.log
+7aca0668639ec74d47d5fe2272dcfac2  ./p13-1218/r418-attempt1/build/symbol-scan.scan
+64a5a1f6570df605a9d80b49be6f139e  ./p13-1218/r418-attempt1/raw/gate-off/log
+17bbd59dab387fbed7e45705c35e8514  ./p13-1218/r418-attempt1/raw/gate-off/phi4-mini-unprofiled.json
+f07142085163e9b789a4864d888c584b  ./p13-1218/r418-attempt1/raw/gate-on/log
+4ee1e7e2291b536fb29b5b1d9092a39f  ./p13-1218/r418-attempt1/raw/gate-on/phi4-mini-unprofiled.json
+e75e5a6d32b2837eb99bd72bda2e73c2  ./p13-1218/r418-attempt1/raw/run1-off/log
+2fcc83c8735f16ca92efdc8ed943fb46  ./p13-1218/r418-attempt1/raw/run1-off/phi4-mini-unprofiled.json
+69a3f8da38ec8af78d2877a5f8e22f6b  ./p13-1218/r418-attempt1/raw/run2-on/log
+a2645a60298b62df691d7a733bdd9751  ./p13-1218/r418-attempt1/raw/run2-on/phi4-mini-unprofiled.json
+79926550472f019d2c72863e9d866531  ./p13-1218/r418-attempt1/raw/run3-on/log
+712f5f81c32167bc9d5937bb4d8c36ab  ./p13-1218/r418-attempt1/raw/run3-on/phi4-mini-unprofiled.json
+62fc4b987d2a1ef705c32f95f01c96c5  ./p13-1218/r418-attempt1/raw/run4-off/log
+34c1b742df6899ec249c57197902955d  ./p13-1218/r418-attempt1/raw/run4-off/phi4-mini-unprofiled.json
+153e6dcea5e6323fb80ce8b92250685f  ./p13-1218/r418-attempt1/scripts/r411_probe.py
+c4fdb8c868dd9cdc16b6188d7e19b18e  ./p13-1218/r418-attempt1/scripts/r418_compare.py
+e8d2e09fb4fdbb7bc23eb4778ca18b18  ./p13-1218/r418-attempt1/scripts/r418_remote_build.sh
+59f28ea35a9420c6f68cd2092d53d968  ./p13-1218/r418-attempt1/scripts/r418_session.sh
+# r418-attempt2 DIGEST SCOPES
 8dc5fa1bb9a2101b63bbc3ddaa65c396  ./p13-1218/r418-attempt2/BANK-STAMPS.txt
 e94ef4fc3394b7f779490b1a4e6dd9eb  ./p13-1218/r418-attempt2/DEFECT.md
 66443d9dcecd034edbdd9365cfa1fe84  ./p13-1218/r418-attempt2/FILE-COUNT.txt
@@ -7965,12 +7967,12 @@ b3ba8cd5aaf9031089a41fd76e63eacf  ./p13-1218/r418-attempt2/FINDING.md
 6d057ccf49ad64f16b669a27a626c401  ./p13-1218/r418-attempt2/LOCK-STATE-INTERPRETATION.txt
 346ae4831f246deb072f55d07c1b226d  ./p13-1218/r418-attempt2/LOCK-STATE.txt
 2e31e69e17fbf7f98086af7edb1a2da1  ./p13-1218/r418-attempt2/MANIFEST.md
-b426b7b05694e6387bd0095395d87d6c  ./p13-1218/r418-attempt2/MD5SUMS
+da4057c72f0bdd3abc97f50d1605b5cf  ./p13-1218/r418-attempt2/MD5SUMS
 d41d8cd98f00b204e9800998ecf8427e  ./p13-1218/r418-attempt2/OUTPUT-GATE-EMPTY.txt
 e76fde3caf3f4b894f7d40c41d7dcbe3  ./p13-1218/r418-attempt2/OUTPUT-GATE-REGENERATION.md
 008f58d424d0a7d6ed1c14a98d68f08c  ./p13-1218/r418-attempt2/OUTPUT-GATE.txt
-ca9428eef7f15c38299b06074b1816aa  ./p13-1218/r418-attempt2/RAW-FILE-LIST.json
-ef93f5d995e17100d7c3cced27b272b0  ./p13-1218/r418-attempt2/RAW-REGIME.md
+ad354a715c88e362017427f9770405d7  ./p13-1218/r418-attempt2/RAW-FILE-LIST.json
+cbdbdb3a966adc96d660f753dc47baae  ./p13-1218/r418-attempt2/RAW-REGIME.md
 8f1f771c358068252771ba27d1700371  ./p13-1218/r418-attempt2/RESULTS.txt
 746c19e450131b07905c2845884e8326  ./p13-1218/r418-attempt2/STAMPS.txt
 be61494ba7ef9d9626ffdf2c2523e4da  ./p13-1218/r418-attempt2/analysis.json
