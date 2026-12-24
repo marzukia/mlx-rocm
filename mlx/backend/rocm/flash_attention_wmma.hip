@@ -34,6 +34,7 @@ struct FAWmmaParams {
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  int v_double_buffer; // MLX_FA_V_DOUBLE_BUFFER: pipeline two V slices
   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
@@ -477,37 +478,88 @@ __global__ void __launch_bounds__(256)
     // a full D=256 V tile never has to coexist with P in LDS.
     {
       T* P_sh = KV_sh;
-      T* V_sh = V_global;
       const T* V_base = V + bid_b * params.V_strides[0]
                           + bid_kv_h * params.V_strides[1]
                           + k_start * params.V_strides[2];
 
-      for (int dc = 0; dc < N_DCHUNKS; dc++) {
-        const int d0 = dc * DW;
-        const int dwid = min(DW, D - d0);
-        load_tile<T, V_PAD>(
-            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
-            NTHREADS);
-        // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
-        // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
-        // sync carries the scalar-to-matrix-unit flush.
+      if (params.v_double_buffer) {
+        // Two half-width slices share the existing V allocation. The next
+        // slice loads into the other buffer while this slice feeds WMMA.
+        constexpr int V_SLICE_W = DW / 2;
+        constexpr int V_SLICE_TILES = DW_TILES / 2;
+        static_assert(V_SLICE_W % 4 == 0, "V slice must stay vector aligned");
+        static_assert(V_SLICE_TILES > 0, "V slice must contain a WMMA tile");
+        T* V_buf[2] = {V_global, V_global + BLOCK_N * V_SLICE_W};
+        const int slice_count = N_DCHUNKS * 2;
+        auto load_v_slice = [&](int index) {
+          const int dc = index / 2;
+          const int slice = index % 2;
+          const int d0 = dc * DW + slice * V_SLICE_W;
+          const int dwid = min(V_SLICE_W, D - d0);
+          load_tile<T, V_SLICE_W>(
+              V_buf[index % 2], V_base + d0, params.V_strides[2], BLOCK_N,
+              dwid, k_valid, tid, NTHREADS);
+        };
+
+        load_v_slice(0);
         __threadfence();
         rocwmma::synchronize_workgroup();
-
-        for (int dl = 0; dl < DW_TILES; dl++) {
-          const int dglobal = dc * DW_TILES + dl;
-          if (dglobal >= D_TILES)
-            break;
-          for (int n = 0; n < N_TILES; n++) {
-            frag_a p_frag;
-            frag_b_row v_frag;
-            rocwmma::load_matrix_sync(
-                p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
-            rocwmma::load_matrix_sync(
-                v_frag, V_sh + n * WT * V_PAD + dl * WT, V_PAD);
-            rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+        for (int index = 0; index < slice_count; index++) {
+          if (index + 1 < slice_count)
+            load_v_slice(index + 1);
+          const int dc = index / 2;
+          const int slice = index % 2;
+          T* V_sh = V_buf[index % 2];
+          for (int dl = 0; dl < V_SLICE_TILES; dl++) {
+            const int dglobal =
+                dc * DW_TILES + slice * V_SLICE_TILES + dl;
+            if (dglobal >= D_TILES)
+              break;
+            for (int n = 0; n < N_TILES; n++) {
+              frag_a p_frag;
+              frag_b_row v_frag;
+              rocwmma::load_matrix_sync(
+                  p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+              rocwmma::load_matrix_sync(
+                  v_frag, V_sh + n * WT * V_SLICE_W + dl * WT, V_SLICE_W);
+              rocwmma::mma_sync(
+                  o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+            }
+            __syncthreads();
           }
-          __syncthreads();
+          // Publish the prefetched slice before the next WMMA group reads it.
+          __threadfence();
+          rocwmma::synchronize_workgroup();
+        }
+      } else {
+        T* V_sh = V_global;
+        for (int dc = 0; dc < N_DCHUNKS; dc++) {
+          const int d0 = dc * DW;
+          const int dwid = min(DW, D - d0);
+          load_tile<T, V_PAD>(
+              V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid,
+              tid, NTHREADS);
+          // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
+          // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+          // sync carries the scalar-to-matrix-unit flush.
+          __threadfence();
+          rocwmma::synchronize_workgroup();
+
+          for (int dl = 0; dl < DW_TILES; dl++) {
+            const int dglobal = dc * DW_TILES + dl;
+            if (dglobal >= D_TILES)
+              break;
+            for (int n = 0; n < N_TILES; n++) {
+              frag_a p_frag;
+              frag_b_row v_frag;
+              rocwmma::load_matrix_sync(
+                  p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+              rocwmma::load_matrix_sync(
+                  v_frag, V_sh + n * WT * V_PAD + dl * WT, V_PAD);
+              rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+            }
+            __syncthreads();
+          }
         }
       }
     }
@@ -633,6 +685,7 @@ void sdpa_flash_wmma(
   p.B = B; p.H = H; p.D = D; p.qL = qL; p.kL = kL;
   p.gqa_factor = H / k.shape(1);
   p.scale = scale;
+  p.v_double_buffer = std::getenv("MLX_FA_V_DOUBLE_BUFFER") != nullptr;
   for (int i = 0; i < 3; i++) {
     p.Q_strides[i] = q.strides(i);
     p.K_strides[i] = k.strides(i);
