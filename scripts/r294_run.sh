@@ -36,7 +36,8 @@ EXPECTED_SERVER=3c1f5c632b780f3ec521526ed8a96f6b
 EXPECTED_GGUF=638ab78d9a60d636c768b0f0dbf9dcf7
 EXPECTED_GENERATE=${EXPECTED_GENERATE:-4ad7ae0aa223e98f799cccc0f0149a0f}
 EXPECTED_CACHE=b42ec192015b9ec61f8645eed49922f7
-PROCESS_SPECS="pr_phi_1:phi4-mini:pr:1:1 pr_phi_2:phi4-mini:pr:1:2 pr_phi_3:phi4-mini:pr:1:3"
+PROCESS_SPECS=${PROCESS_SPECS:-"pr_phi_1:phi4-mini:pr:1:1 pr_phi_2:phi4-mini:pr:1:2 pr_phi_3:phi4-mini:pr:1:3"}
+export R294_SPECS="${R294_SPECS:-$PROCESS_SPECS}"
 model_for_face() {
     case "$1" in
         phi4-mini) printf '%s\n' "$PR_MODEL_SRC" ;;

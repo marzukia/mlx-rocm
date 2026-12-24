@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+import os
 import re
 import statistics
 import sys
@@ -70,6 +71,30 @@ def parse_session(session):
     return rc_by_pid, env_by_pid, start, done, config, errors
 
 
+def configured_specs():
+    raw = os.environ.get("R294_SPECS")
+    if not raw:
+        return SPECS
+    parsed = []
+    for item in raw.split():
+        parts = item.split(":")
+        if len(parts) != 5:
+            raise RuntimeError(f"invalid R294 process spec: {item}")
+        parsed.append((parts[0], parts[3], int(parts[4])))
+    return tuple(parsed)
+
+
+def resolved_release(out, pid):
+    path = out / pid / "process.log"
+    if not path.exists():
+        return None, None
+    matches = re.findall(
+        r"P7-PREFILL-CACHE-RELEASE resolved=(ON|OFF) knob=([01])",
+        path.read_text(errors="replace"),
+    )
+    return matches[-1] if matches else (None, None)
+
+
 def yardstick(out, phase):
     data = load_json(out / ("yardstick_" + phase) / "result.json")
     walls = data.get("walls_ms") or []
@@ -95,11 +120,12 @@ def main():
     rows = {}
     deaths = []
     counter_failures = 0
-    for pid, release, position in SPECS:
+    for pid, release, position in configured_specs():
         data = load_json(out / (pid + ".json"))
         reps = data.get("reps") or []
         steady = data.get("steady") or {}
         env = env_by_pid.get(pid, {})
+        resolved = resolved_release(out, pid)
         row = {
             "pid": pid,
             "position": position,
@@ -114,6 +140,8 @@ def main():
             "gen8_tokens": data.get("gen8_tokens") or [],
             "wheel_so_md5": data.get("wheel_so_md5"),
             "release_knob": data.get("release_knob"),
+            "resolved_release": resolved[0],
+            "resolved_release_knob": resolved[1],
             "prompt_tokens": data.get("prompt_tokens"),
             "prompt_sha256": data.get("prompt_sha256"),
             "repo_head": data.get("repo_head") or env.get("repo_head"),
@@ -139,6 +167,7 @@ def main():
             and len(row["reps"]) == 10
             and len(row["walls_ms"]) == 9
             and row["release_knob"] == row["release"]
+            and row["resolved_release_knob"] == row["release"]
             and row["wheel_so_md5"] == EXPECTED_SO
             and row["prompt_tokens"] == 978
             and row["prompt_sha256"] == EXPECTED_PROMPT
@@ -235,7 +264,7 @@ def main():
     ]
     for pid, row in rows.items():
         lines.append(
-            f"PROCESS pid={pid}; median_ms={row['median_ms']}; spread_ms={row['spread_ms']}; prompt_tokens={row['prompt_tokens']}; prompt_sha256={row['prompt_sha256']}; wheel_so_md5={row['wheel_so_md5']}; gen8_digest={row['gen8_sha']}; gen8_tokens={row['gen8_tokens']}; rc={row['rc']}; repo_head={row['repo_head']}."
+            f"PROCESS pid={pid}; median_ms={row['median_ms']}; spread_ms={row['spread_ms']}; prompt_tokens={row['prompt_tokens']}; prompt_sha256={row['prompt_sha256']}; wheel_so_md5={row['wheel_so_md5']}; gen8_digest={row['gen8_sha']}; gen8_tokens={row['gen8_tokens']}; rc={row['rc']}; repo_head={row['repo_head']}; resolved_release={row['resolved_release']}; resolved_release_knob={row['resolved_release_knob']}."
         )
         for rep in row["reps"]:
             lines.append(

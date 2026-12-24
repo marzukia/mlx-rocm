@@ -60,6 +60,13 @@ def source_line(path, needle):
     raise RuntimeError(f"source line not found: {needle} in {path}")
 
 
+def source_line_optional(path, needle):
+    for number, line in enumerate(Path(path).read_text().splitlines(), 1):
+        if needle in line:
+            return number
+    return None
+
+
 def holder_check():
     foreign = []
     self_pid = os.getpid()
@@ -208,9 +215,10 @@ def main():
         "knob_file": str(frozen_path),
         "knob_line": knob_line,
         "knob_source": "executed_frozen_probe_line_289",
-        "dependency_generate_knob_line": source_line(
+        "dependency_generate_knob_line": source_line_optional(
             generate_path, "_p7_release_knob = os.environ.get("
         ),
+        "dependency_generate_knob_source": "resolved_print_or_tolerant_probe",
         "prompt_tokens": len(ids),
         "prompt_sha256": hashlib.sha256((" ".join(map(str, ids))).encode()).hexdigest(),
         "repo_head": __import__("subprocess")
