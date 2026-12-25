@@ -438,7 +438,7 @@ def main():
                     "prefill_wall_ms": prefill_wall_ms,
                     "full_wall_ms": full_wall_ms,
                     "decode_wall_ms": full_wall_ms - prefill_wall_ms,
-                    "decode_tok_s": (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms) if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms else None,
+                    "decode_tok_s": 1000 * (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms) if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms else None,
                     "hits": after["hits"] - before["hits"],
                     "inserts": after["inserts"] - before["inserts"],
                     "evictions": after["evictions"] - before["evictions"],

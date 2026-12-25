@@ -10,3 +10,18 @@ FACE face=gemma-4-e4b gen_n=512 library_md5=7561f76800808802b65e8e639e4d7b42 gen
 FACE face=qwen35-4b gen_n=512 library_md5=7561f76800808802b65e8e639e4d7b42 generate_md5=4ad7ae0aa223e98f799cccc0f0149a0f resolved_model_md5=af0ae3b9ec1d6efab05edaabd22ef1cb gated_delta_md5=9a4481882df52bab06b7d2140723018c qwen3_5_md5=af0ae3b9ec1d6efab05edaabd22ef1cb reps=11 steady_n=10 median_decode_ms=7009.045029408298 spread_decode_ms=70.14420605264604 decode_tok_s=72.90579499146669 complete=True valid=True provenance=PROVEN env_knobs=37 missing_env_knobs=[] per_run_files=11/11 summary_files=1/1 malloc_failures=[0] recompute_match=True
 FACE face=nemotron-e4b gen_n=512 library_md5=7561f76800808802b65e8e639e4d7b42 generate_md5=4ad7ae0aa223e98f799cccc0f0149a0f resolved_model_md5=64447eb1c46ef6a24e99cb1bd4f5daca gated_delta_md5=9a4481882df52bab06b7d2140723018c qwen3_5_md5=af0ae3b9ec1d6efab05edaabd22ef1cb reps=11 steady_n=10 median_decode_ms=10167.042371933348 spread_decode_ms=24.99295584857464 decode_tok_s=50.26043772677118 complete=True valid=True provenance=PROVEN env_knobs=37 missing_env_knobs=[] per_run_files=11/11 summary_files=1/1 malloc_failures=[0] recompute_match=True
 TOTAL per_run_files=77/77 steady_files=70/70 summary_files=7/7 malloc_deaths=0
+R448_UNITS_CORRECTION choice=FIX_VALUE corrected_records=154 corrected_standalone_records=77 corrected_nested_records=77 validation_records=154 validation_errors=0
+R448_UNITS_FORMULA decode_tok_s = 1000 * (len(generated_token_ids) - 1) / decode_wall_ms
+R448_UNITS_EXAMPLE face=phi4-mini rep=1 generated_tokens=512 decode_tokens=511 decode_wall_ms=7048.664068104699 old_decode_tok_s=0.0724960070536319 corrected_decode_tok_s=72.4960070536319 recomputed_decode_tok_s=72.4960070536319
+R448_LLAMA32_PER_REP rep=0 generated_tokens=475 decode_wall_ms=3380.083742318675 decode_tok_s=140.23321199576102 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=1 generated_tokens=475 decode_wall_ms=4117.87248076871 decode_tok_s=115.10798408976358 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=2 generated_tokens=475 decode_wall_ms=4529.9617170821875 decode_tok_s=104.63664587110685 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=3 generated_tokens=475 decode_wall_ms=4073.9804229233414 decode_tok_s=116.34812905160568 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=4 generated_tokens=475 decode_wall_ms=4124.945618212223 decode_tok_s=114.910605828892 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=5 generated_tokens=475 decode_wall_ms=4125.80057606101 decode_tok_s=114.88679378985833 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=6 generated_tokens=475 decode_wall_ms=4124.884342076257 decode_tok_s=114.91231285321628 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=7 generated_tokens=475 decode_wall_ms=4128.294336842373 decode_tok_s=114.8173946246649 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=8 generated_tokens=475 decode_wall_ms=4125.411478802562 decode_tok_s=114.89762959053549 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=9 generated_tokens=475 decode_wall_ms=4129.576442064717 decode_tok_s=114.78174738981419 stream_sha=e89829773fe70ce8
+R448_LLAMA32_PER_REP rep=10 generated_tokens=475 decode_wall_ms=4157.326888060197 decode_tok_s=114.01557124635146 stream_sha=e89829773fe70ce8
+R448_LLAMA32_SPREAD median_decode_ms=4125.606027431786 spread_decode_ms=455.98129415884614 process_boundaries=0 stall_tail_rep=2 note=rep0_is_cold_excluded; rep2_is_the_steady_maximum
