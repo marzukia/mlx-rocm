@@ -161,6 +161,7 @@ set(HIP_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/rope.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/scaled_dot_product_attention.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/flash_attention.hip
+    ${CMAKE_CURRENT_SOURCE_DIR}/gated_delta_update.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/scan.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/softmax.hip
     ${CMAKE_CURRENT_SOURCE_DIR}/sort.hip

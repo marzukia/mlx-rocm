@@ -24,9 +24,20 @@ if [ -d /opt/rocm/lib/cmake ]; then
   CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_PREFIX_PATH=/opt/rocm"
 fi
 
+# Record the build compiler flags for the manifest (the profile-mismatch
+# prevention: the wheel's compiler config is a named field, not assumed).
+printf '%s\n' "$CMAKE_ARGS" > "$ROOT/.build-flags.txt"
+
 CMAKE_ARGS="$CMAKE_ARGS" \
 CMAKE_BUILD_PARALLEL_LEVEL=$JOBS \
 "$UV" pip install --python "$VENV/bin/python" --no-build-isolation --quiet "$ROOT"
+
+# P7 (cloudy 12-18): the allocator's cached-block release at the
+# prefill boundary (the overlay is idempotent - the marker guard;
+# the libmlx is untouched: the fix is a python-level call to the
+# existing binding, so the wheel provenance = the libmlx digest +
+# the generate.py md5, stamped per run by the battery driver).
+"$VENV/bin/python" "$ROOT/scripts/p7_overlay.py" "$VENV/bin/python"
 
 "$VENV/bin/python" - <<"PYEOF"
 import mlx.core as m

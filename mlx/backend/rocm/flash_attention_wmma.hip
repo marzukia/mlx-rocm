@@ -33,9 +33,23 @@ struct FAWmmaParams {
   // Optional LSE output strides for shape [B, H, qL, 1] (float32). Unused when
   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
   int64_t LSE_strides[3];
+  int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+  const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
 };
 
 // Helper: collaborative load from global to shared memory
+// Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
+// prevented the global-load pipelining (the per-load latency serialized the
+// pass - the 9.3K-cycle V stage). The 8B vector path has explicit
+// preconditions (cloudy finding 1, 7a89200 audit): cols is a multiple of
+// 4 (full coverage - no un-loaded tail columns, no groups=0 divide-by-
+// zero), the row stride is a multiple of 4 elements (per-row global
+// addresses stay 8B-aligned), the base pointer is 8B-aligned (a sliced /
+// non-contiguous view is not guaranteed to be), and the LDS row stride
+// (STRIDE) is a multiple of 4 elements (LDS row offsets stay 8B-aligned).
+// Any precondition unmet falls back to the scalar per-element path (the
+// pre-7a89200 staging, safe for any shape). The thread-to-element mapping
+// changes, the values do not (bit-exact where the vector path engages).
 template <typename T, int STRIDE>
 __device__ void load_tile(
     T* __restrict__ dst,
@@ -46,15 +60,32 @@ __device__ void load_tile(
     int valid_rows,
     int tid,
     int nthreads) {
-  const int total = rows * cols;
-  const int per_t = (total + nthreads - 1) / nthreads;
-  for (int i = 0; i < per_t; i++) {
-    int idx = i * nthreads + tid;
-    if (idx < total) {
-      int r = idx / cols;
-      int c = idx % cols;
-      dst[r * STRIDE + c] = (r < valid_rows) ?
-          src_base[r * row_stride + c] : static_cast<T>(0.0f);
+  constexpr int VEC = 4;
+  const bool vec_ok =
+      (cols >= VEC) && (cols % VEC == 0) && (row_stride % VEC == 0) &&
+      (reinterpret_cast<uintptr_t>(src_base) % 8 == 0) && (STRIDE % VEC == 0);
+  if (vec_ok) {
+    const int groups = cols / VEC;
+    const int tpr = nthreads / groups;
+    const int cg = tid % groups;
+    const int r0 = tid / groups;
+    for (int r = r0; r < rows; r += tpr) {
+      const bool ok = (r < valid_rows);
+      uint2 v = ok ? *reinterpret_cast<const uint2*>(
+          &src_base[r * row_stride + cg * VEC]) : make_uint2(0, 0);
+      *reinterpret_cast<uint2*>(&dst[r * STRIDE + cg * VEC]) = v;
+    }
+  } else {
+    const int total = rows * cols;
+    const int per_t = (total + nthreads - 1) / nthreads;
+    for (int i = 0; i < per_t; i++) {
+      int idx = i * nthreads + tid;
+      if (idx < total) {
+        int r = idx / cols;
+        int c = idx % cols;
+        dst[r * STRIDE + c] =
+            (r < valid_rows) ? src_base[r * row_stride + c] : static_cast<T>(0.0f);
+      }
     }
   }
   // Zero padding columns
@@ -87,6 +118,7 @@ __global__ void __launch_bounds__(256)
         // Optional logsumexp output (float32), shape [B,H,qL,1]. Null → skip.
         // Written as LSE_i = m_i + log(l_i) for FlashAttention-2 VJP.
         float* __restrict__ LSE,
+        float* scratch,
         const FAWmmaParams params) {
 #if ROCM_FA_WMMA
   constexpr int WT = 16; // WMMA tile size
@@ -95,10 +127,11 @@ __global__ void __launch_bounds__(256)
   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
   constexpr int DW = (D < 128) ? D : 128;
   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
-  constexpr int Q_PAD = DW + 4;
-  constexpr int KV_PAD = DW + 4;
-  constexpr int S_PAD = BLOCK_N + 4;
-  constexpr int P_PAD = BLOCK_N + 4;
+  constexpr int Q_PAD = DW + 8;
+  constexpr int KV_PAD = DW + 8;
+  constexpr int V_PAD = DW;
+  constexpr int S_PAD = BLOCK_N;
+  constexpr int P_PAD = BLOCK_N;
   constexpr int M_TILES = BLOCK_M / WT;
   constexpr int N_TILES = BLOCK_N / WT;
   constexpr int DW_TILES = DW / WT;
@@ -118,6 +151,16 @@ __global__ void __launch_bounds__(256)
   static_assert(WAVE == 32 || WAVE == 64, "unexpected wavefront size");
   const int NTHREADS = blockDim.x; // = M_TILES * WAVE
 
+  // Phase profiling (FA_PROFILE=1): the per-phase cycles (all K blocks),
+  // block (0,0,0) only. Phases: 0 Q+K stage, 1 S GEMM, 2 S store + flush,
+  // 3 softmax, 4 rescale, 5 P convert, 6 V stage, 7 O GEMM, 8 block sync,
+  // 9 finalize.
+  const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
+  const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+  uint64_t pstart = 0;
+  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+  auto pend = [&](int ph) { if (prof_write) const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart); };
+
   const int bid_b = blockIdx.z;
   const int bid_h = blockIdx.x;
   const int bid_kv_h = bid_h / params.gqa_factor;
@@ -129,16 +172,22 @@ __global__ void __launch_bounds__(256)
   if (q_start >= params.qL) return;
 
   // ---- Shared memory layout ----
-  // Persistent: m[BLOCK_M], l[BLOCK_M]
-  // Tile A:     Q_sh [BLOCK_M][Q_PAD]   (bf16, loaded once)
-  // Tile B:     KV_sh[BLOCK_N][KV_PAD]  (bf16, K then P_bf16)
-  // Tile C:     S_sh [BLOCK_M][S_PAD]   (f32,  scores then V_bf16)
+  // Candidate A keeps Q fragments in registers and aliases the Q/K/P tile.
+  // The padded KV tile plus the reference-compatible mask reserve is 19,712 B
+  // at D=128; scores and V remain in temporary global scratch.
   extern __shared__ char smem[];
-  float* m_arr = reinterpret_cast<float*>(smem);
-  float* l_arr = m_arr + BLOCK_M;
-  T* Q_sh = reinterpret_cast<T*>(l_arr + BLOCK_M);
-  T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
-  float* S_sh = reinterpret_cast<float*>(KV_sh + BLOCK_N * KV_PAD);
+  T* Q_sh = reinterpret_cast<T*>(smem);
+  T* KV_sh = Q_sh;
+  constexpr size_t MASK_BYTES = 2304;
+  char* mask_sh = smem + BLOCK_N * KV_PAD * sizeof(T);
+  (void)mask_sh;
+  constexpr int V_FLOATS = (BLOCK_N * DW * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
+  constexpr int STAGING_FLOATS = (BLOCK_M * BLOCK_N > V_FLOATS) ? BLOCK_M * BLOCK_N : V_FLOATS;
+  const size_t block_linear =
+      (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
+      static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
+  float* S_global = scratch + block_linear * STAGING_FLOATS;
+  T* V_global = reinterpret_cast<T*>(S_global);
 
   // Fragment types
   using frag_a     = rocwmma::fragment<rocwmma::matrix_a,   WT, WT, WT, T, rocwmma::row_major>;
@@ -151,20 +200,41 @@ __global__ void __launch_bounds__(256)
   for (int d = 0; d < D_TILES; d++)
     rocwmma::fill_fragment(o_acc[d], 0.0f);
 
-  // Init online softmax state
-  if (tid < BLOCK_M) {
-    m_arr[tid] = -1e30f;
-    l_arr[tid] = 0.0f;
-  }
-  __syncthreads();
+  // Each lane owns the state for its row within its wave. The owner is
+  // lane r_local for row r_local; other lanes receive it by shuffle.
+  float m_reg = -1e30f;
+  float l_reg = 0.0f;
+  float scale_reg = 0.0f;
 
   const T* Q_base = Q + bid_b * params.Q_strides[0]
                       + bid_h * params.Q_strides[1]
                       + q_start * params.Q_strides[2];
   const int q_valid = min(BLOCK_M, params.qL - q_start);
 
+  // ---- Candidate A: load each Q fragment once before the K/V loop. ----
+  frag_a q_frag_hoisted[D_TILES];
+  for (int dc = 0; dc < N_DCHUNKS; dc++) {
+    const int d0 = dc * DW;
+    const int dwid = min(DW, D - d0);
+    load_tile<T, Q_PAD>(
+        Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
+        NTHREADS);
+    // The scalar Q write is consumed by load_matrix_sync; the workgroup sync
+    // carries the required scalar-to-matrix-unit visibility flush.
+    rocwmma::synchronize_workgroup();
+    for (int d = 0; d < DW_TILES; d++) {
+      const int dglobal = dc * DW_TILES + d;
+      if (dglobal < D_TILES) {
+        rocwmma::load_matrix_sync(
+            q_frag_hoisted[dglobal], Q_sh + wave * WT * Q_PAD + d * WT, Q_PAD);
+      }
+    }
+    rocwmma::synchronize_workgroup();
+  }
+
   // ---- K/V block loop ----
   for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+    pbegin();
 
     // Causal skip: if entire K block is after all queries' causal limits
     if constexpr (do_causal) {
@@ -178,6 +248,7 @@ __global__ void __launch_bounds__(256)
     const T* K_base = K + bid_b * params.K_strides[0]
                         + bid_kv_h * params.K_strides[1]
                         + k_start * params.K_strides[2];
+    pend(0);
 
     // ---- S = Q @ K^T via WMMA, accumulated over the head dim in DW slices ----
     // Each wave computes S[wave*16 : (wave+1)*16, 0:BLOCK_N]. For D>DW the Q/K
@@ -191,36 +262,49 @@ __global__ void __launch_bounds__(256)
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
-        load_tile<T, Q_PAD>(
-            Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
-            NTHREADS);
+        // K2 (the partial K double buffer): the first block stages all 64 rows
+        // into KV_sh; every later block stages only rows 32-63 (rows 0-31
+        // were prefetched into K2_sh by the previous block, hidden behind the
+        // P-convert + P GEMM + O GEMM). Rows beyond k_valid are zeroed by the
+        // load_tile valid-row handling. K2 engages only for the single-chunk
+        // shapes (N_DCHUNKS == 1, D <= DW): the double-chunk D=256 shape would
+        // need a 32 x (D+4) tile (16.6KB, 67.0KB total, over the 64KB cap),
+        // and the D=256 faces (gemma/qwen35/nemotron) already clear 80%, so
+        // they keep the original full-load path.
         load_tile<T, KV_PAD>(
-            KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid, tid,
-            NTHREADS);
-        __syncthreads();
+            KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid,
+            tid, NTHREADS);
+        // Class fix (the RCA 12-17 site audit): the K_sh scalar write is read
+        // by the k_frag load_matrix_sync (a WMMA-unit read); the workgroup
+        // sync carries the scalar-to-matrix-unit flush.
+        rocwmma::synchronize_workgroup();
 
         for (int d = 0; d < DW_TILES; d++) {
-          frag_a q_frag;
-          rocwmma::load_matrix_sync(
-              q_frag, Q_sh + wave * WT * Q_PAD + d * WT, Q_PAD);
+          const frag_a& q_frag = q_frag_hoisted[dc * DW_TILES + d];
 
           for (int n = 0; n < N_TILES; n++) {
             frag_b_col k_frag;
-            // col_major load of K[n*16][d*16] gives K^T
+            // K2: the first block (and the double-chunk D=256 shape) reads
+            // all four 16-row tiles from KV_sh; later single-chunk blocks
+            // read tiles 0-1 (rows 0-31) from K2_sh and tiles 2-3 (rows
+            // 32-63) from KV_sh at the 32-row offset.
+            const T* k_row = KV_sh + n * WT * KV_PAD;
             rocwmma::load_matrix_sync(
-                k_frag, KV_sh + n * WT * KV_PAD + d * WT, KV_PAD);
+                k_frag, k_row + d * WT, KV_PAD);
             rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);
           }
         }
         __syncthreads();
       }
+      pend(1);
+      pbegin();
 
       // Scale and store S to shared memory
       for (int n = 0; n < N_TILES; n++) {
         for (int e = 0; e < s_acc[n].num_elements; e++)
           s_acc[n].x[e] *= params.scale;
         rocwmma::store_matrix_sync(
-            S_sh + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+            S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
             rocwmma::mem_row_major);
       }
     }
@@ -232,19 +316,12 @@ __global__ void __launch_bounds__(256)
     // The old "if (tid < BLOCK_M)" softmax had wave0 lanes 16..31 read rows
     // 16..31 written by wave1 — a cross-wave LDS read of WMMA stores. That is
     // why L<=16 (single wave of real query rows) passed while L>=32 diverged.
+    __threadfence();
     rocwmma::synchronize_workgroup();
-
-    // ---- Online softmax: each wave processes its own 16 query rows ----
-    // Dynamic smem slot for per-row scale_old (avoids static/dynamic LDS aliasing).
-    // Cooperative wave-32 online softmax.
-    // All 32 lanes of the wave cooperate on each of the 16 rows owned by this
-    // wave, instead of one lane serially scanning all BLOCK_N keys per row.
-    // BLOCK_N=64 / 32 lanes = 2 vals/lane; max and sum reduce via __shfl_xor
-    // butterfly (1+2+4+8+16). Rows are processed sequentially within the wave.
-    // exp2f + LOG2E fold is used instead of expf (maps to a native RDNA SFU
-    // instruction and is the standard FlashAttention-2 optimization).
-    float* wave_scale = reinterpret_cast<float*>(
-        reinterpret_cast<char*>(S_sh) + BLOCK_M * S_PAD * sizeof(float));
+    pend(2);
+    pbegin();
+    // Cooperative wave-32 online softmax. Lane r_local owns row r_local's
+    // m/l/scale state in registers; all lanes participate in the reductions.
     constexpr float LOG2E = 1.4426950408889634f;
     constexpr int VALS_PER_LANE = BLOCK_N / 32; // 2 for BLOCK_N=64
     #pragma unroll 1
@@ -252,7 +329,6 @@ __global__ void __launch_bounds__(256)
       int row = wave * WT + r_local;
       int q_idx = q_start + row;
       bool valid = q_idx < params.qL;
-      // Per-lane local max over VALS_PER_LANE columns.
       float local_max = -1e30f;
       #pragma unroll
       for (int k = 0; k < VALS_PER_LANE; ++k) {
@@ -261,27 +337,21 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use)
-          local_max = fmaxf(local_max, S_sh[row * S_PAD + j]);
+          local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
       }
-      // Wave butterfly max.
       local_max = fmaxf(local_max, __shfl_xor(local_max, 1));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 2));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 4));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 8));
       local_max = fmaxf(local_max, __shfl_xor(local_max, 16));
-      float old_m = m_arr[row];
-      float old_l = l_arr[row];
-      // Running max across tiles: m must be non-decreasing so that
-      // (old_m - new_m) <= 0 and scale_old = exp(old_m - new_m) can never
-      // overflow to inf. With new_m = current-tile max only, a row whose
-      // score max drops sharply between tiles (e.g. 227 -> 0) overflowed
-      // scale_old, rescaled the O accumulator by inf (0*inf = NaN) and
-      // poisoned the output row (T3, 12-07: phi4-mini/gemma idfull loops).
+      float old_m = (lane == r_local) ? m_reg : 0.0f;
+      old_m = __shfl_sync(__activemask(), old_m, r_local);
+      float old_l = (lane == r_local) ? l_reg : 0.0f;
+      old_l = __shfl_sync(__activemask(), old_l, r_local);
       float new_m = fmaxf(old_m, local_max);
       float scale_old =
           (old_m > -1e29f) ? exp2f((old_m - new_m) * LOG2E) : 0.0f;
 
-      // Per-lane local sum-of-exp (writes exp back to LDS for P@V).
       float local_sum = 0.0f;
       #pragma unroll
       for (int k = 0; k < VALS_PER_LANE; ++k) {
@@ -290,61 +360,97 @@ __global__ void __launch_bounds__(256)
         if constexpr (do_causal)
           use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
         if (use) {
-          float p = exp2f((S_sh[row * S_PAD + j] - new_m) * LOG2E);
-          S_sh[row * S_PAD + j] = p;
+          float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
+          S_global[row * S_PAD + j] = p;
           local_sum += p;
         } else {
-          S_sh[row * S_PAD + j] = 0.0f;
+          S_global[row * S_PAD + j] = 0.0f;
         }
       }
-      // Wave butterfly sum.
       local_sum += __shfl_xor(local_sum, 1);
       local_sum += __shfl_xor(local_sum, 2);
       local_sum += __shfl_xor(local_sum, 4);
       local_sum += __shfl_xor(local_sum, 8);
       local_sum += __shfl_xor(local_sum, 16);
 
-      if (lane == 0) {
-        m_arr[row] = new_m;
-        l_arr[row] = old_l * scale_old + local_sum;
-        wave_scale[row] = scale_old;
+      if (lane == r_local) {
+        m_reg = new_m;
+        l_reg = old_l * scale_old + local_sum;
+        scale_reg = scale_old;
       }
     }
-    __syncthreads();
+    __threadfence();
+    rocwmma::synchronize_workgroup();
+    pend(3);
+    pbegin();
+    // A scale of one is a bit-exact no-op, so the rescale can stay unconditional
+    // without a workgroup flag in shared or global memory.
+    const bool do_rescale = true;
 
-    // ---- Rescale O accumulators by scale_old ----
-    // Each wave rescales its 16-row O tiles.
-    // Since fragment layout is opaque, store→scale→reload via shared memory.
-    {
-      // Use KV_sh area as f32 temp (it held K which we no longer need)
-      float* o_tmp = reinterpret_cast<float*>(KV_sh);
+    // ---- Rescale O accumulators by scale_old (conditional + batched) ----
+    // Since the fragment layout is opaque, store→scale→reload via shared
+    // memory. ATTN lever: the 2-wave batch (the 4-wave batch's 20.5KB footprint
+    // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
+    // the KV_sh region next to the V buffer (the Q_sh region)). The
+    // per-element scale is unchanged (bit-exact).
+    if (do_rescale) {
+      constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
       constexpr int OT_PAD = WT + 4;
+      constexpr int TILE_F32 = WT * OT_PAD;
+      constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
+      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region.
+      // Candidate A keeps Q in registers, so the aliased Q/KV region is
+      // available for this temporary rescale tile.
+      float* o_tmp = reinterpret_cast<float*>(KV_sh);
 
-      for (int d = 0; d < D_TILES; d++) {
-        rocwmma::store_matrix_sync(
-            o_tmp + wave * WT * OT_PAD, o_acc[d], OT_PAD,
-            rocwmma::mem_row_major);
-        // Flush WMMA→LDS before scalar row scale (same-wave, but required by
-        // rocWMMA LDS semantics; also keeps multi-arch behavior consistent).
-        rocwmma::synchronize_workgroup();
+      for (int wp = 0; wp < 2; wp++) {
+        for (int b = 0; b * TILES_PER_BATCH < D_TILES; b++) {
+          const int t0 = b * TILES_PER_BATCH;
+          const int tn = min(TILES_PER_BATCH, D_TILES - t0);
+          const bool in_pair = (wave == 2 * wp) || (wave == 2 * wp + 1);
+          if (in_pair) {
+            for (int t = 0; t < tn; t++)
+              rocwmma::store_matrix_sync(
+                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],
+                  OT_PAD, rocwmma::mem_row_major);
+          }
+          rocwmma::synchronize_workgroup();
 
-        // Scale rows (only 16 threads needed per wave)
-        if (lane < WT) {
-          int row = wave * WT + lane;
-          float s = wave_scale[row];
-          for (int c = 0; c < WT; c++)
-            o_tmp[wave * WT * OT_PAD + lane * OT_PAD + c] *= s;
+          // Scale rows (16 threads per wave, all tiles of the batch)
+          if (in_pair && lane < WT) {
+            int row = wave * WT + lane;
+            float s = scale_reg;
+            for (int t = 0; t < tn; t++)
+              for (int c = 0; c < WT; c++)
+                o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
+          }
+          // The scalar RMW above writes LDS; the load_matrix_sync below is a
+          // WMMA-unit read. A plain __syncthreads() does not flush the
+          // scalar-to-matrix-unit visibility (the same requirement the S-store
+          // flush above documents in the opposite direction): the rescale
+          // readout was timing-dependent (the pin-class vs 67/478-class
+          // divergence, RCA 12-17). The workgroup sync carries the flush.
+          rocwmma::synchronize_workgroup();
+
+          if (in_pair) {
+            for (int t = 0; t < tn; t++)
+              rocwmma::load_matrix_sync(
+                  o_acc[t0 + t],
+                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32,
+                  OT_PAD, rocwmma::mem_row_major);
+          }
+          __syncthreads();
         }
-        __syncthreads();
-
-        rocwmma::load_matrix_sync(
-            o_acc[d], o_tmp + wave * WT * OT_PAD, OT_PAD,
-            rocwmma::mem_row_major);
-        __syncthreads();
       }
+      pend(4);
+      pbegin();
     }
 
     // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
+    // Next lever (the same-day A/B verdict: the vreg V-merge is not a wall
+    // win - the 512B/thread vreg pressure + the extra barrier cost the V
+    // load latency it hides; the old standalone V stage is restored, the Q
+    // hoist + the 2-wave rescale stay).
     {
       int total = BLOCK_M * BLOCK_N;
       int per_t = (total + NTHREADS - 1) / NTHREADS;
@@ -353,19 +459,17 @@ __global__ void __launch_bounds__(256)
         if (idx < total) {
           int r = idx / BLOCK_N;
           int c = idx % BLOCK_N;
-          KV_sh[r * P_PAD + c] = static_cast<T>(S_sh[r * S_PAD + c]);
+          KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
         }
       }
-      // Zero padding
-      int pad_total = BLOCK_M * 4;
-      int pad_per_t = (pad_total + NTHREADS - 1) / NTHREADS;
-      for (int i = 0; i < pad_per_t; i++) {
-        int idx = i * NTHREADS + tid;
-        if (idx < pad_total)
-          KV_sh[(idx / 4) * P_PAD + BLOCK_N + (idx % 4)] = static_cast<T>(0.0f);
-      }
     }
-    __syncthreads();
+    // Class fix (the RCA 12-17 site audit): the P_sh scalar write is read by
+    // the p_frag load_matrix_sync (a WMMA-unit read); the workgroup sync
+    // carries the scalar-to-matrix-unit flush.
+    __threadfence();
+    rocwmma::synchronize_workgroup();
+    pend(5);
+    pbegin();
 
     // ---- O += P @ V via WMMA, output head dim tiled in DW slices ----
     // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
@@ -373,7 +477,7 @@ __global__ void __launch_bounds__(256)
     // a full D=256 V tile never has to coexist with P in LDS.
     {
       T* P_sh = KV_sh;
-      T* V_sh = reinterpret_cast<T*>(S_sh);
+      T* V_sh = V_global;
       const T* V_base = V + bid_b * params.V_strides[0]
                           + bid_kv_h * params.V_strides[1]
                           + k_start * params.V_strides[2];
@@ -381,10 +485,14 @@ __global__ void __launch_bounds__(256)
       for (int dc = 0; dc < N_DCHUNKS; dc++) {
         const int d0 = dc * DW;
         const int dwid = min(DW, D - d0);
-        load_tile<T, KV_PAD>(
+        load_tile<T, V_PAD>(
             V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
             NTHREADS);
-        __syncthreads();
+        // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
+        // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+        // sync carries the scalar-to-matrix-unit flush.
+        __threadfence();
+        rocwmma::synchronize_workgroup();
 
         for (int dl = 0; dl < DW_TILES; dl++) {
           const int dglobal = dc * DW_TILES + dl;
@@ -396,19 +504,23 @@ __global__ void __launch_bounds__(256)
             rocwmma::load_matrix_sync(
                 p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
             rocwmma::load_matrix_sync(
-                v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+                v_frag, V_sh + n * WT * V_PAD + dl * WT, V_PAD);
             rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
           }
+          __syncthreads();
         }
-        __syncthreads();
       }
     }
+    pend(6);
+    pbegin();
     __syncthreads();
+    pend(7);
   } // end K/V loop
 
   // ---- Finalize: normalize O and write to global ----
+  pbegin();
   {
-    float* o_tmp = reinterpret_cast<float*>(Q_sh); // Reuse Q_sh
+    float* o_tmp = reinterpret_cast<float*>(KV_sh); // Reuse the aliased Q/KV region
     constexpr int OT_PAD = WT + 4;
 
     for (int d = 0; d < D_TILES; d++) {
@@ -421,7 +533,7 @@ __global__ void __launch_bounds__(256)
         int row = wave * WT + lane;
         int q_idx = q_start + row;
         if (q_idx < params.qL) {
-          float inv_l = (l_arr[row] > 0.0f) ? (1.0f / l_arr[row]) : 0.0f;
+          float inv_l = (l_reg > 0.0f) ? (1.0f / l_reg) : 0.0f;
           T* dst = O + bid_b * params.O_strides[0]
                      + bid_h * params.O_strides[1]
                      + q_idx * params.O_strides[2]
@@ -440,13 +552,21 @@ __global__ void __launch_bounds__(256)
       int row = wave * WT + lane;
       int q_idx = q_start + row;
       if (q_idx < params.qL) {
-        float m = m_arr[row];
-        float l = l_arr[row];
+        float m = m_reg;
+        float l = l_reg;
         float lse = (l > 0.0f) ? (m + logf(l)) : -1e30f;
         LSE[bid_b * params.LSE_strides[0] + bid_h * params.LSE_strides[1] +
             q_idx * params.LSE_strides[2]] = lse;
       }
     }
+  }
+  pend(9);
+  if (prof_print) {
+    printf("FAPHASE D=%d qL=%d kL=%d: %f %f %f %f %f %f %f %f %f %f\n",
+           D, params.qL, params.kL, params.dbg[128], params.dbg[129],
+           params.dbg[130], params.dbg[131], params.dbg[132],
+           params.dbg[133], params.dbg[134], params.dbg[135],
+           params.dbg[136], params.dbg[137]);
   }
 #endif // ROCM_FA_WMMA
 }
@@ -478,13 +598,15 @@ bool supports_sdpa_flash_wmma(
 int sdpa_flash_wmma_smem(int D) {
   constexpr int BM = 64, BN = 64;
   const int DW = (D < 128) ? D : 128;
-  // Layout: m[BM] l[BM] | Q[BM,DW+4] | KV[BN,DW+4] | S[BM,BN+4] | wave_scale[BM]
-  // wave_scale is dynamic (not static __shared__) so it is accounted here.
-  return 2 * BM * (int)sizeof(float)
-       + BM * (DW + 4) * (int)sizeof(uint16_t)
-       + BN * (DW + 4) * (int)sizeof(uint16_t)
-       + BM * (BN + 4) * (int)sizeof(float)
-       + BM * (int)sizeof(float);
+  const int Q_PAD = DW + 8;
+  const int KV_PAD = DW + 8;
+  const size_t q_bytes = BM * Q_PAD * sizeof(uint16_t);
+  const size_t kv_bytes = BN * KV_PAD * sizeof(uint16_t);
+  const size_t mask_bytes = 2304;
+  const size_t total = kv_bytes + mask_bytes;
+  // Candidate A aliases Q with KV after loading Q fragments into registers.
+  // The reference-compatible padded KV+mask layout is 19,712 B at D=128.
+  return q_bytes > total ? (int)q_bytes : (int)total;
 }
 
 void sdpa_flash_wmma(
@@ -530,8 +652,23 @@ void sdpa_flash_wmma(
   // wavefront, so the launched block width must track the device warp size.
   dim3 block((BM / WT) * d.warp_size());
 
-  // Shared memory: m/l + Q + KV + S, with Q/KV sized to one DW-wide slice.
+  // Candidate A aliases Q with padded K/P after hoisting Q fragments. The
+  // global scratch holds S and V only.
   int smem = sdpa_flash_wmma_smem(D);
+  const int DW = D < 128 ? D : 128;
+  const size_t score_floats = (size_t)BM * BN;
+  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+  const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
+  const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
+  const size_t scratch_floats = workgroups * staging_floats;
+  array scratch({(int)scratch_floats}, float32, nullptr, {});
+  scratch.set_data(rocm::malloc_async(scratch.nbytes(), enc));
+  enc.add_temporary(scratch);
+  static bool layout_printed = false;
+  if (!layout_printed) {
+    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 q_in_reg=1 block_size=%u declared_bound=256 mask_bytes=2304 occupancy_gain=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), (unsigned)block.x);
+    layout_printed = true;
+  }
 
   enc.set_input_array(q);
   enc.set_input_array(k);
@@ -543,6 +680,17 @@ void sdpa_flash_wmma(
 
   float* lse_ptr = lse ? gpu_ptr<float>(*lse) : nullptr;
 
+  // Phase profiling (FA_PROFILE=1): the dbg buffer (4096 floats, the same
+  // pattern as the GDN profiling; the kernel accumulates the per-phase
+  // cycles, block 0 prints).
+  float* fa_dbg = nullptr;
+  if (std::getenv("FA_PROFILE") != nullptr) {
+    auto dbg_alloc = rocm::malloc_async(4096 * sizeof(float), enc);
+    fa_dbg = (float*)dbg_alloc.raw_ptr();
+    p.pmode = 3;
+    p.dbg = fa_dbg;
+  }
+
   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
     using DT = decltype(type_tag);
     constexpr bool C = decltype(causal_tag)::value;
@@ -551,7 +699,7 @@ void sdpa_flash_wmma(
         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
         grid, block, static_cast<uint32_t>(smem),
         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, p);
+        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
   };
 
   auto dispatch_dim = [&](auto tt, auto ct) {

@@ -9,6 +9,10 @@
 #include <map>
 #include <mutex>
 #include <chrono>
+#include <ctime>
+#include <cstdio>
+#include <stdexcept>
+#include <string>
 #include <thread>
 #include <vector>
 #include <immintrin.h>
@@ -18,6 +22,10 @@
 namespace mlx::core {
 
 namespace rocm {
+
+// Defined in device.cpp. True during a full decode-step stream capture.
+// (the round-4 instrument: the [evwait] lines print the capture state)
+extern std::atomic<bool> g_decode_capturing;
 
 ///////////////////////////////////////////////////////////////////////////////
 // HipEvent implementations
@@ -74,13 +82,68 @@ void HipEvent::wait() {
   // poll steals shared-memory-controller bandwidth from the GPU, so blocking can
   // be a net win despite the wakeup latency. Default keeps the legacy spin.
   static const bool blocking = std::getenv("MLX_EVENT_BLOCKING") != nullptr;
+  static const bool dbg = std::getenv("MLX_PURE_DEBUG") != nullptr;
+  auto dbg_ts = [](const char* tag) {
+    auto now = std::chrono::system_clock::now();
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
+    auto t = std::chrono::system_clock::to_time_t(now);
+    std::tm tm{};
+    gmtime_r(&t, &tm);
+    fprintf(stderr, "%02d:%02d:%02d.%03d %s", tm.tm_hour, tm.tm_min, tm.tm_sec, (int)ms.count(), tag);
+  };
+  if (dbg) {
+    dbg_ts("[evwait] enter (blocking=");
+    fprintf(stderr, "%d, g_decode_capturing=%d)\n", (int)blocking,
+        (int)g_decode_capturing.load(std::memory_order_relaxed));
+  }
+  // The (d) fix (the cloudy 17:43Z ruling, the round 5 build): under a full
+  // decode-step stream capture the Synchronizer event is recorded on the
+  // capturing stream (the hipEventRecord, deferred to graph execution), so
+  // hipEventQuery never returns hipSuccess while the capture is open and the
+  // legacy spin loops forever (the r4a1 spin site: 1.093B spins in 146 s).
+  // The eval's completion under capture is the graph execution (the replay),
+  // not this wait - skip it while g_decode_capturing (the worker's inline
+  // signal, worker.cpp:52-56, carries the completion accounting under
+  // capture; the record eval's B7 line is the gate). The skip applies to the
+  // blocking path too (the hipEventSynchronize class would block the same
+  // way under an open capture).
+  if (g_decode_capturing.load(std::memory_order_relaxed)) {
+    if (dbg) {
+      dbg_ts("[evwait] skipped (g_decode_capturing=1; the event completes at graph execution, the replay)");
+      fprintf(stderr, "\n");
+    }
+    return;
+  }
   if (blocking) {
     (void)hipEventSynchronize(event_);
     return;
   }
   // Spin-wait with hipEventQuery instead of hipEventSynchronize.
   // Use progressive backoff to reduce hipEventQuery call overhead.
-  for (int spins = 0; hipEventQuery(event_) != hipSuccess; spins++) {
+  // THE ROUND-4 INSTRUMENT (the C-shape spin-site bracket): the event recorded
+  // on a capturing stream is deferred to graph execution, so hipEventQuery
+  // never returns hipSuccess while the capture is open - the first spin line
+  // + the periodic probe name the spin; the "returned" line is the negative.
+  int spins = 0;
+  for (; hipEventQuery(event_) != hipSuccess; spins++) {
+    // The bounded-spin assertion (the same round 5 build, the regression
+    // guard): the normal completion returns in < 2000 spins (the r4a1 class
+    // 690-1123); a bound of 100M spins (~13 s at the measured 7.5M/s) fails
+    // loudly with a throw instead of spinning to the run timeout.
+    if (spins >= 100000000) {
+      throw std::runtime_error(
+          "[HipEvent::wait] spin bound exceeded (100M spins; the completion "
+          "did not arrive; g_decode_capturing=" +
+          std::to_string((int)g_decode_capturing.load(std::memory_order_relaxed)) +
+          ")");
+    }
+    if (dbg && spins == 0) {
+      dbg_ts("[evwait] spin-start (hipEventQuery != hipSuccess; under an open capture the event never completes, this loop spins)");
+      fprintf(stderr, "\n");
+    } else if (dbg && spins > 0 && spins % 1000000 == 0) {
+      dbg_ts("[evwait] still-spinning spins=");
+      fprintf(stderr, "%d\n", spins);
+    }
     if (spins < 100) {
       // Tight spin for fast completions
     } else if (spins < 1000) {
@@ -89,6 +152,10 @@ void HipEvent::wait() {
       std::this_thread::yield();
     }
   }
+  if (dbg) {
+    dbg_ts("[evwait] returned after spins=");
+    fprintf(stderr, "%d\n", spins);
+  }
 }
 
 void HipEvent::wait(hipStream_t stream) {
@@ -96,11 +163,24 @@ void HipEvent::wait(hipStream_t stream) {
 }
 
 void HipEvent::record(hipStream_t stream) {
+  if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+      g_decode_capturing.load(std::memory_order_relaxed)) {
+    std::fprintf(stderr, "[evrec-cap] hipEventRecord under capture\n");
+  }
   (void)hipEventRecord(event_, stream);
 }
 
 bool HipEvent::completed() const {
-  return hipEventQuery(event_) == hipSuccess;
+  hipError_t e = hipEventQuery(event_);
+  if (std::getenv("MLX_PURE_DEBUG") != nullptr &&
+      g_decode_capturing.load(std::memory_order_relaxed)) {
+    std::fprintf(
+        stderr,
+        "[evcomp-cap] hipEventQuery rc=%d (%s) under capture\n",
+        (int)e,
+        hipGetErrorString(e));
+  }
+  return e == hipSuccess;
 }
 
 // Wraps HipEvent with a few features:
@@ -390,6 +470,19 @@ bool Event::is_signaled() const {
     return true;
   }
   if (!event->is_created()) {
+    return false;
+  }
+  // The (e) fix (the r5a5 taint): the event recorded on the capturing stream
+  // can never complete while the capture is open - the hipEventQuery returns
+  // 907 (the hipErrorCapturedEvent class: 'operation not permitted on an
+  // event which was last recorded in a capturing stream') and poisons the
+  // capture (the EndCapture 901, the hipErrorStreamCaptureInvalidated class).
+  // The taint source: the array::is_available() check (array.cpp:137) runs
+  // BEFORE the wait (the (d) fix's skip is in the wait, too late). Under
+  // g_decode_capturing the work is recorded, not executed - report
+  // not-signaled (the wait's skip is the completion path, the graph
+  // execution does the work on the replay).
+  if (rocm::g_decode_capturing.load(std::memory_order_relaxed)) {
     return false;
   }
   if (event->hip) {

@@ -1049,12 +1049,13 @@ std::vector<array> gated_delta_update(
       ? promoted
       : promote_types(promoted, float32);
 
-  // cast all inputs
+  // cast all inputs (g/beta stay f32: the decay gate + beta keep full
+  // precision, the bf16 cast degraded the long-gen recurrent state)
   auto q = astype(queries, out_dtype, s);
   auto k = astype(keys, out_dtype, s);
   auto v = astype(values, out_dtype, s);
-  auto g = astype(gates, out_dtype, s);
-  auto beta = astype(beta_, out_dtype, s);
+  auto g = astype(gates, float32, s);
+  auto beta = astype(beta_, float32, s);
 
   int B = q.shape(0);
   int T = q.shape(1);

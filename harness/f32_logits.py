@@ -18,8 +18,25 @@ wrapper classes, extra kwargs (input_embeddings, per_layer_inputs) forward.
 
 Cost: +vocab*hidden*4 bytes VRAM per model instance (phi4 ~2.4GB), decode
 +~5-8% on the 4-bit models (lm_head is the largest per-step GEMM).
+
+Last-position-only logits option (the cloudy 01:17Z authorisation, the
+round-15 branch-1 fix, the work-reduction class): the downstream consumer
+(the library's generate_step, `logits = logits[:, -1, :]`) uses only the
+last position at the prefill shape. With the env flag
+MLX_ROCM_LAST_POS_LOGITS=1 (default off = the flag-absent control), a
+prefill call (n > 1 positions) projects ONLY the last row and returns
+(1, 1, V) - the consumer's slice is transparent to that shape, and the
+last-position logits are bit-identical to the full projection (the
+acceptance gate: the output stream stays identical, the work reduction
+only). The n == 1 (decode) step is unchanged by construction. The option
+is in the model-call path (this wrapper, the class-agnostic _lm_module
+descent - not phi3-only, not the measurement harness), so the generation
+step uses it. The removed work is the full-position projection (the
+round-15 excess: 98.68 ms/call on the standalone class at the phi4
+978-position shape, the f32 vocab read over all positions).
 """
 
+import os
 import weakref
 
 import mlx.core as mx
@@ -93,6 +110,24 @@ def wrap_f32_logits(model):
             if w32 is None:
                 w32 = _f32_weights(holder, w_src)
                 st["cache"][key] = w32
+            # the debug print (the cloudy ordered control: the flag value read
+            # at call time + the returned logits shape per arm, the wiring
+            # proof): gated on MLX_ROCM_LAST_POS_DEBUG=1, off by default.
+            flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
+            dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
+            if dbg:
+                print(
+                    "B-LPXDBG-CALL flag=%s hidden_shape=%s"
+                    % (flag_val, tuple(hidden.shape)),
+                    flush=True,
+                )
+            # the last-position-only logits option (the docstring above):
+            # the prefill shape (n > 1) projects ONLY the last row; the
+            # consumer's [:, -1, :] slice is transparent to the (1, 1, V)
+            # shape, and the last-position logits are bit-identical to the
+            # full projection. The n == 1 (decode) step is unchanged.
+            if flag_val == "1" and hidden.ndim == 3 and hidden.shape[1] > 1:
+                hidden = hidden[:, -1:, :]
             out = mx.matmul(hidden.astype(mx.float32), w32.T)
             b = getattr(holder, "bias", None)
             if b is not None:
@@ -100,6 +135,12 @@ def wrap_f32_logits(model):
             cap = st["softcap"]
             if cap is not None:
                 out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
+            if dbg:
+                print(
+                    "B-LPXDBG-RETURN flag=%s out_shape=%s"
+                    % (flag_val, tuple(out.shape)),
+                    flush=True,
+                )
             return out
 
         cls.__call__ = f32_call
