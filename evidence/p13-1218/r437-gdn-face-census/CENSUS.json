@@ -1,0 +1,142 @@
+{
+  "import_proof": [
+    "FIND_SPEC mlx_lm.models.gemma4 /var/tmp/r309-python/mlx_lm/models/gemma4.py",
+    "FIND_SPEC mlx_lm.models.gemma4_text /var/tmp/r309-python/mlx_lm/models/gemma4_text.py",
+    "FIND_SPEC mlx_lm.models.qwen3_5 /var/tmp/r309-python/mlx_lm/models/qwen3_5.py",
+    "REGISTRY <HOME>/models/gemma-4-e4b-it-4bit mlx_lm.models.gemma4 mlx_lm.models.gemma4",
+    "REGISTRY <HOME>/models/Nemotron-3.5-Bolt-E4B-4bit mlx_lm.models.gemma4 mlx_lm.models.gemma4",
+    "REGISTRY <HOME>/models/Qwen3.5-4B-4bit mlx_lm.models.qwen3_5 mlx_lm.models.qwen3_5"
+  ],
+  "models": [
+    {
+      "config_fields": {
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4",
+        "text_model_type": "gemma4_text"
+      },
+      "config_md5": "d2997ad548ea50133f654891b8e1d555",
+      "derived_full_attention_interval": 6,
+      "full_attention_interval_field": null,
+      "implementation_file": "/var/tmp/r309-python/mlx_lm/models/gemma4_text.py",
+      "implementation_file_md5": "738af526872af42b5f1e39f991394be4",
+      "is_linear_field": null,
+      "layer_counts": {
+        "full_attention": 7,
+        "linear_attention": 0,
+        "recurrent_gdn": 0,
+        "sliding_attention": 35,
+        "total": 42
+      },
+      "layer_types_count": 42,
+      "layer_types_field": "text_config.layer_types",
+      "layer_types_sha256": "debdc5217b95eaa7b4b95840f56c2d64e55360c4f8682c29422785a0909563df",
+      "model": "gemma-4-e4b-it-4bit",
+      "model_dir": "<HOME>/models/gemma-4-e4b-it-4bit",
+      "n_layer": 42,
+      "n_layer_field": "text_config.num_hidden_layers",
+      "registry_file": "/var/tmp/r309-python/mlx_lm/models/gemma4.py",
+      "registry_file_md5": "64447eb1c46ef6a24e99cb1bd4f5daca",
+      "registry_module": "mlx_lm.models.gemma4",
+      "source_fields": {
+        "GatedDeltaNet": "absent",
+        "full_attention_interval": "absent",
+        "is_linear": "absent",
+        "model_file_gated_delta_update_call": "absent",
+        "model_side_custom_kernel": "absent",
+        "mx.fast.gated_delta_update": "absent"
+      }
+    },
+    {
+      "config_fields": {
+        "architectures": [
+          "Gemma4ForConditionalGeneration"
+        ],
+        "model_type": "gemma4",
+        "text_model_type": "gemma4_text"
+      },
+      "config_md5": "3fdd5716f6b9407c4400bc87063836df",
+      "derived_full_attention_interval": 6,
+      "full_attention_interval_field": null,
+      "implementation_file": "/var/tmp/r309-python/mlx_lm/models/gemma4_text.py",
+      "implementation_file_md5": "738af526872af42b5f1e39f991394be4",
+      "is_linear_field": null,
+      "layer_counts": {
+        "full_attention": 7,
+        "linear_attention": 0,
+        "recurrent_gdn": 0,
+        "sliding_attention": 35,
+        "total": 42
+      },
+      "layer_types_count": 42,
+      "layer_types_field": "text_config.layer_types",
+      "layer_types_sha256": "debdc5217b95eaa7b4b95840f56c2d64e55360c4f8682c29422785a0909563df",
+      "model": "Nemotron-3.5-Bolt-E4B-4bit",
+      "model_dir": "<HOME>/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "n_layer": 42,
+      "n_layer_field": "text_config.num_hidden_layers",
+      "registry_file": "/var/tmp/r309-python/mlx_lm/models/gemma4.py",
+      "registry_file_md5": "64447eb1c46ef6a24e99cb1bd4f5daca",
+      "registry_module": "mlx_lm.models.gemma4",
+      "source_fields": {
+        "GatedDeltaNet": "absent",
+        "full_attention_interval": "absent",
+        "is_linear": "absent",
+        "model_file_gated_delta_update_call": "absent",
+        "model_side_custom_kernel": "absent",
+        "mx.fast.gated_delta_update": "absent"
+      }
+    }
+  ],
+  "qwen3_5": {
+    "config_fields": {
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "model_type": "qwen3_5",
+      "text_model_type": "qwen3_5_text"
+    },
+    "config_md5": "a75ad13a77825155318b6335d0fa1dc1",
+    "derived_full_attention_interval": 4,
+    "dispatch_file": "/var/tmp/r309-python/mlx_lm/models/gated_delta.py",
+    "dispatch_file_md5": "9a4481882df52bab06b7d2140723018c",
+    "full_attention_interval_field": 4,
+    "import_path": "/var/tmp/r309-python/mlx_lm/models/qwen3_5.py",
+    "import_path_md5": "af0ae3b9ec1d6efab05edaabd22ef1cb",
+    "import_source": "dependency_copy",
+    "installed_file": "<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py",
+    "installed_file_md5": "af0ae3b9ec1d6efab05edaabd22ef1cb",
+    "is_linear_field": null,
+    "is_linear_formula": "(layer_idx + 1) % full_attention_interval != 0",
+    "lane_wired_file": "/var/tmp/r309-lane/lane/qwen3_5.py.wired",
+    "lane_wired_file_md5": "af0ae3b9ec1d6efab05edaabd22ef1cb",
+    "layer_counts": {
+      "full_attention": 8,
+      "linear_attention": 24,
+      "recurrent_gdn": 24,
+      "sliding_attention": 0,
+      "total": 32
+    },
+    "layer_types_count": 32,
+    "layer_types_field": "text_config.layer_types",
+    "layer_types_sha256": "fb3b29a67eb2a64cd1dcd29cf93d91ed98b9179fc3ba658980f5316a56303004",
+    "model": "qwen3_5",
+    "model_dir": "<HOME>/models/Qwen3.5-4B-4bit",
+    "model_file_call": "gated_delta_update(..., use_kernel=not self.training)",
+    "n_layer": 32,
+    "n_layer_field": "text_config.num_hidden_layers",
+    "registry_module": "mlx_lm.models.qwen3_5",
+    "same_md5_as_installed_and_lane_wired": true,
+    "source_fields": {
+      "GatedDeltaNet": "present",
+      "full_attention_interval": "present",
+      "is_linear": "present",
+      "model_file_gated_delta_update_call": "present",
+      "model_side_custom_kernel": "gated_delta_kernel fallback",
+      "mx.fast.gated_delta_update": "present"
+    }
+  },
+  "schema": "r437-gdn-face-census-v1",
+  "scope": "file-only census of installed mlx_lm files; no edits, no build, no speed measurement"
+}
