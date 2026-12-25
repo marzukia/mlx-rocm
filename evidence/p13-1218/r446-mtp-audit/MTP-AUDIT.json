@@ -1,0 +1,255 @@
+{
+  "anchor_file": "harness/pins/llama-mtp-anchors-9070xt-1214.json",
+  "anchor_row_count": 4,
+  "models": [
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "llama32-3b",
+      "model_dir": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.2-3B-Instruct-4bit/snapshots/7f0dc925e0d0afb0322d96f9255cfddf2ba5636e",
+      "name": "Llama-3.2-3B-Instruct",
+      "sidecar_present": false
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "phi4-mini",
+      "model_dir": "<HOME>/models/Phi-4-mini-instruct-q8full",
+      "name": "Phi-4-mini",
+      "sidecar_present": false
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "mistral-7b",
+      "model_dir": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+      "name": "Mistral-7B-Instruct-v0.3",
+      "sidecar_present": false
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "llama31-8b",
+      "model_dir": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+      "name": "Llama-3.1-8B-Instruct",
+      "sidecar_present": false
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "gemma-4-e4b",
+      "model_dir": "<HOME>/models/gemma-4-e4b-it-4bit",
+      "name": "Gemma 4 E4B it",
+      "sidecar_present": false
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": true,
+        "draft-mtp k=2": true,
+        "draft-mtp k=3": true,
+        "none": true
+      },
+      "anchor_row_count": 4,
+      "anchor_specs": [
+        "draft-mtp k=1",
+        "draft-mtp k=2",
+        "draft-mtp k=3",
+        "none"
+      ],
+      "face": "qwen35-4b",
+      "model_dir": "<HOME>/models/Qwen3.5-4B-4bit",
+      "name": "Qwen3.5-4B",
+      "sidecar_md5": "6d90bbc5a59c34f1a2a8febc3039f79b",
+      "sidecar_present": true,
+      "tensor_count": 15,
+      "tensors": [
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.fc.weight",
+          "shape": [
+            2560,
+            5120
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.input_layernorm.weight",
+          "shape": [
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.mlp.down_proj.weight",
+          "shape": [
+            2560,
+            9216
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.mlp.gate_proj.weight",
+          "shape": [
+            9216,
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.mlp.up_proj.weight",
+          "shape": [
+            9216,
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.post_attention_layernorm.weight",
+          "shape": [
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.k_norm.weight",
+          "shape": [
+            256
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.k_proj.weight",
+          "shape": [
+            1024,
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.o_proj.weight",
+          "shape": [
+            2560,
+            4096
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.q_norm.weight",
+          "shape": [
+            256
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.q_proj.weight",
+          "shape": [
+            8192,
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.layers.0.self_attn.v_proj.weight",
+          "shape": [
+            1024,
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.norm.weight",
+          "shape": [
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.pre_fc_norm_embedding.weight",
+          "shape": [
+            2560
+          ]
+        },
+        {
+          "dtype": "mlx.core.float32",
+          "name": "mtp.pre_fc_norm_hidden.weight",
+          "shape": [
+            2560
+          ]
+        }
+      ]
+    },
+    {
+      "anchor_coverage": {
+        "draft-mtp k=1": false,
+        "draft-mtp k=2": false,
+        "draft-mtp k=3": false,
+        "none": false
+      },
+      "anchor_row_count": 0,
+      "anchor_specs": [],
+      "face": "nemotron-e4b",
+      "model_dir": "<HOME>/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "name": "NVIDIA Nemotron 3.5 Bolt E4B",
+      "sidecar_present": false
+    }
+  ],
+  "module": {
+    "class_docstring": "The Qwen MTP draft layer (the mtp.* weights, one decoder layer).",
+    "functions": [
+      "load_mtp_weights",
+      "make_lm_head",
+      "mtp_prefill",
+      "mtp_target_step",
+      "mtp_generate"
+    ],
+    "module_docstring": "Shared MTP draft module (op order 12-14: the norm fix + the MTP legs).\n\nThe Qwen MTP checkpoints store the norm weights in the 1-centered form\n(scale = 1 + stored value; the mlx main-model sanitize and the gguf\nconversion both add 1.0). This module loads all 7 norms as 1.0 + w\n(the 12-14 root-cause fix: the raw-value load gave the input-independent\ndraft head, 0/64 draft-1 match; the gguf cross-check confirmed the form:\nprojections match at 3e-8, all norms sit exactly 1.0 off).\n\nShape-driven (the mtp.* weight shapes) so the same module serves every\nQwen MTP family (3.5 / 3.6 / 3.8); head_dim is the family's attention\nhead dim (256 for the 3.5/3.6 line, passed explicitly).",
+    "path": "harness/mtp_draft.py"
+  },
+  "schema": "r446-mtp-audit-v1",
+  "scope": "read-only MTP sidecar, draft-module, and anchor-coverage inspection; no generation, build, answer-key row, gate change, or anchor action",
+  "source_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+  "summary": {
+    "faces_with_complete_spec_coverage": 1,
+    "faces_with_sidecar": 1,
+    "gauntlet_faces": 7,
+    "only_face_with_head": [
+      "qwen35-4b"
+    ],
+    "spec_coverage": {
+      "draft-mtp k=1": true,
+      "draft-mtp k=2": true,
+      "draft-mtp k=3": true,
+      "none": true
+    }
+  }
+}

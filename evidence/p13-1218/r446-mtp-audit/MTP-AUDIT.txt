@@ -1,0 +1,29 @@
+MTP_AUDIT
+source_head=5708a0027ab31b2afe987d608d0153f8447451f5
+module=harness/mtp_draft.py
+anchor_file=harness/pins/llama-mtp-anchors-9070xt-1214.json
+anchor_row_count=4
+FACE face=llama32-3b sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+FACE face=phi4-mini sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+FACE face=mistral-7b sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+FACE face=llama31-8b sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+FACE face=gemma-4-e4b sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+FACE face=qwen35-4b sidecar_present=True anchor_row_count=4 anchor_coverage={"draft-mtp k=1": true, "draft-mtp k=2": true, "draft-mtp k=3": true, "none": true}
+SIDECAR face=qwen35-4b md5=6d90bbc5a59c34f1a2a8febc3039f79b tensor_count=15
+TENSOR face=qwen35-4b name=mtp.fc.weight shape=[2560, 5120] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.input_layernorm.weight shape=[2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.mlp.down_proj.weight shape=[2560, 9216] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.mlp.gate_proj.weight shape=[9216, 2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.mlp.up_proj.weight shape=[9216, 2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.post_attention_layernorm.weight shape=[2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.k_norm.weight shape=[256] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.k_proj.weight shape=[1024, 2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.o_proj.weight shape=[2560, 4096] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.q_norm.weight shape=[256] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.q_proj.weight shape=[8192, 2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.layers.0.self_attn.v_proj.weight shape=[1024, 2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.norm.weight shape=[2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.pre_fc_norm_embedding.weight shape=[2560] dtype=mlx.core.float32
+TENSOR face=qwen35-4b name=mtp.pre_fc_norm_hidden.weight shape=[2560] dtype=mlx.core.float32
+FACE face=nemotron-e4b sidecar_present=False anchor_row_count=0 anchor_coverage={"draft-mtp k=1": false, "draft-mtp k=2": false, "draft-mtp k=3": false, "none": false}
+SUMMARY {"faces_with_complete_spec_coverage": 1, "faces_with_sidecar": 1, "gauntlet_faces": 7, "only_face_with_head": ["qwen35-4b"], "spec_coverage": {"draft-mtp k=1": true, "draft-mtp k=2": true, "draft-mtp k=3": true, "none": true}}
