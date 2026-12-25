@@ -5,4 +5,5 @@
 - Body write: `BODY-EDIT.json` records the exact old and new bullets, before/after byte counts, REST return code, verification result, and unchanged PR head.
 - Count-only checks: `LEAK-COUNT.txt` records the PR-head detector counts and line-wrap return code without restating the pattern set.
 - Scope: file-only record work plus one PR-body edit. No card artifact, build, new graded run, percentage, gate, anchor, or PR head move.
-- Payload hashes: `MD5SUMS` covers `R443-EVIDENCE.log`, `BODY-EDIT.json`, and `LEAK-COUNT.txt`.
+- Pointer: `POINTER.txt` names COPES-CHECK 4441 explicitly.
+- Payload hashes: `MD5SUMS` covers `R443-EVIDENCE.log`, `BODY-EDIT.json`, `LEAK-COUNT.txt`, and `POINTER.txt`.
