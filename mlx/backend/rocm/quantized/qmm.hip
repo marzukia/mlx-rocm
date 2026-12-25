@@ -1146,11 +1146,11 @@ inline void dequant_cache_print_final_buffer_proof() {
     printed = true;
   }
 }
-template <typename T>
+template <typename T, typename S, int Bits>
 __global__ void affine_dequantize_tiled_64_kernel(
     const uint8_t* __restrict__ input,
-    const T* __restrict__ scales,
-    const T* __restrict__ biases,
+    const S* __restrict__ scales,
+    const S* __restrict__ biases,
     T* __restrict__ output,
     int rows,
     int cols,
@@ -1168,8 +1168,10 @@ __global__ void affine_dequantize_tiled_64_kernel(
         continue;
       }
       const size_t oindex = static_cast<size_t>(row) * cols + col;
-      const uint8_t val = input[oindex / 2];
-      const int d = (val >> ((oindex & 1) * 4)) & 0x0f;
+      const uint8_t val = Bits == 4
+                              ? ((input[oindex / 2] >> ((oindex & 1) * 4)) & 0x0f)
+                              : input[oindex];
+      const int d = val;
       const size_t gindex = oindex / group_size;
       const float scale = static_cast<float>(scales[gindex]);
       const float bias = biases ? static_cast<float>(biases[gindex]) : 0.0f;
@@ -1177,7 +1179,7 @@ __global__ void affine_dequantize_tiled_64_kernel(
     }
   }
 }
-template <typename T>
+template <typename T, typename S, int Bits>
 void affine_dequantize_tiled_64(
     const array& wq,
     const array& scales,
@@ -1197,16 +1199,51 @@ void affine_dequantize_tiled_64(
   enc.set_output_array(w);
   static bool printed = false;
   if (!printed) {
-    std::fprintf(stderr, "[qmm-packed-read] tile=64x64 bits=4 packed_input_bytes=2048 f16_output_bytes=8192\n");
+    if constexpr (Bits == 4 && sizeof(T) == 2) {
+      std::fprintf(stderr, "[qmm-packed-read] tile=64x64 bits=4 packed_input_bytes=2048 f16_output_bytes=8192\n");
+    } else {
+      std::fprintf(stderr,
+                   "[qmm-packed-read] tile=64x64 bits=%d packed_input_bytes=%d output_dtype=%s output_bytes=%d\n",
+                   Bits, 64 * 64 * (Bits / 8), sizeof(T) == 4 ? "f32" : "f16",
+                   64 * 64 * sizeof(T));
+    }
     printed = true;
   }
   enc.add_kernel_node(
-      &affine_dequantize_tiled_64_kernel<T>, grid, block, 0u,
-      gpu_ptr<uint8_t>(wq), gpu_ptr<T>(scales),
-      static_cast<const T*>(biases ? gpu_ptr<T>(*biases) : nullptr),
+      &affine_dequantize_tiled_64_kernel<T, S, Bits>, grid, block, 0u,
+      gpu_ptr<uint8_t>(wq), gpu_ptr<S>(scales),
+      static_cast<const S*>(biases ? gpu_ptr<S>(*biases) : nullptr),
       gpu_ptr<T>(w), rows, cols, group_size);
   dequant_cache_counters().packed_read_tiles +=
       static_cast<long>(grid.x) * grid.y;
+}
+
+template <typename T>
+inline void launch_affine_tiled(
+    const array& wq,
+    const array& scales,
+    const std::optional<array>& biases,
+    array& w,
+    int group_size,
+    int bits,
+    rocm::CommandEncoder& enc) {
+  if (bits == 4) {
+    if (scales.dtype() == bfloat16) {
+      affine_dequantize_tiled_64<T, hip_bfloat16, 4>(wq, scales, biases, w, group_size, enc);
+    } else if (scales.dtype() == float16) {
+      affine_dequantize_tiled_64<T, __half, 4>(wq, scales, biases, w, group_size, enc);
+    } else {
+      affine_dequantize_tiled_64<T, float, 4>(wq, scales, biases, w, group_size, enc);
+    }
+  } else if (bits == 8) {
+    if (scales.dtype() == bfloat16) {
+      affine_dequantize_tiled_64<T, hip_bfloat16, 8>(wq, scales, biases, w, group_size, enc);
+    } else if (scales.dtype() == float16) {
+      affine_dequantize_tiled_64<T, __half, 8>(wq, scales, biases, w, group_size, enc);
+    } else {
+      affine_dequantize_tiled_64<T, float, 8>(wq, scales, biases, w, group_size, enc);
+    }
+  }
 }
 inline bool dequant_entry_sources_live(const DequantCacheEntry& e) {
   if (!e.w_weak.lock() || !e.scales_weak.lock()) {
@@ -4463,8 +4500,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       if (!cache_hit) {
         const size_t projected_bytes = w_dequant.nbytes();
         const bool packed_read_eligible =
-            mode_ == QuantizationMode::Affine && bits_ == 4 &&
-            (x.dtype() == bfloat16 || x.dtype() == float16);
+            mode_ == QuantizationMode::Affine && (bits_ == 4 || bits_ == 8) &&
+            (x.dtype() == bfloat16 || x.dtype() == float16 || x.dtype() == float32);
         scratch_mode = packed_read_eligible &&
             dequant_cache_scratch_needed(projected_bytes);
         if (scratch_mode) {
@@ -4472,11 +4509,11 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
           dequant_cache_drain_for_scratch();
           dequant_cache_use_scratch(projected_bytes, enc, w_dequant);
           if (w_dequant.dtype() == bfloat16) {
-            affine_dequantize_tiled_64<hip_bfloat16>(
-                w, scales, biases, w_dequant, group_size_, enc);
+            launch_affine_tiled<hip_bfloat16>(w, scales, biases, w_dequant, group_size_, bits_, enc);
+          } else if (w_dequant.dtype() == float16) {
+            launch_affine_tiled<__half>(w, scales, biases, w_dequant, group_size_, bits_, enc);
           } else {
-            affine_dequantize_tiled_64<__half>(
-                w, scales, biases, w_dequant, group_size_, enc);
+            launch_affine_tiled<float>(w, scales, biases, w_dequant, group_size_, bits_, enc);
           }
           dequant_cache_print_final_buffer_proof();
         } else {
