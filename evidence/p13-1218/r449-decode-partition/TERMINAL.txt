@@ -1,0 +1,31 @@
+R449 decode-partition terminal
+
+The round stopped at attempt 3. No attempt 4 was started.
+
+Attempt 1 lasted 3 seconds and stopped before a graded measurement because the driver loaded the older library. Attempt 2 lasted 5 seconds and stopped because the capture counter was absent. Attempt 3 lasted 33 seconds and stopped at Mistral's launch-coverage gate. The later DRY smoke lasted 84 seconds and aborted with zero actual captured-node lines. Total recorded card time is 125 seconds.
+
+Phi4 face
+
+Five repetitions produced files. After excluding the cold first repetition, four steady repetitions gave an uninstrumented median of 13.476345350500196 ms per step and a spread of 0.011932632575433644 ms per step.
+
+The earlier battery median was 7047.1751218428835 ms over 511 decode tokens, which is 13.790949357813862 ms per step. The new median is 0.31460400731366533 ms per step below that value, outside its own spread. The battery-reproduction gate therefore fails.
+
+The instrumented and uninstrumented token streams matched in every repetition. The measured launch coverage was 0.9963407661520869 against 583 captured nodes and 17426 launch-equivalent operations. Floor-corrected partition coverage ranged from 0.9651452978423292 to 0.9657210841677172 against the uninstrumented wall.
+
+For the first repetition, the floor arithmetic was (27.792534961675603 - 13.490300726455947) ms divided by 516.8666666666667 calls per step, giving 27.671032313723057 microseconds per call.
+
+Using the median floor-corrected row-sum total 13.011827820446342 ms as the denominator over the four steady repetitions, the matrix and word-output ratio was 0.8119877886569586, the small-op chain ratio was 0.13685641269655652, and the attention plus key-value ratio was -0.03234718635055056. The matrix and word-output read fires; the small-op and attention-key-value reads do not. The signed KVSET row remains negative and was not clipped.
+
+Mistral face
+
+Only the first repetition completed. Its uninstrumented wall was 11.322892604706189 ms per step and its instrumented wall was 28.452150469335418 ms per step. The token streams matched.
+
+The launch coverage was 1.2323049001814883 against 551 captured nodes and 20370 launch-equivalent operations, outside the required band. Floor-corrected partition coverage was 0.9619510069574634 against the uninstrumented wall. No steady repetition remained after the cold exclusion, so the battery-reproduction comparison is not evaluable.
+
+For that repetition, the floor arithmetic was (28.452150469335418 - 11.322892604706189) ms divided by 615 calls per step, giving 27.852451812405253 microseconds per call.
+
+Using the floor-corrected row-sum total 10.892067942768334 ms as the denominator, the matrix and word-output ratio was 0.8710213494093961, the small-op chain ratio was 0.06884471747356133, and the attention plus key-value ratio was -0.050224588805903005. The matrix and word-output read fires; the other two reads do not. The signed KVSET row remains negative and was not clipped.
+
+Pre-flight note
+
+The reviewer amendment arrived after attempt 3 had finished. The later DRY resolved the required library and showed that every Python path entry exists, but the smoke aborted while capturing. It is preserved separately and is not backdated as a pre-attempt-3 gate.

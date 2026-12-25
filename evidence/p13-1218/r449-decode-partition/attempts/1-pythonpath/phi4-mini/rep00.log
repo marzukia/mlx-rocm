@@ -1,0 +1,8 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Traceback (most recent call last):
+  File "/var/tmp/r449-tools/r449_decode_probe.py", line 214, in <module>
+    raise RuntimeError(f"wheel md5 mismatch: {wheel_md5} != {EXPECTED_SO_MD5}")
+RuntimeError: wheel md5 mismatch: 7d405d81a21a00659cf1dc50689459d8 != 7561f76800808802b65e8e639e4d7b42
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4076156784

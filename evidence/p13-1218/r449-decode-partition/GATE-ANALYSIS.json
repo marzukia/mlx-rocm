@@ -1,0 +1,108 @@
+{
+  "attempt": 3,
+  "faces": {
+    "mistral-7b": {
+      "absolute_floor_corrected": {
+        "attention_kv_ms": -0.5470496336714974,
+        "matrix_word_output_ms": 9.487223717368899,
+        "small_op_chain_ms": 0.7498613402227203,
+        "total_ms": 10.892067942768334
+      },
+      "battery_reproduction": {
+        "battery_decode_tokens": 299,
+        "battery_median_ms": 3461.598304915242,
+        "battery_median_per_step_ms": 11.57725185590382,
+        "evaluable": false,
+        "reason": "no steady repetition after the cold exclusion"
+      },
+      "dependency_provenance_statuses": [
+        "PROVEN"
+      ],
+      "module_md5": [
+        "acde1588158f72888e883e5d503cbf82"
+      ],
+      "op_coverage_values": [
+        1.2323049001814883
+      ],
+      "partition_coverage_values": [
+        0.9619510069574634
+      ],
+      "per_run_digests_valid": "1/1",
+      "per_run_files": 1,
+      "pre_registered_reads": {
+        "attention_kv_floor_corrected": -0.050224588805903005,
+        "matrix_word_output_floor_corrected": 0.8710213494093961,
+        "small_op_chain_floor_corrected": 0.06884471747356133
+      },
+      "read_basis": "single completed rep00; no steady set",
+      "requested_files": 5,
+      "steady_repetitions": 0,
+      "stream_identity": true,
+      "tool_md5": [
+        "c48a40544d670424da01c5332619b56f"
+      ],
+      "wheel_md5": [
+        "7561f76800808802b65e8e639e4d7b42"
+      ]
+    },
+    "phi4-mini": {
+      "absolute_floor_corrected": {
+        "attention_kv_ms": -0.42065595938547884,
+        "matrix_word_output_ms": 10.567935701871912,
+        "small_op_chain_ms": 1.7808002510913967,
+        "total_ms": 13.011827820446342
+      },
+      "battery_reproduction": {
+        "battery_decode_tokens": 511,
+        "battery_median_ms": 7047.1751218428835,
+        "battery_median_per_step_ms": 13.790949357813862,
+        "delta_battery_equivalent_ms": -160.76264773728298,
+        "delta_per_step_ms": -0.31460400731366533,
+        "inside_own_spread": false,
+        "own_spread_battery_equivalent_ms": 6.097575246046592,
+        "r449_steady_median_per_step_ms": 13.476345350500196,
+        "r449_steady_spread_per_step_ms": 0.011932632575433644
+      },
+      "dependency_provenance_statuses": [
+        "PROVEN"
+      ],
+      "module_md5": [
+        "882fee55379591b462e5fbed58068d9b"
+      ],
+      "op_coverage_values": [
+        0.9963407661520869,
+        0.9963407661520869,
+        0.9963407661520869,
+        0.9963407661520869,
+        0.9963407661520869
+      ],
+      "partition_coverage_values": [
+        0.9651452978423292,
+        0.9653735470056678,
+        0.9656881998519357,
+        0.965420965411103,
+        0.9657210841677172
+      ],
+      "per_run_digests_valid": "5/5",
+      "per_run_files": 5,
+      "pre_registered_reads": {
+        "attention_kv_floor_corrected": -0.03234718635055056,
+        "matrix_word_output_floor_corrected": 0.8119877886569586,
+        "small_op_chain_floor_corrected": 0.13685641269655652
+      },
+      "read_basis": "median of four steady repetitions",
+      "requested_files": 5,
+      "steady_repetitions": 4,
+      "stream_identity": true,
+      "tool_md5": [
+        "c48a40544d670424da01c5332619b56f"
+      ],
+      "wheel_md5": [
+        "7561f76800808802b65e8e639e4d7b42"
+      ]
+    }
+  },
+  "library_md5": "7561f76800808802b65e8e639e4d7b42",
+  "overall_gate_result": "STOPPED",
+  "source_head": "5708a0027ab31b2afe987d608d0153f8447451f5"
+}
