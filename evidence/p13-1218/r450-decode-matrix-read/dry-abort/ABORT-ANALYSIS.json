@@ -1,0 +1,16 @@
+{
+  "actual_captured_node_records": 0,
+  "capture_line_count": 1,
+  "capture_line_note": "The one grep hit is B-CAPTURE-START, not a captured-node record.",
+  "class": "ROCm HIP graph capture host-shadow allocation failure; not a decode wall or kernel failure",
+  "impact": "The R449 capture instrument is untrusted for the remaining five faces until the capture allocation is fixed or a new instrument is approved.",
+  "library_md5": "7561f76800808802b65e8e639e4d7b42",
+  "native_call_site": "mlx/backend/rocm/allocator.cpp:978 in RocmAllocator::ensure_host_shadow: hipHostMalloc(&buf.host_shadow, buf.size, hipHostMallocDefault)",
+  "native_throw_site": "mlx/backend/rocm/allocator.cpp:984: throw std::runtime_error(oss.str())",
+  "python_call_site": "/var/tmp/r449-tools/r449_decode_probe.dry.py:393: cap_logits = model(mx.array([[cur]]), cache=cache)",
+  "rc": 134,
+  "runtime_error": "hipHostMalloc (host shadow) failed: operation not permitted when stream is capturing.",
+  "source_call_path": "Buffer::raw_ptr calls RocmAllocator::ensure_host_shadow at mlx/backend/rocm/allocator.cpp:1118",
+  "source_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+  "status": "NAMED_CAPTURE_HOST_SHADOW_ALLOCATION_ABORT"
+}
