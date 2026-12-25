@@ -1,0 +1,19 @@
+R447 main build-path audit
+main_head=5708a0027ab31b2afe987d608d0153f8447451f5
+dry_run_rc=2
+dry_run_output=<HOME>/.venvs/mlx-rocm-p13/bin/python: can't open file '/var/tmp/r446-main/scripts/p7_overlay.py': [Errno 2] No such file or directory
+build_sh_line=40:"$VENV/bin/python" "$ROOT/scripts/p7_overlay.py" "$VENV/bin/python"
+reference_count=2 present_count=1 missing_count=1
+missing_reference=scripts/p7_overlay.py
+present_reference=harness/run.py
+other_missing_reference_count=0
+overlay_source=scripts/p7_overlay.py at 9ac9530b
+overlay_source_md5=745e050b2a07dff029fee5ff31c57ece
+overlay_function=main() at line 79, called at line 148
+fresh_path=src.replace(ANCHOR, INJECT + ANCHOR, 1) at line 134
+upgrade_path=src.replace(OLD_INJECT, INJECT, 1) at line 112
+result_variant=INJECT default "0" at lines 64-65 (default OFF)
+old_variant=OLD_INJECT default "1" at line 52
+copy_only_dry_run_rc=0
+before_md5=b6d0fc6763a7cabedff830e8ea7ab1e7
+after_md5=4ad7ae0aa223e98f799cccc0f0149a0f
