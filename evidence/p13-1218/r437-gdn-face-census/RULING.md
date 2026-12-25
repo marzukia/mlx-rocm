@@ -14,3 +14,9 @@ The fused path is reached only through a patch to the model-reading library. The
 ## Name note
 
 The kernel name is the shared core operation name: `mlx/backend/metal/gated_delta_update.cpp`, the CUDA primitives, and `python/src/fast.cpp` all use it. It is not a lane choice. The file header states the honest scope: shape-generic in head counts and dtypes, while the 64 KB local-storage limit pins it to key/value width 128.
+
+## R438-R440 ruling row
+
+R438/R439 ACCEPTED at `ef9e3dbd`; the bank's `MD5SUMS` returned 5 OK / 0 FAILED on a git-archive extraction. `lane/GDN-DEPENDENCY-PATCH.md` MD5 `ae20a24402cbf86cc73759eb54ccdf04` matches its manifest, and `lane/qwen3_5.py.orig` MD5 `d7b03b6ccfcb25458eed7a5884f04761` matches. The PR body carries the gated-delta dependency line.
+
+The wired `qwen3_5` model file carries a second unshipped change: it replaces four 4-bit projection multiplies with one merged multiply on a dequantized bf16 copy built lazily at first call. The file states 4.93 ms/layer at about 13 TFLOP/s with N = 12352, and states that the merged path is NOT bit-exact because the tiling differs. For `qwen35-4b`, both board facts — speed and changed answers — were bought by unshipped library changes; the engine alone does not carry them. Existing verdict lines, percentages, gates, and anchors remain unchanged.
