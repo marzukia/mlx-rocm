@@ -32,3 +32,10 @@ The R442 ruling is banked on the record branch after R441. The R441 snapshot is 
 
 - `scripts/build.sh:40` calls `scripts/p7_overlay.py`; that file is absent at PR #21 head `3bb833cb`. The record branch's separate copy was not edited.
 - `mlx/backend/rocm/primitives.cpp:78-80` contains the shape-generic header wording; `mlx/backend/metal/gated_delta_update.cpp:34-37` contains the six supported head pairs.
+
+## RULING-4496 — COPES-CHECK 4443 addendum
+
+- R441/R442 acceptance is verified at the artifact. The graded launchers explicitly export `MLX_ROCM_PREFILL_CACHE_RELEASE=0` at `r431_run.sh:80`, `r433_run.sh:78`, `r434_run.sh:75`, and `r435_run.sh:75`. The preserved graded outputs contain 360 `P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0` lines and zero `resolved=ON` lines: R431 180 (48 attempt-1 + 24 preflight + 108 clean), R433 84, R434 48, R435 48. The shared memory-release patch was live as a file (marker count 1, default 0) but did not fire in the graded region; the six-faces claim holds on measurement, not on the two-file argument.
+- Latent defect, with no edit this round and riding with the R432 decision: the graded copy MD5 `4ad7ae0a...` has default 0 (`INJECT`, lines 56-76), while the venv copy MD5 `b6d0fc67...` has default 1 (`OLD_INJECT`, lines 44-54). A fresh PR build applies the OFF variant while the box's other copy carries the ON variant; one script, two shipped behaviours, silent.
+- Body edit applied as one REST PATCH: before 8891 bytes, after 9317 bytes, delta +426; PR head remains `3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2`; exact body verification rc=0. The new body line-wrap detector rc=0. The leak detector at PR head `3bb833cb` reports tree 341 lines, diff 306 lines, and engine tree/diff 8; count-only results are in `evidence/p13-1218/r443-copes-check-4443/LEAK-COUNT.txt`, and the write metadata is in `BODY-EDIT.json`.
+- No percentage, gate, anchor, or PR head move was made.

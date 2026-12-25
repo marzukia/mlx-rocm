@@ -1,0 +1,14 @@
+{
+  "head_before": "3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2",
+  "state_before": "open",
+  "body_bytes_before": 8891,
+  "body_bytes_after": 9317,
+  "body_byte_delta": 426,
+  "old_bullet": "- Answers: the pinned output streams and score digests match on every graded arm; the two faces that previously died mid-run (mistral-7b, llama31-8b) complete their repetitions on this build.",
+  "new_bullet": "- Answers: internal output stability is proven on every graded arm (identical streams within each arm). Agreement with the stored key is observed on two of seven faces (mistral-7b, phi4-mini) and absent on five; the probe's validity test never compared to an external key, so this could not previously have been detected. The shared model-library file carries a prefill memory-release patch that was explicitly OFF in every graded run (360 resolution lines, zero ON). The two per-model library patches on the hybrid face are stamped in the record but not inside a graded arm; the next-round probe stamps them per run.",
+  "patch_rc": 0,
+  "head_after": "3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2",
+  "state_after": "open",
+  "body_verify_rc": 0,
+  "body_exact_match": true
+}
