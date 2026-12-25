@@ -1,0 +1,9 @@
+# R451 decode-override bank
+
+- Scope: Cloudy's R451 ruling. R451b is a zero-card engine-path pricing read; R451a is the only card work, with two preserved attempts and a 600 s hard stop. The R450 candidate is parked and the output-gate question remains with the operator.
+- R451b: `R451B.md`, `ENGINE-PRICING.json`, and `ENGINE-SOURCE-QUOTES.txt` cite the installed model path and `mlx/` quantized projection at M=1. The Phi4 row is `r11a3/phi4_r11a3.log:41353`; the Mistral row is the separately labelled `xfacea1` projection test. No cross-wheel gate claim is made.
+- R451a: `attempt1/` preserves the 8 s bfloat16 score-digest failure. `attempt2/` preserves the 12 successful same-wheel arms and the session log. Every arm used wheel `7561f76800808802b65e8e639e4d7b42`, five steady repetitions after the cold exclusion, and `PROVEN` dependency provenance. `R451A-ANALYSIS.json` contains the paired analysis and OFF-arm noise budget.
+- Raw originals: raw runtime artifacts remain on Neon under `/var/tmp/r451-output-attempt1`, `/var/tmp/r451-output-attempt2`, and `/var/tmp/r451-tools`. Tracked copies are content-scrubbed; `RAW-FILE-LIST.json` maps raw sources to tracked paths and records both MD5s. Numeric results and digests are unchanged.
+- Bank repair: the R450 `build/` evidence directory was renamed to `buildlog/` because the repository ignore rule excluded it. The R450 manifest and analyzer now use `buildlog/`; its working-tree hash check returns 31 OK and 0 FAILED.
+- Verification: this bank has 28 payload files. `MD5SUMS` returns 28 OK and 0 FAILED; 16 JSON files parse with zero errors; three Python files parse with zero AST errors; shell syntax, line-wrap, identifier, and diff checks return zero. The final fresh-archive check is reported with the branch synchronization.
+- Hashes: `MD5SUMS` covers every payload file except `MANIFEST.md` and `MD5SUMS` itself. `FILE-COUNT.txt` records the attempt, process, repetition, time, and percentage counts.

@@ -28,7 +28,7 @@ for face in ('phi4-mini', 'mistral-7b'):
         'all_dependency_provenance_proven': all(a['dependency_provenance'] == 'PROVEN' for a in arms.values()),
     }
 build = {}
-for line in (bank / 'build' / 'r450-build-session.env').read_text().splitlines():
+for line in (bank / 'buildlog' / 'r450-build-session.env').read_text().splitlines():
     key, value = line.split('=', 1)
     build[key] = int(value) if value.isdigit() else value
 session = (output / 'SESSION.log').read_text().splitlines()

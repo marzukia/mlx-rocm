@@ -1,0 +1,394 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "done_iso": "2026-12-25T05:26:39Z",
+      "elapsed_s": 8,
+      "output_gate_error": "bfloat16 NumPy conversion",
+      "rc": 1,
+      "result_files": 1,
+      "start_iso": "2026-12-25T05:26:31Z"
+    },
+    {
+      "attempt": 2,
+      "done_iso": "2026-12-25T05:28:52Z",
+      "elapsed_s": 110,
+      "output_gate_error": null,
+      "rc": 0,
+      "result_files": 12,
+      "start_iso": "2026-12-25T05:27:02Z"
+    }
+  ],
+  "expected_result_files": 12,
+  "faces": {
+    "mistral-7b": {
+      "absolute_mean_delta_exceeds_three_off_sem": true,
+      "all_dependency_provenance_proven": true,
+      "all_processes_valid": true,
+      "five_steady_reps_per_process": true,
+      "mean_paired_delta_on_minus_off_ms_per_step": 0.7444429136211834,
+      "off_between_process_sem_ms_per_step": 0.0414597427379174,
+      "off_first_mean_delta_ms_per_step": 0.7138082216824255,
+      "on_first_mean_delta_ms_per_step": 0.7597602595905624,
+      "one_wheel": true,
+      "order_term_diagnostic_ms_per_step": -0.045952037908136845,
+      "pairs": {
+        "0": {
+          "delta_on_minus_off_ms_per_step": 0.8460057058161308,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 99.41361393409683,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 311.8285189848393,
+            "median_decode_ms_per_step": 10.058984483381913,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "a9e18996eb92d19093d1499f885a056b5318cdf774dce6d9ecf1a96f367857b7",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "0",
+            "path": "mistral-7b/pair0/off/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.19371884688735,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 91.70113706205363,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 338.05469586513937,
+            "median_decode_ms_per_step": 10.904990189198044,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "1",
+            "path": "mistral-7b/pair0/on/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.4586209803819656,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "on",
+            "off"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        },
+        "1": {
+          "delta_on_minus_off_ms_per_step": 0.7138082216824255,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 98.03082292487346,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 316.2270709872246,
+            "median_decode_ms_per_step": 10.200873257652406,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "a9e18996eb92d19093d1499f885a056b5318cdf774dce6d9ecf1a96f367857b7",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "0",
+            "path": "mistral-7b/pair1/off/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.6438899114727974,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 91.6197144088297,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 338.35512585937977,
+            "median_decode_ms_per_step": 10.914681479334831,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "1",
+            "path": "mistral-7b/pair1/on/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.168429946526885,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "off",
+            "on"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        },
+        "2": {
+          "delta_on_minus_off_ms_per_step": 0.673514813364994,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 98.90540619677675,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 313.4307940490544,
+            "median_decode_ms_per_step": 10.110670775775947,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "a9e18996eb92d19093d1499f885a056b5318cdf774dce6d9ecf1a96f367857b7",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "0",
+            "path": "mistral-7b/pair2/off/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 0.9577849414199591,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 92.72837450117167,
+            "dependency_provenance": "PROVEN",
+            "face": "mistral-7b",
+            "gen_tokens": 32,
+            "median_decode_ms": 334.3097532633692,
+            "median_decode_ms_per_step": 10.784185589140941,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+            "output_stream_sha": "1f9c64a3064d39df",
+            "override": "1",
+            "path": "mistral-7b/pair2/on/mistral-7b-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.247810062021017,
+            "steady_stream_shas": [
+              "8dac6a75bff239ba"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "on",
+            "off"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        }
+      },
+      "sign_agreement": true,
+      "three_off_sem_threshold_ms_per_step": 0.1243792282137522
+    },
+    "phi4-mini": {
+      "absolute_mean_delta_exceeds_three_off_sem": true,
+      "all_dependency_provenance_proven": true,
+      "all_processes_valid": true,
+      "five_steady_reps_per_process": true,
+      "mean_paired_delta_on_minus_off_ms_per_step": 2.756120772251199,
+      "off_between_process_sem_ms_per_step": 0.01287905398194788,
+      "off_first_mean_delta_ms_per_step": 2.73595538906633,
+      "on_first_mean_delta_ms_per_step": 2.7964515386209374,
+      "one_wheel": true,
+      "order_term_diagnostic_ms_per_step": -0.06049614955460747,
+      "pairs": {
+        "0": {
+          "delta_on_minus_off_ms_per_step": 2.7314038842075306,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 98.6153100539544,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 314.3528117798269,
+            "median_decode_ms_per_step": 10.140413283220221,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "b4e64acf9868eb9b8e6c7df4ec226d54ac6c349ef6d5a786ab9303af04c1b499",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "0",
+            "path": "phi4-mini/pair0/off/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 4.317518323659897,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 77.68910846018765,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 399.0263321902603,
+            "median_decode_ms_per_step": 12.871817167427752,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "1",
+            "path": "phi4-mini/pair0/on/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 5.128142889589071,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "off",
+            "on"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        },
+        "1": {
+          "delta_on_minus_off_ms_per_step": 2.7964515386209374,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 98.68502799946702,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 314.13073115982115,
+            "median_decode_ms_per_step": 10.133249392252296,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "b4e64acf9868eb9b8e6c7df4ec226d54ac6c349ef6d5a786ab9303af04c1b499",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "0",
+            "path": "phi4-mini/pair1/off/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 7.714630104601383,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 77.34130938885244,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 400.8207288570702,
+            "median_decode_ms_per_step": 12.929700930873233,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "1",
+            "path": "phi4-mini/pair1/on/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 3.953703911975026,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "on",
+            "off"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        },
+        "2": {
+          "delta_on_minus_off_ms_per_step": 2.7405068939251294,
+          "off": {
+            "complete": true,
+            "decode_tok_s": 98.28041569177417,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 315.42398128658533,
+            "median_decode_ms_per_step": 10.174967138276946,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "b4e64acf9868eb9b8e6c7df4ec226d54ac6c349ef6d5a786ab9303af04c1b499",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "0",
+            "path": "phi4-mini/pair2/off/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 8.366812253370881,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "on": {
+            "complete": true,
+            "decode_tok_s": 77.42650385937876,
+            "dependency_provenance": "PROVEN",
+            "face": "phi4-mini",
+            "gen_tokens": 32,
+            "median_decode_ms": 400.3796949982643,
+            "median_decode_ms_per_step": 12.915474032202075,
+            "output_logits_dtype": null,
+            "output_logits_hash_dtype": null,
+            "output_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+            "output_stream_sha": "adc48af7fc0a03dc",
+            "override": "1",
+            "path": "phi4-mini/pair2/on/phi4-mini-unprofiled.json",
+            "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+            "steady_n": 5,
+            "steady_spread_ms": 6.160615710541606,
+            "steady_stream_shas": [
+              "9ac7d64618a9b152"
+            ],
+            "valid": true,
+            "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+          },
+          "order": [
+            "off",
+            "on"
+          ],
+          "output_score_match": false,
+          "output_stream_match": true
+        }
+      },
+      "sign_agreement": true,
+      "three_off_sem_threshold_ms_per_step": 0.03863716194584364
+    }
+  },
+  "hard_stop_s": 600,
+  "percentage_claim": "NONE",
+  "result_files": 12,
+  "status": "COMPLETE",
+  "total_round_elapsed_s": 118,
+  "wheel_md5": "7561f76800808802b65e8e639e4d7b42",
+  "within_hard_stop": true
+}

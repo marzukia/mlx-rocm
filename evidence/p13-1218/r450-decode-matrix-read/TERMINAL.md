@@ -23,5 +23,5 @@ STATUS: OUTPUT_GATE_FAIL_SCORE_MOVE; WALL_ARMS_NOT_RUN; DRY_ABORT_NAMED.
 ## Time and evidence
 
 - Ordered round elapsed time is 199 s: 178 s build plus 21 s output gate. Wall-arm card time is 0 s. The earlier R449 125 s is not included in this R450 total.
-- Scrubbed build artifacts are under `build/`; output-gate artifacts are under `output-gate/`; the DRY artifacts and analysis are under `dry-abort/`. `RAW-FILE-LIST.json` records the raw sources and scrub regime.
+- Scrubbed build artifacts are under `buildlog/`; output-gate artifacts are under `output-gate/`; the DRY artifacts and analysis are under `dry-abort/`. `RAW-FILE-LIST.json` records the raw sources and scrub regime.
 - `output-gate/ANALYSIS.json` and `dry-abort/ABORT-ANALYSIS.json` are generated from the preserved artifacts. No PR, merge, answer-key change, frozen-gate change, or vLLM touch was made.
