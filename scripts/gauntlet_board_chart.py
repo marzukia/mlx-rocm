@@ -35,6 +35,16 @@ FOOTER = [
 if _mixed:
     FOOTER.append("Mixed builds, declared: generation rows come from %s, prompt rows from %s. No prompt reading exists on the generation binary." % (MAN["rows"][0]["generation_wheel"][:14], MAN["rows"][0]["prompt_wheel"][:14]))
 FOOTER.append("Rendered only after the manifest gate passed - scripts/board_manifest_check.py, %d/%d rows." % (len(MAN["rows"]), MAN.get("gate_rows", 10)))
+import hashlib, subprocess, datetime
+
+
+def _md5(path):
+    return hashlib.md5(open(path, "rb").read()).hexdigest()[:12]
+
+
+HEAD = subprocess.run(["git", "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True).stdout.strip()
+STAMP = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%SZ")
+FOOTER.append("Script stamp: scripts/gauntlet_board_chart.py @ %s | manifest %s | checker %s | generator %s | %s" % (HEAD, _md5("evidence/p13-1218/BOARD-MANIFEST.json"), _md5("scripts/board_manifest_check.py"), _md5("scripts/gauntlet_board_chart.py"), STAMP))
 W = 1500
 rows_y0, rh = 126, 68
 cols = [16, 250, 450, 650, 910]
