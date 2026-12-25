@@ -8,3 +8,4 @@
 - Actual Qwen import MD5: `af0ae3b9ec1d6efab05edaabd22ef1cb`. The installed venv file and `/var/tmp/r309-lane/lane/qwen3_5.py.wired` have the same MD5; the import path itself is the dependency copy, not the lane-wired path.
 - Gated-delta dispatch file: `/var/tmp/r309-python/mlx_lm/models/gated_delta.py`, MD5 `9a4481882df52bab06b7d2140723018c`.
 - `CENSUS.json` records the exact field names, layer counts, source-field presence, import paths, and per-file MD5s. No speed sentence is present.
+- Acceptance body: `RULING.md`.
