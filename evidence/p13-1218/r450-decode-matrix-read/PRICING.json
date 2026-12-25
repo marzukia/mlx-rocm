@@ -1,0 +1,65 @@
+{
+  "bandwidth_source": "evidence/p13-1218/r19-split-key-read/r19_price.json#rate_correction.measured_rate_B_per_s",
+  "faces": {
+    "mistral-7b": {
+      "biases_bytes_per_token": 4194304,
+      "bits": 4,
+      "candidate_headroom_ms_per_token": 0.4776025017280804,
+      "candidate_verdict": "BUILD_WORTHY_ON_BYTE_FLOOR; OUTPUT_GATE_FIRST",
+      "current_ms_per_token": 11.57725185590382,
+      "current_tok_s": 86.376284497089,
+      "formulas": {
+        "floor": "bytes_per_token / measured_bandwidth_B_per_s * 1000",
+        "headroom": "full_minus_packed_plus_scales_biases_floor_ms_per_token - required_saving_ms_per_token",
+        "required_saving": "1000/current_tok_s - 1000/(current_tok_s + shortfall_tok_s)"
+      },
+      "full_f32_floor_ms_per_token": 0.9640980000000001,
+      "full_f32_weight_bytes_per_token": 536870912,
+      "full_minus_packed_plus_scales_biases_floor_ms_per_token": 0.8285217187500001,
+      "group_size": 64,
+      "hidden_size": 4096,
+      "packed_plus_scales_biases_bytes_per_token": 75497472,
+      "packed_plus_scales_biases_floor_ms_per_token": 0.13557628125,
+      "packed_weight_bytes_per_token": 67108864,
+      "packed_weight_floor_ms_per_token": 0.12051225000000002,
+      "required_saving_ms_per_token": 0.35091921702191975,
+      "scale_rows": 64,
+      "scales_bytes_per_token": 4194304,
+      "shortfall_tok_s": 2.7,
+      "target_ms_per_token": 11.2263326388819,
+      "target_tok_s": 89.076284497089,
+      "vocab_size": 32768
+    },
+    "phi4-mini": {
+      "biases_bytes_per_token": 19206144,
+      "bits": 8,
+      "candidate_headroom_ms_per_token": 0.6353635339447408,
+      "candidate_verdict": "BUILD_WORTHY_ON_BYTE_FLOOR; OUTPUT_GATE_FIRST",
+      "current_ms_per_token": 13.790949357813862,
+      "current_tok_s": 72.51132420650987,
+      "formulas": {
+        "floor": "bytes_per_token / measured_bandwidth_B_per_s * 1000",
+        "headroom": "full_minus_packed_plus_scales_biases_floor_ms_per_token - required_saving_ms_per_token",
+        "required_saving": "1000/current_tok_s - 1000/(current_tok_s + shortfall_tok_s)"
+      },
+      "full_f32_floor_ms_per_token": 4.414702658203125,
+      "full_f32_weight_bytes_per_token": 2458386432,
+      "full_minus_packed_plus_scales_biases_floor_ms_per_token": 3.24204726461792,
+      "group_size": 64,
+      "hidden_size": 3072,
+      "packed_plus_scales_biases_bytes_per_token": 653008896,
+      "packed_plus_scales_biases_floor_ms_per_token": 1.1726553935852053,
+      "packed_weight_bytes_per_token": 614596608,
+      "packed_weight_floor_ms_per_token": 1.1036756645507813,
+      "required_saving_ms_per_token": 2.606683730673179,
+      "scale_rows": 48,
+      "scales_bytes_per_token": 19206144,
+      "shortfall_tok_s": 16.9,
+      "target_ms_per_token": 11.184265627140682,
+      "target_tok_s": 89.41132420650987,
+      "vocab_size": 200064
+    }
+  },
+  "measured_bandwidth_B_per_s": 556863422598.1176,
+  "supplied_bandwidth_B_per_s": 1790000000000
+}

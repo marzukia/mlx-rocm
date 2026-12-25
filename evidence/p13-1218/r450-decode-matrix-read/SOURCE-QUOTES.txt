@@ -1,0 +1,15 @@
+Current decode multiply and packed-counter evidence
+
+harness/f32_logits.py:57-71: "Packed quantized weights (uint32 + scales/biases) must be DEQUANTIZED before casting" and the quantized branch returns mx.dequantize with dtype=mx.float32. The non-quantized branch returns w_src.astype(mx.float32).
+
+harness/f32_logits.py:131: out = mx.matmul(hidden.astype(mx.float32), w32.T)
+
+mlx/backend/rocm/quantized/qmm.hip:1200: "[qmm-packed-read] tile=64x64 bits=4 packed_input_bytes=2048 f16_output_bytes=8192"
+
+mlx/backend/rocm/quantized/qmm.hip:1208-1209: dequant_cache_counters().packed_read_tiles += static_cast<long>(grid.x) * grid.y
+
+mlx/backend/rocm/quantized/qmm.hip:928 and 944-950: packed_read_tiles is a process counter field included in the [qmm-dcache-stats] dump.
+
+Bandwidth provenance
+
+evidence/p13-1218/r19-split-key-read/r19_price.json: rate_correction.measured_rate_B_per_s = 556863422598.1176. The same record names rate_correction.supplied_rate_B_per_s = 1790000000000 and status SUPPLIED_RATE_NOT_MEASURED. R450 uses the measured value, not the supplied value.
