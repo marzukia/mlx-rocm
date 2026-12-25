@@ -310,6 +310,38 @@ def chat_closed_ids(tokenizer, text, target_len):
     return list(ids), seg
 
 
+def pin_provenance():
+    """Build provenance recorded into the pin at set time (v1.12 prevention).
+    The pin is only as trustworthy as the build that produced it: the
+    04:34:50 pin-vintage defect (staged without provenance, never reproduced
+    by any subsequent build - the deterministic signature, leg 4) is
+    diagnosed from these fields, not assumed."""
+    sha, dirty = git_state()
+    wheel = "unknown"
+    try:
+        import site
+
+        for sp in site.getsitepackages():
+            for d in sorted(Path(sp).glob("mlx-*.dist-info")):
+                wheel = d.name[: -len(".dist-info")]
+    except Exception:
+        pass
+    rocm = "unknown"
+    for f in ("/opt/rocm/rocm_version.txt", "/opt/rocm/.info/version"):
+        p = Path(f)
+        if p.exists():
+            rocm = p.read_text().strip()
+            break
+    return {
+        "set_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "repo_commit": sha,
+        "repo_dirty": dirty,
+        "mlx_wheel": wheel,
+        "venv": sys.executable,
+        "rocm_version": rocm,
+    }
+
+
 def gate1(
     model, tokenizer, model_id, gen_tokens, set_pin=False, chat=False, lengths=None
 ):
@@ -350,6 +382,7 @@ def gate1(
                         "prompt_sha": prompt_sha,
                         "prompt_form": prompt_form,
                         "op_approval": os.environ.get("OP_APPROVAL", ""),
+                        "provenance": pin_provenance(),
                         "tokens": stream,
                     },
                     indent=0,
@@ -789,6 +822,25 @@ def runtime_info():
     except Exception:
         info["gpu_targets"] = []
     info["clock_policy"] = "as-ran (unlocked)"
+    # compiler flags: the build CMAKE_ARGS (the wheel's compiler config) as a
+    # named field (the profile-mismatch prevention, 12-17 gate change). build.sh
+    # writes .build-flags.txt at build time; the fallback is the queryable
+    # compiler state (hipcc version) if the file is absent. A profile-mismatch
+    # (the GEMM path differs between runs) is diagnosed from these, not assumed.
+    bf = Path(ROOT) / ".build-flags.txt"
+    if bf.exists():
+        info["compiler_flags"] = bf.read_text().strip()
+    else:
+        hv = try_run(["hipcc", "--version"])
+        info["compiler_flags"] = "queryable-only (build-flags absent): " + (
+            hv.splitlines()[0] if hv else "hipcc version unknown"
+        )
+    # profiler state: the ROCPROF_TRACER env + the resolved tracer (the
+    # profiler config is a named field, not assumed).
+    info["profiler_state"] = {
+        "ROCPROF_TRACER": os.environ.get("ROCPROF_TRACER", "unset"),
+        "tracer": _find_tracer() or "none",
+    }
     return info
 
 
@@ -1185,7 +1237,45 @@ def main():
         action="store_true",
         help="record the dispatched kernel inventory in the manifest (extra short traced run; speed gate stays untraced)",
     )
+    ap.add_argument(
+        "--campaign",
+        action="store_true",
+        help="R3 (cloudy audit t4098): run the paired in-session base-arm control (B2) via harness/campaign.sh - the harness entrypoint invokes the control, so every battery round carries it (not an opt-in script)",
+    )
+    ap.add_argument("--test-venv", help="the test-build venv python (for --campaign)")
+    ap.add_argument("--test-driver", help="the test-build driver (for --campaign)")
+    ap.add_argument("--base-venv", help="the base-build venv python (for --campaign)")
+    ap.add_argument("--base-driver", help="the base-build driver (for --campaign)")
     args = ap.parse_args()
+    if args.campaign:
+        # R3: the harness entrypoint invokes campaign.sh (the B2 control),
+        # which carries the driver-digest comparison + the in-session base
+        # arm. The faces are the full gauntlet set (test arm + base arm,
+        # per face, back-to-back).
+        if not (
+            args.test_venv and args.test_driver and args.base_venv and args.base_driver
+        ):
+            print(
+                "--campaign requires --test-venv --test-driver --base-venv --base-driver",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        faces = []
+        for mm in json.loads((HERE / "gauntlet.json").read_text())["models"]:
+            faces.append("%s %s" % (mm["id"], mm["mlx"]))
+        r = subprocess.run(
+            [
+                "bash",
+                str(HERE / "campaign.sh"),
+                args.out,
+                args.test_venv,
+                args.test_driver,
+                args.base_venv,
+                args.base_driver,
+            ]
+            + faces
+        )
+        sys.exit(r.returncode)
     if (args.set_pin or args.set_baseline) and not os.environ.get("OP_APPROVAL"):
         print(
             "pin/baseline setting is an OPERATOR act: set OP_APPROVAL=<order ref> (F1: not a script flag)",
