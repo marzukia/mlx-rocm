@@ -1,0 +1,259 @@
+cmd: git -C /srv/fleetwork/work/4473 archive e239a710aa06a360c32c018896dc074a95eea5d2 | tar -x -C /tmp/arch-tip
+exit=0
+cmd: git -C /srv/fleetwork/work/4473 archive 5708a0027ab31b2afe987d608d0153f8447451f5 | tar -x -C /tmp/arch-main
+exit=0
+===== syntax gate on both extractions =====
+cmd: bash -n /tmp/arch-main/scripts/build.sh
+exit=0
+cmd: bash -n /tmp/arch-tip/scripts/build.sh
+exit=0
+===== the dead call =====
+cmd: test -f /tmp/arch-main/scripts/p7_overlay.py
+exit=1 (1 = the file build.sh line 40 calls is absent)
+cmd: test -f /tmp/arch-tip/scripts/p7_overlay.py
+exit=0 (0 = the instrument is back)
+===== P1 main extraction, stub wheel venv, real venv python =====
+----- P1
+cmd: cd /tmp/arch-main && UV=/tmp/buildstub/uv VENV=/tmp/buildstub/realvenv PATH=/tmp/buildstub:$PATH PYTHONPATH=/tmp/buildstub/realvenv/lib/python3.14/site-packages bash scripts/build.sh
+/tmp/buildstub/realvenv/bin/python: can't open file '/tmp/arch-main/scripts/p7_overlay.py': [Errno 2] No such file or directory
+exit=2
+===== P2 cleanup extraction, same harness: the instrument runs and patches the wheel =====
+----- P2
+cmd: cd /tmp/arch-tip && UV=/tmp/buildstub/uv VENV=/tmp/buildstub/realvenv PATH=/tmp/buildstub:$PATH PYTHONPATH=/tmp/buildstub/realvenv/lib/python3.14/site-packages bash scripts/build.sh
+P7-OVERLAY-START 12:32:03
+P7-OVERLAY-VENV /tmp/buildstub/realvenv
+P7-OVERLAY-WHEEL 0.29.0
+P7-OVERLAY-GENMD5-BEFORE 8f66667743d8b97aff9ebdd5cb9c6554
+P7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)
+P7-OVERLAY-GENMD5-AFTER b498428c8cea1700de586315641391c3
+P7-OVERLAY-SYNTAX-OK
+P7-OVERLAY-PATCHED
+P7-OVERLAY-DONE
+mlx 0.29.0 | default device: gpu
+kernel ok, sum: 0
+exit=0
+===== P3 second pass: the overlay marker guard (idempotent) =====
+----- P3
+cmd: cd /tmp/arch-tip && UV=/tmp/buildstub/uv VENV=/tmp/buildstub/realvenv PATH=/tmp/buildstub:$PATH PYTHONPATH=/tmp/buildstub/realvenv/lib/python3.14/site-packages bash scripts/build.sh
+P7-OVERLAY-START 12:32:03
+P7-OVERLAY-VENV /tmp/buildstub/realvenv
+P7-OVERLAY-WHEEL 0.29.0
+P7-OVERLAY-GENMD5-BEFORE b498428c8cea1700de586315641391c3
+P7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)
+P7-OVERLAY-DONE
+mlx 0.29.0 | default device: gpu
+kernel ok, sum: 0
+exit=0
+===== P4 cleanup extraction, dry no-work path: every command line resolved =====
+----- P4
+cmd: cd /tmp/arch-tip && UV=/tmp/buildstub/uv VENV=/tmp/buildstub/stubvenv PATH=/tmp/buildstub:$PATH PYTHONPATH=/tmp/buildstub/realvenv/lib/python3.14/site-packages bash scripts/build.sh
+exit=0
+resolved command lines from the dry path (stub log /tmp/buildstub/log/resolved.txt):
+RESOLVED uv: venv --python 3.14 --clear /tmp/buildstub/stubvenv
+RESOLVED uv: pip install --python /tmp/buildstub/stubvenv/bin/python --quiet setuptools>=80 cmake>=3.25 typing_extensions huggingface_hub
+RESOLVED uv: pip install --python /tmp/buildstub/stubvenv/bin/python --quiet mlx-lm==0.32.2
+RESOLVED uv: pip install --python /tmp/buildstub/stubvenv/bin/python --no-build-isolation --quiet /tmp/arch-tip
+RESOLVED python: /tmp/arch-tip/scripts/p7_overlay.py /tmp/buildstub/stubvenv/bin/python
+  script arg /tmp/arch-tip/scripts/p7_overlay.py exists=1
+RESOLVED python: -
+
+===== the two new board gates: BAD case, current board, good bank =====
+===== GATE 7 (wheel currency) =====
+# T1 current 10/10 manifest, record tree, no declared current wheel
+----- T1 current manifest at the record tree
+cwd=/tmp/record4473
+cmd: python3 /srv/fleetwork/work/4473/scripts/board_manifest_check.py /tmp/leak4473/man_current.json
+BOARD MANIFEST CHECK | rows=10 (AR=7 MTP=3) | gate=10
+  generation_wheel: current wheel 7561f76800808802 (derived from the rows (the manifest declares no current wheel))
+  prompt_wheel: current wheel 30e46526 (derived from the rows (the manifest declares no current wheel))
+BANK INTEGRITY | banks=306 entries=8929 digested-but-untracked=0 unparsed-rows=0
+  note: gemma-4-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama31-8b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: nemotron-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama32-3b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: mistral-7b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: phi4-mini: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b k=1 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=2 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=3 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  BOARD FAULT: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+BOARD CHECK VERDICT: FAIL (3 faults)
+exit=3
+# T2 same manifest, one top-level current wheel declared: the rest of the gate still passes
+----- T2 manifest + declared current wheel
+cwd=/tmp/record4473
+cmd: python3 /srv/fleetwork/work/4473/scripts/board_manifest_check.py /tmp/leak4473/man_declared.json
+BOARD MANIFEST CHECK | rows=10 (AR=7 MTP=3) | gate=10
+  generation_wheel: current wheel 7561f76800808802 (declared)
+  prompt_wheel: current wheel 7561f76800808802 (declared)
+BANK INTEGRITY | banks=306 entries=8929 digested-but-untracked=0 unparsed-rows=0
+  note: gemma-4-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama31-8b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: nemotron-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama32-3b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: mistral-7b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: phi4-mini: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b k=1 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=2 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=3 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: gemma-4-e4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: llama31-8b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: nemotron-e4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: llama32-3b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: mistral-7b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: phi4-mini: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+BOARD CHECK VERDICT: PASS (10/10 rows, all percentages recomputed, anchors match the frozen tables, every number carries a working source pointer, every bank digest is a tracked file)
+exit=0
+# T3 BAD case: llama32-3b carries an off-board prompt wheel that its wheel line does not name
+----- T3 BAD wheel case (must FAIL, named fault)
+cwd=/tmp/record4473
+cmd: python3 /srv/fleetwork/work/4473/scripts/board_manifest_check.py /tmp/leak4473/man_bad_a.json
+BOARD MANIFEST CHECK | rows=10 (AR=7 MTP=3) | gate=10
+  generation_wheel: current wheel 7561f76800808802 (declared)
+  prompt_wheel: current wheel 7561f76800808802 (declared)
+BANK INTEGRITY | banks=306 entries=8929 digested-but-untracked=0 unparsed-rows=0
+  note: gemma-4-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama31-8b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: nemotron-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama32-3b: MIXED BUILDS - generation 7561f768008088, prompt 11-27 board bu
+  note: mistral-7b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: phi4-mini: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b k=1 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=2 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=3 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: gemma-4-e4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: llama31-8b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: nemotron-e4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: mistral-7b: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: phi4-mini: prompt_wheel wheel 30e46526 is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  note: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 7561f76800808802 - the row names it and the manifest declares the current wheel, so it reads as a labelled older measurement
+  BOARD FAULT: llama32-3b: prompt_wheel wheel 11-27 board buil is not the board's current wheel 7561f76800808802 (the row does not name that wheel) - a number measured on an older binary must name its wheel and the board must name the current one
+BOARD CHECK VERDICT: FAIL (1 faults)
+exit=3
+===== GATE 8 (bank integrity) =====
+# T4 BAD case: the tree where the three build files were swallowed by the build/ ignore rule
+----- T4 BAD bank case at the pre-fix tree (must FAIL, named files)
+cwd=/tmp/cope4469
+cmd: python3 /srv/fleetwork/work/4473/scripts/board_manifest_check.py /tmp/leak4473/man_current.json
+BOARD MANIFEST CHECK | rows=10 (AR=7 MTP=3) | gate=10
+  generation_wheel: current wheel 7561f76800808802 (derived from the rows (the manifest declares no current wheel))
+  prompt_wheel: current wheel 30e46526 (derived from the rows (the manifest declares no current wheel))
+BANK INTEGRITY | banks=303 entries=8871 digested-but-untracked=3 unparsed-rows=0
+  note: gemma-4-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama31-8b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: nemotron-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama32-3b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: mistral-7b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: phi4-mini: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b k=1 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=2 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=3 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  BANK FAULT: bank evidence/p13-1218/r454-g5/MD5SUMS: evidence/p13-1218/r454-g5/build/r454-g5-build-session.env is digested but is not in git ls-files (an ignore rule swallowed it - git add -f it or drop the digest)
+  BANK FAULT: bank evidence/p13-1218/r454-g5/MD5SUMS: evidence/p13-1218/r454-g5/build/r454-g5-build.log is digested but is not in git ls-files (an ignore rule swallowed it - git add -f it or drop the digest)
+  BANK FAULT: bank evidence/p13-1218/r454-g5/MD5SUMS: evidence/p13-1218/r454-g5/build/r454-g5-symbol-scan.txt is digested but is not in git ls-files (an ignore rule swallowed it - git add -f it or drop the digest)
+  BOARD FAULT: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+BOARD CHECK VERDICT: FAIL (6 faults)
+exit=3
+# T5 good case: the record tree after the files were force-added (T1 lines above)
+see T1: banks=306 entries=8929 digested-but-untracked=0
+# T6 the checker at the cleanup tip: no evidence tree in this branch, banks=0
+----- T6 checker runs at the cleanup tip (banks=0 expected)
+cwd=/srv/fleetwork/work/4473
+cmd: python3 /srv/fleetwork/work/4473/scripts/board_manifest_check.py /tmp/leak4473/man_current.json
+BOARD MANIFEST CHECK | rows=10 (AR=7 MTP=3) | gate=10
+  generation_wheel: current wheel 7561f76800808802 (derived from the rows (the manifest declares no current wheel))
+  prompt_wheel: current wheel 30e46526 (derived from the rows (the manifest declares no current wheel))
+BANK INTEGRITY | banks=0 entries=0 digested-but-untracked=0 unparsed-rows=0
+  note: gemma-4-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama31-8b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: nemotron-e4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: llama32-3b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: mistral-7b: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: phi4-mini: MIXED BUILDS - generation 7561f768008088, prompt 30e46526
+  note: qwen35-4b k=1 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=2 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  note: qwen35-4b k=3 (MTP): MIXED BUILDS - generation 7561f768008088, prompt 12-14 board bu
+  BOARD FAULT: gemma-4-e4b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: gemma-4-e4b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: llama31-8b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: llama31-8b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: nemotron-e4b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: nemotron-e4b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: qwen35-4b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: qwen35-4b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: llama32-3b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: llama32-3b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: mistral-7b: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: mistral-7b: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: phi4-mini: decode_source cites a path that is not in the tree: evidence/p13-1218/r446-decode-battery/TERMINAL.txt
+  BOARD FAULT: phi4-mini: prefill_source cites a path that is not in the tree: evidence/p13-1218/GRADED-NUMBERS.md
+  BOARD FAULT: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD FAULT: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+BOARD CHECK VERDICT: FAIL (17 faults)
+exit=3
+
+===== engine edits are comment-only =====
+cmd: python3 /tmp/leak4473/engine_comment_proof.py
+mlx/backend/rocm/allocator.cpp: code identical after comment strip=True changed_lines=6 every changed line a comment=True
+mlx/backend/rocm/event.hip: code identical after comment strip=True changed_lines=2 every changed line a comment=True
+mlx/backend/rocm/flash_attention_wmma.hip: code identical after comment strip=True changed_lines=2 every changed line a comment=True
+mlx/backend/rocm/quantized/qmm.hip: code identical after comment strip=True changed_lines=10 every changed line a comment=True
+ENGINE COMMENT FAULTS: 0
+exit=0
+
+===== identifier scan: one instrument, both sides =====
+instrument: scripts/leak_count_detector.py at the record branch head ddfb941a, md5 50d20399eb7f8fd7e7e36a80a3709e6f
+cmd: python3 <instrument> /tmp/main4473 --label before-main-5708a002 --output leak-count-main-5708a002.json
+exit=0 (the JSON is banked next to this log)
+cmd: python3 <instrument> /srv/fleetwork/work/4473 --base 5708a0027ab31b2afe987d608d0153f8447451f5 --label after-tip-e239a710 --output leak-count-tip-e239a710.json
+exit=0 (the JSON is banked next to this log)
+counts (hit lines / occurrences):
+  tree         main-5708a002      341/606   cleanup-tip-e239a710      334/599
+  engine_tree  main-5708a002          8/8   cleanup-tip-e239a710          0/0
+  diff         main-5708a002 n/a (no --base on the before run)   cleanup-tip-e239a710          1/1
+  engine_diff  main-5708a002 n/a (no --base on the before run)   cleanup-tip-e239a710          0/0
+  the one diff hit sits in: scripts/p7_overlay.py (the restored instrument, whose text is byte-frozen by the order)
+  whole-tree verdict: before=FAIL after=FAIL - the 333 remaining tree hits are in the lane register and harness files, outside the engine tree and outside this order
+
+===== repo gates =====
+cmd: ruff check scripts/board_manifest_check.py
+  All checks passed!
+exit=0
+cmd: ruff format --check scripts/board_manifest_check.py
+  1 file already formatted
+exit=0
+cmd: ruff check scripts/p7_overlay.py
+  EXE001 Shebang is present but file is not executable
+   --> scripts/p7_overlay.py:1:1
+    |
+  1 | #!/usr/bin/env python3
+    | ^^^^^^^^^^^^^^^^^^^^^^
+exit=1
+cmd: ruff format --check scripts/p7_overlay.py
+  1 file already formatted
+exit=0
+cmd: python3 -m py_compile scripts/board_manifest_check.py scripts/p7_overlay.py
+exit=0
+cmd: python3 scripts/line_wrap_check.py AGENTS.md CONTRIBUTING.md .github/pull_request_template.md
+exit=0
+cmd: clang-format --dry-run -Werror --style=file mlx/backend/rocm/allocator.cpp
+exit=0 (allocator.cpp is in the clang-format hook scope; the three .hip files are not, and were already non-clean at main)
+cmd: git status --short
+exit=0 (no file lines above = worktree clean)
