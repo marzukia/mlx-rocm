@@ -1,0 +1,1372 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=5120 N=978 K=3072 dt=14
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=5120 N=978 K=3072
+[rescale-batch] retile=0 D=128 tile_floats=320 kv_sh_bytes=16384 requested_batch=4 kv_only_max_batch=6 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=16384 smem_bytes=32768
+[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0 r159_flag=MLX_ROCM_R159 r159_value=0 m128_flag=MLX_ROCM_ATTENTION_M128 m128_value=0 grid_bm=64 grid_workgroups=384
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-pipe] FILL M=3072 N=978 K=3072 dt=14
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=16384 N=978 K=3072 dt=14
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=3072 N=978 K=8192 dt=14
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-packed-read] tile=64x64 bits=8 packed_input_bytes=4096 output_dtype=f32 output_bytes=16384
+[qmm-packed-read] final_buffer_count=3
+[gemm-pipe] FILL M=200064 N=978 K=3072 dt=0
+[gemm-decide] M=200064 N=978 K=3072 dt=0 batch=1 path=pin_first algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R454_G5B_REP {"cold": true, "decode_wall_ms": 78.10252998024225, "full_wall_ms": 1851.9174330867827, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "prefill_wall_ms": 1773.8149031065404, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "rep": 0, "stream_sha": "adc48af7fc0a03dc"}
+[qmm-packed-read] tile=64x64 bits=8 packed_input_bytes=4096 output_dtype=f16 output_bytes=8192
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=200064 N=978 K=3072 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R454_G5B_REP {"cold": false, "decode_wall_ms": 76.67452609166503, "full_wall_ms": 693.5300813056529, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "prefill_wall_ms": 616.8555552139878, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "rep": 1, "stream_sha": "adc48af7fc0a03dc"}
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=200064 N=978 K=3072 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R454_G5B_REP {"cold": false, "decode_wall_ms": 76.97239913977683, "full_wall_ms": 697.7145131677389, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "prefill_wall_ms": 620.7421140279621, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "rep": 2, "stream_sha": "adc48af7fc0a03dc"}
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=200064 N=978 K=3072 dt=0 batch=1 path=pipe algo=b9420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R454_G5B_REP {"cold": false, "decode_wall_ms": 76.66950603015721, "full_wall_ms": 698.0245609302074, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "prefill_wall_ms": 621.3550549000502, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "rep": 3, "stream_sha": "adc48af7fc0a03dc"}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-pipe] FILL M=5120 N=977 K=3072 dt=14
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-pipe] FILL M=3072 N=977 K=3072 dt=14
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=16384 N=977 K=3072 dt=14
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=3072 N=977 K=8192 dt=14
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=977 K=8192
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=240 shared_size_bytes=0
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=3072 N=978 K=8192
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R454_G5B_OUTPUT {"count": 8, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "last_logits_shape": [1, 200064], "logits_dtype": "mlx.core.float32", "logits_hash_dtype": "float32", "logits_sha256": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60", "stream_sha": "adc48af7fc0a03dc"}
+R454_G5B_ARM_DONE face=phi4-mini valid=True stream_stable=True output_stream=adc48af7fc0a03dc output_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60
+[qmm-dcache-stats] hits=0 weak_drops=0 weak_drop_bytes=0 inserts=128 insert_bytes=6442450944 reinserts=0 lru_evictions=128 lru_evict_bytes=6442450944 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=6442450944 max_bytes_effective=3148349440 effective_cap=6442450944 resident_entries=0 resident_bytes=0 residency_headroom_target=0 scratch_pool_bytes=2458386432 scratch_uses=641 scratch_bytes_peak=2458386432 packed_read_tiles=4511616
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=3369881456 active_cache_peak=14522274824

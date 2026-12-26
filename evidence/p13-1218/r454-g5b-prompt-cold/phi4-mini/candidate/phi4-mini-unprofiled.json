@@ -1,0 +1,167 @@
+{
+  "face": "phi4-mini",
+  "arm": "unprofiled",
+  "valid": true,
+  "complete": true,
+  "repo_head": "069c73830fd4f0934d30cd62e6b04948c85556e4",
+  "wheel_so_md5": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "harness_md5": "80cda9160219d6d3a02b53aad8b9b230",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "binary_source": "R454_G5B_PROMPT_COLD_candidate",
+  "engine_change": "R454_G5B_PROMPT_COLD_candidate",
+  "build_fingerprint": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "packed_word_output": "1",
+  "f32_logits": "1",
+  "last_pos_debug": "0",
+  "prompt_tokens": 978,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "generation_tokens": 8,
+  "decode_tokens": 7,
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "prompt_tokens": 978,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "prefill_wall_ms": 1773.8149031065404,
+      "decode_wall_ms": 78.10252998024225,
+      "full_wall_ms": 1851.9174330867827
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "prompt_tokens": 978,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "prefill_wall_ms": 616.8555552139878,
+      "decode_wall_ms": 76.67452609166503,
+      "full_wall_ms": 693.5300813056529
+    },
+    {
+      "rep": 2,
+      "cold": false,
+      "prompt_tokens": 978,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "prefill_wall_ms": 620.7421140279621,
+      "decode_wall_ms": 76.97239913977683,
+      "full_wall_ms": 697.7145131677389
+    },
+    {
+      "rep": 3,
+      "cold": false,
+      "prompt_tokens": 978,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "prefill_wall_ms": 621.3550549000502,
+      "decode_wall_ms": 76.66950603015721,
+      "full_wall_ms": 698.0245609302074
+    }
+  ],
+  "steady": {
+    "n": 3,
+    "median_prefill_ms": 620.7421140279621,
+    "median_decode_ms": 76.67452609166503,
+    "median_full_ms": 697.7145131677389,
+    "prefill_walls_ms": [
+      616.8555552139878,
+      620.7421140279621,
+      621.3550549000502
+    ],
+    "decode_walls_ms": [
+      76.67452609166503,
+      76.97239913977683,
+      76.66950603015721
+    ],
+    "full_walls_ms": [
+      693.5300813056529,
+      697.7145131677389,
+      698.0245609302074
+    ]
+  },
+  "prompt_tok_s": 1575.5335072302582,
+  "anchor_prompt_tok_s": 9609.1,
+  "anchor_prompt_n": 978,
+  "prompt_pct_of_anchor": 16.396265074047083,
+  "decode_tok_s_lane": 91.2949887897767,
+  "decode_tok_s_matched": 104.33713004545909,
+  "decode_tok_s_full_window": 11.466007728116018,
+  "anchor_decode_tok_s": 111.7,
+  "anchor_gen_n": 512,
+  "decode_pct_of_anchor_lane": 81.73230867482246,
+  "decode_pct_of_anchor_matched": 93.40835277122568,
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "output_gate": {
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "logits_dtype": "mlx.core.float32",
+    "logits_hash_dtype": "float32"
+  },
+  "env_knobs": {
+    "MLX_ROCM_PACKED_WORD_OUTPUT": "1",
+    "MLX_ROCM_F32_LOGITS": "1",
+    "MLX_ROCM_LAST_POS_DEBUG": "0",
+    "R70_REPO": "<VAR_TMP>/r454-g5b-tree",
+    "R70_EXPECTED_SO_MD5": "ef04c7be047fa4be0ae8148d7ec4338d",
+    "R70_BINARY_SOURCE": "R454_G5B_PROMPT_COLD_candidate",
+    "R70_ENGINE_CHANGE": "R454_G5B_PROMPT_COLD_candidate"
+  }
+}
