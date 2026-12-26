@@ -192,7 +192,11 @@ def fast_run(model, ids, window, divergence):
 
     started = time.perf_counter()
     cache = make_prompt_cache(model, max_kv_size=None)
-    logits = model(mx.array([ids], dtype=mx.int32), cache=cache)
+    # Match generate_step's final-token prefill boundary.
+    if len(ids) > 1:
+        logits = model(mx.array([ids[:-1]], dtype=mx.int32), cache=cache)
+        mx.eval([c.state for c in cache])
+    logits = model(mx.array([ids[-1:]], dtype=mx.int32), cache=cache)
     mx.eval(logits)
     if divergence == 0:
         captured = top2(logits)

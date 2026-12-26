@@ -480,7 +480,11 @@ def main():
             if DIRECT_DECODE:
                 from mlx_lm.generate import make_prompt_cache
                 direct_cache = make_prompt_cache(model, max_kv_size=None)
-                direct_logits = model(mx.array([ids]), cache=direct_cache)
+                # Match generate_step's final-token prefill boundary.
+                if len(ids) > 1:
+                    direct_logits = model(mx.array([ids[:-1]]), cache=direct_cache)
+                    mx.eval([c.state for c in direct_cache])
+                direct_logits = model(mx.array([ids[-1:]]), cache=direct_cache)
                 mx.eval(direct_logits)
                 direct_cur = int(mx.argmax(direct_logits[0, -1]))
                 direct_stream = [direct_cur]
