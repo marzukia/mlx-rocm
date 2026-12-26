@@ -1,0 +1,32 @@
+R454 G4 combined attempt log; raw lines preserved below.
+--- attempt1 ---
+R454_G4_START iso=2026-12-25T23:59:51Z source_head=5708a0027ab31b2afe987d608d0153f8447451f5 wheel_md5=7561f76800808802b65e8e639e4d7b42 probe_md5=88b4a080791dde684dd0b4af1a1fc522 mistral_probe_md5=4d7c1b2a9e4b8de6a9384b1a722d0415 faces=7 reps_per_face=6 prompt_window=1 mistral_decode_window=32 session_bound=600
+R454_G4_ARM_START face=llama32-3b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=llama32-3b rc=1 result_files=1
+R454_G4_ARM_START face=phi4-mini generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=phi4-mini rc=0 result_files=1
+R454_G4_ARM_START face=mistral-7b generation_tokens=32 decode_mode=1 direct_decode=1 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=mistral-7b rc=0 result_files=1
+R454_G4_ARM_START face=llama31-8b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=llama31-8b rc=1 result_files=1
+R454_G4_ARM_START face=gemma-4-e4b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=gemma-4-e4b rc=0 result_files=1
+R454_G4_ARM_START face=qwen35-4b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=qwen35-4b rc=0 result_files=1
+R454_G4_ARM_START face=nemotron-e4b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=nemotron-e4b rc=0 result_files=1
+R454_G4_DONE iso=2026-12-26T00:00:36Z elapsed_s=45 rc=1 result_files=7 expected_result_files=7
+
+--- offline-retry ---
+R454_G4_START iso=2026-12-26T00:01:01Z source_head=5708a0027ab31b2afe987d608d0153f8447451f5 wheel_md5=7561f76800808802b65e8e639e4d7b42 probe_md5=88b4a080791dde684dd0b4af1a1fc522 mistral_probe_md5=4d7c1b2a9e4b8de6a9384b1a722d0415 faces=2 reps_per_face=6 prompt_window=1 mistral_decode_window=32 session_bound=600
+R454_G4_ARM_START face=llama32-3b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=llama32-3b rc=0 result_files=1
+R454_G4_ARM_START face=llama31-8b generation_tokens=1 decode_mode=0 direct_decode=0 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=llama31-8b rc=0 result_files=1
+R454_G4_DONE iso=2026-12-26T00:01:13Z elapsed_s=12 rc=0 result_files=2 expected_result_files=2
+
+--- mistral-aligned-retry ---
+R454_G4_START iso=2026-12-26T00:01:49Z source_head=5708a0027ab31b2afe987d608d0153f8447451f5 wheel_md5=7561f76800808802b65e8e639e4d7b42 probe_md5=88b4a080791dde684dd0b4af1a1fc522 mistral_probe_md5=c546f1b963f9f6ff936987cafadafccb faces=1 reps_per_face=6 prompt_window=1 mistral_decode_window=32 session_bound=600
+R454_G4_ARM_START face=mistral-7b generation_tokens=32 decode_mode=1 direct_decode=1 bound_s=120 wheel_md5=7561f76800808802b65e8e639e4d7b42
+R454_G4_ARM_DONE face=mistral-7b rc=0 result_files=1
+R454_G4_DONE iso=2026-12-26T00:02:03Z elapsed_s=14 rc=0 result_files=1 expected_result_files=1
