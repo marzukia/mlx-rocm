@@ -1,0 +1,35 @@
+#!/bin/bash
+set -u
+OUT=${R454_MTP_FIXED_OUT:-<VAR_TMP>/r454-mtp-fixed-output}
+PROBE=<TOOLS>/r454_mtp_probe_fixed.py
+PY=$HOME/.venvs/mlx-rocm-p13/bin/python
+SITE=$HOME/.venvs/mlx-rocm-p13/lib/python3.14/site-packages
+REPO=<REPO>
+WHEEL=7561f76800808802b65e8e639e4d7b42
+MODEL=$HOME/models/Qwen3.5-4B-4bit
+if [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ]; then echo 'R454-MTP-FIXED-ABORT output exists'; exit 2; fi
+mkdir -p "$OUT"
+exec 9>><VAR_TMP>/gpu.lock.1
+if ! flock -n 9; then echo 'R454-MTP-FIXED-ABORT gpu lock held'; exit 4; fi
+printf '%s\n' 'r454-mtp-fixed-k2-confirmation' >&9
+ulimit -c 0
+export HOME TMPDIR=<VAR_TMP> XDG_CACHE_HOME=<VAR_TMP>/cache
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 ROCR_VISIBLE_DEVICES=0
+export MLX_ROCM_PREFILL_CACHE_RELEASE=0 MLX_GDN_FUSE_MODEL=1 MLX_ROCM_PACKED_WORD_OUTPUT=0 MLX_ROCM_F32_LOGITS=0
+export R454_REPO="$REPO" R454_MODEL="$MODEL" R454_BINARY_SOURCE=R454_G2_FIXED_CONFIRM
+export PYTHONPATH="$REPO/python:<DEP>:$SITE"
+unset MLX_ROCM_LAST_POS_LOGITS MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES MLX_ROCM_QMM_DEQUANT_CACHE_SIZE
+ACTUAL_HEAD=$(git -C "$REPO" rev-parse HEAD)
+ACTUAL_WHEEL=$(md5sum "$REPO/python/mlx/lib/libmlx.so" | cut -d' ' -f1)
+if [ "$ACTUAL_HEAD" != 5708a0027ab31b2afe987d608d0153f8447451f5 ] || [ "$ACTUAL_WHEEL" != "$WHEEL" ]; then printf 'R454-MTP-FIXED-ABORT provenance head=%s wheel=%s\n' "$ACTUAL_HEAD" "$ACTUAL_WHEEL"; exit 5; fi
+: >"$OUT/session.log"
+START_EPOCH=$(date +%s)
+printf 'R454_MTP_FIXED_START iso=%s head=%s wheel_md5=%s probe_md5=%s k=2 generation_window=256 reps_per_record=3 session_bound=240\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$ACTUAL_HEAD" "$ACTUAL_WHEEL" "$(md5sum "$PROBE" | cut -d' ' -f1)" | tee -a "$OUT/session.log"
+timeout 240 "$PY" "$PROBE" 2 "$OUT" >"$OUT/log" 2>&1
+rc=$?
+files=$(find "$OUT" -maxdepth 1 -type f -name 'result.json' | wc -l)
+printf 'R454_MTP_FIXED_ARM_DONE rc=%s result_files=%s wheel_md5=%s\n' "$rc" "$files" "$ACTUAL_WHEEL" | tee -a "$OUT/session.log"
+elapsed=$(( $(date +%s)-START_EPOCH ))
+printf 'R454_MTP_FIXED_DONE iso=%s elapsed_s=%s rc=%s result_files=%s expected_result_files=1\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$elapsed" "$rc" "$files" | tee -a "$OUT/session.log"
+if [ "$rc" -ne 0 ] || [ "$files" -ne 1 ]; then exit 1; fi
+exit 0

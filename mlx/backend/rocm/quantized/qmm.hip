@@ -4158,7 +4158,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       (mode_ == QuantizationMode::Affine) && (bits_ == 4 || bits_ == 8) &&
       (K % 32 == 0) &&
       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
-      (x.dtype() == bfloat16 || x.dtype() == float16) && has_bias &&
+      (x.dtype() == bfloat16 || x.dtype() == float16 || x.dtype() == float32) && has_bias &&
       (detect_rocm_hw_info(d).warp_size == 32);
   // Row-count invariance (T4 discriminator 12-07, lane-box M-class probe): the
   // GEMM row-0 result is a class function of the M argument (threshold
@@ -4843,7 +4843,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       has_bias && transpose_ && batch_count == 1 && non_batched && M >= 1 &&
       M <= 8 && (K % 32 == 0) &&
       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
-      (x.dtype() == bfloat16 || x.dtype() == float16);
+      (x.dtype() == bfloat16 || x.dtype() == float16 || x.dtype() == float32);
   if (wide_ok) {
     int wcols = hw_info.is_low_cu_igpu ? 4 : 8;
     // Wave32 kernels only (hardcoded 32 in qmv_wide). Skip on CDNA host_warp=64.
@@ -4866,9 +4866,12 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
     if (x.dtype() == bfloat16) {
       if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(hip_bfloat16, hip_bfloat16, 4); }
       else { LAUNCH_QMV_WIDE_GS(hip_bfloat16, hip_bfloat16, 8); }
-    } else {
+    } else if (x.dtype() == float16) {
       if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(__half, __half, 4); }
       else { LAUNCH_QMV_WIDE_GS(__half, __half, 8); }
+    } else if (x.dtype() == float32) {
+      if (bits_ == 4) { LAUNCH_QMV_WIDE_GS(float, float, 4); }
+      else { LAUNCH_QMV_WIDE_GS(float, float, 8); }
     }
 #undef LAUNCH_QMV_WIDE_GS
 #undef LAUNCH_QMV_WIDE

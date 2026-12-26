@@ -1,0 +1,171 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "R454_G5_PACKED_DIAG_candidate-on",
+  "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+  "wheel_so_md5": "274d0b6fc61ba705245c648601538801",
+  "instrument_provenance": {
+    "status": "PROVEN",
+    "library": {
+      "status": "PROVEN",
+      "files": {
+        "generate.py": {
+          "path": "<DEP>/mlx_lm/generate.py",
+          "md5": "4ad7ae0aa223e98f799cccc0f0149a0f"
+        },
+        "mlx_lm.models.gated_delta": {
+          "path": "<DEP>/mlx_lm/models/gated_delta.py",
+          "md5": "9a4481882df52bab06b7d2140723018c"
+        },
+        "mlx_lm.models.qwen3_5": {
+          "path": "<DEP>/mlx_lm/models/qwen3_5.py",
+          "md5": "af0ae3b9ec1d6efab05edaabd22ef1cb"
+        },
+        "resolved_model.py": {
+          "path": "<DEP>/mlx_lm/models/llama.py",
+          "md5": "acde1588158f72888e883e5d503cbf82"
+        }
+      },
+      "missing": []
+    },
+    "env_knobs": {
+      "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "<HOME>",
+      "LANG": "en_US.UTF-8",
+      "LOGNAME": "<OPERATOR>",
+      "MLX_GDN_FUSE_MODEL": "1",
+      "MLX_ROCM_F32_LOGITS": "1",
+      "MLX_ROCM_LAST_POS_DEBUG": "1",
+      "MLX_ROCM_PACKED_WORD_OUTPUT": "1",
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": "0",
+      "MLX_ROCM_QMM_PATH_TRACE": "1",
+      "OLDPWD": "<HOME>",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "PWD": "<HOME>",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "<CAND_REPO>/python:<DEP>:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+      "PYTHONUNBUFFERED": "1",
+      "R446_DECODE": "1",
+      "R454_G5_PACKED_DIAG_OUT": "<VAR_TMP>/r454-g5-packed-diagnostic-mistral-debug-output",
+      "R70_BINARY_SOURCE": "R454_G5_PACKED_DIAG_candidate-on",
+      "R70_ENGINE_CHANGE": "R454_G5_WIDE_FLOAT32",
+      "R70_EXPECTED_SO_MD5": "274d0b6fc61ba705245c648601538801",
+      "R70_GEN_TOKENS": "8",
+      "R70_OUTPUT_GATE": "0",
+      "R70_REPO": "<CAND_REPO>",
+      "R70_REPS": "1",
+      "R70_REQUIRE_RESIDENCY": "0",
+      "ROCR_VISIBLE_DEVICES": "0",
+      "SHELL": "/usr/bin/zsh",
+      "SHLVL": "2",
+      "SSH_CLIENT": "<TAILNET> 39220 22",
+      "SSH_CONNECTION": "<TAILNET> 39220 <TAILNET> 22",
+      "TMPDIR": "<VAR_TMP>",
+      "TRANSFORMERS_NO_ADVISORY_WARNINGS": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USER": "<OPERATOR>",
+      "XDG_CACHE_HOME": "<VAR_TMP>/cache",
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "XDG_SESSION_CLASS": "user",
+      "XDG_SESSION_ID": "23186",
+      "XDG_SESSION_TYPE": "tty",
+      "_": "/usr/bin/timeout"
+    },
+    "missing_env_knobs": []
+  },
+  "decode_mode": true,
+  "counter_offsets": {
+    "hits": 131672632,
+    "inserts": 131672656,
+    "evictions": 131672680,
+    "cache_peak": 131672720,
+    "cap": 131672728,
+    "resident_entries": 131672736,
+    "resident_bytes": 131672744,
+    "residency_headroom_target": 131672752,
+    "scratch_pool_bytes": 131672760,
+    "scratch_uses": 131672768,
+    "scratch_bytes_peak": 131672776,
+    "effective_cap": 131673104
+  },
+  "packed_model_file_bytes": 4077395968,
+  "packed_container_file_bytes": 4077480215,
+  "card_total_bytes": 17095983104,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_8",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4077395976,
+      "start_ns": 1967269518759667,
+      "end_ns": 1967270921633643,
+      "wall_ms": 334.184997016564,
+      "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+      "prompt_tokens": 1079,
+      "prefill_wall_ms": 1068.67152499035,
+      "full_wall_ms": 334.184997016564,
+      "decode_wall_ms": -734.486527973786,
+      "decode_tok_s": null,
+      "hits": 0,
+      "inserts": 138,
+      "evictions": 138,
+      "cache_peak": 8489271296,
+      "cap": 3165126656,
+      "effective_cap": 8489271296,
+      "resident_entries": 0,
+      "resident_bytes": 0,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 8489271296,
+      "active_after_bytes": 5071351072,
+      "peak_after_bytes": 13311902240,
+      "allocator_cache_after_bytes": 156030208,
+      "scratch_pool_bytes": 117440512,
+      "scratch_uses": 300,
+      "scratch_bytes_peak": 117440512,
+      "non_cache_active_bytes": 4953910560,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        1619,
+        13048,
+        27856,
+        5054,
+        2006,
+        1040,
+        20602,
+        1072
+      ],
+      "stream_sha": "1f9c64a3064d39df",
+      "packed_model_file_bytes": 4077395968
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": [],
+    "full_walls_ms": [],
+    "decode_walls_ms": [],
+    "median_full_ms": null,
+    "median_decode_ms": null,
+    "decode_tok_s": null
+  },
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "counter_layout_valid": true,
+  "complete": true,
+  "output_gate": {
+    "status": "DISABLED"
+  },
+  "valid": true,
+  "scope": {
+    "engine_change": "R454_G5_WIDE_FLOAT32",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}
