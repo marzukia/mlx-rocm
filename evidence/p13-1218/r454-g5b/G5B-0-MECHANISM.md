@@ -1,0 +1,8 @@
+# G5b-0 mechanism read — zero card
+
+STATUS: COMPLETE BEFORE G5B-1. NO CARD PROCESS WAS USED FOR THIS READ.
+
+- Changed matmul: at record tip `069c73830fd4f0934d30cd62e6b04948c85556e4`, `harness/f32_logits.py:138-147` calls `mx.quantized_matmul` for the final word-output projection when `MLX_ROCM_PACKED_WORD_OUTPUT=1`. The call uses a float32 hidden operand and the packed uint32 weight, scales and biases. Main `5708a0027ab31b2afe987d608d0153f8447451f5` has no packed-flag reader and instead uses the materialized full-width `w32` table with `mx.matmul` at `harness/f32_logits.py:149`.
+- Why the cost should fall: the packed path avoids materializing and reading the full-width float32 weight table. The candidate’s float32 small-matrix decode instantiation can read packed weights directly, with scales and biases read separately.
+- Expected magnitude: the R450 byte-floor read gives Phi4 full-f32 floor `4.414702658203125 ms/token` versus packed-plus-scales/biases floor `1.1726553935852053 ms/token`, a floor difference of `3.24204726461792 ms/token`. These are bandwidth floors, not measured candidate savings. G1 measured the wide-route cost at `2.066323 ms/token` with the rig off. Gate 5a measured `15.875395 ms/token` with the rig on and route off against the board’s `13.790954 ms/token`, a `2.084441 ms/token` difference and `0.88 per cent` agreement. The G5b measurement target is therefore approximately `2.08 ms/token`, not the separate rig cost of `2.756121 ms/token`.
+- Gate consequence: no build or card minute precedes this read. G5b-1 must build from the record tip, print the harness and wheel digests, and abort before the card on any mismatch.
