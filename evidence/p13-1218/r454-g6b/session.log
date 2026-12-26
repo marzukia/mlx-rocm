@@ -1,0 +1,50 @@
+R454_G6B_START iso=2026-12-26T02:28:45Z head=069c73830fd4f0934d30cd62e6b04948c85556e4 wheel=ef04c7be047fa4be0ae8148d7ec4338d harness=80cda9160219d6d3a02b53aad8b9b230 engine=2df8f7f97ed327ecf3f67de0f9570822 qmm=092dd6e06cfda540ad2d577a0c2104d0 probe_md5=ca2ea22794bafaabb5d9d60d593b4aab processes=12 faces=phi4-mini,gemma-4-e4b arms=hybrid,full-packed,full-off processes_per_arm=2 reps_per_process=2 generation_tokens=512 decode_tokens=511 cold_policy=rep0_retained_and_excluded session_bound=300 expected_result_files=12
+R454_G6B_ARM_START run=phi4-mini-hybrid-rep0 face=phi4-mini arm=hybrid rep=0 packed_prefill=0 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-hybrid-rep0 face=phi4-mini arm=hybrid selected=NOT_LOGGED common_dense=54c20100000000000000000000000000 status=not_logged observations=16
+R454_G6B_COMPARE run=phi4-mini-hybrid-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-hybrid-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=phi4-mini-full-packed-rep0 face=phi4-mini arm=full-packed rep=0 packed_prefill=1 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-full-packed-rep0 face=phi4-mini arm=full-packed selected=b9420200000000000000000000000000 common_dense=54c20100000000000000000000000000 status=observed observations=18
+R454_G6B_COMPARE run=phi4-mini-full-packed-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-full-packed-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=phi4-mini-full-off-rep0 face=phi4-mini arm=full-off rep=0 packed_prefill=0 packed_decode=0 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-full-off-rep0 face=phi4-mini arm=full-off selected=NOT_LOGGED common_dense=54c20100000000000000000000000000 status=not_logged observations=16
+R454_G6B_COMPARE run=phi4-mini-full-off-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-full-off-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=phi4-mini-full-off-rep1 face=phi4-mini arm=full-off rep=1 packed_prefill=0 packed_decode=0 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-full-off-rep1 face=phi4-mini arm=full-off selected=NOT_LOGGED common_dense=54c20100000000000000000000000000 status=not_logged observations=16
+R454_G6B_COMPARE run=phi4-mini-full-off-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-full-off-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=phi4-mini-full-packed-rep1 face=phi4-mini arm=full-packed rep=1 packed_prefill=1 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-full-packed-rep1 face=phi4-mini arm=full-packed selected=b9420200000000000000000000000000 common_dense=54c20100000000000000000000000000 status=observed observations=18
+R454_G6B_COMPARE run=phi4-mini-full-packed-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-full-packed-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=phi4-mini-hybrid-rep1 face=phi4-mini arm=hybrid rep=1 packed_prefill=0 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=phi4-mini-hybrid-rep1 face=phi4-mini arm=hybrid selected=NOT_LOGGED common_dense=54c20100000000000000000000000000 status=not_logged observations=16
+R454_G6B_COMPARE run=phi4-mini-hybrid-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G6B_ARM_DONE run=phi4-mini-hybrid-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-hybrid-rep0 face=gemma-4-e4b arm=hybrid rep=0 packed_prefill=0 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-hybrid-rep0 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged observations=0
+R454_G6B_COMPARE run=gemma-4-e4b-hybrid-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-hybrid-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-full-packed-rep0 face=gemma-4-e4b arm=full-packed rep=0 packed_prefill=1 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-full-packed-rep0 face=gemma-4-e4b arm=full-packed selected=b6420200000000000000000000000000 common_dense=NOT_LOGGED status=observed observations=2
+R454_G6B_COMPARE run=gemma-4-e4b-full-packed-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-full-packed-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-full-off-rep0 face=gemma-4-e4b arm=full-off rep=0 packed_prefill=0 packed_decode=0 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-full-off-rep0 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged observations=0
+R454_G6B_COMPARE run=gemma-4-e4b-full-off-rep0 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-full-off-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-full-off-rep1 face=gemma-4-e4b arm=full-off rep=1 packed_prefill=0 packed_decode=0 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-full-off-rep1 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged observations=0
+R454_G6B_COMPARE run=gemma-4-e4b-full-off-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-full-off-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-full-packed-rep1 face=gemma-4-e4b arm=full-packed rep=1 packed_prefill=1 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-full-packed-rep1 face=gemma-4-e4b arm=full-packed selected=b7420200000000000000000000000000 common_dense=NOT_LOGGED status=observed observations=2
+R454_G6B_COMPARE run=gemma-4-e4b-full-packed-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-full-packed-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_ARM_START run=gemma-4-e4b-hybrid-rep1 face=gemma-4-e4b arm=hybrid rep=1 packed_prefill=0 packed_decode=1 bound_s=60
+R454_G6B_ALGORITHM run=gemma-4-e4b-hybrid-rep1 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged observations=0
+R454_G6B_COMPARE run=gemma-4-e4b-hybrid-rep1 checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6B_ARM_DONE run=gemma-4-e4b-hybrid-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6B_DONE iso=2026-12-26T02:32:55Z elapsed_s=250 rc=0 result_files=12 expected_result_files=12
