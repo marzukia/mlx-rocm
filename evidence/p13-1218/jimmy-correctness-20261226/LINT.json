@@ -1,0 +1,25 @@
+{
+  "clang_format_diff": {
+    "command": "git diff -U0 -- mlx/backend/rocm/quantized/qmm.hip | clang-format-diff -p1",
+    "output": "",
+    "returncode": 0
+  },
+  "diff_check": {
+    "command": "git diff --check",
+    "output": "",
+    "returncode": 0
+  },
+  "precommit": {
+    "command": "pre-commit run --files mlx/backend/rocm/quantized/qmm.hip",
+    "note": "The repository hooks do not match .hip files; every hook reported no files to check.",
+    "output": "check yaml...........................................(no files to check)Skipped\nclang-format.........................................(no files to check)Skipped\nblack................................................(no files to check)Skipped\nisort................................................(no files to check)Skipped\ncmake-format.........................................(no files to check)Skipped\n",
+    "returncode": 0
+  },
+  "whole_file_clang_format": {
+    "baseline_error_count": 1579,
+    "command": "clang-format --dry-run --Werror mlx/backend/rocm/quantized/qmm.hip",
+    "current_error_count": 1580,
+    "note": "Existing file-wide HIP style violations; no whole-file reformat was applied.",
+    "returncode": 1
+  }
+}
