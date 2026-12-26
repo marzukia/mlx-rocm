@@ -96,7 +96,7 @@ void HipEvent::wait() {
     fprintf(stderr, "%d, g_decode_capturing=%d)\n", (int)blocking,
         (int)g_decode_capturing.load(std::memory_order_relaxed));
   }
-  // The (d) fix (the cloudy 17:43Z ruling, the round 5 build): under a full
+  // The (d) fix (the 17:43Z ruling, the round 5 build): under a full
   // decode-step stream capture the Synchronizer event is recorded on the
   // capturing stream (the hipEventRecord, deferred to graph execution), so
   // hipEventQuery never returns hipSuccess while the capture is open and the

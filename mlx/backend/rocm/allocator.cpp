@@ -443,9 +443,9 @@ static void free_rocm_buffer_cb(RocmBuffer* buf) {
   allocator().free_rocm_buffer(buf);
 }
 
-// Order A instrumentation (12-18, the cloudy relay): the malloc-failure
-// churn counters (cloudy: "no eviction counter exists = a named gap; add as
-// many as you can without touching values"). Instrumentation only: atomic
+// Order A instrumentation (12-18, the lane relay): the malloc-failure
+// churn counters (lane note: "no eviction counter exists = a named gap; add
+// as many as you can without touching values"). Instrumentation only: atomic
 // counters at the existing malloc-failure / reclaim sites + one stderr line
 // at process exit; no value path is touched (bit-exact by construction).
 static std::atomic<long> alloc_malloc_failures{0};
