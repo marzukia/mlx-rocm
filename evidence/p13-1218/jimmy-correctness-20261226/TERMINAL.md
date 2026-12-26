@@ -13,7 +13,7 @@
 - deterministic runs: seven faces complete; two repeats per face; all graded/fast token streams and captured logits match internally; all repeats are bit-identical
 - reference comparison: frozen logits pins do not match on any face; mistral-7b, phi4-mini, and llama31-8b retain their token-stream pins; the other four faces do not retain their token-stream pins
 - before/after digests: each face record in SUMMARY.json and raw/ contains the original fast, graded, and observed digests
-- lint: configured pre-commit changed-file check passed; clang-format-diff passed; git diff --check passed; whole-file HIP format scan retains pre-existing violations
+- lint: changed-file pre-commit checks pass after Black formatted raw/probe.py; CI job 160792826374 initially failed on that file; targeted and changed-file rechecks pass; clang-format-diff and git diff --check pass; whole-file HIP format scan retains pre-existing violations
 - identifier hit count: 0
 - line-wrap hit count: 0
 - worktree cleanliness: clean at the pushed head; no untracked files
