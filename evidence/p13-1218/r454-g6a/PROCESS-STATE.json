@@ -1,0 +1,35 @@
+{
+  "finding": "FIRST_CALL_PINNED_ALGORITHM_TENSILE_INITIALIZATION_STATE",
+  "root_cause_status": "PROCESS_START_STATE_IDENTIFIED; EXACT_TENSILE_ROOT_CAUSE_NOT_PROVEN",
+  "raw_sources": [
+    "<SCRATCH>/r454-g5b-board-raw",
+    "<SCRATCH>/r454-g5b-prompt-cold-raw"
+  ],
+  "phi4_packed1_steady_prefill_median_ms": {
+    "pair0": 209.11688008345664,
+    "pair1": 625.2941810525954,
+    "pair2": 624.1584210656583
+  },
+  "prompt_cold_candidate_steady_prefill_walls_ms": [616.8555552139878, 620.7421140279621, 621.3550549000502],
+  "prompt_cold_control_steady_prefill_walls_ms": [200.30815014615655, 199.96100198477507, 200.285506201908],
+  "lm_head_pin_first_by_pair": {
+    "pair0": "c3420200000000000000000000000000",
+    "pair1": "b9420200000000000000000000000000",
+    "pair2": "b9420200000000000000000000000000"
+  },
+  "final_dcache_stats_identical": true,
+  "final_dcache_stats": "hits=0 inserts=128 insert_bytes=6442450944 lru_evictions=128 resident_entries=0 scratch_pool_bytes=2458386432 scratch_uses=899 packed_read_tiles=6384576",
+  "allocator_stats_differ": true,
+  "environment_knobs_identical": true,
+  "native_wmma_and_hipBLASLt_caps_identical": true,
+  "source_references": {
+    "pin_first_fetch": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1138-1165",
+    "decision_log": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1422-1435",
+    "process_portability": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:2044-2054"
+  },
+  "raw_log_md5": {
+    "pair0": "cc1f3cf4b55f7fd9495f6fae2289adb4",
+    "pair1": "fc05e8ca637841aa8e369d92d9f68def",
+    "pair2": "ff48c8260c4c2918246e32b36f0eacc1"
+  }
+}
