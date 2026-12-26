@@ -43,8 +43,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   the statistic. On **mistral** the printed control `11.329197` matches *neither* the mean
   (11.328619) nor the median (11.329237) — the printed absolutes are not reproducible from
   one rule. Same face: printed gain `0.686975` is not the difference of its own row values
-  (0.686917) and not the paired mean delta (0.686253). All gaps ≤ 0.15 per cent: immaterial
-  to the verdict, material to "recomputed by me from the per-process absolutes".
+  (0.686917) and not the paired mean delta (0.686253). All gaps ≤ 0.15 per cent: immaterial to the verdict, material to "recomputed by me from the per-process absolutes".
 - Gains and bars, recomputed: phi4 2.570895 (paired mean) / 2.567075 (printed); control
   between-process three-SE 0.016393 → **156.6x** ✓; mistral three-SE 0.012966 → **53.0x** ✓;
   gemma three-SE 0.012217 → **270.9x** ✓. Sign agreement **3/3 in all three faces** ✓
@@ -57,14 +56,12 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
 - **The divisor defence guards a quantity that cannot move the claim.** Percentages and SE
   multiples are ratios of two quantities divided by the same divisor, so 156.6x / 53.0x /
   270.9x and 19.04 / 6.06 / 16.33 per cent are invariant to 511 vs 512; only the ms/token
-  absolutes scale, by 0.2 per cent. "Under the matched 512 basis the gains are identical to
-  two decimals" is therefore vacuous, not a check.
+  absolutes scale, by 0.2 per cent. "Under the matched 512 basis the gains are identical to two decimals" is therefore vacuous, not a check.
 - **The rate reconciliation sentence is factually wrong.** `74.158761` and `91.628043` are
   the doer's `decode_tok_s_lane` column, and `lane` **is** the 511 basis
   (511 / (6890.624384/1000) = 74.1587, printed 74.158761; `decode_tokens: 511` in every raw).
   The doer's 512 column is the `matched` one: 74.303886 / 91.807355. So my divisor and the
-  doer's printed rates need no basis reconciliation at all — both are 511 — the only real
-  difference is statistic (mean-of-three-process rates vs median-of-three-process walls,
+  doer's printed rates need no basis reconciliation at all — both are 511 — the only real difference is statistic (mean-of-three-process rates vs median-of-three-process walls,
   ≤ 0.02 per cent). Correct one-sentence version: *both arms and both banked columns use the
   bank's own 511-step lane basis; my absolutes are medians of the three process walls, the
   doer's printed tok/s are means of the three process rates, and the 512 column in the bank
@@ -83,8 +80,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   call is the single `mx.matmul` at `:149` of that blob). So the one knob is the one branch,
   and the branch **is** "read the packed holder" vs "read the materialized full-width f32
   table". Nothing else differs: `env_knobs` are byte-identical across the 18 rows apart from
-  the flag (diffed for the phi4 candidate trio: zero differences). The gain cannot come from
-  an unaccounted arm difference. **This claim holds.**
+  the flag (diffed for the phi4 candidate trio: zero differences). The gain cannot come from an unaccounted arm difference. **This claim holds.**
 - Engine side: the packed projection reaches the decode matvec family —
   `qmm.hip:4704-4705` prints `[qmm-path] QMV M N K`; `wide_ok` is at `:4841-4846`, the wide
   launch at `:4847-4875`, the kernel at `:3647-3712`.
@@ -112,8 +108,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   1.172655394 = 3.242047 ms/token) it recovers 79.2 per cent, i.e. the gain sits inside the
   physical bound — which is the sentence the mechanism paragraph wanted. The same line
   pre-registered a target of "approximately 2.08 ms/token"; the measurement printed 2.567,
-  23 per cent **over** its own pre-registered expectation, and the ruling does not note the
-  overshoot (it is inside the 3.242 byte bound, so it is not a void — it is unstated).
+  23 per cent **over** its own pre-registered expectation, and the ruling does not note the overshoot (it is inside the 3.242 byte bound, so it is not a void — it is unstated).
 
 ### 3. The control-wheel concern — WEAK (real, correctly blocks the board; risk mislocated; card partly banked)
 
@@ -123,19 +118,15 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   +1.49 / +1.74 / −0.85 are the median basis). In ms/token the phi4 gap is
   13.790954 − 13.484588 = **0.306366**, which is **18.7x** that arm's own three-SE (0.016393):
   the gap is not noise, and the signs differ per face, so no single constant fixes it.
-- Is it big enough to invalidate a pass claim? **Yes, and it invalidates the phi4 claim,
-  not the 7B claim.** Two reconstructions, denominators named (anchor rates 111.7 / 109.0 /
+- Is it big enough to invalidate a pass claim? **Yes, and it invalidates the phi4 claim, not the 7B claim.** Two reconstructions, denominators named (anchor rates 111.7 / 109.0 /
   107.8):
   - board absolute − paired mean delta: phi4 13.790954 − 2.570895 = 11.220059 → 89.126 tok/s
     = **79.79 pct**; mistral 11.577250 − 0.686253 = 10.890997 → 91.819 = **84.24 pct**;
     gemma 19.897132 − 3.314450 = 16.582682 → 60.304 = **55.94 pct**.
   - control-drift removed additively from the candidate percentage: phi4 82.030 − 1.475 =
     **80.56**; mistral 86.206 − 1.739 = **84.47**; gemma 54.729 + 0.845 = **55.57**.
-  The 7B clears 80 under every reconstruction (84.2-84.5), so its pass does **not** hinge on
-  the candidate's 0.687 — the control alone clears it, exactly as §2 says, and it still
-  clears after the correction. The face whose 80-line verdict the wheel problem decides is
-  **phi4-mini: 79.79 – 80.56 against the ruling's printed 82.02**, and §5 puts that 82.02 in
-  front of the operator as the number that carries the answer-key decision.
+  The 7B clears 80 under every reconstruction (84.2-84.5), so its pass does **not** hinge on the candidate's 0.687 — the control alone clears it, exactly as §2 says, and it still clears after the correction. The face whose 80-line verdict the wheel problem decides is
+  **phi4-mini: 79.79 – 80.56 against the ruling's printed 82.02**, and §5 puts that 82.02 in front of the operator as the number that carries the answer-key decision.
 - Is the ordered round the cheapest correct fix? **Not for phi4 — a zero-card wheel control
   is already in the record.** `r454-g5c/route-on` is a packed=0 arm on the **board wheel**
   `7561f768` (its `scripts/r454_g5c.sh:21` exports `MLX_ROCM_PACKED_WORD_OUTPUT=0` and
@@ -151,9 +142,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   named cause, not machine state. Honest caveat: 5c ran a different runner
   (`scripts/r452_decode_probe.py`), so that pair carries a probe difference and bounds rather
   than settles; that is the one legitimate reason to still buy a same-runner control — for
-  **two** faces, not three, and at 1 process per face rather than 3 (a 1.5-point effect
-  against a 0.016-point three-SE does not need triplication). The card-free step the ruling
-  skipped is simply printing the paired-gain reconstruction next to the absolute.
+  **two** faces, not three, and at 1 process per face rather than 3 (a 1.5-point effect against a 0.016-point three-SE does not need triplication). The card-free step the ruling skipped is simply printing the paired-gain reconstruction next to the absolute.
 
 ### 4. Prompt columns UNGRADED — WEAK (right call, refuted excuse, and the regression it kept alive is already excluded)
 
@@ -165,8 +154,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   pair0 205.7-209.9 (all 5 fast), pair1 622.4-625.7 (all 5 slow), pair2 622.4-625.6 (all 5
   slow); control arm 218.76 / 219.20 / 218.91 medians, tight. A 5-of-5 state inside the
   process, three identical processes apart from the flag, `env_knobs` diff zero.
-- Does the bank separate "cold" from "a real 8-bit packed prefill cost"? **Yes — and the
-  ruling said it cannot.** The candidate's pair0 prefill median 209.12 ms is **faster** than
+- Does the bank separate "cold" from "a real 8-bit packed prefill cost"? **Yes — and the ruling said it cannot.** The candidate's pair0 prefill median 209.12 ms is **faster** than
   the control's 218.91 ms on the same 8-bit holder (`Phi-4-mini-instruct-q8full`,
   `activity/log:7`; `bits=8` in the trace lines), same session, same build, same input. A
   code cost cannot be absent in one process and 3x present in two others of the same binary
@@ -177,10 +165,8 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   per rep — and the packed arm routes that M=977 shape into the engine's DEQUANT-EMM prefill
   branch (`activity/log:12-14`) with the dequant cache printing 6.27 GB inserts at process end.
 - Does the anomaly contaminate the decode win? **No, and the ruling did not check this — I
-  did.** Decode is uncorrelated with the prefill state: the two slow-prefill candidate
-  processes are its *fastest* decoders (5577.317 / 5572.415 vs the fast-prefill process's
-  5580.961 ms), and each process's 5 decode walls are tight (spread < 3 ms). The decode
-  reading is safe whatever the prefill state is.
+  did.** Decode is uncorrelated with the prefill state: the two slow-prefill candidate processes are its *fastest* decoders (5577.317 / 5572.415 vs the fast-prefill process's
+  5580.961 ms), and each process's 5 decode walls are tight (spread < 3 ms). The decode reading is safe whatever the prefill state is.
 - Net: UNGRADED is the right disposition and the board's prompt rows should not move, but the stated reason ("unlabelled cold contamination vs a real 8-bit cost") is wrong on both halves, and order 3 ("re-measure with cold excluded and labelled") asks for what the runner already does.
 
 ### 5. Score surface and C13 — BROKEN (the kernel is clean; the rule sentence is not)
@@ -202,8 +188,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   the sum** (`s*Σ(x·q) + b*Σx` with per-lane strided partials and a shuffle-tree reduce) while
   the control multiplies each dequantized weight — itself already rounded once to f32 by
   `mx.dequantize` — by x and sums in another order. Same width, different association and
-  different reduction order. So a digest move is **expected by construction**, which is a
-  better argument than "precision-neutral" — but it is not the argument the C13 rule accepts.
+  different reduction order. So a digest move is **expected by construction**, which is a better argument than "precision-neutral" — but it is not the argument the C13 rule accepts.
 - C13 as the record states it: `GATE-CHANGELOG.md:396` "a checksum change voids the gain as
   C13 **regardless of wall time**" (same words at `evidence/p13-1218/r40-fix-design.md:11,20`
   and `evidence/p13-1218/wave-terminal.md:19`), and the precedent with these exact digits,
@@ -214,10 +199,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   mistral `99f46d99 → 139ff183`, gemma `60d21dde → ccf51c2f` (`expected_logits_sha256` vs
   `output_logits_sha256`, row by row). Token streams match the pin in 18/18.
 - So "keeps the precision rule of C13 intact (full-width results, packed storage)" restates
-  C13 as an output-width rule to make it pass. By the rule as written and as applied to R153,
-  this candidate is **FAIL_C13 / EXACTNESS_BLOCKED** and the gain is void until the operator
-  waives or re-pins — which is exactly the decision §5 asks for. §1 and §5 disagree with each
-  other, and the sentence that reaches the operator's eye first is the one that says "intact".
+  C13 as an output-width rule to make it pass. By the rule as written and as applied to R153, this candidate is **FAIL_C13 / EXACTNESS_BLOCKED** and the gain is void until the operator waives or re-pins — which is exactly the decision §5 asks for. §1 and §5 disagree with each other, and the sentence that reaches the operator's eye first is the one that says "intact".
   Also: §5 names the digest move for phi4 only; it does not say the key is broken on all three
   faces, i.e. a three-face failure reported with one face's digits.
 
@@ -250,8 +232,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   **77.24 pct (k=1, equal to published since proposed = evaluated), 62.28 pct (k=2, the figure
   fleet memory 2052 already banked as 426/684), and 465/918 = 50.65 pct (k=3)** — below the
   reference at every leg. Published 66.81 pct for k=3 is `accepted/evaluated`, a denominator
-  the pin never uses, and sitting next to the pin's 0.575 it reads as **above** the reference
-  when on the pin's basis we are 6.9 points **below** it.
+  the pin never uses, and sitting next to the pin's 0.575 it reads as **above** the reference when on the pin's basis we are 6.9 points **below** it.
 
 ## COPES FOUND
 
@@ -277,8 +258,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   an arm that already exists at `r454-g5c/route-on` (board wheel, packed=0, same window).
 - Not found: no invented gate (the 80 line and the MTP legs carry operator msgIds and the
   manifest `gate_note` quotes the N/10 correction), no hardware excuse (the ruling blames its
-  own order, and I found no machine-state claim that survives — the prefill anomaly is a
-  per-process software state, and I explicitly did not call it "the machine").
+  own order, and I found no machine-state claim that survives — the prefill anomaly is a per-process software state, and I explicitly did not call it "the machine").
 
 ## REFUTED BY EXAMPLE
 
@@ -286,11 +266,8 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   rows match, logits digests differ) was ruled **FAIL_C13 / EXACTNESS_BLOCKED**, not "C13
   intact". The precedent is in this repo, on the branch I am ruling from.
 - **`r454-g5c/route-on`** — the record already contains a packed=0 arm on the board wheel at
-  the board window reproducing the board's phi4 row to 0.07 points in a new session. That
-  refutes both "the wheel/session pair is unresolvable without card" and "the gap might be
-  session state": the board value came back in a different session on the board build.
-- **The bank's own phi4 packed1 pair0** — prefill 209.12 ms against the control's 218.91 ms
-  on the same 8-bit holder: refutes "a genuine packed-path prefill cost" without new card.
+  the board window reproducing the board's phi4 row to 0.07 points in a new session. That refutes both "the wheel/session pair is unresolvable without card" and "the gap might be session state": the board value came back in a different session on the board build.
+- **The bank's own phi4 packed1 pair0** — prefill 209.12 ms against the control's 218.91 ms on the same 8-bit holder: refutes "a genuine packed-path prefill cost" without new card.
 
 ## THE GAP (asserted with no evidence in the record)
 
@@ -307,8 +284,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
    `:4843`): the byte-floor line in `G5B-0-MECHANISM.md:5-7` implies it, nothing records it.
 6. Hosted main `5708a002` versus the `box` mirror's main `b5251cb7` differ; fleet memory 2054
    already flags a mirror lag on the record branch. Nothing in this bank depends on it, but the
-   "hosted and mirror heads verified identical" provenance line should not be re-used without
-   a fresh read.
+   "hosted and mirror heads verified identical" provenance line should not be re-used without a fresh read.
 
 ## CHEAPEST NEXT TEST
 
@@ -321,13 +297,9 @@ One card-free step settles the biggest open item (whether phi4-mini clears 80):
 > **80.56**.
 
 Expected reading of each outcome: if the operator accepts the paired-delta estimator, phi4
-lands **at** the line (79.79-80.56) and the 7B lands clear (84.2-84.5) — so the pass sentence
-must be rewritten before it reaches him, and only the 7B can be called over the line from this
-bank. If he requires a board-build absolute, then the wheel control to buy is **two faces
+lands **at** the line (79.79-80.56) and the 7B lands clear (84.2-84.5) — so the pass sentence must be rewritten before it reaches him, and only the 7B can be called over the line from this bank. If he requires a board-build absolute, then the wheel control to buy is **two faces
 (mistral, gemma), one process each, on `7561f768` with the same runner as 5b** (~2 minutes, not
-4), because phi4's board-wheel arm is already banked. Independently and free: re-label this
-candidate **mechanism PASS + FAIL_C13 + EXACTNESS_BLOCKED** (R153's words), print the
-three-face digest table, and keep §5's operator question exactly where it is — the answer-key decision is the waiver, not a C13 pass.
+4), because phi4's board-wheel arm is already banked. Independently and free: re-label this candidate **mechanism PASS + FAIL_C13 + EXACTNESS_BLOCKED** (R153's words), print the three-face digest table, and keep §5's operator question exactly where it is — the answer-key decision is the waiver, not a C13 pass.
 
 ## WHAT HOLDS (so the win is not thrown out with the labels)
 
@@ -335,7 +307,6 @@ three-face digest table, and keep §5's operator question exactly where it is �
 build log, build session env and symbol scan are tracked (`git ls-files` counts the three);
 token streams match the pinned answer key in 18/18 including all 9 candidate rows; the control
 arm is digest-neutral 9/9; the paired decode gain re-derives at 2.567 / 0.687 / 3.309 ms/token
-against between-process three-SE of 0.0164 / 0.0130 / 0.0122 ms/token with 3/3 signs, inside
-the bank's own 3.242 ms/token byte floor, on three families, with the only arm difference being
+against between-process three-SE of 0.0164 / 0.0130 / 0.0122 ms/token with 3/3 signs, inside the bank's own 3.242 ms/token byte floor, on three families, with the only arm difference being
 one env knob gated in `harness/f32_logits.py:109-153`. The win is real. The pass sentence, the
 C13 sentence, the prefill excuse and the MTP acceptance column are not.
