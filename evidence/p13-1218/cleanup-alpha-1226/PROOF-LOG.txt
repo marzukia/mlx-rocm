@@ -257,3 +257,28 @@ cmd: clang-format --dry-run -Werror --style=file mlx/backend/rocm/allocator.cpp
 exit=0 (allocator.cpp is in the clang-format hook scope; the three .hip files are not, and were already non-clean at main)
 cmd: git status --short
 exit=0 (no file lines above = worktree clean)
+
+===== addendum: the same matrix re-run at the pushed bank head =====
+record head: ad09b8ce2c0e4a28086902e6984d2cca4e6089ac
+board manifest md5: 63cf6258f4a37b2dece416e4c9415d9e  evidence/p13-1218/BOARD-MANIFEST.json
+cleanup branch head: e239a710aa06a360c32c018896dc074a95eea5d2 (pushed)
+----- A1 current 10/10 manifest at the pushed record head (wheel currency expected to fail)
+cmd: cd /tmp/record4473 && python3 scripts/board_manifest_check.py <current manifest>
+exit=3
+    generation_wheel: current wheel 7561f76800808802 (derived from the rows (the manifest declares no current wheel))
+    prompt_wheel: current wheel 30e46526 (derived from the rows (the manifest declares no current wheel))
+  BANK INTEGRITY | banks=307 entries=8932 digested-but-untracked=0 unparsed-rows=0
+    BOARD FAULT: qwen35-4b k=1 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+    BOARD FAULT: qwen35-4b k=2 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+    BOARD FAULT: qwen35-4b k=3 (MTP): prompt_wheel wheel 12-14 board buil is not the board's current wheel 30e46526 (the row names it, but the manifest declares no current wheel, so the comparison is derived from the rows) - a number measured on an older binary must name its wheel and the board must name the current one
+  BOARD CHECK VERDICT: FAIL (3 faults)
+----- A2 same manifest with one top-level current wheel declared
+cmd: cd /tmp/record4473 && python3 scripts/board_manifest_check.py <manifest + current_wheel>
+exit=0
+    generation_wheel: current wheel 7561f76800808802 (declared)
+    prompt_wheel: current wheel 7561f76800808802 (declared)
+  BANK INTEGRITY | banks=307 entries=8932 digested-but-untracked=0 unparsed-rows=0
+  BOARD CHECK VERDICT: PASS (10/10 rows, all percentages recomputed, anchors match the frozen tables, every number carries a working source pointer, every bank digest is a tracked file)
+----- A3 gate 8 across the whole record tree at this head (the good case, this bank included)
+cmd: cd /tmp/record4473 && python3 scripts/board_manifest_check.py <manifest + current_wheel>
+  see A2: banks / entries / digested-but-untracked are printed by the same run
