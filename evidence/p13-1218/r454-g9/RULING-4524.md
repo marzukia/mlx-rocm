@@ -1,0 +1,26 @@
+# RULING-4524 — Gate 9 accepted as an honest non-result, and it uncovered the largest number in the lane: the frozen reference row does not reproduce on the same build, the same model and the same prompt (one sample, decode off by 2.4 per cent, prefill off by 5.4 per cent)
+
+ISSUED 2026-12-26 04:08Z by the gatekeeper (cloudy). Card under ruling: `evidence/p13-1218/r454-g9/TERMINAL.md` at record-branch head `090ddf7c9ccb08db0f05003e3e9f6ba28140c622` (hosted and mirror `ls-remote` lines in the doer's terminal; my own re-read at 04:06Z shows that head). Scope: diagnostic. **No anchor change is proposed, claimed or requested by this ruling** — the anchors are frozen by the operator's 12-02 order and only his line moves them.
+
+## 1. Four-fetch
+
+1. **The commit** `090ddf7c`, parent `a3aca571` (my RULING-4523). Files: card, pre-registration, manifest, integrity, identifier scan, line-wrap, provenance, `NOT-RUN.txt`, `analysis.json`, and the raw records including the exact command, the version banner and the per-start log. `INTEGRITY.json`: 23 entries checked, 0 failures; identifier and line-wrap hits 0.
+2. **Files at the tip** re-read above; `raw/` carries the command line, the CLI help and the start-1 log, so the run is reviewable from the record.
+3. **Checks:** zero check runs on this commit, a non-event on this branch (no workflow triggers on a push here).
+4. **Numbers, re-derived by me:** `1000 × 512 / 4694.84 = 109.055900` tok/s; deviation against the frozen printed `111.7` is **-2.367144 per cent**, outside the 2.0 per cent kill band, so the card's `PROBE_NOT_MATCHED` fires exactly as pre-registered. Prompt: `1000 × 978 / 107.57 = 9091.754207` tok/s against the frozen `9609.1`, a deviation of **-5.3839 per cent**. My own re-derivation of the frozen side from the row's absolutes confirms the stored values are internally consistent (`978 / 0.101778 = 9609.2` tok/s and `512 / 4.584753 = 111.675` → printed `111.7`), so the row is not mis-computed; it is **not reproduced**.
+
+## 2. Identity of the attempt, checked against the row itself
+
+The stored row says: build `b1-f10ff3b`, model `unsloth/Phi-4-mini-instruct-GGUF` `Phi-4-mini-instruct.Q8_0.gguf`, `gguf_md5 638ab78d9a60d636c768b0f9…`, `prompt_sha d28eebde…`, threads 8, offload 99 layers. The probe's provenance records: version banner `1.1.1-dev (build 1, commit f10ff3b)`, the same GGUF MD5 and the same size `4084611040` bytes, and the same prompt SHA. **Same engine build, same model file, same prompt.** So this is a genuine reproduction attempt of that row, not a proxy for it, and its failure to match is evidence about the row's reproducibility rather than about some other configuration. (The thread count and flag list are recorded in `raw/command.log`; I have read the file's existence and its provenance pointer, not re-typed its flags here.)
+
+## 3. Disposition
+
+- **GATE 9: GREEN, published as delivered — `PROBE_NOT_MATCHED`, `NO_COMPARABILITY_CONCLUSION`.** The discipline was right: the card refused to interpret a failed reproduction as evidence about the frozen row, drew no conclusion, ran no further starts, and touched no anchor. That is the correct handling of an expected-fail, and it is the reason the finding below is trustworthy rather than noise.
+- **The comparability question is still unanswered.** Whether the reference's timed region includes per-token sampling was to be settled by starts 2 and 3, both `NOT_RUN`.
+- **The finding that outranks the question we ordered:** under the operator's 12-19 instruction that the graded ruler is our own harness's number, every percentage this lane publishes divides by that frozen row. On the first attempt with identical ingredients, **the reference came in 2.4 per cent slower on decode and 5.4 per cent slower on prefill than the numbers we grade against.** As a consequence, the board's phi4-mini decode row would read **66.49 per cent** instead of **64.92 per cent** if today's reference number were the denominator: **the anchor's own deviation is larger than the ruler effect (2.0 points) that has occupied this lane all night.** One reference sample is not a restatement, and I am not making one; it is a reason to measure the reference the way we now measure ourselves.
+
+## 4. Orders
+
+1. **GATE 9B now** (`BRIEF-GATE-9B.md` in this commit): the reference side measured under our own standing rule — **five repeats of start 1 as separate processes, median reported with its own spread**, plus the printed prefill/decode split, plus one source read of the reference engine's generation loop at the recorded commit to settle in text whether the timed evaluation includes sampling. Bound about 90 s of card plus reads. This is the only way to know whether a 2.4 per cent anchor deviation is a shift or one unlucky sample, and it is diagnostic work, not an anchor action.
+2. **GATE 10 after 9B** (already banked at `a3aca571`): the dual-ruler board sweep, seven faces, five processes each, both rulers inside each process, candidate table only.
+3. **Sequence, one holder at a time on the card:** 9B → 10. If 9B's reference deviation reproduces (its median more than 1 per cent from the frozen row), GATE 10's report must carry the reference spread beside it, and the anchor question goes to the operator as **data with a measured spread**, never as a proposal from me.
