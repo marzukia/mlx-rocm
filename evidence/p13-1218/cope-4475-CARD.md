@@ -13,11 +13,7 @@ Every figure below is recomputed by this reviewer from the raw absolutes, diviso
 
 ## VERDICT: BROKEN
 
-The **measurement survives**. The **labels do not**. One load-bearing assertion is
-contradicted by the record's own rule text and by a banked precedent (claim 5, C13),
-and the single percentage the ruling puts in front of the operator to carry the
-answer-key decision (82.02 for phi4-mini) is the one framing that no other measurement
-in the record supports: on the record's own board baseline the same measurement reads
+The **measurement survives**. The **labels do not**. One load-bearing assertion is contradicted by the record's own rule text and by a banked precedent (claim 5, C13), and the single percentage the ruling puts in front of the operator to carry the answer-key decision (82.02 for phi4-mini) is the one framing that no other measurement in the record supports: on the record's own board baseline the same measurement reads
 **79.79 – 80.56 per cent**, i.e. at the 80 line, not over it.
 
 Per claim (operator's numbering):
@@ -185,9 +181,7 @@ Recomputed from the 18 raws, divisor 511 = the raw JSON's own `decode_tokens` fi
   processes are its *fastest* decoders (5577.317 / 5572.415 vs the fast-prefill process's
   5580.961 ms), and each process's 5 decode walls are tight (spread < 3 ms). The decode
   reading is safe whatever the prefill state is.
-- Net: UNGRADED is the right disposition and the board's prompt rows should not move, but the
-  stated reason ("unlabelled cold contamination vs a real 8-bit cost") is wrong on both halves,
-  and order 3 ("re-measure with cold excluded and labelled") asks for what the runner already does.
+- Net: UNGRADED is the right disposition and the board's prompt rows should not move, but the stated reason ("unlabelled cold contamination vs a real 8-bit cost") is wrong on both halves, and order 3 ("re-measure with cold excluded and labelled") asks for what the runner already does.
 
 ### 5. Score surface and C13 — BROKEN (the kernel is clean; the rule sentence is not)
 
@@ -333,8 +327,7 @@ bank. If he requires a board-build absolute, then the wheel control to buy is **
 (mistral, gemma), one process each, on `7561f768` with the same runner as 5b** (~2 minutes, not
 4), because phi4's board-wheel arm is already banked. Independently and free: re-label this
 candidate **mechanism PASS + FAIL_C13 + EXACTNESS_BLOCKED** (R153's words), print the
-three-face digest table, and keep §5's operator question exactly where it is — the answer-key
-decision is the waiver, not a C13 pass.
+three-face digest table, and keep §5's operator question exactly where it is — the answer-key decision is the waiver, not a C13 pass.
 
 ## WHAT HOLDS (so the win is not thrown out with the labels)
 
