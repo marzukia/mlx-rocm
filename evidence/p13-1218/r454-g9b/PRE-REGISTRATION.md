@@ -1,0 +1,9 @@
+# Gate 9B pre-registration
+
+- Source order: `evidence/p13-1218/r454-g9/BRIEF-GATE-9B.md` and Cloudy RULING-4524. Diagnostic work only; no anchor, board-row, answer-key, or PR action is authorized by this round.
+- Leg A uses five separate reference process starts with the Gate 9 ingredients unchanged: CLI banner `1.1.1-dev (build 1, commit f10ff3b)`, GGUF MD5 `638ab78d9a60d636c768b0f0dbf9dcf7`, size `4084611040` bytes, and prompt SHA `d28eebdebd0506d676e1eda51a4d2638e4ec5769f18eb9fac5ac7199a1a0dbbc`.
+- Each start uses the same anchor-form command and a 60 s bound. Every start keeps its own JSON result and log and prints the engine's prompt/prefill and evaluation/decode rates verbatim plus wall time. Start 1 is labelled first-in-session; all five are retained.
+- Publication uses medians, never means. It reports the full min/max spread and each value for both rates, the median including all five, the median excluding start 1, and each median's deviation from frozen `111.7` and `9609.1` tok/s with the divisor named.
+- Dispositions are fixed before launch: median decode within 1.0 per cent is `ONE_SAMPLE_MISS`; median decode more than 1.0 per cent away with a spread that does not cover the frozen value is `MEASURED_ANCHOR_DEVIATION_WITH_SPREAD`; opposite decode/prefill deviation signs are `SPLIT`.
+- Leg B is a zero-card source read at `f10ff3b`. It quotes the sampling call, token-counter increment, and evaluation timer with file and line numbers and answers whether sampling is inside the printed evaluation-speed region. A missing commit or an unreadable source produces `cannot tell`, not a guess.
+- Record duties: bank the card, pre-registration, provenance, five per-start outputs and logs, the leg-B quote, and integrity metadata to `evidence/p13-1218/r454-g9b/`; push hosted, re-read, push mirror, re-read, and print both `ls-remote` lines.
