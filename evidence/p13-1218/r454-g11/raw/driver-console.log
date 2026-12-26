@@ -1,0 +1,12 @@
+GATE11_PREFLIGHT repo=/var/tmp/r446-main head=5708a0027ab31b2afe987d608d0153f8447451f5 wheel=7561f76800808802b65e8e639e4d7b42 harness=d671a0cee1edbd6e3c4f79e594760ac2 engine=d1a645aba96488dc8d6a3e27fb393397 qmm=86c83c51074720d41b086d3c4b5b257d packed_word_output=0 recipe_index=0 provenance=/var/tmp/r454-g11-tools/PROVENANCE.json control=/var/tmp/r454-g11-tools/control-provenance.json lock_mode=664
+GATE11_PREFLIGHT_CHECK {"actual": {"engine_md5": "d1a645aba96488dc8d6a3e27fb393397", "harness_md5": "d671a0cee1edbd6e3c4f79e594760ac2", "qmm_md5": "86c83c51074720d41b086d3c4b5b257d", "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5", "wheel_md5": "7561f76800808802b65e8e639e4d7b42"}, "checks": {"engine_md5": true, "harness_md5": true, "qmm_md5": true, "repo_head": true, "wheel_md5": true}}
+GATE11_START iso=2026-12-26T07:53:29Z processes=4 faces=4 repeats_per_path=2 session_bound=300 expected_result_files=4
+GATE11_FACE_START face=gemma-4-e4b remaining_bound_s=300
+GATE11_FACE_DONE face=gemma-4-e4b probe_rc=0 result_file=true
+GATE11_FACE_START face=nemotron-e4b remaining_bound_s=252
+GATE11_FACE_DONE face=nemotron-e4b probe_rc=0 result_file=true
+GATE11_FACE_START face=qwen35-4b remaining_bound_s=201
+GATE11_FACE_DONE face=qwen35-4b probe_rc=0 result_file=true
+GATE11_FACE_START face=llama32-3b remaining_bound_s=166
+GATE11_FACE_DONE face=llama32-3b probe_rc=0 result_file=true
+GATE11_DONE iso=2026-12-26T07:56:04Z elapsed_s=155 rc=0 result_files=4 expected_result_files=4 stop=0

@@ -1,6 +1,7 @@
 {
   "build": "NOT_RUN",
   "control_provenance": "evidence/p13-1218/r454-g5b-wheel-control/PROVENANCE.json",
+  "control_provenance_md5": "711603c6428dcdb9f9e322e9f82e1fd8",
   "engine": {
     "engine_md5": "d1a645aba96488dc8d6a3e27fb393397",
     "harness_md5": "d671a0cee1edbd6e3c4f79e594760ac2",
@@ -8,8 +9,112 @@
     "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
     "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
   },
+  "faces": {
+    "gemma-4-e4b": {
+      "divergence_index": 110,
+      "log_file": "raw/gemma-4-e4b.log",
+      "model_src": "<HOME>/models/gemma-4-e4b-it-4bit",
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "resolved_model": "<HOME>/models/gemma-4-e4b-it-4bit",
+      "result_file": "raw/gemma-4-e4b.json",
+      "verdict": "NEAR_TIE_REFUTED",
+      "window": 512
+    },
+    "llama32-3b": {
+      "divergence_index": 384,
+      "log_file": "raw/llama32-3b.log",
+      "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.2-3B-Instruct-4bit/snapshots/7f0dc925e0d0afb0322d96f9255cfddf2ba5636e",
+      "prompt_sha256": "913107d2dce66be9d38cb22edce4168530140319d50dfd447c401b300de1ff18",
+      "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.2-3B-Instruct-4bit/snapshots/7f0dc925e0d0afb0322d96f9255cfddf2ba5636e",
+      "result_file": "raw/llama32-3b.json",
+      "verdict": "NEAR_TIE_REFUTED",
+      "window": 475
+    },
+    "nemotron-e4b": {
+      "divergence_index": 11,
+      "log_file": "raw/nemotron-e4b.log",
+      "model_src": "<HOME>/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "resolved_model": "<HOME>/models/Nemotron-3.5-Bolt-E4B-4bit",
+      "result_file": "raw/nemotron-e4b.json",
+      "verdict": "NEAR_TIE_REFUTED",
+      "window": 512
+    },
+    "qwen35-4b": {
+      "divergence_index": 20,
+      "log_file": "raw/qwen35-4b.log",
+      "model_src": "<HOME>/models/Qwen3.5-4B-4bit",
+      "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+      "resolved_model": "<HOME>/models/Qwen3.5-4B-4bit",
+      "result_file": "raw/qwen35-4b.json",
+      "verdict": "NEAR_TIE_REFUTED",
+      "window": 512
+    }
+  },
+  "launcher_digests": {
+    "r454_g11_driver.sh": {
+      "banked_md5": "6c55fa5644c41ced08f116fcf5e4e41e",
+      "file": "scripts/r454_g11_driver.sh",
+      "launched_md5": "6c55fa5644c41ced08f116fcf5e4e41e"
+    },
+    "r454_g11_finalize.py": {
+      "banked_md5": "0b5c0021eeb28c857a07ce5bda0ab2ee",
+      "file": "scripts/r454_g11_finalize.py",
+      "launched_md5": "0b5c0021eeb28c857a07ce5bda0ab2ee"
+    },
+    "r454_g11_probe.py": {
+      "banked_md5": "afb23e41dde4abf796a4bc038226f4a8",
+      "file": "scripts/r454_g11_probe.py",
+      "launched_md5": "afb23e41dde4abf796a4bc038226f4a8"
+    }
+  },
   "packed_word_output": "0",
+  "pre_registration_commit": "a529d13757e6a6d04160c7d2382393a46ca4f0b2",
+  "preflight": {
+    "actual": {
+      "engine_md5": "d1a645aba96488dc8d6a3e27fb393397",
+      "harness_md5": "d671a0cee1edbd6e3c4f79e594760ac2",
+      "qmm_md5": "86c83c51074720d41b086d3c4b5b257d",
+      "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+      "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+    },
+    "checks": {
+      "engine_md5": true,
+      "harness_md5": true,
+      "qmm_md5": true,
+      "repo_head": true,
+      "wheel_md5": true
+    }
+  },
+  "preflight_provenance_md5": "e29f71f40530355e0ce57c8e81441d0b",
+  "raw_sources": {
+    "output": "<VAR_TMP>/r454-g11-output",
+    "tools": "<VAR_TMP>/r454-g11-tools"
+  },
   "recipe_index": 0,
   "record_base": "b2938029ea6e9ed8e4e9fefcd2e2749f152b090e",
-  "status": "PRE_REGISTERED"
+  "record_branch": "candidate/r242-repeat-control",
+  "scope": {
+    "anchor_changed": false,
+    "answer_key_repinned": false,
+    "board_edited": false,
+    "chart_changed": false,
+    "merge_claimed": false,
+    "pr_changed": false,
+    "vllm_changed": false
+  },
+  "session": {
+    "done_iso": "2026-12-26T07:56:04Z",
+    "elapsed_s": 155,
+    "expected_result_files": 4,
+    "faces": 4,
+    "processes": 4,
+    "repeats_per_path": 2,
+    "result_files": 4,
+    "return_code": 0,
+    "session_bound_s": 300,
+    "start_iso": "2026-12-26T07:53:29Z",
+    "stop": 0
+  },
+  "status": "BANKED"
 }
