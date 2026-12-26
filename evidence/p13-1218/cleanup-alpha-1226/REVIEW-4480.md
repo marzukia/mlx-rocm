@@ -309,3 +309,36 @@ While preparing the dry-run venv, a `>` redirect followed the venv's `bin/python
 No merge, no anchor/pin/answer-key/board-row change (mine or the branch's), no GPU, no measurement card, no engine build beyond the dry path, no vLLM. No anchor moved.
 
 branch: review/pr22-4480 | head: e239a710aa06a360c32c018896dc074a95eea5d2 | PR: https://github.com/marzukia/mlx-rocm/pull/22
+
+## Addendum - the change merged while this review ran (banked after the push)
+
+The refs moved mid-run and I re-resolved them from the host rather than trusting my own fetch:
+
+```
+git ls-remote origin refs/heads/main refs/heads/cleanup/alpha-1226 refs/heads/candidate/r242-repeat-control   exit 0
+a68409628a769bb6d9ee3f14f82cfd6a63b69f55  refs/heads/main                              (was 5708a002 at control 0)
+e239a710aa06a360c32c018896dc074a95eea5d2  refs/heads/cleanup/alpha-1226                (unchanged)
+e7a419b4734aa4a57c3e21435410c6032a83f1b8  refs/heads/candidate/r242-repeat-control      (was 816f5e46 at control 0)
+```
+
+`gh pr view 22 --json state,mergedAt,mergeCommit` (exit 0): `state=MERGED`,
+`mergedAt=2026-12-26T03:00:05Z`, `mergeCommit=a6840962...`. `gh pr list --state open` now
+returns `[]`. Check A was satisfied when it was measured (exactly one open PR, #22) and is
+satisfied now (zero). The merge was the operator's act; this run merged nothing.
+
+`git diff --stat refs/srp/pr22 origin/main` exit 0 and empty: **the merged tree at main is byte-identical to the head reviewed above**, so every result in this card applies to `main` as it stands. The build-path fix is landed (`scripts/p7_overlay.py` is at main, so `build.sh:40` resolves), and so are the documentation defects (findings 1, 2, 3) and finding 5. The main-versus-record checker disagreement described under Check E is no longer hypothetical: main now carries the strict checker, the record branch still carries `8bc2e23d...`, and the record branch has moved on to `e7a419b4` without adopting main's copy.
+
+8. **New finding after the merge: the squash commit carries no provenance body.**
+   `git log -1 --format='%B' origin/main` prints only the subject line - no `board-manifest:`,
+   no `binary:`, no `pull-request:` line - while the rule this very branch added says every
+   squash-commit body carries those three named lines and that "a merged commit whose body
+   lacks these lines has to be re-stamped" (`CONTRIBUTING.md:57-67`, lines 59, 62-64, 67).
+   Smallest fix: the operator re-stamps `a6840962` with the trio the PR body already supplies
+   (manifest md5 `63cf6258f4a37b2dece416e4c9415d9e` read at record head, binary: none shipped,
+   PR link). Not a worker action: no amend, no force push from this lane.
+
+Self-check on this card before banking: `python3 scripts/line_wrap_check.py` on the markdown
+exit 0, and the lane bank scanner `scripts/evidence_path_scan.py` on the file exit 0, verdict
+PASS, 0 occurrences. The PR body itself was also swept for a dangling-sentence defect and
+came out clean (`AGENTS.md` and `CONTRIBUTING.md` each had one at main; this branch removes
+both).
