@@ -41,7 +41,7 @@ struct FAWmmaParams {
 // Vectorized (8B = 4 x bf16): the per-element idx/cols + idx%cols division
 // prevented the global-load pipelining (the per-load latency serialized the
 // pass - the 9.3K-cycle V stage). The 8B vector path has explicit
-// preconditions (cloudy finding 1, 7a89200 audit): cols is a multiple of
+// preconditions (finding 1, the 7a89200 audit): cols is a multiple of
 // 4 (full coverage - no un-loaded tail columns, no groups=0 divide-by-
 // zero), the row stride is a multiple of 4 elements (per-row global
 // addresses stay 8B-aligned), the base pointer is 8B-aligned (a sliced /

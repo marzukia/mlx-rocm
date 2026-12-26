@@ -1,82 +1,50 @@
-# Welcome to the MLX community!
+# Contributing to mlx-rocm
 
-We welcome contributors of all backgrounds and experience levels. A community with diverse perspectives builds software with lasting impact.
+`mlx-rocm` is a ROCm port of MLX: the ROCm back end, the quantized matmul kernels, and the battery that measures them. The repository is maintained by one human operator with AI worker lanes, so the workflow described in [AGENTS.md](AGENTS.md) (operator orders, one lane per subject, evidence before claims, the board as the scoreboard) is what a contribution has to fit.
 
-[🤝 How you can help](#how-you-can-help) · [⚙️ Setting up your environment](#setting-up-your-environment) · [📝 Submitting issues and pull requests](#submitting-issues-and-pull-requests) · [🔀 Pull requests](#pull-requests) · [❤️ Code of conduct](#code-of-conduct)
+This file replaces the upstream MLX contributor guide text this repository inherited. The upstream guide addressed a large public community; the parts of it that are still true for this repository are kept below, and the parts that were inherited by accident (community meetups, the multi-maintainer review queue, "CI needs a maintainer approval to run") are gone.
 
-## How you can help
+## Build and install
 
-- Report bugs with clear, reproducible steps
-- Improve documentation to make the project more accessible
-- Triage issues by providing feedback, testing, and validation
-- Propose and implement enhancements of all sizes
-- Share your experience by speaking about MLX at conferences or meetups
+`scripts/build.sh` is the one build path. It creates a uv-managed virtual environment, builds the ROCm package into it with the box toolchain, applies the prefill cache-release overlay, and smoke-imports `mlx.core` at the end.
 
-## Setting up your environment
+- `MLX_ROCM_ARCH` sets the GPU architecture (default `gfx1201`)
+- `JOBS` sets the parallel build level (default `nproc`)
+- `VENV` sets the virtual environment path (default `~/.venvs/mlx-rocm`)
+- `UV` names the uv binary used to create the environment
 
-See [Build and Install](https://ml-explore.github.io/mlx/build/html/install.html) for setup instructions.
+The resolved CMake flags of the build are written to `.build-flags.txt` next to the checkout, because the build configuration is part of a measurement's identity and is never assumed.
 
-## Submitting issues and pull requests
+## Code style
 
-We maintain high standards to ensure quality across the project.
+Format before opening a pull request:
 
-Your contributions are evaluated on:
+```shell
+pip install pre-commit
+pre-commit install
+pre-commit run --all
+```
 
-- Technical quality and correctness
-- Adherence to existing conventions and architectural patterns
-- Demonstrated understanding of the implementation and its implications
-- Clarity of communication
-- Maintainability
+The hooks pin clang-format for `.h` and `.cpp`, and black plus isort for python. The lane gates additionally require `ruff check` and `ruff format --check` to be clean on every python file a branch touches, so a branch that is black-clean and ruff-dirty is still a finding.
 
-You may use productivity tools, including AI-assisted coding, to help you work more efficiently.
-However, you remain fully accountable for all submitted code, issues, pull requests, and comments.
-AI-generated content must meet the same standards as human-written contributions. Review, validate, and, as needed,
-refine or rearrange AI-assisted work so the final contribution reflects your human creativity, understanding, and
-control. Use your voice and expression when producing written materials. Misuse of AI tools in your contributions
-and conversations may be considered a violation of our [Code of Conduct](#code-of-conduct).
+Comments follow the rules in [AGENTS.md](AGENTS.md): short, plain English, explaining the reason rather than the mechanic.
 
-### Issues
+## Tests
 
-Before submitting an issue:
+`python3 python/tests/run.py` runs the upstream suite against the built package. It needs the build above; it does not run against a source-only checkout.
 
-- Search [existing issues](../../issues) to avoid duplicates.
-- Write a clear, concise title and a detailed description. Ensure all information is accurate and fully understood by you.
-- Include precise steps to reproduce the issue, expected behavior, and actual behavior. Verify these steps yourself.
-- Specify your environment, MLX version, and any relevant configurations.
-- Explain the severity and impact of the problem.
-- For security issues, please see the [MLX security advisories](https://github.com/ml-explore/mlx?tab=security-ov-file). Do **not** open a public GitHub issue.
+A branch reports the tests it actually ran, with exit codes, and names the tests it did not run. Repo tooling (the scripts in `scripts/`) is tested by running it against a known-good case and a deliberately bad case: a check that has never been seen to fail is not a check.
 
-#### Proposing features
+## Pull requests
 
-We welcome feature requests. Describe the proposed changes needed and why they matter. Please do not start with a pull request. Use the issue template that best matches your needs.
+- One open pull request in this repository at a time. A lane that has a second subject takes it in a second branch later, after the first is settled.
+- The body follows [.github/pull_request_template.md](.github/pull_request_template.md): the order it answers, the change, the gate lines with exit codes, the evidence, and the attribution.
+- Review is evidence-first. The reader must be able to re-derive every number in the body from a banked artifact without asking the author a question.
+- Perf claims are stated as a percentage of the frozen anchor for the same model, card and configuration, with the binary digest named. A relative before-to-after delta is not a result.
+- The board manifest is the scoreboard: `evidence/BOARD-MANIFEST.json` on the record branch, checked by `scripts/board_manifest_check.py`. A pull request that changes what the board reports has to keep that check green, and a row is corrected by measuring again rather than by editing the row.
+- CI on this repository runs on the pull request; the checks reported in the body are re-read from GitHub at review time, not taken from the summary.
 
-### Pull requests
-
-⚠️ **Important:** We recommend an issue for larger changes to the codebase.
-
-Pull requests represent proposed solutions or enhancements. When submitting a pull request, verify it meets these expectations:
-
-- They should match an open issue but may not always.
-- Address the stated problem or feature request completely and effectively. You must fully understand and validate your proposed solution.
-- Solutions must be thorough, handle edge cases, and integrate cleanly.
-- Include comprehensive tests that validate your changes and prevent regressions.
-- If performance may be impacted, run benchmarks for both the main branch and the pull request.
-- When providing benchmarking results, include scripts and reproduction steps.
-
-#### Pull request style guide and format
-
-Follow our coding style and formatting to maintain a consistent, readable codebase.
-
-- Write comprehensive and clear documentation. Concisely explain the 'why' behind complex decisions.
-- Write clear, concise, and descriptive commit messages.
-- Format the code with `pre-commit run --all` before submitting a pull request. You can also install git hooks to run it automatically:
-
-  ```shell
-  pip install pre-commit
-  pre-commit install
-  ```
-
-#### Pull request evidence (mandatory)
+### Pull request evidence (mandatory)
 
 Every PR that changes the gate, the engine, or the battery carries an evidence index in its body, one entry per gate run, with a device line per table. The reader must not have to trust a bare number.
 
@@ -86,22 +54,18 @@ Every PR that changes the gate, the engine, or the battery carries an evidence i
 4. **Determinism.** Kernel-class changes (anything that changes the token stream) close with a full-stream re-run byte-identical to the banked pins (all GATE1 [pin: match]) before the PR is terminal.
 5. **Negatives named.** Per-face regressions are reported in the body with the same-box control that rules out clock drift, not hidden.
 
-#### Testing
+### Squash-commit provenance (mandatory)
 
-All contributions require thorough testing.
+This repository merges with a squash, so the branch commits and their messages do not survive the merge. Every squash-commit message body therefore carries the three facts that let a later reader tie the merged tree to a measured result, on named lines:
 
-**Local Testing:** Ensure all existing tests pass before submitting:
-
-```bash
-python3 python/tests/run.py
+```text
+board-manifest: <manifest sha256 or the short hash the board stamped>
+binary: <wheel or libmlx digest the board rows name>
+pull-request: <https://github.com/.../pull/<n>>
 ```
 
-**Automated Tests:** New features and bug fixes require corresponding automated tests that validate the intended behavior and prevent regressions.
-
-#### Running CI
-
-CI runs automatically on every pull request and needs to be approved by a maintainer before it will run.
+If the change carries no measurement, the binary line still names the build that was checked and the board-manifest line says `none`. A merged commit whose body lacks these lines has to be re-stamped, because the provenance of a squash merge lives in the commit itself and in no other place.
 
 ## Code of conduct
 
-We are committed to fostering a community where different experiences and perspectives come together to create and collaborate. Good collaboration depends on honest feedback and respect for the time and effort every contributor brings to this project. [Please review our Code of Conduct](https://github.com/ml-explore/.github/blob/main/CODE_OF_CONDUCT.md); all community members are expected to adhere to it.
+The upstream project's conduct rules apply: [ml-explore Code of Conduct](https://github.com/ml-explore/.github/blob/main/CODE_OF_CONDUCT.md). In practice here that means the numbers are argued with and the person is not.

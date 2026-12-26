@@ -899,9 +899,9 @@ inline int dequant_cache_capacity() {
   return capacity;
 }
 
-// Order A instrumentation (12-18, the cloudy relay): the eviction mechanism
-// counters (cloudy: "no eviction counter exists = a named gap; add as many
-// as you can without touching values"). Instrumentation only: the counters
+// Order A instrumentation (12-18, the lane relay): the eviction mechanism
+// counters (lane note: "no eviction counter exists = a named gap; add as
+// many as you can without touching values"). Instrumentation only: the counters
 // are incremented under the existing dequant_cache_mutex (the hot path) and
 // dumped once at process exit; no value path is touched (bit-exact by
 // construction).
@@ -3860,7 +3860,7 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
     {710, 16384, 3072, 8, 2, 0, false},  // M=710 N=16384 K=3072 bits=8 -> DEQUANT
     {715, 16384, 3072, 8, 2, 0, false},  // M=715 N=16384 K=3072 bits=8 -> DEQUANT
     {977, 16384, 3072, 8, 2, 0, false},  // M=977 N=16384 K=3072 bits=8 -> DEQUANT
-    // M=978 block (12-17, the GEMM-delta finding): the current battery prompt length (978 tokens) was ABSENT from the map (the round-5 build battery ran 977/981), so every prefill GEMM at M=978 missed and fell back to the WMMA policy (the slowest arm: 4.5-10.2x vs the dequant arm per shape, 4.6-5.7x vs the reference mul_mat_q per model). All entries DEQUANT: the 12-17 direct bench (18 shapes, the D=128 faces, the real engine dispatch) shows the dequant arm wins on every measured shape (the lm_head shapes included, 5.3-10.2x), and the unmeasured shapes (the D=256 faces, the merged qkv/ffn) inherit the map's own verdict (all 137 existing entries are DEQUANT). The 13 added shapes (the lm_head set, the o/kv bits=8 pair, the K=2560 o/down/lm_head set) were absent from the original map entirely - the 12-17 verification trace caught the D=128 misses, the rest come from the face configs. The robust version (generalize on M, nearest-M match) is queued per the cloudy 12-17 flag 2.
+    // M=978 block (12-17, the GEMM-delta finding): the current battery prompt length (978 tokens) was ABSENT from the map (the round-5 build battery ran 977/981), so every prefill GEMM at M=978 missed and fell back to the WMMA policy (the slowest arm: 4.5-10.2x vs the dequant arm per shape, 4.6-5.7x vs the reference mul_mat_q per model). All entries DEQUANT: the 12-17 direct bench (18 shapes, the D=128 faces, the real engine dispatch) shows the dequant arm wins on every measured shape (the lm_head shapes included, 5.3-10.2x), and the unmeasured shapes (the D=256 faces, the merged qkv/ffn) inherit the map's own verdict (all 137 existing entries are DEQUANT). The 13 added shapes (the lm_head set, the o/kv bits=8 pair, the K=2560 o/down/lm_head set) were absent from the original map entirely - the 12-17 verification trace caught the D=128 misses, the rest come from the face configs. The robust version (generalize on M, nearest-M match) is queued per the 12-17 flag 2.
     {978, 32, 2560, 4, 2, 0, false},  // M=978 N=32 K=2560 bits=4 -> DEQUANT
     {978, 256, 2560, 4, 2, 0, false},  // M=978 N=256 K=2560 bits=4 -> DEQUANT
     {978, 512, 2560, 4, 2, 0, false},  // M=978 N=512 K=2560 bits=4 -> DEQUANT
@@ -3987,7 +3987,7 @@ static const QmmPrefillChoice kQmmPrefillChoiceMap[] = {
 bool qmm_prefill_use_wmma(
     int Mrun, int N, int K, int bits, bool has_bias, bool is_fp16) {
   (void)has_bias; (void)is_fp16; // recorded provenance, not part of the key
-  // Nearest-M match (the robust generalization, cloudy 12-17 flag 2): the
+  // Nearest-M match (the robust generalization, the 12-17 flag 2): the
   // exact-match on M is a design fragility - any prompt-length shift (979,
   // 980, a different prompt) misses and silently falls back to the WMMA policy
   // (the slowest arm). For a query (M, N, K, bits), find the entry with the
