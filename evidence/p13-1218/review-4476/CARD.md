@@ -171,6 +171,8 @@ The mirror lag is lane-wide, not specific to this branch: its `main` sits at `b5
 
 ## Appendix A - the dry-path harness (so a reader can re-derive check 2)
 
+The script that was actually run is banked next to this card as `dry_path_harness.sh` (byte-identical to the copy that produced every exit code above; run it, then run `UV=$D/uv VENV=$D/venv PYTHONPATH=$SP bash scripts/build.sh; echo exit=$?` inside an archive of the revision under test, where `D=/tmp/rev4476/dry` and `SP=$D/venv/lib/python3.14/site-packages`).
+
 ```bash
 D=/tmp/rev4476/dry; rm -rf "$D/uv" "$D/venv"; mkdir -p "$D/log" "$D/venv/bin"
 SP="$D/venv/lib/python3.14/site-packages"; mkdir -p "$SP/mlx_lm" "$SP/mlx-0.29.0.dist-info"
@@ -189,4 +191,4 @@ UV=$D/uv VENV=$D/venv PYTHONPATH=$SP bash scripts/build.sh; echo "exit=$?"
 
 ## Appendix B - the engine comment-strip instrument (the proof behind check 3)
 
-A standalone script (`/tmp/rev4476/engine_comment_proof.py`, ~90 lines): walks both revisions of each changed engine file character by character, tracking line comments, block comments, string and character literals, drops every comment, right-strips each line, then compares the remaining text. Exit 0 means the compilable content of all four files is byte-identical across the two revisions, which is the only form of proof that a comment-only claim survives contact with a diff of 588 added lines.
+A standalone script banked with this card as `engine_comment_proof.py`: walks both revisions of each changed engine file character by character, tracking line comments, block comments, string and character literals, drops every comment, right-strips each line, then compares the remaining text. Exit 0 means the compilable content of all four files is byte-identical across the two revisions, which is the only form of proof that a comment-only claim survives contact with a diff of 588 added lines.
