@@ -1,0 +1,11 @@
+{
+  "base": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+  "branch": "fix/jimmy-correctness-20261226",
+  "changed_files": [
+    "mlx/backend/rocm/quantized/qmm.hip"
+  ],
+  "engine_diff": "diff --git a/mlx/backend/rocm/quantized/qmm.hip b/mlx/backend/rocm/quantized/qmm.hip\nindex 1086b82e6..26d21a773 100644\n--- a/mlx/backend/rocm/quantized/qmm.hip\n+++ b/mlx/backend/rocm/quantized/qmm.hip\n@@ -4124,8 +4124,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {\n   // astype-to-promoted-dtype), so the gate config arrives float32 - the\n   // canonicalization must fire regardless of the GEMM dtype.\n   const bool qmm_canonical =\n-      (!wide_qmv_eligible) && (M < kMCanonical) && (batch_count == 1) &&\n-      (x_batch_count == 1) &&\n+      (M < kMCanonical) && (batch_count == 1) && (x_batch_count == 1) &&\n       (w_batch_count == 1) && non_batched && transpose_ &&\n       (mode_ == QuantizationMode::Affine);\n   if (qmm_canonical) {\n@@ -4726,8 +4725,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {\n   // (opt out with MLX_QMV_NO_WIDE): +14-20% on dense decode, never regresses.\n   // Replaces qmv_tiled for decode; ~175 vs ~108 GB/s.\n   static bool use_wide_qmv = (std::getenv(\"MLX_QMV_NO_WIDE\") == nullptr);\n-  bool wide_ok = use_wide_qmv && (bits_ == 4 || bits_ == 8) &&\n-      mode_ == QuantizationMode::Affine &&\n+  bool wide_ok = use_wide_qmv && !qmm_canonical &&\n+      (bits_ == 4 || bits_ == 8) && mode_ == QuantizationMode::Affine &&\n       has_bias && transpose_ && batch_count == 1 && non_batched && M >= 1 &&\n       M <= 8 && (K % 32 == 0) &&\n       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&\n",
+  "harness_diff": false,
+  "wheel_contains_change": true,
+  "wheel_contains_change_evidence": "The build-source qmm.hip MD5 and SHA-256 match the edited working-tree file; the wheel build completed from that source."
+}

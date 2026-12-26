@@ -4124,8 +4124,7 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // astype-to-promoted-dtype), so the gate config arrives float32 - the
   // canonicalization must fire regardless of the GEMM dtype.
   const bool qmm_canonical =
-      (!wide_qmv_eligible) && (M < kMCanonical) && (batch_count == 1) &&
-      (x_batch_count == 1) &&
+      (M < kMCanonical) && (batch_count == 1) && (x_batch_count == 1) &&
       (w_batch_count == 1) && non_batched && transpose_ &&
       (mode_ == QuantizationMode::Affine);
   if (qmm_canonical) {
@@ -4726,8 +4725,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // (opt out with MLX_QMV_NO_WIDE): +14-20% on dense decode, never regresses.
   // Replaces qmv_tiled for decode; ~175 vs ~108 GB/s.
   static bool use_wide_qmv = (std::getenv("MLX_QMV_NO_WIDE") == nullptr);
-  bool wide_ok = use_wide_qmv && (bits_ == 4 || bits_ == 8) &&
-      mode_ == QuantizationMode::Affine &&
+  bool wide_ok = use_wide_qmv && !qmm_canonical &&
+      (bits_ == 4 || bits_ == 8) && mode_ == QuantizationMode::Affine &&
       has_bias && transpose_ && batch_count == 1 && non_batched && M >= 1 &&
       M <= 8 && (K % 32 == 0) &&
       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
