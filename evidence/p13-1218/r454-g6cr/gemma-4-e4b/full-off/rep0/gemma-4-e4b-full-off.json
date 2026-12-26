@@ -1,0 +1,142 @@
+{
+  "face": "gemma-4-e4b",
+  "arm": "full-off",
+  "run_id": "gemma-4-e4b-full-off-rep0",
+  "valid": true,
+  "complete": true,
+  "repo_head": "069c73830fd4f0934d30cd62e6b04948c85556e4",
+  "wheel_so_md5": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "harness_md5": "80cda9160219d6d3a02b53aad8b9b230",
+  "model_src": "<HOME>/models/gemma-4-e4b-it-4bit",
+  "resolved_model": "<HOME>/models/gemma-4-e4b-it-4bit",
+  "binary_source": "R454_G6CR_full-off_rep0",
+  "engine_change": "R454_G6CR_RECIPE_PIN_0",
+  "build_fingerprint": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "packed_word_output": "0",
+  "prefill_packed_word_output": "0",
+  "decode_packed_word_output": "0",
+  "f32_logits": "1",
+  "last_pos_debug": "1",
+  "prompt_tokens": 982,
+  "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+  "generation_tokens": 8,
+  "decode_tokens": 7,
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "prompt_tokens": 982,
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec",
+      "prefill_wall_ms": 1134.7930100746453,
+      "decode_wall_ms": 144.5197630673647,
+      "full_wall_ms": 1279.31277314201,
+      "prefill_packed_word_output": "0",
+      "decode_packed_word_output": "0"
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "prompt_tokens": 982,
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec",
+      "prefill_wall_ms": 395.8950659725815,
+      "decode_wall_ms": 140.41988016106188,
+      "full_wall_ms": 536.3149461336434,
+      "prefill_packed_word_output": "0",
+      "decode_packed_word_output": "0"
+    }
+  ],
+  "steady": {
+    "n": 1,
+    "median_prefill_ms": 395.8950659725815,
+    "median_decode_ms": 140.41988016106188,
+    "median_full_ms": 536.3149461336434,
+    "prefill_walls_ms": [
+      395.8950659725815
+    ],
+    "decode_walls_ms": [
+      140.41988016106188
+    ],
+    "full_walls_ms": [
+      536.3149461336434
+    ]
+  },
+  "prompt_tok_s": 2480.455263031771,
+  "anchor_prompt_tok_s": 3907.8,
+  "anchor_prompt_n": 982,
+  "prompt_pct_of_anchor": 63.47446806468527,
+  "decode_tok_s_lane": 49.85049119804821,
+  "decode_tok_s_matched": 56.97198994062653,
+  "decode_tok_s_full_window": 14.916608343050902,
+  "anchor_decode_tok_s": 107.8,
+  "anchor_gen_n": 512,
+  "decode_pct_of_anchor_lane": 46.243498328430626,
+  "decode_pct_of_anchor_matched": 52.849712375349284,
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "output_gate": {
+    "generated_token_ids": [
+      100,
+      45518,
+      107,
+      8291,
+      236789,
+      236751,
+      496,
+      2731
+    ],
+    "count": 8,
+    "stream_sha": "983936ba9bae06ec",
+    "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+    "last_logits_shape": [
+      1,
+      262144
+    ],
+    "logits_dtype": "mlx.core.float32",
+    "logits_hash_dtype": "float32",
+    "packed_word_output": "0"
+  },
+  "algorithm_blob": null,
+  "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+  "algorithm_observations": [],
+  "batched_recipe": "rocblas_f32_solution_index_0",
+  "rocblas_f32_solution_index": 0,
+  "rocblas_f32_batched_solution_index": 0,
+  "env_knobs": {
+    "MLX_ROCM_PACKED_WORD_OUTPUT": "0",
+    "MLX_ROCM_F32_LOGITS": "1",
+    "MLX_ROCM_LAST_POS_DEBUG": "1",
+    "MLX_ROCM_GEMM_F32_SOLUTION_INDEX": "0",
+    "MLX_ROCM_GEMM_F32_BATCHED_SOLUTION_INDEX": "0",
+    "R70_REPO": "/var/tmp/r454-g5b-tree",
+    "R70_EXPECTED_SO_MD5": "ef04c7be047fa4be0ae8148d7ec4338d",
+    "R70_BINARY_SOURCE": "R454_G6CR_full-off_rep0",
+    "R70_ENGINE_CHANGE": "R454_G6CR_RECIPE_PIN_0"
+  },
+  "selected_algorithm_blob": null,
+  "selected_algorithm_shape": null,
+  "common_dense_algorithm_blob": null,
+  "common_dense_algorithm_shape": null,
+  "recipe_match_key": "rocblas_f32_solution_index_0"
+}
