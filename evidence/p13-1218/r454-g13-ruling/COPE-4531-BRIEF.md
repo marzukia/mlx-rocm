@@ -16,6 +16,6 @@ THE OUTPUT: a verdict card with VERDICT: HELD / WEAK / BROKEN first; PER ASSERTI
 
 EXECUTION HYGIENE: read-only judgement audit; no compiles, builds, benchmarks, model loads, GPU jobs, nm, objdump, or readelf on whole shared objects. Cap reads at about 150 lines per file; use grep -n or -m. Write the card incrementally. Aim inside 15 minutes and 30 tool calls; scratch files go in the agent's own home directory, never a shared /tmp name. If a leg is expensive, mark it cannot tell and move on.
 
-THE EXIT: commit the card as evidence/p13-1218/r454-g13-ruling/COPE-4530-CARD.md on candidate/r242-repeat-control, push hosted first and then the mirror, re-read both refs, record the card URL in the run record, and stop. No polling loops, CI waits, or inbox chat.
+THE EXIT: commit the card as evidence/p13-1218/r454-g13-ruling/COPE-4531-CARD.md on candidate/r242-repeat-control, push hosted first and then the mirror, re-read both refs, record the card URL in the run record, and stop. No polling loops, CI waits, or inbox chat.
 
 OPERATOR ORDER FOR THIS AUDIT: "Why are we not doing anything did you and iimmu get stupid as fuck all of a sudden? Dispatch a cope check USE THE SKILL" (message id 1586374972040024136).
