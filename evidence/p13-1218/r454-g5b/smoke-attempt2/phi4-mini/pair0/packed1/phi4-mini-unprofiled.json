@@ -1,0 +1,95 @@
+{
+  "face": "phi4-mini",
+  "arm": "unprofiled",
+  "valid": true,
+  "complete": true,
+  "repo_head": "069c73830fd4f0934d30cd62e6b04948c85556e4",
+  "wheel_so_md5": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "harness_md5": "80cda9160219d6d3a02b53aad8b9b230",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "binary_source": "R454_G5B_packed1",
+  "engine_change": "R454_G5B_PACKED_1",
+  "build_fingerprint": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "packed_word_output": "1",
+  "f32_logits": "1",
+  "last_pos_debug": "0",
+  "prompt_tokens": 978,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "generation_tokens": 8,
+  "decode_tokens": 7,
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "prompt_tokens": 978,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "prefill_wall_ms": 1384.3136180657893,
+      "decode_wall_ms": 77.95701292343438,
+      "full_wall_ms": 1462.2706309892237
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_prefill_ms": null,
+    "median_decode_ms": null,
+    "median_full_ms": null,
+    "prefill_walls_ms": [],
+    "decode_walls_ms": [],
+    "full_walls_ms": []
+  },
+  "prompt_tok_s": null,
+  "anchor_prompt_tok_s": 9609.1,
+  "anchor_prompt_n": 978,
+  "prompt_pct_of_anchor": null,
+  "decode_tok_s_lane": null,
+  "decode_tok_s_matched": null,
+  "decode_tok_s_full_window": null,
+  "anchor_decode_tok_s": 111.7,
+  "anchor_gen_n": 512,
+  "decode_pct_of_anchor_lane": null,
+  "decode_pct_of_anchor_matched": null,
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "output_gate": {
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "logits_dtype": "mlx.core.float32",
+    "logits_hash_dtype": "float32"
+  },
+  "env_knobs": {
+    "MLX_ROCM_PACKED_WORD_OUTPUT": "1",
+    "MLX_ROCM_F32_LOGITS": "1",
+    "MLX_ROCM_LAST_POS_DEBUG": "0",
+    "R70_REPO": "<VAR_TMP>/r454-g5b-tree",
+    "R70_EXPECTED_SO_MD5": "ef04c7be047fa4be0ae8148d7ec4338d",
+    "R70_BINARY_SOURCE": "R454_G5B_packed1",
+    "R70_ENGINE_CHANGE": "R454_G5B_PACKED_1"
+  }
+}
