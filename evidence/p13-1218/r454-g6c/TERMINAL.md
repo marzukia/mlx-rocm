@@ -1,0 +1,13 @@
+# R454 Gate 6c terminal card
+
+- **PRE-REGISTERED VERDICT: DISAGREEMENT_RE_READ_BEFORE_PREP.** START `2026-12-26T02:44:52Z`; DONE `2026-12-26T02:45:16Z`; elapsed 24 s; driver rc=0; 4/4 valid arm files.
+- Provenance: engine tree head `069c73830fd4f0934d30cd62e6b04948c85556e4`; wheel MD5 `ef04c7be047fa4be0ae8148d7ec4338d`; harness MD5 `80cda9160219d6d3a02b53aad8b9b230`; engine MD5 `2df8f7f97ed327ecf3f67de0f9570822`; QMM MD5 `092dd6e06cfda540ad2d577a0c2104d0`. No build was performed.
+- Design: four gemma-4-e4b processes, two hybrid and two full-off, alternating arm order. Each process has cold rep 0 retained and excluded from the steady estimate and one steady rep. The target is the prefill leg; eight generated tokens are used for the output gate.
+- Recipe control: every arm records `rocblas_f32_solution_index_0`, with single index `0` and batched index `0`. Every hipBLASLt blob field is explicitly `NOT_LOGGED` with status `not_logged_rocblas_recipe_pinned`; the forced recipe identity is recorded separately in each result and in the session log.
+- Steady prefill means, cold excluded: hybrid `340.742941` ms; full-off `351.785023` ms; hybrid-minus-full-off `-11.042082` ms = `-3.138872` per cent. This is outside the pre-registered 2 per cent band.
+- Steady paired diagnostics: rep 0 hybrid `341.131972` ms versus full-off `369.029484` ms, delta `-27.897512` ms (`-7.559697` per cent); rep 1 hybrid `340.353909` ms versus full-off `334.540562` ms, delta `+5.813347` ms (`+1.737711` per cent). The signs differ, so the bank retains the process-spread evidence rather than hiding it.
+- Cold-inclusive diagnostic, not the steady gate basis: hybrid `755.636268` ms; full-off `751.720210` ms; delta `+3.916058` ms = `+0.520946` per cent, inside 2 per cent. Cold reps remain labelled and are not used to replace the steady verdict.
+- Pre-registered disposition: `DISAGREEMENT_RE_READ_BEFORE_PREP`. The hybrid is not declared clean on both families; The gatekeeper's re-read is required before prepping.
+- Output gate: all four token streams match `983936ba9bae06ec`. Full-off logits match the pin `60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe`; hybrid logits are `ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818`, retaining the known score-surface divergence. C13 remains `FAIL_C13 / EXACTNESS_BLOCKED`.
+- Board and answer key are unchanged. The answer-key proof package and board restatement remain held. No PR, merge, deploy, remote history rewrite, or vLLM change is claimed.
+- Raw originals remain outside the repository at `<VAR_TMP>/r454-g6c-output`; the bank uses SCRUB-POST path neutralization. See `analysis.json`, `RUN-DIGESTS.json`, `PROVENANCE.json`, `MD5SUMS`, `IDENTIFIER-SCAN.json`, and `LINE-WRAP.json`.
