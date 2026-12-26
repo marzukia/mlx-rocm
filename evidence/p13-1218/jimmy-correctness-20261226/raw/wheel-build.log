@@ -1,0 +1,759 @@
+Building wheel...
+running bdist_wheel
+running build
+running build_py
+running egg_info
+writing python/mlx.egg-info/PKG-INFO
+writing dependency_links to python/mlx.egg-info/dependency_links.txt
+writing entry points to python/mlx.egg-info/entry_points.txt
+writing requirements to python/mlx.egg-info/requires.txt
+writing top-level names to python/mlx.egg-info/top_level.txt
+reading manifest file 'python/mlx.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'python/mlx.egg-info/SOURCES.txt'
+running build_ext
+-- Building MLX for x86_64 processor on Linux
+-- Setting CMAKE_HIP_ARCHITECTURES to: gfx1201
+-- Found HIP compiler: /usr/bin/hipcc
+-- Accelerate not found, using default backend.
+-- Lapack lib /usr/lib/x86_64-linux-gnu/libopenblas.so-lm-ldl
+-- Lapack include /usr/include
+-- Blas lib /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Blas include /usr/include/x86_64-linux-gnu
+-- Downloading json
+-- Using the multi-header code from <VAR_TMP>/jimmy-inline-build-src/build/temp.linux-x86_64-cpython-314/mlx.core/_deps/json-src/include/
+-- Downloading gguflib
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- hip::amdhip64 is SHARED_LIBRARY
+-- HIP: Using hipcc from relative path: /usr/bin/hipcc
+-- ROCm backend using HIP architectures: gfx1201
+-- ROCm WMMA support: ON
+-- HIP include flags: -I<VAR_TMP>/jimmy-inline-build-src;-I/usr/include;-I/usr/include/c++/15;-I/usr/include/x86_64-linux-gnu/c++/15;-I/usr/include/c++/15/backward;-I/usr/include/x86_64-linux-gnu;-I/usr/include;-I/usr/include;-I/usr/include/;-I/usr/include;-I/usr/include;-I/usr/include;-I/usr/include/hiprand;-I/usr/include;-I/opt/rocm-7.2.0/include
+-- MLX ROCm: RDNA4 (wave32) — MLX_HOST_WARP_SIZE=32 (override with -DMLX_HOST_WARP_SIZE= if needed)
+-- ROCm libraries: rocblas=/usr/lib/x86_64-linux-gnu/librocblas.so.5.6, hiprand=/usr/lib/x86_64-linux-gnu/libhiprand.so.1.1, amdhip64=/usr/lib/x86_64-linux-gnu/libamdhip64.so, hiprtc=/usr/lib/x86_64-linux-gnu/libhiprtc.so, hipblaslt=/usr/lib/x86_64-linux-gnu/libhipblaslt.so
+-- {fmt} version: 12.1.0
+-- Build type: Release
+-- Building Python bindings.
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: <VAR_TMP>/jimmy-inline-build-src/build/temp.linux-x86_64-cpython-314/mlx.core
+[  1%] Built target cpu_compiled_preamble
+[  1%] Built target mlx_version
+[ 23%] Built target mlx_rocm_kernels_lib
+[ 24%] Built target gguflib
+[ 32%] Built target nanobind-static
+[ 87%] Built target mlx
+[100%] Built target core
+Install the project...
+-- Install configuration: "Release"
+-- Install configuration: "Release"
+Secondary CUID not available: AMDCUID support not enabled.
+copying python/mlx/core/rocm.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/metal.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/distributed.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/random.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/__init__.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/fast.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/linalg.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/cuda.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+copying python/mlx/core/fft.pyi -> <VAR_TMP>/jimmy-inline-build-src/build/lib.linux-x86_64-cpython-314/mlx/core
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/_reprlib_fix.py -> build/bdist.linux-x86_64/wheel/./mlx
+creating build/bdist.linux-x86_64/wheel/mlx/_distributed_utils
+copying build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils/common.py -> build/bdist.linux-x86_64/wheel/./mlx/_distributed_utils
+copying build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils/config.py -> build/bdist.linux-x86_64/wheel/./mlx/_distributed_utils
+copying build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils/launch.py -> build/bdist.linux-x86_64/wheel/./mlx/_distributed_utils
+creating build/bdist.linux-x86_64/wheel/mlx/share
+creating build/bdist.linux-x86_64/wheel/mlx/share/cmake
+creating build/bdist.linux-x86_64/wheel/mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/extension.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/FindCUDNN.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXConfig.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/FindNCCL.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXTargets.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXConfigVersion.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/Findnvpl.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+copying build/lib.linux-x86_64-cpython-314/mlx/share/cmake/MLX/MLXTargets-release.cmake -> build/bdist.linux-x86_64/wheel/./mlx/share/cmake/MLX
+creating build/bdist.linux-x86_64/wheel/mlx/include
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/export.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/event.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/api.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/fast_primitives.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/array.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/threadpool.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/scheduler.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/random.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/event.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/metal.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/matmul.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/ternary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/device.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/unary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/reduce.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/binary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/allocator.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/resident.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/jit
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/jit/includes.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/jit
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/jit/indexing.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/jit
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fp8.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/quantized.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/expm1f.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fp4.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduction/reduce_row.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduction/reduce_col.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduction/reduce_all.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduction/ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduction/reduce_init.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/reduction
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/searchsorted.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/masked_scatter.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/indexing.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/scatter.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/scatter_axis.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/gather.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/gather_axis.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/indexing/gather_front.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/indexing
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/erf.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/gemv_masked.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/gated_delta_update.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/conv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/params.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/loader.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/conv/loaders
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_general.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/loaders
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_channel_n.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/loaders
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_channel_l.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/loaders
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/conv/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv_3d.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv_general.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/conv/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/utils
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/utils/integral_constant.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/utils
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/utils/type_traits.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/utils
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/mma.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/transforms.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/params.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/loader.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/attn.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/attn/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/attn/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/gemm_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/mma.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/transforms.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/params.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/loader.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_masked.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_segmented.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_gather_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_fused_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_gather.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_splitk_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_fused.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_segmented_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_splitk.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/steel/defines.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/steel
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/gemv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/unary_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/hadamard.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/dot.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduce_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/quantized_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/ternary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fp_quantized.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/complex.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/binary_two.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/sort.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/unary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/reduce.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/ternary_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fp_quantized_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/quantized_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/binary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/arange.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/bf16_math.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/defines.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/softmax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/atomic.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/bf16.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/sdpa_vector.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/scan.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/logging.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/binary_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/copy.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/logsumexp.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/gated_delta_update_nax.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/cexpf.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/metal/kernels/fft
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fft/readwrite.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/fft
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fft/radix.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels/fft
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/metal/kernels/fft.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/metal/kernels
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/no_gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/no_gpu/apple_memory.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/no_gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/no_gpu/linux_memory.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/no_gpu
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/gpu/slicing.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/gpu/eval.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/gpu/device_info.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/gpu/scan.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/gpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/gpu/copy.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/gpu
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/slicing.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/quantized.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/metal_kernel.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/hadamard.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/compiled.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/matmul.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/ternary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/unary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/reduce.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/broadcasting.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/binary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/buffer_cache.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/common/copy.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/common
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/slicing.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/eval.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/jit_compiler.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/unary_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/ternary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cpu/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/gemms/simd_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/gemms
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/math.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/neon_fp16_simd.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/base_simd.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/accelerate_simd.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/accelerate_fp16_simd.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/simd.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/simd/type.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu/simd
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/binary_two.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/device_info.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/unary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/binary.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/arange.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/threefry.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/encoder.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/lapack.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/binary_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/compiled_preamble.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cpu/copy.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cpu
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/event.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/copy
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/device
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/device/config.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/device
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/rocm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/conv/conv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/jit_module.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/gemms/rocblas_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/gemms/gemv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/gemms/hipblaslt_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/gemms/naive_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/device.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/worker.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/reduce
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/iterators
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/lru_cache.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/allocator.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/rocm/quantized
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/rocm/quantized/quantized.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/rocm/quantized
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/event.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/copy
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/device
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/device/config.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/device
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/steel
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/conv/conv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/conv
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/jit_module.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/binary
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/cudnn_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/cuda.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/gemms/gemv.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/gemms/grouped_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/gemms/block_mask.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/gemms/cublas_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/gemms/gather_gemm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/gemms
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/device.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/unary
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/worker.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/reduce
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/wddm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/cuda_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/lru_cache.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/allocator.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/cusolver_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/cublas_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/quantized
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/quantized.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/cuda/quantized/qmm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/qmm/qmm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized/qmm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/qmm/qmm_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized/qmm
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/quantized_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/cublas_qqmm.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/qqmm_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/backend/cuda/quantized/qqmm_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/backend/cuda/quantized
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/backend/no_cpu
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/small_vector.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/reduction_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/primitives.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/ring
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/ring/ring.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/ring
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/mpi
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/mpi/mpi_declarations.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/mpi
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/mpi/mpi.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/mpi
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/nccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/nccl/nccl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/nccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/distributed_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/jaccl
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/jaccl/lib
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/jaccl/lib/examples
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/ring.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/mesh.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/threadpool.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/rdma.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/types.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/reduction_ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/ring_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/group.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/tcp.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/mesh_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/lib/jaccl/jaccl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl/lib/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/jaccl/jaccl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed/jaccl
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/distributed/distributed.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/distributed
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/graph_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/einsum.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/error.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/fence.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/primitives.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/device.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/3rdparty
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/3rdparty/pocketfft.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/3rdparty
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/transforms_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/memory.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/dtype.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/fast.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/transforms.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/mlx.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/io.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/dtype_utils.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/linalg.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/ops.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/types/limits.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/types/half_types.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/types/complex.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/types/bf16.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/types/fp16.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/types
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/allocator.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/compile_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/include/mlx/io
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/io/load.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/io
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/io/gguf.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx/io
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/version.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/compile.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/stream.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/export_impl.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/include/mlx/fft.h -> build/bdist.linux-x86_64/wheel/./mlx/include/mlx
+creating build/bdist.linux-x86_64/wheel/mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/rocm.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/metal.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/distributed.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/random.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/__init__.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/fast.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/linalg.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/cuda.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/core/fft.pyi -> build/bdist.linux-x86_64/wheel/./mlx/core
+copying build/lib.linux-x86_64-cpython-314/mlx/__main__.py -> build/bdist.linux-x86_64/wheel/./mlx
+creating build/bdist.linux-x86_64/wheel/mlx/lib
+copying build/lib.linux-x86_64-cpython-314/mlx/lib/libmlx.so -> build/bdist.linux-x86_64/wheel/./mlx/lib
+copying build/lib.linux-x86_64-cpython-314/mlx/core.cpython-314-x86_64-linux-gnu.so -> build/bdist.linux-x86_64/wheel/./mlx
+creating build/bdist.linux-x86_64/wheel/mlx/nn
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/losses.py -> build/bdist.linux-x86_64/wheel/./mlx/nn
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/__init__.py -> build/bdist.linux-x86_64/wheel/./mlx/nn
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/init.py -> build/bdist.linux-x86_64/wheel/./mlx/nn
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/utils.py -> build/bdist.linux-x86_64/wheel/./mlx/nn
+creating build/bdist.linux-x86_64/wheel/mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/upsample.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/__init__.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/dropout.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/transformer.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/recurrent.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/convolution.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/quantized.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/base.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/normalization.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/pooling.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/convolution_transpose.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/embedding.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/linear.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/distributed.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/containers.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/activations.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/nn/layers/positional_encoding.py -> build/bdist.linux-x86_64/wheel/./mlx/nn/layers
+copying build/lib.linux-x86_64-cpython-314/mlx/extension.py -> build/bdist.linux-x86_64/wheel/./mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/py.typed -> build/bdist.linux-x86_64/wheel/./mlx
+creating build/bdist.linux-x86_64/wheel/mlx/optimizers
+copying build/lib.linux-x86_64-cpython-314/mlx/optimizers/schedulers.py -> build/bdist.linux-x86_64/wheel/./mlx/optimizers
+copying build/lib.linux-x86_64-cpython-314/mlx/optimizers/__init__.py -> build/bdist.linux-x86_64/wheel/./mlx/optimizers
+copying build/lib.linux-x86_64-cpython-314/mlx/optimizers/optimizers.py -> build/bdist.linux-x86_64/wheel/./mlx/optimizers
+copying build/lib.linux-x86_64-cpython-314/mlx/utils.py -> build/bdist.linux-x86_64/wheel/./mlx
+copying build/lib.linux-x86_64-cpython-314/mlx/__array_api_info.py -> build/bdist.linux-x86_64/wheel/./mlx
+running install_egg_info
+Copying python/mlx.egg-info to build/bdist.linux-x86_64/wheel/./mlx-0.32.3.dev20261226+cbd4bb9-py3.14.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/mlx-0.32.3.dev20261226+cbd4bb9.dist-info/WHEEL
+creating '<VAR_TMP>/jimmy-inline-wheel/.tmp-w99yhdm3/mlx-0.32.3.dev20261226+cbd4bb9-cp314-cp314-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'mlx/__array_api_info.py'
+adding 'mlx/__main__.py'
+adding 'mlx/_reprlib_fix.py'
+adding 'mlx/core.cpython-314-x86_64-linux-gnu.so'
+adding 'mlx/extension.py'
+adding 'mlx/py.typed'
+adding 'mlx/utils.py'
+adding 'mlx/_distributed_utils/common.py'
+adding 'mlx/_distributed_utils/config.py'
+adding 'mlx/_distributed_utils/launch.py'
+adding 'mlx/core/__init__.pyi'
+adding 'mlx/core/cuda.pyi'
+adding 'mlx/core/distributed.pyi'
+adding 'mlx/core/fast.pyi'
+adding 'mlx/core/fft.pyi'
+adding 'mlx/core/linalg.pyi'
+adding 'mlx/core/metal.pyi'
+adding 'mlx/core/random.pyi'
+adding 'mlx/core/rocm.pyi'
+adding 'mlx/include/mlx/allocator.h'
+adding 'mlx/include/mlx/api.h'
+adding 'mlx/include/mlx/array.h'
+adding 'mlx/include/mlx/compile.h'
+adding 'mlx/include/mlx/compile_impl.h'
+adding 'mlx/include/mlx/device.h'
+adding 'mlx/include/mlx/dtype.h'
+adding 'mlx/include/mlx/dtype_utils.h'
+adding 'mlx/include/mlx/einsum.h'
+adding 'mlx/include/mlx/error.h'
+adding 'mlx/include/mlx/event.h'
+adding 'mlx/include/mlx/export.h'
+adding 'mlx/include/mlx/export_impl.h'
+adding 'mlx/include/mlx/fast.h'
+adding 'mlx/include/mlx/fast_primitives.h'
+adding 'mlx/include/mlx/fence.h'
+adding 'mlx/include/mlx/fft.h'
+adding 'mlx/include/mlx/graph_utils.h'
+adding 'mlx/include/mlx/io.h'
+adding 'mlx/include/mlx/linalg.h'
+adding 'mlx/include/mlx/memory.h'
+adding 'mlx/include/mlx/mlx.h'
+adding 'mlx/include/mlx/ops.h'
+adding 'mlx/include/mlx/primitives.h'
+adding 'mlx/include/mlx/random.h'
+adding 'mlx/include/mlx/scheduler.h'
+adding 'mlx/include/mlx/small_vector.h'
+adding 'mlx/include/mlx/stream.h'
+adding 'mlx/include/mlx/threadpool.h'
+adding 'mlx/include/mlx/transforms.h'
+adding 'mlx/include/mlx/transforms_impl.h'
+adding 'mlx/include/mlx/utils.h'
+adding 'mlx/include/mlx/version.h'
+adding 'mlx/include/mlx/3rdparty/pocketfft.h'
+adding 'mlx/include/mlx/backend/common/binary.h'
+adding 'mlx/include/mlx/backend/common/broadcasting.h'
+adding 'mlx/include/mlx/backend/common/buffer_cache.h'
+adding 'mlx/include/mlx/backend/common/compiled.h'
+adding 'mlx/include/mlx/backend/common/copy.h'
+adding 'mlx/include/mlx/backend/common/hadamard.h'
+adding 'mlx/include/mlx/backend/common/matmul.h'
+adding 'mlx/include/mlx/backend/common/metal_kernel.h'
+adding 'mlx/include/mlx/backend/common/quantized.h'
+adding 'mlx/include/mlx/backend/common/reduce.h'
+adding 'mlx/include/mlx/backend/common/slicing.h'
+adding 'mlx/include/mlx/backend/common/ternary.h'
+adding 'mlx/include/mlx/backend/common/unary.h'
+adding 'mlx/include/mlx/backend/common/utils.h'
+adding 'mlx/include/mlx/backend/cpu/arange.h'
+adding 'mlx/include/mlx/backend/cpu/binary.h'
+adding 'mlx/include/mlx/backend/cpu/binary_ops.h'
+adding 'mlx/include/mlx/backend/cpu/binary_two.h'
+adding 'mlx/include/mlx/backend/cpu/compiled_preamble.h'
+adding 'mlx/include/mlx/backend/cpu/copy.h'
+adding 'mlx/include/mlx/backend/cpu/device_info.h'
+adding 'mlx/include/mlx/backend/cpu/encoder.h'
+adding 'mlx/include/mlx/backend/cpu/eval.h'
+adding 'mlx/include/mlx/backend/cpu/gemm.h'
+adding 'mlx/include/mlx/backend/cpu/jit_compiler.h'
+adding 'mlx/include/mlx/backend/cpu/lapack.h'
+adding 'mlx/include/mlx/backend/cpu/slicing.h'
+adding 'mlx/include/mlx/backend/cpu/ternary.h'
+adding 'mlx/include/mlx/backend/cpu/threefry.h'
+adding 'mlx/include/mlx/backend/cpu/unary.h'
+adding 'mlx/include/mlx/backend/cpu/unary_ops.h'
+adding 'mlx/include/mlx/backend/cpu/gemms/simd_gemm.h'
+adding 'mlx/include/mlx/backend/cpu/simd/accelerate_fp16_simd.h'
+adding 'mlx/include/mlx/backend/cpu/simd/accelerate_simd.h'
+adding 'mlx/include/mlx/backend/cpu/simd/base_simd.h'
+adding 'mlx/include/mlx/backend/cpu/simd/math.h'
+adding 'mlx/include/mlx/backend/cpu/simd/neon_fp16_simd.h'
+adding 'mlx/include/mlx/backend/cpu/simd/simd.h'
+adding 'mlx/include/mlx/backend/cpu/simd/type.h'
+adding 'mlx/include/mlx/backend/cuda/allocator.h'
+adding 'mlx/include/mlx/backend/cuda/cublas_utils.h'
+adding 'mlx/include/mlx/backend/cuda/cuda.h'
+adding 'mlx/include/mlx/backend/cuda/cuda_utils.h'
+adding 'mlx/include/mlx/backend/cuda/cudnn_utils.h'
+adding 'mlx/include/mlx/backend/cuda/cusolver_utils.h'
+adding 'mlx/include/mlx/backend/cuda/device.h'
+adding 'mlx/include/mlx/backend/cuda/event.h'
+adding 'mlx/include/mlx/backend/cuda/jit_module.h'
+adding 'mlx/include/mlx/backend/cuda/lru_cache.h'
+adding 'mlx/include/mlx/backend/cuda/utils.h'
+adding 'mlx/include/mlx/backend/cuda/wddm.h'
+adding 'mlx/include/mlx/backend/cuda/worker.h'
+adding 'mlx/include/mlx/backend/cuda/conv/conv.h'
+adding 'mlx/include/mlx/backend/cuda/device/config.h'
+adding 'mlx/include/mlx/backend/cuda/gemms/block_mask.h'
+adding 'mlx/include/mlx/backend/cuda/gemms/cublas_gemm.h'
+adding 'mlx/include/mlx/backend/cuda/gemms/gather_gemm.h'
+adding 'mlx/include/mlx/backend/cuda/gemms/gemv.h'
+adding 'mlx/include/mlx/backend/cuda/gemms/grouped_gemm.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/cublas_qqmm.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/qqmm_impl.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/qqmm_utils.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/quantized.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/quantized_utils.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/qmm/qmm.h'
+adding 'mlx/include/mlx/backend/cuda/quantized/qmm/qmm_utils.h'
+adding 'mlx/include/mlx/backend/gpu/copy.h'
+adding 'mlx/include/mlx/backend/gpu/device_info.h'
+adding 'mlx/include/mlx/backend/gpu/eval.h'
+adding 'mlx/include/mlx/backend/gpu/scan.h'
+adding 'mlx/include/mlx/backend/gpu/slicing.h'
+adding 'mlx/include/mlx/backend/metal/allocator.h'
+adding 'mlx/include/mlx/backend/metal/binary.h'
+adding 'mlx/include/mlx/backend/metal/device.h'
+adding 'mlx/include/mlx/backend/metal/event.h'
+adding 'mlx/include/mlx/backend/metal/matmul.h'
+adding 'mlx/include/mlx/backend/metal/metal.h'
+adding 'mlx/include/mlx/backend/metal/reduce.h'
+adding 'mlx/include/mlx/backend/metal/resident.h'
+adding 'mlx/include/mlx/backend/metal/ternary.h'
+adding 'mlx/include/mlx/backend/metal/unary.h'
+adding 'mlx/include/mlx/backend/metal/utils.h'
+adding 'mlx/include/mlx/backend/metal/jit/includes.h'
+adding 'mlx/include/mlx/backend/metal/jit/indexing.h'
+adding 'mlx/include/mlx/backend/metal/kernels/arange.h'
+adding 'mlx/include/mlx/backend/metal/kernels/atomic.h'
+adding 'mlx/include/mlx/backend/metal/kernels/bf16.h'
+adding 'mlx/include/mlx/backend/metal/kernels/bf16_math.h'
+adding 'mlx/include/mlx/backend/metal/kernels/binary.h'
+adding 'mlx/include/mlx/backend/metal/kernels/binary_ops.h'
+adding 'mlx/include/mlx/backend/metal/kernels/binary_two.h'
+adding 'mlx/include/mlx/backend/metal/kernels/cexpf.h'
+adding 'mlx/include/mlx/backend/metal/kernels/complex.h'
+adding 'mlx/include/mlx/backend/metal/kernels/copy.h'
+adding 'mlx/include/mlx/backend/metal/kernels/defines.h'
+adding 'mlx/include/mlx/backend/metal/kernels/dot.h'
+adding 'mlx/include/mlx/backend/metal/kernels/erf.h'
+adding 'mlx/include/mlx/backend/metal/kernels/expm1f.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fft.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fp4.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fp8.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fp_quantized.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fp_quantized_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/gated_delta_update.h'
+adding 'mlx/include/mlx/backend/metal/kernels/gated_delta_update_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/gemv.h'
+adding 'mlx/include/mlx/backend/metal/kernels/gemv_masked.h'
+adding 'mlx/include/mlx/backend/metal/kernels/hadamard.h'
+adding 'mlx/include/mlx/backend/metal/kernels/logging.h'
+adding 'mlx/include/mlx/backend/metal/kernels/logsumexp.h'
+adding 'mlx/include/mlx/backend/metal/kernels/quantized.h'
+adding 'mlx/include/mlx/backend/metal/kernels/quantized_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/quantized_utils.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduce.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduce_utils.h'
+adding 'mlx/include/mlx/backend/metal/kernels/scan.h'
+adding 'mlx/include/mlx/backend/metal/kernels/sdpa_vector.h'
+adding 'mlx/include/mlx/backend/metal/kernels/searchsorted.h'
+adding 'mlx/include/mlx/backend/metal/kernels/softmax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/sort.h'
+adding 'mlx/include/mlx/backend/metal/kernels/ternary.h'
+adding 'mlx/include/mlx/backend/metal/kernels/ternary_ops.h'
+adding 'mlx/include/mlx/backend/metal/kernels/unary.h'
+adding 'mlx/include/mlx/backend/metal/kernels/unary_ops.h'
+adding 'mlx/include/mlx/backend/metal/kernels/utils.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fft/radix.h'
+adding 'mlx/include/mlx/backend/metal/kernels/fft/readwrite.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/gather.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/gather_axis.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/gather_front.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/indexing.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/masked_scatter.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/scatter.h'
+adding 'mlx/include/mlx/backend/metal/kernels/indexing/scatter_axis.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduction/ops.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduction/reduce_all.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduction/reduce_col.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduction/reduce_init.h'
+adding 'mlx/include/mlx/backend/metal/kernels/reduction/reduce_row.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/defines.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/utils.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/attn.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/loader.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/mma.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/params.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/transforms.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/conv.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/loader.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/params.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv_3d.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/kernels/steel_conv_general.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_channel_l.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_channel_n.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/conv/loaders/loader_general.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/gemm.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/gemm_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/loader.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/mma.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/params.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/transforms.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_fused.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_fused_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_gather.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_gather_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_masked.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_segmented.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_segmented_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_splitk.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/gemm/kernels/steel_gemm_splitk_nax.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/utils/integral_constant.h'
+adding 'mlx/include/mlx/backend/metal/kernels/steel/utils/type_traits.h'
+adding 'mlx/include/mlx/backend/no_gpu/apple_memory.h'
+adding 'mlx/include/mlx/backend/no_gpu/linux_memory.h'
+adding 'mlx/include/mlx/backend/rocm/allocator.h'
+adding 'mlx/include/mlx/backend/rocm/device.h'
+adding 'mlx/include/mlx/backend/rocm/event.h'
+adding 'mlx/include/mlx/backend/rocm/jit_module.h'
+adding 'mlx/include/mlx/backend/rocm/lru_cache.h'
+adding 'mlx/include/mlx/backend/rocm/rocm.h'
+adding 'mlx/include/mlx/backend/rocm/utils.h'
+adding 'mlx/include/mlx/backend/rocm/worker.h'
+adding 'mlx/include/mlx/backend/rocm/conv/conv.h'
+adding 'mlx/include/mlx/backend/rocm/device/config.h'
+adding 'mlx/include/mlx/backend/rocm/gemms/gemv.h'
+adding 'mlx/include/mlx/backend/rocm/gemms/hipblaslt_gemm.h'
+adding 'mlx/include/mlx/backend/rocm/gemms/naive_gemm.h'
+adding 'mlx/include/mlx/backend/rocm/gemms/rocblas_gemm.h'
+adding 'mlx/include/mlx/backend/rocm/quantized/quantized.h'
+adding 'mlx/include/mlx/distributed/distributed.h'
+adding 'mlx/include/mlx/distributed/distributed_impl.h'
+adding 'mlx/include/mlx/distributed/ops.h'
+adding 'mlx/include/mlx/distributed/primitives.h'
+adding 'mlx/include/mlx/distributed/reduction_ops.h'
+adding 'mlx/include/mlx/distributed/utils.h'
+adding 'mlx/include/mlx/distributed/jaccl/jaccl.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/group.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/jaccl.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/mesh.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/mesh_impl.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/rdma.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/reduction_ops.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/ring.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/ring_impl.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/tcp.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/threadpool.h'
+adding 'mlx/include/mlx/distributed/jaccl/lib/jaccl/types.h'
+adding 'mlx/include/mlx/distributed/mpi/mpi.h'
+adding 'mlx/include/mlx/distributed/mpi/mpi_declarations.h'
+adding 'mlx/include/mlx/distributed/nccl/nccl.h'
+adding 'mlx/include/mlx/distributed/ring/ring.h'
+adding 'mlx/include/mlx/io/gguf.h'
+adding 'mlx/include/mlx/io/load.h'
+adding 'mlx/include/mlx/types/bf16.h'
+adding 'mlx/include/mlx/types/complex.h'
+adding 'mlx/include/mlx/types/fp16.h'
+adding 'mlx/include/mlx/types/half_types.h'
+adding 'mlx/include/mlx/types/limits.h'
+adding 'mlx/lib/libmlx.so'
+adding 'mlx/nn/__init__.py'
+adding 'mlx/nn/init.py'
+adding 'mlx/nn/losses.py'
+adding 'mlx/nn/utils.py'
+adding 'mlx/nn/layers/__init__.py'
+adding 'mlx/nn/layers/activations.py'
+adding 'mlx/nn/layers/base.py'
+adding 'mlx/nn/layers/containers.py'
+adding 'mlx/nn/layers/convolution.py'
+adding 'mlx/nn/layers/convolution_transpose.py'
+adding 'mlx/nn/layers/distributed.py'
+adding 'mlx/nn/layers/dropout.py'
+adding 'mlx/nn/layers/embedding.py'
+adding 'mlx/nn/layers/linear.py'
+adding 'mlx/nn/layers/normalization.py'
+adding 'mlx/nn/layers/pooling.py'
+adding 'mlx/nn/layers/positional_encoding.py'
+adding 'mlx/nn/layers/quantized.py'
+adding 'mlx/nn/layers/recurrent.py'
+adding 'mlx/nn/layers/transformer.py'
+adding 'mlx/nn/layers/upsample.py'
+adding 'mlx/optimizers/__init__.py'
+adding 'mlx/optimizers/optimizers.py'
+adding 'mlx/optimizers/schedulers.py'
+adding 'mlx/share/cmake/MLX/FindCUDNN.cmake'
+adding 'mlx/share/cmake/MLX/FindNCCL.cmake'
+adding 'mlx/share/cmake/MLX/Findnvpl.cmake'
+adding 'mlx/share/cmake/MLX/MLXConfig.cmake'
+adding 'mlx/share/cmake/MLX/MLXConfigVersion.cmake'
+adding 'mlx/share/cmake/MLX/MLXTargets-release.cmake'
+adding 'mlx/share/cmake/MLX/MLXTargets.cmake'
+adding 'mlx/share/cmake/MLX/extension.cmake'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/licenses/LICENSE'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/METADATA'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/WHEEL'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/entry_points.txt'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/top_level.txt'
+adding 'mlx-0.32.3.dev20261226+cbd4bb9.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built <VAR_TMP>/jimmy-inline-wheel/mlx-0.32.3.dev20261226+cbd4bb9-cp314-cp314-linux_x86_64.whl
