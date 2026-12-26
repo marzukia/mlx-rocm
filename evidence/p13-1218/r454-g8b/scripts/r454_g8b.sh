@@ -67,7 +67,10 @@ run_cell() {
   else
     rc=1
   fi
-  files=$(find "$OUT/$face/window$window" -type f -name '*.json' 2>/dev/null | wc -l)
+  files=0
+  for arm in SUB DB M1; do
+    if [ -f "$OUT/$face/window$window/$arm/rep$rep/$face-unprofiled.json" ]; then files=$((files+1)); fi
+  done
   printf 'R454_G8B_PROCESS_DONE run=%s rc=%s arm_result_files=%s wheel=%s\n' "$face-window$window-rep$rep" "$rc" "$files" "$actual_wheel" | tee -a "$OUT/session.log"
   if [ "$rc" -ne 0 ] || [ "$files" -ne 3 ]; then run_rc=1; return 1; fi
   return 0
