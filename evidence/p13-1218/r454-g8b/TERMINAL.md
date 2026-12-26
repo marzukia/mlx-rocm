@@ -1,8 +1,15 @@
-# R454 Gate 8B terminal card — ATTEMPT 2 RUNNING
+# R454 Gate 8B terminal card
 
-- STATUS: IN_PROGRESS. Attempt 1 stopped at `2026-12-26T03:45:04Z` after two valid OS processes because its cumulative file count stopped the runner; its raw output is preserved separately. Attempt 2 START `2026-12-26T03:45:28Z`; Neon PID `3165431`; session bound 900 seconds.
-- The attempt-2 runner counts the three expected arm files for the current process, not cumulative files across processes.
-- Pre-flight PASS before the first timed process. Plain board wheel MD5 `7561f76800808802b65e8e639e4d7b42`; harness MD5 `d671a0cee1edbd6e3c4f79e594760ac2`; engine MD5 `d1a645aba96488dc8d6a3e27fb393397`; QMM MD5 `86c83c51074720d41b086d3c4b5b257d`; packed word output OFF.
-- Design: 12 OS processes, each containing SUB, DB, and M1 with two cold/steady records; 36 arm-labelled result/log files expected. Faces phi4-mini and mistral-7b; windows 128, 256, 512; recipe index zero.
-- The terminal verdict, DONE stamp, result count, analyzer result, and hosted and mirror `ls-remote` lines will replace this RUNNING card after the bank is complete.
-- No board row, answer key, anchor, pull request, merge, or vLLM change is claimed by this running card.
+- STATUS: COMPLETE. Attempt 2 DONE `2026-12-26T03:51:17Z`; elapsed 349 s; session bound 900 s; driver rc=0; analyzer rc=0. The run used 12 OS processes and produced 36 arm-labelled result files and 36 arm logs.
+- Attempt 1 START `2026-12-26T03:44:30Z`, STOPPED `2026-12-26T03:45:04Z`; cost 34 s; two valid OS processes and six arm files. RULING-4521 classified it VOID on an execution defect. Its preserved bank copy is `raw-attempt1/`; it is instrument diagnostic only and contributes no verdict data point.
+- Attempt 2 START `2026-12-26T03:45:28Z`; its preserved bank copy is `raw-attempt2/`. The launched analyzer output remains there; the corrected publication is `analysis.json` at the card root.
+- Launcher identity passed: runner MD5 `bbc91c723138c190f58769b1f51ca830`, finalizer `1b3476537419de306ab647f14dc3ff1d`, probe `b86045e773dbdba156fcedf48ddbbed1`, analyzer `cd8ec7cbc3840ab3f2844751ea7ce654`. Each equals the corresponding committed file at the terminal head. `r454_g8b_publish.py` is a separate publication step and does not alter the launched analyzer.
+- Publication follows RULING-4522: three pairwise comparisons, mechanism restricted to BOUNDARY/PATH, and an n=2 bar of `1.5 * abs(d1 - d2)`. Every bar is replicate closeness, not significance.
+- Gate 8 ledger: `RULER_PESSIMISTIC_AT_BOARD_SCALE` stands as measured under RULING-4522. Gate 8B publishes no ruler conclusion for either face.
+- phi4-mini: SUB-DB differences `[-0.172253008, 0.007170049]` ms/token; median `-0.082541480`; bar `0.269134586`; `UNMEASURABLE_AT_THIS_COST`. DB-M1 median `0.389806924`; bar `0.150187367`. SUB-M1 median `0.307265445`; bar `0.118947219`; the M1 continuity check is within this round's bar. Overall publication: `UNMEASURABLE_AT_THIS_COST`; ruler conclusion: `NO_RULER_CONCLUSION`.
+- mistral-7b: SUB-DB differences `[-0.089111994, -0.110768111]` ms/token; median `-0.099940052`; bar `0.032484175`. DB-M1 median `0.368409775`; bar `0.060845102`. SUB-M1 median `0.268469723`; bar `0.028360927`; this misses the Gate 8 reference gap `0.328673526` by more than the round bar. Overall publication: `M1_DIVERGENCE`; ruler conclusion: `NO_RULER_CONCLUSION`.
+- Decode-target consequence from RULING-4522: phi4-mini is `79.8552` per cent of the frozen pin under the graded ruler and `81.9040` per cent under the fast ruler, crossing the operator's 80 per cent decode board target. Mistral-7b is `83.3072` versus `85.8700` per cent. This is the operator decode board target, not a PR gate.
+- Algorithm audit: zero M=1 decode algorithm observations. This is an evidence gap; no verdict branch is conditioned on it and no automatic paired void is applied.
+- Bank count: 12 OS processes, 36 arm result files, and 36 arm logs. The two metadata JSON files in `raw-attempt2/` are the launched analyzer's `analysis.json` and `RUN-DIGESTS.json`, not additional arm processes.
+- C13 remains `FAIL_C13 / EXACTNESS_BLOCKED`. No score pass is claimed. Board rows, answer key, and anchors are unchanged. No PR, merge, deploy, or vLLM change is claimed.
+- Delivery requires hosted push, hosted re-read, mirror push, and mirror re-read. Both `ls-remote` lines will be printed in the terminal message after the bank lands.
