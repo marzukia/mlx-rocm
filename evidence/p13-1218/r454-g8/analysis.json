@@ -1,0 +1,816 @@
+{
+  "algorithm_audit": {
+    "cells_with_multiple_prefill_blobs": [
+      {
+        "blobs": [
+          "b5420200000000000000000000000000",
+          "bc420200000000000000000000000000"
+        ],
+        "face": "phi4-mini",
+        "window": 128
+      },
+      {
+        "blobs": [
+          "b8420200000000000000000000000000",
+          "ba420200000000000000000000000000"
+        ],
+        "face": "phi4-mini",
+        "window": 256
+      },
+      {
+        "blobs": [
+          "b6420200000000000000000000000000",
+          "c5420200000000000000000000000000"
+        ],
+        "face": "phi4-mini",
+        "window": 512
+      },
+      {
+        "blobs": [
+          "b5420200000000000000000000000000",
+          "b7420200000000000000000000000000"
+        ],
+        "face": "mistral-7b",
+        "window": 128
+      }
+    ],
+    "decode_algorithm_observations": 0,
+    "paired_void_status": "PENDING_GATEKEEPER_DISPOSITION",
+    "selected_shape_scope": "prefill lm_head"
+  },
+  "answer_key_repinned": false,
+  "board_edited": false,
+  "c13": "FAIL_C13 / EXACTNESS_BLOCKED",
+  "cold_policy": "rep0 retained and excluded; rep1 steady; two processes per cell",
+  "complete": true,
+  "diagnostic_processes": 12,
+  "faces": {
+    "mistral-7b": {
+      "cells": {
+        "128": {
+          "algorithm_blobs": [
+            "b5420200000000000000000000000000",
+            "b7420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.571923783400983,
+          "median_full_ms_per_token": 13.10157115794865,
+          "median_subtracted_ms_per_token": 10.912132926109269,
+          "paired_algorithm_match": false,
+          "rows": [
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 1341.1336590070277,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.560107551236438,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.942874897638058,
+              "full_wall_ms": 1643.7451120000333,
+              "log_md5": "b03b94317ebe1eaf7299f9bfee51dc9d",
+              "log_path": "mistral-7b/window128/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 278.51997897960246,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "808ea46253806d61965bb250f15fa152",
+              "result_path": "mistral-7b/window128/rep0/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 10.749804197011267,
+              "subtracted_wall_ms": 1365.2251330204308,
+              "valid": true,
+              "window": 128
+            },
+            {
+              "algorithm_blob": "b7420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 1344.134981976822,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.583740015565528,
+              "face": "mistral-7b",
+              "full_ms_per_token": 13.260267418259241,
+              "full_wall_ms": 1684.0539621189237,
+              "log_md5": "e6b6150bb0a6ddd80eb2d099c42ddef0",
+              "log_path": "mistral-7b/window128/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 277.59733190760016,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "d3abbafc1cd822b64439303600caf36a",
+              "result_path": "mistral-7b/window128/rep1/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.074461655207271,
+              "subtracted_wall_ms": 1406.4566302113235,
+              "valid": true,
+              "window": 128
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"4096\", \"M\": \"32768\", \"N\": \"1079\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        },
+        "256": {
+          "algorithm_blobs": [
+            "b5420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.611536515894912,
+          "median_full_ms_per_token": 11.987245419774862,
+          "median_subtracted_ms_per_token": 10.878493915786784,
+          "paired_algorithm_match": true,
+          "rows": [
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 2701.7049491405487,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.594921369178623,
+              "face": "mistral-7b",
+              "full_ms_per_token": 11.914665780632811,
+              "full_wall_ms": 3038.239774061367,
+              "log_md5": "92a19c66f28f99b5f335d5c9fe464a82",
+              "log_path": "mistral-7b/window256/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 283.1178249325603,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "0130a61a5d039193c55c821c73e71a19",
+              "result_path": "mistral-7b/window256/rep0/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 10.804399800505124,
+              "subtracted_wall_ms": 2755.1219491288066,
+              "valid": true,
+              "window": 256
+            },
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 2710.1786739658564,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.628151662611202,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.059825058916912,
+              "full_wall_ms": 3075.2553900238127,
+              "log_md5": "b9d5be6030f2006e676819c8cc24259f",
+              "log_path": "mistral-7b/window256/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 282.34544210135937,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "12833a9f4b2c458568c9415d023d5704",
+              "result_path": "mistral-7b/window256/rep1/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 10.952588031068444,
+              "subtracted_wall_ms": 2792.9099479224533,
+              "valid": true,
+              "window": 256
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"4096\", \"M\": \"32768\", \"N\": \"1079\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        },
+        "512": {
+          "algorithm_blobs": [
+            "b5420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.6544552565463,
+          "median_full_ms_per_token": 11.572218956854083,
+          "median_subtracted_ms_per_token": 11.01263227973702,
+          "paired_algorithm_match": true,
+          "rows": [
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 5447.824252070859,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.661104211488961,
+              "face": "mistral-7b",
+              "full_ms_per_token": 11.576101894229796,
+              "full_wall_ms": 5915.388067951426,
+              "log_md5": "072519e9757a7e10b995e11ab14442f6",
+              "log_path": "mistral-7b/window512/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 285.55810498073697,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "8aecc8587fc6b1c77a1e3887639a897a",
+              "result_path": "mistral-7b/window512/rep0/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.017279770979822,
+              "subtracted_wall_ms": 5629.829962970689,
+              "valid": true,
+              "window": 512
+            },
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 5441.029020119458,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.647806301603637,
+              "face": "mistral-7b",
+              "full_ms_per_token": 11.568336019478373,
+              "full_wall_ms": 5911.419705953449,
+              "log_md5": "44d58adefaf0a1147e0aa32abf462c99",
+              "log_path": "mistral-7b/window512/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "139ff183f5f41b2dfb9708a5541fb858887c69687c2043b184b501523d476911",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 286.3394790329039,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "28012b2726e26873c499c23b911b3415",
+              "result_path": "mistral-7b/window512/rep1/mistral-7b-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "4096",
+                "M": "32768",
+                "N": "1079",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.007984788494218,
+              "subtracted_wall_ms": 5625.080226920545,
+              "valid": true,
+              "window": 512
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"4096\", \"M\": \"32768\", \"N\": \"1079\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        }
+      },
+      "expected_processes": 6,
+      "primary": {
+        "algorithm_scope": "selected blob is prefill lm_head; no M=1 decode algorithm observation",
+        "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
+        "difference_of_medians_ms_per_token": 0.32867352585594034,
+        "difference_values_ms_per_token": [
+          0.318127050452123,
+          0.33922000125976126
+        ],
+        "direction": "B_SUBTRACTED_ABOVE_SLOPE_BEYOND_BAR",
+        "median_ols_slope_ms_per_token": 10.683958753881079,
+        "median_paired_difference_ms_per_token": 0.3286735258559421,
+        "median_subtracted_at_512_ms_per_token": 11.01263227973702,
+        "paired_algorithm_match_at_512": true,
+        "sample_sd_ms_per_token": 0.014914968551315298,
+        "three_se_bar_ms_per_token": 0.031639426211457426,
+        "unmeasurable_override": false,
+        "verdict": "RULER_PESSIMISTIC_AT_BOARD_SCALE"
+      },
+      "replicate_pairs": [
+        {
+          "algorithm_blob_at_512": "b5420200000000000000000000000000",
+          "difference_subtracted_minus_slope_ms_per_token": 0.318127050452123,
+          "direct_decode_walls_ms": [
+            1341.1336590070277,
+            2701.7049491405487,
+            5447.824252070859
+          ],
+          "full_wall_ols_intercept_ms": 216.31143387068187,
+          "full_wall_ols_slope_ms_per_token": 11.140468815678364,
+          "full_walls_ms": [
+            1643.7451120000333,
+            3038.239774061367,
+            5915.388067951426
+          ],
+          "ols_intercept_ms": -21.226839737600585,
+          "ols_slope_ms_per_token": 10.6991527205277,
+          "paired_algorithm_match_at_512": true,
+          "rep": 0,
+          "slope_128_256_ms_per_token": 10.629463204168133,
+          "slope_128_512_ms_per_token": 10.694506752770394,
+          "slope_256_512_ms_per_token": 10.727028527071525,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "subtracted_at_512_ms_per_token": 11.017279770979822
+        },
+        {
+          "algorithm_blob_at_512": "b5420200000000000000000000000000",
+          "difference_subtracted_minus_slope_ms_per_token": 0.33922000125976126,
+          "direct_decode_walls_ms": [
+            1344.134981976822,
+            2710.1786739658564,
+            5441.029020119458
+          ],
+          "full_wall_ols_intercept_ms": 276.99056938360764,
+          "full_wall_ols_slope_ms_per_token": 11.018765229502085,
+          "full_walls_ms": [
+            1684.0539621189237,
+            3075.2553900238127,
+            5911.419705953449
+          ],
+          "ols_intercept_ms": -10.621426312744461,
+          "ols_slope_ms_per_token": 10.668764787234457,
+          "paired_algorithm_match_at_512": true,
+          "rep": 1,
+          "slope_128_256_ms_per_token": 10.672216343664331,
+          "slope_128_512_ms_per_token": 10.66899489099645,
+          "slope_256_512_ms_per_token": 10.667384164662508,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "subtracted_at_512_ms_per_token": 11.007984788494218
+        }
+      ],
+      "valid_processes": 6
+    },
+    "phi4-mini": {
+      "cells": {
+        "128": {
+          "algorithm_blobs": [
+            "b5420200000000000000000000000000",
+            "bc420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.857578456827152,
+          "median_full_ms_per_token": 12.379216685649155,
+          "median_subtracted_ms_per_token": 11.068958212533511,
+          "paired_algorithm_match": false,
+          "rows": [
+            {
+              "algorithm_blob": "b5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 1379.0146820247173,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.85838332302927,
+              "face": "phi4-mini",
+              "full_ms_per_token": 12.368570505384737,
+              "full_wall_ms": 1570.8084541838616,
+              "log_md5": "bee0d4012ab7978de198c9437edfaebe",
+              "log_path": "phi4-mini/window128/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 167.9072540719062,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "c1facfe32d1ae8be71343045fdf36fc0",
+              "result_path": "phi4-mini/window128/rep0/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.046466142613822,
+              "subtracted_wall_ms": 1402.9012001119554,
+              "valid": true,
+              "window": 128
+            },
+            {
+              "algorithm_blob": "bc420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 1378.8102460093796,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.856773590625036,
+              "face": "phi4-mini",
+              "full_ms_per_token": 12.389862865913571,
+              "full_wall_ms": 1573.5125839710236,
+              "log_md5": "4446f1674fc5bdc47c2bb79229379b27",
+              "log_path": "phi4-mini/window128/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 164.89839809946716,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "17da8ce9c9f0543501daf114b1fdd1af",
+              "result_path": "phi4-mini/window128/rep1/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.0914502824532,
+              "subtracted_wall_ms": 1408.6141858715564,
+              "valid": true,
+              "window": 128
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"3072\", \"M\": \"200064\", \"N\": \"978\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        },
+        "256": {
+          "algorithm_blobs": [
+            "b8420200000000000000000000000000",
+            "ba420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.861528068598286,
+          "median_full_ms_per_token": 11.797530936789425,
+          "median_subtracted_ms_per_token": 11.13380834496781,
+          "paired_algorithm_match": false,
+          "rows": [
+            {
+              "algorithm_blob": "b8420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 2769.0669731236994,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.859086169112548,
+              "face": "phi4-mini",
+              "full_ms_per_token": 11.794787466379942,
+              "full_wall_ms": 3007.670803926885,
+              "log_md5": "c01a4a6ee7ae55e8e7e52ed098007e72",
+              "log_path": "phi4-mini/window256/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 169.4596039596945,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "bfab8243a98e3e4c2999e4b17ddf5ce6",
+              "result_path": "phi4-mini/window256/rep0/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.130239999871335,
+              "subtracted_wall_ms": 2838.2111999671906,
+              "valid": true,
+              "window": 256
+            },
+            {
+              "algorithm_blob": "ba420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 2770.312341861427,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.863969968084026,
+              "face": "phi4-mini",
+              "full_ms_per_token": 11.800274407198907,
+              "full_wall_ms": 3009.0699738357216,
+              "log_md5": "e4dd242bc65531b4e6672f5407159fe3",
+              "log_path": "phi4-mini/window256/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 169.03891786932945,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "e38d7dfe4649e157fbddf2cf2918f2c4",
+              "result_path": "phi4-mini/window256/rep1/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.137376690064283,
+              "subtracted_wall_ms": 2840.031055966392,
+              "valid": true,
+              "window": 256
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"3072\", \"M\": \"200064\", \"N\": \"978\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        },
+        "512": {
+          "algorithm_blobs": [
+            "b6420200000000000000000000000000",
+            "c5420200000000000000000000000000"
+          ],
+          "algorithm_status_counts": {
+            "observed": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "direct_mode_rate": 0.0,
+          "median_direct_ms_per_token": 10.90914705962329,
+          "median_full_ms_per_token": 11.547931579329845,
+          "median_subtracted_ms_per_token": 11.210976613670908,
+          "paired_algorithm_match": false,
+          "rows": [
+            {
+              "algorithm_blob": "c5420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 5578.419162891805,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.916671551647369,
+              "face": "phi4-mini",
+              "full_ms_per_token": 11.552809945393332,
+              "full_wall_ms": 5903.485882095993,
+              "log_md5": "b58a83ffc14cfee6da80eb124adaace3",
+              "log_path": "phi4-mini/window512/rep0/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 172.19698708504438,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "result_md5": "b7d8d5ef4a3e267d7cb354a3c60032ac",
+              "result_path": "phi4-mini/window512/rep0/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.215829540138841,
+              "subtracted_wall_ms": 5731.288895010948,
+              "valid": true,
+              "window": 512
+            },
+            {
+              "algorithm_blob": "b6420200000000000000000000000000",
+              "algorithm_blob_status": "observed",
+              "algorithm_observation_count": 18,
+              "decode_algorithm_observation_count": 0,
+              "direct_decode_wall_ms": 5570.729132043198,
+              "direct_mode": "fast",
+              "direct_ms_per_token": 10.901622567599214,
+              "face": "phi4-mini",
+              "full_ms_per_token": 11.54305321326636,
+              "full_wall_ms": 5898.50019197911,
+              "log_md5": "1d47986670932ed6487d500ea46bf8fd",
+              "log_path": "phi4-mini/window512/rep1/log",
+              "output_checks": {
+                "logits_match_pin": false,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 172.17098781839013,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "result_md5": "1c0d69a47f85af3bf33a479f34e0e004",
+              "result_path": "phi4-mini/window512/rep1/phi4-mini-unprofiled.json",
+              "selected_algorithm_shape": {
+                "K": "3072",
+                "M": "200064",
+                "N": "978",
+                "batch": "1",
+                "dt": "0",
+                "path": "pin_first"
+              },
+              "subtracted_mode": "fast",
+              "subtracted_ms_per_token": 11.206123687202975,
+              "subtracted_wall_ms": 5726.32920416072,
+              "valid": true,
+              "window": 512
+            }
+          ],
+          "selected_algorithm_shapes": [
+            "{\"K\": \"3072\", \"M\": \"200064\", \"N\": \"978\", \"batch\": \"1\", \"dt\": \"0\", \"path\": \"pin_first\"}"
+          ],
+          "subtracted_mode_rate": 0.0
+        }
+      },
+      "expected_processes": 6,
+      "primary": {
+        "algorithm_scope": "selected blob is prefill lm_head; no M=1 decode algorithm observation",
+        "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
+        "difference_of_medians_ms_per_token": 0.28043463611691877,
+        "difference_values_ms_per_token": [
+          0.2744399680202836,
+          0.28642930421355395
+        ],
+        "direction": "B_SUBTRACTED_ABOVE_SLOPE_BEYOND_BAR",
+        "median_ols_slope_ms_per_token": 10.93054197755399,
+        "median_paired_difference_ms_per_token": 0.28043463611691877,
+        "median_subtracted_at_512_ms_per_token": 11.210976613670908,
+        "paired_algorithm_match_at_512": false,
+        "sample_sd_ms_per_token": 0.00847774092418678,
+        "three_se_bar_ms_per_token": 0.017984004289905542,
+        "unmeasurable_override": false,
+        "verdict": "RULER_PESSIMISTIC_AT_BOARD_SCALE"
+      },
+      "replicate_pairs": [
+        {
+          "algorithm_blob_at_512": "c5420200000000000000000000000000",
+          "difference_subtracted_minus_slope_ms_per_token": 0.2744399680202836,
+          "direct_decode_walls_ms": [
+            1379.0146820247173,
+            2769.0669731236994,
+            5578.419162891805
+          ],
+          "full_wall_ols_intercept_ms": 134.18803830791148,
+          "full_wall_ols_slope_ms_per_token": 11.287123208603589,
+          "full_walls_ms": [
+            1570.8084541838616,
+            3007.670803926885,
+            5903.485882095993
+          ],
+          "ols_intercept_ms": -14.720023287216918,
+          "ols_slope_ms_per_token": 10.941389572118558,
+          "paired_algorithm_match_at_512": false,
+          "rep": 0,
+          "slope_128_256_ms_per_token": 10.859783524210798,
+          "slope_128_512_ms_per_token": 10.935949168924708,
+          "slope_256_512_ms_per_token": 10.974031991281663,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "subtracted_at_512_ms_per_token": 11.215829540138841
+        },
+        {
+          "algorithm_blob_at_512": "b6420200000000000000000000000000",
+          "difference_subtracted_minus_slope_ms_per_token": 0.28642930421355395,
+          "direct_decode_walls_ms": [
+            1378.8102460093796,
+            2770.312341861427,
+            5570.729132043198
+          ],
+          "full_wall_ols_intercept_ms": 140.06387035143598,
+          "full_wall_ols_slope_ms_per_token": 11.266395452106995,
+          "full_walls_ms": [
+            1573.5125839710236,
+            3009.0699738357216,
+            5898.50019197911
+          ],
+          "ols_intercept_ms": -10.478454698516543,
+          "ols_slope_ms_per_token": 10.919694382989421,
+          "paired_algorithm_match_at_512": false,
+          "rep": 1,
+          "slope_128_256_ms_per_token": 10.871110123844119,
+          "slope_128_512_ms_per_token": 10.916455432379735,
+          "slope_256_512_ms_per_token": 10.939128086647543,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "subtracted_at_512_ms_per_token": 11.206123687202975
+        }
+      ],
+      "valid_processes": 6
+    }
+  },
+  "gate": "R454 Gate 8 bounded ruler test",
+  "gatekeeper_reread_required": false,
+  "merge_claimed": false,
+  "mode_rule": "descriptive only: direct per-token value > 1.10 * cell minimum is slow",
+  "operator_ruler_decision_required": true,
+  "score_pass_claimed": false,
+  "valid_processes": 12
+}
