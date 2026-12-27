@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "optout": {
+      "complete": true,
+      "counter_layout_valid": true,
+      "gen_basis_tok_s": 76.41036924384493,
+      "gen_pct_of_printed_anchor": 68.40677640451649,
+      "instrument_provenance": "PROVEN",
+      "lane_pct_of_printed_anchor": 68.27316941935142,
+      "output_gate_count": 8,
+      "output_gate_stream": "adc48af7fc0a03dc",
+      "path": "raw/optout/phi4-mini-unprofiled.json",
+      "repo_head": "73612abfb1d70b993aff3ac27c980aa55dd5fcc3",
+      "steady_decode_tok_s": 76.26113024141554,
+      "steady_median_decode_ms": 6700.661246199161,
+      "stream_bank_match": true,
+      "stream_bank_scope": "first_token",
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "43dae2d937817f59a721665c4005dc29"
+    },
+    "untreated": {
+      "complete": true,
+      "counter_layout_valid": true,
+      "gen_basis_tok_s": 91.76348299168714,
+      "gen_pct_of_printed_anchor": 82.1517305207584,
+      "instrument_provenance": "PROVEN",
+      "lane_pct_of_printed_anchor": 81.99127792208505,
+      "output_gate_count": 8,
+      "output_gate_stream": "adc48af7fc0a03dc",
+      "path": "raw/untreated/phi4-mini-unprofiled.json",
+      "repo_head": "73612abfb1d70b993aff3ac27c980aa55dd5fcc3",
+      "steady_decode_tok_s": 91.584257438969,
+      "steady_median_decode_ms": 5579.561534803361,
+      "stream_bank_match": true,
+      "stream_bank_scope": "first_token",
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "43dae2d937817f59a721665c4005dc29"
+    }
+  },
+  "device_line": "RX 9070 XT, gfx1201, ROCm 7.7, 16 GB; GPU[0]",
+  "gates": {
+    "both_output_gate_8": true,
+    "both_stream_bank_match": true,
+    "both_valid": true,
+    "same_wheel": true
+  },
+  "paired": {
+    "absolute_delta_exceeds_three_se": true,
+    "mean_delta_ms": 1128.2150235027075,
+    "median_delta_ms": 1111.688463948667,
+    "optout_minus_untreated_ms": [
+      1107.934440486133,
+      1123.414995148778,
+      1111.688463948667,
+      1202.7448918670416,
+      1095.2923260629177
+    ],
+    "rep_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "sample_sd_ms": 42.85462278302321,
+    "three_se_ms": 57.49550981577067
+  },
+  "probe_log_manifest": {
+    "optout": {
+      "md5": "6e4d9fac558fb4a43ef9fc29d38037b7",
+      "path": "raw/optout/probe.log",
+      "size_bytes": 432045
+    },
+    "untreated": {
+      "md5": "67b0f3e1505aee8ce11ab5bf1e994b50",
+      "path": "raw/untreated/probe.log",
+      "size_bytes": 432025
+    }
+  },
+  "provenance": {
+    "printed_anchor_decode_tok_s": 111.7,
+    "probe_md5_after_scrub": "b6a53ea54c336a09cf768bbf8fe66bd1",
+    "probe_md5_before_scrub": "b6a53ea54c336a09cf768bbf8fe66bd1",
+    "probe_script": "r452_decode_probe_gate0b.py",
+    "repo_head": "73612abfb1d70b993aff3ac27c980aa55dd5fcc3",
+    "session": "session.log",
+    "wheel_so_md5": "43dae2d937817f59a721665c4005dc29",
+    "wheel_so_sha256": "e1e4de435468acc68b507651338b2dd5ed3fc912f8eb1b3df9385ae8c3dd940c",
+    "wheel_version": "0.32.3.dev20261227+73612abf"
+  },
+  "verdict": "LEVER_CONFIRMED"
+}
