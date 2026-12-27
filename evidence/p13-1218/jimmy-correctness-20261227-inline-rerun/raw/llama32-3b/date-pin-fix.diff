@@ -1,0 +1,18 @@
+--- /var/tmp/jimmy_inline_probe.py.orig	2026-12-27 10:44:46.436087202 +0000
++++ /var/tmp/jimmy_inline_probe.py	2026-12-27 10:44:46.436155220 +0000
+@@ -129,7 +129,14 @@
+     out.mkdir(parents=True, exist_ok=True)
+     model, tok, resolved = R.load_engine(model_src)
+     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
+-    ids = R.encode(tok, text, chat=True)
++    if face == "llama32-3b":
++        # date-pin the Llama-3.2 chat template to the banked date (Cloudy order, R453c lane)
++        rendered = tok.apply_chat_template(
++            [{"role": "user", "content": text}],
++            add_generation_prompt=True, tokenize=False, date_string="26 Dec 2026")
++        ids = tok.encode([rendered])[0]
++    else:
++        ids = R.encode(tok, text, chat=True)
+     if len(ids) != config["prompt_tokens"] or prompt_sha(ids) != config["prompt_sha"]:
+         raise RuntimeError(f"prompt identity mismatch tokens={len(ids)} sha={prompt_sha(ids)}")
+     wheel = Path(mx.__file__).resolve().parent / "lib/libmlx.so"
