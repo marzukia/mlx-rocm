@@ -1,0 +1,138 @@
+{
+  "arm_done_lines": 5,
+  "arm_start_lines": 6,
+  "arms": [
+    {
+      "cache_peak": 0,
+      "complete": true,
+      "path": "gemma-4-e4b/pair0-revert_on/gemma-4-e4b-unprofiled.json",
+      "steady_decode_tok_s": 60.598194491532354,
+      "steady_median_decode_ms": 8432.594473939389,
+      "stream_bank_match": false,
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "b011fbe526268b7ae72b0bd0d8fc4e51"
+    },
+    {
+      "cache_peak": 0,
+      "complete": true,
+      "path": "gemma-4-e4b/pair0-candidate/gemma-4-e4b-unprofiled.json",
+      "steady_decode_tok_s": 60.71994947517264,
+      "steady_median_decode_ms": 8415.685527026653,
+      "stream_bank_match": false,
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "258678eab6483d3b2f47af7492474aee"
+    },
+    {
+      "cache_peak": 0,
+      "complete": true,
+      "path": "gemma-4-e4b/pair0-revert_off/gemma-4-e4b-unprofiled.json",
+      "steady_decode_tok_s": 46.28153115829106,
+      "steady_median_decode_ms": 11041.121311485767,
+      "stream_bank_match": false,
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "b011fbe526268b7ae72b0bd0d8fc4e51"
+    },
+    {
+      "cache_peak": 0,
+      "complete": true,
+      "path": "gemma-4-e4b/pair0-revert_off_notiled/gemma-4-e4b-unprofiled.json",
+      "steady_decode_tok_s": 46.24221897930956,
+      "steady_median_decode_ms": 11050.507767125964,
+      "stream_bank_match": false,
+      "stream_stable": true,
+      "valid": true,
+      "wheel_so_md5": "b011fbe526268b7ae72b0bd0d8fc4e51"
+    }
+  ],
+  "completed_result_files": 4,
+  "paired_comparisons": [
+    {
+      "absolute_delta_exceeds_three_se": false,
+      "comparison": "revert_on_minus_candidate",
+      "delta_ms": [
+        15.85502177476883,
+        54.08812314271927,
+        48.635583370923996,
+        6.831240840256214,
+        6.186820100992918
+      ],
+      "face": "gemma-4-e4b",
+      "mean_delta_ms": 26.319357845932245,
+      "median_delta_ms": 15.85502177476883,
+      "pair": "pair0",
+      "sample_sd_ms": 23.257936052447317,
+      "steady_rep_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "three_se_ms": 31.203795617769185
+    },
+    {
+      "absolute_delta_exceeds_three_se": false,
+      "comparison": "revert_off_notiled_minus_revert_off",
+      "delta_ms": [
+        -5.696283187717199,
+        9.910309221595526,
+        10.70231944322586,
+        16.123279463499784,
+        4.86590014770627
+      ],
+      "face": "gemma-4-e4b",
+      "mean_delta_ms": 7.181105017662048,
+      "median_delta_ms": 9.910309221595526,
+      "pair": "pair0",
+      "sample_sd_ms": 8.230997676759298,
+      "steady_rep_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "three_se_ms": 11.043042196725978
+    },
+    {
+      "absolute_delta_exceeds_three_se": true,
+      "comparison": "revert_off_minus_revert_on",
+      "delta_ms": [
+        2610.572268255055,
+        2606.0700956732035,
+        2604.473644401878,
+        2608.5268375463784,
+        2613.4070749394596
+      ],
+      "face": "gemma-4-e4b",
+      "mean_delta_ms": 2608.609984163195,
+      "median_delta_ms": 2608.5268375463784,
+      "pair": "pair0",
+      "sample_sd_ms": 3.550700363851464,
+      "steady_rep_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "three_se_ms": 4.763764428783066
+    }
+  ],
+  "raw_probe_logs": [
+    "gemma-4-e4b/pair1-revert_off_nowarp/probe.log",
+    "gemma-4-e4b/pair0-revert_on/probe.log",
+    "gemma-4-e4b/pair0-candidate/probe.log",
+    "gemma-4-e4b/pair0-revert_off_nowarp/probe.log",
+    "gemma-4-e4b/pair0-revert_off/probe.log",
+    "gemma-4-e4b/pair0-revert_off_notiled/probe.log"
+  ],
+  "reason": "Stopped to run the required RULING-4644 GATE0b pair; no phi4-mini arms completed. The two no-warp attempts produced no result JSON: one rc=124 and one interrupted at handoff.",
+  "status": "PARTIAL_NOT_A_TERMINAL",
+  "timeout_lines": [
+    "SCREEN_ARM_DONE face=gemma-4-e4b pair=0 arm=revert_off_nowarp rc=124 result_files=0"
+  ]
+}
