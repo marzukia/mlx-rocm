@@ -17173,7 +17173,7 @@ probe: /var/tmp/r453c-4645-dtype_probe.py (loads the model via the harness,
 prints the exact objects the candidate harness f32_logits.py call site
 references: hidden.astype(f32), holder.weight, holder.scales, holder.biases)
 wheel used for the read (model dtypes are wheel-independent): 7d405d81a21a00659cf1dc50689459d8
-phi4-mini (8-bit, /home/andryo/models/Phi-4-mini-instruct-q8full):
+phi4-mini (8-bit, <models>/Phi-4-mini-instruct-q8full):
   activations: pre_cast=bfloat16 -> post_cast=f32
   packed weight: uint32 shape (200064, 768)
   scales: bfloat16 ; biases: bfloat16 ; bits=8 group_size=64 mode=affine
@@ -17205,7 +17205,7 @@ template. a missing-template error is a fork, not a result.
 
 === BUILD (C25, one tree per build) ===
 tree head: c1a55be93999537c17c8e066f9367a1e42fce75d (candidate/r453c-round2-wide)
-build: box marzuki-neon, uv venv python3.14.8, CMAKE_ARGS ROCm gfx1201 Release, CMAKE_BUILD_PARALLEL_LEVEL=8
+build: box neon, uv venv python3.14.8, CMAKE_ARGS ROCm gfx1201 Release, CMAKE_BUILD_PARALLEL_LEVEL=8
 wheel version: 0.32.3.dev20261227+c1a55be9
 wheel so md5: 258678eab6483d3b2f47af7492474aee (146,789,528 bytes)
 resolved template instantiations (nm, the new float set):

@@ -11,7 +11,7 @@ VERDICT: THE WIDE ROUTE IS THE EXECUTED PATH. THE BRIEF'S TARGET STANDS. PROCEED
   wide route's own kill switch, qmm.hip:4726-4728).
 - wheel 7561f76800808802b65e8e639e4d7b42 (built at main 5708a002; the
   MLX_QMV_NO_WIDE reader is present in the .so). model
-  /home/andryo/models/Phi-4-mini-instruct-q8full (8-bit). box marzuki-neon
+  <models>/Phi-4-mini-instruct-q8full (8-bit). box neon
   (the shared box, /var/tmp/gpu.lock.1).
 - probe = the board's r452_decode_probe.py (md5 88b4a080791dde684dd0b4af1a1fc522),
   the established instrument for the graded ruler.

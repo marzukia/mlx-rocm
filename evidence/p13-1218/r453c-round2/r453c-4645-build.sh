@@ -3,15 +3,15 @@
 # tree = candidate/r453c-round2-wide (merge of main 5708a002 + lane 391666ca + the float32 wide admission).
 set -u
 A=/var/tmp/r453c-4645
-UV=/home/andryo/.local/bin/uv
+UV=<home>/.local/bin/uv
 V=$A/venv
 W=$A/tree
 mkdir -p "$A"
 log() { printf '%s\n' "$*" | tee -a "$A/build.log"; }
 log "R453C-BUILD-START $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-git -C /home/andryo/mlx-rocm fetch origin candidate/r453c-round2-wide 2>&1 | tail -1
-git -C /home/andryo/mlx-rocm worktree remove --force "$W" 2>/dev/null
-git -C /home/andryo/mlx-rocm worktree add --detach "$W" candidate/r453c-round2-wide 2>&1 | tail -1
+git -C <home>/mlx-rocm fetch origin candidate/r453c-round2-wide 2>&1 | tail -1
+git -C <home>/mlx-rocm worktree remove --force "$W" 2>/dev/null
+git -C <home>/mlx-rocm worktree add --detach "$W" candidate/r453c-round2-wide 2>&1 | tail -1
 HEAD=$(git -C "$W" rev-parse HEAD)
 log "R453C-TREE-HEAD $HEAD"
 log "R453C-DIFF-FILES (tree vs main 5708a002):"

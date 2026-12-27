@@ -2,7 +2,7 @@
 
 tree c1a55be9 (main 5708a002 + lane 391666ca, C25 one tree per build)
 wheel 258678eab6483d3b2f47af7492474aee (0.32.3.dev20261227+c1a55be9)
-GPU marzuki-neon RX 9070 XT; venv python 3.14.8; 8-bit phi4-mini + 4-bit mistral-7b
+GPU neon RX 9070 XT; venv python 3.14.8; 8-bit phi4-mini + 4-bit mistral-7b
 probe md5 88b4a080791dde684dd0b4af1a1fc522 (banked, unchanged); single wheel for both arms
 
 ## VERDICT

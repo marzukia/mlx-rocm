@@ -14,8 +14,8 @@ PY=${G2_PY:-/var/tmp/r453c-4645/venv/bin/python}
 REPO=${G2_REPO:-/var/tmp/r453c-4645/tree}
 DEP=/var/tmp/r446-python
 WHEEL=${G2_WHEEL:?G2_WHEEL required}
-PHI4=/home/andryo/models/Phi-4-mini-instruct-q8full
-MISTRAL=/home/andryo/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5
+PHI4=<models>/Phi-4-mini-instruct-q8full
+MISTRAL=<home>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5
 SESSION_BOUND=${G2_SESSION_BOUND:-3000}
 if [ -e "$OUT" ] && [ -n "$(ls -A "$OUT" 2>/dev/null)" ]; then echo 'G2-ABORT output exists'; exit 2; fi
 mkdir -p "$OUT"
