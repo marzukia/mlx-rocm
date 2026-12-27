@@ -42,3 +42,12 @@
 ## Self-report
 
 My violations: none found this turn. The four-fetch was done at source (hosted + mirror fetch, git archive extraction, raw gate-0 log, box venv, harness source); every figure above is recomputed by me from the banked files. The doer's self-flagged wheel caveat is treated as a void, not a caveat (C4). The restated board percentages are withheld from the operator line pending F3/F5 resolution.
+
+## Post-audit addendum (COPE-4633, run 4648, card banked at 4648 tip)
+
+The same-turn audit returned **HELD**: all eight assertions re-derived at source; GREEN-WITH-FINDINGS stands. Two new findings the ruling did not catch, verified by my own read of the banked logs this turn:
+
+- F7 (gate-1 flag misstatement, doer card, inherited by the four-fetch): the gate-1 candidate arm's recorded env shows `MLX_ROCM_PACKED_WORD_OUTPUT=""` (flag OFF) in both gate-1 arms; the doer card's "candidate arm (PACKED_WORD_OUTPUT=1)" is wrong for gate 1. The pre-registered gate 1 is the wrapper-on (default flag) comparison, so the gate-1 HELD stands; the misstatement is a doer-card defect, not a gate defect.
+- F8 (packed-config logits move, the surface question): the packed-read (flag-ON) config - the candidate's headline configuration - produces moved logits digests vs the banked key (phi4 `db90f0326f0b...` -> `84b883eeb913...`; mistral `99f46d9930f8...` -> `139ff183f5f4...`), deterministic across all three pairs (6x each in the gate-2 session log), while the token streams stay bank-identical in both configs (phi4 s8 `adc48af7fc0a03dc` x12, mistral s8 `1f9c64a3064d39df` x12). The word selection is unaffected; the float-level word-output surface moves. Surfaced to the operator with the digests attached (12-08 surface precedent); no gate is red.
+- Minor corrections accepted: gate-0 sd is 1.8453 (stated 1.9/1.92; no threshold impact, 83.138 >= 25 stands on the mean); my 0.6968 ms/token used /299 without naming the denominator (the JSON field "paired_diff_ms_per_token" holds ms-per-rep values); the pre-registered "91.1% i.e. 2.6003" is internally inconsistent (0.911 x 2.855750 = 2.6016) - moot, the measure is void (F1).
+- Cannot-tell legs (non-load-bearing): box venv wheel state (void stands on wheel_md5 + doer flag); exact implicit-bias values (the F3 core claim holds regardless); doer targeted-test maxdiffs (not re-runnable on the audit host).
