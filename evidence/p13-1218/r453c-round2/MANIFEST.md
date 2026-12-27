@@ -1,5 +1,5 @@
 # R453c round-2 evidence manifest
-repo_head: 018f478b2df031268af94bf2faee6d1c9d11d228
+repo_head: 68d6ac47347dcb5f2b244bf460264aa68d0ba4cb
 branch: candidate/r453c-round2-wide
 tree_head_change: c1a55be93999537c17c8e066f9367a1e42fce75d
 wheel_so_md5: 258678eab6483d3b2f47af7492474aee
@@ -47,8 +47,8 @@ f6a7f4daf562198d722810fbc7cedf94  ae14c670f1afae6cb992ea511e0f92212254fc5a27da94
 323253528c68ad2d84af338aeb8b8c7a  bee194bbe9577cf6a28eb43b41e8d9a8de5bce4f8a9e3a885f580149fe04edb5  ./mistral-7b-gate0.json
 88b4a080791dde684dd0b4af1a1fc522  449eaaf9ac7afae8a572435e602ab6c79762fb091d656ae879d32fa22e35217a  ./r452_decode_probe.py
 dd8b343edc4168c8e01fdc096fc5ac78  3334007fa322d7339dd3f1ca82ccc0d96993abf25fc5a19b605cff0f9481ff4d  ./r453c-4645-build.sh
-e570fa6413cd3713e8444ea3b908163d  5a6b7a76bebd86670149df6dc53cf13ce4f03f93d6693ee4636ba059247c34d9  ./TERMINAL-CARD.md
+353f8b625bc799f6e37d9242f3650338  393dccd163c06dfff08a038fe4017fadceb35085f2dd28cc70df6681c1ff7a55  ./TERMINAL-CARD.md
 
 ## manifest self-hash
-manifest_body_md5: a9b62eb85031aa43adf4a7ff441621f6
-full_manifest_md5: b5054f5d5c9b8531fafa6f09d91f3b74
+manifest_body_md5: 8ec0d74883dce3dbde726cbe5423d7e2
+full_manifest_md5: 035b6852da13acc47c8111c2bcc3201c
