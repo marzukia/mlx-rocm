@@ -1,0 +1,67 @@
+XFACE-START 01:04:49 attempt=1
+XFACE-TOOL-MD5 41ae3e586d2e50ca9d1feeb500f1c454
+XFACE-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+XFACE-ARM gemma-4-e4b A rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:04:49.724
+B-XFACE-LOAD arm=A face=gemma-4-e4b model loaded ts=01:04:53.195
+B-XFACE-W32 arm=A w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:04:53.357
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:04:53.367
+B-XFACE-RESULT arm=A face=gemma-4-e4b per_step=4.3177 ms (total 129.53 ms / 30) per_call_median=4340.09 us (call 0.47 + sync 4339.62, the decomposition, the medians) sha=40d5b506b837371b (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:04:53.500
+B-XFACE-DONE  ts=01:04:53.500
+XFACE-ARM gemma-4-e4b B rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:04:53.902
+B-XFACE-LOAD arm=B face=gemma-4-e4b model loaded ts=01:04:56.525
+B-XFACE-W32 arm=B w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:04:56.651
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:04:56.661
+B-XFACE-RESULT arm=B face=gemma-4-e4b per_step=0.0004 ms (total 0.01 ms / 30) per_call_median=0.24 us (call 0.08 + sync 0.16, the decomposition, the medians) sha=3ed2adc666f23dd9 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:04:56.665
+B-XFACE-DONE  ts=01:04:56.665
+XFACE-ARM gemma-4-e4b C rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:04:57.071
+B-XFACE-LOAD arm=C face=gemma-4-e4b model loaded ts=01:04:59.743
+B-XFACE-W32 arm=C w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:04:59.864
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:04:59.874
+B-XFACE-RESULT arm=C face=gemma-4-e4b per_step=4.2800 ms (total 128.40 ms / 30) per_call_median=4280.21 us (call 0.53 + sync 4279.68, the decomposition, the medians) sha=40d5b506b837371b (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:00.006
+B-XFACE-DONE  ts=01:05:00.006
+XFACE-ARM nemotron-e4b A rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:00.420
+B-XFACE-LOAD arm=A face=nemotron-e4b model loaded ts=01:05:03.191
+B-XFACE-W32 arm=A w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:03.312
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:03.322
+B-XFACE-RESULT arm=A face=nemotron-e4b per_step=4.2814 ms (total 128.44 ms / 30) per_call_median=4280.59 us (call 0.49 + sync 4280.10, the decomposition, the medians) sha=de3e13802913cd64 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:03.454
+B-XFACE-DONE  ts=01:05:03.454
+XFACE-ARM nemotron-e4b B rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:03.870
+B-XFACE-LOAD arm=B face=nemotron-e4b model loaded ts=01:05:06.277
+B-XFACE-W32 arm=B w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:06.398
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:06.411
+B-XFACE-RESULT arm=B face=nemotron-e4b per_step=0.0004 ms (total 0.01 ms / 30) per_call_median=0.22 us (call 0.07 + sync 0.15, the decomposition, the medians) sha=3ed2adc666f23dd9 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:06.414
+B-XFACE-DONE  ts=01:05:06.414
+XFACE-ARM nemotron-e4b C rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:06.826
+B-XFACE-LOAD arm=C face=nemotron-e4b model loaded ts=01:05:09.156
+B-XFACE-W32 arm=C w32 shape=(262144, 2560) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.68 byte_floor_ms=1.500 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:09.277
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:09.287
+B-XFACE-RESULT arm=C face=nemotron-e4b per_step=4.2907 ms (total 128.72 ms / 30) per_call_median=4290.41 us (call 0.45 + sync 4289.96, the decomposition, the medians) sha=de3e13802913cd64 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:09.419
+B-XFACE-DONE  ts=01:05:09.419
+XFACE-ARM mistral-7b A rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:09.832
+B-XFACE-LOAD arm=A face=mistral-7b model loaded ts=01:05:12.400
+B-XFACE-W32 arm=A w32 shape=(32768, 4096) dtype=mlx.core.float32 (the real f32 vocab table, the lm_head holder) table_GB=0.54 byte_floor_ms=0.300 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:12.508
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:12.514
+B-XFACE-RESULT arm=A face=mistral-7b per_step=0.9056 ms (total 27.17 ms / 30) per_call_median=899.39 us (call 0.41 + sync 898.98, the decomposition, the medians) sha=2ec58dafbbd73032 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:12.544
+B-XFACE-DONE  ts=01:05:12.544
+XFACE-ARM mistral-7b B rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:12.909
+B-XFACE-LOAD arm=B face=mistral-7b model loaded ts=01:05:14.370
+B-XFACE-W32 arm=B w32 shape=(32768, 4096) dtype=mlx.core.float32 (the real f32 vocab table, the lm_head holder) table_GB=0.54 byte_floor_ms=0.300 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:14.476
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:14.482
+B-XFACE-RESULT arm=B face=mistral-7b per_step=0.0004 ms (total 0.01 ms / 30) per_call_median=0.23 us (call 0.08 + sync 0.15, the decomposition, the medians) sha=3ed2adc666f23dd9 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:14.485
+B-XFACE-DONE  ts=01:05:14.485
+XFACE-ARM mistral-7b C rc=0
+B-XFACE-READS PRE-REGISTERED (printed before the run): per face, A - B >= 0.6 ms/step -> the projection row on that face is REAL WORK; A - B <= 0.6 ms/step -> the row is ABSORBED BACKLOG on that face (the row is VOID on that face); the A vs C sha match + the scatter < 5% is the gate. The byte floor (the table GB at ~1.79 TB/s) is printed per face; the excess = A - B - the floor. The cast row stays UNPRICED (the table is already f32 in arm A - the cast is NOT in A, the mechanism note, the cloudy 01:00Z refinement). ts=01:05:14.834
+B-XFACE-LOAD arm=C face=mistral-7b model loaded ts=01:05:16.284
+B-XFACE-W32 arm=C w32 shape=(32768, 4096) dtype=mlx.core.float32 (the real f32 vocab table, the lm_head holder) table_GB=0.54 byte_floor_ms=0.300 (the vocab read at f32 width at ~1.79 TB/s, the cast UNPRICED - the table is already f32 in arm A) ts=01:05:16.391
+B-XFACE-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=01:05:16.397
+B-XFACE-RESULT arm=C face=mistral-7b per_step=0.9053 ms (total 27.16 ms / 30) per_call_median=899.38 us (call 0.41 + sync 898.97, the decomposition, the medians) sha=2ec58dafbbd73032 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=01:05:16.427
+B-XFACE-DONE  ts=01:05:16.427
+XFACE-DONE 01:05:16

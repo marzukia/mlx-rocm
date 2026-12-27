@@ -1,0 +1,11 @@
+# R166 D=128 LDS budget and legal route
+
+STATUS: NO_CARD_LEGAL_ROUTE_BANKED; SOURCE=95e085ccac3b38eb863db3bffa9d80bf49b71322; BUILD=false; GPU_RUN=false; PRODUCT_CHANGE=NONE; VLLM=UNTOUCHED; PR=NONE; MERGE=NONE; ANCHOR=UNCHANGED.
+
+CURRENT BYTE BREAKDOWN: the R162 host selects `DW=64` and `N_DCHUNKS=2` for D=128 at `mlx/backend/rocm/flash_attention_wmma.hip:694-713`, and `sdpa_flash_wmma_smem_r159` computes `(BM*DW*N_DCHUNKS + BN*DW)*sizeof(uint16_t)` at `:635-639`. With BM=BN=64 and 2-byte elements, the Q region is `64*64*2*2 = 16,384 B`; the K/P region is `64*64*2 = 8,192 B`; total dynamic_smem is `16,384 + 8,192 = 24,576 B`. The Q/K layout is at `:176-185`; S/V use global scratch and online-softmax state uses registers, so those regions add zero dynamic LDS. The R159 rescale batch is zero at `:719-725`, so it adds no LDS region.
+
+LOAD-BEARING REGION: `KV_sh` cannot simply be removed. K is staged and consumed at `:288-311`, P is converted into it at `:477-490`, and P@V reads it at `:502-536`. Q and K must coexist during the S GEMM. The existing accumulation is the `s_acc` loop over `dc`, `d`, and `n` at `:267-315`; the legal change must not reorder or widen that summation.
+
+SINGLE LEGAL CHANGE: reuse one 64-wide Q chunk instead of keeping both D=128 chunks hoisted. Move the Q stage at `:234-247` into the existing `dc` loop, stage each chunk into the same `Q_sh` allocation with the required workgroup synchronization, and change the host Q region from `BM*DW*N_DCHUNKS` to `BM*DW`. Keep `N_DCHUNKS=2`, the `s_acc` accumulation order, `KV_sh`, dtype, and the shipped summation sequence unchanged. The resulting budget is `8,192 B` Q + `8,192 B` K/P = `16,384 B`. The finalize reuse at `:551-557` still fits: its worst D=256 store span is 6,064 B, below the 8,192 B single-Q allocation.
+
+DISCRIMINATING PREDICTION: a legal build with this single reused-Q-chunk change must print `dynamic_smem<=16,384` and `blocks_per_CU=4` from the occupancy query (the 12/12 LDS-proxy rule), preserve stream `3cb65cad26f0a517` and the unprofiled-vs-unprofiled logits comparison, and recover at least 10 ms in the same-session control-minus-candidate paired wall of the 12.5-17.9 ms illegal-shape band. No absolute VGPR or scratch threshold is added; any stream move or recovery below 10 ms fails the prediction.

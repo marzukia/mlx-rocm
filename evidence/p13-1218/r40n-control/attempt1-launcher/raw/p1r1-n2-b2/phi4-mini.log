@@ -1,0 +1,10 @@
+R40N-ARM-ENV label=p1r1-n2-b2 phase=1 round=1 wheel=pr window=B max_tokens=2 repo=<HOME>/r72-pr-control-20261222 target=<HOME>/r72-pr-target-20261221 wheel_md5=637ff91e27b1ed966bec41335bd6e674 driver=<HOME>/r40n-control-20261222/scripts/r40n_b2_wrapper.py driver_md5=2d0bc6f64f23f4e44f8e366e7d12c0ab route=MLX_ROCM_R159=1
+R40N-DRIVER-MD5 label=p1r1-n2-b2 actual=2d0bc6f64f23f4e44f8e366e7d12c0ab
+R40N-REGION-DEFINITION label=p1r1-n2-b2 r70_probe.py:330-344 -> harness/run.py:252-257 -> generate_step
+R40N-TRACKED-DRIVER-MD5 label=p1r1-n2-b2 tracked=<HOME>/r40n-control-20261222/scripts/r70_probe.py tracked_md5=5d146fba2cac726ffa50c913740d6821
+Secondary CUID not available: AMDCUID support not enabled.
+Traceback (most recent call last):
+  File "<HOME>/r40n-control-20261222/scripts/r40n_b2_wrapper.py", line 25, in <module>
+    original_identity_run = module.R.identity_run
+                            ^^^^^^^^
+AttributeError: module 'r40n_tracked_b_probe' has no attribute 'R'

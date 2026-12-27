@@ -1,0 +1,23 @@
+{
+  "calls": [
+    {
+      "default_device": "Device(cpu, 0)",
+      "input_device": "(1, 0)",
+      "op": "mx.dequantize",
+      "output_device": "(1, 0)",
+      "output_dtype": "mlx.core.float64"
+    },
+    {
+      "default_device": "Device(cpu, 0)",
+      "input_device": "(1, 0)",
+      "op": "mx.matmul",
+      "output_device": "(1, 0)",
+      "output_dtype": "mlx.core.float64"
+    }
+  ],
+  "default_device": "Device(cpu, 0)",
+  "dequantize_call_count": 1,
+  "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; this probe instruments only the Python CPU adapter and reference projection.",
+  "engine_qmm_python_dequantize_call_count": 0,
+  "matmul_call_count": 1
+}

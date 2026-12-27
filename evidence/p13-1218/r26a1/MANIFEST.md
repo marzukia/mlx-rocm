@@ -1,0 +1,18 @@
+# ROUND 26 attempt 1 run manifest
+# Tracked-copy digests:
+c04ed9b63e0108a9623864d74e3b9fd8  README.md
+40042b501bb5280d36dd423250d17058  analysis.json
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+67e337b93361e7f1cc58385ccfe8754c  extract.log
+ea2666737bc7a31cdc297dfcba79a6b2  finalize.log
+d48a22841fb08aee599a137fdff354d9  replay.log
+084f2666d1996431d0124c6e34410914  session.log
+d62b32f616ac8586ef347ee7b42d0532  shape_list.json
+a87f97fdc0ed7f8652ab8c785a796394  terminal.md
+shape_list_digest_sha256=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be
+# Provenance (hashes only):
+extract_md5=5febe9c400f9ee8cc166f3399bd517e0
+replay_md5=71e1df996d3e0dc3c1375d8cef450b8f
+analyze_md5=b8cc22ee265473e4de296b7fd68fc6f6
+wheel_so_md5=7f741814096164ab1883328c11882965
+shape_source_md5=e10b3728e5dc8a545a0e1b243a90875e

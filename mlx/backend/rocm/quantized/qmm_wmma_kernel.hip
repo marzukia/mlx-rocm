@@ -168,4 +168,99 @@ __global__ void __launch_bounds__(128) qmm_wmma_dense_kernel(
 #endif // ROCM_HAS_WMMA
 }
 
+
+template <typename T, typename ScaleT, int BITS, int GROUP_SIZE, bool HAS_BIAS>
+__global__ void __launch_bounds__(128) qmm_wmma_dense_row_reuse_kernel(
+    const T* __restrict__ x,
+    const uint32_t* __restrict__ w,
+    const ScaleT* __restrict__ scales,
+    const ScaleT* __restrict__ biases,
+    const T* __restrict__ w_unpacked,
+    T* __restrict__ out,
+    int M, int N, int K) {
+#if ROCM_HAS_WMMA
+  constexpr int WM = 16, WN = 16, WK = 16, MT = 4, NT = 2, NWARP = 4;
+  constexpr int BM = WM * MT;          // 64 token rows / block
+  constexpr int BN_W = WN * NT;        // 32 cols / warp
+  constexpr int BN = BN_W * NWARP;     // 128 cols / block
+  constexpr int BK = GROUP_SIZE;       // one quant group per K-tile (=64)
+  constexpr int CH = BK / 8;           // uint4 chunks per gathered x row (bf16)
+
+  const int tid = threadIdx.x, warp = tid >> 5, lane = tid & 31;
+  const int n0 = blockIdx.y * BN, wn0 = n0 + warp * BN_W;
+  if (n0 >= N) return;
+  const int Kp = K * BITS / 32;        // uint32 per weight row
+  const int Kg = K / GROUP_SIZE;       // quant groups per row
+
+  __shared__ T sX[BM][BK];
+  __shared__ T sB[BK][BN];
+  __shared__ float sC[BM][BN];
+  using frag_a   = rocwmma::fragment<rocwmma::matrix_a,   WM, WN, WK, T, rocwmma::row_major>;
+  using frag_b   = rocwmma::fragment<rocwmma::matrix_b,   WM, WN, WK, T, rocwmma::row_major>;
+  using frag_acc = rocwmma::fragment<rocwmma::accumulator, WM, WN, WK, float>;
+
+  for (int m0 = blockIdx.x * BM; m0 < M; m0 += gridDim.x * BM) {
+    frag_acc cf[MT][NT];
+    #pragma unroll
+    for (int mt = 0; mt < MT; ++mt)
+      #pragma unroll
+      for (int t = 0; t < NT; ++t) rocwmma::fill_fragment(cf[mt][t], 0.0f);
+
+    for (int kk = 0; kk < K; kk += BK) {
+      // gather x tile: BM contiguous rows x BK cols, 128-bit loads
+      for (int idx = tid; idx < BM * CH; idx += NWARP * 32) {
+        const int r = idx / CH, ch = idx % CH, row = m0 + r;
+        uint4* dst = reinterpret_cast<uint4*>(&sX[r][ch * 8]);
+        if (row < M)
+          *dst = *reinterpret_cast<const uint4*>(&x[static_cast<int64_t>(row) * K + kk + ch * 8]);
+        else
+          *dst = uint4{0, 0, 0, 0};
+      }
+      // dequantize this warp's 32-col slab (one column per lane), BITS-generic
+      {
+        const int col = warp * BN_W + lane, n = wn0 + lane;
+        if (n < N) {
+          #pragma unroll
+          for (int k = 0; k < BK; ++k)
+            sB[k][col] = w_unpacked[static_cast<int64_t>(n) * K + kk + k];
+        } else {
+          #pragma unroll
+          for (int k = 0; k < BK; ++k) sB[k][col] = static_cast<T>(0.0f);
+        }
+      }
+      __syncthreads();
+      #pragma unroll
+      for (int ks = 0; ks < BK; ks += WK) {
+        frag_a af[MT];
+        #pragma unroll
+        for (int mt = 0; mt < MT; ++mt)
+          rocwmma::load_matrix_sync(af[mt], &sX[mt * WM][ks], BK);
+        #pragma unroll
+        for (int t = 0; t < NT; ++t) {
+          frag_b bf;
+          rocwmma::load_matrix_sync(bf, &sB[ks][warp * BN_W + t * WN], BN);
+          #pragma unroll
+          for (int mt = 0; mt < MT; ++mt)
+            rocwmma::mma_sync(cf[mt][t], af[mt], bf, cf[mt][t]);
+        }
+      }
+      __syncthreads();
+    }
+    #pragma unroll
+    for (int mt = 0; mt < MT; ++mt)
+      #pragma unroll
+      for (int t = 0; t < NT; ++t)
+        rocwmma::store_matrix_sync(&sC[mt * WM][warp * BN_W + t * WN], cf[mt][t], BN,
+                                   rocwmma::mem_row_major);
+    __syncthreads();
+    for (int idx = tid; idx < BM * BN; idx += NWARP * 32) {
+      const int r = idx / BN, c = idx % BN, row = m0 + r;
+      if (row < M && (n0 + c) < N)
+        out[static_cast<int64_t>(row) * N + n0 + c] = static_cast<T>(sC[r][c]);
+    }
+    __syncthreads();
+  }
+#endif // ROCM_HAS_WMMA
+}
+
 } // namespace rocm

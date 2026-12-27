@@ -1,0 +1,262 @@
+{
+  "amendment_sha": "4c1de7501e948abebe9906a3760e42660ae2a9c7",
+  "bank": "evidence/p13-1218/r418-attempt2",
+  "build": {
+    "build_cap_s": "240",
+    "build_rc": "0",
+    "build_temp": "/var/tmp/r418-build",
+    "cache_md5": "b42ec192015b9ec61f8645eed49922f7",
+    "config_gate": "PASS",
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "dependency_root": "/var/tmp/r418-python",
+    "done_iso": "2026-12-24T18:42:38Z",
+    "elapsed_s": "178",
+    "generate_md5": "4ad7ae0aa223e98f799cccc0f0149a0f",
+    "import_gate": "PASS",
+    "source_head": "ccc2f600332fbb57513ca84a301abe67f8845496",
+    "start_iso": "2026-12-24T18:39:40Z",
+    "symbol_gate": "PASS",
+    "wheel_md5": "0e3e5a8cba5f34d618877d01c96b2456"
+  },
+  "flag_commit": "ccc2f600332fbb57513ca84a301abe67f8845496",
+  "flag_truth": {
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "flag_grep_count_core": 0,
+    "flag_grep_count_lib": 1,
+    "lib_md5": "0e3e5a8cba5f34d618877d01c96b2456",
+    "wheel_version": "0.32.3.dev20261224+ccc2f60"
+  },
+  "lane_branch": "candidate/r418-v-double-buffer",
+  "layout_line": "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0",
+  "output_gate": {
+    "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "output_stream_sha": "adc48af7fc0a03dc",
+    "passing_comparisons": 15,
+    "regeneration": "OUTPUT-GATE-REGENERATION.md",
+    "shipped_control": "raw/shipped-control/phi4-mini-unprofiled.json",
+    "status": "PASS"
+  },
+  "paired": {
+    "mean_pair_saving_ms": -0.378142052795738,
+    "pair_mean_difference_se_ms": 0.3314435814796754,
+    "pairs": [
+      {
+        "off_median_ms": 112.79349646065384,
+        "off_run": "run1-off",
+        "on_median_ms": 113.20724349934608,
+        "on_run": "run2-on",
+        "pair": 1,
+        "paired_difference_mean_ms": -0.48293645959347486,
+        "paired_difference_se_ms": 0.1995988224221113,
+        "saving_ms": -0.41374703869223595,
+        "sign_positive": false,
+        "upper_tail": {
+          "off_count": 0,
+          "off_p95_ms_linear": 113.82845763582736,
+          "on_count": 0,
+          "on_p95_ms_linear": 113.95386625081301,
+          "pass": false,
+          "threshold_off_median_plus_20_ms": 132.79349646065384
+        }
+      },
+      {
+        "off_median_ms": 113.06482553482056,
+        "off_run": "run4-off",
+        "on_median_ms": 112.8433549311012,
+        "on_run": "run3-on",
+        "pair": 2,
+        "paired_difference_mean_ms": 0.2527751959860325,
+        "paired_difference_se_ms": 0.1795043228043548,
+        "saving_ms": 0.22147060371935368,
+        "sign_positive": true,
+        "upper_tail": {
+          "off_count": 0,
+          "off_p95_ms_linear": 114.57563067087904,
+          "on_count": 0,
+          "on_p95_ms_linear": 113.56271503027529,
+          "pass": true,
+          "threshold_off_median_plus_20_ms": 133.06482553482056
+        }
+      },
+      {
+        "off_median_ms": 112.24228900391608,
+        "off_run": "run5-off",
+        "on_median_ms": 113.09915443416685,
+        "on_run": "run6-on",
+        "pair": 3,
+        "paired_difference_mean_ms": -1.2227350613102317,
+        "paired_difference_se_ms": 0.27259546282619906,
+        "saving_ms": -0.8568654302507639,
+        "sign_positive": false,
+        "upper_tail": {
+          "off_count": 0,
+          "off_p95_ms_linear": 113.07070453185588,
+          "on_count": 0,
+          "on_p95_ms_linear": 116.27146163955331,
+          "pass": false,
+          "threshold_off_median_plus_20_ms": 132.24228900391608
+        }
+      },
+      {
+        "off_median_ms": 114.4131300970912,
+        "off_run": "run8-off",
+        "on_median_ms": 114.8765564430505,
+        "on_run": "run7-on",
+        "pair": 4,
+        "paired_difference_mean_ms": 0.06910298252478242,
+        "paired_difference_se_ms": 0.15930962509612612,
+        "saving_ms": -0.46342634595930576,
+        "sign_positive": false,
+        "upper_tail": {
+          "off_count": 0,
+          "off_p95_ms_linear": 116.45248463610187,
+          "on_count": 0,
+          "on_p95_ms_linear": 115.47897087875754,
+          "pass": true,
+          "threshold_off_median_plus_20_ms": 134.4131300970912
+        }
+      }
+    ],
+    "pooled_paired_difference_mean_ms": -0.3459483355982229,
+    "pooled_paired_difference_median_ms": -0.2631014212965965,
+    "pooled_paired_difference_se_ms": 0.12040931686819521,
+    "sign_agreement_in_every_pair": false,
+    "three_times_pair_mean_difference_se_ms": 0.9943307444390261,
+    "three_times_pooled_paired_difference_se_ms": 0.3612279506045856
+  },
+  "price": {
+    "band_ms": [
+      5.9541,
+      7.11
+    ],
+    "basis": "The candidate moves no bytes; the band is a cost floor, not a cap on the saving.",
+    "label": "CEILING_NOT_A_SAVING",
+    "prior_banks": [
+      "evidence/p13-1218/r40aa-paper-ceiling-audit/terminal.md:19-21 \u2014 corrected 5.4023 ms at 566.5 GB/s; CEILING_NOT_A_SAVING; REVIVED_BUT_NOT_SUFFICIENT_ALONE.",
+      "evidence/p13-1218/r15-memory-read/read.md:25 \u2014 1.710 ms on the supplied rate; sub-2 ms member.",
+      "evidence/p13-1218/r40ab-sglobal-local/ruling.md:6,11,22 \u2014 score-tile route BUILT negative at -8.2621 ms; dynamic smem 32768 to 49152 B; blocks/CU 2 to 1; standing 32768 B gate."
+    ]
+  },
+  "read": "The amended round is a regression: mean pair saving is negative, sign agreement fails, and the paired upper-tail gate fails in pairs 1 and 3. No speed claim.",
+  "runs": {
+    "run1-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 114.26151893101633,
+      "mean_ms": 112.81662735855207,
+      "median_ms": 112.79349646065384,
+      "min_ms": 112.12782305665314,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 113.82845763582736,
+      "sample_sd_ms": 0.5485952738218818,
+      "steady_repetitions": 20
+    },
+    "run2-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 117.809979012236,
+      "mean_ms": 113.29956381814554,
+      "median_ms": 113.20724349934608,
+      "min_ms": 112.34603496268392,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 113.95386625081301,
+      "sample_sd_ms": 1.1568981488583936,
+      "steady_repetitions": 20
+    },
+    "run3-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 116.92463513463736,
+      "mean_ms": 112.99332698108628,
+      "median_ms": 112.8433549311012,
+      "min_ms": 112.19913698732853,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 113.56271503027529,
+      "sample_sd_ms": 0.9751169801266619,
+      "steady_repetitions": 20
+    },
+    "run4-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 116.78720614872873,
+      "mean_ms": 113.24610217707232,
+      "median_ms": 113.06482553482056,
+      "min_ms": 111.12412391230464,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 114.57563067087904,
+      "sample_sd_ms": 1.1309789241497394,
+      "steady_repetitions": 20
+    },
+    "run5-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 115.40849693119526,
+      "mean_ms": 112.39852203289047,
+      "median_ms": 112.24228900391608,
+      "min_ms": 111.7679919116199,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 113.07070453185588,
+      "sample_sd_ms": 0.8082377338295804,
+      "steady_repetitions": 20
+    },
+    "run6-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 117.53871687687933,
+      "mean_ms": 113.6212570942007,
+      "median_ms": 113.09915443416685,
+      "min_ms": 111.59970378503203,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 116.27146163955331,
+      "sample_sd_ms": 1.6555248349890554,
+      "steady_repetitions": 20
+    },
+    "run7-on": {
+      "arm": "on",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 118.33094479516149,
+      "mean_ms": 114.62042066268623,
+      "median_ms": 114.8765564430505,
+      "min_ms": 112.57883603684604,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 115.47897087875754,
+      "sample_sd_ms": 1.2336617176975349,
+      "steady_repetitions": 20
+    },
+    "run8-off": {
+      "arm": "off",
+      "cold_repetitions_excluded": 1,
+      "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "max_ms": 117.97540285624564,
+      "mean_ms": 114.68952364521101,
+      "median_ms": 114.4131300970912,
+      "min_ms": 112.58845287375152,
+      "output_stream_sha": "adc48af7fc0a03dc",
+      "p95_ms_linear": 116.45248463610187,
+      "sample_sd_ms": 1.3517852246022226,
+      "steady_repetitions": 20
+    }
+  },
+  "session": {
+    "R418_OUTPUT_GATE_DONE_UTC": "2026-12-24T19:00:13Z",
+    "R418_OUTPUT_GATE_START_UTC": "2026-12-24T18:59:58Z",
+    "R418_SESSION_DONE_UTC": "2026-12-24T19:01:10Z",
+    "R418_SESSION_ELAPSED_S": "57",
+    "R418_SESSION_START_UTC": "2026-12-24T19:00:13Z"
+  },
+  "source_base": "2614117e101a6b4689c145fd4ba2f52808802af5",
+  "supersedes": "evidence/p13-1218/r418-attempt1",
+  "tail_gate": {
+    "all_pairs_pass": false,
+    "rule": "For each pair, ON count at or above OFF median + 20 ms must be <= OFF count and ON 95th percentile must be <= OFF 95th percentile; linear percentile interpolation.",
+    "status": "FAIL"
+  },
+  "verdict": "REGRESSION_TAIL_GATE_FAIL_SIGN_DISAGREEMENT"
+}

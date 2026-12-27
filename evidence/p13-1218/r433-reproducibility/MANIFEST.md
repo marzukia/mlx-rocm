@@ -1,0 +1,29 @@
+# r433-reproducibility bank manifest
+
+Payload files:
+- ATTEMPTS.md
+- BRIEF.md
+- DRY.log
+- FILE-COUNT.txt
+- RAW-FILE-LIST.json
+- RAW-REGIME.md
+- attempt1-clean/RESULTS.txt
+- attempt1-clean/SESSION.log
+- attempt1-clean/gemma-4-e4b/B/gemma-4-e4b-unprofiled.json
+- attempt1-clean/gemma-4-e4b/B/log
+- attempt1-clean/llama31-8b/B/llama31-8b-unprofiled.json
+- attempt1-clean/llama31-8b/B/log
+- attempt1-clean/llama32-3b/B/llama32-3b-unprofiled.json
+- attempt1-clean/llama32-3b/B/log
+- attempt1-clean/mistral-7b/B/log
+- attempt1-clean/mistral-7b/B/mistral-7b-unprofiled.json
+- attempt1-clean/nemotron-e4b/B/log
+- attempt1-clean/nemotron-e4b/B/nemotron-e4b-unprofiled.json
+- attempt1-clean/phi4-mini/B/log
+- attempt1-clean/phi4-mini/B/phi4-mini-unprofiled.json
+- attempt1-clean/qwen35-4b/B/log
+- attempt1-clean/qwen35-4b/B/qwen35-4b-unprofiled.json
+- scripts/r433_finalize.py
+- scripts/r433_probe.py
+- scripts/r433_run.sh
+- scrub-manifest.json

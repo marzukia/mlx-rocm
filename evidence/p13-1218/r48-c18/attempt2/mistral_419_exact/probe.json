@@ -1,0 +1,136 @@
+{
+  "mode": "C18_PREFILL_ONLY_ACCURACY",
+  "witness_label": "C18_PREFILL_ONLY_ACCURACY",
+  "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+  "weight_file_bytes": 4077480215,
+  "full_prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "full_prompt_tokens": 1079,
+  "prompt_source": "harness/battery/identity_prompt.txt",
+  "pin_env": "default",
+  "path_trace": "MLX_ROCM_QMM_PATH_TRACE=1",
+  "counter_offsets": {
+    "hits": 131557880,
+    "inserts": 131557904,
+    "evictions": 131557928,
+    "cache_peak": 131557968,
+    "cap": 131557976,
+    "effective_cap": 131558296
+  },
+  "arms": [
+    420
+  ],
+  "reps_per_arm_per_round": 1,
+  "rounds": 1,
+  "warmups_per_arm": 1,
+  "session_bound_s": 240.0,
+  "max_tokens": 1,
+  "stop_on_output_gate": false,
+  "save_logits": true,
+  "harness_revision": "non_aborting_output_gate_v1",
+  "output_reference": null,
+  "warmup": [
+    {
+      "arm": "420",
+      "N": 420,
+      "rep": 0,
+      "discarded": true,
+      "prompt_n": 420,
+      "prompt_sha256": "92a4456ab2e4f46a04fa7cbffb7eb2fe6ded5416df2b5876bd6fc024d4142ec0",
+      "wall_ms": 795.549849,
+      "start_ns": 1446726914544958,
+      "end_ns": 1446727710097142,
+      "hits": 0,
+      "inserts": 0,
+      "evictions": 0,
+      "cache_peak": 0,
+      "cap": 0,
+      "effective_cap": 0,
+      "active_before_bytes": 4077395976,
+      "active_after_bytes": 4614687256,
+      "peak_after_bytes": 5886209032,
+      "cache_after_bytes": 71052032,
+      "decide_lines": 0,
+      "qmm_path_lines": 2240,
+      "path_counts": {
+        "qmm:WMMA": 224,
+        "qmm:QMV": 2016
+      },
+      "generated_token_ids": [
+        1350,
+        1066,
+        1040,
+        20865,
+        29493,
+        1072,
+        1040,
+        1301
+      ],
+      "token_count": 8,
+      "stream_sha": "0be9094fb5c196a4",
+      "logits_sha256": null,
+      "last_logits_shape": null,
+      "error": null
+    }
+  ],
+  "round_records": [
+    {
+      "round": 1,
+      "order": [
+        420
+      ],
+      "arms": [
+        {
+          "arm": "420",
+          "N": 420,
+          "rep": 0,
+          "discarded": false,
+          "prompt_n": 420,
+          "prompt_sha256": "92a4456ab2e4f46a04fa7cbffb7eb2fe6ded5416df2b5876bd6fc024d4142ec0",
+          "wall_ms": 306.855244,
+          "start_ns": 1446727710228080,
+          "end_ns": 1446728017084567,
+          "hits": 0,
+          "inserts": 0,
+          "evictions": 0,
+          "cache_peak": 0,
+          "cap": 0,
+          "effective_cap": 0,
+          "active_before_bytes": 4614554136,
+          "active_after_bytes": 4614400008,
+          "peak_after_bytes": 6423079944,
+          "cache_after_bytes": 67396120,
+          "decide_lines": 0,
+          "qmm_path_lines": 672,
+          "path_counts": {
+            "qmm:WMMA": 224,
+            "qmm:QMV": 448
+          },
+          "generated_token_ids": [
+            1350
+          ],
+          "token_count": 1,
+          "stream_sha": "cba8d3a39041d416",
+          "logits_sha256": "3ae5a3daaea69ce36e19a639cedf6372014e1baef3973633426b61bb7aae4f91",
+          "last_logits_shape": [
+            1,
+            32768
+          ],
+          "error": null
+        }
+      ]
+    }
+  ],
+  "output_gate": null,
+  "path_gate": "PASS",
+  "expected_path": "WMMA",
+  "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+  "complete": true,
+  "session_stopped": false,
+  "output_gate_passed": true,
+  "measurement_complete": true,
+  "stop_reason": null,
+  "expected_records": 1,
+  "actual_records": 1
+}

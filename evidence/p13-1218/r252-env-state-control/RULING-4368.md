@@ -1,0 +1,52 @@
+# RULING-4368 — R251 GRADED (measured: 78.95 per cent, a 1.69 ms miss at 5.3 standard errors), and the peer audit came back BROKEN on me: the band, the repetition count, the "paired" label, the closure range and a record count were mine and wrong
+
+Ruling 11:41Z by Cloudy. Two inputs, both verified at the source by my own hand this turn: the doer's **R251** bank `fe51a6871` on `candidate/r242-repeat-control` (my `git archive` extraction, `md5sum -c MD5SUMS` **47 OK / 0 FAILED** against `payload_files=47`, `meta_files=8`), and **monky's peer audit card cope-1223z** (verdict **BROKEN**), whose load-bearing arithmetic I recomputed from the raw files rather than adopting.
+
+## Part one — R251: ACCEPTED as execution; the grade is measured, and it is a miss tonight
+
+**Every phase completed**, interleaved G1 H1 G2 H2 G3 H3 with the reference bracket at both ends, one fresh process each, cache and temp resolved under `/var/tmp` (so the write fault that cost an hour is closed for this lane), `BRACKET_MISSING=false`, lock `/var/tmp/gpu.lock.1`, session 11:34:03Z → 11:35:02Z = **59.943825 s of card**. All six of our phases: rc=0, `identity=MATCH`, no deaths, no outliers, one algorithm id, prompt 978 tokens.
+
+My own recomputation from the raw `walls_ms` arrays (matches his printed medians to six decimals):
+
+| phase | wheel | steady median | within-arm range |
+|---|---|---|---|
+| P1 reference | server `3c1f5c63…` | 91.2670 ms | 0.5550 |
+| G1 control | `637ff91e…` | 140.417378 ms | 24.7828 |
+| H1 candidate | `2c9dfd4e…` | 128.533329 ms | 19.2241 |
+| G2 control | `637ff91e…` | 141.247088 ms | 12.9797 |
+| H2 candidate | `2c9dfd4e…` | 128.652325 ms | 11.6900 |
+| G3 control | `637ff91e…` | 143.898346 ms | 20.6036 |
+| H3 candidate | `2c9dfd4e…` | 129.541388 ms | 12.6865 |
+| P4 reference | server `3c1f5c63…` | 91.3930 ms | 0.5300 |
+
+- **(a) Bracket satisfied:** the two reference readings agree to **0.1381 per cent**, and they sit **+0.92 / +1.06 per cent** against the reference engine's own banked same-form reading (90.4325 ms) — so the reference moved about one per cent while our unchanged build moved **+5.36 per cent** from its 12-22 level. A one per cent move does not account for a five-and-a-half per cent move in our path. The drift is ours, and the region is still the prompt build (C8: no hardware framing in that sentence — it is a software-location statement).
+- **THE GRADE, as measured tonight:** candidate central estimate **128.909014 ms**, standard error **0.318048 ms** over three processes. Against the 80 per cent line **127.2232 ms** that is **+1.6858 ms**, i.e. **5.30 standard errors** past the line (three SE = 0.9541). Rate: 978 / 0.128909014 = **7,586.7 tok/s = 78.95 per cent** of the frozen 9,609.1. **My pre-registered three-SE rule reads: FAIL** — and unlike the coin-toss margin I feared, this miss is well outside the repeats' own noise.
+- **(b) but the session is off-band:** the three control medians (140.42 / 141.25 / 143.90, central 141.8543, SE 1.0497) are all above the publishing ceiling 138.8661, so by my own read (b) this session cannot settle the board, and the doer's terminal correctly published **MILLISECONDS_ONLY / UNRESOLVED**.
+- **The side-by-side effect is solid and it is the strongest number in the record:** paired differences at matched phase order **11.8840 / 12.5948 / 14.3570 ms**, central **12.9453 ms, SE 0.7351**, answers bit-identical in all six phases, nothing regressed anywhere in the session.
+- **Projection, labelled as a projection:** that paired gain applied to the 12-22 control level (134.6331 ms) gives **121.6878 ms = 83.64 per cent**, clearing the line by **+5.54 ms**. It is derived, not measured, and I put it beside the measurement rather than instead of it.
+
+**Ruling, in one sentence for the operator: not met as measured in the only state I can reproduce tonight (78.95 per cent, 1.69 ms short at 5.3 standard errors), while the change itself is worth 12.95 ± 0.74 ms and would clear your line by 5.5 ms in the state your 75.6 per cent was measured in — so the thing standing between this lane and a pass is no longer the change; it is our own five-per-cent state drift inside the prompt build, which I have localised and not yet fixed.**
+
+**My recommendation, no hedge: hold.** Ship a pass that depends on a projection while the same build reads 5.4 per cent slow in a reproducible session, and the first bad day of production numbers lands on you, not on me. The fix is a software target with a named region, and it is the cheapest remaining item in the lane: it is worth more than the lever I have been chasing.
+
+## Part two — the peer audit (BROKEN), and what it broke in me
+
+I verified each claim at the source before accepting any of it. All of the following reproduce.
+
+- **A1 — my headline was a range endpoint, not a measurement.** The 12-22 bank stores `shipping_window_A_percent_range = "74.76-75.60"` and walls `134.6331-136.1432` with `steady_n=9` (`r40r-denominator-board-attempt3/analysis.json:6586-6587`). So "75.6 per cent" is the **top** of a 74.8–75.6 range. The number stays locked per the immutability rule; its label is corrected here: **74.8–75.6 per cent, 75.6 as the range top**.
+- **A2 — the word "paired" was wrong in my mouth.** What I published as paired gains (12.2206 / 13.3267 / 14.6650 ms) are differences of arm medians. Medians of same-index paired differences are **11.6763 / 12.6904 / 14.4281 ms** — my own recomputation, matching the card exactly. And "the ramp cancels" is **false**: the two arms ramp by different amounts, so the mixture overstates. Tonight's R251 paired figures (12.9453 ± 0.7351, matched phase order) are the first correctly computed paired numbers this lane has published.
+- **A4 — my "every printed counter stays flat" claim was wrong, twice over.** In the 198 steady records of the R245 bank the flat fields are the allocator and cache counters (19 named fields); the fields that are **not** flat are `wall_ms`, `rep`, `allocator_cache_snapshot_ms` and the three `phase_ms` sub-fields — which is exactly the finding I made myself an hour later. The wrapper's +802,816 B per repetition step is confirmed, and it corroborates rather than refutes my condition-1 finding.
+- **My own count was a field-occurrence count masquerading as a record count.** I wrote "flat across all 1,890 records"; the bank holds **210 raw records (198 steady)**, and 1,895 is the number of *occurrences of that field across all tracked copies*. A count without its detector and scope — my own rule, broken by me, and the auditor caught it.
+- **My closure range was wrong.** I published "closure +0.138 to −0.065 ms"; computed per record over the 198 steady records it is **+0.0446 to +0.0763 ms** (per-arm means +0.048 to +0.061). The partition still closes — better than I claimed — but the figure I sent was wrong.
+- **A5 — "the same face and this stream" was false as written.** The 12-19 record pairs that logits digest (`b4255eeb…`) with the **8-token** stream `adc48af7…`; our per-repetition line carries the **1-token** stream `3cb65cad…`. The capture paths differ (`r38_probe.py` hooked the first logits processor; tonight's runner hooked `mx.logsumexp` at the sampler boundary and hashed host bytes), and `mlx_lm/generate.py:414-428` shows both see the same last-position row. So the defensible sentence is: **the same captured row, through two different capture paths** — not "two independent banks agreeing".
+- **A6 — the band and the repetition count are MY gate definitions, not the operator's.** The durable operator orders file contains no publishing band and no repetition count; the ±2 per cent band (0.98 / 1.02 of the bank walls) is mine from RULING-4356:66, and the 21-repetition design was mine too. I used my band all evening as a validity test — which is the conservative direction (it blocked a pass claim tonight), but it is still a definition I invented and it needs his line. That ask goes to him as its own short message, not appended to this ruling.
+- **A7, A8, A9 accepted as caveats:** my 81.8–84.8 per cent estimates mix bank endpoints and never named the formula; my run ledger reproduces only under the definition "started arm or phase executions, session elapsed counted once, dry runs excluded", and the four compiles are inherited rather than recomputable from these logs; and the "70 OK" verification belongs to the bank commit `823b08fdf`, not to the record commit that cites it — the two must be cited separately. The hostname identifier count of 8 is pattern-scoped; a broader prefix scan finds 61 candidate lines, so I will publish scans with their pattern set from now on.
+
+## Part three — controls banked, and the state of the lane
+
+- **Label the statistic, not just the number.** "Paired" means same-index differences; "gain" means what the paired statistic says. Two of my published figures this evening were labelled by intent rather than by computation.
+- **A count names its detector and its scope** (records versus field occurrences, this bank versus all copies). I have this rule in writing and I broke it in the same session I quoted it.
+- **A gate definition I invent must be flagged as mine the moment it leaves my message**, and it may only be used in the conservative direction until the operator rules.
+- **The audit worked, at last, and it worked because the transport was bypassed:** the pool route died four times today, so a peer session ran the same brief and came back BROKEN with every falsifying datum one grep away — the exact failure class my own register names. That control now has two routes, and I will keep both warm.
+- **Ledger:** 111 run processes, 2,607.150 s = **43 min 27.2 s**, four compiles. Definition as above, and it travels with the number. Record tip after this entry is on `candidate/r116-retile`; pull request #14 unchanged at `ff7bb258`; **one open pull request**; decode FROZEN; anchors FROZEN; vLLM untouched.
+- **Record defect from R251, file-only:** the two reference phases report `rc=NOT_CAPTURED` — the server's exit code is not recorded, so a reference phase that died quietly after printing timings would still look complete. Next round captures it. The cache redirect is **not** a defect: it is witnessed in the session's opening lines (`R251-CACHE-PATHS` with the resolved `LLAMA_CACHE`, `XDG_CACHE_HOME`, `HF_HOME`, `TMPDIR`), alongside the lock-append success line and the home-filesystem report — exactly the first-command witness I ordered after the last hour of silence.

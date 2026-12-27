@@ -1,0 +1,61 @@
+{
+  "status": "FILE_READ_COMPLETE_NO_CARD_NO_BUILD_PENDING_CLOUDY_REVIEW",
+  "attention_partition": {
+    "source": "evidence/p13-1218/r168-pr-partition/terminal.md:7",
+    "kernel_ms_per_pass": 34.871985999999964,
+    "wall_ms_per_pass": 152.1125810686499,
+    "share_percent": 22.925116223136005
+  },
+  "ceiling": {
+    "value_ms": 19.0711138,
+    "sources": [
+      "evidence/p13-1218/r22-fragment-read/read.md:13-15",
+      "evidence/p13-1218/r40o-measured-funding-basis/analysis.json:113,174"
+    ],
+    "retired_historical_constant_ms": 19.45,
+    "retired_source": "evidence/p13-1218/r40l-reference-excess/inventory.md:7"
+  },
+  "prediction": {
+    "reference_wall_ms": 132.5972,
+    "full_ceiling_landing_ms": 113.5260862,
+    "minimum_gate_target_ms": 127.2232,
+    "fixed_state_reproduction_band_ms": 2.11,
+    "required_output_digest": "adc48af7fc0a03dc61fd2322b23ee53bd6b0a3f47bb8be235a6fc271d7e83c15",
+    "wheel_so_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+    "prompt_tokens": 978
+  },
+  "structure": {
+    "name": "BM128_TWO_SERIALIZED_64_ROW_M_CHUNKS",
+    "source": "evidence/p13-1218/r16-parallel-decomposition/read.md:24-26",
+    "dtype_change": false,
+    "full_width_weight_copy": false,
+    "total_flops_changed": false
+  },
+  "resource_budget": {
+    "lds_request_bytes_per_workgroup": 16384,
+    "lds_capacity_bytes_per_cu": 65536,
+    "blocks_per_cu": 4,
+    "baseline_workgroups": 384,
+    "proposed_workgroups": 192,
+    "baseline_grid_lds_bytes": 6291456,
+    "proposed_grid_lds_bytes": 3145728,
+    "max_flat_workgroup_size": 256,
+    "proposed_threads_per_workgroup": 128,
+    "compiler_vgpr_count": 164,
+    "baseline_register_demand": 20992,
+    "proposed_budget_cap_vgpr_per_thread": 178,
+    "proposed_register_demand": 22784,
+    "labelled_register_capacity_model": 65536,
+    "proposed_percent_of_labelled_model": 34.765625,
+    "r9_control_register_demand": 22656,
+    "register_delta_from_r9_control": 128,
+    "capacity_status": "LABELLED_BUDGET_MODEL_NOT_A_HARDWARE_LIMIT_OR_ABSOLUTE_GATE",
+    "baseline_global_scratch_bytes": 6291456,
+    "proposed_global_scratch_bytes": 3145728
+  },
+  "cost": {
+    "card_seconds": 0,
+    "builds": 0,
+    "gpu_runs": 0
+  }
+}

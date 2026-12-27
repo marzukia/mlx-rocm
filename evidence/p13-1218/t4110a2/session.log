@@ -1,0 +1,25 @@
+T4110-START 22:54:45 attempt=2
+T4110-TOOL-MD5 f3dc63d60745db554094fea6eb7324fa
+T4110-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+T4110-ARM A rc=0
+B-T4110-READS PRE-REGISTERED (printed before the run): A - B lands 3.5-4.2 ms/step -> the row is real work and the decode partition stands as shape-plus; A - B lands <= 0.6 ms -> the 3.88 ms is absorbed backlog, the 'biggest item measured' is VOID, and rounds 11-13 collapse to shape only. NO third interpretation. ts=22:54:46.556
+B-T4110-LOAD arm=A model loaded ts=22:54:48.496
+B-T4110-W32 w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) ts=22:54:48.572
+B-T4110-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=22:54:48.582
+B-T4110-RESULT arm=A per_step=3.9628 ms (total 118.89 ms / 30) per_call_median=3985.91 us (call 0.46 + sync 3985.45, the decomposition, the medians) sha=545882654953fd35 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=22:54:48.701
+B-T4110-DONE  ts=22:54:48.701
+T4110-ARM B rc=0
+B-T4110-READS PRE-REGISTERED (printed before the run): A - B lands 3.5-4.2 ms/step -> the row is real work and the decode partition stands as shape-plus; A - B lands <= 0.6 ms -> the 3.88 ms is absorbed backlog, the 'biggest item measured' is VOID, and rounds 11-13 collapse to shape only. NO third interpretation. ts=22:54:49.091
+B-T4110-LOAD arm=B model loaded ts=22:54:50.914
+B-T4110-W32 w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) ts=22:54:50.949
+B-T4110-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=22:54:50.959
+B-T4110-RESULT arm=B per_step=0.0004 ms (total 0.01 ms / 30) per_call_median=0.23 us (call 0.07 + sync 0.16, the decomposition, the medians) sha=3ed2adc666f23dd9 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=22:54:50.959
+B-T4110-DONE  ts=22:54:50.959
+T4110-ARM C rc=0
+B-T4110-READS PRE-REGISTERED (printed before the run): A - B lands 3.5-4.2 ms/step -> the row is real work and the decode partition stands as shape-plus; A - B lands <= 0.6 ms -> the 3.88 ms is absorbed backlog, the 'biggest item measured' is VOID, and rounds 11-13 collapse to shape only. NO third interpretation. ts=22:54:51.337
+B-T4110-LOAD arm=C model loaded ts=22:54:53.160
+B-T4110-W32 w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) ts=22:54:53.192
+B-T4110-WARMUP-DONE the throwaway projection (the one-time cost absorbed) ts=22:54:53.202
+B-T4110-RESULT arm=C per_step=3.9390 ms (total 118.17 ms / 30) per_call_median=3938.44 us (call 0.47 + sync 3937.97, the decomposition, the medians) sha=545882654953fd35 (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output) ts=22:54:53.320
+B-T4110-DONE  ts=22:54:53.320
+T4110-DONE 22:54:53

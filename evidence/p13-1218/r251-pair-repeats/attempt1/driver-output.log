@@ -1,0 +1,195 @@
+R251-OPENING lock_path=/var/tmp/gpu.lock.1
+R251-LOCK-APPEND status=SUCCEEDED lock_path=/var/tmp/gpu.lock.1
+R251-CACHE-PATHS {"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R242-GUARD phase=pre-arm {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R251-PRE-ARM-OCCUPANTS {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R251-VRAM-SAMPLE phase=pre-arm sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=pre-arm sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=pre-arm samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R251-DF_HOME rc=0
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  1.5T  702G  771G  48% /
+R251-QUOTA_REPORT rc=127
+sh: 1: quota: not found
+sh: 1: getquota: not found
+R251-HOME_SIZE rc=0
+618G	<HOME>
+R251-HOME_FIVE_LARGEST rc=0
+15G	<HOME>/phi4-spec
+15G	<HOME>/phi4-weights.npz
+23G	<HOME>/qwen38
+81G	<HOME>/hf-qwen38
+180G	<HOME>/models
+R242-PROMPT-GATE prompt_n=978 prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da
+R251-IDENTITY-GATE prompt_n=978 prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da
+R251-DRY-RUN phase=P1 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=G1 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G1", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=H1 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H1", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=G2 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G2", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=H2 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H2", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=G3 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G3", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=H3 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H3", "unprofiled"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN phase=P4 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 candidate_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d window_a_driver=/var/tmp/r251-driver/scripts/r115_probe.py window_a_driver_md5=827fc065c4d507d7549af16a45b98846 cache_paths={"HF_HOME": "/var/tmp/r251-hf-home", "HF_HUB_CACHE": "/var/tmp/r251-hf-cache", "LLAMA_CACHE": "/var/tmp/r251-cache", "REFERENCE_CWD": "/var/tmp/r251-reference-cwd", "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/r251-xdg-cache"}
+R251-DRY-RUN-DEVICE {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R251-SESSION-START iso=2026-12-23T11:34:03Z cap_s=150.0 phase_cap_s=150.0 executed_phase_order=P1,G1,H1,G2,H2,G3,H3,P4
+R242-GUARD phase=P1 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=P1 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 start_iso=2026-12-23T11:34:03Z
+R242-REF-REP phase=P1 rep=0 prompt_n=978 prompt_ms=110.428 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=117.98720713704824
+R242-REF-REP phase=P1 rep=1 prompt_n=978 prompt_ms=90.126 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=91.15109010599554
+R242-REF-REP phase=P1 rep=2 prompt_n=978 prompt_ms=89.866 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=90.7299721147865
+R242-REF-REP phase=P1 rep=3 prompt_n=978 prompt_ms=90.965 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.13255788199604
+R242-REF-REP phase=P1 rep=4 prompt_n=978 prompt_ms=90.986 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=91.99335402809083
+R242-REF-REP phase=P1 rep=5 prompt_n=978 prompt_ms=91.227 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.47884317301214
+R242-REF-REP phase=P1 rep=6 prompt_n=978 prompt_ms=91.267 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.29072788730264
+R242-REF-REP phase=P1 rep=7 prompt_n=978 prompt_ms=91.136 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.42410003207624
+R242-REF-REP phase=P1 rep=8 prompt_n=978 prompt_ms=91.364 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.59209781885147
+R242-REF-REP phase=P1 rep=9 prompt_n=978 prompt_ms=91.276 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.25438814610243
+R242-REF-REP phase=P1 rep=10 prompt_n=978 prompt_ms=91.275 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.36229304224253
+R242-REF-REP phase=P1 rep=11 prompt_n=978 prompt_ms=91.52 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.60578313842416
+R242-REF-REP phase=P1 rep=12 prompt_n=978 prompt_ms=91.315 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.44710393249989
+R242-REF-REP phase=P1 rep=13 prompt_n=978 prompt_ms=91.237 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.4306120723486
+R251-VRAM-SAMPLE phase=P1-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P1-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=P1-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=P1 {"error": null, "result_sha256": "9a263fcf84b6e3497e62e8d3a42f5faad4cdbcbd9a3c2a9f65ccc1d8d9980ba4", "status": "COMPLETE"}
+R242-GUARD phase=G1 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=G1 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G1", "unprofiled"] control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 control_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc start_iso=2026-12-23T11:34:07Z
+R251-VRAM-SAMPLE phase=G1-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G1-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=G1-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=G1 {"error": null, "result_sha256": "c9da095fc41c9b7837ac936a5c4bdc8c5ce39bfac561a14f74e8105e5241b3f1", "status": "COMPLETE"}
+R242-GUARD phase=H1 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=H1 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H1", "unprofiled"] control_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d control_head=17b7e4953e37187595d783d51704f4fb879998e1 start_iso=2026-12-23T11:34:16Z
+R251-VRAM-SAMPLE phase=H1-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H1-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=H1-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=H1 {"error": null, "result_sha256": "eee35b5c082501edf85d7985bb5672d86ffe41961e549b67847776cec7009dba", "status": "COMPLETE"}
+R242-GUARD phase=G2 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=G2 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G2", "unprofiled"] control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 control_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc start_iso=2026-12-23T11:34:23Z
+R251-VRAM-SAMPLE phase=G2-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G2-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=G2-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=G2 {"error": null, "result_sha256": "d5217e6afd5a1477c21b5a820b106e8d250463394aa863d259ceb049ca28bd8f", "status": "COMPLETE"}
+R242-GUARD phase=H2 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=H2 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H2", "unprofiled"] control_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d control_head=17b7e4953e37187595d783d51704f4fb879998e1 start_iso=2026-12-23T11:34:31Z
+R251-VRAM-SAMPLE phase=H2-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H2-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=H2-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=H2 {"error": null, "result_sha256": "9760e813b9a4676c4527e15827e0fc29d10fbec16a5816b55b6867807972bb99", "status": "COMPLETE"}
+R242-GUARD phase=G3 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=G3 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/G3", "unprofiled"] control_wheel_md5=637ff91e27b1ed966bec41335bd6e674 control_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc start_iso=2026-12-23T11:34:39Z
+R251-VRAM-SAMPLE phase=G3-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=G3-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=G3-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=G3 {"error": null, "result_sha256": "cede824605e485a9ef7af8d210843fe1664b39bf50e37c44e3371e949d8aa3ba", "status": "COMPLETE"}
+R242-GUARD phase=H3 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=H3 command=["<HOME>/.venvs/mlx-rocm-p13/bin/python", "/var/tmp/r251-driver/scripts/prompt_override_runner.py", "phi4-mini", "<HOME>/models/Phi-4-mini-instruct-q8full", "/var/tmp/r251-runs/H3", "unprofiled"] control_wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d control_head=17b7e4953e37187595d783d51704f4fb879998e1 start_iso=2026-12-23T11:34:47Z
+R251-VRAM-SAMPLE phase=H3-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=H3-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=H3-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=H3 {"error": null, "result_sha256": "36b8bdc56ca30b1ea2ce69d4df051b162bbbc77fb4b0d9d1a4c94ff2c74c832a", "status": "COMPLETE"}
+R242-GUARD phase=P4 {"free_bytes": 16886804480, "occupants": [{"cu_occupancy": "unknown", "gpus": "1", "pid": 2565177, "process": "python", "sdma_used_bytes": 0, "vram_used_bytes": 148963328}], "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n", "target": "GPU[0]/card0", "target_occupants": [], "total_bytes": 17095983104, "used_bytes": 209178624}
+R242-PHASE-START phase=P4 command=["<HOME>/llama.cpp/build-rocm/bin/llama-server", "-m", "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf", "-ngl", "99", "-t", "8", "--port", "59999", "--ctx-size", "2048", "-cram", "512", "-v"] reference_server_md5=3c1f5c632b780f3ec521526ed8a96f6b gguf_md5=638ab78d9a60d636c768b0f0dbf9dcf7 start_iso=2026-12-23T11:34:55Z
+R242-REF-REP phase=P4 rep=0 prompt_n=978 prompt_ms=103.675 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=105.46595882624388
+R242-REF-REP phase=P4 rep=1 prompt_n=978 prompt_ms=92.117 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=93.44624495133758
+R242-REF-REP phase=P4 rep=2 prompt_n=978 prompt_ms=90.227 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=91.30846778862178
+R242-REF-REP phase=P4 rep=3 prompt_n=978 prompt_ms=91.722 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=93.12229207716882
+R242-REF-REP phase=P4 rep=4 prompt_n=978 prompt_ms=91.294 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.61007094755769
+R242-REF-REP phase=P4 rep=5 prompt_n=978 prompt_ms=91.312 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.54668303765357
+R242-REF-REP phase=P4 rep=6 prompt_n=978 prompt_ms=91.393 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.34320698305964
+R242-REF-REP phase=P4 rep=7 prompt_n=978 prompt_ms=91.358 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.60062407702208
+R242-REF-REP phase=P4 rep=8 prompt_n=978 prompt_ms=91.27 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.13894000276923
+R242-REF-REP phase=P4 rep=9 prompt_n=978 prompt_ms=91.452 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.3981498926878
+R242-REF-REP phase=P4 rep=10 prompt_n=978 prompt_ms=91.42 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.67936297692358
+R242-REF-REP phase=P4 rep=11 prompt_n=978 prompt_ms=91.726 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.92812505736947
+R242-REF-REP phase=P4 rep=12 prompt_n=978 prompt_ms=91.8 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=93.01020996645093
+R242-REF-REP phase=P4 rep=13 prompt_n=978 prompt_ms=91.359 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.37205213867128
+R251-VRAM-SAMPLE phase=P4-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=P4-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=P4-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R242-PHASE-RESULT phase=P4 {"error": null, "result_sha256": "271cab685a2a7898620572827ce42b07a2422cea93c9e99aaba728bdddfeac74", "status": "COMPLETE"}
+R251-VRAM-SAMPLE phase=session-teardown sample=1 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=2 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=3 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=4 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=5 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=6 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=7 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=8 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=9 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SAMPLE phase=session-teardown sample=10 pre_stop_free=16886804480 free_bytes=16886804480 target_occupants=[]
+R251-VRAM-SETTLED phase=session-teardown samples=10 pre_stop_free=16886804480 free_bytes=16886804480 settled=1
+R251-SESSION-DONE iso=2026-12-23T11:35:02Z elapsed_s=59.943825 executed_phase_order=["P1", "G1", "H1", "G2", "H2", "G3", "H3", "P4"]
+R251-RESULT {"bracket_missing": false, "elapsed_s": 59.943825263064355, "error": null, "phases": ["P1", "G1", "H1", "G2", "H2", "G3", "H3", "P4"], "status": "COMPLETE"}

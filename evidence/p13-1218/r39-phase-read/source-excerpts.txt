@@ -1,0 +1,87 @@
+graded S GEMM D/N loop: mlx/backend/rocm/flash_attention_wmma.hip:519-534
+519:         for (int d = 0; d < DW_TILES; d++) {
+520:           frag_a q_frag;
+521:           rocwmma::load_matrix_sync(
+522:               q_frag, Q_sh + ((BLOCK_DW == 64 && !REUSE_Q_CHUNK) ? dc * CHUNK_M * Q_PAD : 0) +
+523:                   wave * WT * Q_PAD + d * WT, Q_PAD);
+524: 
+525:           for (int n = 0; n < N_TILES; n++) {
+526:             frag_b_col k_frag;
+527:             // K2: the first block (and the double-chunk D=256 shape) reads
+528:             // all four 16-row tiles from KV_sh; later single-chunk blocks
+529:             // read tiles 0-1 (rows 0-31) from K2_sh and tiles 2-3 (rows
+530:             // 32-63) from KV_sh at the 32-row offset.
+531:             const T* k_row = KV_sh + n * WT * KV_PAD;
+532:             rocwmma::load_matrix_sync(
+533:                 k_frag, k_row + d * WT, KV_PAD);
+534:             rocwmma::mma_sync(s_acc[n], q_frag, k_frag, s_acc[n]);
+
+P convert paths and phase boundary: mlx/backend/rocm/flash_attention_wmma.hip:764-791
+764:     if constexpr (REGISTER_SCORE) {
+765:       for (int n = 0; n < N_TILES; ++n)
+766:         convert_acc_to_matrix_a<T>(s_acc[n], p_frags[n]);
+767:     } else {
+768:       // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
+769:       // Next lever (the same-day A/B verdict: the vreg V-merge is not a wall
+770:       // win - the 512B/thread vreg pressure + the extra barrier cost the V
+771:       // load latency it hides; the old standalone V stage is restored, the Q
+772:       // hoist + the 2-wave rescale stay).
+773:       {
+774:         int total = CHUNK_M * CHUNK_N;
+775:         int per_t = (total + NTHREADS - 1) / NTHREADS;
+776:         for (int i = 0; i < per_t; i++) {
+777:           int idx = i * NTHREADS + tid;
+778:           if (idx < total) {
+779:             int r = idx / CHUNK_N;
+780:             int c = idx % CHUNK_N;
+781:             KV_sh[r * P_PAD + half * CHUNK_N + c] = static_cast<T>(S_global[r * S_PAD + half * CHUNK_N + c]);
+782:           }
+783:         }
+784:       }
+785:     }
+786:     // Class fix (the RCA 12-17 site audit): the P_sh scalar write is read by
+787:     // the p_frag load_matrix_sync (a WMMA-unit read); the workgroup sync
+788:     // carries the scalar-to-matrix-unit flush.
+789:     __threadfence();
+790:     rocwmma::synchronize_workgroup();
+791:     pend(5);
+
+P@V fragment loads and MMA: mlx/backend/rocm/flash_attention_wmma.hip:799-835
+799:       T* P_sh = KV_sh;
+800:       T* V_sh = nullptr;
+801:       if constexpr (REGISTER_SCORE)
+802:         V_sh = reinterpret_cast<T*>(KV_sh);
+803:       else
+804:         V_sh = V_global;
+805:       const T* V_base = V + bid_b * params.V_strides[0]
+806:                           + bid_kv_h * params.V_strides[1]
+807:                           + chunk_start * params.V_strides[2];
+808: 
+809:       for (int dc = 0; dc < N_DCHUNKS; dc++) {
+810:         const int d0 = dc * DW;
+811:         const int dwid = min(DW, D - d0);
+812:         load_tile<T, KV_PAD>(
+813:             V_sh, V_base + d0, params.V_strides[2], CHUNK_N, dwid, chunk_valid, tid,
+814:             NTHREADS);
+815:         // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
+816:         // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+817:         // sync carries the scalar-to-matrix-unit flush.
+818:         __threadfence();
+819:         rocwmma::synchronize_workgroup();
+820: 
+821:         for (int dl = 0; dl < DW_TILES; dl++) {
+822:           const int dglobal = dc * DW_TILES + dl;
+823:           if (dglobal >= D_TILES)
+824:             break;
+825:           for (int n = 0; n < CHUNK_TILES; n++) {
+826:             frag_b_row v_frag;
+827:             rocwmma::load_matrix_sync(
+828:                 v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+829:             if constexpr (REGISTER_SCORE) {
+830:               rocwmma::mma_sync(o_acc[dglobal], p_frags[n], v_frag, o_acc[dglobal]);
+831:             } else {
+832:               frag_a p_frag;
+833:               rocwmma::load_matrix_sync(
+834:                   p_frag, P_sh + wave * WT * P_PAD + (half * CHUNK_TILES + n) * WT, P_PAD);
+835:               rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+

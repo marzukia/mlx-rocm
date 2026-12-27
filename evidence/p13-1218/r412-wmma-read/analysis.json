@@ -1,0 +1,52 @@
+{
+  "status": "R412_ZERO_CARD_FILE_ONLY",
+  "source_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+  "record_with_ruling": "e5b14aa05095aa76ad62d1a2e1870f4b1ba96718",
+  "source_lines": {
+    "template_and_tiles": "mlx/backend/rocm/flash_attention_wmma.hip:113-138",
+    "shared_and_global_scratch": "mlx/backend/rocm/flash_attention_wmma.hip:174-190",
+    "QK_and_S_store": "mlx/backend/rocm/flash_attention_wmma.hip:253-320",
+    "rescale": "mlx/backend/rocm/flash_attention_wmma.hip:390-445",
+    "P_convert_and_V": "mlx/backend/rocm/flash_attention_wmma.hip:449-513",
+    "LDS_formula": "mlx/backend/rocm/flash_attention_wmma.hip:598-609",
+    "host_launch_and_scratch": "mlx/backend/rocm/flash_attention_wmma.hip:647-669"
+  },
+  "measured": {
+    "our_corrected_wmma_ms_per_pass": 21.25807813058636,
+    "our_launches_per_pass": 31,
+    "our_ms_per_launch": 0.6857444558253665,
+    "reference_prefill_ms_per_pass": 3.5688409000000014,
+    "reference_prefill_launches_per_pass": 32.0,
+    "reference_prefill_ms_per_launch": 0.11152627812500004,
+    "reference_decode_ms_per_pass": 5.830544399999999,
+    "reference_decode_launches_per_pass": 32.0,
+    "reference_decode_ms_per_launch": 0.18220451249999997,
+    "prefill_ratio": 6.148725370865291,
+    "decode_ratio": 3.7635975444097003,
+    "our_to_reference_prefill_launch_ratio": 0.96875
+  },
+  "candidate": {
+    "name": "LDS-resident S/V staging (layout/staging only; no precision trade)",
+    "current_lds_bytes": 19712,
+    "score_tile_bytes": 16384,
+    "v_tile_bytes": 16384,
+    "candidate_lds_bytes": 52480,
+    "capacity_bytes": 65536,
+    "headroom_bytes": 13056,
+    "current_global_scratch_bytes_per_layer": 6291456,
+    "candidate_global_scratch_bytes_per_layer": 0,
+    "layers_per_pass": 31,
+    "current_scratch_traffic_bytes_per_pass": 195035136,
+    "byte_rate_B_per_s": 1790000000000.0,
+    "one_way_bandwidth_equivalent_ms_per_pass": 0.10895817653631285,
+    "two_way_bandwidth_equivalent_ms_per_pass": 0.2179163530726257,
+    "predicted_ms_band": [
+      0.10895817653631285,
+      0.2179163530726257
+    ],
+    "price_status": "UNPRICED_NO_VALID_CURRENT_PAIR",
+    "build": "NOT_RUN",
+    "falsifiable_prediction": "A single paired measurement with the same wheel and output pins must show zero global scratch allocation, bit-identical stream and logits, candidate LDS no greater than 52480 B, and a wall saving inside 0.108958177-0.217916354 ms/pass; any moved pin, nonzero global scratch, excess LDS, or saving outside that band breaks the prediction."
+  },
+  "reference_leg_split_file": "reference-legs.json"
+}

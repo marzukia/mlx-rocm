@@ -1,0 +1,113 @@
+{
+  "build": {
+    "build_rc": "0",
+    "done_epoch": "1797806510",
+    "done_iso": "2026-12-20T22:41:50Z",
+    "elapsed_s": "3",
+    "head": "530fb20a7a6f800cf2891488a063e39ce4d51aa0",
+    "library_md5": "fd2a7c5e25c04bc2017d517acd7a3687",
+    "rc": "0",
+    "so_md5": "fd2a7c5e25c04bc2017d517acd7a3687",
+    "start_epoch": "1797806507",
+    "start_iso": "2026-12-20T22:41:47Z",
+    "venv": "<HOME>/r116-attempt8/venv",
+    "wheel_version": "0.32.3.dev20261220+530fb20a"
+  },
+  "candidate_layout": {
+    "blocks_per_CU": 5,
+    "requested_lds_bytes": 12288
+  },
+  "control_layout": {
+    "blocks_per_CU": 2,
+    "requested_lds_bytes": 32768
+  },
+  "head": "530fb20a7a6f800cf2891488a063e39ce4d51aa0",
+  "identity_gate": {
+    "candidate_logits_sha256": "674df5aab80eeb3c894749c020541333f970b3db9d04a882179e0dc09d1922d1",
+    "candidate_token_stream_sha": "81eff02dc644266c",
+    "control_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+    "control_token_stream_sha": "3cb65cad26f0a517",
+    "expected_token_stream_sha": "3cb65cad26f0a517",
+    "identity_pass": false,
+    "logits_pass": false,
+    "max_abs_logit_delta": 75.69130897521973,
+    "max_relative_logit_delta": 5.820039701472592,
+    "token_stream_match": false,
+    "wheel_md5_candidate": "fd2a7c5e25c04bc2017d517acd7a3687",
+    "wheel_md5_control": "fd2a7c5e25c04bc2017d517acd7a3687"
+  },
+  "machine_time": {
+    "attempts": [
+      {
+        "attempt": 6,
+        "build_done_iso": "2026-12-20T22:38:36Z",
+        "build_elapsed_s": 4,
+        "build_rc": 1,
+        "build_start_iso": "2026-12-20T22:38:32Z",
+        "head": "50d449a38c783c882beea4e2107c3eeb8b553af9",
+        "outcome": "compile error: ambiguous sdpa_flash_wmma_smem call",
+        "session_done_iso": "2026-12-20T22:38:36Z",
+        "session_elapsed_s": 4,
+        "session_failed": 1,
+        "session_rc": 1,
+        "session_start_iso": "2026-12-20T22:38:32Z",
+        "wheel_md5": "UNAVAILABLE"
+      },
+      {
+        "attempt": 7,
+        "build_done_iso": "2026-12-20T22:41:13Z",
+        "build_elapsed_s": 18,
+        "build_rc": 0,
+        "build_start_iso": "2026-12-20T22:40:55Z",
+        "head": "530fb20a7a6f800cf2891488a063e39ce4d51aa0",
+        "outcome": "identity probe aborted on bytes.hexdigest AttributeError",
+        "session_done_iso": "2026-12-20T22:41:20Z",
+        "session_elapsed_s": 25,
+        "session_failed": 1,
+        "session_rc": 1,
+        "session_start_iso": "2026-12-20T22:40:55Z",
+        "wheel_md5": "fd2a7c5e25c04bc2017d517acd7a3687"
+      },
+      {
+        "attempt": 8,
+        "build_done_iso": "2026-12-20T22:41:50Z",
+        "build_elapsed_s": 3,
+        "build_rc": 0,
+        "build_start_iso": "2026-12-20T22:41:47Z",
+        "head": "530fb20a7a6f800cf2891488a063e39ce4d51aa0",
+        "outcome": "identity gate FAIL; no timed arms",
+        "session_done_iso": "2026-12-20T22:42:01Z",
+        "session_elapsed_s": 14,
+        "session_failed": 1,
+        "session_rc": 1,
+        "session_start_iso": "2026-12-20T22:41:47Z",
+        "wheel_md5": "fd2a7c5e25c04bc2017d517acd7a3687"
+      }
+    ],
+    "build_cap_s": 420,
+    "note": "Exact stamps from the attempt6, attempt7, and attempt8 env files; these sums cover only this R121 round.",
+    "total_build_elapsed_s": 25,
+    "total_session_elapsed_s": 43
+  },
+  "profiler": {
+    "actual_vgpr": "UNAVAILABLE",
+    "profiler_lds": "UNAVAILABLE",
+    "trace_file_count": 0,
+    "untouched_class_ratios": "UNAVAILABLE"
+  },
+  "r120_packet": "evidence/p13-1218/r120-retile-defect/",
+  "r120_status": "DEFECT_NAMED_CONFIRMED_NOT_SUFFICIENT; ATTEMPT8_IDENTITY_FAIL",
+  "r123_packet": "evidence/p13-1218/r123-kernel-isolate/",
+  "session": {
+    "done_epoch": "1797806521",
+    "done_iso": "2026-12-20T22:42:01Z",
+    "elapsed_s": "14",
+    "failed": "1",
+    "rc": "1",
+    "start_epoch": "1797806507",
+    "start_iso": "2026-12-20T22:41:47Z"
+  },
+  "status": "R121_IDENTITY_FAIL_NO_TIMED_ARMS",
+  "timed_arms": 0,
+  "wheel_so_md5": "fd2a7c5e25c04bc2017d517acd7a3687"
+}

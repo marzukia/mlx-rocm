@@ -1,0 +1,98 @@
+[
+  {
+    "fact": "Host shapes come from q/k/v; gqa_factor=H/k.shape(1).",
+    "lines": "960-970",
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "required": "p.gqa_factor = H / k.shape(1);",
+    "side": "ours",
+    "verified": true
+  },
+  {
+    "fact": "Default BM=64, BN=64; grid is (H, ceil(qL/BM), B*split), block is (chunk_bm/16)*warp_size.",
+    "lines": "983-1014",
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "required": "dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B * grid_split);",
+    "side": "ours",
+    "verified": true
+  },
+  {
+    "fact": "The Q head is mapped to its KV head by integer division by gqa_factor.",
+    "lines": "180-181",
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "required": "const int bid_kv_h = bid_h / params.gqa_factor;",
+    "side": "ours",
+    "verified": true
+  },
+  {
+    "fact": "The default no-split path walks 64-row K blocks and applies the causal skip.",
+    "lines": "443-457",
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "required": "int k_valid = min(BLOCK_N, params.kL - k_start);",
+    "side": "ours",
+    "verified": true
+  },
+  {
+    "fact": "The causal mask is evaluated as key <= (kL-qL+query).",
+    "lines": "555-562",
+    "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "required": "use = use && ((chunk_start + lane + k * 32) <= (params.kL - params.qL + q_idx));",
+    "side": "ours",
+    "verified": true
+  },
+  {
+    "fact": "Reference derives GQA ratio and query/KV/GQA tile counts from tensor dimensions.",
+    "lines": "1935-1941",
+    "path": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh",
+    "required": "const int gqa_ratio = ne02 / ne12;",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "Reference maps z_KV and zt_gqa to global Q heads and passes the mask and KV bound to the tile kernel.",
+    "lines": "1978-2006",
+    "path": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh",
+    "required": "const int zt_Q = z_KV*gqa_ratio + zt_gqa*ncols2;",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "The vendored RDNA config case for ncols=64 has 128 threads and nbatch_fa=64; the trace has 128 threads.",
+    "lines": "143-177",
+    "path": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh",
+    "required": "GGML_CUDA_FATTN_MMA_CONFIG_CASE(128, 128, 64, 128, 2,  64,  64,  64,  64, 1, true);",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "The reference can scan the supplied mask to derive KV_max and skip fully masked K/V blocks.",
+    "lines": "1475-1494",
+    "path": "evidence/p13-1218/reference-source/fattn-common.cuh",
+    "required": "ggml_cuda_flash_attn_ext_compact_mask",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "The reference launch has a stream-K branch; ntiles_dst is the output-tile count.",
+    "lines": "1510-1539",
+    "path": "evidence/p13-1218/reference-source/fattn-common.cuh",
+    "required": "blocks_num.x = ntiles_dst;",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "The non-stream-K branch instead uses ntiles_x, parallel_blocks, and GQA/KV-head tiles.",
+    "lines": "1586-1592",
+    "path": "evidence/p13-1218/reference-source/fattn-common.cuh",
+    "required": "blocks_num.z = ntiles_z_gqa*K->ne[2]*Q->ne[3];",
+    "side": "reference",
+    "verified": true
+  },
+  {
+    "fact": "Parallel partial attention results are combined by flash_attn_combine_results.",
+    "lines": "1683-1690",
+    "path": "evidence/p13-1218/reference-source/fattn-common.cuh",
+    "required": "ggml_cuda_kernel_launch(flash_attn_combine_results<DV>",
+    "side": "reference",
+    "verified": true
+  }
+]

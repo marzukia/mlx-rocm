@@ -1,0 +1,22 @@
+R28-DRIVER-START iso=2026-12-21T12:06:20Z cap_s=120 attempt=3
+R28-INSTRUMENT-SOURCE-MD5 48f3e4443cc0e3185dc4ba597ac7d827
+R28-INSTRUMENT-DIFF-SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+R28-RESOLVED build="<HOME>/.local/bin/uv pip install --python <HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python --no-deps --reinstall --target <HOME>/r28-phase-target3 <HOME>/r28-phase-worktree-d2e2b9d"
+R28-RESOLVED profiler="<MODELS>/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3 --pmc OccupancyPercent MeanOccupancyPerCU --kernel-trace -d <HOME>/r28-phase-attempt3/traces/<arm> -f csv -- <arm environment> <HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python <HOME>/r28-phase-worktree-d2e2b9d/evidence/p13-1218/r28_phase_probe.py <HOME>/models/Phi-4-mini-instruct-q8full <arm> <HOME>/r28-phase-attempt3/raw/<arm>"
+R28-PLANTED-GOOD-CASE gate=partition pass=True
+R28-PLANTED-BAD-CASE gate=partition gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=matrix_window pass=True
+R28-PLANTED-BAD-CASE gate=matrix_window gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=output_pins pass=True
+R28-PLANTED-BAD-CASE gate=output_pins gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=layout pass=True
+R28-PLANTED-BAD-CASE gate=layout gate_pass=False expected_fail=True
+R28-PLANTED-GOOD-CASE gate=coverage_scope pass=True
+R28-PLANTED-BAD-CASE gate=coverage_scope gate_pass=False expected_fail=True
+R28-ZERO-WORK-TRIAL-START iso=2026-12-21T12:06:20Z
+R28-ZERO-WORK-TRIAL-DONE rc=0 artifact_count=3
+R28-BUILD-START iso=2026-12-21T12:06:21Z
+R28-BUILD-DONE target_md5=aef874534ddce62eeff8626087e443e9 source_head=ebbee79cad6562c3f456848fc6cdd1610d584c94
+R28-PHASE-START phase=control iso=2026-12-21T12:07:36Z
+R28-PHASE-DONE phase=control rc=2 iso=2026-12-21T12:07:42Z
+R28-DRIVER-DONE rc=2 elapsed_s=82 cap_s=120

@@ -1,0 +1,191 @@
+{
+  "banks": [
+    {
+      "array_files": [
+        "evidence/p13-1218/r184a-20261222/results/logits_02-ours-profiled.npy",
+        "evidence/p13-1218/r184a-20261222/results/logits_03-ours-unprofiled-a.npy",
+        "evidence/p13-1218/r184a-20261222/results/logits_04-ours-unprofiled-b.npy"
+      ],
+      "bank": "R184a_reference_arm",
+      "json_files_with_score_or_logits_keys": [
+        {
+          "keys": [
+            "output_gate.last_logits_shape",
+            "output_gate.logits_checksum_match",
+            "output_gate.logits_sha256",
+            "output_gate.reference_logits_sha256",
+            "reference.logits_sha256"
+          ],
+          "path": "evidence/p13-1218/r184a-20261222/results/02-ours-profiled.json"
+        },
+        {
+          "keys": [
+            "output_gate.last_logits_shape",
+            "output_gate.logits_checksum_match",
+            "output_gate.logits_sha256",
+            "output_gate.reference_logits_sha256",
+            "reference.logits_sha256"
+          ],
+          "path": "evidence/p13-1218/r184a-20261222/results/03-ours-unprofiled-a.json"
+        },
+        {
+          "keys": [
+            "output_gate.last_logits_shape",
+            "output_gate.logits_checksum_match",
+            "output_gate.logits_sha256",
+            "output_gate.reference_logits_sha256",
+            "reference.logits_sha256"
+          ],
+          "path": "evidence/p13-1218/r184a-20261222/results/04-ours-unprofiled-b.json"
+        }
+      ],
+      "path": "evidence/p13-1218/r184a-20261222",
+      "reference_array_files": [],
+      "score_payload_present": false
+    },
+    {
+      "array_files": [],
+      "bank": "R146_anchor_form_bank",
+      "json_files_with_score_or_logits_keys": [],
+      "path": "evidence/p13-1218/r146-reference",
+      "reference_array_files": [],
+      "score_payload_present": false
+    }
+  ],
+  "blocking_artifact": "REFERENCE_SCORE_ARRAY_NOT_BANKED",
+  "blocking_artifacts": [
+    "evidence/p13-1218/r184a-20261222/results/01-reference-profiled.json",
+    "evidence/p13-1218/r184a-20261222/scripts/r184a_reference_client.py",
+    "evidence/p13-1218/r146-reference/scripts/r146_client.py",
+    "evidence/p13-1218/r146-reference/scripts/r146_anchor_form.py",
+    "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json"
+  ],
+  "checksum_observation": {
+    "interpretation": "CHECKSUM_METADATA_ONLY; NOT_A_SUBSTITUTE_FOR_REFERENCE_SCORE_ARRAYS",
+    "profiled_reference_logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "source_files": [
+      "evidence/p13-1218/r184a-20261222/results/02-ours-profiled.json",
+      "evidence/p13-1218/r184a-20261222/results/03-ours-unprofiled-a.json"
+    ],
+    "unprofiled_reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4"
+  },
+  "forms_and_pass_size_evidence": [
+    {
+      "bank": "R184a_reference_arm",
+      "form": "prompt_only_max_tokens_0",
+      "pass_size_evidence": {
+        "log": "evidence/p13-1218/r184a-20261222/logs/01-reference-profiled-server.log",
+        "n_batch_values": [
+          "1024"
+        ],
+        "n_ubatch_values": [
+          "1024"
+        ]
+      },
+      "result": "evidence/p13-1218/r184a-20261222/results/01-reference-profiled.json",
+      "result_contains_score_array": false,
+      "result_keys": [
+        "cap_s",
+        "card_start_iso",
+        "client_rc",
+        "gguf_md5",
+        "gguf_md5_source",
+        "gguf_sha256",
+        "gguf_sha256_source",
+        "profiler_md5",
+        "profiler_path",
+        "prompt_sha256",
+        "prompt_tokens",
+        "records",
+        "reference_cli_md5",
+        "reference_server_md5",
+        "request_form",
+        "run_form",
+        "source_head",
+        "status",
+        "vehicle",
+        "wheel_md5",
+        "wheel_so_md5"
+      ],
+      "score_array_present": false
+    },
+    {
+      "bank": "R146_anchor_form_bank",
+      "form": "prompt_only_max_tokens_1",
+      "pass_size_evidence": {
+        "log": "evidence/p13-1218/r146-reference/attempt3/logs/reference-profiled-a-server.log",
+        "n_batch_values": [
+          "2048"
+        ],
+        "n_ubatch_values": [
+          "512"
+        ]
+      },
+      "result": "evidence/p13-1218/r146-reference/attempt3/raw/reference-profiled-a.json",
+      "result_contains_score_array": false,
+      "result_keys": [
+        "prompt_sha256",
+        "records",
+        "request_form"
+      ],
+      "score_array_present": false
+    },
+    {
+      "bank": "R146_anchor_form_bank",
+      "form": "generation_attached_cli_n512_threads8",
+      "pass_size_evidence": {
+        "log": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/run.log",
+        "n_batch_values": [
+          "2048"
+        ],
+        "n_ubatch_values": [
+          "512"
+        ]
+      },
+      "result": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json",
+      "result_contains_score_array": false,
+      "result_keys": [
+        "expected_tok_s",
+        "form",
+        "generation_tokens",
+        "lower_tok_s",
+        "prompt_ms",
+        "prompt_n",
+        "source_log",
+        "status",
+        "threads",
+        "tok_s",
+        "tolerance",
+        "upper_tok_s"
+      ],
+      "score_array_present": false
+    }
+  ],
+  "pairs": [
+    {
+      "changed_element_count": "NOT_COMPUTABLE",
+      "forms": [
+        "prompt_only_max_tokens_0",
+        "prompt_only_max_tokens_1"
+      ],
+      "max_abs_delta": "NOT_COMPUTABLE",
+      "pair": "R184a_reference__R146_profiled",
+      "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
+      "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS"
+    },
+    {
+      "changed_element_count": "NOT_COMPUTABLE",
+      "forms": [
+        "prompt_only_max_tokens_1",
+        "generation_attached_cli_n512_threads8"
+      ],
+      "max_abs_delta": "NOT_COMPUTABLE",
+      "pair": "R146_profiled__R146_anchor_form",
+      "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
+      "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS"
+    }
+  ],
+  "reference_byte_exact_against_itself": "NOT_ESTABLISHED",
+  "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS",
+  "substitution_rule": "OURS_LOGITS_WERE_NOT_USED_AS_REFERENCE_SCORES"
+}

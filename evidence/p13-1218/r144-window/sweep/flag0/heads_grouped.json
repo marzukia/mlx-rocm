@@ -1,0 +1,45 @@
+{
+  "axis": "heads",
+  "case_index": 10,
+  "causal": true,
+  "flag": "MLX_ROCM_RETILE_ATTENTION",
+  "flag_value": "0",
+  "head_dim": 128,
+  "input_digest_scope": "float32 values after bf16 round-trip",
+  "input_sha256": "fda39df023f77f3d83e93c19e99d6524383459aac9f5063d8f5854aa72e97dc8",
+  "input_shapes": {
+    "k": [
+      1,
+      8,
+      128,
+      128
+    ],
+    "q": [
+      1,
+      24,
+      128,
+      128
+    ],
+    "v": [
+      1,
+      8,
+      128,
+      128
+    ]
+  },
+  "kv_heads": 8,
+  "name": "heads_grouped",
+  "output": "<HOME>/r144-sweep/flag0/heads_grouped.npy",
+  "output_sha256": "cc5ef1f456789d1e002a3dab406e436f09083af099994ff9400f19392890ad23",
+  "output_shape": [
+    1,
+    24,
+    128,
+    128
+  ],
+  "query_heads": 24,
+  "resolved_library_path": "<HOME>/r144-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so",
+  "rows": 128,
+  "scale": 0.08838834764831843,
+  "wheel_md5": "5fb3dee0c7682c98bb443c9a7b23d135"
+}

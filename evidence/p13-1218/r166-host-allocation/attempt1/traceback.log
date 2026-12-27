@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<HOME>/r166-host-session-20261222/scripts/r166_driver.py", line 383, in <module>
+    rc = main()
+  File "<HOME>/r166-host-session-20261222/scripts/r166_driver.py", line 355, in main
+    build_candidate()
+    ~~~~~~~~~~~~~~~^^
+  File "<HOME>/r166-host-session-20261222/scripts/r166_driver.py", line 206, in build_candidate
+    log(f"R166-BUILD-PROVENANCE candidate_head={CANDIDATE_HEAD} candidate_md5={CANDIDATE_MD5} pr_head={PR_HEAD} pr_md5={PR_MD5}")
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOME>/r166-host-session-20261222/scripts/r166_driver.py", line 72, in log
+    print(message, flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

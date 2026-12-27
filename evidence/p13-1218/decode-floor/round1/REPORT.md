@@ -6,7 +6,7 @@
 - DEVIATION NOTE: the rebuilt board .so md5 differs from the banked board wheel 7561f76800808802b65e8e639e4d7b42; the board arm of the paired protocol uses the rebuilt wheel d8806df4.
 
 ## measurement (brief step 2)
-- Five unmeasured faces on the candidate wheel at board protocol: paired board vs candidate wheels, 3 rotated pairs x 5 steady reps (6 reps, cold excluded), one result file per run, per-run wheel stamps, session START/DONE. 30/30 arms rc=0, 0 failures. Session 2026-12-27T11:02:48Z to 11:27:01Z on neon.
+- Five unmeasured faces on the candidate wheel at board protocol: paired board vs candidate wheels, 3 rotated pairs x 5 steady reps (6 reps, cold excluded), one result file per run, per-run wheel stamps, session START/DONE. 30/30 arms rc=0, 0 failures. Session 2026-12-27T11:02:48Z to 11:27:01Z on the card box.
 - Frozen prompt ids frozen per face and verified against the banked SHAs (gemma 313a3374, llama31 1e07be4a, nemotron 313a3374, qwen35 c0bbac32, llama32 913107d2 with the date pin); passed to the probe via R140_PROMPT_JSON so both arms read identical prompts.
 
 ## per-face results (candidate wheel, graded lane ruler)
@@ -23,4 +23,7 @@
 ## round-2 scope
 Faces under 80% on the candidate wheel: gemma-4-e4b, nemotron-e4b, qwen35-4b, llama32-3b, phi4-mini (marginal). llama31-8b and mistral-7b pass.
 
-Artifacts: raw/ holds the 30 per-run result files, session.log and round1-analysis.json; board build stamps and log are in this directory. Raw unscrubbed files retained on neon under /var/tmp/r453c-floor/.
+Artifacts: raw/ holds the 30 per-run result files, session.log and round1-analysis.json; board build stamps and log are in this directory. Raw unscrubbed files retained on the card box under /var/tmp/r453c-floor/.
+
+## scrub note (r446 regime)
+60 raw files carried private-network SSH env values (180 private-address occurrences) and this report named the card box hostname twice. All scrubbed content-only; post-scrub private-address hits in this directory: 0; post-scrub hostname hits: 0. No measurement value changed; raw pre-scrub content retained in git history and on the card box under /var/tmp/r453c-floor/.

@@ -1,0 +1,5411 @@
+digraph {
+{ rank=source; "A"; }
+{ rank=source; "B"; }
+{ 719987440 [label ="Gather", shape=rectangle]; }
+"A" -> 719987440
+"B" -> 719987440
+{ "C"; }
+719987440 -> "C"
+{ 762643408 [label ="Squeeze", shape=rectangle]; }
+"C" -> 762643408
+{ "D"; }
+762643408 -> "D"
+{ rank=source; "E"; }
+{ 719987296 [label ="Gather", shape=rectangle]; }
+"E" -> 719987296
+"B" -> 719987296
+{ "F"; }
+719987296 -> "F"
+{ 763739936 [label ="Squeeze", shape=rectangle]; }
+"F" -> 763739936
+{ "G"; }
+763739936 -> "G"
+{ rank=source; "H"; }
+{ 769872864 [label ="Gather", shape=rectangle]; }
+"H" -> 769872864
+"B" -> 769872864
+{ "I"; }
+769872864 -> "I"
+{ 762717184 [label ="Squeeze", shape=rectangle]; }
+"I" -> 762717184
+{ "J"; }
+762717184 -> "J"
+{ 770270912 [label ="Quantize", shape=rectangle]; }
+"D" -> 770270912
+"G" -> 770270912
+"J" -> 770270912
+{ "K"; }
+770270912 -> "K"
+{ rank=source; "L"; }
+{ 770348512 [label ="RMSNorm", shape=rectangle]; }
+"K" -> 770348512
+"L" -> 770348512
+{ "M"; }
+770348512 -> "M"
+{ rank=source; "N"; }
+{ rank=source; "O"; }
+{ rank=source; "P"; }
+{ 763843760 [label ="QuantizedMatmul", shape=rectangle]; }
+"M" -> 763843760
+"N" -> 763843760
+"O" -> 763843760
+"P" -> 763843760
+{ "Q"; }
+763843760 -> "Q"
+{ 764654128 [label ="Reshape", shape=rectangle]; }
+"Q" -> 764654128
+{ "R"; }
+764654128 -> "R"
+{ 764676144 [label ="Transpose", shape=rectangle]; }
+"R" -> 764676144
+{ "S"; }
+764676144 -> "S"
+{ rank=source; "T"; }
+{ 762859600 [label ="RoPE", shape=rectangle]; }
+"S" -> 762859600
+"T" -> 762859600
+{ "U"; }
+762859600 -> "U"
+{ rank=source; "V"; }
+{ rank=source; "W"; }
+{ rank=source; "X"; }
+{ rank=source; "Y"; }
+{ 763844432 [label ="QuantizedMatmul", shape=rectangle]; }
+"M" -> 763844432
+"W" -> 763844432
+"X" -> 763844432
+"Y" -> 763844432
+{ "Z"; }
+763844432 -> "Z"
+{ 762742560 [label ="Reshape", shape=rectangle]; }
+"Z" -> 762742560
+{ "AA"; }
+762742560 -> "AA"
+{ 770299504 [label ="Transpose", shape=rectangle]; }
+"AA" -> 770299504
+{ "AB"; }
+770299504 -> "AB"
+{ rank=source; "AC"; }
+{ 770291616 [label ="RoPE", shape=rectangle]; }
+"AB" -> 770291616
+"AC" -> 770291616
+{ "AD"; }
+770291616 -> "AD"
+{ 763381760 [label ="SliceUpdate", shape=rectangle]; }
+"V" -> 763381760
+"AD" -> 763381760
+{ "AE"; }
+763381760 -> "AE"
+{ 460968992 [label ="Slice", shape=rectangle]; }
+"AE" -> 460968992
+{ "AF"; }
+460968992 -> "AF"
+{ rank=source; "AG"; }
+{ rank=source; "AH"; }
+{ rank=source; "AI"; }
+{ rank=source; "AJ"; }
+{ 763844624 [label ="QuantizedMatmul", shape=rectangle]; }
+"M" -> 763844624
+"AH" -> 763844624
+"AI" -> 763844624
+"AJ" -> 763844624
+{ "AK"; }
+763844624 -> "AK"
+{ 762749504 [label ="Reshape", shape=rectangle]; }
+"AK" -> 762749504
+{ "AL"; }
+762749504 -> "AL"
+{ 763626736 [label ="Transpose", shape=rectangle]; }
+"AL" -> 763626736
+{ "AM"; }
+763626736 -> "AM"
+{ 618088032 [label ="SliceUpdate", shape=rectangle]; }
+"AG" -> 618088032
+"AM" -> 618088032
+{ "AN"; }
+618088032 -> "AN"
+{ 461295616 [label ="Slice", shape=rectangle]; }
+"AN" -> 461295616
+{ "AO"; }
+461295616 -> "AO"
+{ 770260544 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"U" -> 770260544
+"AF" -> 770260544
+"AO" -> 770260544
+{ "AP"; }
+770260544 -> "AP"
+{ 762687440 [label ="Transpose", shape=rectangle]; }
+"AP" -> 762687440
+{ "AQ"; }
+762687440 -> "AQ"
+{ 762740416 [label ="Reshape", shape=rectangle]; }
+"AQ" -> 762740416
+{ "AR"; }
+762740416 -> "AR"
+{ rank=source; "AS"; }
+{ rank=source; "AT"; }
+{ rank=source; "AU"; }
+{ 763844944 [label ="QuantizedMatmul", shape=rectangle]; }
+"AR" -> 763844944
+"AS" -> 763844944
+"AT" -> 763844944
+"AU" -> 763844944
+{ "AV"; }
+763844944 -> "AV"
+{ 770243648 [label ="Add", shape=rectangle]; }
+"K" -> 770243648
+"AV" -> 770243648
+{ "AW"; }
+770243648 -> "AW"
+{ rank=source; "AX"; }
+{ 762807152 [label ="RMSNorm", shape=rectangle]; }
+"AW" -> 762807152
+"AX" -> 762807152
+{ "AY"; }
+762807152 -> "AY"
+{ rank=source; "AZ"; }
+{ rank=source; "BA"; }
+{ rank=source; "BB"; }
+{ 763845136 [label ="QuantizedMatmul", shape=rectangle]; }
+"AY" -> 763845136
+"AZ" -> 763845136
+"BA" -> 763845136
+"BB" -> 763845136
+{ "BC"; }
+763845136 -> "BC"
+{ rank=source; "BD"; }
+{ rank=source; "BE"; }
+{ rank=source; "BF"; }
+{ 763846320 [label ="QuantizedMatmul", shape=rectangle]; }
+"AY" -> 763846320
+"BD" -> 763846320
+"BE" -> 763846320
+"BF" -> 763846320
+{ "BG"; }
+763846320 -> "BG"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BC" -> 462412064
+"BG" -> 462412064
+{ "BH"; }
+462412064 -> "BH"
+{ rank=source; "BI"; }
+{ rank=source; "BJ"; }
+{ rank=source; "BK"; }
+{ 763846448 [label ="QuantizedMatmul", shape=rectangle]; }
+"BH" -> 763846448
+"BI" -> 763846448
+"BJ" -> 763846448
+"BK" -> 763846448
+{ "BL"; }
+763846448 -> "BL"
+{ 769814560 [label ="Add", shape=rectangle]; }
+"AW" -> 769814560
+"BL" -> 769814560
+{ "BM"; }
+769814560 -> "BM"
+{ rank=source; "BN"; }
+{ 762793824 [label ="RMSNorm", shape=rectangle]; }
+"BM" -> 762793824
+"BN" -> 762793824
+{ "BO"; }
+762793824 -> "BO"
+{ rank=source; "BP"; }
+{ rank=source; "BQ"; }
+{ rank=source; "BR"; }
+{ 763846640 [label ="QuantizedMatmul", shape=rectangle]; }
+"BO" -> 763846640
+"BP" -> 763846640
+"BQ" -> 763846640
+"BR" -> 763846640
+{ "BS"; }
+763846640 -> "BS"
+{ 763145888 [label ="Reshape", shape=rectangle]; }
+"BS" -> 763145888
+{ "BT"; }
+763145888 -> "BT"
+{ 770278736 [label ="Transpose", shape=rectangle]; }
+"BT" -> 770278736
+{ "BU"; }
+770278736 -> "BU"
+{ rank=source; "BV"; }
+{ 770276800 [label ="RoPE", shape=rectangle]; }
+"BU" -> 770276800
+"BV" -> 770276800
+{ "BW"; }
+770276800 -> "BW"
+{ rank=source; "BX"; }
+{ rank=source; "BY"; }
+{ rank=source; "BZ"; }
+{ rank=source; "CA"; }
+{ 763846736 [label ="QuantizedMatmul", shape=rectangle]; }
+"BO" -> 763846736
+"BY" -> 763846736
+"BZ" -> 763846736
+"CA" -> 763846736
+{ "CB"; }
+763846736 -> "CB"
+{ 763134592 [label ="Reshape", shape=rectangle]; }
+"CB" -> 763134592
+{ "CC"; }
+763134592 -> "CC"
+{ 762670240 [label ="Transpose", shape=rectangle]; }
+"CC" -> 762670240
+{ "CD"; }
+762670240 -> "CD"
+{ rank=source; "CE"; }
+{ 769775616 [label ="RoPE", shape=rectangle]; }
+"CD" -> 769775616
+"CE" -> 769775616
+{ "CF"; }
+769775616 -> "CF"
+{ 769824816 [label ="SliceUpdate", shape=rectangle]; }
+"BX" -> 769824816
+"CF" -> 769824816
+{ "CG"; }
+769824816 -> "CG"
+{ 769946544 [label ="Slice", shape=rectangle]; }
+"CG" -> 769946544
+{ "CH"; }
+769946544 -> "CH"
+{ rank=source; "CI"; }
+{ rank=source; "CJ"; }
+{ rank=source; "CK"; }
+{ rank=source; "CL"; }
+{ 763847024 [label ="QuantizedMatmul", shape=rectangle]; }
+"BO" -> 763847024
+"CJ" -> 763847024
+"CK" -> 763847024
+"CL" -> 763847024
+{ "CM"; }
+763847024 -> "CM"
+{ 762984384 [label ="Reshape", shape=rectangle]; }
+"CM" -> 762984384
+{ "CN"; }
+762984384 -> "CN"
+{ 762688240 [label ="Transpose", shape=rectangle]; }
+"CN" -> 762688240
+{ "CO"; }
+762688240 -> "CO"
+{ 769945824 [label ="SliceUpdate", shape=rectangle]; }
+"CI" -> 769945824
+"CO" -> 769945824
+{ "CP"; }
+769945824 -> "CP"
+{ 769947264 [label ="Slice", shape=rectangle]; }
+"CP" -> 769947264
+{ "CQ"; }
+769947264 -> "CQ"
+{ 762775424 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BW" -> 762775424
+"CH" -> 762775424
+"CQ" -> 762775424
+{ "CR"; }
+762775424 -> "CR"
+{ 769707936 [label ="Transpose", shape=rectangle]; }
+"CR" -> 769707936
+{ "CS"; }
+769707936 -> "CS"
+{ 769828112 [label ="Reshape", shape=rectangle]; }
+"CS" -> 769828112
+{ "CT"; }
+769828112 -> "CT"
+{ rank=source; "CU"; }
+{ rank=source; "CV"; }
+{ rank=source; "CW"; }
+{ 763847280 [label ="QuantizedMatmul", shape=rectangle]; }
+"CT" -> 763847280
+"CU" -> 763847280
+"CV" -> 763847280
+"CW" -> 763847280
+{ "CX"; }
+763847280 -> "CX"
+{ 762854352 [label ="Add", shape=rectangle]; }
+"BM" -> 762854352
+"CX" -> 762854352
+{ "CY"; }
+762854352 -> "CY"
+{ rank=source; "CZ"; }
+{ 762726304 [label ="RMSNorm", shape=rectangle]; }
+"CY" -> 762726304
+"CZ" -> 762726304
+{ "DA"; }
+762726304 -> "DA"
+{ rank=source; "DB"; }
+{ rank=source; "DC"; }
+{ rank=source; "DD"; }
+{ 763847344 [label ="QuantizedMatmul", shape=rectangle]; }
+"DA" -> 763847344
+"DB" -> 763847344
+"DC" -> 763847344
+"DD" -> 763847344
+{ "DE"; }
+763847344 -> "DE"
+{ rank=source; "DF"; }
+{ rank=source; "DG"; }
+{ rank=source; "DH"; }
+{ 763846384 [label ="QuantizedMatmul", shape=rectangle]; }
+"DA" -> 763846384
+"DF" -> 763846384
+"DG" -> 763846384
+"DH" -> 763846384
+{ "DI"; }
+763846384 -> "DI"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"DE" -> 462412064
+"DI" -> 462412064
+{ "DJ"; }
+462412064 -> "DJ"
+{ rank=source; "DK"; }
+{ rank=source; "DL"; }
+{ rank=source; "DM"; }
+{ 713510432 [label ="QuantizedMatmul", shape=rectangle]; }
+"DJ" -> 713510432
+"DK" -> 713510432
+"DL" -> 713510432
+"DM" -> 713510432
+{ "DN"; }
+713510432 -> "DN"
+{ 770382416 [label ="Add", shape=rectangle]; }
+"CY" -> 770382416
+"DN" -> 770382416
+{ "DO"; }
+770382416 -> "DO"
+{ rank=source; "DP"; }
+{ 762693728 [label ="RMSNorm", shape=rectangle]; }
+"DO" -> 762693728
+"DP" -> 762693728
+{ "DQ"; }
+762693728 -> "DQ"
+{ rank=source; "DR"; }
+{ rank=source; "DS"; }
+{ rank=source; "DT"; }
+{ 770253312 [label ="QuantizedMatmul", shape=rectangle]; }
+"DQ" -> 770253312
+"DR" -> 770253312
+"DS" -> 770253312
+"DT" -> 770253312
+{ "DU"; }
+770253312 -> "DU"
+{ 763927632 [label ="Reshape", shape=rectangle]; }
+"DU" -> 763927632
+{ "DV"; }
+763927632 -> "DV"
+{ 762647248 [label ="Transpose", shape=rectangle]; }
+"DV" -> 762647248
+{ "DW"; }
+762647248 -> "DW"
+{ rank=source; "DX"; }
+{ 764538976 [label ="RoPE", shape=rectangle]; }
+"DW" -> 764538976
+"DX" -> 764538976
+{ "DY"; }
+764538976 -> "DY"
+{ rank=source; "DZ"; }
+{ rank=source; "EA"; }
+{ rank=source; "EB"; }
+{ rank=source; "EC"; }
+{ 770275984 [label ="QuantizedMatmul", shape=rectangle]; }
+"DQ" -> 770275984
+"EA" -> 770275984
+"EB" -> 770275984
+"EC" -> 770275984
+{ "ED"; }
+770275984 -> "ED"
+{ 770346992 [label ="Reshape", shape=rectangle]; }
+"ED" -> 770346992
+{ "EE"; }
+770346992 -> "EE"
+{ 763644304 [label ="Transpose", shape=rectangle]; }
+"EE" -> 763644304
+{ "EF"; }
+763644304 -> "EF"
+{ rank=source; "EG"; }
+{ 770255760 [label ="RoPE", shape=rectangle]; }
+"EF" -> 770255760
+"EG" -> 770255760
+{ "EH"; }
+770255760 -> "EH"
+{ 769947936 [label ="SliceUpdate", shape=rectangle]; }
+"DZ" -> 769947936
+"EH" -> 769947936
+{ "EI"; }
+769947936 -> "EI"
+{ 769962576 [label ="Slice", shape=rectangle]; }
+"EI" -> 769962576
+{ "EJ"; }
+769962576 -> "EJ"
+{ rank=source; "EK"; }
+{ rank=source; "EL"; }
+{ rank=source; "EM"; }
+{ rank=source; "EN"; }
+{ 770290384 [label ="QuantizedMatmul", shape=rectangle]; }
+"DQ" -> 770290384
+"EL" -> 770290384
+"EM" -> 770290384
+"EN" -> 770290384
+{ "EO"; }
+770290384 -> "EO"
+{ 770362144 [label ="Reshape", shape=rectangle]; }
+"EO" -> 770362144
+{ "EP"; }
+770362144 -> "EP"
+{ 770343760 [label ="Transpose", shape=rectangle]; }
+"EP" -> 770343760
+{ "EQ"; }
+770343760 -> "EQ"
+{ 769961856 [label ="SliceUpdate", shape=rectangle]; }
+"EK" -> 769961856
+"EQ" -> 769961856
+{ "ER"; }
+769961856 -> "ER"
+{ 769963296 [label ="Slice", shape=rectangle]; }
+"ER" -> 769963296
+{ "ES"; }
+769963296 -> "ES"
+{ 762684448 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"DY" -> 762684448
+"EJ" -> 762684448
+"ES" -> 762684448
+{ "ET"; }
+762684448 -> "ET"
+{ 764526752 [label ="Transpose", shape=rectangle]; }
+"ET" -> 764526752
+{ "EU"; }
+764526752 -> "EU"
+{ 719989072 [label ="Reshape", shape=rectangle]; }
+"EU" -> 719989072
+{ "EV"; }
+719989072 -> "EV"
+{ rank=source; "EW"; }
+{ rank=source; "EX"; }
+{ rank=source; "EY"; }
+{ 715148384 [label ="QuantizedMatmul", shape=rectangle]; }
+"EV" -> 715148384
+"EW" -> 715148384
+"EX" -> 715148384
+"EY" -> 715148384
+{ "EZ"; }
+715148384 -> "EZ"
+{ 762746256 [label ="Add", shape=rectangle]; }
+"DO" -> 762746256
+"EZ" -> 762746256
+{ "FA"; }
+762746256 -> "FA"
+{ rank=source; "FB"; }
+{ 769950784 [label ="RMSNorm", shape=rectangle]; }
+"FA" -> 769950784
+"FB" -> 769950784
+{ "FC"; }
+769950784 -> "FC"
+{ rank=source; "FD"; }
+{ rank=source; "FE"; }
+{ rank=source; "FF"; }
+{ 763198144 [label ="QuantizedMatmul", shape=rectangle]; }
+"FC" -> 763198144
+"FD" -> 763198144
+"FE" -> 763198144
+"FF" -> 763198144
+{ "FG"; }
+763198144 -> "FG"
+{ rank=source; "FH"; }
+{ rank=source; "FI"; }
+{ rank=source; "FJ"; }
+{ 449852704 [label ="QuantizedMatmul", shape=rectangle]; }
+"FC" -> 449852704
+"FH" -> 449852704
+"FI" -> 449852704
+"FJ" -> 449852704
+{ "FK"; }
+449852704 -> "FK"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"FG" -> 462412064
+"FK" -> 462412064
+{ "FL"; }
+462412064 -> "FL"
+{ rank=source; "FM"; }
+{ rank=source; "FN"; }
+{ rank=source; "FO"; }
+{ 770301360 [label ="QuantizedMatmul", shape=rectangle]; }
+"FL" -> 770301360
+"FM" -> 770301360
+"FN" -> 770301360
+"FO" -> 770301360
+{ "FP"; }
+770301360 -> "FP"
+{ 762794880 [label ="Add", shape=rectangle]; }
+"FA" -> 762794880
+"FP" -> 762794880
+{ "FQ"; }
+762794880 -> "FQ"
+{ rank=source; "FR"; }
+{ 700648864 [label ="RMSNorm", shape=rectangle]; }
+"FQ" -> 700648864
+"FR" -> 700648864
+{ "FS"; }
+700648864 -> "FS"
+{ rank=source; "FT"; }
+{ rank=source; "FU"; }
+{ rank=source; "FV"; }
+{ 450056944 [label ="QuantizedMatmul", shape=rectangle]; }
+"FS" -> 450056944
+"FT" -> 450056944
+"FU" -> 450056944
+"FV" -> 450056944
+{ "FW"; }
+450056944 -> "FW"
+{ 764577488 [label ="Reshape", shape=rectangle]; }
+"FW" -> 764577488
+{ "FX"; }
+764577488 -> "FX"
+{ 762653984 [label ="Transpose", shape=rectangle]; }
+"FX" -> 762653984
+{ "FY"; }
+762653984 -> "FY"
+{ rank=source; "FZ"; }
+{ 769733888 [label ="RoPE", shape=rectangle]; }
+"FY" -> 769733888
+"FZ" -> 769733888
+{ "GA"; }
+769733888 -> "GA"
+{ rank=source; "GB"; }
+{ rank=source; "GC"; }
+{ rank=source; "GD"; }
+{ rank=source; "GE"; }
+{ 715019104 [label ="QuantizedMatmul", shape=rectangle]; }
+"FS" -> 715019104
+"GC" -> 715019104
+"GD" -> 715019104
+"GE" -> 715019104
+{ "GF"; }
+715019104 -> "GF"
+{ 770354912 [label ="Reshape", shape=rectangle]; }
+"GF" -> 770354912
+{ "GG"; }
+770354912 -> "GG"
+{ 770376272 [label ="Transpose", shape=rectangle]; }
+"GG" -> 770376272
+{ "GH"; }
+770376272 -> "GH"
+{ rank=source; "GI"; }
+{ 764547168 [label ="RoPE", shape=rectangle]; }
+"GH" -> 764547168
+"GI" -> 764547168
+{ "GJ"; }
+764547168 -> "GJ"
+{ 769963968 [label ="SliceUpdate", shape=rectangle]; }
+"GB" -> 769963968
+"GJ" -> 769963968
+{ "GK"; }
+769963968 -> "GK"
+{ 769718688 [label ="Slice", shape=rectangle]; }
+"GK" -> 769718688
+{ "GL"; }
+769718688 -> "GL"
+{ rank=source; "GM"; }
+{ rank=source; "GN"; }
+{ rank=source; "GO"; }
+{ rank=source; "GP"; }
+{ 463379056 [label ="QuantizedMatmul", shape=rectangle]; }
+"FS" -> 463379056
+"GN" -> 463379056
+"GO" -> 463379056
+"GP" -> 463379056
+{ "GQ"; }
+463379056 -> "GQ"
+{ 462447648 [label ="Reshape", shape=rectangle]; }
+"GQ" -> 462447648
+{ "GR"; }
+462447648 -> "GR"
+{ 762637728 [label ="Transpose", shape=rectangle]; }
+"GR" -> 762637728
+{ "GS"; }
+762637728 -> "GS"
+{ 769717968 [label ="SliceUpdate", shape=rectangle]; }
+"GM" -> 769717968
+"GS" -> 769717968
+{ "GT"; }
+769717968 -> "GT"
+{ 770247808 [label ="Slice", shape=rectangle]; }
+"GT" -> 770247808
+{ "GU"; }
+770247808 -> "GU"
+{ 700673760 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"GA" -> 700673760
+"GL" -> 700673760
+"GU" -> 700673760
+{ "GV"; }
+700673760 -> "GV"
+{ 762702752 [label ="Transpose", shape=rectangle]; }
+"GV" -> 762702752
+{ "GW"; }
+762702752 -> "GW"
+{ 763698912 [label ="Reshape", shape=rectangle]; }
+"GW" -> 763698912
+{ "GX"; }
+763698912 -> "GX"
+{ rank=source; "GY"; }
+{ rank=source; "GZ"; }
+{ rank=source; "HA"; }
+{ 715081760 [label ="QuantizedMatmul", shape=rectangle]; }
+"GX" -> 715081760
+"GY" -> 715081760
+"GZ" -> 715081760
+"HA" -> 715081760
+{ "HB"; }
+715081760 -> "HB"
+{ 763630128 [label ="Add", shape=rectangle]; }
+"FQ" -> 763630128
+"HB" -> 763630128
+{ "HC"; }
+763630128 -> "HC"
+{ rank=source; "HD"; }
+{ 770335488 [label ="RMSNorm", shape=rectangle]; }
+"HC" -> 770335488
+"HD" -> 770335488
+{ "HE"; }
+770335488 -> "HE"
+{ rank=source; "HF"; }
+{ rank=source; "HG"; }
+{ rank=source; "HH"; }
+{ 449942512 [label ="QuantizedMatmul", shape=rectangle]; }
+"HE" -> 449942512
+"HF" -> 449942512
+"HG" -> 449942512
+"HH" -> 449942512
+{ "HI"; }
+449942512 -> "HI"
+{ rank=source; "HJ"; }
+{ rank=source; "HK"; }
+{ rank=source; "HL"; }
+{ 763162320 [label ="QuantizedMatmul", shape=rectangle]; }
+"HE" -> 763162320
+"HJ" -> 763162320
+"HK" -> 763162320
+"HL" -> 763162320
+{ "HM"; }
+763162320 -> "HM"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"HI" -> 462412064
+"HM" -> 462412064
+{ "HN"; }
+462412064 -> "HN"
+{ rank=source; "HO"; }
+{ rank=source; "HP"; }
+{ rank=source; "HQ"; }
+{ 770320112 [label ="QuantizedMatmul", shape=rectangle]; }
+"HN" -> 770320112
+"HO" -> 770320112
+"HP" -> 770320112
+"HQ" -> 770320112
+{ "HR"; }
+770320112 -> "HR"
+{ 461810496 [label ="Add", shape=rectangle]; }
+"HC" -> 461810496
+"HR" -> 461810496
+{ "HS"; }
+461810496 -> "HS"
+{ rank=source; "HT"; }
+{ 770313376 [label ="RMSNorm", shape=rectangle]; }
+"HS" -> 770313376
+"HT" -> 770313376
+{ "HU"; }
+770313376 -> "HU"
+{ rank=source; "HV"; }
+{ rank=source; "HW"; }
+{ rank=source; "HX"; }
+{ 713491856 [label ="QuantizedMatmul", shape=rectangle]; }
+"HU" -> 713491856
+"HV" -> 713491856
+"HW" -> 713491856
+"HX" -> 713491856
+{ "HY"; }
+713491856 -> "HY"
+{ 763846512 [label ="Reshape", shape=rectangle]; }
+"HY" -> 763846512
+{ "HZ"; }
+763846512 -> "HZ"
+{ 770290928 [label ="Transpose", shape=rectangle]; }
+"HZ" -> 770290928
+{ "IA"; }
+770290928 -> "IA"
+{ rank=source; "IB"; }
+{ 762693936 [label ="RoPE", shape=rectangle]; }
+"IA" -> 762693936
+"IB" -> 762693936
+{ "IC"; }
+762693936 -> "IC"
+{ rank=source; "ID"; }
+{ rank=source; "IE"; }
+{ rank=source; "IF"; }
+{ rank=source; "IG"; }
+{ 762917968 [label ="QuantizedMatmul", shape=rectangle]; }
+"HU" -> 762917968
+"IE" -> 762917968
+"IF" -> 762917968
+"IG" -> 762917968
+{ "IH"; }
+762917968 -> "IH"
+{ 763515392 [label ="Reshape", shape=rectangle]; }
+"IH" -> 763515392
+{ "II"; }
+763515392 -> "II"
+{ 762748992 [label ="Transpose", shape=rectangle]; }
+"II" -> 762748992
+{ "IJ"; }
+762748992 -> "IJ"
+{ rank=source; "IK"; }
+{ 770294960 [label ="RoPE", shape=rectangle]; }
+"IJ" -> 770294960
+"IK" -> 770294960
+{ "IL"; }
+770294960 -> "IL"
+{ 700720816 [label ="SliceUpdate", shape=rectangle]; }
+"ID" -> 700720816
+"IL" -> 700720816
+{ "IM"; }
+700720816 -> "IM"
+{ 763604160 [label ="Slice", shape=rectangle]; }
+"IM" -> 763604160
+{ "IN"; }
+763604160 -> "IN"
+{ rank=source; "IO"; }
+{ rank=source; "IP"; }
+{ rank=source; "IQ"; }
+{ rank=source; "IR"; }
+{ 770333872 [label ="QuantizedMatmul", shape=rectangle]; }
+"HU" -> 770333872
+"IP" -> 770333872
+"IQ" -> 770333872
+"IR" -> 770333872
+{ "IS"; }
+770333872 -> "IS"
+{ 762639840 [label ="Reshape", shape=rectangle]; }
+"IS" -> 762639840
+{ "IT"; }
+762639840 -> "IT"
+{ 762784512 [label ="Transpose", shape=rectangle]; }
+"IT" -> 762784512
+{ "IU"; }
+762784512 -> "IU"
+{ 764621072 [label ="SliceUpdate", shape=rectangle]; }
+"IO" -> 764621072
+"IU" -> 764621072
+{ "IV"; }
+764621072 -> "IV"
+{ 764623424 [label ="Slice", shape=rectangle]; }
+"IV" -> 764623424
+{ "IW"; }
+764623424 -> "IW"
+{ 770298288 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"IC" -> 770298288
+"IN" -> 770298288
+"IW" -> 770298288
+{ "IX"; }
+770298288 -> "IX"
+{ 762798336 [label ="Transpose", shape=rectangle]; }
+"IX" -> 762798336
+{ "IY"; }
+762798336 -> "IY"
+{ 769945696 [label ="Reshape", shape=rectangle]; }
+"IY" -> 769945696
+{ "IZ"; }
+769945696 -> "IZ"
+{ rank=source; "JA"; }
+{ rank=source; "JB"; }
+{ rank=source; "JC"; }
+{ 762744864 [label ="QuantizedMatmul", shape=rectangle]; }
+"IZ" -> 762744864
+"JA" -> 762744864
+"JB" -> 762744864
+"JC" -> 762744864
+{ "JD"; }
+762744864 -> "JD"
+{ 769718640 [label ="Add", shape=rectangle]; }
+"HS" -> 769718640
+"JD" -> 769718640
+{ "JE"; }
+769718640 -> "JE"
+{ rank=source; "JF"; }
+{ 764754304 [label ="RMSNorm", shape=rectangle]; }
+"JE" -> 764754304
+"JF" -> 764754304
+{ "JG"; }
+764754304 -> "JG"
+{ rank=source; "JH"; }
+{ rank=source; "JI"; }
+{ rank=source; "JJ"; }
+{ 770313680 [label ="QuantizedMatmul", shape=rectangle]; }
+"JG" -> 770313680
+"JH" -> 770313680
+"JI" -> 770313680
+"JJ" -> 770313680
+{ "JK"; }
+770313680 -> "JK"
+{ rank=source; "JL"; }
+{ rank=source; "JM"; }
+{ rank=source; "JN"; }
+{ 770330736 [label ="QuantizedMatmul", shape=rectangle]; }
+"JG" -> 770330736
+"JL" -> 770330736
+"JM" -> 770330736
+"JN" -> 770330736
+{ "JO"; }
+770330736 -> "JO"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"JK" -> 462412064
+"JO" -> 462412064
+{ "JP"; }
+462412064 -> "JP"
+{ rank=source; "JQ"; }
+{ rank=source; "JR"; }
+{ rank=source; "JS"; }
+{ 763244784 [label ="QuantizedMatmul", shape=rectangle]; }
+"JP" -> 763244784
+"JQ" -> 763244784
+"JR" -> 763244784
+"JS" -> 763244784
+{ "JT"; }
+763244784 -> "JT"
+{ 762812048 [label ="Add", shape=rectangle]; }
+"JE" -> 762812048
+"JT" -> 762812048
+{ "JU"; }
+762812048 -> "JU"
+{ rank=source; "JV"; }
+{ 763847088 [label ="RMSNorm", shape=rectangle]; }
+"JU" -> 763847088
+"JV" -> 763847088
+{ "JW"; }
+763847088 -> "JW"
+{ rank=source; "JX"; }
+{ rank=source; "JY"; }
+{ rank=source; "JZ"; }
+{ 770313808 [label ="QuantizedMatmul", shape=rectangle]; }
+"JW" -> 770313808
+"JX" -> 770313808
+"JY" -> 770313808
+"JZ" -> 770313808
+{ "KA"; }
+770313808 -> "KA"
+{ 763925808 [label ="Reshape", shape=rectangle]; }
+"KA" -> 763925808
+{ "KB"; }
+763925808 -> "KB"
+{ 770272048 [label ="Transpose", shape=rectangle]; }
+"KB" -> 770272048
+{ "KC"; }
+770272048 -> "KC"
+{ rank=source; "KD"; }
+{ 719861968 [label ="RoPE", shape=rectangle]; }
+"KC" -> 719861968
+"KD" -> 719861968
+{ "KE"; }
+719861968 -> "KE"
+{ rank=source; "KF"; }
+{ rank=source; "KG"; }
+{ rank=source; "KH"; }
+{ rank=source; "KI"; }
+{ 770338000 [label ="QuantizedMatmul", shape=rectangle]; }
+"JW" -> 770338000
+"KG" -> 770338000
+"KH" -> 770338000
+"KI" -> 770338000
+{ "KJ"; }
+770338000 -> "KJ"
+{ 770254976 [label ="Reshape", shape=rectangle]; }
+"KJ" -> 770254976
+{ "KK"; }
+770254976 -> "KK"
+{ 762788576 [label ="Transpose", shape=rectangle]; }
+"KK" -> 762788576
+{ "KL"; }
+762788576 -> "KL"
+{ rank=source; "KM"; }
+{ 460765904 [label ="RoPE", shape=rectangle]; }
+"KL" -> 460765904
+"KM" -> 460765904
+{ "KN"; }
+460765904 -> "KN"
+{ 764761136 [label ="SliceUpdate", shape=rectangle]; }
+"KF" -> 764761136
+"KN" -> 764761136
+{ "KO"; }
+764761136 -> "KO"
+{ 764769648 [label ="Slice", shape=rectangle]; }
+"KO" -> 764769648
+{ "KP"; }
+764769648 -> "KP"
+{ rank=source; "KQ"; }
+{ rank=source; "KR"; }
+{ rank=source; "KS"; }
+{ rank=source; "KT"; }
+{ 450066192 [label ="QuantizedMatmul", shape=rectangle]; }
+"JW" -> 450066192
+"KR" -> 450066192
+"KS" -> 450066192
+"KT" -> 450066192
+{ "KU"; }
+450066192 -> "KU"
+{ 763925616 [label ="Reshape", shape=rectangle]; }
+"KU" -> 763925616
+{ "KV"; }
+763925616 -> "KV"
+{ 762719008 [label ="Transpose", shape=rectangle]; }
+"KV" -> 762719008
+{ "KW"; }
+762719008 -> "KW"
+{ 763535424 [label ="SliceUpdate", shape=rectangle]; }
+"KQ" -> 763535424
+"KW" -> 763535424
+{ "KX"; }
+763535424 -> "KX"
+{ 763514192 [label ="Slice", shape=rectangle]; }
+"KX" -> 763514192
+{ "KY"; }
+763514192 -> "KY"
+{ 762645296 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"KE" -> 762645296
+"KP" -> 762645296
+"KY" -> 762645296
+{ "KZ"; }
+762645296 -> "KZ"
+{ 763685392 [label ="Transpose", shape=rectangle]; }
+"KZ" -> 763685392
+{ "LA"; }
+763685392 -> "LA"
+{ 764754464 [label ="Reshape", shape=rectangle]; }
+"LA" -> 764754464
+{ "LB"; }
+764754464 -> "LB"
+{ rank=source; "LC"; }
+{ rank=source; "LD"; }
+{ rank=source; "LE"; }
+{ 762636592 [label ="QuantizedMatmul", shape=rectangle]; }
+"LB" -> 762636592
+"LC" -> 762636592
+"LD" -> 762636592
+"LE" -> 762636592
+{ "LF"; }
+762636592 -> "LF"
+{ 764547120 [label ="Add", shape=rectangle]; }
+"JU" -> 764547120
+"LF" -> 764547120
+{ "LG"; }
+764547120 -> "LG"
+{ rank=source; "LH"; }
+{ 764267504 [label ="RMSNorm", shape=rectangle]; }
+"LG" -> 764267504
+"LH" -> 764267504
+{ "LI"; }
+764267504 -> "LI"
+{ rank=source; "LJ"; }
+{ rank=source; "LK"; }
+{ rank=source; "LL"; }
+{ 763227104 [label ="QuantizedMatmul", shape=rectangle]; }
+"LI" -> 763227104
+"LJ" -> 763227104
+"LK" -> 763227104
+"LL" -> 763227104
+{ "LM"; }
+763227104 -> "LM"
+{ rank=source; "LN"; }
+{ rank=source; "LO"; }
+{ rank=source; "LP"; }
+{ 770373520 [label ="QuantizedMatmul", shape=rectangle]; }
+"LI" -> 770373520
+"LN" -> 770373520
+"LO" -> 770373520
+"LP" -> 770373520
+{ "LQ"; }
+770373520 -> "LQ"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"LM" -> 462412064
+"LQ" -> 462412064
+{ "LR"; }
+462412064 -> "LR"
+{ rank=source; "LS"; }
+{ rank=source; "LT"; }
+{ rank=source; "LU"; }
+{ 449937456 [label ="QuantizedMatmul", shape=rectangle]; }
+"LR" -> 449937456
+"LS" -> 449937456
+"LT" -> 449937456
+"LU" -> 449937456
+{ "LV"; }
+449937456 -> "LV"
+{ 770236832 [label ="Add", shape=rectangle]; }
+"LG" -> 770236832
+"LV" -> 770236832
+{ "LW"; }
+770236832 -> "LW"
+{ rank=source; "LX"; }
+{ 770259408 [label ="RMSNorm", shape=rectangle]; }
+"LW" -> 770259408
+"LX" -> 770259408
+{ "LY"; }
+770259408 -> "LY"
+{ rank=source; "LZ"; }
+{ rank=source; "MA"; }
+{ rank=source; "MB"; }
+{ 762699536 [label ="QuantizedMatmul", shape=rectangle]; }
+"LY" -> 762699536
+"LZ" -> 762699536
+"MA" -> 762699536
+"MB" -> 762699536
+{ "MC"; }
+762699536 -> "MC"
+{ 700644752 [label ="Reshape", shape=rectangle]; }
+"MC" -> 700644752
+{ "MD"; }
+700644752 -> "MD"
+{ 762738128 [label ="Transpose", shape=rectangle]; }
+"MD" -> 762738128
+{ "ME"; }
+762738128 -> "ME"
+{ rank=source; "MF"; }
+{ 469388864 [label ="RoPE", shape=rectangle]; }
+"ME" -> 469388864
+"MF" -> 469388864
+{ "MG"; }
+469388864 -> "MG"
+{ rank=source; "MH"; }
+{ rank=source; "MI"; }
+{ rank=source; "MJ"; }
+{ rank=source; "MK"; }
+{ 763488432 [label ="QuantizedMatmul", shape=rectangle]; }
+"LY" -> 763488432
+"MI" -> 763488432
+"MJ" -> 763488432
+"MK" -> 763488432
+{ "ML"; }
+763488432 -> "ML"
+{ 762689440 [label ="Reshape", shape=rectangle]; }
+"ML" -> 762689440
+{ "MM"; }
+762689440 -> "MM"
+{ 763624560 [label ="Transpose", shape=rectangle]; }
+"MM" -> 763624560
+{ "MN"; }
+763624560 -> "MN"
+{ rank=source; "MO"; }
+{ 719652576 [label ="RoPE", shape=rectangle]; }
+"MN" -> 719652576
+"MO" -> 719652576
+{ "MP"; }
+719652576 -> "MP"
+{ 763680752 [label ="SliceUpdate", shape=rectangle]; }
+"MH" -> 763680752
+"MP" -> 763680752
+{ "MQ"; }
+763680752 -> "MQ"
+{ 764560832 [label ="Slice", shape=rectangle]; }
+"MQ" -> 764560832
+{ "MR"; }
+764560832 -> "MR"
+{ rank=source; "MS"; }
+{ rank=source; "MT"; }
+{ rank=source; "MU"; }
+{ rank=source; "MV"; }
+{ 762690096 [label ="QuantizedMatmul", shape=rectangle]; }
+"LY" -> 762690096
+"MT" -> 762690096
+"MU" -> 762690096
+"MV" -> 762690096
+{ "MW"; }
+762690096 -> "MW"
+{ 763125168 [label ="Reshape", shape=rectangle]; }
+"MW" -> 763125168
+{ "MX"; }
+763125168 -> "MX"
+{ 764506336 [label ="Transpose", shape=rectangle]; }
+"MX" -> 764506336
+{ "MY"; }
+764506336 -> "MY"
+{ 762633216 [label ="SliceUpdate", shape=rectangle]; }
+"MS" -> 762633216
+"MY" -> 762633216
+{ "MZ"; }
+762633216 -> "MZ"
+{ 763701776 [label ="Slice", shape=rectangle]; }
+"MZ" -> 763701776
+{ "NA"; }
+763701776 -> "NA"
+{ 460766016 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"MG" -> 460766016
+"MR" -> 460766016
+"NA" -> 460766016
+{ "NB"; }
+460766016 -> "NB"
+{ 770304560 [label ="Transpose", shape=rectangle]; }
+"NB" -> 770304560
+{ "NC"; }
+770304560 -> "NC"
+{ 764266928 [label ="Reshape", shape=rectangle]; }
+"NC" -> 764266928
+{ "ND"; }
+764266928 -> "ND"
+{ rank=source; "NE"; }
+{ rank=source; "NF"; }
+{ rank=source; "NG"; }
+{ 763124336 [label ="QuantizedMatmul", shape=rectangle]; }
+"ND" -> 763124336
+"NE" -> 763124336
+"NF" -> 763124336
+"NG" -> 763124336
+{ "NH"; }
+763124336 -> "NH"
+{ 764500960 [label ="Add", shape=rectangle]; }
+"LW" -> 764500960
+"NH" -> 764500960
+{ "NI"; }
+764500960 -> "NI"
+{ rank=source; "NJ"; }
+{ 770335760 [label ="RMSNorm", shape=rectangle]; }
+"NI" -> 770335760
+"NJ" -> 770335760
+{ "NK"; }
+770335760 -> "NK"
+{ rank=source; "NL"; }
+{ rank=source; "NM"; }
+{ rank=source; "NN"; }
+{ 463121632 [label ="QuantizedMatmul", shape=rectangle]; }
+"NK" -> 463121632
+"NL" -> 463121632
+"NM" -> 463121632
+"NN" -> 463121632
+{ "NO"; }
+463121632 -> "NO"
+{ rank=source; "NP"; }
+{ rank=source; "NQ"; }
+{ rank=source; "NR"; }
+{ 770323136 [label ="QuantizedMatmul", shape=rectangle]; }
+"NK" -> 770323136
+"NP" -> 770323136
+"NQ" -> 770323136
+"NR" -> 770323136
+{ "NS"; }
+770323136 -> "NS"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"NO" -> 462412064
+"NS" -> 462412064
+{ "NT"; }
+462412064 -> "NT"
+{ rank=source; "NU"; }
+{ rank=source; "NV"; }
+{ rank=source; "NW"; }
+{ 770364352 [label ="QuantizedMatmul", shape=rectangle]; }
+"NT" -> 770364352
+"NU" -> 770364352
+"NV" -> 770364352
+"NW" -> 770364352
+{ "NX"; }
+770364352 -> "NX"
+{ 763697936 [label ="Add", shape=rectangle]; }
+"NI" -> 763697936
+"NX" -> 763697936
+{ "NY"; }
+763697936 -> "NY"
+{ rank=source; "NZ"; }
+{ 769951056 [label ="RMSNorm", shape=rectangle]; }
+"NY" -> 769951056
+"NZ" -> 769951056
+{ "OA"; }
+769951056 -> "OA"
+{ rank=source; "OB"; }
+{ rank=source; "OC"; }
+{ rank=source; "OD"; }
+{ 763509776 [label ="QuantizedMatmul", shape=rectangle]; }
+"OA" -> 763509776
+"OB" -> 763509776
+"OC" -> 763509776
+"OD" -> 763509776
+{ "OE"; }
+763509776 -> "OE"
+{ 762832656 [label ="Reshape", shape=rectangle]; }
+"OE" -> 762832656
+{ "OF"; }
+762832656 -> "OF"
+{ 762770288 [label ="Transpose", shape=rectangle]; }
+"OF" -> 762770288
+{ "OG"; }
+762770288 -> "OG"
+{ rank=source; "OH"; }
+{ 764573664 [label ="RoPE", shape=rectangle]; }
+"OG" -> 764573664
+"OH" -> 764573664
+{ "OI"; }
+764573664 -> "OI"
+{ rank=source; "OJ"; }
+{ rank=source; "OK"; }
+{ rank=source; "OL"; }
+{ rank=source; "OM"; }
+{ 763164016 [label ="QuantizedMatmul", shape=rectangle]; }
+"OA" -> 763164016
+"OK" -> 763164016
+"OL" -> 763164016
+"OM" -> 763164016
+{ "ON"; }
+763164016 -> "ON"
+{ 764265232 [label ="Reshape", shape=rectangle]; }
+"ON" -> 764265232
+{ "OO"; }
+764265232 -> "OO"
+{ 764817840 [label ="Transpose", shape=rectangle]; }
+"OO" -> 764817840
+{ "OP"; }
+764817840 -> "OP"
+{ rank=source; "OQ"; }
+{ 763679168 [label ="RoPE", shape=rectangle]; }
+"OP" -> 763679168
+"OQ" -> 763679168
+{ "OR"; }
+763679168 -> "OR"
+{ 769720080 [label ="SliceUpdate", shape=rectangle]; }
+"OJ" -> 769720080
+"OR" -> 769720080
+{ "OS"; }
+769720080 -> "OS"
+{ 770252320 [label ="Slice", shape=rectangle]; }
+"OS" -> 770252320
+{ "OT"; }
+770252320 -> "OT"
+{ rank=source; "OU"; }
+{ rank=source; "OV"; }
+{ rank=source; "OW"; }
+{ rank=source; "OX"; }
+{ 763701648 [label ="QuantizedMatmul", shape=rectangle]; }
+"OA" -> 763701648
+"OV" -> 763701648
+"OW" -> 763701648
+"OX" -> 763701648
+{ "OY"; }
+763701648 -> "OY"
+{ 763844208 [label ="Reshape", shape=rectangle]; }
+"OY" -> 763844208
+{ "OZ"; }
+763844208 -> "OZ"
+{ 762772128 [label ="Transpose", shape=rectangle]; }
+"OZ" -> 762772128
+{ "PA"; }
+762772128 -> "PA"
+{ 769713648 [label ="SliceUpdate", shape=rectangle]; }
+"OU" -> 769713648
+"PA" -> 769713648
+{ "PB"; }
+769713648 -> "PB"
+{ 762680448 [label ="Slice", shape=rectangle]; }
+"PB" -> 762680448
+{ "PC"; }
+762680448 -> "PC"
+{ 764514336 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"OI" -> 764514336
+"OT" -> 764514336
+"PC" -> 764514336
+{ "PD"; }
+764514336 -> "PD"
+{ 762641792 [label ="Transpose", shape=rectangle]; }
+"PD" -> 762641792
+{ "PE"; }
+762641792 -> "PE"
+{ 763845008 [label ="Reshape", shape=rectangle]; }
+"PE" -> 763845008
+{ "PF"; }
+763845008 -> "PF"
+{ rank=source; "PG"; }
+{ rank=source; "PH"; }
+{ rank=source; "PI"; }
+{ 763648192 [label ="QuantizedMatmul", shape=rectangle]; }
+"PF" -> 763648192
+"PG" -> 763648192
+"PH" -> 763648192
+"PI" -> 763648192
+{ "PJ"; }
+763648192 -> "PJ"
+{ 762683744 [label ="Add", shape=rectangle]; }
+"NY" -> 762683744
+"PJ" -> 762683744
+{ "PK"; }
+762683744 -> "PK"
+{ rank=source; "PL"; }
+{ 769802672 [label ="RMSNorm", shape=rectangle]; }
+"PK" -> 769802672
+"PL" -> 769802672
+{ "PM"; }
+769802672 -> "PM"
+{ rank=source; "PN"; }
+{ rank=source; "PO"; }
+{ rank=source; "PP"; }
+{ 764761024 [label ="QuantizedMatmul", shape=rectangle]; }
+"PM" -> 764761024
+"PN" -> 764761024
+"PO" -> 764761024
+"PP" -> 764761024
+{ "PQ"; }
+764761024 -> "PQ"
+{ rank=source; "PR"; }
+{ rank=source; "PS"; }
+{ rank=source; "PT"; }
+{ 764818800 [label ="QuantizedMatmul", shape=rectangle]; }
+"PM" -> 764818800
+"PR" -> 764818800
+"PS" -> 764818800
+"PT" -> 764818800
+{ "PU"; }
+764818800 -> "PU"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"PQ" -> 462412064
+"PU" -> 462412064
+{ "PV"; }
+462412064 -> "PV"
+{ rank=source; "PW"; }
+{ rank=source; "PX"; }
+{ rank=source; "PY"; }
+{ 763663040 [label ="QuantizedMatmul", shape=rectangle]; }
+"PV" -> 763663040
+"PW" -> 763663040
+"PX" -> 763663040
+"PY" -> 763663040
+{ "PZ"; }
+763663040 -> "PZ"
+{ 770266816 [label ="Add", shape=rectangle]; }
+"PK" -> 770266816
+"PZ" -> 770266816
+{ "QA"; }
+770266816 -> "QA"
+{ rank=source; "QB"; }
+{ 762807424 [label ="RMSNorm", shape=rectangle]; }
+"QA" -> 762807424
+"QB" -> 762807424
+{ "QC"; }
+762807424 -> "QC"
+{ rank=source; "QD"; }
+{ rank=source; "QE"; }
+{ rank=source; "QF"; }
+{ 762677840 [label ="QuantizedMatmul", shape=rectangle]; }
+"QC" -> 762677840
+"QD" -> 762677840
+"QE" -> 762677840
+"QF" -> 762677840
+{ "QG"; }
+762677840 -> "QG"
+{ 763844496 [label ="Reshape", shape=rectangle]; }
+"QG" -> 763844496
+{ "QH"; }
+763844496 -> "QH"
+{ 770369584 [label ="Transpose", shape=rectangle]; }
+"QH" -> 770369584
+{ "QI"; }
+770369584 -> "QI"
+{ rank=source; "QJ"; }
+{ 769735936 [label ="RoPE", shape=rectangle]; }
+"QI" -> 769735936
+"QJ" -> 769735936
+{ "QK"; }
+769735936 -> "QK"
+{ rank=source; "QL"; }
+{ rank=source; "QM"; }
+{ rank=source; "QN"; }
+{ rank=source; "QO"; }
+{ 762813648 [label ="QuantizedMatmul", shape=rectangle]; }
+"QC" -> 762813648
+"QM" -> 762813648
+"QN" -> 762813648
+"QO" -> 762813648
+{ "QP"; }
+762813648 -> "QP"
+{ 762656048 [label ="Reshape", shape=rectangle]; }
+"QP" -> 762656048
+{ "QQ"; }
+762656048 -> "QQ"
+{ 762777264 [label ="Transpose", shape=rectangle]; }
+"QQ" -> 762777264
+{ "QR"; }
+762777264 -> "QR"
+{ rank=source; "QS"; }
+{ 764638960 [label ="RoPE", shape=rectangle]; }
+"QR" -> 764638960
+"QS" -> 764638960
+{ "QT"; }
+764638960 -> "QT"
+{ 762664192 [label ="SliceUpdate", shape=rectangle]; }
+"QL" -> 762664192
+"QT" -> 762664192
+{ "QU"; }
+762664192 -> "QU"
+{ 763386864 [label ="Slice", shape=rectangle]; }
+"QU" -> 763386864
+{ "QV"; }
+763386864 -> "QV"
+{ rank=source; "QW"; }
+{ rank=source; "QX"; }
+{ rank=source; "QY"; }
+{ rank=source; "QZ"; }
+{ 764532912 [label ="QuantizedMatmul", shape=rectangle]; }
+"QC" -> 764532912
+"QX" -> 764532912
+"QY" -> 764532912
+"QZ" -> 764532912
+{ "RA"; }
+764532912 -> "RA"
+{ 763524400 [label ="Reshape", shape=rectangle]; }
+"RA" -> 763524400
+{ "RB"; }
+763524400 -> "RB"
+{ 763570368 [label ="Transpose", shape=rectangle]; }
+"RB" -> 763570368
+{ "RC"; }
+763570368 -> "RC"
+{ 764588720 [label ="SliceUpdate", shape=rectangle]; }
+"QW" -> 764588720
+"RC" -> 764588720
+{ "RD"; }
+764588720 -> "RD"
+{ 764617664 [label ="Slice", shape=rectangle]; }
+"RD" -> 764617664
+{ "RE"; }
+764617664 -> "RE"
+{ 460823776 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"QK" -> 460823776
+"QV" -> 460823776
+"RE" -> 460823776
+{ "RF"; }
+460823776 -> "RF"
+{ 763613328 [label ="Transpose", shape=rectangle]; }
+"RF" -> 763613328
+{ "RG"; }
+763613328 -> "RG"
+{ 764583696 [label ="Reshape", shape=rectangle]; }
+"RG" -> 764583696
+{ "RH"; }
+764583696 -> "RH"
+{ rank=source; "RI"; }
+{ rank=source; "RJ"; }
+{ rank=source; "RK"; }
+{ 449045248 [label ="QuantizedMatmul", shape=rectangle]; }
+"RH" -> 449045248
+"RI" -> 449045248
+"RJ" -> 449045248
+"RK" -> 449045248
+{ "RL"; }
+449045248 -> "RL"
+{ 764788688 [label ="Add", shape=rectangle]; }
+"QA" -> 764788688
+"RL" -> 764788688
+{ "RM"; }
+764788688 -> "RM"
+{ rank=source; "RN"; }
+{ 770301088 [label ="RMSNorm", shape=rectangle]; }
+"RM" -> 770301088
+"RN" -> 770301088
+{ "RO"; }
+770301088 -> "RO"
+{ rank=source; "RP"; }
+{ rank=source; "RQ"; }
+{ rank=source; "RR"; }
+{ 450702416 [label ="QuantizedMatmul", shape=rectangle]; }
+"RO" -> 450702416
+"RP" -> 450702416
+"RQ" -> 450702416
+"RR" -> 450702416
+{ "RS"; }
+450702416 -> "RS"
+{ rank=source; "RT"; }
+{ rank=source; "RU"; }
+{ rank=source; "RV"; }
+{ 762673584 [label ="QuantizedMatmul", shape=rectangle]; }
+"RO" -> 762673584
+"RT" -> 762673584
+"RU" -> 762673584
+"RV" -> 762673584
+{ "RW"; }
+762673584 -> "RW"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"RS" -> 462412064
+"RW" -> 462412064
+{ "RX"; }
+462412064 -> "RX"
+{ rank=source; "RY"; }
+{ rank=source; "RZ"; }
+{ rank=source; "SA"; }
+{ 714500288 [label ="QuantizedMatmul", shape=rectangle]; }
+"RX" -> 714500288
+"RY" -> 714500288
+"RZ" -> 714500288
+"SA" -> 714500288
+{ "SB"; }
+714500288 -> "SB"
+{ 762983808 [label ="Add", shape=rectangle]; }
+"RM" -> 762983808
+"SB" -> 762983808
+{ "SC"; }
+762983808 -> "SC"
+{ rank=source; "SD"; }
+{ 769721216 [label ="RMSNorm", shape=rectangle]; }
+"SC" -> 769721216
+"SD" -> 769721216
+{ "SE"; }
+769721216 -> "SE"
+{ rank=source; "SF"; }
+{ rank=source; "SG"; }
+{ rank=source; "SH"; }
+{ 769819360 [label ="QuantizedMatmul", shape=rectangle]; }
+"SE" -> 769819360
+"SF" -> 769819360
+"SG" -> 769819360
+"SH" -> 769819360
+{ "SI"; }
+769819360 -> "SI"
+{ 763689632 [label ="Reshape", shape=rectangle]; }
+"SI" -> 763689632
+{ "SJ"; }
+763689632 -> "SJ"
+{ 762955104 [label ="Transpose", shape=rectangle]; }
+"SJ" -> 762955104
+{ "SK"; }
+762955104 -> "SK"
+{ rank=source; "SL"; }
+{ 764825520 [label ="RoPE", shape=rectangle]; }
+"SK" -> 764825520
+"SL" -> 764825520
+{ "SM"; }
+764825520 -> "SM"
+{ rank=source; "SN"; }
+{ rank=source; "SO"; }
+{ rank=source; "SP"; }
+{ rank=source; "SQ"; }
+{ 770281872 [label ="QuantizedMatmul", shape=rectangle]; }
+"SE" -> 770281872
+"SO" -> 770281872
+"SP" -> 770281872
+"SQ" -> 770281872
+{ "SR"; }
+770281872 -> "SR"
+{ 763528224 [label ="Reshape", shape=rectangle]; }
+"SR" -> 763528224
+{ "SS"; }
+763528224 -> "SS"
+{ 764613712 [label ="Transpose", shape=rectangle]; }
+"SS" -> 764613712
+{ "ST"; }
+764613712 -> "ST"
+{ rank=source; "SU"; }
+{ 763264288 [label ="RoPE", shape=rectangle]; }
+"ST" -> 763264288
+"SU" -> 763264288
+{ "SV"; }
+763264288 -> "SV"
+{ 764618384 [label ="SliceUpdate", shape=rectangle]; }
+"SN" -> 764618384
+"SV" -> 764618384
+{ "SW"; }
+764618384 -> "SW"
+{ 764607584 [label ="Slice", shape=rectangle]; }
+"SW" -> 764607584
+{ "SX"; }
+764607584 -> "SX"
+{ rank=source; "SY"; }
+{ rank=source; "SZ"; }
+{ rank=source; "TA"; }
+{ rank=source; "TB"; }
+{ 450075440 [label ="QuantizedMatmul", shape=rectangle]; }
+"SE" -> 450075440
+"SZ" -> 450075440
+"TA" -> 450075440
+"TB" -> 450075440
+{ "TC"; }
+450075440 -> "TC"
+{ 762806112 [label ="Reshape", shape=rectangle]; }
+"TC" -> 762806112
+{ "TD"; }
+762806112 -> "TD"
+{ 770264032 [label ="Transpose", shape=rectangle]; }
+"TD" -> 770264032
+{ "TE"; }
+770264032 -> "TE"
+{ 764606864 [label ="SliceUpdate", shape=rectangle]; }
+"SY" -> 764606864
+"TE" -> 764606864
+{ "TF"; }
+764606864 -> "TF"
+{ 764582976 [label ="Slice", shape=rectangle]; }
+"TF" -> 764582976
+{ "TG"; }
+764582976 -> "TG"
+{ 770243376 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"SM" -> 770243376
+"SX" -> 770243376
+"TG" -> 770243376
+{ "TH"; }
+770243376 -> "TH"
+{ 762760816 [label ="Transpose", shape=rectangle]; }
+"TH" -> 762760816
+{ "TI"; }
+762760816 -> "TI"
+{ 770250992 [label ="Reshape", shape=rectangle]; }
+"TI" -> 770250992
+{ "TJ"; }
+770250992 -> "TJ"
+{ rank=source; "TK"; }
+{ rank=source; "TL"; }
+{ rank=source; "TM"; }
+{ 762955712 [label ="QuantizedMatmul", shape=rectangle]; }
+"TJ" -> 762955712
+"TK" -> 762955712
+"TL" -> 762955712
+"TM" -> 762955712
+{ "TN"; }
+762955712 -> "TN"
+{ 762667488 [label ="Add", shape=rectangle]; }
+"SC" -> 762667488
+"TN" -> 762667488
+{ "TO"; }
+762667488 -> "TO"
+{ rank=source; "TP"; }
+{ 763927760 [label ="RMSNorm", shape=rectangle]; }
+"TO" -> 763927760
+"TP" -> 763927760
+{ "TQ"; }
+763927760 -> "TQ"
+{ rank=source; "TR"; }
+{ rank=source; "TS"; }
+{ rank=source; "TT"; }
+{ 764527808 [label ="QuantizedMatmul", shape=rectangle]; }
+"TQ" -> 764527808
+"TR" -> 764527808
+"TS" -> 764527808
+"TT" -> 764527808
+{ "TU"; }
+764527808 -> "TU"
+{ rank=source; "TV"; }
+{ rank=source; "TW"; }
+{ rank=source; "TX"; }
+{ 764500304 [label ="QuantizedMatmul", shape=rectangle]; }
+"TQ" -> 764500304
+"TV" -> 764500304
+"TW" -> 764500304
+"TX" -> 764500304
+{ "TY"; }
+764500304 -> "TY"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"TU" -> 462412064
+"TY" -> 462412064
+{ "TZ"; }
+462412064 -> "TZ"
+{ rank=source; "UA"; }
+{ rank=source; "UB"; }
+{ rank=source; "UC"; }
+{ 763926528 [label ="QuantizedMatmul", shape=rectangle]; }
+"TZ" -> 763926528
+"UA" -> 763926528
+"UB" -> 763926528
+"UC" -> 763926528
+{ "UD"; }
+763926528 -> "UD"
+{ 763926656 [label ="Add", shape=rectangle]; }
+"TO" -> 763926656
+"UD" -> 763926656
+{ "UE"; }
+763926656 -> "UE"
+{ rank=source; "UF"; }
+{ 764490112 [label ="RMSNorm", shape=rectangle]; }
+"UE" -> 764490112
+"UF" -> 764490112
+{ "UG"; }
+764490112 -> "UG"
+{ rank=source; "UH"; }
+{ rank=source; "UI"; }
+{ rank=source; "UJ"; }
+{ 763517088 [label ="QuantizedMatmul", shape=rectangle]; }
+"UG" -> 763517088
+"UH" -> 763517088
+"UI" -> 763517088
+"UJ" -> 763517088
+{ "UK"; }
+763517088 -> "UK"
+{ 770321328 [label ="Reshape", shape=rectangle]; }
+"UK" -> 770321328
+{ "UL"; }
+770321328 -> "UL"
+{ 764585216 [label ="Transpose", shape=rectangle]; }
+"UL" -> 764585216
+{ "UM"; }
+764585216 -> "UM"
+{ rank=source; "UN"; }
+{ 762979968 [label ="RoPE", shape=rectangle]; }
+"UM" -> 762979968
+"UN" -> 762979968
+{ "UO"; }
+762979968 -> "UO"
+{ rank=source; "UP"; }
+{ rank=source; "UQ"; }
+{ rank=source; "UR"; }
+{ rank=source; "US"; }
+{ 764660400 [label ="QuantizedMatmul", shape=rectangle]; }
+"UG" -> 764660400
+"UQ" -> 764660400
+"UR" -> 764660400
+"US" -> 764660400
+{ "UT"; }
+764660400 -> "UT"
+{ 762717968 [label ="Reshape", shape=rectangle]; }
+"UT" -> 762717968
+{ "UU"; }
+762717968 -> "UU"
+{ 764645248 [label ="Transpose", shape=rectangle]; }
+"UU" -> 764645248
+{ "UV"; }
+764645248 -> "UV"
+{ rank=source; "UW"; }
+{ 464016192 [label ="RoPE", shape=rectangle]; }
+"UV" -> 464016192
+"UW" -> 464016192
+{ "UX"; }
+464016192 -> "UX"
+{ 764523776 [label ="SliceUpdate", shape=rectangle]; }
+"UP" -> 764523776
+"UX" -> 764523776
+{ "UY"; }
+764523776 -> "UY"
+{ 764662336 [label ="Slice", shape=rectangle]; }
+"UY" -> 764662336
+{ "UZ"; }
+764662336 -> "UZ"
+{ rank=source; "VA"; }
+{ rank=source; "VB"; }
+{ rank=source; "VC"; }
+{ rank=source; "VD"; }
+{ 763131200 [label ="QuantizedMatmul", shape=rectangle]; }
+"UG" -> 763131200
+"VB" -> 763131200
+"VC" -> 763131200
+"VD" -> 763131200
+{ "VE"; }
+763131200 -> "VE"
+{ 762862048 [label ="Reshape", shape=rectangle]; }
+"VE" -> 762862048
+{ "VF"; }
+762862048 -> "VF"
+{ 762792912 [label ="Transpose", shape=rectangle]; }
+"VF" -> 762792912
+{ "VG"; }
+762792912 -> "VG"
+{ 764588000 [label ="SliceUpdate", shape=rectangle]; }
+"VA" -> 764588000
+"VG" -> 764588000
+{ "VH"; }
+764588000 -> "VH"
+{ 762760960 [label ="Slice", shape=rectangle]; }
+"VH" -> 762760960
+{ "VI"; }
+762760960 -> "VI"
+{ 764267120 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"UO" -> 764267120
+"UZ" -> 764267120
+"VI" -> 764267120
+{ "VJ"; }
+764267120 -> "VJ"
+{ 763663568 [label ="Transpose", shape=rectangle]; }
+"VJ" -> 763663568
+{ "VK"; }
+763663568 -> "VK"
+{ 763131264 [label ="Reshape", shape=rectangle]; }
+"VK" -> 763131264
+{ "VL"; }
+763131264 -> "VL"
+{ rank=source; "VM"; }
+{ rank=source; "VN"; }
+{ rank=source; "VO"; }
+{ 762847248 [label ="QuantizedMatmul", shape=rectangle]; }
+"VL" -> 762847248
+"VM" -> 762847248
+"VN" -> 762847248
+"VO" -> 762847248
+{ "VP"; }
+762847248 -> "VP"
+{ 764497264 [label ="Add", shape=rectangle]; }
+"UE" -> 764497264
+"VP" -> 764497264
+{ "VQ"; }
+764497264 -> "VQ"
+{ rank=source; "VR"; }
+{ 769794480 [label ="RMSNorm", shape=rectangle]; }
+"VQ" -> 769794480
+"VR" -> 769794480
+{ "VS"; }
+769794480 -> "VS"
+{ rank=source; "VT"; }
+{ rank=source; "VU"; }
+{ rank=source; "VV"; }
+{ 763529504 [label ="QuantizedMatmul", shape=rectangle]; }
+"VS" -> 763529504
+"VT" -> 763529504
+"VU" -> 763529504
+"VV" -> 763529504
+{ "VW"; }
+763529504 -> "VW"
+{ rank=source; "VX"; }
+{ rank=source; "VY"; }
+{ rank=source; "VZ"; }
+{ 769944080 [label ="QuantizedMatmul", shape=rectangle]; }
+"VS" -> 769944080
+"VX" -> 769944080
+"VY" -> 769944080
+"VZ" -> 769944080
+{ "WA"; }
+769944080 -> "WA"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"VW" -> 462412064
+"WA" -> 462412064
+{ "WB"; }
+462412064 -> "WB"
+{ rank=source; "WC"; }
+{ rank=source; "WD"; }
+{ rank=source; "WE"; }
+{ 762741456 [label ="QuantizedMatmul", shape=rectangle]; }
+"WB" -> 762741456
+"WC" -> 762741456
+"WD" -> 762741456
+"WE" -> 762741456
+{ "WF"; }
+762741456 -> "WF"
+{ 762741584 [label ="Add", shape=rectangle]; }
+"VQ" -> 762741584
+"WF" -> 762741584
+{ "WG"; }
+762741584 -> "WG"
+{ rank=source; "WH"; }
+{ 764500368 [label ="RMSNorm", shape=rectangle]; }
+"WG" -> 764500368
+"WH" -> 764500368
+{ "WI"; }
+764500368 -> "WI"
+{ rank=source; "WJ"; }
+{ rank=source; "WK"; }
+{ rank=source; "WL"; }
+{ 763927168 [label ="QuantizedMatmul", shape=rectangle]; }
+"WI" -> 763927168
+"WJ" -> 763927168
+"WK" -> 763927168
+"WL" -> 763927168
+{ "WM"; }
+763927168 -> "WM"
+{ 763671808 [label ="Reshape", shape=rectangle]; }
+"WM" -> 763671808
+{ "WN"; }
+763671808 -> "WN"
+{ 762744096 [label ="Transpose", shape=rectangle]; }
+"WN" -> 762744096
+{ "WO"; }
+762744096 -> "WO"
+{ rank=source; "WP"; }
+{ 762701104 [label ="RoPE", shape=rectangle]; }
+"WO" -> 762701104
+"WP" -> 762701104
+{ "WQ"; }
+762701104 -> "WQ"
+{ rank=source; "WR"; }
+{ rank=source; "WS"; }
+{ rank=source; "WT"; }
+{ rank=source; "WU"; }
+{ 763625104 [label ="QuantizedMatmul", shape=rectangle]; }
+"WI" -> 763625104
+"WS" -> 763625104
+"WT" -> 763625104
+"WU" -> 763625104
+{ "WV"; }
+763625104 -> "WV"
+{ 764674992 [label ="Reshape", shape=rectangle]; }
+"WV" -> 764674992
+{ "WW"; }
+764674992 -> "WW"
+{ 762667536 [label ="Transpose", shape=rectangle]; }
+"WW" -> 762667536
+{ "WX"; }
+762667536 -> "WX"
+{ rank=source; "WY"; }
+{ 762712176 [label ="RoPE", shape=rectangle]; }
+"WX" -> 762712176
+"WY" -> 762712176
+{ "WZ"; }
+762712176 -> "WZ"
+{ 762640432 [label ="SliceUpdate", shape=rectangle]; }
+"WR" -> 762640432
+"WZ" -> 762640432
+{ "XA"; }
+762640432 -> "XA"
+{ 763625168 [label ="Slice", shape=rectangle]; }
+"XA" -> 763625168
+{ "XB"; }
+763625168 -> "XB"
+{ rank=source; "XC"; }
+{ rank=source; "XD"; }
+{ rank=source; "XE"; }
+{ rank=source; "XF"; }
+{ 763497728 [label ="QuantizedMatmul", shape=rectangle]; }
+"WI" -> 763497728
+"XD" -> 763497728
+"XE" -> 763497728
+"XF" -> 763497728
+{ "XG"; }
+763497728 -> "XG"
+{ 461804784 [label ="Reshape", shape=rectangle]; }
+"XG" -> 461804784
+{ "XH"; }
+461804784 -> "XH"
+{ 763386192 [label ="Transpose", shape=rectangle]; }
+"XH" -> 763386192
+{ "XI"; }
+763386192 -> "XI"
+{ 770261216 [label ="SliceUpdate", shape=rectangle]; }
+"XC" -> 770261216
+"XI" -> 770261216
+{ "XJ"; }
+770261216 -> "XJ"
+{ 763927232 [label ="Slice", shape=rectangle]; }
+"XJ" -> 763927232
+{ "XK"; }
+763927232 -> "XK"
+{ 763549568 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"WQ" -> 763549568
+"XB" -> 763549568
+"XK" -> 763549568
+{ "XL"; }
+763549568 -> "XL"
+{ 770244896 [label ="Transpose", shape=rectangle]; }
+"XL" -> 770244896
+{ "XM"; }
+770244896 -> "XM"
+{ 463385040 [label ="Reshape", shape=rectangle]; }
+"XM" -> 463385040
+{ "XN"; }
+463385040 -> "XN"
+{ rank=source; "XO"; }
+{ rank=source; "XP"; }
+{ rank=source; "XQ"; }
+{ 762757888 [label ="QuantizedMatmul", shape=rectangle]; }
+"XN" -> 762757888
+"XO" -> 762757888
+"XP" -> 762757888
+"XQ" -> 762757888
+{ "XR"; }
+762757888 -> "XR"
+{ 762836560 [label ="Add", shape=rectangle]; }
+"WG" -> 762836560
+"XR" -> 762836560
+{ "XS"; }
+762836560 -> "XS"
+{ rank=source; "XT"; }
+{ 762963312 [label ="RMSNorm", shape=rectangle]; }
+"XS" -> 762963312
+"XT" -> 762963312
+{ "XU"; }
+762963312 -> "XU"
+{ rank=source; "XV"; }
+{ rank=source; "XW"; }
+{ rank=source; "XX"; }
+{ 763502304 [label ="QuantizedMatmul", shape=rectangle]; }
+"XU" -> 763502304
+"XV" -> 763502304
+"XW" -> 763502304
+"XX" -> 763502304
+{ "XY"; }
+763502304 -> "XY"
+{ rank=source; "XZ"; }
+{ rank=source; "YA"; }
+{ rank=source; "YB"; }
+{ 762756848 [label ="QuantizedMatmul", shape=rectangle]; }
+"XU" -> 762756848
+"XZ" -> 762756848
+"YA" -> 762756848
+"YB" -> 762756848
+{ "YC"; }
+762756848 -> "YC"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"XY" -> 462412064
+"YC" -> 462412064
+{ "YD"; }
+462412064 -> "YD"
+{ rank=source; "YE"; }
+{ rank=source; "YF"; }
+{ rank=source; "YG"; }
+{ 764518272 [label ="QuantizedMatmul", shape=rectangle]; }
+"YD" -> 764518272
+"YE" -> 764518272
+"YF" -> 764518272
+"YG" -> 764518272
+{ "YH"; }
+764518272 -> "YH"
+{ 764518400 [label ="Add", shape=rectangle]; }
+"XS" -> 764518400
+"YH" -> 764518400
+{ "YI"; }
+764518400 -> "YI"
+{ rank=source; "YJ"; }
+{ 762694784 [label ="RMSNorm", shape=rectangle]; }
+"YI" -> 762694784
+"YJ" -> 762694784
+{ "YK"; }
+762694784 -> "YK"
+{ rank=source; "YL"; }
+{ rank=source; "YM"; }
+{ rank=source; "YN"; }
+{ 770309888 [label ="QuantizedMatmul", shape=rectangle]; }
+"YK" -> 770309888
+"YL" -> 770309888
+"YM" -> 770309888
+"YN" -> 770309888
+{ "YO"; }
+770309888 -> "YO"
+{ 763925136 [label ="Reshape", shape=rectangle]; }
+"YO" -> 763925136
+{ "YP"; }
+763925136 -> "YP"
+{ 762698144 [label ="Transpose", shape=rectangle]; }
+"YP" -> 762698144
+{ "YQ"; }
+762698144 -> "YQ"
+{ rank=source; "YR"; }
+{ 762693824 [label ="RoPE", shape=rectangle]; }
+"YQ" -> 762693824
+"YR" -> 762693824
+{ "YS"; }
+762693824 -> "YS"
+{ rank=source; "YT"; }
+{ rank=source; "YU"; }
+{ rank=source; "YV"; }
+{ rank=source; "YW"; }
+{ 763139552 [label ="QuantizedMatmul", shape=rectangle]; }
+"YK" -> 763139552
+"YU" -> 763139552
+"YV" -> 763139552
+"YW" -> 763139552
+{ "YX"; }
+763139552 -> "YX"
+{ 763136480 [label ="Reshape", shape=rectangle]; }
+"YX" -> 763136480
+{ "YY"; }
+763136480 -> "YY"
+{ 770338720 [label ="Transpose", shape=rectangle]; }
+"YY" -> 770338720
+{ "YZ"; }
+770338720 -> "YZ"
+{ rank=source; "ZA"; }
+{ 763664112 [label ="RoPE", shape=rectangle]; }
+"YZ" -> 763664112
+"ZA" -> 763664112
+{ "ZB"; }
+763664112 -> "ZB"
+{ 764643440 [label ="SliceUpdate", shape=rectangle]; }
+"YT" -> 764643440
+"ZB" -> 764643440
+{ "ZC"; }
+764643440 -> "ZC"
+{ 770314576 [label ="Slice", shape=rectangle]; }
+"ZC" -> 770314576
+{ "ZD"; }
+770314576 -> "ZD"
+{ rank=source; "ZE"; }
+{ rank=source; "ZF"; }
+{ rank=source; "ZG"; }
+{ rank=source; "ZH"; }
+{ 770337024 [label ="QuantizedMatmul", shape=rectangle]; }
+"YK" -> 770337024
+"ZF" -> 770337024
+"ZG" -> 770337024
+"ZH" -> 770337024
+{ "ZI"; }
+770337024 -> "ZI"
+{ 770286320 [label ="Reshape", shape=rectangle]; }
+"ZI" -> 770286320
+{ "ZJ"; }
+770286320 -> "ZJ"
+{ 770289952 [label ="Transpose", shape=rectangle]; }
+"ZJ" -> 770289952
+{ "ZK"; }
+770289952 -> "ZK"
+{ 762734320 [label ="SliceUpdate", shape=rectangle]; }
+"ZE" -> 762734320
+"ZK" -> 762734320
+{ "ZL"; }
+762734320 -> "ZL"
+{ 770257472 [label ="Slice", shape=rectangle]; }
+"ZL" -> 770257472
+{ "ZM"; }
+770257472 -> "ZM"
+{ 762645024 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"YS" -> 762645024
+"ZD" -> 762645024
+"ZM" -> 762645024
+{ "ZN"; }
+762645024 -> "ZN"
+{ 762798880 [label ="Transpose", shape=rectangle]; }
+"ZN" -> 762798880
+{ "ZO"; }
+762798880 -> "ZO"
+{ 770273632 [label ="Reshape", shape=rectangle]; }
+"ZO" -> 770273632
+{ "ZP"; }
+770273632 -> "ZP"
+{ rank=source; "ZQ"; }
+{ rank=source; "ZR"; }
+{ rank=source; "ZS"; }
+{ 700652816 [label ="QuantizedMatmul", shape=rectangle]; }
+"ZP" -> 700652816
+"ZQ" -> 700652816
+"ZR" -> 700652816
+"ZS" -> 700652816
+{ "ZT"; }
+700652816 -> "ZT"
+{ 762760016 [label ="Add", shape=rectangle]; }
+"YI" -> 762760016
+"ZT" -> 762760016
+{ "ZU"; }
+762760016 -> "ZU"
+{ rank=source; "ZV"; }
+{ 764267664 [label ="RMSNorm", shape=rectangle]; }
+"ZU" -> 764267664
+"ZV" -> 764267664
+{ "ZW"; }
+764267664 -> "ZW"
+{ rank=source; "ZX"; }
+{ rank=source; "ZY"; }
+{ rank=source; "ZZ"; }
+{ 770297168 [label ="QuantizedMatmul", shape=rectangle]; }
+"ZW" -> 770297168
+"ZX" -> 770297168
+"ZY" -> 770297168
+"ZZ" -> 770297168
+{ "AAA"; }
+770297168 -> "AAA"
+{ rank=source; "AAB"; }
+{ rank=source; "AAC"; }
+{ rank=source; "AAD"; }
+{ 762700720 [label ="QuantizedMatmul", shape=rectangle]; }
+"ZW" -> 762700720
+"AAB" -> 762700720
+"AAC" -> 762700720
+"AAD" -> 762700720
+{ "AAE"; }
+762700720 -> "AAE"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AAA" -> 462412064
+"AAE" -> 462412064
+{ "AAF"; }
+462412064 -> "AAF"
+{ rank=source; "AAG"; }
+{ rank=source; "AAH"; }
+{ rank=source; "AAI"; }
+{ 763710208 [label ="QuantizedMatmul", shape=rectangle]; }
+"AAF" -> 763710208
+"AAG" -> 763710208
+"AAH" -> 763710208
+"AAI" -> 763710208
+{ "AAJ"; }
+763710208 -> "AAJ"
+{ 763710336 [label ="Add", shape=rectangle]; }
+"ZU" -> 763710336
+"AAJ" -> 763710336
+{ "AAK"; }
+763710336 -> "AAK"
+{ rank=source; "AAL"; }
+{ 764265616 [label ="RMSNorm", shape=rectangle]; }
+"AAK" -> 764265616
+"AAL" -> 764265616
+{ "AAM"; }
+764265616 -> "AAM"
+{ rank=source; "AAN"; }
+{ rank=source; "AAO"; }
+{ rank=source; "AAP"; }
+{ 461728624 [label ="QuantizedMatmul", shape=rectangle]; }
+"AAM" -> 461728624
+"AAN" -> 461728624
+"AAO" -> 461728624
+"AAP" -> 461728624
+{ "AAQ"; }
+461728624 -> "AAQ"
+{ 770371168 [label ="Reshape", shape=rectangle]; }
+"AAQ" -> 770371168
+{ "AAR"; }
+770371168 -> "AAR"
+{ 763143552 [label ="Transpose", shape=rectangle]; }
+"AAR" -> 763143552
+{ "AAS"; }
+763143552 -> "AAS"
+{ rank=source; "AAT"; }
+{ 763668384 [label ="RoPE", shape=rectangle]; }
+"AAS" -> 763668384
+"AAT" -> 763668384
+{ "AAU"; }
+763668384 -> "AAU"
+{ rank=source; "AAV"; }
+{ rank=source; "AAW"; }
+{ rank=source; "AAX"; }
+{ rank=source; "AAY"; }
+{ 713503792 [label ="QuantizedMatmul", shape=rectangle]; }
+"AAM" -> 713503792
+"AAW" -> 713503792
+"AAX" -> 713503792
+"AAY" -> 713503792
+{ "AAZ"; }
+713503792 -> "AAZ"
+{ 763658960 [label ="Reshape", shape=rectangle]; }
+"AAZ" -> 763658960
+{ "ABA"; }
+763658960 -> "ABA"
+{ 763151696 [label ="Transpose", shape=rectangle]; }
+"ABA" -> 763151696
+{ "ABB"; }
+763151696 -> "ABB"
+{ rank=source; "ABC"; }
+{ 764660464 [label ="RoPE", shape=rectangle]; }
+"ABB" -> 764660464
+"ABC" -> 764660464
+{ "ABD"; }
+764660464 -> "ABD"
+{ 763681968 [label ="SliceUpdate", shape=rectangle]; }
+"AAV" -> 763681968
+"ABD" -> 763681968
+{ "ABE"; }
+763681968 -> "ABE"
+{ 763595840 [label ="Slice", shape=rectangle]; }
+"ABE" -> 763595840
+{ "ABF"; }
+763595840 -> "ABF"
+{ rank=source; "ABG"; }
+{ rank=source; "ABH"; }
+{ rank=source; "ABI"; }
+{ rank=source; "ABJ"; }
+{ 763681904 [label ="QuantizedMatmul", shape=rectangle]; }
+"AAM" -> 763681904
+"ABH" -> 763681904
+"ABI" -> 763681904
+"ABJ" -> 763681904
+{ "ABK"; }
+763681904 -> "ABK"
+{ 762991712 [label ="Reshape", shape=rectangle]; }
+"ABK" -> 762991712
+{ "ABL"; }
+762991712 -> "ABL"
+{ 762957184 [label ="Transpose", shape=rectangle]; }
+"ABL" -> 762957184
+{ "ABM"; }
+762957184 -> "ABM"
+{ 762747024 [label ="SliceUpdate", shape=rectangle]; }
+"ABG" -> 762747024
+"ABM" -> 762747024
+{ "ABN"; }
+762747024 -> "ABN"
+{ 763587408 [label ="Slice", shape=rectangle]; }
+"ABN" -> 763587408
+{ "ABO"; }
+763587408 -> "ABO"
+{ 764510480 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AAU" -> 764510480
+"ABF" -> 764510480
+"ABO" -> 764510480
+{ "ABP"; }
+764510480 -> "ABP"
+{ 762747296 [label ="Transpose", shape=rectangle]; }
+"ABP" -> 762747296
+{ "ABQ"; }
+762747296 -> "ABQ"
+{ 763645168 [label ="Reshape", shape=rectangle]; }
+"ABQ" -> 763645168
+{ "ABR"; }
+763645168 -> "ABR"
+{ rank=source; "ABS"; }
+{ rank=source; "ABT"; }
+{ rank=source; "ABU"; }
+{ 764498992 [label ="QuantizedMatmul", shape=rectangle]; }
+"ABR" -> 764498992
+"ABS" -> 764498992
+"ABT" -> 764498992
+"ABU" -> 764498992
+{ "ABV"; }
+764498992 -> "ABV"
+{ 763595792 [label ="Add", shape=rectangle]; }
+"AAK" -> 763595792
+"ABV" -> 763595792
+{ "ABW"; }
+763595792 -> "ABW"
+{ rank=source; "ABX"; }
+{ 462768544 [label ="RMSNorm", shape=rectangle]; }
+"ABW" -> 462768544
+"ABX" -> 462768544
+{ "ABY"; }
+462768544 -> "ABY"
+{ rank=source; "ABZ"; }
+{ rank=source; "ACA"; }
+{ rank=source; "ACB"; }
+{ 770377440 [label ="QuantizedMatmul", shape=rectangle]; }
+"ABY" -> 770377440
+"ABZ" -> 770377440
+"ACA" -> 770377440
+"ACB" -> 770377440
+{ "ACC"; }
+770377440 -> "ACC"
+{ rank=source; "ACD"; }
+{ rank=source; "ACE"; }
+{ rank=source; "ACF"; }
+{ 762711232 [label ="QuantizedMatmul", shape=rectangle]; }
+"ABY" -> 762711232
+"ACD" -> 762711232
+"ACE" -> 762711232
+"ACF" -> 762711232
+{ "ACG"; }
+762711232 -> "ACG"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"ACC" -> 462412064
+"ACG" -> 462412064
+{ "ACH"; }
+462412064 -> "ACH"
+{ rank=source; "ACI"; }
+{ rank=source; "ACJ"; }
+{ rank=source; "ACK"; }
+{ 763550528 [label ="QuantizedMatmul", shape=rectangle]; }
+"ACH" -> 763550528
+"ACI" -> 763550528
+"ACJ" -> 763550528
+"ACK" -> 763550528
+{ "ACL"; }
+763550528 -> "ACL"
+{ 763550624 [label ="Add", shape=rectangle]; }
+"ABW" -> 763550624
+"ACL" -> 763550624
+{ "ACM"; }
+763550624 -> "ACM"
+{ rank=source; "ACN"; }
+{ 763657984 [label ="RMSNorm", shape=rectangle]; }
+"ACM" -> 763657984
+"ACN" -> 763657984
+{ "ACO"; }
+763657984 -> "ACO"
+{ rank=source; "ACP"; }
+{ rank=source; "ACQ"; }
+{ rank=source; "ACR"; }
+{ 763550944 [label ="QuantizedMatmul", shape=rectangle]; }
+"ACO" -> 763550944
+"ACP" -> 763550944
+"ACQ" -> 763550944
+"ACR" -> 763550944
+{ "ACS"; }
+763550944 -> "ACS"
+{ 764630576 [label ="Reshape", shape=rectangle]; }
+"ACS" -> 764630576
+{ "ACT"; }
+764630576 -> "ACT"
+{ 770247312 [label ="Transpose", shape=rectangle]; }
+"ACT" -> 770247312
+{ "ACU"; }
+770247312 -> "ACU"
+{ rank=source; "ACV"; }
+{ 763517152 [label ="RoPE", shape=rectangle]; }
+"ACU" -> 763517152
+"ACV" -> 763517152
+{ "ACW"; }
+763517152 -> "ACW"
+{ rank=source; "ACX"; }
+{ rank=source; "ACY"; }
+{ rank=source; "ACZ"; }
+{ rank=source; "ADA"; }
+{ 762714480 [label ="QuantizedMatmul", shape=rectangle]; }
+"ACO" -> 762714480
+"ACY" -> 762714480
+"ACZ" -> 762714480
+"ADA" -> 762714480
+{ "ADB"; }
+762714480 -> "ADB"
+{ 764491808 [label ="Reshape", shape=rectangle]; }
+"ADB" -> 764491808
+{ "ADC"; }
+764491808 -> "ADC"
+{ 763706128 [label ="Transpose", shape=rectangle]; }
+"ADC" -> 763706128
+{ "ADD"; }
+763706128 -> "ADD"
+{ rank=source; "ADE"; }
+{ 764769024 [label ="RoPE", shape=rectangle]; }
+"ADD" -> 764769024
+"ADE" -> 764769024
+{ "ADF"; }
+764769024 -> "ADF"
+{ 763381328 [label ="SliceUpdate", shape=rectangle]; }
+"ACX" -> 763381328
+"ADF" -> 763381328
+{ "ADG"; }
+763381328 -> "ADG"
+{ 770361152 [label ="Slice", shape=rectangle]; }
+"ADG" -> 770361152
+{ "ADH"; }
+770361152 -> "ADH"
+{ rank=source; "ADI"; }
+{ rank=source; "ADJ"; }
+{ rank=source; "ADK"; }
+{ rank=source; "ADL"; }
+{ 764494192 [label ="QuantizedMatmul", shape=rectangle]; }
+"ACO" -> 764494192
+"ADJ" -> 764494192
+"ADK" -> 764494192
+"ADL" -> 764494192
+{ "ADM"; }
+764494192 -> "ADM"
+{ 719987984 [label ="Reshape", shape=rectangle]; }
+"ADM" -> 719987984
+{ "ADN"; }
+719987984 -> "ADN"
+{ 764629664 [label ="Transpose", shape=rectangle]; }
+"ADN" -> 764629664
+{ "ADO"; }
+764629664 -> "ADO"
+{ 762662256 [label ="SliceUpdate", shape=rectangle]; }
+"ADI" -> 762662256
+"ADO" -> 762662256
+{ "ADP"; }
+762662256 -> "ADP"
+{ 764608656 [label ="Slice", shape=rectangle]; }
+"ADP" -> 764608656
+{ "ADQ"; }
+764608656 -> "ADQ"
+{ 762635680 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"ACW" -> 762635680
+"ADH" -> 762635680
+"ADQ" -> 762635680
+{ "ADR"; }
+762635680 -> "ADR"
+{ 762721712 [label ="Transpose", shape=rectangle]; }
+"ADR" -> 762721712
+{ "ADS"; }
+762721712 -> "ADS"
+{ 764493152 [label ="Reshape", shape=rectangle]; }
+"ADS" -> 764493152
+{ "ADT"; }
+764493152 -> "ADT"
+{ rank=source; "ADU"; }
+{ rank=source; "ADV"; }
+{ rank=source; "ADW"; }
+{ 770345936 [label ="QuantizedMatmul", shape=rectangle]; }
+"ADT" -> 770345936
+"ADU" -> 770345936
+"ADV" -> 770345936
+"ADW" -> 770345936
+{ "ADX"; }
+770345936 -> "ADX"
+{ 770361104 [label ="Add", shape=rectangle]; }
+"ACM" -> 770361104
+"ADX" -> 770361104
+{ "ADY"; }
+770361104 -> "ADY"
+{ rank=source; "ADZ"; }
+{ 713629024 [label ="RMSNorm", shape=rectangle]; }
+"ADY" -> 713629024
+"ADZ" -> 713629024
+{ "AEA"; }
+713629024 -> "AEA"
+{ rank=source; "AEB"; }
+{ rank=source; "AEC"; }
+{ rank=source; "AED"; }
+{ 463728752 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEA" -> 463728752
+"AEB" -> 463728752
+"AEC" -> 463728752
+"AED" -> 463728752
+{ "AEE"; }
+463728752 -> "AEE"
+{ rank=source; "AEF"; }
+{ rank=source; "AEG"; }
+{ rank=source; "AEH"; }
+{ 770325568 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEA" -> 770325568
+"AEF" -> 770325568
+"AEG" -> 770325568
+"AEH" -> 770325568
+{ "AEI"; }
+770325568 -> "AEI"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AEE" -> 462412064
+"AEI" -> 462412064
+{ "AEJ"; }
+462412064 -> "AEJ"
+{ rank=source; "AEK"; }
+{ rank=source; "AEL"; }
+{ rank=source; "AEM"; }
+{ 461131792 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEJ" -> 461131792
+"AEK" -> 461131792
+"AEL" -> 461131792
+"AEM" -> 461131792
+{ "AEN"; }
+461131792 -> "AEN"
+{ 762705952 [label ="Add", shape=rectangle]; }
+"ADY" -> 762705952
+"AEN" -> 762705952
+{ "AEO"; }
+762705952 -> "AEO"
+{ rank=source; "AEP"; }
+{ 763637600 [label ="RMSNorm", shape=rectangle]; }
+"AEO" -> 763637600
+"AEP" -> 763637600
+{ "AEQ"; }
+763637600 -> "AEQ"
+{ rank=source; "AER"; }
+{ rank=source; "AES"; }
+{ rank=source; "AET"; }
+{ 770350608 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEQ" -> 770350608
+"AER" -> 770350608
+"AES" -> 770350608
+"AET" -> 770350608
+{ "AEU"; }
+770350608 -> "AEU"
+{ 764490720 [label ="Reshape", shape=rectangle]; }
+"AEU" -> 764490720
+{ "AEV"; }
+764490720 -> "AEV"
+{ 763596112 [label ="Transpose", shape=rectangle]; }
+"AEV" -> 763596112
+{ "AEW"; }
+763596112 -> "AEW"
+{ rank=source; "AEX"; }
+{ 764529344 [label ="RoPE", shape=rectangle]; }
+"AEW" -> 764529344
+"AEX" -> 764529344
+{ "AEY"; }
+764529344 -> "AEY"
+{ rank=source; "AEZ"; }
+{ rank=source; "AFA"; }
+{ rank=source; "AFB"; }
+{ rank=source; "AFC"; }
+{ 770280304 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEQ" -> 770280304
+"AFA" -> 770280304
+"AFB" -> 770280304
+"AFC" -> 770280304
+{ "AFD"; }
+770280304 -> "AFD"
+{ 762675392 [label ="Reshape", shape=rectangle]; }
+"AFD" -> 762675392
+{ "AFE"; }
+762675392 -> "AFE"
+{ 764495200 [label ="Transpose", shape=rectangle]; }
+"AFE" -> 764495200
+{ "AFF"; }
+764495200 -> "AFF"
+{ rank=source; "AFG"; }
+{ 762988192 [label ="RoPE", shape=rectangle]; }
+"AFF" -> 762988192
+"AFG" -> 762988192
+{ "AFH"; }
+762988192 -> "AFH"
+{ 764608928 [label ="SliceUpdate", shape=rectangle]; }
+"AEZ" -> 764608928
+"AFH" -> 764608928
+{ "AFI"; }
+764608928 -> "AFI"
+{ 764809872 [label ="Slice", shape=rectangle]; }
+"AFI" -> 764809872
+{ "AFJ"; }
+764809872 -> "AFJ"
+{ rank=source; "AFK"; }
+{ rank=source; "AFL"; }
+{ rank=source; "AFM"; }
+{ rank=source; "AFN"; }
+{ 764489488 [label ="QuantizedMatmul", shape=rectangle]; }
+"AEQ" -> 764489488
+"AFL" -> 764489488
+"AFM" -> 764489488
+"AFN" -> 764489488
+{ "AFO"; }
+764489488 -> "AFO"
+{ 764819328 [label ="Reshape", shape=rectangle]; }
+"AFO" -> 764819328
+{ "AFP"; }
+764819328 -> "AFP"
+{ 764495280 [label ="Transpose", shape=rectangle]; }
+"AFP" -> 764495280
+{ "AFQ"; }
+764495280 -> "AFQ"
+{ 764532576 [label ="SliceUpdate", shape=rectangle]; }
+"AFK" -> 764532576
+"AFQ" -> 764532576
+{ "AFR"; }
+764532576 -> "AFR"
+{ 762923520 [label ="Slice", shape=rectangle]; }
+"AFR" -> 762923520
+{ "AFS"; }
+762923520 -> "AFS"
+{ 763652768 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AEY" -> 763652768
+"AFJ" -> 763652768
+"AFS" -> 763652768
+{ "AFT"; }
+763652768 -> "AFT"
+{ 764267360 [label ="Transpose", shape=rectangle]; }
+"AFT" -> 764267360
+{ "AFU"; }
+764267360 -> "AFU"
+{ 763603552 [label ="Reshape", shape=rectangle]; }
+"AFU" -> 763603552
+{ "AFV"; }
+763603552 -> "AFV"
+{ rank=source; "AFW"; }
+{ rank=source; "AFX"; }
+{ rank=source; "AFY"; }
+{ 763518544 [label ="QuantizedMatmul", shape=rectangle]; }
+"AFV" -> 763518544
+"AFW" -> 763518544
+"AFX" -> 763518544
+"AFY" -> 763518544
+{ "AFZ"; }
+763518544 -> "AFZ"
+{ 764809824 [label ="Add", shape=rectangle]; }
+"AEO" -> 764809824
+"AFZ" -> 764809824
+{ "AGA"; }
+764809824 -> "AGA"
+{ rank=source; "AGB"; }
+{ 763651872 [label ="RMSNorm", shape=rectangle]; }
+"AGA" -> 763651872
+"AGB" -> 763651872
+{ "AGC"; }
+763651872 -> "AGC"
+{ rank=source; "AGD"; }
+{ rank=source; "AGE"; }
+{ rank=source; "AGF"; }
+{ 763545648 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGC" -> 763545648
+"AGD" -> 763545648
+"AGE" -> 763545648
+"AGF" -> 763545648
+{ "AGG"; }
+763545648 -> "AGG"
+{ rank=source; "AGH"; }
+{ rank=source; "AGI"; }
+{ rank=source; "AGJ"; }
+{ 763717872 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGC" -> 763717872
+"AGH" -> 763717872
+"AGI" -> 763717872
+"AGJ" -> 763717872
+{ "AGK"; }
+763717872 -> "AGK"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AGG" -> 462412064
+"AGK" -> 462412064
+{ "AGL"; }
+462412064 -> "AGL"
+{ rank=source; "AGM"; }
+{ rank=source; "AGN"; }
+{ rank=source; "AGO"; }
+{ 762799920 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGL" -> 762799920
+"AGM" -> 762799920
+"AGN" -> 762799920
+"AGO" -> 762799920
+{ "AGP"; }
+762799920 -> "AGP"
+{ 762799984 [label ="Add", shape=rectangle]; }
+"AGA" -> 762799984
+"AGP" -> 762799984
+{ "AGQ"; }
+762799984 -> "AGQ"
+{ rank=source; "AGR"; }
+{ 763626128 [label ="RMSNorm", shape=rectangle]; }
+"AGQ" -> 763626128
+"AGR" -> 763626128
+{ "AGS"; }
+763626128 -> "AGS"
+{ rank=source; "AGT"; }
+{ rank=source; "AGU"; }
+{ rank=source; "AGV"; }
+{ 764565760 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGS" -> 764565760
+"AGT" -> 764565760
+"AGU" -> 764565760
+"AGV" -> 764565760
+{ "AGW"; }
+764565760 -> "AGW"
+{ 763543360 [label ="Reshape", shape=rectangle]; }
+"AGW" -> 763543360
+{ "AGX"; }
+763543360 -> "AGX"
+{ 770258400 [label ="Transpose", shape=rectangle]; }
+"AGX" -> 770258400
+{ "AGY"; }
+770258400 -> "AGY"
+{ rank=source; "AGZ"; }
+{ 762800304 [label ="RoPE", shape=rectangle]; }
+"AGY" -> 762800304
+"AGZ" -> 762800304
+{ "AHA"; }
+762800304 -> "AHA"
+{ rank=source; "AHB"; }
+{ rank=source; "AHC"; }
+{ rank=source; "AHD"; }
+{ rank=source; "AHE"; }
+{ 763633680 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGS" -> 763633680
+"AHC" -> 763633680
+"AHD" -> 763633680
+"AHE" -> 763633680
+{ "AHF"; }
+763633680 -> "AHF"
+{ 762763424 [label ="Reshape", shape=rectangle]; }
+"AHF" -> 762763424
+{ "AHG"; }
+762763424 -> "AHG"
+{ 763720624 [label ="Transpose", shape=rectangle]; }
+"AHG" -> 763720624
+{ "AHH"; }
+763720624 -> "AHH"
+{ rank=source; "AHI"; }
+{ 763534080 [label ="RoPE", shape=rectangle]; }
+"AHH" -> 763534080
+"AHI" -> 763534080
+{ "AHJ"; }
+763534080 -> "AHJ"
+{ 763506496 [label ="SliceUpdate", shape=rectangle]; }
+"AHB" -> 763506496
+"AHJ" -> 763506496
+{ "AHK"; }
+763506496 -> "AHK"
+{ 764511056 [label ="Slice", shape=rectangle]; }
+"AHK" -> 764511056
+{ "AHL"; }
+764511056 -> "AHL"
+{ rank=source; "AHM"; }
+{ rank=source; "AHN"; }
+{ rank=source; "AHO"; }
+{ rank=source; "AHP"; }
+{ 770258336 [label ="QuantizedMatmul", shape=rectangle]; }
+"AGS" -> 770258336
+"AHN" -> 770258336
+"AHO" -> 770258336
+"AHP" -> 770258336
+{ "AHQ"; }
+770258336 -> "AHQ"
+{ 762669200 [label ="Reshape", shape=rectangle]; }
+"AHQ" -> 762669200
+{ "AHR"; }
+762669200 -> "AHR"
+{ 764509120 [label ="Transpose", shape=rectangle]; }
+"AHR" -> 764509120
+{ "AHS"; }
+764509120 -> "AHS"
+{ 762695536 [label ="SliceUpdate", shape=rectangle]; }
+"AHM" -> 762695536
+"AHS" -> 762695536
+{ "AHT"; }
+762695536 -> "AHT"
+{ 763712416 [label ="Slice", shape=rectangle]; }
+"AHT" -> 763712416
+{ "AHU"; }
+763712416 -> "AHU"
+{ 763534192 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AHA" -> 763534192
+"AHL" -> 763534192
+"AHU" -> 763534192
+{ "AHV"; }
+763534192 -> "AHV"
+{ 764509200 [label ="Transpose", shape=rectangle]; }
+"AHV" -> 764509200
+{ "AHW"; }
+764509200 -> "AHW"
+{ 762645952 [label ="Reshape", shape=rectangle]; }
+"AHW" -> 762645952
+{ "AHX"; }
+762645952 -> "AHX"
+{ rank=source; "AHY"; }
+{ rank=source; "AHZ"; }
+{ rank=source; "AIA"; }
+{ 763578416 [label ="QuantizedMatmul", shape=rectangle]; }
+"AHX" -> 763578416
+"AHY" -> 763578416
+"AHZ" -> 763578416
+"AIA" -> 763578416
+{ "AIB"; }
+763578416 -> "AIB"
+{ 764511008 [label ="Add", shape=rectangle]; }
+"AGQ" -> 764511008
+"AIB" -> 764511008
+{ "AIC"; }
+764511008 -> "AIC"
+{ rank=source; "AID"; }
+{ 762990256 [label ="RMSNorm", shape=rectangle]; }
+"AIC" -> 762990256
+"AID" -> 762990256
+{ "AIE"; }
+762990256 -> "AIE"
+{ rank=source; "AIF"; }
+{ rank=source; "AIG"; }
+{ rank=source; "AIH"; }
+{ 763598576 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIE" -> 763598576
+"AIF" -> 763598576
+"AIG" -> 763598576
+"AIH" -> 763598576
+{ "AII"; }
+763598576 -> "AII"
+{ rank=source; "AIJ"; }
+{ rank=source; "AIK"; }
+{ rank=source; "AIL"; }
+{ 763599040 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIE" -> 763599040
+"AIJ" -> 763599040
+"AIK" -> 763599040
+"AIL" -> 763599040
+{ "AIM"; }
+763599040 -> "AIM"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AII" -> 462412064
+"AIM" -> 462412064
+{ "AIN"; }
+462412064 -> "AIN"
+{ rank=source; "AIO"; }
+{ rank=source; "AIP"; }
+{ rank=source; "AIQ"; }
+{ 764644176 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIN" -> 764644176
+"AIO" -> 764644176
+"AIP" -> 764644176
+"AIQ" -> 764644176
+{ "AIR"; }
+764644176 -> "AIR"
+{ 764644272 [label ="Add", shape=rectangle]; }
+"AIC" -> 764644272
+"AIR" -> 764644272
+{ "AIS"; }
+764644272 -> "AIS"
+{ rank=source; "AIT"; }
+{ 763653856 [label ="RMSNorm", shape=rectangle]; }
+"AIS" -> 763653856
+"AIT" -> 763653856
+{ "AIU"; }
+763653856 -> "AIU"
+{ rank=source; "AIV"; }
+{ rank=source; "AIW"; }
+{ rank=source; "AIX"; }
+{ 764644720 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIU" -> 764644720
+"AIV" -> 764644720
+"AIW" -> 764644720
+"AIX" -> 764644720
+{ "AIY"; }
+764644720 -> "AIY"
+{ 764533440 [label ="Reshape", shape=rectangle]; }
+"AIY" -> 764533440
+{ "AIZ"; }
+764533440 -> "AIZ"
+{ 764533968 [label ="Transpose", shape=rectangle]; }
+"AIZ" -> 764533968
+{ "AJA"; }
+764533968 -> "AJA"
+{ rank=source; "AJB"; }
+{ 764644512 [label ="RoPE", shape=rectangle]; }
+"AJA" -> 764644512
+"AJB" -> 764644512
+{ "AJC"; }
+764644512 -> "AJC"
+{ rank=source; "AJD"; }
+{ rank=source; "AJE"; }
+{ rank=source; "AJF"; }
+{ rank=source; "AJG"; }
+{ 763387664 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIU" -> 763387664
+"AJE" -> 763387664
+"AJF" -> 763387664
+"AJG" -> 763387664
+{ "AJH"; }
+763387664 -> "AJH"
+{ 770277376 [label ="Reshape", shape=rectangle]; }
+"AJH" -> 770277376
+{ "AJI"; }
+770277376 -> "AJI"
+{ 770277936 [label ="Transpose", shape=rectangle]; }
+"AJI" -> 770277936
+{ "AJJ"; }
+770277936 -> "AJJ"
+{ rank=source; "AJK"; }
+{ 762678768 [label ="RoPE", shape=rectangle]; }
+"AJJ" -> 762678768
+"AJK" -> 762678768
+{ "AJL"; }
+762678768 -> "AJL"
+{ 762926240 [label ="SliceUpdate", shape=rectangle]; }
+"AJD" -> 762926240
+"AJL" -> 762926240
+{ "AJM"; }
+762926240 -> "AJM"
+{ 763552320 [label ="Slice", shape=rectangle]; }
+"AJM" -> 763552320
+{ "AJN"; }
+763552320 -> "AJN"
+{ rank=source; "AJO"; }
+{ rank=source; "AJP"; }
+{ rank=source; "AJQ"; }
+{ rank=source; "AJR"; }
+{ 763538464 [label ="QuantizedMatmul", shape=rectangle]; }
+"AIU" -> 763538464
+"AJP" -> 763538464
+"AJQ" -> 763538464
+"AJR" -> 763538464
+{ "AJS"; }
+763538464 -> "AJS"
+{ 763141328 [label ="Reshape", shape=rectangle]; }
+"AJS" -> 763141328
+{ "AJT"; }
+763141328 -> "AJT"
+{ 762924560 [label ="Transpose", shape=rectangle]; }
+"AJT" -> 762924560
+{ "AJU"; }
+762924560 -> "AJU"
+{ 763655984 [label ="SliceUpdate", shape=rectangle]; }
+"AJO" -> 763655984
+"AJU" -> 763655984
+{ "AJV"; }
+763655984 -> "AJV"
+{ 762840208 [label ="Slice", shape=rectangle]; }
+"AJV" -> 762840208
+{ "AJW"; }
+762840208 -> "AJW"
+{ 762664960 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AJC" -> 762664960
+"AJN" -> 762664960
+"AJW" -> 762664960
+{ "AJX"; }
+762664960 -> "AJX"
+{ 762678928 [label ="Transpose", shape=rectangle]; }
+"AJX" -> 762678928
+{ "AJY"; }
+762678928 -> "AJY"
+{ 763580112 [label ="Reshape", shape=rectangle]; }
+"AJY" -> 763580112
+{ "AJZ"; }
+763580112 -> "AJZ"
+{ rank=source; "AKA"; }
+{ rank=source; "AKB"; }
+{ rank=source; "AKC"; }
+{ 763258032 [label ="QuantizedMatmul", shape=rectangle]; }
+"AJZ" -> 763258032
+"AKA" -> 763258032
+"AKB" -> 763258032
+"AKC" -> 763258032
+{ "AKD"; }
+763258032 -> "AKD"
+{ 763552272 [label ="Add", shape=rectangle]; }
+"AIS" -> 763552272
+"AKD" -> 763552272
+{ "AKE"; }
+763552272 -> "AKE"
+{ rank=source; "AKF"; }
+{ 764676672 [label ="RMSNorm", shape=rectangle]; }
+"AKE" -> 764676672
+"AKF" -> 764676672
+{ "AKG"; }
+764676672 -> "AKG"
+{ rank=source; "AKH"; }
+{ rank=source; "AKI"; }
+{ rank=source; "AKJ"; }
+{ 764677216 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKG" -> 764677216
+"AKH" -> 764677216
+"AKI" -> 764677216
+"AKJ" -> 764677216
+{ "AKK"; }
+764677216 -> "AKK"
+{ rank=source; "AKL"; }
+{ rank=source; "AKM"; }
+{ rank=source; "AKN"; }
+{ 764622224 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKG" -> 764622224
+"AKL" -> 764622224
+"AKM" -> 764622224
+"AKN" -> 764622224
+{ "AKO"; }
+764622224 -> "AKO"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AKK" -> 462412064
+"AKO" -> 462412064
+{ "AKP"; }
+462412064 -> "AKP"
+{ rank=source; "AKQ"; }
+{ rank=source; "AKR"; }
+{ rank=source; "AKS"; }
+{ 764622688 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKP" -> 764622688
+"AKQ" -> 764622688
+"AKR" -> 764622688
+"AKS" -> 764622688
+{ "AKT"; }
+764622688 -> "AKT"
+{ 763258544 [label ="Add", shape=rectangle]; }
+"AKE" -> 763258544
+"AKT" -> 763258544
+{ "AKU"; }
+763258544 -> "AKU"
+{ rank=source; "AKV"; }
+{ 763129232 [label ="RMSNorm", shape=rectangle]; }
+"AKU" -> 763129232
+"AKV" -> 763129232
+{ "AKW"; }
+763129232 -> "AKW"
+{ rank=source; "AKX"; }
+{ rank=source; "AKY"; }
+{ rank=source; "AKZ"; }
+{ 763258640 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKW" -> 763258640
+"AKX" -> 763258640
+"AKY" -> 763258640
+"AKZ" -> 763258640
+{ "ALA"; }
+763258640 -> "ALA"
+{ 763669376 [label ="Reshape", shape=rectangle]; }
+"ALA" -> 763669376
+{ "ALB"; }
+763669376 -> "ALB"
+{ 763669904 [label ="Transpose", shape=rectangle]; }
+"ALB" -> 763669904
+{ "ALC"; }
+763669904 -> "ALC"
+{ rank=source; "ALD"; }
+{ 764264992 [label ="RoPE", shape=rectangle]; }
+"ALC" -> 764264992
+"ALD" -> 764264992
+{ "ALE"; }
+764264992 -> "ALE"
+{ rank=source; "ALF"; }
+{ rank=source; "ALG"; }
+{ rank=source; "ALH"; }
+{ rank=source; "ALI"; }
+{ 763562304 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKW" -> 763562304
+"ALG" -> 763562304
+"ALH" -> 763562304
+"ALI" -> 763562304
+{ "ALJ"; }
+763562304 -> "ALJ"
+{ 763527440 [label ="Reshape", shape=rectangle]; }
+"ALJ" -> 763527440
+{ "ALK"; }
+763527440 -> "ALK"
+{ 763528032 [label ="Transpose", shape=rectangle]; }
+"ALK" -> 763528032
+{ "ALL"; }
+763528032 -> "ALL"
+{ rank=source; "ALM"; }
+{ 764808896 [label ="RoPE", shape=rectangle]; }
+"ALL" -> 764808896
+"ALM" -> 764808896
+{ "ALN"; }
+764808896 -> "ALN"
+{ 763753312 [label ="SliceUpdate", shape=rectangle]; }
+"ALF" -> 763753312
+"ALN" -> 763753312
+{ "ALO"; }
+763753312 -> "ALO"
+{ 714611600 [label ="Slice", shape=rectangle]; }
+"ALO" -> 714611600
+{ "ALP"; }
+714611600 -> "ALP"
+{ rank=source; "ALQ"; }
+{ rank=source; "ALR"; }
+{ rank=source; "ALS"; }
+{ rank=source; "ALT"; }
+{ 763562848 [label ="QuantizedMatmul", shape=rectangle]; }
+"AKW" -> 763562848
+"ALR" -> 763562848
+"ALS" -> 763562848
+"ALT" -> 763562848
+{ "ALU"; }
+763562848 -> "ALU"
+{ 763845600 [label ="Reshape", shape=rectangle]; }
+"ALU" -> 763845600
+{ "ALV"; }
+763845600 -> "ALV"
+{ 763846192 [label ="Transpose", shape=rectangle]; }
+"ALV" -> 763846192
+{ "ALW"; }
+763846192 -> "ALW"
+{ 763127504 [label ="SliceUpdate", shape=rectangle]; }
+"ALQ" -> 763127504
+"ALW" -> 763127504
+{ "ALX"; }
+763127504 -> "ALX"
+{ 764505168 [label ="Slice", shape=rectangle]; }
+"ALX" -> 764505168
+{ "ALY"; }
+764505168 -> "ALY"
+{ 764809056 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"ALE" -> 764809056
+"ALP" -> 764809056
+"ALY" -> 764809056
+{ "ALZ"; }
+764809056 -> "ALZ"
+{ 770318832 [label ="Transpose", shape=rectangle]; }
+"ALZ" -> 770318832
+{ "AMA"; }
+770318832 -> "AMA"
+{ 770319312 [label ="Reshape", shape=rectangle]; }
+"AMA" -> 770319312
+{ "AMB"; }
+770319312 -> "AMB"
+{ rank=source; "AMC"; }
+{ rank=source; "AMD"; }
+{ rank=source; "AME"; }
+{ 764673488 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMB" -> 764673488
+"AMC" -> 764673488
+"AMD" -> 764673488
+"AME" -> 764673488
+{ "AMF"; }
+764673488 -> "AMF"
+{ 763753216 [label ="Add", shape=rectangle]; }
+"AKU" -> 763753216
+"AMF" -> 763753216
+{ "AMG"; }
+763753216 -> "AMG"
+{ rank=source; "AMH"; }
+{ 763508144 [label ="RMSNorm", shape=rectangle]; }
+"AMG" -> 763508144
+"AMH" -> 763508144
+{ "AMI"; }
+763508144 -> "AMI"
+{ rank=source; "AMJ"; }
+{ rank=source; "AMK"; }
+{ rank=source; "AML"; }
+{ 763508768 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMI" -> 763508768
+"AMJ" -> 763508768
+"AMK" -> 763508768
+"AML" -> 763508768
+{ "AMM"; }
+763508768 -> "AMM"
+{ rank=source; "AMN"; }
+{ rank=source; "AMO"; }
+{ rank=source; "AMP"; }
+{ 763508832 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMI" -> 763508832
+"AMN" -> 763508832
+"AMO" -> 763508832
+"AMP" -> 763508832
+{ "AMQ"; }
+763508832 -> "AMQ"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AMM" -> 462412064
+"AMQ" -> 462412064
+{ "AMR"; }
+462412064 -> "AMR"
+{ rank=source; "AMS"; }
+{ rank=source; "AMT"; }
+{ rank=source; "AMU"; }
+{ 762921872 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMR" -> 762921872
+"AMS" -> 762921872
+"AMT" -> 762921872
+"AMU" -> 762921872
+{ "AMV"; }
+762921872 -> "AMV"
+{ 762922000 [label ="Add", shape=rectangle]; }
+"AMG" -> 762922000
+"AMV" -> 762922000
+{ "AMW"; }
+762922000 -> "AMW"
+{ rank=source; "AMX"; }
+{ 764650192 [label ="RMSNorm", shape=rectangle]; }
+"AMW" -> 764650192
+"AMX" -> 764650192
+{ "AMY"; }
+764650192 -> "AMY"
+{ rank=source; "AMZ"; }
+{ rank=source; "ANA"; }
+{ rank=source; "ANB"; }
+{ 763621664 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMY" -> 763621664
+"AMZ" -> 763621664
+"ANA" -> 763621664
+"ANB" -> 763621664
+{ "ANC"; }
+763621664 -> "ANC"
+{ 762841888 [label ="Reshape", shape=rectangle]; }
+"ANC" -> 762841888
+{ "AND"; }
+762841888 -> "AND"
+{ 762958960 [label ="Transpose", shape=rectangle]; }
+"AND" -> 762958960
+{ "ANE"; }
+762958960 -> "ANE"
+{ rank=source; "ANF"; }
+{ 770319488 [label ="RoPE", shape=rectangle]; }
+"ANE" -> 770319488
+"ANF" -> 770319488
+{ "ANG"; }
+770319488 -> "ANG"
+{ rank=source; "ANH"; }
+{ rank=source; "ANI"; }
+{ rank=source; "ANJ"; }
+{ rank=source; "ANK"; }
+{ 763622208 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMY" -> 763622208
+"ANI" -> 763622208
+"ANJ" -> 763622208
+"ANK" -> 763622208
+{ "ANL"; }
+763622208 -> "ANL"
+{ 762959472 [label ="Reshape", shape=rectangle]; }
+"ANL" -> 762959472
+{ "ANM"; }
+762959472 -> "ANM"
+{ 764651536 [label ="Transpose", shape=rectangle]; }
+"ANM" -> 764651536
+{ "ANN"; }
+764651536 -> "ANN"
+{ rank=source; "ANO"; }
+{ 763148240 [label ="RoPE", shape=rectangle]; }
+"ANN" -> 763148240
+"ANO" -> 763148240
+{ "ANP"; }
+763148240 -> "ANP"
+{ 763622272 [label ="SliceUpdate", shape=rectangle]; }
+"ANH" -> 763622272
+"ANP" -> 763622272
+{ "ANQ"; }
+763622272 -> "ANQ"
+{ 770302624 [label ="Slice", shape=rectangle]; }
+"ANQ" -> 770302624
+{ "ANR"; }
+770302624 -> "ANR"
+{ rank=source; "ANS"; }
+{ rank=source; "ANT"; }
+{ rank=source; "ANU"; }
+{ rank=source; "ANV"; }
+{ 762841424 [label ="QuantizedMatmul", shape=rectangle]; }
+"AMY" -> 762841424
+"ANT" -> 762841424
+"ANU" -> 762841424
+"ANV" -> 762841424
+{ "ANW"; }
+762841424 -> "ANW"
+{ 764652048 [label ="Reshape", shape=rectangle]; }
+"ANW" -> 764652048
+{ "ANX"; }
+764652048 -> "ANX"
+{ 763519600 [label ="Transpose", shape=rectangle]; }
+"ANX" -> 763519600
+{ "ANY"; }
+763519600 -> "ANY"
+{ 762666128 [label ="SliceUpdate", shape=rectangle]; }
+"ANS" -> 762666128
+"ANY" -> 762666128
+{ "ANZ"; }
+762666128 -> "ANZ"
+{ 762995136 [label ="Slice", shape=rectangle]; }
+"ANZ" -> 762995136
+{ "AOA"; }
+762995136 -> "AOA"
+{ 764485408 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"ANG" -> 764485408
+"ANR" -> 764485408
+"AOA" -> 764485408
+{ "AOB"; }
+764485408 -> "AOB"
+{ 764485936 [label ="Transpose", shape=rectangle]; }
+"AOB" -> 764485936
+{ "AOC"; }
+764485936 -> "AOC"
+{ 764605872 [label ="Reshape", shape=rectangle]; }
+"AOC" -> 764605872
+{ "AOD"; }
+764605872 -> "AOD"
+{ rank=source; "AOE"; }
+{ rank=source; "AOF"; }
+{ rank=source; "AOG"; }
+{ 764606480 [label ="QuantizedMatmul", shape=rectangle]; }
+"AOD" -> 764606480
+"AOE" -> 764606480
+"AOF" -> 764606480
+"AOG" -> 764606480
+{ "AOH"; }
+764606480 -> "AOH"
+{ 770302576 [label ="Add", shape=rectangle]; }
+"AMW" -> 770302576
+"AOH" -> 770302576
+{ "AOI"; }
+770302576 -> "AOI"
+{ rank=source; "AOJ"; }
+{ 762780368 [label ="RMSNorm", shape=rectangle]; }
+"AOI" -> 762780368
+"AOJ" -> 762780368
+{ "AOK"; }
+762780368 -> "AOK"
+{ rank=source; "AOL"; }
+{ rank=source; "AOM"; }
+{ rank=source; "AON"; }
+{ 763623280 [label ="QuantizedMatmul", shape=rectangle]; }
+"AOK" -> 763623280
+"AOL" -> 763623280
+"AOM" -> 763623280
+"AON" -> 763623280
+{ "AOO"; }
+763623280 -> "AOO"
+{ rank=source; "AOP"; }
+{ rank=source; "AOQ"; }
+{ rank=source; "AOR"; }
+{ 763623824 [label ="QuantizedMatmul", shape=rectangle]; }
+"AOK" -> 763623824
+"AOP" -> 763623824
+"AOQ" -> 763623824
+"AOR" -> 763623824
+{ "AOS"; }
+763623824 -> "AOS"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AOO" -> 462412064
+"AOS" -> 462412064
+{ "AOT"; }
+462412064 -> "AOT"
+{ rank=source; "AOU"; }
+{ rank=source; "AOV"; }
+{ rank=source; "AOW"; }
+{ 764824496 [label ="QuantizedMatmul", shape=rectangle]; }
+"AOT" -> 764824496
+"AOU" -> 764824496
+"AOV" -> 764824496
+"AOW" -> 764824496
+{ "AOX"; }
+764824496 -> "AOX"
+{ 764824624 [label ="Add", shape=rectangle]; }
+"AOI" -> 764824624
+"AOX" -> 764824624
+{ "AOY"; }
+764824624 -> "AOY"
+{ rank=source; "AOZ"; }
+{ 762666400 [label ="RMSNorm", shape=rectangle]; }
+"AOY" -> 762666400
+"AOZ" -> 762666400
+{ "APA"; }
+762666400 -> "APA"
+{ rank=source; "APB"; }
+{ rank=source; "APC"; }
+{ rank=source; "APD"; }
+{ 763521152 [label ="QuantizedMatmul", shape=rectangle]; }
+"APA" -> 763521152
+"APB" -> 763521152
+"APC" -> 763521152
+"APD" -> 763521152
+{ "APE"; }
+763521152 -> "APE"
+{ 762986336 [label ="Reshape", shape=rectangle]; }
+"APE" -> 762986336
+{ "APF"; }
+762986336 -> "APF"
+{ 764525248 [label ="Transpose", shape=rectangle]; }
+"APF" -> 764525248
+{ "APG"; }
+764525248 -> "APG"
+{ rank=source; "APH"; }
+{ 764824944 [label ="RoPE", shape=rectangle]; }
+"APG" -> 764824944
+"APH" -> 764824944
+{ "API"; }
+764824944 -> "API"
+{ rank=source; "APJ"; }
+{ rank=source; "APK"; }
+{ rank=source; "APL"; }
+{ rank=source; "APM"; }
+{ 763521616 [label ="QuantizedMatmul", shape=rectangle]; }
+"APA" -> 763521616
+"APK" -> 763521616
+"APL" -> 763521616
+"APM" -> 763521616
+{ "APN"; }
+763521616 -> "APN"
+{ 763844688 [label ="Reshape", shape=rectangle]; }
+"APN" -> 763844688
+{ "APO"; }
+763844688 -> "APO"
+{ 764525728 [label ="Transpose", shape=rectangle]; }
+"APO" -> 764525728
+{ "APP"; }
+764525728 -> "APP"
+{ rank=source; "APQ"; }
+{ 764790352 [label ="RoPE", shape=rectangle]; }
+"APP" -> 764790352
+"APQ" -> 764790352
+{ "APR"; }
+764790352 -> "APR"
+{ 764606544 [label ="SliceUpdate", shape=rectangle]; }
+"APJ" -> 764606544
+"APR" -> 764606544
+{ "APS"; }
+764606544 -> "APS"
+{ 762994176 [label ="Slice", shape=rectangle]; }
+"APS" -> 762994176
+{ "APT"; }
+762994176 -> "APT"
+{ rank=source; "APU"; }
+{ rank=source; "APV"; }
+{ rank=source; "APW"; }
+{ rank=source; "APX"; }
+{ 762986272 [label ="QuantizedMatmul", shape=rectangle]; }
+"APA" -> 762986272
+"APV" -> 762986272
+"APW" -> 762986272
+"APX" -> 762986272
+{ "APY"; }
+762986272 -> "APY"
+{ 762839280 [label ="Reshape", shape=rectangle]; }
+"APY" -> 762839280
+{ "APZ"; }
+762839280 -> "APZ"
+{ 764619520 [label ="Transpose", shape=rectangle]; }
+"APZ" -> 764619520
+{ "AQA"; }
+764619520 -> "AQA"
+{ 763623888 [label ="SliceUpdate", shape=rectangle]; }
+"APU" -> 763623888
+"AQA" -> 763623888
+{ "AQB"; }
+763623888 -> "AQB"
+{ 764592096 [label ="Slice", shape=rectangle]; }
+"AQB" -> 764592096
+{ "AQC"; }
+764592096 -> "AQC"
+{ 764592768 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"API" -> 764592768
+"APT" -> 764592768
+"AQC" -> 764592768
+{ "AQD"; }
+764592768 -> "AQD"
+{ 764593552 [label ="Transpose", shape=rectangle]; }
+"AQD" -> 764593552
+{ "AQE"; }
+764593552 -> "AQE"
+{ 764594064 [label ="Reshape", shape=rectangle]; }
+"AQE" -> 764594064
+{ "AQF"; }
+764594064 -> "AQF"
+{ rank=source; "AQG"; }
+{ rank=source; "AQH"; }
+{ rank=source; "AQI"; }
+{ 763570992 [label ="QuantizedMatmul", shape=rectangle]; }
+"AQF" -> 763570992
+"AQG" -> 763570992
+"AQH" -> 763570992
+"AQI" -> 763570992
+{ "AQJ"; }
+763570992 -> "AQJ"
+{ 762994128 [label ="Add", shape=rectangle]; }
+"AOY" -> 762994128
+"AQJ" -> 762994128
+{ "AQK"; }
+762994128 -> "AQK"
+{ rank=source; "AQL"; }
+{ 769750080 [label ="RMSNorm", shape=rectangle]; }
+"AQK" -> 769750080
+"AQL" -> 769750080
+{ "AQM"; }
+769750080 -> "AQM"
+{ rank=source; "AQN"; }
+{ rank=source; "AQO"; }
+{ rank=source; "AQP"; }
+{ 764515792 [label ="QuantizedMatmul", shape=rectangle]; }
+"AQM" -> 764515792
+"AQN" -> 764515792
+"AQO" -> 764515792
+"AQP" -> 764515792
+{ "AQQ"; }
+764515792 -> "AQQ"
+{ rank=source; "AQR"; }
+{ rank=source; "AQS"; }
+{ rank=source; "AQT"; }
+{ 764516336 [label ="QuantizedMatmul", shape=rectangle]; }
+"AQM" -> 764516336
+"AQR" -> 764516336
+"AQS" -> 764516336
+"AQT" -> 764516336
+{ "AQU"; }
+764516336 -> "AQU"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AQQ" -> 462412064
+"AQU" -> 462412064
+{ "AQV"; }
+462412064 -> "AQV"
+{ rank=source; "AQW"; }
+{ rank=source; "AQX"; }
+{ rank=source; "AQY"; }
+{ 763149440 [label ="QuantizedMatmul", shape=rectangle]; }
+"AQV" -> 763149440
+"AQW" -> 763149440
+"AQX" -> 763149440
+"AQY" -> 763149440
+{ "AQZ"; }
+763149440 -> "AQZ"
+{ 763149568 [label ="Add", shape=rectangle]; }
+"AQK" -> 763149568
+"AQZ" -> 763149568
+{ "ARA"; }
+763149568 -> "ARA"
+{ rank=source; "ARB"; }
+{ 764642416 [label ="RMSNorm", shape=rectangle]; }
+"ARA" -> 764642416
+"ARB" -> 764642416
+{ "ARC"; }
+764642416 -> "ARC"
+{ rank=source; "ARD"; }
+{ rank=source; "ARE"; }
+{ rank=source; "ARF"; }
+{ 764640000 [label ="QuantizedMatmul", shape=rectangle]; }
+"ARC" -> 764640000
+"ARD" -> 764640000
+"ARE" -> 764640000
+"ARF" -> 764640000
+{ "ARG"; }
+764640000 -> "ARG"
+{ 762994496 [label ="Reshape", shape=rectangle]; }
+"ARG" -> 762994496
+{ "ARH"; }
+762994496 -> "ARH"
+{ 763539456 [label ="Transpose", shape=rectangle]; }
+"ARH" -> 763539456
+{ "ARI"; }
+763539456 -> "ARI"
+{ rank=source; "ARJ"; }
+{ 763149888 [label ="RoPE", shape=rectangle]; }
+"ARI" -> 763149888
+"ARJ" -> 763149888
+{ "ARK"; }
+763149888 -> "ARK"
+{ rank=source; "ARL"; }
+{ rank=source; "ARM"; }
+{ rank=source; "ARN"; }
+{ rank=source; "ARO"; }
+{ 764640464 [label ="QuantizedMatmul", shape=rectangle]; }
+"ARC" -> 764640464
+"ARM" -> 764640464
+"ARN" -> 764640464
+"ARO" -> 764640464
+{ "ARP"; }
+764640464 -> "ARP"
+{ 763539968 [label ="Reshape", shape=rectangle]; }
+"ARP" -> 763539968
+{ "ARQ"; }
+763539968 -> "ARQ"
+{ 764544560 [label ="Transpose", shape=rectangle]; }
+"ARQ" -> 764544560
+{ "ARR"; }
+764544560 -> "ARR"
+{ rank=source; "ARS"; }
+{ 764804624 [label ="RoPE", shape=rectangle]; }
+"ARR" -> 764804624
+"ARS" -> 764804624
+{ "ART"; }
+764804624 -> "ART"
+{ 764805280 [label ="SliceUpdate", shape=rectangle]; }
+"ARL" -> 764805280
+"ART" -> 764805280
+{ "ARU"; }
+764805280 -> "ARU"
+{ 764782480 [label ="Slice", shape=rectangle]; }
+"ARU" -> 764782480
+{ "ARV"; }
+764782480 -> "ARV"
+{ rank=source; "ARW"; }
+{ rank=source; "ARX"; }
+{ rank=source; "ARY"; }
+{ rank=source; "ARZ"; }
+{ 764641008 [label ="QuantizedMatmul", shape=rectangle]; }
+"ARC" -> 764641008
+"ARX" -> 764641008
+"ARY" -> 764641008
+"ARZ" -> 764641008
+{ "ASA"; }
+764641008 -> "ASA"
+{ 764545072 [label ="Reshape", shape=rectangle]; }
+"ASA" -> 764545072
+{ "ASB"; }
+764545072 -> "ASB"
+{ 763590640 [label ="Transpose", shape=rectangle]; }
+"ASB" -> 763590640
+{ "ASC"; }
+763590640 -> "ASC"
+{ 764781760 [label ="SliceUpdate", shape=rectangle]; }
+"ARW" -> 764781760
+"ASC" -> 764781760
+{ "ASD"; }
+764781760 -> "ASD"
+{ 764554832 [label ="Slice", shape=rectangle]; }
+"ASD" -> 764554832
+{ "ASE"; }
+764554832 -> "ASE"
+{ 764555504 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"ARK" -> 764555504
+"ARV" -> 764555504
+"ASE" -> 764555504
+{ "ASF"; }
+764555504 -> "ASF"
+{ 763688480 [label ="Transpose", shape=rectangle]; }
+"ASF" -> 763688480
+{ "ASG"; }
+763688480 -> "ASG"
+{ 763688992 [label ="Reshape", shape=rectangle]; }
+"ASG" -> 763688992
+{ "ASH"; }
+763688992 -> "ASH"
+{ rank=source; "ASI"; }
+{ rank=source; "ASJ"; }
+{ rank=source; "ASK"; }
+{ 764805632 [label ="QuantizedMatmul", shape=rectangle]; }
+"ASH" -> 764805632
+"ASI" -> 764805632
+"ASJ" -> 764805632
+"ASK" -> 764805632
+{ "ASL"; }
+764805632 -> "ASL"
+{ 764782432 [label ="Add", shape=rectangle]; }
+"ARA" -> 764782432
+"ASL" -> 764782432
+{ "ASM"; }
+764782432 -> "ASM"
+{ rank=source; "ASN"; }
+{ 764534976 [label ="RMSNorm", shape=rectangle]; }
+"ASM" -> 764534976
+"ASN" -> 764534976
+{ "ASO"; }
+764534976 -> "ASO"
+{ rank=source; "ASP"; }
+{ rank=source; "ASQ"; }
+{ rank=source; "ASR"; }
+{ 763619968 [label ="QuantizedMatmul", shape=rectangle]; }
+"ASO" -> 763619968
+"ASP" -> 763619968
+"ASQ" -> 763619968
+"ASR" -> 763619968
+{ "ASS"; }
+763619968 -> "ASS"
+{ rank=source; "AST"; }
+{ rank=source; "ASU"; }
+{ rank=source; "ASV"; }
+{ 764787184 [label ="QuantizedMatmul", shape=rectangle]; }
+"ASO" -> 764787184
+"AST" -> 764787184
+"ASU" -> 764787184
+"ASV" -> 764787184
+{ "ASW"; }
+764787184 -> "ASW"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"ASS" -> 462412064
+"ASW" -> 462412064
+{ "ASX"; }
+462412064 -> "ASX"
+{ rank=source; "ASY"; }
+{ rank=source; "ASZ"; }
+{ rank=source; "ATA"; }
+{ 764787648 [label ="QuantizedMatmul", shape=rectangle]; }
+"ASX" -> 764787648
+"ASY" -> 764787648
+"ASZ" -> 764787648
+"ATA" -> 764787648
+{ "ATB"; }
+764787648 -> "ATB"
+{ 764535600 [label ="Add", shape=rectangle]; }
+"ASM" -> 764535600
+"ATB" -> 764535600
+{ "ATC"; }
+764535600 -> "ATC"
+{ rank=source; "ATD"; }
+{ 764637600 [label ="RMSNorm", shape=rectangle]; }
+"ATC" -> 764637600
+"ATD" -> 764637600
+{ "ATE"; }
+764637600 -> "ATE"
+{ rank=source; "ATF"; }
+{ rank=source; "ATG"; }
+{ rank=source; "ATH"; }
+{ 764649008 [label ="QuantizedMatmul", shape=rectangle]; }
+"ATE" -> 764649008
+"ATF" -> 764649008
+"ATG" -> 764649008
+"ATH" -> 764649008
+{ "ATI"; }
+764649008 -> "ATI"
+{ 763617856 [label ="Reshape", shape=rectangle]; }
+"ATI" -> 763617856
+{ "ATJ"; }
+763617856 -> "ATJ"
+{ 763385008 [label ="Transpose", shape=rectangle]; }
+"ATJ" -> 763385008
+{ "ATK"; }
+763385008 -> "ATK"
+{ rank=source; "ATL"; }
+{ 764788016 [label ="RoPE", shape=rectangle]; }
+"ATK" -> 764788016
+"ATL" -> 764788016
+{ "ATM"; }
+764788016 -> "ATM"
+{ rank=source; "ATN"; }
+{ rank=source; "ATO"; }
+{ rank=source; "ATP"; }
+{ rank=source; "ATQ"; }
+{ 764649552 [label ="QuantizedMatmul", shape=rectangle]; }
+"ATE" -> 764649552
+"ATO" -> 764649552
+"ATP" -> 764649552
+"ATQ" -> 764649552
+{ "ATR"; }
+764649552 -> "ATR"
+{ 763385488 [label ="Reshape", shape=rectangle]; }
+"ATR" -> 763385488
+{ "ATS"; }
+763385488 -> "ATS"
+{ 764571152 [label ="Transpose", shape=rectangle]; }
+"ATS" -> 764571152
+{ "ATT"; }
+764571152 -> "ATT"
+{ rank=source; "ATU"; }
+{ 763695296 [label ="RoPE", shape=rectangle]; }
+"ATT" -> 763695296
+"ATU" -> 763695296
+{ "ATV"; }
+763695296 -> "ATV"
+{ 763695904 [label ="SliceUpdate", shape=rectangle]; }
+"ATN" -> 763695904
+"ATV" -> 763695904
+{ "ATW"; }
+763695904 -> "ATW"
+{ 764503760 [label ="Slice", shape=rectangle]; }
+"ATW" -> 764503760
+{ "ATX"; }
+764503760 -> "ATX"
+{ rank=source; "ATY"; }
+{ rank=source; "ATZ"; }
+{ rank=source; "AUA"; }
+{ rank=source; "AUB"; }
+{ 763617792 [label ="QuantizedMatmul", shape=rectangle]; }
+"ATE" -> 763617792
+"ATZ" -> 763617792
+"AUA" -> 763617792
+"AUB" -> 763617792
+{ "AUC"; }
+763617792 -> "AUC"
+{ 764571664 [label ="Reshape", shape=rectangle]; }
+"AUC" -> 764571664
+{ "AUD"; }
+764571664 -> "AUD"
+{ 763554096 [label ="Transpose", shape=rectangle]; }
+"AUD" -> 763554096
+{ "AUE"; }
+763554096 -> "AUE"
+{ 764503040 [label ="SliceUpdate", shape=rectangle]; }
+"ATY" -> 764503040
+"AUE" -> 764503040
+{ "AUF"; }
+764503040 -> "AUF"
+{ 763660992 [label ="Slice", shape=rectangle]; }
+"AUF" -> 763660992
+{ "AUG"; }
+763660992 -> "AUG"
+{ 763661728 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"ATM" -> 763661728
+"ATX" -> 763661728
+"AUG" -> 763661728
+{ "AUH"; }
+763661728 -> "AUH"
+{ 763554208 [label ="Transpose", shape=rectangle]; }
+"AUH" -> 763554208
+{ "AUI"; }
+763554208 -> "AUI"
+{ 764504032 [label ="Reshape", shape=rectangle]; }
+"AUI" -> 764504032
+{ "AUJ"; }
+764504032 -> "AUJ"
+{ rank=source; "AUK"; }
+{ rank=source; "AUL"; }
+{ rank=source; "AUM"; }
+{ 763606608 [label ="QuantizedMatmul", shape=rectangle]; }
+"AUJ" -> 763606608
+"AUK" -> 763606608
+"AUL" -> 763606608
+"AUM" -> 763606608
+{ "AUN"; }
+763606608 -> "AUN"
+{ 764503712 [label ="Add", shape=rectangle]; }
+"ATC" -> 764503712
+"AUN" -> 764503712
+{ "AUO"; }
+764503712 -> "AUO"
+{ rank=source; "AUP"; }
+{ 763751600 [label ="RMSNorm", shape=rectangle]; }
+"AUO" -> 763751600
+"AUP" -> 763751600
+{ "AUQ"; }
+763751600 -> "AUQ"
+{ rank=source; "AUR"; }
+{ rank=source; "AUS"; }
+{ rank=source; "AUT"; }
+{ 763752224 [label ="QuantizedMatmul", shape=rectangle]; }
+"AUQ" -> 763752224
+"AUR" -> 763752224
+"AUS" -> 763752224
+"AUT" -> 763752224
+{ "AUU"; }
+763752224 -> "AUU"
+{ rank=source; "AUV"; }
+{ rank=source; "AUW"; }
+{ rank=source; "AUX"; }
+{ 764542896 [label ="QuantizedMatmul", shape=rectangle]; }
+"AUQ" -> 764542896
+"AUV" -> 764542896
+"AUW" -> 764542896
+"AUX" -> 764542896
+{ "AUY"; }
+764542896 -> "AUY"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AUU" -> 462412064
+"AUY" -> 462412064
+{ "AUZ"; }
+462412064 -> "AUZ"
+{ rank=source; "AVA"; }
+{ rank=source; "AVB"; }
+{ rank=source; "AVC"; }
+{ 764543360 [label ="QuantizedMatmul", shape=rectangle]; }
+"AUZ" -> 764543360
+"AVA" -> 764543360
+"AVB" -> 764543360
+"AVC" -> 764543360
+{ "AVD"; }
+764543360 -> "AVD"
+{ 764543488 [label ="Add", shape=rectangle]; }
+"AUO" -> 764543488
+"AVD" -> 764543488
+{ "AVE"; }
+764543488 -> "AVE"
+{ rank=source; "AVF"; }
+{ 764586560 [label ="RMSNorm", shape=rectangle]; }
+"AVE" -> 764586560
+"AVF" -> 764586560
+{ "AVG"; }
+764586560 -> "AVG"
+{ rank=source; "AVH"; }
+{ rank=source; "AVI"; }
+{ rank=source; "AVJ"; }
+{ 764814496 [label ="QuantizedMatmul", shape=rectangle]; }
+"AVG" -> 764814496
+"AVH" -> 764814496
+"AVI" -> 764814496
+"AVJ" -> 764814496
+{ "AVK"; }
+764814496 -> "AVK"
+{ 764671728 [label ="Reshape", shape=rectangle]; }
+"AVK" -> 764671728
+{ "AVL"; }
+764671728 -> "AVL"
+{ 764672256 [label ="Transpose", shape=rectangle]; }
+"AVL" -> 764672256
+{ "AVM"; }
+764672256 -> "AVM"
+{ rank=source; "AVN"; }
+{ 764543808 [label ="RoPE", shape=rectangle]; }
+"AVM" -> 764543808
+"AVN" -> 764543808
+{ "AVO"; }
+764543808 -> "AVO"
+{ rank=source; "AVP"; }
+{ rank=source; "AVQ"; }
+{ rank=source; "AVR"; }
+{ rank=source; "AVS"; }
+{ 764815040 [label ="QuantizedMatmul", shape=rectangle]; }
+"AVG" -> 764815040
+"AVQ" -> 764815040
+"AVR" -> 764815040
+"AVS" -> 764815040
+{ "AVT"; }
+764815040 -> "AVT"
+{ 764672768 [label ="Reshape", shape=rectangle]; }
+"AVT" -> 764672768
+{ "AVU"; }
+764672768 -> "AVU"
+{ 764627984 [label ="Transpose", shape=rectangle]; }
+"AVU" -> 764627984
+{ "AVV"; }
+764627984 -> "AVV"
+{ rank=source; "AVW"; }
+{ 770338832 [label ="RoPE", shape=rectangle]; }
+"AVV" -> 770338832
+"AVW" -> 770338832
+{ "AVX"; }
+770338832 -> "AVX"
+{ 763714608 [label ="SliceUpdate", shape=rectangle]; }
+"AVP" -> 763714608
+"AVX" -> 763714608
+{ "AVY"; }
+763714608 -> "AVY"
+{ 764647344 [label ="Slice", shape=rectangle]; }
+"AVY" -> 764647344
+{ "AVZ"; }
+764647344 -> "AVZ"
+{ rank=source; "AWA"; }
+{ rank=source; "AWB"; }
+{ rank=source; "AWC"; }
+{ rank=source; "AWD"; }
+{ 764815584 [label ="QuantizedMatmul", shape=rectangle]; }
+"AVG" -> 764815584
+"AWB" -> 764815584
+"AWC" -> 764815584
+"AWD" -> 764815584
+{ "AWE"; }
+764815584 -> "AWE"
+{ 764628496 [label ="Reshape", shape=rectangle]; }
+"AWE" -> 764628496
+{ "AWF"; }
+764628496 -> "AWF"
+{ 762644320 [label ="Transpose", shape=rectangle]; }
+"AWF" -> 762644320
+{ "AWG"; }
+762644320 -> "AWG"
+{ 763715328 [label ="SliceUpdate", shape=rectangle]; }
+"AWA" -> 763715328
+"AWG" -> 763715328
+{ "AWH"; }
+763715328 -> "AWH"
+{ 764648016 [label ="Slice", shape=rectangle]; }
+"AWH" -> 764648016
+{ "AWI"; }
+764648016 -> "AWI"
+{ 763382896 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AVO" -> 763382896
+"AVZ" -> 763382896
+"AWI" -> 763382896
+{ "AWJ"; }
+763382896 -> "AWJ"
+{ 762644432 [label ="Transpose", shape=rectangle]; }
+"AWJ" -> 762644432
+{ "AWK"; }
+762644432 -> "AWK"
+{ 763383856 [label ="Reshape", shape=rectangle]; }
+"AWK" -> 763383856
+{ "AWL"; }
+763383856 -> "AWL"
+{ rank=source; "AWM"; }
+{ rank=source; "AWN"; }
+{ rank=source; "AWO"; }
+{ 764652832 [label ="QuantizedMatmul", shape=rectangle]; }
+"AWL" -> 764652832
+"AWM" -> 764652832
+"AWN" -> 764652832
+"AWO" -> 764652832
+{ "AWP"; }
+764652832 -> "AWP"
+{ 764647296 [label ="Add", shape=rectangle]; }
+"AVE" -> 764647296
+"AWP" -> 764647296
+{ "AWQ"; }
+764647296 -> "AWQ"
+{ rank=source; "AWR"; }
+{ 764653792 [label ="RMSNorm", shape=rectangle]; }
+"AWQ" -> 764653792
+"AWR" -> 764653792
+{ "AWS"; }
+764653792 -> "AWS"
+{ rank=source; "AWT"; }
+{ rank=source; "AWU"; }
+{ rank=source; "AWV"; }
+{ 764598736 [label ="QuantizedMatmul", shape=rectangle]; }
+"AWS" -> 764598736
+"AWT" -> 764598736
+"AWU" -> 764598736
+"AWV" -> 764598736
+{ "AWW"; }
+764598736 -> "AWW"
+{ rank=source; "AWX"; }
+{ rank=source; "AWY"; }
+{ rank=source; "AWZ"; }
+{ 764599280 [label ="QuantizedMatmul", shape=rectangle]; }
+"AWS" -> 764599280
+"AWX" -> 764599280
+"AWY" -> 764599280
+"AWZ" -> 764599280
+{ "AXA"; }
+764599280 -> "AXA"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AWW" -> 462412064
+"AXA" -> 462412064
+{ "AXB"; }
+462412064 -> "AXB"
+{ rank=source; "AXC"; }
+{ rank=source; "AXD"; }
+{ rank=source; "AXE"; }
+{ 764599872 [label ="QuantizedMatmul", shape=rectangle]; }
+"AXB" -> 764599872
+"AXC" -> 764599872
+"AXD" -> 764599872
+"AXE" -> 764599872
+{ "AXF"; }
+764599872 -> "AXF"
+{ 763383984 [label ="Add", shape=rectangle]; }
+"AWQ" -> 763383984
+"AXF" -> 763383984
+{ "AXG"; }
+763383984 -> "AXG"
+{ rank=source; "AXH"; }
+{ 764577040 [label ="RMSNorm", shape=rectangle]; }
+"AXG" -> 764577040
+"AXH" -> 764577040
+{ "AXI"; }
+764577040 -> "AXI"
+{ rank=source; "AXJ"; }
+{ rank=source; "AXK"; }
+{ rank=source; "AXL"; }
+{ 764599744 [label ="QuantizedMatmul", shape=rectangle]; }
+"AXI" -> 764599744
+"AXJ" -> 764599744
+"AXK" -> 764599744
+"AXL" -> 764599744
+{ "AXM"; }
+764599744 -> "AXM"
+{ 764810144 [label ="Reshape", shape=rectangle]; }
+"AXM" -> 764810144
+{ "AXN"; }
+764810144 -> "AXN"
+{ 763649888 [label ="Transpose", shape=rectangle]; }
+"AXN" -> 763649888
+{ "AXO"; }
+763649888 -> "AXO"
+{ rank=source; "AXP"; }
+{ 770290064 [label ="RoPE", shape=rectangle]; }
+"AXO" -> 770290064
+"AXP" -> 770290064
+{ "AXQ"; }
+770290064 -> "AXQ"
+{ rank=source; "AXR"; }
+{ rank=source; "AXS"; }
+{ rank=source; "AXT"; }
+{ rank=source; "AXU"; }
+{ 763384080 [label ="QuantizedMatmul", shape=rectangle]; }
+"AXI" -> 763384080
+"AXS" -> 763384080
+"AXT" -> 763384080
+"AXU" -> 763384080
+{ "AXV"; }
+763384080 -> "AXV"
+{ 763650368 [label ="Reshape", shape=rectangle]; }
+"AXV" -> 763650368
+{ "AXW"; }
+763650368 -> "AXW"
+{ 763650960 [label ="Transpose", shape=rectangle]; }
+"AXW" -> 763650960
+{ "AXX"; }
+763650960 -> "AXX"
+{ rank=source; "AXY"; }
+{ 763678000 [label ="RoPE", shape=rectangle]; }
+"AXX" -> 763678000
+"AXY" -> 763678000
+{ "AXZ"; }
+763678000 -> "AXZ"
+{ 764564256 [label ="SliceUpdate", shape=rectangle]; }
+"AXR" -> 764564256
+"AXZ" -> 764564256
+{ "AYA"; }
+764564256 -> "AYA"
+{ 764791008 [label ="Slice", shape=rectangle]; }
+"AYA" -> 764791008
+{ "AYB"; }
+764791008 -> "AYB"
+{ rank=source; "AYC"; }
+{ rank=source; "AYD"; }
+{ rank=source; "AYE"; }
+{ rank=source; "AYF"; }
+{ 763587808 [label ="QuantizedMatmul", shape=rectangle]; }
+"AXI" -> 763587808
+"AYD" -> 763587808
+"AYE" -> 763587808
+"AYF" -> 763587808
+{ "AYG"; }
+763587808 -> "AYG"
+{ 764563152 [label ="Reshape", shape=rectangle]; }
+"AYG" -> 764563152
+{ "AYH"; }
+764563152 -> "AYH"
+{ 764563744 [label ="Transpose", shape=rectangle]; }
+"AYH" -> 764563744
+{ "AYI"; }
+764563744 -> "AYI"
+{ 763499760 [label ="SliceUpdate", shape=rectangle]; }
+"AYC" -> 763499760
+"AYI" -> 763499760
+{ "AYJ"; }
+763499760 -> "AYJ"
+{ 763716320 [label ="Slice", shape=rectangle]; }
+"AYJ" -> 763716320
+{ "AYK"; }
+763716320 -> "AYK"
+{ 763716992 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AXQ" -> 763716992
+"AYB" -> 763716992
+"AYK" -> 763716992
+{ "AYL"; }
+763716992 -> "AYL"
+{ 763717520 [label ="Transpose", shape=rectangle]; }
+"AYL" -> 763717520
+{ "AYM"; }
+763717520 -> "AYM"
+{ 763749072 [label ="Reshape", shape=rectangle]; }
+"AYM" -> 763749072
+{ "AYN"; }
+763749072 -> "AYN"
+{ rank=source; "AYO"; }
+{ rank=source; "AYP"; }
+{ rank=source; "AYQ"; }
+{ 763749680 [label ="QuantizedMatmul", shape=rectangle]; }
+"AYN" -> 763749680
+"AYO" -> 763749680
+"AYP" -> 763749680
+"AYQ" -> 763749680
+{ "AYR"; }
+763749680 -> "AYR"
+{ 763500432 [label ="Add", shape=rectangle]; }
+"AXG" -> 763500432
+"AYR" -> 763500432
+{ "AYS"; }
+763500432 -> "AYS"
+{ rank=source; "AYT"; }
+{ 764589840 [label ="RMSNorm", shape=rectangle]; }
+"AYS" -> 764589840
+"AYT" -> 764589840
+{ "AYU"; }
+764589840 -> "AYU"
+{ rank=source; "AYV"; }
+{ rank=source; "AYW"; }
+{ rank=source; "AYX"; }
+{ 764590464 [label ="QuantizedMatmul", shape=rectangle]; }
+"AYU" -> 764590464
+"AYV" -> 764590464
+"AYW" -> 764590464
+"AYX" -> 764590464
+{ "AYY"; }
+764590464 -> "AYY"
+{ rank=source; "AYZ"; }
+{ rank=source; "AZA"; }
+{ rank=source; "AZB"; }
+{ 764591008 [label ="QuantizedMatmul", shape=rectangle]; }
+"AYU" -> 764591008
+"AYZ" -> 764591008
+"AZA" -> 764591008
+"AZB" -> 764591008
+{ "AZC"; }
+764591008 -> "AZC"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"AYY" -> 462412064
+"AZC" -> 462412064
+{ "AZD"; }
+462412064 -> "AZD"
+{ rank=source; "AZE"; }
+{ rank=source; "AZF"; }
+{ rank=source; "AZG"; }
+{ 763703680 [label ="QuantizedMatmul", shape=rectangle]; }
+"AZD" -> 763703680
+"AZE" -> 763703680
+"AZF" -> 763703680
+"AZG" -> 763703680
+{ "AZH"; }
+763703680 -> "AZH"
+{ 763703808 [label ="Add", shape=rectangle]; }
+"AYS" -> 763703808
+"AZH" -> 763703808
+{ "AZI"; }
+763703808 -> "AZI"
+{ rank=source; "AZJ"; }
+{ 764762256 [label ="RMSNorm", shape=rectangle]; }
+"AZI" -> 764762256
+"AZJ" -> 764762256
+{ "AZK"; }
+764762256 -> "AZK"
+{ rank=source; "AZL"; }
+{ rank=source; "AZM"; }
+{ rank=source; "AZN"; }
+{ 764762752 [label ="QuantizedMatmul", shape=rectangle]; }
+"AZK" -> 764762752
+"AZL" -> 764762752
+"AZM" -> 764762752
+"AZN" -> 764762752
+{ "AZO"; }
+764762752 -> "AZO"
+{ 764486752 [label ="Reshape", shape=rectangle]; }
+"AZO" -> 764486752
+{ "AZP"; }
+764486752 -> "AZP"
+{ 764487280 [label ="Transpose", shape=rectangle]; }
+"AZP" -> 764487280
+{ "AZQ"; }
+764487280 -> "AZQ"
+{ rank=source; "AZR"; }
+{ 763500480 [label ="RoPE", shape=rectangle]; }
+"AZQ" -> 763500480
+"AZR" -> 763500480
+{ "AZS"; }
+763500480 -> "AZS"
+{ rank=source; "AZT"; }
+{ rank=source; "AZU"; }
+{ rank=source; "AZV"; }
+{ rank=source; "AZW"; }
+{ 764763296 [label ="QuantizedMatmul", shape=rectangle]; }
+"AZK" -> 764763296
+"AZU" -> 764763296
+"AZV" -> 764763296
+"AZW" -> 764763296
+{ "AZX"; }
+764763296 -> "AZX"
+{ 764487760 [label ="Reshape", shape=rectangle]; }
+"AZX" -> 764487760
+{ "AZY"; }
+764487760 -> "AZY"
+{ 762725600 [label ="Transpose", shape=rectangle]; }
+"AZY" -> 762725600
+{ "AZZ"; }
+762725600 -> "AZZ"
+{ rank=source; "BAA"; }
+{ 764831296 [label ="RoPE", shape=rectangle]; }
+"AZZ" -> 764831296
+"BAA" -> 764831296
+{ "BAB"; }
+764831296 -> "BAB"
+{ 764831952 [label ="SliceUpdate", shape=rectangle]; }
+"AZT" -> 764831952
+"BAB" -> 764831952
+{ "BAC"; }
+764831952 -> "BAC"
+{ 764771216 [label ="Slice", shape=rectangle]; }
+"BAC" -> 764771216
+{ "BAD"; }
+764771216 -> "BAD"
+{ rank=source; "BAE"; }
+{ rank=source; "BAF"; }
+{ rank=source; "BAG"; }
+{ rank=source; "BAH"; }
+{ 763717712 [label ="QuantizedMatmul", shape=rectangle]; }
+"AZK" -> 763717712
+"BAF" -> 763717712
+"BAG" -> 763717712
+"BAH" -> 763717712
+{ "BAI"; }
+763717712 -> "BAI"
+{ 764816176 [label ="Reshape", shape=rectangle]; }
+"BAI" -> 764816176
+{ "BAJ"; }
+764816176 -> "BAJ"
+{ 762725712 [label ="Transpose", shape=rectangle]; }
+"BAJ" -> 762725712
+{ "BAK"; }
+762725712 -> "BAK"
+{ 764832224 [label ="SliceUpdate", shape=rectangle]; }
+"BAE" -> 764832224
+"BAK" -> 764832224
+{ "BAL"; }
+764832224 -> "BAL"
+{ 764771888 [label ="Slice", shape=rectangle]; }
+"BAL" -> 764771888
+{ "BAM"; }
+764771888 -> "BAM"
+{ 763741088 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"AZS" -> 763741088
+"BAD" -> 763741088
+"BAM" -> 763741088
+{ "BAN"; }
+763741088 -> "BAN"
+{ 763741616 [label ="Transpose", shape=rectangle]; }
+"BAN" -> 763741616
+{ "BAO"; }
+763741616 -> "BAO"
+{ 763742128 [label ="Reshape", shape=rectangle]; }
+"BAO" -> 763742128
+{ "BAP"; }
+763742128 -> "BAP"
+{ rank=source; "BAQ"; }
+{ rank=source; "BAR"; }
+{ rank=source; "BAS"; }
+{ 764817680 [label ="QuantizedMatmul", shape=rectangle]; }
+"BAP" -> 764817680
+"BAQ" -> 764817680
+"BAR" -> 764817680
+"BAS" -> 764817680
+{ "BAT"; }
+764817680 -> "BAT"
+{ 764771168 [label ="Add", shape=rectangle]; }
+"AZI" -> 764771168
+"BAT" -> 764771168
+{ "BAU"; }
+764771168 -> "BAU"
+{ rank=source; "BAV"; }
+{ 764601616 [label ="RMSNorm", shape=rectangle]; }
+"BAU" -> 764601616
+"BAV" -> 764601616
+{ "BAW"; }
+764601616 -> "BAW"
+{ rank=source; "BAX"; }
+{ rank=source; "BAY"; }
+{ rank=source; "BAZ"; }
+{ 764602240 [label ="QuantizedMatmul", shape=rectangle]; }
+"BAW" -> 764602240
+"BAX" -> 764602240
+"BAY" -> 764602240
+"BAZ" -> 764602240
+{ "BBA"; }
+764602240 -> "BBA"
+{ rank=source; "BBB"; }
+{ rank=source; "BBC"; }
+{ rank=source; "BBD"; }
+{ 764652176 [label ="QuantizedMatmul", shape=rectangle]; }
+"BAW" -> 764652176
+"BBB" -> 764652176
+"BBC" -> 764652176
+"BBD" -> 764652176
+{ "BBE"; }
+764652176 -> "BBE"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BBA" -> 462412064
+"BBE" -> 462412064
+{ "BBF"; }
+462412064 -> "BBF"
+{ rank=source; "BBG"; }
+{ rank=source; "BBH"; }
+{ rank=source; "BBI"; }
+{ 763665840 [label ="QuantizedMatmul", shape=rectangle]; }
+"BBF" -> 763665840
+"BBG" -> 763665840
+"BBH" -> 763665840
+"BBI" -> 763665840
+{ "BBJ"; }
+763665840 -> "BBJ"
+{ 763665904 [label ="Add", shape=rectangle]; }
+"BAU" -> 763665904
+"BBJ" -> 763665904
+{ "BBK"; }
+763665904 -> "BBK"
+{ rank=source; "BBL"; }
+{ 764536672 [label ="RMSNorm", shape=rectangle]; }
+"BBK" -> 764536672
+"BBL" -> 764536672
+{ "BBM"; }
+764536672 -> "BBM"
+{ rank=source; "BBN"; }
+{ rank=source; "BBO"; }
+{ rank=source; "BBP"; }
+{ 764537168 [label ="QuantizedMatmul", shape=rectangle]; }
+"BBM" -> 764537168
+"BBN" -> 764537168
+"BBO" -> 764537168
+"BBP" -> 764537168
+{ "BBQ"; }
+764537168 -> "BBQ"
+{ 764652240 [label ="Reshape", shape=rectangle]; }
+"BBQ" -> 764652240
+{ "BBR"; }
+764652240 -> "BBR"
+{ 764538320 [label ="Transpose", shape=rectangle]; }
+"BBR" -> 764538320
+{ "BBS"; }
+764538320 -> "BBS"
+{ rank=source; "BBT"; }
+{ 763666224 [label ="RoPE", shape=rectangle]; }
+"BBS" -> 763666224
+"BBT" -> 763666224
+{ "BBU"; }
+763666224 -> "BBU"
+{ rank=source; "BBV"; }
+{ rank=source; "BBW"; }
+{ rank=source; "BBX"; }
+{ rank=source; "BBY"; }
+{ 764537712 [label ="QuantizedMatmul", shape=rectangle]; }
+"BBM" -> 764537712
+"BBW" -> 764537712
+"BBX" -> 764537712
+"BBY" -> 764537712
+{ "BBZ"; }
+764537712 -> "BBZ"
+{ 763523408 [label ="Reshape", shape=rectangle]; }
+"BBZ" -> 763523408
+{ "BCA"; }
+763523408 -> "BCA"
+{ 763524000 [label ="Transpose", shape=rectangle]; }
+"BCA" -> 763524000
+{ "BCB"; }
+763524000 -> "BCB"
+{ rank=source; "BCC"; }
+{ 763744672 [label ="RoPE", shape=rectangle]; }
+"BCB" -> 763744672
+"BCC" -> 763744672
+{ "BCD"; }
+763744672 -> "BCD"
+{ 763745328 [label ="SliceUpdate", shape=rectangle]; }
+"BBV" -> 763745328
+"BCD" -> 763745328
+{ "BCE"; }
+763745328 -> "BCE"
+{ 764765952 [label ="Slice", shape=rectangle]; }
+"BCE" -> 764765952
+{ "BCF"; }
+764765952 -> "BCF"
+{ rank=source; "BCG"; }
+{ rank=source; "BCH"; }
+{ rank=source; "BCI"; }
+{ rank=source; "BCJ"; }
+{ 764538256 [label ="QuantizedMatmul", shape=rectangle]; }
+"BBM" -> 764538256
+"BCH" -> 764538256
+"BCI" -> 764538256
+"BCJ" -> 764538256
+{ "BCK"; }
+764538256 -> "BCK"
+{ 764668528 [label ="Reshape", shape=rectangle]; }
+"BCK" -> 764668528
+{ "BCL"; }
+764668528 -> "BCL"
+{ 764669120 [label ="Transpose", shape=rectangle]; }
+"BCL" -> 764669120
+{ "BCM"; }
+764669120 -> "BCM"
+{ 763514864 [label ="SliceUpdate", shape=rectangle]; }
+"BCG" -> 763514864
+"BCM" -> 763514864
+{ "BCN"; }
+763514864 -> "BCN"
+{ 764766624 [label ="Slice", shape=rectangle]; }
+"BCN" -> 764766624
+{ "BCO"; }
+764766624 -> "BCO"
+{ 764767360 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BBU" -> 764767360
+"BCF" -> 764767360
+"BCO" -> 764767360
+{ "BCP"; }
+764767360 -> "BCP"
+{ 763746048 [label ="Transpose", shape=rectangle]; }
+"BCP" -> 763746048
+{ "BCQ"; }
+763746048 -> "BCQ"
+{ 763510848 [label ="Reshape", shape=rectangle]; }
+"BCQ" -> 763510848
+{ "BCR"; }
+763510848 -> "BCR"
+{ rank=source; "BCS"; }
+{ rank=source; "BCT"; }
+{ rank=source; "BCU"; }
+{ 763511456 [label ="QuantizedMatmul", shape=rectangle]; }
+"BCR" -> 763511456
+"BCS" -> 763511456
+"BCT" -> 763511456
+"BCU" -> 763511456
+{ "BCV"; }
+763511456 -> "BCV"
+{ 764765904 [label ="Add", shape=rectangle]; }
+"BBK" -> 764765904
+"BCV" -> 764765904
+{ "BCW"; }
+764765904 -> "BCW"
+{ rank=source; "BCX"; }
+{ 763512368 [label ="RMSNorm", shape=rectangle]; }
+"BCW" -> 763512368
+"BCX" -> 763512368
+{ "BCY"; }
+763512368 -> "BCY"
+{ rank=source; "BCZ"; }
+{ rank=source; "BDA"; }
+{ rank=source; "BDB"; }
+{ 764595664 [label ="QuantizedMatmul", shape=rectangle]; }
+"BCY" -> 764595664
+"BCZ" -> 764595664
+"BDA" -> 764595664
+"BDB" -> 764595664
+{ "BDC"; }
+764595664 -> "BDC"
+{ rank=source; "BDD"; }
+{ rank=source; "BDE"; }
+{ rank=source; "BDF"; }
+{ 764596208 [label ="QuantizedMatmul", shape=rectangle]; }
+"BCY" -> 764596208
+"BDD" -> 764596208
+"BDE" -> 764596208
+"BDF" -> 764596208
+{ "BDG"; }
+764596208 -> "BDG"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BDC" -> 462412064
+"BDG" -> 462412064
+{ "BDH"; }
+462412064 -> "BDH"
+{ rank=source; "BDI"; }
+{ rank=source; "BDJ"; }
+{ rank=source; "BDK"; }
+{ 764596672 [label ="QuantizedMatmul", shape=rectangle]; }
+"BDH" -> 764596672
+"BDI" -> 764596672
+"BDJ" -> 764596672
+"BDK" -> 764596672
+{ "BDL"; }
+764596672 -> "BDL"
+{ 764596800 [label ="Add", shape=rectangle]; }
+"BCW" -> 764596800
+"BDL" -> 764596800
+{ "BDM"; }
+764596800 -> "BDM"
+{ rank=source; "BDN"; }
+{ 763642464 [label ="RMSNorm", shape=rectangle]; }
+"BDM" -> 763642464
+"BDN" -> 763642464
+{ "BDO"; }
+763642464 -> "BDO"
+{ rank=source; "BDP"; }
+{ rank=source; "BDQ"; }
+{ rank=source; "BDR"; }
+{ 763642960 [label ="QuantizedMatmul", shape=rectangle]; }
+"BDO" -> 763642960
+"BDP" -> 763642960
+"BDQ" -> 763642960
+"BDR" -> 763642960
+{ "BDS"; }
+763642960 -> "BDS"
+{ 763609344 [label ="Reshape", shape=rectangle]; }
+"BDS" -> 763609344
+{ "BDT"; }
+763609344 -> "BDT"
+{ 763609872 [label ="Transpose", shape=rectangle]; }
+"BDT" -> 763609872
+{ "BDU"; }
+763609872 -> "BDU"
+{ rank=source; "BDV"; }
+{ 764597120 [label ="RoPE", shape=rectangle]; }
+"BDU" -> 764597120
+"BDV" -> 764597120
+{ "BDW"; }
+764597120 -> "BDW"
+{ rank=source; "BDX"; }
+{ rank=source; "BDY"; }
+{ rank=source; "BDZ"; }
+{ rank=source; "BEA"; }
+{ 763643504 [label ="QuantizedMatmul", shape=rectangle]; }
+"BDO" -> 763643504
+"BDY" -> 763643504
+"BDZ" -> 763643504
+"BEA" -> 763643504
+{ "BEB"; }
+763643504 -> "BEB"
+{ 763610384 [label ="Reshape", shape=rectangle]; }
+"BEB" -> 763610384
+{ "BEC"; }
+763610384 -> "BEC"
+{ 763667360 [label ="Transpose", shape=rectangle]; }
+"BEC" -> 763667360
+{ "BED"; }
+763667360 -> "BED"
+{ rank=source; "BEE"; }
+{ 764603280 [label ="RoPE", shape=rectangle]; }
+"BED" -> 764603280
+"BEE" -> 764603280
+{ "BEF"; }
+764603280 -> "BEF"
+{ 764603936 [label ="SliceUpdate", shape=rectangle]; }
+"BDX" -> 764603936
+"BEF" -> 764603936
+{ "BEG"; }
+764603936 -> "BEG"
+{ 763553008 [label ="Slice", shape=rectangle]; }
+"BEG" -> 763553008
+{ "BEH"; }
+763553008 -> "BEH"
+{ rank=source; "BEI"; }
+{ rank=source; "BEJ"; }
+{ rank=source; "BEK"; }
+{ rank=source; "BEL"; }
+{ 763643568 [label ="QuantizedMatmul", shape=rectangle]; }
+"BDO" -> 763643568
+"BEJ" -> 763643568
+"BEK" -> 763643568
+"BEL" -> 763643568
+{ "BEM"; }
+763643568 -> "BEM"
+{ 764610416 [label ="Reshape", shape=rectangle]; }
+"BEM" -> 764610416
+{ "BEN"; }
+764610416 -> "BEN"
+{ 764611008 [label ="Transpose", shape=rectangle]; }
+"BEN" -> 764611008
+{ "BEO"; }
+764611008 -> "BEO"
+{ 764604656 [label ="SliceUpdate", shape=rectangle]; }
+"BEI" -> 764604656
+"BEO" -> 764604656
+{ "BEP"; }
+764604656 -> "BEP"
+{ 764773408 [label ="Slice", shape=rectangle]; }
+"BEP" -> 764773408
+{ "BEQ"; }
+764773408 -> "BEQ"
+{ 764774080 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BDW" -> 764774080
+"BEH" -> 764774080
+"BEQ" -> 764774080
+{ "BER"; }
+764774080 -> "BER"
+{ 764605328 [label ="Transpose", shape=rectangle]; }
+"BER" -> 764605328
+{ "BES"; }
+764605328 -> "BES"
+{ 764775040 [label ="Reshape", shape=rectangle]; }
+"BES" -> 764775040
+{ "BET"; }
+764775040 -> "BET"
+{ rank=source; "BEU"; }
+{ rank=source; "BEV"; }
+{ rank=source; "BEW"; }
+{ 764624576 [label ="QuantizedMatmul", shape=rectangle]; }
+"BET" -> 764624576
+"BEU" -> 764624576
+"BEV" -> 764624576
+"BEW" -> 764624576
+{ "BEX"; }
+764624576 -> "BEX"
+{ 764603840 [label ="Add", shape=rectangle]; }
+"BDM" -> 764603840
+"BEX" -> 764603840
+{ "BEY"; }
+764603840 -> "BEY"
+{ rank=source; "BEZ"; }
+{ 764625536 [label ="RMSNorm", shape=rectangle]; }
+"BEY" -> 764625536
+"BEZ" -> 764625536
+{ "BFA"; }
+764625536 -> "BFA"
+{ rank=source; "BFB"; }
+{ rank=source; "BFC"; }
+{ rank=source; "BFD"; }
+{ 764626160 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFA" -> 764626160
+"BFB" -> 764626160
+"BFC" -> 764626160
+"BFD" -> 764626160
+{ "BFE"; }
+764626160 -> "BFE"
+{ rank=source; "BFF"; }
+{ rank=source; "BFG"; }
+{ rank=source; "BFH"; }
+{ 764637776 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFA" -> 764637776
+"BFF" -> 764637776
+"BFG" -> 764637776
+"BFH" -> 764637776
+{ "BFI"; }
+764637776 -> "BFI"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BFE" -> 462412064
+"BFI" -> 462412064
+{ "BFJ"; }
+462412064 -> "BFJ"
+{ rank=source; "BFK"; }
+{ rank=source; "BFL"; }
+{ rank=source; "BFM"; }
+{ 764665856 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFJ" -> 764665856
+"BFK" -> 764665856
+"BFL" -> 764665856
+"BFM" -> 764665856
+{ "BFN"; }
+764665856 -> "BFN"
+{ 764626624 [label ="Add", shape=rectangle]; }
+"BEY" -> 764626624
+"BFN" -> 764626624
+{ "BFO"; }
+764626624 -> "BFO"
+{ rank=source; "BFP"; }
+{ 764667776 [label ="RMSNorm", shape=rectangle]; }
+"BFO" -> 764667776
+"BFP" -> 764667776
+{ "BFQ"; }
+764667776 -> "BFQ"
+{ rank=source; "BFR"; }
+{ rank=source; "BFS"; }
+{ rank=source; "BFT"; }
+{ 764663088 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFQ" -> 764663088
+"BFR" -> 764663088
+"BFS" -> 764663088
+"BFT" -> 764663088
+{ "BFU"; }
+764663088 -> "BFU"
+{ 764664640 [label ="Reshape", shape=rectangle]; }
+"BFU" -> 764664640
+{ "BFV"; }
+764664640 -> "BFV"
+{ 764665168 [label ="Transpose", shape=rectangle]; }
+"BFV" -> 764665168
+{ "BFW"; }
+764665168 -> "BFW"
+{ rank=source; "BFX"; }
+{ 764666208 [label ="RoPE", shape=rectangle]; }
+"BFW" -> 764666208
+"BFX" -> 764666208
+{ "BFY"; }
+764666208 -> "BFY"
+{ rank=source; "BFZ"; }
+{ rank=source; "BGA"; }
+{ rank=source; "BGB"; }
+{ rank=source; "BGC"; }
+{ 764663632 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFQ" -> 764663632
+"BGA" -> 764663632
+"BGB" -> 764663632
+"BGC" -> 764663632
+{ "BGD"; }
+764663632 -> "BGD"
+{ 764566448 [label ="Reshape", shape=rectangle]; }
+"BGD" -> 764566448
+{ "BGE"; }
+764566448 -> "BGE"
+{ 764567040 [label ="Transpose", shape=rectangle]; }
+"BGE" -> 764567040
+{ "BGF"; }
+764567040 -> "BGF"
+{ rank=source; "BGG"; }
+{ 764665280 [label ="RoPE", shape=rectangle]; }
+"BGF" -> 764665280
+"BGG" -> 764665280
+{ "BGH"; }
+764665280 -> "BGH"
+{ 762845536 [label ="SliceUpdate", shape=rectangle]; }
+"BFZ" -> 762845536
+"BGH" -> 762845536
+{ "BGI"; }
+762845536 -> "BGI"
+{ 763592864 [label ="Slice", shape=rectangle]; }
+"BGI" -> 763592864
+{ "BGJ"; }
+763592864 -> "BGJ"
+{ rank=source; "BGK"; }
+{ rank=source; "BGL"; }
+{ rank=source; "BGM"; }
+{ rank=source; "BGN"; }
+{ 764664176 [label ="QuantizedMatmul", shape=rectangle]; }
+"BFQ" -> 764664176
+"BGL" -> 764664176
+"BGM" -> 764664176
+"BGN" -> 764664176
+{ "BGO"; }
+764664176 -> "BGO"
+{ 764567552 [label ="Reshape", shape=rectangle]; }
+"BGO" -> 764567552
+{ "BGP"; }
+764567552 -> "BGP"
+{ 764568144 [label ="Transpose", shape=rectangle]; }
+"BGP" -> 764568144
+{ "BGQ"; }
+764568144 -> "BGQ"
+{ 762846256 [label ="SliceUpdate", shape=rectangle]; }
+"BGK" -> 762846256
+"BGQ" -> 762846256
+{ "BGR"; }
+762846256 -> "BGR"
+{ 763593536 [label ="Slice", shape=rectangle]; }
+"BGR" -> 763593536
+{ "BGS"; }
+763593536 -> "BGS"
+{ 763594272 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BFY" -> 763594272
+"BGJ" -> 763594272
+"BGS" -> 763594272
+{ "BGT"; }
+763594272 -> "BGT"
+{ 763594800 [label ="Transpose", shape=rectangle]; }
+"BGT" -> 763594800
+{ "BGU"; }
+763594800 -> "BGU"
+{ 762846528 [label ="Reshape", shape=rectangle]; }
+"BGU" -> 762846528
+{ "BGV"; }
+762846528 -> "BGV"
+{ rank=source; "BGW"; }
+{ rank=source; "BGX"; }
+{ rank=source; "BGY"; }
+{ 764539568 [label ="QuantizedMatmul", shape=rectangle]; }
+"BGV" -> 764539568
+"BGW" -> 764539568
+"BGX" -> 764539568
+"BGY" -> 764539568
+{ "BGZ"; }
+764539568 -> "BGZ"
+{ 763592816 [label ="Add", shape=rectangle]; }
+"BFO" -> 763592816
+"BGZ" -> 763592816
+{ "BHA"; }
+763592816 -> "BHA"
+{ rank=source; "BHB"; }
+{ 764540480 [label ="RMSNorm", shape=rectangle]; }
+"BHA" -> 764540480
+"BHB" -> 764540480
+{ "BHC"; }
+764540480 -> "BHC"
+{ rank=source; "BHD"; }
+{ rank=source; "BHE"; }
+{ rank=source; "BHF"; }
+{ 764541104 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHC" -> 764541104
+"BHD" -> 764541104
+"BHE" -> 764541104
+"BHF" -> 764541104
+{ "BHG"; }
+764541104 -> "BHG"
+{ rank=source; "BHH"; }
+{ rank=source; "BHI"; }
+{ rank=source; "BHJ"; }
+{ 764541648 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHC" -> 764541648
+"BHH" -> 764541648
+"BHI" -> 764541648
+"BHJ" -> 764541648
+{ "BHK"; }
+764541648 -> "BHK"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BHG" -> 462412064
+"BHK" -> 462412064
+{ "BHL"; }
+462412064 -> "BHL"
+{ rank=source; "BHM"; }
+{ rank=source; "BHN"; }
+{ rank=source; "BHO"; }
+{ 764556800 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHL" -> 764556800
+"BHM" -> 764556800
+"BHN" -> 764556800
+"BHO" -> 764556800
+{ "BHP"; }
+764556800 -> "BHP"
+{ 764556928 [label ="Add", shape=rectangle]; }
+"BHA" -> 764556928
+"BHP" -> 764556928
+{ "BHQ"; }
+764556928 -> "BHQ"
+{ rank=source; "BHR"; }
+{ 764558816 [label ="RMSNorm", shape=rectangle]; }
+"BHQ" -> 764558816
+"BHR" -> 764558816
+{ "BHS"; }
+764558816 -> "BHS"
+{ rank=source; "BHT"; }
+{ rank=source; "BHU"; }
+{ rank=source; "BHV"; }
+{ 764559312 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHS" -> 764559312
+"BHT" -> 764559312
+"BHU" -> 764559312
+"BHV" -> 764559312
+{ "BHW"; }
+764559312 -> "BHW"
+{ 763261264 [label ="Reshape", shape=rectangle]; }
+"BHW" -> 763261264
+{ "BHX"; }
+763261264 -> "BHX"
+{ 763261792 [label ="Transpose", shape=rectangle]; }
+"BHX" -> 763261792
+{ "BHY"; }
+763261792 -> "BHY"
+{ rank=source; "BHZ"; }
+{ 764557248 [label ="RoPE", shape=rectangle]; }
+"BHY" -> 764557248
+"BHZ" -> 764557248
+{ "BIA"; }
+764557248 -> "BIA"
+{ rank=source; "BIB"; }
+{ rank=source; "BIC"; }
+{ rank=source; "BID"; }
+{ rank=source; "BIE"; }
+{ 763260256 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHS" -> 763260256
+"BIC" -> 763260256
+"BID" -> 763260256
+"BIE" -> 763260256
+{ "BIF"; }
+763260256 -> "BIF"
+{ 763262304 [label ="Reshape", shape=rectangle]; }
+"BIF" -> 763262304
+{ "BIG"; }
+763262304 -> "BIG"
+{ 763262896 [label ="Transpose", shape=rectangle]; }
+"BIG" -> 763262896
+{ "BIH"; }
+763262896 -> "BIH"
+{ rank=source; "BII"; }
+{ 764813056 [label ="RoPE", shape=rectangle]; }
+"BIH" -> 764813056
+"BII" -> 764813056
+{ "BIJ"; }
+764813056 -> "BIJ"
+{ 764813712 [label ="SliceUpdate", shape=rectangle]; }
+"BIB" -> 764813712
+"BIJ" -> 764813712
+{ "BIK"; }
+764813712 -> "BIK"
+{ 764826896 [label ="Slice", shape=rectangle]; }
+"BIK" -> 764826896
+{ "BIL"; }
+764826896 -> "BIL"
+{ rank=source; "BIM"; }
+{ rank=source; "BIN"; }
+{ rank=source; "BIO"; }
+{ rank=source; "BIP"; }
+{ 763260800 [label ="QuantizedMatmul", shape=rectangle]; }
+"BHS" -> 763260800
+"BIN" -> 763260800
+"BIO" -> 763260800
+"BIP" -> 763260800
+{ "BIQ"; }
+763260800 -> "BIQ"
+{ 763263008 [label ="Reshape", shape=rectangle]; }
+"BIQ" -> 763263008
+{ "BIR"; }
+763263008 -> "BIR"
+{ 764811344 [label ="Transpose", shape=rectangle]; }
+"BIR" -> 764811344
+{ "BIS"; }
+764811344 -> "BIS"
+{ 764826176 [label ="SliceUpdate", shape=rectangle]; }
+"BIM" -> 764826176
+"BIS" -> 764826176
+{ "BIT"; }
+764826176 -> "BIT"
+{ 764827568 [label ="Slice", shape=rectangle]; }
+"BIT" -> 764827568
+{ "BIU"; }
+764827568 -> "BIU"
+{ 764828304 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BIA" -> 764828304
+"BIL" -> 764828304
+"BIU" -> 764828304
+{ "BIV"; }
+764828304 -> "BIV"
+{ 764828832 [label ="Transpose", shape=rectangle]; }
+"BIV" -> 764828832
+{ "BIW"; }
+764828832 -> "BIW"
+{ 763651072 [label ="Reshape", shape=rectangle]; }
+"BIW" -> 763651072
+{ "BIX"; }
+763651072 -> "BIX"
+{ rank=source; "BIY"; }
+{ rank=source; "BIZ"; }
+{ rank=source; "BJA"; }
+{ 763651200 [label ="QuantizedMatmul", shape=rectangle]; }
+"BIX" -> 763651200
+"BIY" -> 763651200
+"BIZ" -> 763651200
+"BJA" -> 763651200
+{ "BJB"; }
+763651200 -> "BJB"
+{ 764826848 [label ="Add", shape=rectangle]; }
+"BHQ" -> 764826848
+"BJB" -> 764826848
+{ "BJC"; }
+764826848 -> "BJC"
+{ rank=source; "BJD"; }
+{ 764829344 [label ="RMSNorm", shape=rectangle]; }
+"BJC" -> 764829344
+"BJD" -> 764829344
+{ "BJE"; }
+764829344 -> "BJE"
+{ rank=source; "BJF"; }
+{ rank=source; "BJG"; }
+{ rank=source; "BJH"; }
+{ 763566320 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJE" -> 763566320
+"BJF" -> 763566320
+"BJG" -> 763566320
+"BJH" -> 763566320
+{ "BJI"; }
+763566320 -> "BJI"
+{ rank=source; "BJJ"; }
+{ rank=source; "BJK"; }
+{ rank=source; "BJL"; }
+{ 763566864 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJE" -> 763566864
+"BJJ" -> 763566864
+"BJK" -> 763566864
+"BJL" -> 763566864
+{ "BJM"; }
+763566864 -> "BJM"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BJI" -> 462412064
+"BJM" -> 462412064
+{ "BJN"; }
+462412064 -> "BJN"
+{ rank=source; "BJO"; }
+{ rank=source; "BJP"; }
+{ rank=source; "BJQ"; }
+{ 763567328 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJN" -> 763567328
+"BJO" -> 763567328
+"BJP" -> 763567328
+"BJQ" -> 763567328
+{ "BJR"; }
+763567328 -> "BJR"
+{ 763567456 [label ="Add", shape=rectangle]; }
+"BJC" -> 763567456
+"BJR" -> 763567456
+{ "BJS"; }
+763567456 -> "BJS"
+{ rank=source; "BJT"; }
+{ 764615168 [label ="RMSNorm", shape=rectangle]; }
+"BJS" -> 764615168
+"BJT" -> 764615168
+{ "BJU"; }
+764615168 -> "BJU"
+{ rank=source; "BJV"; }
+{ rank=source; "BJW"; }
+{ rank=source; "BJX"; }
+{ 764615664 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJU" -> 764615664
+"BJV" -> 764615664
+"BJW" -> 764615664
+"BJX" -> 764615664
+{ "BJY"; }
+764615664 -> "BJY"
+{ 764617216 [label ="Reshape", shape=rectangle]; }
+"BJY" -> 764617216
+{ "BJZ"; }
+764617216 -> "BJZ"
+{ 763580784 [label ="Transpose", shape=rectangle]; }
+"BJZ" -> 763580784
+{ "BKA"; }
+763580784 -> "BKA"
+{ rank=source; "BKB"; }
+{ 763567776 [label ="RoPE", shape=rectangle]; }
+"BKA" -> 763567776
+"BKB" -> 763567776
+{ "BKC"; }
+763567776 -> "BKC"
+{ rank=source; "BKD"; }
+{ rank=source; "BKE"; }
+{ rank=source; "BKF"; }
+{ rank=source; "BKG"; }
+{ 764616208 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJU" -> 764616208
+"BKE" -> 764616208
+"BKF" -> 764616208
+"BKG" -> 764616208
+{ "BKH"; }
+764616208 -> "BKH"
+{ 763581296 [label ="Reshape", shape=rectangle]; }
+"BKH" -> 763581296
+{ "BKI"; }
+763581296 -> "BKI"
+{ 763581888 [label ="Transpose", shape=rectangle]; }
+"BKI" -> 763581888
+{ "BKJ"; }
+763581888 -> "BKJ"
+{ rank=source; "BKK"; }
+{ 764519648 [label ="RoPE", shape=rectangle]; }
+"BKJ" -> 764519648
+"BKK" -> 764519648
+{ "BKL"; }
+764519648 -> "BKL"
+{ 764617344 [label ="SliceUpdate", shape=rectangle]; }
+"BKD" -> 764617344
+"BKL" -> 764617344
+{ "BKM"; }
+764617344 -> "BKM"
+{ 764521472 [label ="Slice", shape=rectangle]; }
+"BKM" -> 764521472
+{ "BKN"; }
+764521472 -> "BKN"
+{ rank=source; "BKO"; }
+{ rank=source; "BKP"; }
+{ rank=source; "BKQ"; }
+{ rank=source; "BKR"; }
+{ 764616752 [label ="QuantizedMatmul", shape=rectangle]; }
+"BJU" -> 764616752
+"BKP" -> 764616752
+"BKQ" -> 764616752
+"BKR" -> 764616752
+{ "BKS"; }
+764616752 -> "BKS"
+{ 763582400 [label ="Reshape", shape=rectangle]; }
+"BKS" -> 763582400
+{ "BKT"; }
+763582400 -> "BKT"
+{ 763582992 [label ="Transpose", shape=rectangle]; }
+"BKT" -> 763582992
+{ "BKU"; }
+763582992 -> "BKU"
+{ 764520752 [label ="SliceUpdate", shape=rectangle]; }
+"BKO" -> 764520752
+"BKU" -> 764520752
+{ "BKV"; }
+764520752 -> "BKV"
+{ 764522144 [label ="Slice", shape=rectangle]; }
+"BKV" -> 764522144
+{ "BKW"; }
+764522144 -> "BKW"
+{ 764820400 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BKC" -> 764820400
+"BKN" -> 764820400
+"BKW" -> 764820400
+{ "BKX"; }
+764820400 -> "BKX"
+{ 764820928 [label ="Transpose", shape=rectangle]; }
+"BKX" -> 764820928
+{ "BKY"; }
+764820928 -> "BKY"
+{ 764821440 [label ="Reshape", shape=rectangle]; }
+"BKY" -> 764821440
+{ "BKZ"; }
+764821440 -> "BKZ"
+{ rank=source; "BLA"; }
+{ rank=source; "BLB"; }
+{ rank=source; "BLC"; }
+{ 764822048 [label ="QuantizedMatmul", shape=rectangle]; }
+"BKZ" -> 764822048
+"BLA" -> 764822048
+"BLB" -> 764822048
+"BLC" -> 764822048
+{ "BLD"; }
+764822048 -> "BLD"
+{ 764521424 [label ="Add", shape=rectangle]; }
+"BJS" -> 764521424
+"BLD" -> 764521424
+{ "BLE"; }
+764521424 -> "BLE"
+{ rank=source; "BLF"; }
+{ 764823008 [label ="RMSNorm", shape=rectangle]; }
+"BLE" -> 764823008
+"BLF" -> 764823008
+{ "BLG"; }
+764823008 -> "BLG"
+{ rank=source; "BLH"; }
+{ rank=source; "BLI"; }
+{ rank=source; "BLJ"; }
+{ 764823632 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLG" -> 764823632
+"BLH" -> 764823632
+"BLI" -> 764823632
+"BLJ" -> 764823632
+{ "BLK"; }
+764823632 -> "BLK"
+{ rank=source; "BLL"; }
+{ rank=source; "BLM"; }
+{ rank=source; "BLN"; }
+{ 764776032 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLG" -> 764776032
+"BLL" -> 764776032
+"BLM" -> 764776032
+"BLN" -> 764776032
+{ "BLO"; }
+764776032 -> "BLO"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BLK" -> 462412064
+"BLO" -> 462412064
+{ "BLP"; }
+462412064 -> "BLP"
+{ rank=source; "BLQ"; }
+{ rank=source; "BLR"; }
+{ rank=source; "BLS"; }
+{ 764776496 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLP" -> 764776496
+"BLQ" -> 764776496
+"BLR" -> 764776496
+"BLS" -> 764776496
+{ "BLT"; }
+764776496 -> "BLT"
+{ 764776624 [label ="Add", shape=rectangle]; }
+"BLE" -> 764776624
+"BLT" -> 764776624
+{ "BLU"; }
+764776624 -> "BLU"
+{ rank=source; "BLV"; }
+{ 764778512 [label ="RMSNorm", shape=rectangle]; }
+"BLU" -> 764778512
+"BLV" -> 764778512
+{ "BLW"; }
+764778512 -> "BLW"
+{ rank=source; "BLX"; }
+{ rank=source; "BLY"; }
+{ rank=source; "BLZ"; }
+{ 764779008 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLW" -> 764779008
+"BLX" -> 764779008
+"BLY" -> 764779008
+"BLZ" -> 764779008
+{ "BMA"; }
+764779008 -> "BMA"
+{ 764631728 [label ="Reshape", shape=rectangle]; }
+"BMA" -> 764631728
+{ "BMB"; }
+764631728 -> "BMB"
+{ 764780160 [label ="Transpose", shape=rectangle]; }
+"BMB" -> 764780160
+{ "BMC"; }
+764780160 -> "BMC"
+{ rank=source; "BMD"; }
+{ 764776944 [label ="RoPE", shape=rectangle]; }
+"BMC" -> 764776944
+"BMD" -> 764776944
+{ "BME"; }
+764776944 -> "BME"
+{ rank=source; "BMF"; }
+{ rank=source; "BMG"; }
+{ rank=source; "BMH"; }
+{ rank=source; "BMI"; }
+{ 764779552 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLW" -> 764779552
+"BMG" -> 764779552
+"BMH" -> 764779552
+"BMI" -> 764779552
+{ "BMJ"; }
+764779552 -> "BMJ"
+{ 764632688 [label ="Reshape", shape=rectangle]; }
+"BMJ" -> 764632688
+{ "BMK"; }
+764632688 -> "BMK"
+{ 764633280 [label ="Transpose", shape=rectangle]; }
+"BMK" -> 764633280
+{ "BML"; }
+764633280 -> "BML"
+{ rank=source; "BMM"; }
+{ 764636096 [label ="RoPE", shape=rectangle]; }
+"BML" -> 764636096
+"BMM" -> 764636096
+{ "BMN"; }
+764636096 -> "BMN"
+{ 764578064 [label ="SliceUpdate", shape=rectangle]; }
+"BMF" -> 764578064
+"BMN" -> 764578064
+{ "BMO"; }
+764578064 -> "BMO"
+{ 764579504 [label ="Slice", shape=rectangle]; }
+"BMO" -> 764579504
+{ "BMP"; }
+764579504 -> "BMP"
+{ rank=source; "BMQ"; }
+{ rank=source; "BMR"; }
+{ rank=source; "BMS"; }
+{ rank=source; "BMT"; }
+{ 764780096 [label ="QuantizedMatmul", shape=rectangle]; }
+"BLW" -> 764780096
+"BMR" -> 764780096
+"BMS" -> 764780096
+"BMT" -> 764780096
+{ "BMU"; }
+764780096 -> "BMU"
+{ 764633792 [label ="Reshape", shape=rectangle]; }
+"BMU" -> 764633792
+{ "BMV"; }
+764633792 -> "BMV"
+{ 764634384 [label ="Transpose", shape=rectangle]; }
+"BMV" -> 764634384
+{ "BMW"; }
+764634384 -> "BMW"
+{ 764578784 [label ="SliceUpdate", shape=rectangle]; }
+"BMQ" -> 764578784
+"BMW" -> 764578784
+{ "BMX"; }
+764578784 -> "BMX"
+{ 764580176 [label ="Slice", shape=rectangle]; }
+"BMX" -> 764580176
+{ "BMY"; }
+764580176 -> "BMY"
+{ 764580912 [label ="ScaledDotProductAttention", shape=rectangle]; }
+"BME" -> 764580912
+"BMP" -> 764580912
+"BMY" -> 764580912
+{ "BMZ"; }
+764580912 -> "BMZ"
+{ 764581440 [label ="Transpose", shape=rectangle]; }
+"BMZ" -> 764581440
+{ "BNA"; }
+764581440 -> "BNA"
+{ 764581952 [label ="Reshape", shape=rectangle]; }
+"BNA" -> 764581952
+{ "BNB"; }
+764581952 -> "BNB"
+{ rank=source; "BNC"; }
+{ rank=source; "BND"; }
+{ rank=source; "BNE"; }
+{ 764582560 [label ="QuantizedMatmul", shape=rectangle]; }
+"BNB" -> 764582560
+"BNC" -> 764582560
+"BND" -> 764582560
+"BNE" -> 764582560
+{ "BNF"; }
+764582560 -> "BNF"
+{ 764579456 [label ="Add", shape=rectangle]; }
+"BLU" -> 764579456
+"BNF" -> 764579456
+{ "BNG"; }
+764579456 -> "BNG"
+{ rank=source; "BNH"; }
+{ 764270832 [label ="RMSNorm", shape=rectangle]; }
+"BNG" -> 764270832
+"BNH" -> 764270832
+{ "BNI"; }
+764270832 -> "BNI"
+{ rank=source; "BNJ"; }
+{ rank=source; "BNK"; }
+{ rank=source; "BNL"; }
+{ 764271456 [label ="QuantizedMatmul", shape=rectangle]; }
+"BNI" -> 764271456
+"BNJ" -> 764271456
+"BNK" -> 764271456
+"BNL" -> 764271456
+{ "BNM"; }
+764271456 -> "BNM"
+{ rank=source; "BNN"; }
+{ rank=source; "BNO"; }
+{ rank=source; "BNP"; }
+{ 764272000 [label ="QuantizedMatmul", shape=rectangle]; }
+"BNI" -> 764272000
+"BNN" -> 764272000
+"BNO" -> 764272000
+"BNP" -> 764272000
+{ "BNQ"; }
+764272000 -> "BNQ"
+{ 462412064 [label ="CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply", shape=rectangle]; }
+"BNM" -> 462412064
+"BNQ" -> 462412064
+{ "BNR"; }
+462412064 -> "BNR"
+{ rank=source; "BNS"; }
+{ rank=source; "BNT"; }
+{ rank=source; "BNU"; }
+{ 764272464 [label ="QuantizedMatmul", shape=rectangle]; }
+"BNR" -> 764272464
+"BNS" -> 764272464
+"BNT" -> 764272464
+"BNU" -> 764272464
+{ "BNV"; }
+764272464 -> "BNV"
+{ 764272592 [label ="Add", shape=rectangle]; }
+"BNG" -> 764272592
+"BNV" -> 764272592
+{ "BNW"; }
+764272592 -> "BNW"
+{ rank=source; "BNX"; }
+{ 764274480 [label ="RMSNorm", shape=rectangle]; }
+"BNW" -> 764274480
+"BNX" -> 764274480
+{ "BNY"; }
+764274480 -> "BNY"
+{ 764274976 [label ="AsType", shape=rectangle]; }
+"BNY" -> 764274976
+{ "BNZ"; }
+764274976 -> "BNZ"
+{ 764548080 [label ="Flatten", shape=rectangle]; }
+"BNZ" -> 764548080
+{ "BOA"; }
+764548080 -> "BOA"
+{ rank=source; "BOB"; }
+{ 764273120 [label ="Transpose", shape=rectangle]; }
+"BOB" -> 764273120
+{ "BOC"; }
+764273120 -> "BOC"
+{ 764273024 [label ="Matmul", shape=rectangle]; }
+"BOA" -> 764273024
+"BOC" -> 764273024
+{ "BOD"; }
+764273024 -> "BOD"
+{ 764548976 [label ="Unflatten", shape=rectangle]; }
+"BOD" -> 764548976
+{ rank=sink; "BOE"; }
+764548976 -> "BOE"
+}

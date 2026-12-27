@@ -1,0 +1,83 @@
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:115:extern "C" MLX_API void mlx_r26_reset() {
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:122:extern "C" MLX_API void mlx_r26_start() {
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:123:  mlx_r26_reset();
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:127:extern "C" MLX_API void mlx_r26_stop() {
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:131:extern "C" MLX_API void mlx_r26_record_launch(int site) {
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/eval.cpp:143:extern "C" MLX_API void mlx_r26_dump(const char* path) {
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/device.cpp:559:    mlx_r26_record_launch(1);
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/jit_module.h:139:    mlx_r26_record_launch(0);
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1659:  mlx_r26_record_launch(2);
+<HOME>/r23-prefill-worktree2/mlx/backend/rocm/quantized/qmm.hip:2007:extern "C" MLX_API void mlx_r26_cache_snapshot(
+constexpr size_t R26_CAPACITY = 100000;
+constexpr int R26_SITE_COUNT = 3;
+std::atomic<bool> r26_enabled{false};
+std::atomic<uint64_t> r26_counts[R26_SITE_COUNT]{};
+uint64_t r26_stamps[R26_SITE_COUNT][R26_CAPACITY];
+
+inline uint64_t r26_now_ns() {
+  return static_cast<uint64_t>(
+      std::chrono::steady_clock::now().time_since_epoch().count());
+}
+} // namespace
+
+extern "C" MLX_API void mlx_r26_reset() {
+  r26_enabled.store(false, std::memory_order_relaxed);
+  for (int site = 0; site < R26_SITE_COUNT; ++site) {
+    r26_counts[site].store(0, std::memory_order_relaxed);
+  }
+}
+
+extern "C" MLX_API void mlx_r26_start() {
+  mlx_r26_reset();
+  r26_enabled.store(true, std::memory_order_relaxed);
+}
+
+extern "C" MLX_API void mlx_r26_stop() {
+  r26_enabled.store(false, std::memory_order_relaxed);
+}
+
+extern "C" MLX_API void mlx_r26_record_launch(int site) {
+  if (!r26_enabled.load(std::memory_order_relaxed) || site < 0 ||
+      site >= R26_SITE_COUNT) {
+    return;
+  }
+  const uint64_t index =
+      r26_counts[site].fetch_add(1, std::memory_order_relaxed);
+  if (index < R26_CAPACITY) {
+    r26_stamps[site][index] = r26_now_ns();
+  }
+}
+
+extern "C" MLX_API void mlx_r26_dump(const char* path) {
+  if (path == nullptr) {
+    return;
+  }
+  FILE* handle = std::fopen(path, "w");
+  if (handle == nullptr) {
+    return;
+  }
+  uint64_t total = 0;
+  for (int site = 0; site < R26_SITE_COUNT; ++site) {
+    total += r26_counts[site].load(std::memory_order_relaxed);
+  }
+  std::fprintf(
+      handle,
+      "R26_DUMP launch_count=%llu capacity=%zu sites=%d\n",
+      static_cast<unsigned long long>(total),
+      R26_CAPACITY,
+      R26_SITE_COUNT);
+  for (int site = 0; site < R26_SITE_COUNT; ++site) {
+    const uint64_t count = r26_counts[site].load(std::memory_order_relaxed);
+    std::fprintf(handle, "S %d %llu\n", site, static_cast<unsigned long long>(count));
+    for (uint64_t i = 0; i < count && i < R26_CAPACITY; ++i) {
+      std::fprintf(
+          handle,
+          "L %d %llu\n",
+          site,
+          static_cast<unsigned long long>(r26_stamps[site][i]));
+    }
+  }
+  std::fclose(handle);
+}
+
+namespace mlx::core::gpu {

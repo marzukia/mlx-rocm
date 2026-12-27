@@ -1,0 +1,42 @@
+{
+  "status": "ZERO_CARD_COMPLETE",
+  "candidate": "PARKED",
+  "percentage_claim": "NONE",
+  "engine_path": {
+    "phi4_mini": {
+      "model_call": "mlx_lm/models/phi3.py:199-208",
+      "projection": "python/mlx/nn/layers/quantized.py:167-176",
+      "operand": "packed uint32 weight plus scales and biases at M=1"
+    },
+    "mistral_7b": {
+      "model_remap": "mlx_lm/utils.py:48-50",
+      "model_call": "mlx_lm/models/llama.py:209-219",
+      "quantization": "mlx_lm/utils.py:496-519",
+      "projection": "python/mlx/nn/layers/quantized.py:270-280",
+      "operand": "packed uint32 weight plus scales and biases at M=1"
+    }
+  },
+  "phi4_mini": {
+    "engine_row_ms_per_step": 3.8836,
+    "engine_row_source": "evidence/p13-1218/r11a3/phi4_r11a3.log:41353",
+    "full_f32_floor_ms_per_token": 4.414702658203125,
+    "packed_plus_metadata_floor_ms_per_token": 1.1726553935852053,
+    "pure_byte_floor_ceiling_ms_per_token": 3.24204726461792,
+    "direct_addressable_estimate_ms_per_token": 2.7109446064147947,
+    "required_saving_ms_per_token": 2.606683730673179,
+    "direct_headroom_ms_per_token": 0.1042608757416157,
+    "row_minus_full_floor_ms_per_token": -0.531102658203125
+  },
+  "mistral_7b": {
+    "engine_row_ms_per_step": 0.9052,
+    "engine_row_source": "evidence/p13-1218/xfacea1/session.log:46-65",
+    "engine_row_provenance": "separate wheel 7d405d81a21a00659cf1dc50689459d8; not a same-wheel R451 result",
+    "full_f32_floor_ms_per_token": 0.9640980000000001,
+    "packed_plus_metadata_floor_ms_per_token": 0.13557628125,
+    "pure_byte_floor_ceiling_ms_per_token": 0.8285217187500001,
+    "direct_addressable_estimate_ms_per_token": 0.76962371875,
+    "required_saving_ms_per_token": 0.35091921702191975,
+    "direct_headroom_ms_per_token": 0.41870450172808025,
+    "row_minus_full_floor_ms_per_token": -0.0588980000000001
+  }
+}

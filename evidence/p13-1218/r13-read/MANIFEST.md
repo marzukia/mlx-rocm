@@ -1,0 +1,1 @@
+R13 CPU-only source read at candidate branch head f67e7ab; no GPU run, no build, no card, and no speed percentage; source references are to mlx/backend/rocm/flash_attention_wmma.hip; path scan and line-wrap check passed.

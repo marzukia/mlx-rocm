@@ -1,0 +1,31 @@
+# ROUND 29 attempt 1 manifest
+# Tracked-copy digests:
+abc593363eccd3a499b3f6ff62053102  analysis.json
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+bed036dc219bc041373aa6578e67fdb7  probe.json
+2df6dd7b22f51dfbd0dca6f83b1fbeed  probe.log
+279d7912fa1a4c0e88800356c84f4e90  round1.json
+fc9e43ef2a1e3809370b94e157ba1b52  round1_T122.json
+d35701d5534d08e17f0591a0027bc02c  round1_T244.json
+3b7207be3c24039dc3a6f837f1d03f7d  round1_T489.json
+6c4ca88189e477c0308e68e02d4b7922  round1_T978.json
+db56c7bf01289d9990024bea02e3a730  round2.json
+c4cb5cb643c214b63cf969c5a8970046  round2_T122.json
+2c75a63c9549b1929779322ceebf4846  round2_T244.json
+b6140f7a233461fb49643c093a3fe943  round2_T489.json
+ed4d29d94afaf7369439d1ef48ca4817  round2_T978.json
+cc4ab346ac64fc7737045a32b93ba38e  round3.json
+a82f6e3ab39b33b9c115e93187ece77f  round3_T122.json
+7e390fed2e5786757f9c540afab4901d  round3_T244.json
+27824960713b4356e1218ae8066972ff  round3_T489.json
+7da22b3d0be59d1af7ec5eb8d0da77f9  round3_T978.json
+a13e07db141b1b762da24939de5a1476  session.log
+6f93fb070487eec977f241dcd913981e  terminal.md
+44342398f48c808f3bc462500599559c  warmup.json
+# Provenance (hashes only):
+probe_md5=dbddeb6cebbe21f48c4902f3746f81f2
+analyze_md5=54ae90aaedb9d612d1833705b69dd5d8
+finalize_md5=7c2a6a1f8b4b49b249f03bcfcbc0d218
+wheel_so_md5=7f741814096164ab1883328c11882965
+prompt_md5=ebcf931fa66a1a86b4c1e444d4fd968c
+run_rc=0

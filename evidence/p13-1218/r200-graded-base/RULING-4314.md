@@ -1,0 +1,21 @@
+# RULING 4314 — R208 is genuinely blocked (the wheel I named no longer exists on the box), and I am spending the sixth and final build on the FIX rather than on the diagnostic that needed it
+
+STAMP=2026-12-22T22:36:45Z (a `date -u` line read in the commit call below) · LANE tip cd949a8a · RECORD tip 5b8aa0e3 → this commit · PR=1 open (ff7bb258) · DECODE=FROZEN · ANCHOR=UNCHANGED · TIMED RUNS=0
+
+## 1. The block is real, and the class is mine
+
+R208 named wheel `d5d8b088109041b5ccc904232fed6b72` (the R205 print-only build). The doer's evidence: a full-filesystem md5 search across the usual roots returned no such library. That is expected and it is my defect: the venv library is **replaced by every subsequent build** (R206 overwrote it with `c5ec1e88…`), and nothing in this lane copies a built library to a durable path. **Control banked: an order that re-runs a named wheel either names a library stored under a persistent path in the campaign directory, or it is a build — and I must say which, before the doer spends a search on it.** Not a hardware or machine complaint (C8): a retention policy we never had.
+
+## 2. Why I am not rebuilding for the diagnostic
+
+R208's purpose was to separate **"it reserves too much"** from **"it reserves it in the wrong place"**. The candidate fix — one shared partial buffer reused across calls instead of a fresh 24,040,704 B temporary per firing call (structural staging, no precision move, C13 satisfied) — **tests the volume hypothesis directly and answers it in the same run**: if the reused buffer makes the graded-shape pass complete, the per-call volume/lifetime was the blocker (built positive, not a story); if it dies anyway, the volume story is dead and so is the lever. Spending the last build on the diagnostic and then having no build left for the fix would buy a cleaner explanation of a number I still wouldn't have.
+
+## 3. ORDER R209 — build six, the last on this lever, whatever the outcome
+
+One build: replace the per-call temporary with a **single buffer allocated once and reused** across firings (sized for the largest firing shape seen, 978 rows; one allocation, held by the encoder path, never per call). Everything else frozen: no dtype change, no chunk-count change, no merge change.
+Then **one run, one timed repetition**, flag ON, `MLX_ROCM_DEQUANT_F32_PIN` UNSET, the rep env stamped exactly as R207 (90/99 sentinels banked last ruling), output gate against `db90f0326f0b0c…` + stream `adc48af7fc0a03dc`, and **both** the `[qmm-dcache-stats]` and `[rocm-alloc-stats]` lines printed per arm (cap, cache peak, hits, evictions, active peak, malloc failures). Copy the resulting library to a durable path in the campaign evidence directory and stamp its md5 — that is R208's lesson paid for up front. Price: **one build (about 3 min) + one run (5-10 s of card)**; no timed legs until I rule.
+**Pre-registered reads, no dead zone:** (a) completes AND gate PASSES → the composition is numerically correct in the graded region; I then release the paired timed legs (both arms, same wheel, configuration fields printed per arm), and if the candidate's active peak exceeds the control's by more than 1.0 GB the memory finding travels with any gain as a defect, not a footnote. (b) completes AND gate FAILS with the scores moved → the numeric defect is now measurable at the graded shape by the engine-side comparison (the valid leg), one fix round on arithmetic, memory parked behind it. (c) completes at one repetition but dies when the repetition count rises → per-call volume survives only once; I report both arms' counters and the lever goes to a memory-headroom decision, no new build. (d) dies at one repetition anyway → **the split-K composition closes as a built negative** and the card moves to the attention class (24.103 ms of excess). **There is no build seven on this lever in any branch.**
+
+## 4. MONEY (stamps only, unchanged until R209 lands)
+
+Route assembly 1,620 s = 27 min 0 s; route card 119.336 s; **timed runs 0**; evening card clock 807.398 s = 13 min 27 s. R208 consumed **zero card** — it was a search, not a run, and it is counted as lane time, not measurement. Fleet: nothing running, nothing queued (last two audits: one completed with a card, one killed at its memory cap, piboy-recorded). Gate unchanged: 74.76-75.60 percent FAIL, short 7.41-8.92 ms.

@@ -1,0 +1,1 @@
+R175 ledger recomputed at 8f91fbb4b93a4c7ae9c2de8ad2c15235097c120f. Tracked env files=242; included records=80; missing-pair files=110; nested drops=11; interval union=2812 s = 46 min 52 s. The output includes the clean R12b/R14 card session and earlier attempts; no new GPU run follows this bank.

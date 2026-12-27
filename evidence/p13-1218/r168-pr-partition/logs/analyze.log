@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<HOME>/r168-pr-scripts-20261222/r168_pr_analyze.py", line 236, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "<HOME>/r168-pr-scripts-20261222/r168_pr_analyze.py", line 174, in main
+    class_rollup = rollup(per_rep, "class") if per_rep else []
+                   ~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<HOME>/r168-pr-scripts-20261222/r168_pr_analyze.py", line 103, in rollup
+    keys = sorted({row[field] for rep in per_rep for row in rep[field]})
+                                                            ~~~^^^^^^^
+KeyError: 'class'

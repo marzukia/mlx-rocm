@@ -1,0 +1,267 @@
+{
+  "face": "gemma-4-e4b",
+  "arm": "unprofiled",
+  "binary_source": "R454_G5_SCORE",
+  "model_src": "<HOME>/models/gemma-4-e4b-it-4bit",
+  "resolved_model": "<HOME>/models/gemma-4-e4b-it-4bit",
+  "repo_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+  "wheel_so_md5": "274d0b6fc61ba705245c648601538801",
+  "instrument_provenance": {
+    "status": "PROVEN",
+    "library": {
+      "status": "PROVEN",
+      "files": {
+        "generate.py": {
+          "path": "<DEP>/mlx_lm/generate.py",
+          "md5": "4ad7ae0aa223e98f799cccc0f0149a0f"
+        },
+        "mlx_lm.models.gated_delta": {
+          "path": "<DEP>/mlx_lm/models/gated_delta.py",
+          "md5": "9a4481882df52bab06b7d2140723018c"
+        },
+        "mlx_lm.models.qwen3_5": {
+          "path": "<DEP>/mlx_lm/models/qwen3_5.py",
+          "md5": "af0ae3b9ec1d6efab05edaabd22ef1cb"
+        },
+        "resolved_model.py": {
+          "path": "<DEP>/mlx_lm/models/gemma4.py",
+          "md5": "64447eb1c46ef6a24e99cb1bd4f5daca"
+        }
+      },
+      "missing": []
+    },
+    "env_knobs": {
+      "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "<HOME>",
+      "LANG": "en_US.UTF-8",
+      "LOGNAME": "<OPERATOR>",
+      "MLX_GDN_FUSE_MODEL": "1",
+      "MLX_ROCM_F32_LOGITS": "1",
+      "MLX_ROCM_PACKED_WORD_OUTPUT": "0",
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": "0",
+      "OLDPWD": "<HOME>",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "PWD": "<HOME>",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "<CAND_REPO>/python:<DEP>:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+      "PYTHONUNBUFFERED": "1",
+      "R446_DECODE": "1",
+      "R70_BINARY_SOURCE": "R454_G5_SCORE",
+      "R70_ENGINE_CHANGE": "R454_G5_WIDE_FLOAT32",
+      "R70_EXPECTED_SO_MD5": "274d0b6fc61ba705245c648601538801",
+      "R70_GEN_TOKENS": "8",
+      "R70_OUTPUT_GATE": "1",
+      "R70_REPO": "<CAND_REPO>",
+      "R70_REPS": "2",
+      "R70_REQUIRE_RESIDENCY": "1",
+      "ROCR_VISIBLE_DEVICES": "0",
+      "SHELL": "/usr/bin/zsh",
+      "SHLVL": "2",
+      "SSH_CLIENT": "<TAILNET> 47890 22",
+      "SSH_CONNECTION": "<TAILNET> 47890 <TAILNET> 22",
+      "TMPDIR": "<VAR_TMP>",
+      "TRANSFORMERS_NO_ADVISORY_WARNINGS": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USER": "<OPERATOR>",
+      "XDG_CACHE_HOME": "<VAR_TMP>/cache",
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "XDG_SESSION_CLASS": "user",
+      "XDG_SESSION_ID": "23132",
+      "XDG_SESSION_TYPE": "tty",
+      "_": "/usr/bin/timeout"
+    },
+    "missing_env_knobs": []
+  },
+  "decode_mode": true,
+  "counter_offsets": {
+    "hits": 131672632,
+    "inserts": 131672656,
+    "evictions": 131672680,
+    "cache_peak": 131672720,
+    "cap": 131672728,
+    "resident_entries": 131672736,
+    "resident_bytes": 131672744,
+    "residency_headroom_target": 131672752,
+    "scratch_pool_bytes": 131672760,
+    "scratch_uses": 131672768,
+    "scratch_bytes_peak": 131672776,
+    "effective_cap": 131673104
+  },
+  "packed_model_file_bytes": 5146448340,
+  "packed_container_file_bytes": 5146800534,
+  "card_total_bytes": 17095983104,
+  "prompt_tokens": 982,
+  "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+  "job_form": "identity_run_gen_tokens_8",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4202135096,
+      "start_ns": 1965550059864616,
+      "end_ns": 1965551440765492,
+      "wall_ms": 303.56860090978444,
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "prompt_tokens": 982,
+      "prefill_wall_ms": 1077.3145309649408,
+      "full_wall_ms": 303.56860090978444,
+      "decode_wall_ms": -773.7459300551564,
+      "decode_tok_s": null,
+      "hits": 0,
+      "inserts": 0,
+      "evictions": 0,
+      "cache_peak": 0,
+      "cap": 0,
+      "effective_cap": 0,
+      "resident_entries": 0,
+      "resident_bytes": 0,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 0,
+      "active_after_bytes": 6967447208,
+      "peak_after_bytes": 11447637624,
+      "allocator_cache_after_bytes": 41007528,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": 0,
+      "non_cache_active_bytes": 6967447208,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec",
+      "packed_model_file_bytes": 5146448340
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 6967447208,
+      "start_ns": 1965551440887072,
+      "end_ns": 1965551950192070,
+      "wall_ms": 303.8204861804843,
+      "prompt_sha256": "313a3374c999c3fb203ce7e6d6a58f60c876ab0413263a938a7ec18e6d97f6d3",
+      "prompt_tokens": 982,
+      "prefill_wall_ms": 205.47327096574008,
+      "full_wall_ms": 303.8204861804843,
+      "decode_wall_ms": 98.34721521474421,
+      "decode_tok_s": 71.17639258737812,
+      "hits": 0,
+      "inserts": 0,
+      "evictions": 0,
+      "cache_peak": 0,
+      "cap": 0,
+      "effective_cap": 0,
+      "resident_entries": 0,
+      "resident_bytes": 0,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 0,
+      "active_after_bytes": 6967447208,
+      "peak_after_bytes": 12318496984,
+      "allocator_cache_after_bytes": 41007528,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": 0,
+      "non_cache_active_bytes": 6967447208,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec",
+      "packed_model_file_bytes": 5146448340
+    }
+  ],
+  "steady": {
+    "n": 1,
+    "median_ms": 98.34721521474421,
+    "spread_ms": 0.0,
+    "walls_ms": [
+      98.34721521474421
+    ],
+    "full_walls_ms": [
+      303.8204861804843
+    ],
+    "decode_walls_ms": [
+      98.34721521474421
+    ],
+    "median_full_ms": 303.8204861804843,
+    "median_decode_ms": 98.34721521474421,
+    "decode_tok_s": 71.1763925873781
+  },
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "counter_layout_valid": true,
+  "complete": true,
+  "output_gate": {
+    "generated_token_ids": [
+      100,
+      45518,
+      107,
+      8291,
+      236789,
+      236751,
+      496,
+      2731
+    ],
+    "count": 8,
+    "stream_sha": "983936ba9bae06ec",
+    "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+    "last_logits_shape": [
+      1,
+      262144
+    ],
+    "identity_1token": {
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec"
+    },
+    "identity_8token": {
+      "generated_token_ids": [
+        100,
+        45518,
+        107,
+        8291,
+        236789,
+        236751,
+        496,
+        2731
+      ],
+      "stream_sha": "983936ba9bae06ec",
+      "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "last_logits_shape": [
+        1,
+        262144
+      ],
+      "logits_dtype": "mlx.core.float32",
+      "logits_hash_dtype": "float32"
+    }
+  },
+  "valid": true,
+  "scope": {
+    "engine_change": "R454_G5_WIDE_FLOAT32",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "form": "C",
+  "generated_ids": [
+    976
+  ],
+  "moved_variable": {
+    "effective_batch_values": [
+      8
+    ],
+    "expected_ubatch_count": 123,
+    "full_ubatches": 122,
+    "last_ubatch_rows": 2,
+    "moved_variable_gate": true,
+    "rows_per_ubatch_configured": 8,
+    "ubatch_count_server": 123
+  },
+  "n_batch": 8,
+  "n_ubatch": 8,
+  "no_cache": "fresh_server_process",
+  "payload_floor": {
+    "entries_decimal_spacing_greater_than_float32_ulp": 24,
+    "float32_ulp_at_max_abs": 3.814697265625e-06,
+    "max_implied_decimal_spacing": 0.1,
+    "max_significant_decimal_digits": 17,
+    "method": "Decimal lexemes from raw response; spacing=10^decimal exponent; float32 spacing=np.spacing(float32(scores))",
+    "min_implied_decimal_spacing": 1e-16,
+    "min_significant_decimal_digits": 3,
+    "numeric_score_count": 200064,
+    "payload_floor_limited": false
+  },
+  "port": 59995,
+  "request_elapsed_s": 2.4464824199676514,
+  "request_end_iso": "2026-12-22T16:25:39Z",
+  "request_start_iso": "2026-12-22T16:25:37Z",
+  "response_bytes": 19490396,
+  "response_md5": "2a1f6f8951879a0fba7984708634adaf",
+  "response_prompt_n": 978,
+  "response_sha256": "5444d25694ec7e8556ca813f6882293d728e6aebacd11d723ef8a009b93369e5",
+  "run": "C8",
+  "score_token_order": "ascending token id; source candidates aligned by id",
+  "score_value_key": "logprob",
+  "scores_dtype": "float64",
+  "scores_sha256": "e54890f590a831de08e6979043c41c447d1927590b9c004e86a0807957565cca",
+  "scores_shape": [
+    200064
+  ],
+  "server_command": [
+    "<MODELS>/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3",
+    "--kernel-trace",
+    "true",
+    "--output-format",
+    "csv",
+    "--output-directory",
+    "/var/tmp/r197-ruling4274/runs/C8/traces",
+    "--",
+    "<HOME>/llama.cpp/build-rocm/bin/llama-server",
+    "-m",
+    "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf",
+    "-ngl",
+    "99",
+    "-t",
+    "8",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "8",
+    "--ubatch-size",
+    "8",
+    "--port",
+    "59995",
+    "--alias",
+    "r197-reference",
+    "-v"
+  ],
+  "server_done_iso": "2026-12-22T16:25:45Z",
+  "server_log_prompt_ms": 1321.69,
+  "server_log_prompt_n": 978,
+  "server_pid": 2626646,
+  "server_start_iso": "2026-12-22T16:25:36Z",
+  "status": "COMPLETE",
+  "token_identity_evidence": {
+    "request_body_sha256": "699be2a96fe8fb1705bbc231d21dd2934a78c0561e03624480909b62e63d1c16",
+    "request_id_sequence_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "response_usage_prompt_tokens": null,
+    "server_log_prompt_n": 978,
+    "verbose_tokens_evaluated": 978
+  },
+  "token_identity_gate": "PASS",
+  "trace_directory": "/var/tmp/r197-ruling4274/runs/C8/traces",
+  "verbose_prompt_n": 978
+}

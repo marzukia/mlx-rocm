@@ -1,0 +1,65 @@
+{
+  "content_only": true,
+  "files": [
+    {
+      "path": "logs/00-environment.log",
+      "replacements": {
+        "<MODELS>": 1
+      }
+    },
+    {
+      "path": "logs/01-control-profiled.log",
+      "replacements": {
+        "<HOME>": 4,
+        "<HOST>": 2
+      }
+    },
+    {
+      "path": "logs/02-retile-profiled.log",
+      "replacements": {
+        "<HOME>": 4,
+        "<HOST>": 2
+      }
+    },
+    {
+      "path": "results/01-control-profiled.json",
+      "replacements": {
+        "<HOME>": 1,
+        "<MODELS>": 1
+      }
+    },
+    {
+      "path": "results/02-retile-profiled.json",
+      "replacements": {
+        "<HOME>": 1,
+        "<MODELS>": 1
+      }
+    },
+    {
+      "path": "results/03-retile-unprofiled.json",
+      "replacements": {
+        "<HOME>": 1,
+        "<MODELS>": 1
+      }
+    },
+    {
+      "path": "results/04-control-unprofiled.json",
+      "replacements": {
+        "<HOME>": 1,
+        "<MODELS>": 1
+      }
+    }
+  ],
+  "git_authorship": "UNCHANGED",
+  "host_directory_renames": [
+    {
+      "from": "traces/*/HOST_REMOVED",
+      "to": "traces/01-control-profiled/<HOST>"
+    },
+    {
+      "from": "traces/*/HOST_REMOVED",
+      "to": "traces/02-retile-profiled/<HOST>"
+    }
+  ],
+  "raw_csv_content_modified": false
+}

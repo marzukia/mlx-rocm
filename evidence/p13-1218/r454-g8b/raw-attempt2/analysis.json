@@ -1,0 +1,848 @@
+{
+  "algorithm_audit": {
+    "cells_with_multiple_prefill_blobs": [],
+    "decode_algorithm_observations": 0,
+    "paired_void_status": "NO_AUTOMATIC_VOID"
+  },
+  "answer_key_repinned": false,
+  "board_edited": false,
+  "c13": "FAIL_C13 / EXACTNESS_BLOCKED",
+  "cold_policy": "rep0 retained and labelled cold; rep1 steady; two processes per cell",
+  "complete": true,
+  "diagnostic_processes": 36,
+  "faces": {
+    "mistral-7b": {
+      "cells": {
+        "128": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 11.653636534529642,
+          "median_m1_ms_per_token": 11.27119107798886,
+          "median_subtracted_ms_per_token": 11.440893570987846,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window128/DB/rep0/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window128/M1/rep0/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window128/SUB/rep0/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "686176947d532d84d7afc6bb59d14fe6",
+                "M1": "b7c02188275ceba6cfa557bc8f6be768",
+                "SUB": "3874bd4b4c1cda4f07d9576eedaf62e5"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 11.669632415910522,
+              "db_wall_ms": 1482.0433168206364,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 13.55500941854117,
+              "full_wall_ms": 1721.4861961547285,
+              "log_md5": {
+                "DB": "9c619b8e4eb2068be8ecb25d5334adae",
+                "M1": "9c619b8e4eb2068be8ecb25d5334adae",
+                "SUB": "9c619b8e4eb2068be8ecb25d5334adae"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 11.267564802129908,
+              "m1_wall_ms": 1430.9807298704982,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 269.71107302233577,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 127,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 11.431300182144826,
+              "subtracted_wall_ms": 1451.7751231323928,
+              "valid": true,
+              "window": 128
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window128/DB/rep1/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window128/M1/rep1/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window128/SUB/rep1/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "f86e81df0b9509c612f190bafc430994",
+                "M1": "5d6f444c9728e8daa11889ef08cb37a7",
+                "SUB": "668655a966647117c3dd6d98cf4cec8a"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 11.637640653148763,
+              "db_wall_ms": 1477.9803629498929,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 13.576157550569476,
+              "full_wall_ms": 1724.1720089223236,
+              "log_md5": {
+                "DB": "6b3d775a360c1e9d03b5c7e999cd2ff4",
+                "M1": "6b3d775a360c1e9d03b5c7e999cd2ff4",
+                "SUB": "6b3d775a360c1e9d03b5c7e999cd2ff4"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 11.27481735384781,
+              "m1_wall_ms": 1431.901803938672,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 269.9601650238037,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 127,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 11.450486959830865,
+              "subtracted_wall_ms": 1454.2118438985199,
+              "valid": true,
+              "window": 128
+            }
+          ]
+        },
+        "256": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 11.673139694018984,
+          "median_m1_ms_per_token": 11.29924922989791,
+          "median_subtracted_ms_per_token": 11.554558019555522,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window256/DB/rep0/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window256/M1/rep0/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window256/SUB/rep0/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "a7ff79baddf4857c73b8f7190fb08e39",
+                "M1": "a52cab66afe872b90847deda267237e7",
+                "SUB": "ed39ee45f7d20d616eced812d202ccb3"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 11.683604027162872,
+              "db_wall_ms": 2979.3190269265324,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.658800368252045,
+              "full_wall_ms": 3227.9940939042717,
+              "log_md5": {
+                "DB": "5e5e80df478c248bf211266e4c4e960d",
+                "M1": "5e5e80df478c248bf211266e4c4e960d",
+                "SUB": "5e5e80df478c248bf211266e4c4e960d"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 11.300341216116852,
+              "m1_wall_ms": 2881.587010109797,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 275.25131101720035,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 255,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 11.579383462302241,
+              "subtracted_wall_ms": 2952.7427828870714,
+              "valid": true,
+              "window": 256
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window256/DB/rep1/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window256/M1/rep1/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window256/SUB/rep1/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "27165fd101f4a55a97f5440b3801d883",
+                "M1": "85fdef137bb9e2fea7ead28be3b670e3",
+                "SUB": "7ee832dc3b5fcf72896f663dc03c9999"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 11.662675360875095,
+              "db_wall_ms": 2973.982217023149,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.615572384503835,
+              "full_wall_ms": 3216.9709580484778,
+              "log_md5": {
+                "DB": "2c591e4f162a7447af43de7a54b6fb96",
+                "M1": "2c591e4f162a7447af43de7a54b6fb96",
+                "SUB": "2c591e4f162a7447af43de7a54b6fb96"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 11.298157243678967,
+              "m1_wall_ms": 2881.0300971381366,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 276.88915096223354,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 255,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 11.5297325768088,
+              "subtracted_wall_ms": 2940.081807086244,
+              "valid": true,
+              "window": 256
+            }
+          ]
+        },
+        "512": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 11.723674549912548,
+          "median_m1_ms_per_token": 11.351927122513084,
+          "median_subtracted_ms_per_token": 11.650780089192253,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window512/DB/rep0/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window512/M1/rep0/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window512/SUB/rep0/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "ccf565571b555a654e7a3a80f8b519f9",
+                "M1": "26646ad0becd9dc565226b3edbb938c6",
+                "SUB": "a70fbdfbf8e94eac70e4df0e41374d4a"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 11.712332964654276,
+              "db_wall_ms": 5985.002144938335,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.184025628178757,
+              "full_wall_ms": 6226.037095999345,
+              "log_md5": {
+                "DB": "aa1a5afc04144200ee42185d69234f45",
+                "M1": "aa1a5afc04144200ee42185d69234f45",
+                "SUB": "aa1a5afc04144200ee42185d69234f45"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 11.349973718520918,
+              "m1_wall_ms": 5799.836570164189,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 278.2965849619359,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 511,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 11.63941391592448,
+              "subtracted_wall_ms": 5947.740511037409,
+              "valid": true,
+              "window": 512
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "mistral-7b/window512/DB/rep1/mistral-7b-unprofiled.json",
+                "M1": "mistral-7b/window512/M1/rep1/mistral-7b-unprofiled.json",
+                "SUB": "mistral-7b/window512/SUB/rep1/mistral-7b-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "769d754e3cec7f803294c052af0c459d",
+                "M1": "4a806418d83efc9736f28f98ef02a943",
+                "SUB": "712b98dd5371ce0ebc4b9e92e4cb4550"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 11.735016135170822,
+              "db_wall_ms": 5996.59324507229,
+              "decode_algorithm_observation_count": 0,
+              "face": "mistral-7b",
+              "full_ms_per_token": 12.20871774988238,
+              "full_wall_ms": 6238.654770189896,
+              "log_md5": {
+                "DB": "bd4f47473ef7a9035789c73cd14c7892",
+                "M1": "bd4f47473ef7a9035789c73cd14c7892",
+                "SUB": "bd4f47473ef7a9035789c73cd14c7892"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 11.35388052650525,
+              "m1_wall_ms": 5801.832949044183,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "output_stream": "1f9c64a3064d39df",
+              "prefill_wall_ms": 279.29803007282317,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 511,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 11.662146262460025,
+              "subtracted_wall_ms": 5959.356740117073,
+              "valid": true,
+              "window": 512
+            }
+          ]
+        }
+      },
+      "expected_processes": 18,
+      "primary": {
+        "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
+        "difference_values_ms_per_token": [
+          -0.08911199394303893,
+          -0.11076811060846126
+        ],
+        "gate8_reference_gap_ms_per_token": 0.32867352585594034,
+        "m1_divergence": true,
+        "m1_three_se_bar_ms_per_token": 0.02836092680755797,
+        "median_m1_gap_ms_per_token": 0.2684697226863264,
+        "median_paired_difference_ms_per_token": -0.09994005227575009,
+        "median_sub_at_512_minus_db_slope_ms_per_token": -0.09994005227575009,
+        "median_sub_slope_minus_db_slope_ms_per_token": -0.02674865774159585,
+        "sample_sd_ms_per_token": 0.015313186948287134,
+        "three_se_bar_ms_per_token": 0.0324841749981335,
+        "unmeasurable_override": false,
+        "verdict": "M1_DIVERGENCE"
+      },
+      "replicate_pairs": [
+        {
+          "db_ols_intercept_ms": -9.06971627539724,
+          "db_ols_slope_ms_per_token": 11.72852590986752,
+          "db_walls_ms": [
+            1482.0433168206364,
+            2979.3190269265324,
+            5985.002144938335
+          ],
+          "m1_gap_sub_at_512_minus_m1_slope_ms_per_token": 0.2590160804171404,
+          "m1_ols_intercept_ms": -16.76365232119042,
+          "m1_ols_slope_ms_per_token": 11.38039783550734,
+          "m1_walls_ms": [
+            1430.9807298704982,
+            2881.587010109797,
+            5799.836570164189
+          ],
+          "primary_difference_sub_at_512_minus_db_slope_ms_per_token": -0.08911199394303893,
+          "rep": 0,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "sub_at_512_ms_per_token": 11.63941391592448,
+          "sub_ols_intercept_ms": -34.01678821969017,
+          "sub_ols_slope_ms_per_token": 11.706952723086163,
+          "sub_slope_minus_db_slope_ms_per_token": -0.021573186781356668,
+          "subtracted_walls_ms": [
+            1451.7751231323928,
+            2952.7427828870714,
+            5947.740511037409
+          ]
+        },
+        {
+          "db_ols_intercept_ms": -21.552236701608763,
+          "db_ols_slope_ms_per_token": 11.772914373068486,
+          "db_walls_ms": [
+            1477.9803629498929,
+            2973.982217023149,
+            5996.59324507229
+          ],
+          "m1_gap_sub_at_512_minus_m1_slope_ms_per_token": 0.2779233649555124,
+          "m1_ols_intercept_ms": -17.115399116846675,
+          "m1_ols_slope_ms_per_token": 11.384222897504513,
+          "m1_walls_ms": [
+            1431.901803938672,
+            2881.0300971381366,
+            5801.832949044183
+          ],
+          "primary_difference_sub_at_512_minus_db_slope_ms_per_token": -0.11076811060846126,
+          "rep": 1,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "sub_at_512_ms_per_token": 11.662146262460025,
+          "sub_ols_intercept_ms": -43.684632372528085,
+          "sub_ols_slope_ms_per_token": 11.740990244366651,
+          "sub_slope_minus_db_slope_ms_per_token": -0.03192412870183503,
+          "subtracted_walls_ms": [
+            1454.2118438985199,
+            2940.081807086244,
+            5959.356740117073
+          ]
+        }
+      ],
+      "valid_processes": 6
+    },
+    "phi4-mini": {
+      "cells": {
+        "128": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 13.824219314938807,
+          "median_m1_ms_per_token": 13.436510499867456,
+          "median_subtracted_ms_per_token": 13.557861623258923,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window128/DB/rep0/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window128/M1/rep0/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window128/SUB/rep0/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "bbf51ad533db9bf065895da8a67c2f70",
+                "M1": "61a4eaf3f6c30693d35381bc94beea9c",
+                "SUB": "3c6a46b5440b6b425c4c3a9ae23bbc83"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 13.83244031380246,
+              "db_wall_ms": 1756.7199198529124,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 15.154723457508082,
+              "full_wall_ms": 1924.6498791035265,
+              "log_md5": {
+                "DB": "1e97fee5f48d87393da78a976745e8c7",
+                "M1": "1e97fee5f48d87393da78a976745e8c7",
+                "SUB": "1e97fee5f48d87393da78a976745e8c7"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 13.434155292325014,
+              "m1_wall_ms": 1706.137722125277,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 200.2026690170169,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 127,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 13.578324488870154,
+              "subtracted_wall_ms": 1724.4472100865096,
+              "valid": true,
+              "window": 128
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window128/DB/rep1/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window128/M1/rep1/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window128/SUB/rep1/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "d97b106e7c8a14c9e81f307bbe4f775c",
+                "M1": "221c50de25a10376393173143700c5f3",
+                "SUB": "de8de29b83fc9e3a3c051cea108809c7"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 13.815998316075154,
+              "db_wall_ms": 1754.6317861415446,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 15.122607788511031,
+              "full_wall_ms": 1920.571189140901,
+              "log_md5": {
+                "DB": "2e8fadf2c636de4f8ffe5fd9e33f4e57",
+                "M1": "2e8fadf2c636de4f8ffe5fd9e33f4e57",
+                "SUB": "2e8fadf2c636de4f8ffe5fd9e33f4e57"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 13.438865707409898,
+              "m1_wall_ms": 1706.735944841057,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 201.32154691964388,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 127,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 13.537398757647694,
+              "subtracted_wall_ms": 1719.249642221257,
+              "valid": true,
+              "window": 128
+            }
+          ]
+        },
+        "256": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 13.817189795914672,
+          "median_m1_ms_per_token": 13.443591566665061,
+          "median_subtracted_ms_per_token": 13.691917284136164,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window256/DB/rep0/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window256/M1/rep0/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window256/SUB/rep0/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "c9f0f5738fca21daccc4b352ebed4a59",
+                "M1": "bb9b28a032ada9ccbed4516d59e4cdd4",
+                "SUB": "9bac5d895afa03871247e856b6e1de3b"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 13.795578749119944,
+              "db_wall_ms": 3517.8725810255855,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 14.491816360832138,
+              "full_wall_ms": 3695.413172012195,
+              "log_md5": {
+                "DB": "9b52442ea5d9006ca8a01e62386aeaf3",
+                "M1": "9b52442ea5d9006ca8a01e62386aeaf3",
+                "SUB": "9b52442ea5d9006ca8a01e62386aeaf3"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 13.44263076818749,
+              "m1_wall_ms": 3427.87084588781,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 201.42464293166995,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 255,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 13.701915800315785,
+              "subtracted_wall_ms": 3493.988529080525,
+              "valid": true,
+              "window": 256
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window256/DB/rep1/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window256/M1/rep1/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window256/SUB/rep1/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "ba9b0df3ff7403ccc89eb1a013beb974",
+                "M1": "92c6b49367150e4cd95206105e7feb18",
+                "SUB": "6acd508b1da3ed4a8ea1994a2cf843dc"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 13.838800842709402,
+              "db_wall_ms": 3528.8942148908973,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 14.480170195776166,
+              "full_wall_ms": 3692.4433999229223,
+              "log_md5": {
+                "DB": "659c5ec9471b8ca39286b025970d4698",
+                "M1": "659c5ec9471b8ca39286b025970d4698",
+                "SUB": "659c5ec9471b8ca39286b025970d4698"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 13.444552365142632,
+              "m1_wall_ms": 3428.3608531113714,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 203.55411409400403,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 255,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 13.681918767956542,
+              "subtracted_wall_ms": 3488.889285828918,
+              "valid": true,
+              "window": 256
+            }
+          ]
+        },
+        "512": {
+          "algorithm_blobs": [],
+          "algorithm_status_counts": {
+            "not_logged": 2
+          },
+          "decode_algorithm_observation_count": 0,
+          "median_db_ms_per_token": 13.87773752244419,
+          "median_m1_ms_per_token": 13.489965454004558,
+          "median_subtracted_ms_per_token": 13.818983386367297,
+          "rows": [
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window512/DB/rep0/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window512/M1/rep0/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window512/SUB/rep0/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "853ee2dfdb552d12622b1546bd67d497",
+                "M1": "c676fe7571b265db62b50552cb264edc",
+                "SUB": "24a73b29ffa784a1b5e3963260aa02a6"
+              },
+              "db_mode": "fast",
+              "db_mode_rate": 0.0,
+              "db_ms_per_token": 13.918912655595552,
+              "db_wall_ms": 7112.564367009327,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 14.196913272011187,
+              "full_wall_ms": 7254.622681997716,
+              "log_md5": {
+                "DB": "7204b7e08302b48ec26d4e3686a50302",
+                "M1": "7204b7e08302b48ec26d4e3686a50302",
+                "SUB": "7204b7e08302b48ec26d4e3686a50302"
+              },
+              "m1_mode": "fast",
+              "m1_mode_rate": 0.0,
+              "m1_ms_per_token": 13.495986450120894,
+              "m1_wall_ms": 6896.449076011777,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 208.5850671865046,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 0,
+              "steps": 511,
+              "sub_mode": "fast",
+              "sub_mode_rate": 0.0,
+              "subtracted_ms_per_token": 13.788723316655991,
+              "subtracted_wall_ms": 7046.037614811212,
+              "valid": true,
+              "window": 512
+            },
+            {
+              "algorithm_blob": null,
+              "algorithm_blob_status": "not_logged",
+              "algorithm_observation_count": 16,
+              "arm_files": {
+                "DB": "phi4-mini/window512/DB/rep1/phi4-mini-unprofiled.json",
+                "M1": "phi4-mini/window512/M1/rep1/phi4-mini-unprofiled.json",
+                "SUB": "phi4-mini/window512/SUB/rep1/phi4-mini-unprofiled.json"
+              },
+              "arm_md5": {
+                "DB": "d26d5e942e79cbef5a7ffc16bb0085af",
+                "M1": "b31e25d456e32acdb505ef6c1017b860",
+                "SUB": "8b3c8c39fa56fb5936be916d0bfbfa8a"
+              },
+              "db_mode": "fast",
+              "db_ms_per_token": 13.83656238929283,
+              "db_wall_ms": 7070.483380928636,
+              "decode_algorithm_observation_count": 0,
+              "face": "phi4-mini",
+              "full_ms_per_token": 14.25853335807089,
+              "full_wall_ms": 7286.110545974225,
+              "log_md5": {
+                "DB": "1a43d77422c74df73fd84d9ee03429ec",
+                "M1": "1a43d77422c74df73fd84d9ee03429ec",
+                "SUB": "1a43d77422c74df73fd84d9ee03429ec"
+              },
+              "m1_mode": "fast",
+              "m1_ms_per_token": 13.483944457888224,
+              "m1_wall_ms": 6890.2956179808825,
+              "output_checks": {
+                "logits_match_pin": true,
+                "stream_match": true,
+                "tokens_match": true
+              },
+              "output_logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "output_stream": "adc48af7fc0a03dc",
+              "prefill_wall_ms": 209.1471399180591,
+              "recipe": "rocblas_f32_solution_index_0",
+              "rep": 1,
+              "steps": 511,
+              "sub_mode": "fast",
+              "subtracted_ms_per_token": 13.849243456078602,
+              "subtracted_wall_ms": 7076.963406056166,
+              "valid": true,
+              "window": 512
+            }
+          ]
+        }
+      },
+      "expected_processes": 18,
+      "primary": {
+        "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
+        "difference_values_ms_per_token": [
+          -0.17225300846086,
+          0.00717004916671371
+        ],
+        "gate8_reference_gap_ms_per_token": 0.28043463611691877,
+        "m1_divergence": false,
+        "m1_three_se_bar_ms_per_token": 0.11894721938041729,
+        "median_m1_gap_ms_per_token": 0.30726544465446803,
+        "median_paired_difference_ms_per_token": -0.08254147964707315,
+        "median_sub_at_512_minus_db_slope_ms_per_token": -0.08254147964707315,
+        "median_sub_slope_minus_db_slope_ms_per_token": 0.00956327020113612,
+        "sample_sd_ms_per_token": 0.12687126074968208,
+        "three_se_bar_ms_per_token": 0.26913458644136057,
+        "unmeasurable_override": true,
+        "verdict": "UNMEASURABLE_AT_THIS_COST"
+      },
+      "replicate_pairs": [
+        {
+          "db_ols_intercept_ms": -26.664996813841753,
+          "db_ols_slope_ms_per_token": 13.960976325116851,
+          "db_walls_ms": [
+            1756.7199198529124,
+            3517.8725810255855,
+            7112.564367009327
+          ],
+          "m1_gap_sub_at_512_minus_m1_slope_ms_per_token": 0.26761637152766227,
+          "m1_ols_intercept_ms": -14.630285991578603,
+          "m1_ols_slope_ms_per_token": 13.521106945128329,
+          "m1_walls_ms": [
+            1706.137722125277,
+            3427.87084588781,
+            6896.449076011777
+          ],
+          "primary_difference_sub_at_512_minus_db_slope_ms_per_token": -0.17225300846086,
+          "rep": 0,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "sub_at_512_ms_per_token": 13.788723316655991,
+          "sub_ols_intercept_ms": -37.716612519553564,
+          "sub_ols_slope_ms_per_token": 13.860720259279852,
+          "sub_slope_minus_db_slope_ms_per_token": -0.10025606583699975,
+          "subtracted_walls_ms": [
+            1724.4472100865096,
+            3493.988529080525,
+            7046.037614811212
+          ]
+        },
+        {
+          "db_ols_intercept_ms": -2.3207234704132134,
+          "db_ols_slope_ms_per_token": 13.842073406911888,
+          "db_walls_ms": [
+            1754.6317861415446,
+            3528.8942148908973,
+            7070.483380928636
+          ],
+          "m1_gap_sub_at_512_minus_m1_slope_ms_per_token": 0.3469145177812738,
+          "m1_ols_intercept_ms": -10.729108655401433,
+          "m1_ols_slope_ms_per_token": 13.502328938297328,
+          "m1_walls_ms": [
+            1706.735944841057,
+            3428.3608531113714,
+            6890.2956179808825
+          ],
+          "primary_difference_sub_at_512_minus_db_slope_ms_per_token": 0.00717004916671371,
+          "rep": 1,
+          "steps": [
+            127,
+            255,
+            511
+          ],
+          "sub_at_512_ms_per_token": 13.849243456078602,
+          "sub_ols_intercept_ms": -60.8259618792149,
+          "sub_ols_slope_ms_per_token": 13.96145601315116,
+          "sub_slope_minus_db_slope_ms_per_token": 0.119382606239272,
+          "subtracted_walls_ms": [
+            1719.249642221257,
+            3488.889285828918,
+            7076.963406056166
+          ]
+        }
+      ],
+      "valid_processes": 6
+    }
+  },
+  "gate": "R454 Gate 8B same-context decode control",
+  "merge_claimed": false,
+  "mode_rule": "descriptive only: per-token value > 1.10 * cell minimum is slow; rates stay out of the statistic",
+  "operator_ruler_decision_required": true,
+  "process_design": "12 OS processes; each contains SUB, DB, and M1 with two cold/steady records; 36 arm-labelled result files",
+  "score_pass_claimed": false,
+  "valid_processes": 36
+}

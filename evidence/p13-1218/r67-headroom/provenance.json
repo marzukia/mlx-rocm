@@ -1,0 +1,35 @@
+{
+  "order_sources": [
+    "Cloudy R67 order, Discord wake msgId 1584053204121948272",
+    "Cloudy R67 gate correction, Discord wake msgId 1584054197039398965",
+    "Cloudy R68 queue notice, Discord wake msgId 1584055244889784511"
+  ],
+  "r65_bank_head": "56136d252c599c8b99a956ce367d4e1e7410a127",
+  "candidate": {
+    "source": "48ce3df12baf6f7297cba79c423dabc381544b49",
+    "wheel_so_md5": "02c34441603f26f3571a1cbf6cb34b91",
+    "build_start_utc": "2026-12-20T03:45:25Z",
+    "build_recovery": "build-recovery.log preserves artifact timestamps and smoke output after the SSH interruption"
+  },
+  "board_control": {
+    "source": "6312ad6caa61cd0ac3103a50b44f91c49a9c48e5",
+    "wheel_so_md5": "7f741814096164ab1883328c11882965"
+  },
+  "paired_session_utc": {
+    "start": "2026-12-20T03:48:09Z",
+    "done": "2026-12-20T03:48:51Z"
+  },
+  "raw_artifact_handling": "Content-only scrub of the operator home prefix to $HOME in tracked copies; raw artifacts remain on the lane box.",
+  "reproduction": [
+    "python3 analyze_r67.py",
+    "python3 price_packed_read.py"
+  ],
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "precision_move": "NONE",
+    "candidate_merged": "NONE",
+    "attempt_cap": "4 attempts x 120 s",
+    "paired_attempt": 2
+  }
+}

@@ -1,0 +1,11 @@
+# R411 same-session matrix and non-matrix read
+
+STATUS=MEASUREMENT_COMPLETE; NO_BUILD; NO_PR; NO_MERGE; DECODE=FROZEN; ANCHOR=UNCHANGED; VLLM=UNTOUCHED.
+SOURCE=wheel 30e465268d539206082cfb8a48d07702; source head 2614117e101a6b4689c145fd4ba2f52808802af5; phi4-mini; identity_run_gen_tokens_0; 978 tokens.
+FINDING=READ_A_TARGET_NON_MATRIX. The same-session non-matrix excess is above the pre-registered 10.65 ms threshold under every reported correction basis. The non-matrix class is the campaign target; no build was run in this read.
+PROFILED_SESSION=2026-12-24T12:18:29Z to 12:18:37Z, elapsed 8 s. The wall and class split come from the same three steady windows. Median wall=126.93961709737778 ms; median matrix=65.88916200000001 ms; wall-derived non-matrix=61.050455097377764 ms. Partition shares are matrix=0.5190590889324583 and non-matrix=0.4809409110675417.
+INFLATION_CONTROL=2026-12-24T12:19:50Z to 12:19:55Z, elapsed 5 s. Unprofiled median wall=113.48087689839303 ms. Measured profiler inflation=13.458740198984742 ms; factor=1.1185991910428683. Corrected matrix=58.903280574136346 ms and corrected non-matrix=54.577596324256696 ms.
+REFERENCE=evidence/p13-1218/r87-attempt1/kernel-table.json at record f8c9604b78d22a4b293bfa46b863d6ab99c98d59. Reference non-matrix=33.5139415 ms; its banked profiler inflation factor is 1.055.
+EXCESSES=raw=27.536513597377763 ms; own-inflation-corrected=21.063654824256695 ms; both-profiled-rows-corrected=22.810827129943895 ms; alternative unprofiled-wall basis=14.07777339839302 ms. All exceed 10.65 ms. These are measurements and labelled arithmetic, not a remainder price.
+LARGEST_MEMBER=void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>, 31 launches per pass; profiled median=23.779268999999996 ms; own-corrected median=21.258078130586362 ms. The complete measured non-matrix kernel enumeration is in analysis.json; no member is inferred from a remainder.
+STRUCTURAL_CANDIDATE_CONTEXT=R159 register-resident route. Its banked restored-flag versus pr-noflag difference is 14.52836988028139 ms, but it is VOID_OUTPUT_DEFECT_CROSS_VEHICLE and is not a current valid price. CURRENT_VALID_PRICE=UNPRICED_NO_VALID_CURRENT_PAIR; BUILD=NOT_RUN. R310 row 1 remains unpriced.

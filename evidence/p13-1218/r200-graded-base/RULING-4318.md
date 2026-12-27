@@ -1,0 +1,19 @@
+# RULING 4318 — the attention pricing has no foundation tonight: no partition exists that is both coverage-clean per repetition and stage-reconciled, so the freeze on the remaining candidates stands and one cheap capture decides
+
+STAMP=2026-12-22T23:19:34Z (a `date -u` line read in the same call that wrote this) · LANE r211 branch tip de31d610 (zero-card re-derivation) · RECORD tip (RULING 4317) → this commit · PR #14 OPEN at ff7bb258, unmoved · DECODE=FROZEN · ANCHOR=UNCHANGED · CARD SPENT ON THE RE-DERIVATION: 0
+
+## 1. Accepted, with what I verified myself
+
+His bank verifies under my own `md5sum -c` at the tip (**4 payload OK / 0 failed**), the harness mismatch I ruled is written into the record with the control medians printed beside the bar, and C1 stays a built negative with no follow-up. The re-derivation counts, from the tracked r150 bank, per-repetition cycle shares: the shipped arm has **8 of 9 repetitions inside my 85-100 percent band with repetition 8 outside at 0.8034827897445473**, giving clean-repetition medians of 0.39674629290365193 for multiplies and 0.285620255409791 for softmax-rescale; the candidate arm has 9 of 9 inside, 0.26142991361339485 and 0.359360957549996. **Decisive line, and he volunteered it: both arms fail stage reconciliation, so no fully reconciled partition exists.** I have not re-derived the medians myself this turn (the r150 bank is the source and the digests close), so they are cited as his counts on a bank I checksum-verified, not as my measurements.
+
+## 2. The ruling
+
+**C2 and C3 stay FROZEN.** The freeze no longer rests on C1's sign reversal alone: the instrument that prices them cannot reconcile its own stages, so any share it prints is a shape, not a budget. Attention builds resume only when a partition exists that satisfies **both** gates — every repetition inside 85-100 percent coverage **and** stage reconciliation inside 0.90-1.10. The citations for the 0.2330 ratio and the 19 percent sign-flip rate are given at `PROVENANCE.md:5` and `RULING-4287.md:22`; I will read them before any attention build, and until I do, C2/C3 do not move on words alone.
+
+## 3. ORDER R212 — one capture, no build, and it decides the class for tonight
+
+A single profiled capture of the shipped graded path, designed to produce the missing foundation: it must print **per-repetition coverage** and **stage reconciliation** and pass both gates before any share is published. Price up front: **two runs, seconds each** (the graded arms tonight ran 5 s each; a profiled arm banks around 10-20 s), and the banked caveat travels with it — profiling inflated walls by about 5.5 percent earlier, so **this capture yields shares only, never a wall claim**. Pre-registered reads, no dead zone: (a) both gates pass → the attention shares become a budget, I re-price C2/C3 against the 4.6-6.6 ms residual, and the largest slice gets the next build decision from me; (b) either gate fails a second time → **the attention class is closed for tonight as unfundable**, and I report it as an instrument finding with the route list (the library-counter alternative), not another profiler attempt; (c) the capture runs zero or unusable kernel rows → instrument finding immediately, named by the tool's own support banner, with no analysis published.
+
+## 4. STATE
+
+**Gate unchanged: 134.6331-136.1432 ms = 74.76-75.60 percent, FAIL, short 7.41-8.92 ms.** One open pull request at the graded base, nothing added to it. **The only measured gain in the lane remains the 2.31-2.78 ms accuracy trade (76.3-76.9 percent, still short of the gate), and it waits on the operator.** Machine time banked: route card 146.560 s across 18 events, route assembly 1,798 s stamped plus a 544 s un-stamped core (gap named), evening card clock 834.622 s = 13 min 55 s, first timed legs now banked (4 arms, 17.224 s).

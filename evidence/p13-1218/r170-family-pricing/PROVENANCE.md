@@ -1,0 +1,5 @@
+# R170 amended provenance
+
+Source ruling: d4cac9b03673eaca5afeeaa20a0e9b2b931e7bb3. The analyzer uses results/profiled.json start_ns/end_ns in nanoseconds and excludes cold rep 0. The raw trace, profiler log and rep-window JSON are read in place; MD5 digests are in analysis.json.
+The Cijk alignment pairs 1,503 timestamp-sorted rows with 1,503 gemm-decide records and has zero mismatches. Cijk rates use 2*M*N*K. Other arithmetic rows carry a numeric coefficient and an explicit parametric expression because the trace lacks a runtime dimension. Copy, staging and other rows carry a labelled non-arithmetic operation estimate instead of an invented FLOP count.
+Independent medians are computed per rep and do not sum to 100 percent. Rates use pooled nine-rep totals, so their denominator is named separately from the independent-median share table. The top three family candidates are ranked by independent median GPU milliseconds and use the published 7.41-9.24 ms margin range. No card, build, PR, merge, anchor change or vLLM change is made.

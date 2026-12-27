@@ -1,0 +1,25 @@
+# r11-admission evidence manifest; md5 checks are in MD5SUMS
+
+8caf425116bdd0b1fedda9f278af96bc  identifier-scan.txt
+cded06b4fd655ce30cdb173fe09a7729  instruments/r11_admission.sh
+a19d176bd6312dd175593ea6fcd463af  instruments/r174_route_gate.py
+858b52f3d37fe1f76f857986803ece76  logs/candidate.env
+2fb581cb8f83772e32092cb9b31d70e3  logs/candidate.log
+f1fbcb7a23ba17f522745f85762405d3  logs/candidate.normalized.env
+a9e5de26e9ba0e11aa3ada9cc0409848  logs/control.env
+fc6ac7dd1ef313820531b1a1a8eaf27c  logs/control.log
+f1fbcb7a23ba17f522745f85762405d3  logs/control.normalized.env
+d41d8cd98f00b204e9800998ecf8427e  logs/env.diff
+847b400bdff5484ada774affa4fd4852  logs/route-presence.stdout
+ba0028efefc57bb2d00a456c1e52d760  path-scan.json
+8c5701e13dd83f7034908eedcd42624e  raw/candidate/phi4-mini-unprofiled.json
+616b09346efe94c1a34c14c7c96bfc05  raw/control/phi4-mini-unprofiled.json
+8c5701e13dd83f7034908eedcd42624e  results/candidate.json
+897316929176464ebc9ad085f31e7284  results/candidate.rc
+616b09346efe94c1a34c14c7c96bfc05  results/control.json
+897316929176464ebc9ad085f31e7284  results/control.rc
+847b400bdff5484ada774affa4fd4852  route-presence.json
+2c971c543ea07d21418bc90f49d97970  scrub-manifest.json
+7ee9082fec4a68c35af8829b527602be  session.env
+5fcb3d297cd29da04508c943d7bea8ba  session.log
+849b0e6c4ae5a4711bac47e58e5411fc  terminal.md

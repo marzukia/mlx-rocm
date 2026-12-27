@@ -1,0 +1,167 @@
+{
+  "face": "phi4-mini",
+  "arm": "unprofiled",
+  "binary_source": "R18_PROFILE",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "repo_head": "9cf796c6183ade7a3a3dc8a987bfa4a300d6bc8f",
+  "wheel_so_md5": "504767f4496259539d95da3abd2f7612",
+  "model_identity": {
+    "face": "phi4-mini",
+    "model_dir": "<HOME>/models/Phi-4-mini-instruct-q8full",
+    "config": {
+      "hidden": 3072,
+      "heads": 24,
+      "head_dim": 128,
+      "vocab": 200064
+    },
+    "weight_file_digest": "c7a5e339657f17371606e18f53b08bbb42672623ccb786e3d629b9c97ee24a6d",
+    "weight_file_count": 1
+  },
+  "counter_offsets": {
+    "hits": 134445688,
+    "inserts": 134445712,
+    "evictions": 134445736,
+    "cache_peak": 134445776,
+    "cap": 134445784,
+    "resident_entries": 134445792,
+    "resident_bytes": 134445800,
+    "residency_headroom_target": 134445808,
+    "scratch_pool_bytes": 134445816,
+    "scratch_uses": 134445824,
+    "scratch_bytes_peak": 134445832,
+    "effective_cap": 134446160
+  },
+  "packed_model_file_bytes": 4075960320,
+  "packed_container_file_bytes": 4076012395,
+  "card_total_bytes": 17095983104,
+  "prompt_tokens": 978,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4076150792,
+      "start_ns": 1566987259849082,
+      "end_ns": 1566988394989367,
+      "wall_ms": 1135.1421480067074,
+      "hits": 0,
+      "inserts": 125,
+      "evictions": 0,
+      "cache_peak": 6272581632,
+      "cap": 3141009408,
+      "effective_cap": 6272581632,
+      "resident_entries": 125,
+      "resident_bytes": 6272581632,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 0,
+      "active_after_bytes": 12807905816,
+      "peak_after_bytes": 14245812840,
+      "allocator_cache_after_bytes": 207513368,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": 0,
+      "non_cache_active_bytes": 6534520840,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        976
+      ],
+      "stream_sha": "3cb65cad26f0a517",
+      "packed_model_file_bytes": 4075960320
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 12807102472,
+      "start_ns": 1566988395073156,
+      "end_ns": 1566988595550856,
+      "wall_ms": 200.47841197811067,
+      "hits": 125,
+      "inserts": 0,
+      "evictions": 0,
+      "cache_peak": 6272581632,
+      "cap": 3141009408,
+      "effective_cap": 6272581632,
+      "resident_entries": 125,
+      "resident_bytes": 6272581632,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 0,
+      "active_after_bytes": 12876776216,
+      "peak_after_bytes": 14732899832,
+      "allocator_cache_after_bytes": 196584472,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": 0,
+      "non_cache_active_bytes": 6595771128,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        976
+      ],
+      "stream_sha": "3cb65cad26f0a517",
+      "packed_model_file_bytes": 4075960320
+    }
+  ],
+  "steady": {
+    "n": 1,
+    "median_ms": 200.47841197811067,
+    "spread_ms": 0.0,
+    "walls_ms": [
+      200.47841197811067
+    ]
+  },
+  "stream_stable": true,
+  "stream_bank_match": true,
+  "counter_layout_valid": true,
+  "complete": true,
+  "output_gate": {
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "identity_1token": {
+      "generated_token_ids": [
+        976
+      ],
+      "stream_sha": "3cb65cad26f0a517"
+    },
+    "identity_8token": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "logits_sha256": "4ffaaad456bacc7412b603ab74b53b566fb1c9577661f53b483bbb919a3b53c7",
+      "last_logits_shape": [
+        1,
+        200064
+      ]
+    }
+  },
+  "valid": true,
+  "scope": {
+    "engine_change": "NONE",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

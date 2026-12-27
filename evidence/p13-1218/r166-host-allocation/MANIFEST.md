@@ -1,0 +1,72 @@
+# Evidence manifest; md5 checks are in MD5SUMS
+
+MD5SUMS covers every file except MD5SUMS itself; FILE-COUNT.txt records the total and meta-file coverage.
+
+This manifest lists the payload files; MD5SUMS also covers MANIFEST.md and FILE-COUNT.txt.
+
+093beaed5002d544f014501552fab386  MACHINE-TIME.md
+add61f563fb4884dae9f2bb9a8b31f82  PROVENANCE.md
+1965fff3d0c7f33ac14221b2da28f485  analysis.json
+f739679a0ccebdd75fbb0b507c774f0f  attempt1/logs/build.log
+48249927e39445864b179d2be11719fc  attempt1/logs/driver.log
+89c3d201142fbb89ec4c9fe671e02b85  attempt1/results/build.env
+51123e2a9bf532e638a474087503b7a8  attempt1/results/session.env
+cae31023519db3aa26ae732f507fdaf5  attempt1/scripts/expected_pins.json
+a000331642195c939c6a850417ff4fb9  attempt1/scripts/prompt_override_runner.py
+911ac5df3b294b1ec2d892311fd268b2  attempt1/scripts/r166_driver.py
+e2d1b6038d5a4eab2cdd040918a5de62  attempt1/scripts/r166_probe.py
+2f8eb31635d206548e49c05843d3869d  attempt1/terminal.md
+95bb683b464615d90f9824a7f06d5e8d  attempt1/traceback.log
+2f98e1af7a2c86fe28ede9efc6e71974  attempt2/launch.pid
+f739679a0ccebdd75fbb0b507c774f0f  attempt2/logs/build.log
+5850b7d3fa784f748b9b61a6ba1b32f5  attempt2/logs/driver.log
+5850b7d3fa784f748b9b61a6ba1b32f5  attempt2/logs/launcher.log
+14bcc24f7d8e2d3e338a7480ac3556e5  attempt2/raw/candidate-A-phi4-mini-r1/phi4-mini-raw/phi4-mini-unprofiled.json
+1425b4ce5e350241a7e730c093332171  attempt2/raw/candidate-A-phi4-mini-r1/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/candidate-A-phi4-mini-r1/results/gates.json
+11d740487c50d105aaf6aef0ed20b85b  attempt2/raw/candidate-A-phi4-mini-r1/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/candidate-A-phi4-mini-r1/results/phi4-mini.rc
+676244802377bff6c883b0737e88f38c  attempt2/raw/candidate-A-phi4-mini-r2/phi4-mini-raw/phi4-mini-unprofiled.json
+aa7299025aeab8dd5564ed3f59c1ddac  attempt2/raw/candidate-A-phi4-mini-r2/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/candidate-A-phi4-mini-r2/results/gates.json
+8f25084388f97158fa35e9c00d4673f1  attempt2/raw/candidate-A-phi4-mini-r2/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/candidate-A-phi4-mini-r2/results/phi4-mini.rc
+e409da7a23ca7c0a4e52ebecdc39c8ff  attempt2/raw/candidate-A-phi4-mini-r3/phi4-mini-raw/phi4-mini-unprofiled.json
+fb7db5c5942a7cbf85987bf78bcfe9db  attempt2/raw/candidate-A-phi4-mini-r3/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/candidate-A-phi4-mini-r3/results/gates.json
+8bbeca2006fbea1d7a9679d9465ffc3f  attempt2/raw/candidate-A-phi4-mini-r3/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/candidate-A-phi4-mini-r3/results/phi4-mini.rc
+9b895d74ad1258a464bad7b839025c3e  attempt2/raw/pr-A-phi4-mini-r1/phi4-mini-raw/phi4-mini-unprofiled.json
+2f117ec1712aa9ecc89535d5502c3147  attempt2/raw/pr-A-phi4-mini-r1/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/pr-A-phi4-mini-r1/results/gates.json
+9a6277d100d3c371ef50a729633d46fe  attempt2/raw/pr-A-phi4-mini-r1/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/pr-A-phi4-mini-r1/results/phi4-mini.rc
+f6753627a38a4d6f61466b3c7ac77c02  attempt2/raw/pr-A-phi4-mini-r2/phi4-mini-raw/phi4-mini-unprofiled.json
+0ef72a3db548a7b4b1cf4aff92d7d9cc  attempt2/raw/pr-A-phi4-mini-r2/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/pr-A-phi4-mini-r2/results/gates.json
+f7a627dde32ac38d596ff68826a6ef53  attempt2/raw/pr-A-phi4-mini-r2/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/pr-A-phi4-mini-r2/results/phi4-mini.rc
+5f327cc039a4325cbca457fbd1c1b8a4  attempt2/raw/pr-A-phi4-mini-r3/phi4-mini-raw/phi4-mini-unprofiled.json
+581c7d4d91474fa83234a31f0643076b  attempt2/raw/pr-A-phi4-mini-r3/phi4-mini.log
+07abffd1948539f2bc4d095475d8f921  attempt2/raw/pr-A-phi4-mini-r3/results/gates.json
+440a9cdc33cf4b035adb3cad8844987c  attempt2/raw/pr-A-phi4-mini-r3/results/phi4-mini.json
+897316929176464ebc9ad085f31e7284  attempt2/raw/pr-A-phi4-mini-r3/results/phi4-mini.rc
+785d7cf79e9cd4a2380657f953b3719f  attempt2/results/build.env
+f1204ea50fb72dec2376c6a1b5fa583b  attempt2/results/resolved-commands.json
+30528864c6735159288f8e30398a95c7  attempt2/results/session.env
+cae31023519db3aa26ae732f507fdaf5  attempt2/scripts/expected_pins.json
+a000331642195c939c6a850417ff4fb9  attempt2/scripts/prompt_override_runner.py
+4a28bbfad1b56b6753453575032041b5  attempt2/scripts/r166_driver.py
+e2d1b6038d5a4eab2cdd040918a5de62  attempt2/scripts/r166_probe.py
+8b1892451744671a52944779f317b26d  attempt2/terminal.md
+e99a9a487cf954773660d15fb29e2323  line-wrap.json
+11593f0e55f40043e4889ef57dd8ae5b  order.md
+015d3867a711c9c87f497eb9a7870d2c  path-scan.json
+d8b1c35e2ff7401836d95265fcd8d815  product.diff
+72d368124a0a3b5f37f7a9884496a275  report.html
+35e254c58542a903f64a1ff26bddf18b  scripts/r166_analyze.py
+911ac5df3b294b1ec2d892311fd268b2  scripts/r166_driver_attempt1.py
+4a28bbfad1b56b6753453575032041b5  scripts/r166_driver_attempt2.py
+e2d1b6038d5a4eab2cdd040918a5de62  scripts/r166_probe.py
+9b27ed45acb555b0d122d35ebda7bb21  scrub-manifest.json
+8b1892451744671a52944779f317b26d  terminal.md

@@ -1,0 +1,36 @@
+{
+  "order_base": "eefc61b38de374eacc27fd149ab2b2ead58bbd0a",
+  "integration_base": "0be103d1eab70736ca2d424ebb7d0e6abe6b5aa2",
+  "finding": "UNTIMED_EXTRA_OUTPUT_GATE_PASS_NOT_DRAIN",
+  "tail": {"rows": 7018, "duration_ms": 389.427, "launch_inventory": "one whole extra pass"},
+  "probe": {
+    "path": "evidence/p13-1218/r179-20261222/scripts/r179_probe.py",
+    "sha256": "26722b0d29872d07db99e5633f7de484fc2e4e24ac677515d7a1c1e2330df205",
+    "timed_rep_loop_lines": "123-141",
+    "output_gate_lines": "147-155",
+    "wall_aggregation_line": 175,
+    "job_form_line": 180,
+    "job_form": "PROMPT_ONLY_MAX_TOKENS_0_PLUS_UNTIMED_OUTPUT_GATE"
+  },
+  "weight_cache": {
+    "clear_cache_line": 111,
+    "load_engine_line": 113,
+    "engine_load_line": "harness/run.py:168",
+    "timed_loop_lines": "123-124",
+    "phase": "engine setup/cold rep 0",
+    "existing_r183_cold_fill": {"launches": 128, "duration_ms": 39.736},
+    "steady_pass_launches": 2
+  },
+  "controls": {
+    "single_pass_absolutes": "NOT_QUOTED_AS_RESULTS",
+    "matrix_swing": "1.65x across four bit-identical passes",
+    "swiglu_swing": "18x",
+    "share_basis": "pooled windows",
+    "swiglu_repeat": "NOT_RUN; no new swiglu-class claim"
+  },
+  "decode": "FROZEN",
+  "build": "NOT_RUN",
+  "card": "NOT_REQUESTED",
+  "pr": "NOT_RUN",
+  "board_relabel": "NOT_RUN"
+}

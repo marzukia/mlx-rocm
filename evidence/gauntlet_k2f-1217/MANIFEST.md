@@ -1,0 +1,9 @@
+3587aee956809380f33832a5fcecb139  report.md
+ff0698c755c6a4e40afc7943160c3fc0  run-manifest-gemma-4-e4b.json
+6d3daf9a9e87701e4483f1df406fc122  run-manifest-llama31-8b.json
+0235792ef38766c77915271e17a04496  run-manifest-llama32-3b.json
+7bc9e50602e5938f438a6fee7bb28d50  run-manifest-mistral-7b.json
+18c98ce26a44f89f79b69f88490a537c  run-manifest-nemotron-e4b.json
+3808fdb5772b67ea4f1cd097639abc39  run-manifest-phi4-mini.json
+c6dff64c359de9d548ab39972a3ea327  run-manifest-qwen35-4b.json
+05647b07f8123294181bda638ad8a282  slices.jsonl

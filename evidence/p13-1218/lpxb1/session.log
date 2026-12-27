@@ -1,0 +1,67 @@
+RB-START 09:00:52 attempt=1 faces=6 reps=10 per_face_bound=60 session_bound=240
+RB-TOOL-MD5 69f387d0ac83d17534e5237385b86bf4
+RB-FINALIZE-MD5 f9d09a9d34058f30160ab2d418667564
+RB-WHEEL-SO-MD5 7f741814096164ab1883328c11882965
+RB-PROMPT-MD5 ebcf931fa66a1a86b4c1e444d4fd968c
+RB-CONFIG overrides=none box_name_source=environment
+RB-FACE-START 09:00:52 face=gemma-4-e4b
+RB-FACE-DONE 09:00:53 face=gemma-4-e4b rc=1
+B-RB-FACE-START face=gemma-4-e4b ts=09:00:52.852
+B-RB-ERROR face=gemma-4-e4b RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b2647c5-2511453943b2d96f7862d44c;f1f0c2a1-20b2-4762-b221-4c63cfd573d3)  Repository Not Found for url: https://huggingface.co/api/models/models/gemma-4-e4b-it-4bit/revision/main. Please make sure you specified the correct `repo_id` and `repo_type`. If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions. For more details, see https://huggingface.co/docs/huggingface_hub/authentication In ts=09:00:53.519
+RB-FACE-START 09:00:53 face=llama31-8b
+RB-FACE-DONE 09:01:00 face=llama31-8b rc=2
+B-RB-FACE-START face=llama31-8b ts=09:00:53.634
+B-RB-ENV face=llama31-8b model=mlx-community/Llama-3.1-8B-Instruct-4bit resolved_model=<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2 wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=1022 reps=10 cold_excluded=1 weight_file_bytes=4517489037 active_loaded_bytes=4517407752 counter_layout=post-6312ad6 ts=09:00:56.789
+B-RB-REP face=llama31-8b rep=0 cold=True wall_ms=1059.406 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=4517407752 active_after_bytes=6693237544 stream_sha=6ae9e4d22c4670b9 ts=09:00:57.849
+B-RB-REP face=llama31-8b rep=1 cold=False wall_ms=272.570 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6777275200 stream_sha=6ae9e4d22c4670b9 ts=09:00:58.121
+B-RB-REP face=llama31-8b rep=2 cold=False wall_ms=275.285 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6781571912 stream_sha=6ae9e4d22c4670b9 ts=09:00:58.397
+B-RB-REP face=llama31-8b rep=3 cold=False wall_ms=276.991 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6628332064 active_after_bytes=6821913488 stream_sha=6ae9e4d22c4670b9 ts=09:00:58.674
+B-RB-REP face=llama31-8b rep=4 cold=False wall_ms=276.322 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6628422184 active_after_bytes=6781473600 stream_sha=6ae9e4d22c4670b9 ts=09:00:58.950
+B-RB-REP face=llama31-8b rep=5 cold=False wall_ms=277.829 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6768761648 stream_sha=6ae9e4d22c4670b9 ts=09:00:59.228
+B-RB-REP face=llama31-8b rep=6 cold=False wall_ms=280.073 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6815576968 stream_sha=6ae9e4d22c4670b9 ts=09:00:59.508
+B-RB-REP face=llama31-8b rep=7 cold=False wall_ms=280.535 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6875264008 stream_sha=6ae9e4d22c4670b9 ts=09:00:59.789
+B-RB-REP face=llama31-8b rep=8 cold=False wall_ms=279.628 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6832591784 active_after_bytes=6781481800 stream_sha=6ae9e4d22c4670b9 ts=09:01:00.068
+B-RB-REP face=llama31-8b rep=9 cold=False wall_ms=284.861 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3052404736 effective_cap=8589934592 active_before_bytes=6618759176 active_after_bytes=6773064504 stream_sha=6ae9e4d22c4670b9 ts=09:01:00.353
+B-RB-STEADY face=llama31-8b n=9 median_ms=277.829 spread_ms=12.291 evictions=[219, 219, 219, 219, 219, 219, 219, 219, 219, 219] stream_stable=True valid=False ts=09:01:00.354
+B-RB-FACE-DONE face=llama31-8b run_rc=2 valid=False ts=09:01:00.354
+RB-FACE-START 09:01:00 face=nemotron-e4b
+RB-FACE-DONE 09:01:01 face=nemotron-e4b rc=1
+B-RB-FACE-START face=nemotron-e4b ts=09:01:00.794
+B-RB-ERROR face=nemotron-e4b RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b2647cd-64f9160b6956bd7738556e94;76f95b70-bd09-4aa3-8555-e7c40ad66df8)  Repository Not Found for url: https://huggingface.co/api/models/models/Nemotron-3.5-Bolt-E4B-4bit/revision/main. Please make sure you specified the correct `repo_id` and `repo_type`. If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions. For more details, see https://huggingface.co/docs/huggingface_hub/authentica ts=09:01:01.444
+RB-FACE-START 09:01:01 face=qwen35-4b
+RB-FACE-DONE 09:01:02 face=qwen35-4b rc=1
+B-RB-FACE-START face=qwen35-4b ts=09:01:01.560
+B-RB-ERROR face=qwen35-4b RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b2647ce-784698a65d2ea02d38415596;77a01c7c-f34f-4a6f-bdf0-b66b14a5cf42)  Repository Not Found for url: https://huggingface.co/api/models/models/Qwen3.5-4B-4bit/revision/main. Please make sure you specified the correct `repo_id` and `repo_type`. If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions. For more details, see https://huggingface.co/docs/huggingface_hub/authentication Invali ts=09:01:02.254
+RB-FACE-START 09:01:02 face=llama32-3b
+RB-FACE-DONE 09:01:06 face=llama32-3b rc=0
+B-RB-FACE-START face=llama32-3b ts=09:01:02.370
+B-RB-ENV face=llama32-3b model=mlx-community/Llama-3.2-3B-Instruct-4bit resolved_model=<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.2-3B-Instruct-4bit/snapshots/7f0dc925e0d0afb0322d96f9255cfddf2ba5636e wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=1022 reps=10 cold_excluded=1 weight_file_bytes=1807496278 active_loaded_bytes=1807559304 counter_layout=post-6312ad6 ts=09:01:04.363
+B-RB-REP face=llama32-3b rep=0 cold=True wall_ms=800.725 hits=0 inserts=191 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=1807559304 active_after_bytes=8909922072 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.164
+B-RB-REP face=llama32-3b rep=1 cold=False wall_ms=122.489 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8831974408 active_after_bytes=8994074440 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.286
+B-RB-REP face=llama32-3b rep=2 cold=False wall_ms=123.251 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8831974408 active_after_bytes=9028042640 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.410
+B-RB-REP face=llama32-3b rep=3 cold=False wall_ms=127.747 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8852160056 active_after_bytes=9032322976 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.537
+B-RB-REP face=llama32-3b rep=4 cold=False wall_ms=127.903 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8862748232 active_after_bytes=9045159888 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.665
+B-RB-REP face=llama32-3b rep=5 cold=False wall_ms=127.982 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8991960896 active_after_bytes=9045163992 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.793
+B-RB-REP face=llama32-3b rep=6 cold=False wall_ms=128.123 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8994107208 active_after_bytes=9032318872 stream_sha=6ae9e4d22c4670b9 ts=09:01:05.922
+B-RB-REP face=llama32-3b rep=7 cold=False wall_ms=127.972 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8896638600 active_after_bytes=9028108184 stream_sha=6ae9e4d22c4670b9 ts=09:01:06.050
+B-RB-REP face=llama32-3b rep=8 cold=False wall_ms=128.055 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=8881790576 active_after_bytes=9045180504 stream_sha=6ae9e4d22c4670b9 ts=09:01:06.178
+B-RB-REP face=llama32-3b rep=9 cold=False wall_ms=127.852 hits=191 inserts=0 evictions=0 cache_peak=5448400896 cap=3710910464 effective_cap=5448400896 active_before_bytes=9006808928 active_after_bytes=9043054536 stream_sha=6ae9e4d22c4670b9 ts=09:01:06.306
+B-RB-STEADY face=llama32-3b n=9 median_ms=127.903 spread_ms=5.634 evictions=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0] stream_stable=True valid=True ts=09:01:06.306
+B-RB-FACE-DONE face=llama32-3b run_rc=0 valid=True ts=09:01:06.306
+RB-FACE-START 09:01:06 face=mistral-7b
+RB-FACE-DONE 09:01:13 face=mistral-7b rc=2
+B-RB-FACE-START face=mistral-7b ts=09:01:06.640
+B-RB-ENV face=mistral-7b model=mlx-community/Mistral-7B-Instruct-v0.3-4bit resolved_model=<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5 wheel_so_md5=7f741814096164ab1883328c11882965 prompt_tokens=1079 reps=10 cold_excluded=1 weight_file_bytes=4077480215 active_loaded_bytes=4077395976 counter_layout=post-6312ad6 ts=09:01:09.338
+B-RB-REP face=mistral-7b rep=0 cold=True wall_ms=1009.985 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4077395976 active_after_bytes=4699480728 stream_sha=48af26beb80f0b14 ts=09:01:10.348
+B-RB-REP face=mistral-7b rep=1 cold=False wall_ms=316.904 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4614266888 active_after_bytes=4778971912 stream_sha=48af26beb80f0b14 ts=09:01:10.665
+B-RB-REP face=mistral-7b rep=2 cold=False wall_ms=319.430 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4614266888 active_after_bytes=4890264496 stream_sha=48af26beb80f0b14 ts=09:01:10.985
+B-RB-REP face=mistral-7b rep=3 cold=False wall_ms=329.505 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4614266888 active_after_bytes=4770990848 stream_sha=48af26beb80f0b14 ts=09:01:11.314
+B-RB-REP face=mistral-7b rep=4 cold=False wall_ms=329.596 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4614266888 active_after_bytes=4879676328 stream_sha=48af26beb80f0b14 ts=09:01:11.644
+B-RB-REP face=mistral-7b rep=5 cold=False wall_ms=330.020 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4784268056 active_after_bytes=4866442128 stream_sha=48af26beb80f0b14 ts=09:01:11.974
+B-RB-REP face=mistral-7b rep=6 cold=False wall_ms=329.884 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4678263416 active_after_bytes=4837340008 stream_sha=48af26beb80f0b14 ts=09:01:12.304
+B-RB-REP face=mistral-7b rep=7 cold=False wall_ms=342.653 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4656964184 active_after_bytes=4757762800 stream_sha=48af26beb80f0b14 ts=09:01:12.647
+B-RB-REP face=mistral-7b rep=8 cold=False wall_ms=306.044 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4614266888 active_after_bytes=4858459016 stream_sha=48af26beb80f0b14 ts=09:01:12.953
+B-RB-REP face=mistral-7b rep=9 cold=False wall_ms=305.167 hits=0 inserts=219 evictions=219 cache_peak=8707375104 cap=3165126656 effective_cap=8589934592 active_before_bytes=4656972376 active_after_bytes=4805477176 stream_sha=48af26beb80f0b14 ts=09:01:13.258
+B-RB-STEADY face=mistral-7b n=9 median_ms=329.505 spread_ms=37.487 evictions=[219, 219, 219, 219, 219, 219, 219, 219, 219, 219] stream_stable=True valid=False ts=09:01:13.258
+B-RB-FACE-DONE face=mistral-7b run_rc=2 valid=False ts=09:01:13.258
+RB-FACES-DONE 09:01:13 rc=1

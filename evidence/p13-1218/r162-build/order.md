@@ -1,0 +1,3 @@
+# R162 order record
+
+The operator’s 2026-12-21T04:47Z order funds and pre-authorises R162 after the R161 read names a site. Price stated before the build: 3–4 minutes build, about 1 minute paired runs, about 9–10 minutes seven-face battery, at most 15 minutes of card, stopping at the first failed gate. Required order: build.env and both resource records; same-wheel token and logits correctness; paired phi4-mini wall with route counters and the 141.59 ms candidate ceiling; conditional occupancy only when R161 validates the metric; seven-face battery only after gates 1–3 pass. Output directories must be fresh and per-run files must be banked.

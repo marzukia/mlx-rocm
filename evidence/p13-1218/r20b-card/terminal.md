@@ -1,0 +1,8 @@
+R20b measurement bank
+status=SPEED_DATUM_EXACTNESS_PENDING_CLOUDY
+operator_gate=PENDING_BF16_RE_ROUNDING
+wheel_md5=ed5542384ec81a51443acdc96ed73db0
+source_head=4b7792718429bc4ef74401b2fe5d59f95b37df39
+cap_s=720
+rc=0
+No anchor percentage is published. Exactness remains an operator gate question.

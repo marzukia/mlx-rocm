@@ -1,0 +1,13 @@
+ZERO_CARD_BENEFIT_UNPROVEN: this page cannot show a mechanism worth more than 6.744348 ms/pass; Cloudy's attention-family closure rule applies.
+# R108 register-and-fence budget
+
+- LIVE STATE: at BM=64, BN=64, DW=128 and 128 threads, the score/P f32 tile must stay live across softmax and P-at-V. It is BM*BN*4 = 64*64*4 = 16,384 B per workgroup. Four waves of 32 lanes give 128 lanes, so the per-lane state is 16,384/128 = 128 B = 32 f32 = 32 VGPR. Each wave owns 16*64*4 = 4,096 B, or 4,096/32 = 128 B = 32 f32 per lane.
+- LIVE STATE: at DW=128, D_TILES=8 and the O accumulators use eight f32 VGPR per fragment, or 64 f32 = 64 VGPR = 256 B per lane (32,768 B per 128-thread workgroup). The online-softmax m_reg, l_reg, and scale_reg add 3 f32 = 12 B per lane. These states are already represented in the measured 160 VGPR and are not charged twice.
+- LIVE STATE: a separate bf16 P input tile is 64*64*2 = 8,192 B per workgroup, or 64 B = 32 bf16 = 16 f32-equivalent per lane. It is budgeted as another 32 VGPR per lane on this fragment path.
+- REGISTER ARITHMETIC: measured candidate=160 VGPR and control=168 VGPR against the 256-per-thread device line. Raw headroom is 96 and 88 VGPR respectively. Four f32 fragments need 32 VGPR per lane; the optimistic total is 160+32=192, leaving 64. A separate bf16 P set gives 160+32+32=224, leaving 32. The corresponding control totals are 200 and 232, also below 256.
+- BLOCK WIDTH: no widening is required by the 256-per-thread line because 192 and 224 are both below 256. The planning block remains 128 threads. Actual compiler VGPR and occupancy must be printed; this arithmetic is not a compiler measurement.
+- FENCE REMOVED: at candidate f08ed68a1a5b830ac156e1e52062e0af13ca5573, `mlx/backend/rocm/flash_attention_wmma.hip:303-304` contains the S-store `__threadfence()` plus `rocwmma::synchronize_workgroup()` pair, and `:454-455` contains the scalar P-convert pair. The no-store register plan removes both round trips. K/V staging and O-rescale synchronization remain.
+- MEASURED BAR: baseline=34.350711 ms/pass; R106 loss=41.095059-34.350711=6.744348 ms/pass; required bar=34.350711-6.744348=27.606363 ms/pass. Ceiling arithmetic on the same line: 38.2-9.4=28.8 ms/pass. The candidate must be below 27.606363 ms/pass, not merely below 28.8.
+- DISCRIMINATING PREDICTION: a no-store build must print actual VGPR <=256 and pass the bit-exact unprofiled control and candidate in one session; attention >=27.606363 ms/pass refutes the mechanism. CARD_MINUTES=0 for this page. The first build plus paired run is budgeted at 4 card minutes if later ordered; no card was spent.
+
+R108-SESSION-DONE failed=0 card_minutes=0

@@ -1,0 +1,547 @@
+{
+  "arm": "control",
+  "arm_bound_s": 99.64134350582026,
+  "banked_logits_reproduced": true,
+  "complete_arm": true,
+  "death_list": [],
+  "device_post_fault": null,
+  "device_pre_arm": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "source": "sysfs card0 + rocm-smi --showpids --csv",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "discarded": false,
+  "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+  "driver_md5": "827fc065c4d507d7549af16a45b98846",
+  "elapsed_s": 7.179298809031025,
+  "end_iso": "2026-12-23T09:01:17Z",
+  "face": "phi4-mini",
+  "face_status": "MEASURED",
+  "failed_arm": false,
+  "generated_token_ids": [
+    976,
+    88835,
+    540,
+    52186,
+    382,
+    261,
+    9800,
+    3675
+  ],
+  "hsa_exception": false,
+  "identity": {
+    "checks": {
+      "logits": true,
+      "prompt_sha": true,
+      "prompt_tokens": true,
+      "stream_1": true,
+      "stream_8": true,
+      "tokens_8": true
+    },
+    "evaluable": true,
+    "output_move": null,
+    "provenance_checks": {
+      "repo_head": true,
+      "wheel": true
+    },
+    "status": "MATCH"
+  },
+  "incomplete_reasons": [],
+  "label": "round-1-closing-control-window-A-phi4-mini",
+  "last_three_walls_ms": [
+    149.37192108482122,
+    149.31413088925183,
+    149.1801890078932
+  ],
+  "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+  "median_absolute_deviation_ms": 1.4271216932684183,
+  "median_ms": 147.22449611872435,
+  "memory": {
+    "all_reps_present": true,
+    "cap_stated": true,
+    "card_total_bytes": 17095983104,
+    "effective_cap_bytes": 6272581632,
+    "expected_reps": 22,
+    "memory_fields_present": true,
+    "per_rep": [
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 1368203008,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": true,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 0,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 751.8049369100481
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 1,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 134.40797291696072
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 2,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 148.15508713945746
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 3,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 133.93716188147664
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 4,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 141.98971493169665
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 5,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 145.60069213621318
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 6,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 146.27494802698493
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 7,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 145.73148009367287
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 8,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 146.3222778402269
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 9,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 145.2137790620327
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 10,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 147.25350006483495
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 11,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 146.52468101121485
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 12,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 146.8065248336643
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 13,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 147.33025594614446
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 14,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 147.22449611872435
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 15,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 147.67764299176633
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 16,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 148.65161781199276
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 17,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 147.38477999344468
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 18,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 149.34335695579648
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 19,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 149.37192108482122
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 20,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 149.31413088925183
+      },
+      {
+        "active_after_bytes": 12807102472,
+        "allocator_cache_after_bytes": 139341568,
+        "cache_peak": 6272581632,
+        "card_total_bytes": 17095983104,
+        "cold": false,
+        "effective_cap": 6272581632,
+        "error": null,
+        "evictions": 0,
+        "generated_token_ids": [
+          976
+        ],
+        "non_cache_active_bytes": 6534520840,
+        "rep": 21,
+        "resident_bytes": 6272581632,
+        "resident_entries": 125,
+        "stream_sha": "3cb65cad26f0a517",
+        "wall_ms": 149.1801890078932
+      }
+    ],
+    "reps_printed": 22
+  },
+  "order_index": 4,
+  "outlier_count": 0,
+  "outlier_walls_ms": [],
+  "phase": "final-control",
+  "probe_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "prompt_tokens": 978,
+  "rc": 0,
+  "region": "A",
+  "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "result_path": "/var/tmp/r245-runs/results/round-1-closing-control-window-A-phi4-mini.json",
+  "result_sha256": "063874bebd14a161db7cc990ad368a6641864a766870353c496a990e32858965",
+  "round": 1,
+  "source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "spread_ms": 15.434759203344584,
+  "start_iso": "2026-12-23T09:01:10Z",
+  "statistic_included": true,
+  "steady_n": 21,
+  "stream_sha": "adc48af7fc0a03dc",
+  "timeout_reason": null,
+  "walls_ms": [
+    134.40797291696072,
+    148.15508713945746,
+    133.93716188147664,
+    141.98971493169665,
+    145.60069213621318,
+    146.27494802698493,
+    145.73148009367287,
+    146.3222778402269,
+    145.2137790620327,
+    147.25350006483495,
+    146.52468101121485,
+    146.8065248336643,
+    147.33025594614446,
+    147.22449611872435,
+    147.67764299176633,
+    148.65161781199276,
+    147.38477999344468,
+    149.34335695579648,
+    149.37192108482122,
+    149.31413088925183,
+    149.1801890078932
+  ],
+  "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+  "window": "A"
+}

@@ -1,0 +1,490 @@
+{
+  "tip": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "scope": "git grep -c -F <symbol> <tip> -- mlx/; counts summed over matching files",
+  "symbols": {
+    "kernel_sdpa_flash_wmma": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_flash_wmma": {
+      "count": 8,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash_wmma": {
+      "count": 23,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_NO_WMMA": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_opt": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_flash": {
+      "count": 12,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash": {
+      "count": 49,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_vector": {
+      "count": 70,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/kernels/CMakeLists.txt",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/kernels/scaled_dot_product_attention.metal",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/kernels/sdpa_vector.h",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_vector": {
+      "count": 9,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_DECODE_FLASH": {
+      "count": 1,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_wmma_bwd": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "supports_sdpa_flash_wmma_bwd": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_FLASH_VJP": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_NO_FLASH_VJP": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "params.r159": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "MLX_ROCM_R159": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "convert_acc_to_matrix_a": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "register_score": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "sdpa_flash_wmma_smem_retile": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "MLX_ROCM_QMM_FUSED_UNPACK": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "fused_unpack_env": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "qmm_wmma_dense_kernel": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm_wmma_kernel.hip"
+      ],
+      "grep_rc": 0
+    },
+    "qmm_prefill_use_wmma": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "grep_rc": 0
+    },
+    "qmv_wide_kernel": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "grep_rc": 0
+    },
+    "launch_row_reuse": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "MLX_ROCM_QMM_ROW_REUSE": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "qmm_wmma_dense_row_reuse_kernel": {
+      "count": 0,
+      "files": [],
+      "grep_rc": 1
+    },
+    "scale_reg": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "__shfl_sync": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "FA_PROFILE": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash_wmma_smem": {
+      "count": 5,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "threadfence": {
+      "count": 6,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/event.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "__threadfence": {
+      "count": 6,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/event.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "hipblaslt_gemm": {
+      "count": 58,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/CMakeLists.txt",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/gemms/hipblaslt_gemm.h",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/gemms/rocblas_gemm.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/gemms/rocblas_gemm.h",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/matmul.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/moe_swiglu.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "grep_rc": 0
+    },
+    "affine_dequantize_packed_kernel": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/affine_quantize.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/dequant_packed_kernel.hip"
+      ],
+      "grep_rc": 0
+    },
+    "dequantize_packed_kernel": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/affine_quantize.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/dequant_packed_kernel.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/fp_quantize.hip"
+      ],
+      "grep_rc": 0
+    },
+    "w_dequant": {
+      "count": 24,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "grep_rc": 0
+    },
+    "dequant_cache": {
+      "count": 115,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/allocator.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/allocator.h",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/quantized/qmm.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_mla": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpav_1pass": {
+      "count": 5,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_bwd_f32acc": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_delta_row": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash_bwd_smem": {
+      "count": 5,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "use_fallback": {
+      "count": 46,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/cross_entropy.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/layer_norm.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/primitives.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/rms_norm.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/rope.cu",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/cuda/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/gated_delta_update.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/normalization.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/primitives.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/rope.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/metal/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/no_gpu/primitives.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/layer_norm.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/primitives.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/rms_norm.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/rope.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/fast.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/fast_primitives.h"
+      ],
+      "grep_rc": 0
+    }
+  },
+  "rocm_scope": "mlx/backend/rocm/",
+  "rocm_symbols": {
+    "use_fallback": {
+      "count": 10,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/layer_norm.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/primitives.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/rms_norm.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/rope.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_wmma": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_flash_wmma": {
+      "count": 8,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash_wmma": {
+      "count": 23,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_NO_WMMA": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_opt": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_mla": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_flash": {
+      "count": 12,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_flash": {
+      "count": 49,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpav_1pass": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_vector": {
+      "count": 5,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "sdpa_vector": {
+      "count": 10,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.hip"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_DECODE_FLASH": {
+      "count": 1,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_flash_bwd_f32acc": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "kernel_sdpa_delta_row": {
+      "count": 2,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip"
+      ],
+      "grep_rc": 0
+    },
+    "supports_sdpa_flash_wmma_bwd": {
+      "count": 4,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    },
+    "MLX_SDPA_FLASH_VJP": {
+      "count": 3,
+      "files": [
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/flash_attention_bwd_wmma.hip",
+        "ff7bb2589018cc079e375d65d5d44e89dc19fffc:mlx/backend/rocm/scaled_dot_product_attention.cpp"
+      ],
+      "grep_rc": 0
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# R454 Gate 6c-R terminal card
+
+- **VERDICT: UNMEASURABLE_AT_THIS_COST.** START `2026-12-26T02:53:54Z`; DONE `2026-12-26T02:54:54Z`; elapsed 60 s; driver rc=0; 10/10 valid arm files.
+- Provenance: engine tree head `069c73830fd4f0934d30cd62e6b04948c85556e4`; wheel MD5 `ef04c7be047fa4be0ae8148d7ec4338d`; harness MD5 `80cda9160219d6d3a02b53aad8b9b230`; engine MD5 `2df8f7f97ed327ecf3f67de0f9570822`; QMM MD5 `092dd6e06cfda540ad2d577a0c2104d0`. No build was performed.
+- Design: ten gemma-4-e4b processes, five hybrid and five full-off, alternating order. Each process has cold rep 0 retained and excluded from the steady estimate and one steady rep. The target is the prefill leg; eight generated tokens are used for the output gate.
+- Recipe control: every arm records `rocblas_f32_solution_index_0`, with single index `0` and batched index `0`. Every hipBLASLt blob field is explicitly `NOT_LOGGED` with status `not_logged_rocblas_recipe_pinned`; the forced recipe identity is recorded separately in each result and in the session log.
+- Control-arm spread for board-sweep sizing: full-off steady values are `395.895066`, `333.880909`, `333.982491`, `334.517754`, and `334.575182` ms. Range `62.014157` ms = `17.893674` per cent of the mean; sample SD `27.575138` ms; three-SE `36.995929` ms at n=5.
+- Hybrid spread: range `2.619520` ms; sample SD `1.088505` ms; three-SE `1.460383` ms. The quadrature delta bar is `37.024742` ms.
+- Delta readout: median paired difference `+5.379586` ms; median of arm medians `+5.251573` ms; mean difference `-6.865756` ms. The median paired difference is below the control three-SE bar, but that bar exceeds the ordered 15 ms limit, so the required finding is `UNMEASURABLE_AT_THIS_COST`; no winner is declared.
+- Output gate: all ten token streams match `983936ba9bae06ec`. Full-off logits match the pin `60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe`; hybrid logits are `ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818`, retaining the known score-surface divergence. C13 remains `FAIL_C13 / EXACTNESS_BLOCKED`.
+- Board and answer key are unchanged. The answer-key proof package and board restatement remain held. No PR, merge, deploy, remote history rewrite, or vLLM change is claimed.
+- Raw originals remain outside the repository at `<VAR_TMP>/r454-g6cr-output`; the bank uses SCRUB-POST path neutralization. See `analysis.json`, `RUN-DIGESTS.json`, `PROVENANCE.json`, `MD5SUMS`, `IDENTIFIER-SCAN.json`, and `LINE-WRAP.json`.

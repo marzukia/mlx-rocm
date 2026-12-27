@@ -1,0 +1,124 @@
+{
+  "checks": {
+    "bank_md5": {
+      "counter_read_entries": 1,
+      "entries": 15,
+      "failures": [],
+      "original_entries": 12,
+      "status": "PASS",
+      "verification_entries": 2
+    },
+    "cloudy_trend_recompute": {
+      "arms": {
+        "R260-A": {
+          "kept_repetitions": 40,
+          "plateau_ms": 130.12431550305337,
+          "slope_ms_per_rep": 0.11248245066919453,
+          "slope_se": 0.04193287088785847,
+          "stalls": 0,
+          "t": 2.6824409654661507
+        },
+        "R260-B": {
+          "kept_repetitions": 38,
+          "plateau_ms": 129.77559200953692,
+          "slope_ms_per_rep": 0.10562035480754872,
+          "slope_se": 0.026036998721674712,
+          "stalls": 2,
+          "t": 4.056548757273786
+        }
+      },
+      "status": "PASS"
+    },
+    "identity": {
+      "arms": [
+        "R260-A",
+        "R260-B"
+      ],
+      "match": true,
+      "status": "PASS"
+    },
+    "json_parse": {
+      "failures": [],
+      "files": 7,
+      "status": "PASS"
+    },
+    "launch_analyzer_recompute": {
+      "exact_match": true,
+      "outcome": "STATE_UNIFORM_LEVEL",
+      "status": "PASS"
+    },
+    "line_wrap": {
+      "rc": 0,
+      "status": "PASS"
+    },
+    "path_scan": {
+      "hits": 0,
+      "status": "PASS",
+      "verdict": "PASS"
+    }
+  },
+  "cloudy_ruling": {
+    "id": "RULING-4384",
+    "long_window_gate": "FAIL",
+    "note": "Cloudy ruling remains authoritative; this record adds verification only.",
+    "status": "CLOSED"
+  },
+  "launch_analyzer_read": {
+    "note": "Last-15 launch rule; retained as a labelled launch read, not the gate verdict.",
+    "outcome": "STATE_UNIFORM_LEVEL",
+    "protocol_answer": {
+      "adoption": "NOT_ADOPTED",
+      "distance_from_line_ms": 3.1673969569062876,
+      "level_ms": 130.3905500099063
+    }
+  },
+  "original_bank_tip": "f1d37c3dc5e34af4cb72c117a9101b8ecdf69ce6",
+  "raw_original_reconciliation": {
+    "files": [
+      {
+        "file": "R260-A.json",
+        "match": true
+      },
+      {
+        "file": "R260-A.log",
+        "match": true
+      },
+      {
+        "file": "R260-B.json",
+        "match": true
+      },
+      {
+        "file": "R260-B.log",
+        "match": true
+      },
+      {
+        "file": "analysis.json",
+        "match": true
+      },
+      {
+        "file": "dry-run.json",
+        "match": true
+      },
+      {
+        "file": "run-plan.json",
+        "match": true
+      },
+      {
+        "file": "session.log",
+        "match": true
+      }
+    ],
+    "files_compared": 8,
+    "match": true,
+    "matches": 8,
+    "raw_originals": "/var/tmp/r260-raw-originals-4uuih58g/attempt1"
+  },
+  "related_rulings": [
+    "RULING-4384",
+    "RULING-4385"
+  ],
+  "scope": "No gate, decode, anchor, vLLM, or PR change.",
+  "source_bank": "r260-decision",
+  "source_record_tip": "2aea4fe1a64791ca52bc2eeb0570f00599ce3437",
+  "verification_status": "PASS"
+}

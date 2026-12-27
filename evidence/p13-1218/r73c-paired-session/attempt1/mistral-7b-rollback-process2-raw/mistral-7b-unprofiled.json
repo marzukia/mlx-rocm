@@ -1,0 +1,92 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "R73C_rollback_0.32.3.dev20261220+bda8aaff",
+  "model_src": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "$HOME/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "bda8aaff8763fd713223c5b2ef4b3ab98f4d6e03",
+  "wheel_so_md5": "67799cfa75b0c1f9fa34438880c1a712",
+  "counter_offsets": {
+    "hits": 131557880,
+    "inserts": 131557904,
+    "evictions": 131557928,
+    "cache_peak": 131557968,
+    "cap": 131557976,
+    "resident_entries": null,
+    "resident_bytes": null,
+    "residency_headroom_target": null,
+    "scratch_pool_bytes": null,
+    "scratch_uses": null,
+    "scratch_bytes_peak": null,
+    "effective_cap": 131558296
+  },
+  "packed_model_file_bytes": 4077395968,
+  "packed_container_file_bytes": 4077480215,
+  "card_total_bytes": 17095983104,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4077395976,
+      "start_ns": 1464487864065727,
+      "end_ns": 1464488872821724,
+      "wall_ms": 1008.758181007579,
+      "hits": 0,
+      "inserts": 219,
+      "evictions": 219,
+      "cache_peak": 8707375104,
+      "cap": 3165126656,
+      "effective_cap": 8589934592,
+      "resident_entries": null,
+      "resident_bytes": null,
+      "residency_headroom_target": null,
+      "residency_headroom_bytes": null,
+      "active_after_bytes": 4785165192,
+      "peak_after_bytes": 15217050624,
+      "allocator_cache_after_bytes": 48413088,
+      "scratch_pool_bytes": null,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": null,
+      "non_cache_active_bytes": 4785038200,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        1619
+      ],
+      "stream_sha": "48af26beb80f0b14",
+      "packed_model_file_bytes": 4077395968
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "active_before_bytes": 4614266888,
+      "start_ns": 1464488872904822,
+      "end_ns": 1464489049797434,
+      "wall_ms": 176.89359514042735,
+      "evictions": 139,
+      "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": []
+  },
+  "stream_stable": true,
+  "stream_bank_match": true,
+  "counter_layout_valid": true,
+  "complete": false,
+  "output_gate": {
+    "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+  },
+  "valid": false,
+  "scope": {
+    "engine_change": "NONE",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

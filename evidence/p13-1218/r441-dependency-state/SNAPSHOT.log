@@ -1,0 +1,68 @@
+R441 SNAPSHOT timestamp=2026-12-25T04:03:17Z
+label=SNAPSHOT
+scope=read-only dependency-state inspection; no card, no build, no graded run, no interpretation
+graded_run_stamp=the graded runs predate this snapshot by about 4.5 hours; nothing has run since the graded runs
+scrub=operator home -> <HOME>; card hostname -> <CARD_BOX>
+---SCRUBBED CARD OUTPUT---
+R441_SNAPSHOT_UTC=2026-12-25T04:03:17Z
+CARD_HOST=<CARD_BOX>
+LOGGED_INTERPRETER=<HOME>/.venvs/mlx-rocm-p13/bin/python
+RESOLVED_INTERPRETER=<HOME>/.venvs/mlx-rocm-p13/bin/python
+INTERPRETER_TARGET=/usr/bin/python3.14
+GRADED_PYTHONPATH=/var/tmp/r309-lane/python:/var/tmp/r309-python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages
+PATH_EXISTS /var/tmp/r309-python
+FILE /var/tmp/r309-python/mlx_lm/generate.py
+4ad7ae0aa223e98f799cccc0f0149a0f  /var/tmp/r309-python/mlx_lm/generate.py
+MARKER_COUNT 1
+KNOB_COUNT 1
+MARKER_BLOCK_BEGIN
+441-            processed = prompt[:n_to_process]
+442:            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default OFF; ON =
+443-            # the legacy paired control - the env gate, the
+444-            # in-session paired control on the same binary): the
+445-            # allocator's cached-block release at the prefill
+MARKER_BLOCK_END
+GUARD_BLOCK_BEGIN
+   449	            # window (the battery's timed region).
+   450	            _p7_release_knob = os.environ.get(
+   451	                "MLX_ROCM_PREFILL_CACHE_RELEASE", "0"
+   452	            )
+   453	            print(
+   454	                "P7-PREFILL-CACHE-RELEASE resolved="
+   455	                + ("ON" if _p7_release_knob != "0" else "OFF")
+GUARD_BLOCK_END
+FILE /var/tmp/r309-python/mlx_lm/models/gated_delta.py
+9a4481882df52bab06b7d2140723018c  /var/tmp/r309-python/mlx_lm/models/gated_delta.py
+FILE /var/tmp/r309-python/mlx_lm/models/qwen3_5.py
+af0ae3b9ec1d6efab05edaabd22ef1cb  /var/tmp/r309-python/mlx_lm/models/qwen3_5.py
+FILE <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/generate.py
+b6d0fc6763a7cabedff830e8ea7ab1e7  <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/generate.py
+MARKER_COUNT 1
+KNOB_COUNT 1
+MARKER_BLOCK_BEGIN
+441-            processed = prompt[:n_to_process]
+442:            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF =
+443-            # the pre-fix path untouched - the env gate, the
+444-            # in-session paired control on the same binary): the
+445-            # allocator's cached-block release at the prefill
+MARKER_BLOCK_END
+GUARD_BLOCK_BEGIN
+   448	            # release cost and the re-grow both land in the measured
+   449	            # window (the battery's timed region).
+   450	            if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") != "0":
+   451	                mx.clear_cache()
+   452	            _model_call(
+   453	                input_tokens=processed[None],
+   454	                input_embeddings=(
+GUARD_BLOCK_END
+FILE <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/models/gated_delta.py
+9a4481882df52bab06b7d2140723018c  <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/models/gated_delta.py
+FILE <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py
+af0ae3b9ec1d6efab05edaabd22ef1cb  <HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx_lm/models/qwen3_5.py
+---IMPORT_SPECS---
+SYS_EXECUTABLE=<HOME>/.venvs/mlx-rocm-p13/bin/python
+mlx_lm.generate=/var/tmp/r309-python/mlx_lm/generate.py
+mlx_lm.models.gated_delta=/var/tmp/r309-python/mlx_lm/models/gated_delta.py
+mlx_lm.models.qwen3_5=/var/tmp/r309-python/mlx_lm/models/qwen3_5.py
+mlx_lm.models.phi3=/var/tmp/r309-python/mlx_lm/models/phi3.py
+mlx_lm.models.llama=/var/tmp/r309-python/mlx_lm/models/llama.py

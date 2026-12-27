@@ -1,0 +1,116 @@
+{
+  "attribution": "UNRESOLVED: candidate and control wheel MD5s differ; the score move is not assigned to the flag alone.",
+  "build": {
+    "build_cap_s": 360,
+    "build_rc": 0,
+    "build_temp": "/var/tmp/r450-build",
+    "cache_md5": "b42ec192015b9ec61f8645eed49922f7",
+    "candidate_harness_md5": "80cda9160219d6d3a02b53aad8b9b230",
+    "config_gate": "PASS",
+    "core_md5": "446b2524e095173b0aa5e4412bebf499",
+    "dependency_gate": "PASS",
+    "dependency_root": "/var/tmp/r446-python",
+    "dependency_source": "/var/tmp/r446-python",
+    "done_iso": "2026-12-25T05:18:17Z",
+    "elapsed_s": 178,
+    "generate_md5": "4ad7ae0aa223e98f799cccc0f0149a0f",
+    "import_gate": "PASS",
+    "source_head": "5708a0027ab31b2afe987d608d0153f8447451f5",
+    "start_iso": "2026-12-25T05:15:19Z",
+    "symbol_gate": "PASS",
+    "wheel_md5": "12f75a993fd75f7d383a052674b660ff"
+  },
+  "build_elapsed_s": 178,
+  "faces": {
+    "mistral-7b": {
+      "all_dependency_provenance_proven": true,
+      "arms": {
+        "candidate": {
+          "dependency_provenance": "PROVEN",
+          "generated_token_ids": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "logits_sha256": "7dc1f59d23f3fba05f717aaf33dfacda2f889338d8869f592ec634ef7bea9a11",
+          "process_valid": true,
+          "stream_sha": "1f9c64a3064d39df",
+          "wheel_md5": "12f75a993fd75f7d383a052674b660ff"
+        },
+        "control": {
+          "dependency_provenance": "PROVEN",
+          "generated_token_ids": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+          "process_valid": true,
+          "stream_sha": "1f9c64a3064d39df",
+          "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+        }
+      },
+      "logits_match": false,
+      "stream_match": true,
+      "token_stream_match": true
+    },
+    "phi4-mini": {
+      "all_dependency_provenance_proven": true,
+      "arms": {
+        "candidate": {
+          "dependency_provenance": "PROVEN",
+          "generated_token_ids": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "logits_sha256": "ab0d19e165ba08a953f0b03e45e7f08444b4573cfb8a448f422969750bdb90bc",
+          "process_valid": true,
+          "stream_sha": "adc48af7fc0a03dc",
+          "wheel_md5": "12f75a993fd75f7d383a052674b660ff"
+        },
+        "control": {
+          "dependency_provenance": "PROVEN",
+          "generated_token_ids": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+          "process_valid": true,
+          "stream_sha": "adc48af7fc0a03dc",
+          "wheel_md5": "7561f76800808802b65e8e639e4d7b42"
+        }
+      },
+      "logits_match": false,
+      "stream_match": true,
+      "token_stream_match": true
+    }
+  },
+  "gate_order": "output gate before wall arms",
+  "operator_question": "Reject the packed word-output candidate, or authorize a new output-gate basis and the same-session wall arms.",
+  "ordered_round_elapsed_s": 199,
+  "output_gate_elapsed_s": 21,
+  "status": "FAIL_SCORE_MOVE",
+  "wall_arms": "NOT_RUN"
+}

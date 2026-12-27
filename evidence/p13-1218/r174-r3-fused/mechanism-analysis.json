@@ -1,0 +1,144 @@
+{
+  "arms": {
+    "candidate": {
+      "dispatch_rows": 2772,
+      "kernel_name_rollup": {
+        "__amd_rocclr_copyBuffer": 324,
+        "__amd_rocclr_fillBufferAligned": 1,
+        "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 64,
+        "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)": 31,
+        "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)": 129,
+        "void mlx::core::rocm::all_reduce_kernel<float, float, mlx::core::rocm::Max, 4>(float const*, float*, unsigned long, unsigned long)": 32,
+        "void mlx::core::rocm::arange_kernel<float>(float*, float, float, unsigned long)": 64,
+        "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)": 2,
+        "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)": 2,
+        "void mlx::core::rocm::binary_sv<mlx::core::rocm::Power, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 64,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 64,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Maximum, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 2,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 190,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Multiply, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 96,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)": 94,
+        "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)": 192,
+        "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 64,
+        "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)": 3,
+        "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 130,
+        "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)": 6,
+        "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)": 3,
+        "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)": 2,
+        "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)": 31,
+        "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)": 64,
+        "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)": 2,
+        "void mlx::core::rocm::qmm_wmma_dense_row_reuse_kernel<hip_bfloat16, hip_bfloat16, 8, 64, true>(hip_bfloat16 const*, unsigned int const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int)": 125,
+        "void mlx::core::rocm::qmv_wide_kernel<hip_bfloat16, hip_bfloat16, 64, 8>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int, bool)": 256,
+        "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)": 193,
+        "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)": 191,
+        "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)": 191,
+        "void mlx::core::rocm::unary_v<mlx::core::rocm::Abs, float, float, unsigned int, 4>(float const*, float*, unsigned int)": 64
+      },
+      "profile_row_count": "R174-PROFILE-ROW-COUNT label=candidate rows=2772 rc=0",
+      "qmm_grid_x": {
+        "128": 125
+      },
+      "qmm_grid_y": {
+        "128": 31,
+        "24": 62,
+        "40": 32
+      },
+      "qmm_kernel_names": {
+        "void mlx::core::rocm::qmm_wmma_dense_row_reuse_kernel<hip_bfloat16, hip_bfloat16, 8, 64, true>(hip_bfloat16 const*, unsigned int const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int)": 125
+      },
+      "qmm_resource_tuples": [
+        [
+          "57344",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      "qmm_rows": 125,
+      "row_reuse_log_lines": [
+        "[qmm-path] WMMA-ROW-REUSE M=977 N=5120 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1",
+        "[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1",
+        "[qmm-path] WMMA-ROW-REUSE M=977 N=16384 K=3072 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1",
+        "[qmm-path] WMMA-ROW-REUSE M=977 N=3072 K=8192 bits=8 row_reuse_flag=MLX_ROCM_QMM_ROW_REUSE row_reuse_value=1"
+      ],
+      "unique_kernel_names": 34
+    },
+    "control": {
+      "dispatch_rows": 2649,
+      "kernel_name_rollup": {
+        "__amd_rocclr_copyBuffer": 324,
+        "__amd_rocclr_fillBufferAligned": 1,
+        "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 64,
+        "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)": 31,
+        "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)": 4,
+        "void mlx::core::rocm::all_reduce_kernel<float, float, mlx::core::rocm::Max, 4>(float const*, float*, unsigned long, unsigned long)": 32,
+        "void mlx::core::rocm::arange_kernel<float>(float*, float, float, unsigned long)": 64,
+        "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)": 2,
+        "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)": 2,
+        "void mlx::core::rocm::binary_sv<mlx::core::rocm::Power, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 64,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 64,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Maximum, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 2,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 190,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Multiply, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 96,
+        "void mlx::core::rocm::binary_vv<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)": 32,
+        "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)": 94,
+        "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)": 192,
+        "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 64,
+        "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)": 3,
+        "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)": 132,
+        "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)": 6,
+        "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)": 3,
+        "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)": 2,
+        "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, float*, mlx::core::rocm::FAWmmaParams)": 31,
+        "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)": 64,
+        "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)": 2,
+        "void mlx::core::rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, 8, 64, true>(hip_bfloat16 const*, unsigned int const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int)": 125,
+        "void mlx::core::rocm::qmv_wide_kernel<hip_bfloat16, hip_bfloat16, 64, 8>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int, bool)": 256,
+        "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)": 193,
+        "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)": 191,
+        "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)": 191,
+        "void mlx::core::rocm::unary_v<mlx::core::rocm::Abs, float, float, unsigned int, 4>(float const*, float*, unsigned int)": 64
+      },
+      "profile_row_count": "R174-PROFILE-ROW-COUNT label=control rows=2649 rc=0",
+      "qmm_grid_x": {
+        "2048": 125
+      },
+      "qmm_grid_y": {
+        "128": 31,
+        "24": 62,
+        "40": 32
+      },
+      "qmm_kernel_names": {
+        "void mlx::core::rocm::qmm_wmma_dense_kernel<hip_bfloat16, hip_bfloat16, 8, 64, true>(hip_bfloat16 const*, unsigned int const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int)": 125
+      },
+      "qmm_resource_tuples": [
+        [
+          "57344",
+          "0",
+          "248",
+          "0",
+          "128"
+        ]
+      ],
+      "qmm_rows": 125,
+      "row_reuse_log_lines": [],
+      "unique_kernel_names": 34
+    }
+  },
+  "mechanism": {
+    "counter_explanation": "No equality gate is applied. The candidate legitimately dequantizes once per tile; the non-empty traces prove the launch-shape change, not a counter equality.",
+    "decode_launch_ratio_control_over_candidate": 16.0,
+    "decode_launch_read": "control grid.x=2048 = 16 row blocks x 128 workitems; candidate grid.x=128 = 1 row block x 128 workitems; 16 -> 1 per (K,N) slab",
+    "dense_Cijk_counter": "NOT_MEASURED; the fused route rollup names qmm_wmma_dense_kernel and qmm_wmma_dense_row_reuse_kernel, not a dense Cijk counter",
+    "staging_counter": "NOT_MEASURED; rescale-batch prints staging_bytes=0 for this route and is not a staging=24 measurement"
+  },
+  "route": "MLX_ROCM_QMM_FUSED_UNPACK=1 on both mechanism arms; admission used shipped config with FUSED_UNPACK unset",
+  "status": "MECHANISM_PASS"
+}

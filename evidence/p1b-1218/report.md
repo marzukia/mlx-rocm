@@ -1,0 +1,3 @@
+
+## Correction 1 (cloudy P1B acceptance, the accounting fix, on the record)
+The pieces above double-count: 120.99 + 1.82 + 2.30 + 10.11 = 135.22, the region 148.82. The remainder is 13.60 ms WITH the decode-step enqueue included (the 15.90 with it excluded). The original text included the 2.30 in the remainder AND listed it separately (the percentages summed to 101.5%). The corrected accounting (sums to the region): the chunk 120.99 (81.3%) + the 1-token step 1.82 (1.2%) + the decode1 2.30 (1.5%) + the sync 10.11 (6.8%) + the remainder 13.60 (9.1%) = 148.82. The >10 ms branch fires either way (13.60 > 10) - the verdict is unchanged.

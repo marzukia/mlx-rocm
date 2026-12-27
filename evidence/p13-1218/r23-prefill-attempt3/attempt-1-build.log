@@ -1,0 +1,185 @@
+Using CPython 3.14.8 interpreter at: r174-build-attempt2/venv/bin/python
+Resolved 1 package in 380ms
+   Building mlx @ file://<HOME>/r23-prefill-worktree
+error: Failed to build `mlx @ file://<HOME>/r23-prefill-worktree`
+  cause: The build backend returned an error
+  cause: Call to `setuptools.build_meta.build_wheel` failed (exit status: 1)
+
+         [stdout]
+         running bdist_wheel
+         running build
+         running build_py
+         creating build/lib.linux-x86_64-cpython-314/mlx
+         copying python/mlx/_reprlib_fix.py -> build/lib.linux-x86_64-cpython-314/mlx
+         copying python/mlx/__main__.py -> build/lib.linux-x86_64-cpython-314/mlx
+         copying python/mlx/extension.py -> build/lib.linux-x86_64-cpython-314/mlx
+         copying python/mlx/utils.py -> build/lib.linux-x86_64-cpython-314/mlx
+         copying python/mlx/__array_api_info.py -> build/lib.linux-x86_64-cpython-314/mlx
+         creating build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils
+         copying python/mlx/_distributed_utils/common.py -> build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils
+         copying python/mlx/_distributed_utils/config.py -> build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils
+         copying python/mlx/_distributed_utils/launch.py -> build/lib.linux-x86_64-cpython-314/mlx/_distributed_utils
+         creating build/lib.linux-x86_64-cpython-314/mlx/nn
+         copying python/mlx/nn/losses.py -> build/lib.linux-x86_64-cpython-314/mlx/nn
+         copying python/mlx/nn/__init__.py -> build/lib.linux-x86_64-cpython-314/mlx/nn
+         copying python/mlx/nn/init.py -> build/lib.linux-x86_64-cpython-314/mlx/nn
+         copying python/mlx/nn/utils.py -> build/lib.linux-x86_64-cpython-314/mlx/nn
+         creating build/lib.linux-x86_64-cpython-314/mlx/optimizers
+         copying python/mlx/optimizers/schedulers.py -> build/lib.linux-x86_64-cpython-314/mlx/optimizers
+         copying python/mlx/optimizers/__init__.py -> build/lib.linux-x86_64-cpython-314/mlx/optimizers
+         copying python/mlx/optimizers/optimizers.py -> build/lib.linux-x86_64-cpython-314/mlx/optimizers
+         creating build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/upsample.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/__init__.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/dropout.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/transformer.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/recurrent.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/convolution.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/quantized.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/base.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/normalization.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/pooling.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/convolution_transpose.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/embedding.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/linear.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/distributed.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/containers.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/activations.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         copying python/mlx/nn/layers/positional_encoding.py -> build/lib.linux-x86_64-cpython-314/mlx/nn/layers
+         running egg_info
+         writing python/mlx.egg-info/PKG-INFO
+         writing dependency_links to python/mlx.egg-info/dependency_links.txt
+         writing entry points to python/mlx.egg-info/entry_points.txt
+         writing requirements to python/mlx.egg-info/requires.txt
+         writing top-level names to python/mlx.egg-info/top_level.txt
+         reading manifest file 'python/mlx.egg-info/SOURCES.txt'
+         reading manifest template 'MANIFEST.in'
+         adding license file 'LICENSE'
+         writing manifest file 'python/mlx.egg-info/SOURCES.txt'
+         copying python/mlx/py.typed -> build/lib.linux-x86_64-cpython-314/mlx
+         running build_ext
+         -- The C compiler identification is unknown
+         -- The CXX compiler identification is unknown
+         -- Detecting C compiler ABI info
+         -- Detecting C compiler ABI info - failed
+         -- Check for working C compiler: /usr/bin/cc
+         -- Check for working C compiler: /usr/bin/cc - broken
+         -- Configuring incomplete, errors occurred!
+
+         [stderr]
+         CMake Error at <HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/cmake/data/share/cmake-4.5/Modules/CMakeTestCCompiler.cmake:65 (message):
+           The C compiler
+
+             "/usr/bin/cc"
+
+           is not able to compile a simple test program.
+
+           It fails with the following output:
+
+             Change Dir: '<HOME>/r23-prefill-worktree/build/temp.linux-x86_64-cpython-314/mlx.core/CMakeFiles/CMakeScratch/TryCompile-7PhW48'
+
+             Run Build Command(s): <HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/cmake/data/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7e89d/fast
+             /usr/bin/gmake  -f CMakeFiles/cmTC_7e89d.dir/build.make CMakeFiles/cmTC_7e89d.dir/build
+             gmake[1]: Entering directory '<HOME>/r23-prefill-worktree/build/temp.linux-x86_64-cpython-314/mlx.core/CMakeFiles/CMakeScratch/TryCompile-7PhW48'
+             Building C object CMakeFiles/cmTC_7e89d.dir/testCCompiler.c.o
+             /usr/bin/cc    -o CMakeFiles/cmTC_7e89d.dir/testCCompiler.c.o -c <HOME>/r23-prefill-worktree/build/temp.linux-x86_64-cpython-314/mlx.core/CMakeFiles/CMakeScratch/TryCompile-7PhW48/testCCompiler.c
+             <HOME>/r23-prefill-worktree/build/temp.linux-x86_64-cpython-314/mlx.core/CMakeFiles/CMakeScratch/TryCompile-7PhW48/testCCompiler.c:11:1: fatal error: error closing /tmp/cckjvEPz.s: Disk quota exceeded
+                11 | { (void)argv; return argc-1;}
+                   | ^
+             compilation terminated.
+             gmake[1]: *** [CMakeFiles/cmTC_7e89d.dir/build.make:81: CMakeFiles/cmTC_7e89d.dir/testCCompiler.c.o] Error 1
+             gmake[1]: Leaving directory '<HOME>/r23-prefill-worktree/build/temp.linux-x86_64-cpython-314/mlx.core/CMakeFiles/CMakeScratch/TryCompile-7PhW48'
+             gmake: *** [Makefile:134: cmTC_7e89d/fast] Error 2
+
+
+
+
+
+           CMake will not be able to correctly generate this project.
+         Call Stack (most recent call first):
+           CMakeLists.txt:18 (project)
+
+
+         Traceback (most recent call last):
+           File "<string>", line 11, in <module>
+             wheel_filename = backend.build_wheel(__import__("os").fsdecode(b"<HOME>/.cache/uv/builds-v0/.tmpgLVE8C"), {}, __import__("os").fsdecode(b"<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/metadata_directory/mlx-0.32.3.dev20261221+4b779271.dist-info"))
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/build_meta.py", line 441, in build_wheel
+             return _build(['bdist_wheel', '--dist-info-dir', str(metadata_directory)])
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/build_meta.py", line 429, in _build
+             return self._build_with_temp_dir(
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+                 cmd,
+                 ^^^^
+             ...<3 lines>...
+                 self._arbitrary_args(config_settings),
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             )
+             ^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+             self.run_setup()
+             ~~~~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/build_meta.py", line 317, in run_setup
+             exec(code, locals())  # noqa: S102 # exec is intentional here
+             ~~~~^^^^^^^^^^^^^^^^
+           File "<string>", line 313, in <module>
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/__init__.py", line 117, in setup
+             return distutils.core.setup(**attrs)  # type: ignore[return-value]
+                    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/core.py", line 168, in setup
+             return run_commands(dist)
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+             dist.run_commands()
+             ~~~~~~~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+             self.run_command(cmd)
+             ~~~~~~~~~~~~~~~~^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/dist.py", line 1106, in run_command
+             super().run_command(command)
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+             cmd_obj.run()
+             ~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/command/bdist_wheel.py", line 454, in run
+             self.run_command("build")
+             ~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+             self.distribution.run_command(command)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/dist.py", line 1106, in run_command
+             super().run_command(command)
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+             cmd_obj.run()
+             ~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/command/build.py", line 137, in run
+             self.run_command(cmd_name)
+             ~~~~~~~~~~~~~~~~^^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/cmd.py", line 342, in run_command
+             self.distribution.run_command(command)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/dist.py", line 1106, in run_command
+             super().run_command(command)
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+             cmd_obj.run()
+             ~~~~~~~~~~~^^
+           File "<string>", line 172, in run
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/command/build_ext.py", line 108, in run
+             _build_ext.run(self)
+             ~~~~~~~~~~~~~~^^^^^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/command/build_ext.py", line 382, in run
+             self.build_extensions()
+             ~~~~~~~~~~~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/command/build_ext.py", line 498, in build_extensions
+             self._build_extensions_serial()
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+           File "<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/lib/python3.14/site-packages/setuptools/_distutils/command/build_ext.py", line 524, in _build_extensions_serial
+             self.build_extension(ext)
+             ~~~~~~~~~~~~~~~~~~~~^^^^^
+           File "<string>", line 161, in build_extension
+           File "/usr/lib/python3.14/subprocess.py", line 578, in run
+             raise CalledProcessError(retcode, process.args,
+                                      output=stdout, stderr=stderr)
+         subprocess.CalledProcessError: Command '['cmake', '<HOME>/r23-prefill-worktree', '-DCMAKE_INSTALL_PREFIX=<HOME>/r23-prefill-worktree/build/lib.linux-x86_64-cpython-314/mlx', '-DMLX_PYTHON_BINDINGS_OUTPUT_DIRECTORY=<HOME>/r23-prefill-worktree/build/lib.linux-x86_64-cpython-314/mlx', '-DCMAKE_BUILD_TYPE=Release', '-DPython_EXECUTABLE=<HOME>/.cache/uv/builds-v0/.tmpKA4V1m/bin/python', '-DMLX_BUILD_PYTHON_BINDINGS=ON', '-DMLX_BUILD_TESTS=OFF', '-DMLX_BUILD_BENCHMARKS=OFF', '-DMLX_BUILD_EXAMPLES=OFF', '-DBUILD_SHARED_LIBS=ON', '-DMLX_BUILD_ROCM=ON', '-DCMAKE_HIP_ARCHITECTURES=gfx1201', '-DMLX_BUILD_PYTHON_BINDINGS=ON', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_PREFIX_PATH=/opt/rocm', '-DMLX_VERSION=0.32.3.dev20261221+4b779271']' returned non-zero exit status 1.
+
+hint: Build failures usually indicate a problem with the package or the build environment

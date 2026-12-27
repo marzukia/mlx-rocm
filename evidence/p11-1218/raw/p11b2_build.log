@@ -1,0 +1,8 @@
+P11B2-START 14:57:44
+9ad28c3 P11.1 floor-sensitivity arm (the sync applied every 8th op instead of every op - the discriminator for the per-call floor correction: the instrument cost should fall ~8x while the floor-corrected shares stay within ~3 points; if the matmul share collapses instead, the floor correction is wrong and the serialized column wins; env-gated GGML_PERF_SYNC8 default OFF, the capture guard, the load/store atomic form)
+P11B2-CMAKE rc=0
+CMAKE_HIP_ARCHITECTURES:UNINITIALIZED=gfx1201;gfx1036
+GGML_HIP:BOOL=ON
+P11B2-MAKE rc=0
+051d6fd11def855b329fa84ac4820b24  bin/llama-server
+P11B2-DONE 15:01:12

@@ -1,0 +1,46 @@
+{
+  "faces": {
+    "mistral-7b": {
+      "biases_shape": [
+        32768,
+        64
+      ],
+      "config_quantization": {
+        "bits": 4,
+        "group_size": 64,
+        "mode": "affine"
+      },
+      "scales_shape": [
+        32768,
+        64
+      ],
+      "weight_dtype": "U32",
+      "weight_key": "lm_head.weight",
+      "weight_shape": [
+        32768,
+        512
+      ]
+    },
+    "phi4-mini": {
+      "biases_shape": [
+        200064,
+        48
+      ],
+      "config_quantization": {
+        "bits": 8,
+        "group_size": 64,
+        "mode": "affine"
+      },
+      "scales_shape": [
+        200064,
+        48
+      ],
+      "weight_dtype": "U32",
+      "weight_key": "model.embed_tokens.weight",
+      "weight_shape": [
+        200064,
+        768
+      ]
+    }
+  }
+}

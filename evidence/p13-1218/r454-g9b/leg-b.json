@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE",
+  "commit": "f10ff3b",
+  "checkout_evidence": "git cat-file -t f10ff3b returned commit; source read with git show f10ff3b:...",
+  "quotes": [
+    {
+      "file": "tools/server/server-context.cpp",
+      "lines": "4851-4852",
+      "text": "scoped_timer timer(t_sampl, n_sampl); id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);"
+    },
+    {
+      "file": "tools/server/server-context.cpp",
+      "lines": "4860-4862",
+      "text": "t_now = ggml_time_us(); slot.stats.n_gen += 1;"
+    },
+    {
+      "file": "tools/server/server-common.h",
+      "lines": "481-504",
+      "text": "update_gen_last() sets t_gen_last = ggml_time_us(); t_gen_us() computes t_gen_last - t_prompt_last; t_gen_ms() converts it to milliseconds."
+    },
+    {
+      "file": "tools/server/server-context.cpp",
+      "lines": "784-800",
+      "text": "print_timings() assigns t_gen_total = stats.t_gen_ms() at line 786 and prints eval time with t_gen_total and stats.n_gen at lines 798-800."
+    },
+    {
+      "file": "tools/server/server-common.h",
+      "lines": "507-510",
+      "text": "n_gen_steps() returns n_gen - 1; the first token is free."
+    }
+  ],
+  "answer": "yes",
+  "nuance": "After the first-token boundary, sampling is inside the evaluation interval; the first token is excluded by n_gen_steps().",
+  "anchor_changed": false,
+  "board_edited": false,
+  "answer_key_repinned": false
+}

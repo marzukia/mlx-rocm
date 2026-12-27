@@ -1,0 +1,318 @@
+{
+  "baseline": {
+    "cijk_median_ms": 69.032962,
+    "cloudy_published_rounded_ms": 89.8212,
+    "dequant_median_ms": 0.03672,
+    "exact_row_sum_ms": 89.821974,
+    "gemv_median_ms": 7.69929,
+    "qmv_median_ms": 13.053002,
+    "rounding_difference_ms": 0.000773999999992725
+  },
+  "choice_map": [
+    {
+      "K": 3072,
+      "M": 512,
+      "N": 5120,
+      "bits": 8,
+      "distance": 198,
+      "map_wmma": false,
+      "nearest_M": 710,
+      "selection": "WMMA"
+    },
+    {
+      "K": 3072,
+      "M": 977,
+      "N": 5120,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 977,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 978,
+      "N": 5120,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 512,
+      "N": 16384,
+      "bits": 8,
+      "distance": 198,
+      "map_wmma": false,
+      "nearest_M": 710,
+      "selection": "WMMA"
+    },
+    {
+      "K": 3072,
+      "M": 977,
+      "N": 16384,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 977,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 978,
+      "N": 16384,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 512,
+      "N": 3072,
+      "bits": 8,
+      "distance": 198,
+      "map_wmma": false,
+      "nearest_M": 710,
+      "selection": "WMMA"
+    },
+    {
+      "K": 3072,
+      "M": 977,
+      "N": 3072,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 977,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 978,
+      "N": 3072,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 8192,
+      "M": 512,
+      "N": 3072,
+      "bits": 8,
+      "distance": 198,
+      "map_wmma": false,
+      "nearest_M": 710,
+      "selection": "WMMA"
+    },
+    {
+      "K": 8192,
+      "M": 977,
+      "N": 3072,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 977,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 8192,
+      "M": 978,
+      "N": 3072,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 512,
+      "N": 200064,
+      "bits": 8,
+      "distance": 466,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "WMMA"
+    },
+    {
+      "K": 3072,
+      "M": 977,
+      "N": 200064,
+      "bits": 8,
+      "distance": 1,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    },
+    {
+      "K": 3072,
+      "M": 978,
+      "N": 200064,
+      "bits": 8,
+      "distance": 0,
+      "map_wmma": false,
+      "nearest_M": 978,
+      "selection": "DEQUANT"
+    }
+  ],
+  "cijk": {
+    "(16384, 977, 3072)": {
+      "GB_per_s": 49.877493045767366,
+      "bytes_per_pass": 1560281088.0,
+      "bytes_total": 14042529792,
+      "flops_per_s": 97460621411429.44,
+      "launches": 279,
+      "ms_total": 281.540409
+    },
+    "(3072, 977, 3072)": {
+      "GB_per_s": 46.30235815478117,
+      "bytes_per_pass": 292552704.0,
+      "bytes_total": 2632974336,
+      "flops_per_s": 90474807834442.39,
+      "launches": 279,
+      "ms_total": 56.8648
+    },
+    "(3072, 977, 8192)": {
+      "GB_per_s": 37.07169092518928,
+      "bytes_per_pass": 780140544.0,
+      "bytes_total": 7021264896,
+      "flops_per_s": 72438084067819.84,
+      "launches": 279,
+      "ms_total": 189.396942
+    },
+    "(5120, 977, 3072)": {
+      "GB_per_s": 48.36689497851216,
+      "bytes_per_pass": 503316480.0,
+      "bytes_total": 4529848320,
+      "flops_per_s": 94508912788012.73,
+      "launches": 288,
+      "ms_total": 93.655967
+    }
+  },
+  "counterfactual_logical": {
+    "assumption": "Packed q8 weights plus per-output-column BF16 activation, BF16 scales+biases, and BF16 output for every matrix launch. The logical-rate column assumes L2 reuse; the weight-rate column holds bandwidth at the measured packed-weight rate. The lm_head uses the pooled qmv rate as a no-bias proxy.",
+    "logical_bytes_per_pass": 27900987994.0,
+    "logical_bytes_total": 251108891946.0,
+    "pooled_qmv_logical_GB_per_s": 1495.4028067180352,
+    "projected_ms_per_pass_at_qmv_logical_rate": 18.657841130601046,
+    "projected_ms_per_pass_at_weight_rate": 57.14988752070394
+  },
+  "counterfactual_weight_only": {
+    "assumption": "Each logical weight is read once per launch at q8; activation, scales, biases, output, L2 reuse, and dequant staging are excluded. The lm_head uses the pooled qmv rate as a no-bias proxy.",
+    "current_full_weight_bytes_per_pass": 17637820416.0,
+    "current_full_weight_bytes_total": 158740383744,
+    "packed_weight_bytes_per_pass": 10810942464.0,
+    "packed_weight_bytes_total": 97298482176,
+    "pooled_qmv_weight_GB_per_s": 488.20722497296583,
+    "projected_ms_per_pass": 22.144167294121157
+  },
+  "dequant": {
+    "GB_per_s": 81.54744789438483,
+    "bytes_per_pass": 3007488.0,
+    "bytes_total": 27067392,
+    "flops_per_s": 0.0,
+    "launches": 27,
+    "ms_total": 0.331922
+  },
+  "gemv": {
+    "(1, 200064, 3072)": {
+      "GB_per_s": 154.266081342549,
+      "bytes_per_pass": 1229193216.0,
+      "bytes_total": 11062738944,
+      "flops_per_s": 308532162685.098,
+      "launches": 18,
+      "ms_total": 71.712063
+    }
+  },
+  "qmv": {
+    "down": {
+      "GB_per_s": 480.70591002207885,
+      "bytes_per_pass": 1610612736.0,
+      "bytes_total": 14495514624,
+      "flops_per_s": 961411820044.1577,
+      "launches": 576,
+      "ms_total": 30.154642
+    },
+    "gate_up": {
+      "GB_per_s": 524.7381877102317,
+      "bytes_per_pass": 3221225472.0,
+      "bytes_total": 28991029248,
+      "flops_per_s": 1049476375420.4634,
+      "launches": 576,
+      "ms_total": 55.24856
+    },
+    "o": {
+      "GB_per_s": 388.68544155529725,
+      "bytes_per_pass": 603979776.0,
+      "bytes_total": 5435817984,
+      "flops_per_s": 777370883110.5945,
+      "launches": 576,
+      "ms_total": 13.985134
+    },
+    "qkv": {
+      "GB_per_s": 467.55079250190624,
+      "bytes_per_pass": 1006632960.0,
+      "bytes_total": 9059696640,
+      "flops_per_s": 935101585003.8125,
+      "launches": 576,
+      "ms_total": 19.376925
+    }
+  },
+  "qmv_logical": {
+    "down": {
+      "GB_per_s": 1472.2792092839304,
+      "bytes_per_pass": 4932894720.0,
+      "bytes_total": 44396052480,
+      "flops_per_s": 961411820044.1577,
+      "launches": 576,
+      "ms_total": 30.154642
+    },
+    "gate_up": {
+      "GB_per_s": 1607.352326286875,
+      "bytes_per_pass": 9867100160.0,
+      "bytes_total": 88803901440,
+      "flops_per_s": 1049476375420.4634,
+      "launches": 576,
+      "ms_total": 55.24856
+    },
+    "o": {
+      "GB_per_s": 1190.6022151807772,
+      "bytes_per_pass": 1850081280.0,
+      "bytes_total": 16650731520,
+      "flops_per_s": 777370883110.5945,
+      "launches": 576,
+      "ms_total": 13.985134
+    },
+    "qkv": {
+      "GB_per_s": 1432.1786970842898,
+      "bytes_per_pass": 3083468800.0,
+      "bytes_total": 27751219200,
+      "flops_per_s": 935101585003.8125,
+      "launches": 576,
+      "ms_total": 19.376925
+    }
+  },
+  "rows": {
+    "cijk": 1125,
+    "dequant": 27,
+    "gemv": 18,
+    "qmv": 2304
+  },
+  "source": {
+    "log": "evidence/p13-1218/r168-pr-partition/logs/profiled.log",
+    "profiler_interpretation": "Grid fields are global thread counts; qmv N=Grid_X/4 and M=Grid_Y/8; gemv N=(Grid_X/32)*16 and M=1.",
+    "raw": "evidence/p13-1218/r168-pr-partition/results/profiled.json",
+    "steady_reps": 9,
+    "trace": "evidence/p13-1218/r168-pr-partition/traces/profiled/node-a/2558677_kernel_trace.csv"
+  },
+  "source_hashes": {
+    "log": "85860d43c83f625a29861001b3422100",
+    "raw": "08c661e75a2acd0f957db0bf6e4a653a",
+    "trace": "f270384c62b11371198b58098833d195"
+  }
+}

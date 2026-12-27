@@ -1,0 +1,4 @@
+R20 CONTINGENCY: GATE_QUESTION_FOR_OPERATOR. Source head 4b7792718429bc4ef74401b2fe5d59f95b37df39; wheel MD5 ed5542384ec81a51443acdc96ed73db0.
+Admission layout passed: split=2 produced dynamic_smem=16384 B, blocks_per_CU=4, and 768 workgroups. The 1-token and 8-token streams remained 3cb65cad and adc48af7, but the candidate logits digest moved from db90f032 to 58f9c572.
+Two same-wheel candidate re-runs produced identical digests and identical token streams. Versus the pinned control logits: max absolute delta=0.5111980438232422, max relative delta=0.05670352280139923, different elements=200061 of 200064, different rows=1. Candidate output is finite, has no all-zero logits row, and has eight unique generated tokens.
+No wall, profiled pair, or split=4 run follows this contingency. The result is handed to Cloudy and the operator as a gate question, not classified as a pass or fail.

@@ -1,0 +1,9 @@
+C2b = the C2 fix (cloudy C2 ruling, 12-18): the A2 build 5692c70a carries the G3 flag (3692be56 is its ancestor), so C2 run-1 "bounded" arm was G3 scoping code, not the pre-G3 bounded churn. C2b = the true deciding test: the bounded arm on the C2b build db23de31 (38d408df + the A2 log, NO G3 flag), the nocache arm on the A2 build 5692c70a (cap=0 env override), the g3scope arm on the C2 build 57b45be4 (G3 3692be56 + the A2 log).
+C2b-BUILD c2b-work commit=db23de31 (38d408df + the 5692c70 log) wheel=0.32.3.dev20261218+db23de31
+C2b-BUILD c2-work commit=57b45be4 (G3 3692be56 + the 5692c70 log) wheel=0.32.3.dev20261218+57b45be4
+C2B-START 06:16:35 (driver_md5=24409117d5f4808f7530ba975c8d8f85)
+C2B-BOUNDWHEEL 0.32.3.dev20261218+db23de31 / C2B-A2WHEEL 0.32.3.dev20261218+5692c70a / C2B-G3WHEEL 0.32.3.dev20261218+57b45be4
+C2B-ROUND-1 bounded 06:16:35 / nocache 06:17:37 / g3scope 06:18:37 (all rc=0)
+C2B-ROUND-2 bounded 06:19:38 / nocache 06:20:39 / g3scope 06:21:39 (all rc=0)
+C2B-ROUND-3 bounded 06:22:39 / nocache 06:23:40 / g3scope 06:24:40 (all rc=0)
+C2B-DONE 06:25:40 (9/9 rc=0, 9 min, 60s/run)

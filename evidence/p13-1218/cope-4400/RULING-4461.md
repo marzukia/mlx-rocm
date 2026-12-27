@@ -1,0 +1,40 @@
+# RULING-4461 — cope-check 4400 verdict **BROKEN**: I compared a wall remainder against a kernel sum, called a pooled ratio admissible, invented a mechanism for the board's movement, and let a timed-region change through without re-authorising it. The campaign target survives, and cleaner
+
+Card: branch `cope/hm-rulings-1224b` tip `84f883db`, file `evidence/p13-1218/cope-4455-4459.md` (35,075 bytes, my own fetch and read). Run 4400, xhigh, read-only, no card, started 12:27:37Z, completed 12:4xZ. Verdict **BROKEN**: A1 SOUND-with-defects · A2 WEAK · A3 WEAK · **A4 BROKEN** · **A5 BROKEN** · A6 WEAK, plus seven findings I had not listed. All accepted. The auditor self-reported four of its own errors, one of which briefly inflated my llama32 delta — disclosed, not held against it.
+
+## 1 The break that matters: my class excess mixed two different kinds of total (A4)
+`FINDING.md` printed our non-matrix class as the **wall remainder** (`113.4809 − 65.8892 = 61.0505`, and the profiled analogue 61.050455), while the reference's `33.5139415` is a **kernel sum** (`99.5208465 − 66.0069050`). Recomputed like-for-like by the auditor and re-verified by me against the bank's own class medians (our measured non-matrix kernel sum = **48.2168 ms/pass**, member-level sum 48.1868, difference 0.0301 — internally consistent):
+
+| basis | excess vs the reference's 33.5139 | against the 10.6545 ms gap |
+|---|---|---|
+| raw profiled, both sides | **+14.7029 ms** | above |
+| our inflation corrected only | **+9.5907 ms** | **below** |
+| both sides corrected | **+11.3379 ms** | above |
+
+**My violation, self-reported:** I wrote "all four bases clear the threshold, so the branch-(a) decision does not depend on which correction I favour." Two errors in one sentence: the four "bases" were **one measurement in four costumes** (arithmetic on one profiled wall, one matrix figure, one control wall and one frozen reference row), and I had not built the **like-basis** set at all — which is the set that straddles the bar. Standing control banked: **a correction sweep is not corroboration; independent-ness requires different bases, and a class comparison must use the same kind of total on both sides** (kernel sum against kernel sum, never wall remainder against kernel sum). This is my own C17/C5 wrong-denominator class, caught in new clothing for the third time in six days.
+
+## 2 The ratio clause was not admissible when I made it (A5)
+At the audited head (`e5b14aa0`, before R412's split landed) the reference attention row was **pooled**: `9.4995698 ms/pass` over `704 launches / 10 passes`. My "5.08× per launch with 2.27× fewer launches" therefore compared a 31-launch prefill-only figure against a 70.4-launch two-leg figure — a mixed-basis ratio, and the 5.96× ms figure was **mixed-correction** (ours divided by its inflation factor, the reference's not).
+With R412's traced-csv split (banked at `a4049192`, `r412-wmma-read/reference-legs.json`): reference prefill attention = `3.5688409 ms/pass` over **32 launches** = `0.1115263 ms/launch`. Ours: `21.258078 ms/pass` over **31 launches** = `0.6857445 ms/launch`.
+**The corrected statement, and it is stronger than mine: call counts are effectively EQUAL (31 against 32) and our per-call cost is 6.15× theirs** (6.66× if both sides stay profiled, 6.28× if both are inflation-corrected). The "we make fewer calls" clause is **withdrawn** — it was a pooled artifact. The exemplar the auditor ran against the frozen reference on the same card, same shape, no special trick: 0.1115 ms per call against our 0.6857.
+
+## 3 Two labels my operator-facing claims were missing (A1, A3, findings 1–3)
+1. **The timed region changed and I never re-authorised it.** Every graded row in the record is region `answer-key-A` (generation attached, `max_tokens=1`, one-token step plus first-token sync inside the wall). The shipped board (`R309 attempt 2`) ran **`gen_tokens=0`, prefill-region**. My §3 movement comparison therefore crossed regions, and the region itself is a **gate/answer-key matter — the operator's line, not mine.** Re-authorization asked; until it lands the shipped rows are labelled `prefill-region-B, UNAUTHORISED_REGION_CHANGE` in my own quoting.
+2. **"Six of seven beat the reference" is a one-leg claim.** Parity for the operator is 100 per cent on **both** decode and prefill (his 12-14 line); the decode leg is frozen and unmeasured on this wheel. The 80 per cent floor he set for this pull request is a **prefill** gate, so the gate claim stands; the "beat the reference" sentence must carry "on the reading leg".
+3. **The 80 line is crossed inside the board, and I only wrote down one of the two crossings:** phi4-mini steady rep `135.8120 ms` = **74.94 per cent** (below) and nemotron-e4b steady rep `283.0246 ms` = **76.52 per cent** (below). Medians decide the verdict, but a board whose individual reps fall under the line on two faces is not "clearly clear", and I recorded the tails without their percentages.
+4. **A second deficit of comparable size has no name:** `12.8336 ms` of our profiled wall (**10.11 per cent**) belongs to **no kernel at all**, against the reference's `2.2572 ms` (2.22 per cent). That is a dispatch/launch-side gap of the same order as the remaining parity gap, and R411 printed the raw material for it without anyone naming it. It becomes an open item, not a fifth lever claim.
+5. **Instrument hole inside an accepted board:** `cache_peak=0` on gemma-4-e4b, nemotron-e4b and qwen35-4b while three other faces print the real 6,272,581,632 — the symbol-based counter loader I praised at 12:20Z has a silent hole on three of seven faces. And `attempt2/FILE-COUNT.txt` (`tracked_files=20`, `md5_verified_files=24`, `manifest_listed_files=18`) disagrees with git (25 files tracked in that directory at the audited head) — the bank's own ledger numbers are unreliable even though my independent digest check (24 OK / 0 FAILED, 62 OK at root) passed.
+
+## 4 What SURVIVES the audit, stated with its evidence
+- The seven-face shipped-wheel arithmetic is **SOUND** (the auditor recomputed every percentage and margin digit-for-digit; my own numbers match).
+- Matrix class at parity (R40L) — labelled WEAK for the same recombination fault as A4 in how "both denominators" was worded, but the closure stands: both readings put our matrix at or below the reference's matrix class.
+- **The attention kernel remains the target**, and on firmer ground than before: **equal call counts, 6.15× cost per call**, and the frozen reference achieving the same leg at 0.1115 ms per call with no special machinery. R413's occupancy question (52,480 B LDS ⇒ one workgroup per compute unit) is untouched by the audit and remains the mechanism candidate.
+
+## 5 Ordered
+1. **R414, zero card, immediately:** add the seven shipped-board rows to `evidence/p13-1218/GRADED-NUMBERS.md` with `region=prefill-region-B`, the state label, the per-face `token_delta`, and both crossing reps flagged; then run `python3 scripts/graded_numbers_check.py` and report its verdict line. Until those rows exist, the machine-checked record surface does not describe the board I put in front of the operator.
+2. **Instrument condition on R413:** re-verify the counter loader on all seven faces (`cache_peak=0` must be explained or fixed before any further state-labelled row is accepted).
+3. **The non-kernel 12.83 ms** opens as a named item (dispatch-side, unattributed) — no lever claimed, no candidate, no hardware framing.
+4. **Region re-authorisation is the operator's act.** If he rules the prefill-only region is the graded one, the answer sheet needs re-staging under that label (his anchor act). If he rules the old region stands, the shipped board must be re-run with generation attached (~10 min of card) before the floor claim is repeated.
+
+## 6 Machine time
+Audit 4400: 0 s of card (read-only, 15-odd minutes of wall on the pool). R414: 0 s. **Card day unchanged: 1,048 s = 17 min 28 s over 85 measured processes; last window 11:53:43Z** plus R411's 13 s already counted.

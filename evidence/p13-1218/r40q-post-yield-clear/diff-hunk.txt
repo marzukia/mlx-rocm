@@ -1,0 +1,26 @@
+--- installed-generate.py
++++ stamped-generate.py
+@@ -488,7 +488,12 @@
+                 break
+             yield y.item(), logprobs
+             if n % 256 == 0:
+-                mx.clear_cache()
++                if os.environ.get("R40Q_SUPPRESS_POST_YIELD_CLEAR", "0") == "1":
++                    if not _R40Q_GUARD_STATE["fired"]:
++                        print(f"R40Q_GUARD_FIRED_EXECUTED file={__file__} original_site=490-491", flush=True)
++                        _R40Q_GUARD_STATE["fired"] = True
++                else:
++                    mx.clear_cache()
+             y, logprobs = next_y, next_logprobs
+             n += 1
+ 
+@@ -2193,3 +2198,9 @@
+         " Use `mlx_lm.generate...` or `python -m mlx_lm generate ...` instead."
+     )
+     main()
++
++
++# R40Q stamped-copy guard state; the installed file is not edited.
++_R40Q_GUARD_STATE = {"fired": False}
++if os.environ.get("R40Q_SUPPRESS_POST_YIELD_CLEAR", "0") == "1":
++    print(f"R40Q_GUARD_FIRED file={__file__} original_site=490-491 mode=import", flush=True)

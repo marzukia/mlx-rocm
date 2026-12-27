@@ -1,0 +1,43 @@
+# R291 two-wheel answer attribution bank
+
+Raw process attempts are preserved in this bank. Driver and launcher copies are in driver/ with MD5 records.
+
+- analysis.json
+- cand_phi_1/phi4-mini-ON.json
+- cand_phi_1/process.log
+- cand_phi_1.json
+- cand_q_1/process.log
+- cand_q_1/qwen35-4b-ON.json
+- cand_q_1.json
+- cand_q_2/process.log
+- cand_q_2/qwen35-4b-ON.json
+- cand_q_2.json
+- cand_q_3/process.log
+- cand_q_3/qwen35-4b-ON.json
+- cand_q_3.json
+- driver/r279_wrapper.py
+- driver/r279_yardstick.py
+- driver/r291_finalize.py
+- driver/r291_observer.py
+- driver/r291_run.sh
+- pr_phi_1/phi4-mini-ON.json
+- pr_phi_1/process.log
+- pr_phi_1.json
+- pr_q_1/process.log
+- pr_q_1/qwen35-4b-ON.json
+- pr_q_1.json
+- pr_q_2/process.log
+- pr_q_2/qwen35-4b-ON.json
+- pr_q_2.json
+- pr_q_3/process.log
+- pr_q_3/qwen35-4b-ON.json
+- pr_q_3.json
+- provenance.json
+- session.log
+- terminal.md
+- yardstick_end/client.log
+- yardstick_end/result.json
+- yardstick_end/server.log
+- yardstick_start/client.log
+- yardstick_start/result.json
+- yardstick_start/server.log

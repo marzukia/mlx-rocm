@@ -1,0 +1,73 @@
+{
+  "control_geometry": {
+    "Grid_Size_X": 3072,
+    "Grid_Size_Y": 16,
+    "Grid_Size_Z": 1,
+    "LDS_Block_Size": 0,
+    "Scratch_Size": 288,
+    "VGPR_Count": 240,
+    "Workgroup_Size_X": 128,
+    "Workgroup_Size_Y": 1,
+    "Workgroup_Size_Z": 1,
+    "launched_threads_per_launch": 49152,
+    "unit_rule": "Grid_Size_* are work-item counts; divide each by Workgroup_Size_* to get workgroups.",
+    "workgroup_threads": 128,
+    "workgroups_per_launch": 384
+  },
+  "coverage": {
+    "01-control-profiled": {
+      "coverage_gate": "PASS",
+      "coverage_percent": 100.0,
+      "expected_main_rows": 124,
+      "inside_steady_main_rows": 124,
+      "remainder_row_count": 94
+    },
+    "02-retile-profiled": {
+      "coverage_gate": "PASS",
+      "coverage_percent": 100.0,
+      "expected_main_rows": 124,
+      "inside_steady_main_rows": 124,
+      "remainder_row_count": 94
+    }
+  },
+  "retile_geometry": {
+    "Grid_Size_X": 1536,
+    "Grid_Size_Y": 31,
+    "Grid_Size_Z": 1,
+    "LDS_Block_Size": 0,
+    "Scratch_Size": 288,
+    "VGPR_Count": 144,
+    "Workgroup_Size_X": 64,
+    "Workgroup_Size_Y": 1,
+    "Workgroup_Size_Z": 1,
+    "launched_threads_per_launch": 47616,
+    "unit_rule": "Grid_Size_* are work-item counts; divide each by Workgroup_Size_* to get workgroups.",
+    "workgroup_threads": 64,
+    "workgroups_per_launch": 744
+  },
+  "retile_layout_lines": [
+    "[rescale-batch] retile=1 D=128 tile_floats=320 kv_sh_bytes=4352 requested_batch=4 kv_only_max_batch=1 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=8704 smem_bytes=18944",
+    "[wmma-layout] dynamic_smem=18944 local_shared_bytes=18944 per_workgroup_scratch_bytes=4608 global_scratch_bytes=3428352 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=1 r159_flag=MLX_ROCM_R159 r159_value=0 m128_flag=MLX_ROCM_ATTENTION_M128 m128_value=0 grid_bm=32 grid_workgroups=744",
+    "[wmma-layout] blocks_per_CU=3 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=18944 registers=142 shared_size_bytes=0"
+  ],
+  "route": {
+    "control_layout_grid_workgroups": [
+      384
+    ],
+    "control_status": "CONTROL_GEOMETRY_EXPECTED",
+    "control_workgroups": 384,
+    "expected_retile_workgroups": 768,
+    "retile_layout_blocks_per_cu": [
+      "3"
+    ],
+    "retile_layout_dynamic_smem": [
+      18944,
+      18944
+    ],
+    "retile_layout_grid_workgroups": [
+      744
+    ],
+    "retile_workgroups": 744,
+    "status": "ROUTE_NOT_TAKEN"
+  }
+}

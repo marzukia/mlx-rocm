@@ -1,0 +1,134 @@
+{
+  "status": "INSTRUMENT_FINDING",
+  "partition_published": false,
+  "errors": [
+    "phi4-mini:PROFILED_ARM_NOT_RUN",
+    "mistral-7b:PROFILED_ARM_NOT_RUN",
+    "phi4-mini:PROFILED_ARM_NOT_RUN",
+    "mistral-7b:REP_1:UNPROFILED_ERROR:RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+    "mistral-7b:PROFILED_ARM_NOT_RUN"
+  ],
+  "faces": {
+    "phi4-mini": {
+      "errors": [
+        "PROFILED_ARM_NOT_RUN"
+      ],
+      "plain_summary": {
+        "valid": true,
+        "complete": true,
+        "steady": {
+          "n": 9,
+          "median_ms": 154.69810809008777,
+          "spread_ms": 17.59049715474248,
+          "walls_ms": [
+            156.9990438874811,
+            144.55386996269226,
+            149.40710994414985,
+            152.5407829321921,
+            158.29913597553968,
+            162.14436711743474,
+            159.73620698787272,
+            154.69810809008777,
+            152.55555300973356
+          ]
+        },
+        "wall_gate": {
+          "status": "PASS",
+          "reason": null,
+          "pass": true,
+          "accepted_ms": 155.2205,
+          "band_ms": 5.45,
+          "median_ms": 154.69810809008777,
+          "delta_ms": -0.5223919099122156,
+          "warm_path": true
+        },
+        "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+        "wheel_so_md5": "7f741814096164ab1883328c11882965"
+      },
+      "arm_repo_head": "259684c748e7bf89d8801abb97c4e158761cb4a5"
+    },
+    "mistral-7b": {
+      "errors": [
+        "REP_1:UNPROFILED_ERROR:RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+        "PROFILED_ARM_NOT_RUN"
+      ],
+      "plain_summary": {
+        "valid": false,
+        "complete": false,
+        "steady": {
+          "n": 0,
+          "median_ms": null,
+          "spread_ms": null,
+          "walls_ms": []
+        },
+        "wall_gate": {
+          "status": "FAIL",
+          "reason": "INCOMPLETE_UNPROFILED_ARM",
+          "pass": false
+        },
+        "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+        "wheel_so_md5": "7f741814096164ab1883328c11882965"
+      },
+      "arm_repo_head": "259684c748e7bf89d8801abb97c4e158761cb4a5"
+    }
+  },
+  "machine_time": {
+    "start": "2026-12-20T01:22:31Z",
+    "done": "2026-12-20T01:22:42Z",
+    "seconds": 11.0
+  },
+  "provenance": {
+    "repo_head": "4707174e3dd8588b2bc09b8115441e337d687100",
+    "analyzer_repo_head": "4707174e3dd8588b2bc09b8115441e337d687100",
+    "wheel_so_md5": "7f741814096164ab1883328c11882965",
+    "profiler_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "probe_md5": "10cc3f1f1765e54d93adeba4f6a999ab",
+    "analyzer_md5": "240c6e2fc6ba4075531c0abf0217047c",
+    "prompt_file_md5": "ebcf931fa66a1a86b4c1e444d4fd968c",
+    "profiler_support_banner_present": true,
+    "arm_repo_heads": {
+      "phi4-mini": "259684c748e7bf89d8801abb97c4e158761cb4a5",
+      "mistral-7b": "259684c748e7bf89d8801abb97c4e158761cb4a5"
+    }
+  },
+  "pre_registered_reads": {
+    "a_matrix_dense_60_percent_phi4": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "b_dequant_staging_20_percent": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "c_attention_20_percent": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "d_wide_small_op_launch_tax": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "e_instrument_finding": {
+      "status": "FIRED",
+      "errors": [
+        "phi4-mini:PROFILED_ARM_NOT_RUN",
+        "mistral-7b:PROFILED_ARM_NOT_RUN",
+        "phi4-mini:PROFILED_ARM_NOT_RUN",
+        "mistral-7b:REP_1:UNPROFILED_ERROR:RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+        "mistral-7b:PROFILED_ARM_NOT_RUN"
+      ]
+    }
+  },
+  "target_pricing": {
+    "phi4_required_savings_ms": 28.0,
+    "mistral_required_savings_ms": 8.5,
+    "speed_sentence": "NONE",
+    "anchor_percentage": "NONE"
+  },
+  "scope": {
+    "engine_change": "NONE",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

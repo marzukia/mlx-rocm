@@ -1,0 +1,14 @@
+R454_G5B_PROMPT_COLD_START iso=2026-12-26T01:59:09Z head=069c73830fd4f0934d30cd62e6b04948c85556e4 wheel=ef04c7be047fa4be0ae8148d7ec4338d harness=80cda9160219d6d3a02b53aad8b9b230 probe_md5=8daef372f9d9a47451ae2eefadf9b9d5 processes=4 faces=phi4-mini,gemma-4-e4b packed_arms=0,1 generation_tokens=8 reps=4 cold_policy=rep0_excluded_from_steady_retained_in_reps session_bound=240 expected_result_files=4
+R454_G5B_PROMPT_COLD_ARM_START face=phi4-mini arm=control packed=0 bound_s=90
+R454_G5B_PROMPT_COLD_COMPARE face=phi4-mini checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G5B_PROMPT_COLD_ARM_DONE face=phi4-mini arm=control rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G5B_PROMPT_COLD_ARM_START face=phi4-mini arm=candidate packed=1 bound_s=90
+R454_G5B_PROMPT_COLD_COMPARE face=phi4-mini checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G5B_PROMPT_COLD_ARM_DONE face=phi4-mini arm=candidate rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G5B_PROMPT_COLD_ARM_START face=gemma-4-e4b arm=control packed=0 bound_s=90
+R454_G5B_PROMPT_COLD_COMPARE face=gemma-4-e4b checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G5B_PROMPT_COLD_ARM_DONE face=gemma-4-e4b arm=control rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G5B_PROMPT_COLD_ARM_START face=gemma-4-e4b arm=candidate packed=1 bound_s=90
+R454_G5B_PROMPT_COLD_COMPARE face=gemma-4-e4b checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G5B_PROMPT_COLD_ARM_DONE face=gemma-4-e4b arm=candidate rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G5B_PROMPT_COLD_DONE iso=2026-12-26T01:59:37Z elapsed_s=28 rc=0 result_files=4 expected_result_files=4

@@ -1,0 +1,14 @@
+R454_G5B_WHEEL_CONTROL_START iso=2026-12-26T01:42:50Z board_head=5708a0027ab31b2afe987d608d0153f8447451f5 board_wheel=7561f76800808802b65e8e639e4d7b42 candidate_head=069c73830fd4f0934d30cd62e6b04948c85556e4 candidate_wheel=ef04c7be047fa4be0ae8148d7ec4338d probe_md5=8daef372f9d9a47451ae2eefadf9b9d5 processes=4 generation_tokens=512 decode_tokens=511 reps=6 session_bound=600 expected_result_files=4
+R454_G5B_WHEEL_CONTROL_ARM_START face=phi4-mini arm=board-packed0 packed=0 wheel=7561f76800808802b65e8e639e4d7b42 bound_s=300
+R454_G5B_WHEEL_CONTROL_COMPARE face=phi4-mini checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G5B_WHEEL_CONTROL_ARM_DONE face=phi4-mini arm=board-packed0 rc=0 result_files=1 wheel=7561f76800808802b65e8e639e4d7b42
+R454_G5B_WHEEL_CONTROL_ARM_START face=mistral-7b arm=board-packed0 packed=0 wheel=7561f76800808802b65e8e639e4d7b42 bound_s=300
+R454_G5B_WHEEL_CONTROL_COMPARE face=mistral-7b checks={'stream_8': True, 'tokens_8': True} actual_stream=1f9c64a3064d39df expected_stream=1f9c64a3064d39df actual_logits=99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64 expected_logits=99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64
+R454_G5B_WHEEL_CONTROL_ARM_DONE face=mistral-7b arm=board-packed0 rc=0 result_files=1 wheel=7561f76800808802b65e8e639e4d7b42
+R454_G5B_WHEEL_CONTROL_ARM_START face=gemma-4-e4b arm=board-packed0 packed=0 wheel=7561f76800808802b65e8e639e4d7b42 bound_s=300
+R454_G5B_WHEEL_CONTROL_COMPARE face=gemma-4-e4b checks={'stream_8': True, 'tokens_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G5B_WHEEL_CONTROL_ARM_DONE face=gemma-4-e4b arm=board-packed0 rc=0 result_files=1 wheel=7561f76800808802b65e8e639e4d7b42
+R454_G5B_WHEEL_CONTROL_ARM_START face=phi4-mini arm=candidate-packed1-drift packed=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d bound_s=300
+R454_G5B_WHEEL_CONTROL_COMPARE face=phi4-mini checks={'stream_8': True, 'tokens_8': True} actual_stream=adc48af7fc0a03dc expected_stream=adc48af7fc0a03dc actual_logits=84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60 expected_logits=db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+R454_G5B_WHEEL_CONTROL_ARM_DONE face=phi4-mini arm=candidate-packed1-drift rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G5B_WHEEL_CONTROL_DONE iso=2026-12-26T01:46:10Z elapsed_s=200 rc=0 result_files=4 expected_result_files=4

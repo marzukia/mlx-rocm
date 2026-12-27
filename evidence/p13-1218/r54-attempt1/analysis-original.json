@@ -1,0 +1,75 @@
+{
+  "status": "INSTRUMENT_FINDING",
+  "partition_published": false,
+  "errors": [
+    "phi4-mini:ARM_RESULT_MISSING",
+    "mistral-7b:ARM_RESULT_MISSING",
+    "phi4-mini:ARM_RESULT_MISSING",
+    "mistral-7b:ARM_RESULT_MISSING"
+  ],
+  "faces": {
+    "phi4-mini": {
+      "errors": [
+        "ARM_RESULT_MISSING"
+      ]
+    },
+    "mistral-7b": {
+      "errors": [
+        "ARM_RESULT_MISSING"
+      ]
+    }
+  },
+  "machine_time": {
+    "start": "2026-12-20T01:22:31Z",
+    "done": "2026-12-20T01:22:42Z",
+    "seconds": 11.0
+  },
+  "provenance": {
+    "repo_head": "259684c748e7bf89d8801abb97c4e158761cb4a5",
+    "wheel_so_md5": "7f741814096164ab1883328c11882965",
+    "profiler_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "probe_md5": "10cc3f1f1765e54d93adeba4f6a999ab",
+    "analyzer_md5": "64b5284ec7e3dd4b565432cfe82dae88",
+    "prompt_file_md5": "ebcf931fa66a1a86b4c1e444d4fd968c",
+    "profiler_support_banner_present": true
+  },
+  "pre_registered_reads": {
+    "a_matrix_dense_60_percent_phi4": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "b_dequant_staging_20_percent": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "c_attention_20_percent": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "d_wide_small_op_launch_tax": {
+      "status": "NOT_EVALUABLE",
+      "reason": "instrument gate failed"
+    },
+    "e_instrument_finding": {
+      "status": "FIRED",
+      "errors": [
+        "phi4-mini:ARM_RESULT_MISSING",
+        "mistral-7b:ARM_RESULT_MISSING",
+        "phi4-mini:ARM_RESULT_MISSING",
+        "mistral-7b:ARM_RESULT_MISSING"
+      ]
+    }
+  },
+  "target_pricing": {
+    "phi4_required_savings_ms": 28.0,
+    "mistral_required_savings_ms": 8.5,
+    "speed_sentence": "NONE",
+    "anchor_percentage": "NONE"
+  },
+  "scope": {
+    "engine_change": "NONE",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

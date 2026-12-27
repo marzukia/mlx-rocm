@@ -1,0 +1,11 @@
+Secondary CUID not available: AMDCUID support not enabled.
+R43_DEVICE_STAMP {"requested": "gpu", "default_device": "Device(gpu, 0)"}
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Traceback (most recent call last):
+  File "/var/tmp/r43_f64_probe.py", line 77, in <module>
+    weight_chunk = mx.dequantize(weight[start:end], scales[start:end], biases[start:end] if biases is not None else None, group_size=group_size, bits=bits, mode=mode, dtype=mx.float64)
+  File "/var/tmp/r43_f64_probe.py", line 49, in counted_dequantize
+    output = original_dequantize(*args, **kwargs)
+ValueError: float64 is not supported on the GPU
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4076156784

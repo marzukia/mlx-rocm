@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R177 file-only evidence</title></head><body>
+
+<h1>R177 file-only evidence</h1>
+
+<p>STATUS=INSTRUMENT_FINDING PARTITION_PUBLISHED=false WIN_CLAIM=NONE READ_C=RESTORED CARD=FROZEN DECODE=FROZEN BUILD=NOT_RUN</p>
+
+<p>The reference analyzer was rerun by repository path on unchanged traces. The original rc=2 and instrument-finding status are preserved.</p>
+
+<h2>Before and after function-matched buckets</h2>
+
+<table><tr><th>function</th><th>before reference ms</th><th>before ours ms</th><th>after reference ms</th><th>after ours ms</th><th>after excess ms</th><th>rescale factor</th><th>graded-ruler excess ms</th></tr>
+
+<tr><td>matrix</td><td>60.9331</td><td>89.8212</td><td>62.20394200000001</td><td>89.82141400000002</td><td>27.617472000000006</td><td>0.6536</td><td>18.050779699200003</td></tr>
+
+<tr><td>attention</td><td>9.4335</td><td>34.8720</td><td>9.433536999999998</td><td>34.87198599999996</td><td>25.43844899999996</td><td>0.6536</td><td>16.626570266399973</td></tr>
+
+<tr><td>small-op</td><td>15.020</td><td>15.037</td><td>15.020247999999995</td><td>15.03686</td><td>0.016612000000005622</td><td>0.6536</td><td>0.010857603200003674</td></tr>
+
+<tr><td>total</td><td>86.658</td><td>139.730</td><td>86.65772700000001</td><td>139.73026</td><td>53.07253299999998</td><td>0.6536</td><td>34.68820756879998</td></tr>
+
+</table>
+
+<p>The after table is the audit-compatible symmetric correction. MAPPING-SENSITIVITY.csv separately preserves the complete R174 kernel-mapping sensitivity. No win claim is made.</p>
+
+<h2>Attention census</h2>
+
+<p>Every steady rep has 31 kernel_sdpa_flash_wmma launches at grid 3072x16x1 and 64 kernel_sdpav_1pass launches at grid 24576x1x1. The 64 vector launches are two 32-layer decode steps.</p>
+
+<p>Layer 31 is NOT_RUN_CACHE_ONLY_PRUNED with cost 0.0 s at /tmp/r177-model/mlx_lm_generate.py:452-461. Layers 0-30 have one fused prefill launch each.</p>
+
+<table><tr><th>rep</th><th>fused launches</th><th>vector launches</th><th>fused ms</th><th>vector ms</th></tr>
+
+<tr><td>1</td><td>31</td><td>64</td><td>33.776177</td><td>0.966446</td></tr>
+
+<tr><td>2</td><td>31</td><td>64</td><td>34.268221</td><td>0.975325</td></tr>
+
+<tr><td>3</td><td>31</td><td>64</td><td>34.057781</td><td>0.961845</td></tr>
+
+<tr><td>4</td><td>31</td><td>64</td><td>33.789498</td><td>0.980487</td></tr>
+
+<tr><td>5</td><td>31</td><td>64</td><td>33.641737</td><td>0.977407</td></tr>
+
+<tr><td>6</td><td>31</td><td>64</td><td>33.568816</td><td>0.974765</td></tr>
+
+<tr><td>7</td><td>31</td><td>64</td><td>33.476855</td><td>0.968083</td></tr>
+
+<tr><td>8</td><td>31</td><td>64</td><td>33.320732</td><td>0.964806</td></tr>
+
+<tr><td>9</td><td>31</td><td>64</td><td>33.333056</td><td>0.958885</td></tr>
+
+</table>
+
+<p>Full per-layer and per-rep rows are in ATTENTION-CENSUS.csv and ATTENTION-SUMMARY.csv.</p>
+
+<h2>Package provenance</h2>
+
+<p>mlx-lm version=0.32.2 installed generate path=&lt;HOME&gt;/.venvs/mlx-rocm/lib/python3.14/site-packages/mlx_lm/generate.py MD5=b6d0fc6763a7cabedff830e8ea7ab1e7</p>
+
+<p>modeling_phi3 path=&lt;HOME&gt;/models/Phi-4-mini-instruct-q8full/modeling_phi3.py MD5=9a7b2286e751066858ac8562458f14c1; read copy matches model source=true and installed Transformers copy=false.</p>
+
+<p>Neither read copy has a same-named path in the a0bdc99d tree; generate matches the installed mlx-lm copy, and modeling_phi3 matches the model-source copy rather than the installed Transformers copy.</p>
+
+<h2>Audit-card rule</h2>
+
+<p>Read (c) is restored. A differing field is named, the partition remains unpublished, and no win claim is made. Every graded-ruler figure carries rescale factor 0.6536.</p>
+
+</body></html>

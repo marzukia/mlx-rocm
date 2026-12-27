@@ -1,0 +1,9 @@
+# R260 counter read
+
+- Scope: 40 steady repetitions per arm, with cold rep 0 excluded. The driver collects the requested counters at `scripts/r258_driver.py:201-210`; the values below come from `r260-decision/R260-A.json` and `r260-decision/R260-B.json`.
+- `resident_entries` is constant at 125 in both arms. First steady records are at `R260-A.json:114-121` and `R260-B.json:114-121`; final records are at `R260-A.json:2125-2126` and `R260-B.json:2128-2129`.
+- `resident_bytes` is constant at 6272581632 in both arms at the same file:line references.
+- The per-repetition `evictions` field is constant at 0 in both arms at the same file:line references. The whole-process dumps at `R260-A.log:27973` and `R260-B.log:27973` separately report aggregate `lru_evictions=253`; those totals are not a per-repetition series.
+- `peak_after_bytes` is stepwise, not a sustained tracker. Arm A has 14730933752 at rep 1 (`R260-A.json:972`) and 15863182840 for reps 2-40 (`R260-A.json:1003`, final at `R260-A.json:2119`). Arm B has 14748972536 at rep 1 (`R260-B.json:975`), 15879403000 for reps 2-16 (`R260-B.json:1006`), 15909746168 at rep 17 (`R260-B.json:1471`), and 16060397048 for reps 18-40 (`R260-B.json:1502`, final at `R260-B.json:2122`).
+- Conclusion: none of the requested per-repetition counters tracks the approximately 5 ms climb. `peak_after_bytes` changes in early or isolated steps and then remains flat while the wall continues to climb. The cause remains UNNAMED.
+- Discriminating prediction: a future candidate that removes the climb must change at least one of these counter traces before rep 10 and keep that change through rep 40. If a candidate has the same `resident_entries`, `resident_bytes`, per-repetition `evictions`, and `peak_after_bytes` traces as R260 but its 40-repetition plateau exceeds its first-ten-repetition plateau by more than 1 ms, the counter-based explanation is falsified.

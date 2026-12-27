@@ -1,0 +1,94 @@
+{
+  "status": "ZERO_CARD_FILE_ONLY",
+  "scope": "phi4-mini prefill on shipped wheel 30e465268d539206082cfb8a48d07702",
+  "observed_ms": 112.4325,
+  "parity_ms": 101.778,
+  "gap_ms": 10.6545,
+  "inventory": "evidence/p13-1218/r277-prior-build-inventory/inventory.csv",
+  "inventory_note": "Nine genuinely unbuilt rows: five labelled attention and four labelled quantised-multiply; all nine are included.",
+  "rows": [
+    {
+      "rank": 1,
+      "structure": "legal packed-row re-author",
+      "family": "quantised-multiply",
+      "predicted_saved_ms": 22.36,
+      "status": "PREDICTED_NOT_MEASURED",
+      "arithmetic": "66.14220333333331 - 43.782203333333314 = 22.36 ms/pass",
+      "source": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:18-19"
+    },
+    {
+      "rank": 2,
+      "structure": "staging fold / R223",
+      "family": "attention",
+      "predicted_saved_ms": null,
+      "banked_difference_ms": 16.107904,
+      "status": "UNPRICED_VOID",
+      "arithmetic": "154.609615 - 138.501711 = 16.107904 ms; copy histogram byte-identical and candidate stream degenerate",
+      "source": "git show 1d061659:evidence/p13-1218/r223-ruling-4335/RULING-4335.md"
+    },
+    {
+      "rank": 3,
+      "structure": "C2 and C3 attention candidates",
+      "family": "attention",
+      "predicted_saved_ms": null,
+      "frozen_slice_sum_ms": 14.5685,
+      "status": "FROZEN_UNFUNDED",
+      "arithmetic": "C2=6.8771 ms; C3=7.6914 ms; 6.8771 + 7.6914 = 14.5685 ms; slices of the same 24.103 ms denominator",
+      "source": "evidence/p13-1218/r200-graded-base/RULING-4316.md:7,11"
+    },
+    {
+      "rank": 4,
+      "structure": "float32-P staging build",
+      "family": "attention",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_NO_WALL",
+      "arithmetic": "none",
+      "source": "evidence/p13-1218/r147-d256/terminal.md:17"
+    },
+    {
+      "rank": 5,
+      "structure": "GPU re-tile reproducing shipped summation order",
+      "family": "attention",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_NO_WALL",
+      "arithmetic": "6291456 - 3428352 = 2863104 B; at 1.79 TB/s = 0.0015995 ms bandwidth-equivalent, not a wall",
+      "source": "evidence/p13-1218/r147-d256/terminal.md occupancy rows; evidence/p13-1218/r19-split-key-read/read.md"
+    },
+    {
+      "rank": 6,
+      "structure": "qmv_warp_shared_kernel",
+      "family": "quantised-multiply",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_SOURCE_CAPABLE",
+      "arithmetic": "fast_grid=(ceil(N/cols),M); no per-member wall; qmv_tiled_kernel deltas belong to a different member",
+      "source": "evidence/p13-1218/r178-20261222/DISPATCH-LIST.csv:29; evidence/p13-1218/r181-20261222/RULING-4259.md:9"
+    },
+    {
+      "rank": 7,
+      "structure": "reference partition with correct combine magnitudes",
+      "family": "attention",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_NO_VALID_BUILD",
+      "arithmetic": "122.856547 - 105.402775 = 17.453772 ms slower in the R187 instrument-region pair",
+      "source": "evidence/p13-1218/r187-r188-attention-candidate/RULING-4287.md"
+    },
+    {
+      "rank": 8,
+      "structure": "WMMA row-reuse port",
+      "family": "quantised-multiply",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_CLOSED_ROUTE",
+      "arithmetic": "launch_row_reuse=0; MLX_ROCM_QMM_ROW_REUSE=0; qmm_wmma_dense_row_reuse_kernel=0; R174 closes the route",
+      "source": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:8"
+    },
+    {
+      "rank": 9,
+      "structure": "fused-unpack port",
+      "family": "quantised-multiply",
+      "predicted_saved_ms": null,
+      "status": "UNPRICED_EXACTNESS_BLOCKED",
+      "arithmetic": "445.986554 - 66.14220333333331 = 379.8443506666667 ms regression/context, not a saving",
+      "source": "evidence/p13-1218/r40k-quantized-multiply/inventory.md:7-8,18"
+    }
+  ]
+}

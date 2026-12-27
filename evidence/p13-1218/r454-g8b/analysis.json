@@ -1,0 +1,225 @@
+{
+  "algorithm_audit": {
+    "cells_with_multiple_prefill_blobs": [],
+    "decode_algorithm_observations": 0,
+    "paired_void_status": "NO_AUTOMATIC_VOID"
+  },
+  "anchor_changed": false,
+  "answer_key_repinned": false,
+  "attempts": {
+    "attempt1": {
+      "arm_files": 6,
+      "disposition": "VOID_EXECUTION_DEFECT",
+      "elapsed_s": 34,
+      "os_processes": 2,
+      "preserved_location": "raw-attempt1/",
+      "start": "2026-12-26T03:44:30Z",
+      "stop": "2026-12-26T03:45:04Z"
+    },
+    "attempt2": {
+      "analysis_rc": 0,
+      "arm_files": 36,
+      "done": "2026-12-26T03:51:17Z",
+      "elapsed_s": 349,
+      "log_files": 36,
+      "os_processes": 12,
+      "session_bound_s": 900,
+      "start": "2026-12-26T03:45:28Z"
+    }
+  },
+  "board_edited": false,
+  "c13": "FAIL_C13 / EXACTNESS_BLOCKED",
+  "decode_target_consequence": {
+    "framing": "OPERATOR_DECODE_BOARD_TARGET_NOT_PR_GATE",
+    "mistral-7b": {
+      "crosses_target": false,
+      "fast_pct": 85.87,
+      "graded_pct": 83.3072
+    },
+    "operator_decode_board_target_pct": 80.0,
+    "phi4-mini": {
+      "crosses_target": true,
+      "fast_pct": 81.904,
+      "graded_pct": 79.8552
+    },
+    "source": "RULING-4522"
+  },
+  "faces": {
+    "mistral-7b": {
+      "comparisons": {
+        "DB-M1": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "DB-M1",
+          "difference_values_ms_per_token": [
+            0.34812807436017934,
+            0.38869147556397365
+          ],
+          "direction": "POSITIVE",
+          "median_difference_ms_per_token": 0.3684097749620765,
+          "replicate_closeness_bar_ms_per_token": 0.06084510180569147,
+          "unmeasurable_at_this_cost": false
+        },
+        "SUB-DB": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "SUB-DB",
+          "difference_values_ms_per_token": [
+            -0.08911199394303893,
+            -0.11076811060846126
+          ],
+          "direction": "NEGATIVE",
+          "median_difference_ms_per_token": -0.09994005227575009,
+          "replicate_closeness_bar_ms_per_token": 0.0324841749981335,
+          "unmeasurable_at_this_cost": false
+        },
+        "SUB-M1": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "SUB-M1",
+          "difference_values_ms_per_token": [
+            0.2590160804171404,
+            0.2779233649555124
+          ],
+          "direction": "POSITIVE",
+          "median_difference_ms_per_token": 0.2684697226863264,
+          "replicate_closeness_bar_ms_per_token": 0.028360926807557973,
+          "unmeasurable_at_this_cost": false
+        }
+      },
+      "expected_arm_files": 18,
+      "gate8_reference_gap_ms_per_token": 0.32867352585594034,
+      "m1_divergence": true,
+      "mechanism": "BOUNDARY/PATH",
+      "publication_verdict": "M1_DIVERGENCE",
+      "replicate_pairs": [
+        {
+          "DB-M1": 0.34812807436017934,
+          "SUB-DB": -0.08911199394303893,
+          "SUB-M1": 0.2590160804171404,
+          "db_ols_slope_ms_per_token": 11.72852590986752,
+          "m1_ols_slope_ms_per_token": 11.38039783550734,
+          "rep": 0,
+          "sub_at_512_ms_per_token": 11.63941391592448,
+          "sub_ols_slope_ms_per_token": 11.706952723086163
+        },
+        {
+          "DB-M1": 0.38869147556397365,
+          "SUB-DB": -0.11076811060846126,
+          "SUB-M1": 0.2779233649555124,
+          "db_ols_slope_ms_per_token": 11.772914373068486,
+          "m1_ols_slope_ms_per_token": 11.384222897504513,
+          "rep": 1,
+          "sub_at_512_ms_per_token": 11.662146262460025,
+          "sub_ols_slope_ms_per_token": 11.740990244366651
+        }
+      ],
+      "ruler_conclusion": "NO_RULER_CONCLUSION",
+      "valid_arm_files": 18
+    },
+    "phi4-mini": {
+      "comparisons": {
+        "DB-M1": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "DB-M1",
+          "difference_values_ms_per_token": [
+            0.43986937998852227,
+            0.3397444686145601
+          ],
+          "direction": "POSITIVE",
+          "median_difference_ms_per_token": 0.3898069243015412,
+          "replicate_closeness_bar_ms_per_token": 0.15018736706094327,
+          "unmeasurable_at_this_cost": false
+        },
+        "SUB-DB": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "SUB-DB",
+          "difference_values_ms_per_token": [
+            -0.17225300846086,
+            0.00717004916671371
+          ],
+          "direction": "NEGATIVE",
+          "median_difference_ms_per_token": -0.08254147964707315,
+          "replicate_closeness_bar_ms_per_token": 0.26913458644136057,
+          "unmeasurable_at_this_cost": true
+        },
+        "SUB-M1": {
+          "bar_formula": "1.5 * abs(d1 - d2) for n=2",
+          "bar_meaning": "REPLICATE_CLOSENESS_NOT_SIGNIFICANCE",
+          "comparison": "SUB-M1",
+          "difference_values_ms_per_token": [
+            0.26761637152766227,
+            0.3469145177812738
+          ],
+          "direction": "POSITIVE",
+          "median_difference_ms_per_token": 0.30726544465446803,
+          "replicate_closeness_bar_ms_per_token": 0.1189472193804173,
+          "unmeasurable_at_this_cost": false
+        }
+      },
+      "expected_arm_files": 18,
+      "gate8_reference_gap_ms_per_token": 0.28043463611691877,
+      "m1_divergence": false,
+      "mechanism": "BOUNDARY/PATH",
+      "publication_verdict": "UNMEASURABLE_AT_THIS_COST",
+      "replicate_pairs": [
+        {
+          "DB-M1": 0.43986937998852227,
+          "SUB-DB": -0.17225300846086,
+          "SUB-M1": 0.26761637152766227,
+          "db_ols_slope_ms_per_token": 13.960976325116851,
+          "m1_ols_slope_ms_per_token": 13.521106945128329,
+          "rep": 0,
+          "sub_at_512_ms_per_token": 13.788723316655991,
+          "sub_ols_slope_ms_per_token": 13.860720259279852
+        },
+        {
+          "DB-M1": 0.3397444686145601,
+          "SUB-DB": 0.00717004916671371,
+          "SUB-M1": 0.3469145177812738,
+          "db_ols_slope_ms_per_token": 13.842073406911888,
+          "m1_ols_slope_ms_per_token": 13.502328938297328,
+          "rep": 1,
+          "sub_at_512_ms_per_token": 13.849243456078602,
+          "sub_ols_slope_ms_per_token": 13.96145601315116
+        }
+      ],
+      "ruler_conclusion": "NO_RULER_CONCLUSION",
+      "valid_arm_files": 18
+    }
+  },
+  "file_count": {
+    "arm_log_files": 36,
+    "arm_result_files": 36,
+    "os_processes": 12
+  },
+  "gate": "R454 Gate 8B same-context decode control",
+  "gate8_verdict_standing": "RULER_PESSIMISTIC_AT_BOARD_SCALE",
+  "launcher_digests": {
+    "analyzer": {
+      "committed_md5": "cd8ec7cbc3840ab3f2844751ea7ce654",
+      "launched_md5": "cd8ec7cbc3840ab3f2844751ea7ce654",
+      "match": true
+    },
+    "finalizer": {
+      "committed_md5": "1b3476537419de306ab647f14dc3ff1d",
+      "launched_md5": "1b3476537419de306ab647f14dc3ff1d",
+      "match": true
+    },
+    "probe": {
+      "committed_md5": "b86045e773dbdba156fcedf48ddbbed1",
+      "launched_md5": "b86045e773dbdba156fcedf48ddbbed1",
+      "match": true
+    },
+    "runner": {
+      "committed_md5": "bbc91c723138c190f58769b1f51ca830",
+      "launched_md5": "bbc91c723138c190f58769b1f51ca830",
+      "match": true
+    }
+  },
+  "merge_claimed": false,
+  "publication_rules": "RULING-4522: three pairwise comparisons; BOUNDARY/PATH mechanism only; n=2 bar is replicate closeness, not significance",
+  "score_pass_claimed": false
+}

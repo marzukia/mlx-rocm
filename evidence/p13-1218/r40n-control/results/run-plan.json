@@ -1,0 +1,109 @@
+{
+  "arm_count": 10,
+  "arms": [
+    {
+      "label": "p1r1-n2-b1",
+      "max_tokens": 1,
+      "phase": 1,
+      "round": 1,
+      "wheel": "pr",
+      "window": "B"
+    },
+    {
+      "label": "p1r1-n2-b2",
+      "max_tokens": 2,
+      "phase": 1,
+      "round": 1,
+      "wheel": "pr",
+      "window": "B"
+    },
+    {
+      "label": "p1r2-n2-b2",
+      "max_tokens": 2,
+      "phase": 1,
+      "round": 2,
+      "wheel": "pr",
+      "window": "B"
+    },
+    {
+      "label": "p1r2-n2-b1",
+      "max_tokens": 1,
+      "phase": 1,
+      "round": 2,
+      "wheel": "pr",
+      "window": "B"
+    },
+    {
+      "label": "p2r1-n1-a",
+      "max_tokens": 1,
+      "phase": 2,
+      "round": 1,
+      "wheel": "restored",
+      "window": "A"
+    },
+    {
+      "label": "p2r1-n2-b1",
+      "max_tokens": 1,
+      "phase": 2,
+      "round": 1,
+      "wheel": "restored",
+      "window": "B"
+    },
+    {
+      "label": "p2r1-n2-b2",
+      "max_tokens": 2,
+      "phase": 2,
+      "round": 1,
+      "wheel": "restored",
+      "window": "B"
+    },
+    {
+      "label": "p2r2-n1-a",
+      "max_tokens": 1,
+      "phase": 2,
+      "round": 2,
+      "wheel": "restored",
+      "window": "A"
+    },
+    {
+      "label": "p2r2-n2-b2",
+      "max_tokens": 2,
+      "phase": 2,
+      "round": 2,
+      "wheel": "restored",
+      "window": "B"
+    },
+    {
+      "label": "p2r2-n2-b1",
+      "max_tokens": 1,
+      "phase": 2,
+      "round": 2,
+      "wheel": "restored",
+      "window": "B"
+    }
+  ],
+  "build": "NOT_RUN",
+  "cap_s": 420,
+  "decode": "FROZEN",
+  "drivers": {
+    "A": {
+      "md5": "827fc065c4d507d7549af16a45b98846",
+      "path": "<HOME>/r40n-control-20261222/scripts/r115_probe.py"
+    },
+    "B1": {
+      "md5": "5d146fba2cac726ffa50c913740d6821",
+      "path": "<HOME>/r40n-control-20261222/scripts/r70_probe.py"
+    },
+    "B2": {
+      "md5": "b169ea7c1cc5fb29ecc15647dbed8442",
+      "path": "<HOME>/r40n-control-20261222/scripts/r40n_b2_wrapper.py"
+    }
+  },
+  "max_tokens_2": "INSTRUMENT_CONTROL_NOT_DECODE_LEG",
+  "phase_1_arms": 4,
+  "phase_2_arms": 6,
+  "route": "MLX_ROCM_R159=1",
+  "status": "STARTED",
+  "steady_n": 9,
+  "tmpdir": "/var/tmp"
+}

@@ -1,0 +1,74 @@
+{
+  "gate1": [
+    {
+      "failures": [],
+      "identity": "match",
+      "length": "id128",
+      "model_id": "phi4-mini",
+      "notes": [],
+      "ok": true,
+      "prefill_tokens": 128
+    },
+    {
+      "failures": [],
+      "identity": "match",
+      "length": "idfull",
+      "model_id": "phi4-mini",
+      "notes": [],
+      "ok": true,
+      "prefill_tokens": 978
+    }
+  ],
+  "gate2": {
+    "baseline_state": "unbound",
+    "clock": {
+      "sclk_mhz_max": 2910000000,
+      "sclk_mhz_min": 41000000
+    },
+    "decode_tok_s": 72.68,
+    "full_walls": [
+      7.2057,
+      7.2136,
+      7.1925
+    ],
+    "model_id": "phi4-mini",
+    "ms_per_step": 13.759,
+    "ok": true,
+    "prefill_tok_s": 5596.66,
+    "prefill_tokens": 978,
+    "prefill_walls": [
+      0.1617,
+      0.1747,
+      0.1755
+    ],
+    "tok_per_step": 1.0
+  },
+  "gate3": {
+    "ok": true,
+    "score": "10/10 (skipped 5)"
+  },
+  "gates": "PASS",
+  "harness_tree_commit": "d757a28b3f3d6b9042af3d4da46ae917abaa7bb8",
+  "leg": "B_GRADED_PHI4_MINI",
+  "production_wheel": {
+    "commit": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+    "libmlx_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+  },
+  "profiled_rows_per_ms": "NOT_MEASURED",
+  "read": "PREDICTION_CLOSES_GRADED_PRODUCTION_FACE_IS_BF16_PIPE_NOT_WMMA",
+  "route_counters": {
+    "cold_group_125": {
+      "WMMA": 0,
+      "pin_first": 4,
+      "pipe": 121
+    },
+    "note": "Parsed from run.log; last group contains later decode traffic and is not used for the warm count.",
+    "selector": "PREFILL-SELECT M=977 -> DEQUANT in all 1000 traced calls",
+    "warm_groups_125": {
+      "WMMA": 0,
+      "groups": 6,
+      "pipe": 125
+    }
+  },
+  "run_rc": 0
+}

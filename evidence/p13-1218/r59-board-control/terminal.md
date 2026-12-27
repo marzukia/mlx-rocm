@@ -1,0 +1,11 @@
+# R59 board-source control terminal
+
+STATUS: BUILD_ENVIRONMENT_DRIFT; R41_BISECT=NOT_RUN_CONTROL_WALL_FAIL; GQA_RETEST=NOT_RUN.
+MACHINE TIME: named build/run windows are preserved in the raw session logs. The session window is 2026-12-20T02:14:03Z to 02:19:14Z (311 s); the named windows are not summed into a different denominator. R58 denominators remain separate: 82 s across six windows inside a 253 s session window.
+PROVENANCE: code_read=d9880937c19adaebca57e6c07b82f3e2697d35ca; board_source=6312ad6caa61cd0ac3103a50b44f91c49a9c48e5; required_and_final_wheel_so_md5=7f741814096164ab1883328c11882965; prompt_file_md5=ebcf931fa66a1a86b4c1e444d4fd968c; TMPDIR=/var/tmp.
+CODE READ: d988093 names the early `Mrun == 977` WMMA guard at `mlx/backend/rocm/quantized/qmm.hip:3849-3850` as the route blocker. The stats dump is registered at `:1043`; path tracing is a separate env gate. The discriminating counter prediction is banked in `evidence/p13-1218/r59-qmm-code-read.md`.
+CONTROL ATTEMPTS: the first r47 build produced MD5 `31ee9f063832365393e1cf2a16c02750`; its five-rep run had median 149.89924803376198 ms and passing wall/counters but failed the MD5 gate. The r20 retry produced `3b2c301780244fc97f7e5367fb62a5a5`. An empty-probe attempt is preserved. The date-corrected r20 build reproduced `7f741814096164ab1883328c11882965` exactly.
+EXACT-MD5 RUN 1: steady n=4, median 149.26792599726468 ms, delta -5.952574002735304 ms versus 155.2205 ms; wall gate FAIL because the absolute delta exceeds 5.45 ms. Per-rep hits are [0, 125, 125, 125, 125] and inserts are [125, 0, 0, 0, 0]; dcache stats are present; stream SHA is 3cb65cad26f0a517.
+EXACT-MD5 RUN 2: steady n=4, median 148.6712759360671 ms, delta -6.549224063932883 ms; wall gate FAIL. Per-rep hits are [0, 125, 125, 125, 125] and inserts are [125, 0, 0, 0, 0]; dcache stats are present; stream SHA is 3cb65cad26f0a517.
+CONFIGURE DIFF: `configure-diff.txt` records identical CMake flags and the generated wheel-date difference. The exact MD5 match removes the library-byte difference, but the two wall failures leave runtime/build-environment drift unresolved.
+SCOPE: no PR, answer-key change, merge, engine change beyond the named revert experiments, or GQA retest. The R41 bisect is not triggered because the control did not pass both gates.

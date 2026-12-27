@@ -1,0 +1,26 @@
+# ROUND 26 attempt 2 corrected run manifest
+# Tracked-copy digests:
+e414558938b7c8fd33ad1d68b901777b  analysis.json
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+f47b0cdccdab5c1e568192548b792cc8  class_0_smoke.json
+eb936a15d8c89a33e611d7bb50e4aab2  class_0_timed.json
+ced794cac430c4d2822c35a886adf1c5  class_1_smoke.json
+373278a21b5d4227fcbc78ea5abd610a  class_1_timed.json
+67e337b93361e7f1cc58385ccfe8754c  extract.log
+91969eba42573744216df81e9a1ae580  session.log
+d62b32f616ac8586ef347ee7b42d0532  shape_list.json
+894733fc607dfeaa9e04118427b77270  smoke_0.log
+1439b53cf26bd0c1cf119012a7927af4  smoke_1.log
+bb58973a16fb1eeb952ad90d38cf3bac  smoke_2.log
+e2d5bdfd07479b792aef47fa0d0e5113  smoke_3.log
+8cd8200286c41cd762aa3915a727a6ea  terminal.md
+e870810956c57a63989bfbf2c63cdefd  timed_0.log
+c25f9752d9c65f98cfb8a14d0eeb0068  timed_2.log
+shape_list_digest_sha256=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be
+# Provenance (hashes only):
+extract_md5=5febe9c400f9ee8cc166f3399bd517e0
+replay_md5=05f9b9b1dbda15d7f1e7aa13c90b13ce
+analyze_md5=77138a0cad2d01774da9746d9972b2b0
+wheel_so_md5=7f741814096164ab1883328c11882965
+shape_source_md5=e10b3728e5dc8a545a0e1b243a90875e
+run_rc=1

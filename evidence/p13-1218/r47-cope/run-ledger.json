@@ -1,0 +1,48 @@
+{
+  "attempts": [
+    {
+      "leg": "A_R47_PREFILL_ONLY",
+      "start": "2026-12-19T23:22:10Z",
+      "done": "2026-12-19T23:22:37Z",
+      "rc": 0,
+      "elapsed_s": 27,
+      "arms": ["exact420", "pipe420", "exact978", "pipe978"],
+      "path_gate": "PASS_ALL"
+    },
+    {
+      "leg": "B_GRADED_PHI4_MINI",
+      "start": null,
+      "done": "2026-12-19T23:24:59Z",
+      "rc": 0,
+      "session_bound_s": 240,
+      "gates": "PASS",
+      "route": "BF16_PIPE"
+    },
+    {
+      "leg": "C_ONE_WHEEL_419",
+      "build": {
+        "start": "2026-12-19T23:25:58Z",
+        "done": "2026-12-19T23:28:58Z",
+        "rc": 0,
+        "commit": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+        "wheel_version": "0.32.3.dev20261219+94b01932",
+        "libmlx_so_md5": "c23b6b484fece64dff1b337cc622a796"
+      },
+      "attempt_1": {
+        "exact419_rc": 0,
+        "pipe419_rc": 2,
+        "named_cause": "PROBE_WMMA_KNOB_POPPED_DEFAULT_WMMA_ENABLED",
+        "stop": "PATH_GATE"
+      },
+      "attempt_2": {
+        "start": "2026-12-19T23:29:57Z",
+        "done": "2026-12-19T23:30:08Z",
+        "rc": 0,
+        "elapsed_s": 11,
+        "pipe419_rc": 0,
+        "cold_pipe419_rc": 0,
+        "named_fix": "PRESERVE_R47_WMMA_KNOB_ZERO_IN_PROBE"
+      }
+    }
+  ]
+}

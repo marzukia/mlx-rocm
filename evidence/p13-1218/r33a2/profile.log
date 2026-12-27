@@ -1,0 +1,170 @@
+W1219 12:51:33.521503 1874528 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000265 sec
+W1219 12:51:33.521673 1874528 simple_timer.cpp:55] [rocprofv3] '<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python <HOME>/r23-worktree/evidence/p13-1218/r33_r37_probe.py r33 <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/tmp-r29/r33a2/raw' ::     0.000000 sec
+W1219 12:51:33.668358 1874528 tool.cpp:3082] HSA version 1.21.0 initialized (instance=0)
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+B-R33R37-ENV mode=r33 model=<HOME>/models/Phi-4-mini-instruct-q8full resolved_model=<HOME>/models/Phi-4-mini-instruct-q8full wheel_so_md5=7f741814096164ab1883328c11882965 weight_file_bytes=4076012395 full_prompt_sha256=959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da pin_env=default knob_on=2048 arms=4 rounds=3 reps_per_arm=6 ts=12:51:35.844
+B-R33R37-ARM-PROMPT {"N": 978, "arm": "978", "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "state": "off"} ts=12:51:35.844
+B-R33R37-ARM-PROMPT {"N": 610, "arm": "610", "prompt_sha256": "1d5e8c5d989786823ad1c5d6b871d18be141a7985888127442ce716eab43f41c", "state": "off"} ts=12:51:35.844
+B-R33R37-ARM-PROMPT {"N": 420, "arm": "420", "prompt_sha256": "5ac4b1b2f7a79fb4a321ae4818d56e729b7ff47c9c9a171f715e14a5d6904ac3", "state": "off"} ts=12:51:35.844
+B-R33R37-ARM-PROMPT {"N": 366, "arm": "366", "prompt_sha256": "e0dae8735adf50759a243b20c67f426b11dba22803682ba58795112f1793fab5", "state": "off"} ts=12:51:35.844
+B-R33R37-REP arm=warmup-978-off N=978 state=off round=0 rep=0 discarded=True wall_ms=1098.323705 hits=0 inserts=125 evictions=0 decide_lines=125 path_counts={"pin_first": 4, "pipe": 121} stream_sha=3cb65cad26f0a517 error=none ts=12:51:36.942
+B-R33R37-REP arm=warmup-978-off N=978 state=off round=0 rep=1 discarded=True wall_ms=156.633365 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:37.099
+B-R33R37-REP arm=warmup-978-off N=978 state=off round=0 rep=2 discarded=True wall_ms=159.017299 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:37.258
+B-R33R37-REP arm=978 N=978 state=off round=1 rep=0 discarded=False wall_ms=163.427348 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:37.422
+B-R33R37-REP arm=978 N=978 state=off round=1 rep=1 discarded=False wall_ms=163.805675 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:37.586
+B-R33R37-REP arm=610 N=610 state=off round=1 rep=0 discarded=False wall_ms=116.659845 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pin_first": 4, "pipe": 121} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:37.702
+B-R33R37-REP arm=610 N=610 state=off round=1 rep=1 discarded=False wall_ms=113.507577 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:37.816
+B-R33R37-REP arm=420 N=420 state=off round=1 rep=0 discarded=False wall_ms=271.043702 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:38.087
+B-R33R37-REP arm=420 N=420 state=off round=1 rep=1 discarded=False wall_ms=269.498536 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:38.357
+B-R33R37-REP arm=366 N=366 state=off round=1 rep=0 discarded=False wall_ms=243.853014 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:38.601
+B-R33R37-REP arm=366 N=366 state=off round=1 rep=1 discarded=False wall_ms=242.702966 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:38.844
+B-R33R37-REP arm=610 N=610 state=off round=2 rep=0 discarded=False wall_ms=112.989828 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:38.957
+B-R33R37-REP arm=610 N=610 state=off round=2 rep=1 discarded=False wall_ms=113.331074 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:39.070
+B-R33R37-REP arm=420 N=420 state=off round=2 rep=0 discarded=False wall_ms=266.856204 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:39.337
+B-R33R37-REP arm=420 N=420 state=off round=2 rep=1 discarded=False wall_ms=266.485712 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:39.604
+B-R33R37-REP arm=366 N=366 state=off round=2 rep=0 discarded=False wall_ms=242.045181 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:39.846
+B-R33R37-REP arm=366 N=366 state=off round=2 rep=1 discarded=False wall_ms=241.821377 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:40.088
+B-R33R37-REP arm=978 N=978 state=off round=2 rep=0 discarded=False wall_ms=166.566180 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:40.255
+B-R33R37-REP arm=978 N=978 state=off round=2 rep=1 discarded=False wall_ms=179.459451 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:40.434
+B-R33R37-REP arm=420 N=420 state=off round=3 rep=0 discarded=False wall_ms=267.029032 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:40.702
+B-R33R37-REP arm=420 N=420 state=off round=3 rep=1 discarded=False wall_ms=266.787373 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=f65ccfbfec288565 error=none ts=12:51:40.968
+B-R33R37-REP arm=366 N=366 state=off round=3 rep=0 discarded=False wall_ms=241.728481 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:41.210
+B-R33R37-REP arm=366 N=366 state=off round=3 rep=1 discarded=False wall_ms=242.015916 hits=0 inserts=0 evictions=0 decide_lines=0 path_counts={} stream_sha=2452984f72ef1195 error=none ts=12:51:41.452
+B-R33R37-REP arm=978 N=978 state=off round=3 rep=0 discarded=False wall_ms=162.385054 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:41.615
+B-R33R37-REP arm=978 N=978 state=off round=3 rep=1 discarded=False wall_ms=165.554806 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=3cb65cad26f0a517 error=none ts=12:51:41.781
+B-R33R37-REP arm=610 N=610 state=off round=3 rep=0 discarded=False wall_ms=113.546943 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:41.894
+B-R33R37-REP arm=610 N=610 state=off round=3 rep=1 discarded=False wall_ms=113.216756 hits=125 inserts=0 evictions=0 decide_lines=125 path_counts={"pipe": 125} stream_sha=fc71f2d6d38dbfc7 error=none ts=12:51:42.008
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=1ea80100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+B-R33R37-DONE mode=r33 complete=True session_stopped=False ts=12:51:42.259
+W1219 12:51:42.322479 1874528 simple_timer.cpp:55] [rocprofv3] '<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/bin/python <HOME>/r23-worktree/evidence/p13-1218/r33_r37_probe.py r33 <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/tmp-r29/r33a2/raw' ::     8.800806 sec
+E1219 12:51:42.353663 1874528 output_stream.cpp:111] Opened result file: <HOME>/tmp-r29/r33a2/profile_trace/<HOST>/1874528_kernel_trace.csv
+E1219 12:51:42.406549 1874528 output_stream.cpp:111] Opened result file: <HOME>/tmp-r29/r33a2/profile_trace/<HOST>/1874528_agent_info.csv
+W1219 12:51:42.407085 1874528 simple_timer.cpp:55] [rocprofv3] output generation ::     0.055239 sec
+W1219 12:51:42.412407 1874528 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.060575 sec
+[qmm-dcache-stats] hits=1875 weak_drops=0 weak_drop_bytes=0 inserts=125 insert_bytes=6272581632 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=6272581632 max_bytes_effective=3141009408 effective_cap=6272581632
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=8603293120 active_cache_peak=16132765176

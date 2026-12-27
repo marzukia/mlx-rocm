@@ -1,0 +1,845 @@
+{
+  "actual_arms": 0,
+  "anchor_percentage": "NOT_RUN",
+  "anchors": "UNCHANGED",
+  "arm_bound_s": 120.0,
+  "board_complete": false,
+  "cap_s": 120.0,
+  "cause_line": "CAUSE=UNNAMED",
+  "completion_reason": null,
+  "death_faces": [],
+  "decode": "FROZEN",
+  "dry_run": {
+    "arms": [
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-1-warmup-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "4",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-1-warmup-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "discarded": true,
+          "face": "phi4-mini",
+          "label": "round-1-warmup-control-window-A-phi4-mini",
+          "phase": "warm-up",
+          "reps": 4,
+          "round": 1,
+          "steady_required": 3,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-1-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-1-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-1-control-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 1,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-1-candidate-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "/var/tmp/r230-lane",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "/var/tmp/r230-lane",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-1-candidate-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "candidate",
+          "face": "phi4-mini",
+          "label": "round-1-candidate-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 1,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-1-closing-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-1-closing-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-1-closing-control-window-A-phi4-mini",
+          "phase": "final-control",
+          "reps": 22,
+          "round": 1,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-2-warmup-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "4",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-2-warmup-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "discarded": true,
+          "face": "phi4-mini",
+          "label": "round-2-warmup-control-window-A-phi4-mini",
+          "phase": "warm-up",
+          "reps": 4,
+          "round": 2,
+          "steady_required": 3,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-2-candidate-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "/var/tmp/r230-lane",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "/var/tmp/r230-lane",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-2-candidate-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "candidate",
+          "face": "phi4-mini",
+          "label": "round-2-candidate-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 2,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-2-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-2-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-2-control-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 2,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-2-closing-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-2-closing-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-2-closing-control-window-A-phi4-mini",
+          "phase": "final-control",
+          "reps": 22,
+          "round": 2,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-3-warmup-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "4",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-3-warmup-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "discarded": true,
+          "face": "phi4-mini",
+          "label": "round-3-warmup-control-window-A-phi4-mini",
+          "phase": "warm-up",
+          "reps": 4,
+          "round": 3,
+          "steady_required": 3,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-3-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-3-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-3-control-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 3,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-3-candidate-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "/var/tmp/r230-lane",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "/var/tmp/r230-lane",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-3-candidate-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "candidate",
+          "face": "phi4-mini",
+          "label": "round-3-candidate-window-A-phi4-mini",
+          "phase": "paired",
+          "reps": 22,
+          "round": 3,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      },
+      {
+        "device": {
+          "free_bytes": 16886804480,
+          "occupants": [
+            {
+              "cu_occupancy": "unknown",
+              "gpus": "1",
+              "pid": 2565177,
+              "process": "python",
+              "sdma_used_bytes": 0,
+              "vram_used_bytes": 148963328
+            }
+          ],
+          "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+          "source": "sysfs card0 + rocm-smi --showpids --csv",
+          "target": "GPU[0]/card0",
+          "target_occupants": [],
+          "total_bytes": 17095983104,
+          "used_bytes": 209178624
+        },
+        "resolved": {
+          "command": [
+            "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+            "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/prompt_override_runner.py",
+            "phi4-mini",
+            "<HOME>/models/Phi-4-mini-instruct-q8full",
+            "/var/tmp/r245-dry-run/round-3-closing-control-window-A-phi4-mini",
+            "unprofiled"
+          ],
+          "cwd": "<HOME>/r72-pr-control-20261222",
+          "driver": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+          "driver_md5": "827fc065c4d507d7549af16a45b98846",
+          "env": {
+            "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R140_PROMPT_JSON": null,
+            "R141_PROMPT_JSON": null,
+            "R40R_PROBE_PATH": "<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py",
+            "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REPO": "<HOME>/r72-pr-control-20261222",
+            "R70_REPS": "22",
+            "ROCR_VISIBLE_DEVICES": "0"
+          },
+          "label": "round-3-closing-control-window-A-phi4-mini",
+          "memory_floor_bytes": 12000000000,
+          "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+          "prompt_override": null,
+          "region": "A",
+          "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+          "window": "A"
+        },
+        "spec": {
+          "arm": "control",
+          "face": "phi4-mini",
+          "label": "round-3-closing-control-window-A-phi4-mini",
+          "phase": "final-control",
+          "reps": 22,
+          "round": 3,
+          "steady_required": 21,
+          "window": "A"
+        },
+        "would_start": true
+      }
+    ],
+    "error": null,
+    "memory_floor_bytes": 12000000000,
+    "parser_self_test": {
+      "bad_memory_fields_present": false,
+      "deliberate_bad_case_refused": true,
+      "field_removed": "generated_token_ids",
+      "source": "reps_data",
+      "valid_case_pass": true,
+      "valid_memory_fields_present": true
+    },
+    "status": "PASS"
+  },
+  "error": null,
+  "expected_arms": 12,
+  "failed_arms": [],
+  "identity_gate_fail_arms": [],
+  "memory_floor_bytes": 12000000000,
+  "parser_self_test": {
+    "bad_memory_fields_present": false,
+    "deliberate_bad_case_refused": true,
+    "field_removed": "generated_token_ids",
+    "source": "reps_data",
+    "valid_case_pass": true,
+    "valid_memory_fields_present": true
+  },
+  "percentage": "NOT_RUN",
+  "pr": "UNCHANGED",
+  "refused_arms": [],
+  "round_evaluation": {
+    "all_control_slow": false,
+    "graded_round": null,
+    "reads": {
+      "a": {
+        "condition_met": false,
+        "graded_round": null
+      },
+      "b": {
+        "all_control_slow": false,
+        "condition_met": false,
+        "round_shifts_overlap": true
+      },
+      "c": {
+        "condition_met": false,
+        "rounds_disagree": false
+      },
+      "d": {
+        "condition_met": false,
+        "output_move": false
+      },
+      "e": {
+        "condition_met": false,
+        "death_or_failure": false
+      }
+    },
+    "round_shifts_overlap": true,
+    "rounds": [],
+    "rounds_executed": []
+  },
+  "rounds_planned": 3,
+  "runs": [],
+  "session": {
+    "done_iso": null,
+    "elapsed_s": 0.0,
+    "executed_arm_order": [],
+    "start_iso": null
+  },
+  "session_abort": "FIRST_FAILED_ARM_OR_GRADED_ROUND_OR_HARD_STOP",
+  "session_label": "CLOUDY_ASSIGNS",
+  "session_started": false,
+  "status": "DRY_RUN_PASS",
+  "vllm": "UNTOUCHED"
+}

@@ -1,0 +1,8 @@
+a92231b8d41169d48b4c956346d9d0d5  repro_a_gemma.log
+09be8ca93d10b4786815a1559b70e205  repro_b_gemma.log
+8de9f59f5e2523a51d6f9659fd56a4e6  repro_b_nemotron.log
+26b986d39029935e8474c3ce77b2adae  repro_b_qwen35.log
+6d1c77c1731d999c96d1f69506ddbdd2  w4repro.out
+116d97fb8513f6a880f9a9da3f336d3a  w4repro_a.py
+e1526e96b9d4d484c4dff1f5da12543b  w4repro_b.py
+70f024bc59c80f02b424c1375a51b729  w4repro_run.sh

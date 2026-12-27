@@ -1,0 +1,10 @@
+Secondary CUID not available: AMDCUID support not enabled.
+B-R15-READS PRE-REGISTERED (printed before the run): A ~90 ms and B ~4 ms -> the excess is the full-position projection, the fix is a work reduction (compute the logits the generation actually needs), and the phi4 prefill wall lands ~122 ms, past the 80 milestone on that face; A ~= B -> it is not a positions problem and the table-staging class carries the target. NO third interpretation. The cast row stays UNPRICED (the table is already f32 - the cast is NOT in A or B). ts=01:13:49.557
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+B-R15-LOAD arm=C model loaded ts=01:13:51.396
+B-R15-W32 arm=C w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.46 byte_floor_ms=1.373 (the cast UNPRICED - the table is already f32 in A and B) ts=01:13:51.429
+B-R15-WARMUP-DONE the throwaway projections (the one-time costs absorbed) ts=01:13:51.577
+B-R15-RESULT arm=C per_call=0.0004 ms (total 0.01 ms / 30) per_call_median=0.20 us (call 0.05 + sync 0.15, the decomposition, the medians) sha=f2bc580e92514106 (the last-call first-16 sum; the A and B are different shapes by design - the comparison is the pre-registered read, the C is the floor control) ts=01:13:51.578
+B-R15-DONE  ts=01:13:51.578
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=8558442608

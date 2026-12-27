@@ -1,0 +1,26 @@
+{
+  "source_sha256": "eb28e957e454153653ac665e4e7049394e4e9602d01dd6fa2b8640df9b9af8a2",
+  "entries": [
+    {
+      "lines": "323-384",
+      "quote": "for (int r_local = 0; r_local < WT; ++r_local) { ... float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E); S_global[row * S_PAD + j] = p; ... scale_reg = scale_old;"
+    },
+    {
+      "lines": "386-445",
+      "quote": "const bool do_rescale = true; ... rocwmma::store_matrix_sync(... o_acc ...); ... o_tmp[...] *= s; ... rocwmma::load_matrix_sync(o_acc..., o_tmp..., OT_PAD, rocwmma::mem_row_major);"
+    },
+    {
+      "lines": "449-471",
+      "quote": "int total = BLOCK_M * BLOCK_N; int per_t = (total + NTHREADS - 1) / NTHREADS; ... KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);"
+    },
+    {
+      "lines": "475-514",
+      "quote": "T* V_sh = V_global; ... load_tile<T, V_PAD>(V_sh, V_base + d0, ...); ... rocwmma::load_matrix_sync(v_frag, V_sh + n * WT * V_PAD + dl * WT, V_PAD); ... __syncthreads();"
+    },
+    {
+      "lines": "657-665",
+      "quote": "const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats; const size_t workgroups = (size_t)grid.x * grid.y * grid.z; const size_t scratch_floats = workgroups * staging_floats;"
+    }
+  ],
+  "note": "Excerpts are abbreviated with ellipses; exact line ranges and the source SHA256 identify the full shipped text."
+}

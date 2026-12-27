@@ -1,0 +1,77 @@
+{
+  "face": "mistral-7b",
+  "arm": "unprofiled",
+  "binary_source": "bac9bd08251b498d3cfe95b31ceeb46b381dd28d",
+  "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Mistral-7B-Instruct-v0.3-4bit/snapshots/a4b8f870474b0eb527f466a03fbc187830d271f5",
+  "repo_head": "360010b5f59e06e830a09d402636a7f901761c22",
+  "wheel_so_md5": "8392e252258ddd83b361e4051a3d833d",
+  "counter_offsets": {
+    "hits": 131557880,
+    "inserts": 131557904,
+    "evictions": 131557928,
+    "cache_peak": 131557968,
+    "cap": 131557976,
+    "effective_cap": 131558296
+  },
+  "weight_file_bytes": 4077480215,
+  "prompt_tokens": 1079,
+  "prompt_sha256": "69095c639045b164f4e2e1cc7b82f050c28bf1057d9dc847abfadebeba38378e",
+  "job_form": "identity_run_gen_tokens_1",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "start_ns": 1457486114979209,
+      "active_before_bytes": 4077395976,
+      "end_ns": 1457487122477547,
+      "wall_ms": 1007.5124751310796,
+      "hits": 0,
+      "inserts": 219,
+      "evictions": 219,
+      "cache_peak": 8707375104,
+      "cap": 3165126656,
+      "effective_cap": 8589934592,
+      "active_after_bytes": 4678279800,
+      "peak_after_bytes": 15700083712,
+      "cache_after_bytes": 157913776,
+      "generated_token_ids": [
+        1619
+      ],
+      "stream_sha": "48af26beb80f0b14"
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "start_ns": 1457487122562598,
+      "active_before_bytes": 4614266888,
+      "end_ns": 1457487295702144,
+      "wall_ms": 173.140708822757,
+      "evictions": 139,
+      "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": []
+  },
+  "churned": true,
+  "churn_state_label": true,
+  "stream_stable": true,
+  "counter_layout_valid": true,
+  "complete": false,
+  "valid": false,
+  "wall_gate": {
+    "status": "RECORD_ONLY_R57",
+    "pass": true,
+    "median_ms": null
+  },
+  "scope": {
+    "engine_change": "R63_ROLLBACK",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

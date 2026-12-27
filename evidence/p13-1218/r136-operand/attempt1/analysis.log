@@ -1,0 +1,9 @@
+R136-ANALYSIS-ABORT IndexError: index 6 is out of bounds for axis 1 with size 1
+Traceback (most recent call last):
+  File "<HOME>/r136_analyze.py", line 214, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "<HOME>/r136_analyze.py", line 120, in main
+    expected = np.float32(0) if key_row >= case["rows"] else v[0, record["kv_h"], key_row, column]
+                                                             ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index 6 is out of bounds for axis 1 with size 1

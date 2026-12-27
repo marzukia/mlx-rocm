@@ -1,0 +1,421 @@
+{
+  "answer_key_repinned": false,
+  "board_edited": false,
+  "c13": "FAIL_C13 / EXACTNESS_BLOCKED",
+  "cold_policy": "rep0 retained and excluded; five steady processes per arm; alternating order",
+  "control_arm_spread": {
+    "n": 5,
+    "range_ms": 62.01415695250034,
+    "range_percent_of_mean": 17.89367423092554,
+    "sample_sd_ms": 27.5751375348816,
+    "three_se_ms": 36.99592921014074,
+    "values_ms": [
+      395.8950659725815,
+      333.88090902008116,
+      333.98249093443155,
+      334.51775391586125,
+      334.57518205977976
+    ]
+  },
+  "control_bar_exceeds_15ms": true,
+  "effect_relation": "BELOW_BAR",
+  "generation_tokens_for_output_gate": 8,
+  "hybrid_spread": {
+    "n": 5,
+    "range_ms": 2.6195200625807047,
+    "sample_sd_ms": 1.0885054288969807,
+    "three_se_ms": 1.4603832797347276,
+    "values_ms": [
+      338.10102799907327,
+      339.2604950349778,
+      340.720548061654,
+      340.6712249852717,
+      339.7693270817399
+    ]
+  },
+  "mean_delta_ms": -6.865755748003721,
+  "median_of_arm_medians_delta_ms": 5.2515731658786535,
+  "median_paired_delta_ms": 5.379586014896631,
+  "output_gate": {
+    "full_off_logits_match_pin": true,
+    "hybrid_logits_match_pin": false,
+    "token_streams_match_pin": true
+  },
+  "paired_diagnostics": [
+    {
+      "delta_ms": -57.79403797350824,
+      "full_off_prefill_ms": 395.8950659725815,
+      "hybrid_prefill_ms": 338.10102799907327,
+      "rep": 0
+    },
+    {
+      "delta_ms": 5.379586014896631,
+      "full_off_prefill_ms": 333.88090902008116,
+      "hybrid_prefill_ms": 339.2604950349778,
+      "rep": 1
+    },
+    {
+      "delta_ms": 6.738057127222419,
+      "full_off_prefill_ms": 333.98249093443155,
+      "hybrid_prefill_ms": 340.720548061654,
+      "rep": 2
+    },
+    {
+      "delta_ms": 6.153471069410443,
+      "full_off_prefill_ms": 334.51775391586125,
+      "hybrid_prefill_ms": 340.6712249852717,
+      "rep": 3
+    },
+    {
+      "delta_ms": 5.194145021960139,
+      "full_off_prefill_ms": 334.57518205977976,
+      "hybrid_prefill_ms": 339.7693270817399,
+      "rep": 4
+    }
+  ],
+  "pre_registered_verdict": "UNMEASURABLE_AT_THIS_COST",
+  "quadrature_delta_bar_ms": 37.02474169316341,
+  "recipe_control": {
+    "all_runs_match": true,
+    "forced_recipe": "rocblas_f32_solution_index_0",
+    "hipblaslt_blob_status_counts": {
+      "not_logged_rocblas_recipe_pinned": 10
+    }
+  },
+  "run_count": 10,
+  "runs": [
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 144.5197630673647,
+          "prefill_wall_ms": 1134.7930100746453,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 140.41988016106188,
+          "prefill_wall_ms": 395.8950659725815,
+          "rep": 1
+        }
+      ],
+      "arm": "full-off",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "32360b8d5819a8a01d47c31364386428",
+      "log_path": "gemma-4-e4b/full-off/rep0/log",
+      "output_logits": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 0,
+      "result_md5": "db80ae4e20145d2f42dbc759ad72e0b0",
+      "result_path": "gemma-4-e4b/full-off/rep0/gemma-4-e4b-full-off.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-full-off-rep0",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 140.41988016106188,
+      "steady_prefill_ms": 395.8950659725815,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 144.4491189904511,
+          "prefill_wall_ms": 1151.2086321599782,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 140.46290214173496,
+          "prefill_wall_ms": 333.88090902008116,
+          "rep": 1
+        }
+      ],
+      "arm": "full-off",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "ce05cbbecc549f304d8266dee84b87da",
+      "log_path": "gemma-4-e4b/full-off/rep1/log",
+      "output_logits": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 1,
+      "result_md5": "d76350bf496446560118401938579eae",
+      "result_path": "gemma-4-e4b/full-off/rep1/gemma-4-e4b-full-off.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-full-off-rep1",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 140.46290214173496,
+      "steady_prefill_ms": 333.88090902008116,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 144.68158897943795,
+          "prefill_wall_ms": 1137.4678949359804,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 140.07755182683468,
+          "prefill_wall_ms": 333.98249093443155,
+          "rep": 1
+        }
+      ],
+      "arm": "full-off",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "50033afe995c8a66b0e9576c2010863a",
+      "log_path": "gemma-4-e4b/full-off/rep2/log",
+      "output_logits": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 2,
+      "result_md5": "69b9ab6d42c3876ab4553b0cf230bc3a",
+      "result_path": "gemma-4-e4b/full-off/rep2/gemma-4-e4b-full-off.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-full-off-rep2",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 140.07755182683468,
+      "steady_prefill_ms": 333.98249093443155,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 144.45917797274888,
+          "prefill_wall_ms": 1138.5491420514882,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 139.76625283248723,
+          "prefill_wall_ms": 334.51775391586125,
+          "rep": 1
+        }
+      ],
+      "arm": "full-off",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "05ea84d8cebd380ae6d6bb524f90b508",
+      "log_path": "gemma-4-e4b/full-off/rep3/log",
+      "output_logits": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 3,
+      "result_md5": "ab9bdf7ae3de6d198a2c0106617c5d5d",
+      "result_path": "gemma-4-e4b/full-off/rep3/gemma-4-e4b-full-off.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-full-off-rep3",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 139.76625283248723,
+      "steady_prefill_ms": 334.51775391586125,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 146.67714782990515,
+          "prefill_wall_ms": 1142.3275258857757,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 140.07583796046674,
+          "prefill_wall_ms": 334.57518205977976,
+          "rep": 1
+        }
+      ],
+      "arm": "full-off",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "940421aa2ad1ab2a065105a11788787f",
+      "log_path": "gemma-4-e4b/full-off/rep4/log",
+      "output_logits": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 4,
+      "result_md5": "57a4d39a70d582405a876862975ccde1",
+      "result_path": "gemma-4-e4b/full-off/rep4/gemma-4-e4b-full-off.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-full-off-rep4",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 140.07583796046674,
+      "steady_prefill_ms": 334.57518205977976,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 121.80784088559449,
+          "prefill_wall_ms": 1169.5354210678488,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 116.25378392636776,
+          "prefill_wall_ms": 338.10102799907327,
+          "rep": 1
+        }
+      ],
+      "arm": "hybrid",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "15fa24a6865fd7d8e6c78a1e7c7f9160",
+      "log_path": "gemma-4-e4b/hybrid/rep0/log",
+      "output_logits": "ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 0,
+      "result_md5": "db5c797c19b22088cd88a64b3206b379",
+      "result_path": "gemma-4-e4b/hybrid/rep0/gemma-4-e4b-hybrid.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-hybrid-rep0",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 116.25378392636776,
+      "steady_prefill_ms": 338.10102799907327,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 121.54824798926711,
+          "prefill_wall_ms": 1126.4750300906599,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 116.59363796934485,
+          "prefill_wall_ms": 339.2604950349778,
+          "rep": 1
+        }
+      ],
+      "arm": "hybrid",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "363d485081a524ec59f91771eed1f304",
+      "log_path": "gemma-4-e4b/hybrid/rep1/log",
+      "output_logits": "ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 1,
+      "result_md5": "cda6ed437ab56c651532495cdd00f6c5",
+      "result_path": "gemma-4-e4b/hybrid/rep1/gemma-4-e4b-hybrid.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-hybrid-rep1",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 116.59363796934485,
+      "steady_prefill_ms": 339.2604950349778,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 121.7852970585227,
+          "prefill_wall_ms": 1136.5691130049527,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 116.65190802887082,
+          "prefill_wall_ms": 340.720548061654,
+          "rep": 1
+        }
+      ],
+      "arm": "hybrid",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "78c8240d5583b65cb29c829457f14f68",
+      "log_path": "gemma-4-e4b/hybrid/rep2/log",
+      "output_logits": "ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 2,
+      "result_md5": "137add7800ebd5ea759147947721c132",
+      "result_path": "gemma-4-e4b/hybrid/rep2/gemma-4-e4b-hybrid.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-hybrid-rep2",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 116.65190802887082,
+      "steady_prefill_ms": 340.720548061654,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 121.79047684185207,
+          "prefill_wall_ms": 1135.8865909278393,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 116.82275193743408,
+          "prefill_wall_ms": 340.6712249852717,
+          "rep": 1
+        }
+      ],
+      "arm": "hybrid",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "3fcc1faf179227109cd71dcaca8673ed",
+      "log_path": "gemma-4-e4b/hybrid/rep3/log",
+      "output_logits": "ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 3,
+      "result_md5": "13c723c383d44fd14107c12889235508",
+      "result_path": "gemma-4-e4b/hybrid/rep3/gemma-4-e4b-hybrid.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-hybrid-rep3",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 116.82275193743408,
+      "steady_prefill_ms": 340.6712249852717,
+      "valid": true
+    },
+    {
+      "algorithm_blob_status": "not_logged_rocblas_recipe_pinned",
+      "all_reps": [
+        {
+          "cold": true,
+          "decode_wall_ms": 121.87207210808992,
+          "prefill_wall_ms": 1191.8963990174234,
+          "rep": 0
+        },
+        {
+          "cold": false,
+          "decode_wall_ms": 116.6319299954921,
+          "prefill_wall_ms": 339.7693270817399,
+          "rep": 1
+        }
+      ],
+      "arm": "hybrid",
+      "batched_recipe": "rocblas_f32_solution_index_0",
+      "log_md5": "f9819fe1bda85be70698bd24d22d60b7",
+      "log_path": "gemma-4-e4b/hybrid/rep4/log",
+      "output_logits": "ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818",
+      "output_stream": "983936ba9bae06ec",
+      "rep": 4,
+      "result_md5": "a772933c56cea89fafd21fe4a409428b",
+      "result_path": "gemma-4-e4b/hybrid/rep4/gemma-4-e4b-hybrid.json",
+      "rocblas_f32_batched_solution_index": 0,
+      "rocblas_f32_solution_index": 0,
+      "run_id": "gemma-4-e4b-hybrid-rep4",
+      "selected_algorithm_blob": null,
+      "steady_decode_wall_ms": 116.6319299954921,
+      "steady_prefill_ms": 339.7693270817399,
+      "valid": true
+    }
+  ],
+  "target_leg": "prefill",
+  "valid_arm_files": 10,
+  "verdict_rule": "Compute full-off sample three-SE at n=5; clean if abs(median paired delta) is below it, real if above it; if that bar exceeds 15 ms, publish UNMEASURABLE_AT_THIS_COST."
+}

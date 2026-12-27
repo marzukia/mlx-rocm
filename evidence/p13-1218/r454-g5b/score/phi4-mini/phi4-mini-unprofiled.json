@@ -1,0 +1,218 @@
+{
+  "face": "phi4-mini",
+  "arm": "unprofiled",
+  "binary_source": "R454_G5B_SCORE",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "repo_head": "069c73830fd4f0934d30cd62e6b04948c85556e4",
+  "wheel_so_md5": "ef04c7be047fa4be0ae8148d7ec4338d",
+  "instrument_provenance": {
+    "status": "PROVEN",
+    "library": {
+      "status": "PROVEN",
+      "files": {
+        "generate.py": {
+          "path": "<DEP>/mlx_lm/generate.py",
+          "md5": "4ad7ae0aa223e98f799cccc0f0149a0f"
+        },
+        "mlx_lm.models.gated_delta": {
+          "path": "<DEP>/mlx_lm/models/gated_delta.py",
+          "md5": "9a4481882df52bab06b7d2140723018c"
+        },
+        "mlx_lm.models.qwen3_5": {
+          "path": "<DEP>/mlx_lm/models/qwen3_5.py",
+          "md5": "af0ae3b9ec1d6efab05edaabd22ef1cb"
+        },
+        "resolved_model.py": {
+          "path": "<DEP>/mlx_lm/models/phi3.py",
+          "md5": "882fee55379591b462e5fbed58068d9b"
+        }
+      },
+      "missing": []
+    },
+    "env_knobs": {
+      "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "<HOME>",
+      "LANG": "en_US.UTF-8",
+      "LOGNAME": "<OPERATOR>",
+      "MLX_GDN_FUSE_MODEL": "1",
+      "MLX_ROCM_F32_LOGITS": "1",
+      "MLX_ROCM_LAST_POS_DEBUG": "1",
+      "MLX_ROCM_PACKED_WORD_OUTPUT": "1",
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": "0",
+      "OLDPWD": "<HOME>",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "PWD": "<HOME>",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "<VAR_TMP>/r454-g5b-tree/python:<DEP>:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+      "PYTHONUNBUFFERED": "1",
+      "R446_DECODE": "1",
+      "R70_BINARY_SOURCE": "R454_G5B_SCORE",
+      "R70_ENGINE_CHANGE": "R454_G5B_RECORD_PACKED",
+      "R70_EXPECTED_SO_MD5": "ef04c7be047fa4be0ae8148d7ec4338d",
+      "R70_GEN_TOKENS": "8",
+      "R70_OUTPUT_GATE": "1",
+      "R70_REPO": "<VAR_TMP>/r454-g5b-tree",
+      "R70_REPS": "1",
+      "R70_REQUIRE_RESIDENCY": "0",
+      "ROCR_VISIBLE_DEVICES": "0",
+      "SHELL": "/usr/bin/zsh",
+      "SHLVL": "2",
+      "SSH_CLIENT": "<TAILNET> 50100 22",
+      "SSH_CONNECTION": "<TAILNET> 50100 <TAILNET> 22",
+      "TMPDIR": "<VAR_TMP>",
+      "TRANSFORMERS_NO_ADVISORY_WARNINGS": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USER": "<OPERATOR>",
+      "XDG_CACHE_HOME": "<VAR_TMP>/cache",
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "XDG_SESSION_CLASS": "user",
+      "XDG_SESSION_ID": "23203",
+      "XDG_SESSION_TYPE": "tty",
+      "_": "/usr/bin/timeout"
+    },
+    "missing_env_knobs": []
+  },
+  "decode_mode": true,
+  "counter_offsets": {
+    "hits": 139036072,
+    "inserts": 139036096,
+    "evictions": 139036120,
+    "cache_peak": 139036160,
+    "cap": 139036168,
+    "resident_entries": 139036176,
+    "resident_bytes": 139036184,
+    "residency_headroom_target": 139036192,
+    "scratch_pool_bytes": 139036200,
+    "scratch_uses": 139036208,
+    "scratch_bytes_peak": 139036216,
+    "effective_cap": 139036544
+  },
+  "packed_model_file_bytes": 4075960320,
+  "packed_container_file_bytes": 4076012395,
+  "card_total_bytes": 17095983104,
+  "prompt_tokens": 978,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "job_form": "identity_run_gen_tokens_8",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "active_before_bytes": 4076150792,
+      "start_ns": 1968544117520766,
+      "end_ns": 1968545066304422,
+      "wall_ms": 205.22946817800403,
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "prompt_tokens": 978,
+      "prefill_wall_ms": 743.537656031549,
+      "full_wall_ms": 205.22946817800403,
+      "decode_wall_ms": -538.308187853545,
+      "decode_tok_s": null,
+      "hits": 125,
+      "inserts": 125,
+      "evictions": 0,
+      "cache_peak": 6272581632,
+      "cap": 3147825152,
+      "effective_cap": 6272581632,
+      "resident_entries": 125,
+      "resident_bytes": 6272581632,
+      "residency_headroom_target": 0,
+      "residency_headroom_bytes": 0,
+      "active_after_bytes": 10690983712,
+      "peak_after_bytes": 13115307176,
+      "allocator_cache_after_bytes": 195685888,
+      "scratch_pool_bytes": 0,
+      "scratch_uses": 0,
+      "scratch_bytes_peak": 0,
+      "non_cache_active_bytes": 4418402080,
+      "card_total_bytes": 17095983104,
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "packed_model_file_bytes": 4075960320
+    }
+  ],
+  "steady": {
+    "n": 0,
+    "median_ms": null,
+    "spread_ms": null,
+    "walls_ms": [],
+    "full_walls_ms": [],
+    "decode_walls_ms": [],
+    "median_full_ms": null,
+    "median_decode_ms": null,
+    "decode_tok_s": null
+  },
+  "stream_stable": true,
+  "stream_bank_match": false,
+  "counter_layout_valid": true,
+  "complete": true,
+  "output_gate": {
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "identity_1token": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc"
+    },
+    "identity_8token": {
+      "generated_token_ids": [
+        976,
+        88835,
+        540,
+        52186,
+        382,
+        261,
+        9800,
+        3675
+      ],
+      "stream_sha": "adc48af7fc0a03dc",
+      "logits_sha256": "84b883eeb91365d5908537f3fb0bf49005ecb425af8da4e51089ecb0154f7a60",
+      "last_logits_shape": [
+        1,
+        200064
+      ],
+      "logits_dtype": "mlx.core.float32",
+      "logits_hash_dtype": "float32"
+    }
+  },
+  "valid": true,
+  "scope": {
+    "engine_change": "R454_G5B_RECORD_PACKED",
+    "answer_key_change": "NONE",
+    "pr": "NONE",
+    "merge": "NONE"
+  }
+}

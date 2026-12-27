@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "candidate": {
+      "kernels": {
+        "affine_dequantize_packed_kernel": {
+          "duration_ms": 47.10527500000001,
+          "grid_x": [
+            "15728640",
+            "25165824",
+            "3001344",
+            "3072",
+            "50331648",
+            "614596608",
+            "9437184"
+          ],
+          "launches": 129,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "8",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmv_wide_kernel": {
+          "duration_ms": 12.568758999999995,
+          "grid_x": [
+            "12288",
+            "20480",
+            "65536"
+          ],
+          "launches": 256,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "40",
+              "0",
+              "128"
+            ]
+          ]
+        }
+      },
+      "qmm_wmma_launches": 0,
+      "trace_files": [
+        "evidence/p13-1218/r174-r3/traces/candidate/node-a/2315331_kernel_trace.csv"
+      ]
+    },
+    "control": {
+      "kernels": {
+        "affine_dequantize_packed_kernel": {
+          "duration_ms": 48.415645000000005,
+          "grid_x": [
+            "15728640",
+            "25165824",
+            "3001344",
+            "3072",
+            "50331648",
+            "614596608",
+            "9437184"
+          ],
+          "launches": 129,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "8",
+              "0",
+              "128"
+            ]
+          ]
+        },
+        "qmv_wide_kernel": {
+          "duration_ms": 12.604552999999997,
+          "grid_x": [
+            "12288",
+            "20480",
+            "65536"
+          ],
+          "launches": 256,
+          "resource_tuples": [
+            [
+              "0",
+              "0",
+              "40",
+              "0",
+              "128"
+            ]
+          ]
+        }
+      },
+      "qmm_wmma_launches": 0,
+      "trace_files": [
+        "evidence/p13-1218/r174-r3/traces/control/node-a/2315235_kernel_trace.csv"
+      ]
+    }
+  },
+  "method": "CSV DictReader by Kernel_Name header; duration=(End_Timestamp-Start_Timestamp)/1e6 ms; no last-column parsing",
+  "root": "evidence/p13-1218/r174-r3",
+  "route_verdict": "SHIPPED_WMMA_ABSENT"
+}

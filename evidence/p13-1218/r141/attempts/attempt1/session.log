@@ -1,0 +1,14 @@
+R140-RUN-START iso=2026-12-21T01:16:04Z epoch=1797815764 face=phi4-mini prefix=r141-phi4 cap_s=180 wheel_md5=e91103079fb250d037b8374f313ea9e0
+R140-PROFILER path=<HOME>/r94-rocm/core-7.14/bin/rocprofv3 md5=132cb6a860aa84f0457251da97f6aa73
+             version: 1.3.2
+        git_revision: 2b22ab0195cc1461cd9abf3b969e9dd7c10af350
+        library_arch: x86_64-unknown-linux-gnu
+R140-ARM-START run=r141-phi4-control-unprofiled flag_value=0 mode=unprofiled timeout_s=179 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0 prompt_json=<HOME>/r140-partition/phi4-prompt.json
+R140-ARM-DONE run=r141-phi4-control-unprofiled flag_value=0 mode=unprofiled rc=0
+R140-ARM-START run=r141-phi4-control-profiled flag_value=0 mode=profiled timeout_s=173 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0 prompt_json=<HOME>/r140-partition/phi4-prompt.json
+R140-ARM-DONE run=r141-phi4-control-profiled flag_value=0 mode=profiled rc=0
+R140-ARM-START run=r141-phi4-candidate-unprofiled flag_value=1 mode=unprofiled timeout_s=168 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0 prompt_json=<HOME>/r140-partition/phi4-prompt.json
+R140-ARM-DONE run=r141-phi4-candidate-unprofiled flag_value=1 mode=unprofiled rc=0
+R140-ARM-START run=r141-phi4-candidate-profiled flag_value=1 mode=profiled timeout_s=162 reps=10 cold_excluded=1 wheel_md5=e91103079fb250d037b8374f313ea9e0 prompt_json=<HOME>/r140-partition/phi4-prompt.json
+R140-ARM-DONE run=r141-phi4-candidate-profiled flag_value=1 mode=profiled rc=0
+R140-RUN-DONE iso=2026-12-21T01:16:28Z epoch=1797815788 elapsed_s=24 failed=1 rc=2

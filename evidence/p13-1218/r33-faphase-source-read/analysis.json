@@ -1,0 +1,165 @@
+{
+  "caveats": [
+    "This is a source read, not a new phase measurement or a card round.",
+    "FBANK cycles and percentages are the 12-18 bank, not a claim about the current run.",
+    "The current kernel source is identical to the R28 wheel source; no new wheel was built for this read.",
+    "Block-0-only sampling and cycles-not-wall disclosures remain mandatory for the capped round.",
+    "No build, PR, merge, anchor percentage, or R28 attempt 4 is claimed; R28 attempt 4 is CANCELLED by Cloudy."
+  ],
+  "column_collision": {
+    "fa_profile_columns": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137
+    ],
+    "intersection": [],
+    "pmode_values": {
+      "FA_PROFILE": 3,
+      "R28_PHASE": 4
+    },
+    "r28_columns": [
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264
+    ],
+    "r28_stride_floats": 272,
+    "status": "NO_COLUMN_COLLISION"
+  },
+  "current_column_to_phase": [
+    {
+      "column": 0,
+      "current_pend_site": 496,
+      "current_source_column": 128,
+      "fbank_cycles": 7725,
+      "fbank_percent": 0.05,
+      "phase": "Q+K stage"
+    },
+    {
+      "column": 1,
+      "current_pend_site": 555,
+      "current_source_column": 129,
+      "fbank_cycles": 2989579,
+      "fbank_percent": 21.26,
+      "phase": "S GEMM"
+    },
+    {
+      "column": 2,
+      "current_pend_site": 577,
+      "current_source_column": 130,
+      "fbank_cycles": 395944,
+      "fbank_percent": 2.82,
+      "phase": "S store + flush"
+    },
+    {
+      "column": 3,
+      "current_pend_site": 646,
+      "current_source_column": 131,
+      "fbank_cycles": 2819301,
+      "fbank_percent": 20.05,
+      "phase": "softmax"
+    },
+    {
+      "column": 4,
+      "current_pend_site": 716,
+      "current_source_column": 132,
+      "fbank_cycles": 1514065,
+      "fbank_percent": 10.77,
+      "phase": "rescale"
+    },
+    {
+      "column": 5,
+      "current_pend_site": 742,
+      "current_source_column": 133,
+      "fbank_cycles": 1342045,
+      "fbank_percent": 9.55,
+      "phase": "P convert"
+    },
+    {
+      "column": 6,
+      "current_pend_site": 788,
+      "current_source_column": 134,
+      "fbank_cycles": 4291783,
+      "fbank_percent": 30.52,
+      "phase": "V stage"
+    },
+    {
+      "column": 7,
+      "current_pend_site": 791,
+      "current_source_column": 135,
+      "fbank_cycles": 59486,
+      "fbank_percent": 0.42,
+      "phase": "O GEMM"
+    },
+    {
+      "column": 8,
+      "current_pend_site": null,
+      "current_source_column": 136,
+      "fbank_cycles": 0,
+      "fbank_percent": 0.0,
+      "phase": "block sync"
+    },
+    {
+      "column": 9,
+      "current_pend_site": 853,
+      "current_source_column": 137,
+      "fbank_cycles": 640790,
+      "fbank_percent": 4.56,
+      "phase": "finalize"
+    }
+  ],
+  "fbank_12_18_mix": {
+    "block_sync_column_8": "No pend(8) call exists in the current source; FBANK records 0 cycles and 0.00%.",
+    "pv_accumulation_percent": 30.94,
+    "qk_pipeline_percent": 61.63,
+    "staging_finalize_percent": 7.43,
+    "total_cycles": 14060718
+  },
+  "hook": {
+    "device_print": "mlx/backend/rocm/flash_attention_wmma.hip:861-866",
+    "device_write": "mlx/backend/rocm/flash_attention_wmma.hip:237",
+    "device_write_gate": "mlx/backend/rocm/flash_attention_wmma.hip:175-176",
+    "host_allocation": "mlx/backend/rocm/flash_attention_wmma.hip:1152-1158",
+    "status": "FA_PROFILE_1_HOOK_PRESENT"
+  },
+  "pre_registered_card_round": {
+    "cap_seconds": 120,
+    "movement_action": "NAMED_FINDING_NOT_NOISE",
+    "movement_threshold_points": 10,
+    "no_class_threshold_action": "QK pipeline target: S GEMM + softmax + rescale + P convert; 61.63% on the 12-18 mix",
+    "profile": "FA_PROFILE=1",
+    "sampling_disclosure": "Block-0-only sampling; cycles are not wall",
+    "shape": "phi4-mini graded shape",
+    "single_class_action": "Campaign target priced against the 18.057157-19.055149 ms deficit",
+    "single_class_threshold_percent": 40,
+    "wheel": "aef874534ddce62eeff8626087e443e9"
+  },
+  "provenance": {
+    "base_head": "ebbee79cad6562c3f456848fc6cdd1610d584c94",
+    "current_head": "cf38f482c93e98970d15cb4a097ab8787c7da223",
+    "current_source": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "fbank_bank": "evidence/fbank-1218/report.md",
+    "kernel_source_diff_rc": 0,
+    "r28_driver": "evidence/p13-1218/r28-phase-bank/attempt3/driver.log",
+    "wheel_md5": "aef874534ddce62eeff8626087e443e9"
+  },
+  "source_checks": {
+    "device_hook": true,
+    "host_hook": true,
+    "phase_comment": true,
+    "r28_regions": true
+  },
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R33_FAPHASE_SOURCE_READ; AWAIT_CLOUDY_CARD_ROUND_RULING"
+}

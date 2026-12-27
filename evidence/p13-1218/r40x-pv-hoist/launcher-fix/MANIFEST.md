@@ -1,0 +1,8 @@
+# R40x launcher-fix evidence manifest
+
+0c9c0baf1bdba5e8668d106b782f9e4a  TEST-RESULT.md
+2d9639bdf50fe215509990681a0f0318  occupancy-symbols.txt
+fac738849af4229a92bad4dfd8358b79  r40x_driver_attempt2.py
+f768ba83c6ed3f45dd51dbbb7a274e07  r40x_driver_base.py
+f4ec7f5fe06e0cd147b9ad5a3a9ceb61  r40x_inert_test.py
+ad7e6d9dcaec24a79ea95285a54dfadb  scrub-manifest.json

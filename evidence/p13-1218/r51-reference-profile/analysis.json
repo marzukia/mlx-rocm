@@ -1,0 +1,1315 @@
+{
+  "wall_pair": {
+    "plain_values_ms": [
+      105.0,
+      101.51,
+      101.9
+    ],
+    "profile_values_ms": [
+      111.27,
+      112.07,
+      111.92
+    ],
+    "plain_median_ms": 101.9,
+    "profile_median_ms": 111.92,
+    "profiler_cost_percent": 9.83316977428852,
+    "profile_to_plain_ratio": 1.0983316977428852
+  },
+  "primary_attempt": "attempt2",
+  "repeat_attempt": "attempt3",
+  "tool_gate": {
+    "status": "PASS",
+    "rocprofv3_version": "1.3.2",
+    "rocprofv3_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "zero_work_trial_rc": 0,
+    "unsupported_hardware": false
+  },
+  "provenance": {
+    "llama_cli_md5": "ed1c14f381a2fc1a46ed058ded5f1854",
+    "gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "raw_prompt_file_sha256": "d28eebdebd0506d676e1eda51a4d2638e4ec5769f18eb9fac5ac7199a1a0dbbc",
+    "ordered_token_id_sha256_label": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "actual_token_id_sha256_attempt2_and_attempt3": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+    "server_prompt_text_sha256_attempt2_attempt3_and_r35aa6": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+    "r35aa6_server_prompt_match": true,
+    "ordered_label_match": false,
+    "label_note": "The ordered 959d99 hash is the token-ID hash with the trailing newline preserved in the MLX probe. The CLI strips that newline; its server prompt text and token-ID hash are af1d1e and 0c772c respectively. The banked r35aa6 server prompt has the same af1d1e text hash."
+  },
+  "attempts": {
+    "attempt1": {
+      "complete": false,
+      "results": [
+        {
+          "attempt": "attempt1",
+          "mode": "plain",
+          "rep": 0,
+          "rc": 0,
+          "wall_ms": 33.52,
+          "prompt_tokens": 22,
+          "run_log_md5": "135e8bc78a4effb0edd334b39ac27c87",
+          "server_prompt_text_sha256": "9559becb0b8be3b8f8eda243b00edf3658f2377a92b34279018e1a045af2acdc",
+          "token_id_sha256": "f9775863f1790edb9b05974d189df29915285818b1fcc5647b977c94652137d2",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "9559becb0b8be3b8f8eda243b00edf3658f2377a92b34279018e1a045af2acdc",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        }
+      ],
+      "wall_pair": null,
+      "coverage_gate": {
+        "status": "PASS",
+        "band": [
+          0.85,
+          1.0
+        ],
+        "ratios": []
+      }
+    },
+    "attempt2": {
+      "complete": true,
+      "results": [
+        {
+          "attempt": "attempt2",
+          "mode": "plain",
+          "rep": 0,
+          "rc": 0,
+          "wall_ms": 105.0,
+          "prompt_tokens": 978,
+          "run_log_md5": "0d3d4e46e0cc932ad3dc52d18372f808",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt2",
+          "mode": "plain",
+          "rep": 1,
+          "rc": 0,
+          "wall_ms": 101.51,
+          "prompt_tokens": 978,
+          "run_log_md5": "292f7a69bbcc4c65ca06c79a31b0f949",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt2",
+          "mode": "plain",
+          "rep": 2,
+          "rc": 0,
+          "wall_ms": 101.9,
+          "prompt_tokens": 978,
+          "run_log_md5": "a214021e965642785bbb38291780776a",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt2",
+          "mode": "profile",
+          "rep": 0,
+          "rc": 0,
+          "wall_ms": 111.27,
+          "prompt_tokens": 978,
+          "run_log_md5": "422e0863ec2fb8fef81413324c4153c9",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep0/<HOST>/1951161_kernel_trace.csv",
+          "kernel_csv_md5": "661c94e2d99f4676f4ede06cb66c50cd",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 218.199921,
+          "prompt_window": {
+            "start_timestamp_ns": 1448217774385306.0,
+            "end_timestamp_ns": 1448217885655306,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.319801,
+          "coverage_ratio": 0.7847560079086906,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.7847560079086906
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.553259999999995,
+              "per_launch_ms": 0.24425896825396823,
+              "rows_per_ms_978": 4003.9471508089096
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.31954,
+              "per_launch_ms": 0.1456178125,
+              "rows_per_ms_978": 6716.211315150747
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.139408000000001,
+              "per_launch_ms": 0.04983187301587303,
+              "rows_per_ms_978": 19625.993180879956
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.9814079999999987,
+              "per_launch_ms": 0.011830984126984122,
+              "rows_per_ms_978": 82664.2982107783
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.858047,
+              "per_launch_ms": 0.044656984375,
+              "rows_per_ms_978": 21900.2696596662
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.272965999999999,
+              "per_launch_ms": 0.018183727999999993,
+              "rows_per_ms_978": 53784.35049182436
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.3415619999999995,
+              "per_launch_ms": 0.010480953124999996,
+              "rows_per_ms_978": 93312.12422534333
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.2104439999999999,
+              "per_launch_ms": 0.6052219999999999,
+              "rows_per_ms_978": 1615.935970602523
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.0747610000000003,
+              "per_launch_ms": 0.016793140625000005,
+              "rows_per_ms_978": 58238.064090528016
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.8640440000000003,
+              "per_launch_ms": 0.013500687500000004,
+              "rows_per_ms_978": 72440.75533190437
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.6300410000000001,
+              "per_launch_ms": 0.009844390625000001,
+              "rows_per_ms_978": 99345.91558327155
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.0484,
+              "per_launch_ms": 0.0484,
+              "rows_per_ms_978": 20206.611570247933
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.017159999999999998,
+              "per_launch_ms": 0.002451428571428571,
+              "rows_per_ms_978": 398951.048951049
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.00516,
+              "per_launch_ms": 0.00172,
+              "rows_per_ms_978": 568604.6511627907
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.0036,
+              "per_launch_ms": 0.0018,
+              "rows_per_ms_978": 543333.3333333334
+            }
+          ],
+          "rollup_allowed": false
+        },
+        {
+          "attempt": "attempt2",
+          "mode": "profile",
+          "rep": 1,
+          "rc": 0,
+          "wall_ms": 112.07,
+          "prompt_tokens": 978,
+          "run_log_md5": "681826eedff9e95656cdbf2d700537e2",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep1/<HOST>/1951256_kernel_trace.csv",
+          "kernel_csv_md5": "7dfb339b218d3799fbecb8932c96f1f7",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 215.303093,
+          "prompt_window": {
+            "start_timestamp_ns": 1448219982692010.0,
+            "end_timestamp_ns": 1448220094762010,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.566523,
+          "coverage_ratio": 0.7813556081020792,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.7813556081020792
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.82124200000001,
+              "per_launch_ms": 0.24532238888888894,
+              "rows_per_ms_978": 3986.5908873199273
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.310792000000001,
+              "per_launch_ms": 0.14548112500000002,
+              "rows_per_ms_978": 6722.521564223537
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.116128,
+              "per_launch_ms": 0.049462349206349204,
+              "rows_per_ms_978": 19772.615245586832
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.986492,
+              "per_launch_ms": 0.011851158730158731,
+              "rows_per_ms_978": 82523.57615556981
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.8571280000000017,
+              "per_launch_ms": 0.044642625000000026,
+              "rows_per_ms_978": 21907.31391803236
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.2915259999999997,
+              "per_launch_ms": 0.018332208,
+              "rows_per_ms_978": 53348.72918744977
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.332124,
+              "per_launch_ms": 0.01040721875,
+              "rows_per_ms_978": 93973.23372298674
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.2116429999999998,
+              "per_launch_ms": 0.6058214999999999,
+              "rows_per_ms_978": 1614.3368962639988
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.0735630000000003,
+              "per_launch_ms": 0.016774421875000004,
+              "rows_per_ms_978": 58303.052545588835
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.8628020000000002,
+              "per_launch_ms": 0.013481281250000003,
+              "rows_per_ms_978": 72545.03350710822
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.6296030000000001,
+              "per_launch_ms": 0.009837546875000002,
+              "rows_per_ms_978": 99415.02820031033
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.0478,
+              "per_launch_ms": 0.0478,
+              "rows_per_ms_978": 20460.251046025103
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.01716,
+              "per_launch_ms": 0.002451428571428572,
+              "rows_per_ms_978": 398951.0489510489
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.00488,
+              "per_launch_ms": 0.0016266666666666667,
+              "rows_per_ms_978": 601229.5081967213
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.00364,
+              "per_launch_ms": 0.00182,
+              "rows_per_ms_978": 537362.6373626373
+            }
+          ],
+          "rollup_allowed": false
+        },
+        {
+          "attempt": "attempt2",
+          "mode": "profile",
+          "rep": 2,
+          "rc": 0,
+          "wall_ms": 111.92,
+          "prompt_tokens": 978,
+          "run_log_md5": "ed446bce610b77b6994e47037383b213",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep2/<HOST>/1951351_kernel_trace.csv",
+          "kernel_csv_md5": "4c0bbf71154a110226309aade92e2dd0",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 217.42518,
+          "prompt_window": {
+            "start_timestamp_ns": 1448222188803217.0,
+            "end_timestamp_ns": 1448222300723217,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.530858,
+          "coverage_ratio": 0.7820841493924231,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.7820841493924231
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.73106500000001,
+              "per_launch_ms": 0.24496454365079368,
+              "rows_per_ms_978": 3992.4145160949347
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.328424000000004,
+              "per_launch_ms": 0.14575662500000006,
+              "rows_per_ms_978": 6709.815077016222
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.1485659999999998,
+              "per_launch_ms": 0.04997723809523809,
+              "rows_per_ms_978": 19568.908512637183
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.990970000000001,
+              "per_launch_ms": 0.011868928571428575,
+              "rows_per_ms_978": 82400.02407245808
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.8530099999999994,
+              "per_launch_ms": 0.04457828124999999,
+              "rows_per_ms_978": 21938.93466899871
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.299085999999999,
+              "per_launch_ms": 0.018392687999999994,
+              "rows_per_ms_978": 53173.30452188393
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.3430840000000008,
+              "per_launch_ms": 0.010492843750000007,
+              "rows_per_ms_978": 93206.38173040548
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.210043,
+              "per_launch_ms": 0.6050215,
+              "rows_per_ms_978": 1616.4714807655596
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.0728840000000002,
+              "per_launch_ms": 0.016763812500000003,
+              "rows_per_ms_978": 58339.951010547265
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.8614839999999999,
+              "per_launch_ms": 0.013460687499999999,
+              "rows_per_ms_978": 72656.02146992864
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.6190009999999997,
+              "per_launch_ms": 0.009671890624999995,
+              "rows_per_ms_978": 101117.76879197292
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.0476,
+              "per_launch_ms": 0.0476,
+              "rows_per_ms_978": 20546.218487394955
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.0172,
+              "per_launch_ms": 0.002457142857142857,
+              "rows_per_ms_978": 398023.25581395347
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.004881,
+              "per_launch_ms": 0.001627,
+              "rows_per_ms_978": 601106.3306699446
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.00356,
+              "per_launch_ms": 0.00178,
+              "rows_per_ms_978": 549438.202247191
+            }
+          ],
+          "rollup_allowed": false
+        }
+      ],
+      "wall_pair": {
+        "plain_values_ms": [
+          105.0,
+          101.51,
+          101.9
+        ],
+        "profile_values_ms": [
+          111.27,
+          112.07,
+          111.92
+        ],
+        "plain_median_ms": 101.9,
+        "profile_median_ms": 111.92,
+        "profiler_cost_percent": 9.83316977428852,
+        "profile_to_plain_ratio": 1.0983316977428852
+      },
+      "coverage_gate": {
+        "status": "FAIL",
+        "band": [
+          0.85,
+          1.0
+        ],
+        "ratios": [
+          0.7847560079086906,
+          0.7813556081020792,
+          0.7820841493924231
+        ]
+      },
+      "enumerated_kernel_table_not_rolled_up": [
+        {
+          "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 756,
+          "gpu_ms": 185.1055670000001,
+          "per_launch_ms": 0.24484863359788372,
+          "rows_per_ms_978": 3994.3045040887378
+        },
+        {
+          "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+          "launches": 192,
+          "gpu_ms": 27.958756,
+          "per_launch_ms": 0.14561852083333335,
+          "rows_per_ms_978": 6716.178645430433
+        },
+        {
+          "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+          "launches": 189,
+          "gpu_ms": 9.404102,
+          "per_launch_ms": 0.04975715343915344,
+          "rows_per_ms_978": 19655.46524272068
+        },
+        {
+          "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+          "launches": 756,
+          "gpu_ms": 8.958870000000012,
+          "per_launch_ms": 0.011850357142857159,
+          "rows_per_ms_978": 82529.1582532171
+        },
+        {
+          "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+          "launches": 192,
+          "gpu_ms": 8.568184999999996,
+          "per_launch_ms": 0.04462596354166665,
+          "rows_per_ms_978": 21915.493187880522
+        },
+        {
+          "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+          "launches": 375,
+          "gpu_ms": 6.863578000000002,
+          "per_launch_ms": 0.018302874666666673,
+          "rows_per_ms_978": 53434.229202319824
+        },
+        {
+          "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+          "launches": 384,
+          "gpu_ms": 4.01677,
+          "per_launch_ms": 0.010460338541666668,
+          "rows_per_ms_978": 93496.01794476656
+        },
+        {
+          "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 6,
+          "gpu_ms": 3.632129999999999,
+          "per_launch_ms": 0.6053549999999999,
+          "rows_per_ms_978": 1615.5809401095228
+        },
+        {
+          "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+          "launches": 192,
+          "gpu_ms": 3.2212080000000007,
+          "per_launch_ms": 0.016777125000000004,
+          "rows_per_ms_978": 58293.65877645901
+        },
+        {
+          "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 192,
+          "gpu_ms": 2.5883300000000014,
+          "per_launch_ms": 0.013480885416666673,
+          "rows_per_ms_978": 72547.1636151495
+        },
+        {
+          "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 192,
+          "gpu_ms": 1.8786450000000003,
+          "per_launch_ms": 0.009784609375000001,
+          "rows_per_ms_978": 99952.89157877085
+        },
+        {
+          "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 3,
+          "gpu_ms": 0.1438,
+          "per_launch_ms": 0.047933333333333335,
+          "rows_per_ms_978": 20403.337969401946
+        },
+        {
+          "kernel_name": "__amd_rocclr_copyBuffer",
+          "launches": 21,
+          "gpu_ms": 0.051519999999999996,
+          "per_launch_ms": 0.002453333333333333,
+          "rows_per_ms_978": 398641.3043478261
+        },
+        {
+          "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 9,
+          "gpu_ms": 0.014921,
+          "per_launch_ms": 0.0016578888888888889,
+          "rows_per_ms_978": 589906.8427049125
+        },
+        {
+          "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+          "launches": 6,
+          "gpu_ms": 0.0108,
+          "per_launch_ms": 0.0018000000000000002,
+          "rows_per_ms_978": 543333.3333333333
+        }
+      ]
+    },
+    "attempt3": {
+      "complete": true,
+      "results": [
+        {
+          "attempt": "attempt3",
+          "mode": "plain",
+          "rep": 0,
+          "rc": 0,
+          "wall_ms": 102.99,
+          "prompt_tokens": 978,
+          "run_log_md5": "9356a242f2b4261d95a3b106b2db8b8c",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt3",
+          "mode": "plain",
+          "rep": 1,
+          "rc": 0,
+          "wall_ms": 101.72,
+          "prompt_tokens": 978,
+          "run_log_md5": "79487353b70f8d89bca2fe2efd991c61",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt3",
+          "mode": "plain",
+          "rep": 2,
+          "rc": 0,
+          "wall_ms": 101.77,
+          "prompt_tokens": 978,
+          "run_log_md5": "991112bd5a4aa690ceb185ee33fc5019",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "coverage_gate": {
+            "status": "NOT_APPLICABLE_PLAIN_RUN"
+          }
+        },
+        {
+          "attempt": "attempt3",
+          "mode": "profile",
+          "rep": 0,
+          "rc": 0,
+          "wall_ms": 111.73,
+          "prompt_tokens": 978,
+          "run_log_md5": "d61445816c1366d9a6aada59a662a61f",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep0/<HOST>/1955124_kernel_trace.csv",
+          "kernel_csv_md5": "38a5c1cfd4a9475bb0e537160c1a9dc4",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 221.129712,
+          "prompt_window": {
+            "start_timestamp_ns": 1448841804091426.0,
+            "end_timestamp_ns": 1448841915821426,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.577754,
+          "coverage_ratio": 0.7838338315582206,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.7838338315582206
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.84575900000002,
+              "per_launch_ms": 0.24541967857142866,
+              "rows_per_ms_978": 3985.0105162425107
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.323391999999998,
+              "per_launch_ms": 0.14567799999999997,
+              "rows_per_ms_978": 6713.436483202681
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.1440900000000007,
+              "per_launch_ms": 0.049906190476190486,
+              "rows_per_ms_978": 19596.767268112548
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.9838079999999993,
+              "per_launch_ms": 0.011840507936507934,
+              "rows_per_ms_978": 82597.80790184894
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.8576490000000003,
+              "per_launch_ms": 0.044650765625000005,
+              "rows_per_ms_978": 21903.319826892664
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.270606999999999,
+              "per_launch_ms": 0.018164855999999993,
+              "rows_per_ms_978": 53840.22862608987
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.3135609999999998,
+              "per_launch_ms": 0.010262195312499998,
+              "rows_per_ms_978": 95301.24600227932
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.206883,
+              "per_launch_ms": 0.6034415,
+              "rows_per_ms_978": 1620.70391247536
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.074483,
+              "per_launch_ms": 0.016788796875,
+              "rows_per_ms_978": 58253.131971375995
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.863401,
+              "per_launch_ms": 0.013490640625,
+              "rows_per_ms_978": 72494.70408303905
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.6206800000000001,
+              "per_launch_ms": 0.009698125000000002,
+              "rows_per_ms_978": 100844.23535477217
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.047681,
+              "per_launch_ms": 0.047681,
+              "rows_per_ms_978": 20511.314779471908
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.01736,
+              "per_launch_ms": 0.00248,
+              "rows_per_ms_978": 394354.8387096774
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.00488,
+              "per_launch_ms": 0.0016266666666666667,
+              "rows_per_ms_978": 601229.5081967213
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.0035199999999999997,
+              "per_launch_ms": 0.0017599999999999998,
+              "rows_per_ms_978": 555681.8181818182
+            }
+          ],
+          "rollup_allowed": false
+        },
+        {
+          "attempt": "attempt3",
+          "mode": "profile",
+          "rep": 1,
+          "rc": 0,
+          "wall_ms": 111.53,
+          "prompt_tokens": 978,
+          "run_log_md5": "d1d6b190c925f284da0b4c89bca45480",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep1/<HOST>/1955218_kernel_trace.csv",
+          "kernel_csv_md5": "3299e123760a14b6df11097492a502bd",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 218.991912,
+          "prompt_window": {
+            "start_timestamp_ns": 1448844017504446.0,
+            "end_timestamp_ns": 1448844129034446,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.447083,
+          "coverage_ratio": 0.784067811351206,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.784067811351206
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.712202,
+              "per_launch_ms": 0.24488969047619047,
+              "rows_per_ms_978": 3993.6348406430225
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.321985999999999,
+              "per_launch_ms": 0.14565603124999998,
+              "rows_per_ms_978": 6714.449045514551
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.1034140000000003,
+              "per_launch_ms": 0.04926053968253969,
+              "rows_per_ms_978": 19853.619272195072
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.9843250000000023,
+              "per_launch_ms": 0.011842559523809533,
+              "rows_per_ms_978": 82583.49878113135
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.85509,
+              "per_launch_ms": 0.04461078125,
+              "rows_per_ms_978": 21922.95164075388
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.281329000000001,
+              "per_launch_ms": 0.018250632000000006,
+              "rows_per_ms_978": 53587.18536432052
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.3400029999999998,
+              "per_launch_ms": 0.010468773437499999,
+              "rows_per_ms_978": 93420.6863715977
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.208204,
+              "per_launch_ms": 0.604102,
+              "rows_per_ms_978": 1618.9319022284315
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.074245,
+              "per_launch_ms": 0.016785078125,
+              "rows_per_ms_978": 58266.03800808941
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.8627639999999996,
+              "per_launch_ms": 0.013480687499999994,
+              "rows_per_ms_978": 72548.22871607998
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.6296410000000002,
+              "per_launch_ms": 0.009838140625000004,
+              "rows_per_ms_978": 99409.02831931208
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.04856,
+              "per_launch_ms": 0.04856,
+              "rows_per_ms_978": 20140.03294892916
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.01684,
+              "per_launch_ms": 0.0024057142857142858,
+              "rows_per_ms_978": 406532.0665083135
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.0048,
+              "per_launch_ms": 0.0015999999999999999,
+              "rows_per_ms_978": 611250.0
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.00368,
+              "per_launch_ms": 0.00184,
+              "rows_per_ms_978": 531521.7391304348
+            }
+          ],
+          "rollup_allowed": false
+        },
+        {
+          "attempt": "attempt3",
+          "mode": "profile",
+          "rep": 2,
+          "rc": 0,
+          "wall_ms": 111.31,
+          "prompt_tokens": 978,
+          "run_log_md5": "9e911a3c741daca2a51ce9479d85795e",
+          "server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+          "server_prompt_observed": true,
+          "server_prompt_text_sha256_observed": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+          "kernel_csv": "profile-rep2/<HOST>/1955312_kernel_trace.csv",
+          "kernel_csv_md5": "b7b99ece751ca68ad007246d62170da5",
+          "trace_rows": 2460,
+          "trace_gpu_ms": 220.453659,
+          "prompt_window": {
+            "start_timestamp_ns": 1448846230011053.0,
+            "end_timestamp_ns": 1448846341321053,
+            "selected_rows": 1155
+          },
+          "prompt_gpu_ms": 87.250333,
+          "coverage_ratio": 0.7838499056688527,
+          "coverage_gate": {
+            "status": "FAIL",
+            "band": [
+              0.85,
+              1.0
+            ],
+            "ratio": 0.7838499056688527
+          },
+          "kernel_table": [
+            {
+              "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 252,
+              "gpu_ms": 61.472842000000014,
+              "per_launch_ms": 0.24393984920634926,
+              "rows_per_ms_978": 4009.1850641946885
+            },
+            {
+              "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+              "launches": 64,
+              "gpu_ms": 9.329391,
+              "per_launch_ms": 0.145771734375,
+              "rows_per_ms_978": 6709.1195984818305
+            },
+            {
+              "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+              "launches": 63,
+              "gpu_ms": 3.154572,
+              "per_launch_ms": 0.050072571428571425,
+              "rows_per_ms_978": 19531.651203396214
+            },
+            {
+              "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+              "launches": 252,
+              "gpu_ms": 2.9787320000000026,
+              "per_launch_ms": 0.01182036507936509,
+              "rows_per_ms_978": 82738.56124015177
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 2.855889,
+              "per_launch_ms": 0.044623265625,
+              "rows_per_ms_978": 21916.818195665168
+            },
+            {
+              "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+              "launches": 125,
+              "gpu_ms": 2.2909670000000006,
+              "per_launch_ms": 0.018327736000000004,
+              "rows_per_ms_978": 53361.7463717286
+            },
+            {
+              "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+              "launches": 128,
+              "gpu_ms": 1.3307680000000006,
+              "per_launch_ms": 0.010396625000000005,
+              "rows_per_ms_978": 94068.9887343248
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 2,
+              "gpu_ms": 1.207204,
+              "per_launch_ms": 0.603602,
+              "rows_per_ms_978": 1620.272961322196
+            },
+            {
+              "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+              "launches": 64,
+              "gpu_ms": 1.074281,
+              "per_launch_ms": 0.016785640625,
+              "rows_per_ms_978": 58264.08546739633
+            },
+            {
+              "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 64,
+              "gpu_ms": 0.862883,
+              "per_launch_ms": 0.013482546875,
+              "rows_per_ms_978": 72538.22360621313
+            },
+            {
+              "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 64,
+              "gpu_ms": 0.619124,
+              "per_launch_ms": 0.0096738125,
+              "rows_per_ms_978": 101097.67994779721
+            },
+            {
+              "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+              "launches": 1,
+              "gpu_ms": 0.04848,
+              "per_launch_ms": 0.04848,
+              "rows_per_ms_978": 20173.26732673267
+            },
+            {
+              "kernel_name": "__amd_rocclr_copyBuffer",
+              "launches": 7,
+              "gpu_ms": 0.01684,
+              "per_launch_ms": 0.0024057142857142858,
+              "rows_per_ms_978": 406532.0665083135
+            },
+            {
+              "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+              "launches": 3,
+              "gpu_ms": 0.0048,
+              "per_launch_ms": 0.0015999999999999999,
+              "rows_per_ms_978": 611250.0
+            },
+            {
+              "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+              "launches": 2,
+              "gpu_ms": 0.00356,
+              "per_launch_ms": 0.00178,
+              "rows_per_ms_978": 549438.202247191
+            }
+          ],
+          "rollup_allowed": false
+        }
+      ],
+      "wall_pair": {
+        "plain_values_ms": [
+          102.99,
+          101.72,
+          101.77
+        ],
+        "profile_values_ms": [
+          111.73,
+          111.53,
+          111.31
+        ],
+        "plain_median_ms": 101.77,
+        "profile_median_ms": 111.53,
+        "profiler_cost_percent": 9.590252530215192,
+        "profile_to_plain_ratio": 1.095902525302152
+      },
+      "coverage_gate": {
+        "status": "FAIL",
+        "band": [
+          0.85,
+          1.0
+        ],
+        "ratios": [
+          0.7838338315582206,
+          0.784067811351206,
+          0.7838499056688527
+        ]
+      },
+      "enumerated_kernel_table_not_rolled_up": [
+        {
+          "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 756,
+          "gpu_ms": 185.03080299999985,
+          "per_launch_ms": 0.24474973941798922,
+          "rows_per_ms_978": 3995.918452561656
+        },
+        {
+          "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+          "launches": 192,
+          "gpu_ms": 27.974769,
+          "per_launch_ms": 0.145701921875,
+          "rows_per_ms_978": 6712.3342466205895
+        },
+        {
+          "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+          "launches": 189,
+          "gpu_ms": 9.402076,
+          "per_launch_ms": 0.04974643386243386,
+          "rows_per_ms_978": 19659.700687380107
+        },
+        {
+          "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+          "launches": 756,
+          "gpu_ms": 8.946864999999995,
+          "per_launch_ms": 0.011834477513227507,
+          "rows_per_ms_978": 82639.8967683094
+        },
+        {
+          "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+          "launches": 192,
+          "gpu_ms": 8.568627999999999,
+          "per_launch_ms": 0.044628270833333324,
+          "rows_per_ms_978": 21914.360151940313
+        },
+        {
+          "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+          "launches": 375,
+          "gpu_ms": 6.842902999999999,
+          "per_launch_ms": 0.01824774133333333,
+          "rows_per_ms_978": 53595.67423358187
+        },
+        {
+          "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+          "launches": 384,
+          "gpu_ms": 3.984332,
+          "per_launch_ms": 0.010375864583333333,
+          "rows_per_ms_978": 94257.20547384104
+        },
+        {
+          "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 6,
+          "gpu_ms": 3.6222909999999997,
+          "per_launch_ms": 0.6037151666666666,
+          "rows_per_ms_978": 1619.9692404613545
+        },
+        {
+          "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+          "launches": 192,
+          "gpu_ms": 3.2230089999999976,
+          "per_launch_ms": 0.01678650520833332,
+          "rows_per_ms_978": 58261.08459517182
+        },
+        {
+          "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 192,
+          "gpu_ms": 2.589048000000001,
+          "per_launch_ms": 0.013484625000000005,
+          "rows_per_ms_978": 72527.04468978556
+        },
+        {
+          "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 192,
+          "gpu_ms": 1.8694449999999987,
+          "per_launch_ms": 0.009736692708333326,
+          "rows_per_ms_978": 100444.7844146258
+        },
+        {
+          "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+          "launches": 3,
+          "gpu_ms": 0.144721,
+          "per_launch_ms": 0.04824033333333333,
+          "rows_per_ms_978": 20273.49175309734
+        },
+        {
+          "kernel_name": "__amd_rocclr_copyBuffer",
+          "launches": 21,
+          "gpu_ms": 0.05104,
+          "per_launch_ms": 0.0024304761904761904,
+          "rows_per_ms_978": 402390.2821316614
+        },
+        {
+          "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+          "launches": 9,
+          "gpu_ms": 0.014480000000000002,
+          "per_launch_ms": 0.001608888888888889,
+          "rows_per_ms_978": 607872.9281767955
+        },
+        {
+          "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+          "launches": 6,
+          "gpu_ms": 0.01076,
+          "per_launch_ms": 0.0017933333333333334,
+          "rows_per_ms_978": 545353.1598513011
+        }
+      ]
+    }
+  },
+  "gates": {
+    "tool_gate": "PASS",
+    "attempt2_completion": "PASS",
+    "attempt3_completion": "PASS",
+    "attempt1_vehicle": "FAIL_PROMPT_N_22_AND_INCOMPLETE",
+    "attempt2_prompt_vehicle": "PASS_R35AA6_SERVER_PROMPT_MATCH; ORDERED_LABEL_MISMATCH_RECORDED",
+    "attempt3_prompt_vehicle": "PASS_R35AA6_SERVER_PROMPT_MATCH; ORDERED_LABEL_MISMATCH_RECORDED",
+    "coverage_85_100_percent": "FAIL",
+    "rollup": "NOT_ALLOWED",
+    "card_status": "CANCELLED"
+  },
+  "pre_registered_reads": {
+    "a_near_or_above_1700_rows_per_ms": "NOT_EVALUABLE_COVERAGE_GATE_FAIL",
+    "b_near_250_rows_per_ms": "NOT_EVALUABLE_COVERAGE_GATE_FAIL",
+    "c_unsupported_tool": "NOT_FIRED_TOOL_GATE_PASS"
+  },
+  "raw_kernel_name_observation": "The prompt-window trace contains verbatim ggml names mul_mat_q<(ggml_type)8, 128, ...> and mul_mat_vec_q<(ggml_type)8, 2/1, ...>. This is an enumeration observation, not a gate-passed rate verdict.",
+  "scope": {
+    "engine_change": "NONE",
+    "board": "NOT_RUN",
+    "pr": "NONE",
+    "merge": "NONE",
+    "card_status": "CANCELLED"
+  },
+  "card_status": "CANCELLED",
+  "cancellation": {
+    "reason": "Cloudy binding 00:45Z order: R51 reference-profile card cancelled because it served a decode-side curiosity; decode is forbidden until the minimum prefill bar is met.",
+    "decode_forbidden": true
+  }
+}

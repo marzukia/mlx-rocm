@@ -1,0 +1,9 @@
+R40Z-C-RESOLVED_COMMAND=env LD_LIBRARY_PATH=<HOME>/r40y-acc-target2/mlx/lib:/opt/rocm/lib:/opt/rocm/lib64:/usr/lib/x86_64-linux-gnu TMPDIR=/var/tmp timeout 120 <HOME>/.venvs/mlx-rocm/bin/python <HOME>/r40z_c.py 
+Secondary CUID not available: AMDCUID support not enabled.
+R40Z-C-CARD {"attribute_ids": [59, 60], "memory_bus_width_bits": 256, "memory_clock_mhz": 1258.0, "memory_clock_rate_khz": 1258000, "rocm_smi_or_amd_smi": "unavailable", "rocminfo_memory_fields": "unavailable", "source": "HIP_device_get_attribute"}
+HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+R40Z-C-POINT {"achieved_bandwidth_B_per_s": 535119866018.4212, "array_bytes": 1073741824, "copy_verified": true, "label": "1GiB", "status": "PASS", "streams": 1, "transferred_bytes_read_plus_write": 2147483648, "wall_s": 0.004013089}
+R40Z-C-POINT {"achieved_bandwidth_B_per_s": 557592079146.222, "array_bytes": 2147483648, "copy_verified": true, "label": "2GiB", "status": "PASS", "streams": 1, "transferred_bytes_read_plus_write": 4294967296, "wall_s": 0.007702705}
+R40Z-C-POINT {"array_bytes": 8589934592, "error": "hipMalloc(8589934592): rc=2 message=out of memory", "label": "8GiB", "status": "OOM", "streams": 1}
+R40Z-C-POINT {"achieved_bandwidth_B_per_s": 566536199135.7587, "array_bytes": 4294967296, "copy_verified": true, "label": "2GiB_x2_concurrent_streams", "status": "PASS", "streams": 2, "transferred_bytes_read_plus_write": 8589934592, "wall_s": 0.015162199}
+R40Z-C-DONE iso=2026-12-22T00:31:35Z elapsed_s=1 rc=2 cap_s=120 cap_stopped=0

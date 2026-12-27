@@ -1,0 +1,1 @@
+# SCRUB NOTE: digests recorded on the box pre-scrub; the committed copy is content-scrubbed (the operator home prefix -> $HOME in the 2 file(s) below: p3e_allocfree.py, p3e_run.sh), re-digest follows (the 12-18 pattern: MANIFEST.md is the pre-scrub provenance, kept, not overwritten; EVIDENCE-MANIFEST.md is the full post-scrub re-digest, this pair labels the drift)

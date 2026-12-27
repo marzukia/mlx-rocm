@@ -1,0 +1,9 @@
+# R40x attempt-2 pre-run evidence manifest
+
+bf1f03c5de0800a89a36b95a6dcc6384  PRE-RUN.md
+37776e8ebf7e6cca63b35d00e1623e09  r40x_attempt2_launch.sh
+78cecc2b5cd475cfae01b1aa4823d136  r40x_driver_attempt2.py
+deacfe6d6606ce062f75c6f14766d60f  r40x_driver_base.py
+27c2d265f1a3999c03e1407631f6dcbd  r40x_driver_unit_test.py
+7448cb14df81d7fbafa59d118d20955c  r40x_occupancy_probe.cpp
+dfcf9fca79d955411e57fe9a0137c1fe  scrub-manifest.json

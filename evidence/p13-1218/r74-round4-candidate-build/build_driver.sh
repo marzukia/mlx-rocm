@@ -1,0 +1,6 @@
+#!/bin/bash
+set -u
+cd $HOME/r74-round4-attempt1
+export R74_ATTEMPT_DIR=$HOME/r74-round4-attempt1
+export R74_VENV=$HOME/r74-attempt2/venv
+bash ./r74_build.sh

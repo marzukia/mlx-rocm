@@ -1,0 +1,91 @@
+[
+  {
+    "case": "yardstick_missing",
+    "dry": true,
+    "failures": [
+      {
+        "branch": "yardstick",
+        "reason": "yardstick_missing"
+      }
+    ],
+    "finalize_log": "dry/yardstick_missing/finalize.log",
+    "finalizer_rc": 2,
+    "gate_read": "UNRESOLVED",
+    "median_masked": true,
+    "numeric_median_remaining": false,
+    "status": "UNRESOLVED",
+    "terminal_log": "dry/yardstick_missing/terminal.log"
+  },
+  {
+    "case": "knob_removed",
+    "dry": true,
+    "failures": [
+      {
+        "branch": "arm_fields",
+        "pid": "pair_r1_on",
+        "reason": "missing_or_invalid_release_knob+release_knob_mismatch"
+      }
+    ],
+    "finalize_log": "dry/knob_removed/finalize.log",
+    "finalizer_rc": 2,
+    "gate_read": "UNRESOLVED",
+    "median_masked": true,
+    "numeric_median_remaining": false,
+    "status": "UNRESOLVED",
+    "terminal_log": "dry/knob_removed/terminal.log"
+  },
+  {
+    "case": "spread_3ms",
+    "dry": true,
+    "failures": [
+      {
+        "branch": "spread",
+        "face": "phi4-mini",
+        "reason": "spread_exceeds_2.11ms",
+        "release": "1",
+        "spread_ms": 3.696185976266861
+      }
+    ],
+    "finalize_log": "dry/spread_3ms/finalize.log",
+    "finalizer_rc": 2,
+    "gate_read": "UNRESOLVED",
+    "median_masked": true,
+    "numeric_median_remaining": false,
+    "status": "UNRESOLVED",
+    "terminal_log": "dry/spread_3ms/terminal.log"
+  },
+  {
+    "case": "elapsed_suppressed",
+    "dry": true,
+    "failures": [
+      {
+        "branch": "elapsed",
+        "reason": "active_card_elapsed_s_missing"
+      }
+    ],
+    "finalize_log": "dry/elapsed_suppressed/finalize.log",
+    "finalizer_rc": 2,
+    "gate_read": "UNRESOLVED",
+    "median_masked": true,
+    "numeric_median_remaining": false,
+    "status": "UNRESOLVED",
+    "terminal_log": "dry/elapsed_suppressed/terminal.log"
+  },
+  {
+    "case": "percentage_injected",
+    "dry": true,
+    "failures": [
+      {
+        "branch": "percentage",
+        "reason": "percentage_in_terminal"
+      }
+    ],
+    "finalize_log": "dry/percentage_injected/finalize.log",
+    "finalizer_rc": 2,
+    "gate_read": "UNRESOLVED",
+    "median_masked": true,
+    "numeric_median_remaining": false,
+    "status": "UNRESOLVED",
+    "terminal_log": "dry/percentage_injected/terminal.log"
+  }
+]

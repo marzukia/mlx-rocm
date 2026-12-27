@@ -1,0 +1,134 @@
+{
+  "flag_name": "MLX_ROCM_ATTENTION_M128",
+  "flag_values": {
+    "candidate": 1,
+    "control": 0
+  },
+  "funding_bar_ms": 8.0,
+  "fused_unpack": "UNSET",
+  "median_paired_saving_ms": -2.1617149468511343,
+  "method": "four balanced unprofiled rounds; one arm per process; paired saving = control median - candidate median; position term = first-arm mean - second-arm mean",
+  "no_round_worse_than_ms": -2.0,
+  "paired_deltas": [
+    {
+      "candidate": "round1-candidate",
+      "control": "round1-control",
+      "round": "round1",
+      "saving_ms": -2.030696952715516
+    },
+    {
+      "candidate": "round2-candidate",
+      "control": "round2-control",
+      "round": "round2",
+      "saving_ms": -1.9511179998517036
+    },
+    {
+      "candidate": "round3-candidate",
+      "control": "round3-control",
+      "round": "round3",
+      "saving_ms": -2.2927329409867525
+    },
+    {
+      "candidate": "round4-candidate",
+      "control": "round4-control",
+      "round": "round4",
+      "saving_ms": -5.5714508052915335
+    }
+  ],
+  "paired_saving_spread_ms": 3.62033280543983,
+  "position_terms": {
+    "candidate": {
+      "first_mean_ms": 149.88680242095143,
+      "first_minus_second_ms": 1.8971929093822837,
+      "second_mean_ms": 147.98960951156914
+    },
+    "control": {
+      "first_mean_ms": 145.827894564718,
+      "first_minus_second_ms": -0.29762345366179943,
+      "second_mean_ms": 146.1255180183798
+    }
+  },
+  "rounds": [
+    {
+      "flag": 0,
+      "label": "round1-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 145.72017011232674,
+      "n": 9,
+      "spread_ms": 20.804780069738626,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round1-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 147.75086706504226,
+      "n": 9,
+      "spread_ms": 13.786478899419308,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round2-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 147.97835890203714,
+      "n": 9,
+      "spread_ms": 16.563127050176263,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round2-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.02724090218544,
+      "n": 9,
+      "spread_ms": 14.94751707650721,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round3-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 145.93561901710927,
+      "n": 9,
+      "spread_ms": 15.179896727204323,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round3-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 148.22835195809603,
+      "n": 9,
+      "spread_ms": 18.225888023152947,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round4-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 151.7952459398657,
+      "n": 9,
+      "spread_ms": 13.494353974238038,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round4-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.22379513457417,
+      "n": 9,
+      "spread_ms": 13.63729708828032,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    }
+  ],
+  "wall_gate_pass": false
+}

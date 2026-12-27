@@ -1,0 +1,117 @@
+{
+  "actual_records": 10,
+  "attempt": "r41a1-control",
+  "board": "NOT_RUN_CONTROL_GATE_RESPECIFIED",
+  "complete": true,
+  "counters": {
+    "evictions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hits": [
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125,
+      125
+    ],
+    "inserts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "engine_commit": "874711fc10fcac9c7cafbfee86ac9c91ce610a3a",
+  "engine_so_md5": "cd6b3c8c93fe1ab93c11c80d1807f948",
+  "expected_records": 10,
+  "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "measured_reps": 10,
+  "output_gate": {
+    "logits_checksum_match": true,
+    "reference_logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "reference_stream_sha": "adc48af7fc0a03dc",
+    "reference_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "routed_logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "routed_stream_sha": "adc48af7fc0a03dc",
+    "routed_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "status": "PASS",
+    "token_stream_match": true
+  },
+  "output_reference": "r35b38a3/warm.json",
+  "path_counts_first_rep": {
+    "gemm:pipe": 125,
+    "qmm:DEQUANT": 125,
+    "qmm:DEQUANT-EMM": 125,
+    "qmm:PREFILL-SELECT": 125,
+    "qmm:QMV": 1152
+  },
+  "probe_md5": "e56dbc962c4a42e8c3a533c33535039b",
+  "probe_source_commit": "2662b54bfdc1a48a6fc081c4bb28ca926e8c8db8",
+  "session": {
+    "done": "2026-12-19T21:30:54Z",
+    "elapsed_s": 8.0,
+    "rc": 0,
+    "start": "2026-12-19T21:30:46Z"
+  },
+  "source_tree_commit": "31474baeb1d848e31d4e7d2c7b8f1fc12294973c",
+  "speed_claim": "NOT_CLAIMED",
+  "status": "OUTPUT_PASS_ORIGINAL_WALL_GATE_VOID",
+  "stop_reason": null,
+  "wall_ms": {
+    "max": 369.326112,
+    "median_all": 250.79090050000002,
+    "median_reps_1_8": 250.79090050000002,
+    "min": 238.767483,
+    "values": [
+      238.767483,
+      250.184969,
+      250.843725,
+      250.738076,
+      251.387404,
+      250.262916,
+      251.530645,
+      251.54413,
+      250.674225,
+      369.326112
+    ]
+  },
+  "wheel_so_md5": "cd6b3c8c93fe1ab93c11c80d1807f948"
+}

@@ -1,0 +1,18 @@
+L23-START 08:12:17 attempt=3 pairs=5
+L23-TOOL-MD5 e763a79a576b9e151c1581ef263565a3
+L23-FLAGFILE-MD5 d671a0cee1edbd6e3c4f79e594760ac2
+L23-WHEEL-SO-MD5 7f741814096164ab1883328c11882965
+L23-REFERENCE-SERVER-MD5 3c1f5c632b780f3ec521526ed8a96f6b
+L23-GGUF-MD5 638ab78d9a60d636c768b0f0dbf9dcf7
+L23-CONFIG ctx_size=2048 cache_ram_mib=512 dcache_cap=2147483648
+L23-BOX-NAME-SOURCE environment
+version: 1.1.1-dev (build 1, commit f10ff3b)
+built with GNU 15.3.0 for Linux x86_64
+L23-PROCESS-RC rc=1
+B-L23-ENV venv=<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6 so_md5=7f741814096164ab1883328c11882965 wheel=0.32.3.dev20261219+6312ad6c mlx-lm=0.32.2 model=<HOME>/models/Phi-4-mini-instruct-q8full reference=http://127.0.0.1:59999 ts=08:12:25.145
+B-L23-PROMPT application_prompt_tokens=978 reference_prompt_tokens=978 pairs=5 ts=08:12:25.145
+B-L23-OUTPUT-GATE generated_ids=[976, 88835, 540, 52186, 382, 261, 9800, 3675] count=8 pin_ids=[976, 88835, 540, 52186, 382, 261, 9800, 3675] match=True first_divergence=None ts=08:12:26.315
+B-L23-REF-REP warm0 prompt_n=978 prompt_ms=98.350 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=103.189 ts=08:12:26.419
+B-L23-REF-REP warm1 prompt_n=978 prompt_ms=91.631 predicted_ms=0.001 cache_n=0 tokens_predicted=None http_wall_ms=92.816 ts=08:12:26.512
+B-L23-ERROR RuntimeError: [malloc_async] Unable to allocate 50331648 bytes (HBM full after cache reclaim). ts=08:12:26.606
+L23-DONE 08:12:27 rc=1

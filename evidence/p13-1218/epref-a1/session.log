@@ -1,0 +1,29 @@
+EPREF-START 22:40:14 attempt=1
+EPREF-TOOL-MD5 d565653ef5e0f56099b74a9f9c42261f
+EPREF-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+EPREF-RUN llama32-3b 22:40:14
+EPREF-ARM llama32-3b rc=0
+B-EPREF-START llama32-3b load=2.5 s prefill_tokens=1022 (the frozen 13.48 battery, the gate2 prefill wall class)
+B-EPREF-RESULT llama32-3b prefill_walls_ms=['132.3', '119.0', '121.2'] median=121.2 min=119.0 prefill_tok_s=8434.75 (the 3 replications, the gate2 class, the warmup 8 unmeasured)
+B-EPREF-DONE
+EPREF-RUN mistral-7b 22:40:18
+EPREF-ARM mistral-7b rc=0
+B-EPREF-START mistral-7b load=2.6 s prefill_tokens=1079 (the frozen 13.48 battery, the gate2 prefill wall class)
+B-EPREF-RESULT mistral-7b prefill_walls_ms=['313.5', '306.5', '307.9'] median=307.9 min=306.5 prefill_tok_s=3504.54 (the 3 replications, the gate2 class, the warmup 8 unmeasured)
+B-EPREF-DONE
+EPREF-RUN nemotron-e4b 22:40:23
+EPREF-ARM nemotron-e4b rc=0
+B-EPREF-START nemotron-e4b load=3.5 s prefill_tokens=982 (the frozen 13.48 battery, the gate2 prefill wall class)
+B-EPREF-RESULT nemotron-e4b prefill_walls_ms=['205.9', '183.3', '183.1'] median=183.3 min=183.1 prefill_tok_s=5358.07 (the 3 replications, the gate2 class, the warmup 8 unmeasured)
+B-EPREF-DONE
+EPREF-RUN phi4-mini 22:40:29
+EPREF-ARM phi4-mini rc=0
+B-EPREF-START phi4-mini load=1.9 s prefill_tokens=978 (the frozen 13.48 battery, the gate2 prefill wall class)
+B-EPREF-RESULT phi4-mini prefill_walls_ms=['164.5', '151.4', '163.5'] median=163.5 min=151.4 prefill_tok_s=5980.79 (the 3 replications, the gate2 class, the warmup 8 unmeasured)
+B-EPREF-DONE
+EPREF-RUN llama31-8b 22:40:33
+EPREF-ARM llama31-8b rc=0
+B-EPREF-START llama31-8b load=1.9 s prefill_tokens=1022 (the frozen 13.48 battery, the gate2 prefill wall class)
+B-EPREF-RESULT llama31-8b prefill_walls_ms=['292.0', '287.7', '285.5'] median=287.7 min=285.5 prefill_tok_s=3551.89 (the 3 replications, the gate2 class, the warmup 8 unmeasured)
+B-EPREF-DONE
+EPREF-DONE 22:40:37

@@ -1,0 +1,9 @@
+Secondary CUID not available: AMDCUID support not enabled.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2985.80it/s]
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+BATTERY-RUN llama32-3b wheel=0.32.3.dev20261218+38d408df libmlx_md5=7aade9fa567950931b9470df532c7641 commit=0c213306+dirty id128_sha=f9b95614dc49a2de idfull_sha=78d232572582f6d6 gate1_id128=match gate1_idfull=match prefill=7342.36 tok/s decode=115.1 tok/s load_s=2.0
+[qmm-dcache-stats] hits=2292 weak_drops=0 weak_drop_bytes=0 inserts=191 insert_bytes=5448400896 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=5448400896 max_bytes_effective=3714580480 effective_cap=5448400896
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=12188999520
