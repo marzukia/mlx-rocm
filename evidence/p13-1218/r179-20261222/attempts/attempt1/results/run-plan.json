@@ -1,0 +1,40 @@
+{
+  "build": "NOT_RUN",
+  "cap_s": 300,
+  "common_env": {
+    "MLX_ROCM_QMM_PATH_TRACE": "1",
+    "MLX_ROCM_RETILE_ATTENTION": "0"
+  },
+  "decode": "FROZEN",
+  "flag_env": {
+    "off": "MLX_ROCM_QMV_USE_WARP=0",
+    "on": "MLX_ROCM_QMV_USE_WARP=1"
+  },
+  "hard_stop_s": 300,
+  "order": [
+    {
+      "arms": [
+        "off",
+        "on"
+      ],
+      "session": "session1"
+    },
+    {
+      "arms": [
+        "on",
+        "off"
+      ],
+      "session": "session2"
+    }
+  ],
+  "output_gate": "untimed eight-token stream plus full last-logits SHA256",
+  "prompt_tokens": 978,
+  "record_base": "9cedc895686f76560e075473667242cac0498bef",
+  "reference": "reference/graded-phi4.json",
+  "reps_per_arm": 5,
+  "route_proof": "rocprofv3 qmv_tiled_kernel launches overlapping each rep interval",
+  "status": "STARTED",
+  "wall_statistic": "median_of_all_five_prompt_only_reps",
+  "wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+  "wheel_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
+}

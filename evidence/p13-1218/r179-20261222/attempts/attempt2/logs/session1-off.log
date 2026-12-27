@@ -1,0 +1,2188 @@
+W1222 12:28:43.928013 2570383 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000431 sec
+W1222 12:28:43.928151 2570383 simple_timer.cpp:55] [rocprofv3] '<HOME>/.venvs/mlx-rocm-p13/bin/python /var/tmp/r179-scripts/r179_probe.py <HOME>/models/Phi-4-mini-instruct-q8full /var/tmp/r179-20261222-final/results/session1-off.json' ::     0.000000 sec
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+W1222 12:28:45.990006 2570449 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000461 sec
+W1222 12:28:45.990110 2570449 simple_timer.cpp:55] [rocprofv3] 'git -C <HOME>/r72-pr-control-20261222 rev-parse HEAD' ::     0.000000 sec
+W1222 12:28:45.990726 2570449 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000370 sec
+W1222 12:28:45.990740 2570449 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000416 sec
+R179-REP {"error": null, "label": "session1-off", "qmm_path_lines": 503, "rep": 0, "wall_ms": 749.481102}
+R179-REP {"error": null, "label": "session1-off", "qmm_path_lines": 503, "rep": 1, "wall_ms": 135.372235}
+R179-REP {"error": null, "label": "session1-off", "qmm_path_lines": 503, "rep": 2, "wall_ms": 148.76878}
+R179-REP {"error": null, "label": "session1-off", "qmm_path_lines": 503, "rep": 3, "wall_ms": 144.533028}
+R179-REP {"error": null, "label": "session1-off", "qmm_path_lines": 503, "rep": 4, "wall_ms": 145.485543}
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=977 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 977, dist 0)
+[qmm-path] DEQUANT-EMM M=977 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=977
+[gemm-decide] M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-pipe] FILL M=5120 N=978 K=3072 dt=14
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-pipe] FILL M=3072 N=978 K=3072 dt=14
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-pipe] FILL M=16384 N=978 K=3072 dt=14
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-pipe] FILL M=3072 N=978 K=8192 dt=14
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=5120 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=5120 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=5120 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=16384 K=3072 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=16384 K=3072 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=16384 N=978 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[qmm-path] PREFILL-SELECT M=978 N=3072 K=8192 bits=8 -> DEQUANT (nearest-M 978, dist 0)
+[qmm-path] DEQUANT-EMM M=978 N=3072 K=8192 x=other
+[qmm-path] DEQUANT inner: hipblaslt_avail=1 dtype=bf16 M=978
+[gemm-decide] M=3072 N=978 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R179-ARM-DONE label=session1-off rc=0 output_gate=PASS median_ms=145.485543
+W1222 12:28:47.915429 2570383 simple_timer.cpp:55] [rocprofv3] '<HOME>/.venvs/mlx-rocm-p13/bin/python /var/tmp/r179-scripts/r179_probe.py <HOME>/models/Phi-4-mini-instruct-q8full /var/tmp/r179-20261222-final/results/session1-off.json' ::     3.987277 sec
+W1222 12:28:47.916158 2570383 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000539 sec
+W1222 12:28:47.916172 2570383 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000616 sec
+[qmm-dcache-stats] hits=625 weak_drops=0 weak_drop_bytes=0 inserts=253 insert_bytes=12715032576 reinserts=0 lru_evictions=253 lru_evict_bytes=12715032576 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=8638169088 max_bytes_effective=3107979264 effective_cap=8589934592 resident_entries=0 resident_bytes=0 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=8583188968 active_cache_peak=15963780600

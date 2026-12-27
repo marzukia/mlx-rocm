@@ -1,0 +1,383 @@
+diff --git a/mlx/backend/rocm/flash_attention_wmma.hip b/mlx/backend/rocm/flash_attention_wmma.hip
+index e787bae..773f4ee 100644
+--- a/mlx/backend/rocm/flash_attention_wmma.hip
++++ b/mlx/backend/rocm/flash_attention_wmma.hip
+@@ -34,7 +34,6 @@ struct FAWmmaParams {
+   // LSE ptr is null. Contiguous layout: LSE_strides[0]=H*qL, [1]=qL, [2]=1.
+   int64_t LSE_strides[3];
+   int pmode; // 0 off, 3 = phase profiling (the dbg buffer is allocated by the host)
+-  int r159; // 1 selects the register-resident rescale and halved staging path
+   const float* dbg; // 4096 floats (the FA phase profiling, block 0 only)
+ };
+
+@@ -109,9 +108,8 @@ template <
+     bool do_causal,
+     int D,
+     int BLOCK_M = 64,
+-    int BLOCK_N = 64,
+-    int BLOCK_DW = 128>
+-__global__ void __launch_bounds__(128, 4)
++    int BLOCK_N = 64>
++__global__ void __launch_bounds__(256)
+     kernel_sdpa_flash_wmma(
+         const T* __restrict__ Q,
+         const T* __restrict__ K,
+@@ -127,15 +125,12 @@ __global__ void __launch_bounds__(128, 4)
+   // Stage Q/K/V one DW-wide head-dim slice at a time so the LDS footprint is
+   // capped at the D=128 layout for any head dim (D=256 needs two slices). This
+   // keeps the kernel within RDNA's 64 KB LDS budget while still using WMMA.
+-  constexpr int DW = (BLOCK_DW < D) ? BLOCK_DW : D;
++  constexpr int DW = (D < 128) ? D : 128;
+   constexpr int N_DCHUNKS = (D + DW - 1) / DW;
+-  constexpr bool RETILE_LAYOUT = (BLOCK_M == 32 && BLOCK_N == 32 && BLOCK_DW == 64);
+-  // Full-width WMMA fragments need padding columns. Keep the shipped path
+-  // unchanged and restore the proven pads only in the re-tiled template.
+-  constexpr int Q_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+-  constexpr int KV_PAD = RETILE_LAYOUT ? DW + 4 : DW;
+-  constexpr int S_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
+-  constexpr int P_PAD = RETILE_LAYOUT ? BLOCK_N + 4 : BLOCK_N;
++  constexpr int Q_PAD = DW;
++  constexpr int KV_PAD = DW;
++  constexpr int S_PAD = BLOCK_N;
++  constexpr int P_PAD = BLOCK_N;
+   constexpr int M_TILES = BLOCK_M / WT;
+   constexpr int N_TILES = BLOCK_N / WT;
+   constexpr int DW_TILES = DW / WT;
+@@ -162,6 +157,8 @@ __global__ void __launch_bounds__(128, 4)
+   const bool prof_write = (params.dbg != nullptr) && (params.pmode == 3);
+   const bool prof_print = prof_write && (blockIdx.x == 0) && (blockIdx.y == 0) && (blockIdx.z == 0);
+   uint64_t pstart = 0;
++  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
++  auto pend = [&](int ph) { if (prof_write) const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart); };
+
+   const int bid_b = blockIdx.z;
+   const int bid_h = blockIdx.x;
+@@ -178,11 +175,9 @@ __global__ void __launch_bounds__(128, 4)
+   // scratch buffer. The online-softmax state stays in per-lane registers.
+   extern __shared__ char smem[];
+   T* Q_sh = reinterpret_cast<T*>(smem);
+-  constexpr int Q_CHUNKS = RETILE_LAYOUT ? N_DCHUNKS : 1;
+-  T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
+-  constexpr int V_FLOATS = (BLOCK_N * KV_PAD * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
+-  constexpr int SCORE_FLOATS = BLOCK_M * S_PAD;
+-  constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
++  T* KV_sh = Q_sh + BLOCK_M * Q_PAD;
++  constexpr int V_FLOATS = (BLOCK_N * DW * (int)sizeof(T) + (int)sizeof(float) - 1) / (int)sizeof(float);
++  constexpr int STAGING_FLOATS = (BLOCK_M * BLOCK_N > V_FLOATS) ? BLOCK_M * BLOCK_N : V_FLOATS;
+   const size_t block_linear =
+       (static_cast<size_t>(blockIdx.z) * gridDim.x * gridDim.y) +
+       static_cast<size_t>(blockIdx.y) * gridDim.x + blockIdx.x;
+@@ -200,31 +195,11 @@ __global__ void __launch_bounds__(128, 4)
+   for (int d = 0; d < D_TILES; d++)
+     rocwmma::fill_fragment(o_acc[d], 0.0f);
+
+-  // R150 fallback: make the phase boundary depend on the accumulator registers.
+-  volatile float phase_sink = 0.0f;
+-  auto pbegin = [&]() { if (prof_write) pstart = clock64(); };
+-  auto pend = [&](int ph) {
+-    if (prof_write) {
+-      __threadfence();
+-      __builtin_amdgcn_sched_barrier(0x0008);
+-      __syncthreads();
+-      float sink = phase_sink;
+-      for (int d = 0; d < D_TILES; ++d)
+-        for (int e = 0; e < o_acc[d].num_elements; ++e)
+-          sink += o_acc[d].x[e];
+-      phase_sink = sink;
+-      __threadfence();
+-      const_cast<float*>(params.dbg)[128 + ph] += (float)(clock64() - pstart);
+-    }
+-  };
+-
+   // Each lane owns the state for its row within its wave. The owner is
+   // lane r_local for row r_local; other lanes receive it by shuffle.
+   float m_reg = -1e30f;
+   float l_reg = 0.0f;
+-  float scale_reg[WT];
+-  #pragma unroll
+-  for (int init_lane = 0; init_lane < WT; ++init_lane) scale_reg[init_lane] = 0.0f;
++  float scale_reg = 0.0f;
+
+   const T* Q_base = Q + bid_b * params.Q_strides[0]
+                       + bid_h * params.Q_strides[1]
+@@ -237,8 +212,8 @@ __global__ void __launch_bounds__(128, 4)
+     const int d0 = dc * DW;
+     const int dwid = min(DW, D - d0);
+     load_tile<T, Q_PAD>(
+-        Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+-        params.Q_strides[2], BLOCK_M, dwid, q_valid, tid, NTHREADS);
++        Q_sh, Q_base + d0, params.Q_strides[2], BLOCK_M, dwid, q_valid, tid,
++        NTHREADS);
+   }
+   // Class fix (the RCA 12-17 site audit): the Q_sh scalar write is read by the
+   // S-GEMM load_matrix_sync (a WMMA-unit read); the workgroup sync carries the
+@@ -296,8 +271,7 @@ __global__ void __launch_bounds__(128, 4)
+         for (int d = 0; d < DW_TILES; d++) {
+           frag_a q_frag;
+           rocwmma::load_matrix_sync(
+-              q_frag, Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0) +
+-                  wave * WT * Q_PAD + d * WT, Q_PAD);
++              q_frag, Q_sh + wave * WT * Q_PAD + d * WT, Q_PAD);
+
+           for (int n = 0; n < N_TILES; n++) {
+             frag_b_col k_frag;
+@@ -393,10 +367,8 @@ __global__ void __launch_bounds__(128, 4)
+       if (lane == r_local) {
+         m_reg = new_m;
+         l_reg = old_l * scale_old + local_sum;
++        scale_reg = scale_old;
+       }
+-      // R144: broadcast each row's scale to every lane and retain it for
+-      // that row's later rescale.
+-      scale_reg[r_local] = __shfl_sync(__activemask(), scale_old, r_local);
+     }
+     __threadfence();
+     rocwmma::synchronize_workgroup();
+@@ -408,27 +380,19 @@ __global__ void __launch_bounds__(128, 4)
+
+     // ---- Rescale O accumulators by scale_old (conditional + batched) ----
+     // Since the fragment layout is opaque, store→scale→reload via shared
+-    // memory. R142 keeps the requested batch and grows the re-tile launch
+-    // window so the complete two-wave staging fits after KV_sh. The
++    // memory. ATTN lever: the 2-wave batch (the 4-wave batch's 20.5KB footprint
++    // left no room for the V prefetch buffer; the 2-wave batch's 10.2KB fits
++    // the KV_sh region next to the V buffer (the Q_sh region)). The
+     // per-element scale is unchanged (bit-exact).
+-    if (do_rescale && params.r159) {
+-      // R159: scale each accumulator element in its register fragment. The
+-      // lane/element mapping is the banked R136 mapping; multiplication order
+-      // per element is unchanged and no O accumulator tile enters LDS.
+-      for (int d = 0; d < D_TILES; d++) {
+-        for (int e = 0; e < o_acc[d].num_elements; e++) {
+-          const int local_row = (lane < 16) ? e : 8 + e;
+-          o_acc[d].x[e] *= scale_reg[local_row];
+-        }
+-      }
+-    }
+-    if (do_rescale && !params.r159) {
++    if (do_rescale) {
+       constexpr int TILES_PER_BATCH = (D <= 64) ? 2 : 4;
+       constexpr int OT_PAD = WT + 4;
+       constexpr int TILE_F32 = WT * OT_PAD;
+       constexpr int WAVE_F32 = TILES_PER_BATCH * TILE_F32;
+-      // K is dead after the S GEMM; Q_sh stays hoisted across K blocks.
+-      // The host allocation reserves the larger of KV_sh and this staging.
++      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
++      // (K is dead after the S GEMM; the Q_sh region must stay the hoisted Q
++      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh
++      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).
+       float* o_tmp = reinterpret_cast<float*>(KV_sh);
+
+       for (int wp = 0; wp < 2; wp++) {
+@@ -447,7 +411,7 @@ __global__ void __launch_bounds__(128, 4)
+           // Scale rows (16 threads per wave, all tiles of the batch)
+           if (in_pair && lane < WT) {
+             int row = wave * WT + lane;
+-            float s = scale_reg[lane];
++            float s = scale_reg;
+             for (int t = 0; t < tn; t++)
+               for (int c = 0; c < WT; c++)
+                 o_tmp[(wave % 2) * WAVE_F32 + t * TILE_F32 + lane * OT_PAD + c] *= s;
+@@ -623,33 +587,14 @@ bool supports_sdpa_flash_wmma(
+ // The kernel stages Q/K/V one DW=min(D,128)-wide head-dim slice at a time, so
+ // the footprint is capped at the D=128 layout regardless of D. Callers compare
+ // this against the running device's LDS budget before selecting the kernel.
+-int sdpa_flash_wmma_smem(int D, int BM, int BN, int DW_MAX) {
+-  const int DW = (D < DW_MAX) ? D : DW_MAX;
++int sdpa_flash_wmma_smem(int D) {
++  constexpr int BM = 64, BN = 64;
++  const int DW = (D < 128) ? D : 128;
+   // Q and K/P are unpadded. Scores, V, and all online-softmax state are outside
+-  // LDS, so the D=128 workgroup requests exactly 32,768 B at the default tile.
++  // LDS, so the D=128 workgroup requests exactly 32,768 B.
+   return (BM + BN) * DW * (int)sizeof(uint16_t);
+ }
+
+-int sdpa_flash_wmma_smem(int D) { return sdpa_flash_wmma_smem(D, 64, 64, 128); }
+-
+-int sdpa_flash_wmma_smem_retile(int D, int BM, int BN, int DW_MAX) {
+-  const int DW = (D < DW_MAX) ? D : DW_MAX;
+-  const int N_DCHUNKS = (D + DW - 1) / DW;
+-  const int Q_PAD = DW + 4;
+-  const int KV_PAD = DW + 4;
+-  const int Q_REGION_BYTES =
+-      BM * Q_PAD * N_DCHUNKS * (int)sizeof(uint16_t);
+-  const int KV_REGION_BYTES = BN * KV_PAD * (int)sizeof(uint16_t);
+-  constexpr int WT = 16;
+-  const int REQUESTED_BATCH = (D <= 64) ? 2 : 4;
+-  const int STAGING_BYTES =
+-      2 * REQUESTED_BATCH * WT * (WT + 4) * (int)sizeof(float);
+-  // R142: retain the requested rescale batch and grow the on-chip window
+-  // instead of reducing the batch to fit the old KV-only allocation.
+-  return Q_REGION_BYTES +
+-         (KV_REGION_BYTES > STAGING_BYTES ? KV_REGION_BYTES : STAGING_BYTES);
+-}
+-
+ void sdpa_flash_wmma(
+     const array& q,
+     const array& k,
+@@ -687,52 +632,17 @@ void sdpa_flash_wmma(
+
+   constexpr int BM = 64, BN = 64;
+   constexpr int WT = 16;
+-  const char* retile_env = std::getenv("MLX_ROCM_RETILE_ATTENTION");
+-  const bool retile = retile_env && retile_env[0] == '1' && retile_env[1] == '\0';
+-  const char* r159_env = std::getenv("MLX_ROCM_R159");
+-  const bool r159 = !retile && r159_env && r159_env[0] == '1' && r159_env[1] == '\0';
+-  p.r159 = r159 ? 1 : 0;
+-  const int grid_bm = retile ? 32 : BM;
+-  const int grid_bn = retile ? 32 : BN;
+-  const int dw_max = retile ? 64 : (r159 ? 64 : 128);
+-  dim3 grid(H, (qL + grid_bm - 1) / grid_bm, B);
++  dim3 grid(H, (qL + BM - 1) / BM, B);
+   // One full hardware wavefront per 16-row M-tile: 64 lanes on CDNA (MFMA),
+   // 32 on RDNA (WMMA). rocWMMA maps the 16x16x16 fragment op onto the whole
+   // wavefront, so the launched block width must track the device warp size.
+-  dim3 block((grid_bm / WT) * d.warp_size());
++  dim3 block((BM / WT) * d.warp_size());
+
+   // Q and K/P use unpadded LDS tiles. The global scratch holds S and V only.
+-  int smem = retile ? sdpa_flash_wmma_smem_retile(D, grid_bm, grid_bn, dw_max)
+-                    : sdpa_flash_wmma_smem(D, BM, BN, dw_max);
+-  const int DW = D < dw_max ? D : dw_max;
+-  const int score_pad = retile ? grid_bn + 4 : grid_bn;
+-  const int kv_pad = retile ? DW + 4 : DW;
+-  const int rescale_tile_f32 = WT * (WT + 4);
+-  const int rescale_kv_sh_bytes = grid_bn * kv_pad * (int)sizeof(uint16_t);
+-  const int rescale_requested_batch = r159 ? 0 : ((D <= 64) ? 2 : 4);
+-  const int rescale_kv_only_max_batch = rescale_requested_batch ?
+-      rescale_kv_sh_bytes / (2 * rescale_tile_f32 * (int)sizeof(float)) : 0;
+-  const int rescale_staging_bytes = rescale_requested_batch ?
+-      2 * rescale_requested_batch * rescale_tile_f32 * (int)sizeof(float) : 0;
+-  const int rescale_rounds = rescale_requested_batch ?
+-      ((D + WT - 1) / WT + rescale_requested_batch - 1) / rescale_requested_batch : 0;
+-  static bool rescale_batch_printed[2][3] = {};
+-  const int rescale_arm = retile ? 1 : 0;
+-  const int rescale_dim_index = D <= 64 ? 0 : (D <= 128 ? 1 : 2);
+-  if (!rescale_batch_printed[rescale_arm][rescale_dim_index]) {
+-    const int rescale_q_pad = retile ? DW + 4 : DW;
+-    const int rescale_q_region_bytes = grid_bm * rescale_q_pad *
+-        ((D + DW - 1) / DW) * (int)sizeof(uint16_t);
+-    std::fprintf(stderr,
+-                 "[rescale-batch] retile=%d D=%d tile_floats=%d kv_sh_bytes=%d requested_batch=%d kv_only_max_batch=%d chosen_batch=%d staging_bytes=%d rounds=%d q_region_bytes=%d smem_bytes=%d\n",
+-                 retile ? 1 : 0, D, rescale_tile_f32, rescale_kv_sh_bytes,
+-                 rescale_requested_batch, rescale_kv_only_max_batch,
+-                 rescale_requested_batch, rescale_staging_bytes,
+-                 rescale_rounds, rescale_q_region_bytes, smem);
+-    rescale_batch_printed[rescale_arm][rescale_dim_index] = true;
+-  }
+-  const size_t score_floats = (size_t)grid_bm * score_pad;
+-  const size_t v_floats = ((size_t)grid_bn * kv_pad * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
++  int smem = sdpa_flash_wmma_smem(D);
++  const int DW = D < 128 ? D : 128;
++  const size_t score_floats = (size_t)BM * BN;
++  const size_t v_floats = ((size_t)BN * DW * sizeof(uint16_t) + sizeof(float) - 1) / sizeof(float);
+   const size_t staging_floats = score_floats > v_floats ? score_floats : v_floats;
+   const size_t workgroups = (size_t)grid.x * grid.y * grid.z;
+   const size_t scratch_floats = workgroups * staging_floats;
+@@ -741,7 +651,7 @@ void sdpa_flash_wmma(
+   enc.add_temporary(scratch);
+   static bool layout_printed = false;
+   if (!layout_printed) {
+-    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=%d\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes(), retile ? 1 : 0);
++    std::fprintf(stderr, "[wmma-layout] dynamic_smem=%d local_shared_bytes=%d per_workgroup_scratch_bytes=%zu global_scratch_bytes=%zu state_lds_bytes=0\n", smem, smem, staging_floats * sizeof(float), scratch.nbytes());
+     layout_printed = true;
+   }
+
+@@ -766,34 +676,10 @@ void sdpa_flash_wmma(
+     p.dbg = fa_dbg;
+   }
+
+-  auto print_occupancy = [&](const void* kernel, int block_size, uint32_t dynamic_smem) {
+-    int blocks = 0;
+-    hipError_t status = hipOccupancyMaxActiveBlocksPerMultiprocessor(
+-        &blocks, kernel, block_size, dynamic_smem);
+-    hipFuncAttributes attributes{};
+-    hipError_t attribute_status = hipFuncGetAttributes(&attributes, kernel);
+-    if (status == hipSuccess && attribute_status == hipSuccess) {
+-      std::fprintf(stderr,
+-                   "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=%u registers=%d shared_size_bytes=%zu\n",
+-                   blocks, dynamic_smem, attributes.numRegs,
+-                   attributes.sharedSizeBytes);
+-    } else if (status == hipSuccess) {
+-      std::fprintf(stderr,
+-                   "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=%u registers=unavailable attribute_error=%d\n",
+-                   blocks, dynamic_smem, static_cast<int>(attribute_status));
+-    } else {
+-      std::fprintf(stderr,
+-                   "[wmma-layout] blocks_per_CU=unavailable dynamic_smem=%u hip_error=%d attribute_error=%d\n",
+-                   dynamic_smem, static_cast<int>(status),
+-                   static_cast<int>(attribute_status));
+-    }
+-  };
+-
+   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+     using DT = decltype(type_tag);
+     constexpr bool C = decltype(causal_tag)::value;
+     constexpr int DD = decltype(dim_tag)::value;
+-    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+     enc.add_kernel_node_ex(
+         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
+         grid, block, static_cast<uint32_t>(smem),
+@@ -801,25 +687,7 @@ void sdpa_flash_wmma(
+         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+   };
+
+-  auto launch_retile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+-    using DT = decltype(type_tag);
+-    constexpr bool C = decltype(causal_tag)::value;
+-    constexpr int DD = decltype(dim_tag)::value;
+-    print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+-    enc.add_kernel_node_ex(
+-        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
+-        grid, block, static_cast<uint32_t>(smem),
+-        gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+-        gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+-  };
+-
+   auto dispatch_dim = [&](auto tt, auto ct) {
+-    if (retile) {
+-      if (D == 64)  launch_retile(tt, ct, std::integral_constant<int, 64>());
+-      else if (D == 128) launch_retile(tt, ct, std::integral_constant<int, 128>());
+-      else if (D == 256) launch_retile(tt, ct, std::integral_constant<int, 256>());
+-      return;
+-    }
+     if (D == 64)  launch(tt, ct, std::integral_constant<int, 64>());
+     else if (D == 128) launch(tt, ct, std::integral_constant<int, 128>());
+     else if (D == 256) launch(tt, ct, std::integral_constant<int, 256>());
+diff --git a/mlx/backend/rocm/quantized/qmm.hip b/mlx/backend/rocm/quantized/qmm.hip
+index cd6aafa..0569791 100644
+--- a/mlx/backend/rocm/quantized/qmm.hip
++++ b/mlx/backend/rocm/quantized/qmm.hip
+@@ -4177,15 +4177,8 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
+         return 1;
+       return -1;
+     }();
+-    // R153: opt in to the existing packed fused-unpack path without changing
+-    // the default prefill choice map. The candidate keeps packed weights and
+-    // dequantizes inside the multiply; the control remains the default path.
+-    static const bool fused_unpack_env = [] {
+-      const char* e = std::getenv("MLX_ROCM_QMM_FUSED_UNPACK");
+-      return e && e[0] == '1' && e[1] == '\0';
+-    }();
+     auto hw_early = detect_rocm_hw_info(d);
+-    const bool want_wmma = fused_unpack_env || (wmma_qmm_env == 1) ||
++    const bool want_wmma = (wmma_qmm_env == 1) ||
+         (wmma_qmm_env < 0 && !hw_early.is_low_cu_igpu);
+     if (want_wmma && transpose_ && mode_ == QuantizationMode::Affine &&
+         !wide_qmv_eligible &&
+@@ -4198,13 +4191,10 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
+         (bits_ == 4 || bits_ == 6 || bits_ == 8) && d.has_native_wmma() &&
+         // M >= 64 (prefill): the WMMA-vs-dequant choice is per-shape on this
+         // card (auto-selected by first-call benchmark, see the block above).
+-        (Mrun < 64 || fused_unpack_env ||
++        (Mrun < 64 ||
+          qmm_prefill_use_wmma(
+              Mrun, N, K, bits_, biases.has_value(),
+              xrun.dtype() == float16))) {
+-      if (fused_unpack_env && std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+-        std::fprintf(stderr, "[qmm-path] FUSED_UNPACK M=%d N=%d K=%d bits=%d\n",
+-                     Mrun, N, K, bits_);
+       if (std::getenv("MLX_ROCM_QMM_PATH_TRACE") != nullptr)
+         std::fprintf(stderr, "[qmm-path] WMMA M=%d N=%d K=%d bits=%d\n",
+                      Mrun, N, K, bits_);

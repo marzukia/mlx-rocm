@@ -1,0 +1,81 @@
+{
+  "cause_line": "CAUSE=UNNAMED",
+  "findings": [
+    {
+      "finding": "The base-to-head change removes the full-width w_dequant allocation and its temporary registration on a scratch-mode cache miss. It replaces them with a shared scratch buffer and tiled dequantization; it does not remove the first scratch allocation or the non-scratch fallback.",
+      "number": 1,
+      "quotes": [
+        "base mlx/backend/rocm/quantized/qmm.hip:4244-4245: if (!cache_hit) { w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc));",
+        "base mlx/backend/rocm/quantized/qmm.hip:4353-4354: if (!cache_hit) { enc.add_temporary(w_dequant); }",
+        "head mlx/backend/rocm/quantized/qmm.hip:4390-4398: packed_read_eligible is mode/bits/dtype conditioned and scratch_mode selects dequant_cache_use_scratch.",
+        "head mlx/backend/rocm/quantized/qmm.hip:4408: the non-scratch else branch still calls w_dequant.set_data(mlx::core::rocm::malloc_async(w_dequant.nbytes(), enc)).",
+        "head mlx/backend/rocm/quantized/qmm.hip:4522-4523: if (!cache_hit && !scratch_mode) { enc.add_temporary(w_dequant); }",
+        "head mlx/backend/rocm/quantized/qmm.hip:1093-1107: dequant_cache_scratch_prepare allocates only when !ready || scratch.nbytes() < bytes.",
+        "dequant_packed_kernel.hip:5-6: template <typename T, int BITS> __global__ void affine_dequantize_packed_kernel(",
+        "dequant_packed_kernel.hip:41: output[oindex + i] = static_cast<T>(scale * static_cast<float>(d) + bias);"
+      ],
+      "site": "PR #14 packed-read path"
+    },
+    {
+      "finding": "The qmm blob is identical at control head ff7bb258 and candidate head 17b7e495. The packed-read change is therefore shared by both measured wheels and cannot alone explain their asymmetry. The source difference between those heads is the attention kernel: the candidate hoists Q fragments before the K/V loop, while the control loads Q fragments inside that loop.",
+      "number": 2,
+      "quotes": [
+        "source/PROVENANCE.json: qmm_at_control_and_candidate=05697910d63bc814792fc9e361b5c9aaf6dd20c3.",
+        "candidate mlx/backend/rocm/flash_attention_wmma.hip:214-229: q_frag_hoisted is loaded before the K/V loop.",
+        "control mlx/backend/rocm/flash_attention_wmma.hip:271-274: frag_a q_frag and rocwmma::load_matrix_sync are inside the K/V loop."
+      ],
+      "site": "wheel-specific source difference"
+    },
+    {
+      "finding": "The unchanged prompt-build path allocates an output and, on a cache miss, a full dequantized weight buffer. Allocator buffers, dequant-cache entries, scratch storage and graph executables can survive across repetitions in one process.",
+      "number": 3,
+      "quotes": [
+        "mlx/backend/rocm/quantized/qmm.hip:4030: out.set_data(mlx::core::rocm::malloc_async(out.nbytes(), enc)).",
+        "mlx/backend/rocm/quantized/qmm.hip:4408: the cache-miss w_dequant allocation.",
+        "mlx/backend/rocm/quantized/qmm.hip:4522-4523: temporary registration for a non-scratch, non-hit result.",
+        "mlx/backend/rocm/allocator.cpp:489 and 532: RocmAllocator::malloc_async calls buffer_cache_.reuse_from_cache(size).",
+        "mlx/backend/rocm/allocator.cpp:794 and 833: RocmAllocator::free recycles the buffer into buffer_cache_.",
+        "mlx/backend/rocm/quantized/qmm.hip:1073-1077: the process-lifetime dequant_cache_map.",
+        "mlx/backend/rocm/quantized/qmm.hip:4368-4374: a live cache hit reuses it->second.weight and sets cache_hit=true.",
+        "mlx/backend/rocm/quantized/qmm.hip:1085-1107: static scratch and ready state survive until a larger allocation is needed.",
+        "mlx/backend/rocm/device.cpp:972-995: exec_pool_ reuse is conditioned on graph topology and prefill replay state.",
+        "mlx/backend/rocm/device.cpp:1101-1109: prefill_key_ is locked after a repeated topology key."
+      ],
+      "site": "unchanged-build per-repetition allocation and surviving state"
+    },
+    {
+      "finding": "Cache-residency and shape predicates exist, but no explicit repetition-count predicate was found in the paths read. The tracked steady arms do not show cache growth: hits, inserts, evictions, resident_entries, cache_peak and effective_cap have zero slope. peak_after_bytes ramps, but the probe defines it as mx.get_peak_memory(), a high-water measurement rather than current cache occupancy.",
+      "number": 4,
+      "quotes": [
+        "mlx/backend/rocm/quantized/qmm.hip:1000-1009: dequant_cache_cap_grow uses insert_bytes, bytes and the growth bound.",
+        "mlx/backend/rocm/quantized/qmm.hip:1109-1117: dequant_cache_scratch_needed uses the growth bound and cached bytes.",
+        "mlx/backend/rocm/quantized/qmm.hip:4390-4394: packed_read_eligible and scratch_mode predicates.",
+        "mlx/backend/rocm/quantized/qmm.hip:4451-4463: LRU eviction predicates use cache size, cache cap and byte cap.",
+        "mlx/backend/rocm/device.cpp:978-995: prefill replay uses MLX_GRAPH_PREFILL_REPLAY and topology keys, not a repetition counter.",
+        "scripts/r115_probe.py:460 in the tracked R253 bank: peak_after_bytes is mx.get_peak_memory().",
+        "step1.json: closure max abs is below 0.14 ms for every steady arm; cache counters are flat while prompt_build and wall ramp."
+      ],
+      "site": "predicates and data witness"
+    }
+  ],
+  "paths_read": [
+    "source/base-qmm.hip",
+    "source/qmm.hip",
+    "source/dequant_packed_kernel.hip",
+    "source/control-flash_attention_wmma.hip",
+    "source/candidate-flash_attention_wmma.hip",
+    "source/rocm-allocator.cpp",
+    "source/rocm-device.cpp",
+    "source/rocm-device.h",
+    "source/scaled_dot_product_attention.cpp",
+    "source/PROVENANCE.json"
+  ],
+  "source_provenance": "source/PROVENANCE.json",
+  "status": "COMPLETE",
+  "step": 2,
+  "still_unnamed_after_this_round": [
+    "The session-level state that moves the unchanged build while leaving the candidate readings close.",
+    "The candidate wheel own between-process spread, which RULING-4370 reserves for R255.",
+    "A causal assignment between the attention-kernel difference and the packed-read scratch path."
+  ]
+}

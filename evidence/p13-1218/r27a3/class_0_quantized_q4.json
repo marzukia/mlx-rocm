@@ -1,0 +1,180 @@
+{
+  "class_index": 0,
+  "smoke_position": 0,
+  "mode": "timed",
+  "arm": "quantized_q4",
+  "shape": {
+    "M": 3072,
+    "N": 977,
+    "K": 3072,
+    "dt": 14,
+    "dtype": "bfloat16",
+    "batch": 1,
+    "path": "pipe",
+    "algo": "54c20100000000000000000000000000",
+    "launches_per_rep": 31,
+    "launches_per_layer": 0.96875,
+    "replay_A_shape": [
+      977,
+      3072
+    ],
+    "replay_B_shape": [
+      3072,
+      3072
+    ],
+    "replay_output_shape": [
+      977,
+      3072
+    ]
+  },
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "weight_name": "model.layers.0.self_attn.o_proj",
+  "weight_source": "loaded q8full model dequantized to bf16",
+  "target_quantization": "affine 4-bit group_size=64",
+  "allocation_bytes": {
+    "input_bytes": 6002688,
+    "dense_weight_bytes": 18874368,
+    "output_bytes": 6002688,
+    "packed_source_bytes_estimate": 9437184,
+    "scales_bytes_estimate": 294912,
+    "biases_bytes_estimate": 294912,
+    "quantized_weight_bytes_estimate": 4718592,
+    "quantized_scales_bytes_estimate": 294912,
+    "quantized_biases_bytes_estimate": 294912,
+    "total_bytes": 46215168
+  },
+  "weight_file_bytes": 4076012395,
+  "memory_after_load": {
+    "active_bytes": 4076150792,
+    "peak_bytes": 4076151864,
+    "cache_bytes": 6248
+  },
+  "memory_after_alloc": {
+    "active_bytes": 4087472136,
+    "peak_bytes": 4106346504,
+    "cache_bytes": 18880616
+  },
+  "pin_env": "0",
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "wall_ms": 425.6722510326654,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4320665672,
+      "live_after_free_bytes": 4093485064,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 585275992
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "wall_ms": 10.326588060706854,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4273872904,
+      "live_after_free_bytes": 4093485064,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 585275992
+    },
+    {
+      "rep": 2,
+      "cold": false,
+      "wall_ms": 10.24070498533547,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4460650744,
+      "live_after_free_bytes": 4345569384,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 342628856
+    },
+    {
+      "rep": 3,
+      "cold": false,
+      "wall_ms": 9.082492906600237,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4619510216,
+      "live_after_free_bytes": 4572717448,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 106043608
+    },
+    {
+      "rep": 4,
+      "cold": false,
+      "wall_ms": 9.077512891963124,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4619510216,
+      "live_after_free_bytes": 4572717448,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 106043608
+    },
+    {
+      "rep": 5,
+      "cold": false,
+      "wall_ms": 9.080189047381282,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4594606504,
+      "live_after_free_bytes": 4547813736,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 130947304
+    },
+    {
+      "rep": 6,
+      "cold": false,
+      "wall_ms": 9.062184020876884,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4597621160,
+      "live_after_free_bytes": 4547813752,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 130947304
+    },
+    {
+      "rep": 7,
+      "cold": false,
+      "wall_ms": 9.07740299589932,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4622524888,
+      "live_after_free_bytes": 4597621160,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 81139896
+    },
+    {
+      "rep": 8,
+      "cold": false,
+      "wall_ms": 9.117238922044635,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4610073032,
+      "live_after_free_bytes": 4572717464,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 106043592
+    },
+    {
+      "rep": 9,
+      "cold": false,
+      "wall_ms": 9.114422835409641,
+      "matmul_launches": 31,
+      "live_with_outputs_bytes": 4597621160,
+      "live_after_free_bytes": 4547813752,
+      "peak_after_free_bytes": 4659880440,
+      "cache_after_free_bytes": 130947304
+    }
+  ],
+  "steady": {
+    "n": 9,
+    "median_ms": 9.082492906600237,
+    "spread_ms": 1.2644040398299694,
+    "walls_ms": [
+      10.326588060706854,
+      10.24070498533547,
+      9.082492906600237,
+      9.077512891963124,
+      9.080189047381282,
+      9.062184020876884,
+      9.07740299589932,
+      9.117238922044635,
+      9.114422835409641
+    ]
+  },
+  "valid": true
+}

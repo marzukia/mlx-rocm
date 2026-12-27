@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "problems": [],
+  "r35b": {
+    "status": "PASS",
+    "arm": "420",
+    "rc": 0,
+    "prompt_n": 420,
+    "requested_n": 420,
+    "wall_ms": 51.52,
+    "tok_s": 8152.173913043478,
+    "process_wall_ms": 1566.5051338728517,
+    "prompt_sha256": "ce84be829f7fd55c1a59bcc53cb2fade712a13dd6e3730922197aa746a2f088f",
+    "gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "llama_cli_md5": "ed1c14f381a2fc1a46ed058ded5f1854",
+    "counters": "not_applicable_reference",
+    "logits_sha256": "not_applicable_reference",
+    "path_label": "REFERENCE",
+    "timing_matches": [
+      [
+        "51.52",
+        "420"
+      ]
+    ]
+  },
+  "cold": {
+    "arm": "978-cold",
+    "N": 978,
+    "mode": "cold",
+    "prompt_n": 978,
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "wall_ms": 852.557382,
+    "hits": 0,
+    "inserts": 125,
+    "evictions": 0,
+    "decide_lines": 125,
+    "path_counts": {
+      "pin_first": 4,
+      "pipe": 121
+    },
+    "path_label": "PATH_COLD",
+    "active_before_bytes": 4076150792,
+    "active_after_bytes": 13073336096,
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "token_count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "last_pos_logits_setting": "absent",
+    "error": null
+  },
+  "warm": {
+    "arm": "978-warm",
+    "N": 978,
+    "mode": "warm",
+    "prompt_n": 978,
+    "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "wall_ms": 247.350792,
+    "hits": 125,
+    "inserts": 0,
+    "evictions": 0,
+    "decide_lines": 125,
+    "path_counts": {
+      "pipe": 125
+    },
+    "path_label": "PATH_WARM",
+    "active_before_bytes": 12834306680,
+    "active_after_bytes": 13073336096,
+    "generated_token_ids": [
+      976,
+      88835,
+      540,
+      52186,
+      382,
+      261,
+      9800,
+      3675
+    ],
+    "token_count": 8,
+    "stream_sha": "adc48af7fc0a03dc",
+    "logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "last_logits_shape": [
+      1,
+      200064
+    ],
+    "last_pos_logits_setting": "absent",
+    "error": null
+  },
+  "comparison": {
+    "token_stream_match": true,
+    "logits_checksum_match": true,
+    "cold_stream_sha": "adc48af7fc0a03dc",
+    "warm_stream_sha": "adc48af7fc0a03dc",
+    "cold_logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1",
+    "warm_logits_sha256": "b4255eeb1a73bb51e499e4773a2228395a4c3297efb5d0ff417eccafd99614e1"
+  },
+  "read": "FAST_PATH_SAME_ARITHMETIC_STRUCTURAL_FIX_CANDIDATE"
+}

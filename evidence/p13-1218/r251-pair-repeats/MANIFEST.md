@@ -1,0 +1,52 @@
+# Evidence manifest
+
+PAYLOAD_FILES=47
+META_EXCLUDED=['FILE-COUNT.txt', 'MANIFEST.md', 'MD5SUMS', 'line-wrap.json', 'path-scan.json', 'reference-commit.json', 'scrub-manifest.json', 'verification.env']
+
+- BRIEF-R251.md
+- RESULT.md
+- RULING-4367.md
+- TERMINAL.md
+- attempt1/G1.json
+- attempt1/G1.log
+- attempt1/G1/phi4-mini-unprofiled.json
+- attempt1/G2.json
+- attempt1/G2.log
+- attempt1/G2/phi4-mini-unprofiled.json
+- attempt1/G3.json
+- attempt1/G3.log
+- attempt1/G3/phi4-mini-unprofiled.json
+- attempt1/H1.json
+- attempt1/H1.log
+- attempt1/H1/phi4-mini-unprofiled.json
+- attempt1/H2.json
+- attempt1/H2.log
+- attempt1/H2/phi4-mini-unprofiled.json
+- attempt1/H3.json
+- attempt1/H3.log
+- attempt1/H3/phi4-mini-unprofiled.json
+- attempt1/P1-server.log
+- attempt1/P1.json
+- attempt1/P4-server.log
+- attempt1/P4.json
+- attempt1/analysis.json
+- attempt1/driver-output.log
+- attempt1/dry-run.json
+- attempt1/opening.log
+- attempt1/run-plan.json
+- attempt1/session.log
+- banked-board.json
+- decision-audit.json
+- dry-run-only/attempt1/analysis.json
+- dry-run-only/attempt1/driver-output.log
+- dry-run-only/attempt1/dry-run.json
+- dry-run-only/attempt1/opening.log
+- dry-run-only/attempt1/session.log
+- scripts/answer_check.py
+- scripts/prompt_override_runner.py
+- scripts/r115_probe.py
+- scripts/r242_driver.py
+- scripts/r242_prompt_ids.py
+- scripts/r251_driver.py
+- scripts/r251_terminal.py
+- scripts/r40e_scrub.py

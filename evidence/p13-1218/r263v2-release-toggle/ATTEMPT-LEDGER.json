@@ -1,0 +1,14 @@
+{
+  "protocol": "R263v3 under RULING-4388",
+  "record_tip_inspected": "2840d926b8d4880907e12750ef623a63de4d8875",
+  "cloudy_commit": "c35ce46f93421e9a1cf3f4300bfb8ac863226d06",
+  "outcome": "SCREENING_ONLY",
+  "attempts": [
+    {"directory": "s1", "start_iso": "2026-12-23T18:07:37Z", "done_iso": "2026-12-23T18:09:24Z", "status": "VOID_AS_EXECUTED", "active_card_elapsed_s": 17.722708901856095, "wall_elapsed_s": 107.72300929296762, "processes": {"R263V2-ON-1": {"rc": 1, "error": "R255_IDENTITY_OR_CLOSURE_GATE", "failing_line": "r263v2_probe.py:526 NameError: name 'release_count' is not defined"}, "R263V2-OFF-1": {"rc": 1, "error": "R255_IDENTITY_OR_CLOSURE_GATE", "failing_line": "r263v2_probe.py:526 NameError: name 'release_count' is not defined"}}, "steady_outliers": null, "cold_outliers": null},
+    {"directory": "s1-attempt2", "start_iso": "2026-12-23T18:10:17Z", "done_iso": "2026-12-23T18:12:20Z", "status": "COMPLETE", "active_card_elapsed_s": 33.384749844903126, "wall_elapsed_s": 123.38502072403207, "processes": {"R263V2-ON-1": {"rc": 0, "steady_outliers": 0, "cold_outliers": 1, "release_call_counts": []}, "R263V2-OFF-1": {"rc": 0, "steady_outliers": 0, "cold_outliers": 1, "release_call_counts": []}}},
+    {"directory": "s2-attempt2", "start_iso": "2026-12-23T18:13:11Z", "done_iso": null, "status": "INCOMPLETE", "active_card_elapsed_s": null, "processes": {"R263V2-OFF-2": {"rc": 0, "phase_elapsed_s": 13.7126557698939, "steady_outliers": 0, "cold_outliers": 1, "release_call_count_values": [1], "release_evidence_records": 61}, "R263V2-ON-2": {"rc": "UNAVAILABLE", "result": "ABSENT"}}},
+    {"directory": "s2-attempt3", "start_iso": "2026-12-23T18:21:08Z", "done_iso": null, "status": "INCOMPLETE_RESUME", "active_card_elapsed_s": null, "resume_from": "s2-attempt2", "processes": {"R263V2-OFF-2": {"rc": 0, "resumed": true, "steady_outliers": 0, "cold_outliers": 1}, "R263V2-ON-2": {"rc": "UNAVAILABLE", "result": "ABSENT"}}}
+  ],
+  "gates": {"V1": "FAIL", "V2": "FAIL", "V3": "NOT_FULLY_EVALUABLE", "V4": "NOT_EVALUATED", "V5": "NOT_EVALUATED"},
+  "screening": {"round1_on_minus_off_ms": 11.354158053220047, "round1_difference_se_ms": 0.24253889578390095, "round1_three_se_ms": 0.7276166873517028, "off_same_state_difference_ms": 0.07258773576923261, "off_same_state_se_ms": 0.13301212428494422, "off_same_state_three_se_ms": 0.3990363728548326}
+}

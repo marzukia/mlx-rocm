@@ -1,0 +1,162 @@
+{
+  "source": "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv",
+  "source_md5": "816d99e1ef31b6eea3b0dc6a37445cdb",
+  "duration_units": "milliseconds computed from End_Timestamp minus Start_Timestamp nanoseconds",
+  "definitions": {
+    "blocks_per_launch": "Grid_Size_X * Grid_Size_Y * Grid_Size_Z",
+    "work_per_block_threads": "Workgroup_Size_X * Workgroup_Size_Y * Workgroup_Size_Z",
+    "threads_per_launch": "blocks_per_launch * work_per_block_threads"
+  },
+  "families": {
+    "attention": {
+      "all": {
+        "launches": 310,
+        "total_ms": 388.119379,
+        "min_ms": 1.165726,
+        "p25_ms": 1.201695,
+        "median_ms": 1.217765,
+        "mean_ms": 1.2519979967741934,
+        "p75_ms": 1.23131525,
+        "p90_ms": 1.2577331,
+        "p95_ms": 1.326554,
+        "max_ms": 9.516442
+      },
+      "geometries": [
+        {
+          "Grid_Size_X": 3072,
+          "Grid_Size_Y": 16,
+          "Grid_Size_Z": 1,
+          "Workgroup_Size_X": 128,
+          "Workgroup_Size_Y": 1,
+          "Workgroup_Size_Z": 1,
+          "LDS_Block_Size": 0,
+          "Scratch_Size": 288,
+          "VGPR_Count": 160,
+          "Accum_VGPR_Count": 0,
+          "blocks_per_launch": 49152,
+          "work_per_block_threads": 128,
+          "threads_per_launch": 6291456,
+          "duration": {
+            "launches": 310,
+            "total_ms": 388.119379,
+            "min_ms": 1.165726,
+            "p25_ms": 1.201695,
+            "median_ms": 1.217765,
+            "mean_ms": 1.2519979967741934,
+            "p75_ms": 1.23131525,
+            "p90_ms": 1.2577331,
+            "p95_ms": 1.326554,
+            "max_ms": 9.516442
+          }
+        }
+      ]
+    },
+    "dense_cijk": {
+      "all": {
+        "launches": 1250,
+        "total_ms": 678.408608,
+        "min_ms": 0.17244,
+        "p25_ms": 0.270291,
+        "median_ms": 0.33316100000000004,
+        "mean_ms": 0.5427268864,
+        "p75_ms": 0.72949325,
+        "p90_ms": 0.9936841,
+        "p95_ms": 1.00775455,
+        "max_ms": 5.836075
+      },
+      "geometries": [
+        {
+          "Grid_Size_X": 163840,
+          "Grid_Size_Y": 1,
+          "Grid_Size_Z": 1,
+          "Workgroup_Size_X": 128,
+          "Workgroup_Size_Y": 1,
+          "Workgroup_Size_Z": 1,
+          "LDS_Block_Size": 25600,
+          "Scratch_Size": 0,
+          "VGPR_Count": 256,
+          "Accum_VGPR_Count": 0,
+          "blocks_per_launch": 163840,
+          "work_per_block_threads": 128,
+          "threads_per_launch": 20971520,
+          "duration": {
+            "launches": 320,
+            "total_ms": 100.426294,
+            "min_ms": 0.264921,
+            "p25_ms": 0.30675199999999997,
+            "median_ms": 0.315601,
+            "mean_ms": 0.31383216875,
+            "p75_ms": 0.320821,
+            "p90_ms": 0.3236011,
+            "p95_ms": 0.325443,
+            "max_ms": 0.340922
+          }
+        },
+        {
+          "Grid_Size_X": 524288,
+          "Grid_Size_Y": 1,
+          "Grid_Size_Z": 1,
+          "Workgroup_Size_X": 128,
+          "Workgroup_Size_Y": 1,
+          "Workgroup_Size_Z": 1,
+          "LDS_Block_Size": 25600,
+          "Scratch_Size": 0,
+          "VGPR_Count": 256,
+          "Accum_VGPR_Count": 0,
+          "blocks_per_launch": 524288,
+          "work_per_block_threads": 128,
+          "threads_per_launch": 67108864,
+          "duration": {
+            "launches": 310,
+            "total_ms": 305.08813,
+            "min_ms": 0.731763,
+            "p25_ms": 0.946674,
+            "median_ms": 0.983724,
+            "mean_ms": 0.9841552580645161,
+            "p75_ms": 1.0045639999999998,
+            "p90_ms": 1.0169689,
+            "p95_ms": 1.02134845,
+            "max_ms": 5.836075
+          }
+        },
+        {
+          "Grid_Size_X": 98304,
+          "Grid_Size_Y": 1,
+          "Grid_Size_Z": 1,
+          "Workgroup_Size_X": 128,
+          "Workgroup_Size_Y": 1,
+          "Workgroup_Size_Z": 1,
+          "LDS_Block_Size": 25600,
+          "Scratch_Size": 0,
+          "VGPR_Count": 256,
+          "Accum_VGPR_Count": 0,
+          "blocks_per_launch": 98304,
+          "work_per_block_threads": 128,
+          "threads_per_launch": 12582912,
+          "duration": {
+            "launches": 620,
+            "total_ms": 272.894184,
+            "min_ms": 0.17244,
+            "p25_ms": 0.20088075,
+            "median_ms": 0.42852199999999996,
+            "mean_ms": 0.44015190967741935,
+            "p75_ms": 0.662293,
+            "p90_ms": 0.677135,
+            "p95_ms": 0.6851209999999999,
+            "max_ms": 5.669505
+          }
+        }
+      ]
+    }
+  },
+  "prediction": {
+    "candidate": "double attention Grid_Size_X from 3072 to 6144 while keeping Grid_Size_Y=16 and the 128-thread workgroup",
+    "current_blocks_per_launch": 49152,
+    "target_blocks_per_launch": 98304,
+    "predicted_attention_launch_total_ms_per_step": 194.0596895,
+    "predicted_saving_ms_per_step": 194.0596895,
+    "predicted_attention_median_launch_ms": 0.6088825,
+    "basis": "linear block-count scaling of the 310 traced attention launches; this is a hypothesis, not a proven mechanism",
+    "falsification": "the block-count prediction is falsified if the next candidate attention launch total differs from the prediction by more than 10 percent"
+  }
+}

@@ -1,0 +1,508 @@
+[
+  {
+    "arm": 420,
+    "arm_prompt_sha256": "5ac4b1b2f7a79fb4a321ae4818d56e729b7ff47c9c9a171f715e14a5d6904ac3",
+    "banked": {
+      "cold": {
+        "md5": "fc8cda7af0fa0886a97845b5701a1cfc",
+        "metrics_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.8521173224568138,
+          "max_abs": 0.563380903217876,
+          "mean_abs": 0.05660729498283299,
+          "within_1e-2_max_abs": false,
+          "within_1e-2_mean_abs": false
+        },
+        "path": "<HOME>/tmp-r29/r41b-quant-cold/raw/logits_arm420.npy"
+      },
+      "routed": {
+        "md5": "7eff809f8295f18e0dcbeac511afa2be",
+        "metrics_vs_f64": {
+          "fraction_abs_gt_1e-2": 0.9126379558541267,
+          "max_abs": 0.5803753795362354,
+          "mean_abs": 0.06546096856297538,
+          "within_1e-2_max_abs": false,
+          "within_1e-2_mean_abs": false
+        },
+        "path": "<HOME>/tmp-r29/r41b-quant-routed/raw/logits_arm420.npy"
+      }
+    },
+    "capture": {
+      "calls": 3,
+      "records": [
+        {
+          "cache_offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_shape": [
+            1,
+            419
+          ]
+        },
+        {
+          "cache_offsets": [
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419,
+            419
+          ],
+          "input_shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "cache_offsets": [
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420,
+            420
+          ],
+          "input_shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "selected_cache_offsets": [
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419,
+        419
+      ],
+      "selected_input_shape": [
+        1,
+        1
+      ]
+    },
+    "cpu_logits_vs_f64": {
+      "fraction_abs_gt_1e-2": 0.0,
+      "max_abs": 2.8190828516017064e-05,
+      "mean_abs": 1.6825059084270683e-06,
+      "within_1e-2_max_abs": true,
+      "within_1e-2_mean_abs": true
+    },
+    "device": "Device(cpu, 0)",
+    "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "generated_tokens": [
+      382
+    ],
+    "missing_artifacts": [],
+    "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+    "python_call_summary": {
+      "call_examples": [
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.dequantize",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.bfloat16"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.dequantize",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.matmul",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.matmul",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        }
+      ],
+      "default_device": "Device(cpu, 0)",
+      "dequantize_devices": [
+        "(1, 0)"
+      ],
+      "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+      "engine_qmm_python_dequantize_call_count": 0,
+      "matmul_devices": [
+        "(1, 0)"
+      ],
+      "python_dequantize_call_count": 413,
+      "python_matmul_call_count": 604,
+      "scope": "after R.load_engine through generation and f64 reference"
+    },
+    "read": "F64_RECONSTRUCTION_NOT_SAME_JOB",
+    "reference": {
+      "chunk_size": 8192,
+      "dtype": "float64",
+      "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+      "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+      "vocab_shape": [
+        200064
+      ]
+    },
+    "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+    "status": "COMPLETE",
+    "target_cache_offset": 419,
+    "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+  },
+  {
+    "arm": 978,
+    "arm_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "banked": {},
+    "capture": {
+      "calls": 3,
+      "records": [
+        {
+          "cache_offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "input_shape": [
+            1,
+            977
+          ]
+        },
+        {
+          "cache_offsets": [
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977,
+            977
+          ],
+          "input_shape": [
+            1,
+            1
+          ]
+        },
+        {
+          "cache_offsets": [
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978,
+            978
+          ],
+          "input_shape": [
+            1,
+            1
+          ]
+        }
+      ],
+      "selected_cache_offsets": [
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977,
+        977
+      ],
+      "selected_input_shape": [
+        1,
+        1
+      ]
+    },
+    "cpu_logits_vs_f64": {
+      "fraction_abs_gt_1e-2": 0.0,
+      "max_abs": 1.8220634132148916e-05,
+      "mean_abs": 1.6835882252598786e-06,
+      "within_1e-2_max_abs": true,
+      "within_1e-2_mean_abs": true
+    },
+    "device": "Device(cpu, 0)",
+    "full_prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "generated_tokens": [
+      976
+    ],
+    "missing_artifacts": [
+      "<HOME>/tmp-r29/r41a1-control/raw/logits_arm978.npy",
+      "<HOME>/tmp-r29/r41b-control-978/raw/logits_arm978.npy"
+    ],
+    "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+    "python_call_summary": {
+      "call_examples": [
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.dequantize",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.bfloat16"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.dequantize",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.matmul",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        },
+        {
+          "default_device": "Device(cpu, 0)",
+          "input_device": "(1, 0)",
+          "op": "mx.matmul",
+          "output_device": "(1, 0)",
+          "output_dtype": "mlx.core.float32"
+        }
+      ],
+      "default_device": "Device(cpu, 0)",
+      "dequantize_devices": [
+        "(1, 0)"
+      ],
+      "engine_qmm_note": "The ROCm QMM path uses C++ affine_dequantize; these are Python adapter/reference calls.",
+      "engine_qmm_python_dequantize_call_count": 0,
+      "matmul_devices": [
+        "(1, 0)"
+      ],
+      "python_dequantize_call_count": 413,
+      "python_matmul_call_count": 604,
+      "scope": "after R.load_engine through generation and f64 reference"
+    },
+    "read": "MISSING_BANKED_LOGITS",
+    "reference": {
+      "chunk_size": 8192,
+      "dtype": "float64",
+      "hidden_dtype": "float32 CPU forward; cast to float64 for projection",
+      "op": "mx.dequantize(dtype=mx.float64) + chunked mx.matmul(float64,float64)",
+      "vocab_shape": [
+        200064
+      ]
+    },
+    "repo_head": "31b6741fec369e0e740138a47d4689c8bc979e2e",
+    "status": "COMPLETE_WITH_MISSING_BANKED_ARTIFACTS",
+    "target_cache_offset": 977,
+    "wheel_so_md5": "948ec28b6eb0874422b52f65b7909d60"
+  }
+]

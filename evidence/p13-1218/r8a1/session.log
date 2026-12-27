@@ -1,0 +1,29 @@
+R8-START 19:32:11 attempt=1
+R8-TOOL-MD5 6902151cfc47c5bee9e22956cbe1a660
+R8-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R8-ARM phi4_r8a1 rc=0
+[cap] captured 583 nodes
+[cap] node types: kernel=583 memcpy=0 memset=0 event=0 other=0
+B-0-START round 8 the whole-step cadence, steps=30 ts=19:32:13.703
+B-3-PREFILL-DONE first_token=976 kv_len=978 ts=19:32:14.536
+B-ARM1-START the real step (the base), 30 steps ts=19:32:14.536
+B-ARM1-WHOLE-STEP-CADENCE med=13.4779 ms/step n=29 (the start-of-step-N to start-of-step-N+1) ts=19:32:14.986
+B-ARM1-TOTAL wall=449.81 ms total_per_step=14.9936 ms n=30 ts=19:32:14.986
+B-ARM1-SUB-REGIONS build_med=0.6101 eval_med=12.8182 argmax_med=0.0485 ms/step (the sum vs the whole-step) ts=19:32:14.986
+B-ARM1-GATE subregion_total=449.76 whole_step_total=449.81 dev=0.0% (the 10% gate: within = the accounting holds) ts=19:32:14.986
+B-ARM1-KV-LEN first=979 last=1008 (growing) ts=19:32:14.986
+B-ARM1-STREAM-SHA 45cdce848a184971 ts=19:32:14.986
+B-ARM1-STREAM-HEAD 88835 540 52186 382 261 9800 3675 328 2413 13 192945 57604 540 1043 2093 267 ts=19:32:14.986
+B-ARM2-START the replay (the both: the arena + the capture + the (d)+(e) fixes), 30 steps ts=19:32:14.986
+B-ARM2-ARENA floor=0 high_water=0 ts=19:32:14.986
+B-ARM2-CAPTURE-BEGIN ok=True ts=19:32:14.993
+B-ARM2-END-RECORD ok=True ts=19:32:14.995
+B-ARM2-WHOLE-STEP-CADENCE med=12.2479 ms/step n=28 (the replay steps, the record i=0 excluded) ts=19:32:15.362
+B-ARM2-TOTAL wall=376.10 ms total_per_step=12.5366 ms n=30 (the whole arm, the record included) ts=19:32:15.362
+B-ARM2-SUB-REGIONS replay_med=0.0691 argmax_med=12.1786 ms/step (the sum vs the whole-step) ts=19:32:15.362
+B-ARM2-GATE subregion_total=376.08 whole_step_total=376.10 dev=0.0% (the 10% gate: within = the accounting holds) ts=19:32:15.362
+B-ARM2-KV-LEN first=1009 last=1009 (frozen) ts=19:32:15.362
+B-ARM2-STREAM-SHA 22d8f47f65884764 ts=19:32:15.362
+B-ARM2-STREAM-HEAD 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 88835 ts=19:32:15.362
+B-8-DONE  ts=19:32:15.362
+R8-DONE 19:32:15

@@ -1,0 +1,174 @@
+{
+  "status": "FIT",
+  "arms": {
+    "32": {
+      "median_ms": 154.4127450324595,
+      "steady_median_ms": 151.24222950544208,
+      "spread_ms": 616.7764971032739,
+      "walls_ms": [
+        764.2116870265454,
+        157.29764685966074,
+        148.07171397842467,
+        147.43518992327154,
+        154.4127450324595
+      ],
+      "steady_walls_ms": [
+        157.29764685966074,
+        148.07171397842467,
+        147.43518992327154,
+        154.4127450324595
+      ],
+      "readback_layer_count": 32,
+      "loaded_config_layer_count": 32,
+      "parameter_count": 1079024640,
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "churned": false,
+      "stream_stable": true,
+      "gate_match": true,
+      "valid": true
+    },
+    "16": {
+      "median_ms": 78.54194100946188,
+      "steady_median_ms": 78.27948348131031,
+      "spread_ms": 707.8118028584868,
+      "walls_ms": [
+        785.5403639841825,
+        78.01702595315874,
+        77.7285611256957,
+        78.54194100946188,
+        79.86484305001795
+      ],
+      "steady_walls_ms": [
+        78.01702595315874,
+        77.7285611256957,
+        78.54194100946188,
+        79.86484305001795
+      ],
+      "readback_layer_count": 16,
+      "loaded_config_layer_count": 16,
+      "parameter_count": 625941504,
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "churned": false,
+      "stream_stable": true,
+      "gate_match": null,
+      "valid": true
+    },
+    "8": {
+      "median_ms": 42.143842205405235,
+      "steady_median_ms": 42.07072965800762,
+      "spread_ms": 746.3801389094442,
+      "walls_ms": [
+        788.3607218973339,
+        42.143842205405235,
+        43.189160991460085,
+        41.99761711061001,
+        41.98058298788965
+      ],
+      "steady_walls_ms": [
+        42.143842205405235,
+        43.189160991460085,
+        41.99761711061001,
+        41.98058298788965
+      ],
+      "readback_layer_count": 8,
+      "loaded_config_layer_count": 8,
+      "parameter_count": 399399936,
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "churned": false,
+      "stream_stable": true,
+      "gate_match": null,
+      "valid": true
+    },
+    "1": {
+      "median_ms": 11.20254211127758,
+      "steady_median_ms": 10.507602128200233,
+      "spread_ms": 778.8848269265145,
+      "walls_ms": [
+        784.4202138949186,
+        15.812706900760531,
+        11.20254211127758,
+        5.535386968404055,
+        9.812662145122886
+      ],
+      "steady_walls_ms": [
+        15.812706900760531,
+        11.20254211127758,
+        5.535386968404055,
+        9.812662145122886
+      ],
+      "readback_layer_count": 1,
+      "loaded_config_layer_count": 1,
+      "parameter_count": 201176064,
+      "evictions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "churned": false,
+      "stream_stable": true,
+      "gate_match": null,
+      "valid": true
+    }
+  },
+  "l32_reproduction": true,
+  "crosscheck": {
+    "intercept_ms": 5.602865108624911,
+    "slope_ms_per_layer": 4.629642279370255,
+    "slope_se": 4.091598247710661,
+    "slope_relative_se": 0.8837828067068756,
+    "n": 4,
+    "uncertainty_method": "20 raw walls around the all-rep median-fit line; uncentered sum(x^2); df=18",
+    "monotonic": true,
+    "accepted": false,
+    "status": "REJECTED",
+    "reason": "SLOPE_UNCERTAINTY_GT_5_PERCENT",
+    "read": "PER_LAYER_TARGET",
+    "depth_32_work_ms": 148.14855293984817,
+    "eighty_line_gap_ms": 26.9
+  },
+  "fit": {
+    "intercept_ms": 5.8116652376308195,
+    "slope_ms_per_layer": 4.54128743548135,
+    "slope_se": 0.008562371733932797,
+    "slope_relative_se": 0.0018854502947852354,
+    "n": 4,
+    "uncertainty_method": "OLS on arm medians; centered denominator; df=n-2",
+    "monotonic": true,
+    "read": "PER_LAYER_TARGET",
+    "depth_32_work_ms": 145.3211979354032,
+    "eighty_line_gap_ms": 26.9,
+    "accepted": true
+  },
+  "provenance": {
+    "tool_md5": "089d2d9796790ffe35c9996b1dce3b2a",
+    "analyze_md5": "76747093f2e0f1947fcc90a549935e2a",
+    "flagfile_md5": "d671a0cee1edbd6e3c4f79e594760ac2",
+    "wheel_so_md5": "7f741814096164ab1883328c11882965",
+    "prompt_md5": "ebcf931fa66a1a86b4c1e444d4fd968c"
+  },
+  "machine_time": {
+    "start": "08:37:03",
+    "done": "08:37:18",
+    "seconds": 15
+  }
+}

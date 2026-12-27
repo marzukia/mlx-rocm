@@ -1,0 +1,19 @@
+P12-START 15:15:47 attempt=1
+P12-PROBE-MD5 a42495e86496d03618ae39e4cfa7ba98
+P12-SO-MD5 (the arm-own record - no build for this arm, the installed wheel is the vehicle) 56ca6a3b12aa10d78895404f7b93a3dc
+P12-RUN-CMD: $HOME/.venvs/mlx-rocm/bin/python $HOME/llama.cpp/evidence/p12-1218/p121_launchprobe.py (then the N=100/400/1600 chains, med3 each, the slope + the per-candidate projection)
+P12-RUN-RC rc=0
+P12-GATE1: the device-bound line present (1)
+P121-N=100 med3_wall_ms=0.5826 (the 3 runs: 0.5729, 0.5826, 0.5899)
+P121-N=400 med3_wall_ms=2.2513 (the 3 runs: 2.2498, 2.2513, 2.2516)
+P121-N=1600 med3_wall_ms=8.9312 (the 3 runs: 8.8981, 8.9312, 9.0858)
+P121-SLOPE endpoint=(w1600-w100)/1500 = 5.57 us/op; the 3-point fit = 5.57 us/op (the med3 walls: 100=0.5826 ms, 400=2.2513 ms, 1600=8.9312 ms)
+P121-CANDIDATE transpose: 128 launches/token x 5.57 us = 0.712 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE rope: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE kv_write: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE swiglu: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE add: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE norm: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-DONE
+P12-DONE 15:15:48 rc=0
+P12-RESULT-FILES 1

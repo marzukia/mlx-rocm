@@ -1,0 +1,214 @@
+{
+  "cases": [
+    {
+      "case": "d32",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:590: return (D == 64 || D == 128 || D == 256)",
+        "scaled_dot_product_attention.cpp:179: return !vector_ok && !flash_ok && !wmma_ok",
+        "scaled_dot_product_attention.hip:248-260: vector support excludes D32 and qL>4",
+        "flash_attention.hip:399-414: scalar flash standard_dims excludes D32"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": false,
+      "evidence_status": "NULL",
+      "flag_off_branch": "BASIC",
+      "flag_on_branch": "BASIC",
+      "head_dim": 32,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 978
+    },
+    {
+      "case": "d64",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:740: dispatch_dim launches D=64",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 64,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 978
+    },
+    {
+      "case": "d96",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:590: D96 is excluded from WMMA",
+        "scaled_dot_product_attention.cpp:131-133: flash_first requires qL==1",
+        "scaled_dot_product_attention.cpp:270: else if (flash_supported)",
+        "flash_attention.hip:399-409: D96 is a supported scalar-flash dimension"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": false,
+      "evidence_status": "NULL",
+      "flag_off_branch": "FLASH",
+      "flag_on_branch": "FLASH",
+      "head_dim": 96,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 978
+    },
+    {
+      "case": "d128",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 978
+    },
+    {
+      "case": "rows32",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 32
+    },
+    {
+      "case": "rows64",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 64
+    },
+    {
+      "case": "rows128",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 128
+    },
+    {
+      "case": "rows512",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 512
+    },
+    {
+      "case": "rows978",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 978
+    },
+    {
+      "case": "heads_single",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 1,
+      "query_heads": 1,
+      "query_rows": 128
+    },
+    {
+      "case": "heads_grouped",
+      "deciding_lines": [
+        "flash_attention_wmma.hip:588: q heads % kv heads == 0 (GQA gate)",
+        "flash_attention_wmma.hip:590: D is admitted by WMMA support",
+        "flash_attention_wmma.hip:741: dispatch_dim launches D=128",
+        "scaled_dot_product_attention.cpp:213-217: WMMA support and LDS gates",
+        "scaled_dot_product_attention.cpp:246: if (wmma_supported && q.shape(2) > 4)"
+      ],
+      "does_the_re_tiled_kernel_actually_launch": true,
+      "evidence_status": "LAUNCHED",
+      "flag_off_branch": "WMMA-C",
+      "flag_on_branch": "WMMA-R",
+      "head_dim": 128,
+      "kv_heads": 8,
+      "query_heads": 24,
+      "query_rows": 128
+    }
+  ],
+  "code_head": "be75e0a26fa0d036a5c188467ae22f17a36f58e7",
+  "conditions": "causal bf16; no array mask, sinks, or LSE; qL>4; native WMMA present in the recorded environment",
+  "legend": {
+    "BASIC": "framework matmul+softmax+matmul decomposition",
+    "FLASH": "scalar flash",
+    "WMMA-C": "shipped BM64/BN64/DW128",
+    "WMMA-R": "re-tiled BM32/BN32/DW64"
+  },
+  "null_cases": [
+    "d32",
+    "d96"
+  ],
+  "status": "R126_ZERO_CARD_ROUTE_TABLE",
+  "wheel_md5": "92d30c5aa731f1cd54611553350c25b8"
+}

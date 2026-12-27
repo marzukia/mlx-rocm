@@ -1,0 +1,40 @@
+{
+  "basis": "sum of independent kernel/family medians from the tracked traces; not a replacement for Cloudy's published rounded comparison",
+  "mapping": {
+    "ours_matrix_families": [
+      "tensile_gemm",
+      "mlx_quantised_path",
+      "dense_matvec"
+    ],
+    "ours_small_op_families": [
+      "staging",
+      "other"
+    ],
+    "reference_attention_kernels": [
+      "flash_attn_ext_f16",
+      "flash_attn_tile",
+      "flash_attn_combine_results"
+    ],
+    "reference_matrix_kernels": [
+      "mul_mat_q",
+      "mul_mat_vec_q",
+      "quantize_mmq_q8_1"
+    ],
+    "reference_setup_kernel": "__amd_rocclr_fillBufferAligned"
+  },
+  "ours": {
+    "attention": 34.87198599999996,
+    "matrix": 89.82141400000002,
+    "setup_outside_windows_ms": 0.0,
+    "small_op": 15.03686,
+    "total_accounted_kernel_time": 139.73026
+  },
+  "reconciliation": "Cloudy's published matrix and small-op rows are preserved verbatim in COMPARISON.csv. The R174 mapping also lists mul_mat_vec_q and quantize_mmq_q8_1 under matrix, while the published total retains all six original family medians. No value is averaged or hidden.",
+  "reference": {
+    "attention": 9.439737999999998,
+    "matrix": 65.084254,
+    "setup_outside_windows_ms": 87.30757600000001,
+    "small_op": 12.118433999999999,
+    "total_accounted_kernel_time": 86.657727
+  }
+}

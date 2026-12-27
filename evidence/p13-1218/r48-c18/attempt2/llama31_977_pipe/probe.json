@@ -1,0 +1,141 @@
+{
+  "mode": "C18_PREFILL_ONLY_ACCURACY",
+  "witness_label": "C18_PREFILL_ONLY_ACCURACY",
+  "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+  "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Llama-3.1-8B-Instruct-4bit/snapshots/90215b22ec18e72f623dde2ea7af4097025160e2",
+  "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+  "weight_file_bytes": 4517489037,
+  "full_prompt_sha256": "1e07be4a4520e9bd3ad228376918f32d33443a0f48f0099b16feac67886bc967",
+  "full_prompt_tokens": 1022,
+  "prompt_source": "harness/battery/identity_prompt.txt",
+  "pin_env": "default",
+  "path_trace": "MLX_ROCM_QMM_PATH_TRACE=1",
+  "counter_offsets": {
+    "hits": 131557880,
+    "inserts": 131557904,
+    "evictions": 131557928,
+    "cache_peak": 131557968,
+    "cap": 131557976,
+    "effective_cap": 131558296
+  },
+  "arms": [
+    978
+  ],
+  "reps_per_arm_per_round": 1,
+  "rounds": 1,
+  "warmups_per_arm": 1,
+  "session_bound_s": 273.0,
+  "max_tokens": 1,
+  "stop_on_output_gate": false,
+  "save_logits": true,
+  "harness_revision": "non_aborting_output_gate_v1",
+  "output_reference": null,
+  "warmup": [
+    {
+      "arm": "978",
+      "N": 978,
+      "rep": 0,
+      "discarded": true,
+      "prompt_n": 978,
+      "prompt_sha256": "b36d584e3e9db57f4cf09342f8c4eae8ae55d144ac4219b0f5b4bb5071d89936",
+      "wall_ms": 1230.867535,
+      "start_ns": 1446693431335049,
+      "end_ns": 1446694662204928,
+      "hits": 0,
+      "inserts": 224,
+      "evictions": 224,
+      "cache_peak": 8707375104,
+      "cap": 3052404736,
+      "effective_cap": 8589934592,
+      "active_before_bytes": 4517407752,
+      "active_after_bytes": 6620361240,
+      "peak_after_bytes": 14426050056,
+      "cache_after_bytes": 138562304,
+      "decide_lines": 224,
+      "qmm_path_lines": 2464,
+      "path_counts": {
+        "qmm:DEQUANT-EMM": 224,
+        "qmm:DEQUANT": 224,
+        "gemm:pin_first": 4,
+        "gemm:pipe": 220,
+        "qmm:QMV": 2016
+      },
+      "generated_token_ids": [
+        16579,
+        3115,
+        13,
+        578,
+        3090,
+        374,
+        264,
+        2363
+      ],
+      "token_count": 8,
+      "stream_sha": "8c4815940f1d28c7",
+      "logits_sha256": null,
+      "last_logits_shape": null,
+      "error": null
+    }
+  ],
+  "round_records": [
+    {
+      "round": 1,
+      "order": [
+        978
+      ],
+      "arms": [
+        {
+          "arm": "978",
+          "N": 978,
+          "rep": 0,
+          "discarded": false,
+          "prompt_n": 978,
+          "prompt_sha256": "b36d584e3e9db57f4cf09342f8c4eae8ae55d144ac4219b0f5b4bb5071d89936",
+          "wall_ms": 293.36733,
+          "start_ns": 1446694662576882,
+          "end_ns": 1446694955946026,
+          "hits": 0,
+          "inserts": 224,
+          "evictions": 224,
+          "cache_peak": 8707375104,
+          "cap": 3052404736,
+          "effective_cap": 8589934592,
+          "active_before_bytes": 6619832856,
+          "active_after_bytes": 6619287560,
+          "peak_after_bytes": 14443664392,
+          "cache_after_bytes": 135291416,
+          "decide_lines": 224,
+          "qmm_path_lines": 896,
+          "path_counts": {
+            "qmm:DEQUANT-EMM": 224,
+            "qmm:DEQUANT": 224,
+            "gemm:pipe": 224,
+            "qmm:QMV": 448
+          },
+          "generated_token_ids": [
+            16579
+          ],
+          "token_count": 1,
+          "stream_sha": "89e16290d4bd85ed",
+          "logits_sha256": "e51226a10ba606f09807eb1fdd4489bf94f35d75a125c02759450ad1d22f6fbb",
+          "last_logits_shape": [
+            1,
+            128256
+          ],
+          "error": null
+        }
+      ]
+    }
+  ],
+  "output_gate": null,
+  "path_gate": "PASS",
+  "expected_path": "PIPE",
+  "job_form": "PREFILL_ONLY_NO_GENERATED_TOKENS",
+  "complete": true,
+  "session_stopped": false,
+  "output_gate_passed": true,
+  "measurement_complete": true,
+  "stop_reason": null,
+  "expected_records": 1,
+  "actual_records": 1
+}

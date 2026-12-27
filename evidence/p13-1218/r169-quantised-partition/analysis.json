@@ -1,0 +1,565 @@
+{
+  "card_total_correction": {
+    "components_seconds": [
+      42,
+      86,
+      13,
+      222,
+      15
+    ],
+    "display": "6 min 18 s",
+    "seconds": 378,
+    "source": "Cloudy partial ruling b1f104d1 self-report"
+  },
+  "class_definitions": {
+    "attention": "R168 attention rollup",
+    "dense_tensile": "R168 matrix_dense rollup relabelled; dense Tensile family including Cijk_, qmv_wide_kernel, and gemv_single",
+    "dequant_staging": "R168 dequant_staging minus mlx_quantised, so classes do not overlap",
+    "mlx_quantised": "affine_dequantize_packed_kernel only",
+    "other": "R168 other rollup"
+  },
+  "class_rollup": [
+    {
+      "class": "dense_tensile",
+      "median_kernel_ms_per_pass_instrument_session": 90.14502500000012,
+      "median_launches_per_pass": 383,
+      "median_share_of_own_unprofiled_wall": 0.5930069450290255,
+      "share_of_session_unprofiled_wall": 0.5926204418247087
+    },
+    {
+      "class": "mlx_quantised",
+      "median_kernel_ms_per_pass_instrument_session": 0.036719999999999996,
+      "median_launches_per_pass": 3,
+      "median_share_of_own_unprofiled_wall": 0.0002395930102735818,
+      "share_of_session_unprofiled_wall": 0.00024140015074379615
+    },
+    {
+      "class": "attention",
+      "median_kernel_ms_per_pass_instrument_session": 34.871985999999964,
+      "median_launches_per_pass": 97,
+      "median_share_of_own_unprofiled_wall": 0.22730327660004385,
+      "share_of_session_unprofiled_wall": 0.22925116223136005
+    },
+    {
+      "class": "dequant_staging",
+      "median_kernel_ms_per_pass_instrument_session": 7.649490999999997,
+      "median_launches_per_pass": 736,
+      "median_share_of_own_unprofiled_wall": 0.050022475633854376,
+      "share_of_session_unprofiled_wall": 0.05028835186583092
+    },
+    {
+      "class": "other",
+      "median_kernel_ms_per_pass_instrument_session": 7.3873690000000085,
+      "median_launches_per_pass": 675,
+      "median_share_of_own_unprofiled_wall": 0.048545248115468106,
+      "share_of_session_unprofiled_wall": 0.04856514134531723
+    },
+    {
+      "class": "total_kernel",
+      "median_kernel_ms_per_pass_instrument_session": 139.7805360000001,
+      "median_launches_per_pass": 1894,
+      "median_share_of_own_unprofiled_wall": 0.924102435468497,
+      "share_of_session_unprofiled_wall": 0.9189281716080787
+    }
+  ],
+  "full_csv_census": {
+    "families": [
+      {
+        "gpu_ms": 830.6791309999995,
+        "kernel_family": "Cijk_",
+        "percent_of_full_session_gpu_ms": 45.00511909384777,
+        "rows": 1503,
+        "share_of_full_session_gpu_ms": 0.45005119093847773
+      },
+      {
+        "gpu_ms": 86.25772400000001,
+        "kernel_family": "affine_dequantize_packed_kernel",
+        "percent_of_full_session_gpu_ms": 4.673331731243715,
+        "rows": 295,
+        "share_of_full_session_gpu_ms": 0.04673331731243714
+      }
+    ],
+    "gpu_ms": 1845.7436570000186,
+    "note": "Full CSV census is separate from the per-rep instrument-session rollup.",
+    "rows": 26847
+  },
+  "label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED",
+  "per_rep": [
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 35.00122399999999,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 92.25144899999992,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.703004999999984,
+          "launches": 730
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.037521,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 11.357303000000028,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 146.35050199999992,
+          "launches": 1888
+        }
+      },
+      "profiled_wall_ms": 176.38666997663677,
+      "rep": 1,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.2434916067438517,
+        "dense_tensile": 0.6417619435668444,
+        "dequant_staging": 0.05358718495690093,
+        "mlx_quantised": 0.0002610208310611098,
+        "other": 0.07900889282462735,
+        "total_kernel": 1.0181106489232854
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.23010078294709627,
+        "dense_tensile": 0.6064682378794555,
+        "dequant_staging": 0.05064015708551775,
+        "mlx_quantised": 0.0002466659873654133,
+        "other": 0.07466379782796774,
+        "total_kernel": 0.9621196417274026
+      },
+      "unprofiled_wall_ms": 143.74714787118137
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 35.50098800000003,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 89.18113599999994,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.779005999999999,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.037841,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.434179,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.93314999999996,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 160.63688811846077,
+      "rep": 2,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.24310833230498818,
+        "dense_tensile": 0.6107063061463054,
+        "dequant_staging": 0.05327009985329127,
+        "mlx_quantised": 0.0002591325740780243,
+        "other": 0.05090874819446612,
+        "total_kernel": 0.958252619073129
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.23338627055429484,
+        "dense_tensile": 0.5862837601825428,
+        "dequant_staging": 0.05113979360122262,
+        "mlx_quantised": 0.00024876969238278845,
+        "other": 0.04887287394489009,
+        "total_kernel": 0.9199314679753331
+      },
+      "unprofiled_wall_ms": 146.02949912659824
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 35.27770800000002,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 90.22110499999998,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.68153699999999,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.037160000000000006,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.413571999999996,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 140.631082,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 160.66465084441006,
+      "rep": 3,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.23690087255265063,
+        "dense_tensile": 0.6058630140360676,
+        "dequant_staging": 0.05158392993800694,
+        "mlx_quantised": 0.00024954105363240986,
+        "other": 0.049784460927333976,
+        "total_kernel": 0.9443818185076917
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.23191841037842126,
+        "dense_tensile": 0.5931205976925887,
+        "dequant_staging": 0.05049902477516464,
+        "mlx_quantised": 0.00024429274514268704,
+        "other": 0.04873740191584928,
+        "total_kernel": 0.9245197275071667
+      },
+      "unprofiled_wall_ms": 148.91337300650775
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 35.02686700000001,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 89.02533000000003,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.649490999999997,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.037520000000000005,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.3873690000000085,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.12657700000005,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 159.06378999352455,
+      "rep": 4,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.23265442016539462,
+        "dense_tensile": 0.591321414249893,
+        "dequant_staging": 0.0508092229078154,
+        "mlx_quantised": 0.00024921423445053206,
+        "other": 0.049068163910943347,
+        "total_kernel": 0.924102435468497
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.2302693620338481,
+        "dense_tensile": 0.5852594793577398,
+        "dequant_staging": 0.05028835186583092,
+        "mlx_quantised": 0.000246659413287234,
+        "other": 0.04856514134531723,
+        "total_kernel": 0.9146289940160234
+      },
+      "unprofiled_wall_ms": 150.55319806560874
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 34.871985999999964,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 89.22445900000017,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.679402999999987,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.036719999999999996,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.35521,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.1677780000001,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 158.62110001035035,
+      "rep": 5,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.21187714549488407,
+        "dense_tensile": 0.5421149137088255,
+        "dequant_staging": 0.04665894241712669,
+        "mlx_quantised": 0.00022310541139160096,
+        "other": 0.04468919261769111,
+        "total_kernel": 0.8455632996499189
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.22925116223136005,
+        "dense_tensile": 0.586568568971506,
+        "dequant_staging": 0.05048499569233,
+        "mlx_quantised": 0.00024140015074379615,
+        "other": 0.04835372556514916,
+        "total_kernel": 0.914899852611089
+      },
+      "unprofiled_wall_ms": 164.58587790839374
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 34.798862999999976,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 89.75921000000007,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.603966999999993,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.03628,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.373765,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.57208500000004,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 159.42679601721466,
+      "rep": 6,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.21009929331559507,
+        "dense_tensile": 0.5419242171666965,
+        "dequant_staging": 0.04590920378907509,
+        "mlx_quantised": 0.00021904170723881968,
+        "other": 0.044519351553965136,
+        "total_kernel": 0.8426711075325707
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.22877044591265538,
+        "dense_tensile": 0.5900840638519628,
+        "dequant_staging": 0.04998907353079657,
+        "mlx_quantised": 0.00023850755634490536,
+        "other": 0.04847570758576602,
+        "total_kernel": 0.9175577984375257
+      },
+      "unprofiled_wall_ms": 165.63055710867047
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 34.69785899999999,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 90.14502500000012,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.543038999999991,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.03624,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.358373,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.7805360000001,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 159.4211549963802,
+      "rep": 7,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.22730327660004385,
+        "dense_tensile": 0.5905338295280093,
+        "dequant_staging": 0.049413927246113855,
+        "mlx_quantised": 0.00023740573572523862,
+        "other": 0.048204193040997004,
+        "total_kernel": 0.9156926321508893
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.2281064377202337,
+        "dense_tensile": 0.5926204418247087,
+        "dequant_staging": 0.04958852809548833,
+        "mlx_quantised": 0.00023824459321773349,
+        "other": 0.048374519374430276,
+        "total_kernel": 0.9189281716080787
+      },
+      "unprofiled_wall_ms": 152.6500608306378
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 34.53785799999999,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 91.92391100000005,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.61633199999999,
+          "launches": 736
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.03648,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.3914120000000025,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 141.50599300000002,
+          "launches": 1894
+        }
+      },
+      "profiled_wall_ms": 162.00274508446455,
+      "rep": 8,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.2268374278130896,
+        "dense_tensile": 0.6037370217272706,
+        "dequant_staging": 0.050022475633854376,
+        "mlx_quantised": 0.0002395930102735818,
+        "other": 0.048545248115468106,
+        "total_kernel": 0.9293817662999562
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.227054578637468,
+        "dense_tensile": 0.6043149774607657,
+        "dequant_staging": 0.050070362007483556,
+        "mlx_quantised": 0.00023982237198076482,
+        "other": 0.048591720343396094,
+        "total_kernel": 0.930271460821094
+      },
+      "unprofiled_wall_ms": 152.2581980098039
+    },
+    {
+      "classes": {
+        "attention": {
+          "class": "attention",
+          "gpu_ms": 34.544063000000016,
+          "launches": 97
+        },
+        "dense_tensile": {
+          "class": "matrix_dense",
+          "gpu_ms": 90.20381700000004,
+          "launches": 383
+        },
+        "dequant_staging": {
+          "gpu_ms": 7.513367999999994,
+          "launches": 730
+        },
+        "mlx_quantised": {
+          "gpu_ms": 0.03616,
+          "launches": 3
+        },
+        "other": {
+          "class": "other",
+          "gpu_ms": 7.369289000000004,
+          "launches": 675
+        },
+        "total_kernel": {
+          "gpu_ms": 139.66669700000006,
+          "launches": 1888
+        }
+      },
+      "profiled_wall_ms": 159.2153050005436,
+      "rep": 9,
+      "share_of_own_unprofiled_wall": {
+        "attention": 0.2270953707925707,
+        "dense_tensile": 0.5930069450290255,
+        "dequant_staging": 0.049393468621830416,
+        "mlx_quantised": 0.0002377186669633897,
+        "other": 0.04844628201183551,
+        "total_kernel": 0.9181797851222254
+      },
+      "share_of_session_unprofiled_wall": {
+        "attention": 0.2270953707925707,
+        "dense_tensile": 0.5930069450290255,
+        "dequant_staging": 0.049393468621830416,
+        "mlx_quantised": 0.0002377186669633897,
+        "other": 0.04844628201183551,
+        "total_kernel": 0.9181797851222254
+      },
+      "unprofiled_wall_ms": 152.1125810686499
+    }
+  ],
+  "scope": "file-only; no card; no build; decode=FROZEN; no PR, merge, or vLLM change",
+  "session": {
+    "absolute_values_regime": "INSTRUMENT_SESSION",
+    "coverage_ratio": 0.8696580983453631,
+    "graded_pr_wall_ms": 136.46441895980388,
+    "profiled_wall_ms": 159.42679601721466,
+    "session_minus_graded_pr_wall_ms": 15.648162108846009,
+    "unprofiled_wall_ms": 152.1125810686499
+  },
+  "source_bank": "/tmp/r116-record-consolidation/evidence/p13-1218/r168-pr-partition",
+  "source_csv": "/tmp/r116-record-consolidation/evidence/p13-1218/r168-pr-partition/traces/profiled/node-a/2558677_kernel_trace.csv",
+  "source_digests_unchanged": true,
+  "source_hashes": {
+    "csv_md5": "f270384c62b11371198b58098833d195",
+    "profiled_json_md5": "08c661e75a2acd0f957db0bf6e4a653a",
+    "r168_md5sums_md5": "67121d525c3b450ce1cf56951c707388",
+    "unprofiled_json_md5": "9a668a5e837caf69abd2a06d2c1d9874"
+  },
+  "source_raw_files_unchanged": true,
+  "status": "BANKED_FOR_CLOUDY_REVIEW",
+  "wall_comparison": {
+    "difference_ms": 15.648162108846009,
+    "graded_pr_wall_ms": 136.46441895980388,
+    "reason": "Cross-session face variation; do not compare instrument-session absolutes with the graded wall or the 80 percent line.",
+    "session_unprofiled_wall_ms": 152.1125810686499
+  }
+}

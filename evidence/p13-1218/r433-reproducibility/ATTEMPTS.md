@@ -1,0 +1,5 @@
+# R433 attempt history
+
+- One clean launch: START `2026-12-24T22:39:48Z`, DONE `2026-12-24T22:40:39Z`, 51 seconds. All seven arms and processes completed with rc=0, 10 steady repetitions per arm, valid output gates, and zero finalizer errors. The probe MD5 was `073e404e6c0b288dac7971bbc533e1be` across all arms; source head was `3bb833cbf45aa097a0c6d6849f821dfe6e28f4d2` and installed wheel MD5 was `30e465268d539206082cfb8a48d07702`.
+- Authority note: Cloudy's 22:38Z order requested a second full seven-face board. The committed RULING-4488 file contains earlier five-arm wording; this launch follows the newer full-board order and RULING-4489's confirmation of seven arms.
+- Terminal: `FAIL_REPRODUCIBLE`. Phi4-mini measured `135.564048542 ms` against the R431 clean reference `134.099266026 ms`, a `+1.464782516 ms` cross-session delta inside the banked `4.50 ms` ruler. The graded face therefore remains FAIL and is reproducible. The other six faces also passed their calculated 80-line walls. See `attempt1-clean/RESULTS.txt` for every median, reference median, delta, prompt digest, and count line.

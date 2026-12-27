@@ -1,0 +1,14 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+P121-N=100 med3_wall_ms=0.5826 (the 3 runs: 0.5729, 0.5826, 0.5899)
+P121-N=400 med3_wall_ms=2.2513 (the 3 runs: 2.2498, 2.2513, 2.2516)
+P121-N=1600 med3_wall_ms=8.9312 (the 3 runs: 8.8981, 8.9312, 9.0858)
+P121-SLOPE endpoint=(w1600-w100)/1500 = 5.57 us/op; the 3-point fit = 5.57 us/op (the med3 walls: 100=0.5826 ms, 400=2.2513 ms, 1600=8.9312 ms)
+P121-CANDIDATE transpose: 128 launches/token x 5.57 us = 0.712 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE rope: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE kv_write: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE swiglu: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE add: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-CANDIDATE norm: 64 launches/token x 5.57 us = 0.356 ms/token (the >= 2 ms/token bar)
+P121-DONE
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=20992

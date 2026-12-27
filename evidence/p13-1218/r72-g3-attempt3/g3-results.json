@@ -1,0 +1,865 @@
+{
+  "battery": "R72_G3",
+  "candidate_allocation_failures": 0,
+  "errors": [],
+  "face_verdicts": {
+    "llama31-8b": "PACKED_READ_CLASS_DELETE",
+    "mistral-7b": "PACKED_READ_CLASS_DELETE"
+  },
+  "faces": {
+    "llama31-8b": {
+      "arms": {
+        "board": {
+          "failed_processes": 1,
+          "failed_processes_over_processes": "1/4",
+          "failed_reps": 1,
+          "failed_reps_over_total_reps": "1/34",
+          "nonzero_rc_processes": 1,
+          "output_digests": [
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 2,
+              "rc": 2,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 3,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 4,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 4,
+              "complete": false,
+              "errors": [
+                "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+              ],
+              "failed_reps": 1,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 2,
+              "rc": 2,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": false
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 3,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 4,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 34
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 2,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 3,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            },
+            {
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 4,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 1,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 2,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 3,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "61910038c4ea78bc9e05665e9793c936b313203746559542e869fbc31362fff5",
+              "one_stream": "6ae9e4d22c4670b9",
+              "process": 4,
+              "rc": 0,
+              "stream": "96a3c4857b25f1d2",
+              "tokens": [
+                2028,
+                21765,
+                374,
+                264,
+                76534,
+                323,
+                53944,
+                75033
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 4,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [],
+      "no_candidate_baseline": [],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "mistral-7b": {
+      "arms": {
+        "board": {
+          "failed_processes": 3,
+          "failed_processes_over_processes": "3/4",
+          "failed_reps": 2,
+          "failed_reps_over_total_reps": "2/24",
+          "nonzero_rc_processes": 3,
+          "output_digests": [
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 2,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 2,
+              "stream": null
+            },
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 3,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 4,
+              "rc": 2,
+              "stream": null
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": true,
+              "attempted_reps": 3,
+              "complete": false,
+              "errors": [
+                "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+              ],
+              "failed_reps": 1,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 2,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": false
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 2,
+              "stream": null,
+              "tokens": null,
+              "valid": false
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 3,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 1,
+              "complete": false,
+              "errors": [
+                "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+              ],
+              "failed_reps": 1,
+              "identity_error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim).",
+              "logits": null,
+              "one_stream": "48af26beb80f0b14",
+              "process": 4,
+              "rc": 2,
+              "stream": null,
+              "tokens": null,
+              "valid": false
+            }
+          ],
+          "total_reps": 24
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 3,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            },
+            {
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 4,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 1,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 2,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 3,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+              "one_stream": "48af26beb80f0b14",
+              "process": 4,
+              "rc": 0,
+              "stream": "1f9c64a3064d39df",
+              "tokens": [
+                1619,
+                13048,
+                27856,
+                5054,
+                2006,
+                1040,
+                20602,
+                1072
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 2,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [
+        2,
+        4
+      ],
+      "no_candidate_baseline": [],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "phi4-mini": {
+      "arms": {
+        "board": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 2,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 3,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 4,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 2,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 3,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 4,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 2,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 3,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            },
+            {
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 4,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 1,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 2,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 3,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+              "one_stream": "3cb65cad26f0a517",
+              "process": 4,
+              "rc": 0,
+              "stream": "adc48af7fc0a03dc",
+              "tokens": [
+                976,
+                88835,
+                540,
+                52186,
+                382,
+                261,
+                9800,
+                3675
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 4,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [],
+      "no_candidate_baseline": [],
+      "verdict": "CONTROL"
+    }
+  },
+  "processes_per_arm": 4,
+  "reps_per_process": 10,
+  "speed_sentence": "NONE",
+  "status": "PACKED_READ_CLASS_DELETE",
+  "wall_scored": false
+}

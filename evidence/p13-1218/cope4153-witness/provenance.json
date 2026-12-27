@@ -1,0 +1,49 @@
+{
+  "witness": "R52_CCOPE4153_BF16_REPRESENTABLE_F64_REFERENCE",
+  "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+  "model_file_bytes": 4076012395,
+  "hidden": {
+    "path": "/var/tmp/cope4153-hidden.npy",
+    "md5": "326003060f435c162b7ec695fa12066a",
+    "shape": [
+      1,
+      1,
+      3072
+    ]
+  },
+  "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+  "repo_head": "94b019324f478b47f08fdb0d8a55c2675e7672c5",
+  "runs": {
+    "original_f64_rc": 0,
+    "implicit_bf16_exact_rc": 0,
+    "implicit_bf16_pipe_rc": 0,
+    "explicit_bf16_exact_rc": 0,
+    "explicit_bf16_pipe_rc": 0
+  },
+  "scope": {
+    "engine_change": "NONE",
+    "gpu": "NOT_RUN",
+    "board": "NOT_RUN",
+    "pr": "NONE",
+    "merge": "NONE"
+  },
+  "source_logits": {
+    "exact": {
+      "source": "evidence/p13-1218/r47-cope/onewheel-attempt1/exact419/probe.json",
+      "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+      "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+      "max_tokens": 0,
+      "token_count": 0,
+      "logits_sha256": "6a82896d6cea7d43ffa8e185df1cb210e8cee1d27aac5d42372c8d60e9750929"
+    },
+    "pipe": {
+      "source": "evidence/p13-1218/r47-cope/onewheel-attempt2/pipe419/probe.json",
+      "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full",
+      "wheel_so_md5": "c23b6b484fece64dff1b337cc622a796",
+      "max_tokens": 0,
+      "token_count": 0,
+      "logits_sha256": "47b6b54dc97deff642cdeaf8fe674af5cc966e10b92bda88345ec82cf4f87571"
+    },
+    "verification": "Both source probe records have max_tokens=0 and token_count=0; their logits SHA-256 values match the witness accuracy records."
+  }
+}

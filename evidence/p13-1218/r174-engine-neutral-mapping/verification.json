@@ -1,0 +1,106 @@
+{
+  "build": "NOT_RUN",
+  "candidate_build": "NOT_RUN",
+  "card": "NOT_RUN",
+  "decode": "FROZEN",
+  "label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED",
+  "mapping_rows": {
+    "ours": 44,
+    "reference_including_setup": 52
+  },
+  "new_measurement": false,
+  "published_comparison": [
+    {
+      "cloudy_rounded_excess_ms": "28.89",
+      "excess_ms": "28.89",
+      "function": "matrix",
+      "ours_ms": "89.8212",
+      "read": "OUR_EXCESS",
+      "reference_ms": "60.9331"
+    },
+    {
+      "cloudy_rounded_excess_ms": "25.44",
+      "excess_ms": "25.44",
+      "function": "attention",
+      "ours_ms": "34.8720",
+      "read": "OUR_EXCESS",
+      "reference_ms": "9.4335"
+    },
+    {
+      "cloudy_rounded_excess_ms": "0.02",
+      "excess_ms": "0.017",
+      "function": "small-op",
+      "ours_ms": "15.037",
+      "read": "PARITY",
+      "reference_ms": "15.020"
+    },
+    {
+      "cloudy_rounded_excess_ms": "53.07",
+      "excess_ms": "53.072",
+      "function": "total",
+      "ours_ms": "139.730",
+      "read": "TOTAL_EXCESS",
+      "reference_ms": "86.658"
+    }
+  ],
+  "r173_acceptance_record": "7bd6c0e8",
+  "raw_trace_md5": "08c147319e41830bdd7729b403b3962e",
+  "read_c_retired": true,
+  "scope": {
+    "anchor_change": "NONE",
+    "merge": "NONE",
+    "pr": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "start": "NOT_STARTED",
+  "status": "BANKED_FOR_CLOUDY_REVIEW",
+  "trace_census": {
+    "basis": "sum of independent kernel/family medians from the tracked traces; not a replacement for Cloudy's published rounded comparison",
+    "mapping": {
+      "ours_matrix_families": [
+        "tensile_gemm",
+        "mlx_quantised_path",
+        "dense_matvec"
+      ],
+      "ours_small_op_families": [
+        "staging",
+        "other"
+      ],
+      "reference_attention_kernels": [
+        "flash_attn_ext_f16",
+        "flash_attn_tile",
+        "flash_attn_combine_results"
+      ],
+      "reference_matrix_kernels": [
+        "mul_mat_q",
+        "mul_mat_vec_q",
+        "quantize_mmq_q8_1"
+      ],
+      "reference_setup_kernel": "__amd_rocclr_fillBufferAligned"
+    },
+    "ours": {
+      "attention": 34.87198599999996,
+      "matrix": 89.82141400000002,
+      "setup_outside_windows_ms": 0.0,
+      "small_op": 15.03686,
+      "total_accounted_kernel_time": 139.73026
+    },
+    "reconciliation": "Cloudy's published matrix and small-op rows are preserved verbatim in COMPARISON.csv. The R174 mapping also lists mul_mat_vec_q and quantize_mmq_q8_1 under matrix, while the published total retains all six original family medians. No value is averaged or hidden.",
+    "reference": {
+      "attention": 9.439737999999998,
+      "matrix": 65.084254,
+      "setup_outside_windows_ms": 87.30757600000001,
+      "small_op": 12.118433999999999,
+      "total_accounted_kernel_time": 86.657727
+    }
+  },
+  "window_census": {
+    "all_setup_outside_client_windows": true,
+    "rows_per_window": [
+      1155
+    ],
+    "setup_rows": 4,
+    "setup_total_ms": 87.30757600000001,
+    "windows": 10
+  }
+}

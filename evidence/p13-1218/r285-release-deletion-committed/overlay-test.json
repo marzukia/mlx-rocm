@@ -1,0 +1,24 @@
+{
+  "default_off": {
+    "clear_cache_calls": 0,
+    "stdout": "P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0\n"
+  },
+  "explicit_on": {
+    "clear_cache_calls": 1,
+    "stdout": "P7-PREFILL-CACHE-RELEASE resolved=ON knob=1\n"
+  },
+  "fresh": {
+    "log": "P7-OVERLAY-START 12:34:39\nP7-OVERLAY-VENV /tmp/r285-fake\nP7-OVERLAY-WHEEL test-wheel\nP7-OVERLAY-GENMD5-BEFORE 94f7be6c6e46a038795701cdb589b6f7\nP7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)\nP7-OVERLAY-GENMD5-AFTER 4ad7ae0aa223e98f799cccc0f0149a0f\nP7-OVERLAY-SYNTAX-OK\nP7-OVERLAY-PATCHED\nP7-OVERLAY-DONE\n",
+    "rc": 0
+  },
+  "idempotent": {
+    "log": "P7-OVERLAY-START 12:34:39\nP7-OVERLAY-VENV /tmp/r285-fake\nP7-OVERLAY-WHEEL test-wheel\nP7-OVERLAY-GENMD5-BEFORE 4ad7ae0aa223e98f799cccc0f0149a0f\nP7-OVERLAY-ALREADY-PATCHED (the marker is present - no double insert; the md5 stands)\nP7-OVERLAY-DONE\n",
+    "md5_after": "4ad7ae0aa223e98f799cccc0f0149a0f",
+    "md5_before": "4ad7ae0aa223e98f799cccc0f0149a0f",
+    "rc": 0
+  },
+  "upgrade": {
+    "log": "P7-OVERLAY-START 12:34:39\nP7-OVERLAY-VENV /tmp/r285-fake\nP7-OVERLAY-WHEEL test-wheel\nP7-OVERLAY-GENMD5-BEFORE 8de9b412dcb5c37f8de3fea5184b741f\nP7-OVERLAY-UPGRADE old default ON block replaced\nP7-OVERLAY-GENMD5-AFTER a888b3cf55c7afacc4b9567f6e540327\nP7-OVERLAY-SYNTAX-OK\nP7-OVERLAY-UPGRADED\nP7-OVERLAY-DONE\n",
+    "rc": 0
+  }
+}

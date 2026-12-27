@@ -1,0 +1,47 @@
+diff --git a/mlx/backend/rocm/flash_attention_wmma.hip b/mlx/backend/rocm/flash_attention_wmma.hip
+index e787bae5..4e309e2c 100644
+--- a/mlx/backend/rocm/flash_attention_wmma.hip
++++ b/mlx/backend/rocm/flash_attention_wmma.hip
+@@ -778,41 +778,41 @@ void sdpa_flash_wmma(
+                    blocks, dynamic_smem, attributes.numRegs,
+                    attributes.sharedSizeBytes);
+     } else if (status == hipSuccess) {
+       std::fprintf(stderr,
+                    "[wmma-layout] blocks_per_CU=%d source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=%u registers=unavailable attribute_error=%d\n",
+                    blocks, dynamic_smem, static_cast<int>(attribute_status));
+     } else {
+       std::fprintf(stderr,
+                    "[wmma-layout] blocks_per_CU=unavailable dynamic_smem=%u hip_error=%d attribute_error=%d\n",
+                    dynamic_smem, static_cast<int>(status),
+                    static_cast<int>(attribute_status));
+     }
+   };
+ 
+   auto launch = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+     using DT = decltype(type_tag);
+     constexpr bool C = decltype(causal_tag)::value;
+     constexpr int DD = decltype(dim_tag)::value;
+     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>), block.x, smem);
+     enc.add_kernel_node_ex(
+-        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN>,
++        &rocm::kernel_sdpa_flash_wmma<DT, C, DD, BM, BN, 64>,
+         grid, block, static_cast<uint32_t>(smem),
+         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+   };
+ 
+   auto launch_retile = [&](auto type_tag, auto causal_tag, auto dim_tag) {
+     using DT = decltype(type_tag);
+     constexpr bool C = decltype(causal_tag)::value;
+     constexpr int DD = decltype(dim_tag)::value;
+     print_occupancy(reinterpret_cast<const void*>(&rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>), block.x, smem);
+     enc.add_kernel_node_ex(
+         &rocm::kernel_sdpa_flash_wmma<DT, C, DD, 32, 32, 64>,
+         grid, block, static_cast<uint32_t>(smem),
+         gpu_ptr<const DT>(q), gpu_ptr<const DT>(k),
+         gpu_ptr<const DT>(v), gpu_ptr<DT>(o), lse_ptr, gpu_ptr<float>(scratch), p);
+   };
+ 
+   auto dispatch_dim = [&](auto tt, auto ct) {
+     if (retile) {
+       if (D == 64)  launch_retile(tt, ct, std::integral_constant<int, 64>());

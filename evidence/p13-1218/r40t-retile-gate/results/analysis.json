@@ -1,0 +1,79 @@
+{
+  "arms": {
+    "candidate-flag": {
+      "output_gate_pass": false,
+      "present": false
+    },
+    "candidate-noflag": {
+      "output_gate_pass": false,
+      "present": false
+    },
+    "pr-flag": {
+      "output_gate_pass": false,
+      "present": false
+    },
+    "pr-noflag": {
+      "output_gate_pass": false,
+      "present": false
+    }
+  },
+  "bitwise_gate": {
+    "all_input_digests_match": true,
+    "analysis": "<HOME>/r40t-session/sweep/analysis.json",
+    "bitwise_fail": 8,
+    "bitwise_pass": 3,
+    "cases": 11,
+    "same_wheel": true,
+    "status": "R40T_BITWISE_FAIL"
+  },
+  "environment_assertions": {
+    "flag0": {
+      "assertion": "FAIL_VOID",
+      "reason": "driver set MLX_ROCM_RETILE_ATTENTION=0 while the expected environment was empty"
+    },
+    "flag1": {
+      "assertion": "PASS",
+      "reason": "expected flag environment matched"
+    }
+  },
+  "paired_arms_skipped": true,
+  "pre_registered_read": "Bitwise failures again mean the re-tile family is evidenced-dead at the mechanism level.",
+  "scope": {
+    "bitwise_gate": 1,
+    "build": 1,
+    "card": "NONE",
+    "identity": "NOT_RUN",
+    "paired_session": "SKIPPED",
+    "pr_merge": "NONE",
+    "vllm": "UNTOUCHED",
+    "wall": "NOT_RUN"
+  },
+  "session": {
+    "bitwise_fail": "8",
+    "bitwise_pass": "3",
+    "candidate_source_head": "c3040280d6c9d5325f47ab558d53e17120428efc",
+    "candidate_wheel_md5": "75c5f97be5303944e53c61ee4466d2cc",
+    "cap_s": "420",
+    "cap_stopped": "0",
+    "decode": "FROZEN",
+    "done_epoch": "1797893774",
+    "done_iso": "2026-12-21T22:56:14Z",
+    "elapsed_s": "194",
+    "failed": "1",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "rc": "1",
+    "repair_source": "be75e0a26fa0d036a5c188467ae22f17a36f58e7",
+    "start_epoch": "1797893580",
+    "start_iso": "2026-12-21T22:53:00Z"
+  },
+  "sources": [
+    "results/session.env",
+    "results/bitwise-gate.json",
+    "sweep/analysis.json",
+    "sweep/compare.log",
+    "sweep/flag0.log",
+    "sweep/flag1.log"
+  ],
+  "status": "R40T_BITWISE_DEAD"
+}

@@ -1,0 +1,7 @@
+R134-ENV venv=<HOME>/r134-attempt1/venv
+R134-ENV-DIST-INFO before=
+R134-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R134-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r134-attempt1/venv/bin/python --no-deps --reinstall <HOME>/r134-retile
+R134-BUILD-START iso=2026-12-20T23:55:26Z epoch=1797810926 head=c009083a9ced3c988d4b251e9aee1c2f921dceb0
+R134-ENV-DIST-INFO after=mlx==0.32.3.dev20261220+c009083a <HOME>/r134-attempt1/venv/lib/python3.14/site-packages,
+R134-BUILD-DONE iso=2026-12-20T23:58:27Z epoch=1797811107 elapsed_s=181 library_md5=c3c8167efe165f97ae84b8f4220a4c69 rc=0

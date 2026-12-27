@@ -1,0 +1,16 @@
+# r12a4 manifest (md5; the manifest itself is excluded from verification)
+0afb589d0fbee0922768f672f400fab1  phi4_r12a4_FULL.log
+32015c91a6300c15216a5b3da384aabb  phi4_r12a4_KVGET.log
+3c66d6923d1809b645c3a6318b536931  phi4_r12a4_LMHEAD_C.log
+3e233e15fdfdeb5630ec69b4997e58b5  phi4_r12a4_SWIGLU.log
+5b0c74874182ce2686d19fb014a3dbd9  phi4_r12a4_RMSNORM.log
+693074f651acfa4d3829a9e0336a3b54  phi4_r12a4_ROPE.log
+70035e877524c33da59d03169cd2a6b9  phi4_r12a4_ATTN.log
+7bc179df6dfac8b10905e22700e820ee  phi4_r12a4_REF.log
+7ca9ae741b6206d517cee98fda82db5d  phi4_r12a4_DUMMY.log
+8104d1cc4f317cffaba27462c28ac990  phi4_r12a4_DEQUANT.log
+995e7884be28d15dbb5af27087cb6706  phi4_r12a4_GEMM.log
+ba492ed08ec15fd92618ccafcd35f1f9  phi4_r12a4_KVSET.log
+e56d6ec1e26f16c6e95a211c93d3c10a  phi4_r12a4_LMHEAD_M.log
+eed63d0ca2f38c23077057e6cb11b436  session.log
+f5ea3614c02c19b3539baacda8d6a91c  phi4_r12a4_ADD.log

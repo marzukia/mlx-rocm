@@ -1,0 +1,28 @@
+P132B-R5-START 18:49:12 attempt=6
+P132B-R5-TOOL-MD5 e2e9738d74aef0c31744ac6be32744d7
+P132B-R5-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+Secondary CUID not available: AMDCUID support not enabled.
+P132B-R5-PRECHECK venv=mlx-rocm-p13 python=3.14.8
+P132B-R5-PRECHECK wheel_version=0.32.3.dev20261218+f9619866
+P132B-R5-PRECHECK import_check=OK
+P132B-R5-PRECHECK spin_assert_in_so=1 (g2: >= 1)
+P132B-R5-PRECHECK capture_sym_in_so=5
+P132B-R5-SIZING face=phi4 card=17.09GB cap=14.53GB headroom=2.56GB window=512MB per_step_need=3.82MB (measured, the r3a1 class) margin=2.05GB (the cap view) / 0.57GB (the card view: 17.09-0.512=16.58, 97.0%)
+P132B-R5-SIZING face=l31 card=17.09GB cap=14.53GB headroom=2.56GB window=512MB per_step_need=unmeasured (the ~1.3x phi4 class, the hidden 4096 vs 3072; the l31 arm closes it) margin>=2.05GB (the cap view) / 0.57GB (the card view)
+P132B-R5-SIZING fix-build spec=the post-prefill arming (the floor 0 at the decode start), the 512 MB window (configurable to 2 GB), the (d) fix = the skip under g_decode_capturing + the bounded-spin assertion (the 100M spins, the throw)
+P132B-R5-ARM phi4_base rc=0
+P132B-R5-ARM phi4_both rc=0
+P132B-R5-ARM l31_base rc=0
+P132B-R5-ARM l31_both rc=0
+P132B-R5-ARM phi4_arena rc=0
+P132B-R5-PREFILL-WALLS phi4: base=first_token=976 both=first_token=976 | l31: base=first_token=2028 both=first_token=2028 (the first_token, both legs reported)
+P132B-R5-GATE g1-streams phi4: base=0039dcf61bea65f8 both=a5aab474b6ff34d7 MISMATCH | l31: base=9669b78a5f399e43 both=96530cf17064a3f2 MISMATCH
+P132B-R5-GATE g1-first-tok phi4: base=ts=18:49:16.240 both=ts=18:49:19.684 | l31: base=ts=18:49:23.348 both=ts=18:49:26.926
+P132B-R5-GATE g4-spin still_spinning=0 skipped_lines=0 (g4: the C arms must not spin; the skipped line = the fix fired)
+P132B-R5-WALLS phi4: base=ms/step both=ms/step arena=ms/step | l31: base=ms/step both=ms/step (ms/step, the med)
+P132B-R5-NET-READ phi4: pool_overhead=0.0000 ms/step (the A net, the +6.35 class) both_net=0.0000 saving=0.0000 ms/token (>= 2 = main line; < 1 = park; 1-2 = hold)
+P132B-R5-NET-READ verdict=PARK
+P132B-R5-NET-READ l31: pool_overhead=0.0000 ms/step (the A net, the phi4 class, labelled) both_net=0.0000 saving=0.0000 ms/token
+P132B-R5-GATE g5 l31 ok
+P132B-R5-GATE g5 phi4 ok
+P132B-R5-DONE 18:49:31

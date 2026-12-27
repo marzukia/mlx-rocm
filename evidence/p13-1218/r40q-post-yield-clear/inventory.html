@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R40P generate-step source inventory</title></head><body>
+<h1>R40q paired window-B post-yield-clear record</h1>
+<p>STATUS: R40Q_PAIRED_WINDOW_B_MEASUREMENT; READ_A=FIRED; ALL_ARM_GATES=PASS; DECODE=FROZEN; BUILD=NOT_RUN; PR=NOT_OPENED; MERGE=NOT_OPENED; VLLM=UNTOUCHED.</p>
+<h2>Cloudy arithmetic correction</h2>
+<p>AUTHOR=CLOUDY. The prior offset-added figures are deleted from current accounting. The observed gap is 17.0055 ms on the fast state and 16.21-17.69 ms on shipping. The second generated token measures 6.5615 ms, or 38.6 percent. The extra post-yield clear analogue of 7.1316 ms brings the accounted share to 13.6931 ms, or 80.5 percent, leaving 3.3124 ms in callbacks, generator teardown, and extra stream/bookkeeping calls. Window figures remain graded by their own instruments until the operator picks one; no window percentage is restated here.</p>
+<h2>Measurement and gates</h2>
+<p>The preserved window-B driver is <code>r70_probe.py</code> with MD5 <code>5d146fba2cac726ffa50c913740d6821</code>. Six arms ran in three control/suppressed pairs: two fast-state rounds on wheel <code>0af191d941185962de2ba32eb3b8503f</code> with <code>MLX_ROCM_R159=1</code>, and one PR round on wheel <code>637ff91e27b1ed966bec41335bd6e674</code>. Each arm had ten reps, cold rep zero excluded, steady <code>n=9</code>, one arm per process, and <code>TMPDIR=/var/tmp</code>. The session took 33 seconds with <code>rc=0</code>, <code>failed=0</code>, and <code>cap_stopped=0</code>. Every arm passed its output, pin, wheel, prompt, residency, and eviction gates; evictions were zero in all 60 reps.</p>
+<table>
+<tr><th>Pair</th><th>Wheel</th><th>Control median ms</th><th>Suppressed median ms</th><th>Control minus suppressed ms</th><th>Read branch</th><span style="display:none">;</span></tr>
+<tr><td>fast-r1</td><td>restored</td><td>139.70037014223635</td><td>130.989755038172</td><td>8.710615104064345</td><td>a</td><span style="display:none">;</span></tr>
+<tr><td>fast-r2</td><td>restored</td><td>137.7709850203246</td><td>131.4592349808663</td><td>6.311750039458275</td><td>a</td><span style="display:none">;</span></tr>
+<tr><td>pr-r1</td><td>PR</td><td>153.1219449825585</td><td>147.11497002281249</td><td>6.006974959746003</td><td>a</td><span style="display:none">;</span></tr>
+</table>
+<p>The fast mean control-minus-suppressed delta is 7.51118257176131 ms. Both fast rounds and the PR pair are within 3 ms of the 7.1316 ms analogue, so read (a) fired. The ordered accounted fraction is 80.5 percent with a 3.3124 ms remainder. The measured deltas remain above as context; no third variant was ordered.</p>
+<h2>Fork and guard provenance</h2>
+<p>The suppression is an applied edit in a stamped copy of the installed dependency, not an edit to the installed file and not a <code>.patch</code> file. The installed <code>generate.py</code> MD5 is <code>b6d0fc6763a7cabedff830e8ea7ab1e7</code>; the stamped executed copy MD5 is <code>8de9b412dcb5c37f8de3fea5184b741f</code>. Each suppressed arm printed the installed and executed MD5s, the guard grep line, an import-time <code>R40Q_GUARD_FIRED</code> marker, and one <code>R40Q_GUARD_FIRED_EXECUTED</code> marker at the suppression site before the first <code>R70-REP</code> record. The diff hunk is <code>diff-hunk.txt</code>; full counts and raw results are in <code>analysis.json</code> and <code>raw/</code>.</p>
+<h2>Open decision</h2>
+<p>The operator&#x27;s window choice remains pending. No PR, merge, origin/main push, build, or vLLM change was made.</p>
+</body></html>

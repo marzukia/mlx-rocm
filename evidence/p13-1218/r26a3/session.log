@@ -1,0 +1,164 @@
+R26-START 09:25:07 attempt=3 final_discriminator=1 per_class_bound=60 session_bound=240
+R26-EXTRACT-MD5 5febe9c400f9ee8cc166f3399bd517e0
+R26-REPLAY-MD5 d90f4ec4cb92ea2ef6ee7e7b46a33135
+R26-ANALYZE-MD5 9eecee2b9e876bde32c5e17e8fe345c4
+R26-FINALIZE-MD5 b5be2be081ce33302329311aa52112aa
+R26-ROOT-READ-MD5 f39203abf9272f6e9c1a46c05f20fe25
+R26-WHEEL-SO-MD5 7f741814096164ab1883328c11882965
+R26-SHAPE-SOURCE-MD5 e10b3728e5dc8a545a0e1b243a90875e
+R26-CONFIG overrides=none box_name_source=environment
+R26-EXTRACT rc=0
+R26-SELECTION steady_reps=1,2,3,4 layer_count=32
+R26-CLASS M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750
+R26-CLASS M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750
+R26-CLASS M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=32 launches_per_layer=1.000000
+R26-CLASS M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750
+R26-SHAPE-DIGEST d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be
+R26-EXTRACT-DONE classes=4 launches_per_rep=125
+R26-CLASS-START 09:25:07 position=1 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:08 position=1 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=1
+B-R26C-ENV class_index=2 smoke_position=1 mode=smoke M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=32 launches_per_layer=1.000000 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=47464448 allocation_mode=zeros pin_env=0 ts=09:25:07.983
+B-R26C-REP-START class_index=2 rep=0 ts=09:25:08.029
+B-R26C-REP-END class_index=2 rep=0 wall_ms=304.500922 matmul_launches=32 ts=09:25:08.334
+B-R26C-REP-START class_index=2 rep=1 ts=09:25:08.334
+B-R26C-REP-END class_index=2 rep=1 wall_ms=14.838223 matmul_launches=32 ts=09:25:08.348
+B-R26C-DONE class_index=2 mode=smoke run_rc=0 valid=True median_ms=14.838223112747073 spread_ms=0.0 allocation_bytes=47464448 ts=09:25:08.349
+R26-CLASS-START 09:25:08 position=3 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:08 position=3 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=0
+B-R26C-ENV class_index=3 smoke_position=3 mode=smoke M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=138680320 allocation_mode=zeros pin_env=0 ts=09:25:08.585
+B-R26C-REP-START class_index=3 rep=0 ts=09:25:08.623
+B-R26C-REP-END class_index=3 rep=0 wall_ms=280.001199 matmul_launches=31 ts=09:25:08.903
+B-R26C-REP-START class_index=3 rep=1 ts=09:25:08.904
+B-R26C-REP-END class_index=3 rep=1 wall_ms=20.518016 matmul_launches=31 ts=09:25:08.924
+B-R26C-DONE class_index=3 mode=smoke run_rc=0 valid=True median_ms=20.518015837296844 spread_ms=0.0 allocation_bytes=138680320 ts=09:25:08.924
+R26-CLASS-START 09:25:08 position=0 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:09 position=0 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=1
+B-R26C-ENV class_index=0 smoke_position=0 mode=smoke M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=30879744 allocation_mode=zeros pin_env=0 ts=09:25:09.161
+B-R26C-REP-START class_index=0 rep=0 ts=09:25:09.200
+B-R26C-REP-END class_index=0 rep=0 wall_ms=266.057259 matmul_launches=31 ts=09:25:09.466
+B-R26C-REP-START class_index=0 rep=1 ts=09:25:09.466
+B-R26C-REP-END class_index=0 rep=1 wall_ms=4.636779 matmul_launches=31 ts=09:25:09.470
+B-R26C-DONE class_index=0 mode=smoke run_rc=0 valid=True median_ms=4.636779194697738 spread_ms=0.0 allocation_bytes=30879744 ts=09:25:09.471
+R26-CLASS-START 09:25:09 position=1 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:10 position=1 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=1
+B-R26C-ENV class_index=2 smoke_position=1 mode=smoke M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=32 launches_per_layer=1.000000 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=47464448 allocation_mode=zeros pin_env=0 ts=09:25:09.708
+B-R26C-REP-START class_index=2 rep=0 ts=09:25:09.749
+B-R26C-REP-END class_index=2 rep=0 wall_ms=266.675029 matmul_launches=32 ts=09:25:10.016
+B-R26C-REP-START class_index=2 rep=1 ts=09:25:10.016
+B-R26C-REP-END class_index=2 rep=1 wall_ms=8.254507 matmul_launches=32 ts=09:25:10.024
+B-R26C-DONE class_index=2 mode=smoke run_rc=0 valid=True median_ms=8.254506858065724 spread_ms=0.0 allocation_bytes=47464448 ts=09:25:10.024
+R26-CLASS-START 09:25:10 position=2 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:10 position=2 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=0
+B-R26C-ENV class_index=1 smoke_position=2 mode=smoke M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=72341504 allocation_mode=zeros pin_env=0 ts=09:25:10.261
+B-R26C-REP-START class_index=1 rep=0 ts=09:25:10.300
+B-R26C-REP-END class_index=1 rep=0 wall_ms=271.252625 matmul_launches=31 ts=09:25:10.571
+B-R26C-REP-START class_index=1 rep=1 ts=09:25:10.571
+B-R26C-REP-END class_index=1 rep=1 wall_ms=9.494135 matmul_launches=31 ts=09:25:10.581
+B-R26C-DONE class_index=1 mode=smoke run_rc=0 valid=True median_ms=9.494135156273842 spread_ms=0.0 allocation_bytes=72341504 ts=09:25:10.581
+R26-CLASS-START 09:25:10 position=3 label=candidate_i alloc=zeros pin=0 mode=smoke
+R26-CLASS-DONE 09:25:11 position=3 label=candidate_i alloc=zeros pin=0 mode=smoke rc=0 elapsed_s=1
+B-R26C-ENV class_index=3 smoke_position=3 mode=smoke M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=138680320 allocation_mode=zeros pin_env=0 ts=09:25:10.816
+B-R26C-REP-START class_index=3 rep=0 ts=09:25:10.857
+B-R26C-REP-END class_index=3 rep=0 wall_ms=281.249080 matmul_launches=31 ts=09:25:11.138
+B-R26C-REP-START class_index=3 rep=1 ts=09:25:11.138
+B-R26C-REP-END class_index=3 rep=1 wall_ms=19.924182 matmul_launches=31 ts=09:25:11.158
+B-R26C-DONE class_index=3 mode=smoke run_rc=0 valid=True median_ms=19.92418197914958 spread_ms=0.0 allocation_bytes=138680320 ts=09:25:11.158
+R26-CLASS-START 09:25:11 position=0 label=timed_unpinned alloc=zeros pin=0 mode=timed
+R26-CLASS-DONE 09:25:11 position=0 label=timed_unpinned alloc=zeros pin=0 mode=timed rc=0 elapsed_s=0
+B-R26C-ENV class_index=0 smoke_position=0 mode=timed M=3072 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=30879744 allocation_mode=zeros pin_env=0 ts=09:25:11.395
+B-R26C-REP-START class_index=0 rep=0 ts=09:25:11.433
+B-R26C-REP-END class_index=0 rep=0 wall_ms=264.738513 matmul_launches=31 ts=09:25:11.698
+B-R26C-REP-START class_index=0 rep=1 ts=09:25:11.698
+B-R26C-REP-END class_index=0 rep=1 wall_ms=4.640386 matmul_launches=31 ts=09:25:11.703
+B-R26C-REP-START class_index=0 rep=2 ts=09:25:11.703
+B-R26C-REP-END class_index=0 rep=2 wall_ms=4.336680 matmul_launches=31 ts=09:25:11.707
+B-R26C-REP-START class_index=0 rep=3 ts=09:25:11.707
+B-R26C-REP-END class_index=0 rep=3 wall_ms=4.115492 matmul_launches=31 ts=09:25:11.711
+B-R26C-REP-START class_index=0 rep=4 ts=09:25:11.711
+B-R26C-REP-END class_index=0 rep=4 wall_ms=3.813880 matmul_launches=31 ts=09:25:11.715
+B-R26C-REP-START class_index=0 rep=5 ts=09:25:11.715
+B-R26C-REP-END class_index=0 rep=5 wall_ms=3.813149 matmul_launches=31 ts=09:25:11.719
+B-R26C-REP-START class_index=0 rep=6 ts=09:25:11.719
+B-R26C-REP-END class_index=0 rep=6 wall_ms=3.809041 matmul_launches=31 ts=09:25:11.723
+B-R26C-REP-START class_index=0 rep=7 ts=09:25:11.723
+B-R26C-REP-END class_index=0 rep=7 wall_ms=3.807097 matmul_launches=31 ts=09:25:11.726
+B-R26C-REP-START class_index=0 rep=8 ts=09:25:11.726
+B-R26C-REP-END class_index=0 rep=8 wall_ms=3.807098 matmul_launches=31 ts=09:25:11.730
+B-R26C-REP-START class_index=0 rep=9 ts=09:25:11.730
+B-R26C-REP-END class_index=0 rep=9 wall_ms=3.803701 matmul_launches=31 ts=09:25:11.734
+B-R26C-DONE class_index=0 mode=timed run_rc=0 valid=True median_ms=3.8131489418447018 spread_ms=0.8366850670427084 allocation_bytes=30879744 ts=09:25:11.734
+R26-CLASS-START 09:25:11 position=1 label=timed_unpinned alloc=zeros pin=0 mode=timed
+R26-CLASS-DONE 09:25:12 position=1 label=timed_unpinned alloc=zeros pin=0 mode=timed rc=0 elapsed_s=1
+B-R26C-ENV class_index=2 smoke_position=1 mode=timed M=5120 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=32 launches_per_layer=1.000000 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=47464448 allocation_mode=zeros pin_env=0 ts=09:25:11.971
+B-R26C-REP-START class_index=2 rep=0 ts=09:25:12.009
+B-R26C-REP-END class_index=2 rep=0 wall_ms=266.852144 matmul_launches=32 ts=09:25:12.276
+B-R26C-REP-START class_index=2 rep=1 ts=09:25:12.276
+B-R26C-REP-END class_index=2 rep=1 wall_ms=8.293181 matmul_launches=32 ts=09:25:12.285
+B-R26C-REP-START class_index=2 rep=2 ts=09:25:12.285
+B-R26C-REP-END class_index=2 rep=2 wall_ms=7.687504 matmul_launches=32 ts=09:25:12.292
+B-R26C-REP-START class_index=2 rep=3 ts=09:25:12.292
+B-R26C-REP-END class_index=2 rep=3 wall_ms=7.679559 matmul_launches=32 ts=09:25:12.300
+B-R26C-REP-START class_index=2 rep=4 ts=09:25:12.300
+B-R26C-REP-END class_index=2 rep=4 wall_ms=7.651025 matmul_launches=32 ts=09:25:12.308
+B-R26C-REP-START class_index=2 rep=5 ts=09:25:12.308
+B-R26C-REP-END class_index=2 rep=5 wall_ms=7.705088 matmul_launches=32 ts=09:25:12.315
+B-R26C-REP-START class_index=2 rep=6 ts=09:25:12.315
+B-R26C-REP-END class_index=2 rep=6 wall_ms=7.672456 matmul_launches=32 ts=09:25:12.323
+B-R26C-REP-START class_index=2 rep=7 ts=09:25:12.323
+B-R26C-REP-END class_index=2 rep=7 wall_ms=7.644773 matmul_launches=32 ts=09:25:12.331
+B-R26C-REP-START class_index=2 rep=8 ts=09:25:12.331
+B-R26C-REP-END class_index=2 rep=8 wall_ms=7.636738 matmul_launches=32 ts=09:25:12.338
+B-R26C-REP-START class_index=2 rep=9 ts=09:25:12.338
+B-R26C-REP-END class_index=2 rep=9 wall_ms=7.660002 matmul_launches=32 ts=09:25:12.346
+B-R26C-DONE class_index=2 mode=timed run_rc=0 valid=True median_ms=7.672455860301852 spread_ms=0.6564429495483637 allocation_bytes=47464448 ts=09:25:12.346
+R26-CLASS-START 09:25:12 position=2 label=timed_unpinned alloc=zeros pin=0 mode=timed
+R26-CLASS-DONE 09:25:13 position=2 label=timed_unpinned alloc=zeros pin=0 mode=timed rc=0 elapsed_s=1
+B-R26C-ENV class_index=1 smoke_position=2 mode=timed M=3072 N=977 K=8192 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=72341504 allocation_mode=zeros pin_env=0 ts=09:25:12.583
+B-R26C-REP-START class_index=1 rep=0 ts=09:25:12.622
+B-R26C-REP-END class_index=1 rep=0 wall_ms=272.110861 matmul_launches=31 ts=09:25:12.894
+B-R26C-REP-START class_index=1 rep=1 ts=09:25:12.894
+B-R26C-REP-END class_index=1 rep=1 wall_ms=9.536514 matmul_launches=31 ts=09:25:12.904
+B-R26C-REP-START class_index=1 rep=2 ts=09:25:12.904
+B-R26C-REP-END class_index=1 rep=2 wall_ms=9.228322 matmul_launches=31 ts=09:25:12.913
+B-R26C-REP-START class_index=1 rep=3 ts=09:25:12.913
+B-R26C-REP-END class_index=1 rep=3 wall_ms=9.220557 matmul_launches=31 ts=09:25:12.923
+B-R26C-REP-START class_index=1 rep=4 ts=09:25:12.923
+B-R26C-REP-END class_index=1 rep=4 wall_ms=9.230615 matmul_launches=31 ts=09:25:12.932
+B-R26C-REP-START class_index=1 rep=5 ts=09:25:12.932
+B-R26C-REP-END class_index=1 rep=5 wall_ms=9.216569 matmul_launches=31 ts=09:25:12.941
+B-R26C-REP-START class_index=1 rep=6 ts=09:25:12.941
+B-R26C-REP-END class_index=1 rep=6 wall_ms=9.202923 matmul_launches=31 ts=09:25:12.950
+B-R26C-REP-START class_index=1 rep=7 ts=09:25:12.950
+B-R26C-REP-END class_index=1 rep=7 wall_ms=9.203575 matmul_launches=31 ts=09:25:12.959
+B-R26C-REP-START class_index=1 rep=8 ts=09:25:12.959
+B-R26C-REP-END class_index=1 rep=8 wall_ms=9.207852 matmul_launches=31 ts=09:25:12.969
+B-R26C-REP-START class_index=1 rep=9 ts=09:25:12.969
+B-R26C-REP-END class_index=1 rep=9 wall_ms=9.183957 matmul_launches=31 ts=09:25:12.978
+B-R26C-DONE class_index=1 mode=timed run_rc=0 valid=True median_ms=9.216569131240249 spread_ms=0.3525572828948498 allocation_bytes=72341504 ts=09:25:12.978
+R26-CLASS-START 09:25:13 position=3 label=timed_unpinned alloc=zeros pin=0 mode=timed
+R26-CLASS-DONE 09:25:13 position=3 label=timed_unpinned alloc=zeros pin=0 mode=timed rc=0 elapsed_s=0
+B-R26C-ENV class_index=3 smoke_position=3 mode=timed M=16384 N=977 K=3072 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 launches_per_rep=31 launches_per_layer=0.968750 shape_digest=d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be wheel_so_md5=7f741814096164ab1883328c11882965 allocation_bytes=138680320 allocation_mode=zeros pin_env=0 ts=09:25:13.213
+B-R26C-REP-START class_index=3 rep=0 ts=09:25:13.253
+B-R26C-REP-END class_index=3 rep=0 wall_ms=282.827379 matmul_launches=31 ts=09:25:13.536
+B-R26C-REP-START class_index=3 rep=1 ts=09:25:13.536
+B-R26C-REP-END class_index=3 rep=1 wall_ms=19.955661 matmul_launches=31 ts=09:25:13.556
+B-R26C-REP-START class_index=3 rep=2 ts=09:25:13.556
+B-R26C-REP-END class_index=3 rep=2 wall_ms=19.905516 matmul_launches=31 ts=09:25:13.576
+B-R26C-REP-START class_index=3 rep=3 ts=09:25:13.576
+B-R26C-REP-END class_index=3 rep=3 wall_ms=19.918521 matmul_launches=31 ts=09:25:13.596
+B-R26C-REP-START class_index=3 rep=4 ts=09:25:13.596
+B-R26C-REP-END class_index=3 rep=4 wall_ms=19.994775 matmul_launches=31 ts=09:25:13.616
+B-R26C-REP-START class_index=3 rep=5 ts=09:25:13.616
+B-R26C-REP-END class_index=3 rep=5 wall_ms=19.965548 matmul_launches=31 ts=09:25:13.636
+B-R26C-REP-START class_index=3 rep=6 ts=09:25:13.636
+B-R26C-REP-END class_index=3 rep=6 wall_ms=19.977803 matmul_launches=31 ts=09:25:13.656
+B-R26C-REP-START class_index=3 rep=7 ts=09:25:13.656
+B-R26C-REP-END class_index=3 rep=7 wall_ms=20.011255 matmul_launches=31 ts=09:25:13.676
+B-R26C-REP-START class_index=3 rep=8 ts=09:25:13.676
+B-R26C-REP-END class_index=3 rep=8 wall_ms=20.395173 matmul_launches=31 ts=09:25:13.696
+B-R26C-REP-START class_index=3 rep=9 ts=09:25:13.696
+B-R26C-REP-END class_index=3 rep=9 wall_ms=20.789639 matmul_launches=31 ts=09:25:13.717
+B-R26C-DONE class_index=3 mode=timed run_rc=0 valid=True median_ms=19.977802876383066 spread_ms=0.8841229137033224 allocation_bytes=138680320 ts=09:25:13.717
+R26-ARMS-DONE 09:25:13 rc=0 route_closed=0
+R26-ANALYZE rc=0
+R26-DONE 09:25:13 rc=0

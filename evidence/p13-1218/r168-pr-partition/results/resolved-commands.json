@@ -1,0 +1,64 @@
+{
+  "start_iso": "2026-12-22T08:55:12Z",
+  "cap_s": 180,
+  "route": "PR_DEFAULT",
+  "arms": [
+    {
+      "mode": "unprofiled",
+      "timeout_s": 180,
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "<HOME>/r168-pr-scripts-20261222/r168_pr_probe.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "<HOME>/r168-pr-partition-20261222/raw",
+        "unprofiled"
+      ],
+      "env": {
+        "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "R70_REPO": "<HOME>/r72-pr-control-20261222",
+        "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+        "R70_BINARY_SOURCE": "R168PR_unprofiled",
+        "R70_REQUIRE_RESIDENCY": "1",
+        "R70_REPS": "10",
+        "R70_OUTPUT_GATE": "1",
+        "R115_TIMER_ARM": "0",
+        "R140_PROMPT_JSON": "<HOME>/r141-phi4-attempt3/phi4-prompt.json",
+        "R141_PROMPT_JSON": "<HOME>/r141-phi4-attempt3/phi4-prompt.json",
+        "MLX_ROCM_RETILE_ATTENTION": "0"
+      }
+    },
+    {
+      "mode": "profiled",
+      "timeout_s": 174,
+      "command": [
+        "<MODELS>/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3",
+        "--kernel-trace",
+        "-d",
+        "<HOME>/r168-pr-partition-20261222/traces/profiled",
+        "-f",
+        "csv",
+        "--",
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "<HOME>/r168-pr-scripts-20261222/r168_pr_probe.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "<HOME>/r168-pr-partition-20261222/raw",
+        "profiled"
+      ],
+      "env": {
+        "PYTHONPATH": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "R70_REPO": "<HOME>/r72-pr-control-20261222",
+        "R70_EXPECTED_SO_MD5": "637ff91e27b1ed966bec41335bd6e674",
+        "R70_BINARY_SOURCE": "R168PR_profiled",
+        "R70_REQUIRE_RESIDENCY": "1",
+        "R70_REPS": "10",
+        "R70_OUTPUT_GATE": "1",
+        "R115_TIMER_ARM": "0",
+        "R140_PROMPT_JSON": "<HOME>/r141-phi4-attempt3/phi4-prompt.json",
+        "R141_PROMPT_JSON": "<HOME>/r141-phi4-attempt3/phi4-prompt.json",
+        "MLX_ROCM_RETILE_ATTENTION": "0"
+      }
+    }
+  ]
+}

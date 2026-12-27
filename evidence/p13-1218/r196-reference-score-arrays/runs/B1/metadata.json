@@ -1,0 +1,71 @@
+{
+  "form": "B",
+  "generated_ids": [
+    976
+  ],
+  "n_batch": 2048,
+  "n_ubatch": 512,
+  "no_cache": "fresh_server_process",
+  "payload_floor": {
+    "entries_decimal_spacing_greater_than_float32_ulp": 12,
+    "float32_ulp_at_max_abs": 3.814697265625e-06,
+    "max_implied_decimal_spacing": 0.1,
+    "max_significant_decimal_digits": 17,
+    "method": "Decimal lexemes from raw response; spacing=10^decimal exponent; float32 spacing=np.spacing(float32(scores))",
+    "min_implied_decimal_spacing": 1e-16,
+    "min_significant_decimal_digits": 3,
+    "numeric_score_count": 200064,
+    "payload_floor_limited": false
+  },
+  "port": 59995,
+  "request_elapsed_s": 1.211426019668579,
+  "request_end_iso": "2026-12-22T15:52:48Z",
+  "request_start_iso": "2026-12-22T15:52:48Z",
+  "response_bytes": 19487369,
+  "response_md5": "e8d6e0e7f79ce93365a6dd87a5d4ea68",
+  "response_prompt_n": 978,
+  "response_sha256": "cdee70fb4be69dc5482d82972ba78e77662e315cf9babf2be7887d7e909fbab4",
+  "run": "B1",
+  "score_token_order": "ascending token id; source candidates aligned by id",
+  "score_value_key": "logprob",
+  "scores_dtype": "float64",
+  "scores_sha256": "834cdf565fc12de3f5ac61cf3002886801c0076bce9f37b6d81def096fbce438",
+  "scores_shape": [
+    200064
+  ],
+  "server_command": [
+    "<HOME>/llama.cpp/build-rocm/bin/llama-server",
+    "-m",
+    "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf",
+    "-ngl",
+    "99",
+    "-t",
+    "8",
+    "--parallel",
+    "1",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "512",
+    "--port",
+    "59995",
+    "--alias",
+    "r196-reference",
+    "-v"
+  ],
+  "server_done_iso": "2026-12-22T15:52:49Z",
+  "server_log_prompt_ms": 102.31,
+  "server_log_prompt_n": 978,
+  "server_pid": 2617014,
+  "server_start_iso": "2026-12-22T15:52:47Z",
+  "status": "COMPLETE",
+  "token_identity_evidence": {
+    "request_body_sha256": "699be2a96fe8fb1705bbc231d21dd2934a78c0561e03624480909b62e63d1c16",
+    "request_id_sequence_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "response_usage_prompt_tokens": null,
+    "server_log_prompt_n": 978,
+    "verbose_tokens_evaluated": 978
+  },
+  "token_identity_gate": "PASS",
+  "verbose_prompt_n": 978
+}

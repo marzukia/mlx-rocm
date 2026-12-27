@@ -1,0 +1,39 @@
+COMMAND: rocprofv3 --list-avail
+VERSION: version: 1.3.2
+        git_revision: 2b22ab0195cc1461cd9abf3b969e9dd7c10af350
+        library_arch: x86_64-unknown-linux-gnu
+         system_name: Linux
+    system_processor: x86_64
+      system_version: 6.12.73-95.123.amzn2023.x86_64
+         compiler_id: Clang
+    compiler_version: 23.0.0
+        rocm_version: 7.14.0
+Counter_Name        :	MeanOccupancyPerActiveCU
+Description         :	Mean occupancy per active compute unit.
+Expression          :	reduce(SQ_WAVE_CYCLES,sum)/reduce(SQ_BUSY_CYCLES,sum)
+SPM                 :	Not Supported
+Dimensions          :	DIMENSION_INSTANCE[0:0]
+Counter_Name        :	MeanOccupancyPerCU
+Description         :	Mean occupancy per compute unit.
+Expression          :	reduce(SQ_WAVE_CYCLES,sum)/reduce(GRBM_GUI_ACTIVE,max)/CU_NUM
+SPM                 :	Not Supported
+Dimensions          :	DIMENSION_INSTANCE[0:0]
+Counter_Name        :	OccupancyPercent
+Description         :	GPU Occupancy as % of maximum.
+Expression          :	100*reduce(SQ_WAVE_CYCLES,sum)/reduce(GRBM_GUI_ACTIVE,max)/CU_NUM/32
+SPM                 :	Not Supported
+Dimensions          :	DIMENSION_INSTANCE[0:0]
+Counter_Name        :	max_waves_per_simd
+Description         :	Constant value max_waves_per_simd from agent properties
+Counter_Name        :	wave_front_size
+Description         :	Constant value wave_front_size from agent properties
+Counter_Name        :	lds_size_in_kb
+Description         :	Constant value lds_size_in_kb from agent properties
+AGENT_INFO_SOURCE: R159 candidate profiler agent-info CSV
+Simd_Count=128
+Max_Waves_Per_Simd=16
+Lds_Size_In_Kb=64
+Wave_Front_Size=32
+Cu_Count=64
+Max_Waves_Per_Cu=32
+Workgroup_Max_Size=1024

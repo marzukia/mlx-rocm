@@ -1,0 +1,409 @@
+R40R-ARM-ENV label=restored-A-qwen35-4b-r2 wheel=restored window=A face=qwen35-4b round=2 repo=<HOME>/r72-packed-read-v2-pr target=<HOME>/r112-final-target-20261222 wheel_md5=0af191d941185962de2ba32eb3b8503f driver=<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py driver_md5=827fc065c4d507d7549af16a45b98846 wrapper_md5=a000331642195c939c6a850417ff4fb9 prompt_override=NONE route=MLX_ROCM_R159=1
+R40R-REGION-DEFINITION window=A driver=<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+R70-PACKED-BYTES {"packed_container_file_bytes": 3034300695, "packed_model_file_bytes": 3034147328}
+R70-ENV {"arm": "unprofiled", "binary_source": "R40R_restored-A-qwen35-4b-r2", "cache_env_absent": true, "card_total_bytes": 17095983104, "cold_excluded": 1, "default_pin": true, "device": "Device(gpu, 0)", "face": "qwen35-4b", "job_form": "identity_run_gen_tokens_1", "model_src": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "packed_model_file_bytes": 3034147328, "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6", "prompt_tokens": 1005, "repo_head": "573233c96e954578636116f867351707b407f989", "reps": 10, "resolved_model": "<HOME>/.cache/huggingface/hub/models--mlx-community--Qwen3.5-4B-4bit/snapshots/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c", "wheel_so_md5": "0af191d941185962de2ba32eb3b8503f"}
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=12352 N=1004 K=2560 dt=14
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[rescale-batch] retile=0 D=256 tile_floats=320 kv_sh_bytes=8192 requested_batch=0 kv_only_max_batch=0 chosen_batch=0 staging_bytes=0 rounds=0 q_region_bytes=32768 smem_bytes=16384
+[wmma-layout] dynamic_smem=16384 local_shared_bytes=16384 per_workgroup_scratch_bytes=16384 global_scratch_bytes=4194304 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.027182279154658318, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 9.059176780283451, "first_token_sync_ms": 24.13588110357523, "prompt_build_ms": 1153.6741498857737}, "rep": 0, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 1245.1475800480694}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.011353055015206337, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.6907760184258223, "first_token_sync_ms": 13.744089985266328, "prompt_build_ms": 228.6297648679465}, "rep": 1, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 245.1161991339177}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.009366776794195175, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.6554688811302185, "first_token_sync_ms": 13.711728155612946, "prompt_build_ms": 229.28425506688654}, "rep": 2, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 245.69220002740622}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.008816365152597427, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.65109003521502, "first_token_sync_ms": 13.6998959351331, "prompt_build_ms": 230.0813151523471}, "rep": 3, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 246.47116498090327}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.007797032594680786, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.653225092217326, "first_token_sync_ms": 13.66563094779849, "prompt_build_ms": 230.34678702242672}, "rep": 4, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 246.7001888435334}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.008416827768087387, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.681689104065299, "first_token_sync_ms": 13.64071387797594, "prompt_build_ms": 229.31200684979558}, "rep": 5, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 245.66776305437088}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.007493654265999794, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.6401698123663664, "first_token_sync_ms": 13.728909892961383, "prompt_build_ms": 229.2976900935173}, "rep": 6, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 245.69969298318028}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.007585855200886726, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.6838930789381266, "first_token_sync_ms": 13.669637963175774, "prompt_build_ms": 230.11297499760985}, "rep": 7, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 246.49967905133963}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.007573980838060379, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.667982829734683, "first_token_sync_ms": 13.672925066202879, "prompt_build_ms": 229.94587779976428}, "rep": 8, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 246.31964787840843}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+R70-REP {"allocator_cache_snapshot_ms": 0.008076196536421776, "arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "phase_ms": {"first_decode_enqueue_ms": 2.676539123058319, "first_token_sync_ms": 13.660982018336654, "prompt_build_ms": 230.1382222212851}, "rep": 9, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "fde7e47b93799b62", "wall_ms": 246.51307403109968}
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=12352 N=1005 K=2560 dt=14
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-layout] blocks_per_CU=4 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=16384 registers=244 shared_size_bytes=0
+R70-OUTPUT {"count": 8, "generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "identity_1token": {"generated_token_ids": [90700], "stream_sha": "fde7e47b93799b62"}, "identity_8token": {"generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "last_logits_shape": [1, 248320], "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55", "stream_sha": "692de18e769cf318"}, "last_logits_shape": [1, 248320], "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55", "stream_sha": "692de18e769cf318"}
+R70-ARM-DONE face=qwen35-4b arm=unprofiled rc=0 valid=True stream_bank_match=False
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=4387392 active_cache_peak=14512404664
+R40R-REP-COUNTERS face=qwen35-4b rep=0 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=1 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=2 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=3 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=4 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=5 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=6 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=7 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=8 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REP-COUNTERS face=qwen35-4b rep=9 evictions=0 cache_peak=0 non_cache_active_bytes=6428486160
+R40R-REGION-DEFINITION window=A driver=<HOME>/r40r-denominator-board-20261222-attempt3/scripts/r115_probe.py

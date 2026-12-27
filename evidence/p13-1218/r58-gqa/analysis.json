@@ -1,0 +1,134 @@
+{
+  "gate0": {
+    "attempt1": {
+      "rc": 1,
+      "reason": "NAMESPACE_ERROR",
+      "repo_head": "3686d69ca2b273c03a5821ee4d7086fffd6013a4"
+    },
+    "attempt2": {
+      "rc": 0,
+      "repo_head": "55a7c41225f3007020750a3624052105aaae8282",
+      "wheel_so_md5": "cfffe203cb5ad56b2938e15ad646be27"
+    }
+  },
+  "gate1": {
+    "comparison": {
+      "generated_token_ids": {
+        "match": true,
+        "parent": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "r58": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ]
+      },
+      "last_logits_shape": {
+        "match": true,
+        "parent": [
+          1,
+          200064
+        ],
+        "r58": [
+          1,
+          200064
+        ]
+      },
+      "logits_sha256": {
+        "match": true,
+        "parent": "f245f7d8b56fa1da36dc8c99e319b5d2d52d82a8707c3d5f3984fdb497ad3222",
+        "r58": "f245f7d8b56fa1da36dc8c99e319b5d2d52d82a8707c3d5f3984fdb497ad3222"
+      },
+      "path_counts": {
+        "match": true,
+        "parent": {
+          "qmm:QMV": 1152,
+          "qmm:WMMA": 125
+        },
+        "r58": {
+          "qmm:QMV": 1152,
+          "qmm:WMMA": 125
+        }
+      },
+      "stream_sha": {
+        "match": true,
+        "parent": "adc48af7fc0a03dc",
+        "r58": "adc48af7fc0a03dc"
+      }
+    },
+    "note": "The first new-wheel probe stopped on an incorrect PIPE path expectation; its raw output is preserved. The verdict uses the direct parent-control comparison, not the older pipe bank.",
+    "reference": "parent-lane control built from dd5a748 with the same probe and QMM guard",
+    "status": "PASS"
+  },
+  "gate2": {
+    "accepted_ms": 155.2205,
+    "band_ms": 5.45,
+    "parent_control": {
+      "complete": true,
+      "median_ms": 536.8342828005552,
+      "n": 9,
+      "valid": true,
+      "walls_ms": [
+        556.3201832119375,
+        536.1646141391248,
+        536.01926099509,
+        536.8626748677343,
+        536.6340440232307,
+        536.9253167882562,
+        536.8342828005552,
+        536.6731490939856,
+        537.5010841526091
+      ],
+      "wheel_so_md5": "e49e00c14c518c2f3c80391171f8d399"
+    },
+    "parent_relative_delta_ms": 44.375567231327295,
+    "r58": {
+      "accepted_ms": 155.2205,
+      "band_ms": 5.45,
+      "complete": true,
+      "drop_ms": -425.9893500318825,
+      "errors": [],
+      "gate": "FAIL",
+      "median_ms": 581.2098500318825,
+      "required_drop_ms": 16.35,
+      "steady_n": 9,
+      "stream_stable": true,
+      "valid": true,
+      "walls_ms": [
+        608.3619999699295,
+        584.9929118994623,
+        581.0797528829426,
+        581.2041200697422,
+        581.9375580176711,
+        580.8053850196302,
+        581.8919001612812,
+        581.2098500318825,
+        581.1357679776847
+      ],
+      "wheel_so_md5": "cfffe203cb5ad56b2938e15ad646be27"
+    },
+    "required_drop_ms": 16.35,
+    "status": "FAIL"
+  },
+  "gates_3_4": "NOT_RUN_GATE2_FAILED",
+  "scope": {
+    "answer_key_change": "NONE",
+    "engine_change": "R58_BRANCH_ONLY",
+    "merge": "NONE",
+    "pr": "NONE"
+  },
+  "status": "STOP_GATE2_FAIL"
+}

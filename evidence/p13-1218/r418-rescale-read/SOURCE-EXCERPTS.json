@@ -1,0 +1,19 @@
+{
+  "file": "mlx/backend/rocm/flash_attention_wmma.hip",
+  "regions": [
+    {
+      "fact": "scale_old and scale_reg are computed in the row-owned register state",
+      "lines": "353-382"
+    },
+    {
+      "fact": "unconditional rescale, batched shared-memory store, scalar multiply, reload, and barriers",
+      "lines": "386-445"
+    },
+    {
+      "fact": "K/V block loop bounds the rescale to one execution per key block",
+      "lines": "239-246"
+    }
+  ],
+  "source_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+  "source_md5": "79b24ba1b1caa30025fd0f107540c8d3"
+}

@@ -1,0 +1,14 @@
+# R60 paired-control terminal
+
+STATUS: READ_C_WALL_SCATTER_NO_VERDICT; GQA_RETEST=NOT_RUN; PR=NONE.
+MACHINE TIME: attempt 1 session 2026-12-20T02:31:07Z to 02:32:43Z (96 s); attempt 2 session 02:35:09Z to 02:37:13Z (124 s); combined session time 220 s; overall stamp span 366 s. Named build/run windows remain in the raw session logs.
+PROVENANCE: lane head 74a819659e8f842e8866e8f4655c20dee3bdd2c5; board source 6312ad6caa61cd0ac3103a50b44f91c49a9c48e5; board and candidate libmlx.so MD5 7f741814096164ab1883328c11882965 and 7c026e2057b4f1c858abfb54aa34cf60; prompt file MD5 ebcf931fa66a1a86b4c1e444d4fd968c; TMPDIR=/var/tmp; harness diff rc=0.
+ATTEMPT 1: both builds and runs returned rc=0. Fixed board counter offsets were invalid for the candidate binary, which printed zero per-rep counters and an implausible cache peak while its exit stats dump still showed hits=500, inserts=125, and cache_bytes_peak=6272581632. The attempt is preserved as an instrument finding, not used for the verdict.
+ATTEMPT 2: the full paired build/run repeated with nm-resolved counter addresses. Board build 02:35:09Z to 02:36:06Z, control run 02:36:07Z to 02:36:11Z, candidate build 02:36:11Z to 02:37:08Z, candidate run 02:37:08Z to 02:37:13Z; all rc=0 and both MD5 stamps matched.
+PAIRED RESULT: board control steady n=4 median 152.76363457087427 ms, spread 11.47400587797165 ms; reverted candidate steady n=4 median 208.85328494478017 ms, spread 13.36176902987063 ms; delta 56.0896503739059 ms. The candidate median is outside the control observed range and the delta exceeds the control spread.
+STATE: both binaries printed hits [0,125,125,125,125], inserts [125,0,0,0,0], cache_bytes_peak=6272581632, dcache stats present, and stream SHA 3cb65cad26f0a517. The reverted build therefore reproduces the graded state.
+READ (a): NOT FIRED on the wall condition because the candidate median is not within the paired control scatter.
+READ (b): NOT FIRED on the dcache counters because hits does not stay zero and cache_bytes_peak stays 6272581632 rather than about 1.23 GB. The allocator cache_after_bytes cold value 1231059512 is banked separately and is not substituted for the dcache field.
+READ (c): FIRED because the reverted build reproduces the state while its wall differs from the paired control by more than the control spread. Both numbers are reported and no verdict is given.
+SPEED: candidate current-environment 4682.713035893013 tok/s = 48.732066852181916% of the 9609.1 anchor; paired-control current-environment 6402.047206766736 tok/s = 66.62483694380053%; accepted-set context 6300.714145360955 tok/s = 65.57028384927781% at 155.2205 ms. All are below the 80% bar and the figures are labelled, not blended.
+SCOPE: applied code commit 74a8196 removes only the Mrun==977 guard and its R46 comment; the Mrun==419 guard is unchanged. No PR, answer-key change, GQA retest, or merge. Bank: evidence/p13-1218/r60-paired-control.

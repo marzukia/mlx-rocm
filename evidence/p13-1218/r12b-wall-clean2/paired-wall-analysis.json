@@ -1,0 +1,134 @@
+{
+  "flag_name": "MLX_ROCM_ATTENTION_KEY_TILE_128",
+  "flag_values": {
+    "candidate": 1,
+    "control": 0
+  },
+  "funding_bar_ms": 8.0,
+  "fused_unpack": "UNSET",
+  "median_paired_saving_ms": -2.710798871703446,
+  "method": "four balanced unprofiled rounds; one arm per process; paired saving = control median - candidate median; position term = first-arm mean - second-arm mean",
+  "no_round_worse_than_ms": -2.0,
+  "paired_deltas": [
+    {
+      "candidate": "round1-candidate",
+      "control": "round1-control",
+      "round": "round1",
+      "saving_ms": -3.102604066953063
+    },
+    {
+      "candidate": "round2-candidate",
+      "control": "round2-control",
+      "round": "round2",
+      "saving_ms": -2.3906277492642403
+    },
+    {
+      "candidate": "round3-candidate",
+      "control": "round3-control",
+      "round": "round3",
+      "saving_ms": -3.0309699941426516
+    },
+    {
+      "candidate": "round4-candidate",
+      "control": "round4-control",
+      "round": "round4",
+      "saving_ms": -2.252916106954217
+    }
+  ],
+  "paired_saving_spread_ms": 0.849687959998846,
+  "position_terms": {
+    "candidate": {
+      "first_mean_ms": 149.4671624386683,
+      "first_minus_second_ms": 0.011868425644934177,
+      "second_mean_ms": 149.45529401302338
+    },
+    "control": {
+      "first_mean_ms": 146.38850698247552,
+      "first_minus_second_ms": -0.7568835280835629,
+      "second_mean_ms": 147.14539051055908
+    }
+  },
+  "rounds": [
+    {
+      "flag": 0,
+      "label": "round1-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.1334191262722,
+      "n": 9,
+      "spread_ms": 30.599673045799136,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round1-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 149.23602319322526,
+      "n": 9,
+      "spread_ms": 11.049146065488458,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round2-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 149.16369784623384,
+      "n": 9,
+      "spread_ms": 19.489620812237263,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round2-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.7730700969696,
+      "n": 9,
+      "spread_ms": 12.099145213142037,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round3-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 146.64359483867884,
+      "n": 9,
+      "spread_ms": 12.186429230496287,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round3-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 149.6745648328215,
+      "n": 9,
+      "spread_ms": 12.44124211370945,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 1,
+      "label": "round4-candidate",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 149.77062703110278,
+      "n": 9,
+      "spread_ms": 10.410035029053688,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    },
+    {
+      "flag": 0,
+      "label": "round4-control",
+      "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+      "median_ms": 147.51771092414856,
+      "n": 9,
+      "spread_ms": 12.553846230730414,
+      "stream_1token": "3cb65cad26f0a517",
+      "stream_8token": "adc48af7fc0a03dc"
+    }
+  ],
+  "wall_gate_pass": false
+}

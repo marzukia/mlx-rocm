@@ -1,0 +1,38 @@
+{
+  "cap_s": 120,
+  "card_provenance": {
+    "attribute_ids": [
+      59,
+      60
+    ],
+    "memory_bus_width_bits": 256,
+    "memory_clock_mhz": 1258.0,
+    "memory_clock_rate_khz": 1258000,
+    "rocm_smi_or_amd_smi": "unavailable",
+    "rocminfo_memory_fields": "unavailable",
+    "source": "HIP_device_get_attribute"
+  },
+  "points": [
+    {
+      "achieved_bandwidth_B_per_s": 561216831367.2029,
+      "array_bytes": 8589934592,
+      "copy_payload_bytes": 8589934592,
+      "copy_verified": true,
+      "copy_walls_s": [
+        0.015335767,
+        0.015276054
+      ],
+      "fallback_reason": "two 8 GiB allocations returned OOM; one 8 GiB allocation used two 4 GiB copies",
+      "label": "8GiB_chunked_fallback",
+      "status": "PASS",
+      "streams": 1,
+      "transferred_bytes_read_plus_write": 17179869184,
+      "wall_s": 0.030611821
+    }
+  ],
+  "profiler": "NONE",
+  "status": "PASS",
+  "vehicle": "HIP_device_to_device_memcpy_async",
+  "wheel_loaded": true,
+  "wheel_md5": "2b522f6e106cea5048dfedd5ddbd97c8"
+}

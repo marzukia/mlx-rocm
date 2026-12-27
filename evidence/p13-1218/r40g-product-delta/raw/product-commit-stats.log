@@ -1,0 +1,45 @@
+226e445 R116: add flag-gated re-tiled attention
+ mlx/backend/rocm/flash_attention_wmma.hip | 61 ++++++++++++++++++++++++-------
+ 1 file changed, 48 insertions(+), 13 deletions(-)
+0cbec29 R116: restore shipped smem overload
+ mlx/backend/rocm/flash_attention_wmma.hip | 2 ++
+ 1 file changed, 2 insertions(+)
+50d449a R121: preserve re-tiled Q chunks
+ mlx/backend/rocm/flash_attention_wmma.hip | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+530fb20 R121: remove smem default arguments
+ mlx/backend/rocm/flash_attention_wmma.hip | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+be75e0a R124: restore full-width chunk padding
+ mlx/backend/rocm/flash_attention_wmma.hip | 33 ++++++++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
+8a1d3b7 R129: restore K-block scratch handoff fence
+ mlx/backend/rocm/flash_attention_wmma.hip | 2 ++
+ 1 file changed, 2 insertions(+)
+9687258 R129: revert measured no-op fence
+ mlx/backend/rocm/flash_attention_wmma.hip | 2 --
+ 1 file changed, 2 deletions(-)
+176f374 R131: use WMMA synchronization at K-block handoff
+ mlx/backend/rocm/flash_attention_wmma.hip | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+8f1b30f R131: revert measured no-op flush
+ mlx/backend/rocm/flash_attention_wmma.hip | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+43715b5 R142: grow re-tile window for batch-four staging
+ mlx/backend/rocm/flash_attention_wmma.hip | 66 +++++++++++++++++++++++++------
+ 1 file changed, 55 insertions(+), 11 deletions(-)
+89b39a4 R144: broadcast scale_old across lanes
+ mlx/backend/rocm/flash_attention_wmma.hip | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+0eed94f R150: wait for MMA at phase boundaries
+ mlx/backend/rocm/flash_attention_wmma.hip | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+44a0812 R150 fallback: depend on accumulator at phase boundaries
+ mlx/backend/rocm/flash_attention_wmma.hip | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+226039c R153: add opt-in packed fused-unpack path
+ mlx/backend/rocm/quantized/qmm.hip | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+ba7c28d R159: gate halved attention staging path
+ mlx/backend/rocm/flash_attention_wmma.hip | 38 +++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 12 deletions(-)

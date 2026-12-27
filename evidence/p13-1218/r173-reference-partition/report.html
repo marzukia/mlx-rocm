@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R173 reference partition</title></head><body>
+<h1>R173 reference partition</h1>
+<p>STATUS=INSTRUMENT_FINDING PARTITION_PUBLISHED=false ELAPSED_S=18 DECODE=FROZEN BUILD=NOT_RUN LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED</p>
+<p>PROFILER support_banner=true unsupported_device=false trace_rows=12855</p>
+<p>COVERAGE pooled=0.9264393988133685 per_rep_min=0.893806275574812 per_rep_max=0.9331981912089394 band=0.85-1.00</p>
+<p>ANCHOR_SANITY status=PASS prompt_n=978 tok_s=9592.937714565964 expected_tok_s=9609.1 tolerance=0.05</p>
+<table><tr><th><span hidden>=</span>family</th><th>reference pooled share</th><th>R170 pooled share</th><th>share ratio</th><th>reference median ms</th><th>above ours</th></tr>
+<tr><td><span hidden>=</span>tensile_gemm</td><td>0.0</td><td>0.4909861958401383</td><td>0.0</td><td>0.0</td><td>false</td></tr>
+<tr><td><span hidden>=</span>mlx_quantised_path</td><td>0.7033453317903188</td><td>0.09409334454368942</td><td>7.4749742949538955</td><td>60.93309500000001</td><td>true</td></tr>
+<tr><td><span hidden>=</span>dense_matvec</td><td>0.014705940453240633</td><td>0.056656485752461176</td><td>0.25956323019208444</td><td>1.270847</td><td>false</td></tr>
+<tr><td><span hidden>=</span>attention</td><td>0.1088704814863232</td><td>0.2482806945912191</td><td>0.43849757092702124</td><td>9.433536999999998</td><td>false</td></tr>
+<tr><td><span hidden>=</span>staging</td><td>0.03361278305095901</td><td>0.054331420557108975</td><td>0.6186619585186045</td><td>2.9078969999999997</td><td>false</td></tr>
+<tr><td><span hidden>=</span>other</td><td>0.13946546321915834</td><td>0.05565185871538294</td><td>2.506034235665307</td><td>12.112350999999995</td><td>true</td></tr>
+</table><h2>Pre-registered reads</h2><table><tr><th><span hidden>=</span>read</th><th>status</th><th>interpretation</th></tr>
+<tr><td><span hidden>=</span>read_a</td><td>NOT_FIRED</td><td>not selected</td></tr>
+<tr><td><span hidden>=</span>read_b</td><td>FIRED</td><td>attention gets the first structural candidate</td></tr>
+<tr><td><span hidden>=</span>read_c</td><td>FIRED</td><td>instrument finding; no win claim</td></tr>
+</table>
+<p>INSTRUMENT_FINDING families=[&quot;mlx_quantised_path&quot;, &quot;other&quot;] different_fields={&quot;mlx_quantised_path&quot;: [&quot;family_share&quot;, &quot;kernel_ms_per_pass&quot;, &quot;launches_per_pass&quot;, &quot;wall_ms_per_pass&quot;, &quot;coverage_ratio&quot;, &quot;kernel_name&quot;, &quot;grid_shape&quot;], &quot;other&quot;: [&quot;family_share&quot;, &quot;kernel_ms_per_pass&quot;, &quot;launches_per_pass&quot;, &quot;wall_ms_per_pass&quot;, &quot;coverage_ratio&quot;, &quot;kernel_name&quot;, &quot;grid_shape&quot;]}</p>
+<p>Raw result files, trace CSV, logs, session stamps, scrub manifest, path-rename pairs, and verification records are banked beside this report. No PR, merge, vLLM change, or anchor change is published.</p></body></html>

@@ -1,0 +1,129 @@
+R14-START 23:00:01 attempt=8
+R14-TOOL-MD5 40a49bc06b9e211d45463c63176c6d98
+R14-P133-MD5 4a3fd98879094b15bb732eb4d1c96408
+R14-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R14-ARM p133-refire rc=0
+P133-norm_prefill_975x3072: the med3 walls N=4 0.2166 ms, N=16 0.7696 ms, N=64 2.8602 ms; the slope fit = 43.92 us/call (the residuals: N=4 54.14 us / N=16 48.10 us / N=64 44.69 us)
+P133-rope_q_prefill_975x24x128: the med3 walls N=4 0.1283 ms, N=16 0.3943 ms, N=64 1.4744 ms; the slope fit = 22.46 us/call (the residuals: N=4 32.08 us / N=16 24.64 us / N=64 23.04 us)
+P133-rope_k_prefill_975x8x128: the med3 walls N=4 0.0850 ms, N=16 0.2179 ms, N=64 0.7893 ms; the slope fit = 11.79 us/call (the residuals: N=4 21.25 us / N=16 13.62 us / N=64 12.33 us)
+P133-add_prefill_975x3072: the med3 walls N=4 0.1664 ms, N=16 0.5720 ms, N=64 2.1080 ms; the slope fit = 32.26 us/call (the residuals: N=4 41.60 us / N=16 35.75 us / N=64 32.94 us)
+P133-silu_mul_prefill_975x8192: the med3 walls N=4 0.7167 ms, N=16 2.5998 ms, N=64 10.8794 ms; the slope fit = 170.27 us/call (the residuals: N=4 179.17 us / N=16 162.49 us / N=64 169.99 us)
+P133-kv_write_prefill_256x8x128 (the 256-block class): the med3 walls N=4 0.0005 ms, N=16 0.0002 ms, N=64 0.0002 ms; the slope fit = -0.00 us/write (the residuals: N=4 0.12 us / N=16 0.01 us / N=64 0.00 us)
+P133-DONE
+R14-ARM run1-CAP rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=CAP run=1, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=23:00:04.524
+B-CAP-START the measured launch count per prefill step (the export_to_dot per-label histogram, the r10 audit class, the same wheel/session, the no-capture path) ts=23:00:04.524
+B-CAP-DOT-TOTAL total_ops=1135 (the measured dot counter, the prefill forward, the 978-token prompt class) ts=23:00:05.360
+B-CAP-DOT-LABEL 129 Transpose ts=23:00:05.360
+B-CAP-DOT-LABEL 128 Broadcast ts=23:00:05.360
+B-CAP-DOT-LABEL 128 QuantizedMatmul ts=23:00:05.360
+B-CAP-DOT-LABEL 128 Reshape ts=23:00:05.360
+B-CAP-DOT-LABEL 65 RMSNorm ts=23:00:05.360
+B-CAP-DOT-LABEL 64 Add ts=23:00:05.360
+B-CAP-DOT-LABEL 64 Full ts=23:00:05.360
+B-CAP-DOT-LABEL 64 RoPE ts=23:00:05.360
+B-CAP-DOT-LABEL 64 Slice ts=23:00:05.360
+B-CAP-DOT-LABEL 64 SliceUpdate ts=23:00:05.360
+B-CAP-DOT-LABEL 64 SliceUpdate Prod ts=23:00:05.360
+B-CAP-DOT-LABEL 64 Split ts=23:00:05.360
+B-CAP-DOT-LABEL 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply ts=23:00:05.360
+B-CAP-DOT-LABEL 32 Multiply ts=23:00:05.360
+B-CAP-DOT-LABEL 32 ScaledDotProductAttention ts=23:00:05.360
+B-CAP-DOT-LABEL 3 Gather ts=23:00:05.360
+B-CAP-DOT-LABEL 3 Squeeze ts=23:00:05.360
+B-CAP-DOT-LABEL 2 AsType ts=23:00:05.360
+B-CAP-DOT-LABEL 2 Quantize ts=23:00:05.360
+B-CAP-DOT-LABEL 1 Flatten ts=23:00:05.360
+B-CAP-DOT-LABEL 1 Matmul ts=23:00:05.360
+B-CAP-DOT-LABEL 1 Unflatten ts=23:00:05.360
+B-CAP-KV kv_len=978 ts=23:00:05.360
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:05.360
+B-WARMUP total=208.08 ms per_step=208.0803 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:05.571
+B-CAP-STEADY-TOTAL total_ops=1101 (the steady-state measured dot counter, the 2nd prefill, the warm dcache, the no-build class - the [cap] equivalent for the coverage line) ts=23:00:05.571
+B-CAP-STEADY-LABEL 129 Transpose ts=23:00:05.571
+R14-ARM run1-REFINSTR rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=REFINSTR run=1, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=23:00:07.842
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:07.842
+B-WARMUP total=800.07 ms per_step=800.0686 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:08.644
+B-REF-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:08.645
+B-REF total=208.83 ms per_step=208.8275 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:08.854
+B-INSTR-START the instrumented (the serialized, the leaf-level wrap set) prefill (the fresh cache, the warm state) ts=23:00:08.856
+B-INSTR total=216.98 ms per_step=216.9829 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 (the serialized class) ts=23:00:09.073
+B-SHA-PAIR ref=fabbeb3e447963a0 instr=fabbeb3e447963a0 (the standing instrument rule: the sha pair must match before the walls are compared) ts=23:00:09.073
+B-WALL-PAIR ref_per_step=208.8275 instr_per_step=216.9829 instrument_cost=8.1554 ms (the serialized overhead, stated next to every figure) ts=23:00:09.073
+B-OPS-SEEN calls=519 (the leaf-level set, the call total published) + KVSET: the calls = 128 write launches, counted once (no extra +64 for the Prod) -> launch_equiv=583 ts=23:00:09.073
+B-OPS-EXPECTED the measured launch count is in the CAP process log (the export_to_dot per-label histogram, the r10 audit class, the same wheel/session, the no-capture path); the coverage line = the launch_equiv vs the dot launch class (the total - the no-launch views), computed by the analysis ts=23:00:09.073
+B-OP-SUM total=216.31 ms (the serialized class, the sync overhead included) ts=23:00:09.073
+B-TABLE-START the per-class serialized column (the prefill context; the partition is published ONLY if the coverage gate is in band) ts=23:00:09.073
+B-TABLE LMHEAD_M n=1 serialized=90.5547 ms per_call=90554.70 us ts=23:00:09.073
+B-TABLE GEMM n=128 serialized=63.1735 ms per_call=493.54 us ts=23:00:09.073
+B-TABLE ATTN n=32 serialized=40.8364 ms per_call=1276.14 us ts=23:00:09.073
+B-TABLE ROPE n=64 serialized=6.5816 ms per_call=102.84 us ts=23:00:09.073
+B-TABLE KVGET n=67 serialized=4.1040 ms per_call=61.25 us ts=23:00:09.073
+B-TABLE RMSNORM n=65 serialized=3.8210 ms per_call=58.78 us ts=23:00:09.073
+B-TABLE SWIGLU n=32 serialized=3.5483 ms per_call=110.89 us ts=23:00:09.073
+B-TABLE ADD n=64 serialized=3.4455 ms per_call=53.84 us ts=23:00:09.073
+B-TABLE DEQUANT n=1 serialized=0.0837 ms per_call=83.66 us ts=23:00:09.073
+B-TABLE KVSET n=64 serialized=0.0798 ms per_call=1.25 us ts=23:00:09.073
+B-TABLE LMHEAD_C n=1 serialized=0.0764 ms per_call=76.43 us ts=23:00:09.073
+B-TABLE-DONE  ts=23:00:09.073
+B-14-DONE  ts=23:00:09.073
+R14-ARM run2-CAP rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=CAP run=2, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=23:00:11.346
+B-CAP-START the measured launch count per prefill step (the export_to_dot per-label histogram, the r10 audit class, the same wheel/session, the no-capture path) ts=23:00:11.346
+B-CAP-DOT-TOTAL total_ops=1135 (the measured dot counter, the prefill forward, the 978-token prompt class) ts=23:00:12.147
+B-CAP-DOT-LABEL 129 Transpose ts=23:00:12.147
+B-CAP-DOT-LABEL 128 Broadcast ts=23:00:12.147
+B-CAP-DOT-LABEL 128 QuantizedMatmul ts=23:00:12.147
+B-CAP-DOT-LABEL 128 Reshape ts=23:00:12.147
+B-CAP-DOT-LABEL 65 RMSNorm ts=23:00:12.147
+B-CAP-DOT-LABEL 64 Add ts=23:00:12.147
+B-CAP-DOT-LABEL 64 Full ts=23:00:12.147
+B-CAP-DOT-LABEL 64 RoPE ts=23:00:12.147
+B-CAP-DOT-LABEL 64 Slice ts=23:00:12.147
+B-CAP-DOT-LABEL 64 SliceUpdate ts=23:00:12.147
+B-CAP-DOT-LABEL 64 SliceUpdate Prod ts=23:00:12.147
+B-CAP-DOT-LABEL 64 Split ts=23:00:12.147
+B-CAP-DOT-LABEL 32 CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply ts=23:00:12.147
+B-CAP-DOT-LABEL 32 Multiply ts=23:00:12.147
+B-CAP-DOT-LABEL 32 ScaledDotProductAttention ts=23:00:12.147
+B-CAP-DOT-LABEL 3 Gather ts=23:00:12.147
+B-CAP-DOT-LABEL 3 Squeeze ts=23:00:12.147
+B-CAP-DOT-LABEL 2 AsType ts=23:00:12.147
+B-CAP-DOT-LABEL 2 Quantize ts=23:00:12.147
+B-CAP-DOT-LABEL 1 Flatten ts=23:00:12.147
+B-CAP-DOT-LABEL 1 Matmul ts=23:00:12.147
+B-CAP-DOT-LABEL 1 Unflatten ts=23:00:12.147
+B-CAP-KV kv_len=978 ts=23:00:12.147
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:12.147
+B-WARMUP total=207.55 ms per_step=207.5483 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:12.356
+B-CAP-STEADY-TOTAL total_ops=1101 (the steady-state measured dot counter, the 2nd prefill, the warm dcache, the no-build class - the [cap] equivalent for the coverage line) ts=23:00:12.357
+B-CAP-STEADY-LABEL 129 Transpose ts=23:00:12.357
+R14-ARM run2-REFINSTR rc=0
+B-0-START round 14 the serialized instrument on the PREFILL phase, mode=REFINSTR run=2, prompt_tokens=978 (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named) ts=23:00:14.615
+B-WARMUP-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:14.615
+B-WARMUP total=800.79 ms per_step=800.7941 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:15.418
+B-REF-START the prefill (the fresh cache, the KV state 0 -> 978) ts=23:00:15.418
+B-REF total=207.49 ms per_step=207.4909 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 ts=23:00:15.626
+B-INSTR-START the instrumented (the serialized, the leaf-level wrap set) prefill (the fresh cache, the warm state) ts=23:00:15.628
+B-INSTR total=217.31 ms per_step=217.3096 ms first_token=976 kv_len=978 sha=fabbeb3e447963a0 (the serialized class) ts=23:00:15.845
+B-SHA-PAIR ref=fabbeb3e447963a0 instr=fabbeb3e447963a0 (the standing instrument rule: the sha pair must match before the walls are compared) ts=23:00:15.845
+B-WALL-PAIR ref_per_step=207.4909 instr_per_step=217.3096 instrument_cost=9.8187 ms (the serialized overhead, stated next to every figure) ts=23:00:15.845
+B-OPS-SEEN calls=519 (the leaf-level set, the call total published) + KVSET: the calls = 128 write launches, counted once (no extra +64 for the Prod) -> launch_equiv=583 ts=23:00:15.845
+B-OPS-EXPECTED the measured launch count is in the CAP process log (the export_to_dot per-label histogram, the r10 audit class, the same wheel/session, the no-capture path); the coverage line = the launch_equiv vs the dot launch class (the total - the no-launch views), computed by the analysis ts=23:00:15.845
+B-OP-SUM total=216.60 ms (the serialized class, the sync overhead included) ts=23:00:15.845
+B-TABLE-START the per-class serialized column (the prefill context; the partition is published ONLY if the coverage gate is in band) ts=23:00:15.845
+B-TABLE LMHEAD_M n=1 serialized=90.6945 ms per_call=90694.55 us ts=23:00:15.845
+B-TABLE GEMM n=128 serialized=63.5271 ms per_call=496.31 us ts=23:00:15.845
+B-TABLE ATTN n=32 serialized=40.8004 ms per_call=1275.01 us ts=23:00:15.845
+B-TABLE ROPE n=64 serialized=6.5285 ms per_call=102.01 us ts=23:00:15.845
+B-TABLE KVGET n=67 serialized=4.0064 ms per_call=59.80 us ts=23:00:15.845
+B-TABLE RMSNORM n=65 serialized=3.8060 ms per_call=58.55 us ts=23:00:15.845
+B-TABLE SWIGLU n=32 serialized=3.5458 ms per_call=110.81 us ts=23:00:15.845
+B-TABLE ADD n=64 serialized=3.4471 ms per_call=53.86 us ts=23:00:15.845
+B-TABLE DEQUANT n=1 serialized=0.0850 ms per_call=84.98 us ts=23:00:15.845
+B-TABLE LMHEAD_C n=1 serialized=0.0801 ms per_call=80.10 us ts=23:00:15.845
+B-TABLE KVSET n=64 serialized=0.0785 ms per_call=1.23 us ts=23:00:15.845
+B-TABLE-DONE  ts=23:00:15.845
+B-14-DONE  ts=23:00:15.845
+R14-DONE 23:00:16

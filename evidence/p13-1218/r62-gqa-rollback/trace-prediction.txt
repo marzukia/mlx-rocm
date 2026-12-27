@@ -1,0 +1,10 @@
+{
+  "candidate": "double attention Grid_Size_X from 3072 to 6144 while keeping Grid_Size_Y=16 and the 128-thread workgroup",
+  "current_blocks_per_launch": 49152,
+  "target_blocks_per_launch": 98304,
+  "predicted_attention_launch_total_ms_per_step": 194.0596895,
+  "predicted_saving_ms_per_step": 194.0596895,
+  "predicted_attention_median_launch_ms": 0.6088825,
+  "basis": "linear block-count scaling of the 310 traced attention launches; this is a hypothesis, not a proven mechanism",
+  "falsification": "the block-count prediction is falsified if the next candidate attention launch total differs from the prediction by more than 10 percent"
+}

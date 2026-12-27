@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R161a revert mechanism</title></head><body>
+<h1>R161a revert mechanism</h1>
+<p>STATUS: R161A_SOURCE_READ_COMPLETE. No card, build, GPU run, PR, merge, vLLM operation, or anchor change.</p>
+<p>MECHANISM: WIDTH_CONTRACT_MISMATCH. The restored host selects dw_max=64 while the non-re-tile device template still defaults BLOCK_DW=128; the launch does not override that parameter.</p>
+<p>RESCALE: restored lines 414-424 use register fragments with scale_reg[local_row]; PR lines 387-434 use the LDS store, scale, and reload path with scalar scale_reg.</p>
+<p>SOFTMAX AND BARRIER: both sources retain cooperative wave-32 online softmax and the named rescale fence and workgroup synchronization. No source-level reorder or missing-barrier cause is claimed.</p>
+<p>NUMERIC EVIDENCE: PR emits eight distinct tokens; restored emits [705,5130,258,279] repeated. Different logit positions=200064; mean absolute delta=15.525927; maximum absolute delta=41.062904357910156.</p>
+<p>PREDICTION: R161b will produce eight distinct reference tokens and REPEATS=no on the frozen reference vehicle. A repeated four-token cycle would support shared reference behaviour.</p>
+<p>PROVENANCE: PR library MD5=637ff91e27b1ed966bec41335bd6e674; restored library MD5=0af191d941185962de2ba32eb3b8503f; diff SHA256=500a84213e41b96c01a47309cb7ba9edbe2955948ce7a453c5eea50ea330afe5.</p>
+</body></html>

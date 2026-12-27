@@ -1,0 +1,27 @@
+# r12a7 manifest (md5; the manifest itself is excluded from verification)
+05e410cdf1e9acac46d81a3b6877cadf  phi4_r12a7_NOSWIGLU.log
+0a32e6c9691c3981df5daf7fad7ce7a6  phi4_r12a7_NORMSNORM.log
+0feb214dc2533a085a11c374157fa2d3  phi4_r12a7_NOKVSET.log
+10748f71cfbd211f882606ac2999e94c  phi4_r12a7_DUMMY.log
+27789e993c2e608e1aa64fcad5d74e5c  phi4_r12a7_SWIGLU.log
+2924f589ddb0da811393b4bcc52eafd6  phi4_r12a7_NOKVGET.log
+2a2609ddc173d91d990c69d5ccb8c715  phi4_r12a7_FULL.log
+2ae1b8180d3759ad80f315a9444d7084  phi4_r12a7_NOATTN.log
+3c1afe0d58181808419681d915a6484c  phi4_r12a7_NOADD.log
+526f2776c583fa1a6f5fa8b319e97007  phi4_r12a7_ADD.log
+64d27a934dad10230e3ee2e6ee548463  phi4_r12a7_NOGEMM.log
+8538a1c21d2c1a5b6ba956205bd46d7d  phi4_r12a7_ATTN.log
+86f3cd71bd1c1f15e12478302f6868a7  phi4_r12a7_NOLMHEAD_M.log
+8c629ca2e4e464f80e8f0ac6545f1b34  phi4_r12a7_LMHEAD_C.log
+96bae84a40705b154a1d2046ffdd6573  phi4_r12a7_GEMM.log
+9c60fd8aa7c76a61df1eaee4e135cf5d  phi4_r12a7_KVSET.log
+9eb21b3bc767223ae7ac9b4bec3b8cc0  phi4_r12a7_NODEQUANT.log
+a73e691ff46746ae050b16466eb0b0be  phi4_r12a7_NOLMHEAD_C.log
+bad5293007e83e1fc553da88d40c6c19  phi4_r12a7_DEQUANT.log
+c5946e339d5a2f714651ee17f8dd5134  phi4_r12a7_NOROPE.log
+c788dedc77fbd218acf6ff46a023812d  phi4_r12a7_REF.log
+e947019902677a0fa7290642a7372e6e  session.log
+ef331339817c38083aa67443edabf137  phi4_r12a7_RMSNORM.log
+f1a9e91d052283f6fa7a0953a44c2632  phi4_r12a7_KVGET.log
+fd1ffe9d6f2241383fb52f5b340ae88b  phi4_r12a7_ROPE.log
+febcecf8db470d1cc97ca026e70c10f2  phi4_r12a7_LMHEAD_M.log

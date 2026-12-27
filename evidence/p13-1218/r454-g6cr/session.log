@@ -1,0 +1,52 @@
+R454_G6CR_START iso=2026-12-26T02:53:54Z head=069c73830fd4f0934d30cd62e6b04948c85556e4 wheel=ef04c7be047fa4be0ae8148d7ec4338d harness=80cda9160219d6d3a02b53aad8b9b230 engine=2df8f7f97ed327ecf3f67de0f9570822 qmm=092dd6e06cfda540ad2d577a0c2104d0 probe_md5=15dc380f1fa5333a12bba01cf64eb62c processes=10 face=gemma-4-e4b arms=hybrid,full-off processes_per_arm=5 reps_per_process=2 generation_tokens=8 target_leg=prefill recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0 cold_policy=rep0_retained_and_excluded session_bound=120 expected_result_files=10
+R454_G6CR_ARM_START run=hybrid-rep0 arm=hybrid rep=0 packed_prefill=0 packed_decode=1 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-hybrid-rep0 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-hybrid-rep0 face=gemma-4-e4b arm=hybrid recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-hybrid-rep0 checks={'stream_8': True, 'tokens_8': True, 'logits_8': False} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=hybrid-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=full-off-rep0 arm=full-off rep=0 packed_prefill=0 packed_decode=0 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-full-off-rep0 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-full-off-rep0 face=gemma-4-e4b arm=full-off recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-full-off-rep0 checks={'stream_8': True, 'tokens_8': True, 'logits_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=full-off-rep0 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=full-off-rep1 arm=full-off rep=1 packed_prefill=0 packed_decode=0 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-full-off-rep1 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-full-off-rep1 face=gemma-4-e4b arm=full-off recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-full-off-rep1 checks={'stream_8': True, 'tokens_8': True, 'logits_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=full-off-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=hybrid-rep1 arm=hybrid rep=1 packed_prefill=0 packed_decode=1 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-hybrid-rep1 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-hybrid-rep1 face=gemma-4-e4b arm=hybrid recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-hybrid-rep1 checks={'stream_8': True, 'tokens_8': True, 'logits_8': False} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=hybrid-rep1 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=hybrid-rep2 arm=hybrid rep=2 packed_prefill=0 packed_decode=1 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-hybrid-rep2 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-hybrid-rep2 face=gemma-4-e4b arm=hybrid recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-hybrid-rep2 checks={'stream_8': True, 'tokens_8': True, 'logits_8': False} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=hybrid-rep2 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=full-off-rep2 arm=full-off rep=2 packed_prefill=0 packed_decode=0 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-full-off-rep2 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-full-off-rep2 face=gemma-4-e4b arm=full-off recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-full-off-rep2 checks={'stream_8': True, 'tokens_8': True, 'logits_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=full-off-rep2 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=full-off-rep3 arm=full-off rep=3 packed_prefill=0 packed_decode=0 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-full-off-rep3 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-full-off-rep3 face=gemma-4-e4b arm=full-off recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-full-off-rep3 checks={'stream_8': True, 'tokens_8': True, 'logits_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=full-off-rep3 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=hybrid-rep3 arm=hybrid rep=3 packed_prefill=0 packed_decode=1 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-hybrid-rep3 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-hybrid-rep3 face=gemma-4-e4b arm=hybrid recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-hybrid-rep3 checks={'stream_8': True, 'tokens_8': True, 'logits_8': False} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=hybrid-rep3 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=hybrid-rep4 arm=hybrid rep=4 packed_prefill=0 packed_decode=1 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-hybrid-rep4 face=gemma-4-e4b arm=hybrid selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-hybrid-rep4 face=gemma-4-e4b arm=hybrid recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-hybrid-rep4 checks={'stream_8': True, 'tokens_8': True, 'logits_8': False} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=ccf51c2f12ab6b6d5736c9892328a50d33f19c5ed73531f309e4f432db14b818 expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=hybrid-rep4 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_ARM_START run=full-off-rep4 arm=full-off rep=4 packed_prefill=0 packed_decode=0 recipe=rocblas_f32_solution_index_0 bound_s=45
+R454_G6CR_ALGORITHM run=gemma-4-e4b-full-off-rep4 face=gemma-4-e4b arm=full-off selected=NOT_LOGGED common_dense=NOT_LOGGED status=not_logged_rocblas_recipe_pinned observations=0
+R454_G6CR_RECIPE run=gemma-4-e4b-full-off-rep4 face=gemma-4-e4b arm=full-off recipe=rocblas_f32_solution_index_0 single_index=0 batched_index=0
+R454_G6CR_COMPARE run=gemma-4-e4b-full-off-rep4 checks={'stream_8': True, 'tokens_8': True, 'logits_8': True} actual_stream=983936ba9bae06ec expected_stream=983936ba9bae06ec actual_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe expected_logits=60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe
+R454_G6CR_ARM_DONE run=full-off-rep4 rc=0 result_files=1 wheel=ef04c7be047fa4be0ae8148d7ec4338d
+R454_G6CR_DONE iso=2026-12-26T02:54:54Z elapsed_s=60 rc=0 result_files=10 expected_result_files=10

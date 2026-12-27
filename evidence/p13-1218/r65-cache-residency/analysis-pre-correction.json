@@ -1,0 +1,259 @@
+{
+  "verdict": "G1_FAIL",
+  "first_failure": "G1",
+  "gate_status": {
+    "G1": {
+      "status": "FAIL",
+      "reason": "STEADY_HITS_BELOW_200_AND_INCOMPLETE",
+      "evidence_attempt": 2,
+      "required": "steady hits >=200 per rep; inserts approximately 1-2; evictions approximately 0",
+      "observed_steady": {
+        "n": 1,
+        "median_ms": 268.5793999116868,
+        "spread_ms": 0.0,
+        "walls_ms": [
+          268.5793999116868
+        ]
+      },
+      "observed_rep1": {
+        "rep": 1,
+        "wall_ms": 268.5793999116868,
+        "hits": 175,
+        "inserts": 44,
+        "evictions": 44,
+        "cache_peak": 8606711808,
+        "effective_cap": 8589934592,
+        "resident_entries": 175,
+        "resident_bytes": 8371830784,
+        "residency_headroom_bytes": 218103808,
+        "stream_sha": "48af26beb80f0b14",
+        "error": null
+      }
+    },
+    "G2": {
+      "status": "NOT_RUN_AFTER_G1_FAILURE"
+    },
+    "G3": {
+      "status": "NOT_RUN_AFTER_G1_FAILURE"
+    },
+    "G4": {
+      "status": "NOT_RUN_AFTER_G1_FAILURE",
+      "observed_allocation_failures": true
+    },
+    "G5": {
+      "status": "NOT_RUN_AFTER_G1_FAILURE"
+    }
+  },
+  "trace_bound": {
+    "first_rep_insert_count": 219,
+    "first_rep_insert_bytes": 13539213312,
+    "size_counts": {
+      "8388608": 64,
+      "33554432": 62,
+      "117440512": 93
+    },
+    "smallest_175_entries_bytes": 8371830784,
+    "smallest_200_entries_bytes": 11307843584,
+    "effective_cap_bytes": 8589934592,
+    "smallest_200_over_cap_bytes": 2717908992,
+    "conclusion": "The frozen byte cap cannot retain 200 of the 219 first-rep entries; G1 fails without changing the gate or precision."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source": "18cf330658f464154654bed71059cf62e8521f92",
+      "wheel_so_md5": "db8937bf52a64f4cbbf8a11e5caaa74a",
+      "run_rc": 2,
+      "complete": false,
+      "valid": false,
+      "steady": {
+        "n": 0,
+        "median_ms": null,
+        "spread_ms": null,
+        "walls_ms": []
+      },
+      "reps": [
+        {
+          "rep": 0,
+          "wall_ms": 1048.7443909514695,
+          "hits": 0,
+          "inserts": 219,
+          "evictions": 44,
+          "cache_peak": 8707375104,
+          "effective_cap": 8589934592,
+          "resident_entries": 175,
+          "resident_bytes": 8589934592,
+          "residency_headroom_bytes": null,
+          "stream_sha": "48af26beb80f0b14",
+          "error": null
+        },
+        {
+          "rep": 1,
+          "wall_ms": 198.91906483098865,
+          "hits": null,
+          "inserts": null,
+          "evictions": 28,
+          "cache_peak": null,
+          "effective_cap": null,
+          "resident_entries": null,
+          "resident_bytes": null,
+          "residency_headroom_bytes": null,
+          "stream_sha": null,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 117440512 bytes (HBM full after cache reclaim)."
+        }
+      ],
+      "output_gate": {
+        "error": "RuntimeError: [malloc_async] Unable to allocate 2211840 bytes (HBM full after cache reclaim)."
+      },
+      "raw_path": "attempt1/mistral-candidate-process1-raw/mistral-7b-unprofiled.json",
+      "probe_launch_error": "IndexError: 3"
+    },
+    {
+      "attempt": 2,
+      "source": "02af57ed52c96b7be49ebb8d1ffd4ccc32355799",
+      "wheel_so_md5": "82b9a5123b0f3ebd75b15c02a57c0a1c",
+      "run_rc": 2,
+      "complete": false,
+      "valid": false,
+      "steady": {
+        "n": 1,
+        "median_ms": 268.5793999116868,
+        "spread_ms": 0.0,
+        "walls_ms": [
+          268.5793999116868
+        ]
+      },
+      "reps": [
+        {
+          "rep": 0,
+          "wall_ms": 1130.4612050298601,
+          "hits": 0,
+          "inserts": 219,
+          "evictions": 44,
+          "cache_peak": 8606711808,
+          "effective_cap": 8589934592,
+          "resident_entries": 175,
+          "resident_bytes": 8371830784,
+          "residency_headroom_bytes": 218103808,
+          "stream_sha": "48af26beb80f0b14",
+          "error": null
+        },
+        {
+          "rep": 1,
+          "wall_ms": 268.5793999116868,
+          "hits": 175,
+          "inserts": 44,
+          "evictions": 44,
+          "cache_peak": 8606711808,
+          "effective_cap": 8589934592,
+          "resident_entries": 175,
+          "resident_bytes": 8371830784,
+          "residency_headroom_bytes": 218103808,
+          "stream_sha": "48af26beb80f0b14",
+          "error": null
+        },
+        {
+          "rep": 2,
+          "wall_ms": 235.49053817987442,
+          "hits": null,
+          "inserts": null,
+          "evictions": 12,
+          "cache_peak": null,
+          "effective_cap": null,
+          "resident_entries": null,
+          "resident_bytes": null,
+          "residency_headroom_bytes": null,
+          "stream_sha": null,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 8830976 bytes (HBM full after cache reclaim)."
+        }
+      ],
+      "output_gate": {
+        "error": "RuntimeError: [malloc_async] Unable to allocate 8830976 bytes (HBM full after cache reclaim)."
+      },
+      "raw_path": "attempt2/mistral-candidate-process1-raw/mistral-7b-unprofiled.json"
+    },
+    {
+      "attempt": 3,
+      "source": "efbec9d324277cc707668d173afdff501f4b575b",
+      "wheel_so_md5": "854328900ba869b308b25ebf8b541a50",
+      "run_rc": 2,
+      "complete": false,
+      "valid": false,
+      "steady": {
+        "n": 0,
+        "median_ms": null,
+        "spread_ms": null,
+        "walls_ms": []
+      },
+      "reps": [
+        {
+          "rep": 0,
+          "wall_ms": 1054.9223739653826,
+          "hits": 0,
+          "inserts": 219,
+          "evictions": 44,
+          "cache_peak": 8606711808,
+          "effective_cap": 8589934592,
+          "resident_entries": 175,
+          "resident_bytes": 8371830784,
+          "residency_headroom_bytes": 218103808,
+          "stream_sha": "48af26beb80f0b14",
+          "error": null
+        },
+        {
+          "rep": 1,
+          "wall_ms": 130.20547293126583,
+          "hits": null,
+          "inserts": null,
+          "evictions": 13,
+          "cache_peak": null,
+          "effective_cap": null,
+          "resident_entries": null,
+          "resident_bytes": null,
+          "residency_headroom_bytes": null,
+          "stream_sha": null,
+          "error": "RuntimeError: [malloc_async] Unable to allocate 30916608 bytes (HBM full after cache reclaim)."
+        }
+      ],
+      "output_gate": {
+        "generated_token_ids": [
+          1619,
+          13048,
+          27856,
+          5054,
+          2006,
+          1040,
+          20602,
+          1072
+        ],
+        "count": 8,
+        "stream_sha": "1f9c64a3064d39df",
+        "logits_sha256": "99f46d9930f80cc168fcdec84eb3962f009c46943a231435cd5d9a5e8fb01a64",
+        "last_logits_shape": [
+          1,
+          32768
+        ]
+      },
+      "raw_path": "attempt3/mistral-candidate-process1-raw/mistral-7b-unprofiled.json"
+    }
+  ],
+  "prize_arithmetic": {
+    "phi4_mini_current_ms": 153.0566,
+    "phi4_mini_required_ms": 127.2232,
+    "phi4_mini_remaining_ms": 25.83,
+    "attention_candidate_ms": 18.79,
+    "attention_verdict": "NECESSARY_BUT_NOT_SUFFICIENT",
+    "other_class_ms": 23.2,
+    "other_class_launches_per_rep": 1413
+  },
+  "scope": {
+    "pr": "NONE",
+    "answer_key_change": "NONE",
+    "precision_move": "NONE",
+    "per_face_or_shape_branch": "NONE",
+    "env_knob_dependence": "NONE",
+    "attempts_used": 3,
+    "probe_launch_errors": 1,
+    "cap": "4 attempts x 120 s"
+  }
+}

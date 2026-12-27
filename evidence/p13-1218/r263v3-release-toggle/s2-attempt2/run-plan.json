@@ -1,0 +1,156 @@
+{
+  "arm_specs": {
+    "R263V3-OFF-2": {
+      "arm": "candidate",
+      "kind": "candidate",
+      "pair": "R263v3",
+      "reps": 61,
+      "round": 2,
+      "start_order": 1,
+      "steady": 60,
+      "vehicle": "candidate"
+    },
+    "R263V3-ON-2": {
+      "arm": "candidate",
+      "kind": "candidate",
+      "pair": "R263v3",
+      "reps": 61,
+      "round": 2,
+      "start_order": 2,
+      "steady": 60,
+      "vehicle": "candidate"
+    }
+  },
+  "candidate_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "candidate_wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "cap_s": 300.0,
+  "cause_line": "CAUSE=UNNAMED",
+  "control_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+  "control_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+  "environment_diffs": {
+    "R263V3-OFF-2": {
+      "HF_HOME": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-hf-home"
+      },
+      "LLAMA_CACHE": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-cache"
+      },
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": {
+        "inherited": null,
+        "resolved": "0"
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_SCRATCH_MODE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "PYTHONPATH": {
+        "inherited": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "resolved": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages"
+      },
+      "R257_RESIDENCY_KNOB": {
+        "inherited": null,
+        "resolved": null
+      },
+      "TMPDIR": {
+        "inherited": "/var/tmp",
+        "resolved": "/var/tmp"
+      },
+      "XDG_CACHE_HOME": {
+        "inherited": "/var/tmp/cache",
+        "resolved": "/var/tmp/r255-xdg-cache"
+      }
+    },
+    "R263V3-ON-2": {
+      "HF_HOME": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-hf-home"
+      },
+      "LLAMA_CACHE": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-cache"
+      },
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_SCRATCH_MODE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "PYTHONPATH": {
+        "inherited": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "resolved": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages"
+      },
+      "R257_RESIDENCY_KNOB": {
+        "inherited": null,
+        "resolved": null
+      },
+      "TMPDIR": {
+        "inherited": "/var/tmp",
+        "resolved": "/var/tmp"
+      },
+      "XDG_CACHE_HOME": {
+        "inherited": "/var/tmp/cache",
+        "resolved": "/var/tmp/r255-xdg-cache"
+      }
+    }
+  },
+  "executed_phase_order": [
+    "R263V3-OFF-2",
+    "R263V3-ON-2"
+  ],
+  "launch_schedule": {
+    "R263V3-OFF-2": {
+      "launch_index": 1,
+      "launcher_sleep_before_s": 0
+    },
+    "R263V3-ON-2": {
+      "launch_index": 2,
+      "launcher_sleep_before_s": 30
+    }
+  },
+  "lock_path": "/var/tmp/gpu.lock.1",
+  "phase_cap_s": 90.0,
+  "process_count": 2,
+  "prompt_n": 978,
+  "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+  "reference_measured_repetitions": 11,
+  "reference_warmups_discarded": 3,
+  "start_iso": "2026-12-23T18:43:57Z",
+  "wheel_witnesses": {
+    "R263V3-OFF-2": {
+      "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+      "pyroot": "/var/tmp/r230-lane/python",
+      "repo": "/var/tmp/r230-lane",
+      "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+      "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+    },
+    "R263V3-ON-2": {
+      "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+      "pyroot": "/var/tmp/r230-lane/python",
+      "repo": "/var/tmp/r230-lane",
+      "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+      "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+    }
+  },
+  "window_a_driver": "/var/tmp/r263v3-lane-16ce3314/scripts/r263v3_probe.py",
+  "window_a_driver_md5": "1196326d3178f2e80648af6be9aba3cd"
+}

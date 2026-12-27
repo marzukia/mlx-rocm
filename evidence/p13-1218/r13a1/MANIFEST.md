@@ -1,0 +1,13 @@
+# r13a1 manifest (md5; the manifest itself is excluded from verification)
+0d7b275f74add664388d913d2179f386  phi4_r13a1_NOCSWIGLU.log
+108939304df5c4f5091593527105d4a2  phi4_r13a1_NOCRMSNORM.log
+1ce7bf7bb15bd75f7f1e17f7d3bd71f0  phi4_r13a1_NOCKVGET.log
+2f0ebb8e8052126ca6a68000be0e7211  phi4_r13a1_NOCKVSET.log
+360987ce1fcd212b4142dc2dea89af45  phi4_r13a1_NOCGEMM.log
+4ebdd168ac6146a7f4a8391b489ed9f1  phi4_r13a1_NOCLMHEAD_C.log
+5aab80c227826a787cb09ae7f590f63a  phi4_r13a1_NOCATTN.log
+6b2bc2b0888f1c019d3e913baa3bacb4  phi4_r13a1_NOCROPE.log
+7db8eef691a3cde522147d3850d5c5ed  phi4_r13a1_NOCLMHEAD_M.log
+97aaf354eeea457bafff82dbbe38e60a  phi4_r13a1_NOCADD.log
+a9522c5c9d2f66b9aa968e5ed76968cc  phi4_r13a1_NOCDEQUANT.log
+e2a1bd58d66fc39e7dbcca885b44ae0a  session.log

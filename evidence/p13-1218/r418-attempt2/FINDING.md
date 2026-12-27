@@ -1,0 +1,12 @@
+# R418 attempt 2 bank
+- Source base: 2614117e101a6b4689c145fd4ba2f52808802af5; flag commit: ccc2f600332fbb57513ca84a301abe67f8845496; own branch: candidate/r418-v-double-buffer at ccc2f600332fbb57513ca84a301abe67f8845496 on GitHub and the bare mirror; operator PR head remains 2614117e.
+- Amendment: 4c1de7501e948abebe9906a3760e42660ae2a9c7; attempt 1 is preserved separately as superseded-by-amendment.
+- Build: PASS in 178 s; wheel MD5 0e3e5a8cba5f34d618877d01c96b2456; installed libmlx.so flag-string grep count 1 for both arms.
+- Layout: [wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0
+- Output gate: PASS in 15 regenerated comparisons, including the shipped-wheel control; logits SHA256 db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4; output stream SHA adc48af7fc0a03dc.
+- Session: 2026-12-24T19:00:13Z to 2026-12-24T19:01:10Z; elapsed 57 s; eight runs, four pairs per arm, cold excluded, twenty steady repetitions per process.
+- Paired result: mean pair saving -0.378142 ms; pooled paired-difference mean -0.345948 ms; pooled paired-difference SE 0.120409 ms; sign agreement False.
+- Upper-tail gate: FAIL; pairs 1 and 3 fail the 95th-percentile non-inferiority clause.
+- Price: CEILING_NOT_A_SAVING; band 5.9541 to 7.11 ms; the candidate moves no bytes.
+- Prior banks: r40aa-paper-ceiling-audit terminal.md:19-21 corrected 5.4023 ms at 566.5 GB/s with CEILING_NOT_A_SAVING and REVIVED_BUT_NOT_SUFFICIENT_ALONE; r15-memory-read read.md:25 priced 1.710 ms on the supplied rate; r40ab-sglobal-local ruling.md:6,11,22 built the score-tile sibling at -8.2621 ms slower with dynamic smem 32768 to 49152 B and blocks/CU 2 to 1, and banks the 32768 B gate.
+- Verdict: REGRESSION_TAIL_GATE_FAIL_SIGN_DISAGREEMENT; no speed claim.

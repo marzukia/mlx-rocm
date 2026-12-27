@@ -1,0 +1,84 @@
+{
+  "gate": {
+    "captured_count": 3,
+    "captured_digests": [
+      {
+        "index": 0,
+        "log_line": null,
+        "logits_sha256": "planted-0",
+        "source": "planted"
+      },
+      {
+        "index": 1,
+        "log_line": null,
+        "logits_sha256": "planted-1",
+        "source": "planted"
+      },
+      {
+        "index": 2,
+        "log_line": null,
+        "logits_sha256": "planted-2",
+        "source": "planted"
+      }
+    ],
+    "expected_from_observed_log": 4,
+    "pass": false
+  },
+  "resolved_commands": [
+    {
+      "arm_id": "A1",
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "/var/tmp/r248-driver/scripts/r248_runner.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "/var/tmp/r248-dry-run-corrected/A1-control-window-A-phi4-mini",
+        "unprofiled"
+      ]
+    },
+    {
+      "arm_id": "A2",
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "/var/tmp/r248-driver/scripts/r248_runner.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "/var/tmp/r248-dry-run-corrected/A2-control-window-A-phi4-mini",
+        "unprofiled"
+      ]
+    },
+    {
+      "arm_id": "A3",
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "/var/tmp/r248-driver/scripts/r248_runner.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "/var/tmp/r248-dry-run-corrected/A3-control-window-A-phi4-mini",
+        "unprofiled"
+      ]
+    },
+    {
+      "arm_id": "A4",
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "/var/tmp/r248-driver/scripts/r248_runner.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "/var/tmp/r248-dry-run-corrected/A4-control-window-A-phi4-mini",
+        "unprofiled"
+      ]
+    },
+    {
+      "arm_id": "A5",
+      "command": [
+        "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+        "/var/tmp/r248-driver/scripts/r248_runner.py",
+        "phi4-mini",
+        "<HOME>/models/Phi-4-mini-instruct-q8full",
+        "/var/tmp/r248-dry-run-corrected/A5-candidate-window-A-phi4-mini",
+        "unprofiled"
+      ]
+    }
+  ]
+}

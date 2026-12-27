@@ -1,0 +1,354 @@
+{
+  "bank": "evidence/p13-1218/r416-attempt1",
+  "wheel_so_md5": "30e465268d539206082cfb8a48d07702",
+  "repo_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+  "session": {
+    "start_utc": "2026-12-24T16:51:55Z",
+    "done_utc": "2026-12-24T16:52:11Z",
+    "elapsed_s": 16.0,
+    "lock_release_utc": "2026-12-24T16:52:11Z",
+    "hard_stop_s": 300
+  },
+  "runs": {
+    "A": {
+      "arm": "A",
+      "run_rc": 0,
+      "wheel_so_md5": "30e465268d539206082cfb8a48d07702",
+      "repo_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+      "prompt_tokens": 978,
+      "cold_wall_ms": 1124.7362340800464,
+      "steady_wall_ms": 138.0932880565524,
+      "steady_repetitions_used": 1,
+      "cold_repetitions_excluded": 1,
+      "layout_line": "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0",
+      "trace_window_ns": [
+        1852777622825640,
+        1852777760928436
+      ],
+      "window_rows_all_kernels": 1315,
+      "kernels": {
+        "kernel_sdpa_flash_wmma": {
+          "kernel": "kernel_sdpa_flash_wmma",
+          "count": 31,
+          "durations_ms": [
+            1.159242,
+            1.113921,
+            1.100041,
+            1.106682,
+            1.141362,
+            1.170602,
+            1.147522,
+            1.111602,
+            1.114881,
+            1.114602,
+            1.146082,
+            1.133802,
+            1.098082,
+            1.149042,
+            1.119722,
+            1.120882,
+            1.159762,
+            1.097402,
+            1.159081,
+            1.111922,
+            1.108882,
+            1.138882,
+            1.112522,
+            1.164842,
+            1.114442,
+            1.148921,
+            1.146082,
+            1.126842,
+            1.107962,
+            1.096602,
+            1.102842
+          ],
+          "total_ms": 34.945057,
+          "mean_ms": 1.1272599032258064,
+          "min_ms": 1.096602,
+          "max_ms": 1.170602,
+          "grid_x": [
+            "3072"
+          ],
+          "grid_y": [
+            "16"
+          ],
+          "grid_z": [
+            "1"
+          ]
+        },
+        "kernel_sdpav_1pass": {
+          "kernel": "kernel_sdpav_1pass",
+          "count": 32,
+          "durations_ms": [
+            0.01432,
+            0.01508,
+            0.014481,
+            0.01504,
+            0.01428,
+            0.01564,
+            0.01568,
+            0.0154,
+            0.01552,
+            0.0144,
+            0.01516,
+            0.014361,
+            0.0156,
+            0.01512,
+            0.01676,
+            0.01432,
+            0.01504,
+            0.0158,
+            0.0144,
+            0.01448,
+            0.01512,
+            0.014201,
+            0.0144,
+            0.01564,
+            0.01508,
+            0.01544,
+            0.01444,
+            0.01504,
+            0.01424,
+            0.01536,
+            0.01424,
+            0.01536
+          ],
+          "total_ms": 0.479443,
+          "mean_ms": 0.01498259375,
+          "min_ms": 0.014201,
+          "max_ms": 0.01676,
+          "grid_x": [
+            "24576"
+          ],
+          "grid_y": [
+            "1"
+          ],
+          "grid_z": [
+            "1"
+          ]
+        }
+      },
+      "phase": {
+        "status": "CALIBRATED_ESTIMATE_ONLY",
+        "sample": "first complete block-0 FAPHASE line; repeated and interleaved lines retained in raw log",
+        "sample_line": "FAPHASE D=128 qL=977 kL=977: 1564.000000 265620.000000 43001.000000 717810.000000 301671.000000 507464.000000 652658.000000 7309.000000 0.000000 26869.000000",
+        "faphase_lines": 7934,
+        "complete_candidates": 7872,
+        "phase_cycles": [
+          1564.0,
+          265620.0,
+          43001.0,
+          717810.0,
+          301671.0,
+          507464.0,
+          652658.0,
+          7309.0,
+          0.0,
+          26869.0
+        ],
+        "phase_sum_cycles": 2523966.0,
+        "matched_launch_ms": 1.159242,
+        "clock_frequency_source": "derived from matched traced launch duration; no independent clock read captured",
+        "effective_hz": 2177255482.4618154,
+        "phase_ms": [
+          0.0007183355433472559,
+          0.12199762597435941,
+          0.019750093797618513,
+          0.32968570100389627,
+          0.1385556276835742,
+          0.2330750819495984,
+          0.29976178967387046,
+          0.0033569785718191134,
+          0.0,
+          0.012340765801916509
+        ],
+        "phase_sum_ms": 1.159242,
+        "phase_sum_over_matched_launch_fraction": 1.0,
+        "interpretation": "INSTRUMENT_FINDING: block-0-only sampling and derived clock frequency; no structural phase verdict",
+        "phase_sum_over_steady_request_wall_fraction": 0.008394629574793408
+      }
+    },
+    "A2": {
+      "arm": "A2",
+      "run_rc": 0,
+      "wheel_so_md5": "30e465268d539206082cfb8a48d07702",
+      "repo_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+      "prompt_tokens": 978,
+      "cold_wall_ms": 1070.9847670514137,
+      "steady_wall_ms": 133.25719302520156,
+      "steady_repetitions_used": 1,
+      "cold_repetitions_excluded": 1,
+      "layout_line": "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0",
+      "trace_window_ns": [
+        1852783036840227,
+        1852783170106196
+      ],
+      "window_rows_all_kernels": 1315,
+      "kernels": {
+        "kernel_sdpa_flash_wmma": {
+          "kernel": "kernel_sdpa_flash_wmma",
+          "count": 31,
+          "durations_ms": [
+            1.233643,
+            1.155802,
+            1.116722,
+            1.118082,
+            1.136242,
+            1.159242,
+            1.115122,
+            1.112642,
+            1.111482,
+            1.124482,
+            1.119321,
+            1.152842,
+            1.092762,
+            1.155322,
+            1.127602,
+            1.095162,
+            1.108602,
+            1.111242,
+            1.163882,
+            1.093602,
+            1.154122,
+            1.143282,
+            1.109642,
+            1.145642,
+            1.108282,
+            1.099122,
+            1.151762,
+            1.113522,
+            1.149442,
+            1.114522,
+            1.107922
+          ],
+          "total_ms": 35.001062,
+          "mean_ms": 1.129066516129032,
+          "min_ms": 1.092762,
+          "max_ms": 1.233643,
+          "grid_x": [
+            "3072"
+          ],
+          "grid_y": [
+            "16"
+          ],
+          "grid_z": [
+            "1"
+          ]
+        },
+        "kernel_sdpav_1pass": {
+          "kernel": "kernel_sdpav_1pass",
+          "count": 32,
+          "durations_ms": [
+            0.01528,
+            0.01536,
+            0.0154,
+            0.0156,
+            0.01548,
+            0.01556,
+            0.01572,
+            0.01436,
+            0.01564,
+            0.01548,
+            0.01528,
+            0.0154,
+            0.01524,
+            0.01528,
+            0.02096,
+            0.01576,
+            0.01548,
+            0.0154,
+            0.01556,
+            0.01548,
+            0.0146,
+            0.01552,
+            0.01536,
+            0.01584,
+            0.014801,
+            0.01528,
+            0.0158,
+            0.01552,
+            0.01536,
+            0.01564,
+            0.01544,
+            0.01548
+          ],
+          "total_ms": 0.498361,
+          "mean_ms": 0.01557378125,
+          "min_ms": 0.01436,
+          "max_ms": 0.02096,
+          "grid_x": [
+            "24576"
+          ],
+          "grid_y": [
+            "1"
+          ],
+          "grid_z": [
+            "1"
+          ]
+        }
+      },
+      "phase": {
+        "status": "CALIBRATED_ESTIMATE_ONLY",
+        "sample": "first complete block-0 FAPHASE line; repeated and interleaved lines retained in raw log",
+        "sample_line": "FAPHASE D=128 qL=977 kL=977: 2816.000000 535980.000000 57750.000000 507239.000000 796221.000000 750673.000000 1199389.000000 17710.000000 0.000000 184856.000000",
+        "faphase_lines": 7934,
+        "complete_candidates": 7876,
+        "phase_cycles": [
+          2816.0,
+          535980.0,
+          57750.0,
+          507239.0,
+          796221.0,
+          750673.0,
+          1199389.0,
+          17710.0,
+          0.0,
+          184856.0
+        ],
+        "phase_sum_cycles": 4052634.0,
+        "matched_launch_ms": 1.233643,
+        "clock_frequency_source": "derived from matched traced launch duration; no independent clock read captured",
+        "effective_hz": 3285094634.3472137,
+        "phase_ms": [
+          0.0008572051381891383,
+          0.1631551171756443,
+          0.01757940224801944,
+          0.15440620635295466,
+          0.24237383960727765,
+          0.22850879002125532,
+          0.3651002888805157,
+          0.005391016689392627,
+          0.0,
+          0.05627113388675119
+        ],
+        "phase_sum_ms": 1.233643,
+        "phase_sum_over_matched_launch_fraction": 1.0,
+        "interpretation": "INSTRUMENT_FINDING: block-0-only sampling and derived clock frequency; no structural phase verdict",
+        "phase_sum_over_steady_request_wall_fraction": 0.009257609079058824
+      }
+    },
+    "B": {
+      "arm": "B",
+      "run_rc": 0,
+      "wheel_so_md5": "30e465268d539206082cfb8a48d07702",
+      "repo_head": "2614117e101a6b4689c145fd4ba2f52808802af5",
+      "prompt_tokens": 978,
+      "cold_wall_ms": 734.9841559771448,
+      "steady_wall_ms": 116.38923082500696,
+      "steady_repetitions_used": 1,
+      "cold_repetitions_excluded": 1,
+      "layout_line": "[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0",
+      "trace_status": "PROFILER_OFF_CONTROL_NO_TRACE"
+    }
+  },
+  "layout": {
+    "all_three_lines_identical": true,
+    "dynamic_smem_bytes": 19712,
+    "blocks_per_CU_in_layout_line": "ABSENT",
+    "registers_in_layout_line": "ABSENT",
+    "note": "The shipped layout line is captured verbatim; trace VGPR fields are not substituted for missing layout fields."
+  },
+  "raw_regime": "Pre-scrub raw files retained at HOME/r416-raw-20261224; banked copies are scrubbed. See RAW-FILE-LIST.json.",
+  "cold_only_probe": "The separate cold-only attempt is retained at HOME/r416-raw-20261224/r416-attempt1-cold-only and is not used for the steady read."
+}

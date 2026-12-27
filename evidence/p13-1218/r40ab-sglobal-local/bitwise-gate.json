@@ -1,0 +1,40 @@
+{
+  "all_input_digests_match": true,
+  "analysis": "<HOME>/r40ab-session/sweep/analysis.json",
+  "bad_case_proven": true,
+  "bitwise_fail": 0,
+  "bitwise_pass": 11,
+  "board_bad_case_proven": true,
+  "board_inert_flag": true,
+  "board_layout_lines": [
+    "[wmma-layout] dynamic_smem=16384 local_shared_bytes=16384 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0"
+  ],
+  "board_route_marker": false,
+  "candidate_route_marker": true,
+  "cases": 11,
+  "env_capability": {
+    "board": {
+      "actual_mlx_rocm_vars": {
+        "MLX_ROCM_S_GLOBAL_LOCAL": "1"
+      },
+      "capability_source": "wheel_binary_flag_presence",
+      "expected_mlx_rocm_vars": {},
+      "inert_flag": true,
+      "wheel_reads_flag": false
+    },
+    "candidate": {
+      "actual_mlx_rocm_vars": {
+        "MLX_ROCM_S_GLOBAL_LOCAL": "1"
+      },
+      "capability_source": "wheel_binary_flag_presence",
+      "expected_mlx_rocm_vars": {
+        "MLX_ROCM_S_GLOBAL_LOCAL": "1"
+      },
+      "inert_flag": false,
+      "wheel_reads_flag": true
+    }
+  },
+  "mechanism_proof_pass": true,
+  "same_wheel": false,
+  "status": "PASS"
+}

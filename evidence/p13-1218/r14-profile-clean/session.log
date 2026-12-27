@@ -1,0 +1,10 @@
+R14-MECH-START iso=2026-12-21T08:48:15Z wheel_md5=e860c5c4cda7881fde2486aae7df9686 head=270f1d7d4b972c261ddb2d99affd9ce588c3ea99 profiler=<MODELS>/radiance-host-opt-093/rocm/core-7.14/bin/rocprofv3 fused_unpack=UNSET
+R14-PRE-ARM-ENV-DIFF status=PASS allowed=MLX_ROCM_ATTENTION_KEY_TILE_128 control_flag=0 candidate_flag=1
+R14-MECH-ARM-START label=control flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=0 fused_unpack=UNSET reps=2
+R14-PROFILE-ROW-COUNT label=control rows=11773 rc=0
+R14-PROFILE-OK label=control rows=11773
+R14-MECH-ARM-START label=candidate flag=MLX_ROCM_ATTENTION_KEY_TILE_128 value=1 fused_unpack=UNSET reps=2
+R14-PROFILE-ROW-COUNT label=candidate rows=11773 rc=0
+R14-PROFILE-OK label=candidate rows=11773
+R14-MECH-PROFILE-PASS
+R14-MECH-SESSION-DONE iso=2026-12-21T08:48:30Z elapsed_s=15 rc=0 failed=0 env_diff=PASS

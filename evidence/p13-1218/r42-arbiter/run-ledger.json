@@ -1,0 +1,83 @@
+{
+  "all_arbiter_attempts_observed_elapsed_s": 461.375587,
+  "attempts": [
+    {
+      "attempt": "1",
+      "named_cause_or_terminal": "RuntimeError: NYI in the quantized adapter path",
+      "observed_elapsed_s": 29.708175,
+      "observed_end": "2026-12-19T21:55:47.467464+00:00",
+      "observed_start": "2026-12-19T21:55:17.759289+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-run.pWEDM7",
+      "start_record": null
+    },
+    {
+      "attempt": "2",
+      "named_cause_or_terminal": "RuntimeError: NYI in the quantized adapter path",
+      "observed_elapsed_s": 1.601297,
+      "observed_end": "2026-12-19T21:56:49.657257+00:00",
+      "observed_start": "2026-12-19T21:56:48.055960+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-run2.Pb8ntN",
+      "start_record": null
+    },
+    {
+      "attempt": "3",
+      "named_cause_or_terminal": "HBM full after cache reclaim: unable to allocate 4916772864 bytes",
+      "observed_elapsed_s": 47.171158,
+      "observed_end": "2026-12-19T21:59:27.886275+00:00",
+      "observed_start": "2026-12-19T21:58:40.715117+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-run3.qGztWj",
+      "start_record": null
+    },
+    {
+      "attempt": "4",
+      "named_cause_or_terminal": "shape mismatch: cold (1, 200064) versus reference (200064,)",
+      "observed_elapsed_s": 53.30254,
+      "observed_end": "2026-12-19T22:01:14.870639+00:00",
+      "observed_start": "2026-12-19T22:00:21.568099+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-run4.l93nti",
+      "start_record": null
+    },
+    {
+      "attempt": "5",
+      "named_cause_or_terminal": "prototype completed; no session RC was recorded",
+      "observed_elapsed_s": 51.77866,
+      "observed_end": "2026-12-19T22:02:40.481731+00:00",
+      "observed_start": "2026-12-19T22:01:48.703071+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-run5.fGtArB",
+      "start_record": null
+    },
+    {
+      "attempt": "final",
+      "named_cause_or_terminal": "both arms completed; 978-row banked arrays are missing",
+      "observed_elapsed_s": 150.952477,
+      "observed_end": "2026-12-19T22:06:49.191903+00:00",
+      "observed_start": "2026-12-19T22:04:18.239426+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r41-arbiter-final.nYFjjm",
+      "start_record": null
+    },
+    {
+      "attempt": "instrumented",
+      "named_cause_or_terminal": "both arms completed with CPU device and call-count stamps",
+      "observed_elapsed_s": 126.86128,
+      "observed_end": "2026-12-19T22:15:37.559646+00:00",
+      "observed_start": "2026-12-19T22:13:30.698366+00:00",
+      "rc_record": null,
+      "run_dir": "/var/tmp/r42-arbiter-instrumented.fXwGn2",
+      "start_record": null
+    }
+  ],
+  "ordered_attempts_1_to_5_plus_instrumented_observed_elapsed_s": 310.42311,
+  "reference_jsonl": {
+    "done": "2026-12-19T22:08:22Z",
+    "rc": 0,
+    "source": "r42-reference-jsonl.XU9oDs/session.log",
+    "start": "2026-12-19T22:08:19Z"
+  },
+  "timing_method": "observed directory mtime to run.log mtime; these are spans, not substitutes for missing START/DONE records"
+}

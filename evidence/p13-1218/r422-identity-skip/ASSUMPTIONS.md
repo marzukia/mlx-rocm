@@ -1,0 +1,4 @@
+# R422 assumption checks
+
+- Cost-per-chunk uniformity: direct per-chunk cost was not measured. The aggregate ratio is primary mean pair saving `-4.0868888376280665 ms` divided by the R420 full-class mean `3.6900006234645844 ms`, giving `-1.1075577634430964`; the opportunity fraction is `0.7032238298545225`. The aggregate does not support uniformity. The sensitivity without the named outlier gives ratio `0.42452392588178606`, also below the opportunity fraction. Status: `NOT_SUPPORTED_BY_AGGREGATE`; the class is not re-priced.
+- Barrier dependency and `o_tmp = KV_sh`: the source read confirms that the rescale scratch aliases `KV_sh`. All 15 regenerated output comparisons and the layout gate pass, but `run3-on` rep 18 is a 564.2719520255923 ms outlier and prevents a clean barrier-dependency closure. Status: `OUTLIER_UNRESOLVED`. No claim is made that the skipped barriers are proven unnecessary.

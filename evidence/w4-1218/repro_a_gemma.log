@@ -1,0 +1,20 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+REPRO-A run0: stream_n=512 pin_n=512 first_div=7 pin7=2731 got7=6972
+REPRO-A pin 6-10: ' a plan to continue'
+REPRO-A got 6-10: ' a thinking process to'
+REPRO-A pin 0-14: "<|channel>thought\nHere's a plan to continue the passage:\n"
+REPRO-A got 0-14: "<|channel>thought\nHere's a thinking process to arrive at the suggested"
+REPRO-A run0 sanity: [] notes=[]
+REPRO-A run1: stream_n=512 pin_n=512 first_div=7 pin7=2731 got7=6972
+REPRO-A pin 6-10: ' a plan to continue'
+REPRO-A got 6-10: ' a thinking process to'
+REPRO-A pin 0-14: "<|channel>thought\nHere's a plan to continue the passage:\n"
+REPRO-A got 0-14: "<|channel>thought\nHere's a thinking process to arrive at the suggested"
+REPRO-A run1 sanity: [] notes=[]
+REPRO-A idfull control: stream_n=512 pin_n=512 first_div=512 bitmatch=True
+REPRO-A pin provenance: {"model_id": "gemma-4-e4b", "length": "id128", "prompt_tokens": 128, "gen_tokens": 512, "prompt_sha": "d28eebdebd0506d676e1eda51a4d2638e4ec5769f18eb9fac5ac7199a1a0dbbc", "prompt_form": "closed-chat", "op_approval": "op order 12-16 (cloudy relay, r4 adoption): gauntlet-close pin re-stage - the banked decode-lever drift class (71f3294: stored-pin re-stage is the op merge act) + the r4 GDN in-class re-stamp"}
+REPRO-A-DONE
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=11643016968

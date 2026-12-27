@@ -1,0 +1,531 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+R70-PACKED-BYTES {"packed_container_file_bytes": 3034300695, "packed_model_file_bytes": 3034147328}
+R70-ENV {"arm": "unprofiled", "binary_source": "R430_transfer_ab", "cache_env_absent": true, "card_total_bytes": 17095983104, "cold_excluded": 1, "default_pin": true, "device": "Device(gpu, 0)", "face": "qwen35-4b", "job_form": "identity_run_gen_tokens_0", "model_src": "<HOME>/models/Qwen3.5-4B-4bit", "packed_model_file_bytes": 3034147328, "prompt_sha256": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6", "prompt_tokens": 1005, "repo_head": "88bccd9fb5fd575242236bd992eeb91e15114faf", "reps": 11, "resolved_model": "<HOME>/models/Qwen3.5-4B-4bit", "wheel_so_md5": "bcef4da3ccaaac8b82aa09d71307c2d0"}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=12352 N=1004 K=2560 dt=14
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[wmma-layout] dynamic_smem=19712 local_shared_bytes=19712 per_workgroup_scratch_bytes=16384 global_scratch_bytes=4194304 state_lds_bytes=0 q_in_reg=1 block_size=128 declared_bound=256 mask_bytes=2304 occupancy_gain=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=6 kv=1 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=7 kv=1 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=3 kv=0 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=3 kv=0 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 1256.3541480340064, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 1256.3541480340064, "rep": 0, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 1256.3541480340064}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=1 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=4 kv=1 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=3 kv=0 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 247.49354412779212, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 247.49354412779212, "rep": 1, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 247.49354412779212}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=9 kv=2 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=10 kv=2 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=0 kv=0 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 246.15290691144764, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 246.15290691144764, "rep": 2, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 246.15290691144764}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=2 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=4 kv=1 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 245.7854610402137, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 245.7854610402137, "rep": 3, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 245.7854610402137}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=2 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=6 kv=1 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 245.18199916929007, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 245.18199916929007, "rep": 4, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 245.18199916929007}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=2 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 245.07824191823602, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 245.07824191823602, "rep": 5, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 245.07824191823602}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=5 kv=1 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=6 kv=1 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 243.7139789108187, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 243.7139789108187, "rep": 6, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 243.7139789108187}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=3 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=11 kv=2 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=10 kv=2 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 244.4289328996092, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 244.4289328996092, "rep": 7, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 244.4289328996092}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=6 kv=1 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 244.51701994985342, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 244.51701994985342, "rep": 8, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 244.51701994985342}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=2 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=11 kv=2 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 244.91462297737598, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 244.91462297737598, "rep": 9, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 244.91462297737598}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=2 kv=0 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "qwen35-4b", "full_wall_ms": 244.1662959754467, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6428486160, "packed_model_file_bytes": 3034147328, "prefill_wall_ms": 244.1662959754467, "rep": 10, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "e3b0c44298fc1c14", "wall_ms": 244.1662959754467}
+P7-PREFILL-CACHE-RELEASE resolved=OFF knob=0
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1004 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=11 kv=2 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=10 kv=2 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=3 kv=0 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+[gemm-pipe] FILL M=12352 N=1005 K=2560 dt=14
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=12352 N=1005 K=2560 dt=14 batch=1 path=pipe algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[identity-skip-summary] b=0 h=4 kv=1 q=960 skipped=40 executed=2136 total=2176 realized_fraction=0.018382
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=220 executed=1956 total=2176 realized_fraction=0.101103
+[identity-skip-summary] b=0 h=11 kv=2 q=960 skipped=281 executed=1895 total=2176 realized_fraction=0.129136
+[identity-skip-summary] b=0 h=14 kv=3 q=960 skipped=229 executed=1947 total=2176 realized_fraction=0.105239
+[identity-skip-summary] b=0 h=12 kv=3 q=960 skipped=251 executed=1925 total=2176 realized_fraction=0.115349
+[identity-skip-summary] b=0 h=15 kv=3 q=960 skipped=483 executed=1693 total=2176 realized_fraction=0.221967
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=976 executed=1200 total=2176 realized_fraction=0.448529
+[wmma-identity-skip] MLX_FA_IDENTITY_SKIP=1
+[identity-skip-summary] b=0 h=13 kv=3 q=960 skipped=416 executed=1760 total=2176 realized_fraction=0.191176
+R70-OUTPUT {"count": 8, "generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "identity_1token": {"generated_token_ids": [], "stream_sha": "e3b0c44298fc1c14"}, "identity_8token": {"generated_token_ids": [90700, 8340, 25, 271, 16, 13, 220, 2972], "last_logits_shape": [1, 248320], "logits_sha256": "71739b43c540e8cb915964f782f0a8f87b0efe41f850435e4bc98518d2a0f610", "stream_sha": "692de18e769cf318"}, "last_logits_shape": [1, 248320], "logits_sha256": "71739b43c540e8cb915964f782f0a8f87b0efe41f850435e4bc98518d2a0f610", "stream_sha": "692de18e769cf318"}
+R70-ARM-DONE face=qwen35-4b arm=unprofiled rc=0 valid=True stream_bank_match=False
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=1280188672 active_cache_peak=14512793856

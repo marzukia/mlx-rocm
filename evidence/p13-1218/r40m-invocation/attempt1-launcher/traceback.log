@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<HOME>/r40m-invocation-20261222/scripts/r40m_driver.py", line 275, in <module>
+    rc = main()
+  File "<HOME>/r40m-invocation-20261222/scripts/r40m_driver.py", line 264, in main
+    rc = run_arm(round_no, arm)
+  File "<HOME>/r40m-invocation-20261222/scripts/r40m_driver.py", line 202, in run_arm
+    proc = subprocess.run(
+        ['timeout', str(max(1, left)), str(PY), str(driver), 'phi4-mini', str(MODEL), str(raw_out), 'unprofiled'],
+        cwd=str(REPO), env=env, stdout=handle, stderr=subprocess.STDOUT,
+        timeout=max(1, left + 15), check=False,
+    )
+  File "/usr/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1005, in __init__
+    errread, errwrite) = self._get_handles(stdin, stdout, stderr)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1759, in _get_handles
+    c2pwrite = stdout.fileno()
+ValueError: I/O operation on closed file

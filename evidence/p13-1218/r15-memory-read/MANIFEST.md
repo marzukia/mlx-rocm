@@ -1,0 +1,1 @@
+R15 no-card shipped-path memory-pipeline read; source references to mlx/backend/rocm/flash_attention_wmma.hip; full-tile traffic upper bounds and Cloudy-supplied rig inputs labeled; no build or GPU run.

@@ -1,0 +1,46 @@
+P11B-START 15:05:30 attempt=1
+P11B-GGUF-MD5 638ab78d9a60d636c768b0f0dbf9dcf7
+P11B-PROMPT-SHA d28eebdebd0506d6
+P11B-K8-MD5 051d6fd11def855b329fa84ac4820b24 (stamped 2ce781e4ce56be56c8bb7c9539676599)
+P11B-MD5-GATE DIFFERS (stated; the functional gates below decide)
+P11B-RUN-CMD k8b: GGML_PERF_SYNC8=1 GGML_CUDA_DISABLE_GRAPHS=1 $HOME/llama.cpp/build-rocm-p11b/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59997 -v (then R1 max_tokens=1, R2 max_tokens=256 - the K=8 sensitivity arm)
+P11B-k8b R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=105.707 predicted_n=1 predicted_ms=0.001 cache_n=0
+P11B-k8b R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=11.074 predicted_n=256 predicted_ms=2488.475 cache_n=974
+P11B-RUN-RC k8b rc=0
+P11B-GATE1 k8b: offload line present (3)
+P11B-GATE2 k8b: [cap] lines = 0, per-op lines = 60030
+P11B-GATE2 k8b: graphs OFF verified (0 [cap] lines, the full per-op path)
+P11B-WALL k8b: R2=2499.55 ms (9.76 ms/step over 256), decode 102.87 tok/s, instrument_cost=+141.31 ms (vs the banked unpatched 2358.24)
+P11B-COST-DROP (i): K=8 instrument cost = 141.31 ms vs K=1 banked 1091.10 ms = 7.72x drop (the pre-registered expectation: ~8x, the cost is per-sync)
+P11B-DECODE-STEP-PEROP k8b (n_op_lines=59324, the [cap] class = 0 lines; R2 wall=2499.55 ms):
+  MUL_MAT              809.19 ms   37.21% of op-sum  n=17150
+  FLASH_ATTN_EXT       289.88 ms   13.33% of op-sum  n=8256
+  SET_ROWS             264.22 ms   12.15% of op-sum  n=8256
+  ROPE                 263.23 ms   12.10% of op-sum  n=8256
+  GLU                  261.00 ms   12.00% of op-sum  n=8255
+  SCALE                260.98 ms   12.00% of op-sum  n=8256
+  ADD                   16.19 ms    0.74% of op-sum  n=381
+  GET_ROWS              10.20 ms    0.47% of op-sum  n=514
+P11B-OPS-ARITHMETIC: n_layer=32; ops_expected = 32 x 7.1 + 3.5 = 232 per step (the P10 data-derived class); ops_seen = 59324 lines / 256 steps = 231.7 per step; op coverage = 99.9% (vs the 232 data-derived expected)
+P11B-COVERAGE k8b: 87.01% - remainder 324.65 ms (always printed; the K=8 arm is the cost measurement, not the partition - the pre-registered read (b): the aggregate per-op sum should account for ~94% of the un-instrumented wall 2358.24 ms, i.e. the sum ~2216.75 ms)
+P11B-DECISION (b): LANDS (the aggregate per-op sum 2174.90 ms is within 10% of the ~94% target 2216.75 ms - with the reduced floor the aggregate accounts for the wall)
+P11B-FLOOR-CORRECTED k8b (the per-op floor 2.275 us; the corrected shares, the assumption: the uniform per-op floor):
+  MUL_MAT           37.75%
+  FLASH_ATTN_EXT    13.29%
+  SET_ROWS          12.03%
+  ROPE              11.98%
+  GLU               11.87%
+  SCALE             11.87%
+  ADD                0.75%
+  GET_ROWS           0.44%
+P11B-FLOOR-CORRECTED K=1 P10a1 (the per-op floor 18.2 us; the side-by-side reference):
+  MUL_MAT           87.60%
+  FLASH_ATTN_EXT     7.07%
+  SET_ROWS           1.68%
+  ROPE               1.42%
+  GLU                1.08%
+  SCALE              0.95%
+  GET_ROWS           0.06%
+  ADD                0.14%
+P11B-DONE 15:05:38 rc=0
+P11B-RESULT-FILES 2

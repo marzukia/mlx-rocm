@@ -1,0 +1,32 @@
+{
+  "battery": {
+    "faces": [
+      "llama32-3b",
+      "phi4-mini",
+      "mistral-7b",
+      "llama31-8b",
+      "gemma-4-e4b",
+      "qwen35-4b",
+      "nemotron-e4b"
+    ],
+    "rounds": [
+      1,
+      2
+    ],
+    "route": "MLX_ROCM_R159=1",
+    "steady_n": 9
+  },
+  "build": "NOT_RUN",
+  "cap_s": 420,
+  "control": [
+    "restored route-ON phi4-mini",
+    "PR route-ON phi4-mini"
+  ],
+  "decode": "FROZEN",
+  "probe_instrumentation": "TOP10_AND_FULL_LOGITS_SAVED_NO_ENGINE_CHANGE",
+  "restored_source_head": "573233c96e954578636116f867351707b407f989",
+  "restored_wheel_md5": "0af191d941185962de2ba32eb3b8503f",
+  "state_label": "CONFIGURED_STATE",
+  "status": "STARTED",
+  "tmpdir": "/var/tmp"
+}

@@ -1,0 +1,158 @@
+{
+  "candidate_wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "commands": {
+    "R263V2-OFF-1": [
+      "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+      "/var/tmp/r263v2-lane-2840d926/scripts/prompt_override_runner.py",
+      "phi4-mini",
+      "<HOME>/models/Phi-4-mini-instruct-q8full",
+      "/var/tmp/r263v2-runs-20261223-s1-attempt2/R263V2-OFF-1",
+      "unprofiled"
+    ],
+    "R263V2-ON-1": [
+      "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+      "/var/tmp/r263v2-lane-2840d926/scripts/prompt_override_runner.py",
+      "phi4-mini",
+      "<HOME>/models/Phi-4-mini-instruct-q8full",
+      "/var/tmp/r263v2-runs-20261223-s1-attempt2/R263V2-ON-1",
+      "unprofiled"
+    ]
+  },
+  "device_pre_session": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "environment_diffs": {
+    "R263V2-OFF-1": {
+      "HF_HOME": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-hf-home"
+      },
+      "LLAMA_CACHE": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-cache"
+      },
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": {
+        "inherited": null,
+        "resolved": "0"
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_SCRATCH_MODE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "PYTHONPATH": {
+        "inherited": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "resolved": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages"
+      },
+      "R257_RESIDENCY_KNOB": {
+        "inherited": null,
+        "resolved": null
+      },
+      "TMPDIR": {
+        "inherited": "/var/tmp",
+        "resolved": "/var/tmp"
+      },
+      "XDG_CACHE_HOME": {
+        "inherited": "/var/tmp/cache",
+        "resolved": "/var/tmp/r255-xdg-cache"
+      }
+    },
+    "R263V2-ON-1": {
+      "HF_HOME": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-hf-home"
+      },
+      "LLAMA_CACHE": {
+        "inherited": null,
+        "resolved": "/var/tmp/r255-cache"
+      },
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_DEQUANT_CACHE_SIZE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "MLX_ROCM_QMM_SCRATCH_MODE": {
+        "inherited": null,
+        "resolved": null
+      },
+      "PYTHONPATH": {
+        "inherited": "<HOME>/r72-pr-target-20261221:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+        "resolved": "/var/tmp/r230-lane/python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages"
+      },
+      "R257_RESIDENCY_KNOB": {
+        "inherited": null,
+        "resolved": null
+      },
+      "TMPDIR": {
+        "inherited": "/var/tmp",
+        "resolved": "/var/tmp"
+      },
+      "XDG_CACHE_HOME": {
+        "inherited": "/var/tmp/cache",
+        "resolved": "/var/tmp/r255-xdg-cache"
+      }
+    }
+  },
+  "error": null,
+  "launch_schedule": {
+    "R263V2-OFF-1": {
+      "launch_index": 2,
+      "launcher_sleep_before_s": 90
+    },
+    "R263V2-ON-1": {
+      "launch_index": 1,
+      "launcher_sleep_before_s": 0
+    }
+  },
+  "process_count": 2,
+  "prompt_n": 978,
+  "resolved_interpreter": "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+  "status": "PASS",
+  "wheel_witnesses": {
+    "R263V2-OFF-1": {
+      "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+      "pyroot": "/var/tmp/r230-lane/python",
+      "repo": "/var/tmp/r230-lane",
+      "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+      "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+    },
+    "R263V2-ON-1": {
+      "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+      "pyroot": "/var/tmp/r230-lane/python",
+      "repo": "/var/tmp/r230-lane",
+      "repo_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+      "wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"
+    }
+  },
+  "window_a_driver": "/var/tmp/r263v2-lane-2840d926/scripts/r263v2_probe.py",
+  "window_a_driver_md5": "c477301c36fc8499d26b631e88831231"
+}

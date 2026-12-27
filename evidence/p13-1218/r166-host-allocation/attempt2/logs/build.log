@@ -1,0 +1,16 @@
+R166-BUILD-START iso=2026-12-22T08:20:18Z phase=venv
+R166-COMMAND=["<HOME>/.local/bin/uv", "venv", "--python", "/usr/bin/python3.14", "<HOME>/r166-host-build-20261222/venv"]
+Using CPython 3.14.8 interpreter at: /usr/bin/python3.14
+Creating virtual environment at: r166-host-build-20261222/venv
+Activate with: source r166-host-build-20261222/venv/bin/activate
+R166-BUILD-DONE phase=venv rc=0
+R166-BUILD-START iso=2026-12-22T08:20:18Z phase=wheel head=d0535f545fc6d311cd8778e28666f9fc1322a501
+R166-COMMAND=["timeout", "420", "<HOME>/.local/bin/uv", "pip", "install", "--python", "<HOME>/r166-host-build-20261222/venv/bin/python", "--no-deps", "--reinstall", "<HOME>/r166-host-allocation-20261222"]
+Using Python 3.14.8 environment at: <HOME>/r166-host-build-20261222/venv
+Resolved 1 package in 446ms
+   Building mlx @ file://<HOME>/r166-host-allocation-20261222
+      Built mlx @ file://<HOME>/r166-host-allocation-20261222
+Prepared 1 package in 2m 59s
+Installed 1 package in 1ms
+ + mlx==0.32.3.dev20261222+d0535f54 (from file://<HOME>/r166-host-allocation-20261222)
+R166-BUILD-DONE phase=wheel rc=0

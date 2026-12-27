@@ -1,0 +1,13 @@
+R160-EXCEPTION KeyError: 'prompt_tokens'
+Traceback (most recent call last):
+  File "<HOME>/r160-paired-confirmation-20261222/scripts/r160_driver.py", line 402, in <module>
+    rc = main()
+  File "<HOME>/r160-paired-confirmation-20261222/scripts/r160_driver.py", line 390, in main
+    prepare()
+    ~~~~~~~^^
+  File "<HOME>/r160-paired-confirmation-20261222/scripts/r160_driver.py", line 254, in prepare
+    if prompt.get("prompt_tokens") != EXPECTED["prompt_tokens"] or prompt.get("prompt_sha256") != EXPECTED["prompt_sha256"]:
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'prompt_tokens'
+
+R160-SESSION-DONE iso=2026-12-22T07:28:03Z elapsed_s=1 rc=1 failed=1 cap_stopped=0

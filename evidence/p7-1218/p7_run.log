@@ -1,0 +1,72 @@
+P7-START 13:16:54 round=1 attempt=1 (the session-level START line, finding 4 - mandatory)
+P7-A2-FINISH 12:59:38 (the accumulated-idle baseline, cloudy's order)
+P7-DRIVER-MD5 4c49de55703d81f3cae374b3d6d7b76b
+P7-LIBMLX-MD5 7aade9fa567950931b9470df532c7641
+P7-GENMD5 b6d0fc6763a7cabedff830e8ea7ab1e7
+P7-WHEEL 0.32.3.dev20261218+38d408df
+P7-OVERLAY MARKER-PRESENT
+P7-GEN-SYNTAX-OK
+P7-RUN llama32-3b arm=on val=1 13:16:55
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py llama32-3b mlx-community/Llama-3.2-3B-Instruct-4bit /tmp/p7/r1_a1/llama32-3b llama32-3b_on_p7r1
+P7-RUN-RC llama32-3b arm=on rc=0
+P7-RUN llama32-3b arm=off val=0 13:17:32
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py llama32-3b mlx-community/Llama-3.2-3B-Instruct-4bit /tmp/p7/r1_a1/llama32-3b llama32-3b_off_p7r1
+P7-RUN-RC llama32-3b arm=off rc=0
+P7-RUN phi4-mini arm=off val=0 13:18:09
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py phi4-mini models/Phi-4-mini-instruct-q8full /tmp/p7/r1_a1/phi4-mini phi4-mini_off_p7r1
+P7-RUN-RC phi4-mini arm=off rc=0
+P7-RUN phi4-mini arm=on val=1 13:19:06
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py phi4-mini models/Phi-4-mini-instruct-q8full /tmp/p7/r1_a1/phi4-mini phi4-mini_on_p7r1
+P7-RUN-RC phi4-mini arm=on rc=0
+P7-RUN mistral-7b arm=on val=1 13:20:03
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py mistral-7b mlx-community/Mistral-7B-Instruct-v0.3-4bit /tmp/p7/r1_a1/mistral-7b mistral-7b_on_p7r1
+P7-RUN-RC mistral-7b arm=on rc=0
+P7-RUN mistral-7b arm=off val=0 13:20:57
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py mistral-7b mlx-community/Mistral-7B-Instruct-v0.3-4bit /tmp/p7/r1_a1/mistral-7b mistral-7b_off_p7r1
+P7-RUN-RC mistral-7b arm=off rc=0
+P7-RUN llama31-8b arm=off val=0 13:21:51
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py llama31-8b mlx-community/Llama-3.1-8B-Instruct-4bit /tmp/p7/r1_a1/llama31-8b llama31-8b_off_p7r1
+P7-RUN-RC llama31-8b arm=off rc=0
+P7-RUN llama31-8b arm=on val=1 13:22:52
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py llama31-8b mlx-community/Llama-3.1-8B-Instruct-4bit /tmp/p7/r1_a1/llama31-8b llama31-8b_on_p7r1
+P7-RUN-RC llama31-8b arm=on rc=0
+P7-RUN gemma-4-e4b arm=on val=1 13:23:54
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py gemma-4-e4b models/gemma-4-e4b-it-4bit /tmp/p7/r1_a1/gemma-4-e4b gemma-4-e4b_on_p7r1
+P7-RUN-RC gemma-4-e4b arm=on rc=0
+P7-RUN gemma-4-e4b arm=off val=0 13:25:55
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py gemma-4-e4b models/gemma-4-e4b-it-4bit /tmp/p7/r1_a1/gemma-4-e4b gemma-4-e4b_off_p7r1
+P7-RUN-RC gemma-4-e4b arm=off rc=0
+P7-RUN qwen35-4b arm=off val=0 13:27:56
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py qwen35-4b models/Qwen3.5-4B-4bit /tmp/p7/r1_a1/qwen35-4b qwen35-4b_off_p7r1
+P7-RUN-RC qwen35-4b arm=off rc=0
+P7-RUN qwen35-4b arm=on val=1 13:29:36
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py qwen35-4b models/Qwen3.5-4B-4bit /tmp/p7/r1_a1/qwen35-4b qwen35-4b_on_p7r1
+P7-RUN-RC qwen35-4b arm=on rc=0
+P7-RUN nemotron-e4b arm=on val=1 13:31:15
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=1 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py nemotron-e4b models/Nemotron-3.5-Bolt-E4B-4bit /tmp/p7/r1_a1/nemotron-e4b nemotron-e4b_on_p7r1
+P7-RUN-RC nemotron-e4b arm=on rc=0
+P7-RUN nemotron-e4b arm=off val=0 13:33:04
+P7-RUN-CMD MLX_ROCM_PREFILL_CACHE_RELEASE=0 $HOME/.venvs/mlx-rocm/bin/python $HOME/mlx-rocm/harness/battery_driver.py nemotron-e4b models/Nemotron-3.5-Bolt-E4B-4bit /tmp/p7/r1_a1/nemotron-e4b nemotron-e4b_off_p7r1
+P7-RUN-RC nemotron-e4b arm=off rc=0
+P7-BOARD llama32-3b prefill_tok=1022 off_wall=0.14 ms (88.0% of the anchor) on_wall=0.14 ms (87.4% of the anchor) anchor=8448.6 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT llama32-3b: (a) reading PASS (within floor 1.75%, delta 0.69%) | (b) writing PASS (on >= off) | (c) C3 FAIL decode (this round min 114.85 < baseline min 115.08, r1 115.08 / r2 115.1) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=10/10 (skipped 5) off=10/10 (skipped 5) r1=10/10 (skipped 5))
+P7-BOARD phi4-mini prefill_tok=978 off_wall=0.17 ms (59.2% of the anchor) on_wall=0.18 ms (58.1% of the anchor) anchor=9609.1 tok/s (the 12-09 pin, the frozen denominator) | phi4 S1-magnitude (17.48 ms): on the r2 board wall 0.17 -> -17.31 ms = -0.6%; on the r1 wall 0.17 -> -17.31 ms = -0.6%; on the reconstruction control 170.70 -> 153.22 ms = 0.1%; the 80% floor = 0.13 ms (a FAIL on every base - no 'cleared' wording)
+P7-ACCEPT phi4-mini: (a) reading FAIL (delta 1.75% > floor 0.49) | (b) writing PASS (neutral at this resolution: delta 0.08% < 2%, the n=1 class; floor 0.19%) | (c) C3 FAIL prefill (this round min 5586.82 < baseline min 5649.47, r1 5700.99 / r2 5649.47); decode (this round min 72.64 < baseline min 72.75, r1 72.75 / r2 72.8) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=10/10 (skipped 5) off=10/10 (skipped 5) r1=10/10 (skipped 5))
+P7-BOARD mistral-7b prefill_tok=1079 off_wall=0.32 ms (81.6% of the anchor) on_wall=0.31 ms (81.8% of the anchor) anchor=4197.9 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT mistral-7b: (a) reading PASS (on >= off) | (b) writing PASS (on >= off) | (c) C3 PASS (both legs at/above the pre-work baseline, r1 AND r2) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=10/10 (skipped 5) off=10/10 (skipped 5) r1=10/10 (skipped 5))
+P7-BOARD llama31-8b prefill_tok=1022 off_wall=0.30 ms (117.7% of the anchor) on_wall=0.33 ms (109.2% of the anchor) anchor=2879.7 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT llama31-8b: (a) reading FAIL (delta 7.23% > floor 1.42) | (b) writing PASS (on >= off) | (c) C3 FAIL decode (this round min 69.16 < baseline min 69.25, r1 69.25 / r2 69.47) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=10/10 (skipped 5) off=10/10 (skipped 5) r1=10/10 (skipped 5))
+P7-BOARD gemma-4-e4b prefill_tok=982 off_wall=0.21 ms (120.8% of the anchor) on_wall=0.21 ms (120.4% of the anchor) anchor=3907.8 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT gemma-4-e4b: (a) reading PASS (within floor 0.41%, delta 0.32%) | (b) writing PASS (on >= off) | (c) C3 PASS (both legs at/above the pre-work baseline, r1 AND r2) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=9/10 (skipped 5) off=9/10 (skipped 5) r1=9/10 (skipped 5))
+P7-BOARD qwen35-4b prefill_tok=1005 off_wall=0.28 ms (90.7% of the anchor) on_wall=0.28 ms (90.2% of the anchor) anchor=3968.2 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT qwen35-4b: (a) reading FAIL (delta 0.59% > floor 0.16) | (b) writing PASS (on >= off) | (c) C3 FAIL prefill (this round min 3579.21 < baseline min 3591.20, r1 3598.20 / r2 3591.2) | (d) gate1 PASS (no new mismatch rows beyond the 4 known; the arms are bit-identical) | (e) gate3 PASS (on=10/10 (skipped 5) off=10/10 (skipped 5) r1=10/10 (skipped 5))
+P7-BOARD nemotron-e4b prefill_tok=982 off_wall=0.21 ms (104.0% of the anchor) on_wall=0.21 ms (104.2% of the anchor) anchor=4534.2 tok/s (the 12-09 pin, the frozen denominator)
+P7-ACCEPT nemotron-e4b: (a) reading PASS (on >= off) | (b) writing PASS (neutral at this resolution: delta 0.08% < 2%, the n=1 class; floor 0.09%) | (c) C3 PASS (both legs at/above the pre-work baseline, r1 AND r2) | (d) gate1 FAIL id128 off=MISMATCH (a NEW mismatch row beyond the 4 known); id128 on=MISMATCH (a NEW mismatch row beyond the 4 known) | (e) gate3 PASS (on=9/10 (skipped 5) off=9/10 (skipped 5) r1=9/10 (skipped 5))
+P7-ACCEPT-SUMMARY FAILURES: llama32-3b, phi4-mini, llama31-8b, qwen35-4b, nemotron-e4b (the PR does not move - naming a regression is not an option)
+P7-TERMINAL 13:34:51 round=1
+P7-TERMINAL result-files asked=14 exists=14
+P7-TERMINAL digests: driver=4c49de55703d81f3cae374b3d6d7b76b (the per-run BATTERY-RUN lines carry the wheel + libmlx + genmd5 + the gate1 verdicts)
+P7-TERMINAL accumulated-idle from the a2 finish (12:59:38) to this launch = 1036 s (17.3 min)
+<stdin>:8: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+P7-TERMINAL tree-identifier-count=0 (the standing rule: zero at the tip) diff-identifier-count=0 (the p7 commits' content)
+P7-DONE 13:34:52 rc=0

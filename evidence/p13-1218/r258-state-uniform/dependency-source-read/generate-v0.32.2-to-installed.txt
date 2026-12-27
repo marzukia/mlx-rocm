@@ -1,0 +1,27 @@
+--- upstream-v0.32.2/mlx_lm/generate.py
++++ installed/mlx_lm/generate.py
+@@ -5,6 +5,7 @@
+ import copy
+ import functools
+ import json
++import os
+ import sys
+ import time
+ from collections import deque
+@@ -438,6 +439,16 @@
+             remaining = (total_prompt_tokens - prompt_processed_tokens) - 1
+             n_to_process = min(prefill_step_size, remaining)
+             processed = prompt[:n_to_process]
++            # P7-MLX-ROCM-PREFILL-CACHE-RELEASE (default ON; OFF =
++            # the pre-fix path untouched - the env gate, the
++            # in-session paired control on the same binary): the
++            # allocator's cached-block release at the prefill
++            # boundary (the named call: mx.clear_cache() - after
++            # calling this, get_cache_memory should return 0). The
++            # release cost and the re-grow both land in the measured
++            # window (the battery's timed region).
++            if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") != "0":
++                mx.clear_cache()
+             _model_call(
+                 input_tokens=processed[None],
+                 input_embeddings=(

@@ -1,0 +1,10 @@
+R116-CHAIN-START iso=2026-12-20T22:40:55Z epoch=1797806455 build_cap=420 sequence=build,load-smoke,identity-gate,s1,s2
+R116-ENV venv=<HOME>/r116-attempt7/venv
+R116-ENV-DIST-INFO before=
+R116-BUILD-CAP cap_s=420 derived from recorded build durations, cold 180-300 s, warm 56-76 s
+R116-BUILD-LAUNCH cache_mode=cold command=CMAKE_ARGS='-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm' timeout 420s <HOME>/.local/bin/uv pip install --python <HOME>/r116-attempt7/venv/bin/python --no-deps --reinstall <HOME>/r116-retile
+R116-BUILD-START iso=2026-12-20T22:40:55Z epoch=1797806455 head=530fb20a7a6f800cf2891488a063e39ce4d51aa0
+R116-ENV-DIST-INFO after=mlx==0.32.3.dev20261220+530fb20a <HOME>/r116-attempt7/venv/lib/python3.14/site-packages,
+R116-BUILD-DONE iso=2026-12-20T22:41:13Z epoch=1797806473 elapsed_s=18 library_md5=fd2a7c5e25c04bc2017d517acd7a3687 rc=0
+R121-IDENTITY-FAIL arm=control rc=1
+R116-SESSION-DONE iso=2026-12-20T22:41:20Z epoch=1797806480 elapsed_s=25 failed=1 rc=1

@@ -1,0 +1,119 @@
+{
+  "class_index": 1,
+  "smoke_position": 2,
+  "mode": "timed",
+  "shape": {
+    "M": 3072,
+    "N": 977,
+    "K": 8192,
+    "dt": 14,
+    "dtype": "bfloat16",
+    "batch": 1,
+    "path": "pipe",
+    "algo": "54c20100000000000000000000000000",
+    "launches_per_rep": 31,
+    "launches_per_layer": 0.96875,
+    "replay_A_shape": [
+      977,
+      8192
+    ],
+    "replay_B_shape": [
+      8192,
+      3072
+    ],
+    "replay_output_shape": [
+      977,
+      3072
+    ]
+  },
+  "shape_list_digest_sha256": "d0095c751a868b1d452bdfbe1b91d050db3cb17f2208ef869998d042592438be",
+  "wheel_so_md5": "7f741814096164ab1883328c11882965",
+  "allocation_mode": "zeros",
+  "pin_env": "0",
+  "allocation_bytes": {
+    "a_bytes": 16007168,
+    "b_bytes": 50331648,
+    "output_bytes": 6002688,
+    "total_bytes": 72341504
+  },
+  "reps": [
+    {
+      "rep": 0,
+      "cold": true,
+      "wall_ms": 272.1108610276133,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 1,
+      "cold": false,
+      "wall_ms": 9.536514058709145,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 2,
+      "cold": false,
+      "wall_ms": 9.228321956470609,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 3,
+      "cold": false,
+      "wall_ms": 9.220557054504752,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 4,
+      "cold": false,
+      "wall_ms": 9.230614872649312,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 5,
+      "cold": false,
+      "wall_ms": 9.216569131240249,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 6,
+      "cold": false,
+      "wall_ms": 9.202922927215695,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 7,
+      "cold": false,
+      "wall_ms": 9.203574853017926,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 8,
+      "cold": false,
+      "wall_ms": 9.207851951941848,
+      "matmul_launches": 31
+    },
+    {
+      "rep": 9,
+      "cold": false,
+      "wall_ms": 9.183956775814295,
+      "matmul_launches": 31
+    }
+  ],
+  "steady": {
+    "n": 9,
+    "median_ms": 9.216569131240249,
+    "spread_ms": 0.3525572828948498,
+    "walls_ms": [
+      9.536514058709145,
+      9.228321956470609,
+      9.220557054504752,
+      9.230614872649312,
+      9.216569131240249,
+      9.202922927215695,
+      9.203574853017926,
+      9.207851951941848,
+      9.183956775814295
+    ]
+  },
+  "valid": true,
+  "parameter_count_definition": "sum of array.size over tree_flatten(model.parameters()) after depth truncation; loaded parameter-tree element count, not a config model-size metric"
+}

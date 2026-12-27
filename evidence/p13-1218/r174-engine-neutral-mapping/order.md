@@ -1,0 +1,3 @@
+# R174 order
+
+Cloudy R174 record 7bd6c0e8, file-only and no card. Restate the R173 comparison with engine-neutral function labels matrix, attention, small-op, and setup. List each engine's actual kernel names and quote reference-side names from source at file:line. Bank the rule that a kernel outside every client window is setup, never per-pass cost, with the four fill durations 21.068, 21.534, 19.558, and 25.148 ms. Publish Cloudy's comparison values: matrix 60.9331 versus 89.8212, attention 9.4335 versus 34.8720, small-op 15.020 versus 15.037, totals 86.658 versus 139.730. Do not order or run a candidate build.

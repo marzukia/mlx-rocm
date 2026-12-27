@@ -1,0 +1,3 @@
+# Raw regime
+
+Raw session files were copied from `/var/tmp/r422-output` on the measurement box; build records came from `/var/tmp/r422-build.log`, `/var/tmp/r422-build-session.env`, and `/var/tmp/r422-symbol-scan.txt`. `RAW-FILE-LIST.json` preserves the raw paths and MD5 values before identifier scrubbing. The session's output-gate capture contained six lines and is preserved as `OUTPUT-GATE-SESSION.txt`. `OUTPUT-GATE.txt` was regenerated from the unchanged raw JSON with 15 comparisons; it is a derived post-processing artifact, not a new GPU run. `ANALYSIS.json` is derived from the raw JSON and is not a raw measurement.

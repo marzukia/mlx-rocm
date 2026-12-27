@@ -1,0 +1,14 @@
+STATUS: MEASURED; IDENTITY_FAIL; PROFILER_TRACE_GAP.
+HEAD=0cbec298809bf7b83394a88c99fb605111480433
+WHEEL_MD5=a892e1b192434cd4e81e19e71dbdb027
+BUILD_ELAPSED_S=3 BUILD_RC=0
+SESSION_ELAPSED_S=56 SESSION_RC=0
+S1_UNPROFILED control_median_ms=149.098608 candidate_median_ms=140.397891 delta_ms=8.700717 n_steady=9 cold_excluded=1
+S1_IDENTITY token_stream_sha=af352a5c9904e3da logits_sha256=0c16ba0420eab1f76cfdca30bc08e9a2defc8e15f1809fe0744fc5e88efb5a63 max_abs=42.146259308 max_relative=2.778031077 token_stream_match=False logits_digest_match=False
+S2_UNPROFILED control_median_ms=150.189540 candidate_median_ms=142.288259 delta_ms=7.901281 n_steady=9 cold_excluded=1
+S2_IDENTITY token_stream_sha=af352a5c9904e3da logits_sha256=0c16ba0420eab1f76cfdca30bc08e9a2defc8e15f1809fe0744fc5e88efb5a63 max_abs=42.146259308 max_relative=2.778031077 token_stream_match=False logits_digest_match=False
+BAR fixed_min_delta_ms=6 same_sign=True bar_met_both_sessions=True classification=6_TO_10_PRICED_PARTIAL
+TIMER_PHASE_MEDIANS_MS {"allocator_cache_snapshot_ms": 0.00786525197327137, "first_decode_enqueue_ms": 1.880137948319316, "first_token_sync_ms": 13.949748128652573, "prompt_build_ms": 114.90419809706509}
+PROFILER trace_file_count=0 actual_vgpr=UNAVAILABLE profiler_lds=UNAVAILABLE
+UNTOUCHED_CLASS_RATIOS status=UNAVAILABLE_NO_PROFILER_TRACES
+LOAD_SMOKE import_result=OK prefill_result=OK wheel_md5=a892e1b192434cd4e81e19e71dbdb027

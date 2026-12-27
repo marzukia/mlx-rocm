@@ -1,0 +1,26 @@
+# ROUND 24 attempt 1 run manifest
+# Tracked-copy digests:
+96d65a8e0359ae97959d243aaedc6ee8  MANIFEST.offline-correction.md
+94f80ebe01686f09eb773f0ed0746435  MANIFEST.path-defect.md
+6205fc6df4bf6ce900130c79c1f6b156  README.md
+3b6b94bbfde8e2881fb0b7084a1141b0  analysis.json
+d41d8cd98f00b204e9800998ecf8427e  analysis.log
+3b6b94bbfde8e2881fb0b7084a1141b0  analysis.path-defect.json
+fcf01dda2d50ae12e401692418d9e9c5  finalize.log
+fadf1aca743af8dfff250b15a8ad5abb  offline_path_correction.analysis.json
+bb0715013b6d950db2d23ccd24e8d583  offline_path_correction.terminal.md
+bf99cb9cd06ab56afc00d0e32e60db67  plain.json
+b285b032bf308e399eaf1d6aca98923f  plain.log
+6b9c9833692a2fabc359c1ecac72635b  profile.json
+6b3028271fd61fe427962375acf06b45  profile.log
+7ca2bfb81b7fe677a830ae663c4e4fb4  profile_kernel_trace.csv
+4762c6fcba55c56bef25ec725cf1dbbd  session.log
+4a6deed1450b33842d5ab6b1925405e5  terminal.md
+4a6deed1450b33842d5ab6b1925405e5  terminal.path-defect.md
+# Provenance (hashes only):
+tool_md5=1ae3c7de5ce06acf969cfc2ffe615a7f
+analyze_md5=20ca9fd70847f87d7dc7f367eb6e8682
+flagfile_md5=d671a0cee1edbd6e3c4f79e594760ac2
+wheel_so_md5=7f741814096164ab1883328c11882965
+profiler_md5=132cb6a860aa84f0457251da97f6aa73
+prompt_md5=ebcf931fa66a1a86b4c1e444d4fd968c

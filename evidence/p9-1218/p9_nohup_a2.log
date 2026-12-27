@@ -1,0 +1,38 @@
+P9-START 14:18:31 attempt=2
+P9-GGUF-MD5 638ab78d9a60d636c768b0f0dbf9dcf7
+P9-PROMPT-SHA d28eebdebd0506d6
+P9-UNPATCHED-MD5 3c1f5c632b780f3ec521526ed8a96f6b
+P9-SYNC-MD5 1be671467d9404f9a392f042ea506ff8
+P9-RUN-CMD unpatched: $HOME/llama.cpp/build-rocm/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59997 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P9-unpatched R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=105.101 predicted_n=1 predicted_ms=0.001 cache_n=0
+P9-unpatched R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=10.184 predicted_n=256 predicted_ms=2299.695 cache_n=974
+P9-RUN-RC unpatched rc=0
+P9-GATE1 unpatched: offload line present (3)
+P9-RUN-CMD sync: GGML_PERF_SYNC=1 $HOME/llama.cpp/build-rocm-perf2/bin/llama-server -m $HOME/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf -ngl 99 -t 8 --port 59998 -v (then R1 max_tokens=1, R2 max_tokens=256 - the decode-only protocol)
+P9-sync R1 (the warm prefill - establishes the slot + the KV) prompt_n=975 prompt_ms=120.71 predicted_n=1 predicted_ms=0.001 cache_n=0
+P9-sync R2 (the decode step - the slot's native context reuse, the S0 finding) prompt_n=1 prompt_ms=14.623 predicted_n=256 predicted_ms=2306.236 cache_n=974
+P9-RUN-RC sync rc=0
+P9-GATE1 sync: offload line present (3)
+============================================================
+P9-DECODE-STEP (R2: the warm prefill is outside the timed region - the slot's native context reuse, the S0 finding; the R2 prefill is the 14.62 ms cache-hit class, stated)
+P9-WALL-PAIR (R2 decode step): unpatched=2309.88 ms sync=2320.86 ms instrument_cost=+10.98 ms (+0.48%)
+P9-RATES unpatched: prefill-hit 95640.22 tok/s (10.18 ms / 974 tok), decode 111.32 tok/s (2299.70 ms / 256 tok)
+P9-RATES sync: prefill-hit 66607.40 tok/s (14.62 ms / 974 tok), decode 111.00 tok/s (2306.24 ms / 256 tok)
+P9-DECODE-STEP-PEROP (n_op_lines=1616, the [cap] class = 458 lines, the capture class stated; R2 wall=2320.86 ms):
+  MUL_MAT              100.63 ms   70.52% of op-sum    4.34% of R2 wall  n=518
+  FLASH_ATTN_EXT        17.02 ms   11.93% of op-sum    0.73% of R2 wall  n=192
+  GLU                    5.88 ms    4.12% of op-sum    0.25% of R2 wall  n=191
+  ROPE                   5.74 ms    4.02% of op-sum    0.25% of R2 wall  n=192
+  ADD                    4.88 ms    3.42% of op-sum    0.21% of R2 wall  n=129
+  SET_ROWS               4.69 ms    3.28% of op-sum    0.20% of R2 wall  n=192
+  SCALE                  3.72 ms    2.61% of op-sum    0.16% of R2 wall  n=192
+  GET_ROWS               0.14 ms    0.10% of op-sum    0.01% of R2 wall  n=10
+P9-COVERAGE: 6.15% (VOID (< 85% = unaccounted GPU work remains - the blocked-instrument item for the operator, stated as a tooling gap, never as a hardware excuse)) - remainder 2178.15 ms (always printed)
+============================================================
+P9-READ-RC rc=0
+P9-TERMINAL accumulated-idle from the P8 finish (13:56:57 UTC) to this launch = 1307 s (21.8 min)
+P9-TERMINAL tree-identifier-count=NOT-RUN (the pattern set was not provided - the self-reference class; the record carries the operator's scan) diff-identifier-count=NOT-RUN
+P9-DONE 14:18:44 rc=0
+P9-RESULT-FILES 4
+P8-TERMINAL tree-identifier-count=NOT-RUN diff-identifier-count=NOT-RUN
+P8-TERMINAL(ERE) tree-identifier-count=1 (the standing rule: zero at the tip) diff-identifier-count=1 (the p8 commits' content)

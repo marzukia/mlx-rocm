@@ -1,0 +1,93 @@
+R135 STEP1 mechanical operand list; source tip 74dfd410fefd9fb2afa0a9a514e6801184889c8b
+Pattern: V_sh|KV_sh|P_sh|S_global|V_global|fragment loads/stores|K-loop|scratch allocation
+183:  T* KV_sh = Q_sh + BLOCK_M * Q_PAD * Q_CHUNKS;
+186:  constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
+190:  float* S_global = scratch + block_linear * STAGING_FLOATS;
+191:  T* V_global = reinterpret_cast<T*>(S_global);
+225:  // S-GEMM load_matrix_sync (a WMMA-unit read); the workgroup sync carries the
+231:  for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+261:        // into KV_sh; every later block stages only rows 32-63 (rows 0-31
+270:            KV_sh, K_base + d0, params.K_strides[2], BLOCK_N, dwid, k_valid,
+273:        // by the k_frag load_matrix_sync (a WMMA-unit read); the workgroup
+279:          rocwmma::load_matrix_sync(
+286:            // all four 16-row tiles from KV_sh; later single-chunk blocks
+288:            // 32-63) from KV_sh at the 32-row offset.
+289:            const T* k_row = KV_sh + n * WT * KV_PAD;
+290:            rocwmma::load_matrix_sync(
+304:        rocwmma::store_matrix_sync(
+305:            S_global + wave * WT * S_PAD + n * WT, s_acc[n], S_PAD,
+309:    // rocWMMA store_matrix_sync to LDS does NOT guarantee visibility to other
+338:          local_max = fmaxf(local_max, S_global[row * S_PAD + j]);
+361:          float p = exp2f((S_global[row * S_PAD + j] - new_m) * LOG2E);
+362:          S_global[row * S_PAD + j] = p;
+365:          S_global[row * S_PAD + j] = 0.0f;
+392:    // the KV_sh region next to the V buffer (the Q_sh region)). The
+399:      // The 2-wave footprint (10.2KB at D=128) sits in the KV_sh region
+401:      // across K blocks - the old 4-wave batch overflowed the Q_sh + KV_sh
+402:      // region into S_sh at D=256, the 2-wave batch fits KV_sh alone).
+403:      float* o_tmp = reinterpret_cast<float*>(KV_sh);
+412:              rocwmma::store_matrix_sync(
+426:          // The scalar RMW above writes LDS; the load_matrix_sync below is a
+436:              rocwmma::load_matrix_sync(
+448:    // ---- Convert P (f32 in S_sh) to bf16 in KV_sh for WMMA P@V ----
+461:          KV_sh[r * P_PAD + c] = static_cast<T>(S_global[r * S_PAD + c]);
+465:    // Class fix (the RCA 12-17 site audit): the P_sh scalar write is read by
+466:    // the p_frag load_matrix_sync (a WMMA-unit read); the workgroup sync
+474:    // P (bf16) stays resident in KV_sh; V is streamed one DW-wide slice into
+478:      T* P_sh = KV_sh;
+479:      T* V_sh = V_global;
+488:            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+490:        // Class fix (the RCA 12-17 site audit): the V_sh scalar write is read
+491:        // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+503:            rocwmma::load_matrix_sync(
+504:                p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+505:            rocwmma::load_matrix_sync(
+506:                v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+517:  } // end K/V loop
+526:      rocwmma::store_matrix_sync(
+672:  const size_t scratch_floats = workgroups * staging_floats;
+673:  array scratch({(int)scratch_floats}, float32, nullptr, {});
+
+Fragment, V-base, tile-load, and iteration-lifetime lines:
+54:__device__ void load_tile(
+186:  constexpr int STAGING_FLOATS = (SCORE_FLOATS > V_FLOATS) ? SCORE_FLOATS : V_FLOATS;
+190:  float* S_global = scratch + block_linear * STAGING_FLOATS;
+200:  frag_acc o_acc[D_TILES];
+202:    rocwmma::fill_fragment(o_acc[d], 0.0f);
+217:  for (int dc = 0; dc < N_DCHUNKS; dc++) {
+218:    const int d0 = dc * DW;
+220:    load_tile<T, Q_PAD>(
+221:        Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0), Q_base + d0,
+231:  for (int k_start = 0; k_start < params.kL; k_start += BLOCK_N) {
+238:      if (k_start > max_k_allowed) break;
+241:    int k_valid = min(BLOCK_N, params.kL - k_start);
+245:                        + k_start * params.K_strides[2];
+257:      for (int dc = 0; dc < N_DCHUNKS; dc++) {
+258:        const int d0 = dc * DW;
+264:        // load_tile valid-row handling. K2 engages only for the single-chunk
+269:        load_tile<T, KV_PAD>(
+280:              q_frag, Q_sh + (RETILE_LAYOUT ? dc * BLOCK_M * Q_PAD : 0) +
+334:        bool use = valid && (k_start + j) < params.kL;
+336:          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+357:        bool use = valid && (k_start + j) < params.kL;
+359:          use = use && ((k_start + j) <= (params.kL - params.qL + q_idx));
+413:                  o_tmp + (wave % 2) * WAVE_F32 + t * TILE_F32, o_acc[t0 + t],
+437:                  o_acc[t0 + t],
+466:    // the p_frag load_matrix_sync (a WMMA-unit read); the workgroup sync
+480:      const T* V_base = V + bid_b * params.V_strides[0]
+482:                          + k_start * params.V_strides[2];
+484:      for (int dc = 0; dc < N_DCHUNKS; dc++) {
+485:        const int d0 = dc * DW;
+487:        load_tile<T, KV_PAD>(
+488:            V_sh, V_base + d0, params.V_strides[2], BLOCK_N, dwid, k_valid, tid,
+491:        // by the v_frag load_matrix_sync (a WMMA-unit read); the workgroup
+496:        for (int dl = 0; dl < DW_TILES; dl++) {
+497:          const int dglobal = dc * DW_TILES + dl;
+501:            frag_a p_frag;
+502:            frag_b_row v_frag;
+504:                p_frag, P_sh + wave * WT * P_PAD + n * WT, P_PAD);
+506:                v_frag, V_sh + n * WT * KV_PAD + dl * WT, KV_PAD);
+507:            rocwmma::mma_sync(o_acc[dglobal], p_frag, v_frag, o_acc[dglobal]);
+527:          o_tmp + wave * WT * OT_PAD, o_acc[d], OT_PAD,
+672:  const size_t scratch_floats = workgroups * staging_floats;
+673:  array scratch({(int)scratch_floats}, float32, nullptr, {});

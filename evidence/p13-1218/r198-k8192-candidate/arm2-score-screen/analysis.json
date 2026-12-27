@@ -1,0 +1,106 @@
+{
+  "card": "NOT_RUN_SCREEN_DID_NOT_PASS",
+  "flag_off_words_match_reference": true,
+  "gates": {
+    "analyzer_bad_case_changed_count": 1,
+    "analyzer_firing": "PASS",
+    "carried_analyzer_firing": "PASS",
+    "payload_floor": "NOT_LIMITED",
+    "token_identity": "INCOMPLETE"
+  },
+  "launch_print_gate": "FAIL",
+  "no_speed_sentence": true,
+  "per_element_deltas": "NOT_MEASURABLE_FLAG_ON_PAYLOAD_MISSING",
+  "pre_registered_reads": {
+    "extension_path": "FLAG_OFF_FALLBACK; FLAG_ON_NO_PRINT_TIMEOUT",
+    "identical_algorithm_and_workspace": "NOT_EVALUABLE_FLAG_ON_NO_LAUNCH_PRINT",
+    "read_d_built_negative": "NOT_EVALUABLE"
+  },
+  "records": {
+    "01-flag-off": {
+      "complete": true,
+      "driver_rc": 0,
+      "error": null,
+      "launch_lines": [
+        "[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0"
+      ],
+      "launch_print_gate": "PASS",
+      "median_ms": 103.295743,
+      "output_gate": {
+        "error": null,
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "last_logits_shape": [
+          1,
+          200064
+        ],
+        "logits_checksum_match": false,
+        "logits_sha256": "fa9481807e1b8f01502dd875cc315c7dffeb4a11b4226c46d9aacb1017494089",
+        "reference_logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "reference_stream_sha": "adc48af7fc0a03dc",
+        "status": "FAIL",
+        "stream_sha": "adc48af7fc0a03dc",
+        "token_stream_match": true
+      },
+      "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+      "prompt_tokens": 978,
+      "run_env": {
+        "done_iso": "2026-12-22T18:02:22Z",
+        "elapsed_s": "4.070",
+        "k_split": "unset",
+        "pin": "0",
+        "rc": "0",
+        "run_form": "UNPROFILED_PROMPT_AND_OUTPUT_GATE",
+        "start_iso": "2026-12-22T18:02:18Z"
+      },
+      "status": "COMPLETE",
+      "token_identity_gate": "PASS"
+    },
+    "02-flag-on": {
+      "complete": null,
+      "driver_rc": 124,
+      "error": "missing result file",
+      "launch_lines": [],
+      "launch_print_gate": "FAIL",
+      "median_ms": null,
+      "output_gate": null,
+      "prompt_sha256": null,
+      "prompt_tokens": null,
+      "run_env": {
+        "done_iso": "2026-12-22T18:04:18Z",
+        "elapsed_s": "115.209",
+        "k_split": "4",
+        "pin": "0",
+        "rc": "124",
+        "run_form": "UNPROFILED_PROMPT_AND_OUTPUT_GATE",
+        "start_iso": "2026-12-22T18:02:22Z"
+      },
+      "status": "ERROR",
+      "token_identity_gate": "NOT_RUN"
+    }
+  },
+  "ruling": "RULING 4278",
+  "runs_completed": 1,
+  "runs_requested": 2,
+  "scope": {
+    "anchor": "UNCHANGED",
+    "build": "VERIFIED",
+    "decode": "FROZEN",
+    "merge": "NONE",
+    "pr": "NONE",
+    "score_screen_elapsed_s": 119.439,
+    "speed_sentence": "NONE",
+    "vllm": "UNTOUCHED"
+  },
+  "status": "SCORE_SCREEN_INCOMPLETE",
+  "wheel_md5": "580f4f22adc7f4ba0b07ee2f1421de08",
+  "words_identical": "NOT_MEASURABLE_FLAG_ON_PAYLOAD_MISSING"
+}

@@ -1,0 +1,4608 @@
+{
+  "all_env_pass": true,
+  "all_faces_clear_80": false,
+  "all_rc_zero": true,
+  "attempt2_walls_preserved": true,
+  "attempt3_walls_not_used": true,
+  "build": "NOT_RUN",
+  "capture_check": {
+    "algorithm": "full-logit array equality plus maximum absolute delta",
+    "identical_control_pass": true,
+    "planted_max_abs_delta": 1.0,
+    "planted_mismatch_fired": true,
+    "restored_vs_pr_equality_claim": false,
+    "restored_vs_pr_max_abs_delta": 41.062904357910156
+  },
+  "capture_cost_basis": "CROSS_SESSION_MEDIAN_DIFFERENCE_NOT_DIRECTLY_INSTRUMENTED",
+  "control": {
+    "arms": {
+      "pr-on": {
+        "accepted_answer_class_match": true,
+        "accepted_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "churn_records": [
+          {
+            "active_cache_peak": 14201153960,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 0
+          },
+          {
+            "active_cache_peak": 14934160888,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 1
+          },
+          {
+            "active_cache_peak": 16028382712,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 2
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 3
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 4
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 5
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 6
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 7
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 8
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 9
+          }
+        ],
+        "complete": true,
+        "env": {
+          "assertion_pass": true,
+          "lines": [
+            "MLX_ROCM_R159=1",
+            "MLX_ROCM_VARS=EXPECTED_FLAGS",
+            "ASSERTION=PASS",
+            "DEFAULT_ROUTE=no"
+          ],
+          "route_env_pass": true
+        },
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "label": "control/pr-on",
+        "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "observed_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+        "present": true,
+        "rc": 0,
+        "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+        "state_label": "CONFIGURED_STATE",
+        "steady_median_ms": 149.84375494532287,
+        "steady_n": 9,
+        "stream_sha": "adc48af7fc0a03dc",
+        "top10_indices": null,
+        "top10_values": null,
+        "valid": true,
+        "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+      },
+      "restored-on": {
+        "accepted_answer_class_match": false,
+        "accepted_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "churn_records": [
+          {
+            "active_cache_peak": 14186148184,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 0
+          },
+          {
+            "active_cache_peak": 14456959696,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 1
+          },
+          {
+            "active_cache_peak": 15121380856,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 2
+          },
+          {
+            "active_cache_peak": 15181428216,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 3
+          },
+          {
+            "active_cache_peak": 15352641016,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 4
+          },
+          {
+            "active_cache_peak": 15541532152,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 5
+          },
+          {
+            "active_cache_peak": 15684498936,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 6
+          },
+          {
+            "active_cache_peak": 15835149816,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 7
+          },
+          {
+            "active_cache_peak": 15947773432,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 8
+          },
+          {
+            "active_cache_peak": 16028382712,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 9
+          }
+        ],
+        "complete": true,
+        "env": {
+          "assertion_pass": true,
+          "lines": [
+            "MLX_ROCM_R159=1",
+            "MLX_ROCM_VARS=EXPECTED_FLAGS",
+            "ASSERTION=PASS",
+            "DEFAULT_ROUTE=no"
+          ],
+          "route_env_pass": true
+        },
+        "generated_token_ids": [
+          705,
+          5130,
+          258,
+          279,
+          705,
+          5130,
+          258,
+          279
+        ],
+        "label": "control/restored-on",
+        "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+        "observed_first8": [
+          705,
+          5130,
+          258,
+          279,
+          705,
+          5130,
+          258,
+          279
+        ],
+        "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+        "present": true,
+        "rc": 0,
+        "repo_head": "573233c96e954578636116f867351707b407f989",
+        "state_label": "CONFIGURED_STATE",
+        "steady_median_ms": 132.66536919400096,
+        "steady_n": 9,
+        "stream_sha": "8d3892b72d6fff2d",
+        "top10_indices": null,
+        "top10_values": null,
+        "valid": true,
+        "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+      }
+    },
+    "capture_arms": {
+      "pr-on": {
+        "accepted_answer_class_match": true,
+        "accepted_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "churn_records": [
+          {
+            "active_cache_peak": 14199056808,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 0
+          },
+          {
+            "active_cache_peak": 15766779384,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 1
+          },
+          {
+            "active_cache_peak": 16028382712,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 2
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 3
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 4
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 5
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 6
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 7
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 8
+          },
+          {
+            "active_cache_peak": 16141006328,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 9
+          }
+        ],
+        "complete": true,
+        "env": {
+          "assertion_pass": true,
+          "lines": [
+            "MLX_ROCM_R159=1",
+            "MLX_ROCM_VARS=EXPECTED_FLAGS",
+            "ASSERTION=PASS",
+            "DEFAULT_ROUTE=no"
+          ],
+          "route_env_pass": true
+        },
+        "generated_token_ids": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "label": "control/pr-on",
+        "logits_sha256": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "observed_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+        "present": true,
+        "rc": 0,
+        "repo_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+        "state_label": "CONFIGURED_STATE",
+        "steady_median_ms": 153.84908812120557,
+        "steady_n": 9,
+        "stream_sha": "adc48af7fc0a03dc",
+        "top10_indices": [
+          976,
+          9719,
+          2500,
+          637,
+          2305,
+          40,
+          3206,
+          4827,
+          15390,
+          113489
+        ],
+        "top10_values": [
+          41.258445739746094,
+          40.11473846435547,
+          40.076255798339844,
+          39.6902961730957,
+          38.691978454589844,
+          38.46503829956055,
+          38.38275146484375,
+          38.33919906616211,
+          37.76025390625,
+          37.446678161621094
+        ],
+        "valid": true,
+        "wheel_md5": "637ff91e27b1ed966bec41335bd6e674"
+      },
+      "restored-on": {
+        "accepted_answer_class_match": false,
+        "accepted_first8": [
+          976,
+          88835,
+          540,
+          52186,
+          382,
+          261,
+          9800,
+          3675
+        ],
+        "churn_records": [
+          {
+            "active_cache_peak": 14186148184,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 0
+          },
+          {
+            "active_cache_peak": 14456959696,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 1
+          },
+          {
+            "active_cache_peak": 15127393784,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 2
+          },
+          {
+            "active_cache_peak": 15221978616,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 3
+          },
+          {
+            "active_cache_peak": 15412688376,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 4
+          },
+          {
+            "active_cache_peak": 15577888248,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 5
+          },
+          {
+            "active_cache_peak": 15762585080,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 6
+          },
+          {
+            "active_cache_peak": 15909746168,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 7
+          },
+          {
+            "active_cache_peak": 16004052472,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 8
+          },
+          {
+            "active_cache_peak": 16028382712,
+            "evictions": 0,
+            "label": "CHURNED",
+            "rep": 9
+          }
+        ],
+        "complete": true,
+        "env": {
+          "assertion_pass": true,
+          "lines": [
+            "MLX_ROCM_R159=1",
+            "MLX_ROCM_VARS=EXPECTED_FLAGS",
+            "ASSERTION=PASS",
+            "DEFAULT_ROUTE=no"
+          ],
+          "route_env_pass": true
+        },
+        "generated_token_ids": [
+          705,
+          5130,
+          258,
+          279,
+          705,
+          5130,
+          258,
+          279
+        ],
+        "label": "control/restored-on",
+        "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+        "observed_first8": [
+          705,
+          5130,
+          258,
+          279,
+          705,
+          5130,
+          258,
+          279
+        ],
+        "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+        "present": true,
+        "rc": 0,
+        "repo_head": "573233c96e954578636116f867351707b407f989",
+        "state_label": "CONFIGURED_STATE",
+        "steady_median_ms": 139.36957297846675,
+        "steady_n": 9,
+        "stream_sha": "8d3892b72d6fff2d",
+        "top10_indices": [
+          123306,
+          16996,
+          7400,
+          710,
+          153247,
+          5994,
+          172328,
+          12662,
+          23816,
+          60104
+        ],
+        "top10_values": [
+          11.46570110321045,
+          11.44418716430664,
+          11.437163352966309,
+          11.324556350708008,
+          11.195899963378906,
+          10.942672729492188,
+          10.938825607299805,
+          10.821407318115234,
+          10.794946670532227,
+          10.782148361206055
+        ],
+        "valid": true,
+        "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+      }
+    },
+    "capture_cost_estimate_ms": {
+      "pr-on": 4.005333175882697,
+      "restored-on": 6.70420378446579
+    },
+    "cross_session_moved": {
+      "attempt2_phi4_mean_ms": 137.62114755809307,
+      "attempt2_restored_control_ms": 132.66536919400096,
+      "move_ms": -5.865119863301516,
+      "own_session_band_ms": 5.551561946049333,
+      "r40i_restored_on_ms": 138.53048905730247,
+      "r40i_third_restored_on_ms": 138.9855279121548,
+      "status": "CROSS_SESSION_MOVED_OUTSIDE_OWN_SESSION_BAND"
+    },
+    "exactness_source": "ATTEMPT3",
+    "full_logit_max_abs_delta_restored_vs_pr": 41.062904357910156,
+    "inside_own_session_band": false,
+    "own_session_band_ms": 5.551561946049333,
+    "previous_restored_on_ms": 138.53048905730247,
+    "restored_minus_pr_ms": -17.178385751321912,
+    "restored_minus_previous_ms": -5.865119863301516,
+    "top10_restored_vs_pr": {
+      "delta_basis": "ATTEMPT3_RESTORED_VS_PR_FULL_LOGITS",
+      "top10_delta_magnitude": 38.10852360725403,
+      "top10_indices_union": [
+        40,
+        637,
+        710,
+        976,
+        2305,
+        2500,
+        3206,
+        4827,
+        5994,
+        7400,
+        9719,
+        12662,
+        15390,
+        16996,
+        23816,
+        60104,
+        113489,
+        123306,
+        153247,
+        172328
+      ],
+      "top10_order_equal": false
+    },
+    "wall_source": "ATTEMPT2"
+  },
+  "coverage": {
+    "battery_arms_present": 14,
+    "battery_faces": 7,
+    "control_arms_present": 2
+  },
+  "decode": "FROZEN",
+  "driver": {
+    "done_present": true,
+    "last_line": "R40J-SESSION-DONE iso=2026-12-22T01:54:30Z elapsed_s=107 rc=0 failed=0 cap_stopped=0",
+    "start_present": true
+  },
+  "faces": {
+    "gemma-4-e4b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 251.293,
+      "arms": [
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round1:gemma-4-e4b",
+          "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 184.28189889527857,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round2:gemma-4-e4b",
+          "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.72945101186633,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round1:gemma-4-e4b",
+          "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.36612298339605,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": [
+            100,
+            2094,
+            16907,
+            236829,
+            6372,
+            1018,
+            236769,
+            13513,
+            236865,
+            818
+          ],
+          "top10_values": [
+            28.952665328979492,
+            18.392711639404297,
+            17.871610641479492,
+            17.0463924407959,
+            16.99250602722168,
+            16.790470123291016,
+            16.522756576538086,
+            16.49766731262207,
+            15.899954795837402,
+            15.701616287231445
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round2:gemma-4-e4b",
+          "logits_sha256": "60d21dde88772e34b7df2c608233627166a728e06fd8826bcd02ce3409015fbe",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.7922999188304,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": [
+            100,
+            2094,
+            16907,
+            236829,
+            6372,
+            1018,
+            236769,
+            13513,
+            236865,
+            818
+          ],
+          "top10_values": [
+            28.952665328979492,
+            18.392711639404297,
+            17.871610641479492,
+            17.0463924407959,
+            16.99250602722168,
+            16.790470123291016,
+            16.522756576538086,
+            16.49766731262207,
+            15.899954795837402,
+            15.701616287231445
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        1.0842240881174803,
+        0.06284890696406364
+      ],
+      "capture_cost_mean_estimate_ms": 0.573536497540772,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -129.11057504642753,
+      "line_80_ms": 314.11625,
+      "mean_round_median_ms": 185.00567495357245,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        184.28189889527857,
+        185.72945101186633
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          100,
+          818,
+          1018,
+          2094,
+          6372,
+          13513,
+          16907,
+          236769,
+          236829,
+          236865
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "llama31-8b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 354.556,
+      "arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            76534,
+            323,
+            53944,
+            75033
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "label": "battery/round1:llama31-8b",
+          "logits_sha256": "53727869741c2628703151b3bd5e77d2b5e4e4880161ee7f0e56d2c340efa15a",
+          "observed_first8": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 233.79473690874875,
+          "steady_n": 9,
+          "stream_sha": "77ccdd0ff9fc215a",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            76534,
+            323,
+            53944,
+            75033
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "label": "battery/round2:llama31-8b",
+          "logits_sha256": "53727869741c2628703151b3bd5e77d2b5e4e4880161ee7f0e56d2c340efa15a",
+          "observed_first8": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 238.51132788695395,
+          "steady_n": 9,
+          "stream_sha": "77ccdd0ff9fc215a",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            76534,
+            323,
+            53944,
+            75033
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "label": "battery/round1:llama31-8b",
+          "logits_sha256": "53727869741c2628703151b3bd5e77d2b5e4e4880161ee7f0e56d2c340efa15a",
+          "observed_first8": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 240.18772202543914,
+          "steady_n": 9,
+          "stream_sha": "77ccdd0ff9fc215a",
+          "top10_indices": [
+            14924,
+            755,
+            102470,
+            20066,
+            52107,
+            9944,
+            985,
+            1340,
+            123,
+            475
+          ],
+          "top10_values": [
+            9.261340141296387,
+            8.925922393798828,
+            8.671696662902832,
+            8.55739688873291,
+            8.354355812072754,
+            7.985487461090088,
+            7.932768821716309,
+            7.861639499664307,
+            7.834285259246826,
+            7.682066917419434
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            76534,
+            323,
+            53944,
+            75033
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14528499200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "label": "battery/round2:llama31-8b",
+          "logits_sha256": "53727869741c2628703151b3bd5e77d2b5e4e4880161ee7f0e56d2c340efa15a",
+          "observed_first8": [
+            791,
+            1455,
+            315,
+            279,
+            892,
+            11,
+            279,
+            1455
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 241.87798192724586,
+          "steady_n": 9,
+          "stream_sha": "77ccdd0ff9fc215a",
+          "top10_indices": [
+            14924,
+            755,
+            102470,
+            20066,
+            52107,
+            9944,
+            985,
+            1340,
+            123,
+            475
+          ],
+          "top10_values": [
+            9.261340141296387,
+            8.925922393798828,
+            8.671696662902832,
+            8.55739688873291,
+            8.354355812072754,
+            7.985487461090088,
+            7.932768821716309,
+            7.861639499664307,
+            7.834285259246826,
+            7.682066917419434
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        6.392985116690397,
+        3.3666540402919054
+      ],
+      "capture_cost_mean_estimate_ms": 4.879819578491151,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -207.0419676021486,
+      "line_80_ms": 443.19499999999994,
+      "mean_round_median_ms": 236.15303239785135,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        233.79473690874875,
+        238.51132788695395
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          123,
+          475,
+          755,
+          985,
+          1340,
+          9944,
+          14924,
+          20066,
+          52107,
+          102470
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "llama32-3b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 120.848,
+      "arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            6366,
+            323,
+            3721,
+            511
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 9843396416,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "label": "battery/round1:llama32-3b",
+          "logits_sha256": "f2b2f8276fb646eca84dd8b86f2f85043f861e3e87a2411191ae714aa524cb67",
+          "observed_first8": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 115.99943391047418,
+          "steady_n": 9,
+          "stream_sha": "22911df1faa30590",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            6366,
+            323,
+            3721,
+            511
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 9843396416,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "label": "battery/round2:llama32-3b",
+          "logits_sha256": "f2b2f8276fb646eca84dd8b86f2f85043f861e3e87a2411191ae714aa524cb67",
+          "observed_first8": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 116.50195508264005,
+          "steady_n": 9,
+          "stream_sha": "22911df1faa30590",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            6366,
+            323,
+            3721,
+            511
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 9843396416,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "label": "battery/round1:llama32-3b",
+          "logits_sha256": "f2b2f8276fb646eca84dd8b86f2f85043f861e3e87a2411191ae714aa524cb67",
+          "observed_first8": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 117.04325000755489,
+          "steady_n": 9,
+          "stream_sha": "22911df1faa30590",
+          "top10_indices": [
+            567,
+            74694,
+            14711,
+            262,
+            791,
+            334,
+            8586,
+            40,
+            256,
+            13
+          ],
+          "top10_values": [
+            9.470664978027344,
+            8.467926025390625,
+            8.10418701171875,
+            7.995469093322754,
+            7.870038032531738,
+            7.667647361755371,
+            7.531944274902344,
+            7.44513463973999,
+            7.364523887634277,
+            7.2659149169921875
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            2028,
+            21765,
+            374,
+            264,
+            6366,
+            323,
+            3721,
+            511
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 9843396416,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 11567615872,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "label": "battery/round2:llama32-3b",
+          "logits_sha256": "f2b2f8276fb646eca84dd8b86f2f85043f861e3e87a2411191ae714aa524cb67",
+          "observed_first8": [
+            567,
+            13,
+            4815,
+            567,
+            13,
+            4815,
+            567,
+            13
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 117.52820806577802,
+          "steady_n": 9,
+          "stream_sha": "22911df1faa30590",
+          "top10_indices": [
+            567,
+            74694,
+            14711,
+            262,
+            791,
+            334,
+            8586,
+            40,
+            256,
+            13
+          ],
+          "top10_values": [
+            9.470664978027344,
+            8.467926025390625,
+            8.10418701171875,
+            7.995469093322754,
+            7.870038032531738,
+            7.667647361755371,
+            7.531944274902344,
+            7.44513463973999,
+            7.364523887634277,
+            7.2659149169921875
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        1.0438160970807076,
+        1.0262529831379652
+      ],
+      "capture_cost_mean_estimate_ms": 1.0350345401093364,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -34.809305503442886,
+      "line_80_ms": 151.06,
+      "mean_round_median_ms": 116.25069449655712,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        115.99943391047418,
+        116.50195508264005
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          13,
+          40,
+          256,
+          262,
+          334,
+          567,
+          791,
+          8586,
+          14711,
+          74694
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "mistral-7b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 256.557,
+      "arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "label": "battery/round1:mistral-7b",
+          "logits_sha256": "b97afc842c5d0c11534cc435eda13179d1332455704cf02e4678fc1c097f33e7",
+          "observed_first8": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 249.5525828562677,
+          "steady_n": 9,
+          "stream_sha": "6c0a10a6379af1d6",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "label": "battery/round2:mistral-7b",
+          "logits_sha256": "b97afc842c5d0c11534cc435eda13179d1332455704cf02e4678fc1c097f33e7",
+          "observed_first8": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 254.6502749901265,
+          "steady_n": 9,
+          "stream_sha": "6c0a10a6379af1d6",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "label": "battery/round1:mistral-7b",
+          "logits_sha256": "b97afc842c5d0c11534cc435eda13179d1332455704cf02e4678fc1c097f33e7",
+          "observed_first8": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 261.497690808028,
+          "steady_n": 9,
+          "stream_sha": "6c0a10a6379af1d6",
+          "top10_indices": [
+            22132,
+            11237,
+            9853,
+            1613,
+            21429,
+            8205,
+            15574,
+            13862,
+            6503,
+            9066
+          ],
+          "top10_values": [
+            6.050267219543457,
+            5.913660049438477,
+            4.976283073425293,
+            4.815813064575195,
+            4.645716190338135,
+            4.616880416870117,
+            4.585280418395996,
+            4.544285297393799,
+            4.530564308166504,
+            4.414139747619629
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            1619,
+            13048,
+            27856,
+            5054,
+            2006,
+            1040,
+            20602,
+            1072
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 138,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14519174080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "label": "battery/round2:mistral-7b",
+          "logits_sha256": "b97afc842c5d0c11534cc435eda13179d1332455704cf02e4678fc1c097f33e7",
+          "observed_first8": [
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040,
+            1040
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 257.45021691545844,
+          "steady_n": 9,
+          "stream_sha": "6c0a10a6379af1d6",
+          "top10_indices": [
+            22132,
+            11237,
+            9853,
+            1613,
+            21429,
+            8205,
+            15574,
+            13862,
+            6503,
+            9066
+          ],
+          "top10_values": [
+            6.050267219543457,
+            5.913660049438477,
+            4.976283073425293,
+            4.815813064575195,
+            4.645716190338135,
+            4.616880416870117,
+            4.585280418395996,
+            4.544285297393799,
+            4.530564308166504,
+            4.414139747619629
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        11.945107951760292,
+        2.79994192533195
+      ],
+      "capture_cost_mean_estimate_ms": 7.372524938546121,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -68.59482107680293,
+      "line_80_ms": 320.69625,
+      "mean_round_median_ms": 252.1014289231971,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        249.5525828562677,
+        254.6502749901265
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          1613,
+          6503,
+          8205,
+          9066,
+          9853,
+          11237,
+          13862,
+          15574,
+          21429,
+          22132
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "nemotron-e4b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 216.578,
+      "arms": [
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round1:nemotron-e4b",
+          "logits_sha256": "c5d04a6cbd603b16c84a72487ccb94503f43eaacbd262d7e972e3c7b7b840ecd",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 184.68824005685747,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round2:nemotron-e4b",
+          "logits_sha256": "c5d04a6cbd603b16c84a72487ccb94503f43eaacbd262d7e972e3c7b7b840ecd",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.53226813673973,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round1:nemotron-e4b",
+          "logits_sha256": "c5d04a6cbd603b16c84a72487ccb94503f43eaacbd262d7e972e3c7b7b840ecd",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.4750788770616,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": [
+            100,
+            236865,
+            16907,
+            1018,
+            13513,
+            236769,
+            177906,
+            236829,
+            73313,
+            20453
+          ],
+          "top10_values": [
+            28.457727432250977,
+            13.940979957580566,
+            13.911588668823242,
+            13.306940078735352,
+            13.013131141662598,
+            12.592555046081543,
+            11.90101146697998,
+            11.423378944396973,
+            11.30123233795166,
+            11.040432929992676
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": true,
+          "accepted_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 8490052120,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 12302883016,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "label": "battery/round2:nemotron-e4b",
+          "logits_sha256": "c5d04a6cbd603b16c84a72487ccb94503f43eaacbd262d7e972e3c7b7b840ecd",
+          "observed_first8": [
+            100,
+            45518,
+            107,
+            8291,
+            236789,
+            236751,
+            496,
+            2731
+          ],
+          "pin_vintage": "CURRENT_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 185.82151597365737,
+          "steady_n": 9,
+          "stream_sha": "983936ba9bae06ec",
+          "top10_indices": [
+            100,
+            236865,
+            16907,
+            1018,
+            13513,
+            236769,
+            177906,
+            236829,
+            73313,
+            20453
+          ],
+          "top10_values": [
+            28.457727432250977,
+            13.940979957580566,
+            13.911588668823242,
+            13.306940078735352,
+            13.013131141662598,
+            12.592555046081543,
+            11.90101146697998,
+            11.423378944396973,
+            11.30123233795166,
+            11.040432929992676
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        0.7868388202041388,
+        0.2892478369176388
+      ],
+      "capture_cost_mean_estimate_ms": 0.5380433285608888,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -85.61224590320137,
+      "line_80_ms": 270.72249999999997,
+      "mean_round_median_ms": 185.1102540967986,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        184.68824005685747,
+        185.53226813673973
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          100,
+          1018,
+          13513,
+          16907,
+          20453,
+          73313,
+          177906,
+          236769,
+          236829,
+          236865
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "phi4-mini": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 101.778,
+      "arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14194862504,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14789522936,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 15915759096,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 16010343928,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 16028382712,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "label": "battery/round1:phi4-mini",
+          "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+          "observed_first8": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 137.02536397613585,
+          "steady_n": 9,
+          "stream_sha": "8d3892b72d6fff2d",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14186148184,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14456959696,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 15762585080,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 15791109624,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 15909746168,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 15915759096,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 16122967544,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 16122967544,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "label": "battery/round2:phi4-mini",
+          "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+          "observed_first8": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 138.2169311400503,
+          "steady_n": 9,
+          "stream_sha": "8d3892b72d6fff2d",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14203251112,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14837544440,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 15947773432,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 16028382712,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "label": "battery/round1:phi4-mini",
+          "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+          "observed_first8": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 138.94194294698536,
+          "steady_n": 9,
+          "stream_sha": "8d3892b72d6fff2d",
+          "top10_indices": [
+            123306,
+            16996,
+            7400,
+            710,
+            153247,
+            5994,
+            172328,
+            12662,
+            23816,
+            60104
+          ],
+          "top10_values": [
+            11.46570110321045,
+            11.44418716430664,
+            11.437163352966309,
+            11.324556350708008,
+            11.195899963378906,
+            10.942672729492188,
+            10.938825607299805,
+            10.821407318115234,
+            10.794946670532227,
+            10.782148361206055
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            976,
+            88835,
+            540,
+            52186,
+            382,
+            261,
+            9800,
+            3675
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 14186148184,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14527083920,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 15637935608,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 15785096696,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 15915759096,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 16110663160,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 16110663160,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 16141006328,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "label": "battery/round2:phi4-mini",
+          "logits_sha256": "6fe69fcffe3f499153cd499fc239710f9d1e783d701e2f1ffc51175046decb74",
+          "observed_first8": [
+            705,
+            5130,
+            258,
+            279,
+            705,
+            5130,
+            258,
+            279
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 140.22489194758236,
+          "steady_n": 9,
+          "stream_sha": "8d3892b72d6fff2d",
+          "top10_indices": [
+            123306,
+            16996,
+            7400,
+            710,
+            153247,
+            5994,
+            172328,
+            12662,
+            23816,
+            60104
+          ],
+          "top10_values": [
+            11.46570110321045,
+            11.44418716430664,
+            11.437163352966309,
+            11.324556350708008,
+            11.195899963378906,
+            10.942672729492188,
+            10.938825607299805,
+            10.821407318115234,
+            10.794946670532227,
+            10.782148361206055
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        1.916578970849514,
+        2.007960807532072
+      ],
+      "capture_cost_mean_estimate_ms": 1.962269889190793,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": 10.398647558093074,
+      "line_80_ms": 127.2225,
+      "mean_round_median_ms": 137.62114755809307,
+      "read": "BELOW_80_LINE",
+      "round_medians_ms": [
+        137.02536397613585,
+        138.2169311400503
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          710,
+          5994,
+          7400,
+          12662,
+          16996,
+          23816,
+          60104,
+          123306,
+          153247,
+          172328
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    },
+    "qwen35-4b": {
+      "all_env_pass": true,
+      "all_rc_zero": true,
+      "anchor_prefill_ms": 253.261,
+      "arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            8160,
+            579,
+            264,
+            7047,
+            1817,
+            421,
+            11177,
+            310
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 12652677032,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14076594200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "label": "battery/round1:qwen35-4b",
+          "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55",
+          "observed_first8": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 260.2863069623709,
+          "steady_n": 9,
+          "stream_sha": "692de18e769cf318",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            8160,
+            579,
+            264,
+            7047,
+            1817,
+            421,
+            11177,
+            310
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 12652677032,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14076594200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "label": "battery/round2:qwen35-4b",
+          "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55",
+          "observed_first8": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 261.7002141196281,
+          "steady_n": 9,
+          "stream_sha": "692de18e769cf318",
+          "top10_indices": null,
+          "top10_values": null,
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_arms": [
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            8160,
+            579,
+            264,
+            7047,
+            1817,
+            421,
+            11177,
+            310
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 12652677032,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14076594200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "label": "battery/round1:qwen35-4b",
+          "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55",
+          "observed_first8": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 261.6190800908953,
+          "steady_n": 9,
+          "stream_sha": "692de18e769cf318",
+          "top10_indices": [
+            40,
+            760,
+            1919,
+            8160,
+            1,
+            32,
+            27,
+            2,
+            3710,
+            2014
+          ],
+          "top10_values": [
+            15.26567268371582,
+            14.037384033203125,
+            13.103435516357422,
+            12.050738334655762,
+            11.576754570007324,
+            11.527523040771484,
+            11.469026565551758,
+            11.338777542114258,
+            11.284892082214355,
+            11.259780883789062
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        },
+        {
+          "accepted_answer_class_match": false,
+          "accepted_first8": [
+            8160,
+            579,
+            264,
+            7047,
+            1817,
+            421,
+            11177,
+            310
+          ],
+          "churn_records": [
+            {
+              "active_cache_peak": 12652677032,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 0
+            },
+            {
+              "active_cache_peak": 14076594200,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 1
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 2
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 3
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 4
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 5
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 6
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 7
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 8
+            },
+            {
+              "active_cache_peak": 14385612984,
+              "evictions": 0,
+              "label": "CHURNED",
+              "rep": 9
+            }
+          ],
+          "complete": true,
+          "env": {
+            "assertion_pass": true,
+            "lines": [
+              "MLX_ROCM_R159=1",
+              "MLX_ROCM_VARS=EXPECTED_FLAGS",
+              "ASSERTION=PASS",
+              "DEFAULT_ROUTE=no"
+            ],
+            "route_env_pass": true
+          },
+          "generated_token_ids": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "label": "battery/round2:qwen35-4b",
+          "logits_sha256": "fc3d7b442d7fa58078b232db0cf249ea3f19b3d93e4f237726bee26d1a26de55",
+          "observed_first8": [
+            90700,
+            8340,
+            25,
+            271,
+            16,
+            13,
+            220,
+            2972
+          ],
+          "pin_vintage": "ROUTE_ON_DIFFERS_FROM_ACCEPTED_ANSWER_KEY",
+          "present": true,
+          "rc": 0,
+          "repo_head": "573233c96e954578636116f867351707b407f989",
+          "state_label": "CONFIGURED_STATE",
+          "steady_median_ms": 261.89261791296303,
+          "steady_n": 9,
+          "stream_sha": "692de18e769cf318",
+          "top10_indices": [
+            40,
+            760,
+            1919,
+            8160,
+            1,
+            32,
+            27,
+            2,
+            3710,
+            2014
+          ],
+          "top10_values": [
+            15.26567268371582,
+            14.037384033203125,
+            13.103435516357422,
+            12.050738334655762,
+            11.576754570007324,
+            11.527523040771484,
+            11.469026565551758,
+            11.338777542114258,
+            11.284892082214355,
+            11.259780883789062
+          ],
+          "valid": true,
+          "wheel_md5": "0af191d941185962de2ba32eb3b8503f"
+        }
+      ],
+      "capture_cost_estimate_ms": [
+        1.3327731285244226,
+        0.19240379333496094
+      ],
+      "capture_cost_mean_estimate_ms": 0.7625884609296918,
+      "churned": true,
+      "exactness_source": "ATTEMPT3",
+      "gap_to_line_ms": -55.58298945900049,
+      "line_80_ms": 316.57624999999996,
+      "mean_round_median_ms": 260.9932605409995,
+      "read": "CLEARS_80_LINE",
+      "round_medians_ms": [
+        260.2863069623709,
+        261.7002141196281
+      ],
+      "top10": {
+        "delta_basis": "ATTEMPT3_ROUND1_VS_ROUND2_FULL_LOGITS",
+        "top10_delta_magnitude": 0.0,
+        "top10_indices_union": [
+          1,
+          2,
+          27,
+          32,
+          40,
+          760,
+          1919,
+          2014,
+          3710,
+          8160
+        ],
+        "top10_order_equal": true
+      },
+      "wall_source": "ATTEMPT2"
+    }
+  },
+  "fast_route_answer": {
+    "default_requires_answer_key_restage_operator_act": true,
+    "exactness_cost_faces": [
+      "llama32-3b",
+      "phi4-mini",
+      "mistral-7b",
+      "llama31-8b",
+      "qwen35-4b"
+    ],
+    "fast_route_does_not_reach_bar": true,
+    "other_six_faces_clear": true,
+    "phi4_below_80_line": true,
+    "top10_probe_schema_defect": true
+  },
+  "infra": {
+    "cloudy_reported_write_error": "disk quota exceeded at 2026-12-22T01:59:23Z",
+    "df_state": "--- df ---\nFilesystem                         Size  Used Avail Use% Mounted on\n/dev/mapper/ubuntu--vg-ubuntu--lv  1.5T  658G  815G  45% /\n/dev/mapper/ubuntu--vg-ubuntu--lv  1.5T  658G  815G  45% /\ntmpfs                               15G   12G  3.0G  80% /tmp\n--- quota ---\nzsh:1: command not found: quota\nzsh:1: command not found: repquota\n--- attempt3 session ---\nstart_iso=2026-12-22T01:57:10Z\nstart_epoch=1797904630\ndone_iso=2026-12-22T01:58:57Z\ndone_epoch=1797904737\nelapsed_s=107\nfailed=0\nrc=0\nrestored_wheel_md5=0af191d941185962de2ba32eb3b8503f\npr_wheel_md5=637ff91e27b1ed966bec41335bd6e674\nrestored_source_head=573233c96e954578636116f867351707b407f989\npr_source_head=ff7bb2589018cc079e375d65d5d44e89dc19fffc\ncap_s=420\ncap_stopped=0\ndecode=FROZEN\nbuild=NOT_RUN\nWRITE_OK\n",
+    "quota_command": "UNAVAILABLE"
+  },
+  "percentage_published": false,
+  "session": {
+    "build": "NOT_RUN",
+    "cap_s": "420",
+    "cap_stopped": "0",
+    "decode": "FROZEN",
+    "done_epoch": "1797904470",
+    "done_iso": "2026-12-22T01:54:30Z",
+    "elapsed_s": "107",
+    "failed": "0",
+    "pr_source_head": "ff7bb2589018cc079e375d65d5d44e89dc19fffc",
+    "pr_wheel_md5": "637ff91e27b1ed966bec41335bd6e674",
+    "rc": "0",
+    "restored_source_head": "573233c96e954578636116f867351707b407f989",
+    "restored_wheel_md5": "0af191d941185962de2ba32eb3b8503f",
+    "start_epoch": "1797904363",
+    "start_iso": "2026-12-22T01:52:43Z"
+  },
+  "status": "R40J_COMBINED_ATTEMPT2_WALLS_WITH_ATTEMPT3_EXACTNESS"
+}

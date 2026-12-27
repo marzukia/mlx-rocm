@@ -1,0 +1,85 @@
+{
+  "command": [
+    "<HOME>/llama.cpp/build-rocm/bin/llama-server",
+    "-m",
+    "<HOME>/.cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf",
+    "-ngl",
+    "99",
+    "-t",
+    "8",
+    "--port",
+    "59999",
+    "--ctx-size",
+    "2048",
+    "-cram",
+    "512",
+    "-v"
+  ],
+  "device_pre_phase": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "device_settled": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "elapsed_s": 4.934737760107964,
+  "end_iso": "2026-12-23T09:22:06Z",
+  "error": null,
+  "gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+  "label": "R1",
+  "mad_ms": 0.021000000000000796,
+  "median_ms": 91.354,
+  "n": 11,
+  "outlier_count": 0,
+  "outlier_cut_median_ms": 91.354,
+  "outlier_walls_ms": [],
+  "prompt_n": 978,
+  "reference_server_md5": "3c1f5c632b780f3ec521526ed8a96f6b",
+  "result_sha256": "08c651b0498653cfed5a29d439bfcc601e188930e9c055abeab801a23c48216d",
+  "spread_ms": 0.27200000000000557,
+  "start_iso": "2026-12-23T09:22:02Z",
+  "status": "COMPLETE",
+  "walls_ms": [
+    91.375,
+    91.269,
+    91.363,
+    91.288,
+    91.351,
+    91.252,
+    91.354,
+    91.363,
+    91.373,
+    91.26,
+    91.524
+  ],
+  "warmups_discarded": 3
+}

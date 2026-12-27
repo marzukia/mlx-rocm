@@ -1,0 +1,43 @@
+# R297 six-face OFF bank
+
+Raw process, yardstick, driver, and build records are preserved; content-only identifier substitution is recorded in scrub-manifest.json.
+
+- analysis.json
+- build/r294-build-console.log
+- build/r294-build-session.env
+- build/r294-build.log
+- build/r294-symbol-scan.txt
+- build/r294_remote_build.sh
+- driver/r279_wrapper.py
+- driver/r279_yardstick.py
+- driver/r297_finalize.py
+- driver/r297_observer.py
+- driver/r297_run.sh
+- provenance.json
+- r297_gemma_1/gemma-4-e4b-OFF.json
+- r297_gemma_1/process.log
+- r297_gemma_1.json
+- r297_llama31_1/llama31-8b-OFF.json
+- r297_llama31_1/process.log
+- r297_llama31_1.json
+- r297_llama32_1/llama32-3b-OFF.json
+- r297_llama32_1/process.log
+- r297_llama32_1.json
+- r297_mistral_1/mistral-7b-OFF.json
+- r297_mistral_1/process.log
+- r297_mistral_1.json
+- r297_nemotron_1/nemotron-e4b-OFF.json
+- r297_nemotron_1/process.log
+- r297_nemotron_1.json
+- r297_qwen35_1/process.log
+- r297_qwen35_1/qwen35-4b-OFF.json
+- r297_qwen35_1.json
+- scrub-manifest.json
+- session.log
+- terminal.md
+- yardstick_end/client.log
+- yardstick_end/result.json
+- yardstick_end/server.log
+- yardstick_start/client.log
+- yardstick_start/result.json
+- yardstick_start/server.log

@@ -1,0 +1,25 @@
+R15-START 01:13:42 attempt=1
+R15-TOOL-MD5 b06f2dcb111ac8f8fe53e7f7ba08368a
+R15-WHEEL-SO-MD5 7d405d81a21a00659cf1dc50689459d8
+R15-ARM A rc=0
+B-R15-READS PRE-REGISTERED (printed before the run): A ~90 ms and B ~4 ms -> the excess is the full-position projection, the fix is a work reduction (compute the logits the generation actually needs), and the phi4 prefill wall lands ~122 ms, past the 80 milestone on that face; A ~= B -> it is not a positions problem and the table-staging class carries the target. NO third interpretation. The cast row stays UNPRICED (the table is already f32 - the cast is NOT in A or B). ts=01:13:43.483
+B-R15-LOAD arm=A model loaded ts=01:13:45.410
+B-R15-W32 arm=A w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.46 byte_floor_ms=1.373 (the cast UNPRICED - the table is already f32 in A and B) ts=01:13:45.485
+B-R15-WARMUP-DONE the throwaway projections (the one-time costs absorbed) ts=01:13:45.645
+B-R15-RESULT arm=A per_call=102.6246 ms (total 1026.25 ms / 10) per_call_median=101523.47 us (call 1.99 + sync 101521.48, the decomposition, the medians) sha=151d7b6a9851c2ef (the last-call first-16 sum; the A and B are different shapes by design - the comparison is the pre-registered read, the C is the floor control) ts=01:13:46.671
+B-R15-DONE  ts=01:13:46.671
+R15-ARM B rc=0
+B-R15-READS PRE-REGISTERED (printed before the run): A ~90 ms and B ~4 ms -> the excess is the full-position projection, the fix is a work reduction (compute the logits the generation actually needs), and the phi4 prefill wall lands ~122 ms, past the 80 milestone on that face; A ~= B -> it is not a positions problem and the table-staging class carries the target. NO third interpretation. The cast row stays UNPRICED (the table is already f32 - the cast is NOT in A or B). ts=01:13:47.047
+B-R15-LOAD arm=B model loaded ts=01:13:48.878
+B-R15-W32 arm=B w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.46 byte_floor_ms=1.373 (the cast UNPRICED - the table is already f32 in A and B) ts=01:13:48.909
+B-R15-WARMUP-DONE the throwaway projections (the one-time costs absorbed) ts=01:13:49.057
+B-R15-RESULT arm=B per_call=3.9370 ms (total 118.11 ms / 30) per_call_median=3936.79 us (call 0.44 + sync 3936.35, the decomposition, the medians) sha=a7a09c143351f3e0 (the last-call first-16 sum; the A and B are different shapes by design - the comparison is the pre-registered read, the C is the floor control) ts=01:13:49.175
+B-R15-DONE  ts=01:13:49.175
+R15-ARM C rc=0
+B-R15-READS PRE-REGISTERED (printed before the run): A ~90 ms and B ~4 ms -> the excess is the full-position projection, the fix is a work reduction (compute the logits the generation actually needs), and the phi4 prefill wall lands ~122 ms, past the 80 milestone on that face; A ~= B -> it is not a positions problem and the table-staging class carries the target. NO third interpretation. The cast row stays UNPRICED (the table is already f32 - the cast is NOT in A or B). ts=01:13:49.557
+B-R15-LOAD arm=C model loaded ts=01:13:51.396
+B-R15-W32 arm=C w32 shape=(200064, 3072) dtype=mlx.core.float32 (the real f32 vocab table, the tied-embed holder) table_GB=2.46 byte_floor_ms=1.373 (the cast UNPRICED - the table is already f32 in A and B) ts=01:13:51.429
+B-R15-WARMUP-DONE the throwaway projections (the one-time costs absorbed) ts=01:13:51.577
+B-R15-RESULT arm=C per_call=0.0004 ms (total 0.01 ms / 30) per_call_median=0.20 us (call 0.05 + sync 0.15, the decomposition, the medians) sha=f2bc580e92514106 (the last-call first-16 sum; the A and B are different shapes by design - the comparison is the pre-registered read, the C is the floor control) ts=01:13:51.578
+B-R15-DONE  ts=01:13:51.578
+R15-DONE 01:13:51

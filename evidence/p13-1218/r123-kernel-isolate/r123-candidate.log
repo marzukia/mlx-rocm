@@ -1,0 +1,6 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[wmma-layout] dynamic_smem=12288 local_shared_bytes=12288 per_workgroup_scratch_bytes=4096 global_scratch_bytes=3047424 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=1
+[wmma-layout] blocks_per_CU=5 source=hipOccupancyMaxActiveBlocksPerMultiprocessor
+R123-ARM {"batch": 1, "causal": true, "flag": "MLX_ROCM_RETILE_ATTENTION", "flag_value": "1", "head_dim": 128, "input_digest_scope": "float32 values after bf16 round-trip", "input_sha256": "34f4a115589076aa8774caafe646dc8491dfdf7d5b2cab893119a17915a300b2", "input_shapes": {"k": [1, 8, 978, 128], "q": [1, 24, 978, 128], "v": [1, 8, 978, 128]}, "kv_heads": 8, "output": "<HOME>/r116-attempt8/r123-candidate.npy", "output_sha256": "d905330f85b71887f242eb578da7fa558e6d35c35d9a03b13e5ad47457bcd6c1", "output_shape": [1, 24, 978, 128], "query_heads": 24, "resolved_library_path": "<HOME>/r116-attempt8/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so", "scale": 0.08838834764831843, "sequence_rows": 978, "wheel_md5": "fd2a7c5e25c04bc2017d517acd7a3687"}
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=22069248

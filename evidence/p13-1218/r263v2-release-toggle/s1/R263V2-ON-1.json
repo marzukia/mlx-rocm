@@ -1,0 +1,110 @@
+{
+  "algorithm_ids": [
+    "54c20100000000000000000000000000"
+  ],
+  "arm_kind": "candidate",
+  "closure_gate_pass": false,
+  "closure_max_steady_ms": null,
+  "command": [
+    "<HOME>/.venvs/mlx-rocm-p13/bin/python",
+    "/var/tmp/r263v2-lane-2840d926/scripts/prompt_override_runner.py",
+    "phi4-mini",
+    "<HOME>/models/Phi-4-mini-instruct-q8full",
+    "/var/tmp/r263v2-runs-20261223-s1/R263V2-ON-1",
+    "unprofiled"
+  ],
+  "complete": false,
+  "control_head": "17b7e4953e37187595d783d51704f4fb879998e1",
+  "control_wheel_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "death_list": [],
+  "device_pre_phase": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "device_settled": {
+    "free_bytes": 16886804480,
+    "occupants": [
+      {
+        "cu_occupancy": "unknown",
+        "gpus": "1",
+        "pid": 2565177,
+        "process": "python",
+        "sdma_used_bytes": 0,
+        "vram_used_bytes": 148963328
+      }
+    ],
+    "raw_pids": "name, value\n\"PID2565177\", \"python, 1, 148963328, 0, unknown\"\n\n",
+    "target": "GPU[0]/card0",
+    "target_occupants": [],
+    "total_bytes": 17095983104,
+    "used_bytes": 209178624
+  },
+  "elapsed_s": 6.233606399036944,
+  "end_iso": "2026-12-23T18:07:45Z",
+  "error": "R255_IDENTITY_OR_CLOSURE_GATE",
+  "exit_code_captured": true,
+  "identity": {
+    "checks": {
+      "logits": false,
+      "prompt_sha": false,
+      "prompt_tokens": false,
+      "stream_1": false,
+      "stream_8": false,
+      "tokens_8": false
+    },
+    "evaluable": false,
+    "provenance_checks": {
+      "repo_head": false,
+      "wheel": false
+    },
+    "status": "IDENTITY_UNEVALUABLE"
+  },
+  "label": "R263V2-ON-1",
+  "library_exit_code": 1,
+  "library_md5": "2c9dfd4e5611b5defd39e3d745d4c95d",
+  "mad_ms": "NOT_RUN",
+  "median_ms": "NOT_RUN",
+  "memory": {
+    "all_reps_present": false,
+    "cap_stated": false,
+    "expected_reps": 61,
+    "memory_fields_present": false,
+    "per_rep": [],
+    "reps_printed": 0
+  },
+  "n": 0,
+  "outlier_count": 0,
+  "outlier_cut_median_ms": "NOT_RUN",
+  "outlier_walls_ms": [],
+  "output_gate": {},
+  "prompt_sha256": null,
+  "prompt_tokens": null,
+  "r255_mechanism": {
+    "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": null,
+    "R257_RESIDENCY_KNOB": null
+  },
+  "r255_repetitions": [],
+  "r257_load_witness_expected": "R115-KNOB-AT-LOAD name=NONE value=ABSENT so_md5=2c9dfd4e5611b5defd39e3d745d4c95d",
+  "r257_load_witness_pass": true,
+  "rc": 1,
+  "result_sha256": "81db9cb0384c7024f9484909c5cc872824935a98cc92aca784f6e09aaba0cdab",
+  "spread_ms": "NOT_RUN",
+  "start_iso": "2026-12-23T18:07:39Z",
+  "status": "GATE_FAIL",
+  "walls_ms": [],
+  "whole_process_dcache_stats": "[qmm-dcache-stats] hits=0 weak_drops=0 weak_drop_bytes=0 inserts=125 insert_bytes=6272581632 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=6272581632 max_bytes_effective=3107979264 effective_cap=6272581632 resident_entries=125 resident_bytes=6272581632 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0"
+}

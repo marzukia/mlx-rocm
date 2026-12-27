@@ -1,0 +1,20 @@
+{
+  "status": "LEG1_COMPLETE",
+  "model_execution": "NONE",
+  "build": "NONE",
+  "gpu_card_seconds": 0,
+  "leg2": "NOT_LAUNCHED",
+  "template": "models/Qwen3.5-4B-4bit/chat_template.jinja:147-153",
+  "loader": "harness/run.py:188-195; mlx_lm/tokenizer_utils.py:391-404",
+  "wrapper_has_thinking": true,
+  "wrapper_thinking_kwarg": "enable_thinking",
+  "wrapped_prompt_tokens": 1005,
+  "disabled_thinking_prompt_tokens": 1007,
+  "generation": "greedy_sampler via generate_step sampler=None",
+  "stored_first8": [8160, 579, 264, 7047, 1817, 421, 11177, 310],
+  "stored_decoded": "Here's a thinking process that leads to",
+  "observed_first8": [90700, 8340, 25, 271, 16, 13, 220, 2972],
+  "observed_decoded": "Thinking Process:\n\n1.  **",
+  "prediction": "enable_thinking=False moves first token from 90700 (Thinking) toward 8160 (Here)",
+  "prediction_is_measured": false
+}

@@ -1,0 +1,52 @@
+{
+  "source": "safetensors header read; no tensor payload loaded",
+  "faces": {
+    "phi4-mini": {
+      "model_type": "phi3",
+      "tensors": {
+        "model.embed_tokens.scales": {
+          "dtype": "BF16",
+          "shape": [200064, 48]
+        },
+        "model.embed_tokens.weight": {
+          "dtype": "U32",
+          "shape": [200064, 768]
+        }
+      }
+    },
+    "llama31-8b": {
+      "model_type": "llama",
+      "tensors": {
+        "lm_head.scales": {
+          "dtype": "F16",
+          "shape": [128256, 64]
+        },
+        "model.embed_tokens.scales": {
+          "dtype": "F16",
+          "shape": [128256, 64]
+        },
+        "lm_head.weight": {
+          "dtype": "U32",
+          "shape": [128256, 512]
+        }
+      }
+    },
+    "mistral-7b": {
+      "model_type": "mistral",
+      "tensors": {
+        "lm_head.scales": {
+          "dtype": "F16",
+          "shape": [32768, 64]
+        },
+        "model.embed_tokens.scales": {
+          "dtype": "F16",
+          "shape": [32768, 64]
+        },
+        "lm_head.weight": {
+          "dtype": "U32",
+          "shape": [32768, 512]
+        }
+      }
+    }
+  }
+}

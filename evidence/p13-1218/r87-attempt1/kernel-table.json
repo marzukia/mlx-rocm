@@ -1,0 +1,1096 @@
+{
+  "audit_notes": [
+    "The old FIX table is VOID on normalisation: it divided by 10 instead of the trace's 12 prefill passes and merged prefill and decode attention kernels.",
+    "Cloudy's grouped reference matrix figure includes mul_mat_vec_q rows; the exact-name table keeps every kernel separate.",
+    "The tracked FIX CSV exact-name kernel_sdpav_1pass row is 928 launches and 14.313228 ms total; Cloudy's ruling figure is 1,301 launches and 33.44 ms total. Both populations are retained for review.",
+    "The pre-4171 9.45 ms REFERENCE attention figure is retained only as superseded mixture context; current PREFILL uses 3.5688 ms/pass at grid_x=8192 and DECODE uses 5.8305 ms/pass at grid_x=7680.",
+    "COPES-CHECK 4171 supersedes the retired gate and mixed attention cells; pre_4171 values are preserved beside the corrected cells."
+  ],
+  "cloudy_ruling_figures": {
+    "fix_decode_attention_gpu_ms_total": 33.44,
+    "fix_decode_attention_launches": 1301,
+    "fix_decode_attention_ms_per_pass": 2.79,
+    "fix_matrix_ms_per_pass": 67.72,
+    "fix_prefill_attention_ms_per_pass": 38.2,
+    "fix_wheel_md5": "6552c32444b5a7a4edced958511af1e9",
+    "gate_requirement_ms": 27.557733,
+    "prize_ceiling_ms": 34.63,
+    "reference_attention_launches_per_pass": 32,
+    "reference_attention_ms_per_pass": 3.5688,
+    "reference_decode_ms_per_pass": 5.8305,
+    "reference_matrix_ms_per_pass": 66.01
+  },
+  "comparison": [
+    {
+      "class": "matrix",
+      "cloudy": "67.72 ms/pass",
+      "leg": "FIX",
+      "old_void": "13.318053999999995 ms/rep; 125 launches/rep; Cijk family=66.54124100000003 ms/rep; 125 launches/rep",
+      "tracked_csv": {
+        "gpu_ms_per_pass": 67.72244941666668,
+        "gpu_ms_total": 812.6693930000001,
+        "launches": 1503
+      }
+    },
+    {
+      "class": "prefill attention",
+      "cloudy": "38.2 ms/pass; 373 launches / 12 passes",
+      "leg": "FIX",
+      "old_void": "39.498442999999966 ms/rep; 97 launches/rep",
+      "pre_4171_cloudy": "41.72 ms/pass; 373 launches / 12 passes",
+      "tracked_csv": {
+        "gpu_ms_per_pass": 41.71703516666669,
+        "gpu_ms_total": 500.6044220000003,
+        "launches": 373
+      }
+    },
+    {
+      "class": "decode attention",
+      "cloudy": "2.79 ms/pass; Cloudy ruling preserves 1,301 launches and 33.44 ms total",
+      "leg": "FIX",
+      "old_void": "merged into the old attention family",
+      "tracked_csv": {
+        "gpu_ms_per_pass": 1.1927689999999997,
+        "gpu_ms_total": 14.313227999999997,
+        "launches": 928
+      }
+    },
+    {
+      "class": "matrix",
+      "cloudy": "66.01 ms/pass; grouped matrix read",
+      "leg": "REFERENCE",
+      "old_void": "62.18029200000004 ms/rep; 255 launches/rep",
+      "tracked_csv": {
+        "gpu_ms_per_pass": 66.00690499999986,
+        "gpu_ms_total": 660.0690499999986,
+        "launches": 2808
+      }
+    },
+    {
+      "class": "attention",
+      "cloudy": "3.5688 ms/pass PREFILL grid_x=8192; 5.8305 ms/pass DECODE grid_x=7680",
+      "leg": "REFERENCE",
+      "old_void": "9.445884 ms/rep; 64 launches/rep",
+      "pre_4171_cloudy": "9.45 ms/pass; 70.4 launches/pass",
+      "tracked_csv": {
+        "gpu_ms_per_pass": 9.499569800000007,
+        "gpu_ms_total": 94.99569800000008,
+        "launches": 704
+      }
+    }
+  ],
+  "legs": {
+    "fix": [
+      {
+        "gpu_ms_per_pass": 67.72244941666668,
+        "gpu_ms_total": 812.6693930000001,
+        "kernel_name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "launches": 1503,
+        "launches_per_pass": 125.25,
+        "lds_block_size": [
+          "25600"
+        ],
+        "ms_per_launch": 0.5406981989354624,
+        "passes": 12,
+        "vgpr": [
+          "256"
+        ],
+        "workgroup": [
+          "128x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.11368374999999988,
+        "gpu_ms_total": 1.3642049999999986,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches": 346,
+        "launches_per_pass": 28.833333333333332,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.003942789017341036,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "512x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.006280083333333333,
+        "gpu_ms_total": 0.075361,
+        "kernel_name": "__amd_rocclr_fillBufferAligned",
+        "launches": 2,
+        "launches_per_pass": 0.16666666666666666,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0376805,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.354747833333334,
+        "gpu_ms_total": 4.256974000000008,
+        "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_contiguous<unsigned int, 16>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches": 928,
+        "launches_per_pass": 77.33333333333333,
+        "lds_block_size": [
+          "32768"
+        ],
+        "ms_per_launch": 0.004587256465517249,
+        "passes": 12,
+        "vgpr": [
+          "32"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.4322639166666655,
+        "gpu_ms_total": 29.187166999999988,
+        "kernel_name": "void mlx::core::rocm::CV2ISigmoidADV2IBroadcastACEV2IBroadcastCAFV2IMultiplyDEGV2IBroadcastFBHV2IBroadcastBFIV2OMultiplyGH_VV_V2V2_6142509188972423790_strided<2, unsigned int, 16>(hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16 const*, hip::std::array<long long, 2>, hip_bfloat16*, hip::std::array<int, 2>, unsigned int)",
+        "launches": 373,
+        "launches_per_pass": 31.083333333333332,
+        "lds_block_size": [
+          "32768"
+        ],
+        "ms_per_launch": 0.07824977747989273,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 7.1957298333333375,
+        "gpu_ms_total": 86.34875800000005,
+        "kernel_name": "void mlx::core::rocm::affine_dequantize_packed_kernel<hip_bfloat16, 8>(unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned long, int)",
+        "launches": 295,
+        "launches_per_pass": 24.583333333333332,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.2927076542372883,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.005713333333333333,
+        "gpu_ms_total": 0.06856,
+        "kernel_name": "void mlx::core::rocm::all_reduce_kernel<float, float, mlx::core::rocm::Max, 4>(float const*, float*, unsigned long, unsigned long)",
+        "launches": 32,
+        "launches_per_pass": 2.6666666666666665,
+        "lds_block_size": [
+          "512"
+        ],
+        "ms_per_launch": 0.0021425,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "32x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.008793333333333332,
+        "gpu_ms_total": 0.10551999999999999,
+        "kernel_name": "void mlx::core::rocm::arange_kernel<float>(float*, float, float, unsigned long)",
+        "launches": 64,
+        "launches_per_pass": 5.333333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0016487499999999998,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.0052766666666666665,
+        "gpu_ms_total": 0.06332,
+        "kernel_name": "void mlx::core::rocm::arg_reduce_final<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, unsigned int const*, unsigned int*, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, unsigned long, int)",
+        "launches": 29,
+        "launches_per_pass": 2.4166666666666665,
+        "lds_block_size": [
+          "512"
+        ],
+        "ms_per_launch": 0.002183448275862069,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.012966666666666668,
+        "gpu_ms_total": 0.15560000000000002,
+        "kernel_name": "void mlx::core::rocm::arg_reduce_partial<float, mlx::core::rocm::ArgMax<float>, 256>(float const*, float*, unsigned int*, unsigned long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, long, int, int)",
+        "launches": 29,
+        "launches_per_pass": 2.4166666666666665,
+        "lds_block_size": [
+          "512"
+        ],
+        "ms_per_launch": 0.005365517241379311,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.016880083333333323,
+        "gpu_ms_total": 0.20256099999999988,
+        "kernel_name": "void mlx::core::rocm::binary_sv<mlx::core::rocm::Power, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 64,
+        "launches_per_pass": 5.333333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.003165015624999998,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.01368341666666667,
+        "gpu_ms_total": 0.16420100000000004,
+        "kernel_name": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 64,
+        "launches_per_pass": 5.333333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0025656406250000006,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.006386666666666665,
+        "gpu_ms_total": 0.07663999999999997,
+        "kernel_name": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Maximum, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 32,
+        "launches_per_pass": 2.6666666666666665,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.002394999999999999,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.007603333333333333,
+        "gpu_ms_total": 0.09123999999999999,
+        "kernel_name": "void mlx::core::rocm::binary_vs<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 29,
+        "launches_per_pass": 2.4166666666666665,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.003146206896551724,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.5715408333333187,
+        "gpu_ms_total": 18.858489999999826,
+        "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Add, hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches": 2602,
+        "launches_per_pass": 216.83333333333334,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.00724769023827818,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.005163416666666666,
+        "gpu_ms_total": 0.061960999999999995,
+        "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Divide, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 32,
+        "launches_per_pass": 2.6666666666666665,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0019362812499999999,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.024463499999999996,
+        "gpu_ms_total": 0.29356199999999993,
+        "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Multiply, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 96,
+        "launches_per_pass": 8.0,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0030579374999999995,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.0048733333333333346,
+        "gpu_ms_total": 0.05848000000000002,
+        "kernel_name": "void mlx::core::rocm::binary_vv<mlx::core::rocm::Subtract, float, float, unsigned int, 4>(float const*, float const*, float*, unsigned int)",
+        "launches": 32,
+        "launches_per_pass": 2.6666666666666665,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0018275000000000006,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 4.159101416666668,
+        "gpu_ms_total": 49.90921700000001,
+        "kernel_name": "void mlx::core::rocm::copy_g_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+        "launches": 1130,
+        "launches_per_pass": 94.16666666666667,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.04416744867256638,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.4106656666666637,
+        "gpu_ms_total": 16.927987999999964,
+        "kernel_name": "void mlx::core::rocm::copy_gg_byval<hip_bfloat16, hip_bfloat16, long>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, mlx::core::rocm::hip_array<long, 10>, int)",
+        "launches": 2560,
+        "launches_per_pass": 213.33333333333334,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0066124953124999854,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.2182641666666665,
+        "gpu_ms_total": 2.619169999999998,
+        "kernel_name": "void mlx::core::rocm::copy_s<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches": 704,
+        "launches_per_pass": 58.666666666666664,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0037204119318181793,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.5255289999999996,
+        "gpu_ms_total": 6.3063479999999945,
+        "kernel_name": "void mlx::core::rocm::copy_v<hip_bfloat16, float, unsigned int, 4>(hip_bfloat16 const*, float*, unsigned int)",
+        "launches": 31,
+        "launches_per_pass": 2.5833333333333335,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.20343058064516112,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.9700245833333315,
+        "gpu_ms_total": 11.640294999999979,
+        "kernel_name": "void mlx::core::rocm::copy_v<hip_bfloat16, hip_bfloat16, unsigned int, 4>(hip_bfloat16 const*, hip_bfloat16*, unsigned int)",
+        "launches": 2720,
+        "launches_per_pass": 226.66666666666666,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.004279520220588228,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.025403499999999996,
+        "gpu_ms_total": 0.30484199999999995,
+        "kernel_name": "void mlx::core::rocm::gather_rows_kernel<hip_bfloat16, int>(hip_bfloat16 const*, int const*, hip_bfloat16*, long, unsigned int, int)",
+        "launches": 82,
+        "launches_per_pass": 6.833333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.003717585365853658,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.018943416666666667,
+        "gpu_ms_total": 0.22732100000000002,
+        "kernel_name": "void mlx::core::rocm::gather_rows_kernel<unsigned int, int>(unsigned int const*, int const*, unsigned int*, long, unsigned int, int)",
+        "launches": 41,
+        "launches_per_pass": 3.4166666666666665,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.005544414634146342,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 9.799490999999998,
+        "gpu_ms_total": 117.59389199999998,
+        "kernel_name": "void mlx::core::rocm::gemv_single<float, 16, 16>(float const*, float const*, float*, int, int)",
+        "launches": 30,
+        "launches_per_pass": 2.5,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 3.9197963999999996,
+        "passes": 12,
+        "vgpr": [
+          "48"
+        ],
+        "workgroup": [
+          "32x16x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 41.71703516666669,
+        "gpu_ms_total": 500.6044220000003,
+        "kernel_name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+        "launches": 373,
+        "launches_per_pass": 31.083333333333332,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 1.3421030080428962,
+        "passes": 12,
+        "vgpr": [
+          "160"
+        ],
+        "workgroup": [
+          "128x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.1927689999999997,
+        "gpu_ms_total": 14.313227999999997,
+        "kernel_name": "void mlx::core::rocm::kernel_sdpav_1pass<hip_bfloat16, false, 128>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, hip_bfloat16 const*, mlx::core::rocm::AttnParams)",
+        "launches": 928,
+        "launches_per_pass": 77.33333333333333,
+        "lds_block_size": [
+          "4608"
+        ],
+        "ms_per_launch": 0.015423737068965514,
+        "passes": 12,
+        "vgpr": [
+          "32"
+        ],
+        "workgroup": [
+          "1024x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.31168825,
+        "gpu_ms_total": 3.740259,
+        "kernel_name": "void mlx::core::rocm::logsumexp_kernel<float, float, 256, 4>(float const*, float*, int)",
+        "launches": 29,
+        "launches_per_pass": 2.4166666666666665,
+        "lds_block_size": [
+          "512"
+        ],
+        "ms_per_launch": 0.12897444827586207,
+        "passes": 12,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 15.798499583333355,
+        "gpu_ms_total": 189.58199500000026,
+        "kernel_name": "void mlx::core::rocm::qmv_wide_kernel<hip_bfloat16, hip_bfloat16, 64, 8>(hip_bfloat16 const*, unsigned char const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, int, int, int, bool)",
+        "launches": 3712,
+        "launches_per_pass": 309.3333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.05107273572198283,
+        "passes": 12,
+        "vgpr": [
+          "40"
+        ],
+        "workgroup": [
+          "32x8x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.3506774166666777,
+        "gpu_ms_total": 28.20812900000013,
+        "kernel_name": "void mlx::core::rocm::rms_norm_kernel<hip_bfloat16, 256, 4>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float, unsigned int, long)",
+        "launches": 2643,
+        "launches_per_pass": 220.25,
+        "lds_block_size": [
+          "512"
+        ],
+        "ms_per_launch": 0.010672769201664824,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.015301249999993,
+        "gpu_ms_total": 12.183614999999914,
+        "kernel_name": "void mlx::core::rocm::rope_freqs<hip_bfloat16, false, true>(hip_bfloat16 const*, hip_bfloat16*, int const*, float const*, float, float, mlx::core::rocm::hip_array<long, 3>, mlx::core::rocm::hip_array<long, 3>, long, int, HIP_vector_type<unsigned int, 3u>, long)",
+        "launches": 2613,
+        "launches_per_pass": 217.75,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.004662692307692275,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "16x16x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.1013238333333342,
+        "gpu_ms_total": 13.21588600000001,
+        "kernel_name": "void mlx::core::rocm::slice_update_op_kernel<hip_bfloat16, long, mlx::core::rocm::Multiply, false, false, true, 4>(hip_bfloat16 const*, hip_bfloat16*, long, mlx::core::rocm::hip_array<int, 10>, mlx::core::rocm::hip_array<long, 10>, int, mlx::core::rocm::hip_array<long, 10>, long)",
+        "launches": 2613,
+        "launches_per_pass": 217.75,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.005057744355147344,
+        "passes": 12,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.011020083333333333,
+        "gpu_ms_total": 0.132241,
+        "kernel_name": "void mlx::core::rocm::unary_v<mlx::core::rocm::Abs, float, float, unsigned int, 4>(float const*, float*, unsigned int)",
+        "launches": 64,
+        "launches_per_pass": 5.333333333333333,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.002066265625,
+        "passes": 12,
+        "vgpr": [
+          "8"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      }
+    ],
+    "reference": [
+      {
+        "gpu_ms_per_pass": 0.04370820000000003,
+        "gpu_ms_total": 0.4370820000000003,
+        "kernel_name": "__amd_rocclr_copyBuffer",
+        "launches": 147,
+        "launches_per_pass": 14.7,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.002973346938775512,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "512x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 8.5269989,
+        "gpu_ms_total": 85.26998900000001,
+        "kernel_name": "__amd_rocclr_fillBufferAligned",
+        "launches": 4,
+        "launches_per_pass": 0.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 21.317497250000002,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.04105630000000001,
+        "gpu_ms_total": 0.4105630000000001,
+        "kernel_name": "void flash_attn_combine_results<128>(float const*, HIP_vector_type<float, 2u> const*, float*, int)",
+        "launches": 64,
+        "launches_per_pass": 6.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.006415046875000002,
+        "passes": 10,
+        "vgpr": [
+          "40"
+        ],
+        "workgroup": [
+          "128x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 9.399385300000008,
+        "gpu_ms_total": 93.99385300000007,
+        "kernel_name": "void flash_attn_ext_f16<128, 128, 16, 4, false, false, false, (ggml_type)1, (ggml_type)1>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+        "launches": 640,
+        "launches_per_pass": 64.0,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.14686539531250012,
+        "passes": 10,
+        "vgpr": [
+          "256"
+        ],
+        "workgroup": [
+          "32x4x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.10018450000000001,
+        "gpu_ms_total": 1.001845,
+        "kernel_name": "void flash_attn_tile<128, 128, 2, 1, false, false, (ggml_type)1, (ggml_type)1, false, false>(HIP_vector_type<float, 2u> const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, HIP_vector_type<float, 2u>*, float, float, float, float, unsigned int, float, int, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed)",
+        "launches": 64,
+        "launches_per_pass": 6.4,
+        "lds_block_size": [
+          "5632"
+        ],
+        "ms_per_launch": 0.015653828125,
+        "passes": 10,
+        "vgpr": [
+          "128"
+        ],
+        "workgroup": [
+          "32x2x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.3345964000000023,
+        "gpu_ms_total": 23.345964000000023,
+        "kernel_name": "void k_bin_bcast<&(op_add(float, float)), float, float, float, float const*>(float const*, float const*, float*, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*)",
+        "launches": 1376,
+        "launches_per_pass": 137.6,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.01696654360465118,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "128x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.0037959999999999995,
+        "gpu_ms_total": 0.037959999999999994,
+        "kernel_name": "void k_get_rows_float<float, float>(float const*, int const*, float*, long, long, HIP_vector_type<unsigned int, 3u>, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)",
+        "launches": 24,
+        "launches_per_pass": 2.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0015816666666666663,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.636782400000001,
+        "gpu_ms_total": 6.3678240000000095,
+        "kernel_name": "void k_set_rows<float, long, __half>(float const*, long const*, __half*, long, long, long, long, long, long, long, long, long, long, long, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>)",
+        "launches": 704,
+        "launches_per_pass": 70.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.00904520454545456,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 60.74872119999986,
+        "gpu_ms_total": 607.4872119999986,
+        "kernel_name": "void mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec const*, float*, float*, float const*, ggml_glu_op, float, float const*, float const*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>)",
+        "launches": 2520,
+        "launches_per_pass": 252.0,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.24106635396825343,
+        "passes": 10,
+        "vgpr": [
+          "216"
+        ],
+        "workgroup": [
+          "32x8x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.4570632,
+        "gpu_ms_total": 24.570632,
+        "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "launches": 24,
+        "launches_per_pass": 2.4,
+        "lds_block_size": [
+          "1024"
+        ],
+        "ms_per_launch": 1.0237763333333334,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "32x8x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.08086849999999998,
+        "gpu_ms_total": 0.8086849999999999,
+        "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 1, true, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "launches": 12,
+        "launches_per_pass": 1.2,
+        "lds_block_size": [
+          "2048"
+        ],
+        "ms_per_launch": 0.06739041666666666,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "32x8x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.7202520999999993,
+        "gpu_ms_total": 27.202520999999994,
+        "kernel_name": "void mul_mat_vec_q<(ggml_type)8, 2, false, false, false>(void const*, void const*, int const*, ggml_cuda_mm_fusion_args_device, float*, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "launches": 252,
+        "launches_per_pass": 25.2,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.10794651190476189,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "32x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.9005571999999935,
+        "gpu_ms_total": 29.005571999999937,
+        "kernel_name": "void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, false>(float const*, int const*, void*, long, long, long, long, long, int, int, int)",
+        "launches": 2520,
+        "launches_per_pass": 252.0,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.011510147619047595,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "128x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.10188099999999997,
+        "gpu_ms_total": 1.0188099999999998,
+        "kernel_name": "void quantize_q8_1<float>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+        "launches": 288,
+        "launches_per_pass": 28.8,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.0035375347222222214,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.3702422999999992,
+        "gpu_ms_total": 13.702422999999992,
+        "kernel_name": "void rms_norm_f32<float, 1024, 1, true, true, false, false, float>(float const*, float*, int, int, int, long, long, long, float, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float const*, long, long, long, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, float)",
+        "launches": 1410,
+        "launches_per_pass": 141.0,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.009718030496453896,
+        "passes": 10,
+        "vgpr": [
+          "32"
+        ],
+        "workgroup": [
+          "1024x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 1.1085658000000005,
+        "gpu_ms_total": 11.085658000000006,
+        "kernel_name": "void rope_neox<true, true, float, __half>(float const*, __half*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+        "launches": 704,
+        "launches_per_pass": 70.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.015746673295454552,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "1x256x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 2.9204074999999987,
+        "gpu_ms_total": 29.20407499999999,
+        "kernel_name": "void rope_neox<true, true, float, float>(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, long const*, int, bool)",
+        "launches": 704,
+        "launches_per_pass": 70.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.04148306107954544,
+        "passes": 10,
+        "vgpr": [
+          "24"
+        ],
+        "workgroup": [
+          "1x256x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 0.8710711999999992,
+        "gpu_ms_total": 8.710711999999992,
+        "kernel_name": "void scale_f32<float>(float const*, float*, float, float, unsigned int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+        "launches": 704,
+        "launches_per_pass": 70.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.012373170454545444,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      },
+      {
+        "gpu_ms_per_pass": 3.1547085000000017,
+        "gpu_ms_total": 31.547085000000017,
+        "kernel_name": "void unary_gated_op_kernel<&(op_silu(float)), float>(float const*, float const*, float*, long, long, long, long)",
+        "launches": 694,
+        "launches_per_pass": 69.4,
+        "lds_block_size": [
+          "0"
+        ],
+        "ms_per_launch": 0.04545689481268014,
+        "passes": 10,
+        "vgpr": [
+          "16"
+        ],
+        "workgroup": [
+          "256x1x1"
+        ]
+      }
+    ]
+  },
+  "machine_time": {
+    "analysis_manual": 1,
+    "cap_s": 180,
+    "legs": [
+      {
+        "done": "2026-12-20T09:23:08.592836Z",
+        "leg": "FIX unprofiled",
+        "profiled": false,
+        "start": "2026-12-20T09:23:06.334563Z"
+      },
+      {
+        "done": "2026-12-20T09:23:16.317479Z",
+        "leg": "FIX profiled",
+        "profiled": true,
+        "start": "2026-12-20T09:23:13.689481Z"
+      },
+      {
+        "done": "2026-12-20T09:23:19.190348Z",
+        "leg": "REFERENCE unprofiled",
+        "profiled": false,
+        "start": "2026-12-20T09:23:18.249394Z"
+      },
+      {
+        "done": "2026-12-20T09:23:21.263314Z",
+        "leg": "REFERENCE profiled",
+        "profiled": true,
+        "start": "2026-12-20T09:23:20.308688Z"
+      }
+    ],
+    "machine_time_s": 304,
+    "note": "Per-leg START/DONE are measured record windows. The session total includes profiler overhead, server cleanup, and the outer timeout; profiled walls are inflated and are not graded walls.",
+    "runner_timeout": 1,
+    "session_done": "2026-12-20T09:28:04.000000Z",
+    "session_start": "2026-12-20T09:23:00.000000Z",
+    "timestamp_basis": "FIX monotonic plus preserved epoch offset; REFERENCE epoch records"
+  },
+  "pass_counts": {
+    "fix": 12,
+    "reference": 10
+  },
+  "pre_4171_cloudy_ruling_figures": {
+    "fix_decode_attention_gpu_ms_total": 33.44,
+    "fix_decode_attention_launches": 1301,
+    "fix_decode_attention_ms_per_pass": 2.79,
+    "fix_matrix_ms_per_pass": 67.72,
+    "fix_prefill_attention_ms_per_pass": 41.72,
+    "gate_requirement_ms": 21.95,
+    "prize_ceiling_ms": 32.27,
+    "reference_attention_launches_per_pass": 70.4,
+    "reference_attention_ms_per_pass": 9.45,
+    "reference_matrix_ms_per_pass": 66.01
+  },
+  "source": "Cloudy R87 ruling 2026-12-20; no card, build, PR change, decode, or vLLM change",
+  "status": "R87_CORRECTED_FILE_ONLY"
+}

@@ -1,0 +1,126 @@
+{
+  "status": "CPU_ONLY_ZERO_CARD_READ_NO_GPU_NO_MODEL_LOAD_NO_BUILD",
+  "source_trace": "evidence/p13-1218/r55-phi4/profile/phi4-mini/trace/1962780_kernel_trace.csv",
+  "source_trace_sha256": "d5c28d429d67951c43f13bb48352757681d28298988894e5ab3680818bbc4df4",
+  "repo_head": "3aa55be61e5a5eb5b2c08b19f7cade436f492d23",
+  "trace_geometry": {
+    "attention": {
+      "Kernel_Name": "void mlx::core::rocm::kernel_sdpa_flash_wmma<hip_bfloat16, true, 128, 64, 64>(hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16 const*, hip_bfloat16*, float*, mlx::core::rocm::FAWmmaParams)",
+      "LDS_Block_Size": 0,
+      "VGPR_Count": 160,
+      "Accum_VGPR_Count": 0,
+      "Workgroup_Size_X": 128,
+      "Grid_Size_X": 3072,
+      "Grid_Size_Y": 16,
+      "Grid_Size_Z": 1,
+      "actual_blocks": 384,
+      "threads_per_launch": 49152,
+      "registers_per_block": 20480,
+      "dispatches": 310
+    },
+    "dense": [
+      {
+        "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "LDS_Block_Size": 25600,
+        "VGPR_Count": 256,
+        "Accum_VGPR_Count": 0,
+        "Workgroup_Size_X": 128,
+        "Grid_Size_X": 98304,
+        "Grid_Size_Y": 1,
+        "Grid_Size_Z": 1,
+        "actual_blocks": 768,
+        "threads_per_launch": 98304,
+        "registers_per_block": 32768,
+        "dispatches": 620
+      },
+      {
+        "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "LDS_Block_Size": 25600,
+        "VGPR_Count": 256,
+        "Accum_VGPR_Count": 0,
+        "Workgroup_Size_X": 128,
+        "Grid_Size_X": 163840,
+        "Grid_Size_Y": 1,
+        "Grid_Size_Z": 1,
+        "actual_blocks": 1280,
+        "threads_per_launch": 163840,
+        "registers_per_block": 32768,
+        "dispatches": 320
+      },
+      {
+        "Kernel_Name": "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT64x64x64_MI16x16x1_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_CD1_1_CLR1_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB1_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS1_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA8_GRVWB8_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA256_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA16_LPB0_LPMXSA0_LPMXSB0_LPM0_LRVW8_LWPMn1_MIAV1_MIWT2_2_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB4_ONLL0_PAP0_PGL0_PGR1_PLR1_PKA0_SGROB0_SIA3_SS0_SPO0_SRVW0_SSO0_SVW8_SK0_SKFTR0_SKFDPO0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TLDS1_TLDSM1_ULSGRO0_USL1_USLMX0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA2_VWB2_WSGRA0_WSGRB0_WS32_WG32_4_1",
+        "LDS_Block_Size": 25600,
+        "VGPR_Count": 256,
+        "Accum_VGPR_Count": 0,
+        "Workgroup_Size_X": 128,
+        "Grid_Size_X": 524288,
+        "Grid_Size_Y": 1,
+        "Grid_Size_Z": 1,
+        "actual_blocks": 4096,
+        "threads_per_launch": 524288,
+        "registers_per_block": 32768,
+        "dispatches": 310
+      }
+    ]
+  },
+  "grid_mapping": "actual_blocks=(Grid_Size_X/Workgroup_Size_X)*Grid_Size_Y*Grid_Size_Z; profiler Grid_Size_X is total threads along X, not a block count",
+  "occupancy_budget_model": {
+    "lds_capacity_source": "evidence/p13-1218/r67-headroom/attempt2/candidate-build.log: [mlx-rocm] bound HIP device 0: gfx1201 cus=32 warp=32 lds=64KB",
+    "assumption": "LDS capacity 65536 B is banked from evidence/p13-1218/r67-headroom/attempt2/candidate-build.log device line (cus=32, lds=64KB); register capacity 65536 is illustrative; the trace does not measure blocks-per-SM and no new hardware query was made",
+    "attention_lds_blocks": 1,
+    "attention_register_blocks": 3,
+    "dense_lds_blocks": [
+      2,
+      2,
+      2
+    ],
+    "dense_register_blocks": [
+      2,
+      2,
+      2
+    ]
+  },
+  "lds_layout": {
+    "current_dynamic_bytes": 60420,
+    "trace_reported_attention_lds": 0,
+    "dense_trace_lds_bytes": [
+      25600,
+      25600,
+      25600
+    ],
+    "k2_removal_bytes": 8448,
+    "shared_s_v_staging_removal_bytes": 17408,
+    "remaining_q_kv_padding_removal_bytes": 1024,
+    "relocated_softmax_state_bytes": 772,
+    "compact_candidate_bytes": 32768,
+    "source_sites": "mlx/backend/rocm/flash_attention_wmma.hip:112,177-190,264-342,492-575,681-700,741"
+  },
+  "register_layout": {
+    "attention_vgpr": 160,
+    "dense_vgpr": [
+      256
+    ],
+    "current_registers_per_128_thread_block": 20480,
+    "candidate_launch_bounds": "__launch_bounds__(128, 4) at flash_attention_wmma.hip:112",
+    "target_vgpr": 128,
+    "target_registers_per_128_thread_block": 16384,
+    "register_saving_per_block": 4096,
+    "illustrative_register_blocks_before": 3,
+    "illustrative_register_blocks_after": 4
+  },
+  "candidate_changes": [
+    {
+      "name": "compact the dynamic LDS layout without changing WMMA arithmetic order",
+      "budget": "60420 -> 32768 B LDS; baseline 160 VGPR / 20480 registers per 128-thread block, with 772 B of state relocated and final VGPR to be printed",
+      "prediction": "Under the labeled 65536-B LDS and 65536-register models, blocks-per-SM rises from 1 to 2 if final VGPR is at most 256.",
+      "falsification": "FAIL if the next profiler reports dynamic LDS above 32768 B, VGPR above 256, or attention blocks-per-SM remains 1; any arithmetic reorder is a gate deviation."
+    },
+    {
+      "name": "cap the kernel register allocation with launch bounds",
+      "budget": "160 -> 128 VGPR; 20480 -> 16384 registers per 128-thread block",
+      "prediction": "Under the labeled 65536-register model, the register-limited ceiling rises from 3 to 4 blocks; the current LDS layout still masks this gain at 1 block.",
+      "falsification": "FAIL if VGPR_Count exceeds 128 or the register-limited ceiling does not rise when LDS is not the limiting resource."
+    }
+  ],
+  "scope": "No GPU, model load, build, PR, answer-key change, precision move, or anchor change. No build until Cloudy rules."
+}

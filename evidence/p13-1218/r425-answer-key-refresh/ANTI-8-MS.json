@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "old_artifact": "old-pr-board-qwen35-4b.json",
+  "new_artifact": "raw/mlx.json",
+  "comparison_leg": "identity_run_gen_tokens_0 prefill wall",
+  "axes": {
+    "build_digest": {
+      "old": "2614117e101a6b4689c145fd4ba2f52808802af5",
+      "new": "2614117e101a6b4689c145fd4ba2f52808802af5",
+      "match": true
+    },
+    "library_digest": {
+      "old": "30e465268d539206082cfb8a48d07702",
+      "new": "30e465268d539206082cfb8a48d07702",
+      "match": true
+    },
+    "prompt_form": {
+      "old": "chat-wrapped",
+      "new": "chat-wrapped",
+      "match": true
+    },
+    "prompt_digest": {
+      "old": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+      "new": "c0bbac325506688509b86c553196904cb3710fd24dab9a9e64e575fe4160cde6",
+      "match": true,
+      "old_derivation": "R425 tokenization gate bound to the old board token count and wheel"
+    },
+    "token_count": {
+      "old": 1005,
+      "new": 1005,
+      "match": true
+    },
+    "job_form": {
+      "old": "identity_run_gen_tokens_0",
+      "new": "identity_run_gen_tokens_0",
+      "match": true
+    },
+    "timed_region": {
+      "old": "harness/run.py:252 identity_run",
+      "new": "harness/run.py:252 identity_run",
+      "match": true,
+      "new_full_record": "harness/run.py:252 identity_run; scripts/r425_mlx.py prefill_loop_and_full_answer"
+    }
+  },
+  "old_prefill_wall_ms": 240.37451948970556,
+  "new_prefill_wall_ms": 242.6429664483294,
+  "difference_ms": 2.2684469586238265,
+  "difference_cause": "session state; no build, prompt-form, token-count, job-form, or timed-region axis difference",
+  "percentage_move": "NOT_AUTHORIZED; frozen anchor RATE table unchanged"
+}

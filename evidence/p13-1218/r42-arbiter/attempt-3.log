@@ -1,0 +1,15 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+CAPTURE {"calls": 3, "records": [{"input_shape": [1, 419], "cache_offsets": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, {"input_shape": [1, 1], "cache_offsets": [419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419, 419]}, {"input_shape": [1, 1], "cache_offsets": [420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420]}], "selected_input_shape": [1, 1], "selected_cache_offsets": [420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420, 420], "hidden_shape": [1, 1, 3072], "generated": [[382, "array([-16.2283, -19.4708, -16.857, ..., -47.7766, -47.7775, -47.7773], dtype=float32)"]]}
+HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+HSA exception: MemoryRegion::BlockAllocator::alloc failed.
+Traceback (most recent call last):
+  File "/var/tmp/r41_arbiter_proto.py", line 167, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/r41_arbiter_proto.py", line 145, in main
+    mx.eval(reference)
+    ~~~~~~~^^^^^^^^^^^
+RuntimeError: [malloc_async] Unable to allocate 4916772864 bytes (HBM full after cache reclaim).
+[rocm-alloc-stats] malloc_failures=3 evict_freed_calls=1 cache_reclaimed_bytes=135839760 active_cache_peak=14135607536

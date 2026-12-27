@@ -1,0 +1,65 @@
+{
+  "caveats": [
+    "This is a source read, not a build or a new measurement.",
+    "The exact dtype labels differ: our trace uses bf16 and the reference runtime identity uses f16.",
+    "The two reference attention totals are retained as separately labelled inputs; their 0.015960999999999 ms difference is not hidden.",
+    "The predicted values are ceilings or cross-implementation context, not an isolated saving from the one named difference.",
+    "No anchor percentage, build, PR, merge, or R28 attempt 4 is claimed."
+  ],
+  "discriminating_difference": {
+    "difference": "Global S/V scratch in our WMMA kernel versus shared K/V tiles in the reference form.",
+    "our_evidence": "mlx/backend/rocm/flash_attention_wmma.hip:190-206,337-458,490-532",
+    "reference_evidence": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh:1234-1260",
+    "scope": "ONE memory-hierarchy difference; no occupancy-only or launch-count explanation is claimed."
+  },
+  "member": "instruction/fragment form",
+  "member_state": "UNBUILT_NEVER_REFUTED_BY_MEASURED_NEGATIVE",
+  "prediction": {
+    "gate_need_ms": 17.8,
+    "measured_candidate": null,
+    "measured_wmma_route_crosscheck": {
+      "our_numerator_ms": 27.502008000000004,
+      "predicted_ceiling_ms": 18.057157000000004,
+      "reference_denominator_ms": 9.444851,
+      "status": "CROSS_IMPLEMENTATION_CONTEXT_ONLY"
+    },
+    "member_bar_ms": 8.0,
+    "member_bar_status": "LANE_GATE_NOT_OPERATOR_LINE",
+    "retained_class_total_ceiling": {
+      "our_numerator_ms": 28.500003799999995,
+      "predicted_ceiling_ms": 19.071113799999992,
+      "reference_denominator_ms": 9.428890000000003,
+      "status": "RETAINED_R22_CEILING_CONTEXT"
+    }
+  },
+  "provenance": {
+    "our_source": "mlx/backend/rocm/flash_attention_wmma.hip",
+    "r22_inputs": "evidence/p13-1218/r22-fragment-read/price.json",
+    "r25_analysis": "evidence/p13-1218/r25-structural-read/analysis.json",
+    "reference_runtime_identity": "flash_attn_ext_f16<128,128,16,4>",
+    "reference_source": "evidence/p13-1218/reference-source/fattn-mma-f16.cuh"
+  },
+  "reference_total_reconciliation": {
+    "delta_ms": 0.015960999999997,
+    "status": "LABELED_NOT_SILENTLY_SWAPPED",
+    "value_a_ms": 9.428890000000003,
+    "value_a_source": "R22 banked profiled-a class rollup",
+    "value_b_ms": 9.444851,
+    "value_b_source": "R25 banked reference-route cross-check"
+  },
+  "same_class": {
+    "dtype_class": "16-bit floating point",
+    "exact_dtype_labels": {
+      "our_trace": "bf16",
+      "reference_kernel": "f16"
+    },
+    "exact_dtype_match": false,
+    "shape_class": "D=128 head dimension and 64-column tile class",
+    "status": "SAME_16BIT_DTYPE_CLASS_NOT_BIT_EXACT_DTYPE"
+  },
+  "source_checks": {
+    "our_global_scratch": true,
+    "reference_shared_tiles": true
+  },
+  "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R30_UNBUILT_MEMBER_READ; PREDICTED_CEILING_CONTEXT_ONLY"
+}

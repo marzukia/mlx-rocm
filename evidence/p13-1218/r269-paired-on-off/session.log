@@ -1,0 +1,37 @@
+R269-HOST host=<HOST>
+R269-DEVICE index=0 name=AMD Radeon RX 9070 XT device_id=0x7550 guid=36626 gfx=gfx1201
+R269-DEVICE-CHECKSUM algorithm=md5 canonical=AMD Radeon RX 9070 XT|0x7550|36626|gfx1201 checksum=e1c98196a8bdbab5949d024884e61b58
+R269-START 22:00:04 attempt=1 processes=6 hard_stop=300 model=phi4-mini
+R269-BRIEF-MD5 f21ae98a94fc8a58d4eec1daa139ba53
+R269-WHEEL-SO-MD5 2c9dfd4e5611b5defd39e3d745d4c95d
+R269-GENERATE-PY-MD5 b6d0fc6763a7cabedff830e8ea7ab1e7
+R269-CACHE-PY-MD5 b42ec192015b9ec61f8645eed49922f7
+R269-CONFIG releases=1,0,0,1,1,0 reps=10 cold_excluded=1 gen8=1 lock=/var/tmp/gpu.lock.1
+R269-EXECUTED label=probe path=<LANE>/scripts/r269_probe.py md5=c37e409310cee7f8a59664664523f597 tracked_md5=c37e409310cee7f8a59664664523f597 head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-EXECUTED label=runner path=<LANE>/scripts/r269_run.sh md5=4bd9a76fbd90ba30e368f08d1e761f9b tracked_md5=4bd9a76fbd90ba30e368f08d1e761f9b head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-EXECUTED label=finalizer path=<LANE>/scripts/r269_finalize.py md5=5763963f80c60f000d99a311ee6af941 tracked_md5=5763963f80c60f000d99a311ee6af941 head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-EXECUTED label=host_device_probe path=<LANE>/scripts/host_device_probe.py md5=521455d6b44bdf739916687486133e56 tracked_md5=521455d6b44bdf739916687486133e56 head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-EXECUTED label=graded_driver path=<LANE>/harness/run.py md5=aa8c62bc9d01b2f6cb4fa75436e33b17 tracked_md5=aa8c62bc9d01b2f6cb4fa75436e33b17 head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-EXECUTED label=brief path=<LANE>/evidence/p13-1218/briefs/r269.md md5=f21ae98a94fc8a58d4eec1daa139ba53 tracked_md5=f21ae98a94fc8a58d4eec1daa139ba53 head=4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e match=true
+R269-HOLDER-CHECK lock=/var/tmp/gpu.lock.1 status=ACQUIRED
+R269-HOLDER-SNAPSHOT {"holders": [{"cmdline": "<HOME>/.venvs/mlx-rocm-p13/bin/python - ", "owner": "<OPERATOR>", "pid": 2565177}], "phase": "phase=before", "vram_free_bytes": 16886804480, "vram_total_bytes": 17095983104, "vram_used_bytes": 209178624}
+R269-PROCESS-START pid=p1 face=phi4-mini release=1 gen_tokens=1 reps=10 resolved_path=<HOME>/models/Phi-4-mini-instruct-q8full weight_file_bytes=4076012395
+R269-PROCESS-WHEEL pid=p1 path=<SHIPPING>/python/mlx/lib/libmlx.so wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d expected=2c9dfd4e5611b5defd39e3d745d4c95d
+R269-PROCESS-DONE pid=p1 rc=2
+R269-HOLDER-CHECK {"allow_foreign": true, "foreign_holders": [{"path": "<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages/mlx/lib/libmlx.so", "pid": 2565177}], "self_pid": 2923200, "status": "ALLOWED"}
+R269-ENV {"arm": "ON", "cache_py": "<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx_lm/models/cache.py", "cache_py_md5": "b42ec192015b9ec61f8645eed49922f7", "device": "Device(gpu, 0)", "face": "phi4-mini", "generate_py": "<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx_lm/generate.py", "generate_py_md5": "b6d0fc6763a7cabedff830e8ea7ab1e7", "knob_file": "<HOME>/.venvs/mlx-rocm-r20-cpp-6312ad6/lib/python3.14/site-packages/mlx_lm/generate.py", "knob_line": 450, "process_id": "p1", "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "region_file": "<LANE>/harness/run.py", "region_line": 252, "release_knob": "1", "repo_head": "4029688f9d3628d3bd6a9ea48cec9fff5ad44e1e", "wheel_so_md5": "2c9dfd4e5611b5defd39e3d745d4c95d"}
+R269-REP {"cold": true, "generated_token_ids": [976], "release_knob": "1", "rep": 0, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 772.6353029720485}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 1, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 209.44150909781456}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 2, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 133.6453480180353}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 3, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 137.6395681872964}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 4, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 186.56986695714295}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 5, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 153.93880102783442}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 6, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 139.5158211234957}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 7, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 140.2487789746374}
+R269-REP {"cold": false, "generated_token_ids": [976], "release_knob": "1", "rep": 8, "stream_sha": "3cb65cad26f0a517866e06dcba59afa4a5eadf832404e0e17c707b928825c144", "wall_ms": 143.3238589670509}
+R269-REP {"cold": false, "error": "RuntimeError: [malloc_async] Unable to allocate 32014336 bytes (HBM full after cache reclaim).", "release_knob": "1", "rep": 9, "wall_ms": 737.4064589384943}
+R269-FACE-DONE {"arm": "ON", "process_id": "p1", "rc": 2, "valid": false}
+R269-PROCESS-POSTWHEEL pid=p1 path=<SHIPPING>/python/mlx/lib/libmlx.so wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d expected=2c9dfd4e5611b5defd39e3d745d4c95d
+R269-HOLDER-SNAPSHOT {"holders": [{"cmdline": "<HOME>/.venvs/mlx-rocm-p13/bin/python - ", "owner": "<OPERATOR>", "pid": 2565177}], "phase": "phase=after", "vram_free_bytes": 16886804480, "vram_total_bytes": 17095983104, "vram_used_bytes": 209178624}
+R269-POSTRUN-WHEEL path=<SHIPPING>/python/mlx/lib/libmlx.so wheel_md5=2c9dfd4e5611b5defd39e3d745d4c95d expected=2c9dfd4e5611b5defd39e3d745d4c95d
+R269-DONE 22:00:11 active_card_elapsed_s=7 run_rc=1

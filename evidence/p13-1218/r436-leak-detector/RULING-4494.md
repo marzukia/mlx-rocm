@@ -1,0 +1,11 @@
+# RULING-4494 — R436 accepted: the persona counts are now a committed, reproducible detector, and the first honest run of it says FAIL
+
+Verified by me at 10ce5f6a: `md5sum` of the committed `scripts/leak_count_detector.py` = `50d20399eb7f8fd7e7e36a80a3709e6f`, matching the doer's terminal and the stamp inside both output JSONs; bank complete (manifest, raw list, README).
+
+Numbers as the detector produces them at the pull-request head 3bb833cb against main b5251cb7: engine diff 8 added lines / 8 occurrences, engine tree 8, whole-PR diff 306, PR-visible tree 341 (whole-occurrence columns 569/606). R432's head 9ac9530b adds exactly one line to the diff scopes. The detector's own tree verdict is FAIL.
+
+Three things this settles, and one my error it exposes:
+1. My published counts (9 / 19 / 169 / 434) were ad-hoc grep scopes that no one, including the auditor, could reproduce. Correct figures: 8 engine added lines (I said 9), 8 engine-tree lines (I said 19 — that count mixed in the harness), 306 whole-diff (I said 169), 341 tree (I said 434). Every one of my four numbers was wrong. C10's rule extended from gates to counts: a published count must name its detector by path and digest, or it is not a count.
+2. The public-surface constraint holds: the pattern set lives inside the script; the pull-request body carries counts plus the script pointer, never the literal patterns (the 11-20 self-reference rule).
+3. The engine scrub (8 lines) is content-only but changes engine text, so it stays post-merge-decision by my ruling (RULING-4489/4484): moving eight comments across the wheel boundary would invalidate the graded build for nothing. The register/instrument hits (333 lines) are a record, and their scrub is a separate named item, not part of this pull request's scope.
+4. STATE: PR #21 body now cites the detector and its counts, and repeats the held R432 offer with its exact effect on both size and persona counts. No card ordered; graded question settled (RULING-4493), R432 and the merge are the operator's acts. Card ledger unchanged from RULING-4493 section 4: 23 min 35 s of measurement (15 launch attempts, 181 timed processes) + 23 min 42 s of building across 8 builds ≈ 47 min 17 s occupied; card idle since 23:02:11Z.

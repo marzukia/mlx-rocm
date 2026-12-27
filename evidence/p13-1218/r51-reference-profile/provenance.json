@@ -1,0 +1,54 @@
+{
+  "tool_gate": {
+    "status": "PASS",
+    "rocprofv3_version": "1.3.2",
+    "rocprofv3_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "zero_work_trial_rc": 0,
+    "unsupported_hardware": false
+  },
+  "source_digests": {
+    "llama_cli_md5": "ed1c14f381a2fc1a46ed058ded5f1854",
+    "gguf_md5": "638ab78d9a60d636c768b0f0dbf9dcf7",
+    "rocprofv3_md5": "132cb6a860aa84f0457251da97f6aa73",
+    "raw_prompt_file_sha256": "d28eebdebd0506d676e1eda51a4d2638e4ec5769f18eb9fac5ac7199a1a0dbbc"
+  },
+  "prompt_audit": {
+    "hash_convention": "sha256 of space-joined token IDs; server prompt text hash is also recorded",
+    "ordered_token_id_sha256_label": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da",
+    "attempt1_token_id_sha256": "f9775863f1790edb9b05974d189df29915285818b1fcc5647b977c94652137d2",
+    "attempt2_and_attempt3_token_id_sha256": "0c772cccac088b7fe70ebaaeac1ab8b97e49a03240f2e776ebad3869b7f731b4",
+    "attempt2_attempt3_and_r35aa6_server_prompt_text_sha256": "af1d1e7549c1dd8bdec1704d513f05148a4e0d71da0f4ec07e0794b758c4f280",
+    "r35aa6_server_prompt_match": true,
+    "ordered_label_match": false,
+    "note": "The ordered 959d99 hash is the token-ID hash with the trailing newline preserved in the MLX probe. The CLI strips that newline; its server prompt text and token-ID hash are af1d1e and 0c772c respectively. The banked r35aa6 server prompt has the same af1d1e text hash."
+  },
+  "attempts": {
+    "attempt1": {
+      "remote_dir": "/var/tmp/r51-reference-1950411",
+      "status": "INCOMPLETE_INVALID_VEHICLE",
+      "prompt_tokens": 22
+    },
+    "attempt2": {
+      "remote_dir": "/var/tmp/r51-reference-1951104",
+      "status": "COMPLETE_RC0_COVERAGE_GATE_FAIL",
+      "prompt_tokens": 978
+    },
+    "attempt3": {
+      "remote_dir": "/var/tmp/r51-reference-1955068",
+      "status": "COMPLETE_RC0_REPEAT_COVERAGE_GATE_FAIL",
+      "prompt_tokens": 978
+    }
+  },
+  "scope": {
+    "engine_change": "NONE",
+    "board": "NOT_RUN",
+    "pr": "NONE",
+    "merge": "NONE",
+    "card_status": "CANCELLED"
+  },
+  "card_status": "CANCELLED",
+  "cancellation": {
+    "reason": "Cloudy binding 00:45Z order: R51 reference-profile card cancelled because it served a decode-side curiosity; decode is forbidden until the minimum prefill bar is met.",
+    "decode_forbidden": true
+  }
+}

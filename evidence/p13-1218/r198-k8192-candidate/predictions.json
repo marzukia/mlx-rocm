@@ -1,0 +1,59 @@
+{
+  "acceptance_gates": [
+    "Same-wheel flag-off control and fresh process or distinct server session per arm.",
+    "Rotated arm order across repetitions; no order-dependent result is hidden.",
+    "Unprofiled score-equality screen before any profiled leg.",
+    "Per-run result files, manifest, SHA-256 digests, raw request/response bytes, and token ids.",
+    "Token identity: 978 processed tokens and the frozen prompt id sequence in every arm.",
+    "Words identical, or every delta reported in bfloat16 rounding steps against each element's own magnitude.",
+    "Route proof from [qmm-path] and [gemm-decide], plus kernel trace evidence for the intended K-split.",
+    "Payload-floor and analyzer-firing checks carried from R196/R197.",
+    "No speed sentence in the terminal; Cloudy computes any speed statement."
+  ],
+  "acceptance_options": {
+    "byte_exact_rule": {
+      "mechanism": "The reference projection K-loop bounds are batch-independent, but a true K-split changes partial-sum boundaries and fixup reduction. Float32 accumulation reassociates and the existing bfloat16 store rounds the result. A pure output-tile-only change with unchanged K-loop bounds could remain byte-exact; that is a separate control.",
+      "prediction": "NOT_BYTE_EXACT_FOR_A_TRUE_K_SPLIT",
+      "still_reorders": "K-split partial sums and fixup reduction; any attention configuration changed in the same full-model run also reorders under RULING 4275.",
+      "words": "Expected identical, but this is a gate result, not an assumption."
+    },
+    "option_A_tolerance": {
+      "caveat": "The upper bound has zero fixup overhead and is not a measurement. No speed sentence is made in the terminal.",
+      "lower_bound_basis": "R189 accepted shape values: 20.81784475 - 14.7946985 = 6.02314625 ms/pass for reference-native tile/split retune.",
+      "predicted_recovery_ms_per_pass_range": [
+        6.02314625,
+        10.9473725625
+      ],
+      "status": "NOT_MEASURED_PREDICTION_ONLY",
+      "upper_bound_basis": "R191 ideal four-way split of only the incremental K delta: 20.81784475 - (6.221348 + (20.81784475 - 6.221348)/4) = 10.9473725625 ms/pass before fixup overhead."
+    },
+    "option_B_widened_store": {
+      "additional_store_bytes_per_pass": 6008832,
+      "additional_store_plus_one_read_bytes_per_pass": 12017664,
+      "basis": "Named projection output shape M=3072, N=978; store-only lower bound, excludes allocator, cache, and downstream traffic.",
+      "bf16_store_bytes_per_pass": 6008832,
+      "direction": "INCREASED_MEMORY_AND_TRAFFIC",
+      "float32_store_bytes_per_pass": 12017664,
+      "output_elements": 3004416,
+      "precision_ask": "NONE_ARGUMENT; PRICED_ONLY"
+    }
+  },
+  "price": {
+    "basis": "R192 completed 4 arms in 18.009 s; R197 used fresh-process capture. Estimate is not a measurement and build time is not included.",
+    "build_under_this_order": "NOT_RUN",
+    "card_under_this_order": "NONE",
+    "full_rotated_card": "8 runs x approximately 4.5 s plus 24 s process/capture allowance = approximately 60 s",
+    "gpu_run_under_this_order": "NOT_RUN",
+    "hard_stop_seconds": 120,
+    "score_screen": "2 runs x approximately 6 s = approximately 12 s",
+    "stop_on": [
+      "Byte-exact rule selected and the candidate is not bit-exact: stop before profiled legs.",
+      "Option A selected and words differ or the approved per-element delta gate fails.",
+      "Algorithm identity does not change or the intended K-split is not observed.",
+      "Token identity, payload-floor, analyzer, manifest, or digest gate fails.",
+      "Any run fails or the 120 s hard stop is reached; report spent time.",
+      "The operator has not selected an acceptance option; no build or card starts."
+    ]
+  },
+  "status": "NOT_MEASURED"
+}

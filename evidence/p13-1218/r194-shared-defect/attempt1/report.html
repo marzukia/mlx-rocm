@@ -1,0 +1,17 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R194 shared-defect read</title></head><body>
+<h1>R194 shared-defect read</h1>
+<p>STATUS=CPU_ONLY_FILE_ANALYSIS_COMPLETE. Verdict=INDEPENDENT_DEFECTS. Read (a)=NOT_FIRED; read (b)=FIRED. Decode is frozen. No build, card, GPU run, PR, merge, board relabel, anchor change, or vLLM operation was made.</p>
+
+<p>R181 changed 200064 of 200064 elements, maximum absolute delta 0.45299339294433594, mean absolute delta 0.04785978656097703. R192 changed 200063 of 200064 elements, maximum absolute delta 0.3186511993408203, mean absolute delta 0.049312233410046334.</p>
+
+<p>The literal arrays each contain one row. Per-row and 128-element vocabulary-block distributions are preserved in attempt1/analysis.json. R181 block-mean standard deviation is 0.010334676798095535; R192 is 0.002873615477293929.</p>
+
+<p>At 8 BF16 ULP, R181 has 200063 of 200064 elements inside the band and R192 has 200064 of 200064. At 8 float32 ULP, the counts are 27 and 23, respectively. Both rounding-scale records are retained.</p>
+
+<p>Cross-pair absolute-delta Pearson is -0.03774528236076894; signed sign agreement is 0.3331883797184901; the block-mean standard-deviation ratio is 3.596402121214789. The control array is shared=true.</p>
+
+<p>Word streams match in both pairs: R181=adc48af7fc0a03dc; R192=adc48af7fc0a03dc. Scores moved while words did not.</p>
+
+<p>Decision: read (b) fires. The pairs are independent defects for this analysis. K=8192 is primary and the attention kernel is a separate larger project. No speed sentence is made.</p>
+</body></html>

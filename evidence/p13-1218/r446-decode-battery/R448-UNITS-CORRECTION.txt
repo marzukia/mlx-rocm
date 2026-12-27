@@ -1,0 +1,31 @@
+R448 UNITS CORRECTION
+choice=FIX_VALUE
+scope=file-only; no card; no measurement rerun
+formula=decode_tok_s = 1000 * (len(generated_token_ids) - 1) / decode_wall_ms
+defect=the original per-repetition probe omitted the 1000 scale factor; the arm-level steady decode_tok_s values already used the correct scale.
+correction=corrected the copied per-repetition JSON records and the future probe formula; preserved r446_decode_probe.run.py as the exact run script with MD5 8f88ef9e0731a27df6fd327516ebc0fd.
+corrected_records=154
+corrected_standalone_records=77
+corrected_nested_records=77
+changed_json_files=84
+validation_records=154
+validation_errors=0
+example_face=phi4-mini
+example_rep=1
+example_generated_tokens=512
+example_decode_tokens=511
+example_decode_wall_ms=7048.664068104699
+example_old_decode_tok_s=0.0724960070536319
+example_corrected_decode_tok_s=72.4960070536319
+example_recomputed_decode_tok_s=72.4960070536319
+example_llama32_rep=2
+example_llama32_generated_tokens=475
+example_llama32_decode_tokens=474
+example_llama32_decode_wall_ms=4529.9617170821875
+example_llama32_old_decode_tok_s=0.10463664587110685
+example_llama32_corrected_decode_tok_s=104.63664587110685
+example_llama32_recomputed_decode_tok_s=104.63664587110685
+llama32_process_boundaries=0
+llama32_stall_tail_rep=2
+llama32_note=rep0 is cold and excluded from steady statistics; rep2 is the steady maximum. All 11 records have the same stream SHA and the driver keeps each arm in one Python process.
+raw_log_note=the copied run logs retain the original printed values; the corrected JSON values are the banked correction and are proved by the formula above.

@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>R190 attention work equivalence</title></head><body>
+<h1>R190 attention work equivalence</h1>
+<p>FILE_ONLY_WORK_EQUIVALENCE_ANALYSIS. Decode is frozen. Build and GPU run are not run. No card, PR, merge, board relabel, or vLLM change.</p>
+<p>The ordered 977-row shape has the same logical causal Q/K/V/O attention shape, 24 query heads, 8 KV heads, GQA factor 3, and head dimension 128 on both sides. Implementation work is not equivalent.</p>
+<p>Reference source uses 16 query rows by 4 head slots per output tile with stream-K and combine work. Ours uses 64 query rows by one head per workgroup with no split and global scratch/rescale work.</p>
+<p>The corrected trace geometry is 496 reference workgroups and 384 ours workgroups, with 128 threads in each workgroup. The earlier unbanked 1984 reference count used the wrong grid units.</p>
+<p>Outside-window census closes with no unclassified rows: reference tile 64 and combine 64; ours vector 288, logsumexp 9, and outside WMMA 63 in groups of 31 and 32.</p>
+<p>The 3.358x figure remains a duration ratio. A work-normalized ratio requires symmetric charging or exclusion of every listed adjacent launch.</p>
+<p>Raw inputs, source citations, analyzer output, predictions of no new measurement, and package digests are in this bank.</p>
+</body></html>

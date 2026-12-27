@@ -1,0 +1,255 @@
+{
+  "cap_nodes": 583,
+  "class_rows": {
+    "ADD": {
+      "floor_corrected_ms_per_step": 0.44075506000855125,
+      "floor_x_n_us": 1764.3495769511803,
+      "n_per_step": 64.0,
+      "serialized_ms_per_step": 2.2051046369597316
+    },
+    "ATTN": {
+      "floor_corrected_ms_per_step": 0.6641644831145235,
+      "floor_x_n_us": 882.1747884755902,
+      "n_per_step": 32.0,
+      "serialized_ms_per_step": 1.5463392715901136
+    },
+    "DEQUANT": {
+      "floor_corrected_ms_per_step": 0.008900728431823442,
+      "floor_x_n_us": 27.567962139862193,
+      "n_per_step": 1.0,
+      "serialized_ms_per_step": 0.036468690571685634
+    },
+    "GEMM": {
+      "floor_corrected_ms_per_step": 6.688651590739957,
+      "floor_x_n_us": 3528.6991539023606,
+      "n_per_step": 128.0,
+      "serialized_ms_per_step": 10.217350744642317
+    },
+    "KVGET": {
+      "floor_corrected_ms_per_step": 0.611255365714799,
+      "floor_x_n_us": 1788.2418108057277,
+      "n_per_step": 64.86666666666666,
+      "serialized_ms_per_step": 2.3994971765205264
+    },
+    "KVSET": {
+      "floor_corrected_ms_per_step": -1.6970391536713783,
+      "floor_x_n_us": 1764.3495769511803,
+      "n_per_step": 64.0,
+      "serialized_ms_per_step": 0.06731042327980201
+    },
+    "LMHEAD_C": {
+      "floor_corrected_ms_per_step": 0.007385846892975355,
+      "floor_x_n_us": 27.567962139862193,
+      "n_per_step": 1.0,
+      "serialized_ms_per_step": 0.03495380903283755
+    },
+    "LMHEAD_M": {
+      "floor_corrected_ms_per_step": 3.8737179721221153,
+      "floor_x_n_us": 27.567962139862193,
+      "n_per_step": 1.0,
+      "serialized_ms_per_step": 3.9012859342619777
+    },
+    "RMSNORM": {
+      "floor_corrected_ms_per_step": 0.7111434139796777,
+      "floor_x_n_us": 1791.9175390910425,
+      "n_per_step": 65.0,
+      "serialized_ms_per_step": 2.50306095307072
+    },
+    "ROPE": {
+      "floor_corrected_ms_per_step": 1.3457313649394966,
+      "floor_x_n_us": 1764.3495769511803,
+      "n_per_step": 64.0,
+      "serialized_ms_per_step": 3.110080941890677
+    },
+    "SWIGLU": {
+      "floor_corrected_ms_per_step": 0.35305530006879837,
+      "floor_x_n_us": 882.1747884755902,
+      "n_per_step": 32.0,
+      "serialized_ms_per_step": 1.2352300885443885
+    }
+  },
+  "coverage_denominator": "uninstrumented_wall_ms_per_step",
+  "coverage_floor_corrected": 0.9653735470056678,
+  "coverage_serialized": 2.0228661471276626,
+  "digest_regime": "tracked content scrub; pre_scrub_run_digest preserves the original instrument digest",
+  "dot_rows": [
+    [
+      129,
+      "Transpose"
+    ],
+    [
+      128,
+      "QuantizedMatmul"
+    ],
+    [
+      128,
+      "Reshape"
+    ],
+    [
+      65,
+      "RMSNorm"
+    ],
+    [
+      64,
+      "Add"
+    ],
+    [
+      64,
+      "Broadcast"
+    ],
+    [
+      64,
+      "RoPE"
+    ],
+    [
+      64,
+      "Slice"
+    ],
+    [
+      64,
+      "SliceUpdate"
+    ],
+    [
+      64,
+      "SliceUpdate Prod"
+    ],
+    [
+      64,
+      "Split"
+    ],
+    [
+      32,
+      "CompiledSigmoidBroadcastBroadcastMultiplyBroadcastBroadcastMultiply"
+    ],
+    [
+      32,
+      "ScaledDotProductAttention"
+    ],
+    [
+      3,
+      "Gather"
+    ],
+    [
+      3,
+      "Squeeze"
+    ],
+    [
+      1,
+      "AsType"
+    ],
+    [
+      1,
+      "Flatten"
+    ],
+    [
+      1,
+      "Matmul"
+    ],
+    [
+      1,
+      "Quantize"
+    ],
+    [
+      1,
+      "Unflatten"
+    ]
+  ],
+  "dot_steps": 5,
+  "face": "phi4-mini",
+  "floor_arithmetic": "(instrumented_wall_ms_per_step - uninstrumented_wall_ms_per_step) / ops_calls_per_step",
+  "floor_corrected_row_sum_ms_per_step": 13.00772197234134,
+  "floor_corrected_shares": {
+    "attention": 0.05105924654038223,
+    "matrix_word_output": 0.812007635566098,
+    "rest": 0.13693311789351975
+  },
+  "gate_failures": [],
+  "instrument_cost_ms_per_step": 14.248960698023437,
+  "instrument_provenance": {
+    "env_knobs": {
+      "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "<HOME>",
+      "LANG": "en_US.UTF-8",
+      "LOGNAME": "<OPERATOR>",
+      "MLX_GDN_FUSE_MODEL": "1",
+      "MLX_PURE_DEBUG": "1",
+      "MLX_ROCM_PREFILL_CACHE_RELEASE": "0",
+      "OLDPWD": "<HOME>",
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+      "PWD": "<HOME>",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/var/tmp/r446-main/python:/var/tmp/r446-python:<HOME>/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+      "PYTHONUNBUFFERED": "1",
+      "R449_DOT_STEPS": "5",
+      "R449_FACE": "phi4-mini",
+      "R449_OUT": "/var/tmp/r449-output/phi4-mini",
+      "R449_REP": "1",
+      "R449_REPO": "/var/tmp/r446-main",
+      "R449_STEPS": "30",
+      "R70_BINARY_SOURCE": "R449",
+      "R70_ENGINE_CHANGE": "NONE",
+      "R70_EXPECTED_SO_MD5": "7561f76800808802b65e8e639e4d7b42",
+      "R70_OUTPUT_GATE": "0",
+      "R70_REPO": "/var/tmp/r446-main",
+      "R70_REQUIRE_RESIDENCY": "1",
+      "ROCR_VISIBLE_DEVICES": "0",
+      "SHELL": "/usr/bin/zsh",
+      "SHLVL": "1",
+      "SSH_CLIENT": "<TAILNET> 37520 22",
+      "SSH_CONNECTION": "<TAILNET> 37520 <TAILNET> 22",
+      "TMPDIR": "/var/tmp",
+      "TRANSFORMERS_NO_ADVISORY_WARNINGS": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "USER": "<OPERATOR>",
+      "XDG_CACHE_HOME": "/var/tmp/cache",
+      "XDG_RUNTIME_DIR": "/run/user/1000",
+      "XDG_SESSION_CLASS": "user",
+      "XDG_SESSION_ID": "22946",
+      "XDG_SESSION_TYPE": "tty",
+      "_": "/usr/bin/timeout"
+    },
+    "library": {
+      "files": {
+        "generate.py": {
+          "md5": "4ad7ae0aa223e98f799cccc0f0149a0f",
+          "path": "/var/tmp/r446-python/mlx_lm/generate.py"
+        },
+        "resolved_model.py": {
+          "md5": "882fee55379591b462e5fbed58068d9b",
+          "path": "/var/tmp/r446-python/mlx_lm/models/phi3.py"
+        }
+      },
+      "missing": [],
+      "status": "PROVEN"
+    },
+    "missing_env_knobs": [],
+    "status": "PROVEN"
+  },
+  "instrumented_stream_sha256": "dec10da56294b833d4681009e43e15f22f878d238012b5d02b0ecca3a165026b",
+  "instrumented_wall_ms_per_step": 27.723249498133857,
+  "module_md5": "882fee55379591b462e5fbed58068d9b",
+  "op_coverage": 0.9963407661520869,
+  "op_sum_ms_per_step": 27.25668267036478,
+  "ops_calls": 15506,
+  "ops_launch_equiv": 17426,
+  "per_op_floor_us": 27.567962139862193,
+  "pre_scrub_run_digest": "bb5f4b5b64fc32dec6ed530ea698e5cdb30ce89bcccfed58a9dfb5317ef6c0de",
+  "rep": 1,
+  "run_digest": "cf23b2fc2deaf872d08ea4a901d8d0d9b390de327e4a6cacfa8f2a5f94460a42",
+  "serialized_shares": {
+    "attention": 0.05673248246278309,
+    "matrix_word_output": 0.5179880783605038,
+    "rest": 0.4252794391767132
+  },
+  "share_denominators": {
+    "floor_corrected": "floor_corrected_row_sum_ms_per_step",
+    "serialized": "op_sum_ms_per_step"
+  },
+  "steps_per_repetition": 30,
+  "streams_bit_identical": true,
+  "tool_md5": "c48a40544d670424da01c5332619b56f",
+  "uninstrumented_stream_sha256": "dec10da56294b833d4681009e43e15f22f878d238012b5d02b0ecca3a165026b",
+  "uninstrumented_wall_ms_per_step": 13.47428880011042,
+  "wheel_so_md5": "7561f76800808802b65e8e639e4d7b42"
+}

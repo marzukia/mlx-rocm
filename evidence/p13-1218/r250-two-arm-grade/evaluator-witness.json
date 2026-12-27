@@ -1,0 +1,108 @@
+{
+  "R248_corrected_round_A1": {
+    "answer_bad": false,
+    "comparison": {
+      "boolean_comparisons": {},
+      "digest_comparisons": {
+        "logits": true,
+        "stream_1": true,
+        "stream_8": true
+      },
+      "expected_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      },
+      "identity_checks": {},
+      "identity_status": "NOT_PRESENT",
+      "observed_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      }
+    },
+    "path": "evidence/p13-1218/r248-repetition-protocol/corrected-round-1/A1-control-window-A-phi4-mini/r248-full.json",
+    "status": "PASS"
+  },
+  "R249_attempt1_B2": {
+    "answer_bad": false,
+    "comparison": {
+      "boolean_comparisons": {
+        "logits": true,
+        "stream_1": true,
+        "stream_8": true,
+        "tokens_8": true
+      },
+      "digest_comparisons": {
+        "logits": true,
+        "stream_1": true,
+        "stream_8": true
+      },
+      "expected_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      },
+      "identity_checks": {
+        "logits": true,
+        "prompt_sha": true,
+        "prompt_tokens": true,
+        "stream_1": true,
+        "stream_8": true,
+        "tokens_8": true
+      },
+      "identity_status": "MATCH",
+      "observed_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      }
+    },
+    "path": "evidence/p13-1218/r249-graded-protocol/attempt1/B2-control-window-A-phi4-mini/r249-full.json",
+    "status": "PASS"
+  },
+  "R250_attempt1_C1": {
+    "answer_bad": false,
+    "comparison": {
+      "boolean_comparisons": {
+        "logits": true,
+        "stream_1": true,
+        "stream_8": true,
+        "tokens_8": true
+      },
+      "digest_comparisons": {
+        "logits": true,
+        "stream_1": true,
+        "stream_8": true
+      },
+      "expected_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      },
+      "identity_checks": {
+        "logits": true,
+        "prompt_sha": true,
+        "prompt_tokens": true,
+        "stream_1": true,
+        "stream_8": true,
+        "tokens_8": true
+      },
+      "identity_status": "MATCH",
+      "observed_digests": {
+        "logits": "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4",
+        "stream_1": "3cb65cad26f0a517",
+        "stream_8": "adc48af7fc0a03dc"
+      }
+    },
+    "path": "evidence/p13-1218/r250-two-arm-grade/attempt1/C1-control-window-A-phi4-mini/r250-full.json",
+    "status": "PASS"
+  },
+  "planted_bad_case": {
+    "answer_bad": true,
+    "expected": "FAIL",
+    "observed_stream_1": "planted-bad-digest",
+    "status": "FAIL"
+  },
+  "status": "PASS"
+}

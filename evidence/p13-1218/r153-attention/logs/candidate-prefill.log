@@ -1,0 +1,3903 @@
+W1221 03:06:33.405557 2255512 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000225 sec
+W1221 03:06:33.405714 2255512 simple_timer.cpp:55] [rocprofv3] '<HOME>/r153-attempt1/venv/bin/python <HOME>/r153-scripts/r153_probe.py phi4-mini <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/r153-attention/raw/candidate-prefill unprofiled' ::     0.000000 sec
+W1221 03:06:33.539908 2255512 tool.cpp:3082] HSA version 1.21.0 initialized (instance=0)
+W1221 03:06:33.609521 2255548 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000239 sec
+W1221 03:06:33.609664 2255548 simple_timer.cpp:55] [rocprofv3] 'nm -C <HOME>/r153-attempt1/venv/lib/python3.14/site-packages/mlx/lib/libmlx.so' ::     0.000000 sec
+W1221 03:06:34.070360 2255548 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000360 sec
+W1221 03:06:34.070387 2255548 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000425 sec
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+R70-PACKED-BYTES {"packed_container_file_bytes": 4076012395, "packed_model_file_bytes": 4075960320}
+W1221 03:06:36.304171 2255585 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000207 sec
+W1221 03:06:36.304285 2255585 simple_timer.cpp:55] [rocprofv3] 'git -C <HOME>/r144-window rev-parse HEAD' ::     0.000000 sec
+W1221 03:06:36.304830 2255585 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000288 sec
+W1221 03:06:36.304839 2255585 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000332 sec
+R70-ENV {"arm": "unprofiled", "binary_source": "R153_candidate-prefill", "cache_env_absent": true, "card_total_bytes": 17095983104, "cold_excluded": 1, "default_pin": true, "device": "Device(gpu, 0)", "face": "phi4-mini", "job_form": "identity_run_gen_tokens_1", "model_src": "<HOME>/models/Phi-4-mini-instruct-q8full", "packed_model_file_bytes": 4075960320, "prompt_sha256": "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da", "prompt_tokens": 978, "repo_head": "226039ca11b4d5e206bfad8ba7f80c86e0a93f57", "reps": 4, "resolved_model": "<HOME>/models/Phi-4-mini-instruct-q8full", "wheel_so_md5": "d1e936ff4f1df78e38c46354023ea8e1"}
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[rescale-batch] retile=0 D=128 tile_floats=320 kv_sh_bytes=16384 requested_batch=4 kv_only_max_batch=6 chosen_batch=4 staging_bytes=10240 rounds=2 q_region_bytes=16384 smem_bytes=32768
+[wmma-layout] dynamic_smem=32768 local_shared_bytes=32768 per_workgroup_scratch_bytes=16384 global_scratch_bytes=6291456 state_lds_bytes=0 retile_flag=MLX_ROCM_RETILE_ATTENTION retile_value=0
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "phi4-mini", "full_wall_ms": 989.5942178554833, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6534520840, "packed_model_file_bytes": 4075960320, "prefill_wall_ms": 989.5942178554833, "rep": 0, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "3cb65cad26f0a517", "wall_ms": 989.5942178554833}
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "phi4-mini", "full_wall_ms": 541.9626701623201, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6621229912, "packed_model_file_bytes": 4075960320, "prefill_wall_ms": 541.9626701623201, "rep": 1, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "3cb65cad26f0a517", "wall_ms": 541.9626701623201}
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "phi4-mini", "full_wall_ms": 534.5067251473665, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6704137352, "packed_model_file_bytes": 4075960320, "prefill_wall_ms": 534.5067251473665, "rep": 2, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "3cb65cad26f0a517", "wall_ms": 534.5067251473665}
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+R70-REP {"arm": "unprofiled", "cache_peak": 0, "card_total_bytes": 17095983104, "decode_tok_s": null, "decode_wall_ms": 0.0, "effective_cap": 0, "error": null, "evictions": 0, "face": "phi4-mini", "full_wall_ms": 534.5862449612468, "hits": 0, "inserts": 0, "non_cache_active_bytes": 6697827448, "packed_model_file_bytes": 4075960320, "prefill_wall_ms": 534.5862449612468, "rep": 3, "residency_headroom_bytes": 0, "residency_headroom_target": 0, "resident_bytes": 0, "resident_entries": 0, "scratch_bytes_peak": 0, "scratch_pool_bytes": 0, "scratch_uses": 0, "stream_sha": "3cb65cad26f0a517", "wall_ms": 534.5862449612468}
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=977 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=977 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=977 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=977 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=977 N=5120 K=3072 bits=8
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] QMV M=1 N=5120 K=3072
+[qmm-path] QMV M=1 N=3072 K=3072
+[qmm-path] QMV M=1 N=16384 K=3072
+[qmm-path] QMV M=1 N=3072 K=8192
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=5120 K=3072 bits=8
+[qmm-path] WMMA M=978 N=5120 K=3072 bits=8
+[wmma-layout] blocks_per_CU=2 source=hipOccupancyMaxActiveBlocksPerMultiprocessor dynamic_smem=32768 registers=232 shared_size_bytes=0
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=3072 bits=8
+[qmm-path] WMMA M=978 N=3072 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=16384 K=3072 bits=8
+[qmm-path] WMMA M=978 N=16384 K=3072 bits=8
+[qmm-path] FUSED_UNPACK M=978 N=3072 K=8192 bits=8
+[qmm-path] WMMA M=978 N=3072 K=8192 bits=8
+R70-OUTPUT {"count": 8, "generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "identity_1token": {"generated_token_ids": [976], "stream_sha": "3cb65cad26f0a517"}, "identity_8token": {"generated_token_ids": [976, 88835, 540, 52186, 382, 261, 9800, 3675], "last_logits_shape": [1, 200064], "logits_sha256": "a4610e96484f84e87df6496c490e4719617e9577949d53b6532dc0a827bdb6ee", "stream_sha": "adc48af7fc0a03dc"}, "last_logits_shape": [1, 200064], "logits_sha256": "a4610e96484f84e87df6496c490e4719617e9577949d53b6532dc0a827bdb6ee", "stream_sha": "adc48af7fc0a03dc"}
+W1221 03:06:40.071714 2255590 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000187 sec
+W1221 03:06:40.071822 2255590 simple_timer.cpp:55] [rocprofv3] 'git -C <HOME>/r144-window rev-parse HEAD' ::     0.000000 sec
+W1221 03:06:40.072361 2255590 simple_timer.cpp:55] [rocprofv3] output generation ::     0.000295 sec
+W1221 03:06:40.072373 2255590 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.000329 sec
+R70-ARM-DONE face=phi4-mini arm=unprofiled rc=0 valid=True stream_bank_match=True
+W1221 03:06:40.131678 2255512 simple_timer.cpp:55] [rocprofv3] '<HOME>/r153-attempt1/venv/bin/python <HOME>/r153-scripts/r153_probe.py phi4-mini <HOME>/models/Phi-4-mini-instruct-q8full <HOME>/r153-attention/raw/candidate-prefill unprofiled' ::     6.725963 sec
+E1221 03:06:40.163903 2255512 output_stream.cpp:111] Opened result file: <HOME>/r153-attention/traces/candidate-prefill/<HOST>/2255512_kernel_trace.csv
+E1221 03:06:40.179358 2255512 output_stream.cpp:111] Opened result file: <HOME>/r153-attention/traces/candidate-prefill/<HOST>/2255512_agent_info.csv
+W1221 03:06:40.180077 2255512 simple_timer.cpp:55] [rocprofv3] output generation ::     0.021130 sec
+W1221 03:06:40.184808 2255512 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.025887 sec
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=10399851808

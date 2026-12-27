@@ -1,0 +1,864 @@
+{
+  "battery": "R72_G3",
+  "candidate_allocation_failures": 0,
+  "errors": [],
+  "face_verdicts": {
+    "llama31-8b": "PACKED_READ_CLASS_DELETE",
+    "mistral-7b": "PACKED_READ_CLASS_DELETE"
+  },
+  "faces": {
+    "llama31-8b": {
+      "arms": {
+        "board": {
+          "failed_processes": 1,
+          "failed_processes_over_processes": "1/4",
+          "failed_reps": 1,
+          "failed_reps_over_total_reps": "1/31",
+          "nonzero_rc_processes": 1,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": null,
+              "one_stream": "one",
+              "process": 2,
+              "rc": 2,
+              "stream": null
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 1,
+              "complete": false,
+              "errors": [
+                "RuntimeError: malloc_async unable to allocate"
+              ],
+              "failed_reps": 1,
+              "identity_error": "RuntimeError: malloc_async unable to allocate",
+              "logits": null,
+              "one_stream": "one",
+              "process": 2,
+              "rc": 2,
+              "stream": null,
+              "tokens": null,
+              "valid": false
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 31
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 3,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [
+        2
+      ],
+      "no_candidate_baseline": [],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "mistral-7b": {
+      "arms": {
+        "board": {
+          "failed_processes": 1,
+          "failed_processes_over_processes": "1/4",
+          "failed_reps": 1,
+          "failed_reps_over_total_reps": "1/31",
+          "nonzero_rc_processes": 1,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": null,
+              "one_stream": "one",
+              "process": 2,
+              "rc": 2,
+              "stream": null
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": true,
+              "attempted_reps": 1,
+              "complete": false,
+              "errors": [
+                "RuntimeError: malloc_async unable to allocate"
+              ],
+              "failed_reps": 1,
+              "identity_error": "RuntimeError: malloc_async unable to allocate",
+              "logits": null,
+              "one_stream": "one",
+              "process": 2,
+              "rc": 2,
+              "stream": null,
+              "tokens": null,
+              "valid": false
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 31
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 3,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [
+        2
+      ],
+      "no_candidate_baseline": [],
+      "verdict": "PACKED_READ_CLASS_DELETE"
+    },
+    "phi4-mini": {
+      "arms": {
+        "board": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        },
+        "candidate": {
+          "failed_processes": 0,
+          "failed_processes_over_processes": "0/4",
+          "failed_reps": 0,
+          "failed_reps_over_total_reps": "0/40",
+          "nonzero_rc_processes": 0,
+          "output_digests": [
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream"
+            },
+            {
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream"
+            }
+          ],
+          "planned_reps": 40,
+          "process_count": 4,
+          "processes": [
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 1,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 2,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 3,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            },
+            {
+              "allocation_failure": false,
+              "attempted_reps": 10,
+              "complete": true,
+              "errors": [],
+              "failed_reps": 0,
+              "identity_error": null,
+              "logits": "logits",
+              "one_stream": "one",
+              "process": 4,
+              "rc": 0,
+              "stream": "stream",
+              "tokens": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "valid": true
+            }
+          ],
+          "total_reps": 40
+        }
+      },
+      "complete_identity_pairs": 4,
+      "identity_load_errors": [],
+      "identity_mismatches": [],
+      "no_board_baseline": [],
+      "no_candidate_baseline": [],
+      "verdict": "CONTROL"
+    }
+  },
+  "processes_per_arm": 4,
+  "reps_per_process": 10,
+  "speed_sentence": "NONE",
+  "status": "PACKED_READ_CLASS_DELETE",
+  "wall_scored": false
+}

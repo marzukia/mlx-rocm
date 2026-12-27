@@ -1,0 +1,5 @@
+# lpx18a1 manifest (md5; the manifest itself is excluded from verification)
+# SCRUB-POST (labelled drift): the tracked .log copy is path-scrubbed (the operator home prefix -> <HOME>); the raw with paths stays on the box at /tmp/p132b/lpx18a1. All 10 pairs survived (no rep died - the pure model call + del logits fits; the 17A REF crashes were the identity_run warmup class with the cache states accumulating).
+# PAIRED RESULT (the pure model-call prefill wall, one process, the model loaded once, the first-in-pair alternating): pair 0 = the cold-start class (REF 814.8 ms - the first touch: the dcache build + the f32 table dequant; its delta -694.6 ms is a cold-start artifact, not a steady-state pair). Pairs 1-9 (steady state): per-pair deltas (FIX - REF, ms) = [-87.4, -87.2, -87.6, -88.7, -88.0, -85.8, -88.8, -88.1, -87.8]; mean = -87.71 ms, median = -87.8 ms, sem = 0.30 ms; surviving pairs 10/10; all stream shas match (3cb65cad26f0a517, the first-token class). REF walls pairs 1-9 mean ~204.7 ms, FIX mean ~116.8 ms.
+dd77bf992cbe9d84c1799d356881fea5  lpx18a_phi4-mini.log
+7105b5af0965b330c2e98335a120064d  session.log

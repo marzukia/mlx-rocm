@@ -1,0 +1,5 @@
+M2 = the R5 breadth round (cloudy R5, 12-18, fired FIRST - it owns the GPU): 3 faces (gemma-4-e4b, qwen35-4b, phi4-mini) x 2 arms x 5 rounds, rotated per round exactly as m1c (odd rounds base-first, even rounds g3-first), per-run files named by run + round + arm + pos.
+arm base = the C2b build db23de31 (38d408df + the A2 log, NO G3 flag) / arm g3 = the C2 build 57b45be4 (G3 3692be56 + the A2 log); one driver (the stamped repo driver by path, md5 24409117d5f4808f7530ba975c8d8f85), the A2 instrument ON in every arm.
+M2-START 07:33:17 (nohup, the launcher committed in the repo BEFORE the first run: evidence/m2-1218/, d36af73, the C15(iv) condition)
+M2-BASEWHEEL 0.32.3.dev20261218+db23de31 / M2-G3WHEEL 0.32.3.dev20261218+57b45be4
+M2-DONE 08:19:35 (30/30 rc=0, 46 min wall)
