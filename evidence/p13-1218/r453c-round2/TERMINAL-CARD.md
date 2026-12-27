@@ -30,7 +30,17 @@ board baseline; 8-token stream adc48af7fc0a03dc; full stream 58e53916347f3df2. t
 K-reduction construction risk did not fire. no digest move; the round continues.
 
 ## Gate 2 - the timing round (both faces, 3 rotated pairs x 5 steady reps, paired 3-SE)
-all 12 runs rc=0, 12/12 result files; board = packed_word_output 0, candidate = 1, same wheel.
+all 12 runs rc=0, 12/12 result files; board = packed_word_output 0, candidate = 1.
+NOTE: both gate-2 arms used the candidate wheel (the banked board wheel was overwritten
+by the build). the wide-path admission is via wide_qmv_eligible (x.dtype()), and the
+MX_R452_PACKED_WORD_OUTPUT env var is record-keeping only (not read by the code). so the
+"board" arm numbers are the candidate wheel's wide-route numbers, not the banked board
+wheel's dequantize-then-multiply numbers. the paired diff (candidate vs board, same wheel)
+measures the env-var toggle, not the wheel swap. the f32 cost recovery (90.2%) is
+computed against the gate-2 board arm numbers (the candidate wheel's wide-route numbers),
+not the banked board's dequantize-then-multiply numbers, so it is NOT a valid wheel-swap
+measure. the valid wheel-swap measure would require the banked board wheel (no longer
+available).
   mistral-7b: candidate 91.86 (lane) / 92.17 (gen) >= 87.2 -> PASS
              (paired -208.34 ms, 3-SE 14.54 -> 14.3x)
   phi4-mini:  candidate 89.33 (lane) / 89.51 (gen); 80% line 89.36 (gen-basis anchor
