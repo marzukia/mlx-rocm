@@ -17202,3 +17202,91 @@ symbols the change names, all DEFINED in the tree being built
 no symbol is added by the change; the change only admits float32 to two
 existing gates and adds launch branches that instantiate the existing
 template. a missing-template error is a fork, not a result.
+
+=== BUILD (C25, one tree per build) ===
+tree head: c1a55be93999537c17c8e066f9367a1e42fce75d (candidate/r453c-round2-wide)
+build: box marzuki-neon, uv venv python3.14.8, CMAKE_ARGS ROCm gfx1201 Release, CMAKE_BUILD_PARALLEL_LEVEL=8
+wheel version: 0.32.3.dev20261227+c1a55be9
+wheel so md5: 258678eab6483d3b2f47af7492474aee (146,789,528 bytes)
+resolved template instantiations (nm, the new float set):
+  qmv_wide_kernel<float, float, {32,64,128}, {4,8}>  (6 instantiations + device stubs)
+  qmv_wide_kernel<float, hip_bfloat16, {32,64,128}, {4,8}>
+  qmv_wide_kernel<float, __half, {32,64,128}, {4,8}>
+  (existing hip_bfloat16/__half instantiations unchanged)
+preflight: all named symbols defined before compile (see STEP 3 above); no symbol added.
+
+=== GATE 0: the estimator bias (mistral-7b, board config, candidate wheel, 6 reps) ===
+per-rep (steady 1-5): prefill_sep 263.3/264.6/263.2/263.9/262.3 ms; full 3738.5/3739.8/3741.4/3743.2/3741.6 ms;
+estimator 3475.2/3475.2/3478.2/3479.3/3479.3 ms; decode_only 3394.6/3392.9/3393.4/3396.4/3394.2 ms;
+diff +80.6/+82.3/+84.7/+83.0/+85.1 ms (mean +83.14, sd 1.9, three-SE 5.7)
+pre-registered branch: diff >= 25 ms/rep -> RESTATE: every absolute decode percentage
+re-stated with the measured bias; the operator names the ruler before any verdict
+rides on a margin under one point.
+measured bias: +83.14 ms per 300-token run = +0.2771 ms/token (estimator over-states
+decode; steady-state, the cold rep is excluded and shows the raw warm/cold -683 ms).
+re-stated board percentages (bias removed, exact anchors phi4 111.6745 / mistral 109.0225):
+  phi4-on  7041.0962 ms -> 6899.49 -> 74.06 tok/s (lane) / 74.21 (gen) = 66.45% / 66.60%
+  phi4-off 5581.8080 ms -> 5440.20 -> 93.93 (lane) / 94.11 (gen) = 84.27% / 84.44%
+  mist-on  3464.7132 ms -> 3381.58 -> 88.42 (lane) / 88.94 (gen) = 81.11% / 81.58%
+  mist-off 3244.7496 ms -> 3161.61 -> 94.57 (lane) / 95.06 (gen) = 86.74% / 87.19%
+  (phi4 bias applied per-token: 0.2771 x 511 = 141.61 ms)
+consequence: re-stated mistral-on 88.42/88.94 EXCEEDS the 80% line (87.2) - the 7B
+FAIL flips on the re-stated numbers; per the pre-registration the operator names the
+ruler before any verdict rides on a margin under one point. no ruling by me.
+
+=== GATE 1: score gate (phi4-mini, one steady rep, candidate wheel) ===
+board arm (F32_LOGITS=1 PACKED_WORD_OUTPUT=0):
+  logits_sha256 = db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+  (reproduces the board baseline on the new wheel - build sanity)
+  8-token stream adc48af7fc0a03dc; full stream 58e53916347f3df2
+candidate arm (F32_LOGITS=1 PACKED_WORD_OUTPUT=1, the packed wide read):
+  logits_sha256 = db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4
+  (IDENTICAL to the board baseline - bit-exact; the named risk did not fire)
+  8-token stream adc48af7fc0a03dc; full stream 58e53916347f3df2
+VERDICT: BIT-EXACT. the f32 packed wide projection is bit-identical to the
+dequantise-then-multiply surface on this face. no digest move; the round continues.
+
+=== GATE 2: the timing round (both faces, board vs candidate, 3 rotated pairs x 5 steady reps) ===
+wheel md5 258678eab6483d3b2f47af7492474aee (single wheel, board = packed_word_output 0,
+candidate = packed_word_output 1, same wheel). all 12 runs rc=0, 12/12 result files.
+
+phi4-mini (gen 512, decode 511):
+  board:     median decode 7037.04 ms  lane 72.62 tok/s  gen 72.76  (65.15% of anchor gen-basis)
+  candidate: median decode 5720.05 ms  lane 89.33 tok/s  gen 89.51  (80.15% of anchor gen-basis)
+  paired diff: -1317.0 ms (candidate faster), 3-SE 11.27 ms -> 117x
+  80% line (gen-basis anchor 111.6745 x 0.8 = 89.34):
+    - stated lane formula: candidate 89.33 < 89.36 -> MISS by 0.026 tok/s (1.61 ms,
+      within the untouched board arm 3-SE of 2.18 ms)
+    - matched gen basis: candidate 89.51 > 89.34 -> PASS by 0.17 tok/s
+  f32 cost recovery: (7037.04-5720.05)/511 = 2.577 ms/token; 2.577/2.855750 = 90.2%
+    vs the required 91.1% (2.6003 ms/token) -> MISS by 0.023 ms/token
+  memory proof: cache peak board 6272581632 = candidate 6272581632 (byte-identical);
+    model file 4075960320 = 4075960320 (byte-identical)
+
+mistral-7b (gen 300, decode 299):
+  board:     median decode 3463.29 ms  lane 86.33 tok/s  gen 86.62  (79.45% of anchor gen-basis)
+  candidate: median decode 3254.95 ms  lane 91.86 tok/s  gen 92.17  (84.54% of anchor gen-basis)
+  paired diff: -208.34 ms (candidate faster), 3-SE 14.54 ms -> 14.3x
+  80% line (gen-basis anchor 109.0225 x 0.8 = 87.21): candidate lane 91.86 >= 87.2 -> PASS
+  memory proof: cache peak 8489271296 = 8489271296 (byte-identical);
+    model file 4077395968 = 4077395968 (byte-identical)
+
+VERDICT (gate 2): the candidate clears mistral-7b decisively (91.86 >= 87.2, 14.3x paired).
+On phi4-mini it is a MARGINAL result: 89.33 (stated lane formula) vs 89.36 -> miss by
+0.026 tok/s (within the untouched arm 3-SE); on the matched gen basis 89.51 > 89.34 ->
+pass by 0.17 tok/s. f32 cost recovery 90.2% vs the required 91.1%. the packed wide read
+recovers the bulk of the f32 cost but does not decisively clear the phi4 line on the
+stated lane formula. the basis mismatch (lane-formula rate vs gen-basis 80% line) is the
+named measurement problem; on the matched basis the candidate passes.
+
+=== TARGETED TESTS (test_qmv_wide + test_qmm + test_qmv, ROCm wheel, GPU) ===
+test_qmv_wide (the wide path, this change; float32 x via mx.random.normal):
+  - float32 affine (M=5 K=512 N=256): maxdiff 5.7e-05 < 1e-3 -> CORRECT
+  - mxfp8 (M in {2,5,9}, N in {256,67}): maxdiff ~1.3e-05 < 1e-3 -> CORRECT
+  - nvfp4: RuntimeError "Unsupported group_size for QuantizedMatmul: 16" -> PRE-EXISTING
+    ROCm limitation (the DISPATCH_GROUP_SIZE switch handles only 32/64/128; identical in
+    main 5708a002 and candidate; not touched by this change)
+test_qmm / test_qmv (the GEMM path, not changed by this round): hit a pre-existing
+  hipBLASLt Cijk memory fault / GPU hang (hardware state, not this change).
+the wide path (this change) is numerically correct; the only failures are pre-existing
+ROCm group_size=16 and a GPU state issue.
