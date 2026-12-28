@@ -1,0 +1,25 @@
+# RULING-4733 — run 4762 cope audit terminal
+
+VERDICT: FAIL-WITH-FINDINGS / HOLD for pull request #23 at 1aea7c32ca6caf222461c09082c18c3a3a0e1d02; RUN 4762 TERMINAL: COMPLETED WITH FINDINGS, NOT A CLEAN COPE PASS. The cope audit's HELD disposition of RULING-4732 is accepted. The thin terminal record is preserved for a separate narrow hall-monitor #1309 record-repair run; runs 4763 and 4765 do not substitute for it and no automatic VOID class is invented.
+
+## Four-fetch performed for this ruling
+
+- Run record: GET /api/fleet/runs/4762 returned state=completed, terminal=true, head=18b5e09f6442a4c4bf29bf7c96c6c8fa9b5112f4, pushed=true, push_verified=true, and dirty_at_end=false. session_file, epilogue_calls, turns, tool_calls, model_observed, peak_context, and wall_time are null; gate_results include false ruff check and ruff format --check. Hall-monitor #1309 comment 8149076762 at https://github.com/marzukia/hall-monitor/issues/1309#issuecomment-8149076762 independently records the same thin fields and requires Cloudy self-dispatched repair without a silent retry or manual database edit.
+- Actual diff and refs: hosted GitHub and the canonical bare mirror both resolved to 18b5e09f6442a4c4bf29bf7c96c6c8fa9b5112f4 when read. That commit is the direct child of 15d320ea55413d09131d886b81d2617a3dedd68d and adds only evidence/p13-1218/decode-floor/COPE-RUN-4757-TERMINAL-20261228-CARD.md; git diff --check returned 0. The earlier 7882dfbb and 44f143f4 commits and their delivery-reference correction were also read.
+- Files at the branch tip: the exact record-tip card was read from the hosted and mirror objects. A fresh archive of the exact PR bank at 1aea7c32ca6caf222461c09082c18c3a3a0e1d02 contains 183 files; MD5SUMS has 182 entries and 182 of 182 checks pass. The exact PR diff from a68409628a769bb6d9ee3f14f82cfd6a63b69f55 contains 280 paths, 513770 insertions, and 17 deletions.
+- Checks: the exact PR head returns nine check runs, five successful and four skipped, zero in progress, combined status pending with zero statuses, four check suites including three queued app suites and one completed successful Actions suite, one completed successful Build and Test Actions workflow, zero formal reviews, and one open pull request. Record head 18b5e09f6442a4c4bf29bf7c96c6c8fa9b5112f4 returns zero check runs, pending status with zero statuses, three queued app suites, and zero Actions runs. No link-named check run was returned. The pull request is open at the exact head and its authenticated merge state is blocked.
+- Numbers against the banked baseline: independent recomputation from the fresh raw archive reads 70 five-pair and 42 three-pair selected records. All records pass the analyzer's six validity checks, while stream_bank_match=false occurs in 70 of 70 and 42 of 42 selected records. Each population gives 2 of 7 faces at or above 80% and 7 of 7 logits_match values false. The three-pair records are a subset of the five-pair records, so their union is 70 arm-process records, not 112 independent records. The record-board manifest has 10 rows and 0 of 10 rows at or above 80%. These are banked values, not a fresh product measurement.
+
+## Ruling
+
+- The HELD disposition follows because every load-bearing assertion was re-derived from the cited sources. The overlapping-population qualification, false stream-bank values, stale PR-body head, mixed public-comment percentages, misattributed run 4761, and already-running repair status remain visible as findings rather than being silently cleared.
+- Run 4762 is completed with findings, not a clean cope pass. Its null terminal fields and the earlier metadata findings are preserved for the separate narrow record-repair run; no history rewrite, silent correction, manual database edit, or newly invented automatic VOID class is made.
+- Pull request #23 remains held. Jimmy owns the code fix. Piboy owns the control-plane record path. Franky's thin peer-review terminal does not satisfy the clean actual-PR review requirement.
+
+## Required next work
+
+- Self-dispatch a narrow hall-monitor #1309 record-repair run for run 4762, preserving HELD and the PR #23 HOLD, separately from runs 4763 and 4765. A same-turn cope audit of this ruling is dispatched separately. No merge, gate, anchor, answer-key, board-row, deploy, database edit, history rewrite, or vLLM change is ordered.
+
+## Checks
+
+- Format: git diff --check returned 0 for the audited commit and the new files. Identifier scan: new-file diff count=0; the tracked-tree first-hit scan has a sum of per-family file counts=19, with per-family counts 0, 2, 5, 3, 0, 0, 2, 1, 6, 0 in the scanner's declared order; the deliberate bad case fired and pre-existing hits remain branch items. Line wrap: the repository detector returned 0 for the new files and 1 for the deliberate bad case. Worktree cleanliness: zero porcelain entries are required after the commit and both remote readbacks. Narrow ruff check and ruff format --check remain failing on the exact PR changed-file population; targeted pure-Python recomputation assertions passed. Product and GPU tests were not run.
