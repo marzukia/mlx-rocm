@@ -2,7 +2,9 @@
 
 ## THE QUESTION
 
-Is RULING-4731 at 8aca060dbd639b3c6b3fefad68e20ee93757193e supported by the sources it cites?
+Is RULING-4731 supported by the sources it cites?
+
+Audit target: the RULING-4731 ruling file committed at 8aca060dbd639b3c6b3fefad68e20ee93757193e. The audit base is the live candidate/r242-repeat-control tip resolved by the first command.
 
 ## ASSERTIONS
 
