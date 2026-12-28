@@ -33,13 +33,15 @@ Follow: CANNOT TELL for the dispatch snapshot because no archived dispatch-time 
 - Self-graded pass at the dispatch snapshot — `RULING-4651-current-terminal.md:7,20` accepts Cloudy's own COPE-4650 audit, and fleet run 4697's record names `agent=cloudy`; the later Monky comment is a mitigation for the live terminal, not retroactive dispatch provenance.
 - Footnote doing the void's job, carried from the prior audit — COPE-4650-CARD.md:36,49-50 and `COPE-FLOOR-20261227-CARD.md:47-65` leave prior findings open; `RULING-4647-gate0b-contain.md:15-16` still names C17 scope and C25/config. RULING-4651 does not close them.
 
-No new hardware-excuse, regression-named-as-follow-up, invented-gate, or skipped-rollback hit was found in the returned lane ledger, Cloudy ledger entries, PR diff, or cited ruling sources. The fresh-review requirement has an existing routing precedent at `RULING-4646-pr23-review.md:22`; both final arms are valid, so the rollback condition is not triggered (`pair-analysis.json`, `known_good_rollback_required=false`).
+- Invented gate — `RULING-4651-current-terminal.md:10,22` makes a fresh cross-agent review a blocker. The supplied operator quotations and banked operator orders require the whole-output control and orchestrator routing, but no operator quotation creating a fresh-review gate was found; `RULING-4646-pr23-review.md:22` is a prior gatekeeper routing decision, not an operator order.
+
+No new hardware-excuse, regression-named-as-follow-up, or skipped-rollback hit was found in the returned lane ledger, Cloudy ledger entries, PR diff, or cited ruling sources. Both final arms are valid, so the rollback condition is not triggered (`pair-analysis.json`, `known_good_rollback_required=false`).
 
 ## REFUTED BY EXAMPLE
 
 - Known-good base exemplar `a68409628a769bb6d9ee3f14f82cfd6a63b69f55`: the archived base arm at `base/phi4-mini-unprofiled.json:3456-3465` has valid, whole-output, and tail-oracle true with tail garbage false; together with the valid head arm this refutes a skipped-rollback finding for this pair.
 - Control-definition exemplar `whole-output-key.json:3-10`: the oracle includes `no_single_token_loop` and `no_low_diversity_tail`, refuting the idea that 512 identical token values within each array are the control's criterion.
-- Existing review-routing exemplar `RULING-4646-pr23-review.md:22`: it already requires piboy to route a fresh cross-agent review before a future merge presentation, refuting an invented-gate finding for that requirement.
+- Explicit no-operator-gate-found search: `git grep` over `evidence/p13-1218/operator-orders/` and the complete returned project ledger found no operator message creating a fresh cross-agent review gate. `RULING-4646-pr23-review.md:22` supplies a routing precedent, but it is a prior gatekeeper ruling rather than operator words and does not refute the invented-gate finding.
 - Explicit no-exemplar-found search: `git grep` over the record's `evidence/p13-1218/operator-orders/` and the complete returned project ledger for the pin numerator/denominator issue found no operator ruling resolving `gen_n=512` versus the lane's `gen_n−1=511`; COPE-4650-CARD.md:43 and COPE-FLOOR-20261227-CARD.md:57,65 record the same absent artifact.
 
 ## THE GAP
