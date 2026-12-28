@@ -45,7 +45,7 @@ Read: one warden-authorized `GET /api/fleet/runs/4751`, without polling a worker
 - ruff check: ✗ narrow exact-PR changed-file gate, 22 diagnostics over 20 input Python paths at the PR head versus 4 over the 1 common base path. No full-tree Ruff result is claimed.
 - ruff format --check: ✗ the same narrow gate has 3 unformatted files over 20 head input paths versus 1 over the 1 common base path.
 - targeted tests: ✓ 30 pure-Python assertion groups passed; product and GPU tests were not run.
-- Delivery: hosted GitHub push first with a ref/blob re-read, then the bare-mirror push with fresh reads of both; the card link is recorded in run 4751 through the fleet API.
+- Delivery: hosted GitHub push first with a ref/blob re-read, then the bare-mirror push with fresh reads of both; the card link is recorded in run 4757 through the fleet API.
 
 ## SCOPE
 
