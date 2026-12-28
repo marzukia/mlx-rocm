@@ -18,7 +18,7 @@ VERDICT: FAIL-WITH-FINDINGS / HOLD for pull request #23 at 1aea7c32ca6caf222461c
 
 ## Required next work
 
-- Self-dispatch a narrow hall-monitor #1309 record-repair run for run 4762, preserving HELD and the PR #23 HOLD, separately from runs 4763 and 4765. A same-turn cope audit of this ruling is dispatched separately. No merge, gate, anchor, answer-key, board-row, deploy, database edit, history rewrite, or vLLM change is ordered.
+- Self-dispatch a narrow hall-monitor #1309 record-repair run for run 4762, preserving HELD and the PR #23 HOLD, separately from runs 4763 and 4765. The same-turn cope audit was run 4770; it returned HELD, but its terminal is VOID WITH RERUN and RULING-4742 banks that terminal. A fresh continuation audit is required before clearance. No merge, gate, anchor, answer-key, board-row, deploy, database edit, history rewrite, or vLLM change is ordered.
 
 ## Checks
 

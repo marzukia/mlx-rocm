@@ -12,6 +12,7 @@ VERDICT: FAILED PREPARE / NO EXECUTION; RULING-4733 remains banked; pull request
 
 - Run 4768 is FAILED PREPARE / NO EXECUTION, not a clean cope pass and not a judgement on RULING-4733. RULING-4733 at e51e5e24fc1eafcb7177287772e64641d75b129d remains banked on hosted GitHub and the bare mirror; pull request #23 remains held.
 - Piboy owns the mirror repair. A continuation must be self-dispatched after the lock clears under hall-monitor #1309, preserving the requested chain and making no manual database edit. No silent retry, merge, deploy, history rewrite, or vLLM change is ordered.
+- The continuation audit was run 4770; it returned HELD, but its terminal is VOID WITH RERUN and RULING-4742 banks that terminal. A fresh continuation audit is required after the mirror repair.
 
 ## Checks
 

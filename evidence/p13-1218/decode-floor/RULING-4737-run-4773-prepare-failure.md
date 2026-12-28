@@ -12,7 +12,7 @@ VERDICT: FAILED PREPARE / NO EXECUTION. The independent audit for RULING-4736 di
 
 - Run 4773 is FAILED PREPARE / NO EXECUTION, not a clean cope pass and not a judgement on RULING-4736. RULING-4736 remains banked at ba8789af6 on hosted GitHub and the bare mirror; pull request #23 remains held.
 - Piboy owns the mirror repair. A continuation must be self-dispatched after object integrity and the mirror lock clear under hall-monitor #1309/#1317, preserving the requested chain and making no manual database edit. No silent retry, merge, deploy, history rewrite, or vLLM change is ordered.
-- The same-turn independent audit is dispatched as run 4775 with thinking_level=xhigh; it must re-scope to this ruling before any clearance.
+- The same-turn independent audit was run 4775, but it failed prepare with a bare-fetch integrity-check timeout; RULING-4740 banks that terminal. A fresh continuation audit is required after the mirror repair.
 
 ## Checks
 
