@@ -28,5 +28,5 @@ After piboy clears the hall-monitor plan lane and the active repairs drain, self
 
 - git diff --check on the audited pull-request diff and the new ruling: 0.
 - Board manifest checker: exit 0, 10/10 rows, with mixed-build warnings retained.
-- New ruling identifier scan: diff count=0 across both new files; the deliberate bad case fired with one operator hit. Tree-level scan: 40 pre-existing hits and 0 new hits; per-family tree counts are box_lan=3, guest_models=1, operator=16, operator_home=11, personal_domain=6, tailnet=3, and all other families=0. Repository line-wrap detector: new files rc=0; deliberate bad case rc=1. Worktree cleanliness is required after the commit and both remote readbacks.
+- New ruling identifier scan: diff count=0 across all four new/modified files; the deliberate bad case fired with one operator hit. Tree-level scan: 40 pre-existing hits and 0 new hits; per-family tree counts are box_lan=3, guest_models=1, operator=16, operator_home=11, personal_domain=6, tailnet=3, and all other families=0. Repository line-wrap detector: new files rc=0; deliberate bad case rc=1. Worktree cleanliness is required after the commit and both remote readbacks.
 - No product or GPU tests were run for this metadata-only adjudication.
