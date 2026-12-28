@@ -1,0 +1,49 @@
+{
+  "anchor": {
+    "eighty_percent_line_tok_s": 89.36000000000001,
+    "head_percentage_points_below_80_line": 35.632270562388086,
+    "head_percentage_points_below_base": 37.56992237864366,
+    "tok_s": 111.7
+  },
+  "arms_full_stream_equal": true,
+  "base": {
+    "decode_tok_s": 91.52435707875748,
+    "median_decode_ms": 5583.213215693831,
+    "percent_of_frozen_111_7_anchor": 81.93765181625558,
+    "repo_head": "a68409628a769bb6d9ee3f14f82cfd6a63b69f55",
+    "tail_end_garbage": false,
+    "tail_oracle_match": true,
+    "valid": true,
+    "wheel_so_md5": "a5a89db24d59ef02dd496f92cd635b3d",
+    "whole_output_bank_match": true
+  },
+  "checksum_correction": {
+    "defect": "post-manifest probe rewrite",
+    "executed_and_banked_probe_md5": "bafa622360de813900451109586f7143",
+    "previous_recorded_md5": "26fe8070b3f5ad030e93fbc538e230be",
+    "prior_executed_original_md5": "6b076599824208d24712b9a169a28b5e",
+    "void_bank": "full-output-base-head-20261228 at 0243e670"
+  },
+  "gate_scope": "RULING-4650 voided the prior terminal for checksum provenance. This rerun is diagnostic only; no gate or merge clearance is claimed.",
+  "head": {
+    "decode_tok_s": 49.558753781812506,
+    "median_decode_ms": 10310.993739869446,
+    "percent_of_frozen_111_7_anchor": 44.367729437611914,
+    "repo_head": "39a50e7d70a6e6586a6f3645ed914e8bd9369250",
+    "tail_end_garbage": false,
+    "tail_oracle_match": true,
+    "valid": true,
+    "wheel_so_md5": "b86f30ec5071bd42b29398f738d87a84",
+    "whole_output_bank_match": true
+  },
+  "known_good_rollback_required": false,
+  "paired_head_minus_base": {
+    "mean_ms": 4769.506841152906,
+    "median_ms": 4727.780524175614,
+    "n": 5,
+    "sample_sd_ms": 125.91150085368098,
+    "three_se_ms": 168.92800503471207
+  },
+  "rollback_note": "Both rerun arms returned valid=true; the base arm is retained as the known-good base regardless.",
+  "verdict": "RERUN_FULL_OUTPUT_PAIR_VALID_DIAGNOSTIC_ONLY"
+}
