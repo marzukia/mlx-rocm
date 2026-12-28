@@ -68,8 +68,7 @@ GitHub mergeability.
   keeps this finding open. The pin at `harness/pins/llama-anchors-9070xt-1209.json:23-35`
   has `gen_n=512`, `eval_ms=4584.753`, and printed `decode_tok_s=111.7`.
   Recomputation gives `512*1000/4584.753 = 111.674500240253 tok/s`; the lane
-  rates above instead use 511 tokens over median decode wall. This remains a
-  diagnostic, not a matched-basis gate.
+  rates above instead use 511 tokens over median decode wall. This remains a diagnostic, not a matched-basis gate.
 - Label clearing a failure — `RULING-4652-cope4651-adjudication.md:15` retires
   the fresh-review blocker because issue comment `8136289924` exists. GitHub
   `/pulls/23/reviews` returns zero formal reviews and GraphQL returns
@@ -86,8 +85,7 @@ GitHub mergeability.
   return 404; their state is cannot tell, not closed.
 
 No new hardware-excuse, regression-named-as-follow-up, stale-number,
-invented-gate, or skipped-rollback hit was found in the ledger, ruling, raw
-bank, or API sources read this run. The measured regression remains a HOLD
+invented-gate, or skipped-rollback hit was found in the ledger, ruling, raw bank, or API sources read this run. The measured regression remains a HOLD
 fact, not a follow-up clearance.
 
 ## REFUTED BY EXAMPLE
@@ -133,11 +131,9 @@ fact, not a follow-up clearance.
   `probe.log` files. `COPE-4652-ADDENDUM.md:3-9` says the score gate is not
   cleared, the universal paired-3-SE claim is false, and the 80% floor is unmet
   on five of seven faces.
-- Raw reference and numerator gaps: the explicit search above found no raw
-  seven-face reference result set or operator ruling resolving the pin's
+- Raw reference and numerator gaps: the explicit search above found no raw seven-face reference result set or operator ruling resolving the pin's
   `gen_n=512` versus the lane's `gen_n-1=511` numerator difference.
-- Pinned ledger findings remain reported open: fleet entries 972 and 988 say
-  the attention family is NOT closed and R124 has strict sweep 3/11 PASS,
+- Pinned ledger findings remain reported open: fleet entries 972 and 988 say the attention family is NOT closed and R124 has strict sweep 3/11 PASS,
   8/11 FAIL with identity and wall NOT RUN. These are ledger reports, not new
   benchmark runs in this audit.
 - Process state cannot tell: GitHub issue reads for hall-monitor #1285, #1286,
