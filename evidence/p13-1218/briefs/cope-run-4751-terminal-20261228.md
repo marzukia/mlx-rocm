@@ -2,7 +2,7 @@
 
 ## THE QUESTION
 
-Is RULING-4731 at 812208db8694a60ad68b839a275ef38305f670d5 supported by the sources it cites?
+Is RULING-4731 at 8aca060dbd639b3c6b3fefad68e20ee93757193e supported by the sources it cites?
 
 ## ASSERTIONS
 
