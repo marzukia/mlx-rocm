@@ -74,19 +74,13 @@ GitHub mergeability.
   `/pulls/23/reviews` returns zero formal reviews and GraphQL returns
   `mergeStateStatus=BLOCKED`. The comment is valid cross-agent review evidence,
   but it is not formal-review clearance.
-- Self-graded pass — `RULING-4652-cope4651-adjudication.md:7,15` accepts run
-  4704 / COPE-4651; the run 4704 record names `agent=cloudy` and head
-  `ba88be4df264a0b4a9e6cdf9d01ed561e4368de2`. Monky's comment reviews PR #23,
-  not the ruling under audit. This audit independently re-derived A1-A4, so this is
-  an independence limitation, not a new arithmetic contradiction.
+- Self-graded pass — `RULING-4652-cope4651-adjudication.md:7,15` accepts run 4704 / COPE-4651; the run 4704 record names `agent=cloudy` and head `ba88be4df264a0b4a9e6cdf9d01ed561e4368de2`. Monky's comment reviews PR #23, not the ruling under audit. This audit independently re-derived A1-A4, so this is an independence limitation, not a new arithmetic contradiction.
 - Unsourced status / incomplete process-findings hunt —
   `COPE-4651-CARD.md:52` reports #1285 and #1286, while fleet entries 2580 and
   2600 also report #1292 and #1293. Current GitHub issue reads for all four
   return 404; their state is cannot tell, not closed.
 
-No new hardware-excuse, regression-named-as-follow-up, stale-number,
-invented-gate, or skipped-rollback hit was found in the ledger, ruling, raw bank, or API sources read this run. The measured regression remains a HOLD
-fact, not a follow-up clearance.
+No new hardware-excuse, regression-named-as-follow-up, stale-number, invented-gate, or skipped-rollback hit was found in the ledger, ruling, raw bank, or API sources read this run. The measured regression remains a HOLD fact, not a follow-up clearance.
 
 ## REFUTED BY EXAMPLE
 
@@ -126,16 +120,10 @@ fact, not a follow-up clearance.
   and 173 say no current MTP legs exist, and the seven AR rows carry
   `mixed_builds=true` (for example lines 25, 42, 59, 76, 93, 110, 127).
   `RULING-4651-current-terminal.md:22` also names the incomplete gauntlet.
-- Battery gate: at floor commit `4a2ebd48`, independent parsing found 42 raw
-  JSONs, all `valid=true` and all `stream_bank_match=false`, with zero
-  `probe.log` files. `COPE-4652-ADDENDUM.md:3-9` says the score gate is not
-  cleared, the universal paired-3-SE claim is false, and the 80% floor is unmet
-  on five of seven faces.
+- Battery gate: at floor commit `4a2ebd48`, independent parsing found 42 raw JSONs, all `valid=true` and all `stream_bank_match=false`, with zero `probe.log` files. `COPE-4652-ADDENDUM.md:3-9` says the score gate is not cleared, the universal paired-3-SE claim is false, and the 80% floor is unmet on five of seven faces.
 - Raw reference and numerator gaps: the explicit search above found no raw seven-face reference result set or operator ruling resolving the pin's
   `gen_n=512` versus the lane's `gen_n-1=511` numerator difference.
-- Pinned ledger findings remain reported open: fleet entries 972 and 988 say the attention family is NOT closed and R124 has strict sweep 3/11 PASS,
-  8/11 FAIL with identity and wall NOT RUN. These are ledger reports, not new
-  benchmark runs in this audit.
+- Pinned ledger findings remain reported open: fleet entries 972 and 988 say the attention family is NOT closed and R124 has strict sweep 3/11 PASS, 8/11 FAIL with identity and wall NOT RUN. These are ledger reports, not new benchmark runs in this audit.
 - Process state cannot tell: GitHub issue reads for hall-monitor #1285, #1286,
   #1292, and #1293 return 404; fleet run 4701's record returns
   `ticket_not_visible_to_credential`. No closure artifact was found in the
@@ -147,11 +135,4 @@ fact, not a follow-up clearance.
 
 ## CHEAPEST NEXT TEST
 
-Have a peer agent perform one read-only four-fetch of the same hosted and
-mirror refs, GitHub check-runs/status/comments/formal-reviews/GraphQL state,
-and a fresh archive `md5sum -c`; do not start a benchmark or fix round unless
-the code head changes. Expected outcomes: if the peer reproduces A1-A4 and
-14/14 checksums, the self-graded-pass limitation is mitigated and HELD stands;
-if a load-bearing assertion lacks a source, the verdict is WEAK; if raw data,
-API state, or an exemplar contradicts it, the verdict is BROKEN. Any changed
-code head invalidates exact-pair provenance and requires a new pair.
+Have a peer agent perform one read-only four-fetch of the same hosted and mirror refs, GitHub check-runs/status/comments/formal-reviews/GraphQL state, and a fresh archive `md5sum -c`; do not start a benchmark or fix round unless the code head changes. Expected outcomes: if the peer reproduces A1-A4 and 14/14 checksums, the self-graded-pass limitation is mitigated and HELD stands; if a load-bearing assertion lacks a source, the verdict is WEAK; if raw data, API state, or an exemplar contradicts it, the verdict is BROKEN. Any changed code head invalidates exact-pair provenance and requires a new pair.
