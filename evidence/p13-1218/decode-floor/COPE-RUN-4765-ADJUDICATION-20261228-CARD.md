@@ -69,7 +69,7 @@ gates: persona-leak ✓ isolated `scripts/bank_scrub.py` scan: 0 occurrences; de
 gates: line-wrap ✓ `scripts/line_wrap_check.py` rc=0; deliberate bad-wrap case rc=1
 gates: worktree-cleanliness ✓ final post-commit and post-push porcelain count=0; the run 4765 finding is separately counted as one untracked entry
 gates: ruff check ✗ full-tree `ruff check --no-cache .` rc=1; 6,743 diagnostics; the card adds no Python path
-gates: ruff format --check ✗ full-tree `ruff format --check --no-cache .` rc=1; 669 files would be reformatted and 2,913 already formatted; the card adds no Python path
+gates: ruff format --check ✗ full-tree `ruff format --check --no-cache .` rc=1; 669 files would be reformatted; the card adds no Python path
 gates: targeted tests ✓ 7 pure-Python assertion groups passed; product and GPU tests were not run
 
 ## DELIVERY
