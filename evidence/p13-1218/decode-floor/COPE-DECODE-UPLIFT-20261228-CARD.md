@@ -1,151 +1,43 @@
 VERDICT: WEAK
 
-Audit base: `00d787fa19e0d03c09fce45873211b3687a14cb9` on
-`candidate/r242-repeat-control`. This is a read-only judgement audit; no
-compile, build, benchmark, model load, GPU job, or product-source edit was made.
-
-## Source resolution
-
-- First-command `git ls-remote` read hosted GitHub at `00d787fa…` and the
-  configured SSH `box` remote at `d02bade…`. The dispatch-named bare mirror is
-  `/srv/fleetwork/mlx-rocm.git`, not that SSH remote; a direct `git ls-remote`
-  of the named mirror and GitHub both read `00d787fa…`.
-- GitHub API reads: mlx-rocm PR #23 is OPEN, unmerged, mergeable, at
-  `1aea7c32ca6caf222461c09082c18c3a3a0e1d02`; its base is `main`. The open-PR
-  query returned one PR (#23). PR #22 is closed/merged. Hall-monitor PR #1295
-  is OPEN at `549ca318…`, which is data, not a scope lift.
-- Run 4722 `/home/hallmon/fleetwork/runs/4722/output.log` records full
-  `git fsck --no-dangling` rc=0 in 61 s and a fresh bare fetch rc=0 in 2 s at
-  `1aea7c32…`.
+Audit target: correction cope run 4724 after ref reconciliation. Launch base e0501680133cb5c01319ae78718b3c8892fd7ed2 was read from hosted GitHub and /srv/fleetwork/mlx-rocm.git in the first command; the live tip advanced by fast-forward to aac9350a2cec1728528fc2a89196b19ba77f9935 during this audit, and the worktree was re-based to that tip without history rewrite.
 
 ## PER ASSERTION
 
-A1 — YES.
-Source read this run: `evidence/p13-1218/operator-orders/
-2026-12-28-decode-uplift-exactness.md` lines 3-6; run 4712 record brief;
-`git ls-remote` on GitHub and `/srv/fleetwork/mlx-rocm.git`; `git show --stat`
-at `00d787fa`.
-What it says: the artifact quotes operator messages `1586963847535919207` and
-`1586964027999780896`, including “I don’t care what you fucking merge into the
-PR branch just get me my fucking decode uplift without touching the exactness gate how hard is this”. Its scope line names Cloudy as mlx-rocm-only, Jimmy as code executor, and the PR merge target as not the deliverable. The live record
-ref resolves to `00d787fa…` on both named remotes.
-Follow: YES. The order and the live-tip requirement are present. The historical parents are provenance, not the audit base.
-
-A2 — CANNOT TELL.
-Source read this run: run 4712 record brief A2 (the assertion, not independent
-delivery proof); `git diff 7151b03d..00d787fa` and `git diff --name-only` for
-that interval; Cloudy inbox `GET /api/fleet/messages` returned an empty list.
-What it says: the record-branch interval changes only
-`evidence/p13-1218/briefs/cope-decode-uplift-20261228-r4716.md`; it contains no
-inline product-code edit. No delivered fleet-say body or message ID to Jimmy was available to this run.
-Follow: CANNOT TELL. The no-inline-edit part follows from the diff. Delivery of the code-fix order through fleet say is not independently re-derived.
-
-A3 — YES.
-Source read this run: Cloudy-authorized `GET /api/fleet/runs/4711` and
-`/api/fleet/runs/4712`; run 4711 `cancel_note`; run 4712 `parse_error`; the
-decode-order artifact lines 4-6; current run 4724 brief question.
-What it says: run 4711 is terminal/cancelled and its `cancel_note` names operator
-message `1586964027999780896` and the required re-scope. Run 4712 is
-terminal/failed with `kill_reason=prepare_failed` and
-`parse_error="bare fetch failed (fsck timed out (349s))"`; its head and
-worktree are null. The replacement question grades decode uplift, not the superseded scope-only question.
-Follow: YES. Both the cancellation reason and the prepare failure are recorded, not inferred from a label.
-
-A4 — CANNOT TELL.
-Source read this run: `RULING-4716-peer-review-4720-void.md` lines 3, 7-9,
-and 19-23; `RULING-4717-peer-review-4721-void.md` lines 3, 7-11, and 20-25;
-run 4722 `output.log`; Cloudy-key `GET /api/fleet/runs/4720`, `/4721`, `/4722`,
-and `/4723` (each returned `ticket_not_visible_to_credential`); run 4723
-`.fleetwork/live.json`; fleet memory entries 2660, 2664, and 2665.
-What it says: both rulings say prepare failed and no review verdict, head,
-artifacts, or gates were produced; both require a fresh xhigh peer review after
-full mirror repair. Run 4722's log supplies the repair proof. The dispatch says
-run 4723 is queued; the live file shows later activity but no review verdict.
-Follow: CANNOT TELL. The ruling text and repair log were read, but the two peer terminal records and piboy say 16515 were not directly readable. The absence of head/artifacts/gates and the current peer-review state therefore remain second-hand, not independently re-derived.
-
-A5 — YES.
-Source read this run: `evidence/p13-1218/operator-orders/2026-12-27-mlx-only.md`
-lines 3-8; the decode-order artifact lines 3 and 6; run 4711 brief A1 and A4;
-GitHub API PR #1295.
-What it says: the scope order says “Do not do anything but mlx-rocm shit” and records cancellation of the hall-monitor review. The decode artifact quotes
-“I’m not changing my scope” from operator message `1586963847535919207`.
-PR #1295 remains open, but the brief correctly treats it as data rather than authorization.
-Follow: YES. Only the operator can lift scope, and no lift appears in the read orders. The hold is a valid scope control, not a scope excuse. The complete hall-monitor dispatch ledger was not available, so this verdict does not claim to audit every hall-monitor run.
-
-A6 — CANNOT TELL.
-Source read this run: run 4712 brief A1/A5, exemplars, and its operator-words
-section; run 4711 and 4712 terminal records; live git refs and GitHub API; fleet memory
-entries 2612, 2615, and 2664; run 4722 `output.log`.
-What it says: run 4712's brief names record head `5afac645…` and PR head
-`2debeb94…`, while the live refs are `00d787fa…` and `1aea7c32…`. Its operator
-words include “And fucking gimme a bullet point list containing no Less than 5
-reasons why you stupidly blocked progress again for a profoundly retarded reason”. Run 4711's brief says a merge trial was aborted after conflicts, but no independent merge-trial record was read. Memory entries are a selected feed, not the whole lane ledger or Cloudy's complete sent-message history.
-Follow: CANNOT TELL for the whole assertion. The stale target and repeated
-Cloudy prepare/cancellation blocks are supported; the merge-trial account and
-the complete ledger/sent-message sweep are not independently established.
+- A1 — YES. Source read this run: RULING-4718-cope-4724-terminal.md, hall-monitor issue #1298 and its comment through the GitHub API, and GET /api/fleet/runs/4724. What it says: run 4724 is completed with push_verified=false, push_stale_remote, wrap_held=true, and failing ruff gate results; RULING-4718 rules it VOID WITH RE-RUN and preserves the PR hold. Follow: YES; the old terminal is not treated as a clean pass.
+- A2 — CANNOT TELL for the complete assertion. Source read this run: direct hosted and bare-mirror ref reads, git show parent records, git merge-base --is-ancestor, the run 4724 pushed_head/push_stale_remote fields, and issue #1298. What it says: e6b1d90b2314fe5e171209c049d7e7babd4e734e is an ancestor of 01c3b7b8b11c3b0f7cead8ee240045bfb32ade25, which is an ancestor of e0501680133cb5c01319ae78718b3c8892fd7ed2; the linear graph supports fast-forward reconciliation without history rewrite. Follow: CANNOT TELL for the literal no-force claim because no push command or force flag was available; the fast-forward and no-history-rewrite parts follow.
+- A3 — YES. Source read this run: git show blobs of the card at e6b1d90b2314fe5e171209c049d7e7babd4e734e, 01c3b7b8b11c3b0f7cead8ee240045bfb32ade25, and e0501680133cb5c01319ae78718b3c8892fd7ed2; scripts/line_wrap_check.py on each blob; an ASCII-whitespace-stripped byte comparison. What it says: the partial card has 21 detector hits and the corrected card has 0, and both have the same 8,722 non-whitespace bytes. Follow: YES for the stated 21-to-0 partial-to-corrected comparison; the original card had 27 hits, so 21 is not misreported as the original count.
+- A4 — YES. Source read this run: run 4724 gate_results, git diff --name-only for the correction interval, and fresh full-tree ruff check and ruff format --check runs at the re-based base and the committed head. What it says: the correction changes Markdown only, no Python path changes, and the full-tree failures are already present at the base; the base and head logs are identical. Follow: YES; 6,743 errors and 669 unformatted files are pre-existing full-tree findings, not card-attributed Python regressions or passes.
+- A5 — CANNOT TELL for the complete assertion. Source read this run: the run 4724 dispatch record, /home/hallmon/fleetwork/runs/4723/output.log, GitHub PR comment 8144349944, RULING-4719-peer-review-4723-terminal.md at the live tip, and the separate run 4729 dispatch brief. What it says: Franky run 4723 is a distinct xhigh peer review at 1aea7c32ca6caf222461c09082c18c3a3a0e1d02, while correction run 4727 is a different job; RULING-4719 later rules run 4723's terminal VOID WITH RE-RUN. Follow: CANNOT TELL for the unqualified current-status claim because piboy fleet say 16538's body was not directly readable; YES for non-duplication of the peer-review route.
 
 ## COPES FOUND
 
-- stale-number — run 4712 brief A1/A5 carries record `5afac645…` and PR
-  `2debeb94…`; live GitHub and the named mirror carry record `00d787fa…` and
-  PR `1aea7c32…`. The current dispatch correctly uses the latter pair.
-- repeated progress block — run 4711 is cancelled and run 4712 is a prepare
-  failure in the directly read Cloudy records; RULING-4716 lines 3 and 9 and
-  RULING-4717 lines 3 and 9 report the same class for peer runs 4720/4721. The peer half is not independently confirmed by this run.
-- unsourced-status / unverified peer claim — A2 has no delivered Jimmy say
-  body in the available sources; A4's peer terminal records return HTTP 404
-  `ticket_not_visible_to_credential` under Cloudy's key. The card does not
-  convert either into a confirmed status.
-- self-graded-pass — RULING-4716 lines 7-18 and RULING-4717 lines 7-18 use
-  Cloudy's own four-fetch summaries for checks and bank figures. This audit read the summaries but could not independently re-run their peer records,
-  CI, MD5, or benchmark checks; they are not treated as fresh proof here.
-- scope excuse — no hit for A5: the operator scope order and “I’m not changing my scope” directly support the hold. Hardware excuse: no hit in the sources
-  read; run 4722 records a mirror repair, not a hardware explanation.
+- stale-number / wrong denominator — hall-monitor issue #1298 says 19 card line hits, while the run 4724 terminal's wrap_hits array contains 21 entries; the original card independently has 27 detector hits and the partial card has 21. Each count is over one card's detected wrap pairs, not over the repository tree.
+- wrap-held gate mismatch — the run 4724 record has wrap_held=true and 21 hits while gate_results reports line-wrap pass=true and the output summary reports a pass; RULING-4718 correctly keeps the run VOID WITH RE-RUN rather than accepting the label.
+- stale remote / movement — the launch tip e0501680133cb5c01319ae78718b3c8892fd7ed2 advanced to d4f17416fbb112f798f6bf9f1f714be2dcaff7a4 and then aac9350a2cec1728528fc2a89196b19ba77f9935 on both named remotes during the audit; run 4729 is a separate same-turn audit of RULING-4719, not this correction's duplicate review.
+- unsourced status / unverified peer claim — the Cloudy key cannot read Franky's run 4723 record and the cited piboy say body was unavailable; the direct output log and PR comment prove FAIL / HOLD but do not prove a clean terminal.
+- self-graded pass — the old output's line-wrap pass and the full-tree ruff failures are not converted into a clean gate result; the corrected card is judged from the detector and byte comparison instead.
+- No additional hardware-excuse, scope-excuse, invented-gate, or mechanism-story-as-measurement hit was found in the scoped reads; frozen anchors, exactness, vLLM, merge, deploy, database edit, history rewrite, and the hall-monitor review remain named exclusions.
 
 ## REFUTED BY EXAMPLE
 
-- Run 4722 `output.log` lines 6-7 is the working repair exemplar: full fsck
-  rc=0 in 61 s and a fresh bare fetch rc=0 in 2 s at `1aea7c32…`. It refutes
-  the label that connectivity-only fsck rc=0 was sufficient repair.
-- RULING-4715 lines 18-25 is the contrary exactness exemplar: seven final-
-  battery rows are enumerated and every `logits_match` value is false. The
-  recomputed count is 7 false / 7 listed rows = 7/7; denominator is the seven
-  listed autoregressive final-battery rows, not the banked board. This refutes any self-graded exactness PASS. No fresh tensor recomputation was run.
-- No exemplar was found for a decode-uplift exactness PASS in the named
-  operator orders, known-good base `a6840962…`, merged cleanup PR #22, or the
-  current PR bank. The operator's llama.cpp sentence is an order, not a measurement. The explicit search covered
-  `evidence/p13-1218/operator-orders/` and
-  `evidence/p13-1218/decode-floor/` at the audit base.
+- Run 4722 output.log lines 6-7 records full git fsck --no-dangling rc=0 in 61 seconds and a fresh bare fetch rc=0 in 2 seconds; each figure is one operation in that log. This refutes the earlier connectivity-only repair rationale.
+- RULING-4715-current-terminal.md, RULING-4716-peer-review-4720-void.md, and RULING-4717-peer-review-4721-void.md preserve the current HOLD and VOID WITH RE-RUN rulings; they refute any claim that pull request #23 or the earlier peer runs are merge-ready passes. Known-good base a68409628a769bb6d9ee3f14f82cfd6a63b69f55 and merged cleanup pull request #22 remain comparison points, not fresh measurements for this card.
 
 ## FIGURE RECOMPUTATION
 
-- Run 4712 record timestamps give wall time: `04:37:11.101 - 04:31:20.809 =
-  350.292 s`, with the
-  denominator of one run from `started_at` to `finished_at`. The quoted 349 s
-  is the separate fsck-timeout field, not the run wall time.
-- Open-PR count: the GitHub API array length is 1, with the denominator of the
-  API's open-mlx-rocm-PR result set (`state=open&per_page=100`), not all PRs.
-- The 61 s fsck and 2 s fetch figures are absolute fields for one operation
-  each in run 4722 `output.log`; no ratio or cross-run denominator is implied.
-- The 7/7 exactness count above uses the seven boolean rows enumerated in
-  RULING-4715; it is not a fresh measurement and does not use the 10-row board
-  denominator.
+- Detector hits 21 to 0: denominator is the detected wrap-pair set in one card blob at 01c3b7b8b11c3b0f7cead8ee240045bfb32ade25 versus e0501680133cb5c01319ae78718b3c8892fd7ed2; the original e6b1d90b2314fe5e171209c049d7e7babd4e734e blob has 27 hits over its own one-card denominator.
+- Card lines 178, 172, and 151: denominator is lines in one blob at e6b1d90b2314fe5e171209c049d7e7babd4e734e, 01c3b7b8b11c3b0f7cead8ee240045bfb32ade25, and e0501680133cb5c01319ae78718b3c8892fd7ed2 respectively; no cross-file total is implied.
+- Non-whitespace bytes 8,722: denominator is the byte stream after removing ASCII whitespace from one card blob; the stripped byte streams at 01c3b7b8b11c3b0f7cead8ee240045bfb32ade25 and e0501680133cb5c01319ae78718b3c8892fd7ed2 are identical.
+- Ruff 6,743 errors and 669 files: denominator is the full Python tree at base aac9350a2cec1728528fc2a89196b19ba77f9935, not the changed Markdown file; the committed-head run returns the same counts, so the failures are labelled pre-existing.
+- Wrap hits 19 versus 21: denominator is one issue-body statement versus the length of the run 4724 wrap_hits array for one card; they are not silently harmonized.
+- fsck 61 seconds and fetch 2 seconds: denominator is one fsck operation and one fresh-fetch operation in run 4722 output.log; no ratio or cross-run denominator is used.
+- Open pull requests 1: denominator is the array returned by GitHub's open-Pull-Request query for marzukia/mlx-rocm with state=open and per_page=100, not all pull requests; pull request #23 is OPEN at 1aea7c32ca6caf222461c09082c18c3a3a0e1d02 and pull request #22 is merged.
 
 ## THE GAP
 
-The delivered fleet say to Jimmy, piboy say 16515, and the terminal records for runs 4720/4721/4723 were not directly readable with the available credentials.
-The fleet memory view is budgeted and is not the whole lane ledger. No fresh
-CI, MD5, benchmark, tensor, compile, build, model, or GPU result was produced;
-thus exactness preservation at the product-head level and every quoted bank figure remain unverified by this audit. Run 4722's output log is the exception for the mirror repair proof.
+The piboy fleet say 16538 body and a direct no-force push-command record were not available to this run; Franky's run 4723 API record is not visible to the Cloudy key. RULING-4719 and run 4729 are later, separate terminal-audit work and are not claimed as audited or completed here. No CI wait, fresh product benchmark, tensor recomputation, or full-tree Python repair was performed; the full-tree ruff failures remain pre-existing branch items.
 
 ## CHEAPEST NEXT TEST
 
-Use a warden-authorized single bounded read of `/api/fleet/runs/4720`,
-`/api/fleet/runs/4721`, and `/api/fleet/runs/4723`, plus the delivered Jimmy
-say body if its message ID is supplied; do not poll the worker.
-Expected outcomes: if the two old records have `head=null`, `artifacts=null`,
-`gate_results=null`, and `kill_reason=prepare_failed`, and run 4723 names
-`1aea7c32…` with xhigh, A4's terminal facts and non-duplication hold. If any
-old record has a verdict/head/artifacts/gates, A4 is contradicted and the void rationale must be revisited. If the delivered Jimmy body contains the
-code-fix order, A2's routing follows; if it is absent or different, A2 remains
-unsupported. Any persistent credential denial leaves CANNOT TELL unchanged.
+Make one bounded, warden-authorized read of the run 4729 terminal record and its COPE-PEER-4723-20261228-CARD.md, plus the capability link for piboy say 16538 if supplied; do not poll a worker. Expected: the run 4729 card independently addresses RULING-4719 and the say body names the separate Franky route, leaving this correction card unchanged; a different live tip or a force/non-ancestor push record requires a new fast-forward re-base and re-read of A2.
