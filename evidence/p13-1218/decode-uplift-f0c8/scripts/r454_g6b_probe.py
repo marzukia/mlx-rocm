@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """R454 Gate 6b: one single-arm, board-window run."""
 
 import hashlib
@@ -138,7 +137,7 @@ def main():
                     "decode_packed_word_output": decode_packed,
                 }
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - record any error and continue
             record["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
         records.append(record)
         print("R454_G6B_REP " + json.dumps(record, sort_keys=True), flush=True)
@@ -166,7 +165,7 @@ def main():
             "packed_word_output": os.environ.get("MLX_ROCM_PACKED_WORD_OUTPUT"),
         }
         print("R454_G6B_OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - record any error and continue
         output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
         print("R454_G6B_OUTPUT_ERROR " + output_gate["error"], flush=True)
     finally:
@@ -275,7 +274,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - record any error and continue
         out_dir = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         face = sys.argv[1] if len(sys.argv) > 1 else "unknown"

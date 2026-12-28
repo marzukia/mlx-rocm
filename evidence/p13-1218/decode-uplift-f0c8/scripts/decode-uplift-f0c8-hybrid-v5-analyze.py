@@ -82,7 +82,7 @@ for face in FACES:
         "output_gate_logits": sorted(set(logits)),
     }
     print(
-        f'{face}\thybrid_median={hybrid["decode_tok_s_median"]:.6f}\tfull_off_median={full_off["decode_tok_s_median"]:.6f}\thybrid_pct={hybrid["pct_anchor_median"]:.6f}\thybrid_spread={hybrid["decode_tok_s_spread"]:.6f}\tfull_streams_match={full_equal}\tlogits_match={report["faces"][face]["logits_match"]}'
+        f"{face}\thybrid_median={hybrid['decode_tok_s_median']:.6f}\tfull_off_median={full_off['decode_tok_s_median']:.6f}\thybrid_pct={hybrid['pct_anchor_median']:.6f}\thybrid_spread={hybrid['decode_tok_s_spread']:.6f}\tfull_streams_match={full_equal}\tlogits_match={report['faces'][face]['logits_match']}"
     )
     for arm in arms.values():
         for run in arm["runs"]:
@@ -102,7 +102,7 @@ report["scope"] = {
 lines = [
     "# Five-process hybrid decode evidence",
     "",
-    f'All arm validity checks: {report["all_arms_valid"]}. Each arm has five OS processes; values are medians and spreads across per-process steady medians.',
+    f"All arm validity checks: {report['all_arms_valid']}. Each arm has five OS processes; values are medians and spreads across per-process steady medians.",
     "",
     "Speeds use the frozen printed anchors. Full-stream and logits comparisons are diagnostic; the exactness gate is unchanged.",
     "",
@@ -112,7 +112,7 @@ for face in FACES:
     hybrid = item["arms"]["hybrid"]
     full_off = item["arms"]["full-off"]
     lines.append(
-        f'- {face}: hybrid median {hybrid["decode_tok_s_median"]:.6f} tok/s ({hybrid["pct_anchor_median"]:.6f}%), spread {hybrid["decode_tok_s_spread"]:.6f}; full-off median {full_off["decode_tok_s_median"]:.6f} tok/s ({full_off["pct_anchor_median"]:.6f}%), spread {full_off["decode_tok_s_spread"]:.6f}; paired full-off-hybrid median {item["paired_full_off_minus_hybrid_ms"]["median"]:.6f} ms; full_streams_match={item["full_streams_match"]}; logits_match={item["logits_match"]}.'
+        f"- {face}: hybrid median {hybrid['decode_tok_s_median']:.6f} tok/s ({hybrid['pct_anchor_median']:.6f}%), spread {hybrid['decode_tok_s_spread']:.6f}; full-off median {full_off['decode_tok_s_median']:.6f} tok/s ({full_off['pct_anchor_median']:.6f}%), spread {full_off['decode_tok_s_spread']:.6f}; paired full-off-hybrid median {item['paired_full_off_minus_hybrid_ms']['median']:.6f} ms; full_streams_match={item['full_streams_match']}; logits_match={item['logits_match']}."
     )
 lines += [
     "",

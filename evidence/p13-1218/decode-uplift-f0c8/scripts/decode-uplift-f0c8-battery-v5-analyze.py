@@ -41,7 +41,7 @@ EXPECTED = {
 def load(face, pair, arm):
     spec = EXPECTED[arm]
     path = (
-        spec["base"] / face / f'pair{pair}-{spec["suffix"]}' / f"{face}-unprofiled.json"
+        spec["base"] / face / f"pair{pair}-{spec['suffix']}" / f"{face}-unprofiled.json"
     )
     data = json.loads(path.read_text())
     checks = {
@@ -114,7 +114,7 @@ for face in FACES:
         "output_gate_logits": sorted(set(logits)),
     }
     print(
-        f'{face}\tcurrent_median={current["decode_tok_s_median"]:.6f}\tfinal_median={final["decode_tok_s_median"]:.6f}\tfinal_pct={final["pct_anchor_median"]:.6f}\tfinal_spread={final["decode_tok_s_spread"]:.6f}\tfull_streams_match={full_equal}\tlogits_match={report["faces"][face]["logits_match"]}'
+        f"{face}\tcurrent_median={current['decode_tok_s_median']:.6f}\tfinal_median={final['decode_tok_s_median']:.6f}\tfinal_pct={final['pct_anchor_median']:.6f}\tfinal_spread={final['decode_tok_s_spread']:.6f}\tfull_streams_match={full_equal}\tlogits_match={report['faces'][face]['logits_match']}"
     )
     for arm in arms.values():
         for run in arm["runs"]:
@@ -134,7 +134,7 @@ report["scope"] = {
 lines = [
     "# Five-process decode uplift battery",
     "",
-    f'All arm validity checks: {report["all_arms_valid"]}. Each arm has five OS processes; values are medians and spreads across per-process steady medians.',
+    f"All arm validity checks: {report['all_arms_valid']}. Each arm has five OS processes; values are medians and spreads across per-process steady medians.",
     "",
     "Speeds use the frozen printed anchors. Full-stream and logits comparisons are diagnostic; the exactness gate is unchanged.",
     "",
@@ -144,7 +144,7 @@ for face in FACES:
     current = item["arms"]["current"]
     final = item["arms"]["final"]
     lines.append(
-        f'- {face}: current median {current["decode_tok_s_median"]:.6f} tok/s ({current["pct_anchor_median"]:.6f}%); final median {final["decode_tok_s_median"]:.6f} tok/s ({final["pct_anchor_median"]:.6f}%), spread {final["decode_tok_s_spread"]:.6f} tok/s; paired final-current median {item["paired_final_minus_current_ms"]["median"]:.6f} ms; full_streams_match={item["full_streams_match"]}; logits_match={item["logits_match"]}.'
+        f"- {face}: current median {current['decode_tok_s_median']:.6f} tok/s ({current['pct_anchor_median']:.6f}%); final median {final['decode_tok_s_median']:.6f} tok/s ({final['pct_anchor_median']:.6f}%), spread {final['decode_tok_s_spread']:.6f} tok/s; paired final-current median {item['paired_final_minus_current_ms']['median']:.6f} ms; full_streams_match={item['full_streams_match']}; logits_match={item['logits_match']}."
     )
 lines += [
     "",

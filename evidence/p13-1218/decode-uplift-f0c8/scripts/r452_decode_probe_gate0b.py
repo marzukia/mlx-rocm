@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """R70 one-face arm with route, residency, wall, and output records."""
 
 import ctypes
@@ -150,9 +149,10 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
-        if "libmlx.so" in line:
-            return int(line.split()[0].split("-")[0], 16)
+    with open("/proc/self/maps") as maps:
+        for line in maps:
+            if "libmlx.so" in line:
+                return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
 
 
@@ -241,11 +241,11 @@ def card_total_bytes():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -490,7 +490,7 @@ def main():
                     "packed_model_file_bytes": packed_bytes,
                 }
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - record any error and continue
             record.update(
                 {
                     "end_ns": time.monotonic_ns(),
@@ -620,7 +620,7 @@ def main():
                 "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - record any error and continue
             output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             print("R70-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
@@ -693,7 +693,7 @@ if __name__ == "__main__":
     arm = sys.argv[4] if len(sys.argv) > 4 else "unknown"
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - record any error and continue
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "face": face,
