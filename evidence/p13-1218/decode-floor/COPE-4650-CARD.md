@@ -48,7 +48,7 @@ Follow: YES for the explicitly dispatch-scoped assertion. CANNOT TELL for a fina
 - Exact provenance: the raw pair measures `39a50e7d`, while the PR terminal advanced through `0243e670` to `b245e8b7`; empty `mlx` diffs establish code equivalence, not identical commit identity.
 - Prior audit findings still open: C17 scope and C25/config remain carried by `RULING-4647-gate0b-contain.md:15-16`; battery score flags, missing probe logs, missing current MTP measurements, and the incomplete raw seven-face reference set remain listed at `COPE-FLOOR-20261227-CARD.md:47-65`; frozen logits exactness and the incomplete gauntlet remain blocked by RULING-4650 line 20 and the rerun `REPORT.md:26-27`.
 - Process findings still open: hall-monitor #1285 (push verification) and #1286 (post-terminal neutral commit) were read through the GitHub API and are open; ledger `2555` and `2559` are status reports, not independent proof of closure.
-- Named exclusions asserted by Cloudy alone and not independently adjudicated here: frozen anchor values are operator-owned; vLLM state is untouched; the correctness-fix choice and merge decision remain the operator's.
+- Named exclusions asserted by the brief and not independently adjudicated here: frozen anchor values are operator-owned; vLLM state is untouched; the correctness-fix choice and merge decision remain the operator's.
 
 ## CHEAPEST NEXT TEST
 
