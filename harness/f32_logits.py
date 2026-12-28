@@ -105,20 +105,26 @@ def wrap_f32_logits(model):
             hidden = st["inner"](inputs, cache=cache, **kw)
             holder = st["lm_holder"]
             w_src = holder.weight
+            flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
+            packed_flag = os.environ.get("MLX_ROCM_PACKED_WORD_OUTPUT", "0")
+            dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
+            packed = (
+                packed_flag == "1"
+                and w_src.dtype == mx.uint32
+                and hasattr(holder, "scales")
+            )
             key = (id(w_src), w_src.shape)
-            w32 = st["cache"].get(key)
-            if w32 is None:
+            w32 = None if packed else st["cache"].get(key)
+            if w32 is None and not packed:
                 w32 = _f32_weights(holder, w_src)
                 st["cache"][key] = w32
             # the debug print (the cloudy ordered control: the flag value read
             # at call time + the returned logits shape per arm, the wiring
             # proof): gated on MLX_ROCM_LAST_POS_DEBUG=1, off by default.
-            flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
-            dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
             if dbg:
                 print(
-                    "B-LPXDBG-CALL flag=%s hidden_shape=%s"
-                    % (flag_val, tuple(hidden.shape)),
+                    "B-LPXDBG-CALL flag=%s packed_word_output=%s hidden_shape=%s"
+                    % (flag_val, packed_flag, tuple(hidden.shape)),
                     flush=True,
                 )
             # the last-position-only logits option (the docstring above):
@@ -128,7 +134,19 @@ def wrap_f32_logits(model):
             # full projection. The n == 1 (decode) step is unchanged.
             if flag_val == "1" and hidden.ndim == 3 and hidden.shape[1] > 1:
                 hidden = hidden[:, -1:, :]
-            out = mx.matmul(hidden.astype(mx.float32), w32.T)
+            if packed:
+                out = mx.quantized_matmul(
+                    hidden.astype(mx.float32),
+                    w_src,
+                    scales=holder.scales,
+                    biases=getattr(holder, "biases", None),
+                    transpose=True,
+                    group_size=holder.group_size,
+                    bits=holder.bits,
+                    mode=getattr(holder, "mode", "affine"),
+                )
+            else:
+                out = mx.matmul(hidden.astype(mx.float32), w32.T)
             b = getattr(holder, "bias", None)
             if b is not None:
                 out = out + b.astype(mx.float32)
@@ -137,8 +155,8 @@ def wrap_f32_logits(model):
                 out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
             if dbg:
                 print(
-                    "B-LPXDBG-RETURN flag=%s out_shape=%s"
-                    % (flag_val, tuple(out.shape)),
+                    "B-LPXDBG-RETURN flag=%s packed_word_output=%s out_shape=%s"
+                    % (flag_val, packed_flag, tuple(out.shape)),
                     flush=True,
                 )
             return out

@@ -1,0 +1,15 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+DTYPES {'q_x32_sbf16': 'mlx.core.float32', 'q_xbf_sbf16': 'mlx.core.bfloat16', 'q_x32_sf32': 'mlx.core.float32', 'q_xbf_sf32': 'mlx.core.float32', 'd_x32_w32': 'mlx.core.float32', 'd_x32_wbf': 'mlx.core.float32', 'd_xbf_wbf': 'mlx.core.bfloat16', 'd_xbf_w32': 'mlx.core.float32'}
+WEIGHT_EQUAL 0 X_EQUAL 3059
+q_x32_sbf16 {'max_abs_vs_reference': 0.09898757934570312, 'mean_abs_vs_reference': 0.02575714699923992, 'unequal_vs_reference': 128, 'sample': [4.791306495666504, -2.1554012298583984, -38.69325256347656, -9.505566596984863]}
+q_xbf_sbf16 {'max_abs_vs_reference': 0.10993003845214844, 'mean_abs_vs_reference': 0.03549247980117798, 'unequal_vs_reference': 128, 'sample': [4.8125, -2.125, -38.75, -9.5]}
+q_x32_sf32 {'max_abs_vs_reference': 0.09898757934570312, 'mean_abs_vs_reference': 0.02575714699923992, 'unequal_vs_reference': 128, 'sample': [4.791306495666504, -2.1554012298583984, -38.69325256347656, -9.505566596984863]}
+q_xbf_sf32 {'max_abs_vs_reference': 0.113189697265625, 'mean_abs_vs_reference': 0.03154515475034714, 'unequal_vs_reference': 128, 'sample': [4.821267604827881, -2.12161922454834, -38.700923919677734, -9.50387954711914]}
+d_x32_w32 {'max_abs_vs_reference': 0.0, 'mean_abs_vs_reference': 0.0, 'unequal_vs_reference': 0, 'sample': [4.77542781829834, -2.1736631393432617, -38.707313537597656, -9.488969802856445]}
+d_x32_wbf {'max_abs_vs_reference': 0.0, 'mean_abs_vs_reference': 0.0, 'unequal_vs_reference': 0, 'sample': [4.77542781829834, -2.1736631393432617, -38.707313537597656, -9.488969802856445]}
+d_xbf_wbf {'max_abs_vs_reference': 0.07910919189453125, 'mean_abs_vs_reference': 0.021169807761907578, 'unequal_vs_reference': 128, 'sample': [4.8125, -2.140625, -38.75, -9.5]}
+d_xbf_w32 {'max_abs_vs_reference': 0.04964923858642578, 'mean_abs_vs_reference': 0.01710154116153717, 'unequal_vs_reference': 128, 'sample': [4.805398941040039, -2.1398935317993164, -38.714996337890625, -9.487273216247559]}
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=4081526384
