@@ -27,9 +27,7 @@ Source read this run: `evidence/p13-1218/operator-orders/
 at `00d787fa`.
 What it says: the artifact quotes operator messages `1586963847535919207` and
 `1586964027999780896`, including “I don’t care what you fucking merge into the
-PR branch just get me my fucking decode uplift without touching the exactness
-gate how hard is this”. Its scope line names Cloudy as mlx-rocm-only, Jimmy as
-code executor, and the PR merge target as not the deliverable. The live record
+PR branch just get me my fucking decode uplift without touching the exactness gate how hard is this”. Its scope line names Cloudy as mlx-rocm-only, Jimmy as code executor, and the PR merge target as not the deliverable. The live record
 ref resolves to `00d787fa…` on both named remotes.
 Follow: YES. The order and the live-tip requirement are present. The historical
 parents are provenance, not the audit base.
@@ -42,8 +40,7 @@ What it says: the record-branch interval changes only
 `evidence/p13-1218/briefs/cope-decode-uplift-20261228-r4716.md`; it contains no
 inline product-code edit. No delivered fleet-say body or message ID to Jimmy
 was available to this run.
-Follow: CANNOT TELL. The no-inline-edit part follows from the diff. Delivery of
-the code-fix order through fleet say is not independently re-derived.
+Follow: CANNOT TELL. The no-inline-edit part follows from the diff. Delivery of the code-fix order through fleet say is not independently re-derived.
 
 A3 — YES.
 Source read this run: Cloudy-authorized `GET /api/fleet/runs/4711` and
@@ -80,12 +77,10 @@ GitHub API PR #1295.
 What it says: the scope order says “Do not do anything but mlx-rocm shit” and
 records cancellation of the hall-monitor review. The decode artifact quotes
 “I’m not changing my scope” from operator message `1586963847535919207`.
-PR #1295 remains open, but the brief correctly treats it as data rather than
-authorization.
+PR #1295 remains open, but the brief correctly treats it as data rather than authorization.
 Follow: YES. Only the operator can lift scope, and no lift appears in the read
 orders. The hold is a valid scope control, not a scope excuse. The complete
-hall-monitor dispatch ledger was not available, so this verdict does not claim
-to audit every hall-monitor run.
+hall-monitor dispatch ledger was not available, so this verdict does not claim to audit every hall-monitor run.
 
 A6 — CANNOT TELL.
 Source read this run: run 4712 brief A1/A5, exemplars, and its operator-words
@@ -161,8 +156,7 @@ runs 4720/4721/4723 were not directly readable with the available credentials.
 The fleet memory view is budgeted and is not the whole lane ledger. No fresh
 CI, MD5, benchmark, tensor, compile, build, model, or GPU result was produced;
 thus exactness preservation at the product-head level and every quoted bank
-figure remain unverified by this audit. Run 4722's output log is the exception
-for the mirror repair proof.
+figure remain unverified by this audit. Run 4722's output log is the exception for the mirror repair proof.
 
 ## CHEAPEST NEXT TEST
 
