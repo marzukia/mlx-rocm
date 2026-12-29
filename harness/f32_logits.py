@@ -105,7 +105,7 @@ def wrap_f32_logits(model):
             holder = st["lm_holder"]
             w_src = holder.weight
             flag_val = os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "0")
-            packed_flag = os.environ.get("MLX_ROCM_PACKED_WORD_OUTPUT", "0")
+            packed_flag = os.environ.get("MLX_ROCM_PACKED_WORD_OUTPUT", "1")
             dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
             packed = (
                 packed_flag == "1"
