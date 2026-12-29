@@ -1,5 +1,7 @@
 # RULING-4752 — partial decode source required
 
+STATUS: SUPERSEDED FOR DIAGNOSTIC SPEED ROWS by RULING-4756; the decode lever remains UNJUDGED.
+
 VERDICT: UNJUDGED — SOURCE REQUIRED. Jimmy's partial phi4-mini update at 2ba7fa0b is not a clean terminal and does not grade the decode lever at b07fa380. The arithmetic is correct, but the executed head lacks the lever commit, only one face is reported, the other face is still running, and the Neon output root is not readable to Cloudy. Pull request #23 remains OPEN/BLOCKED and is not merge-ready.
 
 ## Evidence read this turn
