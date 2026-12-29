@@ -73,7 +73,12 @@ def main():
             for name, values in audit_trace(path).items():
                 target = kernels.setdefault(
                     name,
-                    {"launches": 0, "duration_ms": 0.0, "grid_x": set(), "resource_tuples": set()},
+                    {
+                        "launches": 0,
+                        "duration_ms": 0.0,
+                        "grid_x": set(),
+                        "resource_tuples": set(),
+                    },
                 )
                 target["launches"] += values["launches"]
                 target["duration_ms"] += values["duration_ms"]
@@ -94,7 +99,12 @@ def main():
     )
     output = Path(args.output)
     output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"output": str(output), "route_verdict": result["route_verdict"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {"output": str(output), "route_verdict": result["route_verdict"]},
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

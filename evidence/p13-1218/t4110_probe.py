@@ -29,7 +29,7 @@ import hashlib
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -44,9 +44,9 @@ assert arm in ("A", "B", "C"), "ARM must be A | B | C"
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -60,21 +60,22 @@ B(
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 model, tok, md = R.load_engine(model_src)
-B("T4110-LOAD", "arm=%s model loaded" % arm)
+B("T4110-LOAD", f"arm={arm} model loaded")
 
 # the projection (the f32_logits class: the real f32 vocab table, the tied
 # embed_tokens dequant, the 2.4 GB class)
 lm = F32._lm_module(model)
 tied = getattr(getattr(lm, "args", None), "tie_word_embeddings", None)
 inner = F32._inner(lm)
-holder = inner.embed_tokens if tied else getattr(lm, "lm_head")
+holder = inner.embed_tokens if tied else lm.lm_head
 w_src = holder.weight
 w32 = F32._f32_weights(holder, w_src)
 mx.eval(w32)
 B(
     "T4110-W32",
-    "w32 shape=%s dtype=%s (the real f32 vocab table, the %s holder)"
-    % (tuple(w32.shape), w32.dtype, "tied-embed" if tied else "lm_head"),
+    "w32 shape={} dtype={} (the real f32 vocab table, the {} holder)".format(
+        tuple(w32.shape), w32.dtype, "tied-embed" if tied else "lm_head"
+    ),
 )
 
 # the fixed decode-shape hidden (the (1, 3072) class, the kv 978 context
@@ -112,10 +113,10 @@ call_med = sorted(c for c, s, _ in _recs)[N_STEPS // 2]
 sync_med = sorted(s for c, s, _ in _recs)[N_STEPS // 2]
 last = _recs[-1][2]
 flat = mx.sum(mx.reshape(last, (1, -1))[:, :16])
-sha = hashlib.sha256(("%.6f" % float(flat)).encode()).hexdigest()[:16]
+sha = hashlib.sha256((f"{float(flat):.6f}").encode()).hexdigest()[:16]
 B(
     "T4110-RESULT",
-    "arm=%s per_step=%.4f ms (total %.2f ms / %d) per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians) sha=%s (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output)"
+    "arm=%s per_step=%.4f ms (total %.2f ms / %d) per_call_median=%.2f us (call %.2f + sync %.2f, the decomposition, the medians) sha=%s (the last-call first-16 sum, the arm determinism check: the A vs C match is the gate; the B is the floor control, no projection output)"  # noqa: UP031
     % (
         arm,
         tot * 1000 / N_STEPS,

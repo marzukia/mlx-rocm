@@ -18,6 +18,8 @@ REPO = Path(os.environ["R23_REPO"]).resolve()
 os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 
+import itertools
+
 import mlx.core as mx
 import run as R
 
@@ -47,7 +49,7 @@ def so_path():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def write_json(path, payload):
@@ -85,7 +87,7 @@ def read_dump(path):
 
 def interval_values(stamps):
     ordered = sorted(stamps)
-    return [b - a for a, b in zip(ordered, ordered[1:])]
+    return [b - a for a, b in itertools.pairwise(ordered)]
 
 
 def interval_stats(intervals):
@@ -126,13 +128,13 @@ def main():
     mx.clear_cache()
     mx.set_default_device(mx.gpu)
     phase("PHASE-START", "phase=model_load")
-    model, tok, model_dir = R.load_engine(model_src)
+    model, tok, _model_dir = R.load_engine(model_src)
     phase("PHASE-DONE", "phase=model_load")
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
         raise RuntimeError(f"prompt length mismatch: {len(ids)}")
-    prompt_hash = hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    prompt_hash = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     repo_head = subprocess.check_output(
         ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
     ).strip()
@@ -359,7 +361,7 @@ if __name__ == "__main__":
     out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "status": "ERROR",

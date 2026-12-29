@@ -52,7 +52,7 @@ load_s = time.time() - t0
 text = (R.BATTERY / "identity_prompt.txt").read_text()
 full_ids = R.encode(tok, text, chat=True)
 id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
-print("P3B PROMPT TOKS: %d" % len(full_ids), flush=True)
+print("P3B PROMPT TOKS: %d" % len(full_ids), flush=True)  # noqa: UP031
 
 
 def full_drain():
@@ -110,7 +110,7 @@ for i in range(3):
         }
     )
     print(
-        "P3B-MEASURE-%d drain=%.4f region=%.4f | full_wall=%.4f"
+        "P3B-MEASURE-%d drain=%.4f region=%.4f | full_wall=%.4f"  # noqa: UP031
         % (i, d * 1000, r * 1000, fw),
         flush=True,
     )
@@ -118,13 +118,13 @@ for i in range(3):
 W_region = sorted(m["region_ms"] for m in measures)[1]
 W_drain = sorted(m["drain_ms"] for m in measures)[1]
 print(
-    "P3B-REGION (the driver's own region, the drain explicit, med3) W=%.4f ms (the uninstrumented driver P2: 173.1; P3 in-driver with instrumentation: 149.50)"
-    % W_region,
+    f"P3B-REGION (the driver's own region, the drain explicit, med3) W={W_region:.4f} ms (the uninstrumented driver P2: 173.1; P3 in-driver with instrumentation: 149.50)",
     flush=True,
 )
 print(
-    "P3B-DRAIN med3=%.4f ms (the per-measure: %s) (the pre-registered read: (a) the region ~151-156 + the drain ~11-22 ms = the contamination; (b) the region ~173 + the drain explicit = the backlog is not the cause, the 22 ms is inside the region itself, P3's piece table carries the target)"
-    % (W_drain, [m["drain_ms"] for m in measures]),
+    "P3B-DRAIN med3={:.4f} ms (the per-measure: {}) (the pre-registered read: (a) the region ~151-156 + the drain ~11-22 ms = the contamination; (b) the region ~173 + the drain explicit = the backlog is not the cause, the 22 ms is inside the region itself, P3's piece table carries the target)".format(
+        W_drain, [m["drain_ms"] for m in measures]
+    ),
     flush=True,
 )
 print("P3B-FULL-WALLS %s" % [m["full_wall_s"] for m in measures], flush=True)
@@ -145,7 +145,7 @@ json.dump(
         "drain_walls_ms": [m["drain_ms"] for m in measures],
         "full_walls_s": [m["full_wall_s"] for m in measures],
     },
-    open(os.path.join(out_dir, run_tag + ".json"), "w"),
+    open(os.path.join(out_dir, run_tag + ".json"), "w"),  # noqa: SIM115
     indent=1,
 )
 print("P3B-DONE", flush=True)

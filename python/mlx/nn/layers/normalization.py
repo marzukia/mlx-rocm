@@ -1,6 +1,5 @@
 # Copyright © 2023 Apple Inc.
 
-from typing import Tuple
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -354,7 +353,7 @@ class BatchNorm(Module):
             f"track_running_stats={self.track_running_stats}"
         )
 
-    def _calc_stats(self, x: mx.array, ddof: int = 0) -> Tuple[mx.array, mx.array]:
+    def _calc_stats(self, x: mx.array, ddof: int = 0) -> tuple[mx.array, mx.array]:
         """
         Calculate the mean and variance of the input tensor across the batch
         and spatial dimensions.
@@ -366,7 +365,7 @@ class BatchNorm(Module):
         Returns:
             tuple: Tuple containing mean and variance.
         """
-        reduction_axes = tuple(range(0, x.ndim - 1))
+        reduction_axes = tuple(range(x.ndim - 1))
 
         mean = mx.mean(x, axis=reduction_axes)
         var = mx.var(x, axis=reduction_axes, ddof=ddof)

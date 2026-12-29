@@ -9,8 +9,16 @@ change = {
     "name": "REFERENCE_STYLE_16_ROW_X_4_HEAD_SLOT_PARTITION",
     "status": "PROPOSED_NOT_BUILT",
     "sites": [
-        {"path": "mlx/backend/rocm/flash_attention_wmma.hip", "lines": "983-1014", "change": "Replace the fixed 64-row, one-head, no-split host partition with a 16-row, four-head-slot, split-KV partition; preserve BN=64 and DW=128."},
-        {"path": "mlx/backend/rocm/flash_attention_wmma.hip", "lines": "1167-1169", "change": "Add the matching launch and combine path for the new partition; do not reuse the closed 32x32x64 retile route."},
+        {
+            "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+            "lines": "983-1014",
+            "change": "Replace the fixed 64-row, one-head, no-split host partition with a 16-row, four-head-slot, split-KV partition; preserve BN=64 and DW=128.",
+        },
+        {
+            "path": "mlx/backend/rocm/flash_attention_wmma.hip",
+            "lines": "1167-1169",
+            "change": "Add the matching launch and combine path for the new partition; do not reuse the closed 32x32x64 retile route.",
+        },
     ],
 }
 geometry = {
@@ -64,7 +72,13 @@ gates = [
     "No speed sentence in the terminal; Cloudy computes any speed statement.",
 ]
 price = {
-    "under_this_order": {"attempts": 0, "seconds": 0, "build": "NOT_RUN", "card": "NONE", "gpu_run": "NOT_RUN"},
+    "under_this_order": {
+        "attempts": 0,
+        "seconds": 0,
+        "build": "NOT_RUN",
+        "card": "NONE",
+        "gpu_run": "NOT_RUN",
+    },
     "if_authorized": {
         "score_screen": "2 attempts x 6 s = 12 s",
         "timed_card": "8 attempts x 4.5 s + 24 s process/capture = 60 s",
@@ -89,20 +103,45 @@ analysis = {
     "acceptance_options": options,
     "gates": gates,
     "price": price,
-    "controls": {"build": "NOT_RUN", "card": "NONE", "gpu_run": "NOT_RUN", "decode": "FROZEN", "pr": "NONE", "merge": "NONE", "anchor": "UNCHANGED", "vllm": "UNTOUCHED", "speed_sentence": "NONE"},
+    "controls": {
+        "build": "NOT_RUN",
+        "card": "NONE",
+        "gpu_run": "NOT_RUN",
+        "decode": "FROZEN",
+        "pr": "NONE",
+        "merge": "NONE",
+        "anchor": "UNCHANGED",
+        "vllm": "UNTOUCHED",
+        "speed_sentence": "NONE",
+    },
     "no_speed_sentence": True,
 }
-(OUT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-(OUT / "predictions.json").write_text(json.dumps({"prediction": prediction, "geometry": geometry, "acceptance_options": options, "price": price, "status": "NOT_MEASURED"}, indent=2, sort_keys=True) + "\n")
+(OUT / "analysis.json").write_text(
+    json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+)
+(OUT / "predictions.json").write_text(
+    json.dumps(
+        {
+            "prediction": prediction,
+            "geometry": geometry,
+            "acceptance_options": options,
+            "price": price,
+            "status": "NOT_MEASURED",
+        },
+        indent=2,
+        sort_keys=True,
+    )
+    + "\n"
+)
 terminal = f"""# R187/R188 attention candidate card
 
 STATUS=FILE_ONLY_ATTENTION_CANDIDATE_CARD; BUILD=NOT_RUN; CARD=NONE; GPU_RUN=NOT_RUN; DECODE=FROZEN; NO_SPEED_SENTENCE.
-CHANGE={change['name']}; SITES=mlx/backend/rocm/flash_attention_wmma.hip:983-1014 and :1167-1169; STATUS=PROPOSED_NOT_BUILT.
+CHANGE={change["name"]}; SITES=mlx/backend/rocm/flash_attention_wmma.hip:983-1014 and :1167-1169; STATUS=PROPOSED_NOT_BUILT.
 GEOMETRY=reference_workgroups=496; ours_workgroups=384; reference_allocated_rows=31744; ours_allocated_rows=24576; allocated_row_delta=7168.
-PREDICTION={prediction['arithmetic']}; STATUS=NOT_MEASURED; MODEL=REFERENCE_PARITY_NOT_OCCUPANCY_RATIO.
-ACCEPTANCE_BYTE_EXACT_RULE={options['byte_exact_rule']['prediction']}; BYTE_EXACT_CONDITION={options['byte_exact_rule']['byte_exact_condition']}
-ACCEPTANCE_OPTION_A_TOLERANCE={options['option_A_tolerance']['prediction']}; STOP={options['option_A_tolerance']['stop']}
-ACCEPTANCE_OPTION_B_WIDENED_STORE={options['option_B_widened_store']['prediction']}; BYTE_MODEL={options['option_B_widened_store']['byte_model']}
+PREDICTION={prediction["arithmetic"]}; STATUS=NOT_MEASURED; MODEL=REFERENCE_PARITY_NOT_OCCUPANCY_RATIO.
+ACCEPTANCE_BYTE_EXACT_RULE={options["byte_exact_rule"]["prediction"]}; BYTE_EXACT_CONDITION={options["byte_exact_rule"]["byte_exact_condition"]}
+ACCEPTANCE_OPTION_A_TOLERANCE={options["option_A_tolerance"]["prediction"]}; STOP={options["option_A_tolerance"]["stop"]}
+ACCEPTANCE_OPTION_B_WIDENED_STORE={options["option_B_widened_store"]["prediction"]}; BYTE_MODEL={options["option_B_widened_store"]["byte_model"]}
 PRICE_UNDER_THIS_ORDER=0 attempts x 0 s; IF_AUTHORIZED=2 attempts x 6 s + 8 attempts x 4.5 s + 24 s process/capture = 72 s; HARD_STOP_S=120.
 GATES={len(gates)} required gates in analysis.json; no untracked files at exit.
 SCOPE=build=NOT_RUN; card=NONE; gpu_run=NOT_RUN; decode=FROZEN; pr=NONE; merge=NONE; anchor=UNCHANGED; vllm=UNTOUCHED.
@@ -126,6 +165,18 @@ GEOMETRY=reference (15872/32)*(4/4)=496; ours (3072/128)*(16/1)=384; allocated-r
 Git authorship is unchanged. All predictions and prices are file-only until an acceptance option and build decision are issued.
 """
 (OUT / "PROVENANCE.md").write_text(provenance)
-rows = "".join(f"<li><strong>{html.escape(key)}</strong>: {html.escape(str(value))}</li>" for key, value in (("status", analysis["status"]), ("change", change["name"]), ("prediction", prediction["arithmetic"]), ("price under this order", "0 attempts x 0 s"), ("if authorized", "72 s"), ("gates", len(gates))))
-(OUT / "report.html").write_text(f"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>R187/R188 attention candidate card</title></head><body><h1>R187/R188 attention candidate card</h1><p>FILE ONLY. Build=NOT_RUN; card=NONE; GPU run=NOT_RUN; decode=FROZEN; no speed sentence.</p><ul>{rows}</ul><p>Evidence: evidence/p13-1218/r187-r188-attention-candidate/.</p></body></html>\n")
+rows = "".join(
+    f"<li><strong>{html.escape(key)}</strong>: {html.escape(str(value))}</li>"
+    for key, value in (
+        ("status", analysis["status"]),
+        ("change", change["name"]),
+        ("prediction", prediction["arithmetic"]),
+        ("price under this order", "0 attempts x 0 s"),
+        ("if authorized", "72 s"),
+        ("gates", len(gates)),
+    )
+)
+(OUT / "report.html").write_text(
+    f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R187/R188 attention candidate card</title></head><body><h1>R187/R188 attention candidate card</h1><p>FILE ONLY. Build=NOT_RUN; card=NONE; GPU run=NOT_RUN; decode=FROZEN; no speed sentence.</p><ul>{rows}</ul><p>Evidence: evidence/p13-1218/r187-r188-attention-candidate/.</p></body></html>\n'
+)
 print(f"R187_ATTENTION_CARD=WRITTEN output={OUT}")

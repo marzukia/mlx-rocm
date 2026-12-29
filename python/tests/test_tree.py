@@ -1,11 +1,11 @@
 # Copyright © 2023 Apple Inc.
 
-import unittest
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.utils
 import mlx_tests
+
+from mlx import nn
 
 
 class TestTreeUtils(mlx_tests.MLXTestCase):

@@ -64,7 +64,9 @@ def md5(path):
 
 
 def git_head(repo):
-    return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+    ).strip()
 
 
 def base_env():
@@ -72,12 +74,24 @@ def base_env():
     for key in list(env):
         if key.startswith("MLX_ROCM_"):
             del env[key]
-    for key in ("FA_PROFILE", "R28_PHASE", "R140_PROMPT_JSON", "R141_PROMPT_JSON", "PYTHONPATH"):
+    for key in (
+        "FA_PROFILE",
+        "R28_PHASE",
+        "R140_PROMPT_JSON",
+        "R141_PROMPT_JSON",
+        "PYTHONPATH",
+    ):
         env.pop(key, None)
-    env.update({
-        "TMPDIR": "/var/tmp", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
-        "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1", "ROCR_VISIBLE_DEVICES": "0",
-    })
+    env.update(
+        {
+            "TMPDIR": "/var/tmp",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONUNBUFFERED": "1",
+            "ROCR_VISIBLE_DEVICES": "0",
+        }
+    )
     return env
 
 
@@ -92,14 +106,27 @@ def run_process(command, env, logfile, cwd, timeout_s, arm_header=None):
             mlx_vars = {key: env[key] for key in env if key.startswith("MLX_ROCM_")}
             for key in sorted(mlx_vars):
                 handle.write(f"{key}={mlx_vars[key]}\n")
-            handle.write("MLX_ROCM_VARS=" + ("EMPTY" if not mlx_vars else "NOT_EMPTY") + "\n")
-            handle.write("ASSERTION=" + ("PASS" if not mlx_vars else "FAIL_VOID") + "\n")
-            handle.write("DEFAULT_ROUTE=" + ("no" if env.get("MLX_ROCM_R159") == "1" else "yes") + "\n")
+            handle.write(
+                "MLX_ROCM_VARS=" + ("EMPTY" if not mlx_vars else "NOT_EMPTY") + "\n"
+            )
+            handle.write(
+                "ASSERTION=" + ("PASS" if not mlx_vars else "FAIL_VOID") + "\n"
+            )
+            handle.write(
+                "DEFAULT_ROUTE="
+                + ("no" if env.get("MLX_ROCM_R159") == "1" else "yes")
+                + "\n"
+            )
             handle.flush()
         try:
             proc = subprocess.run(
-                command, cwd=str(cwd), env=env, stdout=handle, stderr=subprocess.STDOUT,
-                timeout=max(1, timeout_s + 15), check=False,
+                command,
+                cwd=str(cwd),
+                env=env,
+                stdout=handle,
+                stderr=subprocess.STDOUT,
+                timeout=max(1, timeout_s + 15),
+                check=False,
             )
             return proc.returncode
         except subprocess.TimeoutExpired:
@@ -113,7 +140,7 @@ def run_arm(group, repo, target, wheel_md5, route="off"):
     if left <= 0:
         CAP_STOPPED = 1
         FAILED += 1
-        log(f"R40I-CAP-STOP group={group} elapsed_s={CAP_S-left}")
+        log(f"R40I-CAP-STOP group={group} elapsed_s={CAP_S - left}")
         return 124
     root = OUT / group
     out = root / "phi4-mini-raw"
@@ -122,15 +149,25 @@ def run_arm(group, repo, target, wheel_md5, route="off"):
     out.mkdir(parents=True, exist_ok=True)
     logfile = root / "phi4-mini.log"
     env = BASE_ENV.copy()
-    env.update({
-        "PYTHONPATH": f"{target}:{PYROOT}", "R89_PYROOT": str(PYROOT),
-        "R70_REPO": str(repo), "R70_EXPECTED_SO_MD5": wheel_md5,
-        "R70_BINARY_SOURCE": f"R40I_{group}", "R70_REQUIRE_RESIDENCY": "0",
-        "R70_REPS": "10", "R70_OUTPUT_GATE": "1",
-        "R70_ENGINE_CHANGE": "R40I_C9_MINIMAL_REBUILD" if repo == REPO else "NONE",
-        "R140_PROMPT_JSON": str(Path.home() / "r141-phi4-attempt3/phi4-prompt.json"),
-        "R141_PROMPT_JSON": str(Path.home() / "r141-phi4-attempt3/phi4-prompt.json"),
-    })
+    env.update(
+        {
+            "PYTHONPATH": f"{target}:{PYROOT}",
+            "R89_PYROOT": str(PYROOT),
+            "R70_REPO": str(repo),
+            "R70_EXPECTED_SO_MD5": wheel_md5,
+            "R70_BINARY_SOURCE": f"R40I_{group}",
+            "R70_REQUIRE_RESIDENCY": "0",
+            "R70_REPS": "10",
+            "R70_OUTPUT_GATE": "1",
+            "R70_ENGINE_CHANGE": "R40I_C9_MINIMAL_REBUILD" if repo == REPO else "NONE",
+            "R140_PROMPT_JSON": str(
+                Path.home() / "r141-phi4-attempt3/phi4-prompt.json"
+            ),
+            "R141_PROMPT_JSON": str(
+                Path.home() / "r141-phi4-attempt3/phi4-prompt.json"
+            ),
+        }
+    )
     if route == "bad":
         env["MLX_ROCM_R159"] = "1"
     header = (
@@ -146,13 +183,28 @@ def run_arm(group, repo, target, wheel_md5, route="off"):
                 handle.write(f"{key}={mlx_vars[key]}\n")
             handle.write("MLX_ROCM_VARS=NOT_EMPTY\nASSERTION=FAIL_VOID\n")
         (results / "phi4-mini.rc").write_text("1\n")
-        log(f"R40I-ARM-VOID group={group} expected_bad_case={route == 'bad'} mlx_vars={json.dumps(mlx_vars, sort_keys=True)}")
+        log(
+            f"R40I-ARM-VOID group={group} expected_bad_case={route == 'bad'} mlx_vars={json.dumps(mlx_vars, sort_keys=True)}"
+        )
         if route != "bad":
             FAILED += 1
         return 1
     rc = run_process(
-        ["timeout", str(max(1, left)), str(PY), str(PROBE), "phi4-mini", str(Path.home() / "models/Phi-4-mini-instruct-q8full"), str(out), "unprofiled"],
-        env, logfile, repo, left, header,
+        [
+            "timeout",
+            str(max(1, left)),
+            str(PY),
+            str(PROBE),
+            "phi4-mini",
+            str(Path.home() / "models/Phi-4-mini-instruct-q8full"),
+            str(out),
+            "unprofiled",
+        ],
+        env,
+        logfile,
+        repo,
+        left,
+        header,
     )
     (results / "phi4-mini.rc").write_text(f"{rc}\n")
     produced = out / "phi4-mini-unprofiled.json"
@@ -175,9 +227,17 @@ def build_restored():
         return 2
     build_dir = BUILD / "temp.linux-x86_64-cpython-314/mlx.core"
     cmake = [
-        "cmake", "-S", str(REPO), "-B", str(build_dir), "-DMLX_BUILD_ROCM=ON",
-        "-DCMAKE_HIP_ARCHITECTURES=gfx1201", "-DMLX_BUILD_PYTHON_BINDINGS=ON",
-        "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=/opt/rocm", "-DPython_EXECUTABLE=" + str(PY),
+        "cmake",
+        "-S",
+        str(REPO),
+        "-B",
+        str(build_dir),
+        "-DMLX_BUILD_ROCM=ON",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1201",
+        "-DMLX_BUILD_PYTHON_BINDINGS=ON",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_PREFIX_PATH=/opt/rocm",
+        "-DPython_EXECUTABLE=" + str(PY),
     ]
     log(f"R40I-CONFIGURE-START remaining_s={left}")
     rc = run_process(cmake, BASE_ENV, OUT / "logs/configure.log", REPO, min(180, left))
@@ -186,16 +246,35 @@ def build_restored():
         log(f"R40I-CONFIGURE-DONE rc={rc}")
         return rc
     left = remaining()
-    install = [str(UV), "pip", "install", "--python", str(PY), "--no-deps", "--reinstall", "--no-cache", "--target", str(TARGET), str(REPO)]
+    install = [
+        str(UV),
+        "pip",
+        "install",
+        "--python",
+        str(PY),
+        "--no-deps",
+        "--reinstall",
+        "--no-cache",
+        "--target",
+        str(TARGET),
+        str(REPO),
+    ]
     install_env = BASE_ENV.copy()
-    install_env["CMAKE_ARGS"] = "-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm"
+    install_env["CMAKE_ARGS"] = (
+        "-DMLX_BUILD_ROCM=ON -DCMAKE_HIP_ARCHITECTURES=gfx1201 -DMLX_BUILD_PYTHON_BINDINGS=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/opt/rocm"
+    )
     log(f"R40I-BUILD-START remaining_s={left}")
     rc = run_process(install, install_env, OUT / "logs/build.log", REPO, min(300, left))
     library = TARGET / "mlx/lib/libmlx.so"
     RESTORED_MD5 = md5(library) if library.exists() else "MISSING"
     symbols = 0
     if library.exists():
-        symbols = sum("rocm" in line for line in subprocess.check_output(["nm", "-D", str(library)], text=True).splitlines())
+        symbols = sum(
+            "rocm" in line
+            for line in subprocess.check_output(
+                ["nm", "-D", str(library)], text=True
+            ).splitlines()
+        )
     (OUT / "results/restored-build.env").write_text(
         f"build_rc={rc}\nlibrary={library}\nlibrary_md5={RESTORED_MD5}\nrocm_symbol_count={symbols}\nsource_head={git_head(REPO)}\n"
     )
@@ -210,9 +289,28 @@ def build_restored():
 def acceptance_checks():
     flash = "mlx/backend/rocm/flash_attention_wmma.hip"
     qmm = "mlx/backend/rocm/quantized/qmm.hip"
-    known = subprocess.run(["git", "-C", str(REPO), "diff", "--exit-code", KNOWN_GOOD_HEAD, "HEAD", "--", flash], check=False).returncode
-    qmm_diff = subprocess.run(["git", "-C", str(REPO), "diff", "--exit-code", PR_HEAD, "HEAD", "--", qmm], check=False).returncode
-    names = subprocess.check_output(["git", "-C", str(REPO), "diff", "--name-only", PR_HEAD, "HEAD", "--", "mlx/"], text=True).splitlines()
+    known = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(REPO),
+            "diff",
+            "--exit-code",
+            KNOWN_GOOD_HEAD,
+            "HEAD",
+            "--",
+            flash,
+        ],
+        check=False,
+    ).returncode
+    qmm_diff = subprocess.run(
+        ["git", "-C", str(REPO), "diff", "--exit-code", PR_HEAD, "HEAD", "--", qmm],
+        check=False,
+    ).returncode
+    names = subprocess.check_output(
+        ["git", "-C", str(REPO), "diff", "--name-only", PR_HEAD, "HEAD", "--", "mlx/"],
+        text=True,
+    ).splitlines()
     valid = known == 0 and qmm_diff == 0 and names == [flash]
     (OUT / "results/acceptance.env").write_text(
         f"restored_head={git_head(REPO)}\npr_head={git_head(PR_REPO)}\nflash_vs_known_good={'PASS' if known == 0 else 'FAIL'}\nqmm_vs_pr={'PASS' if qmm_diff == 0 else 'FAIL'}\nrestore_vs_pr_files={','.join(names)}\npr_wheel_md5={md5(PR_TARGET / 'mlx/lib/libmlx.so')}\n"
@@ -223,7 +321,7 @@ def acceptance_checks():
 
 
 def main():
-    global FAILED, CAP_STOPPED
+    global FAILED
     if (OUT / "results/session.env").exists():
         log(f"R40I-ABORT prior_session={OUT / 'results/session.env'}")
         return 2
@@ -242,7 +340,9 @@ def main():
         return 4
     lock.write("r40i-c9-minimal-rebuild\n")
     lock.flush()
-    log(f"R40I-START iso={START_ISO} cap_s={CAP_S} restored_head={RESTORED_HEAD} pr_head={PR_HEAD}")
+    log(
+        f"R40I-START iso={START_ISO} cap_s={CAP_S} restored_head={RESTORED_HEAD} pr_head={PR_HEAD}"
+    )
     log("R40I-PREFLIGHT PASS")
     build_rc = build_restored()
     if build_rc == 0:
@@ -266,7 +366,9 @@ def finish(rc):
         f"pr_wheel_md5={PR_MD5}\nrestored_source_head={RESTORED_HEAD}\npr_source_head={PR_HEAD}\n"
         f"cap_s={CAP_S}\ncap_stopped={CAP_STOPPED}\ndecode=FROZEN\n"
     )
-    log(f"R40I-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}")
+    log(
+        f"R40I-SESSION-DONE iso={done_iso} elapsed_s={elapsed} rc={rc} failed={FAILED} cap_stopped={CAP_STOPPED}"
+    )
 
 
 def signal_exit(signum, _frame):
@@ -279,7 +381,7 @@ if __name__ == "__main__":
     rc = 1
     try:
         rc = main()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         FAILED += 1
         log(f"R40I-EXCEPTION {type(exc).__name__}: {exc}")
         rc = 1

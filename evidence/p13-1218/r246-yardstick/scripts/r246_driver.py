@@ -9,7 +9,9 @@ import time
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("r246_r242_base", SCRIPT_DIR / "r242_driver.py")
+spec = importlib.util.spec_from_file_location(
+    "r246_r242_base", SCRIPT_DIR / "r242_driver.py"
+)
 r = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(r)
 
@@ -17,7 +19,9 @@ WINDOW_A_DRIVER_MD5 = "827fc065c4d507d7549af16a45b98846"
 
 r.ROOT = Path(os.environ.get("R246_RUN_ROOT", "/var/tmp/r246-runs"))
 r.PROBE = Path(os.environ.get("R246_PROBE", str(SCRIPT_DIR / "r115_probe.py")))
-r.BANKED_FILE = Path(os.environ.get("R246_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json")))
+r.BANKED_FILE = Path(
+    os.environ.get("R246_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json"))
+)
 r.CAP_S = float(os.environ.get("R246_CAP_S", "240"))
 r.PHASE_CAP_S = float(os.environ.get("R246_PHASE_CAP_S", "120"))
 r.REFERENCE_FACE_MS = 101.778
@@ -28,21 +32,25 @@ base_control_env = r.control_env
 
 def our_env():
     env = base_control_env()
-    env.update({
-        "R70_REPO": str(r.CONTROL_REPO),
-        "R70_EXPECTED_SO_MD5": r.CONTROL_WHEEL,
-        "R70_BINARY_SOURCE": "R246_O",
-        "R70_REPS": "22",
-        "R70_OUTPUT_GATE": "1",
-        "R70_REQUIRE_RESIDENCY": "0",
-        "MLX_ROCM_QMM_PATH_TRACE": "1",
-        "MLX_ROCM_LAYOUT_FUSED_STAGING": "1",
-        "R40R_PROBE_PATH": str(r.PROBE),
-        "R115_TIMER_ARM": "1",
-        "R89_PYROOT": str(r.AHOME / ".venvs/mlx-rocm-p13/lib/python3.14/site-packages"),
-        "R246_LABEL": "O",
-        "R246_REGION": "A",
-    })
+    env.update(
+        {
+            "R70_REPO": str(r.CONTROL_REPO),
+            "R70_EXPECTED_SO_MD5": r.CONTROL_WHEEL,
+            "R70_BINARY_SOURCE": "R246_O",
+            "R70_REPS": "22",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REQUIRE_RESIDENCY": "0",
+            "MLX_ROCM_QMM_PATH_TRACE": "1",
+            "MLX_ROCM_LAYOUT_FUSED_STAGING": "1",
+            "R40R_PROBE_PATH": str(r.PROBE),
+            "R115_TIMER_ARM": "1",
+            "R89_PYROOT": str(
+                r.AHOME / ".venvs/mlx-rocm-p13/lib/python3.14/site-packages"
+            ),
+            "R246_LABEL": "O",
+            "R246_REGION": "A",
+        }
+    )
     return env
 
 
@@ -56,7 +64,9 @@ def poll_settled(phase, pre_stop_free):
     for sample in range(1, 51):
         snapshot = r.device_snapshot()
         free = snapshot.get("free_bytes")
-        r.log(f"R246-VRAM-SAMPLE phase={phase} sample={sample} pre_stop_free={pre_stop_free} free_bytes={free} target_occupants={json.dumps(snapshot.get('target_occupants', []), sort_keys=True)}")
+        r.log(
+            f"R246-VRAM-SAMPLE phase={phase} sample={sample} pre_stop_free={pre_stop_free} free_bytes={free} target_occupants={json.dumps(snapshot.get('target_occupants', []), sort_keys=True)}"
+        )
         equal_samples = equal_samples + 1 if previous == free else 0
         previous = free
         if sample >= 10 and equal_samples >= 5:
@@ -64,7 +74,9 @@ def poll_settled(phase, pre_stop_free):
         if sample < 50:
             time.sleep(0.2)
     settled = sample >= 10 and equal_samples >= 5
-    r.log(f"R246-VRAM-SETTLED phase={phase} samples={sample} pre_stop_free={pre_stop_free} free_bytes={snapshot.get('free_bytes') if snapshot else None} settled={int(settled)}")
+    r.log(
+        f"R246-VRAM-SETTLED phase={phase} samples={sample} pre_stop_free={pre_stop_free} free_bytes={snapshot.get('free_bytes') if snapshot else None} settled={int(settled)}"
+    )
     if not settled:
         raise RuntimeError(f"VRAM_NOT_SETTLED:{phase}")
     return snapshot
@@ -74,10 +86,16 @@ r.poll_settled = poll_settled
 
 
 def dry_run():
-    commands = {"R1": r.reference_command(), "O": r.our_command(), "R2": r.reference_command()}
+    commands = {
+        "R1": r.reference_command(),
+        "O": r.our_command(),
+        "R2": r.reference_command(),
+    }
     snapshot = r.device_snapshot()
     for phase, command in commands.items():
-        r.log(f"R246-DRY-RUN phase={phase} command={json.dumps(command)} reference_server_md5={r.REFERENCE_SERVER_MD5} gguf_md5={r.GGUF_MD5} control_wheel_md5={r.CONTROL_WHEEL} window_a_driver={r.PROBE} window_a_driver_md5={WINDOW_A_DRIVER_MD5}")
+        r.log(
+            f"R246-DRY-RUN phase={phase} command={json.dumps(command)} reference_server_md5={r.REFERENCE_SERVER_MD5} gguf_md5={r.GGUF_MD5} control_wheel_md5={r.CONTROL_WHEEL} window_a_driver={r.PROBE} window_a_driver_md5={WINDOW_A_DRIVER_MD5}"
+        )
     r.log(f"R246-DRY-RUN-DEVICE {json.dumps(snapshot, sort_keys=True)}")
     free = snapshot.get("free_bytes")
     status, error = "PASS", None
@@ -105,7 +123,9 @@ def dry_run():
 
 def evaluate(phases):
     by_label = {item["label"]: item for item in phases}
-    if set(by_label) != {"R1", "O", "R2"} or any(item.get("status") != "COMPLETE" for item in phases):
+    if set(by_label) != {"R1", "O", "R2"} or any(
+        item.get("status") != "COMPLETE" for item in phases
+    ):
         return {"status": "NOT_EVALUATED"}
     r1 = by_label["R1"].get("median_ms")
     our = by_label["O"].get("median_ms")
@@ -128,15 +148,35 @@ def evaluate(phases):
         "d": bracket_disagree,
     }
     reads = {
-        "a": {"condition_met": conditions["a"], "outcome": "SHIFT_INSIDE_OUR_WINDOW_A_PATH" if conditions["a"] else "NOT_MET"},
-        "b": {"condition_met": conditions["b"], "outcome": "SURROUNDING_STATE_MOVES_BOTH_ENGINES" if conditions["b"] else "NOT_MET"},
-        "c": {"condition_met": conditions["c"], "outcome": "VEHICLE_OFF" if conditions["c"] else "NOT_MET"},
-        "d": {"condition_met": conditions["d"], "outcome": "REFERENCE_BRACKET_NOT_REPEATABLE" if conditions["d"] else "NOT_MET"},
+        "a": {
+            "condition_met": conditions["a"],
+            "outcome": "SHIFT_INSIDE_OUR_WINDOW_A_PATH"
+            if conditions["a"]
+            else "NOT_MET",
+        },
+        "b": {
+            "condition_met": conditions["b"],
+            "outcome": "SURROUNDING_STATE_MOVES_BOTH_ENGINES"
+            if conditions["b"]
+            else "NOT_MET",
+        },
+        "c": {
+            "condition_met": conditions["c"],
+            "outcome": "VEHICLE_OFF" if conditions["c"] else "NOT_MET",
+        },
+        "d": {
+            "condition_met": conditions["d"],
+            "outcome": "REFERENCE_BRACKET_NOT_REPEATABLE"
+            if conditions["d"]
+            else "NOT_MET",
+        },
     }
     return {
         "status": "EVALUATED",
         "reads": reads,
-        "defect_verdict": "INSTRUMENT_FINDING_FIRST" if bracket_disagree else "NOT_ASSIGNED",
+        "defect_verdict": "INSTRUMENT_FINDING_FIRST"
+        if bracket_disagree
+        else "NOT_ASSIGNED",
         "reference_anchor_ms": anchor,
         "bank_range_ms": [bank_low, bank_high],
         "our_slow_threshold_ms": bank_high * 1.05,
@@ -147,7 +187,18 @@ def evaluate(phases):
     }
 
 
-def write_analysis(status, error, phases, dry, evaluation, started, done, elapsed, stop_reason, final_settled=None):
+def write_analysis(
+    status,
+    error,
+    phases,
+    dry,
+    evaluation,
+    started,
+    done,
+    elapsed,
+    stop_reason,
+    final_settled=None,
+):
     analysis = {
         "status": status,
         "error": error,
@@ -179,7 +230,9 @@ def write_analysis(status, error, phases, dry, evaluation, started, done, elapse
         "vllm": "UNTOUCHED",
         "pr": "UNCHANGED",
     }
-    (r.ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (r.ROOT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     return analysis
 
 
@@ -192,15 +245,41 @@ def main():
     ids = payload["ids"]
     r.ROOT.mkdir(parents=True)
     r.SESSION_LOG = r.ROOT / "session.log"
-    r.log(f"R246-IDENTITY-GATE prompt_n={payload['prompt_tokens']} prompt_sha256={payload['prompt_sha256']}")
+    r.log(
+        f"R246-IDENTITY-GATE prompt_n={payload['prompt_tokens']} prompt_sha256={payload['prompt_sha256']}"
+    )
     dry = dry_run()
-    (r.ROOT / "dry-run.json").write_text(json.dumps(dry, indent=2, sort_keys=True) + "\n")
+    (r.ROOT / "dry-run.json").write_text(
+        json.dumps(dry, indent=2, sort_keys=True) + "\n"
+    )
     if dry["status"] != "PASS":
-        write_analysis(dry["status"], dry.get("error"), [], dry, {"status": "NOT_EVALUATED"}, None, None, 0.0, None)
-        r.log(f"R246-RESULT {json.dumps({'status': dry['status'], 'error': dry.get('error')}, sort_keys=True)}")
+        write_analysis(
+            dry["status"],
+            dry.get("error"),
+            [],
+            dry,
+            {"status": "NOT_EVALUATED"},
+            None,
+            None,
+            0.0,
+            None,
+        )
+        r.log(
+            f"R246-RESULT {json.dumps({'status': dry['status'], 'error': dry.get('error')}, sort_keys=True)}"
+        )
         return 1
     if os.environ.get("R246_DRY_RUN_ONLY") == "1":
-        write_analysis("DRY_RUN_PASS", None, [], dry, {"status": "NOT_EVALUATED"}, None, None, 0.0, None)
+        write_analysis(
+            "DRY_RUN_PASS",
+            None,
+            [],
+            dry,
+            {"status": "NOT_EVALUATED"},
+            None,
+            None,
+            0.0,
+            None,
+        )
         r.log("R246-DRY-RUN-PASS")
         return 0
     r.START_ISO = r.iso_now()
@@ -230,7 +309,9 @@ def main():
         "occupant_scope": "TARGET_CARD_ONLY",
         "cause_line": "CAUSE=UNNAMED",
     }
-    (r.ROOT / "run-plan.json").write_text(json.dumps(run_plan, indent=2, sort_keys=True) + "\n")
+    (r.ROOT / "run-plan.json").write_text(
+        json.dumps(run_plan, indent=2, sort_keys=True) + "\n"
+    )
     lock = (r.AHOME / "gpu.lock.1").open("a")
     try:
         try:
@@ -239,7 +320,9 @@ def main():
             raise RuntimeError("GPU_LOCK")
         lock.write("r246-yardstick\n")
         lock.flush()
-        r.log(f"R246-SESSION-START iso={r.START_ISO} cap_s={r.CAP_S} phase_cap_s={r.PHASE_CAP_S} executed_phase_order=R1,O,R2")
+        r.log(
+            f"R246-SESSION-START iso={r.START_ISO} cap_s={r.CAP_S} phase_cap_s={r.PHASE_CAP_S} executed_phase_order=R1,O,R2"
+        )
         phases = []
         stop_reason = None
         for label in ("R1", "O", "R2"):
@@ -258,16 +341,38 @@ def main():
         final_settled = None
         if not stop_reason:
             try:
-                final_settled = r.poll_settled("session-teardown", phases[-1].get("device_settled", {}).get("free_bytes"))
-            except Exception as exc:
+                final_settled = r.poll_settled(
+                    "session-teardown",
+                    phases[-1].get("device_settled", {}).get("free_bytes"),
+                )
+            except Exception as exc:  # noqa: BLE001
                 stop_reason = f"FINAL_VRAM:{exc}"
         evaluation = evaluate(phases)
-        status = "COMPLETE" if not stop_reason and evaluation.get("status") == "EVALUATED" else "GATE_FAIL"
+        status = (
+            "COMPLETE"
+            if not stop_reason and evaluation.get("status") == "EVALUATED"
+            else "GATE_FAIL"
+        )
         done_iso = r.iso_now()
         elapsed = time.monotonic() - r.START_MONO
-        r.log(f"R246-SESSION-DONE iso={done_iso} elapsed_s={elapsed:.6f} executed_phase_order={json.dumps(r.EXECUTED_PHASES)}")
-        write_analysis(status, stop_reason, phases, dry, evaluation, r.START_ISO, done_iso, elapsed, stop_reason, final_settled)
-        r.log(f"R246-RESULT {json.dumps({'status': status, 'error': stop_reason, 'elapsed_s': elapsed, 'phases': r.EXECUTED_PHASES}, sort_keys=True)}")
+        r.log(
+            f"R246-SESSION-DONE iso={done_iso} elapsed_s={elapsed:.6f} executed_phase_order={json.dumps(r.EXECUTED_PHASES)}"
+        )
+        write_analysis(
+            status,
+            stop_reason,
+            phases,
+            dry,
+            evaluation,
+            r.START_ISO,
+            done_iso,
+            elapsed,
+            stop_reason,
+            final_settled,
+        )
+        r.log(
+            f"R246-RESULT {json.dumps({'status': status, 'error': stop_reason, 'elapsed_s': elapsed, 'phases': r.EXECUTED_PHASES}, sort_keys=True)}"
+        )
         return 0 if status == "COMPLETE" else 1
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)

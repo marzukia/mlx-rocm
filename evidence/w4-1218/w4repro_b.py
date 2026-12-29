@@ -43,10 +43,11 @@ want = scen["expected"].strip().lower()
 graded = clean(R.answer_segment(raw, thinking)).lower()
 passed = graded == want
 print(
-    "REPRO-B %s: prompt=%r expected=%r passed=%s thinking=%s"
-    % (model_id, scen["prompt"], scen["expected"], passed, thinking),
+    "REPRO-B {}: prompt={!r} expected={!r} passed={} thinking={}".format(
+        model_id, scen["prompt"], scen["expected"], passed, thinking
+    ),
     flush=True,
 )
-print("REPRO-B %s RAW-HEAD: %r" % (model_id, text[:500]), flush=True)
-print("REPRO-B %s GRADED: %r" % (model_id, graded[:300]), flush=True)
+print(f"REPRO-B {model_id} RAW-HEAD: {text[:500]!r}", flush=True)
+print(f"REPRO-B {model_id} GRADED: {graded[:300]!r}", flush=True)
 print("REPRO-B-DONE", flush=True)

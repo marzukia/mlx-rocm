@@ -9,7 +9,7 @@ try:
     import torch
 
     has_torch = True
-except ImportError as e:
+except ImportError:
     has_torch = False
 
 
@@ -41,8 +41,8 @@ def gated_delta_oracle(
         o: [B, T, H, V]
         final_state: [B, H, K, V] if output_final_state else None
     """
-    q, k, v, beta, g = map(
-        lambda x: x.transpose(1, 2).contiguous().to(torch.float32), [q, k, v, beta, g]
+    q, k, v, beta, g = (
+        x.transpose(1, 2).contiguous().to(torch.float32) for x in [q, k, v, beta, g]
     )
     B, H, T, K, V = *k.shape, v.shape[-1]
     o = torch.zeros(B, H, T, V).to(v)
@@ -146,8 +146,8 @@ class TestGatedDelta(mlx_tests.MLXTestCase):
     unsupported_heads1 = (1, 8, 32, 33, 128, 128)
     unsupported_heads2 = (1, 24, 48, 33, 128, 128)
 
-    fallback_dims = [unsupported_heads1, unsupported_heads2]
-    gpu_dims = [
+    fallback_dims = [unsupported_heads1, unsupported_heads2]  # noqa: RUF012
+    gpu_dims = [  # noqa: RUF012
         base_dims,
         unaligned_dims,
         big_batch_dims,
@@ -170,7 +170,6 @@ class TestGatedDelta(mlx_tests.MLXTestCase):
 
     def test_gated_delta_fallback_masked(self):
         for dims in self.fallback_dims:
-
             B, Hk, Hv, T, Dk, Dv = dims
 
             q = mx.random.normal(shape=(B, T, Hk, Dk))
@@ -225,7 +224,6 @@ class TestGatedDelta(mlx_tests.MLXTestCase):
         dtypes = [mx.bfloat16, mx.float32]
         for dtype in dtypes:
             for dims in [self.base_dims]:
-
                 B, Hk, Hv, T, Dk, Dv = dims
 
                 q = mx.random.normal(shape=(B, T, Hk, Dk), dtype=dtype)

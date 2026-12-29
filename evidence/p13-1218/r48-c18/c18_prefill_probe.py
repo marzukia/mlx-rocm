@@ -56,7 +56,7 @@ def run_rep(
             ).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
             if capture_dir is not None and rep_index == 0:
-                np.save(capture_dir / ("logits_arm%s.npy" % arm), array)
+                np.save(capture_dir / (f"logits_arm{arm}.npy"), array)
         return logits
 
     before = snapshot()
@@ -78,8 +78,8 @@ def run_rep(
                 logits_processors=[capture_logits] if capture_output else [],
             ):
                 tokens.append(int(token))
-        except Exception as exc:
-            error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
             os.dup2(saved_fd, 2)
@@ -101,7 +101,7 @@ def run_rep(
     selected = candidates[0]
     hidden = selected["hidden"]
     if capture_dir is not None and rep_index == 0:
-        np.save(capture_dir / ("hidden_arm%s.npy" % arm), hidden)
+        np.save(capture_dir / (f"hidden_arm{arm}.npy"), hidden)
         capture_metadata = {
             "selected_input_shape": selected["input_shape"],
             "selected_cache_offsets": selected["cache_offsets"],
@@ -112,7 +112,7 @@ def run_rep(
                 for record in HIDDEN_RECORDS
             ],
         }
-        (capture_dir / ("hidden_arm%s_capture.json" % arm)).write_text(
+        (capture_dir / (f"hidden_arm{arm}_capture.json")).write_text(
             json.dumps(capture_metadata, indent=2) + "\n"
         )
     after = snapshot()
@@ -217,7 +217,7 @@ def main():
         raise RuntimeError("R41 requires the default pin")
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != expected_md5:
-        raise RuntimeError("wheel md5 mismatch: %s != %s" % (wheel_md5, expected_md5))
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5} != {expected_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("full 32-layer depth required")
@@ -227,7 +227,7 @@ def main():
         if state.get("ref") is not None and state["ref"]() is not None
     ]
     if len(states) != 1:
-        raise RuntimeError("expected one f32-logits state, got %d" % len(states))
+        raise RuntimeError("expected one f32-logits state, got %d" % len(states))  # noqa: UP031
     inner = states[0]["inner"]
     original_inner_call = inner.__class__.__call__
 
@@ -316,7 +316,7 @@ def main():
                 )
                 entry["arms"].append(rec)
                 (
-                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))
+                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))  # noqa: UP031
                 ).write_text(json.dumps(rec, indent=2) + "\n")
                 expected_path = os.environ.get("R46_EXPECT_PATH", "WMMA")
                 expected_count = rec.get("path_counts", {}).get(
@@ -384,7 +384,7 @@ def main():
             if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
                 break
         payload["round_records"].append(entry)
-        (out / ("round%d.json" % round_index)).write_text(
+        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
             json.dumps(entry, indent=2) + "\n"
         )
         if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
@@ -415,7 +415,7 @@ def main():
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R41-DONE",
-        "complete=%s stop_reason=%s actual=%d expected=%d"
+        "complete=%s stop_reason=%s actual=%d expected=%d"  # noqa: UP031
         % (payload["complete"], stop_reason, actual_records, expected_records),
     )
     return 0 if payload["complete"] else (3 if stop_reason == "OUTPUT_GATE" else 2)
@@ -424,10 +424,10 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R41-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

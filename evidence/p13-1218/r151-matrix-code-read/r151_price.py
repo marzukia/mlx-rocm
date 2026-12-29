@@ -16,7 +16,7 @@ def main():
     pending = []
     for line in path.read_text(errors="replace").splitlines():
         if line.startswith("R70-REP "):
-            record = json.loads(line[len("R70-REP "):])
+            record = json.loads(line[len("R70-REP ") :])
             segments[record["rep"]] = pending
             pending = []
         else:
@@ -38,7 +38,12 @@ def main():
     if sum(first.values()) != 125:
         raise RuntimeError(f"expected 125 QMM calls, got {sum(first.values())}")
     rows = []
-    totals = {"activation_bytes": 0, "full_width_weight_bytes": 0, "output_bytes": 0, "packed_weight_bytes": 0}
+    totals = {
+        "activation_bytes": 0,
+        "full_width_weight_bytes": 0,
+        "output_bytes": 0,
+        "packed_weight_bytes": 0,
+    }
     for (m, n, k, bits), count in sorted(first.items()):
         if bits != 8:
             raise RuntimeError(f"unexpected packed width: {bits}")
@@ -46,15 +51,35 @@ def main():
         full_width = count * n * k * 2
         packed = count * n * k * (bits // 8)
         output = count * m * n * 2
-        rows.append({"count": count, "M": m, "N": n, "K": k, "bits": bits, "activation_bytes": activation, "full_width_weight_bytes": full_width, "packed_weight_bytes": packed, "output_bytes": output})
+        rows.append(
+            {
+                "count": count,
+                "M": m,
+                "N": n,
+                "K": k,
+                "bits": bits,
+                "activation_bytes": activation,
+                "full_width_weight_bytes": full_width,
+                "packed_weight_bytes": packed,
+                "output_bytes": output,
+            }
+        )
         totals["activation_bytes"] += activation
         totals["full_width_weight_bytes"] += full_width
         totals["packed_weight_bytes"] += packed
         totals["output_bytes"] += output
     if totals["full_width_weight_bytes"] != EXPECTED_RESIDENT_BYTES:
         raise RuntimeError(f"cache mismatch: {totals['full_width_weight_bytes']}")
-    matrix_bytes = totals["activation_bytes"] + totals["full_width_weight_bytes"] + totals["output_bytes"]
-    packed_matrix_bytes = totals["activation_bytes"] + totals["packed_weight_bytes"] + totals["output_bytes"]
+    matrix_bytes = (
+        totals["activation_bytes"]
+        + totals["full_width_weight_bytes"]
+        + totals["output_bytes"]
+    )
+    packed_matrix_bytes = (
+        totals["activation_bytes"]
+        + totals["packed_weight_bytes"]
+        + totals["output_bytes"]
+    )
     result = {
         "reps": len(per_rep),
         "qmm_calls_per_rep": sum(first.values()),
@@ -66,7 +91,8 @@ def main():
         "idealized_packed_matrix_bytes": packed_matrix_bytes,
         "full_width_weight_fraction": totals["full_width_weight_bytes"] / matrix_bytes,
         "packed_weight_fraction": totals["packed_weight_bytes"] / packed_matrix_bytes,
-        "packed_byte_reduction": totals["full_width_weight_bytes"] - totals["packed_weight_bytes"],
+        "packed_byte_reduction": totals["full_width_weight_bytes"]
+        - totals["packed_weight_bytes"],
         "caveat": "IDEALIZED_GEMM_TRAFFIC_NOT_MEASURED_DRAM_TRAFFIC_OR_WALL",
     }
     print(json.dumps(result, indent=2, sort_keys=True))

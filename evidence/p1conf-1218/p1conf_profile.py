@@ -21,16 +21,16 @@ from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("P1CONF PROMPT TOKS: %d" % L, flush=True)
+print("P1CONF PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
 
 
 def prefill_wall():
     g = generate_step(mx.array(ids, dtype=mx.int32), model, max_tokens=2)
     t0 = time.perf_counter()
-    t2, lp2 = next(g)
+    _t2, lp2 = next(g)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
@@ -46,7 +46,7 @@ for i in range(8):
     next(g)
     t2, lp2 = next(g)
     mx.eval(lp2)
-print("P1CONF-CLOCK-A %s" % R.clock_sample(1.0), flush=True)
+print(f"P1CONF-CLOCK-A {R.clock_sample(1.0)}", flush=True)
 W_A = med3(prefill_wall)
 print("P1CONF-PHASE-A (profile warmup) W=%.4f ms" % (W_A * 1000), flush=True)
 
@@ -56,7 +56,7 @@ id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
 R.identity_run(model, tok, id128_prompt, 512)
 R.identity_run(model, tok, ids, 512)
 R.identity_run(model, tok, ids, 8)
-print("P1CONF-CLOCK-B %s" % R.clock_sample(1.0), flush=True)
+print(f"P1CONF-CLOCK-B {R.clock_sample(1.0)}", flush=True)
 
 
 def gate2_wall():
@@ -69,8 +69,7 @@ W_B = med3(gate2_wall)
 print("P1CONF-PHASE-B (battery-exact warmup) W=%.4f ms" % (W_B * 1000), flush=True)
 
 print(
-    "P1CONF-DELTA A=%.4f B=%.4f delta=%.4f ms (the banked battery 173.8)"
-    % (W_A * 1000, W_B * 1000, (W_B - W_A) * 1000),
+    f"P1CONF-DELTA A={W_A * 1000:.4f} B={W_B * 1000:.4f} delta={(W_B - W_A) * 1000:.4f} ms (the banked battery 173.8)",
     flush=True,
 )
 print("P1CONF-DONE", flush=True)

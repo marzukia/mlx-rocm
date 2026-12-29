@@ -8,9 +8,6 @@ import threading
 from collections import defaultdict
 from dataclasses import dataclass
 from subprocess import DEVNULL, run
-from typing import Optional
-
-import mlx.core as mx
 
 from .common import (
     Host,
@@ -35,7 +32,7 @@ class SSHInfo:
 class ThunderboltPort:
     iface: str
     uuid: str
-    connected_to: Optional[str]
+    connected_to: str | None
 
 
 @dataclass
@@ -52,6 +49,7 @@ def add_ips(hosts, verbose=False):
             ["ssh", h.ssh_hostname, "ipconfig", "getifaddr", "en0"],
             capture_output=True,
             text=True,
+            check=False,
         ).stdout.strip()
         if ip != "":
             h.ips.append(ip)
@@ -61,6 +59,7 @@ def add_ips(hosts, verbose=False):
             ["ssh", h.ssh_hostname, "ipconfig", "getifaddr", "en1"],
             capture_output=True,
             text=True,
+            check=False,
         ).stdout.strip()
         if ip != "":
             h.ips.append(ip)
@@ -86,7 +85,12 @@ def check_rdma(hosts, verbose=False, strict=True):
     for h in hosts:
         log(verbose, "Checking that", h.ssh_hostname, "supports RDMA")
         rdma_devs = (
-            run(["ssh", h.ssh_hostname, "ibv_devices"], capture_output=True, text=True)
+            run(
+                ["ssh", h.ssh_hostname, "ibv_devices"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
             .stdout.strip()
             .split()
         )
@@ -175,7 +179,7 @@ class IPConfigurator:
                 command = command.strip().replace("\n", " ; ")
                 command = ["ssh", h.ssh_hostname, command]
                 log(verbose, shlex.join(command))
-                run(command)
+                run(command, check=False)
             else:
                 msg = f"Setup for {h.ssh_hostname}"
                 print(msg)
@@ -213,6 +217,7 @@ def extract_connectivity(hosts, verbose):
                         "-json",
                     ],
                     capture_output=True,
+                    check=False,
                 ).stdout
             )
         )
@@ -229,6 +234,7 @@ def extract_connectivity(hosts, verbose):
                         "-listallhardwareports",
                     ],
                     capture_output=True,
+                    check=False,
                 ).stdout
             )
         )
@@ -388,6 +394,7 @@ def check_ssh_connections(hosts, ignore_unreachable=False):
             ],
             stdout=DEVNULL,
             stderr=DEVNULL,
+            check=False,
         )
         info.can_ssh = result.returncode == 0
         if not info.can_ssh:
@@ -407,6 +414,7 @@ def check_ssh_connections(hosts, ignore_unreachable=False):
             ],
             stdout=DEVNULL,
             stderr=DEVNULL,
+            check=False,
         )
         info.has_sudo = result.returncode == 0
 
@@ -432,7 +440,7 @@ def check_ssh_connections(hosts, ignore_unreachable=False):
 
 
 def prepare_ethernet_hostfile(args, hosts):
-    log(args.verbose, f"Preparing an ethernet hostfile")
+    log(args.verbose, "Preparing an ethernet hostfile")
     add_ips(hosts, args.verbose)
 
     hostfile = Hostfile(
@@ -513,7 +521,7 @@ def configure_jaccl_ring(args, hosts, ips, ring, sshinfo):
 
 
 def prepare_tb_hostfile(args, hosts, sshinfo):
-    log(args.verbose, f"Preparing for communication over thunderbolt")
+    log(args.verbose, "Preparing for communication over thunderbolt")
     tb_hosts, uuid_reverse_index = extract_connectivity(hosts, args.verbose)
 
     if args.dot:

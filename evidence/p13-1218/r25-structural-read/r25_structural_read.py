@@ -23,7 +23,15 @@ def kernel_class(name):
         return "dense_gemm"
     if "qmv_wide_kernel" in name:
         return "matvec"
-    if any(token in lowered for token in ("kernel_sdpav_1pass", "kernel_sdpa_flash_wmma", "flash_attention", "attention")):
+    if any(
+        token in lowered
+        for token in (
+            "kernel_sdpav_1pass",
+            "kernel_sdpa_flash_wmma",
+            "flash_attention",
+            "attention",
+        )
+    ):
         return "attention"
     return "other"
 
@@ -45,7 +53,9 @@ def median(values):
 
 def main():
     raw = json.loads((BASE / "raw/phi4-mini-unprofiled.json").read_text())
-    with (BASE / "traces/arm/node-a/2317751_kernel_trace.csv").open(newline="") as handle:
+    with (BASE / "traces/arm/node-a/2317751_kernel_trace.csv").open(
+        newline=""
+    ) as handle:
         rows = list(csv.DictReader(handle))
     reps = []
     for record in raw["reps"]:
@@ -58,14 +68,18 @@ def main():
         dense_routes = {}
         for row in selected:
             name = row["Kernel_Name"]
-            duration_ms = (int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+            duration_ms = (
+                int(row["End_Timestamp"]) - int(row["Start_Timestamp"])
+            ) / 1e6
             category = kernel_class(name)
             item = classes.setdefault(category, {"launches": 0, "duration_ms": 0.0})
             item["launches"] += 1
             item["duration_ms"] += duration_ms
             route = attention_route(name)
             if route:
-                item = attention_routes.setdefault(route, {"launches": 0, "duration_ms": 0.0})
+                item = attention_routes.setdefault(
+                    route, {"launches": 0, "duration_ms": 0.0}
+                )
                 item["launches"] += 1
                 item["duration_ms"] += duration_ms
             if category == "dense_gemm":
@@ -94,7 +108,9 @@ def main():
                     "launches": count,
                     "duration_ms": duration_ms,
                     "flops": flops,
-                    "tflops_per_s": flops / (duration_ms / 1000) / 1e12 if duration_ms else None,
+                    "tflops_per_s": flops / (duration_ms / 1000) / 1e12
+                    if duration_ms
+                    else None,
                 }
         dense_duration = classes.get("dense_gemm", {}).get("duration_ms", 0.0)
         attention_duration = classes.get("attention", {}).get("duration_ms", 0.0)
@@ -109,8 +125,13 @@ def main():
             "attention_routes": attention_routes,
             "dense_routes": route_results,
             "dense_flops_tflops": dense_flops / 1e12,
-            "dense_tflops_per_s": dense_flops / (dense_duration / 1000) / 1e12 if dense_duration else None,
-            "attention_tflops_per_s": NORMALIZED_ATTENTION_TFLOPS / (attention_duration / 1000) if attention_duration else None,
+            "dense_tflops_per_s": dense_flops / (dense_duration / 1000) / 1e12
+            if dense_duration
+            else None,
+            "attention_tflops_per_s": NORMALIZED_ATTENTION_TFLOPS
+            / (attention_duration / 1000)
+            if attention_duration
+            else None,
         }
         reps.append(rep_result)
     if not reps:
@@ -120,10 +141,18 @@ def main():
         return median([rep["classes"].get(name, {}).get(field, 0) for rep in reps])
 
     def route_metric(route, field):
-        return median([rep["attention_routes"].get(route, {}).get(field, 0) for rep in reps])
+        return median(
+            [rep["attention_routes"].get(route, {}).get(field, 0) for rep in reps]
+        )
 
     def dense_route_metric(name, field):
-        return median([rep["dense_routes"].get(name, {}).get(field) for rep in reps if name in rep["dense_routes"]])
+        return median(
+            [
+                rep["dense_routes"].get(name, {}).get(field)
+                for rep in reps
+                if name in rep["dense_routes"]
+            ]
+        )
 
     summary = {
         "steady_reps": len(reps),
@@ -131,7 +160,9 @@ def main():
             "launches": class_metric("attention", "launches"),
             "duration_ms": class_metric("attention", "duration_ms"),
             "normalized_work_tflops": NORMALIZED_ATTENTION_TFLOPS,
-            "tflops_per_s_median": median([rep["attention_tflops_per_s"] for rep in reps]),
+            "tflops_per_s_median": median(
+                [rep["attention_tflops_per_s"] for rep in reps]
+            ),
         },
         "dense_gemm": {
             "launches": class_metric("dense_gemm", "launches"),
@@ -158,8 +189,11 @@ def main():
         route: {
             "launches": route_metric(route, "launches"),
             "duration_ms": route_metric(route, "duration_ms"),
-            "per_launch_ms": route_metric(route, "duration_ms") / route_metric(route, "launches"),
-            "class_membership": "OUTSIDE_ATTENTION_CLASS" if route == "logsumexp" else "IN_ATTENTION_CLASS",
+            "per_launch_ms": route_metric(route, "duration_ms")
+            / route_metric(route, "launches"),
+            "class_membership": "OUTSIDE_ATTENTION_CLASS"
+            if route == "logsumexp"
+            else "IN_ATTENTION_CLASS",
         }
         for route in ("wmma", "decode", "logsumexp")
     }
@@ -168,14 +202,22 @@ def main():
         "duration_ms": summary["attention"]["duration_ms"],
         "formula": "31 WMMA + 64 decode = 95 launches; 27.502008 + 0.975126 = 28.477134 ms",
         "excluded_logsumexp_launches": 2,
-        "excluded_logsumexp_duration_ms": summary["attention_routes"]["logsumexp"]["duration_ms"],
+        "excluded_logsumexp_duration_ms": summary["attention_routes"]["logsumexp"][
+            "duration_ms"
+        ],
         "not_97_launches_or_28_736_ms": True,
     }
     wmma = summary["attention_routes"]["wmma"]
-    r22_inputs = json.loads((REPO / "evidence/p13-1218/r22-fragment-read/price.json").read_text())
+    r22_inputs = json.loads(
+        (REPO / "evidence/p13-1218/r22-fragment-read/price.json").read_text()
+    )
     launch_reduction = r22_inputs["derived"]["launch_reduction"]
     r22_price = launch_reduction * wmma["per_launch_ms"]
-    r16 = json.loads((REPO / "evidence/p13-1218/r16-parallel-decomposition/r16_price.json").read_text())
+    r16 = json.loads(
+        (
+            REPO / "evidence/p13-1218/r16-parallel-decomposition/r16_price.json"
+        ).read_text()
+    )
     reference = r16["reference_trace"]
     reference_per_launch = reference["attention_ms"] / reference["attention_launches"]
     result = {
@@ -194,7 +236,9 @@ def main():
         "summary": summary,
         "reps": reps,
         "r22_reprice": {
-            "prior_class_average_ceiling_ms_struck": r22_inputs["derived"]["launch_count_ceiling_saving_ms"],
+            "prior_class_average_ceiling_ms_struck": r22_inputs["derived"][
+                "launch_count_ceiling_saving_ms"
+            ],
             "route": "measured WMMA prefill route",
             "launch_reduction": launch_reduction,
             "wmma_median_ms": wmma["duration_ms"],
@@ -206,9 +250,12 @@ def main():
                 "reference_attention_ms": reference["attention_ms"],
                 "reference_launches": reference["attention_launches"],
                 "reference_per_launch_ms": reference_per_launch,
-                "launch_reduction_times_reference_per_launch_ms": launch_reduction * reference_per_launch,
-                "per_launch_ratio_our_over_reference": wmma["per_launch_ms"] / reference_per_launch,
-                "reference_uses_more_launches": reference["attention_launches"] > wmma["launches"],
+                "launch_reduction_times_reference_per_launch_ms": launch_reduction
+                * reference_per_launch,
+                "per_launch_ratio_our_over_reference": wmma["per_launch_ms"]
+                / reference_per_launch,
+                "reference_uses_more_launches": reference["attention_launches"]
+                > wmma["launches"],
                 "status": "CROSS_IMPLEMENTATION_CONTEXT_ONLY",
             },
             "read_input_deficit_ms": wmma["duration_ms"] - reference["attention_ms"],
@@ -216,8 +263,16 @@ def main():
             "gate_need_ms": 17.80,
             "ceiling_context": "CEILING_CONTEXT_FULL_CLOSURE_NOT_SAVING",
             "cross_build_agreement": [
-                {"wheel": "32c6a54a", "regime": "R6 steady read", "wmma_ms": wmma["duration_ms"]},
-                {"wheel": "current-build class rows", "regime": "R16/R19 context", "wmma_ms_range": [27.72, 28.50]},
+                {
+                    "wheel": "32c6a54a",
+                    "regime": "R6 steady read",
+                    "wmma_ms": wmma["duration_ms"],
+                },
+                {
+                    "wheel": "current-build class rows",
+                    "regime": "R16/R19 context",
+                    "wmma_ms_range": [27.72, 28.50],
+                },
             ],
             "cross_build_agreement_percent_range": [0.79, 3.63],
             "measured_candidate": None,
@@ -232,7 +287,9 @@ def main():
             "No anchor percentage, build, PR, merge, or new GPU run is claimed.",
         ],
     }
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R25 structural attention-class read — no card",
         "",
@@ -249,23 +306,31 @@ def main():
     ]
     for category in ("matvec", "dequant", "other"):
         item = summary[category]
-        lines.append(f"- {category}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; flops_tflops=NOT_BANKED; effective_tflops_per_s=NOT_PRICED.")
+        lines.append(
+            f"- {category}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; flops_tflops=NOT_BANKED; effective_tflops_per_s=NOT_PRICED."
+        )
     lines += ["", "DENSE ROUTES:", ""]
     for name, item in summary["dense_gemm"]["routes"].items():
-        lines.append(f"- {name}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; flops={item['flops']:.0f}; tflops_per_s={item['tflops_per_s']:.9f}.")
+        lines.append(
+            f"- {name}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; flops={item['flops']:.0f}; tflops_per_s={item['tflops_per_s']:.9f}."
+        )
     lines += ["", "ATTENTION ROUTE DETAIL: logsumexp is OUTSIDE_ATTENTION_CLASS.", ""]
     for route, item in summary["attention_routes"].items():
-        lines.append(f"- {route}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; per_launch_ms={item['per_launch_ms']:.9f}; membership={item['class_membership']}.")
+        lines.append(
+            f"- {route}: launches={item['launches']}; duration_ms={item['duration_ms']:.9f}; per_launch_ms={item['per_launch_ms']:.9f}; membership={item['class_membership']}."
+        )
     lines += [
         "",
         "CLASS RECONCILIATION: 31 WMMA + 64 decode = 95 launches; 27.502008 + 0.975126 = 28.477134 ms. The 2 logsumexp rows and 0.258642 ms are excluded. Do not price 97 launches or 28.736 ms as the attention class.",
     ]
     lines += [
         "",
-        "R22 RE-PRICE: the prior 9.30000124 ms class-average ceiling stays STRUCK. The measured WMMA route has median duration "
-        f"{wmma['duration_ms']:.9f} ms over {wmma['launches']} launches, so per-launch cost is {wmma['per_launch_ms']:.9f} ms. "
-        f"The original launch reduction of {launch_reduction} gives {r22_price:.9f} ms, but this is an IDENTITY (N x total/N = total), not a ceiling. "
-        "The reference uses 64 launches versus our 31, so the deficit is per-launch DURATION, not launch count. The two-launch reference-shaped form is WEAKENED; build_proposal=WITHDRAWN_REARGUE_INNER_LOOP.",
+        (
+            "R22 RE-PRICE: the prior 9.30000124 ms class-average ceiling stays STRUCK. The measured WMMA route has median duration "
+            f"{wmma['duration_ms']:.9f} ms over {wmma['launches']} launches, so per-launch cost is {wmma['per_launch_ms']:.9f} ms. "
+            f"The original launch reduction of {launch_reduction} gives {r22_price:.9f} ms, but this is an IDENTITY (N x total/N = total), not a ceiling. "
+            "The reference uses 64 launches versus our 31, so the deficit is per-launch DURATION, not launch count. The two-launch reference-shaped form is WEAKENED; build_proposal=WITHDRAWN_REARGUE_INNER_LOOP."
+        ),
         "",
         f"REFERENCE CROSS-CHECK: {reference['attention_ms']:.9f} ms over {reference['attention_launches']} reference launches gives {reference_per_launch:.9f} ms/launch; launch reduction times that value is {launch_reduction * reference_per_launch:.9f} ms. Cross-implementation context only.",
         "",
@@ -280,7 +345,9 @@ def main():
     ]
     (OUT / "read.md").write_text("\n".join(lines))
     print(f"R25_REPS {len(reps)}")
-    print(f"R25_ATTENTION_TFLOPS_PER_S {summary['attention']['tflops_per_s_median']:.9f}")
+    print(
+        f"R25_ATTENTION_TFLOPS_PER_S {summary['attention']['tflops_per_s_median']:.9f}"
+    )
     print(f"R25_DENSE_TFLOPS_PER_S {summary['dense_gemm']['tflops_per_s_median']:.9f}")
     print(f"R25_R22_ROUTE_PRICE_MS {r22_price:.9f}")
 

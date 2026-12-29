@@ -4,7 +4,7 @@
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import mlx.core as mx
 
@@ -12,12 +12,12 @@ REQUESTED_BYTES = 209178624
 allocation = mx.zeros((REQUESTED_BYTES,), dtype=mx.uint8)
 mx.eval(allocation)
 print(
-    "R270-RESIDENT-READY pid=%d venv=%s bytes=%d start_iso=%s"
+    "R270-RESIDENT-READY pid=%d venv=%s bytes=%d start_iso=%s"  # noqa: UP031
     % (
         os.getpid(),
         sys.executable,
         REQUESTED_BYTES,
-        datetime.now(timezone.utc).isoformat(),
+        datetime.now(UTC).isoformat(),
     ),
     flush=True,
 )

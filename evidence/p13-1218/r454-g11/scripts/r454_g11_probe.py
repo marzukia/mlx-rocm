@@ -412,7 +412,7 @@ def main():
             flush=True,
         )
         return_code = 0
-    except Exception as exc:  # noqa: BLE001 - retain the probe failure in the bank
+    except Exception as exc:  # noqa: BLE001
         payload["status"] = "ERROR"
         payload["verdict"] = "NEAR_TIE_REFUTED"
         payload["verdict_reason"] = "probe_error"
@@ -432,7 +432,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:  # noqa: BLE001 - pre-flight failures need a result file
+    except Exception as exc:  # noqa: BLE001
         face = sys.argv[1] if len(sys.argv) > 1 else "unknown"
         out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

@@ -14,7 +14,7 @@ import re
 import sys
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -23,10 +23,11 @@ sys.path.insert(0, str(REPO / "harness"))
 
 import f32_logits as f32
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_lm.models.phi3 as _phi3
 import mlx_lm.models.rope_utils as _ru
 import run as R
+
+from mlx import nn
 
 NO_LAUNCH = {
     "Transpose",
@@ -43,16 +44,16 @@ call_shapes = []
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def _time_op(cls, fn, *args, **kwargs):
@@ -63,7 +64,7 @@ def _time_op(cls, fn, *args, **kwargs):
     t1 = time.perf_counter()
     try:
         mx.eval(out)
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     t2 = time.perf_counter()
     _records.append((cls, t1 - t0, t2 - t1))
@@ -122,7 +123,7 @@ text = (REPO / "harness/battery/identity_prompt.txt").read_text()
 ids = R.encode(tok, text, chat=True)
 B(
     "21-START",
-    "round 21 mode=%s run=%s prompt_tokens=%d wheel=%s" % (mode, run, len(ids), md),
+    "round 21 mode=%s run=%s prompt_tokens=%d wheel=%s" % (mode, run, len(ids), md),  # noqa: UP031
 )
 
 
@@ -162,10 +163,9 @@ if mode == "CAP":
     warm_wall, warm_tokens, _ = application_call()
     B(
         "CAP-WARMUP",
-        "wall_ms=%.2f stream_sha=%s (unmeasured warmup)"
-        % (warm_wall * 1000, sha_stream(warm_tokens)),
+        f"wall_ms={warm_wall * 1000:.2f} stream_sha={sha_stream(warm_tokens)} (unmeasured warmup)",
     )
-    dotfile = outdir / ("prefill_run%s.dot" % run)
+    dotfile = outdir / (f"prefill_run{run}.dot")
     cap_wall, cap_tokens, shapes = application_call(dotfile=dotfile)
     if not dotfile.is_file():
         raise RuntimeError("the in-call dot export did not produce a file")
@@ -184,13 +184,13 @@ if mode == "CAP":
         "wall_ms": cap_wall * 1000,
         "call_shapes": shapes,
     }
-    cap_json = outdir / "raw" / ("cap_run%s.json" % run)
+    cap_json = outdir / "raw" / (f"cap_run{run}.json")
     cap_json.write_text(json.dumps(data, sort_keys=True))
     for lab, cnt in sorted(hist.items(), key=lambda item: (-item[1], item[0])):
-        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))
+        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))  # noqa: UP031
     B(
         "CAP-DONE",
-        "dot_file=%s total_ops=%d no_launch=%d dot_launch_class=%d stream_sha=%s call_shapes=%s"
+        "dot_file=%s total_ops=%d no_launch=%d dot_launch_class=%d stream_sha=%s call_shapes=%s"  # noqa: UP031
         % (
             dotfile,
             dot_total,
@@ -204,12 +204,11 @@ if mode == "CAP":
 
 # REFINSTR: warmup, in-session REF, then the serialized INSTR arm.
 warm_wall, warm_tokens, _ = application_call()
-B("WARMUP", "wall_ms=%.2f stream_sha=%s" % (warm_wall * 1000, sha_stream(warm_tokens)))
+B("WARMUP", f"wall_ms={warm_wall * 1000:.2f} stream_sha={sha_stream(warm_tokens)}")
 ref_wall, ref_tokens, ref_shapes = application_call()
 B(
     "REF",
-    "total=%.2f ms stream_sha=%s call_shapes=%s"
-    % (ref_wall * 1000, sha_stream(ref_tokens), ref_shapes),
+    f"total={ref_wall * 1000:.2f} ms stream_sha={sha_stream(ref_tokens)} call_shapes={ref_shapes}",
 )
 install()
 _records.clear()
@@ -219,23 +218,20 @@ _enabled[0] = False
 mx.clear_cache()
 B(
     "INSTR",
-    "total=%.2f ms stream_sha=%s call_shapes=%s"
-    % (instr_wall * 1000, sha_stream(instr_tokens), instr_shapes),
+    f"total={instr_wall * 1000:.2f} ms stream_sha={sha_stream(instr_tokens)} call_shapes={instr_shapes}",
 )
 B(
     "SHA-PAIR",
-    "ref=%s instr=%s match=%s"
-    % (sha_stream(ref_tokens), sha_stream(instr_tokens), ref_tokens == instr_tokens),
+    f"ref={sha_stream(ref_tokens)} instr={sha_stream(instr_tokens)} match={ref_tokens == instr_tokens}",
 )
 B(
     "WALL-PAIR",
-    "ref_ms=%.2f instr_ms=%.2f instrument_cost_ms=%.2f (printed before the partition)"
-    % (ref_wall * 1000, instr_wall * 1000, (instr_wall - ref_wall) * 1000),
+    f"ref_ms={ref_wall * 1000:.2f} instr_ms={instr_wall * 1000:.2f} instrument_cost_ms={(instr_wall - ref_wall) * 1000:.2f} (printed before the partition)",
 )
 
 cap_path = Path(os.environ.get("R21CAPJSON", ""))
 if not cap_path.is_file():
-    B("OPS-EXPECTED", "missing CAP json=%s" % cap_path)
+    B("OPS-EXPECTED", f"missing CAP json={cap_path}")
     sys.exit(2)
 cap = json.loads(cap_path.read_text())
 ops_calls = len(_records)
@@ -245,12 +241,12 @@ ops_expected = cap["dot_launch_class"]
 ops_coverage = launch_equiv / ops_expected * 100 if ops_expected else 0.0
 B(
     "OPS-SEEN",
-    "calls=%d kvset_calls=%d launch_equiv=%d (each KVSET call contributes its two write launches)"
+    "calls=%d kvset_calls=%d launch_equiv=%d (each KVSET call contributes its two write launches)"  # noqa: UP031
     % (ops_calls, kvset_calls, launch_equiv),
 )
 B(
     "OPS-EXPECTED",
-    "measured_dot_launch_class=%d raw_dot_total=%d no_launch=%d ops_coverage=%.2f%%"
+    "measured_dot_launch_class=%d raw_dot_total=%d no_launch=%d ops_coverage=%.2f%%"  # noqa: UP031
     % (ops_expected, cap["dot_total"], cap["no_launch"], ops_coverage),
 )
 
@@ -261,7 +257,7 @@ for cls, c, s in _records:
     class_walls[cls].append(c + s)
 B(
     "FLOOR",
-    "per_op_floor=%.2f us = (instr_ms - ref_ms) / wrapped_calls = (%.2f - %.2f) ms / %d; uniform per-call sync assumption"
+    "per_op_floor=%.2f us = (instr_ms - ref_ms) / wrapped_calls = (%.2f - %.2f) ms / %d; uniform per-call sync assumption"  # noqa: UP031
     % (per_op_floor * 1e6, instr_wall * 1000, ref_wall * 1000, ops_calls),
 )
 B("TABLE-START", "serialized and floor-corrected rows; denominators named on each line")
@@ -274,7 +270,7 @@ for cls in sorted(class_walls, key=lambda c: -sum(class_walls[c])):
     fc_rows[cls] = floor_corrected
     B(
         "TABLE",
-        "%s n=%d serialized_ms=%.4f floor_corrected_ms=%.4f floor_x_n_us=%.2f"
+        "%s n=%d serialized_ms=%.4f floor_corrected_ms=%.4f floor_x_n_us=%.2f"  # noqa: UP031
         % (cls, n, serialized * 1000, floor_corrected * 1000, per_op_floor * n * 1e6),
     )
 B("TABLE-DONE", "")
@@ -283,7 +279,7 @@ partition_coverage = tot_fc / ref_wall * 100 if ref_wall else 0.0
 gate_ok = 85.0 <= ops_coverage <= 100.0 and 85.0 <= partition_coverage <= 100.0
 B(
     "COVERAGE",
-    "ops_seen=%d ops_expected=%d ops_coverage=%.2f%% fc_total_ms=%.4f ref_wall_ms=%.4f partition_coverage=%.2f%% gate=%s"
+    "ops_seen=%d ops_expected=%d ops_coverage=%.2f%% fc_total_ms=%.4f ref_wall_ms=%.4f partition_coverage=%.2f%% gate=%s"  # noqa: UP031
     % (
         launch_equiv,
         ops_expected,
@@ -345,30 +341,22 @@ else:
     matrix_attn_pct = (matrix + attn) / ref_wall * 100 if ref_wall else 0.0
     B(
         "BUCKETS",
-        "denominator=ref_wall_ms=%.4f matrix_attention_ms=%.4f (%.2f%%) small_op_ms=%.4f staging_ms=%.4f"
-        % (
-            (ref_wall * 1000),
-            matrix * 1000,
-            matrix_attn_pct,
-            small_op * 1000,
-            staging * 1000,
-        ),
+        f"denominator=ref_wall_ms={ref_wall * 1000:.4f} matrix_attention_ms={matrix * 1000:.4f} ({matrix_attn_pct:.2f}%) small_op_ms={small_op * 1000:.4f} staging_ms={staging * 1000:.4f}",
     )
     B(
         "PARTITION",
-        "fc_total_ms=%.4f ref_wall_ms=%.4f coverage=%.2f%%; rows above are the published partition"
-        % (tot_fc * 1000, ref_wall * 1000, partition_coverage),
+        f"fc_total_ms={tot_fc * 1000:.4f} ref_wall_ms={ref_wall * 1000:.4f} coverage={partition_coverage:.2f}%; rows above are the published partition",
     )
     if matrix_attn_pct >= 70.0:
         read = "MATRIX_ATTENTION_TARGET"
     elif small_op >= 0.030 or staging >= 0.030:
         candidates = small_classes if small_op >= staging else {"LMHEAD_C", "DEQUANT"}
         first = max(candidates, key=lambda cls: sum(class_walls.get(cls, [])))
-        read = "SMALL_OP_OR_STAGING_TARGET:%s" % first
+        read = f"SMALL_OP_OR_STAGING_TARGET:{first}"
     else:
         read = "NO_PRE_REGISTERED_BUCKET"
     B("READ", read)
 
 run_rc = 0 if ref_tokens == instr_tokens else 1
-B("21-DONE", "run_rc=%d coverage_gate=%s" % (run_rc, gate_ok))
+B("21-DONE", "run_rc=%d coverage_gate=%s" % (run_rc, gate_ok))  # noqa: UP031
 sys.exit(run_rc)

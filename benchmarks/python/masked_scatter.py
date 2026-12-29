@@ -33,7 +33,7 @@ def get_device_name():
                 stderr=subprocess.DEVNULL,
             )
             return out.decode("utf-8").splitlines()[0].strip()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return "CUDA_GPU"
     if TORCH_DEVICE.type == "mps":
         try:
@@ -42,7 +42,7 @@ def get_device_name():
                 stderr=subprocess.DEVNULL,
             )
             return out.decode("utf-8").strip()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return "Apple_Silicon"
     return platform.processor() or platform.machine() or "CPU"
 
@@ -62,7 +62,7 @@ D_TYPES = ("float32", "float16")
 def _power_of_two_formatter(value, _position):
     if value <= 0:
         return ""
-    exponent = int(round(math.log2(value)))
+    exponent = round(math.log2(value))
     if abs(value - (1 << exponent)) / value > 1e-6:
         return f"{value:g}"
     return f"$2^{{{exponent}}}$"
@@ -114,7 +114,7 @@ def bytes_touched(length, true_count, item_size):
 
 
 def build_case(length, density, np_dtype, torch_dtype):
-    true_count = max(1, int(round(length * density)))
+    true_count = max(1, round(length * density))
 
     rng = np.random.default_rng()
     self_np = rng.normal(0.0, 1.0, length).astype(np_dtype)

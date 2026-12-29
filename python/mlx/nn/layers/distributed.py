@@ -1,13 +1,12 @@
 # Copyright © 2024 Apple Inc.
 
 import math
+from collections.abc import Callable
 from functools import lru_cache, reduce
-from typing import Callable, Optional, Union
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
 from mlx.nn.layers.linear import Linear
-from mlx.nn.layers.quantized import QuantizedLinear
 from mlx.utils import tree_flatten, tree_map_with_path, tree_unflatten
 
 
@@ -40,7 +39,7 @@ def _split(weight, segments, axis):
 def _shard(
     parameters: dict,
     sharding_predicate: Callable,
-    group: Optional[mx.distributed.Group] = None,
+    group: mx.distributed.Group | None = None,
 ):
     """Returns a new parameter tree with the weights sharded according to the
     sharding_predicate.
@@ -67,7 +66,7 @@ def _shard(
         elif isinstance(s, tuple):
             axis, segments = s
         else:
-            raise ValueError(
+            raise TypeError(
                 "The sharding function should return int or tuple[int, list]"
             )
 
@@ -108,19 +107,17 @@ def _sharded_to_all(segments):
 def _check_sharding(sharding):
     if sharding not in ("all-to-sharded", "sharded-to-all"):
         raise ValueError(
-            (
-                f"Sharding type {sharding=} not supported, "
-                "choose one of 'all-to-sharded' or 'sharded-to-all'"
-            )
+            f"Sharding type {sharding=} not supported, "
+            "choose one of 'all-to-sharded' or 'sharded-to-all'"
         )
 
 
 def shard_inplace(
     module: Module,
-    sharding: Union[str, Callable],
+    sharding: str | Callable,
     *,
-    segments: Union[int, list] = 1,
-    group: Optional[mx.distributed.Group] = None,
+    segments: int | list = 1,
+    group: mx.distributed.Group | None = None,
 ):
     """Shard a module in-place by updating its parameter dictionary with the
     sharded parameter dictionary.
@@ -159,8 +156,8 @@ def shard_linear(
     module: Module,
     sharding: str,
     *,
-    segments: Union[int, list] = 1,
-    group: Optional[mx.distributed.Group] = None,
+    segments: int | list = 1,
+    group: mx.distributed.Group | None = None,
 ):
     """Create a new linear layer that has its parameters sharded and also
     performs distributed communication either in the forward or backward
@@ -211,7 +208,7 @@ class AllToShardedLinear(Module):
         input_dims: int,
         output_dims: int,
         bias: bool = True,
-        group: Optional[mx.distributed.Group] = None,
+        group: mx.distributed.Group | None = None,
     ):
         super().__init__()
 
@@ -259,8 +256,8 @@ class AllToShardedLinear(Module):
         cls,
         linear_layer: Module,
         *,
-        segments: Union[int, list] = 1,
-        group: Optional[mx.distributed.Group] = None,
+        segments: int | list = 1,
+        group: mx.distributed.Group | None = None,
     ):
         group = group or mx.distributed.init()
         output_dims, input_dims = linear_layer.weight.shape
@@ -295,7 +292,7 @@ class ShardedToAllLinear(Module):
         input_dims: int,
         output_dims: int,
         bias: bool = True,
-        group: Optional[mx.distributed.Group] = None,
+        group: mx.distributed.Group | None = None,
     ):
         super().__init__()
 
@@ -342,8 +339,8 @@ class ShardedToAllLinear(Module):
         cls,
         linear_layer: Module,
         *,
-        segments: Union[int, list] = 1,
-        group: Optional[mx.distributed.Group] = None,
+        segments: int | list = 1,
+        group: mx.distributed.Group | None = None,
     ):
         group = group or mx.distributed.init()
         output_dims, input_dims = linear_layer.weight.shape
@@ -386,7 +383,7 @@ class QuantizedAllToShardedLinear(Module):
         group_size: int = 64,
         bits: int = 4,
         mode: str = "affine",
-        group: Optional[mx.distributed.Group] = None,
+        group: mx.distributed.Group | None = None,
     ):
         super().__init__()
 
@@ -460,8 +457,8 @@ class QuantizedAllToShardedLinear(Module):
         cls,
         quantized_linear_layer: Module,
         *,
-        segments: Union[int, list] = 1,
-        group: Optional[mx.distributed.Group] = None,
+        segments: int | list = 1,
+        group: mx.distributed.Group | None = None,
     ):
         group = group or mx.distributed.init()
         output_dims, input_dims = quantized_linear_layer.weight.shape
@@ -521,7 +518,7 @@ class QuantizedShardedToAllLinear(Module):
         group_size: int = 64,
         bits: int = 4,
         mode: str = "affine",
-        group: Optional[mx.distributed.Group] = None,
+        group: mx.distributed.Group | None = None,
     ):
         super().__init__()
 
@@ -592,8 +589,8 @@ class QuantizedShardedToAllLinear(Module):
         cls,
         quantized_linear_layer: Module,
         *,
-        segments: Union[int, list] = 1,
-        group: Optional[mx.distributed.Group] = None,
+        segments: int | list = 1,
+        group: mx.distributed.Group | None = None,
     ):
         group = group or mx.distributed.init()
         output_dims, input_dims = quantized_linear_layer.weight.shape
@@ -683,8 +680,8 @@ class FullyShardedModule(Module):
     def __init__(
         self,
         module: Module,
-        group: Optional[mx.distributed.Group] = None,
-        compute_dtype: Optional[mx.Dtype] = None,
+        group: mx.distributed.Group | None = None,
+        compute_dtype: mx.Dtype | None = None,
     ):
         super().__init__()
         group = group or mx.distributed.init()
@@ -737,8 +734,8 @@ class FullyShardedModule(Module):
 def fully_shard(
     module: Module,
     *,
-    group: Optional[mx.distributed.Group] = None,
-    compute_dtype: Optional[mx.Dtype] = None,
+    group: mx.distributed.Group | None = None,
+    compute_dtype: mx.Dtype | None = None,
 ) -> Module:
     """Wrap ``module`` in a :class:`FullyShardedModule`.
 

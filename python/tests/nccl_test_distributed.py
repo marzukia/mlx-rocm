@@ -1,11 +1,13 @@
+# ruff: noqa: B023
 # Copyright © 2024 Apple Inc.
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_distributed_tests
 import mlx_tests
 from mlx.nn.utils import average_gradients
 from mlx.utils import tree_flatten, tree_map
+
+from mlx import nn
 
 
 class TestNCCLDistributed(mlx_distributed_tests.MLXDistributedCommonTestCase):
@@ -143,7 +145,6 @@ class TestNCCLDistributed(mlx_distributed_tests.MLXDistributedCommonTestCase):
             return ((logits - y) ** 2).mean()
 
         for dtype, atol, rtol in dtypes:
-
             mx.random.seed(0xF0F0F0F0)
 
             kx, ky = mx.random.split(mx.random.key(rank))

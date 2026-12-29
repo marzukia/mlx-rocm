@@ -46,21 +46,21 @@ def main():
     records_by_n = {n: [] for n in EXPECTED_ARMS}
     for round_index, entry in enumerate(rounds, 1):
         if entry.get("order") != EXPECTED_ORDERS[round_index - 1]:
-            problems.append("round %d order is not rotated as registered" % round_index)
+            problems.append("round %d order is not rotated as registered" % round_index)  # noqa: UP031
         records = entry.get("arms", [])
         if len(records) != 6:
-            problems.append("round %d has %d records" % (round_index, len(records)))
+            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
         for rec in records:
             n = rec.get("N")
             if n not in records_by_n:
-                problems.append("unexpected arm %s" % n)
+                problems.append(f"unexpected arm {n}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (n, round_index))
+                problems.append("arm %s round %d has an error" % (n, round_index))  # noqa: UP031
             if rec.get("prompt_sha256") != expected_sha.get(n):
-                problems.append("prompt SHA mismatch at arm %s" % n)
+                problems.append(f"prompt SHA mismatch at arm {n}")
             if "wall_ms" not in rec:
-                problems.append("missing wall at arm %s" % n)
+                problems.append(f"missing wall at arm {n}")
                 continue
             records_by_n[n].append(rec)
     warmup = payload.get("warmup", [])
@@ -126,22 +126,15 @@ def main():
     lines = [
         "# ROUND 32 terminal",
         "",
-        "Provenance: wheel_so_md5=%s; pin=default; full_prompt_sha256=%s; arms=420,500,978; reps=6 per arm; rounds=3; rotated order=registered."
-        % (payload.get("wheel_so_md5"), payload.get("full_prompt_sha256")),
-        "T978_GATE reference_ms=%.4f measured_median_ms=%.6f delta_ms=%.6f gate_ms=%.2f pass=%s."
-        % (
-            ANCHOR_REFERENCE_MS,
-            anchor_ms,
-            anchor_delta_ms,
-            ANCHOR_GATE_MS,
-            anchor_gate_pass,
+        "Provenance: wheel_so_md5={}; pin=default; full_prompt_sha256={}; arms=420,500,978; reps=6 per arm; rounds=3; rotated order=registered.".format(
+            payload.get("wheel_so_md5"), payload.get("full_prompt_sha256")
         ),
-        "READ: %s; ratio_420_over_978=%.6f; anchor_gate_pass=%s."
-        % (status, ratio, anchor_gate_pass),
+        f"T978_GATE reference_ms={ANCHOR_REFERENCE_MS:.4f} measured_median_ms={anchor_ms:.6f} delta_ms={anchor_delta_ms:.6f} gate_ms={ANCHOR_GATE_MS:.2f} pass={anchor_gate_pass}.",
+        f"READ: {status}; ratio_420_over_978={ratio:.6f}; anchor_gate_pass={anchor_gate_pass}.",
     ]
     for arm in arms:
         lines.append(
-            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."
+            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."  # noqa: UP031
             % (
                 arm["N"],
                 arm["n"],

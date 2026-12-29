@@ -13,8 +13,7 @@ files = [
 for path in files:
     data = json.loads(path.read_text())
     print(
-        "R431_ATTEMPT1_PROVENANCE face=%s arm=%s median_ms=%.9f prompt_tokens=%s prompt_sha256=%s"
-        % (
+        "R431_ATTEMPT1_PROVENANCE face={} arm={} median_ms={:.9f} prompt_tokens={} prompt_sha256={}".format(
             data["face"],
             path.parent.name,
             data["steady"]["median_ms"],

@@ -13,7 +13,11 @@ def main():
         raise SystemExit("usage: r143_anchor.py REFERENCE_UNPROFILED_JSON ANCHOR_JSON")
     source, destination = Path(sys.argv[1]), Path(sys.argv[2])
     payload = json.loads(source.read_text())
-    records = [row for row in payload.get("records", []) if not row.get("warmup") and row.get("prompt_n") == 978]
+    records = [
+        row
+        for row in payload.get("records", [])
+        if not row.get("warmup") and row.get("prompt_n") == 978
+    ]
     if not records:
         raise RuntimeError("no steady 978-token reference records")
     walls = [float(row["prompt_ms"]) for row in records]

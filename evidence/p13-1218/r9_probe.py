@@ -59,27 +59,26 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import mlx.core as mx
-import mlx.nn as nn
-import mlx_lm.models.activations as _act
-import mlx_lm.models.base as _base
 import mlx_lm.models.cache as _cache
 import run as R
 from mlx.core import rocm as mr
 from mlx_lm.generate import make_prompt_cache
+
+from mlx import nn
 
 _records = []  # (class, wall_s)
 _enabled = [False]
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -122,7 +121,7 @@ def _time_op(cls, fn, *a, **k):
     out = fn(*a, **k)
     try:
         mx.eval(out)  # the sync (the serialized class)
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     _records.append((cls, time.perf_counter() - t0))
     return out
@@ -189,9 +188,7 @@ def install():
         if fn is None:
             continue
         cls = name.upper()
-        setattr(
-            mx, name, (lambda f, c=cls: (lambda *a, **k: _time_op(c, f, *a, **k)))(fn)
-        )
+        setattr(mx, name, lambda *a, f=fn, c=cls, **k: _time_op(c, f, *a, **k))
 
 
 model_src = sys.argv[1]
@@ -199,11 +196,11 @@ prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 
 model, tok, md = R.load_engine(model_src)
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 B(
     "0-START",
-    "round 9 the per-class decode budget, the k=1 serialized instrument, steps=%d"
+    "round 9 the per-class decode budget, the k=1 serialized instrument, steps=%d"  # noqa: UP031
     % N_STEPS,
 )
 cache = make_prompt_cache(model, max_kv_size=None)
@@ -212,7 +209,7 @@ mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 B(
     "3-PREFILL-DONE",
-    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),
+    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),  # noqa: UP031
 )
 
 # the un-instrumented wall (the r8a1 class, the 13.48 battery class)
@@ -221,10 +218,10 @@ B("WARMUP", "the first decode step (the cache growth, outside the timed region)"
 _warm_logits = model(mx.array([[first_token]]), cache=cache)
 mx.eval(_warm_logits)
 _warm_tok = int(mx.argmax(_warm_logits[0, -1]))
-B("WARMUP-DONE", "warm_token=%d" % _warm_tok)
+B("WARMUP-DONE", "warm_token=%d" % _warm_tok)  # noqa: UP031
 B(
     "WALL-UNINSTR-START",
-    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,
+    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,  # noqa: UP031
 )
 t0 = time.perf_counter()
 stream = []
@@ -236,8 +233,7 @@ for i in range(N_STEPS):
 t_uninstr = time.perf_counter() - t0
 B(
     "WALL-UNINSTR",
-    "total=%.2f ms per_step=%.4f ms (the r8a1 class, the 13.48 battery class)"
-    % (t_uninstr * 1000, t_uninstr * 1000 / N_STEPS),
+    f"total={t_uninstr * 1000:.2f} ms per_step={t_uninstr * 1000 / N_STEPS:.4f} ms (the r8a1 class, the 13.48 battery class)",
 )
 B(
     "WALL-UNINSTR-SHA",
@@ -251,7 +247,7 @@ _records.clear()
 _enabled[0] = True
 B(
     "WALL-INSTR-START",
-    "the instrumented (the serialized) decode step, %d steps" % N_STEPS,
+    "the instrumented (the serialized) decode step, %d steps" % N_STEPS,  # noqa: UP031
 )
 t0 = time.perf_counter()
 stream2 = []
@@ -264,8 +260,7 @@ t_instr = time.perf_counter() - t0
 _enabled[0] = False
 B(
     "WALL-INSTR",
-    "total=%.2f ms per_step=%.4f ms (the serialized class, the sync overhead stated next to every figure)"
-    % (t_instr * 1000, t_instr * 1000 / N_STEPS),
+    f"total={t_instr * 1000:.2f} ms per_step={t_instr * 1000 / N_STEPS:.4f} ms (the serialized class, the sync overhead stated next to every figure)",
 )
 B(
     "WALL-INSTR-SHA",
@@ -273,12 +268,7 @@ B(
 )
 B(
     "WALL-PAIR",
-    "uninstr_per_step=%.4f instr_per_step=%.4f instrument_cost=%.4f ms (the serialized overhead, stated next to every figure)"
-    % (
-        t_uninstr * 1000 / N_STEPS,
-        t_instr * 1000 / N_STEPS,
-        (t_instr - t_uninstr) * 1000 / N_STEPS,
-    ),
+    f"uninstr_per_step={t_uninstr * 1000 / N_STEPS:.4f} instr_per_step={t_instr * 1000 / N_STEPS:.4f} instrument_cost={(t_instr - t_uninstr) * 1000 / N_STEPS:.4f} ms (the serialized overhead, stated next to every figure)",
 )
 
 # the per-class table (the serialized column + the floor-corrected column)
@@ -287,13 +277,12 @@ per_op_floor = (t_instr - t_uninstr) / ops_seen if ops_seen else 0.0
 op_sum = sum(w for _, w in _records)
 B(
     "OPS-SEEN",
-    "n=%d per_step=%.1f (the wrapped op-creation calls, the views not wrapped, no launch)"
+    "n=%d per_step=%.1f (the wrapped op-creation calls, the views not wrapped, no launch)"  # noqa: UP031
     % (ops_seen, ops_seen / N_STEPS),
 )
 B(
     "OP-SUM",
-    "total=%.2f ms per_step=%.4f ms (the serialized class, the sync overhead included)"
-    % (op_sum * 1000, op_sum * 1000 / N_STEPS),
+    f"total={op_sum * 1000:.2f} ms per_step={op_sum * 1000 / N_STEPS:.4f} ms (the serialized class, the sync overhead included)",
 )
 B(
     "FLOOR",
@@ -315,8 +304,7 @@ for cls in sorted(class_walls, key=lambda c: -sum(class_walls[c])):
     serialized_pct = serialized_ms / (op_sum * 1000 / N_STEPS) * 100 if op_sum else 0.0
     B(
         "TABLE",
-        "%s n_per_step=%.1f serialized=%.4f ms (%.2f%%) floor_corrected=%.4f ms (the serialized - the floor x n)"
-        % (cls, n / N_STEPS, serialized_ms, serialized_pct, floor_corrected_ms),
+        f"{cls} n_per_step={n / N_STEPS:.1f} serialized={serialized_ms:.4f} ms ({serialized_pct:.2f}%) floor_corrected={floor_corrected_ms:.4f} ms (the serialized - the floor x n)",
     )
 B("TABLE-DONE", "")
 # the matmul / attention / rest shares (the expected, his item 5)
@@ -326,16 +314,7 @@ rest = op_sum * 1000 / N_STEPS - gemm - attn
 tot = op_sum * 1000 / N_STEPS
 B(
     "SHARES",
-    "the matmul / attention / rest shares of the %.4f ms instrumented step: GEMM=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%)"
-    % (
-        tot,
-        gemm,
-        gemm / tot * 100 if tot else 0,
-        attn,
-        attn / tot * 100 if tot else 0,
-        rest,
-        rest / tot * 100 if tot else 0,
-    ),
+    f"the matmul / attention / rest shares of the {tot:.4f} ms instrumented step: GEMM={gemm:.4f} ({gemm / tot * 100 if tot else 0:.1f}%) ATTN={attn:.4f} ({attn / tot * 100 if tot else 0:.1f}%) REST={rest:.4f} ({rest / tot * 100 if tot else 0:.1f}%)",
 )
 # the floor-corrected shares (the assumption: the uniform per-op floor)
 gemm_fc = max(
@@ -358,16 +337,7 @@ rest_fc = max(
 tot_fc = gemm_fc + attn_fc + rest_fc
 B(
     "SHARES-FC",
-    "the floor-corrected shares (the assumption: the uniform per-op floor): GEMM=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%) total=%.4f ms"
-    % (
-        gemm_fc,
-        gemm_fc / tot_fc * 100 if tot_fc else 0,
-        attn_fc,
-        attn_fc / tot_fc * 100 if tot_fc else 0,
-        rest_fc,
-        rest_fc / tot_fc * 100 if tot_fc else 0,
-        tot_fc,
-    ),
+    f"the floor-corrected shares (the assumption: the uniform per-op floor): GEMM={gemm_fc:.4f} ({gemm_fc / tot_fc * 100 if tot_fc else 0:.1f}%) ATTN={attn_fc:.4f} ({attn_fc / tot_fc * 100 if tot_fc else 0:.1f}%) REST={rest_fc:.4f} ({rest_fc / tot_fc * 100 if tot_fc else 0:.1f}%) total={tot_fc:.4f} ms",
 )
 # the measured launch counter (the cope-check t4108 item 5 amendment): the
 # [cap] node count from a captured step in the same wheel/session (the
@@ -379,19 +349,18 @@ B(
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
 cur = stream2[-1]
 cap_logits = model(mx.array([[cur]]), cache=cache)
 ok = mr.decode_capture_begin()
-B("CAPTURE-BEGIN", "ok=%s" % ok)
+B("CAPTURE-BEGIN", f"ok={ok}")
 if not ok:
     sys.exit(2)
 mx.eval(cap_logits)
 ok, cap_nodes = _cap_stderr(lambda: mr.decode_capture_end_record(0))
 B(
     "CAPTURE-RECORD",
-    "ok=%s cap_nodes=%s (the [cap] value, the captured graph's node count)"
-    % (ok, cap_nodes),
+    f"ok={ok} cap_nodes={cap_nodes} (the [cap] value, the captured graph's node count)",
 )
 if not ok:
     sys.exit(3)
@@ -403,7 +372,7 @@ ops_expected_code = 614
 op_coverage = (ops_seen / N_STEPS) / ops_expected * 100 if ops_expected else 0.0
 B(
     "OPS-EXPECTED",
-    "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=%d (published for reference, NOT the ruler) op_coverage=%.1f%% (the two-sided band 85-100%%; below = the views not wrapped, stated)"
+    "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=%d (published for reference, NOT the ruler) op_coverage=%.1f%% (the two-sided band 85-100%%; below = the views not wrapped, stated)"  # noqa: UP031
     % (ops_expected, ops_expected_code, op_coverage),
 )
 B("9-DONE", "")

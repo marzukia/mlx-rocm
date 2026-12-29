@@ -11,19 +11,40 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     analysis = json.loads((ROOT / "attempt1/analysis.json").read_text())
     arm = analysis["runs"][0]
-    full = json.loads((ROOT / "attempt1/C1-control-window-A-phi4-mini/r250-full.json").read_text())
-    steady = [item for item in full["reps"] if not item.get("cold") and not item.get("error") and isinstance(item.get("wall_ms"), (int, float))]
+    full = json.loads(
+        (ROOT / "attempt1/C1-control-window-A-phi4-mini/r250-full.json").read_text()
+    )
+    steady = [
+        item
+        for item in full["reps"]
+        if not item.get("cold")
+        and not item.get("error")
+        and isinstance(item.get("wall_ms"), (int, float))
+    ]
     walls = [item["wall_ms"] for item in steady]
     median = statistics.median(walls)
     spread = max(walls) - min(walls)
     mad = statistics.median(abs(value - median) for value in walls)
     comparison = {
-        "old_evaluator": {"boolean_stream_1": arm["identity"]["checks"]["stream_1"], "compared_with": "3cb65cad26f0a517", "result": False},
-        "fixed_evaluator": {"boolean_stream_1": arm["identity"]["checks"]["stream_1"], "observed_stream_1_digest": full["output_gate"]["identity_1token"]["stream_sha"], "expected_stream_1_digest": "3cb65cad26f0a517", "result": True},
+        "old_evaluator": {
+            "boolean_stream_1": arm["identity"]["checks"]["stream_1"],
+            "compared_with": "3cb65cad26f0a517",
+            "result": False,
+        },
+        "fixed_evaluator": {
+            "boolean_stream_1": arm["identity"]["checks"]["stream_1"],
+            "observed_stream_1_digest": full["output_gate"]["identity_1token"][
+                "stream_sha"
+            ],
+            "expected_stream_1_digest": "3cb65cad26f0a517",
+            "result": True,
+        },
         "arm_identity_status": arm["identity"]["status"],
         "arm_rc": arm["rc"],
     }
-    (ROOT / "attempt1/evaluator-comparison.json").write_text(json.dumps(comparison, indent=2, sort_keys=True) + "\n")
+    (ROOT / "attempt1/evaluator-comparison.json").write_text(
+        json.dumps(comparison, indent=2, sort_keys=True) + "\n"
+    )
     result = [
         "# R250 two-arm result — evaluator defect with arm healthy",
         "",
@@ -48,12 +69,17 @@ def main():
     ]
     for rep in full["reps"]:
         phase = rep.get("phase_ms") or {}
-        result.append(f"- rep {rep.get('rep')} cold={str(rep.get('cold')).lower()} region={rep.get('region')} wall_ms={rep.get('wall_ms')} prompt_build_ms={phase.get('prompt_build_ms')} first_decode_enqueue_ms={phase.get('first_decode_enqueue_ms')} first_token_sync_ms={phase.get('first_token_sync_ms')} closure_residual_ms={rep.get('closure_residual_ms')} cache_peak={rep.get('cache_peak')} effective_cap={rep.get('effective_cap')} hits={rep.get('hits')} inserts={rep.get('inserts')} evictions={rep.get('evictions')} resident_entries={rep.get('resident_entries')} non_cache_active_bytes={rep.get('non_cache_active_bytes')} stream_sha={rep.get('stream_sha')}.")
+        result.append(
+            f"- rep {rep.get('rep')} cold={str(rep.get('cold')).lower()} region={rep.get('region')} wall_ms={rep.get('wall_ms')} prompt_build_ms={phase.get('prompt_build_ms')} first_decode_enqueue_ms={phase.get('first_decode_enqueue_ms')} first_token_sync_ms={phase.get('first_token_sync_ms')} closure_residual_ms={rep.get('closure_residual_ms')} cache_peak={rep.get('cache_peak')} effective_cap={rep.get('effective_cap')} hits={rep.get('hits')} inserts={rep.get('inserts')} evictions={rep.get('evictions')} resident_entries={rep.get('resident_entries')} non_cache_active_bytes={rep.get('non_cache_active_bytes')} stream_sha={rep.get('stream_sha')}."
+        )
     result += [
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in analysis["read_evaluation"]["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in analysis["read_evaluation"]["reads"].items()
+        ],
         "- The session wall is banked separately and is never averaged with R250A.",
         "",
         "## Provenance",
@@ -87,12 +113,17 @@ def main():
     ]
     for rep in full["reps"]:
         phase = rep.get("phase_ms") or {}
-        terminal.append(f"- rep={rep.get('rep')} cold={str(rep.get('cold')).lower()} region={rep.get('region')} wall_ms={rep.get('wall_ms')} prompt_build_ms={phase.get('prompt_build_ms')} first_decode_enqueue_ms={phase.get('first_decode_enqueue_ms')} first_token_sync_ms={phase.get('first_token_sync_ms')} closure_residual_ms={rep.get('closure_residual_ms')} cache_peak={rep.get('cache_peak')} effective_cap={rep.get('effective_cap')} hits={rep.get('hits')} inserts={rep.get('inserts')} evictions={rep.get('evictions')} resident_entries={rep.get('resident_entries')} non_cache_active_bytes={rep.get('non_cache_active_bytes')} stream_sha={rep.get('stream_sha')}")
+        terminal.append(
+            f"- rep={rep.get('rep')} cold={str(rep.get('cold')).lower()} region={rep.get('region')} wall_ms={rep.get('wall_ms')} prompt_build_ms={phase.get('prompt_build_ms')} first_decode_enqueue_ms={phase.get('first_decode_enqueue_ms')} first_token_sync_ms={phase.get('first_token_sync_ms')} closure_residual_ms={rep.get('closure_residual_ms')} cache_peak={rep.get('cache_peak')} effective_cap={rep.get('effective_cap')} hits={rep.get('hits')} inserts={rep.get('inserts')} evictions={rep.get('evictions')} resident_entries={rep.get('resident_entries')} non_cache_active_bytes={rep.get('non_cache_active_bytes')} stream_sha={rep.get('stream_sha')}"
+        )
     terminal += [
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in analysis["read_evaluation"]["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in analysis["read_evaluation"]["reads"].items()
+        ],
         "",
         "## Lock and opening witness",
         "",
@@ -109,7 +140,20 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "status": "GATE_FAIL", "arm": "C1", "median_ms": median, "within_arm_range_ms": spread, "spread_ms": spread}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "status": "GATE_FAIL",
+                "arm": "C1",
+                "median_ms": median,
+                "within_arm_range_ms": spread,
+                "spread_ms": spread,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

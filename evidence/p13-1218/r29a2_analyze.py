@@ -2,6 +2,7 @@
 """Round 29a2 offline warm-state scaling analysis."""
 
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -113,23 +114,25 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 29a2 terminal",
         "",
-        "Provenance: probe_md5=%s; analyze_md5=%s; fit_lib_md5=%s; wheel_so_md5=%s; prompt_md5=%s. State label=cache-warm; default pin; one process."
-        % tuple(
-            prov.get(k, "missing")
-            for k in (
-                "probe_md5",
-                "analyze_md5",
-                "fit_lib_md5",
-                "wheel_so_md5",
-                "prompt_md5",
+        "Provenance: probe_md5={}; analyze_md5={}; fit_lib_md5={}; wheel_so_md5={}; prompt_md5={}. State label=cache-warm; default pin; one process.".format(
+            *tuple(
+                prov.get(k, "missing")
+                for k in (
+                    "probe_md5",
+                    "analyze_md5",
+                    "fit_lib_md5",
+                    "wheel_so_md5",
+                    "prompt_md5",
+                )
             )
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
     ]
     for row in result.get("round_records", []):
         lines.append(
-            "ROUND_REP round=%d T=%d wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s."
+            "ROUND_REP round=%d T=%d wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s."  # noqa: UP031
             % (
                 row["round"],
                 row["T"],
@@ -145,7 +148,7 @@ def write_outputs(out, result, prov, session):
         )
     for arm in result.get("aggregate", []):
         lines.append(
-            "AGGREGATE T=%d n=%d median_ms=%s spread_ms=%s active_before_bytes=%s active_before_relative_range=%s state_diverged=%s."
+            "AGGREGATE T=%d n=%d median_ms=%s spread_ms=%s active_before_bytes=%s active_before_relative_range=%s state_diverged=%s."  # noqa: UP031
             % (
                 arm["T"],
                 arm["n"],
@@ -158,14 +161,14 @@ def write_outputs(out, result, prov, session):
         )
     if "position_term_P_ms" in result:
         lines.append(
-            "POSITION_TERM P_ms=%s; per_T=%s; definition=mean(last-round wall minus first-round wall within each T)."
-            % (result["position_term_P_ms"], result.get("position_per_T_ms"))
+            "POSITION_TERM P_ms={}; per_T={}; definition=mean(last-round wall minus first-round wall within each T).".format(
+                result["position_term_P_ms"], result.get("position_per_T_ms")
+            )
         )
     if result.get("t978_gate"):
         gate = result["t978_gate"]
         lines.append(
-            "T978_REPRODUCTION: reference_ms=%.4f scatter_ms=%.2f measured_ms=%s delta_ms=%s pass=%s."
-            % (
+            "T978_REPRODUCTION: reference_ms={:.4f} scatter_ms={:.2f} measured_ms={} delta_ms={} pass={}.".format(
                 REFERENCE_MS,
                 SCATTER_MS,
                 gate.get("measured_ms"),
@@ -176,7 +179,7 @@ def write_outputs(out, result, prov, session):
     if result.get("fit_pooled"):
         fit = result["fit_pooled"]
         lines.append(
-            "FIT_POOLED: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."
+            "FIT_POOLED: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."  # noqa: UP031
             % (
                 fit["c0_ms"],
                 fit["c1_ms_per_token"],
@@ -189,7 +192,7 @@ def write_outputs(out, result, prov, session):
         )
     for fit in result.get("fit_rounds", []):
         lines.append(
-            "FIT_ROUND round=%d: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."
+            "FIT_ROUND round=%d: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."  # noqa: UP031
             % (
                 fit["round"],
                 fit["c0_ms"],
@@ -202,11 +205,12 @@ def write_outputs(out, result, prov, session):
             )
         )
     lines.append(
-        "READ: status=%s; reads=%s; action=%s."
-        % (result.get("status"), result.get("reads"), result.get("action"))
+        "READ: status={}; reads={}; action={}.".format(
+            result.get("status"), result.get("reads"), result.get("action")
+        )
     )
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append(
         "No anchor percentage, PR, merge, or graded-gain claim is made by this terminal."
     )
@@ -229,7 +233,7 @@ def main():
     try:
         data = json.loads(path.read_text())
     except (OSError, ValueError) as exc:
-        result["error"] = "probe JSON error: %s" % exc
+        result["error"] = f"probe JSON error: {exc}"
         write_outputs(out, result, prov, session)
         return
     rounds = data.get("rounds", [])
@@ -267,7 +271,7 @@ def main():
     for t in TS:
         rows = sorted(by_t[t], key=lambda rec: rec["round"])
         if [rec["round"] for rec in rows] != [1, 2, 3]:
-            result["error"] = "T=%d does not have one rep in each round" % t
+            result["error"] = "T=%d does not have one rep in each round" % t  # noqa: UP031
             write_outputs(out, result, prov, session)
             return
         walls = [rec["wall_ms"] for rec in rows]
@@ -292,7 +296,7 @@ def main():
     result["position_per_T_ms"] = position_per_t
     result["position_term_P_ms"] = statistics.mean(position_per_t.values())
     medians = {arm["T"]: arm["median_ms"] for arm in aggregate}
-    monotonic = all(medians[a] < medians[b] for a, b in zip(TS, TS[1:]))
+    monotonic = all(medians[a] < medians[b] for a, b in itertools.pairwise(TS))
     result["monotonic"] = monotonic
     result["state_diverged"] = state_diverged
     delta = medians[978] - REFERENCE_MS
@@ -309,7 +313,7 @@ def main():
             dict(fit_walls(entry["arms"]), round=entry["round"]) for entry in rounds
         ]
     except (ValueError, ZeroDivisionError) as exc:
-        result["error"] = "fit error: %s" % exc
+        result["error"] = f"fit error: {exc}"
         write_outputs(out, result, prov, session)
         return
     reads = []

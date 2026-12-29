@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare the two R123 sweep arms without rerunning either arm."""
+
 import json
 import sys
 from pathlib import Path
@@ -26,14 +27,22 @@ def summary(delta, relative):
 
 def main():
     if len(sys.argv) != 4:
-        raise SystemExit("usage: r123_sweep_compare.py CONTROL_DIR CANDIDATE_DIR OUTPUT_JSON")
-    control_dir, candidate_dir, output_path = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+        raise SystemExit(
+            "usage: r123_sweep_compare.py CONTROL_DIR CANDIDATE_DIR OUTPUT_JSON"
+        )
+    control_dir, candidate_dir, output_path = (
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        Path(sys.argv[3]),
+    )
     control_cases = sorted(control_dir.glob("*.json"))
     candidate_cases = sorted(candidate_dir.glob("*.json"))
     control_names = {p.stem for p in control_cases}
     candidate_names = {p.stem for p in candidate_cases}
     if control_names != candidate_names:
-        raise RuntimeError(f"case mismatch: {sorted(control_names)} != {sorted(candidate_names)}")
+        raise RuntimeError(
+            f"case mismatch: {sorted(control_names)} != {sorted(candidate_names)}"
+        )
     results = []
     for control_meta_path in control_cases:
         name = control_meta_path.stem
@@ -65,23 +74,41 @@ def main():
     result = {
         "wheel_md5_control": results[0]["control_wheel_md5"],
         "wheel_md5_candidate": results[0]["candidate_wheel_md5"],
-        "same_wheel": results[0]["control_wheel_md5"] == results[0]["candidate_wheel_md5"],
+        "same_wheel": results[0]["control_wheel_md5"]
+        == results[0]["candidate_wheel_md5"],
         "all_input_digests_match": all(x["input_digest_match"] for x in results),
         "cases": results,
     }
     output_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     for item in results:
         d = item["difference"]
-        print("R123-SWEEP-CASE " + json.dumps({
-            "case": item["case"], "axis": item["axis"], "input_sha256": item["input_sha256"],
-            "output_shape": item["output_shape"], **d,
-        }, sort_keys=True), flush=True)
-    print("R123-SWEEP-COMPARE " + json.dumps({
-        "same_wheel": result["same_wheel"],
-        "all_input_digests_match": result["all_input_digests_match"],
-        "cases": len(results),
-        "output": str(output_path),
-    }, sort_keys=True), flush=True)
+        print(
+            "R123-SWEEP-CASE "
+            + json.dumps(
+                {
+                    "case": item["case"],
+                    "axis": item["axis"],
+                    "input_sha256": item["input_sha256"],
+                    "output_shape": item["output_shape"],
+                    **d,
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )
+    print(
+        "R123-SWEEP-COMPARE "
+        + json.dumps(
+            {
+                "same_wheel": result["same_wheel"],
+                "all_input_digests_match": result["all_input_digests_match"],
+                "cases": len(results),
+                "output": str(output_path),
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

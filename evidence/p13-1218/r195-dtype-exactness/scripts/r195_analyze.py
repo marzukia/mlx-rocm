@@ -80,12 +80,14 @@ def audit_bank(name, relative):
         for path in root.rglob("*")
         if path.is_file() and path.suffix.lower() in {".npy", ".npz"}
     )
-    reference_arrays = [name for name in arrays if "reference" in Path(name).name.lower()]
+    reference_arrays = [
+        name for name in arrays if "reference" in Path(name).name.lower()
+    ]
     score_keys = []
     for path in sorted(root.rglob("*.json")):
         try:
             value = json.loads(path.read_text())
-        except Exception:
+        except Exception:  # noqa: BLE001, S112
             continue
         keys = json_keys(value)
         if keys:
@@ -109,12 +111,22 @@ def main():
     source = {
         "attention": {
             "score_store_allocation": evidence(attention, "float* S_global = scratch"),
-            "scratch_allocation": evidence(attention, "array scratch({(int)scratch_floats}, float32"),
+            "scratch_allocation": evidence(
+                attention, "array scratch({(int)scratch_floats}, float32"
+            ),
             "accumulator_type": evidence(attention, "using frag_acc"),
-            "score_accumulator_both_branches": all_evidence(attention, "frag_acc s_acc"),
-            "score_mma_both_branches": all_evidence(attention, "rocwmma::mma_sync(s_acc"),
-            "score_store_both_branches": all_evidence(attention, "S_global + wave * WT * S_PAD"),
-            "output_rounding_both_branches": all_evidence(attention, "KV_sh[r * P_PAD + half * CHUNK_N + c] = static_cast<T>"),
+            "score_accumulator_both_branches": all_evidence(
+                attention, "frag_acc s_acc"
+            ),
+            "score_mma_both_branches": all_evidence(
+                attention, "rocwmma::mma_sync(s_acc"
+            ),
+            "score_store_both_branches": all_evidence(
+                attention, "S_global + wave * WT * S_PAD"
+            ),
+            "output_rounding_both_branches": all_evidence(
+                attention, "KV_sh[r * P_PAD + half * CHUNK_N + c] = static_cast<T>"
+            ),
             "branch_note": "KEY128 lines 287-321 and default/retile lines 469-528 use the same float accumulator and float score store; P converts to T at lines 684-697.",
             "verdict": "FLOAT32_ACCUMULATION_AND_SCORE_STORE; BF16_OUTPUT_ROUNDING_WHEN_T_IS_BF16",
         },
@@ -125,11 +137,15 @@ def main():
             "mma": all_evidence(wmma, "rocwmma::mma_sync(cf"),
             "store": all_evidence(wmma, "rocwmma::store_matrix_sync(&sC"),
             "output_rounding": all_evidence(wmma, "static_cast<T>(sC"),
-            "production_launch": evidence(qmm, "&rocm::qmm_wmma_dense_kernel<hip_bfloat16"),
+            "production_launch": evidence(
+                qmm, "&rocm::qmm_wmma_dense_kernel<hip_bfloat16"
+            ),
             "verdict": "FLOAT32_ACCUMULATION_AND_SHARED_SCORE_STORE; BF16_OUTPUT_ROUNDING_WHEN_T_IS_BF16",
         },
         "projection_hipblaslt": {
-            "compute_descriptor": evidence(hipblaslt, "&matmul_guard.desc, HIPBLAS_COMPUTE_32F"),
+            "compute_descriptor": evidence(
+                hipblaslt, "&matmul_guard.desc, HIPBLAS_COMPUTE_32F"
+            ),
             "scale_type": evidence(hipblaslt, "hipDataType scale_type = HIP_R_32F"),
             "caller": evidence(qmm, "rocm::hipblaslt_gemm_raw(", occurrence=1),
             "bf16_data_hint": evidence(qmm, "2 = bfloat16"),
@@ -149,21 +165,27 @@ def main():
             "form": "prompt_only_max_tokens_0",
             "bank": "R184a_reference_arm",
             "result": f"{r184a}/results/01-reference-profiled.json",
-            "pass_size_evidence": pass_sizes(f"{r184a}/logs/01-reference-profiled-server.log"),
+            "pass_size_evidence": pass_sizes(
+                f"{r184a}/logs/01-reference-profiled-server.log"
+            ),
             "score_array_present": False,
         },
         {
             "form": "prompt_only_max_tokens_1",
             "bank": "R146_anchor_form_bank",
             "result": f"{r146}/attempt3/raw/reference-profiled-a.json",
-            "pass_size_evidence": pass_sizes(f"{r146}/attempt3/logs/reference-profiled-a-server.log"),
+            "pass_size_evidence": pass_sizes(
+                f"{r146}/attempt3/logs/reference-profiled-a-server.log"
+            ),
             "score_array_present": False,
         },
         {
             "form": "generation_attached_cli_n512_threads8",
             "bank": "R146_anchor_form_bank",
             "result": f"{r146}/attempt2/raw/anchor-form/result.json",
-            "pass_size_evidence": pass_sizes(f"{r146}/attempt2/raw/anchor-form/run.log"),
+            "pass_size_evidence": pass_sizes(
+                f"{r146}/attempt2/raw/anchor-form/run.log"
+            ),
             "score_array_present": False,
         },
     ]
@@ -191,14 +213,16 @@ def main():
         ("R184a_reference__R146_profiled", forms[0], forms[1]),
         ("R146_profiled__R146_anchor_form", forms[1], forms[2]),
     ]:
-        pairs.append({
-            "pair": name,
-            "forms": [first["form"], second["form"]],
-            "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS",
-            "changed_element_count": "NOT_COMPUTABLE",
-            "max_abs_delta": "NOT_COMPUTABLE",
-            "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
-        })
+        pairs.append(
+            {
+                "pair": name,
+                "forms": [first["form"], second["form"]],
+                "status": "BLOCKED_MISSING_REFERENCE_SCORE_ARRAYS",
+                "changed_element_count": "NOT_COMPUTABLE",
+                "max_abs_delta": "NOT_COMPUTABLE",
+                "per_element_rounding_step_distribution": "NOT_COMPUTABLE",
+            }
+        )
     blocking_artifacts = [
         f"{r184a}/results/01-reference-profiled.json",
         f"{r184a}/scripts/r184a_reference_client.py",
@@ -219,19 +243,30 @@ def main():
     }
     result = {
         "order": "R195 CHASE; file only; no card, build, GPU run, PR, merge, or speed sentence",
-        "scope": {"card": "NONE", "build": "NOT_RUN", "gpu_run": "NOT_RUN", "pr": "NONE", "merge": "NONE"},
+        "scope": {
+            "card": "NONE",
+            "build": "NOT_RUN",
+            "gpu_run": "NOT_RUN",
+            "pr": "NONE",
+            "merge": "NONE",
+        },
         "source_read": source,
         "reference_self_exactness": reference,
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     (OUT / "reference-artifact-audit.json").write_text(
         json.dumps(reference, indent=2, sort_keys=True) + "\n"
     )
     print("R195_ANALYSIS=COMPLETE")
     print("SOURCE_VERDICT=" + source["overall"])
     print("REFERENCE_STATUS=" + reference["status"])
-    print("REFERENCE_ARRAY_COUNTS=" + str([len(bank["reference_array_files"]) for bank in audits]))
+    print(
+        "REFERENCE_ARRAY_COUNTS="
+        + str([len(bank["reference_array_files"]) for bank in audits])
+    )
 
 
 if __name__ == "__main__":

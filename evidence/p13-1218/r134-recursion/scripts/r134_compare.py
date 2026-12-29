@@ -47,12 +47,20 @@ def main():
             "instrument_void": not control_matches_shipped,
         }
         results.append(item)
-        (out_dir / f"comparison-{name}.json").write_text(json.dumps(item, indent=2, sort_keys=True) + "\n")
+        (out_dir / f"comparison-{name}.json").write_text(
+            json.dumps(item, indent=2, sort_keys=True) + "\n"
+        )
         print("R134-GATE-CASE " + json.dumps(item, sort_keys=True), flush=True)
         failed |= int(not control_matches_shipped)
     summary = {"cases": results, "instrument_void": bool(failed)}
-    (out_dir / "comparison.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    print("R134-GATE-SUMMARY " + json.dumps({"instrument_void": bool(failed)}, sort_keys=True), flush=True)
+    (out_dir / "comparison.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        "R134-GATE-SUMMARY "
+        + json.dumps({"instrument_void": bool(failed)}, sort_keys=True),
+        flush=True,
+    )
     return int(failed)
 
 

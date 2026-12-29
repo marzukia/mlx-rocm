@@ -8,7 +8,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -33,9 +33,9 @@ CURRENT_ARM = "unknown"
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -54,7 +54,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -71,7 +71,7 @@ def snapshot():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def main():
@@ -80,7 +80,7 @@ def main():
         raise SystemExit("usage: r28_pin_probe.py MODEL_SRC ARM OUT_DIR")
     model_src, arm, out_dir = sys.argv[1:]
     if arm not in {"A", "B", "C"}:
-        raise RuntimeError("unsupported arm %s" % arm)
+        raise RuntimeError(f"unsupported arm {arm}")
     CURRENT_ARM = arm
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -92,18 +92,18 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
     weight_file_bytes = sum(
         p.stat().st_size for p in Path(model_dir).rglob("*.safetensors") if p.is_file()
     )
     B(
         "R28-ENV",
-        "arm=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d weight_file_bytes=%d pin_env=%s reps=10 cold_excluded=1"
+        "arm=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d weight_file_bytes=%d pin_env=%s reps=10 cold_excluded=1"  # noqa: UP031
         % (
             arm,
             model_src,
@@ -137,16 +137,16 @@ def main():
                 generated_token_ids=tokens,
                 stream_sha=sha_stream(tokens),
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 wall_ms=(time.perf_counter() - t0) * 1000,
                 evictions=snapshot()["evictions"] - before["evictions"],
-                error="%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                error=f"{type(exc).__name__}: {str(exc)[:300]}",
             )
         records.append(record)
         B(
             "R28-REP",
-            "arm=%s rep=%d cold=%s wall_ms=%.6f evictions=%s stream_sha=%s error=%s"
+            "arm=%s rep=%d cold=%s wall_ms=%.6f evictions=%s stream_sha=%s error=%s"  # noqa: UP031
             % (
                 arm,
                 rep,
@@ -184,12 +184,12 @@ def main():
         }
         B(
             "R28-OUTPUT",
-            "arm=%s generated_token_ids=%s count=%d stream_sha=%s logits_sha256=%s last_logits_shape=%s"
+            "arm=%s generated_token_ids=%s count=%d stream_sha=%s logits_sha256=%s last_logits_shape=%s"  # noqa: UP031
             % (arm, tokens, len(tokens), sha_stream(tokens), digest, shape),
         )
-    except Exception as exc:
-        output_gate = {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
-        B("R28-OUTPUT-ERROR", "arm=%s %s" % (arm, output_gate["error"]))
+    except Exception as exc:  # noqa: BLE001
+        output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+        B("R28-OUTPUT-ERROR", "arm={} {}".format(arm, output_gate["error"]))
     finally:
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
     evictions = [r.get("evictions", 0) for r in records]
@@ -214,10 +214,10 @@ def main():
         "output_gate": output_gate,
         "valid": valid,
     }
-    (out / ("arm_%s.json" % arm)).write_text(json.dumps(payload, indent=2) + "\n")
+    (out / (f"arm_{arm}.json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R28-DONE",
-        "arm=%s run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"
+        "arm=%s run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"  # noqa: UP031
         % (
             arm,
             0 if valid else 2,
@@ -236,14 +236,15 @@ if __name__ == "__main__":
     out_dir = sys.argv[3] if len(sys.argv) > 3 else "."
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R28-ERROR",
-            "arm=%s %s: %s"
-            % (arm, type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "arm={} {}: {}".format(
+                arm, type(exc).__name__, str(exc).replace("\n", " ")[:500]
+            ),
         )
         Path(out_dir).mkdir(parents=True, exist_ok=True)
-        (Path(out_dir) / ("arm_%s.json" % arm)).write_text(
+        (Path(out_dir) / (f"arm_{arm}.json")).write_text(
             json.dumps(
                 {
                     "arm": arm,

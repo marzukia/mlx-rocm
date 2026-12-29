@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import gc
@@ -101,7 +102,7 @@ class TestCompile(mlx_tests.MLXTestCase):
                 y, z = fun(x)
                 mx.eval(y, z)
                 results.append((y.item(), z.item()))
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(e)
             mx.clear_streams()
 
@@ -139,7 +140,7 @@ class TestCompile(mlx_tests.MLXTestCase):
                 # The same callable, so the same id.
                 fn = mx.compile(fun)
                 mx.eval(fn(mx.array([1.0])))
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(e)
             finally:
                 traced.set()
@@ -669,7 +670,7 @@ class TestCompile(mlx_tests.MLXTestCase):
 
     def test_shapeless_compile_full_like(self):
         x_shape = (1, 1, 32)
-        x = mx.zeros((x_shape))
+        x = mx.zeros(x_shape)
 
         def zeros_fun(x):
             return mx.zeros_like(x)
@@ -842,7 +843,7 @@ class TestCompile(mlx_tests.MLXTestCase):
 
         # new object, same value, no recompilation
         y = 2.0
-        constant2 = "abc".encode("utf-8").decode("utf-8")
+        constant2 = b"abc".decode("utf-8")
         out = fun(mx.array(0.0), constant2)
         self.assertEqual(out, mx.array(1.0))
 
@@ -868,10 +869,10 @@ class TestCompile(mlx_tests.MLXTestCase):
             return x + y.value
 
         with self.assertRaises(ValueError):
-            out = fun(mx.array(0.0), MyClass())
+            fun(mx.array(0.0), MyClass())
 
         with self.assertRaises(ValueError):
-            out = fun(mx.array(0.0), y=MyClass())
+            fun(mx.array(0.0), y=MyClass())
 
     def test_compile_create_list(self):
         @mx.compile
@@ -899,7 +900,7 @@ class TestCompile(mlx_tests.MLXTestCase):
         self.assertTrue(mx.allclose(expected[0], out[0]))
         self.assertTrue(mx.allclose(expected[1], out[1]))
 
-        def fun(w1, w2, x):
+        def fun(w1, w2, x):  # noqa: F811
             x = x @ w1
             y = x @ w2
             x = x + y * y
@@ -1376,7 +1377,6 @@ class TestCompile(mlx_tests.MLXTestCase):
             """
             A useful function.
             """
-            pass
 
         c_inner = mx.compile(inner)
         self.assertEqual(inner.__name__, c_inner.__name__)
@@ -1511,7 +1511,7 @@ class TestCompile(mlx_tests.MLXTestCase):
         def transform_vector(t):
             return Vector([t[0] + 10, t[1] * 10])
 
-        x = State(mx.array(1), mx.array(2))
+        State(mx.array(1), mx.array(2))
 
         compiled_transform = mx.compile(transform)
         compiled_transform_tuple = mx.compile(transform_tuple)

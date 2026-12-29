@@ -6,7 +6,6 @@ import json
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional, Union
 
 
 @dataclass
@@ -14,7 +13,7 @@ class Host:
     rank: int
     ssh_hostname: str
     ips: list[str]
-    rdma: list[Optional[Union[str, list[str]]]]
+    rdma: list[str | list[str] | None]
 
 
 @dataclass
@@ -61,10 +60,10 @@ class Hostfile:
         """
         hostfile = Path(hostfile)
         if not hostfile.exists():
-            raise ValueError(f"Hostfile {str(hostfile)} doesn't exist")
+            raise ValueError(f"Hostfile {hostfile!s} doesn't exist")
 
         try:
-            data = json.load(open(hostfile))
+            data = json.load(open(hostfile))  # noqa: SIM115
             backend = ""
             envs = []
             hosts = []
@@ -83,9 +82,7 @@ class Hostfile:
             return cls(hosts, backend, envs)
 
         except Exception as e:
-            raise ValueError(
-                f"Failed to parse hostfile {str(hostfile)} ({str(e)})"
-            ) from e
+            raise ValueError(f"Failed to parse hostfile {hostfile!s} ({e!s})") from e
 
     @classmethod
     def from_list(cls, hostlist, repeats=1):

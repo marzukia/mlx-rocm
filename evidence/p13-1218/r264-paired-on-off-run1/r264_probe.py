@@ -15,7 +15,9 @@ board = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(board)
 
 if len(sys.argv) != 6:
-    raise SystemExit("usage: r264_probe.py PROCESS MODEL_SRC OUT_DIR RELEASE GEN_TOKENS")
+    raise SystemExit(
+        "usage: r264_probe.py PROCESS MODEL_SRC OUT_DIR RELEASE GEN_TOKENS"
+    )
 process, model_src, out_dir, release, gen_tokens = sys.argv[1:]
 if release not in ("0", "1") or gen_tokens not in ("0", "8"):
     raise SystemExit("R264 release must be 0 or 1 and gen_tokens must be 0 or 8")
@@ -48,7 +50,7 @@ print(
 )
 try:
     rc = board.main()
-except Exception as exc:
+except Exception as exc:  # noqa: BLE001
     result_path.write_text(
         json.dumps(
             {

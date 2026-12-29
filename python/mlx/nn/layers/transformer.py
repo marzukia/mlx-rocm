@@ -1,7 +1,8 @@
 # Copyright © 2023 Apple Inc.
 
 import math
-from typing import Any, Callable, Optional
+from collections.abc import Callable
+from typing import Any
 
 import mlx.core as mx
 from mlx.nn.layers.activations import relu
@@ -49,11 +50,11 @@ class MultiHeadAttention(Module):
         self,
         dims: int,
         num_heads: int,
-        query_input_dims: Optional[int] = None,
-        key_input_dims: Optional[int] = None,
-        value_input_dims: Optional[int] = None,
-        value_dims: Optional[int] = None,
-        value_output_dims: Optional[int] = None,
+        query_input_dims: int | None = None,
+        key_input_dims: int | None = None,
+        value_input_dims: int | None = None,
+        value_dims: int | None = None,
+        value_output_dims: int | None = None,
         bias: bool = False,
     ):
         super().__init__()
@@ -105,7 +106,7 @@ class TransformerEncoderLayer(Module):
         self,
         dims: int,
         num_heads: int,
-        mlp_dims: Optional[int] = None,
+        mlp_dims: int | None = None,
         dropout: float = 0.0,
         activation: Callable[[Any], Any] = relu,
         norm_first: bool = True,
@@ -156,7 +157,7 @@ class TransformerEncoder(Module):
         num_layers: int,
         dims: int,
         num_heads: int,
-        mlp_dims: Optional[int] = None,
+        mlp_dims: int | None = None,
         dropout: float = 0.0,
         activation=relu,
         norm_first: bool = True,
@@ -184,7 +185,7 @@ class TransformerDecoderLayer(Module):
         self,
         dims: int,
         num_heads: int,
-        mlp_dims: Optional[int] = None,
+        mlp_dims: int | None = None,
         dropout: float = 0.0,
         activation: Callable[[Any], Any] = relu,
         norm_first: bool = True,
@@ -247,7 +248,7 @@ class TransformerDecoder(Module):
         num_layers: int,
         dims: int,
         num_heads: int,
-        mlp_dims: Optional[int] = None,
+        mlp_dims: int | None = None,
         dropout: float = 0.0,
         activation=relu,
         norm_first: bool = True,
@@ -317,11 +318,11 @@ class Transformer(Module):
         num_heads: int = 8,
         num_encoder_layers: int = 6,
         num_decoder_layers: int = 6,
-        mlp_dims: Optional[int] = None,
+        mlp_dims: int | None = None,
         dropout: float = 0.0,
         activation: Callable[[Any], Any] = relu,
-        custom_encoder: Optional[Any] = None,
-        custom_decoder: Optional[Any] = None,
+        custom_encoder: Any | None = None,
+        custom_decoder: Any | None = None,
         norm_first: bool = True,
         checkpoint: bool = False,
     ):

@@ -63,11 +63,24 @@ def main():
                 combined = math.sqrt(a["sem_ms"] ** 2 + b["sem_ms"] ** 2)
                 passed = gain > 3 * combined and gain > 0
             analysis["pairs"].append(
-                {"on": on, "off": off, "gain_ms": gain, "combined_se_ms": combined, "pass": passed}
+                {
+                    "on": on,
+                    "off": off,
+                    "gain_ms": gain,
+                    "combined_se_ms": combined,
+                    "pass": passed,
+                }
             )
         steady_complete = all(metrics[p]["complete"] for p in PROCESSES[:6])
-        sign_agrees = all(pair["gain_ms"] is not None and pair["gain_ms"] > 0 for pair in analysis["pairs"])
-        paired_claim = steady_complete and sign_agrees and all(pair["pass"] for pair in analysis["pairs"])
+        sign_agrees = all(
+            pair["gain_ms"] is not None and pair["gain_ms"] > 0
+            for pair in analysis["pairs"]
+        )
+        paired_claim = (
+            steady_complete
+            and sign_agrees
+            and all(pair["pass"] for pair in analysis["pairs"])
+        )
         p7, p8 = metrics["p7"], metrics["p8"]
         identity_pass = (
             p7["gen_tokens"] == 8
@@ -76,15 +89,24 @@ def main():
             and p8["stream_stable"]
             and p7["stream_shas"] == p8["stream_shas"]
             and bool(p7["stream_shas"])
-            and all(sha and sha != EMPTY_DIGEST for sha in p7["stream_shas"] + p8["stream_shas"])
+            and all(
+                sha and sha != EMPTY_DIGEST
+                for sha in p7["stream_shas"] + p8["stream_shas"]
+            )
         )
         analysis["identity"] = {"pass": identity_pass, "empty_digest": EMPTY_DIGEST}
         analysis["paired_claim"] = paired_claim
-        analysis["status"] = "CLAIM" if paired_claim and identity_pass else "DEFECT_CANDIDATE" if not identity_pass else "UNRESOLVED"
+        analysis["status"] = (
+            "CLAIM"
+            if paired_claim and identity_pass
+            else "DEFECT_CANDIDATE"
+            if not identity_pass
+            else "UNRESOLVED"
+        )
     else:
         analysis["status"] = "INCOMPLETE"
     (out / "analysis.json").write_text(json.dumps(analysis, indent=2) + "\n")
-    lines = [f"# R264 paired ON/OFF terminal", f"STATUS {analysis['status']}"]
+    lines = ["# R264 paired ON/OFF terminal", f"STATUS {analysis['status']}"]
     for process in PROCESSES:
         if process not in metrics:
             lines.append(f"PROCESS {process} status=MISSING")
@@ -98,7 +120,9 @@ def main():
             f"PAIR {pair['on']} {pair['off']} gain_ms={pair['gain_ms']} combined_se_ms={pair['combined_se_ms']} pass={pair['pass']}"
         )
     lines.append(f"IDENTITY {analysis['identity']}")
-    lines.append(f"ACCEPTANCE paired_claim={analysis.get('paired_claim', False)} status={analysis['status']}")
+    lines.append(
+        f"ACCEPTANCE paired_claim={analysis.get('paired_claim', False)} status={analysis['status']}"
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     print(f"R264-TERMINAL status={analysis['status']} path={out / 'terminal.md'}")
     if analysis["status"] == "INCOMPLETE":

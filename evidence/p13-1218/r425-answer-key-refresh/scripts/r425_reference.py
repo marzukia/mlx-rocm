@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED_SERVER = "3c1f5c632b780f3ec521526ed8a96f6b"
@@ -26,7 +26,7 @@ def md5_file(path):
 
 
 def sha_tokens(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()
 
 
 def main():
@@ -62,7 +62,7 @@ def main():
     ).strip()
     if build_id != EXPECTED_BUILD:
         raise RuntimeError(f"reference build mismatch: {build_id}")
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     body = json.dumps(
         {
             "prompt": ids,
@@ -90,7 +90,7 @@ def main():
     result = {
         "status": "COMPLETE",
         "session_start_utc": started,
-        "session_done_utc": datetime.now(timezone.utc).isoformat(),
+        "session_done_utc": datetime.now(UTC).isoformat(),
         "model_src": model_src,
         "model_file": str(model_file),
         "source_model_file": str(source_model),

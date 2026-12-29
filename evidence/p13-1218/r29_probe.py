@@ -8,7 +8,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -33,9 +33,9 @@ CURRENT_T = 0
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -54,7 +54,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -71,11 +71,11 @@ def snapshot():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -90,7 +90,7 @@ def main():
         raise SystemExit("usage: r29_probe.py T MODEL_SRC OUT_DIR")
     requested_t = int(sys.argv[1])
     if requested_t not in ALLOWED_T:
-        raise SystemExit("unsupported T %d" % requested_t)
+        raise SystemExit("unsupported T %d" % requested_t)  # noqa: UP031
     CURRENT_T = requested_t
     model_src, out_dir = sys.argv[2:]
     out = Path(out_dir)
@@ -103,19 +103,19 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     readback_layers = len(model.layers)
     loaded_config_layers = model.model.num_hidden_layers
     if readback_layers != 32 or loaded_config_layers != 32:
         raise RuntimeError(
-            "full-depth readback mismatch: list=%d config=%d"
+            "full-depth readback mismatch: list=%d config=%d"  # noqa: UP031
             % (readback_layers, loaded_config_layers)
         )
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     full_ids = R.encode(tok, text, chat=True)
     if len(full_ids) != 978:
-        raise RuntimeError("full prompt length is not 978: %d" % len(full_ids))
+        raise RuntimeError("full prompt length is not 978: %d" % len(full_ids))  # noqa: UP031
     ids = full_ids[:requested_t]
     if len(ids) != requested_t:
         raise RuntimeError("arm prompt length mismatch")
@@ -123,7 +123,7 @@ def main():
     pin_env = os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default")
     B(
         "R29-ENV",
-        "T=%d readback_layers=%d loaded_config_layers=%d prompt_tokens=%d prompt_sha256=%s full_prompt_sha256=%s prompt_form=open-cut-prefix model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s reps=%d cold_excluded=1"
+        "T=%d readback_layers=%d loaded_config_layers=%d prompt_tokens=%d prompt_sha256=%s full_prompt_sha256=%s prompt_form=open-cut-prefix model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s reps=%d cold_excluded=1"  # noqa: UP031
         % (
             requested_t,
             readback_layers,
@@ -165,16 +165,16 @@ def main():
                 generated_token_ids=tokens,
                 stream_sha=sha_stream(tokens),
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 wall_ms=(time.perf_counter() - t0) * 1000,
                 evictions=snapshot()["evictions"] - before["evictions"],
-                error="%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                error=f"{type(exc).__name__}: {str(exc)[:300]}",
             )
         records.append(record)
         B(
             "R29-REP",
-            "T=%d rep=%d cold=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
+            "T=%d rep=%d cold=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
             % (
                 requested_t,
                 rep,
@@ -227,12 +227,13 @@ def main():
             }
             B(
                 "R29-OUTPUT-GATE",
-                "T=978 generated_ids=%s pin_ids=%s match=%s"
-                % (gate_tokens, expected, output_gate["match"]),
+                "T=978 generated_ids={} pin_ids={} match={}".format(
+                    gate_tokens, expected, output_gate["match"]
+                ),
             )
-        except Exception as exc:
-            output_gate = {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
-            B("R29-OUTPUT-ERROR", "T=978 %s" % output_gate["error"])
+        except Exception as exc:  # noqa: BLE001
+            output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+            B("R29-OUTPUT-ERROR", "T=978 {}".format(output_gate["error"]))
     steady = {
         "n": len(walls),
         "median_ms": statistics.median(walls) if walls else None,
@@ -271,11 +272,11 @@ def main():
         "output_gate": output_gate,
         "valid": valid,
     }
-    (out / ("T%d.json" % requested_t)).write_text(json.dumps(payload, indent=2) + "\n")
+    (out / ("T%d.json" % requested_t)).write_text(json.dumps(payload, indent=2) + "\n")  # noqa: UP031
     run_rc = 0 if valid else 2
     B(
         "R29-DONE",
-        "T=%d run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"
+        "T=%d run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"  # noqa: UP031
         % (
             requested_t,
             run_rc,
@@ -292,11 +293,10 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R29-ERROR",
-            "T=%s %s: %s"
-            % (
+            "T={} {}: {}".format(
                 sys.argv[1] if len(sys.argv) > 1 else "unknown",
                 type(exc).__name__,
                 str(exc).replace("\n", " ")[:500],
@@ -305,7 +305,7 @@ if __name__ == "__main__":
         out_dir = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         label = sys.argv[1] if len(sys.argv) > 1 else "unknown"
-        (out_dir / ("T%s.json" % label)).write_text(
+        (out_dir / (f"T{label}.json")).write_text(
             json.dumps(
                 {
                     "T": label,

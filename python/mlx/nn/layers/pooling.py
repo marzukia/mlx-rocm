@@ -2,7 +2,6 @@
 
 import operator
 from itertools import accumulate
-from typing import Optional, Tuple, Union
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -15,7 +14,7 @@ def _value_or_list(x, n, msg):
         return list(x)
 
     if not isinstance(x, int):
-        raise ValueError(msg)
+        raise TypeError(msg)
 
     return [x] * n
 
@@ -89,8 +88,7 @@ class _Pool(Module):
         for name, values in (("kernel_size", kernel_size), ("stride", stride)):
             if any(v <= 0 for v in values):
                 raise ValueError(
-                    f"[{class_name}] '{name}' must be positive but got "
-                    f"{tuple(values)}."
+                    f"[{class_name}] '{name}' must be positive but got {tuple(values)}."
                 )
         if any(p[0] < 0 for p in padding):
             raise ValueError(
@@ -128,9 +126,9 @@ class _Pool1d(_Pool):
         self,
         pooling_function,
         padding_value,
-        kernel_size: Union[int, Tuple[int]],
-        stride: Optional[Union[int, Tuple[int]]] = None,
-        padding: Union[int, Tuple[int]] = 0,
+        kernel_size: int | tuple[int],
+        stride: int | tuple[int] | None = None,
+        padding: int | tuple[int] = 0,
     ):
         class_name = type(self).__name__
         msg = "[{}] '{}' must be an integer or a tuple containing 1 integer"
@@ -152,9 +150,9 @@ class _Pool2d(_Pool):
         self,
         pooling_function,
         padding_value,
-        kernel_size: Union[int, Tuple[int, int]],
-        stride: Optional[Union[int, Tuple[int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int]]] = 0,
+        kernel_size: int | tuple[int, int],
+        stride: int | tuple[int, int] | None = None,
+        padding: int | tuple[int, int] | None = 0,
     ):
         class_name = type(self).__name__
         msg = "[{}] '{}' must be an integer or a tuple containing 2 integers"
@@ -176,9 +174,9 @@ class _Pool3d(_Pool):
         self,
         pooling_function,
         padding_value,
-        kernel_size: Union[int, Tuple[int, int, int]],
-        stride: Optional[Union[int, Tuple[int, int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int, int]]] = 0,
+        kernel_size: int | tuple[int, int, int],
+        stride: int | tuple[int, int, int] | None = None,
+        padding: int | tuple[int, int, int] | None = 0,
     ):
         class_name = type(self).__name__
         msg = "[{}] '{}' must be an integer or a tuple containing 3 integers"
@@ -219,9 +217,9 @@ class MaxPool1d(_Pool1d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int]],
-        stride: Optional[Union[int, Tuple[int]]] = None,
-        padding: Union[int, Tuple[int]] = 0,
+        kernel_size: int | tuple[int],
+        stride: int | tuple[int] | None = None,
+        padding: int | tuple[int] = 0,
     ):
         super().__init__(mx.max, -float("inf"), kernel_size, stride, padding)
 
@@ -250,9 +248,9 @@ class AvgPool1d(_Pool1d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int]],
-        stride: Optional[Union[int, Tuple[int]]] = None,
-        padding: Union[int, Tuple[int]] = 0,
+        kernel_size: int | tuple[int],
+        stride: int | tuple[int] | None = None,
+        padding: int | tuple[int] = 0,
     ):
         super().__init__(mx.mean, 0, kernel_size, stride, padding)
 
@@ -288,9 +286,9 @@ class MaxPool2d(_Pool2d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int, int]],
-        stride: Optional[Union[int, Tuple[int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int]]] = 0,
+        kernel_size: int | tuple[int, int],
+        stride: int | tuple[int, int] | None = None,
+        padding: int | tuple[int, int] | None = 0,
     ):
         super().__init__(mx.max, -float("inf"), kernel_size, stride, padding)
 
@@ -326,9 +324,9 @@ class AvgPool2d(_Pool2d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int, int]],
-        stride: Optional[Union[int, Tuple[int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int]]] = 0,
+        kernel_size: int | tuple[int, int],
+        stride: int | tuple[int, int] | None = None,
+        padding: int | tuple[int, int] | None = 0,
     ):
         super().__init__(mx.mean, 0, kernel_size, stride, padding)
 
@@ -365,9 +363,9 @@ class MaxPool3d(_Pool3d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int, int, int]],
-        stride: Optional[Union[int, Tuple[int, int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int, int]]] = 0,
+        kernel_size: int | tuple[int, int, int],
+        stride: int | tuple[int, int, int] | None = None,
+        padding: int | tuple[int, int, int] | None = 0,
     ):
         super().__init__(mx.max, -float("inf"), kernel_size, stride, padding)
 
@@ -404,8 +402,8 @@ class AvgPool3d(_Pool3d):
 
     def __init__(
         self,
-        kernel_size: Union[int, Tuple[int, int, int]],
-        stride: Optional[Union[int, Tuple[int, int, int]]] = None,
-        padding: Optional[Union[int, Tuple[int, int, int]]] = 0,
+        kernel_size: int | tuple[int, int, int],
+        stride: int | tuple[int, int, int] | None = None,
+        padding: int | tuple[int, int, int] | None = 0,
     ):
         super().__init__(mx.mean, 0, kernel_size, stride, padding)

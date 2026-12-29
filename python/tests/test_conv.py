@@ -1,9 +1,9 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import math
 import os
 import unittest
-from itertools import permutations
 
 import mlx.core as mx
 import mlx_tests
@@ -90,8 +90,8 @@ class TestConv(mlx_tests.MLXTestCase):
                 )
 
                 in_mx, wt_mx = map(mx.array, (in_np, wt_np))
-                in_pt, wt_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 2, 1)), (in_np, wt_np)
+                in_pt, wt_pt = (
+                    torch.from_numpy(x.transpose(0, 2, 1)) for x in (in_np, wt_np)
                 )
 
                 out_mx = mx.conv1d(
@@ -153,9 +153,9 @@ class TestConv(mlx_tests.MLXTestCase):
                 wt_mx_t = mx.transpose(wt_mx, tpose_wt)
                 out_mx = mx.conv1d(in_mx_t, wt_mx_t)
 
-                in_pt, wt_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 2, 1)),
-                    (in_np.transpose(tpose_in), wt_np.transpose(tpose_wt)),
+                in_pt, wt_pt = (
+                    torch.from_numpy(x.transpose(0, 2, 1))
+                    for x in (in_np.transpose(tpose_in), wt_np.transpose(tpose_wt))
                 )
 
                 out_pt = torch.conv1d(in_pt, wt_pt)
@@ -200,9 +200,9 @@ class TestConv(mlx_tests.MLXTestCase):
                 ct_np = np.random.normal(0, 1.0 / C, (N, oH, O)).astype(np_dtype)
 
                 in_mx, wt_mx, ct_mx = map(mx.array, (in_np, wt_np, ct_np))
-                in_pt, wt_pt, ct_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 2, 1)),
-                    (in_np, wt_np, ct_np),
+                in_pt, wt_pt, ct_pt = (
+                    torch.from_numpy(x.transpose(0, 2, 1))
+                    for x in (in_np, wt_np, ct_np)
                 )
 
                 def f(a, b):
@@ -305,16 +305,14 @@ class TestConv(mlx_tests.MLXTestCase):
 
                 mx_dtype = getattr(mx, dtype)
                 torch_dtype = getattr(torch, dtype)
-                in_mx, wt_mx = map(
-                    lambda x: mx.array(x).astype(mx_dtype), (in_np, wt_np)
-                )
-                in_pt, wt_pt = map(
-                    lambda x: (
+                in_mx, wt_mx = (mx.array(x).astype(mx_dtype) for x in (in_np, wt_np))
+                in_pt, wt_pt = (
+                    (
                         torch.from_numpy(x.transpose(0, 3, 1, 2))
                         .to("cpu")
                         .to(torch_dtype)
-                    ),
-                    (in_np, wt_np),
+                    )
+                    for x in (in_np, wt_np)
                 )
 
                 out_mx = mx.conv2d(
@@ -341,9 +339,9 @@ class TestConv(mlx_tests.MLXTestCase):
 
                 self.assertEqual(out_pt.shape, out_mx.shape)
                 if dtype == "bfloat16":
-                    atol, rtol = 1e-1, 1e-3
+                    atol, _rtol = 1e-1, 1e-3
                 else:
-                    atol, rtol = 1e-5, 1e-6
+                    atol, _rtol = 1e-5, 1e-6
                 self.assertTrue(np.allclose(out_pt, out_mx, atol=atol))
 
         for dtype in ("float32", "bfloat16"):
@@ -419,9 +417,9 @@ class TestConv(mlx_tests.MLXTestCase):
                 ct_np = np.random.normal(0.0, scale, (N, oH, oW, O)).astype(np_dtype)
 
                 in_mx, wt_mx, ct_mx = map(mx.array, (in_np, wt_np, ct_np))
-                in_pt, wt_pt, ct_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 3, 1, 2)).to("cpu"),
-                    (in_np, wt_np, ct_np),
+                in_pt, wt_pt, ct_pt = (
+                    torch.from_numpy(x.transpose(0, 3, 1, 2)).to("cpu")
+                    for x in (in_np, wt_np, ct_np)
                 )
 
                 def f(a, b):
@@ -535,9 +533,9 @@ class TestConv(mlx_tests.MLXTestCase):
                 wt_np = np.random.normal(0.0, 1.0, (O, kD, kH, kW, C)).astype(np_dtype)
 
                 in_mx, wt_mx = map(mx.array, (in_np, wt_np))
-                in_pt, wt_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("cpu"),
-                    (in_np, wt_np),
+                in_pt, wt_pt = (
+                    torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("cpu")
+                    for x in (in_np, wt_np)
                 )
 
                 out_mx = mx.conv3d(
@@ -635,9 +633,9 @@ class TestConv(mlx_tests.MLXTestCase):
                 )
 
                 in_mx, wt_mx, ct_mx = map(mx.array, (in_np, wt_np, ct_np))
-                in_pt, wt_pt, ct_pt = map(
-                    lambda x: torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("cpu"),
-                    (in_np, wt_np, ct_np),
+                in_pt, wt_pt, ct_pt = (
+                    torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("cpu")
+                    for x in (in_np, wt_np, ct_np)
                 )
 
                 def f(a, b):
@@ -732,9 +730,9 @@ class TestConv(mlx_tests.MLXTestCase):
 
             in_mx, wt_mx = map(mx.array, (in_np, wt_np))
 
-            in_pt, wt_pt = map(
-                lambda x: torch.from_numpy(np.moveaxis(x, -1, 1)).to("cpu"),
-                (in_np, wt_np),
+            in_pt, wt_pt = (
+                torch.from_numpy(np.moveaxis(x, -1, 1)).to("cpu")
+                for x in (in_np, wt_np)
             )
 
             out_mx = mx.conv_general(
@@ -975,7 +973,7 @@ class TestConv(mlx_tests.MLXTestCase):
 
         def fn_gt(x, w):
             num_groups = x.shape[-1] // w.shape[-1]
-            group_size = w.shape[-1]
+            w.shape[-1]
             ws = w.reshape(num_groups, -1, *w.shape[1:]).split(num_groups)
             xs = x.reshape(*x.shape[:-1], num_groups, -1).split(num_groups, axis=-2)
             return mx.concatenate(
@@ -1025,7 +1023,7 @@ class TestConv(mlx_tests.MLXTestCase):
 
         def fn_gt(x, w):
             num_groups = x.shape[-1] // w.shape[-1]
-            group_size = w.shape[-1]
+            w.shape[-1]
             ws = w.reshape(num_groups, -1, *w.shape[1:]).split(num_groups)
             xs = x.reshape(*x.shape[:-1], num_groups, -1).split(num_groups, axis=-2)
             return mx.concatenate(
@@ -1229,7 +1227,9 @@ class TestConv(mlx_tests.MLXTestCase):
             ((4, 48, 48, 192), (96, 3, 3, 192)),
         )
 
-        def run(x, w, env={}):
+        def run(x, w, env=None):
+            if env is None:
+                env = {}
             with mlx_tests.scoped_env(**env):
                 y = mx.conv2d(x, w, padding=1)
                 mx.eval(y)

@@ -51,7 +51,7 @@ original_matmul = mx.matmul
 def device_of(value):
     try:
         return str(value.__dlpack_device__())
-    except Exception:
+    except Exception:  # noqa: BLE001
         return "unknown"
 
 

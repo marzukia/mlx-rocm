@@ -26,12 +26,19 @@ mx.eval(last)
 arr = np.array(last)
 out = Path(os.environ["R116_IDENTITY_OUT"])
 np.save(out, arr)
-print("R116-IDENTITY-ARM " + json.dumps({
-    "flag": "MLX_ROCM_RETILE_ATTENTION",
-    "flag_value": os.environ.get("MLX_ROCM_RETILE_ATTENTION", "0"),
-    "wheel_md5": wheel_md5,
-    "resolved_library_path": str(library),
-    "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
-    "logits_shape": list(arr.shape),
-    "output": str(out),
-}, sort_keys=True), flush=True)
+print(
+    "R116-IDENTITY-ARM "
+    + json.dumps(
+        {
+            "flag": "MLX_ROCM_RETILE_ATTENTION",
+            "flag_value": os.environ.get("MLX_ROCM_RETILE_ATTENTION", "0"),
+            "wheel_md5": wheel_md5,
+            "resolved_library_path": str(library),
+            "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
+            "logits_shape": list(arr.shape),
+            "output": str(out),
+        },
+        sort_keys=True,
+    ),
+    flush=True,
+)

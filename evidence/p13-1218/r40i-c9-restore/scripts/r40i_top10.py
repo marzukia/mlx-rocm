@@ -20,13 +20,13 @@ def md5(path):
 
 
 def stream_sha(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def main():
     if len(sys.argv) != 7:
         raise SystemExit("usage: r40i_top10.py LABEL REPO TARGET MODEL PROMPT OUT")
-    label, repo_name, target_name, model_name, prompt_name, out_name = sys.argv[1:]
+    label, repo_name, target_name, model_name, _prompt_name, out_name = sys.argv[1:]
     repo = Path(repo_name).resolve()
     target = Path(target_name).resolve()
     out = Path(out_name)
@@ -40,7 +40,9 @@ def main():
     model, tok, model_dir = R.load_engine(model_name)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
-    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get("R141_PROMPT_JSON")
+    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
+        "R141_PROMPT_JSON"
+    )
     if prompt_override:
         prompt_payload = json.loads(Path(prompt_override).read_text())
         ids = prompt_payload["ids"]
@@ -57,7 +59,9 @@ def main():
     np.save(out / f"{label}-logits.npy", array)
     payload = {
         "label": label,
-        "repo_head": __import__("subprocess").check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
+        "repo_head": __import__("subprocess")
+        .check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True)
+        .strip(),
         "wheel_md5": md5(target / "mlx/lib/libmlx.so"),
         "model": str(model_dir),
         "prompt_tokens": len(ids),
@@ -67,9 +71,15 @@ def main():
         "last_logits_shape": list(array.shape),
         "top10_indices": [int(value) for value in top],
         "top10_values": [float(flat[value]) for value in top],
-        "mlx_rocm_vars": {key: value for key, value in os.environ.items() if key.startswith("MLX_ROCM_")},
+        "mlx_rocm_vars": {
+            key: value
+            for key, value in os.environ.items()
+            if key.startswith("MLX_ROCM_")
+        },
     }
-    (out / f"{label}.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (out / f"{label}.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     print("R40I-TOP10 " + json.dumps(payload, sort_keys=True), flush=True)
 
 

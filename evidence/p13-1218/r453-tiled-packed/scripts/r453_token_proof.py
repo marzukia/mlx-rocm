@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from mlx_lm.utils import load_tokenizer
+
 sys.path.insert(0, "/var/tmp/r446-main/harness")
 import run as R
 
@@ -16,7 +17,7 @@ template = tokenizer.apply_chat_template(
     [{"role": "user", "content": text}], add_generation_prompt=True, tokenize=False
 )
 independent_ids = tokenizer.encode([template])[0]
-id_sha = hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+id_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 text_sha = hashlib.sha256(text.encode()).hexdigest()
 result = {
     "model_dir": model_dir,

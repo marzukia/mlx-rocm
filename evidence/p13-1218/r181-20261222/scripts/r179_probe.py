@@ -29,11 +29,11 @@ def md5_file(path):
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def so_path():
@@ -70,7 +70,7 @@ def prompt_rep(model, ids, rep, label):
                 prompt = mx.array(list(ids), dtype=mx.int32)
                 for _ in generate_step(prompt, model, max_tokens=0):
                     pass
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 error = f"{type(exc).__name__}: {str(exc)[:300]}"
             finally:
                 os.dup2(saved_fd, 2)
@@ -115,9 +115,11 @@ def main():
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978 or prompt_sha(ids) != reference["prompt_sha256"]:
         raise RuntimeError("graded prompt mismatch")
-    repo_head = __import__("subprocess").check_output(
-        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
-    ).strip()
+    repo_head = (
+        __import__("subprocess")
+        .check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True)
+        .strip()
+    )
     flag_on = os.environ.get("R179_FLAG_ON") == "1"
     reps = []
     for rep in range(5):
@@ -153,7 +155,7 @@ def main():
         logits_sha = hashlib.sha256(array.tobytes()).hexdigest()
         logits_shape = list(array.shape)
         np.save(out.parent / f"logits_{label}.npy", array)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         output_error = f"{type(exc).__name__}: {str(exc)[:300]}"
     finally:
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
@@ -161,7 +163,9 @@ def main():
     token_match = tokens == expected["generated_token_ids"]
     logits_match = logits_sha == expected["logits_sha256"]
     output_gate = {
-        "status": "PASS" if token_match and logits_match and not output_error else "FAIL",
+        "status": "PASS"
+        if token_match and logits_match and not output_error
+        else "FAIL",
         "token_stream_match": token_match,
         "logits_checksum_match": logits_match,
         "generated_token_ids": tokens,
@@ -213,7 +217,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.parent.mkdir(parents=True, exist_ok=True)
         payload = {

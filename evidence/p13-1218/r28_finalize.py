@@ -39,7 +39,7 @@ def main():
     raw = out / "raw"
     if not (raw / "terminal.md").exists():
         (raw / "terminal.md").write_text(
-            "# ROUND 28 terminal\n\nRun failed rc=%s; no read published.\n" % run_rc
+            f"# ROUND 28 terminal\n\nRun failed rc={run_rc}; no read published.\n"
         )
     names = sorted(
         p.name for p in raw.iterdir() if p.is_file() and p.name != "finalize.log"
@@ -50,16 +50,16 @@ def main():
         )
     tracked = [name for name in names]
     lines = [
-        "# ROUND 28 attempt %s manifest" % os.environ.get("ATTEMPT", "1"),
+        "# ROUND 28 attempt {} manifest".format(os.environ.get("ATTEMPT", "1")),
         "# Tracked-copy digests:",
     ]
-    lines += ["%s  %s" % (md5(out / name), name) for name in sorted(tracked)]
+    lines += [f"{md5(out / name)}  {name}" for name in sorted(tracked)]
     lines += [
         "# Provenance (hashes only):",
-        "probe_md5=%s" % md5(probe),
-        "analyze_md5=%s" % md5(analyze),
-        "wheel_so_md5=%s" % md5(so),
-        "run_rc=%s" % run_rc,
+        f"probe_md5={md5(probe)}",
+        f"analyze_md5={md5(analyze)}",
+        f"wheel_so_md5={md5(so)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")
@@ -83,7 +83,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad.append(f"{path}:{number}:{line}")
     print(
-        "R28-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "R28-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad))
     )
     if hits or broad:

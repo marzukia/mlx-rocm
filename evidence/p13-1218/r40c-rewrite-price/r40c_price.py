@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """R40c file-only instruction/fragment rewrite price and source-count proof."""
+
 import json
 import sys
 from pathlib import Path
-
 
 SOURCE_ANCHOR_COMMIT = "9d81a9da7e1d5644b904bc5820bfd442469df01a"
 
@@ -28,7 +28,9 @@ def main():
     root = Path(sys.argv[1]).resolve()
     our_path = root / "mlx/backend/rocm/flash_attention_wmma.hip"
     ref_path = root / "evidence/p13-1218/reference-source/fattn-mma-f16.cuh"
-    phase_path = root / "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json"
+    phase_path = (
+        root / "evidence/p13-1218/r35-unprofiled/run/results/phase-summary.json"
+    )
     price_path = root / "evidence/p13-1218/r22-fragment-read/price.json"
     our = our_path.read_text()
     ref = ref_path.read_text()
@@ -72,9 +74,16 @@ def main():
             "ceiling_bank": "evidence/p13-1218/r22-fragment-read/price.json",
         },
         "graded_shape": {
-            "D": head_d, "BLOCK_M": 64, "BLOCK_N": block_n, "BLOCK_DW": block_dw,
-            "WT": wt, "N_TILES": n_tiles, "DW_TILES": dw_tiles, "N_DCHUNKS": 1,
-            "RDNA_wavefront": 32, "waves_per_workgroup": 4,
+            "D": head_d,
+            "BLOCK_M": 64,
+            "BLOCK_N": block_n,
+            "BLOCK_DW": block_dw,
+            "WT": wt,
+            "N_TILES": n_tiles,
+            "DW_TILES": dw_tiles,
+            "N_DCHUNKS": 1,
+            "RDNA_wavefront": 32,
+            "waves_per_workgroup": 4,
         },
         "fragment_payload": {
             "bytes_per_16x16_half_fragment": fragment_bytes,
@@ -99,7 +108,9 @@ def main():
                 "q_fragment_loads_touching_tile": dw_tiles,
                 "total_fragment_loads_if_shared_q_is_attributed": 2 * dw_tiles,
                 "k_lds_payload_bytes": dw_tiles * fragment_bytes,
-                "attributed_lds_payload_bytes_with_shared_q": 2 * dw_tiles * fragment_bytes,
+                "attributed_lds_payload_bytes_with_shared_q": 2
+                * dw_tiles
+                * fragment_bytes,
             },
             "per_wave_actual": {
                 "mma_sync_count": per_wave_mma,
@@ -181,7 +192,11 @@ def main():
     }
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("analysis.json")
     out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"status": result["status"], "price": result["price"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {"status": result["status"], "price": result["price"]}, sort_keys=True
+        )
+    )
 
 
 if __name__ == "__main__":

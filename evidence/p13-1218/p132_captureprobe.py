@@ -52,7 +52,6 @@ import time
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
 import mlx.core as mx
-import mlx_lm
 import run as R
 
 model_src = sys.argv[1]
@@ -67,10 +66,10 @@ if CAP:
     )
 
 model, tok, md = R.load_engine(model_src)
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("P132-PROMPT-TOKS %d mode=%s" % (L, mode), flush=True)
+print("P132-PROMPT-TOKS %d mode=%s" % (L, mode), flush=True)  # noqa: UP031
 
 from mlx_lm.generate import (  # mlx_lm 0.32.2: the cache factory is make_prompt_cache in mlx_lm.generate (the model classes do not expose make_cache)
     make_prompt_cache,
@@ -97,8 +96,8 @@ if CAP:
     # step's allocations define D (printed after the record step).
     assert mr.decode_arena_begin(512 * 1024 * 1024), "the arena arm failed"
     mr.decode_arena_freeze_floor()  # floor = 0 (no arena allocation yet)
-    print("P132-FLOOR-FROZEN high_water=%d" % mr.decode_arena_high_water(), flush=True)
-print("P132-PREFILL-DONE first_token=%d" % first_token, flush=True)
+    print("P132-FLOOR-FROZEN high_water=%d" % mr.decode_arena_high_water(), flush=True)  # noqa: UP031
+print("P132-PREFILL-DONE first_token=%d" % first_token, flush=True)  # noqa: UP031
 
 record_logits = None
 walls = []
@@ -118,7 +117,7 @@ for i in range(N_STEPS):
                 print("P132-CAPTURE-RECORD-FAIL", flush=True)
             record_logits = logits
             print(
-                "P132-RECORD-STEP high_water=%d (the floor + D; D = this - the FLOOR-FROZEN value)"
+                "P132-RECORD-STEP high_water=%d (the floor + D; D = this - the FLOOR-FROZEN value)"  # noqa: UP031
                 % mr.decode_arena_high_water(),
                 flush=True,
             )
@@ -144,17 +143,17 @@ w = walls[1:] if CAP else walls
 wmed = sorted(w)[len(w) // 2]
 wmean = sum(w) / len(w)
 print(
-    "P132-DECODE-WALL %s: med=%.4f ms/step (%.2f tok/s), mean=%.4f ms/step, n=%d"
+    "P132-DECODE-WALL %s: med=%.4f ms/step (%.2f tok/s), mean=%.4f ms/step, n=%d"  # noqa: UP031
     % (mode, wmed * 1000, 1000 / (wmed * 1000), wmean * 1000, len(w)),
     flush=True,
 )
 if CAP:
     print(
-        "P132-ARENA high_water=%d overflowed=%s"
+        "P132-ARENA high_water=%d overflowed=%s"  # noqa: UP031
         % (mr.decode_arena_high_water(), mr.decode_arena_overflowed()),
         flush=True,
     )
 s = ",".join(map(str, stream))
-print("P132-STREAM-SHA %s" % hashlib.sha256(s.encode()).hexdigest()[:16], flush=True)
-print("P132-STREAM-HEAD %s" % " ".join(map(str, stream[:32])), flush=True)
+print(f"P132-STREAM-SHA {hashlib.sha256(s.encode()).hexdigest()[:16]}", flush=True)
+print("P132-STREAM-HEAD {}".format(" ".join(map(str, stream[:32]))), flush=True)
 print("P132-DONE", flush=True)

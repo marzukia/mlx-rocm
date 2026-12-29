@@ -7,7 +7,6 @@ same zero dequant cost - the steady-state production state, the W1 cache).
 3 warm + 3 timed, interleaved."""
 
 import statistics
-import sys
 import time
 
 import mlx.core as mx
@@ -57,17 +56,13 @@ for _ in range(3):
     tc.append(time.perf_counter() - t0)
 
 print(
-    "W2-GEMM-ONLY materialize=%.2f ms chaining=%.2f ms ratio=%.4f"
-    % (
-        statistics.median(tm) * 1000,
-        statistics.median(tc) * 1000,
-        statistics.median(tc) / statistics.median(tm),
-    ),
+    f"W2-GEMM-ONLY materialize={statistics.median(tm) * 1000:.2f} ms chaining={statistics.median(tc) * 1000:.2f} ms ratio={statistics.median(tc) / statistics.median(tm):.4f}",
     flush=True,
 )
 print(
-    "W2-GEMM-WALLS mat=%s cha=%s"
-    % (["%.2f" % (w * 1000) for w in tm], ["%.2f" % (w * 1000) for w in tc]),
+    "W2-GEMM-WALLS mat={} cha={}".format(
+        ["%.2f" % (w * 1000) for w in tm], ["%.2f" % (w * 1000) for w in tc]
+    ),
     flush=True,
 )
 print("W2-GEMM-DONE", flush=True)

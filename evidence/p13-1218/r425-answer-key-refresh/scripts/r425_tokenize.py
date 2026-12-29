@@ -5,7 +5,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED = {
@@ -16,7 +16,7 @@ EXPECTED_WHEEL = "30e465268d539206082cfb8a48d07702"
 
 
 def digest(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def main():
@@ -62,7 +62,7 @@ def main():
     graded = rows["chat-wrapped"]
     payload = {
         "status": "PASS",
-        "session_start_utc": datetime.now(timezone.utc).isoformat(),
+        "session_start_utc": datetime.now(UTC).isoformat(),
         "repo": str(repo),
         "model_src": model_src,
         "board_artifact": str(board_path),

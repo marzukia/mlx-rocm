@@ -1,7 +1,6 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-from typing import Optional
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -79,7 +78,7 @@ class SinusoidalPositionalEncoding(Module):
         dims: int,
         min_freq: float = 0.0001,
         max_freq: float = 1,
-        scale: Optional[float] = None,
+        scale: float | None = None,
         cos_first: bool = False,
         full_turns: bool = False,
     ):
@@ -195,7 +194,7 @@ class ALiBi(Module):
         self,
         attention_scores: mx.array,
         offset: int = 0,
-        mask: Optional[mx.array] = None,
+        mask: mx.array | None = None,
     ) -> mx.array:
         """Apply ALiBi matrix to attention scores.
 

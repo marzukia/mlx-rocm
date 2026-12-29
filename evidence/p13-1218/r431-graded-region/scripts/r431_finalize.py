@@ -41,7 +41,9 @@ def main():
     repo = Path(sys.argv[2])
     run_rc = int(sys.argv[3])
     elapsed = int(sys.argv[4])
-    pins = json.loads((repo / "harness/pins/llama-anchors-9070xt-1209.json").read_text())
+    pins = json.loads(
+        (repo / "harness/pins/llama-anchors-9070xt-1209.json").read_text()
+    )
     anchors = {row["model"]: row["prefill_tok_s"] for row in pins["rows"]}
     rows = []
     errors = []
@@ -49,7 +51,7 @@ def main():
         path = out / face / label / f"{face}-unprofiled.json"
         try:
             data = json.loads(path.read_text())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(f"{face}/{label}: {exc}")
             continue
         if data.get("repo_head") != EXPECTED_HEAD:
@@ -78,22 +80,42 @@ def main():
             rate = anchors[MODEL_BY_FACE[face]]
             wall80 = data["prompt_tokens"] / (0.8 * rate) * 1000
             gate = "PASS" if median <= wall80 else "FAIL"
-        rows.append({"face": face, "label": label, "gen": gen, "median": median, "wall80": wall80, "gate": gate, "data": data})
+        rows.append(
+            {
+                "face": face,
+                "label": label,
+                "gen": gen,
+                "median": median,
+                "wall80": wall80,
+                "gate": gate,
+                "data": data,
+            }
+        )
         shortfall = max(0.0, median - wall80) if wall80 is not None else 0.0
-        print(f"R431_ARM face={face} arm={label} gen_tokens={gen} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']} gate80={gate} shortfall_ms={shortfall:.9f}")
+        print(
+            f"R431_ARM face={face} arm={label} gen_tokens={gen} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']} gate80={gate} shortfall_ms={shortfall:.9f}"
+        )
     phi4 = {(row["label"]): row for row in rows if row["face"] == "phi4-mini"}
     if all(label in phi4 for label in ("A", "B1", "B2")):
         a = phi4["A"]["median"]
         b1 = phi4["B1"]["median"]
         b2 = phi4["B2"]["median"]
-        print(f"R431_REGION face=phi4-mini window_A_ms={a:.9f} window_B_ms={b1:.9f} window_A_minus_B_ms={a-b1:.9f} window_B_minus_A_ms={b1-a:.9f} control_repeat_B1_minus_B2_ms={b1-b2:.9f}")
+        print(
+            f"R431_REGION face=phi4-mini window_A_ms={a:.9f} window_B_ms={b1:.9f} window_A_minus_B_ms={a - b1:.9f} window_B_minus_A_ms={b1 - a:.9f} control_repeat_B1_minus_B2_ms={b1 - b2:.9f}"
+        )
         if phi4["A"]["gate"] == "PASS" and phi4["B1"]["gate"] == "FAIL":
-            print(f"R431_REGION_TRANSITION face=phi4-mini shortfall_ms={phi4['B1']['median']-phi4['B1']['wall80']:.9f}")
+            print(
+                f"R431_REGION_TRANSITION face=phi4-mini shortfall_ms={phi4['B1']['median'] - phi4['B1']['wall80']:.9f}"
+            )
     graded = [row for row in rows if row["gen"] == 1 and row["label"] in {"B1", "B"}]
     all_graded_pass = len(graded) == 7 and all(row["gate"] == "PASS" for row in graded)
     status = "PASS" if run_rc == 0 and not errors and all_graded_pass else "FAIL"
-    print("R431_COUNT pairs=1 arms=9 processes=9 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 unpaired_arms=7 total_repetitions=99")
-    print(f"R431_STATUS={status} completed_arms={len(rows)} expected_arms=9 processes=9 errors={len(errors)} elapsed_s={elapsed} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}")
+    print(
+        "R431_COUNT pairs=1 arms=9 processes=9 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 unpaired_arms=7 total_repetitions=99"
+    )
+    print(
+        f"R431_STATUS={status} completed_arms={len(rows)} expected_arms=9 processes=9 errors={len(errors)} elapsed_s={elapsed} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}"
+    )
     for error in errors:
         print(f"R431_ERROR {error}")
     return 0 if status == "PASS" and run_rc == 0 else 1

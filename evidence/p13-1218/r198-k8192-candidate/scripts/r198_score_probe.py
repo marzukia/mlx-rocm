@@ -17,7 +17,7 @@ REPO = Path(os.environ["R179_REPO"]).resolve()
 os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 import run as R
-from mlx_lm.generate import generate_step, make_prompt_cache
+from mlx_lm.generate import make_prompt_cache
 
 
 def md5_file(path):
@@ -29,11 +29,11 @@ def md5_file(path):
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def so_path():
@@ -69,9 +69,9 @@ def prompt_rep(model, ids, rep, label):
             try:
                 prompt_cache = make_prompt_cache(model)
                 prompt = mx.array([list(ids)], dtype=mx.int32)
-                logits = model(prompt, cache=prompt_cache)
+                model(prompt, cache=prompt_cache)
                 mx.eval([c.state for c in prompt_cache])
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 error = f"{type(exc).__name__}: {str(exc)[:300]}"
             finally:
                 os.dup2(saved_fd, 2)
@@ -83,7 +83,13 @@ def prompt_rep(model, ids, rep, label):
     counts, qmv_m = path_counts(captured)
     gemm_decide = [line for line in captured.splitlines() if "[gemm-decide]" in line]
     gemm_k_split = [line for line in captured.splitlines() if "[gemm-k-split]" in line]
-    layout_lines = [line for line in captured.splitlines() if "[wmma-layout]" in line or "[rescale-batch]" in line or "[attention-split-key]" in line]
+    layout_lines = [
+        line
+        for line in captured.splitlines()
+        if "[wmma-layout]" in line
+        or "[rescale-batch]" in line
+        or "[attention-split-key]" in line
+    ]
     return {
         "rep": rep,
         "label": label,
@@ -123,9 +129,11 @@ def main():
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978 or prompt_sha(ids) != reference["prompt_sha256"]:
         raise RuntimeError("graded prompt mismatch")
-    repo_head = __import__("subprocess").check_output(
-        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
-    ).strip()
+    repo_head = (
+        __import__("subprocess")
+        .check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True)
+        .strip()
+    )
     flag_on = os.environ.get("R179_FLAG_ON") == "1"
     retile_enabled = os.environ.get("MLX_ROCM_RETILE_ATTENTION") == "1"
     reps = []
@@ -167,7 +175,7 @@ def main():
         logits_sha = hashlib.sha256(array.tobytes()).hexdigest()
         logits_shape = list(array.shape)
         np.save(out.parent / f"logits_{label}.npy", array)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         output_error = f"{type(exc).__name__}: {str(exc)[:300]}"
     finally:
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
@@ -175,7 +183,9 @@ def main():
     token_match = tokens == expected["generated_token_ids"]
     logits_match = logits_sha == expected["logits_sha256"]
     output_gate = {
-        "status": "PASS" if token_match and logits_match and not output_error else "FAIL",
+        "status": "PASS"
+        if token_match and logits_match and not output_error
+        else "FAIL",
         "token_stream_match": token_match,
         "logits_checksum_match": logits_match,
         "generated_token_ids": tokens,
@@ -204,8 +214,12 @@ def main():
         "reps": reps,
         "retile_flag": os.environ.get("MLX_ROCM_RETILE_ATTENTION", "0"),
         "retile_enabled": retile_enabled,
-        "route_layout_lines": [line for record in reps for line in record.get("layout_lines", [])],
-        "launch_lines": [line for record in reps for line in record.get("gemm_k_split", [])],
+        "route_layout_lines": [
+            line for record in reps for line in record.get("layout_lines", [])
+        ],
+        "launch_lines": [
+            line for record in reps for line in record.get("gemm_k_split", [])
+        ],
         "median_ms": statistics.median(walls) if walls else None,
         "cold_excluded_median_ms": (
             statistics.median(walls[1:]) if len(walls) > 1 else None
@@ -231,7 +245,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.parent.mkdir(parents=True, exist_ok=True)
         payload = {

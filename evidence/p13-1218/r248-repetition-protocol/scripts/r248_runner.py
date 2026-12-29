@@ -45,7 +45,10 @@ def wrap_probe(probe, idle_seconds):
     def timed_with_idle(*args, **kwargs):
         calls["count"] += 1
         if calls["count"] == 2 and idle_seconds > 0:
-            print(f"R248-IDLE seconds={idle_seconds} before_rep=1 region=A arm={os.environ.get('R248_ARM_ID', 'UNKNOWN')}", flush=True)
+            print(
+                f"R248-IDLE seconds={idle_seconds} before_rep=1 region=A arm={os.environ.get('R248_ARM_ID', 'UNKNOWN')}",
+                flush=True,
+            )
             time.sleep(idle_seconds)
         state["active"] = True
         try:
@@ -69,51 +72,73 @@ def finalize(probe, probe_path, captured, out_dir, face, arm, rc):
         digest = None
         try:
             digest = hashlib.sha256(probe.np.array(array).tobytes()).hexdigest()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             rc = 2
             print(f"R248-DIGEST-ERROR index={index} error={exc}", flush=True)
         digests.append(digest)
-        print("R248-CAPTURED-DIGEST " + json.dumps({"index": index, "logits_sha256": digest, "source": "greedy_sampler"}, sort_keys=True), flush=True)
+        print(
+            "R248-CAPTURED-DIGEST "
+            + json.dumps(
+                {"index": index, "logits_sha256": digest, "source": "greedy_sampler"},
+                sort_keys=True,
+            ),
+            flush=True,
+        )
     for index, record in enumerate(reps):
         digest = digests[index] if index < len(digests) else None
         record["logits_sha256"] = digest
         record["region"] = "A"
         record["window"] = "A"
-        print("R248-REP " + json.dumps({
-            "rep": record.get("rep"),
-            "cold": record.get("cold"),
-            "error": record.get("error"),
+        print(
+            "R248-REP "
+            + json.dumps(
+                {
+                    "rep": record.get("rep"),
+                    "cold": record.get("cold"),
+                    "error": record.get("error"),
+                    "region": "A",
+                    "window": "A",
+                    "arm_id": os.environ.get("R248_ARM_ID", "UNKNOWN"),
+                    "wall_ms": record.get("wall_ms"),
+                    "cache_peak": record.get("cache_peak"),
+                    "effective_cap": record.get("effective_cap"),
+                    "hits": record.get("hits"),
+                    "inserts": record.get("inserts"),
+                    "evictions": record.get("evictions"),
+                    "resident_entries": record.get("resident_entries"),
+                    "non_cache_active_bytes": record.get("non_cache_active_bytes"),
+                    "logits_sha256": digest,
+                    "stream_sha": record.get("stream_sha"),
+                },
+                sort_keys=True,
+            ),
+            flush=True,
+        )
+    print(
+        f"R248-DIGEST-COUNT expected={len(reps)} captured={len(captured)}", flush=True
+    )
+    data.update(
+        {
             "region": "A",
             "window": "A",
             "arm_id": os.environ.get("R248_ARM_ID", "UNKNOWN"),
-            "wall_ms": record.get("wall_ms"),
-            "cache_peak": record.get("cache_peak"),
-            "effective_cap": record.get("effective_cap"),
-            "hits": record.get("hits"),
-            "inserts": record.get("inserts"),
-            "evictions": record.get("evictions"),
-            "resident_entries": record.get("resident_entries"),
-            "non_cache_active_bytes": record.get("non_cache_active_bytes"),
-            "logits_sha256": digest,
-            "stream_sha": record.get("stream_sha"),
-        }, sort_keys=True), flush=True)
-    print(f"R248-DIGEST-COUNT expected={len(reps)} captured={len(captured)}", flush=True)
-    data.update({
-        "region": "A",
-        "window": "A",
-        "arm_id": os.environ.get("R248_ARM_ID", "UNKNOWN"),
-        "idle_seconds": float(os.environ.get("R248_IDLE_S", "0")),
-        "driver_md5": md5_file(probe_path),
-        "runner": "r248_runner.py",
-    })
+            "idle_seconds": float(os.environ.get("R248_IDLE_S", "0")),
+            "driver_md5": md5_file(probe_path),
+            "runner": "r248_runner.py",
+        }
+    )
     payload_path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
-    (out_dir / "r248-full.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    (out_dir / "r248-full.json").write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n"
+    )
     return rc
 
 
 def main():
     probe_path = Path(os.environ["R40R_PROBE_PATH"])
-    override_path = os.environ.get("R140_PROMPT_JSON") or os.environ.get("R141_PROMPT_JSON")
+    override_path = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
+        "R141_PROMPT_JSON"
+    )
     repo = Path(os.environ["R70_REPO"]).resolve()
     sys.path.insert(0, str(repo / "harness"))
     import run as R
@@ -123,7 +148,11 @@ def main():
     if override_path:
         payload = json.loads(Path(override_path).read_text())
         ids = payload["ids"]
-        if len(ids) != payload["prompt_tokens"] or hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest() != payload["prompt_sha256"]:
+        if (
+            len(ids) != payload["prompt_tokens"]
+            or hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
+            != payload["prompt_sha256"]
+        ):
             raise RuntimeError("frozen prompt payload hash/count mismatch")
 
         def encode_with_frozen_prompt(tokenizer, text, chat):
@@ -144,16 +173,28 @@ def main():
     face, arm = sys.argv[1], sys.argv[4]
     try:
         rc = probe.main()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
-        error_data = {"face": face, "arm": arm, "status": "ERROR", "valid": False, "complete": False, "error": f"{type(exc).__name__}: {exc}", "reps": []}
-        (out_dir / f"{face}-{arm}.json").write_text(json.dumps(error_data, indent=2, sort_keys=True) + "\n")
-        (out_dir / "r248-full.json").write_text(json.dumps(error_data, indent=2, sort_keys=True) + "\n")
+        error_data = {
+            "face": face,
+            "arm": arm,
+            "status": "ERROR",
+            "valid": False,
+            "complete": False,
+            "error": f"{type(exc).__name__}: {exc}",
+            "reps": [],
+        }
+        (out_dir / f"{face}-{arm}.json").write_text(
+            json.dumps(error_data, indent=2, sort_keys=True) + "\n"
+        )
+        (out_dir / "r248-full.json").write_text(
+            json.dumps(error_data, indent=2, sort_keys=True) + "\n"
+        )
         print(f"R248-ERROR {type(exc).__name__}: {exc}", flush=True)
         rc = 2
     try:
         return finalize(probe, probe_path, captured, out_dir, face, arm, rc)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(f"R248-FINALIZE-ERROR {type(exc).__name__}: {exc}", flush=True)
         return 2
 

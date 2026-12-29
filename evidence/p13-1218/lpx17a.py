@@ -32,7 +32,7 @@ import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -46,9 +46,9 @@ from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -63,7 +63,7 @@ def md5_file(path):
 
 
 def sha_stream(toks):
-    return hashlib.sha256((" ".join(map(str, toks)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, toks)).encode()).hexdigest()[:16]
 
 
 def vram():
@@ -73,15 +73,16 @@ def vram():
             capture_output=True,
             text=True,
             timeout=20,
+            check=False,
         ).stdout
         used = [l for l in out.splitlines() if "Used Memory" in l]
         total = [l for l in out.splitlines() if "Total Memory" in l]
-        return "used=%s total=%s" % (
+        return "used={} total={}".format(
             used[0].split(",")[-1].strip() if used else "?",
             total[0].split(",")[-1].strip() if total else "?",
         )
-    except Exception as e:
-        return "rocm-smi unavailable: %s" % e
+    except Exception as e:  # noqa: BLE001
+        return f"rocm-smi unavailable: {e}"
 
 
 model_id, model_src, arm, dot_out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
@@ -94,24 +95,22 @@ B(
 
 try:
     mlx_v = _md.version("mlx")
-except Exception:
+except Exception:  # noqa: BLE001
     mlx_v = "n/a"
 try:
     lm_v = _md.version("mlx-lm")
-except Exception:
+except Exception:  # noqa: BLE001
     lm_v = "n/a"
-B("L17A-ENV", "venv=%s mlx=%s mlx-lm=%s" % (sys.prefix, mlx_v, lm_v))
+B("L17A-ENV", f"venv={sys.prefix} mlx={mlx_v} mlx-lm={lm_v}")
 import f32_logits
 
 B(
     "L17A-FILE",
-    "the flag file the arm imports: %s md5=%s tool_md5=%s"
-    % (f32_logits.__file__, md5_file(f32_logits.__file__), md5_file(__file__)),
+    f"the flag file the arm imports: {f32_logits.__file__} md5={md5_file(f32_logits.__file__)} tool_md5={md5_file(__file__)}",
 )
 B(
     "L17A-ALLOC-BEFORE",
-    "the allocator state BEFORE the model call: rocm-smi VRAM %s (the dcache peak comes from the wheel's exit [qmm-dcache-stats] line, banked in this log - the substitution named)"
-    % vram(),
+    f"the allocator state BEFORE the model call: rocm-smi VRAM {vram()} (the dcache peak comes from the wheel's exit [qmm-dcache-stats] line, banked in this log - the substitution named)",
 )
 
 os.environ.pop(
@@ -122,15 +121,16 @@ if arm == "FIX":
     os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
 B(
     "L17A-ARM",
-    "arm=%s face=%s flag_env=%s"
-    % (arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")),
+    "arm={} face={} flag_env={}".format(
+        arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")
+    ),
 )
 
 model, tok, md = R.load_engine(model_src)
-B("L17A-LOAD", "%s model loaded (%s)" % (model_id, md))
-text = open("harness/battery/identity_prompt.txt").read()
+B("L17A-LOAD", f"{model_id} model loaded ({md})")
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 prefill_ids = R.encode(tok, text, chat=True)
-B("L17A-PROMPT", "prefill_tokens=%d" % len(prefill_ids))
+B("L17A-PROMPT", "prefill_tokens=%d" % len(prefill_ids))  # noqa: UP031
 
 # the shape probe + the logits allocation bytes + the dot export BEFORE eval
 ids = mx.array([prefill_ids], dtype=mx.int32)
@@ -141,7 +141,7 @@ for d in logits.shape:
 nbytes *= 4  # f32 itemsize
 B(
     "L17A-SHAPE",
-    "the returned logits shape=%s allocation_bytes=%d (%.1f MB, the f32 class; the cloudy memory finding: the unfixed path materialises ~783 MB per prompt step, the fixed path ~0.8 MB)"
+    "the returned logits shape=%s allocation_bytes=%d (%.1f MB, the f32 class; the cloudy memory finding: the unfixed path materialises ~783 MB per prompt step, the fixed path ~0.8 MB)"  # noqa: UP031
     % (tuple(logits.shape), nbytes, nbytes / 1e6),
 )
 mx.export_to_dot(
@@ -165,7 +165,7 @@ no_launch = sum(v for k, v in hist.items() if k in no_launch_labels)
 matmul = hist.get("Matmul", 0) + hist.get("QuantizedMatmul", 0)
 B(
     "L17A-DOT",
-    "the export_to_dot histogram (BEFORE eval): total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d labels=%s"
+    "the export_to_dot histogram (BEFORE eval): total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d labels=%s"  # noqa: UP031
     % (total, matmul, no_launch, sorted(hist.items(), key=lambda kv: -kv[1])[:12]),
 )
 
@@ -179,8 +179,7 @@ for i in range(3):
     streams.append(stream)
 B(
     "L17A-PREFILL",
-    "walls_ms=%s median=%.1f min=%.1f stream_shas=%s"
-    % (
+    "walls_ms={} median={:.1f} min={:.1f} stream_shas={}".format(
         ["%.1f" % (w * 1000) for w in walls],
         sorted(walls)[1] * 1000,
         min(walls) * 1000,
@@ -204,7 +203,7 @@ def dstep():
     g = generate_step(out, model, max_tokens=2)
     next(g)
     t0 = time.perf_counter()
-    t2, lp2 = next(g)
+    _t2, lp2 = next(g)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
@@ -212,12 +211,11 @@ def dstep():
 dwalls = [dstep() for i in range(3)]
 B(
     "L17A-DECODE",
-    "walls_ms=%s median=%.2f min=%.2f stream_sha=%s"
-    % (
+    "walls_ms={} median={:.2f} min={:.2f} stream_sha={}".format(
         ["%.2f" % (w * 1000) for w in dwalls],
         sorted(dwalls)[1] * 1000,
         min(dwalls) * 1000,
         sha_stream(stream),
     ),
 )
-B("L17A-DONE", "arm=%s face=%s" % (arm, model_id))
+B("L17A-DONE", f"arm={arm} face={model_id}")

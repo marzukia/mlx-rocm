@@ -1,13 +1,14 @@
 import os
-import sys
 
 path = os.path.expanduser("~/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu")
-src = open(path).read()
+src = open(path).read()  # noqa: SIM115
 
 # 1. the statics (after the p5c statics, before ggml_cuda_graph_evaluate_and_capture)
 anchor = "static std::atomic<double> p5c_sync_tail_ms{0.0};"
 assert anchor in src, "statics anchor not found"
-statics = anchor + """
+statics = (
+    anchor
+    + """
 // P9 per-op-sync (the per-op wait form, the decode-step instrument,
 // timing-only, env-gated, default OFF): the per-op wall = launch +
 // the op's OWN GPU completion (the per-op device sync serializes -
@@ -19,6 +20,7 @@ statics = anchor + """
 // running total (each op is already synced - no separate tail).
 static std::atomic<double> p9s_sum_ms{0.0};
 static std::atomic<int>    p9s_ops{0};"""
+)
 src = src.replace(anchor, statics, 1)
 
 # 2. the per-op dispatch wrap (the GGML_PERF_SYNC branch BEFORE the
@@ -67,13 +69,16 @@ old_ret = """    if (std::getenv("GGML_PERF")) {
     }
 """
 assert old_ret in src, "graph-tail anchor not found"
-new_ret = old_ret + """
+new_ret = (
+    old_ret
+    + """
     if (std::getenv("GGML_PERF_SYNC")) {
         fprintf(stderr, "[ggml-perf-sync-graph] sum_ms=%.2f ops=%d\\n",
                 p9s_sum_ms.load(), p9s_ops.load());
     }
 """
+)
 src = src.replace(old_ret, new_ret, 1)
 
-open(path, "w").write(src)
+open(path, "w").write(src)  # noqa: SIM115
 print("P9-PATCH-APPLIED")

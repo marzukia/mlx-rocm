@@ -36,7 +36,7 @@ class TestZeroCopy(mlx_tests.MLXTestCase):
     def test_copy_false(self):
         a = np.arange(1_000_000, dtype=np.int32)
         if not mx.metal.is_available():
-            with self.assertRaises(Exception):
+            with self.assertRaises(Exception):  # noqa: B017
                 mx.asarray(a, copy=False)
             return
         if a.ctypes.data % 16384 != 0:
@@ -50,7 +50,7 @@ class TestZeroCopy(mlx_tests.MLXTestCase):
 
     def test_copy_false_dtype_conversion_raises(self):
         a = np.arange(16, dtype=np.float64)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             mx.asarray(a, dtype=mx.float32, copy=False)
 
     def test_source_lifetime(self):
@@ -133,7 +133,7 @@ class TestZeroCopy(mlx_tests.MLXTestCase):
                 y = self._submit_work(a)
                 mx.clear_streams()
                 del y
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(e)
 
         faulthandler.dump_traceback_later(30, exit=True)

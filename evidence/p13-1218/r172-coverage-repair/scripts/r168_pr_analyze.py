@@ -33,16 +33,47 @@ def class_for(name):
     lowered = name.lower()
     if any(token in lowered for token in ("sdpa", "attention", "flash", "logsumexp")):
         return "attention"
-    if any(token in lowered for token in ("dequant", "copy_", "copybuffer", "slice_", "gather_", "staging")):
+    if any(
+        token in lowered
+        for token in ("dequant", "copy_", "copybuffer", "slice_", "gather_", "staging")
+    ):
         return "dequant_staging"
-    if any(token in lowered for token in ("qmv", "qmm", "quantized", "matmul", "gemm", "cijk", "gemv", "rocblas", "ggml", "mul_mat")):
+    if any(
+        token in lowered
+        for token in (
+            "qmv",
+            "qmm",
+            "quantized",
+            "matmul",
+            "gemm",
+            "cijk",
+            "gemv",
+            "rocblas",
+            "ggml",
+            "mul_mat",
+        )
+    ):
         return "matrix_dense"
     return "other"
 
 
 def quantised_matmul(name):
     lowered = name.lower()
-    return any(token in lowered for token in ("qmv", "qmm", "quantized", "matmul", "gemm", "cijk", "gemv", "rocblas", "ggml", "mul_mat"))
+    return any(
+        token in lowered
+        for token in (
+            "qmv",
+            "qmm",
+            "quantized",
+            "matmul",
+            "gemm",
+            "cijk",
+            "gemv",
+            "rocblas",
+            "ggml",
+            "mul_mat",
+        )
+    )
 
 
 def duration_ms(row):
@@ -50,12 +81,19 @@ def duration_ms(row):
 
 
 def grid_for(row):
-    return "x".join(str(row.get(key, "1") or "1") for key in ("Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z"))
+    return "x".join(
+        str(row.get(key, "1") or "1")
+        for key in ("Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z")
+    )
 
 
 def read_trace(path):
     with path.open(errors="replace", newline="") as handle:
-        return [row for row in csv.DictReader(handle) if row.get("Kind") == "KERNEL_DISPATCH"]
+        return [
+            row
+            for row in csv.DictReader(handle)
+            if row.get("Kind") == "KERNEL_DISPATCH"
+        ]
 
 
 def rows_for_rep(rows, record):
@@ -71,7 +109,9 @@ def rows_for_rep(rows, record):
 
 
 def summarize(rows):
-    kernels = defaultdict(lambda: {"gpu_ms": 0.0, "launches": 0, "quantised_matmul": False})
+    kernels = defaultdict(
+        lambda: {"gpu_ms": 0.0, "launches": 0, "quantised_matmul": False}
+    )
     classes = defaultdict(lambda: {"gpu_ms": 0.0, "launches": 0})
     quant_ms = 0.0
     for row in rows:
@@ -89,7 +129,13 @@ def summarize(rows):
         if quant:
             quant_ms += ms
     kernel_rows = [
-        {"kernel_name": key[0], "grid_shape": key[1], "gpu_ms": value["gpu_ms"], "launches": value["launches"], "quantised_matmul": value["quantised_matmul"]}
+        {
+            "kernel_name": key[0],
+            "grid_shape": key[1],
+            "gpu_ms": value["gpu_ms"],
+            "launches": value["launches"],
+            "quantised_matmul": value["quantised_matmul"],
+        }
         for key, value in sorted(kernels.items())
     ]
     class_rows = [
@@ -103,12 +149,16 @@ def rollup(per_rep, rep_field, row_field):
     keys = sorted({row[row_field] for rep in per_rep for row in rep[rep_field]})
     output = []
     for key in keys:
-        values = [row for rep in per_rep for row in rep[rep_field] if row[row_field] == key]
-        output.append({
-            row_field: key,
-            "median_gpu_ms": median([row["gpu_ms"] for row in values]),
-            "median_launches": median([row["launches"] for row in values]),
-        })
+        values = [
+            row for rep in per_rep for row in rep[rep_field] if row[row_field] == key
+        ]
+        output.append(
+            {
+                row_field: key,
+                "median_gpu_ms": median([row["gpu_ms"] for row in values]),
+                "median_launches": median([row["launches"] for row in values]),
+            }
+        )
     return output
 
 
@@ -121,11 +171,18 @@ def main():
     for label, payload in (("profiled", profile), ("unprofiled", plain)):
         if payload.get("wheel_so_md5") != EXPECTED_WHEEL:
             errors.append(f"{label}:WHEEL_MD5_MISMATCH")
-        if payload.get("prompt_tokens") != 978 or payload.get("prompt_sha256") != EXPECTED_PROMPT_SHA:
+        if (
+            payload.get("prompt_tokens") != 978
+            or payload.get("prompt_sha256") != EXPECTED_PROMPT_SHA
+        ):
             errors.append(f"{label}:PROMPT_IDENTITY_MISMATCH")
         if payload.get("repo_head") != plain.get("repo_head"):
             errors.append(f"{label}:REPO_HEAD_MISMATCH")
-        if not payload.get("complete") or not payload.get("stream_stable") or not payload.get("counter_layout_valid"):
+        if (
+            not payload.get("complete")
+            or not payload.get("stream_stable")
+            or not payload.get("counter_layout_valid")
+        ):
             errors.append(f"{label}:ARM_VALIDITY_FAIL")
     traces = sorted((ROOT / "traces" / PROFILED_RUN).rglob("*_kernel_trace.csv"))
     if len(traces) != 1:
@@ -151,17 +208,21 @@ def main():
             continue
         kernel_rows, class_rows, quant_ms = summarize(selected)
         gpu_ms = sum(row["gpu_ms"] for row in kernel_rows)
-        per_rep.append({
-            "rep": record["rep"],
-            "profiled_wall_ms": record["wall_ms"],
-            "unprofiled_wall_ms": plain_record["wall_ms"],
-            "gpu_ms": gpu_ms,
-            "matrix_quantised_matmul_ms": quant_ms,
-            "coverage_ratio": gpu_ms / record["wall_ms"] if record["wall_ms"] else None,
-            "stream_sha": record.get("stream_sha"),
-            "kernel_rows": kernel_rows,
-            "class_rows": class_rows,
-        })
+        per_rep.append(
+            {
+                "rep": record["rep"],
+                "profiled_wall_ms": record["wall_ms"],
+                "unprofiled_wall_ms": plain_record["wall_ms"],
+                "gpu_ms": gpu_ms,
+                "matrix_quantised_matmul_ms": quant_ms,
+                "coverage_ratio": gpu_ms / record["wall_ms"]
+                if record["wall_ms"]
+                else None,
+                "stream_sha": record.get("stream_sha"),
+                "kernel_rows": kernel_rows,
+                "class_rows": class_rows,
+            }
+        )
     if not per_rep:
         errors.append("NO_NORMALIZED_REPS")
     coverage = None
@@ -178,14 +239,24 @@ def main():
     kernel_rollup = rollup(per_rep, "kernel_rows", "kernel_name") if per_rep else []
     quant_rollup = []
     if per_rep:
-        quant_rollup.append({
-            "class": "matrix_quantised_matmul",
-            "median_gpu_ms": median([rep["matrix_quantised_matmul_ms"] for rep in per_rep]),
-            "median_launches": median([
-                sum(row["launches"] for row in rep["kernel_rows"] if row["quantised_matmul"])
-                for rep in per_rep
-            ]),
-        })
+        quant_rollup.append(
+            {
+                "class": "matrix_quantised_matmul",
+                "median_gpu_ms": median(
+                    [rep["matrix_quantised_matmul_ms"] for rep in per_rep]
+                ),
+                "median_launches": median(
+                    [
+                        sum(
+                            row["launches"]
+                            for row in rep["kernel_rows"]
+                            if row["quantised_matmul"]
+                        )
+                        for rep in per_rep
+                    ]
+                ),
+            }
+        )
     status = "INSTRUMENT_FINDING" if errors else "PARTITION"
     result = {
         "status": status,
@@ -208,9 +279,17 @@ def main():
         "class_rollup": class_rollup,
         "matrix_quantised_matmul_rollup": quant_rollup,
         "kernel_rollup": kernel_rollup,
-        "scope": {"build": "NOT_RUN", "decode": "FROZEN", "pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED"},
+        "scope": {
+            "build": "NOT_RUN",
+            "decode": "FROZEN",
+            "pr": "NONE",
+            "merge": "NONE",
+            "vllm": "UNTOUCHED",
+        },
     }
-    (ROOT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (ROOT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         f"STATUS: {status}",
         f"PARTITION_PUBLISHED: {str(result['partition_published']).lower()}",
@@ -234,7 +313,9 @@ def main():
         )
     lines.append(f"COVERAGE arm=pr ratio={coverage} band=0.85-1.0")
     lines.append(f"ERRORS: {json.dumps(errors, sort_keys=True)}")
-    lines.append("No percentage, build, PR, merge, decode, answer-key, or vLLM change is published.")
+    lines.append(
+        "No percentage, build, PR, merge, decode, answer-key, or vLLM change is published."
+    )
     (ROOT / "terminal.md").write_text("\n".join(lines) + "\n")
     return 0 if status == "PARTITION" else 2
 

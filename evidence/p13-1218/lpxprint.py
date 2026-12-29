@@ -36,7 +36,7 @@ import hashlib
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -48,9 +48,9 @@ from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -65,7 +65,7 @@ def md5_file(path):
 
 
 def sha_stream(toks):
-    return hashlib.sha256((" ".join(map(str, toks)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, toks)).encode()).hexdigest()[:16]
 
 
 model_id, model_src, arm, dot_out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
@@ -79,15 +79,15 @@ B(
 # (1) the venv path + the wheel version surface
 try:
     mlx_v = _md.version("mlx")
-except Exception:
+except Exception:  # noqa: BLE001
     mlx_v = "n/a"
 try:
     lm_v = _md.version("mlx-lm")
-except Exception:
+except Exception:  # noqa: BLE001
     lm_v = "n/a"
 B(
     "LPXPRINT-ENV",
-    "(1) venv=%s mlx=%s mlx-lm=%s (the gate-2 print class)" % (sys.prefix, mlx_v, lm_v),
+    f"(1) venv={sys.prefix} mlx={mlx_v} mlx-lm={lm_v} (the gate-2 print class)",
 )
 
 # (2)+(3) the model-file the flag lives in: the module the battery imports,
@@ -97,7 +97,7 @@ import f32_logits
 mod_file = f32_logits.__file__
 B(
     "LPXPRINT-FILE",
-    "(2) the flag file the arm imports: %s md5=%s" % (mod_file, md5_file(mod_file)),
+    f"(2) the flag file the arm imports: {mod_file} md5={md5_file(mod_file)}",
 )
 sp = sys.prefix + "/lib/python3.14/site-packages"
 import glob as _glob
@@ -105,13 +105,13 @@ import glob as _glob
 sp_hits = _glob.glob(sp + "/**/f32_logits*", recursive=True)
 B(
     "LPXPRINT-SITEPKG",
-    "(2b) the site-packages check: f32_logits modules in site-packages = %d %s (the cloudy premise was site-packages; the import resolves to the repo tree file)"
+    "(2b) the site-packages check: f32_logits modules in site-packages = %d %s (the cloudy premise was site-packages; the import resolves to the repo tree file)"  # noqa: UP031
     % (len(sp_hits), sp_hits),
 )
-flag_count = open(mod_file).read().count("MLX_ROCM_LAST_POS_LOGITS")
+flag_count = open(mod_file).read().count("MLX_ROCM_LAST_POS_LOGITS")  # noqa: SIM115
 B(
     "LPXPRINT-GREP",
-    "(3) the grep count of the flag string inside that file = %d (read (c): count 0 = the arm never contained the change, VOID)"
+    "(3) the grep count of the flag string inside that file = %d (read (c): count 0 = the arm never contained the change, VOID)"  # noqa: UP031
     % flag_count,
 )
 
@@ -124,17 +124,18 @@ else:
     os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
 B(
     "LPXPRINT-ARM",
-    "arm=%s face=%s flag_env=%s debug=1 (the flag value is read at call time by the wrapper, the B-LPXDBG lines)"
-    % (arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")),
+    "arm={} face={} flag_env={} debug=1 (the flag value is read at call time by the wrapper, the B-LPXDBG lines)".format(
+        arm, model_id, os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")
+    ),
 )
 
 model, tok, md = R.load_engine(model_src)
-B("LPXPRINT-LOAD", "%s model loaded (%s)" % (model_id, md))
-text = open("harness/battery/identity_prompt.txt").read()
+B("LPXPRINT-LOAD", f"{model_id} model loaded ({md})")
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 prefill_ids = R.encode(tok, text, chat=True)
 B(
     "LPXPRINT-PROMPT",
-    "prefill_tokens=%d (the frozen 13.48 battery, the identity prompt class)"
+    "prefill_tokens=%d (the frozen 13.48 battery, the identity prompt class)"  # noqa: UP031
     % len(prefill_ids),
 )
 
@@ -144,8 +145,7 @@ logits = model(ids)
 mx.eval(logits)
 B(
     "LPXPRINT-SHAPE",
-    "(5) the logits SHAPE the model call returned = %s (read (a)/(b): (1,1,V) = the last-position-only path active; (1,978,V) = the flag inert)"
-    % (tuple(logits.shape),),
+    f"(5) the logits SHAPE the model call returned = {tuple(logits.shape)} (read (a)/(b): (1,1,V) = the last-position-only path active; (1,978,V) = the flag inert)",
 )
 mx.export_to_dot(dot_out, logits)
 import re as _re
@@ -168,7 +168,7 @@ no_launch = sum(v for k, v in hist.items() if k in no_launch_labels)
 matmul = hist.get("Matmul", 0) + hist.get("QuantizedMatmul", 0)
 B(
     "LPXPRINT-DOT",
-    "(7) the export_to_dot histogram of the prefill forward: total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d (the no-launch class: %s) labels=%s (counted not assumed)"
+    "(7) the export_to_dot histogram of the prefill forward: total_ops=%d Matmul+QuantizedMatmul=%d no_launch_views=%d (the no-launch class: %s) labels=%s (counted not assumed)"  # noqa: UP031
     % (
         total,
         matmul,
@@ -189,8 +189,7 @@ for i in range(3):
 med = sorted(walls)[1]
 B(
     "LPXPRINT-PREFILL",
-    "(6) the prefill wall: walls_ms=%s median=%.1f min=%.1f (3 reps, the med3 class) stream_shas=%s (8)"
-    % (
+    "(6) the prefill wall: walls_ms={} median={:.1f} min={:.1f} (3 reps, the med3 class) stream_shas={} (8)".format(
         ["%.1f" % (w * 1000) for w in walls],
         med * 1000,
         min(walls) * 1000,
@@ -214,7 +213,7 @@ def dstep():
     g = generate_step(out, model, max_tokens=2)
     next(g)
     t0 = time.perf_counter()
-    t2, lp2 = next(g)
+    _t2, lp2 = next(g)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
@@ -223,12 +222,11 @@ dwalls = [dstep() for i in range(3)]
 dmed = sorted(dwalls)[1]
 B(
     "LPXPRINT-DECODE",
-    "(6b) the decode leg: walls_ms=%s median=%.2f min=%.2f (the pure decode step med3, the prefill excluded) stream_sha=%s (8)"
-    % (
+    "(6b) the decode leg: walls_ms={} median={:.2f} min={:.2f} (the pure decode step med3, the prefill excluded) stream_sha={} (8)".format(
         ["%.2f" % (w * 1000) for w in dwalls],
         dmed * 1000,
         min(dwalls) * 1000,
         sha_stream(stream),
     ),
 )
-B("LPXPRINT-DONE", "arm=%s face=%s" % (arm, model_id))
+B("LPXPRINT-DONE", f"arm={arm} face={model_id}")

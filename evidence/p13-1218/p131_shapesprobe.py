@@ -80,13 +80,12 @@ for name, fn, init in CLASSES:
     intercept_ms = (sy - slope_ms * sx) / n  # ms
     perop = {N: walls[N] / N * 1000.0 for N in NS}  # us/op at each N
     print(
-        "P131-%s: the med3 walls %s; the slope fit = %.2f us/op (the intercept %.1f ms); the residuals (the per-op at each N): %s"
-        % (
+        "P131-{}: the med3 walls {}; the slope fit = {:.2f} us/op (the intercept {:.1f} ms); the residuals (the per-op at each N): {}".format(
             name,
-            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),  # noqa: UP031
             slope_ms * 1000.0,
             intercept_ms,
-            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),  # noqa: UP031
         ),
         flush=True,
     )

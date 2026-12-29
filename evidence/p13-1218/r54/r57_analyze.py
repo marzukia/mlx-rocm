@@ -34,7 +34,7 @@ def session_time(session):
         }
 
     def parse(value):
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return datetime.fromisoformat(value)
 
     try:
         seconds = (parse(dones[-1]) - parse(starts[0])).total_seconds()

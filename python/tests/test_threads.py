@@ -1,7 +1,6 @@
 # Copyright © 2026 Apple Inc.
 
 import threading
-import unittest
 
 import mlx.core as mx
 import mlx_tests
@@ -13,10 +12,9 @@ class TestThreads(mlx_tests.MLXTestCase):
         test_stream = mx.new_stream(mx.default_device())
 
         def test_failure(i):
-            with self.assertRaises(RuntimeError):
-                with mx.stream(test_stream):
-                    x = mx.arange(10)
-                    mx.eval(2 * x)
+            with self.assertRaises(RuntimeError), mx.stream(test_stream):
+                x = mx.arange(10)
+                mx.eval(2 * x)
             mx.clear_streams()
             raised[i] = True
 
@@ -72,7 +70,7 @@ class TestThreads(mlx_tests.MLXTestCase):
                     if r.tolist() != expected_grad:
                         errors.append(("grad", r.tolist()))
                         return
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(("grad", repr(e)))
 
         def compile_worker():
@@ -84,7 +82,7 @@ class TestThreads(mlx_tests.MLXTestCase):
                     if r.tolist() != expected_compile:
                         errors.append(("compile", r.tolist()))
                         return
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(("compile", repr(e)))
 
         def vmap_worker():
@@ -96,7 +94,7 @@ class TestThreads(mlx_tests.MLXTestCase):
                     if r.tolist() != expected_vmap:
                         errors.append(("vmap", r.tolist()))
                         return
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 errors.append(("vmap", repr(e)))
 
         workers = [grad_worker, compile_worker, vmap_worker]

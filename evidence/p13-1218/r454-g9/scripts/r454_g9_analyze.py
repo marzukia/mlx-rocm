@@ -42,14 +42,29 @@ def main():
         "candidate_interpretation": candidate,
         "anchor_changed": False,
         "board_edited": False,
-        "kill_condition": {"expected_tok_s": 111.7, "tolerance": 0.02, "start1_met": first.get("kill_condition_met")},
+        "kill_condition": {
+            "expected_tok_s": 111.7,
+            "tolerance": 0.02,
+            "start1_met": first.get("kill_condition_met"),
+        },
         "starts": starts,
         "sampling_split_status": sampling_split,
         "source_review_required": sampling_split == "NO_SAMPLING_SPLIT_AVAILABLE",
         "comparability_note": "Candidate interpretation is evidence for gatekeeper review, not an anchor change or operator ruling.",
     }
-    (out / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"status": status, "candidate_interpretation": candidate, "sampling_split_status": sampling_split}, sort_keys=True))
+    (out / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "candidate_interpretation": candidate,
+                "sampling_split_status": sampling_split,
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if third is not None else 1
 
 

@@ -471,6 +471,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:  # noqa: BLE001 - publication failures must be visible
+    except Exception as exc:  # noqa: BLE001
         print(f"GATE11_FINALIZE_ERROR {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)

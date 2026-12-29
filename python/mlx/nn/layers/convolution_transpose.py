@@ -1,7 +1,6 @@
 # Copyright © 2023 Apple Inc.
 
 import math
-from typing import Union
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -112,18 +111,18 @@ class ConvTranspose2d(Module):
         self,
         in_channels: int,
         out_channels: int,
-        kernel_size: Union[int, tuple],
-        stride: Union[int, tuple] = 1,
-        padding: Union[int, tuple] = 0,
-        dilation: Union[int, tuple] = 1,
-        output_padding: Union[int, tuple] = 0,
+        kernel_size: int | tuple,
+        stride: int | tuple = 1,
+        padding: int | tuple = 0,
+        dilation: int | tuple = 1,
+        output_padding: int | tuple = 0,
         bias: bool = True,
     ):
         super().__init__()
 
-        kernel_size, stride, padding, output_padding = map(
-            lambda x: (x, x) if isinstance(x, int) else x,
-            (kernel_size, stride, padding, output_padding),
+        kernel_size, stride, padding, output_padding = (
+            (x, x) if isinstance(x, int) else x
+            for x in (kernel_size, stride, padding, output_padding)
         )
         scale = math.sqrt(1 / (in_channels * kernel_size[0] * kernel_size[1]))
         self.weight = mx.random.uniform(
@@ -193,18 +192,18 @@ class ConvTranspose3d(Module):
         self,
         in_channels: int,
         out_channels: int,
-        kernel_size: Union[int, tuple],
-        stride: Union[int, tuple] = 1,
-        padding: Union[int, tuple] = 0,
-        dilation: Union[int, tuple] = 1,
-        output_padding: Union[int, tuple] = 0,
+        kernel_size: int | tuple,
+        stride: int | tuple = 1,
+        padding: int | tuple = 0,
+        dilation: int | tuple = 1,
+        output_padding: int | tuple = 0,
         bias: bool = True,
     ):
         super().__init__()
 
-        kernel_size, stride, padding, output_padding = map(
-            lambda x: (x, x, x) if isinstance(x, int) else x,
-            (kernel_size, stride, padding, output_padding),
+        kernel_size, stride, padding, output_padding = (
+            (x, x, x) if isinstance(x, int) else x
+            for x in (kernel_size, stride, padding, output_padding)
         )
         scale = math.sqrt(
             1 / (in_channels * kernel_size[0] * kernel_size[1] * kernel_size[2])

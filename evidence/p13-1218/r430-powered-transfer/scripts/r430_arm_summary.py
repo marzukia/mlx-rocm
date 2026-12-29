@@ -6,7 +6,9 @@ from pathlib import Path
 
 EXPECTED_HEAD = "88bccd9fb5fd575242236bd992eeb91e15114faf"
 EXPECTED_WHEEL = "bcef4da3ccaaac8b82aa09d71307c2d0"
-SUMMARY_RE = re.compile(r"\[identity-skip-summary\].*?skipped=(\d+) executed=(\d+) total=(\d+) realized_fraction=([0-9.]+)")
+SUMMARY_RE = re.compile(
+    r"\[identity-skip-summary\].*?skipped=(\d+) executed=(\d+) total=(\d+) realized_fraction=([0-9.]+)"
+)
 FLAG_RE = re.compile(r"\[wmma-identity-skip\] MLX_FA_IDENTITY_SKIP=(\d+)")
 
 
@@ -23,7 +25,9 @@ def main():
     text = log.read_text(errors="replace")
     flags = [int(value) for value in FLAG_RE.findall(text)]
     if not flags or any(value != expected_flag for value in flags):
-        fail(f"FLAG_GATE face={face} pair={pair} arm={arm} expected={expected_flag} values={flags}")
+        fail(
+            f"FLAG_GATE face={face} pair={pair} arm={arm} expected={expected_flag} values={flags}"
+        )
     rows = SUMMARY_RE.findall(text)
     if not rows:
         fail(f"NO_SKIP_SUMMARY face={face} pair={pair} arm={arm}")
@@ -31,7 +35,9 @@ def main():
     executed = sum(int(row[1]) for row in rows)
     total = sum(int(row[2]) for row in rows)
     if total == 0 or skipped + executed != total:
-        fail(f"BAD_SKIP_COUNT face={face} pair={pair} arm={arm} skipped={skipped} executed={executed} total={total}")
+        fail(
+            f"BAD_SKIP_COUNT face={face} pair={pair} arm={arm} skipped={skipped} executed={executed} total={total}"
+        )
     if arm == "off" and skipped != 0:
         fail(f"OFF_SKIP_NONZERO face={face} pair={pair} skipped={skipped}")
     if arm == "on" and skipped <= 0:
@@ -50,7 +56,9 @@ def main():
         "prompt_digest": bool(data.get("prompt_sha256")),
     }
     if not all(required.values()):
-        fail(f"ARM_GATE face={face} pair={pair} arm={arm} failed={ [key for key, value in required.items() if not value] }")
+        fail(
+            f"ARM_GATE face={face} pair={pair} arm={arm} failed={[key for key, value in required.items() if not value]}"
+        )
     summary = {
         "face": face,
         "pair": pair,

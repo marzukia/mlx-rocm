@@ -12,7 +12,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -34,9 +34,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -51,11 +51,11 @@ def md5_file(path):
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -81,10 +81,9 @@ ids = R.encode(tok, text, chat=True)
 so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
 B(
     "L22-ENV",
-    "venv=%s so_md5=%s wheel=%s model=%s counter_layout=post-6312ad6 offsets=%s"
-    % (sys.prefix, md5_file(so_path), md, model_src, COUNTER_OFFSETS),
+    f"venv={sys.prefix} so_md5={md5_file(so_path)} wheel={md} model={model_src} counter_layout=post-6312ad6 offsets={COUNTER_OFFSETS}",
 )
-B("L22-PROMPT", "prefill_tokens=%d reps=10 cold_excluded=1" % len(ids))
+B("L22-PROMPT", "prefill_tokens=%d reps=10 cold_excluded=1" % len(ids))  # noqa: UP031
 
 records = []
 died = []
@@ -94,14 +93,14 @@ for rep in range(10):
     t0 = time.perf_counter()
     try:
         tokens = R.identity_run(model, tok, ids, 1)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         wall = time.perf_counter() - t0
         after = snapshot()
         active_after = mx.get_active_memory()
         died.append(rep)
         B(
             "L22-REP-DIED",
-            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d error=%s"
+            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d error=%s"  # noqa: UP031
             % (
                 rep,
                 rep == 0,
@@ -141,7 +140,7 @@ for rep in range(10):
     records.append(rec)
     B(
         "L22-REP",
-        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"
+        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"  # noqa: UP031
         % (
             rep,
             rec["cold"],
@@ -169,7 +168,7 @@ if steady:
     spread = max(walls) - min(walls)
     B(
         "L22-STEADY",
-        "n=%d median_ms=%.2f min_ms=%.2f max_ms=%.2f spread_ms=%.2f (rep 0 cold excluded)"
+        "n=%d median_ms=%.2f min_ms=%.2f max_ms=%.2f spread_ms=%.2f (rep 0 cold excluded)"  # noqa: UP031
         % (
             len(steady),
             med * 1000,
@@ -185,7 +184,7 @@ else:
 counter_layout_valid = bool(records) and any(r["cap"] > 0 for r in records)
 B(
     "L22-COUNTER-CHECK",
-    "layout_valid=%s reps_with_cap=%d/%d final_cap=%d"
+    "layout_valid=%s reps_with_cap=%d/%d final_cap=%d"  # noqa: UP031
     % (
         counter_layout_valid,
         sum(r["cap"] > 0 for r in records),
@@ -209,7 +208,7 @@ else:
             read = "DEQUANT_CACHE_CAPACITY_EVICTION_POLICY_TARGET"
             B(
                 "L22-READ-DETAIL",
-                "churned_n=%d nonchurned_n=%d churn_median_ms=%.2f clean_median_ms=%.2f difference_ms=%.2f"
+                "churned_n=%d nonchurned_n=%d churn_median_ms=%.2f clean_median_ms=%.2f difference_ms=%.2f"  # noqa: UP031
                 % (
                     len(churned),
                     len(nonchurned),
@@ -226,13 +225,14 @@ else:
         read = "NO_PRE_REGISTERED_BRANCH"
     B(
         "L22-READ",
-        "%s cache_state=evictions_per_rep=%s"
-        % (read, [r["evictions"] for r in steady]),
+        "{} cache_state=evictions_per_rep={}".format(
+            read, [r["evictions"] for r in steady]
+        ),
     )
 
 run_rc = 0 if not died and counter_layout_valid else 1
 B(
     "L22-DONE",
-    "run_rc=%d died=%s counter_layout_valid=%s" % (run_rc, died, counter_layout_valid),
+    "run_rc=%d died=%s counter_layout_valid=%s" % (run_rc, died, counter_layout_valid),  # noqa: UP031
 )
 sys.exit(run_rc)

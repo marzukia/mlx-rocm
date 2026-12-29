@@ -27,7 +27,7 @@ R255_TERMINAL = Path("evidence/p13-1218/r255-candidate-state/TERMINAL.md")
 
 def git(repo, *args):
     return subprocess.run(
-        ["git", "-C", str(repo), *args], capture_output=True, text=True
+        ["git", "-C", str(repo), *args], capture_output=True, text=True, check=False
     )
 
 

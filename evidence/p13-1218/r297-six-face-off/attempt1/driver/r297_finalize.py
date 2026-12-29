@@ -131,11 +131,15 @@ def main():
         rows[pid] = row
         for rep in reps:
             if rep.get("error"):
-                deaths.append({"pid": pid, "rep": rep.get("rep"), "error": rep["error"]})
+                deaths.append(
+                    {"pid": pid, "rep": rep.get("rep"), "error": rep["error"]}
+                )
             delta = rep.get("allocation_failures_delta")
             if not isinstance(delta, (int, float)) or delta != 0:
                 counter_failures += 1
-            if not isinstance(rep.get("wall_ms"), (int, float)) or not rep.get("wall_unit"):
+            if not isinstance(rep.get("wall_ms"), (int, float)) or not rep.get(
+                "wall_unit"
+            ):
                 counter_failures += 1
     complete_rows = []
     for row in rows.values():
@@ -183,7 +187,9 @@ def main():
                 snapshots.append(json.loads(line.split(" ", 1)[1]))
             except ValueError:
                 errors.append("holder_snapshot")
-    holder_clear = bool(snapshots) and all(not item.get("holders") for item in snapshots)
+    holder_clear = bool(snapshots) and all(
+        not item.get("holders") for item in snapshots
+    )
     elapsed = done.get("active_card_elapsed_s")
     if (
         run_rc == 0
@@ -217,7 +223,9 @@ def main():
         "holder_clear": holder_clear,
         "anchor_math": "not_computed",
     }
-    (out / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (out / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R297 six-face shipped-default board",
         "",
@@ -234,8 +242,12 @@ def main():
                 f"REP pid={row['pid']}; rep={rep.get('rep')}; wall_ms={rep.get('wall_ms')}; wall_unit={rep.get('wall_unit')}; allocation_failures_delta={rep.get('allocation_failures_delta')}; error={rep.get('error')}."
             )
     for death in deaths:
-        lines.append(f"DEATH pid={death['pid']}; rep={death['rep']}; error={death['error']}.")
-    lines.append(f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed.")
+        lines.append(
+            f"DEATH pid={death['pid']}; rep={death['rep']}; error={death['error']}."
+        )
+    lines.append(
+        f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed."
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     provenance = {
         "record_head": start.get("record_head", "unknown"),
@@ -244,16 +256,21 @@ def main():
         "wheel_so_md5": EXPECTED_SO,
         "published_processes": 6,
         "executed_measured_processes": len(rows),
-        "reference_phases": sum(item["status"] == "COMPLETE" for item in (start_yardstick, end_yardstick)),
+        "reference_phases": sum(
+            item["status"] == "COMPLETE" for item in (start_yardstick, end_yardstick)
+        ),
         "composition": "six_faces_off",
         "active_card_elapsed_s": elapsed,
     }
-    (out / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
+    (out / "provenance.json").write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n"
+    )
     manifest_files = sorted(
         path
         for path in out.rglob("*")
         if path.is_file()
-        and path.name not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
+        and path.name
+        not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
     )
     (out / "MANIFEST.md").write_text(
         "# R297 six-face OFF bank\n\nRaw process, yardstick, driver, and build records are preserved.\n\n"
@@ -263,10 +280,14 @@ def main():
     checksum_files = sorted(
         path
         for path in out.rglob("*")
-        if path.is_file() and path.name not in {"MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
+        if path.is_file()
+        and path.name not in {"MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
     )
     (out / "MD5SUMS").write_text(
-        "".join(f"{md5(path)}  {path.relative_to(out).as_posix()}\n" for path in checksum_files)
+        "".join(
+            f"{md5(path)}  {path.relative_to(out).as_posix()}\n"
+            for path in checksum_files
+        )
     )
     (out / "FILE-COUNT.txt").write_text(
         f"tracked_files={len(checksum_files) + 3}\n"

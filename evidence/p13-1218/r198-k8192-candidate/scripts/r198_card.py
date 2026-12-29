@@ -34,35 +34,104 @@ def main():
         destination = OUT / "reference" / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
-        manifest_files.append({"path": relative, "sha256": sha(destination), "reference_commit": REFERENCE_HEAD})
+        manifest_files.append(
+            {
+                "path": relative,
+                "sha256": sha(destination),
+                "reference_commit": REFERENCE_HEAD,
+            }
+        )
     (OUT / "reference/SOURCE-COMMIT").write_text(
         f"reference_commit={REFERENCE_HEAD}\nleg1_reference_commit={LEG1_REFERENCE_COMMIT}\n"
-        + "files=" + ",".join(item["path"] for item in manifest_files)
+        + "files="
+        + ",".join(item["path"] for item in manifest_files)
         + "\nnote=Content-only copies from the R191 bank; git authorship is unchanged.\n"
     )
-    write_json(OUT / "reference/SOURCE-MANIFEST.json", {
-        "reference_commit": REFERENCE_HEAD, "leg1_reference_commit": LEG1_REFERENCE_COMMIT, "files": manifest_files})
+    write_json(
+        OUT / "reference/SOURCE-MANIFEST.json",
+        {
+            "reference_commit": REFERENCE_HEAD,
+            "leg1_reference_commit": LEG1_REFERENCE_COMMIT,
+            "files": manifest_files,
+        },
+    )
 
     our_sources = {
-        "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp": sha(ROOT / "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp"),
-        "mlx/backend/rocm/quantized/qmm.hip": sha(ROOT / "mlx/backend/rocm/quantized/qmm.hip"),
+        "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp": sha(
+            ROOT / "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp"
+        ),
+        "mlx/backend/rocm/quantized/qmm.hip": sha(
+            ROOT / "mlx/backend/rocm/quantized/qmm.hip"
+        ),
     }
     route = [
-        {"path": "mlx/backend/rocm/quantized/qmm.hip", "lines": "788-829", "fact": "should_use_dequant_gemm_path selects the dequant/GEMM route from shape and policy predicates."},
-        {"path": "mlx/backend/rocm/quantized/qmm.hip", "lines": "3993-4058", "fact": "qmm_prefill_use_wmma applies the nearest-M prefill choice map and WMMA fallback."},
-        {"path": "mlx/backend/rocm/quantized/qmm.hip", "lines": "4105-4110,4222-4265", "fact": "The eval path combines the route predicate with the WMMA branch conditions."},
-        {"path": "mlx/backend/rocm/quantized/qmm.hip", "lines": "4605-4617", "fact": "The non-batched down-projection call reaches dequant_rocblas_gemm with Mrun, N, and K."},
-        {"path": "mlx/backend/rocm/quantized/qmm.hip", "lines": "1529-1577", "fact": "dequant_rocblas_gemm calls hipblaslt_gemm_raw and swaps the raw M/N arguments at lines 1570-1576."},
-        {"path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp", "lines": "580-655", "fact": "The pipe fast path reuses a cached algorithm and workspace before a fresh heuristic."},
-        {"path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp", "lines": "765-1035", "fact": "The general path requests up to eight algorithms; MLX_ROCM_HIPBLASLT_TUNE can benchmark returned algorithms but is disabled by default."},
-        {"path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp", "lines": "985-1005,1131-1156", "fact": "The canonical pin can bypass or overwrite the per-shape heuristic; MLX_ROCM_DEQUANT_F32_PIN=0 is the existing kill-switch at lines 394-411."},
-        {"path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp", "lines": "1165-1177,1250-1264", "fact": "Workspace is allocated only for a positive requirement and the selected algorithm/workspace are logged as [gemm-decide]."},
+        {
+            "path": "mlx/backend/rocm/quantized/qmm.hip",
+            "lines": "788-829",
+            "fact": "should_use_dequant_gemm_path selects the dequant/GEMM route from shape and policy predicates.",
+        },
+        {
+            "path": "mlx/backend/rocm/quantized/qmm.hip",
+            "lines": "3993-4058",
+            "fact": "qmm_prefill_use_wmma applies the nearest-M prefill choice map and WMMA fallback.",
+        },
+        {
+            "path": "mlx/backend/rocm/quantized/qmm.hip",
+            "lines": "4105-4110,4222-4265",
+            "fact": "The eval path combines the route predicate with the WMMA branch conditions.",
+        },
+        {
+            "path": "mlx/backend/rocm/quantized/qmm.hip",
+            "lines": "4605-4617",
+            "fact": "The non-batched down-projection call reaches dequant_rocblas_gemm with Mrun, N, and K.",
+        },
+        {
+            "path": "mlx/backend/rocm/quantized/qmm.hip",
+            "lines": "1529-1577",
+            "fact": "dequant_rocblas_gemm calls hipblaslt_gemm_raw and swaps the raw M/N arguments at lines 1570-1576.",
+        },
+        {
+            "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+            "lines": "580-655",
+            "fact": "The pipe fast path reuses a cached algorithm and workspace before a fresh heuristic.",
+        },
+        {
+            "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+            "lines": "765-1035",
+            "fact": "The general path requests up to eight algorithms; MLX_ROCM_HIPBLASLT_TUNE can benchmark returned algorithms but is disabled by default.",
+        },
+        {
+            "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+            "lines": "985-1005,1131-1156",
+            "fact": "The canonical pin can bypass or overwrite the per-shape heuristic; MLX_ROCM_DEQUANT_F32_PIN=0 is the existing kill-switch at lines 394-411.",
+        },
+        {
+            "path": "mlx/backend/rocm/gemms/hipblaslt_gemm.cpp",
+            "lines": "1165-1177,1250-1264",
+            "fact": "Workspace is allocated only for a positive requirement and the selected algorithm/workspace are logged as [gemm-decide].",
+        },
     ]
     reference_read = [
-        {"path": "reference/mmq.cuh", "lines": "969-1009", "fact": "ITER_K is compile-time configuration and the kb0 loop advances by blocks_per_iter=ITER_K/qk."},
-        {"path": "reference/config/mmq-config-rdna4.cuh", "lines": "83-90", "fact": "The Q8_0/J=128/fallback=false configuration uses MMQ_ITER_K and stream_k=false."},
-        {"path": "reference/mmq.cu", "lines": "255-275", "fact": "ne11 selects J_best and ntj/output grid shape, not the K-loop bounds."},
-        {"path": "../r197-accumulation-order/leg1-verdict.json", "lines": "projection", "fact": "R197 leg 1 proves FORMS_NOT_ACCUMULATION_DISTINCT for the reference projection forms at the separate leg-1 reference commit."},
+        {
+            "path": "reference/mmq.cuh",
+            "lines": "969-1009",
+            "fact": "ITER_K is compile-time configuration and the kb0 loop advances by blocks_per_iter=ITER_K/qk.",
+        },
+        {
+            "path": "reference/config/mmq-config-rdna4.cuh",
+            "lines": "83-90",
+            "fact": "The Q8_0/J=128/fallback=false configuration uses MMQ_ITER_K and stream_k=false.",
+        },
+        {
+            "path": "reference/mmq.cu",
+            "lines": "255-275",
+            "fact": "ne11 selects J_best and ntj/output grid shape, not the K-loop bounds.",
+        },
+        {
+            "path": "../r197-accumulation-order/leg1-verdict.json",
+            "lines": "projection",
+            "fact": "R197 leg 1 proves FORMS_NOT_ACCUMULATION_DISTINCT for the reference projection forms at the separate leg-1 reference commit.",
+        },
     ]
     candidate_change = {
         "name": "PROPOSED_MLX_ROCM_HIPBLASLT_K_SPLIT",
@@ -131,7 +200,17 @@ def main():
         "status": "FILE_ONLY_CANDIDATE_CARD_PRE_REGISTERED",
         "base_record": BASE_RECORD,
         "shape": {"M": 3072, "N": 978, "K": 8192},
-        "scope": {"card": "NONE", "build": "NOT_RUN", "gpu_run": "NOT_RUN", "decode": "FROZEN", "pr": "NONE", "merge": "NONE", "anchor": "UNCHANGED", "vllm": "UNTOUCHED", "speed_sentence": "NONE"},
+        "scope": {
+            "card": "NONE",
+            "build": "NOT_RUN",
+            "gpu_run": "NOT_RUN",
+            "decode": "FROZEN",
+            "pr": "NONE",
+            "merge": "NONE",
+            "anchor": "UNCHANGED",
+            "vllm": "UNTOUCHED",
+            "speed_sentence": "NONE",
+        },
         "our_source_sha256": our_sources,
         "our_route": route,
         "reference_read": reference_read,
@@ -143,29 +222,47 @@ def main():
         "price": price,
     }
     write_json(OUT / "analysis.json", analysis)
-    write_json(OUT / "predictions.json", {"acceptance_options": options, "acceptance_gates": gates, "price": price, "status": "NOT_MEASURED"})
+    write_json(
+        OUT / "predictions.json",
+        {
+            "acceptance_options": options,
+            "acceptance_gates": gates,
+            "price": price,
+            "status": "NOT_MEASURED",
+        },
+    )
 
     order = """# R198 order
 
 Cloudy fleet order at 2026-12-22 16:35:44Z, msgId 1584972802048401468: file-only candidate card for the K=8192 down projection. No card, no build, and no GPU run. The record must name the engine selection path and a smallest single-parameter change, pre-register predictions for the byte-exact rule, option A tolerance, and option B widened store, state acceptance gates and an honest attempts-times-seconds price, and carry the RULING 4275 hygiene items. Decode remains FROZEN; no PR, merge, anchor change, or vLLM operation.
 """
     (OUT / "ORDER.md").write_text(order)
-    source_read = f"""# R198 source read
+    source_read = (
+        f"""# R198 source read
 
 STATUS=FILE_ONLY_SOURCE_READ_COMPLETE; PREDICTIONS=NOT_MEASURED; CARD=NONE; BUILD=NOT_RUN; GPU_RUN=NOT_RUN.
 BASE_RECORD={BASE_RECORD}
-OUR_SOURCE_SHA256 hipblaslt_gemm.cpp={our_sources['mlx/backend/rocm/gemms/hipblaslt_gemm.cpp']}; qmm.hip={our_sources['mlx/backend/rocm/quantized/qmm.hip']}.
+OUR_SOURCE_SHA256 hipblaslt_gemm.cpp={our_sources["mlx/backend/rocm/gemms/hipblaslt_gemm.cpp"]}; qmm.hip={our_sources["mlx/backend/rocm/quantized/qmm.hip"]}.
 REFERENCE_HEAD={REFERENCE_HEAD}; LEG1_REFERENCE_COMMIT={LEG1_REFERENCE_COMMIT}; copied source bytes are content-only and git authorship is unchanged.
 
 ## Our engine route
 
-""" + "\n".join(f"- `{item['path']}:{item['lines']}`: {item['fact']}" for item in route) + """
+"""
+        + "\n".join(
+            f"- `{item['path']}:{item['lines']}`: {item['fact']}" for item in route
+        )
+        + """
 
 The R191 bank records 155 K=8192 decisions, 154 pipe and one pin_first, all with algorithm 1ea80100000000000000000000000000 and ws_needed=ws_granted=0. Zero workspace is the selected algorithm's requirement, not an allocation failure. The general heuristic can request eight algorithms, but there is no explicit K-split selector. The existing pin kill-switch is therefore a screen, not proof of a K-split.
 
 ## Reference projection and leg-1 independence
 
-""" + "\n".join(f"- `{item['path']}:{item['lines']}`: {item['fact']}" for item in reference_read) + """
+"""
+        + "\n".join(
+            f"- `{item['path']}:{item['lines']}`: {item['fact']}"
+            for item in reference_read
+        )
+        + """
 
 The reference K-loop bounds are batch-independent. What still reorders in a true K-split candidate is the partial-sum/fixup reduction and the bfloat16 store rounding; a pure output-tile-only change with unchanged K-loop bounds is the byte-exact control case.
 
@@ -173,6 +270,7 @@ The reference K-loop bounds are batch-independent. What still reorders in a true
 
 PROPOSED_MLX_ROCM_HIPBLASLT_K_SPLIT=4 at mlx/backend/rocm/gemms/hipblaslt_gemm.cpp:1035 is a new single parameter, not an existing switch. MLX_ROCM_DEQUANT_F32_PIN=0 at lines 394-411 is the smallest existing screen and disables the canonical pin, but does not guarantee K-chunking. The candidate stops if the selected algorithm identity does not change or no K-chunked algorithm is supplied.
 """
+    )
     (OUT / "SOURCE-READ.md").write_text(source_read)
 
     terminal = f"""# R198 terminal
@@ -198,7 +296,7 @@ Option A basis: lower bound is the R189 reference-native retune arithmetic 20.81
 
 RECORD_BRANCH=candidate/r116-retile
 BASE_RECORD={BASE_RECORD}
-OUR_SOURCE_SHA256 hipblaslt_gemm.cpp={our_sources['mlx/backend/rocm/gemms/hipblaslt_gemm.cpp']}; qmm.hip={our_sources['mlx/backend/rocm/quantized/qmm.hip']}.
+OUR_SOURCE_SHA256 hipblaslt_gemm.cpp={our_sources["mlx/backend/rocm/gemms/hipblaslt_gemm.cpp"]}; qmm.hip={our_sources["mlx/backend/rocm/quantized/qmm.hip"]}.
 REFERENCE_BANK=reference/; REFERENCE_HEAD={REFERENCE_HEAD}; LEG1_REFERENCE_COMMIT={LEG1_REFERENCE_COMMIT}.
 R191_BASIS=evidence/p13-1218/r191-k8192-mechanism/; R189_BASIS=evidence/p13-1218/r189-dispatch-order/PER-SHAPE-DIFF.csv; R197_LEG1=evidence/p13-1218/r197-accumulation-order/leg1-verdict.json.
 No card, build, GPU run, PR, merge, anchor change, or vLLM operation. Git authorship is unchanged.

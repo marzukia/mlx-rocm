@@ -59,7 +59,7 @@ def main():
     wheel_md5 = md5_file(wheel_path)
     if wheel_md5 != EXPECTED_SO_MD5:
         raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
-    model, tok, model_dir = R.load_engine(model_src)
+    _model, _tok, model_dir = R.load_engine(model_src)
     import f32_logits
 
     states = [
@@ -156,7 +156,7 @@ def main():
         print(f"R55C-PROGRESS rows={end}/{weight.shape[0]}", flush=True)
     if len(samples) != 8:
         raise RuntimeError(f"expected eight samples, got {len(samples)}")
-    for label in totals:
+    for label in totals:  # noqa: PLC0206
         totals[label]["total_elements"] = total_elements
         totals[label]["changed_fraction"] = (
             totals[label]["changed_elements"] / total_elements
@@ -228,7 +228,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "error.json").write_text(

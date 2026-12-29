@@ -13,7 +13,18 @@ FBANK = REPO / "evidence/fbank-1218/report.md"
 R28_DRIVER = REPO / "evidence/p13-1218/r28-phase-bank/attempt3/driver.log"
 BASE_HEAD = "ebbee79cad6562c3f456848fc6cdd1610d584c94"
 CURRENT_HEAD = "cf38f482c93e98970d15cb4a097ab8787c7da223"
-PEND_SITES = {0: 496, 1: 555, 2: 577, 3: 646, 4: 716, 5: 742, 6: 788, 7: 791, 8: None, 9: 853}
+PEND_SITES = {
+    0: 496,
+    1: 555,
+    2: 577,
+    3: 646,
+    4: 716,
+    5: 742,
+    6: 788,
+    7: 791,
+    8: None,
+    9: 853,
+}
 
 
 def main():
@@ -21,38 +32,84 @@ def main():
     fbank = FBANK.read_text()
     driver = R28_DRIVER.read_text()
     checks = {
-        "host_hook": all(token in source for token in ('std::getenv("FA_PROFILE")', "p.pmode = r28_enabled ? 4 : 3", "p.dbg = fa_dbg")),
-        "device_hook": all(token in source for token in ("const bool prof_write", "const bool prof_print", "params.dbg)[128 + ph]", 'printf("FAPHASE')),
-        "r28_regions": all(token in source for token in ("#define R28_DEBUG_STRIDE 272", "r28_dbg)[256 + r28_previous]", "r28_dbg)[260 + cost_phase]", "r28_dbg[264]")),
-        "phase_comment": "Phases: 0 Q+K stage, 1 S GEMM, 2 S store + flush," in source and "9 finalize." in source,
+        "host_hook": all(
+            token in source
+            for token in (
+                'std::getenv("FA_PROFILE")',
+                "p.pmode = r28_enabled ? 4 : 3",
+                "p.dbg = fa_dbg",
+            )
+        ),
+        "device_hook": all(
+            token in source
+            for token in (
+                "const bool prof_write",
+                "const bool prof_print",
+                "params.dbg)[128 + ph]",
+                'printf("FAPHASE',
+            )
+        ),
+        "r28_regions": all(
+            token in source
+            for token in (
+                "#define R28_DEBUG_STRIDE 272",
+                "r28_dbg)[256 + r28_previous]",
+                "r28_dbg)[260 + cost_phase]",
+                "r28_dbg[264]",
+            )
+        ),
+        "phase_comment": "Phases: 0 Q+K stage, 1 S GEMM, 2 S store + flush," in source
+        and "9 finalize." in source,
     }
     if not all(checks.values()):
         raise RuntimeError(f"source checks failed: {checks}")
     rows = []
-    pattern = re.compile(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)%\s*\|", re.MULTILINE)
+    pattern = re.compile(
+        r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([\d,]+)\s*\|\s*([\d.]+)%\s*\|",
+        re.MULTILINE,
+    )
     for match in pattern.finditer(fbank):
         column = int(match.group(1))
-        rows.append({
-            "column": column,
-            "phase": match.group(2).strip(),
-            "fbank_cycles": int(match.group(3).replace(",", "")),
-            "fbank_percent": float(match.group(4)),
-            "current_source_column": 128 + column,
-            "current_pend_site": PEND_SITES[column],
-        })
+        rows.append(
+            {
+                "column": column,
+                "phase": match.group(2).strip(),
+                "fbank_cycles": int(match.group(3).replace(",", "")),
+                "fbank_percent": float(match.group(4)),
+                "current_source_column": 128 + column,
+                "current_pend_site": PEND_SITES[column],
+            }
+        )
     if len(rows) != 10 or sum(row["fbank_cycles"] for row in rows) != 14060718:
         raise RuntimeError(f"FBANK table parse failed: {len(rows)} rows")
     fa_columns = {row["current_source_column"] for row in rows}
     r28_columns = set(range(256, 265))
     collision = sorted(fa_columns & r28_columns)
-    diff = subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", BASE_HEAD, CURRENT_HEAD, "--", "mlx/backend/rocm/flash_attention_wmma.hip"])
+    diff = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(REPO),
+            "diff",
+            "--quiet",
+            BASE_HEAD,
+            CURRENT_HEAD,
+            "--",
+            "mlx/backend/rocm/flash_attention_wmma.hip",
+        ],
+        check=False,
+    )
     wheel_match = re.search(r"R28-BUILD-DONE target_md5=([0-9a-f]+)", driver)
     if not wheel_match:
         raise RuntimeError("R28 wheel MD5 not found")
     wheel_md5 = wheel_match.group(1)
-    qk_percent = sum(row["fbank_percent"] for row in rows if row["column"] in {1, 3, 4, 5})
+    qk_percent = sum(
+        row["fbank_percent"] for row in rows if row["column"] in {1, 3, 4, 5}
+    )
     pv_percent = sum(row["fbank_percent"] for row in rows if row["column"] in {6, 7})
-    staging_percent = sum(row["fbank_percent"] for row in rows if row["column"] in {0, 2, 8, 9})
+    staging_percent = sum(
+        row["fbank_percent"] for row in rows if row["column"] in {0, 2, 8, 9}
+    )
     result = {
         "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R33_FAPHASE_SOURCE_READ; AWAIT_CLOUDY_CARD_ROUND_RULING",
         "provenance": {
@@ -108,7 +165,9 @@ def main():
             "No build, PR, merge, anchor percentage, or R28 attempt 4 is claimed; R28 attempt 4 is CANCELLED by Cloudy.",
         ],
     }
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R33 FA_PROFILE source read",
         "",

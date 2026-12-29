@@ -108,7 +108,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -199,11 +199,11 @@ def card_total_bytes():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -262,7 +262,9 @@ def main():
     model, tok, model_dir = R.load_engine(model_src)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
-    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get("R141_PROMPT_JSON")
+    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
+        "R141_PROMPT_JSON"
+    )
     if prompt_override:
         prompt_payload = json.loads(Path(prompt_override).read_text())
         ids = prompt_payload["ids"]
@@ -363,7 +365,11 @@ def main():
             full_started = time.perf_counter()
             if GEN_TOKENS > 1:
                 tokens = R.identity_run(model, tok, ids, GEN_TOKENS)
-            full_wall_ms = (time.perf_counter() - full_started) * 1000 if GEN_TOKENS > 1 else prefill_wall_ms
+            full_wall_ms = (
+                (time.perf_counter() - full_started) * 1000
+                if GEN_TOKENS > 1
+                else prefill_wall_ms
+            )
             after = snapshot()
             record.update(
                 {
@@ -374,7 +380,9 @@ def main():
                     "prefill_wall_ms": prefill_wall_ms,
                     "full_wall_ms": full_wall_ms,
                     "decode_wall_ms": full_wall_ms - prefill_wall_ms,
-                    "decode_tok_s": (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms) if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms else None,
+                    "decode_tok_s": (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms)
+                    if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms
+                    else None,
                     "hits": after["hits"] - before["hits"],
                     "inserts": after["inserts"] - before["inserts"],
                     "evictions": after["evictions"] - before["evictions"],
@@ -406,7 +414,7 @@ def main():
                     "packed_model_file_bytes": packed_bytes,
                 }
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 {
                     "end_ns": time.monotonic_ns(),
@@ -463,7 +471,11 @@ def main():
     successful = [record for record in records if "error" not in record]
     walls = [record.get("prefill_wall_ms", record["wall_ms"]) for record in steady]
     full_walls = [record.get("full_wall_ms", record["wall_ms"]) for record in steady]
-    decode_walls = [record.get("decode_wall_ms") for record in steady if record.get("decode_wall_ms") is not None]
+    decode_walls = [
+        record.get("decode_wall_ms")
+        for record in steady
+        if record.get("decode_wall_ms") is not None
+    ]
     median_ms = statistics.median(walls) if walls else None
     median_full_ms = statistics.median(full_walls) if full_walls else None
     median_decode_ms = statistics.median(decode_walls) if decode_walls else None
@@ -523,7 +535,7 @@ def main():
                 "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             print("R70-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
@@ -561,7 +573,9 @@ def main():
             "decode_walls_ms": decode_walls,
             "median_full_ms": median_full_ms,
             "median_decode_ms": median_decode_ms,
-            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000 if median_decode_ms else None,
+            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000
+            if median_decode_ms
+            else None,
         },
         "stream_stable": stream_stable,
         "stream_bank_match": stream_bank_match,
@@ -590,7 +604,7 @@ if __name__ == "__main__":
     arm = sys.argv[4] if len(sys.argv) > 4 else "unknown"
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "face": face,

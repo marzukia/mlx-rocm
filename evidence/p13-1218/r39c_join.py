@@ -128,13 +128,13 @@ def main():
         "# R39C timestamp/kernel join",
         "",
         "Source: r33a2 per-rep start_ns/end_ns joined to banked kernel_trace.csv by Start_Timestamp. No new profiled arm was run. R38 a3 traces are absent.",
-        "JOIN: status=%s expected_selected_rows=%s selected_rows=%s attribution=%s warm_both_families=%s."
-        % (result["status"], expected, selected, attribution, warm_both),
+        "JOIN: status={} expected_selected_rows={} selected_rows={} attribution={} warm_both_families={}.".format(
+            result["status"], expected, selected, attribution, warm_both
+        ),
     ]
     for row in arm_results:
         lines.append(
-            "ARM N=%s reps=%s selected_rows=%s qmm_launches=%s qmm_gpu_ms=%s cijk_launches=%s cijk_gpu_ms=%s other_launches=%s other_gpu_ms=%s wall_ms=%s attribution=%s warm=%s."
-            % (
+            "ARM N={} reps={} selected_rows={} qmm_launches={} qmm_gpu_ms={} cijk_launches={} cijk_gpu_ms={} other_launches={} other_gpu_ms={} wall_ms={} attribution={} warm={}.".format(
                 row["N"],
                 row["reps"],
                 row["selected_rows"],
@@ -151,8 +151,7 @@ def main():
         )
     for row in rep_results:
         lines.append(
-            "REP arm=%s round=%s rep=%s qmm_launches=%s qmm_gpu_ms=%s cijk_launches=%s cijk_gpu_ms=%s other_launches=%s other_gpu_ms=%s."
-            % (
+            "REP arm={} round={} rep={} qmm_launches={} qmm_gpu_ms={} cijk_launches={} cijk_gpu_ms={} other_launches={} other_gpu_ms={}.".format(
                 row["arm"],
                 row["round"],
                 row["rep"],

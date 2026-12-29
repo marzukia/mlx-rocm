@@ -784,7 +784,7 @@ class R20b:
             phase.mkdir(parents=True, exist_ok=True)
             self.write_env_pair(phase, split, "R20B_PROFILE", 2)
             try:
-                _, control_log, _ = self.run_probe(
+                _, _control_log, _ = self.run_probe(
                     "control",
                     1,
                     2,
@@ -1059,7 +1059,7 @@ def main():
             f"R20B-PHASE-ABORT phase={driver.active_phase or 'sequence'} reason={exc} status={STATUS}"
         )
         driver.terminal(rc)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         rc = 1
         driver.failed = 1
         traceback.print_exc()

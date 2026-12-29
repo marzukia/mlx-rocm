@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 import math
 import os
 import unittest
@@ -5,7 +6,6 @@ from itertools import product
 
 import mlx.core as mx
 import mlx_tests
-import numpy as np
 
 
 def mlx_ref_attn(q, k, v, scale=1.0, mask=None, sinks=None):
@@ -15,7 +15,7 @@ def mlx_ref_attn(q, k, v, scale=1.0, mask=None, sinks=None):
     n_kv_heads = k.shape[-3]
     n_repeats = n_q_heads // n_kv_heads
 
-    B = q.shape[0]
+    q.shape[0]
     L = q.shape[2]
     kL = k.shape[2]
 
@@ -902,18 +902,34 @@ class TestFastSDPA(mlx_tests.MLXTestCase):
 
             for mask in (None, "causal", mask_additive, mask_bool):
                 sdpa_slow = lambda q, k, v: mlx_ref_attn(
-                    q, k, v, scale=scale, mask=mask
+                    q,
+                    k,
+                    v,
+                    scale=scale,
+                    mask=mask,
                 )
                 sdpa_fast = lambda q, k, v: mx.fast.scaled_dot_product_attention(
-                    q, k, v, scale=scale, mask=mask
+                    q,
+                    k,
+                    v,
+                    scale=scale,
+                    mask=mask,
                 )
                 test_vjp(sdpa_slow, sdpa_fast, [q, k, v])
 
                 loss_slow = lambda q, k, v: mlx_ref_attn(
-                    q, k, v, scale=scale, mask=mask
+                    q,
+                    k,
+                    v,
+                    scale=scale,
+                    mask=mask,
                 ).sum()
                 loss_fast = lambda q, k, v: mx.fast.scaled_dot_product_attention(
-                    q, k, v, scale=scale, mask=mask
+                    q,
+                    k,
+                    v,
+                    scale=scale,
+                    mask=mask,
                 ).sum()
                 test_grad(loss_slow, loss_fast, [q, k, v])
 
@@ -941,7 +957,7 @@ class TestFastSDPA(mlx_tests.MLXTestCase):
 
         # Vector attention kernel.
         for D in (192, 256, 512):
-            with self.subTest(head_dim=D):
+            with self.subTest(head_dim=D):  # noqa: SIM117
                 with mlx_tests.scoped_env(MLX_SDPA_D512_MIN_KL="0"):
                     q, k, v = make_qkv(4, 16385, D, 4, 2)
                     scale = D**-0.5
@@ -981,7 +997,7 @@ class TestFastSDPA(mlx_tests.MLXTestCase):
             mx.fast.scaled_dot_product_attention(
                 q, k, v, scale=64**-0.5, force_fused=True
             )
-        with self.assertRaisesRegex(ValueError, r"requires at least \d+ keys"):
+        with self.assertRaisesRegex(ValueError, r"requires at least \d+ keys"):  # noqa: SIM117
             with mlx_tests.scoped_env(MLX_SDPA_D512_MIN_KL=None):
                 q, k, v = make_qkv(1, 512, 512, qH=32, kH=4)
                 mx.fast.scaled_dot_product_attention(

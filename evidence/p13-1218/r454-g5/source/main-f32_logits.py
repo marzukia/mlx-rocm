@@ -40,11 +40,10 @@ import os
 import weakref
 
 import mlx.core as mx
-import mlx.nn as nn
 
-_state = (
-    {}
-)  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+from mlx import nn
+
+_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
 
 
 def _sweep_state():
@@ -117,8 +116,7 @@ def wrap_f32_logits(model):
             dbg = os.environ.get("MLX_ROCM_LAST_POS_DEBUG", "0") == "1"
             if dbg:
                 print(
-                    "B-LPXDBG-CALL flag=%s hidden_shape=%s"
-                    % (flag_val, tuple(hidden.shape)),
+                    f"B-LPXDBG-CALL flag={flag_val} hidden_shape={tuple(hidden.shape)}",
                     flush=True,
                 )
             # the last-position-only logits option (the docstring above):
@@ -137,8 +135,7 @@ def wrap_f32_logits(model):
                 out = mx.tanh(out / cap) * cap  # gemma logit_softcap, replicated in f32
             if dbg:
                 print(
-                    "B-LPXDBG-RETURN flag=%s out_shape=%s"
-                    % (flag_val, tuple(out.shape)),
+                    f"B-LPXDBG-RETURN flag={flag_val} out_shape={tuple(out.shape)}",
                     flush=True,
                 )
             return out
@@ -150,7 +147,7 @@ def wrap_f32_logits(model):
     if tied:
         holder = inner.embed_tokens
     else:
-        holder = getattr(lm, "lm_head")
+        holder = lm.lm_head
     _sweep_state()
 
     # Release the state entry (and its strong refs: inner module, lm holder,

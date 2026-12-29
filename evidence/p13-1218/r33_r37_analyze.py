@@ -28,7 +28,7 @@ def machine_time(session):
     match = re.search(
         r"R33R37-START (\d{2}:\d{2}:\d{2}).*?R33R37-(?:PROBE-)?DONE (\d{2}:\d{2}:\d{2})",
         session,
-        re.S,
+        re.DOTALL,
     )
     if not match:
         return {"start": "missing", "done": "missing", "seconds": None}
@@ -47,31 +47,28 @@ def write_terminal(raw, mode, payload, result, session):
     lines = [
         "# ROUND %s terminal" % ("33" if mode == "r33" else "37"),
         "",
-        "Provenance: wheel_so_md5=%s; pin=default; full_prompt_sha256=%s; mode=%s; complete=%s."
-        % (
+        "Provenance: wheel_so_md5={}; pin=default; full_prompt_sha256={}; mode={}; complete={}.".format(
             payload.get("wheel_so_md5"),
             payload.get("full_prompt_sha256"),
             mode,
             payload.get("complete"),
         ),
-        "MACHINE TIME: %s." % json.dumps(machine_time(session), sort_keys=True),
-        "STATUS: %s." % result.get("status"),
+        f"MACHINE TIME: {json.dumps(machine_time(session), sort_keys=True)}.",
+        "STATUS: {}.".format(result.get("status")),
     ]
     if result.get("errors"):
-        lines.append("ERRORS: %s." % "; ".join(result["errors"]))
+        lines.append("ERRORS: {}.".format("; ".join(result["errors"])))
     if mode == "r33":
         profiler = result.get("profiler", {})
         coverage = result.get("coverage", {})
         lines += [
-            "PROFILER: path=%s; md5=%s; support_banner=session.log; csv_rows=%s; selected_kernel_rows=%s."
-            % (
+            "PROFILER: path={}; md5={}; support_banner=session.log; csv_rows={}; selected_kernel_rows={}.".format(
                 profiler.get("path"),
                 profiler.get("md5"),
                 profiler.get("csv_rows", 0),
                 profiler.get("selected_kernel_rows", 0),
             ),
-            "COVERAGE: ratio=%s; band=0.85-1.0; ok=%s; gpu_total_ms=%s; profile_wall_total_ms=%s."
-            % (
+            "COVERAGE: ratio={}; band=0.85-1.0; ok={}; gpu_total_ms={}; profile_wall_total_ms={}.".format(
                 coverage.get("ratio"),
                 coverage.get("ok"),
                 coverage.get("gpu_total_ms"),
@@ -80,8 +77,7 @@ def write_terminal(raw, mode, payload, result, session):
         ]
     for arm in result.get("arms", []):
         lines.append(
-            "ARM %s N=%s state=%s n=%s median_ms=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s."
-            % (
+            "ARM {} N={} state={} n={} median_ms={} hits={} inserts={} evictions={} decide_lines={} path_counts={} path_label={}.".format(
                 arm.get("name"),
                 arm.get("N"),
                 arm.get("state"),
@@ -97,8 +93,7 @@ def write_terminal(raw, mode, payload, result, session):
         )
         for rec in arm.get("records", []):
             lines.append(
-                "REP arm=%s round=%s rep=%s wall_ms=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s stream_sha=%s."
-                % (
+                "REP arm={} round={} rep={} wall_ms={} hits={} inserts={} evictions={} decide_lines={} path_counts={} stream_sha={}.".format(
                     arm.get("name"),
                     rec.get("round"),
                     rec.get("rep"),
@@ -112,10 +107,10 @@ def write_terminal(raw, mode, payload, result, session):
                 )
             )
     if result.get("read"):
-        lines.append("READ: %s." % result["read"])
+        lines.append("READ: {}.".format(result["read"]))
     if result.get("comparisons"):
         for comparison in result["comparisons"]:
-            lines.append("COMPARISON: %s." % json.dumps(comparison, sort_keys=True))
+            lines.append(f"COMPARISON: {json.dumps(comparison, sort_keys=True)}.")
     lines.append(
         "No PR, no anchor change, no engine change; raw logs and JSON remain on <BOX>."
     )
@@ -142,7 +137,7 @@ def profiler_result(raw, records):
     if len(csv_paths) != 1:
         return {
             "status": "PROFILER_UNSUPPORTED",
-            "error": "expected one kernel trace CSV, found %d" % len(csv_paths),
+            "error": "expected one kernel trace CSV, found %d" % len(csv_paths),  # noqa: UP031
             "profiler": {"csv_rows": 0, "selected_kernel_rows": 0},
             "coverage": {"ratio": None, "ok": False},
         }
@@ -236,8 +231,8 @@ def main():
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
     try:
         payload = json.loads((raw / "probe.json").read_text())
-    except Exception as exc:
-        return failure(raw, "r33", {}, ["probe.json unreadable: %s" % exc], session)
+    except Exception as exc:  # noqa: BLE001
+        return failure(raw, "r33", {}, [f"probe.json unreadable: {exc}"], session)
     mode = payload.get("mode")
     if mode not in {"r33", "r37"}:
         return failure(raw, "r33", payload, ["mode missing or invalid"], session)
@@ -256,7 +251,7 @@ def main():
         [str(n) for n in (978, 610, 420, 366)]
         if mode == "r33"
         else [
-            "%d-%s" % (n, state)
+            "%d-%s" % (n, state)  # noqa: UP031
             for n in (420, 489, 610, 978)
             for state in ("off", "on")
         ]
@@ -269,21 +264,21 @@ def main():
     expected_rounds = 3 if mode == "r33" else 4
     expected_per_round = len(expected_arms) * (2 if mode == "r33" else 1)
     if len(rounds) != expected_rounds:
-        problems.append("expected %d rounds" % expected_rounds)
+        problems.append("expected %d rounds" % expected_rounds)  # noqa: UP031
     records_by_arm = {name: [] for name in expected_arms}
     for round_index, entry in enumerate(rounds, 1):
         records = entry.get("arms", [])
         if len(records) != expected_per_round:
-            problems.append("round %d has %d records" % (round_index, len(records)))
+            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
         for rec in records:
             name = rec.get("arm")
             if name not in records_by_arm:
-                problems.append("unexpected arm %s" % name)
+                problems.append(f"unexpected arm {name}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (name, round_index))
+                problems.append("arm %s round %d has an error" % (name, round_index))  # noqa: UP031
             if rec.get("prompt_sha256") != expected_sha.get(name):
-                problems.append("prompt SHA mismatch at arm %s" % name)
+                problems.append(f"prompt SHA mismatch at arm {name}")
             for field in (
                 "wall_ms",
                 "hits",
@@ -295,11 +290,11 @@ def main():
                 "end_ns",
             ):
                 if field not in rec:
-                    problems.append("missing %s at arm %s" % (field, name))
+                    problems.append(f"missing {field} at arm {name}")
             if mode == "r37":
                 expected_knob = "unset" if rec.get("state") == "off" else "2048"
                 if rec.get("knob_value") != expected_knob:
-                    problems.append("knob value mismatch at arm %s" % name)
+                    problems.append(f"knob value mismatch at arm {name}")
             records_by_arm[name].append(rec)
     warmup = payload.get("warmup", [])
     if len(warmup) != 3 or any("error" in rec for rec in warmup):
@@ -312,7 +307,7 @@ def main():
             if "error" in output_gates.get(name, {}) or not output_gates.get(
                 name, {}
             ).get("logits_sha256"):
-                problems.append("output gate missing at arm %s" % name)
+                problems.append(f"output gate missing at arm {name}")
     if problems:
         return failure(raw, mode, payload, problems, session)
     arms = []
@@ -350,7 +345,7 @@ def main():
             "records": records,
         }
         arms.append(arm)
-        (raw / ("arm_%s.json" % name)).write_text(json.dumps(arm, indent=2) + "\n")
+        (raw / (f"arm_{name}.json")).write_text(json.dumps(arm, indent=2) + "\n")
     result = {
         "status": "PARTITION" if mode == "r37" else "INSTRUMENT_FINDING",
         "arms": arms,
@@ -373,10 +368,10 @@ def main():
         outputs_differ = False
         wall_changed = False
         for n in (420, 489, 610, 978):
-            off = by_name["%d-off" % n]
-            on = by_name["%d-on" % n]
-            off_gate = output_gates["%d-off" % n]
-            on_gate = output_gates["%d-on" % n]
+            off = by_name["%d-off" % n]  # noqa: UP031
+            on = by_name["%d-on" % n]  # noqa: UP031
+            off_gate = output_gates["%d-off" % n]  # noqa: UP031
+            on_gate = output_gates["%d-on" % n]  # noqa: UP031
             token_match = off_gate.get("generated_token_ids") == on_gate.get(
                 "generated_token_ids"
             )

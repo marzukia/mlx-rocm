@@ -139,7 +139,7 @@ def analyze_arm(root, face, arm):
     for process in PROCESSES:
         try:
             records.append(read_arm(root, face, arm, process))
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(f"process{process}: {type(exc).__name__}: {exc}")
     total_reps = sum(record["attempted_reps"] for record in records)
     failed_reps = sum(record["failed_reps"] for record in records)
@@ -214,7 +214,7 @@ def full_analysis(root):
                 candidate, _, candidate_rc = load_process(
                     root, face, "candidate", process
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 face_result["identity_load_errors"].append(f"process{process}: {exc}")
                 continue
             bo = output_summary(board, board_rc)
@@ -299,7 +299,7 @@ def main():
         raise SystemExit("usage: r72_g4_analyze.py ROOT")
     try:
         return full_analysis(Path(sys.argv[1]))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

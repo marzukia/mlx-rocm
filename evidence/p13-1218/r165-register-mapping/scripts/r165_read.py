@@ -19,12 +19,20 @@ def git(root, *args):
 
 def quote(text, start, end):
     lines = text.splitlines()
-    return "\n".join(f"{i + 1}: {lines[i]}" for i in range(start - 1, min(end, len(lines))))
+    return "\n".join(
+        f"{i + 1}: {lines[i]}" for i in range(start - 1, min(end, len(lines)))
+    )
 
 
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "evidence/p13-1218/r165-register-mapping"
+    root = (
+        Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+    )
+    out = (
+        Path(sys.argv[2])
+        if len(sys.argv) > 2
+        else root / "evidence/p13-1218/r165-register-mapping"
+    )
     if (out / "result.json").exists():
         raise RuntimeError("prior R165 result present")
     (out / "logs").mkdir(parents=True, exist_ok=True)
@@ -63,13 +71,26 @@ def main():
             "launch": quote(source, 792, 801),
         }
         (out / "source-excerpt.hip").write_text(
-            "# Restored source: " + RESTORED + " " + SOURCE + "\n\n"
-            + "\n\n".join(excerpts.values()) + "\n"
+            "# Restored source: "
+            + RESTORED
+            + " "
+            + SOURCE
+            + "\n\n"
+            + "\n\n".join(excerpts.values())
+            + "\n"
         )
         result = {
             "status": "R165_SOURCE_READ_COMPLETE",
             "start_iso": start,
-            "scope": {"gpu": False, "build": False, "card": False, "pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED", "anchor_change": "NONE"},
+            "scope": {
+                "gpu": False,
+                "build": False,
+                "card": False,
+                "pr": "NONE",
+                "merge": "NONE",
+                "vllm": "UNTOUCHED",
+                "anchor_change": "NONE",
+            },
             "provenance": {
                 "restored_source_head": RESTORED,
                 "source_file": SOURCE,
@@ -93,7 +114,9 @@ def main():
             "quotes": excerpts,
             "prediction": "A contract-correct 64-wide two-chunk build with matching host/device allocation will emit stream adc48af7fc0a03dc and first8=[976,88835,540,52186,382,261,9800,3675]; a different stream falsifies the prediction that the register mapping alone preserves the reference class and requires another computed-value contract to be investigated.",
         }
-        (out / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        (out / "result.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
         mechanism = [
             "# R165 register-rescale mapping read",
             "",
@@ -124,15 +147,26 @@ def main():
             "```",
         ]
         (out / "mechanism.md").write_text("\n".join(mechanism) + "\n")
-        log(f"R165-PROVENANCE restored_head={RESTORED} source_sha256={result['provenance']['source_sha256']}")
-        log("R165-ANSWER mapping_tile_width_dependent_on_block_dw=false correct_64_wide_build_could_reproduce_reference_words=true")
+        log(
+            f"R165-PROVENANCE restored_head={RESTORED} source_sha256={result['provenance']['source_sha256']}"
+        )
+        log(
+            "R165-ANSWER mapping_tile_width_dependent_on_block_dw=false correct_64_wide_build_could_reproduce_reference_words=true"
+        )
         status = result["status"]
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         error = f"{type(exc).__name__}: {exc}"
         log(f"R165-ABORT {error}")
         log(traceback.format_exc())
-        result = {"status": "R165_ABORT", "start_iso": start, "error": error, "scope": {"gpu": False, "build": False}}
-        (out / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        result = {
+            "status": "R165_ABORT",
+            "start_iso": start,
+            "error": error,
+            "scope": {"gpu": False, "build": False},
+        }
+        (out / "result.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
     done = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     log(f"R165-DONE iso={done} status={status}")
     (out / "terminal.md").write_text(
@@ -144,7 +178,16 @@ def main():
     if error is not None:
         print(error, file=sys.stderr)
         return 1
-    print(json.dumps({"status": status, "result": str(out / "result.json"), "source_sha256": result["provenance"]["source_sha256"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "result": str(out / "result.json"),
+                "source_sha256": result["provenance"]["source_sha256"],
+            },
+            sort_keys=True,
+        )
+    )
     return 0
 
 

@@ -12,8 +12,14 @@ def load(attempt):
 
 
 def phase_line(phase, run_plan):
-    our_warmups = run_plan.get("our_warmups_discarded", "NOT_RUN") if phase["label"] == "O" else "NOT_RUN"
-    prompt_n = run_plan.get("prompt_n", "NOT_RUN") if phase["label"] == "O" else "NOT_RUN"
+    our_warmups = (
+        run_plan.get("our_warmups_discarded", "NOT_RUN")
+        if phase["label"] == "O"
+        else "NOT_RUN"
+    )
+    prompt_n = (
+        run_plan.get("prompt_n", "NOT_RUN") if phase["label"] == "O" else "NOT_RUN"
+    )
     return (
         f"- {phase['label']}: {phase['status']}; median {phase.get('median_ms')} ms; "
         f"spread {phase.get('spread_ms')} ms; n {phase.get('n', 'NOT_RUN')}; "
@@ -42,7 +48,10 @@ def main():
         "",
         "## Pre-registered reads",
         "",
-        *[f"- ({label}) {str(item['condition_met']).lower()}; {item['outcome']}." for label, item in reads.items()],
+        *[
+            f"- ({label}) {str(item['condition_met']).lower()}; {item['outcome']}."
+            for label, item in reads.items()
+        ],
         f"- Defect verdict: {second['read_evaluation']['defect_verdict']}.",
         "- No percentage published.",
         "",
@@ -76,7 +85,10 @@ def main():
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in reads.items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in reads.items()
+        ],
         f"- defect_verdict={second['read_evaluation']['defect_verdict']}",
         "",
         "## Correction record",
@@ -94,7 +106,16 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "attempt2_status": second["status"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "attempt2_status": second["status"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

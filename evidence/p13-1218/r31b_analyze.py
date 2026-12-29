@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate and summarize the Round 31b seven-arm prompt-length run."""
 
+import itertools
 import json
 import os
 import statistics
@@ -40,18 +41,18 @@ def main():
     for round_index, entry in enumerate(rounds, 1):
         records = entry.get("arms", [])
         if len(records) != 14:
-            problems.append("round %d has %d records" % (round_index, len(records)))
+            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
         for rec in records:
             n = rec.get("N")
             if n not in records_by_n:
-                problems.append("unexpected arm %s" % n)
+                problems.append(f"unexpected arm {n}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (n, round_index))
+                problems.append("arm %s round %d has an error" % (n, round_index))  # noqa: UP031
             if rec.get("prompt_sha256") != expected_sha[n]:
-                problems.append("prompt SHA mismatch at arm %s" % n)
+                problems.append(f"prompt SHA mismatch at arm {n}")
             if "wall_ms" not in rec:
-                problems.append("missing wall at arm %s" % n)
+                problems.append(f"missing wall at arm {n}")
                 continue
             records_by_n[n].append(rec)
     if problems:
@@ -100,7 +101,7 @@ def main():
     slow = [a for a in combined if a["median_ms"] >= SLOW_MS]
     fast = [a for a in combined if a["median_ms"] < SLOW_MS]
     transitions = []
-    for left, right in zip(combined, combined[1:]):
+    for left, right in itertools.pairwise(combined):
         if (left["median_ms"] < SLOW_MS) != (right["median_ms"] < SLOW_MS):
             transitions.append(
                 {
@@ -140,14 +141,14 @@ def main():
     lines = [
         "# ROUND 31b terminal",
         "",
-        "Provenance: wheel_so_md5=%s; pin=default; full_prompt_sha256=%s; arms=7; reps=42; rounds=3."
-        % (payload.get("wheel_so_md5"), payload.get("full_prompt_sha256")),
-        "READ: %s; slow threshold=%s ms; arm tolerance=%s tokens."
-        % (status, SLOW_MS, ARM_TOLERANCE),
+        "Provenance: wheel_so_md5={}; pin=default; full_prompt_sha256={}; arms=7; reps=42; rounds=3.".format(
+            payload.get("wheel_so_md5"), payload.get("full_prompt_sha256")
+        ),
+        f"READ: {status}; slow threshold={SLOW_MS} ms; arm tolerance={ARM_TOLERANCE} tokens.",
     ]
     for arm in arms:
         lines.append(
-            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."
+            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."  # noqa: UP031
             % (
                 arm["N"],
                 arm["n"],

@@ -47,7 +47,7 @@ def main():
         "# R35B/R38 tracked-copy manifest",
         "# Source: <BOX> raw attempt; content-only scrub; raw files remain on <BOX>.",
     ]
-    lines += ["%s  %s" % (md5(p), p.name) for p in files]
+    lines += [f"{md5(p)}  {p.name}" for p in files]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")
     patterns = [
@@ -71,7 +71,7 @@ def main():
             if broad.search(line):
                 homes.append(f"{path}:{number}")
     print(
-        "R35B38-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "R35B38-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(homes))
     )
     if hits or homes:

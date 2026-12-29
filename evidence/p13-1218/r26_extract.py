@@ -66,13 +66,13 @@ def main():
         raise RuntimeError("steady reps have different GEMM class multisets")
     if sum(reference.values()) != 125:
         raise RuntimeError(
-            "expected 125 steady GEMM decisions, got %d" % sum(reference.values())
+            "expected 125 steady GEMM decisions, got %d" % sum(reference.values())  # noqa: UP031
         )
     classes = []
     for key, count in sorted(reference.items()):
         M, N, K, dt, batch, path, algo = key
         if dt not in DTYPES:
-            raise RuntimeError("unsupported replay dtype %d" % dt)
+            raise RuntimeError("unsupported replay dtype %d" % dt)  # noqa: UP031
         classes.append(
             {
                 "M": M,
@@ -108,7 +108,7 @@ def main():
     print("R26-SELECTION steady_reps=1,2,3,4 layer_count=32")
     for row in classes:
         print(
-            "R26-CLASS M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f"
+            "R26-CLASS M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f"  # noqa: UP031
             % (
                 row["M"],
                 row["N"],
@@ -121,9 +121,9 @@ def main():
                 row["launches_per_layer"],
             )
         )
-    print("R26-SHAPE-DIGEST %s" % digest)
+    print(f"R26-SHAPE-DIGEST {digest}")
     print(
-        "R26-EXTRACT-DONE classes=%d launches_per_rep=%d"
+        "R26-EXTRACT-DONE classes=%d launches_per_rep=%d"  # noqa: UP031
         % (len(classes), sum(reference.values()))
     )
 

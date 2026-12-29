@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023 Apple Inc.
 
 import itertools
@@ -11,7 +12,7 @@ try:
     import torch
 
     has_torch = True
-except ImportError as e:
+except ImportError:
     has_torch = False
 
 

@@ -1,9 +1,12 @@
 # Copyright © 2024 Apple Inc.
 
+import itertools
+
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.optimizers as optim
 import mlx.utils
+
+from mlx import nn
 
 
 class MLP(nn.Module):
@@ -15,8 +18,7 @@ class MLP(nn.Module):
         super().__init__()
         layer_sizes = [input_dim] + [hidden_dim] * num_layers + [output_dim]
         self.layers = [
-            nn.Linear(idim, odim)
-            for idim, odim in zip(layer_sizes[:-1], layer_sizes[1:])
+            nn.Linear(idim, odim) for idim, odim in itertools.pairwise(layer_sizes)
         ]
 
     def __call__(self, x):
@@ -26,7 +28,6 @@ class MLP(nn.Module):
 
 
 if __name__ == "__main__":
-
     batch_size = 8
     input_dim = 32
     output_dim = 10

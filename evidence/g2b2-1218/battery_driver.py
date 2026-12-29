@@ -44,7 +44,7 @@ def wheel_stamp(repo_dir):
         # mlx is a namespace-style package in this build (mlx.__file__ is
         # None): the package dir is __path__[0].
         so = os.path.join(mlx.__path__[0], "lib", "libmlx.so")
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     md5 = "so-not-found"
     if so and os.path.exists(so):
@@ -67,12 +67,10 @@ def wheel_stamp(repo_dir):
         # The instrument itself (this file) is not a tree change: the g2
         # arm places the driver into the 08eb49e7 tree.
         lines = [
-            l
-            for l in d.splitlines()
-            if not l.split()[-1] == "harness/battery_driver.py"
+            l for l in d.splitlines() if l.split()[-1] != "harness/battery_driver.py"
         ]
         commit = c + ("+dirty" if lines else "+clean")
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     return {"wheel": v, "wheel_md5": md5, "build_fingerprint": commit}
 
@@ -148,14 +146,13 @@ def main():
     }
     # The per-run json (H1 i): a unique file per run - the clobber class
     # is closed inside the driver.
-    json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)  # noqa: SIM115
     # The per-run stdout line (H1 ii + iii): the digests + the identity
     # verdict + the binary stamp.
     print(
-        "BATTERY-RUN %s wheel=%s libmlx_md5=%s commit=%s id128_sha=%s "
-        "idfull_sha=%s gate1_id128=%s gate1_idfull=%s prefill=%s tok/s "
-        "decode=%s tok/s load_s=%s"
-        % (
+        "BATTERY-RUN {} wheel={} libmlx_md5={} commit={} id128_sha={} "
+        "idfull_sha={} gate1_id128={} gate1_idfull={} prefill={} tok/s "
+        "decode={} tok/s load_s={}".format(
             run_tag,
             stamp["wheel"],
             stamp["wheel_md5"],

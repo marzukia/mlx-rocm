@@ -15,11 +15,15 @@ def bank_digests(root, bank):
     digests = set()
     dry = root / bank / "DRY.log"
     if dry.is_file():
-        digests.update(re.findall(r"wheel_md5=([0-9a-f]{32})", dry.read_text(errors="replace")))
+        digests.update(
+            re.findall(r"wheel_md5=([0-9a-f]{32})", dry.read_text(errors="replace"))
+        )
     provenance = root / bank / "provenance.json"
     if provenance.is_file():
         data = json.loads(provenance.read_text())
-        digests.update(value for key, value in data.items() if key.endswith("wheel_md5"))
+        digests.update(
+            value for key, value in data.items() if key.endswith("wheel_md5")
+        )
     for result in (root / bank).rglob("*-unprofiled.json"):
         try:
             data = json.loads(result.read_text())

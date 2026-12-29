@@ -1,7 +1,7 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-from typing import Callable, List
+from collections.abc import Callable
 
 import mlx.core as mx
 
@@ -92,7 +92,7 @@ def cosine_decay(init: float, decay_steps: int, end: float = 0.0) -> Callable:
     return schedule
 
 
-def join_schedules(schedules: List[Callable], boundaries: List[int]) -> Callable:
+def join_schedules(schedules: list[Callable], boundaries: list[int]) -> Callable:
     r"""Join multiple schedules to create a new schedule.
 
     Args:
@@ -119,8 +119,7 @@ def join_schedules(schedules: List[Callable], boundaries: List[int]) -> Callable
 
     if len(schedules) != len(boundaries) + 1:
         raise ValueError(
-            f"Received {len(boundaries)} boundaries but "
-            f"expected {len(schedules) - 1}."
+            f"Received {len(boundaries)} boundaries but expected {len(schedules) - 1}."
         )
 
     def schedule(step):

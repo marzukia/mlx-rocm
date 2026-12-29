@@ -9,11 +9,26 @@ ATTEMPT = ROOT / "attempt1"
 OUT = ROOT / "arm-logs"
 DATA = json.loads((ATTEMPT / "analysis.json").read_text())
 RUNS = DATA["runs"]
-FACES = ["phi4-mini", "gemma-4-e4b", "nemotron-e4b", "qwen35-4b", "llama32-3b", "mistral-7b", "llama31-8b"]
+FACES = [
+    "phi4-mini",
+    "gemma-4-e4b",
+    "nemotron-e4b",
+    "qwen35-4b",
+    "llama32-3b",
+    "mistral-7b",
+    "llama31-8b",
+]
 
 
 def run_for(face, arm, window, phase="paired"):
-    return next(item for item in RUNS if item["face"] == face and item["arm"] == arm and item["window"] == window and item["phase"] == phase)
+    return next(
+        item
+        for item in RUNS
+        if item["face"] == face
+        and item["arm"] == arm
+        and item["window"] == window
+        and item["phase"] == phase
+    )
 
 
 def make_arm_log(record):
@@ -67,7 +82,9 @@ def make_terminal():
             pair = pairs[(face, window)]
             control = run_for(face, "control", window)
             candidate = run_for(face, "candidate", window)
-            lines.append(f"| {face} | {window} | {control['rc']} | {pair['control_median_ms']:.6f} | {candidate['rc']} | {pair['candidate_median_ms']:.6f} | {pair['candidate_minus_control_delta_ms']:.6f} | {pair['control_identity']} | {pair['candidate_identity']} | {pair['control_outlier_count']}/{pair['candidate_outlier_count']} | {pair['wall_quote_status']} |")
+            lines.append(
+                f"| {face} | {window} | {control['rc']} | {pair['control_median_ms']:.6f} | {candidate['rc']} | {pair['candidate_median_ms']:.6f} | {pair['candidate_minus_control_delta_ms']:.6f} | {pair['control_identity']} | {pair['candidate_identity']} | {pair['control_outlier_count']}/{pair['candidate_outlier_count']} | {pair['wall_quote_status']} |"
+            )
     lines += [
         "",
         "## Arm result index",
@@ -76,7 +93,9 @@ def make_terminal():
         "|---:|---|---|---|---:|---|---:|---:|---:|",
     ]
     for record in RUNS:
-        lines.append(f"| {record['order_index']} | {record['label']} | {record['face']} | {record['window']} | {record['rc']} | attempt1/results/{record['label']}.json | {record['median_ms']:.6f} | {record['steady_n']} | {record['outlier_count']} |")
+        lines.append(
+            f"| {record['order_index']} | {record['label']} | {record['face']} | {record['window']} | {record['rc']} | attempt1/results/{record['label']}.json | {record['median_ms']:.6f} | {record['steady_n']} | {record['outlier_count']} |"
+        )
     lines += [
         "",
         "## Cross-window readings",
@@ -85,7 +104,9 @@ def make_terminal():
         "|---|---:|---:|---:|---|",
     ]
     for item in DATA["session_gate"]["cross_window_readings"]:
-        lines.append(f"| {item['face']} | {item['window_A_candidate_ms']:.6f} | {item['window_B_candidate_ms']:.6f} | {item['delta_ms']:.6f} | {item['verdict']} |")
+        lines.append(
+            f"| {item['face']} | {item['window_A_candidate_ms']:.6f} | {item['window_B_candidate_ms']:.6f} | {item['delta_ms']:.6f} | {item['verdict']} |"
+        )
     lines += [
         "",
         "Raw probe logs and enriched results are under attempt1/. Derived arm logs are under arm-logs/.",
@@ -98,4 +119,8 @@ OUT.mkdir(exist_ok=True)
 for record in RUNS:
     make_arm_log(record)
 make_terminal()
-print(json.dumps({"arm_logs": len(RUNS), "terminal": str(ROOT / "TERMINAL.md")}, sort_keys=True))
+print(
+    json.dumps(
+        {"arm_logs": len(RUNS), "terminal": str(ROOT / "TERMINAL.md")}, sort_keys=True
+    )
+)

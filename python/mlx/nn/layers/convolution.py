@@ -1,7 +1,6 @@
 # Copyright © 2023 Apple Inc.
 
 import math
-from typing import Union
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -113,10 +112,10 @@ class Conv2d(Module):
         self,
         in_channels: int,
         out_channels: int,
-        kernel_size: Union[int, tuple],
-        stride: Union[int, tuple] = 1,
-        padding: Union[int, tuple] = 0,
-        dilation: Union[int, tuple] = 1,
+        kernel_size: int | tuple,
+        stride: int | tuple = 1,
+        padding: int | tuple = 0,
+        dilation: int | tuple = 1,
         groups: int = 1,
         bias: bool = True,
     ):
@@ -128,9 +127,8 @@ class Conv2d(Module):
                 f"divisible by the number of groups ({groups})"
             )
 
-        kernel_size, stride, padding = map(
-            lambda x: (x, x) if isinstance(x, int) else x,
-            (kernel_size, stride, padding),
+        kernel_size, stride, padding = (
+            (x, x) if isinstance(x, int) else x for x in (kernel_size, stride, padding)
         )
         scale = math.sqrt(1 / (in_channels * kernel_size[0] * kernel_size[1]))
         self.weight = mx.random.uniform(
@@ -193,17 +191,17 @@ class Conv3d(Module):
         self,
         in_channels: int,
         out_channels: int,
-        kernel_size: Union[int, tuple],
-        stride: Union[int, tuple] = 1,
-        padding: Union[int, tuple] = 0,
-        dilation: Union[int, tuple] = 1,
+        kernel_size: int | tuple,
+        stride: int | tuple = 1,
+        padding: int | tuple = 0,
+        dilation: int | tuple = 1,
         bias: bool = True,
     ):
         super().__init__()
 
-        kernel_size, stride, padding = map(
-            lambda x: (x, x, x) if isinstance(x, int) else x,
-            (kernel_size, stride, padding),
+        kernel_size, stride, padding = (
+            (x, x, x) if isinstance(x, int) else x
+            for x in (kernel_size, stride, padding)
         )
         scale = math.sqrt(
             1 / (in_channels * kernel_size[0] * kernel_size[1] * kernel_size[2])

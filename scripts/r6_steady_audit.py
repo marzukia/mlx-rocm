@@ -18,7 +18,12 @@ def kernel_class(name):
         return "matvec"
     if any(
         token in lowered
-        for token in ("kernel_sdpav_1pass", "kernel_sdpa_flash_wmma", "flash_attention", "attention")
+        for token in (
+            "kernel_sdpav_1pass",
+            "kernel_sdpa_flash_wmma",
+            "flash_attention",
+            "attention",
+        )
     ):
         return "attention"
     return "other"
@@ -95,14 +100,9 @@ def main():
                 ],
             }
         )
-    steady = [
-        row
-        for row in result["reps"]
-        if not row["cold"] and not row["error"]
-    ]
+    steady = [row for row in result["reps"] if not row["cold"] and not row["error"]]
     dequant = [
-        row["kernel_classes"].get("dequant", {}).get("launches", 0)
-        for row in steady
+        row["kernel_classes"].get("dequant", {}).get("launches", 0) for row in steady
     ]
     if not steady:
         read = "NO_STEADY_REPS"
@@ -118,7 +118,12 @@ def main():
     output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     for row in result["reps"]:
         print("R6-REP " + json.dumps(row, sort_keys=True))
-    print("R6-READ " + json.dumps({"verdict": read, "steady_dequant_launches": dequant}, sort_keys=True))
+    print(
+        "R6-READ "
+        + json.dumps(
+            {"verdict": read, "steady_dequant_launches": dequant}, sort_keys=True
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -41,7 +41,7 @@ def set_knob(state):
     elif state == "on":
         os.environ[KNOB] = "2048"
     else:
-        raise RuntimeError("unknown knob state %s" % state)
+        raise RuntimeError(f"unknown knob state {state}")
 
 
 def run_rep(model, tok, ids, arm, round_index, rep_index, discarded=False):
@@ -70,8 +70,8 @@ def run_rep(model, tok, ids, arm, round_index, rep_index, discarded=False):
         signal.setitimer(signal.ITIMER_REAL, 60)
         try:
             tokens = R.identity_run(model, tok, ids, 1)
-        except Exception as exc:
-            error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
             os.dup2(saved_fd, 2)
@@ -109,7 +109,7 @@ def run_rep(model, tok, ids, arm, round_index, rep_index, discarded=False):
         record["error"] = error
     B(
         "R33R37-REP",
-        "arm=%s N=%d state=%s round=%d rep=%d discarded=%s wall_ms=%.6f hits=%d inserts=%d evictions=%d decide_lines=%d path_counts=%s stream_sha=%s error=%s"
+        "arm=%s N=%d state=%s round=%d rep=%d discarded=%s wall_ms=%.6f hits=%d inserts=%d evictions=%d decide_lines=%d path_counts=%s stream_sha=%s error=%s"  # noqa: UP031
         % (
             arm["name"],
             arm["N"],
@@ -149,8 +149,7 @@ def output_gate(model, tok, ids, arm):
         }
         B(
             "R33R37-OUTPUT",
-            "arm=%s generated_ids=%s stream_sha=%s logits_sha256=%s shape=%s"
-            % (
+            "arm={} generated_ids={} stream_sha={} logits_sha256={} shape={}".format(
                 arm["name"],
                 tokens,
                 result["stream_sha"],
@@ -159,8 +158,8 @@ def output_gate(model, tok, ids, arm):
             ),
         )
         return result
-    except Exception as exc:
-        return {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+    except Exception as exc:  # noqa: BLE001
+        return {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
     finally:
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
 
@@ -182,7 +181,7 @@ def main():
         raise RuntimeError("default pin required")
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("full 32-layer depth required")
@@ -195,7 +194,7 @@ def main():
         rounds_count, reps_per_round = 3, 2
     else:
         arms = [
-            {"name": "%d-%s" % (n, state), "N": n, "state": state}
+            {"name": "%d-%s" % (n, state), "N": n, "state": state}  # noqa: UP031
             for n in (420, 489, 610, 978)
             for state in ("off", "on")
         ]
@@ -211,7 +210,7 @@ def main():
     ]
     B(
         "R33R37-ENV",
-        "mode=%s model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d full_prompt_sha256=%s pin_env=default knob_on=2048 arms=%d rounds=%d reps_per_arm=%d"
+        "mode=%s model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d full_prompt_sha256=%s pin_env=default knob_on=2048 arms=%d rounds=%d reps_per_arm=%d"  # noqa: UP031
         % (
             mode,
             model_src,
@@ -247,7 +246,7 @@ def main():
                     stopped = True
                     B(
                         "R33R37-SESSION-STOP",
-                        "arm=%s round=%d reason=session_bound"
+                        "arm=%s round=%d reason=session_bound"  # noqa: UP031
                         % (arm["name"], round_index),
                     )
                     break
@@ -258,14 +257,14 @@ def main():
                 (
                     out
                     / (
-                        "arm%d_round%d_rep%d.json"
+                        "arm%d_round%d_rep%d.json"  # noqa: UP031
                         % (arm_index, round_index, rep_in_round)
                     )
                 ).write_text(json.dumps(record, indent=2) + "\n")
             if stopped:
                 break
         rounds.append(entry)
-        (out / ("round%d.json" % round_index)).write_text(
+        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
             json.dumps(entry, indent=2) + "\n"
         )
         if stopped:
@@ -281,10 +280,8 @@ def main():
                 "stream_sha": sha_stream(tokens),
                 "match": tokens == expected,
             }
-        except Exception as exc:
-            output_gates["pin"] = {
-                "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])
-            }
+        except Exception as exc:  # noqa: BLE001
+            output_gates["pin"] = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
     else:
         for arm in arms:
             output_gates[arm["name"]] = output_gate(
@@ -316,7 +313,7 @@ def main():
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R33R37-DONE",
-        "mode=%s complete=%s session_stopped=%s" % (mode, complete, stopped),
+        f"mode={mode} complete={complete} session_stopped={stopped}",
     )
     return 0 if complete else 2
 
@@ -324,10 +321,10 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R33R37-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

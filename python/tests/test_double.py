@@ -1,8 +1,6 @@
 # Copyright © 2024 Apple Inc.
 
 import math
-import os
-import unittest
 
 import mlx.core as mx
 import mlx_tests
@@ -232,7 +230,9 @@ class TestDouble(mlx_tests.MLXTestCase):
             self.assertTrue(mx.allclose(A @ A_plus @ A, A))
 
             # Eigh
-            def check_eigs_and_vecs(A_np, kwargs={}):
+            def check_eigs_and_vecs(A_np, kwargs=None):
+                if kwargs is None:
+                    kwargs = {}
                 A = mx.array(A_np, dtype=mx.float64)
                 eig_vals, eig_vecs = mx.linalg.eigh(A, **kwargs)
                 eig_vals_np, _ = np.linalg.eigh(A_np, **kwargs)

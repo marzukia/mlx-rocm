@@ -21,8 +21,10 @@ def main():
     our_text = OUR_SOURCE.read_text()
     reference_text = REFERENCE_SOURCE.read_text()
     checks = {
-        "our_global_scratch": "float* S_global = scratch" in our_text and "T* V_global = reinterpret_cast<T*>(S_global);" in our_text,
-        "reference_shared_tiles": "extern __shared__ half2 tile_Q[];" in reference_text and "Q_in_reg" in reference_text,
+        "our_global_scratch": "float* S_global = scratch" in our_text
+        and "T* V_global = reinterpret_cast<T*>(S_global);" in our_text,
+        "reference_shared_tiles": "extern __shared__ half2 tile_Q[];" in reference_text
+        and "Q_in_reg" in reference_text,
     }
     if not all(checks.values()):
         raise RuntimeError(f"source checks failed: {checks}")
@@ -31,7 +33,9 @@ def main():
     our_class = decimal(r22["inputs"]["our_attention_ms"])
     reference_a = decimal(r22["inputs"]["reference_attention_ms"])
     our_route = decimal(r25["r22_reprice"]["wmma_median_ms"])
-    reference_b = decimal(r25["r22_reprice"]["reference_route_crosscheck"]["reference_attention_ms"])
+    reference_b = decimal(
+        r25["r22_reprice"]["reference_route_crosscheck"]["reference_attention_ms"]
+    )
     class_ceiling = our_class - reference_a
     route_ceiling = our_route - reference_b
     if class_ceiling != decimal(r22["derived"]["reference_rate_ceiling_saving_ms"]):
@@ -95,7 +99,9 @@ def main():
             "No anchor percentage, build, PR, merge, or R28 attempt 4 is claimed.",
         ],
     }
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     p = result["prediction"]
     lines = [
         "# R30 unbuilt-member source read",

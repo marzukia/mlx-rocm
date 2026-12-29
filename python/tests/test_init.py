@@ -1,11 +1,10 @@
 # Copyright © 2023 Apple Inc.
 import math
-import unittest
 
 import mlx.core as mx
-import mlx.nn.init as init
 import mlx_tests
 import numpy as np
+from mlx.nn import init
 
 
 class TestInit(mlx_tests.MLXTestCase):
@@ -114,7 +113,7 @@ class TestInit(mlx_tests.MLXTestCase):
         # number of input connections.
         for sparsity, shape in [(0.5, (4, 10)), (0.3, (5, 10)), (0.5, (2, 2))]:
             _, cols = shape
-            expected = int(math.ceil(sparsity * cols))
+            expected = math.ceil(sparsity * cols)
             result = init.sparse(sparsity)(mx.zeros(shape))
             zeros_per_row = mx.sum(result == 0, axis=1)
             with self.subTest(shape=shape, sparsity=sparsity):

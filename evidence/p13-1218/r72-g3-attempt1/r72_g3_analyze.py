@@ -56,8 +56,8 @@ def output_summary(payload, rc):
 
 
 def pair_check(root, face, process=1):
-    board, board_log, board_rc = load_process(root, face, "board", process)
-    candidate, candidate_log, candidate_rc = load_process(
+    board, _board_log, board_rc = load_process(root, face, "board", process)
+    candidate, _candidate_log, candidate_rc = load_process(
         root, face, "candidate", process
     )
     bo = output_summary(board, board_rc)
@@ -128,7 +128,7 @@ def full_analysis(root):
                     record, attempted, failed, allocation = process_record(
                         root, face, arm, process
                     )
-                except Exception as exc:
+                except Exception as exc:  # noqa: BLE001
                     result["errors"].append(
                         f"{face}_{arm}_process{process}: {type(exc).__name__}: {exc}"
                     )
@@ -165,7 +165,7 @@ def full_analysis(root):
                 candidate, _, candidate_rc = load_process(
                     root, face, "candidate", process
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 face_result["identity_mismatches"].append(f"process{process}: {exc}")
                 continue
             bo = output_summary(board, board_rc)
@@ -222,7 +222,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

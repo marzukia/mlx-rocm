@@ -22,7 +22,11 @@ def stamp(line):
 
 def run_times():
     records = []
-    for attempt, base in (("attempt1", ROOT / "attempts/attempt1"), ("attempt2", ROOT / "attempts/attempt2"), ("valid", ROOT)):
+    for attempt, base in (
+        ("attempt1", ROOT / "attempts/attempt1"),
+        ("attempt2", ROOT / "attempts/attempt2"),
+        ("valid", ROOT),
+    ):
         for label in LABELS:
             log_path = base / "logs/driver.log"
             result_path = base / "results" / f"{label}.json"
@@ -39,17 +43,24 @@ def run_times():
                     rc = int(match.group(1)) if match else None
             if not start or not done:
                 continue
-            elapsed = int((datetime.strptime(done, "%Y-%m-%dT%H:%M:%SZ") - datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ")).total_seconds())
+            elapsed = int(
+                (
+                    datetime.strptime(done, "%Y-%m-%dT%H:%M:%SZ")
+                    - datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ")
+                ).total_seconds()
+            )
             result = json.loads(result_path.read_text())
-            records.append({
-                "attempt": attempt,
-                "label": label,
-                "start_iso": start,
-                "done_iso": done,
-                "elapsed_s": elapsed,
-                "rc": rc,
-                "timed_run_completed": bool(result.get("complete")),
-            })
+            records.append(
+                {
+                    "attempt": attempt,
+                    "label": label,
+                    "start_iso": start,
+                    "done_iso": done,
+                    "elapsed_s": elapsed,
+                    "rc": rc,
+                    "timed_run_completed": bool(result.get("complete")),
+                }
+            )
     return records
 
 
@@ -64,7 +75,7 @@ def route_line(label):
 
 
 def arm_values(label):
-    arm = analysis.get("arms", {}).get(label, {})
+    analysis.get("arms", {}).get(label, {})
     # The analyzer stores raw arms only in its route/output sections; read the
     # result for the wall values and preserve it unchanged.
     result = json.loads((ROOT / "results" / f"{label}.json").read_text())
@@ -91,10 +102,25 @@ def arm_values(label):
 def main():
     records = run_times()
     with (ROOT / "RUN-TIMES.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]) if records else ["attempt", "label", "start_iso", "done_iso", "elapsed_s", "rc", "timed_run_completed"])
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=list(records[0])
+            if records
+            else [
+                "attempt",
+                "label",
+                "start_iso",
+                "done_iso",
+                "elapsed_s",
+                "rc",
+                "timed_run_completed",
+            ],
+        )
         writer.writeheader()
         writer.writerows(records)
-    total_elapsed = sum(record["elapsed_s"] for record in records if record["attempt"] == "valid")
+    total_elapsed = sum(
+        record["elapsed_s"] for record in records if record["attempt"] == "valid"
+    )
     # Session elapsed is the driver's own START/DONE value, not a sum of arm
     # durations. The arm durations are retained separately in RUN-TIMES.csv.
     total_elapsed = int(analysis["session"].get("elapsed_s", "0"))
@@ -121,12 +147,14 @@ def main():
     analysis["total_gpu_session_elapsed_s"] = total_elapsed
     ANALYSIS_PATH.write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
     values = {label: arm_values(label) for label in LABELS}
-    valid_times = {record["label"]: record for record in records if record["attempt"] == "valid"}
+    valid_times = {
+        record["label"]: record for record in records if record["attempt"] == "valid"
+    }
     lines = [
         "# R179 terminal",
         "",
         f"STATUS=R179_PARTIAL_BANK PRIMARY_READ={analysis['primary_read']} BUILD=NOT_RUN DECODE=FROZEN",
-        f"STOP_ORDER_RECEIVED=2026-12-22T12:31:28Z RERUN_AFTER_STOP=0 CAP_CHANGE=0",
+        "STOP_ORDER_RECEIVED=2026-12-22T12:31:28Z RERUN_AFTER_STOP=0 CAP_CHANGE=0",
         f"TIMED_RUNS_COMPLETED={completed} REQUESTED=4",
         f"TOTAL_GPU_SESSION_ELAPSED_S={total_elapsed} FINAL_VALID_ELAPSED_S={analysis['session'].get('elapsed_s', 'NOT_AVAILABLE')} CAP_S={analysis['session'].get('cap_s', 'NOT_AVAILABLE')} CAP_STOPPED={analysis['session'].get('cap_stopped', 'NOT_AVAILABLE')}",
         f"OUTPUT_GATE={'PASS' if analysis['output_gate']['pass'] else 'FAIL'} CHECKSUM_MOVED={analysis['output_gate']['checksum_moved']} TOKEN_STREAM_MOVED={analysis['output_gate']['token_stream_moved']}",
@@ -159,27 +187,58 @@ def main():
     lines.append("NO_SPEED_SENTENCE NO_BOARD_RELABEL NO_PR NO_BUILD")
     (ROOT / "terminal.md").write_text("\n".join(lines) + "\n")
     rows = "".join(
-        "<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in (
-            label, values[label]["status"], valid_times.get(label, {}).get("elapsed_s", ""),
-            values[label]["wheel"], values[label]["median"], values[label]["spread"],
-            "yes" if values[label]["route_observed"] else "no", values[label]["launches"],
-            values[label]["printed_route"], values[label]["stream"], values[label]["logits"],
-            values[label]["checksum_match"],
-        )) + "</tr>"
+        "<tr>"
+        + "".join(
+            f"<td>{html.escape(str(value))}</td>"
+            for value in (
+                label,
+                values[label]["status"],
+                valid_times.get(label, {}).get("elapsed_s", ""),
+                values[label]["wheel"],
+                values[label]["median"],
+                values[label]["spread"],
+                "yes" if values[label]["route_observed"] else "no",
+                values[label]["launches"],
+                values[label]["printed_route"],
+                values[label]["stream"],
+                values[label]["logits"],
+                values[label]["checksum_match"],
+            )
+        )
+        + "</tr>"
         for label in LABELS
     )
-    table = "<table><thead><tr><th>Arm</th><th>Status</th><th>Machine s</th><th>Wheel MD5</th><th>Median ms</th><th>Spread ms</th><th>Route observed</th><th>Tiled launches per rep</th><th>Printed route</th><th>Stream SHA</th><th>Logits SHA256</th><th>Banked checksum match</th></tr></thead><tbody>" + rows + "</tbody></table>"
+    table = (
+        "<table><thead><tr><th>Arm</th><th>Status</th><th>Machine s</th><th>Wheel MD5</th><th>Median ms</th><th>Spread ms</th><th>Route observed</th><th>Tiled launches per rep</th><th>Printed route</th><th>Stream SHA</th><th>Logits SHA256</th><th>Banked checksum match</th></tr></thead><tbody>"
+        + rows
+        + "</tbody></table>"
+    )
     report_path = ROOT / "report.html"
     report = report_path.read_text()
     report = report.replace("Status: R179_ANALYZED", "Status: R179_PARTIAL_BANK")
-    report = re.sub(r"<table><thead><tr><th>Arm</th>.*?</tbody></table>", table, report, count=1)
+    report = re.sub(
+        r"<table><thead><tr><th>Arm</th>.*?</tbody></table>", table, report, count=1
+    )
     marker = "<p>Final valid session elapsed:"
     index = report.find(marker)
     if index >= 0 and "Stop order received" not in report:
         end = report.find("</p>", index) + 4
-        report = report[:end] + f"\n<p>Stop order received 2026-12-22T12:31:28Z. Timed runs completed: {completed}; requested: 4. Re-run after stop: 0. Cap change: 0. Per-run machine times: RUN-TIMES.csv.</p>" + report[end:]
+        report = (
+            report[:end]
+            + f"\n<p>Stop order received 2026-12-22T12:31:28Z. Timed runs completed: {completed}; requested: 4. Re-run after stop: 0. Cap change: 0. Per-run machine times: RUN-TIMES.csv.</p>"
+            + report[end:]
+        )
     report_path.write_text(report)
-    print(json.dumps({"status": "R179_PARTIAL_BANK", "timed_runs_completed": completed, "total_gpu_session_elapsed_s": total_elapsed}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": "R179_PARTIAL_BANK",
+                "timed_runs_completed": completed,
+                "total_gpu_session_elapsed_s": total_elapsed,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

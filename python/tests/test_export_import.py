@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2024 Apple Inc.
 
 import gc
@@ -7,12 +8,12 @@ import tempfile
 import unittest
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_tests
+
+from mlx import nn
 
 
 class TestExportImport(mlx_tests.MLXTestCase):
-
     @classmethod
     def setUpClass(cls):
         cls.test_dir_fid = tempfile.TemporaryDirectory()
@@ -160,7 +161,7 @@ class TestExportImport(mlx_tests.MLXTestCase):
             return out
 
         x = mx.array([1, 2, 3])
-        y = mx.array([1, 1, 0])
+        mx.array([1, 1, 0])
         z = mx.array([2, 2, 2])
 
         mx.export_function(path, fun, (x,), {"z": z})

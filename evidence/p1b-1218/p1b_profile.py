@@ -40,7 +40,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -49,11 +48,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P1B PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P1B PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -151,7 +150,7 @@ for k in range(3):
     c, s, d1, sy, res = instrumented_region()
     r = region_wall()
     print(
-        "P1B-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f"
+        "P1B-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | battery_exact=%.4f instr_total=%.4f remainder=%.4f"  # noqa: UP031
         % (
             k,
             c * 1000,
@@ -182,16 +181,7 @@ W_sync = sorted(_sy)[1]
 W_residue = sorted(_res)[1]
 remainder = W_region - (W_chunk + W_step + W_sync)
 print(
-    "P1B-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f (the pre-registered rule: >10 ms = the top software target; <=10 ms = the corrected ~160 ms is the truth)"
-    % (
-        W_chunk * 1000,
-        W_step * 1000,
-        W_decode1 * 1000,
-        W_sync * 1000,
-        W_residue * 1000,
-        (W_chunk + W_step + W_sync) * 1000,
-        remainder * 1000,
-    ),
+    f"P1B-PIECES med3 chunk={W_chunk * 1000:.4f} step={W_step * 1000:.4f} decode1={W_decode1 * 1000:.4f} sync={W_sync * 1000:.4f} residue={W_residue * 1000:.4f} | instr_total={(W_chunk + W_step + W_sync) * 1000:.4f} remainder={remainder * 1000:.4f} (the pre-registered rule: >10 ms = the top software target; <=10 ms = the corrected ~160 ms is the truth)",
     flush=True,
 )
 print("P1B-DONE", flush=True)

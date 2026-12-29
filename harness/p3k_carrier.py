@@ -77,11 +77,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)  # instance A (the original)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3K PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3K PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -217,11 +217,11 @@ def record_arm(arm, n, fs, rs, rems, resets, pieces):
             )
         },
     }
-    path = os.path.join(OUTDIR, "%s.json" % arm)
+    path = os.path.join(OUTDIR, f"{arm}.json")
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
     print(
-        "P3K-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"
+        "P3K-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"  # noqa: UP031
         % (arm, n, med3(fs) if fs else 0.0, med3(rs) * 1000, med3(rems) * 1000, path),
         flush=True,
     )
@@ -232,7 +232,7 @@ def record_arm(arm, n, fs, rs, rems, resets, pieces):
 # reproduce, the run is VOID and it is reported as void)
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3K-MEASURE-START polluted N=2 i=%d" % i, flush=True)
+    print("P3K-MEASURE-START polluted N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region()
     fw = full_n(2)
     r = region_wall()
@@ -243,7 +243,7 @@ for i in range(3):
     resets.append({"mem_before_gb": None, "mem_after_gb": None, "call": None})
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3K-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3K-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -256,7 +256,7 @@ record_arm("polluted_N2", 2, fs, rs, rems, resets, pieces)
 # reset, as ordered: pollution -> reset -> measure)
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3K-MEASURE-START clear N=2 i=%d" % i, flush=True)
+    print("P3K-MEASURE-START clear N=2 i=%d" % i, flush=True)  # noqa: UP031
     fw = full_n(2)  # the pollution (the prior work)
     b_act, b_pk, b_ch = mem_probe()
     mx.clear_cache()  # the reset (the named call, shown executing)
@@ -283,7 +283,7 @@ for i in range(3):
     )
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3K-MEASURE-END clear N=2 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"
+        "P3K-MEASURE-END clear N=2 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"  # noqa: UP031
         % (i, b_act / 1e9, a_act / 1e9, b_pk / 1e9, a_pk / 1e9, b_ch / 1e9, a_ch / 1e9),
         flush=True,
     )
@@ -295,7 +295,7 @@ record_arm("clear_N2", 2, fs, rs, rems, resets, pieces)
 fs, rs, rems, resets, pieces = [], [], [], [], []
 new_stream = None
 for i in range(3):
-    print("P3K-MEASURE-START streamreset N=2 i=%d" % i, flush=True)
+    print("P3K-MEASURE-START streamreset N=2 i=%d" % i, flush=True)  # noqa: UP031
     fw = full_n(2)  # the pollution (the prior work, the original stream)
     b_act, b_pk, b_ch = mem_probe()
     new_stream = stream_reset()  # the reset (the named calls, shown executing)
@@ -323,7 +323,7 @@ for i in range(3):
     )
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3K-MEASURE-END streamreset N=2 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f new_stream=%s"
+        "P3K-MEASURE-END streamreset N=2 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f new_stream=%s"  # noqa: UP031
         % (
             i,
             b_act / 1e9,

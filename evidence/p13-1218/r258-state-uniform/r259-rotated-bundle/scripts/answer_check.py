@@ -11,15 +11,23 @@ def observed_digests(item):
     one = gate.get("identity_1token") or {}
     eight = gate.get("identity_8token") or gate
     return {
-        "logits": eight.get("logits_sha256") or gate.get("logits_sha256") or item.get("logits_sha256"),
+        "logits": eight.get("logits_sha256")
+        or gate.get("logits_sha256")
+        or item.get("logits_sha256"),
         "stream_1": one.get("stream_sha"),
-        "stream_8": eight.get("stream_sha") or gate.get("stream_sha") or item.get("stream_sha"),
+        "stream_8": eight.get("stream_sha")
+        or gate.get("stream_sha")
+        or item.get("stream_sha"),
     }
 
 
 def comparison_lines(item):
     observed = observed_digests(item)
-    expected = {"logits": EXPECTED_LOGITS, "stream_1": EXPECTED_STREAM_1, "stream_8": EXPECTED_STREAM_8}
+    expected = {
+        "logits": EXPECTED_LOGITS,
+        "stream_1": EXPECTED_STREAM_1,
+        "stream_8": EXPECTED_STREAM_8,
+    }
     identity = item.get("identity") or {}
     checks = identity.get("checks") or {}
     return {
@@ -27,8 +35,14 @@ def comparison_lines(item):
         "identity_checks": checks,
         "observed_digests": observed,
         "expected_digests": expected,
-        "digest_comparisons": {key: observed.get(key) == value for key, value in expected.items()},
-        "boolean_comparisons": {key: checks.get(key) is True for key in ("stream_1", "stream_8", "logits", "tokens_8") if key in checks},
+        "digest_comparisons": {
+            key: observed.get(key) == value for key, value in expected.items()
+        },
+        "boolean_comparisons": {
+            key: checks.get(key) is True
+            for key in ("stream_1", "stream_8", "logits", "tokens_8")
+            if key in checks
+        },
     }
 
 
@@ -37,7 +51,11 @@ def answer_bad(item):
     if not gate or gate.get("count") != 8 or gate.get("error"):
         return True
     observed = observed_digests(item)
-    if observed["logits"] != EXPECTED_LOGITS or observed["stream_1"] != EXPECTED_STREAM_1 or observed["stream_8"] != EXPECTED_STREAM_8:
+    if (
+        observed["logits"] != EXPECTED_LOGITS
+        or observed["stream_1"] != EXPECTED_STREAM_1
+        or observed["stream_8"] != EXPECTED_STREAM_8
+    ):
         return True
     identity = item.get("identity") or {}
     if identity and identity.get("status") != "MATCH":

@@ -17,4 +17,8 @@ ids = R.encode(tok, text, chat=True)
 if len(ids) != 978:
     raise RuntimeError(f"prompt length is not 978: {len(ids)}")
 sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
-print(json.dumps({"ids": ids, "prompt_tokens": len(ids), "prompt_sha256": sha}, sort_keys=True))
+print(
+    json.dumps(
+        {"ids": ids, "prompt_tokens": len(ids), "prompt_sha256": sha}, sort_keys=True
+    )
+)

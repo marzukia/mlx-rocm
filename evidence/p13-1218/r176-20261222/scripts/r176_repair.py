@@ -5,8 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
-import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -72,27 +71,42 @@ def main():
             scrubbed = tracked_bytes
             action = "REPOINT_TRACKED_SIBLING"
             new_path = "../" + tracked_source.removeprefix("evidence/p13-1218/")
-            regime = "AGENT_HOME_IDENTIFIER_SCRUB" if name != "terminal.md" else "STAMP_DRIFT_IDENTICAL_BYTES"
-        records.append({
-            "original_path": rel,
-            "action": action,
-            "new_manifest_path": new_path,
-            "regime": regime,
-            "pre_scrub_md5": md5(raw),
-            "post_scrub_md5": expected_md5,
-            "tracked_source": tracked_source,
-            "raw_source": f"NEON_RAW/{attempt}/{name}",
-        })
+            regime = (
+                "AGENT_HOME_IDENTIFIER_SCRUB"
+                if name != "terminal.md"
+                else "STAMP_DRIFT_IDENTICAL_BYTES"
+            )
+        records.append(
+            {
+                "original_path": rel,
+                "action": action,
+                "new_manifest_path": new_path,
+                "regime": regime,
+                "pre_scrub_md5": md5(raw),
+                "post_scrub_md5": expected_md5,
+                "tracked_source": tracked_source,
+                "raw_source": f"NEON_RAW/{attempt}/{name}",
+            }
+        )
     with (out / "REPAIR.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(records[0]), lineterminator="\n")
+        writer = csv.DictWriter(
+            handle, fieldnames=list(records[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(records)
-    (out / "raw-pointers.json").write_text(json.dumps({
-        "date": "2026-12-22",
-        "source_head": args.source_head,
-        "method": "content-only operator-home prefix neutralization; git authorship untouched",
-        "records": records,
-    }, indent=2, sort_keys=True) + "\n")
+    (out / "raw-pointers.json").write_text(
+        json.dumps(
+            {
+                "date": "2026-12-22",
+                "source_head": args.source_head,
+                "method": "content-only operator-home prefix neutralization; git authorship untouched",
+                "records": records,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
     (out / "BANK-CHECK-LIST.md").write_text(
         "# Standard bank check list\n\n"
         "- Clone the pushed commit into a fresh directory.\n"
@@ -121,7 +135,7 @@ def main():
     (out / "MACHINE-TIME.md").write_text(
         "# Machine time\n\nFILE_ONLY=true\nCARD=NONE\nBUILD=NOT_RUN\nDECODE=FROZEN\n"
         "LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED\n"
-        f"START_ISO={datetime.now(timezone.utc).isoformat()}\n"
+        f"START_ISO={datetime.now(UTC).isoformat()}\n"
     )
     print(json.dumps({"records": len(records), "out": str(out)}, sort_keys=True))
 

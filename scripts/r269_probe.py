@@ -14,7 +14,9 @@ from pathlib import Path
 
 import mlx.core as mx
 
-REPO = Path(os.environ.get("R269_REPO", str(Path(__file__).resolve().parents[1]))).resolve()
+REPO = Path(
+    os.environ.get("R269_REPO", str(Path(__file__).resolve().parents[1]))
+).resolve()
 os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 import run as R
@@ -41,7 +43,7 @@ def source_line(path, needle):
     for number, line in enumerate(Path(path).read_text().splitlines(), 1):
         if needle in line:
             return number
-    raise RuntimeError("source line not found: %s in %s" % (needle, path))
+    raise RuntimeError(f"source line not found: {needle} in {path}")
 
 
 def holder_check():
@@ -58,17 +60,33 @@ def holder_check():
         for line in lines:
             if "libmlx.so" in line:
                 parts = line.split()
-                foreign.append({"pid": pid, "path": parts[-1] if len(parts) >= 6 else "unknown"})
+                foreign.append(
+                    {"pid": pid, "path": parts[-1] if len(parts) >= 6 else "unknown"}
+                )
                 break
     allow_foreign = os.environ.get("R269_ALLOW_FOREIGN_HOLDER") == "1"
-    status = "FAIL" if foreign and not allow_foreign else ("ALLOWED" if foreign else "PASS")
-    print("R269-HOLDER-CHECK " + json.dumps({"status": status, "foreign_holders": foreign, "self_pid": self_pid, "allow_foreign": allow_foreign}, sort_keys=True), flush=True)
+    status = (
+        "FAIL" if foreign and not allow_foreign else ("ALLOWED" if foreign else "PASS")
+    )
+    print(
+        "R269-HOLDER-CHECK "
+        + json.dumps(
+            {
+                "status": status,
+                "foreign_holders": foreign,
+                "self_pid": self_pid,
+                "allow_foreign": allow_foreign,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     if foreign and not allow_foreign:
         raise RuntimeError("foreign libmlx holder before first repetition")
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -89,12 +107,17 @@ def load_alloc_offsets(path):
             found[names[parts[2]]] = int(parts[0], 16)
     missing = [name for name in names.values() if name not in found]
     if missing:
-        raise RuntimeError("allocator symbols missing: %s" % ",".join(missing))
+        raise RuntimeError("allocator symbols missing: {}".format(",".join(missing)))
     return found
 
 
 def card_free_bytes():
-    proc = subprocess.run(["/opt/rocm/bin/rocm-smi", "--showmeminfo", "vram"], text=True, capture_output=True)
+    proc = subprocess.run(
+        ["/opt/rocm/bin/rocm-smi", "--showmeminfo", "vram"],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
     if proc.returncode != 0:
         raise RuntimeError("rocm-smi memory probe failed")
     total = None
@@ -112,7 +135,11 @@ def card_free_bytes():
 
 
 def main():
-    if len(sys.argv) != 5 or sys.argv[1] != "phi4-mini" or sys.argv[4] not in {"0", "1"}:
+    if (
+        len(sys.argv) != 5
+        or sys.argv[1] != "phi4-mini"
+        or sys.argv[4] not in {"0", "1"}
+    ):
         raise SystemExit("usage: r269_probe.py phi4-mini MODEL_SRC OUT_DIR RELEASE")
     face, model_src, out_dir, release = sys.argv[1:]
     if N_REPS < 2:
@@ -123,16 +150,19 @@ def main():
     so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     holder_check()
     alloc_offsets = load_alloc_offsets(so_path)
     alloc_base = so_base()
 
     def alloc_snapshot():
-        return {name: ctypes.c_uint64.from_address(alloc_base + offset).value for name, offset in alloc_offsets.items()}
+        return {
+            name: ctypes.c_uint64.from_address(alloc_base + offset).value
+            for name, offset in alloc_offsets.items()
+        }
 
     mx.set_default_device(mx.gpu)
-    model, tok, model_dir = R.load_engine(model_src)
+    model, tok, _model_dir = R.load_engine(model_src)
     generate = importlib.import_module("mlx_lm.generate")
     cache = importlib.import_module("mlx_lm.models.cache")
     generate_path = Path(generate.__file__).resolve()
@@ -144,10 +174,12 @@ def main():
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length mismatch: %d" % len(ids))
+        raise RuntimeError("prompt length mismatch: %d" % len(ids))  # noqa: UP031
     run_path = Path(R.__file__).resolve()
     region_line = source_line(run_path, "def identity_run")
-    knob_line = source_line(generate_path, 'os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE"')
+    knob_line = source_line(
+        generate_path, 'os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE"'
+    )
     arm = "ON" if release == "1" else "OFF"
     process_id = os.environ.get("R269_PROCESS_ID", "unknown")
     env = {
@@ -166,7 +198,9 @@ def main():
         "knob_line": knob_line,
         "prompt_tokens": len(ids),
         "prompt_sha256": hashlib.sha256((" ".join(map(str, ids))).encode()).hexdigest(),
-        "repo_head": __import__("subprocess").check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip(),
+        "repo_head": __import__("subprocess")
+        .check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True)
+        .strip(),
         "device": str(mx.default_device()),
     }
     print("R269-ENV " + json.dumps(env, sort_keys=True), flush=True)
@@ -178,20 +212,43 @@ def main():
         record = {"rep": rep, "cold": rep == 0, "release_knob": release}
         try:
             tokens = R.identity_run(model, tok, ids, 1)
-            record.update({"wall_ms": (time.perf_counter() - started) * 1000, "generated_token_ids": tokens, "stream_sha": stream_sha(tokens)})
-        except Exception as exc:
-            record.update({"wall_ms": (time.perf_counter() - started) * 1000, "error": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
+            record.update(
+                {
+                    "wall_ms": (time.perf_counter() - started) * 1000,
+                    "generated_token_ids": tokens,
+                    "stream_sha": stream_sha(tokens),
+                }
+            )
+        except Exception as exc:  # noqa: BLE001
+            record.update(
+                {
+                    "wall_ms": (time.perf_counter() - started) * 1000,
+                    "error": f"{type(exc).__name__}: {str(exc)[:300]}",
+                }
+            )
         alloc_after = alloc_snapshot()
         free_after = card_free_bytes()
         failure_delta = alloc_after["malloc_failures"] - alloc_before["malloc_failures"]
         if failure_delta < 0:
             raise RuntimeError("allocation failure counter decreased")
-        record.update({"free_card_memory_before_bytes": free_before, "free_card_memory_after_bytes": free_after, "allocation_failures_before": alloc_before["malloc_failures"], "allocation_failures_after": alloc_after["malloc_failures"], "allocation_failures_delta": failure_delta, "active_cache_peak_bytes": alloc_after["active_cache_peak"], "cache_reclaimed_bytes": alloc_after["cache_reclaimed_bytes"]})
+        record.update(
+            {
+                "free_card_memory_before_bytes": free_before,
+                "free_card_memory_after_bytes": free_after,
+                "allocation_failures_before": alloc_before["malloc_failures"],
+                "allocation_failures_after": alloc_after["malloc_failures"],
+                "allocation_failures_delta": failure_delta,
+                "active_cache_peak_bytes": alloc_after["active_cache_peak"],
+                "cache_reclaimed_bytes": alloc_after["cache_reclaimed_bytes"],
+            }
+        )
         records.append(record)
         print("R269-REP " + json.dumps(record, sort_keys=True), flush=True)
         if "error" in record:
             break
-    steady = [record for record in records if not record["cold"] and "error" not in record]
+    steady = [
+        record for record in records if not record["cold"] and "error" not in record
+    ]
     walls = [record["wall_ms"] for record in steady]
     gen8_sha = ""
     gen8_error = ""
@@ -199,15 +256,58 @@ def main():
         try:
             gen8_tokens = R.identity_run(model, tok, ids, 8)
             gen8_sha = stream_sha(gen8_tokens)
-            print("R269-GEN8 " + json.dumps({"process_id": process_id, "arm": arm, "tokens": len(gen8_tokens), "stream_sha": gen8_sha}, sort_keys=True), flush=True)
-        except Exception as exc:
-            gen8_error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+            print(
+                "R269-GEN8 "
+                + json.dumps(
+                    {
+                        "process_id": process_id,
+                        "arm": arm,
+                        "tokens": len(gen8_tokens),
+                        "stream_sha": gen8_sha,
+                    },
+                    sort_keys=True,
+                ),
+                flush=True,
+            )
+        except Exception as exc:  # noqa: BLE001
+            gen8_error = f"{type(exc).__name__}: {str(exc)[:300]}"
     stable = bool(steady) and len({record.get("stream_sha") for record in steady}) == 1
-    valid = len(records) == N_REPS and len(steady) == N_REPS - 1 and stable and bool(gen8_sha) and not gen8_error
+    valid = (
+        len(records) == N_REPS
+        and len(steady) == N_REPS - 1
+        and stable
+        and bool(gen8_sha)
+        and not gen8_error
+    )
     payload = dict(env)
-    payload.update({"reps": records, "steady": {"walls_ms": walls, "median_ms": statistics.median(walls) if walls else None, "spread_ms": max(walls) - min(walls) if walls else None}, "gen8_sha": gen8_sha, "gen8_error": gen8_error, "stream_stable": stable, "valid": valid})
-    (out / ("%s-%s.json" % (face, arm))).write_text(json.dumps(payload, indent=2) + "\n")
-    print("R269-FACE-DONE " + json.dumps({"process_id": process_id, "arm": arm, "valid": valid, "rc": 0 if valid else 2}, sort_keys=True), flush=True)
+    payload.update(
+        {
+            "reps": records,
+            "steady": {
+                "walls_ms": walls,
+                "median_ms": statistics.median(walls) if walls else None,
+                "spread_ms": max(walls) - min(walls) if walls else None,
+            },
+            "gen8_sha": gen8_sha,
+            "gen8_error": gen8_error,
+            "stream_stable": stable,
+            "valid": valid,
+        }
+    )
+    (out / (f"{face}-{arm}.json")).write_text(json.dumps(payload, indent=2) + "\n")
+    print(
+        "R269-FACE-DONE "
+        + json.dumps(
+            {
+                "process_id": process_id,
+                "arm": arm,
+                "valid": valid,
+                "rc": 0 if valid else 2,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     return 0 if valid else 2
 
 

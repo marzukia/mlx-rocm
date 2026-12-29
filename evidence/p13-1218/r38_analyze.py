@@ -20,11 +20,11 @@ def main():
         r35 = load(raw / "r35b.json")
         cold = load(raw / "cold.json")["arm"]
         warm = load(raw / "warm.json")["arm"]
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         result = {"status": "GATE_FAIL", "problems": [str(exc)]}
         (out / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
         (out / "terminal.md").write_text(
-            "# ROUND 35B/38 terminal\n\nSTATUS: GATE_FAIL.\nERRORS: %s.\n" % exc
+            f"# ROUND 35B/38 terminal\n\nSTATUS: GATE_FAIL.\nERRORS: {exc}.\n"
         )
         return 2
     if r35.get("status") != "PASS" or r35.get("prompt_n") != 420 or r35.get("rc") != 0:
@@ -68,9 +68,8 @@ def main():
     lines = [
         "# ROUND 35B/38 terminal",
         "",
-        "STATUS: %s." % result["status"],
-        "R35B: rc=%s requested_n=%s prompt_n=%s wall_ms=%s tok_s=%s path_label=%s counters=%s logits_sha256=%s."
-        % (
+        "STATUS: {}.".format(result["status"]),
+        "R35B: rc={} requested_n={} prompt_n={} wall_ms={} tok_s={} path_label={} counters={} logits_sha256={}.".format(
             r35.get("rc"),
             r35.get("requested_n"),
             r35.get("prompt_n"),
@@ -83,8 +82,7 @@ def main():
     ]
     for label, arm in (("COLD", cold), ("WARM", warm)):
         lines.append(
-            "R38 %s: N=%s prompt_n=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s token_count=%s stream_sha=%s logits_sha256=%s error=%s."
-            % (
+            "R38 {}: N={} prompt_n={} hits={} inserts={} evictions={} decide_lines={} path_counts={} path_label={} token_count={} stream_sha={} logits_sha256={} error={}.".format(
                 label,
                 arm.get("N"),
                 arm.get("prompt_n"),
@@ -101,12 +99,16 @@ def main():
             )
         )
         lines.append(
-            "R38 %s TOKENS: %s." % (label, json.dumps(arm.get("generated_token_ids")))
+            "R38 {} TOKENS: {}.".format(
+                label, json.dumps(arm.get("generated_token_ids"))
+            )
         )
-    lines.append("COMPARISON: %s." % json.dumps(result["comparison"], sort_keys=True))
-    lines.append("READ: %s." % read)
+    lines.append(
+        "COMPARISON: {}.".format(json.dumps(result["comparison"], sort_keys=True))
+    )
+    lines.append(f"READ: {read}.")
     if problems:
-        lines.append("ERRORS: %s." % "; ".join(problems))
+        lines.append("ERRORS: {}.".format("; ".join(problems)))
     lines.append(
         "No percentages, PR, anchor change, or engine change; actual elapsed time remains in session.log."
     )

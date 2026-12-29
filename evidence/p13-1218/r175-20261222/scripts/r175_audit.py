@@ -7,7 +7,7 @@ import hashlib
 import html
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -42,8 +42,20 @@ def main():
 
     def last_commit(path):
         result = subprocess.run(
-            ["git", "log", "--all", "-1", "--format=%H %ad %s", "--date=iso-strict", "--", path],
-            cwd=repo, text=True, capture_output=True, check=True,
+            [
+                "git",
+                "log",
+                "--all",
+                "-1",
+                "--format=%H %ad %s",
+                "--date=iso-strict",
+                "--",
+                path,
+            ],
+            cwd=repo,
+            text=True,
+            capture_output=True,
+            check=True,
         )
         return result.stdout.strip() or "NONE"
 
@@ -71,7 +83,10 @@ def main():
     )
     blobs = [line.split()[0] for line in check.splitlines() if line.endswith(" blob")]
     process = subprocess.Popen(
-        ["git", "cat-file", "--batch"], cwd=repo, stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        ["git", "cat-file", "--batch"],
+        cwd=repo,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
     )
     batch, _ = process.communicate(("\n".join(blobs) + "\n").encode())
     pos = 0
@@ -86,9 +101,9 @@ def main():
         if len(header) < 3:
             break
         object_id, kind, size = header[0], header[1], int(header[2])
-        content = batch[pos:pos + size]
+        content = batch[pos : pos + size]
         pos += size
-        if pos < len(batch) and batch[pos:pos + 1] == b"\n":
+        if pos < len(batch) and batch[pos : pos + 1] == b"\n":
             pos += 1
         if kind == "blob":
             digest = md5_bytes(content)
@@ -121,8 +136,11 @@ def main():
         exact_path = f"{old_rel}/{rel}"
         exact_last = last_commit(exact_path)
         ignore = subprocess.run(
-            ["git", "check-ignore", "-v", exact_path], cwd=repo,
-            text=True, capture_output=True,
+            ["git", "check-ignore", "-v", exact_path],
+            cwd=repo,
+            text=True,
+            capture_output=True,
+            check=False,
         )
         ignore_rule = ignore.stdout.strip() or "NOT_IGNORED"
         matching = sorted(blob_matches.get(expected_md5, set()))
@@ -138,9 +156,13 @@ def main():
         for path in matching:
             prefix = "evidence/p13-1218/r174-admission/"
             if path.startswith(prefix):
-                admission_relative = path[len(prefix):]
+                admission_relative = path[len(prefix) :]
         recorded = rel in r174_manifest or admission_relative in admission_manifest
-        manifest_pair = "RECORDED" if recorded else ("DERIVED_FROM_RAW_AND_SCRUBBED" if is_pair else "NONE")
+        manifest_pair = (
+            "RECORDED"
+            if recorded
+            else ("DERIVED_FROM_RAW_AND_SCRUBBED" if is_pair else "NONE")
+        )
         record = {
             "bank_path": rel,
             "expected_md5": expected_md5,
@@ -168,24 +190,77 @@ def main():
         writer.writerows(records)
     with (out / "PAIRED-PRE-POST.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(["bank_path", "pre_scrub_md5", "post_scrub_md5", "classification", "scrub_regime"])
+        writer.writerow(
+            [
+                "bank_path",
+                "pre_scrub_md5",
+                "post_scrub_md5",
+                "classification",
+                "scrub_regime",
+            ]
+        )
         for row in records:
-            writer.writerow([row["bank_path"], row["pre_scrub_md5"], row["post_scrub_md5"], row["classification"], row["scrub_regime"]])
+            writer.writerow(
+                [
+                    row["bank_path"],
+                    row["pre_scrub_md5"],
+                    row["post_scrub_md5"],
+                    row["classification"],
+                    row["scrub_regime"],
+                ]
+            )
     with (out / "LAST-COMMIT.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(["bank_path", "exact_path_last_commit", "matching_committed_copy", "matching_copy_last_commit"])
+        writer.writerow(
+            [
+                "bank_path",
+                "exact_path_last_commit",
+                "matching_committed_copy",
+                "matching_copy_last_commit",
+            ]
+        )
         for row in records:
-            writer.writerow([row["bank_path"], row["exact_path_last_commit"], row["matching_committed_copy"], row["matching_copy_last_commit"]])
-    (out / "AUDIT.json").write_text(json.dumps({
-        "source_head": source_head,
-        "base_head": base_head,
-        "old_bank": old_rel,
-        "records": records,
-    }, indent=2, sort_keys=True) + "\n")
-    (out / "raw-hashes.json").write_text(json.dumps([
-        {key: row[key] for key in ("bank_path", "raw_source", "pre_scrub_md5", "scrubbed_source", "post_scrub_md5")}
-        for row in records
-    ], indent=2, sort_keys=True) + "\n")
+            writer.writerow(
+                [
+                    row["bank_path"],
+                    row["exact_path_last_commit"],
+                    row["matching_committed_copy"],
+                    row["matching_copy_last_commit"],
+                ]
+            )
+    (out / "AUDIT.json").write_text(
+        json.dumps(
+            {
+                "source_head": source_head,
+                "base_head": base_head,
+                "old_bank": old_rel,
+                "records": records,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
+    (out / "raw-hashes.json").write_text(
+        json.dumps(
+            [
+                {
+                    key: row[key]
+                    for key in (
+                        "bank_path",
+                        "raw_source",
+                        "pre_scrub_md5",
+                        "scrubbed_source",
+                        "post_scrub_md5",
+                    )
+                }
+                for row in records
+            ],
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
 
     lines = [
         "# R175 digest audit",
@@ -229,7 +304,7 @@ def main():
     (out / "MACHINE-TIME.md").write_text(
         "# Machine time\n\nFILE_ONLY=true\nCARD=NONE\nBUILD=NOT_RUN\nDECODE=FROZEN\n"
         "LABEL=CANDIDATE_DENOMINATOR_NOT_YET_GRADED\n"
-        f"START_ISO={datetime.now(timezone.utc).isoformat()}\n"
+        f"START_ISO={datetime.now(UTC).isoformat()}\n"
     )
     paragraphs = [
         "R175 file-only digest audit. No card, no candidate build, no GPU run.",
@@ -240,17 +315,28 @@ def main():
             f"{row['bank_path']}: {row['classification']}, {row['scrub_regime']}, "
             f"pre {row['pre_scrub_md5']}, post {row['post_scrub_md5']}."
         )
-    paragraphs.append("All six exact paths are ignored and have no reachable commit. Raw host files remain outside the repository.")
+    paragraphs.append(
+        "All six exact paths are ignored and have no reachable commit. Raw host files remain outside the repository."
+    )
     (out / "report.html").write_text(
-        "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>R175 digest audit</title></head><body>\n"
+        '<!doctype html>\n<html><head><meta charset="utf-8"><title>R175 digest audit</title></head><body>\n'
         "<h1>R175 digest audit</h1>\n\n"
         + "\n\n".join(f"<p>{html.escape(p)}</p>" for p in paragraphs)
         + "\n</body></html>\n"
     )
-    print(json.dumps({"records": len(records), "out": str(out), "classifications": {
-        kind: sum(row["classification"] == kind for row in records)
-        for kind in ("SCRUB_REGIME_PAIR", "STAMP_DRIFT")
-    }}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "records": len(records),
+                "out": str(out),
+                "classifications": {
+                    kind: sum(row["classification"] == kind for row in records)
+                    for kind in ("SCRUB_REGIME_PAIR", "STAMP_DRIFT")
+                },
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -50,7 +50,7 @@ def ids_for_arm(full_ids, arm):
     elif arm["form"] == "shuffled":
         random.Random(arm["seed"]).shuffle(ids)
     elif arm["form"] != "cut":
-        raise RuntimeError("unknown prompt form %s" % arm["form"])
+        raise RuntimeError("unknown prompt form {}".format(arm["form"]))
     return ids
 
 
@@ -88,7 +88,7 @@ def run_rep(model, tok, ids, arm, arm_index, round_index, rep_index, discarded=F
             generated_token_ids=tokens,
             stream_sha=sha_stream(tokens),
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         after = snapshot()
         record.update(
             wall_ms=(time.perf_counter() - t0) * 1000,
@@ -96,13 +96,13 @@ def run_rep(model, tok, ids, arm, arm_index, round_index, rep_index, discarded=F
             active_after_bytes=mx.get_active_memory(),
             peak_after_bytes=mx.get_peak_memory(),
             cache_after_bytes=mx.get_cache_memory(),
-            error="%s: %s" % (type(exc).__name__, str(exc)[:300]),
+            error=f"{type(exc).__name__}: {str(exc)[:300]}",
         )
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
     B(
         "R31B-REP",
-        "arm=%s arm_index=%d N=%d round=%d rep=%d discarded=%s prompt_sha256=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
+        "arm=%s arm_index=%d N=%d round=%d rep=%d discarded=%s prompt_sha256=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
         % (
             arm["name"],
             arm_index,
@@ -141,7 +141,7 @@ def main():
         raise RuntimeError("round 31b requires default pin")
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("round 31b requires full 32-layer depth")
@@ -163,7 +163,7 @@ def main():
         )
     B(
         "R31B-ENV",
-        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 pin_env=%s warmup=3-discarded arms=7 reps_per_arm_per_round=2 rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"
+        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 pin_env=%s warmup=3-discarded arms=7 reps_per_arm_per_round=2 rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"  # noqa: UP031
         % (
             model_src,
             model_dir,
@@ -177,7 +177,7 @@ def main():
     for arm in arm_prompts:
         B(
             "R31B-ARM-PROMPT",
-            "arm=%s N=%d form=%s prompt_sha256=%s"
+            "arm=%s N=%d form=%s prompt_sha256=%s"  # noqa: UP031
             % (arm["name"], arm["N"], arm["form"], arm["prompt_sha256"]),
         )
     start = time.monotonic()
@@ -200,7 +200,7 @@ def main():
                 if time.monotonic() - start >= SESSION_BOUND - 20:
                     B(
                         "R31B-SESSION-STOP",
-                        "arm=%s round=%d reason=session_bound"
+                        "arm=%s round=%d reason=session_bound"  # noqa: UP031
                         % (arm["name"], round_index),
                     )
                     stopped = True
@@ -208,7 +208,7 @@ def main():
                 counters = snapshot()
                 B(
                     "R31B-ARM-START",
-                    "arm=%s arm_index=%d N=%d round=%d rep_in_round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"
+                    "arm=%s arm_index=%d N=%d round=%d rep_in_round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"  # noqa: UP031
                     % (
                         arm["name"],
                         arm_index,
@@ -229,14 +229,14 @@ def main():
                 (
                     out
                     / (
-                        "arm%d_round%d_rep%d.json"
+                        "arm%d_round%d_rep%d.json"  # noqa: UP031
                         % (arm_index, round_index, rep_in_round)
                     )
                 ).write_text(json.dumps(record, indent=2) + "\n")
             if stopped:
                 break
         rounds.append(entry)
-        (out / ("round%d.json" % round_index)).write_text(
+        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
             json.dumps(entry, indent=2) + "\n"
         )
         if stopped:
@@ -255,11 +255,12 @@ def main():
             }
             B(
                 "R31B-OUTPUT-GATE",
-                "generated_ids=%s pin_ids=%s match=%s"
-                % (gate_tokens, expected, output_gate["match"]),
+                "generated_ids={} pin_ids={} match={}".format(
+                    gate_tokens, expected, output_gate["match"]
+                ),
             )
-        except Exception as exc:
-            output_gate = {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+        except Exception as exc:  # noqa: BLE001
+            output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
     else:
         output_gate = {"skipped": "session bound"}
     complete = (
@@ -284,17 +285,17 @@ def main():
         "session_stopped": stopped,
     }
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
-    B("R31B-DONE", "complete=%s session_stopped=%s" % (complete, stopped))
+    B("R31B-DONE", f"complete={complete} session_stopped={stopped}")
     return 0 if complete else 2
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R31B-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

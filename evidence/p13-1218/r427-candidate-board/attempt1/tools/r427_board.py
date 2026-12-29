@@ -10,7 +10,7 @@ import statistics
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(os.environ.get("RB_REPO", str(Path(__file__).resolve().parents[2])))
@@ -18,9 +18,12 @@ os.chdir(REPO)
 sys.path.insert(0, str(REPO / "harness"))
 
 import mlx.core as mx
+import numpy as np
 import run as R
 
-EXPECTED_SO_MD5 = os.environ.get("R309_EXPECTED_SO_MD5", "30e465268d539206082cfb8a48d07702")
+EXPECTED_SO_MD5 = os.environ.get(
+    "R309_EXPECTED_SO_MD5", "30e465268d539206082cfb8a48d07702"
+)
 EXPECTED_GENERATE_MD5 = "4ad7ae0aa223e98f799cccc0f0149a0f"
 EXPECTED_CACHE_MD5 = "b42ec192015b9ec61f8645eed49922f7"
 N_REPS = int(os.environ.get("R309_REPS", "11"))
@@ -40,9 +43,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -57,11 +60,11 @@ def md5_file(path):
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -153,12 +156,12 @@ def main():
         os.environ.pop(name, None)
     os.environ["MLX_ROCM_PREFILL_CACHE_RELEASE"] = "0"
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
-    B("RB-FACE-START", "face=%s" % face)
+    B("RB-FACE-START", f"face={face}")
     model, tok, model_dir = R.load_engine(model_src)
     so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     lm_generate = importlib.import_module("mlx_lm.generate")
     lm_cache = importlib.import_module("mlx_lm.models.cache")
 
@@ -167,17 +170,17 @@ def main():
     generate_md5 = md5_file(generate_path)
     cache_md5 = md5_file(cache_path)
     if generate_md5 != EXPECTED_GENERATE_MD5:
-        raise RuntimeError("generate.py md5 mismatch: %s" % generate_md5)
+        raise RuntimeError(f"generate.py md5 mismatch: {generate_md5}")
     if cache_md5 != EXPECTED_CACHE_MD5:
-        raise RuntimeError("models/cache.py md5 mismatch: %s" % cache_md5)
+        raise RuntimeError(f"models/cache.py md5 mismatch: {cache_md5}")
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
-    prompt_sha256 = hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    prompt_sha256 = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     weights = weight_file_bytes(model_dir)
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d prompt_sha256=%s reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=symbol-loader"
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d prompt_sha256=%s reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=symbol-loader"  # noqa: UP031
         % (
             face,
             model_src,
@@ -202,7 +205,7 @@ def main():
         t0 = time.perf_counter()
         try:
             tokens = R.identity_run(model, tok, ids, 0)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             wall_ms = (time.perf_counter() - t0) * 1000
             after = snapshot()
             cache_after = mx.get_cache_memory()
@@ -210,7 +213,7 @@ def main():
                 "rep": rep,
                 "cold": rep == 0,
                 "wall_ms": wall_ms,
-                "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                "error": f"{type(exc).__name__}: {str(exc)[:300]}",
                 "evictions": after["evictions"] - before["evictions"],
                 "cache_memory_before_bytes": cache_before,
                 "cache_memory_after_bytes": cache_after,
@@ -218,7 +221,7 @@ def main():
             records.append(record)
             B(
                 "RB-REP-DIED",
-                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"
+                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"  # noqa: UP031
                 % (face, rep, wall_ms, record["evictions"], record["error"]),
             )
             if CONTINUE_ON_ERROR:
@@ -247,7 +250,7 @@ def main():
         records.append(record)
         B(
             "RB-REP",
-            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d cache_memory_before_bytes=%d cache_memory_after_bytes=%d stream_sha=%s"
+            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d cache_memory_before_bytes=%d cache_memory_after_bytes=%d stream_sha=%s"  # noqa: UP031
             % (
                 face,
                 rep,
@@ -282,7 +285,11 @@ def main():
             "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
             "last_logits_shape": list(last.shape),
         }
-        output_gate_valid = output_gate["logits_sha256"] == "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4" and output_gate["stream_sha"].startswith("adc48af7")
+        output_gate_valid = (
+            output_gate["logits_sha256"]
+            == "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4"
+            and output_gate["stream_sha"].startswith("adc48af7")
+        )
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
         B("RB-OUTPUT", str(output_gate))
     steady = [r for r in records if not r["cold"] and "error" not in r]
@@ -356,18 +363,18 @@ def main():
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "RB-STEADY",
-        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"
+        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"  # noqa: UP031
         % (
             face,
             len(walls),
-            "%.3f" % steady_result["median_ms"] if walls else "missing",
-            "%.3f" % steady_result["spread_ms"] if walls else "missing",
+            "{:.3f}".format(steady_result["median_ms"]) if walls else "missing",
+            "{:.3f}".format(steady_result["spread_ms"]) if walls else "missing",
             evictions,
             stream_stable,
             valid,
         ),
     )
-    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))
+    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))  # noqa: UP031
     return 0 if valid else 2
 
 
@@ -376,11 +383,12 @@ if __name__ == "__main__":
     out_dir = sys.argv[3] if len(sys.argv) > 3 else "."
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "RB-ERROR",
-            "face=%s %s: %s"
-            % (face, type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "face={} {}: {}".format(
+                face, type(exc).__name__, str(exc).replace("\n", " ")[:500]
+            ),
         )
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / (face + ".json")).write_text(

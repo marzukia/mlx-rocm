@@ -7,7 +7,6 @@
 # microseconds-per-launch, measured rather than inferred (kills the
 # "13 us each" arithmetic in favour of a measurement).
 import os
-import sys
 import time
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
@@ -36,8 +35,8 @@ for N in (100, 400, 1600):
     ts = sorted(chain(N) for _ in range(3))
     walls[N] = ts[1]
     print(
-        "P121-N=%d med3_wall_ms=%.4f (the 3 runs: %s)"
-        % (N, ts[1], ", ".join("%.4f" % t for t in ts)),
+        "P121-N=%d med3_wall_ms=%.4f (the 3 runs: %s)"  # noqa: UP031
+        % (N, ts[1], ", ".join(f"{t:.4f}" for t in ts)),
         flush=True,
     )
 
@@ -52,8 +51,7 @@ sxx = sum(x * x for x in xs)
 sxy = sum(x * y for x, y in zip(xs, ys))
 slope_fit = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0  # us/op
 print(
-    "P121-SLOPE endpoint=(w1600-w100)/1500 = %.2f us/op; the 3-point fit = %.2f us/op (the med3 walls: 100=%.4f ms, 400=%.4f ms, 1600=%.4f ms)"
-    % (slope_ep, slope_fit, walls[100], walls[400], walls[1600]),
+    f"P121-SLOPE endpoint=(w1600-w100)/1500 = {slope_ep:.2f} us/op; the 3-point fit = {slope_fit:.2f} us/op (the med3 walls: 100={walls[100]:.4f} ms, 400={walls[400]:.4f} ms, 1600={walls[1600]:.4f} ms)",
     flush=True,
 )
 # the per-candidate projection (the P12.3 design input, the decode
@@ -67,7 +65,7 @@ for name, cnt in (
     ("norm", 64),
 ):
     print(
-        "P121-CANDIDATE %s: %d launches/token x %.2f us = %.3f ms/token (the >= 2 ms/token bar)"
+        "P121-CANDIDATE %s: %d launches/token x %.2f us = %.3f ms/token (the >= 2 ms/token bar)"  # noqa: UP031
         % (name, cnt, slope_fit, cnt * slope_fit / 1000.0),
         flush=True,
     )

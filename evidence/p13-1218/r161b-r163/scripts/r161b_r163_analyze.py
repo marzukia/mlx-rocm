@@ -54,7 +54,8 @@ def main():
         "stream_digest_recomputed": reference_hash == reference["stream_sha"],
         "repeats_no": reference["repeats"] == "no",
         "prediction_honored": reference["prediction_honored"] is True,
-        "reference_digest_present": bool(reference.get("cli_md5")) and bool(reference.get("gguf_md5")),
+        "reference_digest_present": bool(reference.get("cli_md5"))
+        and bool(reference.get("gguf_md5")),
         "reference_source_head_present": bool(reference.get("llama_repo_head")),
     }
 
@@ -66,22 +67,32 @@ def main():
         "retile_off": assessment["retile_off"] is True,
         "r159_unset": assessment["r159_unset"] is True,
         "result_matches_raw_assessment": pr == assessment,
-        "output_gate_matches_result": arm["output_gate"]["generated_token_ids"] == pr["first8"] and arm["output_gate"]["stream_sha"] == pr["stream_sha"],
+        "output_gate_matches_result": arm["output_gate"]["generated_token_ids"]
+        == pr["first8"]
+        and arm["output_gate"]["stream_sha"] == pr["stream_sha"],
         "evictions_zero": pr["evictions_per_rep"] == [0],
-        "pr_digest_and_head_present": bool(arm.get("wheel_so_md5")) and bool(arm.get("repo_head")),
-        "pr_log_provenance_present": "R163-PROVENANCE" in pr_log and arm["wheel_so_md5"] in pr_log and arm["repo_head"] in pr_log,
+        "pr_digest_and_head_present": bool(arm.get("wheel_so_md5"))
+        and bool(arm.get("repo_head")),
+        "pr_log_provenance_present": "R163-PROVENANCE" in pr_log
+        and arm["wheel_so_md5"] in pr_log
+        and arm["repo_head"] in pr_log,
     }
 
     fixed = plan["fixed_candidate_for_comparison"]
     reference_matches_pr = reference["stream_sha"] == pr["stream_sha"]
     fixed_matches_reference = fixed["stream_sha"] == reference["stream_sha"]
     fixed_matches_pr = fixed["stream_sha"] == pr["stream_sha"]
-    verdict_words = re.findall(r"\b(?:PASS|FAIL|ACCEPTED|REJECTED|GRADED)\b", terminal, re.I)
+    verdict_words = re.findall(
+        r"\b(?:PASS|FAIL|ACCEPTED|REJECTED|GRADED)\b", terminal, re.IGNORECASE
+    )
     log_checks = {
-        "driver_start_done": "R161B-R163-START" in driver_log and "R161B-R163-SESSION-DONE" in driver_log,
-        "reference_start_done": "R161B-START" in reference_log and "R161B-DONE" in reference_log,
+        "driver_start_done": "R161B-R163-START" in driver_log
+        and "R161B-R163-SESSION-DONE" in driver_log,
+        "reference_start_done": "R161B-START" in reference_log
+        and "R161B-DONE" in reference_log,
         "pr_start_done": "R163-START" in pr_log and "R163-DONE" in pr_log,
-        "server_start_done": "R161B-SERVER-START" in server_log and "R161B-SERVER-DONE" in server_log,
+        "server_start_done": "R161B-SERVER-START" in server_log
+        and "R161B-SERVER-DONE" in server_log,
     }
     session_checks = {
         "rc_zero": env.get("rc") == "0",
@@ -93,7 +104,11 @@ def main():
         "terminal_has_no_verdict_word": not verdict_words,
         "all_log_checks": all(log_checks.values()),
     }
-    all_checks = all(reference_checks.values()) and all(pr_checks.values()) and all(session_checks.values())
+    all_checks = (
+        all(reference_checks.values())
+        and all(pr_checks.values())
+        and all(session_checks.values())
+    )
     analysis = {
         "status": "R161B_R163_ANALYSIS_COMPLETE",
         "all_evidence_checks": all_checks,
@@ -152,7 +167,16 @@ def main():
         },
     }
     output.write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"status": analysis["status"], "all_evidence_checks": all_checks, "output": str(output)}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": analysis["status"],
+                "all_evidence_checks": all_checks,
+                "output": str(output),
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if all_checks else 1
 
 

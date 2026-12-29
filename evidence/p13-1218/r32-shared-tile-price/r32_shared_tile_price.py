@@ -45,10 +45,22 @@ def main():
     r9_text = R9_LOG.read_text()
     r15_text = R15_READ.read_text()
     checks = {
-        "source_scratch_constants": all(token in source_text for token in ("score_floats", "v_floats", "staging_floats", "workgroups", "scratch_floats")),
-        "source_global_scratch_is_SV": "The global scratch holds S and V only." in source_text,
-        "r9_layout_proof": "global_scratch_bytes=6291456" in r9_text and "grid_workgroups=384" in r9_text,
-        "r15_supplied_inputs": "7.6 causal-visible chunks" in r15_text and "1.79 TB/s" in r15_text,
+        "source_scratch_constants": all(
+            token in source_text
+            for token in (
+                "score_floats",
+                "v_floats",
+                "staging_floats",
+                "workgroups",
+                "scratch_floats",
+            )
+        ),
+        "source_global_scratch_is_SV": "The global scratch holds S and V only."
+        in source_text,
+        "r9_layout_proof": "global_scratch_bytes=6291456" in r9_text
+        and "grid_workgroups=384" in r9_text,
+        "r15_supplied_inputs": "7.6 causal-visible chunks" in r15_text
+        and "1.79 TB/s" in r15_text,
     }
     if not all(checks.values()):
         raise RuntimeError(f"source checks failed: {checks}")
@@ -59,19 +71,25 @@ def main():
         for layers in LAYER_MODELS:
             per_pass = per_layer * layers
             ms = per_pass / BANDWIDTH * 1000
-            results.append({
-                "model": model_name,
-                "description": model["description"],
-                "layers": layers,
-                "per_chunk_B": int(per_chunk),
-                "per_layer_B": float(per_layer),
-                "per_pass_B": float(per_pass),
-                "bandwidth_B_per_s": float(BANDWIDTH),
-                "price_ms": float(ms),
-                "branch": branch(ms),
-                "round_trip_multiple_of_scratch_per_launch": float(per_layer / SCRATCH_PER_LAUNCH),
-                "scratch_fraction_of_round_trip": float(SCRATCH_PER_LAUNCH / per_layer),
-            })
+            results.append(
+                {
+                    "model": model_name,
+                    "description": model["description"],
+                    "layers": layers,
+                    "per_chunk_B": int(per_chunk),
+                    "per_layer_B": float(per_layer),
+                    "per_pass_B": float(per_pass),
+                    "bandwidth_B_per_s": float(BANDWIDTH),
+                    "price_ms": float(ms),
+                    "branch": branch(ms),
+                    "round_trip_multiple_of_scratch_per_launch": float(
+                        per_layer / SCRATCH_PER_LAUNCH
+                    ),
+                    "scratch_fraction_of_round_trip": float(
+                        SCRATCH_PER_LAUNCH / per_layer
+                    ),
+                }
+            )
     result = {
         "status": "FILE_READ_COMPLETE; NO_CARD; NO_BUILD; NO_GPU_RUN; R32_SHARED_TILE_PRICE",
         "provenance": {
@@ -93,15 +111,29 @@ def main():
         },
         "fraction_accounting": {
             "source_statement": "The global scratch holds S and V only; K uses LDS.",
-            "full_SV_fraction_of_SVK": float(MODELS["full_SV_upper_bound"]["per_chunk_B"] / MODELS["SVK_upper_bound"]["per_chunk_B"]),
-            "minimal_subset_fraction_of_SVK": float(MODELS["minimal_SV_subset"]["per_chunk_B"] / MODELS["SVK_upper_bound"]["per_chunk_B"]),
+            "full_SV_fraction_of_SVK": float(
+                MODELS["full_SV_upper_bound"]["per_chunk_B"]
+                / MODELS["SVK_upper_bound"]["per_chunk_B"]
+            ),
+            "minimal_subset_fraction_of_SVK": float(
+                MODELS["minimal_SV_subset"]["per_chunk_B"]
+                / MODELS["SVK_upper_bound"]["per_chunk_B"]
+            ),
             "note": "Round-trip multiples compare per-layer traffic with the per-launch scratch allocation; they are not allocation fractions.",
         },
         "models": results,
         "decision": {
             "primary_model": "full_SV_upper_bound at the R15 supplied 32-layer model",
-            "primary_price_ms": next(row["price_ms"] for row in results if row["model"] == "full_SV_upper_bound" and row["layers"] == 32),
-            "primary_branch": next(row["branch"] for row in results if row["model"] == "full_SV_upper_bound" and row["layers"] == 32),
+            "primary_price_ms": next(
+                row["price_ms"]
+                for row in results
+                if row["model"] == "full_SV_upper_bound" and row["layers"] == 32
+            ),
+            "primary_branch": next(
+                row["branch"]
+                for row in results
+                if row["model"] == "full_SV_upper_bound" and row["layers"] == 32
+            ),
             "above_8ms_candidate": None,
             "card_state": "FROZEN_PENDING_CLOUDY_R32_RULING",
             "r28_attempt_4": "FROZEN_DOWNSTREAM_OF_R32",
@@ -115,7 +147,9 @@ def main():
             "No build, card, GPU run, PR, merge, anchor percentage, or R28 attempt 4 is claimed.",
         ],
     }
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R32 shared-tile mechanism price",
         "",
@@ -144,7 +178,9 @@ def main():
     (OUT / "read.md").write_text("\n".join(lines))
     print(f"R32_SOURCE_CHECKS {json.dumps(checks, sort_keys=True)}")
     for row in results:
-        print(f"R32_MODEL {row['model']} layers={row['layers']} price_ms={row['price_ms']:.9f} branch={row['branch']}")
+        print(
+            f"R32_MODEL {row['model']} layers={row['layers']} price_ms={row['price_ms']:.9f} branch={row['branch']}"
+        )
 
 
 if __name__ == "__main__":

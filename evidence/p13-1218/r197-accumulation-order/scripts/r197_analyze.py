@@ -86,7 +86,9 @@ def payload_floor(score_texts, scores):
         "min_implied_decimal_spacing": min_quanta,
         "max_implied_decimal_spacing": float(np.max(quanta)),
         "float32_ulp_at_max_abs": f32_at_max,
-        "entries_decimal_spacing_greater_than_float32_ulp": int(np.count_nonzero(coarser)),
+        "entries_decimal_spacing_greater_than_float32_ulp": int(
+            np.count_nonzero(coarser)
+        ),
         "payload_floor_limited": bool(min_quanta > f32_at_max),
         "method": "raw JSON numeric lexemes; Decimal exponent spacing; float32 spacing from float32 cast",
     }
@@ -96,7 +98,9 @@ def load_run(label, expected_ids):
     run = OUT / "runs" / label
     raw = (run / "response.json").read_bytes()
     metadata = json.loads((run / "metadata.json").read_text())
-    if metadata.get("response_sha256") != sha_bytes(raw) or metadata.get("response_bytes") != len(raw):
+    if metadata.get("response_sha256") != sha_bytes(raw) or metadata.get(
+        "response_bytes"
+    ) != len(raw):
         raise RuntimeError(f"raw response digest mismatch: {label}")
     payload = json.loads(raw, parse_float=str)
     content = extract_content(payload)
@@ -130,7 +134,10 @@ def load_run(label, expected_ids):
     request = json.loads(request_bytes)
     if request.get("prompt") != expected_ids:
         raise RuntimeError(f"request token sequence mismatch: {label}")
-    recorded_request_digest = metadata.get("request_body_sha256", metadata.get("token_identity_evidence", {}).get("request_body_sha256"))
+    recorded_request_digest = metadata.get(
+        "request_body_sha256",
+        metadata.get("token_identity_evidence", {}).get("request_body_sha256"),
+    )
     if recorded_request_digest != sha_bytes(request_bytes):
         raise RuntimeError(f"request digest mismatch: {label}")
     generated = [int(item["id"]) for item in content]
@@ -174,7 +181,9 @@ def load_run(label, expected_ids):
 def bf16_round(values):
     values32 = values.astype(np.float32)
     bits = values32.view(np.uint32).copy()
-    rounded = (bits + np.uint32(0x7FFF) + ((bits >> np.uint32(16)) & np.uint32(1))) & np.uint32(0xFFFF0000)
+    rounded = (
+        bits + np.uint32(0x7FFF) + ((bits >> np.uint32(16)) & np.uint32(1))
+    ) & np.uint32(0xFFFF0000)
     return rounded.view(np.float32)
 
 
@@ -190,20 +199,36 @@ def pair_metrics(control, candidate):
         "total_element_count": int(delta.size),
         "max_abs_delta": float(np.max(delta)),
         "mean_abs_delta": float(np.mean(delta)),
-        "worst_element": None if worst is None else {"token_id": worst, "control": float(control[worst]),
-                                                       "candidate": float(candidate[worst]), "abs_delta": float(delta[worst])},
+        "worst_element": None
+        if worst is None
+        else {
+            "token_id": worst,
+            "control": float(control[worst]),
+            "candidate": float(candidate[worst]),
+            "abs_delta": float(delta[worst]),
+        },
         "float32_ulp": {
-            "greater_than_steps": {f">{n}": int(np.count_nonzero(ratio > n)) for n in (1, 2, 4, 8)},
+            "greater_than_steps": {
+                f">{n}": int(np.count_nonzero(ratio > n)) for n in (1, 2, 4, 8)
+            },
             "max_ratio": float(np.max(ratio)),
         },
-        "bfloat16_view_changed_element_count": int(np.count_nonzero(bf16_round(control) != bf16_round(candidate))),
+        "bfloat16_view_changed_element_count": int(
+            np.count_nonzero(bf16_round(control) != bf16_round(candidate))
+        ),
     }
 
 
 def main():
-    prompt_path = ROOT / "evidence/p13-1218/r196-reference-score-arrays/runs/A1/request.json"
+    prompt_path = (
+        ROOT / "evidence/p13-1218/r196-reference-score-arrays/runs/A1/request.json"
+    )
     expected_ids = json.loads(prompt_path.read_text())["prompt"]
-    if len(expected_ids) != 978 or hashlib.sha256(" ".join(map(str, expected_ids)).encode()).hexdigest() != PROMPT_SHA:
+    if (
+        len(expected_ids) != 978
+        or hashlib.sha256(" ".join(map(str, expected_ids)).encode()).hexdigest()
+        != PROMPT_SHA
+    ):
         raise RuntimeError("frozen prompt identity mismatch")
     arrays = {}
     records = []
@@ -217,39 +242,96 @@ def main():
     firing_pair = pair_metrics(control, candidate)
     if firing_pair["changed_element_count"] <= 0:
         raise RuntimeError("analyzer bad case did not fire")
-    firing = {"status": "PASS", "bad_case": "C4 copy with token 0 perturbed by +1.0",
-              "changed_element_count": firing_pair["changed_element_count"],
-              "max_abs_delta": firing_pair["max_abs_delta"], "empty_array_abort": True, "empty_input_digest_abort": True}
+    firing = {
+        "status": "PASS",
+        "bad_case": "C4 copy with token 0 perturbed by +1.0",
+        "changed_element_count": firing_pair["changed_element_count"],
+        "max_abs_delta": firing_pair["max_abs_delta"],
+        "empty_array_abort": True,
+        "empty_input_digest_abort": True,
+    }
     write_json(OUT / "analyzer-firing.json", firing)
     pair = pair_metrics(arrays["C4"], arrays["C8"])
-    floor_limited = any(record["payload_floor"]["payload_floor_limited"] for record in records)
-    token_gate = all(record["response_prompt_n"] == 978 and record["server_log_prompt_n"] in (None, 978) for record in records)
-    no_cache = len({record["server_pid"] for record in records}) == 2 and len({record["server_start_iso"] for record in records}) == 2
-    request_bodies_identical = len({record["request_body_sha256"] for record in records}) == 1
+    floor_limited = any(
+        record["payload_floor"]["payload_floor_limited"] for record in records
+    )
+    token_gate = all(
+        record["response_prompt_n"] == 978
+        and record["server_log_prompt_n"] in (None, 978)
+        for record in records
+    )
+    no_cache = (
+        len({record["server_pid"] for record in records}) == 2
+        and len({record["server_start_iso"] for record in records}) == 2
+    )
+    request_bodies_identical = (
+        len({record["request_body_sha256"] for record in records}) == 1
+    )
     summary = json.loads((OUT / "summary.json").read_text())
     moved = pair["changed_element_count"] > 0
-    verdict = "REFERENCE_NOT_BYTE_EXACT_AGAINST_ITSELF" if moved and not floor_limited else (
-        "REFERENCE_STABILITY_POSTURE_LEVEL" if not moved and not floor_limited else "PAYLOAD_FLOOR_LIMITED")
+    verdict = (
+        "REFERENCE_NOT_BYTE_EXACT_AGAINST_ITSELF"
+        if moved and not floor_limited
+        else (
+            "REFERENCE_STABILITY_POSTURE_LEVEL"
+            if not moved and not floor_limited
+            else "PAYLOAD_FLOOR_LIMITED"
+        )
+    )
     analysis = {
-        "status": "R197_ANALYSIS_COMPLETE" if token_gate and no_cache and firing["status"] == "PASS" else "R197_ANALYSIS_INCOMPLETE",
+        "status": "R197_ANALYSIS_COMPLETE"
+        if token_gate and no_cache and firing["status"] == "PASS"
+        else "R197_ANALYSIS_INCOMPLETE",
         "order": "RULING 4273 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
-        "scope": {"card_elapsed_s": summary["elapsed_s"], "hard_stop_s": summary["cap_s"], "build": "NOT_RUN",
-                  "gpu_run": "REFERENCE_ONLY", "decode": "FROZEN", "pr": "NONE", "merge": "NONE",
-                  "anchor": "UNCHANGED", "vllm": "UNTOUCHED", "speed_sentence": "NONE"},
-        "successful_attempt": {"status": summary["status"], "attempt_elapsed_s": summary["attempt_elapsed_s"],
-                               "total_elapsed_s_including_failed_attempts": summary["elapsed_s"]},
-        "gates": {"token_identity": "PASS" if token_gate else "FAIL", "prompt_id_sequence_sha256": PROMPT_SHA,
-                  "request_bodies_identical": request_bodies_identical, "no_cache": "PASS" if no_cache else "FAIL",
-                  "payload_floor": "PAYLOAD_FLOOR_LIMITED" if floor_limited else "NOT_LIMITED", "analyzer_firing": firing},
+        "scope": {
+            "card_elapsed_s": summary["elapsed_s"],
+            "hard_stop_s": summary["cap_s"],
+            "build": "NOT_RUN",
+            "gpu_run": "REFERENCE_ONLY",
+            "decode": "FROZEN",
+            "pr": "NONE",
+            "merge": "NONE",
+            "anchor": "UNCHANGED",
+            "vllm": "UNTOUCHED",
+            "speed_sentence": "NONE",
+        },
+        "successful_attempt": {
+            "status": summary["status"],
+            "attempt_elapsed_s": summary["attempt_elapsed_s"],
+            "total_elapsed_s_including_failed_attempts": summary["elapsed_s"],
+        },
+        "gates": {
+            "token_identity": "PASS" if token_gate else "FAIL",
+            "prompt_id_sequence_sha256": PROMPT_SHA,
+            "request_bodies_identical": request_bodies_identical,
+            "no_cache": "PASS" if no_cache else "FAIL",
+            "payload_floor": "PAYLOAD_FLOOR_LIMITED"
+            if floor_limited
+            else "NOT_LIMITED",
+            "analyzer_firing": firing,
+        },
         "runs": records,
         "pair": {"pair": "C4__C8", "forms": ["C4", "C8"], **pair},
-        "reads": {"identical": "NOT_FIRED" if moved else "FIRED", "moved": "FIRED" if moved else "NOT_FIRED"},
+        "reads": {
+            "identical": "NOT_FIRED" if moved else "FIRED",
+            "moved": "FIRED" if moved else "NOT_FIRED",
+        },
         "verdict": verdict,
-        "reference_score_array_byte_exact_at_payload_resolution": not moved and not floor_limited,
-        "raw_response_byte_identical": len({record["raw_response_sha256"] for record in records}) == 1,
-        "canonical_score_payload_identical": len({record["canonical_score_payload_sha256"] for record in records}) == 1,
-        "timing_context": {"c4_prompt_ms": records[0]["server_log_prompt_ms_context"], "graded_denominator": False,
-                           "note": "context only; no speed sentence"},
+        "reference_score_array_byte_exact_at_payload_resolution": not moved
+        and not floor_limited,
+        "raw_response_byte_identical": len(
+            {record["raw_response_sha256"] for record in records}
+        )
+        == 1,
+        "canonical_score_payload_identical": len(
+            {record["canonical_score_payload_sha256"] for record in records}
+        )
+        == 1,
+        "timing_context": {
+            "c4_prompt_ms": records[0]["server_log_prompt_ms_context"],
+            "graded_denominator": False,
+            "note": "context only; no speed sentence",
+        },
         "no_speed_sentence": True,
     }
     write_json(OUT / "analysis.json", analysis)
@@ -271,8 +353,12 @@ def main():
     ]
     (OUT / "leg2-terminal.md").write_text("\n".join(lines) + "\n")
     print("R197_ANALYSIS=COMPLETE")
-    print(f"RUNS=2/2 VERDICT={verdict} CHANGED={pair['changed_element_count']}/{pair['total_element_count']} MAX_ABS={pair['max_abs_delta']}")
-    print(f"GATES token={analysis['gates']['token_identity']} no_cache={analysis['gates']['no_cache']} floor={analysis['gates']['payload_floor']} analyzer={firing['status']}")
+    print(
+        f"RUNS=2/2 VERDICT={verdict} CHANGED={pair['changed_element_count']}/{pair['total_element_count']} MAX_ABS={pair['max_abs_delta']}"
+    )
+    print(
+        f"GATES token={analysis['gates']['token_identity']} no_cache={analysis['gates']['no_cache']} floor={analysis['gates']['payload_floor']} analyzer={firing['status']}"
+    )
 
 
 if __name__ == "__main__":

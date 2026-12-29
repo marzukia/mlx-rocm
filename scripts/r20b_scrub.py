@@ -28,17 +28,17 @@ def main():
     root = Path(args.root)
     patterns = [
         (re.compile(r"/home/" + OPERATOR), "<HOME>"),
-        (re.compile(HOST + r"-[A-Za-z0-9_-]+", re.I), "<HOST>"),
+        (re.compile(HOST + r"-[A-Za-z0-9_-]+", re.IGNORECASE), "<HOST>"),
         (
             re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
             "<TAILNET>",
         ),
-        (re.compile(OPERATOR, re.I), "<OPERATOR>"),
+        (re.compile(OPERATOR, re.IGNORECASE), "<OPERATOR>"),
         (re.compile("thebox" + "vm@"), "<GUEST_USER>@"),
         (re.compile(r"192\.168\.122\.\d+"), "<GUEST_LAN>"),
         (re.compile(r"192\.168\.1\.\d+\b"), "<BOX_LAN>"),
         (re.compile(r"/mnt/" + "models"), "<MODELS>"),
-        (re.compile(DOMAIN, re.I), "<DOMAIN>"),
+        (re.compile(DOMAIN, re.IGNORECASE), "<DOMAIN>"),
         (
             re.compile(r"[A-Za-z0-9_.-]+@" + EMAIL_DOMAIN),
             "<EMAIL>",
@@ -51,7 +51,7 @@ def main():
         reverse=True,
     )
     for path in directories:
-        if re.fullmatch(HOST + r"-[A-Za-z0-9_-]+", path.name, re.I):
+        if re.fullmatch(HOST + r"-[A-Za-z0-9_-]+", path.name, re.IGNORECASE):
             destination = path.with_name("node-a")
             if destination.exists():
                 raise RuntimeError(f"rename destination exists: {destination}")
@@ -62,7 +62,7 @@ def main():
                         HOST + r"-[A-Za-z0-9_-]+",
                         "<HOST>",
                         str(path.relative_to(root)),
-                        flags=re.I,
+                        flags=re.IGNORECASE,
                     ),
                     "to": str(destination.relative_to(root)),
                 }

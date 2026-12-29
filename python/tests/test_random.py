@@ -1,7 +1,6 @@
 # Copyright © 2023 Apple Inc.
 
 import math
-import unittest
 
 import mlx.core as mx
 import mlx_tests
@@ -148,7 +147,7 @@ class TestRandom(mlx_tests.MLXTestCase):
             mx.random.multivariate_normal(mean, cov, shape=(3,), key=key, stream=mx.cpu)
 
         with self.assertRaises(ValueError):
-            mean = mx.zeros((2))
+            mean = mx.zeros(2)
             cov = mx.zeros((2, 2, 2))
             mx.random.multivariate_normal(mean, cov, shape=(3,), key=key, stream=mx.cpu)
 
@@ -391,8 +390,8 @@ class TestRandom(mlx_tests.MLXTestCase):
         self.assertEqual(x.shape, (1, 1))
 
     def test_complex_normal(self):
-        sample = mx.random.normal(tuple(), dtype=mx.complex64)
-        self.assertEqual(sample.shape, tuple())
+        sample = mx.random.normal((), dtype=mx.complex64)
+        self.assertEqual(sample.shape, ())
         self.assertEqual(sample.dtype, mx.complex64)
 
         sample = mx.random.normal((1, 2, 3, 4), dtype=mx.complex64)

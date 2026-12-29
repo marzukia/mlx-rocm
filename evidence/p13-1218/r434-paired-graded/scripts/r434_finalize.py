@@ -19,7 +19,7 @@ def main():
         path = out / "phi4-mini" / label / "phi4-mini-unprofiled.json"
         try:
             data = json.loads(path.read_text())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(f"{label}: {exc}")
             continue
         if data.get("repo_head") != EXPECTED_HEAD:
@@ -43,7 +43,9 @@ def main():
             errors.append(f"{label}:median_missing")
             continue
         medians[label] = median
-        print(f"R434_ARM label={label} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']}")
+        print(
+            f"R434_ARM label={label} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']}"
+        )
     readout = "UNRESOLVED"
     if all(label in medians for label in LABELS):
         pair1 = [medians["P1A"], medians["P1B"]]
@@ -54,18 +56,30 @@ def main():
         between = abs(pair1_median - pair2_median)
         threshold = 2 * spread1
         readout = "POINT" if between <= threshold else "RANGE"
-        print(f"R434_PAIR pair=1 within_pair_spread_ms={spread1:.9f} pair_median_ms={pair1_median:.9f}")
-        print(f"R434_PAIR pair=2 within_pair_spread_ms={abs(pair2[0]-pair2[1]):.9f} pair_median_ms={pair2_median:.9f}")
-        print(f"R434_ACCEPTANCE between_pair_difference_ms={between:.9f} threshold_ms={threshold:.9f} readout={readout}")
+        print(
+            f"R434_PAIR pair=1 within_pair_spread_ms={spread1:.9f} pair_median_ms={pair1_median:.9f}"
+        )
+        print(
+            f"R434_PAIR pair=2 within_pair_spread_ms={abs(pair2[0] - pair2[1]):.9f} pair_median_ms={pair2_median:.9f}"
+        )
+        print(
+            f"R434_ACCEPTANCE between_pair_difference_ms={between:.9f} threshold_ms={threshold:.9f} readout={readout}"
+        )
         if readout == "POINT":
             point = statistics.median([medians[label] for label in LABELS])
             print(f"R434_GRADED readout=POINT median_ms={point:.9f}")
         else:
             values = [medians[label] for label in LABELS]
-            print(f"R434_GRADED readout=RANGE min_ms={min(values):.9f} max_ms={max(values):.9f}")
+            print(
+                f"R434_GRADED readout=RANGE min_ms={min(values):.9f} max_ms={max(values):.9f}"
+            )
     status = "COMPLETE" if run_rc == 0 and not errors and len(medians) == 4 else "FAIL"
-    print("R434_COUNT pairs=2 arms=4 processes=4 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 total_repetitions=44")
-    print(f"R434_STATUS={status} completed_arms={len(medians)} expected_arms=4 processes=4 errors={len(errors)} elapsed_s={elapsed} readout={readout} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}")
+    print(
+        "R434_COUNT pairs=2 arms=4 processes=4 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 total_repetitions=44"
+    )
+    print(
+        f"R434_STATUS={status} completed_arms={len(medians)} expected_arms=4 processes=4 errors={len(errors)} elapsed_s={elapsed} readout={readout} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}"
+    )
     for error in errors:
         print(f"R434_ERROR {error}")
     return 0 if status == "COMPLETE" else 1

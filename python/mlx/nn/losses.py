@@ -1,7 +1,7 @@
 # Copyright © 2023 Apple Inc.
 
 import math
-from typing import Literal, Optional, get_args
+from typing import Literal, get_args
 
 import mlx.core as mx
 
@@ -23,7 +23,7 @@ def _reduce(loss: mx.array, reduction: Reduction = "none"):
 def cross_entropy(
     logits: mx.array,
     targets: mx.array,
-    weights: Optional[mx.array] = None,
+    weights: mx.array | None = None,
     axis: int = -1,
     label_smoothing: float = 0.0,
     reduction: Reduction = "none",
@@ -144,7 +144,7 @@ def cross_entropy(
 def binary_cross_entropy(
     inputs: mx.array,
     targets: mx.array,
-    weights: Optional[mx.array] = None,
+    weights: mx.array | None = None,
     with_logits: bool = True,
     reduction: Reduction = "mean",
 ) -> mx.array:

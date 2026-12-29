@@ -1,7 +1,8 @@
 # Copyright © 2023-2024 Apple Inc.
 
+from collections.abc import Callable
 from functools import reduce, wraps
-from typing import Any, Callable, Optional
+from typing import Any
 
 import mlx.core as mx
 
@@ -38,7 +39,7 @@ def value_and_grad(model: Module, fn: Callable):
     return wrapped_value_grad_fn
 
 
-def checkpoint(module: Module, fn: Optional[Callable] = None):
+def checkpoint(module: Module, fn: Callable | None = None):
     """Transform the passed callable to one that performs gradient
     checkpointing with respect to the trainable parameters of the module (and
     the callable's inputs).
@@ -98,9 +99,9 @@ def _group_by_size(keys, sizes, itemsize, communication_size):
 
 def average_gradients(
     gradients: Any,
-    group: Optional[mx.distributed.Group] = None,
+    group: mx.distributed.Group | None = None,
     all_reduce_size: int = 32 * 1024**2,
-    communication_stream: Optional[mx.Stream] = None,
+    communication_stream: mx.Stream | None = None,
 ):
     """Average the gradients across the distributed processes in the passed group.
 
@@ -128,12 +129,14 @@ def average_gradients(
 
     if all_reduce_size <= 0:
         return tree_map(
-            lambda x: mx.distributed.all_sum(
-                x,
-                group=group,
-                stream=communication_stream,
-            )
-            / N,
+            lambda x: (
+                mx.distributed.all_sum(
+                    x,
+                    group=group,
+                    stream=communication_stream,
+                )
+                / N
+            ),
             gradients,
         )
 
@@ -176,7 +179,7 @@ def average_gradients(
 def clip_grad_norm_sharded(
     gradients: Any,
     max_norm: float,
-    group: Optional[mx.distributed.Group] = None,
+    group: mx.distributed.Group | None = None,
 ):
     """Clip the global norm of gradients that are sharded across a group.
 

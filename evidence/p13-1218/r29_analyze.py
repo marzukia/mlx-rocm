@@ -2,6 +2,7 @@
 """Round 29 offline prompt-length scaling fit and fixed reads."""
 
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -124,7 +125,7 @@ def quadratic_fit(arms):
         "relative_se_control_pass": relative_se is not None
         and relative_se <= MAX_RELATIVE_SLOPE_SE,
         "uncertainty_method": "quadratic OLS on four steady arm medians; raw steady-wall residuals around that curve; dof=13",
-        "monotonic": all(a < b for a, b in zip(ys, ys[1:])),
+        "monotonic": all(a < b for a, b in itertools.pairwise(ys)),
         "wall_at_978_ms": wall_978,
         "linear_share_at_978": linear_share,
         "quadratic_share_at_978": quadratic_share,
@@ -141,17 +142,19 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 29 terminal",
         "",
-        "Provenance: probe_md5=%s; analyze_md5=%s; wheel_so_md5=%s; prompt_md5=%s. Configuration: full 32-layer depth, default pin, no cache-size override."
-        % tuple(
-            prov.get(key, "missing")
-            for key in ("probe_md5", "analyze_md5", "wheel_so_md5", "prompt_md5")
+        "Provenance: probe_md5={}; analyze_md5={}; wheel_so_md5={}; prompt_md5={}. Configuration: full 32-layer depth, default pin, no cache-size override.".format(
+            *tuple(
+                prov.get(key, "missing")
+                for key in ("probe_md5", "analyze_md5", "wheel_so_md5", "prompt_md5")
+            )
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
     ]
     for arm in result.get("arms", []):
         lines.append(
-            "ARM T=%d status=%s prompt_tokens=%d prompt_sha256=%s steady_n=%s median_ms=%s spread_ms=%s evictions=%s stream_stable=%s live_bytes_max=%s wheel_so_md5=%s."
+            "ARM T=%d status=%s prompt_tokens=%d prompt_sha256=%s steady_n=%s median_ms=%s spread_ms=%s evictions=%s stream_stable=%s live_bytes_max=%s wheel_so_md5=%s."  # noqa: UP031
             % (
                 arm.get("T"),
                 arm.get("status"),
@@ -167,14 +170,13 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "ARM_WALLS T=%d steady_walls_ms=%s."
+            "ARM_WALLS T=%d steady_walls_ms=%s."  # noqa: UP031
             % (arm.get("T"), arm.get("steady_walls_ms"))
         )
     gate = result.get("t978_gate")
     if gate:
         lines.append(
-            "T978_REPRODUCTION: reference_ms=%.4f scatter_ms=%.2f measured_ms=%s delta_ms=%s pass=%s."
-            % (
+            "T978_REPRODUCTION: reference_ms={:.4f} scatter_ms={:.2f} measured_ms={} delta_ms={} pass={}.".format(
                 REFERENCE_MS,
                 SCATTER_MS,
                 gate.get("measured_ms"),
@@ -185,8 +187,7 @@ def write_outputs(out, result, prov, session):
     fit = result.get("fit")
     if fit:
         lines.append(
-            "FIT: status=%s; c0_ms=%.6f; c1_ms_per_token=%.9f; c2_ms_per_token_squared=%.12f; slope_se=%.9f; relative_se=%s; control_pass=%s; monotonic=%s; wall_at_978_ms=%.6f; linear_share_at_978=%s; quadratic_share_at_978=%s; uncertainty_method=%s."
-            % (
+            "FIT: status={}; c0_ms={:.6f}; c1_ms_per_token={:.9f}; c2_ms_per_token_squared={:.12f}; slope_se={:.9f}; relative_se={}; control_pass={}; monotonic={}; wall_at_978_ms={:.6f}; linear_share_at_978={}; quadratic_share_at_978={}; uncertainty_method={}.".format(
                 fit.get("status"),
                 fit["c0_ms"],
                 fit["c1_ms_per_token"],
@@ -202,11 +203,12 @@ def write_outputs(out, result, prov, session):
             )
         )
     lines.append(
-        "READ: status=%s; reads=%s; action=%s."
-        % (result.get("status"), result.get("reads"), result.get("action"))
+        "READ: status={}; reads={}; action={}.".format(
+            result.get("status"), result.get("reads"), result.get("action")
+        )
     )
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append(
         "No anchor percentage, PR, merge, or graded-gain claim is made by this terminal."
     )
@@ -223,15 +225,15 @@ def main():
     result = {"status": "INSTRUMENT_VOID", "arms": []}
     arms = []
     for t in TS:
-        path = out / ("T%d.json" % t)
+        path = out / ("T%d.json" % t)  # noqa: UP031
         if not path.exists():
-            result["error"] = "missing T%d result" % t
+            result["error"] = "missing T%d result" % t  # noqa: UP031
             write_outputs(out, result, prov, session)
             return
         try:
             data = json.loads(path.read_text())
         except (OSError, ValueError) as exc:
-            result["error"] = "T%d JSON error: %s" % (t, exc)
+            result["error"] = "T%d JSON error: %s" % (t, exc)  # noqa: UP031
             write_outputs(out, result, prov, session)
             return
         steady = data.get("steady", {})
@@ -309,7 +311,7 @@ def main():
     try:
         fit = quadratic_fit(arms)
     except (ValueError, ZeroDivisionError) as exc:
-        result["error"] = "fit error: %s" % exc
+        result["error"] = f"fit error: {exc}"
         write_outputs(out, result, prov, session)
         return
     reads = []

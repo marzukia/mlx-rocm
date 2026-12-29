@@ -39,9 +39,12 @@ comparison = {
     "stored_first8_decoded": stored_decoded,
     "reference_matches_candidate_first8": matches_candidate,
     "reference_matches_stored_first8": matches_stored,
-    "reference_decoded_prefix_matches_candidate": reference_decoded == candidate_decoded,
+    "reference_decoded_prefix_matches_candidate": reference_decoded
+    == candidate_decoded,
     "reference_decoded_prefix_matches_stored": reference_decoded == stored_decoded,
-    "read": "REFERENCE_MATCHES_OURS" if matches_candidate else "REFERENCE_MATCHES_STORED",
+    "read": "REFERENCE_MATCHES_OURS"
+    if matches_candidate
+    else "REFERENCE_MATCHES_STORED",
     "operator_anchor_act": "REQUIRED" if matches_candidate else "NOT_REQUIRED",
     "reference_generated_token_ids": reference_ids,
     "reference_generated_text": reference["generated_text"],

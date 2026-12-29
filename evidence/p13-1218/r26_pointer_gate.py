@@ -46,8 +46,9 @@ def planted_bad_case():
     bad_detected = not matches(snapshot, bad)
     passed = good_match and bad_detected
     print(
-        "R26-POINTER-GATE planted_bad_case=%s good_match=%s bad_detected=%s"
-        % ("PASS" if passed else "FAIL", good_match, bad_detected)
+        "R26-POINTER-GATE planted_bad_case={} good_match={} bad_detected={}".format(
+            "PASS" if passed else "FAIL", good_match, bad_detected
+        )
     )
     return 0 if passed else 1
 

@@ -1,12 +1,13 @@
 # Copyright © 2023 Apple Inc.
 
 from collections import defaultdict
+from collections.abc import Callable
 from itertools import zip_longest
-from typing import Any, Callable, Dict, List, Optional, Tuple, Union
+from typing import Any
 
 
 def tree_map(
-    fn: Callable, tree: Any, *rest: Any, is_leaf: Optional[Callable] = None
+    fn: Callable, tree: Any, *rest: Any, is_leaf: Callable | None = None
 ) -> Any:
     """Applies ``fn`` to the leaves of the Python tree ``tree`` and
     returns a new collection with the results.
@@ -63,8 +64,8 @@ def tree_map_with_path(
     fn: Callable,
     tree: Any,
     *rest: Any,
-    is_leaf: Optional[Callable] = None,
-    path: Optional[Any] = None,
+    is_leaf: Callable | None = None,
+    path: Any | None = None,
 ) -> Any:
     """Applies ``fn`` to the path and leaves of the Python tree ``tree`` and
     returns a new collection with the results.
@@ -119,9 +120,9 @@ def tree_map_with_path(
 def tree_flatten(
     tree: Any,
     prefix: str = "",
-    is_leaf: Optional[Callable] = None,
-    destination: Optional[Union[List[Tuple[str, Any]], Dict[str, Any]]] = None,
-) -> Union[List[Tuple[str, Any]], Dict[str, Any]]:
+    is_leaf: Callable | None = None,
+    destination: list[tuple[str, Any]] | dict[str, Any] | None = None,
+) -> list[tuple[str, Any]] | dict[str, Any]:
     """Flattens a Python tree to a list of key, value tuples.
 
     The keys are using the dot notation to define trees of arbitrary depth and
@@ -167,7 +168,7 @@ def tree_flatten(
     elif isinstance(destination, dict):
         _add_to_destination = destination.update
     else:
-        raise ValueError("Destination should be either a list or a dictionary or None")
+        raise TypeError("Destination should be either a list or a dictionary or None")
 
     # Leaf identified by is_leaf so add it and return
     if is_leaf is not None and is_leaf(tree):
@@ -192,7 +193,7 @@ def tree_flatten(
     return destination
 
 
-def tree_unflatten(tree: Union[List[Tuple[str, Any]], Dict[str, Any]]) -> Any:
+def tree_unflatten(tree: list[tuple[str, Any]] | dict[str, Any]) -> Any:
     """Recreate a Python tree from its flat representation.
 
     .. code-block:: python
@@ -337,9 +338,7 @@ def tree_merge(tree_a, tree_b, merge_fn=None):
     else:
         if merge_fn is None:
             raise ValueError(
-                (
-                    "Trees contain elements at the same locations but no merge "
-                    "function was provided"
-                )
+                "Trees contain elements at the same locations but no merge "
+                "function was provided"
             )
         return merge_fn(tree_a, tree_b)

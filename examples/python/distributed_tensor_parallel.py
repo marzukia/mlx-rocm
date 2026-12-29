@@ -17,7 +17,8 @@ what you reach for when the weights are too big for one machine.
 """
 
 import mlx.core as mx
-import mlx.nn as nn
+
+from mlx import nn
 
 dims = 256
 hidden = 1024

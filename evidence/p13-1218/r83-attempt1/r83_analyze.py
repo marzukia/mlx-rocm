@@ -125,7 +125,7 @@ def route_info(item):
         if line.startswith("R83-CALL-TIME "):
             try:
                 call_time = json.loads(line.split("R83-CALL-TIME ", 1)[1])
-            except Exception:
+            except Exception:  # noqa: BLE001
                 call_time = {"error": "unparseable"}
         if "[qmm-path]" in line:
             qmm_lines.append(line)
@@ -304,7 +304,7 @@ def full(root):
         json.dumps(result, indent=2, sort_keys=True) + "\n"
     )
     lines = [
-        f"# R83 off-arm/default-control terminal",
+        "# R83 off-arm/default-control terminal",
         "",
         f"STATUS: {status}.",
         f"SESSION: {result['session']}",
@@ -342,7 +342,7 @@ def main():
         raise SystemExit("usage: r83_analyze.py full ROOT")
     try:
         return full(Path(sys.argv[2]).resolve())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

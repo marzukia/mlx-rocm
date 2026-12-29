@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023-2026 Apple Inc.
 
 import math
@@ -576,9 +577,15 @@ class TestQuantized(mlx_tests.MLXTestCase):
             w = mx.random.normal(shape=(N, K) if transposed else (K, N), key=k2)
             w_q, scales, biases = mx.quantize(w, group_size, bits)
 
-            def fn(x):
+            def fn(x, w_q=w_q, scales=scales, biases=biases, transposed=transposed):
                 return mx.quantized_matmul(
-                    x, w_q, scales, biases, transposed, group_size, bits
+                    x,
+                    w_q,
+                    scales,
+                    biases,
+                    transposed,
+                    group_size,
+                    bits,
                 )
 
             _, vjp_out = mx.vjp(fn, primals=(x,), cotangents=(c,))
@@ -606,9 +613,15 @@ class TestQuantized(mlx_tests.MLXTestCase):
             w = mx.random.normal(shape=(N, K) if transposed else (K, N), key=k2)
             w_q, scales, biases = mx.quantize(w, group_size, bits)
 
-            def fn(x):
+            def fn(x, w_q=w_q, scales=scales, biases=biases, transposed=transposed):
                 return mx.quantized_matmul(
-                    x, w_q, scales, biases, transposed, group_size, bits
+                    x,
+                    w_q,
+                    scales,
+                    biases,
+                    transposed,
+                    group_size,
+                    bits,
                 )
 
             _, jvp_out = mx.jvp(fn, primals=(x,), tangents=(x_tan,))
@@ -955,7 +968,7 @@ class TestQuantized(mlx_tests.MLXTestCase):
                     self.assertEqual(y_q.shape, y_hat.shape)
                     self.assertLess((y_q - y_hat).abs().max(), 2e-3)
 
-    FP_TAIL_TOLS = {mx.float32: 1e-3, mx.float16: 5e-3, mx.bfloat16: 4e-2}
+    FP_TAIL_TOLS = {mx.float32: 1e-3, mx.float16: 5e-3, mx.bfloat16: 4e-2}  # noqa: RUF012
 
     def _fp_tail_dtypes(self):
         # The half types only run on the GPU
@@ -1032,9 +1045,13 @@ class TestQuantized(mlx_tests.MLXTestCase):
                         dtype
                     )
 
-                    def f(x):
+                    def f(x, w_q=w_q, scales=scales, transpose=transpose):
                         return mx.quantized_matmul(
-                            x, w_q, scales, transpose=transpose, mode="nvfp4"
+                            x,
+                            w_q,
+                            scales,
+                            transpose=transpose,
+                            mode="nvfp4",
                         )
 
                     (out,), (grad,) = mx.vjp(f, (x,), (cot,))
@@ -1771,7 +1788,7 @@ class TestQuantized(mlx_tests.MLXTestCase):
             return w_hat, qw, s, b
 
         def gather_sort(x, indices):
-            N, M = indices.shape
+            _N, M = indices.shape
             indices = indices.flatten()
             order = mx.argsort(indices)
             inv_order = mx.argsort(order)
@@ -1929,13 +1946,13 @@ class TestQuantized(mlx_tests.MLXTestCase):
         for sl in (slice(0, R), slice(R, 2 * R)):
             view = (qw[:, sl], s[:, sl], b[:, sl])
             copy = tuple(mx.contiguous(a) for a in view)
-            kwargs = dict(
-                rhs_indices=indices,
-                transpose=True,
-                group_size=64,
-                bits=4,
-                sorted_indices=True,
-            )
+            kwargs = {
+                "rhs_indices": indices,
+                "transpose": True,
+                "group_size": 64,
+                "bits": 4,
+                "sorted_indices": True,
+            }
             self.assertTrue(
                 mx.allclose(
                     mx.gather_qmm(x, *view, **kwargs),
@@ -1975,12 +1992,12 @@ class TestQuantized(mlx_tests.MLXTestCase):
                     else:
                         wq = mx.quantize(w, mode=mode)
 
-                    kwargs = dict(
-                        group_size=group_size,
-                        mode=mode,
-                        transpose=True,
-                        rhs_indices=indices,
-                    )
+                    kwargs = {
+                        "group_size": group_size,
+                        "mode": mode,
+                        "transpose": True,
+                        "rhs_indices": indices,
+                    }
                     y_sorted = mx.gather_qmm(x, *wq, sorted_indices=True, **kwargs)
                     y_unsorted = mx.gather_qmm(x, *wq, sorted_indices=False, **kwargs)
 
@@ -2072,7 +2089,7 @@ class TestQuantized(mlx_tests.MLXTestCase):
 
             # Should raise
             with self.assertRaises(ValueError):
-                ds = mx.grad(mm)(s, x, wq)
+                mx.grad(mm)(s, x, wq)
 
             rhs_indices = mx.array(0)
             with self.assertRaises(ValueError):
@@ -2086,7 +2103,7 @@ class TestQuantized(mlx_tests.MLXTestCase):
                         mode=mode,
                     ).sum()
 
-                ds = mx.grad(gmm)(s, x, wq)
+                mx.grad(gmm)(s, x, wq)
 
     @unittest.skipIf(
         not mx.is_available(mx.gpu), "Global scale is only supported on the GPU"
@@ -2147,12 +2164,12 @@ class TestQuantized(mlx_tests.MLXTestCase):
 
                 wg = w_hat[indices]
                 expected = x @ (wg.swapaxes(-1, -2) if transpose else wg)
-                kwargs = dict(
-                    rhs_indices=indices,
-                    transpose=transpose,
-                    mode="nvfp4",
-                    sorted_indices=sort,
-                )
+                kwargs = {
+                    "rhs_indices": indices,
+                    "transpose": transpose,
+                    "mode": "nvfp4",
+                    "sorted_indices": sort,
+                }
 
                 out = mx.gather_qmm(x, wq, s, global_scale=gs, **kwargs)
                 tol = 1e-5 if dtype == mx.float32 else 3e-2
@@ -2167,12 +2184,16 @@ class TestQuantized(mlx_tests.MLXTestCase):
         # M=1 vector path; each output must pick its own expert's scale. The
         # long K is the decode shape that long-K vector kernels take.
         E = 6
-        for K in (K, 2048):
-            with self.subTest(K=K):
-                w = (mx.random.normal((E, N, K)) / K**0.5).astype(mx.bfloat16)
+        for k_shape in (K, 2048):
+            with self.subTest(K=k_shape):
+                w = (mx.random.normal((E, N, k_shape)) / k_shape**0.5).astype(
+                    mx.bfloat16
+                )
                 wq, s, gs, w_hat = quantize_experts(w)
                 indices = mx.array([3, 0, 5, 3, 1, 0], mx.uint32)
-                x = (mx.random.normal((2, 1, K)) / K**0.5).astype(mx.bfloat16)
+                x = (mx.random.normal((2, 1, k_shape)) / k_shape**0.5).astype(
+                    mx.bfloat16
+                )
                 lhs = mx.array([0, 1, 0, 1, 0, 1], mx.uint32)
                 expected = x[lhs] @ w_hat[indices].swapaxes(-1, -2)
                 out = mx.gather_qmm(

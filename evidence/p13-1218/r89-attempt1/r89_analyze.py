@@ -54,7 +54,7 @@ def call_time(item):
         if line.startswith("R89-CALL-TIME "):
             try:
                 return json.loads(line.split("R89-CALL-TIME ", 1)[1])
-            except Exception:
+            except Exception:  # noqa: BLE001
                 return {"error": "unparseable"}
     return None
 
@@ -401,7 +401,7 @@ def main():
         raise SystemExit("usage: r89_analyze.py full ROOT")
     try:
         return full(Path(sys.argv[2]).resolve())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

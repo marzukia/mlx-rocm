@@ -39,9 +39,22 @@ def main():
     run_rc = int(sys.argv[2])
     session_path = out / "session.log"
     session = session_path.read_text(errors="replace") if session_path.exists() else ""
-    host_line = next((line for line in session.splitlines() if line.startswith("R268-HOST ")), "R268-HOST missing")
-    device_line = next((line for line in session.splitlines() if line.startswith("R268-DEVICE ")), "R268-DEVICE missing")
-    checksum_line = next((line for line in session.splitlines() if line.startswith("R268-DEVICE-CHECKSUM ")), "R268-DEVICE-CHECKSUM missing")
+    host_line = next(
+        (line for line in session.splitlines() if line.startswith("R268-HOST ")),
+        "R268-HOST missing",
+    )
+    device_line = next(
+        (line for line in session.splitlines() if line.startswith("R268-DEVICE ")),
+        "R268-DEVICE missing",
+    )
+    checksum_line = next(
+        (
+            line
+            for line in session.splitlines()
+            if line.startswith("R268-DEVICE-CHECKSUM ")
+        ),
+        "R268-DEVICE-CHECKSUM missing",
+    )
     match = re.search(r"R268-DONE .*active_card_elapsed_s=(\d+)", session)
     elapsed = match.group(1) if match else "missing"
     rows = {}
@@ -50,7 +63,9 @@ def main():
         data = json.loads(path.read_text()) if path.exists() else {}
         steady = data.get("steady", {}) or {}
         reps = data.get("reps", []) or []
-        rc_match = re.search(r"R268-PROCESS-DONE pid=" + re.escape(pid) + r" .*rc=(\d+)", session)
+        rc_match = re.search(
+            r"R268-PROCESS-DONE pid=" + re.escape(pid) + r" .*rc=(\d+)", session
+        )
         digests = sorted({r.get("stream_sha") for r in reps if r.get("stream_sha")})
         rows[pid] = {
             "pid": pid,
@@ -76,7 +91,9 @@ def main():
         host_line,
         device_line,
         checksum_line,
-        "CONFIGURATION brief_md5=" + md5(REPO / "evidence/p13-1218/briefs/r268-shipping-board.md") + "; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; release=0; cold_excluded=1.",
+        "CONFIGURATION brief_md5="
+        + md5(REPO / "evidence/p13-1218/briefs/r268-shipping-board.md")
+        + "; wheel_so_md5=2c9dfd4e5611b5defd39e3d745d4c95d; release=0; cold_excluded=1.",
         f"SESSION active_card_elapsed_s={elapsed} run_rc={run_rc}.",
         "HARNESS=R267 wrapper; WINDOW=ten repetitions with cold excluded; percentages=not_computed.",
         "",
@@ -84,14 +101,38 @@ def main():
     for pid, face, gen in SPECS:
         row = rows[pid]
         lines.append(
-            "PROCESS pid=%s face=%s wheel_so_md5=%s generate_py_md5=%s cache_py_md5=%s release=%s gen_tokens=%s prompt_tokens=%s median_ms=%s spread_ms=%s evictions=%s cache_peak=not_measured generation_digest=%s valid=%s counter_layout_valid=%s rc=%s."
-            % (pid, face, row["wheel"], row["generate"], row["cache"], row["release"], gen, row["prompt_tokens"], fmt(row["median"]), fmt(row["spread"]), json.dumps(row["evictions"], separators=(",", ":")), row["generation_digest"], str(row["valid"]).lower(), str(row["counter_layout_valid"]).lower(), row["rc"])
+            "PROCESS pid={} face={} wheel_so_md5={} generate_py_md5={} cache_py_md5={} release={} gen_tokens={} prompt_tokens={} median_ms={} spread_ms={} evictions={} cache_peak=not_measured generation_digest={} valid={} counter_layout_valid={} rc={}.".format(
+                pid,
+                face,
+                row["wheel"],
+                row["generate"],
+                row["cache"],
+                row["release"],
+                gen,
+                row["prompt_tokens"],
+                fmt(row["median"]),
+                fmt(row["spread"]),
+                json.dumps(row["evictions"], separators=(",", ":")),
+                row["generation_digest"],
+                str(row["valid"]).lower(),
+                str(row["counter_layout_valid"]).lower(),
+                row["rc"],
+            )
         )
     all_present = all((out / f"{pid}.json").exists() for pid, _face, _gen in SPECS)
     effective_rc = run_rc or (0 if all_present else 2)
-    lines.append(f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed.")
+    lines.append(
+        f"TERMINAL run_rc={effective_rc}; milliseconds_primary=true; percentages=not_computed."
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    (out / "analysis.json").write_text(json.dumps({"active_card_elapsed_s": elapsed, "run_rc": run_rc, "processes": rows}, indent=2, default=str) + "\n")
+    (out / "analysis.json").write_text(
+        json.dumps(
+            {"active_card_elapsed_s": elapsed, "run_rc": run_rc, "processes": rows},
+            indent=2,
+            default=str,
+        )
+        + "\n"
+    )
     print(f"R268-FINALIZE run_rc={effective_rc}")
     return effective_rc
 

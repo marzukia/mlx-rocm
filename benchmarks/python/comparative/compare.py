@@ -1,6 +1,6 @@
+#!/usr/bin/env python
 # Copyright © 2023 Apple Inc.
 
-#!/usr/bin/env python
 
 import argparse
 import re
@@ -14,7 +14,7 @@ BENCH_TORCH = Path(__file__).parent / "bench_torch.py"
 
 def run_or_raise(*args, **kwargs):
     try:
-        result = run(*args, capture_output=True, **kwargs)
+        result = run(*args, capture_output=True, **kwargs, check=False)
         return float(result.stdout)
     except ValueError:
         raise ValueError(

@@ -15,8 +15,16 @@ from collections import defaultdict
 from pathlib import Path
 
 NAMES = [
-    "Q+K stage", "S GEMM", "S store + flush", "softmax", "rescale",
-    "P convert", "V stage", "O GEMM", "block sync", "finalize",
+    "Q+K stage",
+    "S GEMM",
+    "S store + flush",
+    "softmax",
+    "rescale",
+    "P convert",
+    "V stage",
+    "O GEMM",
+    "block sync",
+    "finalize",
 ]
 FBANK = [0.05, 21.26, 2.82, 20.05, 10.77, 9.55, 30.52, 0.42, 0.00, 4.56]
 ROWS_PER_LAUNCH = 128
@@ -26,8 +34,11 @@ EXPECTED_LOGSUMEXP = 2
 NUMBER = re.compile(r"[-+]?(?:\d+\.\d+|\d+)(?:[eE][-+]?\d+)?")
 SHAPE = re.compile(r"FAPHASE D=(\d+) qL=(\d+) kL=(\d+):\s*(.*)$")
 DIAGNOSTIC_MARKERS = (
-    "[gemm-decide]", "[gemm-pipe]", "[wmma-layout]",
-    "[rescale-batch]", "[pin-debug]",
+    "[gemm-decide]",
+    "[gemm-pipe]",
+    "[wmma-layout]",
+    "[rescale-batch]",
+    "[pin-debug]",
 )
 
 
@@ -56,14 +67,16 @@ def read_records(lines):
         match = SHAPE.search(line)
         shape = tuple(int(value) for value in match.group(1, 2, 3)) if match else None
         values = parse_values(match.group(4)) if match else None
-        records.append({
-            "line": line_number,
-            "rep": current_rep,
-            "shape": shape,
-            "explicit_shape": shape,
-            "values": values,
-            "shape_inferred": False,
-        })
+        records.append(
+            {
+                "line": line_number,
+                "rep": current_rep,
+                "shape": shape,
+                "explicit_shape": shape,
+                "values": values,
+                "shape_inferred": False,
+            }
+        )
 
     # Cloudy's correction: never infer a shape on a parse failure.  The
     # unclassified rows remain visible in the census and abort the gate.
@@ -73,11 +86,13 @@ def read_records(lines):
 def shape_name(shape):
     if shape is None:
         return "UNCLASSIFIED"
-    return "D=%d/qL=%d/kL=%d" % shape
+    return "D=%d/qL=%d/kL=%d" % shape  # noqa: UP031
 
 
 def shape_census(records, use_inferred=True):
-    census = defaultdict(lambda: {"faphase_rows": 0, "parseable_rows": 0, "shape_inferred_rows": 0})
+    census = defaultdict(
+        lambda: {"faphase_rows": 0, "parseable_rows": 0, "shape_inferred_rows": 0}
+    )
     for record in records:
         shape = record["shape"] if use_inferred else record["explicit_shape"]
         key = shape_name(shape)
@@ -113,25 +128,35 @@ def median_shares(rows):
 
 def summarize_shape(rows, record):
     rows = sorted(rows, key=lambda row: row["line"])
-    final_records = [rows[index + ROWS_PER_LAUNCH - 1]
-                     for index in range(0, len(rows) - ROWS_PER_LAUNCH + 1, ROWS_PER_LAUNCH)]
+    final_records = [
+        rows[index + ROWS_PER_LAUNCH - 1]
+        for index in range(0, len(rows) - ROWS_PER_LAUNCH + 1, ROWS_PER_LAUNCH)
+    ]
     final_values = [row["values"] for row in final_records if row["values"] is not None]
     share_rows = [shares(values) for values in final_values]
     share_rows = [row for row in share_rows if row is not None]
     basis = "last physical row of each complete 128-row launch group"
     if not share_rows:
-        share_rows = [shares(row["values"]) for row in rows if row["values"] is not None]
+        share_rows = [
+            shares(row["values"]) for row in rows if row["values"] is not None
+        ]
         share_rows = [row for row in share_rows if row is not None]
         basis = "all parseable rows; no complete final row was parseable"
     parse_failures = sum(row["values"] is None for row in rows)
-    nonzero = [row["line"] for row in rows if row["values"] is not None and row["values"][8] != 0.0]
+    nonzero = [
+        row["line"]
+        for row in rows
+        if row["values"] is not None and row["values"][8] != 0.0
+    ]
     median = median_shares(share_rows)
     accounted = sum(median.values()) if median else 0.0
     launch_total_shares = []
     for index in range(0, len(rows) - ROWS_PER_LAUNCH + 1, ROWS_PER_LAUNCH):
-        group = rows[index:index + ROWS_PER_LAUNCH]
-        totals = [sum(row["values"][column] for row in group if row["values"] is not None)
-                  for column in range(len(NAMES))]
+        group = rows[index : index + ROWS_PER_LAUNCH]
+        totals = [
+            sum(row["values"][column] for row in group if row["values"] is not None)
+            for column in range(len(NAMES))
+        ]
         launch_share = shares(totals)
         if launch_share is not None:
             launch_total_shares.append(launch_share)
@@ -177,7 +202,9 @@ def summarize_shape(rows, record):
         "nonzero_parseable_rows": nonzero,
         "wall_ms": record.get("wall_ms"),
         "gate": record.get("gate"),
-        "final_launch_rows": [row["values"] for row in final_records if row["values"] is not None],
+        "final_launch_rows": [
+            row["values"] for row in final_records if row["values"] is not None
+        ],
     }
 
 
@@ -187,10 +214,17 @@ def main():
     root = Path(sys.argv[1])
     lines = (root / "logs/arm.log").read_text(errors="replace").splitlines()
     records = read_records(lines)
-    parseable = [row for row in records if row["values"] is not None and row["shape"] is not None]
+    parseable = [
+        row for row in records if row["values"] is not None and row["shape"] is not None
+    ]
     nonzero = [row["line"] for row in parseable if row["values"][8] != 0.0]
     parse_abort = any(row["values"] is None or row["shape"] is None for row in records)
-    canary_pass = bool(records) and not parse_abort and len(parseable) == len(records) and not nonzero
+    canary_pass = (
+        bool(records)
+        and not parse_abort
+        and len(parseable) == len(records)
+        and not nonzero
+    )
 
     result_records = {}
     for rep in range(3):
@@ -205,17 +239,25 @@ def main():
         for row in rep_rows:
             if row["shape"] is not None:
                 by_shape[row["shape"]].append(row)
-        shape_summaries = [summarize_shape(rows, record)
-                           for _, rows in sorted(by_shape.items(), key=lambda item: shape_name(item[0]))]
-        per_rep.append({
-            "rep": rep,
-            "record_present": True,
-            "unclassified_rows": sum(row["shape"] is None for row in rep_rows),
-            "wall_ms": record.get("wall_ms"),
-            "gate": record.get("gate"),
-            "r23_residual_launch_count": record.get("r23", {}).get("launch_count", 0),
-            "shape_classes": shape_summaries,
-        })
+        shape_summaries = [
+            summarize_shape(rows, record)
+            for _, rows in sorted(
+                by_shape.items(), key=lambda item: shape_name(item[0])
+            )
+        ]
+        per_rep.append(
+            {
+                "rep": rep,
+                "record_present": True,
+                "unclassified_rows": sum(row["shape"] is None for row in rep_rows),
+                "wall_ms": record.get("wall_ms"),
+                "gate": record.get("gate"),
+                "r23_residual_launch_count": record.get("r23", {}).get(
+                    "launch_count", 0
+                ),
+                "shape_classes": shape_summaries,
+            }
+        )
 
     complete_arm = len(result_records) == 3
     arm_gate_pass = bool(result_records) and all(
@@ -228,14 +270,22 @@ def main():
             structure_pass = False
             continue
         for shape in rep_summary["shape_classes"]:
-            if shape["fused_launch_count"] != EXPECTED_FUSED or not shape["gate"].get("pass"):
+            if shape["fused_launch_count"] != EXPECTED_FUSED or not shape["gate"].get(
+                "pass"
+            ):
                 structure_pass = False
 
-    gate_status = "R35_GATE_PASS" if complete_arm and arm_gate_pass and structure_pass else "R35_GATE_FAIL"
+    gate_status = (
+        "R35_GATE_PASS"
+        if complete_arm and arm_gate_pass and structure_pass
+        else "R35_GATE_FAIL"
+    )
     summary = {
         "status": "R35_PARSE_ABORT" if parse_abort else "INSTRUMENT_INFLATED_STATE",
         "parse_abort": parse_abort,
-        "parse_defect": "TRUNCATED_OR_INTERLEAVED_FAPHASE_LINES" if parse_abort else "NONE",
+        "parse_defect": "TRUNCATED_OR_INTERLEAVED_FAPHASE_LINES"
+        if parse_abort
+        else "NONE",
         "gate_status": gate_status,
         "phase_mix_status": "RANKING_ONLY_NOT_PRICE",
         "n": len(result_records),
@@ -257,7 +307,9 @@ def main():
             "absolute_column": 136,
             "all_rows_zero": canary_pass,
             "parseable_rows_all_zero": not nonzero,
-            "verification": "PARSE_ABORT" if parse_abort else ("COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED"),
+            "verification": "PARSE_ABORT"
+            if parse_abort
+            else ("COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED"),
             "faphase_rows_checked": len(records),
             "parse_failures": len(records) - len(parseable),
             "parseable_rows": len(parseable),
@@ -271,8 +323,12 @@ def main():
     }
     results = root / "results"
     results.mkdir(parents=True, exist_ok=True)
-    (results / "phase-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
-    (results / "pass-metadata.json").write_text(json.dumps(per_rep, indent=2, sort_keys=True) + "\n")
+    (results / "phase-summary.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n"
+    )
+    (results / "pass-metadata.json").write_text(
+        json.dumps(per_rep, indent=2, sort_keys=True) + "\n"
+    )
 
     arm_env = root / "results/arm.env"
     if arm_env.exists():
@@ -280,27 +336,50 @@ def main():
     driver = root / "logs/driver.log"
     if driver.exists():
         driver_lines = driver.read_text(errors="replace").splitlines()
-        resolved = next((line for line in driver_lines if line.startswith("R35-RESOLVED COMMAND ")), "")
+        resolved = next(
+            (line for line in driver_lines if line.startswith("R35-RESOLVED COMMAND ")),
+            "",
+        )
         summary["resolved_command"] = resolved
         summary["rocprofv3_absent"] = "rocprofv3" not in resolved
-        (results / "phase-summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+        (results / "phase-summary.json").write_text(
+            json.dumps(summary, indent=2, sort_keys=True) + "\n"
+        )
 
-    print("R35-STATUS", json.dumps({
-        "status": summary["status"], "gate_status": gate_status,
-        "n": summary["n"], "phase_mix_status": summary["phase_mix_status"],
-    }, sort_keys=True))
+    print(
+        "R35-STATUS",
+        json.dumps(
+            {
+                "status": summary["status"],
+                "gate_status": gate_status,
+                "n": summary["n"],
+                "phase_mix_status": summary["phase_mix_status"],
+            },
+            sort_keys=True,
+        ),
+    )
     if parse_abort:
-        print("R35-PARSE-ABORT", json.dumps({
-            "status": summary["status"], "parse_defect": summary["parse_defect"],
-            "parse_failures": summary["canary"]["parse_failures"],
-            "shape_inferred_rows": 0,
-        }, sort_keys=True))
+        print(
+            "R35-PARSE-ABORT",
+            json.dumps(
+                {
+                    "status": summary["status"],
+                    "parse_defect": summary["parse_defect"],
+                    "parse_failures": summary["canary"]["parse_failures"],
+                    "shape_inferred_rows": 0,
+                },
+                sort_keys=True,
+            ),
+        )
     print("R35-CANARY", json.dumps(summary["canary"], sort_keys=True))
     print("R35-SHAPE-CENSUS", json.dumps(summary["shape_census"], sort_keys=True))
     for rep in per_rep:
         for shape in rep["shape_classes"]:
-            printable = {key: value for key, value in shape.items()
-                         if key not in {"final_launch_rows", "summing_table"}}
+            printable = {
+                key: value
+                for key, value in shape.items()
+                if key not in {"final_launch_rows", "summing_table"}
+            }
             printable["rep"] = rep["rep"]
             print("R35-SHAPE-SHARES", json.dumps(printable, sort_keys=True))
             if shape.get("summing_table"):
@@ -308,11 +387,19 @@ def main():
                 summing["rep"] = rep["rep"]
                 summing["shape"] = shape["shape"]
                 print("R35-SUMMING-TABLE", json.dumps(summing, sort_keys=True))
-    print("R35-GATE", json.dumps({
-        "status": gate_status, "complete_arm": complete_arm,
-        "arm_gate_pass": arm_gate_pass, "structure_pass": structure_pass,
-        "records_present": sorted(result_records),
-    }, sort_keys=True))
+    print(
+        "R35-GATE",
+        json.dumps(
+            {
+                "status": gate_status,
+                "complete_arm": complete_arm,
+                "arm_gate_pass": arm_gate_pass,
+                "structure_pass": structure_pass,
+                "records_present": sorted(result_records),
+            },
+            sort_keys=True,
+        ),
+    )
     return 0 if gate_status == "R35_GATE_PASS" and structure_pass else 2
 
 

@@ -5,10 +5,11 @@ import tempfile
 import unittest
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_tests
 import numpy as np
 from mlx.utils import tree_flatten, tree_map, tree_reduce
+
+from mlx import nn
 
 try:
     import torch
@@ -263,7 +264,7 @@ class TestBase(mlx_tests.MLXTestCase):
         m = nn.Sequential(
             nn.Embedding(5, 256), nn.ReLU(), nn.Linear(256, 256, bias=False)
         )
-        with self.assertRaises(ValueError) as context:
+        with self.assertRaises(ValueError):
             nn.quantize(m, group_size=32, mode="mxfp8", quantize_input=True)
 
     def test_quantize_freeze(self):
@@ -1104,9 +1105,8 @@ class TestLayers(mlx_tests.MLXTestCase):
 
         # Odd and non-positive dimensions are invalid
         for dims in [0, 1, 3]:
-            with self.subTest(dims=dims):
-                with self.assertRaises(ValueError):
-                    nn.SinusoidalPositionalEncoding(dims)
+            with self.subTest(dims=dims), self.assertRaises(ValueError):
+                nn.SinusoidalPositionalEncoding(dims)
 
         # An explicit scale=0.0 must be respected rather than falling back
         # to the default, since 0.0 is falsy but a valid scale value.
@@ -1473,7 +1473,7 @@ class TestLayers(mlx_tests.MLXTestCase):
         # Test a more complex batch
         b, h, w, c = 2, 3, 3, 2
         scale_factor = 2
-        x = mx.arange((b * h * w * c)).reshape((b, c, h, w)).transpose((0, 2, 3, 1))
+        x = mx.arange(b * h * w * c).reshape((b, c, h, w)).transpose((0, 2, 3, 1))
 
         upsample_nearest = nn.Upsample(
             scale_factor=scale_factor, mode="nearest", align_corners=True

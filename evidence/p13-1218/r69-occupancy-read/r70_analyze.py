@@ -55,7 +55,7 @@ def load_arms(root):
     for path in sorted(root.glob("*process*-raw/*.json")):
         try:
             payload = json.loads(path.read_text())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             arms["UNPARSED"].append({"path": str(path), "error": str(exc)})
             continue
         face = payload.get("face", "UNKNOWN")

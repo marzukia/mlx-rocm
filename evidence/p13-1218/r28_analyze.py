@@ -55,10 +55,10 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 28 terminal",
         "",
-        "Provenance: probe_md5=%s; analyze_md5=%s; wheel_so_md5=%s."
-        % (prov.get("probe_md5"), prov.get("analyze_md5"), prov.get("wheel_so_md5")),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (
+        "Provenance: probe_md5={}; analyze_md5={}; wheel_so_md5={}.".format(
+            prov.get("probe_md5"), prov.get("analyze_md5"), prov.get("wheel_so_md5")
+        ),
+        "Machine time: start={}; done={}; seconds={}.".format(
             result["machine_time"]["start"],
             result["machine_time"]["done"],
             result["machine_time"]["seconds"],
@@ -67,12 +67,11 @@ def write_outputs(out, result, prov, session):
     for arm in ("A", "B", "C"):
         row = result.get("arms", {}).get(arm, {})
         if not row:
-            lines.append("ARM %s status=MISSING." % arm)
+            lines.append(f"ARM {arm} status=MISSING.")
             continue
         steady = row.get("steady", {})
         lines.append(
-            "ARM %s status=%s steady_n=%s median_ms=%s spread_ms=%s evictions=%s pin_env=%s."
-            % (
+            "ARM {} status={} steady_n={} median_ms={} spread_ms={} evictions={} pin_env={}.".format(
                 arm,
                 row.get("status", "VOID"),
                 steady.get("n"),
@@ -84,8 +83,7 @@ def write_outputs(out, result, prov, session):
         )
         output = row.get("output_gate", {})
         lines.append(
-            "OUTPUT %s generated_token_ids=%s count=%s stream_sha=%s logits_sha256=%s last_logits_shape=%s."
-            % (
+            "OUTPUT {} generated_token_ids={} count={} stream_sha={} logits_sha256={} last_logits_shape={}.".format(
                 arm,
                 output.get("generated_token_ids"),
                 output.get("count"),
@@ -97,8 +95,7 @@ def write_outputs(out, result, prov, session):
     if "control" in result:
         control = result["control"]
         lines.append(
-            "CONTROL A_C median_abs_delta_ms=%s streams_identical=%s logits_checksum_match=%s."
-            % (
+            "CONTROL A_C median_abs_delta_ms={} streams_identical={} logits_checksum_match={}.".format(
                 control.get("median_abs_delta_ms"),
                 control.get("streams_identical"),
                 control.get("logits_checksum_match"),
@@ -107,8 +104,7 @@ def write_outputs(out, result, prov, session):
     if "comparison" in result:
         comparison = result["comparison"]
         lines.append(
-            "COMPARE B_A median_delta_ms=%s B_faster_ms=%s streams_identical=%s logits_checksum_match=%s."
-            % (
+            "COMPARE B_A median_delta_ms={} B_faster_ms={} streams_identical={} logits_checksum_match={}.".format(
                 comparison.get("median_delta_ms"),
                 comparison.get("b_faster_ms"),
                 comparison.get("streams_identical"),
@@ -116,17 +112,16 @@ def write_outputs(out, result, prov, session):
             )
         )
     lines.append(
-        "READ: status=%s; read=%s; action=%s."
-        % (
+        "READ: status={}; read={}; action={}.".format(
             result.get("status", "UNKNOWN"),
             result.get("read", "NONE"),
             result.get("action", "none"),
         )
     )
     if result.get("configuration_caveat"):
-        lines.append("CONFIGURATION CAVEAT: %s." % result["configuration_caveat"])
+        lines.append("CONFIGURATION CAVEAT: {}.".format(result["configuration_caveat"]))
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append(
         "PRECONDITION: see r28-precondition.md; per-shape fallback numerics are not guaranteed bit-identical."
     )
@@ -155,14 +150,14 @@ def main():
     arms = {}
     invalid = []
     for arm in ("A", "B", "C"):
-        path = out / ("arm_%s.json" % arm)
+        path = out / (f"arm_{arm}.json")
         if not path.exists():
-            invalid.append("arm %s missing" % arm)
+            invalid.append(f"arm {arm} missing")
             continue
         try:
             data = json.loads(path.read_text())
-        except (OSError, ValueError) as exc:
-            invalid.append("arm %s parse error" % arm)
+        except (OSError, ValueError):
+            invalid.append(f"arm {arm} parse error")
             continue
         steady = data.get("steady", {})
         output = data.get("output_gate", {})
@@ -186,7 +181,7 @@ def main():
             "stream_signature": stream_signature(data),
         }
         if failed:
-            invalid.extend("arm %s %s" % (arm, name) for name in failed)
+            invalid.extend(f"arm {arm} {name}" for name in failed)
     if invalid:
         write_outputs(
             out,

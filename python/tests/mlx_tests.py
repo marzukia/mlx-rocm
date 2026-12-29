@@ -5,7 +5,8 @@ import os
 import platform
 import sys
 import unittest
-from typing import Any, Callable, List, Tuple, Union
+from collections.abc import Callable
+from typing import Any
 
 import mlx.core as mx
 import numpy as np
@@ -47,7 +48,7 @@ class MLXTestRunner(unittest.TestProgram):
         else:
             device = mx.default_device()
 
-        skip_tests, _ = _get_backend_skip_tests(device)
+        skip_tests, _ = _get_backend_skip_tests(device)  # noqa: F821
 
         if not skip_tests:
             return
@@ -88,7 +89,7 @@ class MLXTestCase(unittest.TestCase):
         else:
             device = self.default
 
-        skip_tests, backend = _get_backend_skip_tests(device)
+        skip_tests, backend = _get_backend_skip_tests(device)  # noqa: F821
         test_id = f"{self.__class__.__name__}.{self._testMethodName}"
         if test_id in skip_tests:
             self.skipTest(f"Skipped on {backend} backend")
@@ -102,7 +103,7 @@ class MLXTestCase(unittest.TestCase):
     # Note if a tuple is passed into args, it will be considered a shape request and convert to a mx.random.normal with the shape matching the tuple
     def assertCmpNumpy(
         self,
-        args: List[Union[Tuple[int], Any]],
+        args: list[tuple[int] | Any],
         mx_fn: Callable[..., mx.array],
         np_fn: Callable[..., np.array],
         atol=1e-2,
@@ -112,7 +113,7 @@ class MLXTestCase(unittest.TestCase):
     ):
         assert dtype != mx.bfloat16, "numpy does not support bfloat16"
         args = [
-            mx.random.normal(s, dtype=dtype) if isinstance(s, Tuple) else s
+            mx.random.normal(s, dtype=dtype) if isinstance(s, tuple) else s
             for s in args
         ]
         mx_res = mx_fn(*args, **kwargs)

@@ -34,7 +34,7 @@ for run in range(2):
     stream = R.identity_run(model, tok, id128_prompt, 512)
     d = first_div(pint, stream)
     print(
-        "REPRO-A run%d: stream_n=%d pin_n=%d first_div=%d pin7=%s got7=%s"
+        "REPRO-A run%d: stream_n=%d pin_n=%d first_div=%d pin7=%s got7=%s"  # noqa: UP031
         % (
             run,
             len(stream),
@@ -48,27 +48,28 @@ for run in range(2):
     try:
         p7 = tok.decode(pint[6:10])
         s7 = tok.decode(stream[6:10])
-        print("REPRO-A pin 6-10: %r" % p7, flush=True)
-        print("REPRO-A got 6-10: %r" % s7, flush=True)
+        print(f"REPRO-A pin 6-10: {p7!r}", flush=True)
+        print(f"REPRO-A got 6-10: {s7!r}", flush=True)
         p12 = tok.decode(pint[:14])
         s12 = tok.decode(stream[:14])
-        print("REPRO-A pin 0-14: %r" % p12, flush=True)
-        print("REPRO-A got 0-14: %r" % s12, flush=True)
-    except Exception as e:
-        print("REPRO-A decode-err: %s" % e, flush=True)
+        print(f"REPRO-A pin 0-14: {p12!r}", flush=True)
+        print(f"REPRO-A got 0-14: {s12!r}", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"REPRO-A decode-err: {e}", flush=True)
     san, notes = R.token_stream_sanity(stream, 512)
-    print("REPRO-A run%d sanity: %s notes=%s" % (run, san, notes), flush=True)
+    print("REPRO-A run%d sanity: %s notes=%s" % (run, san, notes), flush=True)  # noqa: UP031
 
 stream_f = R.identity_run(model, tok, full_ids, 512)
 d_f = first_div(pinf["tokens"], stream_f)
 print(
-    "REPRO-A idfull control: stream_n=%d pin_n=%d first_div=%d bitmatch=%s"
+    "REPRO-A idfull control: stream_n=%d pin_n=%d first_div=%d bitmatch=%s"  # noqa: UP031
     % (len(stream_f), len(pinf["tokens"]), d_f, pinf["tokens"] == stream_f),
     flush=True,
 )
 print(
-    "REPRO-A pin provenance: %s"
-    % json.dumps({k: v for k, v in pin.items() if k != "tokens"}),
+    "REPRO-A pin provenance: {}".format(
+        json.dumps({k: v for k, v in pin.items() if k != "tokens"})
+    ),
     flush=True,
 )
 print("REPRO-A-DONE", flush=True)

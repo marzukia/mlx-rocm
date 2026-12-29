@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the R157 read-only resource and occupancy page."""
+
 import csv
 import json
 import re
@@ -27,12 +28,21 @@ def load_json(path):
 
 def trace_rows(path):
     with Path(path).open(errors="replace", newline="") as handle:
-        return [row for row in csv.DictReader(handle) if row.get("Kind") == "KERNEL_DISPATCH"]
+        return [
+            row
+            for row in csv.DictReader(handle)
+            if row.get("Kind") == "KERNEL_DISPATCH"
+        ]
 
 
 def selected(rows, record, needle):
     return sorted(
-        [row for row in rows if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"] and needle in row.get("Kernel_Name", "")],
+        [
+            row
+            for row in rows
+            if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]
+            and needle in row.get("Kernel_Name", "")
+        ],
         key=lambda row: int(row["Start_Timestamp"]),
     )
 
@@ -55,7 +65,13 @@ def occupancy_inputs():
     blocks = [int(value) for value in re.findall(r"blocks_per_CU=(\d+)", text)]
     if len(dynamic) != 2 or len(blocks) != 2:
         raise RuntimeError("expected two R156 occupancy records")
-    return {face: {"requested_dynamic_lds_bytes": dynamic[index], "direct_blocks_per_cu": blocks[index]} for index, face in enumerate(FACES)}
+    return {
+        face: {
+            "requested_dynamic_lds_bytes": dynamic[index],
+            "direct_blocks_per_cu": blocks[index],
+        }
+        for index, face in enumerate(FACES)
+    }
 
 
 def kernel_record(face, kind, rows, record, resources, occupancy):
@@ -80,11 +96,15 @@ def kernel_record(face, kind, rows, record, resources, occupancy):
     registers_per_workgroup = resource["vgpr_count"] * workgroup_size
     lds_blocks = LDS_CAPACITY // total_lds if total_lds else None
     register_blocks = REGISTER_CAPACITY // registers_per_workgroup
-    trace_register_blocks = REGISTER_CAPACITY // (int(row["VGPR_Count"]) * workgroup_size)
+    trace_register_blocks = REGISTER_CAPACITY // (
+        int(row["VGPR_Count"]) * workgroup_size
+    )
     predicted_blocks = min(lds_blocks, register_blocks)
     direct_blocks = occupancy["direct_blocks_per_cu"] if kind == "wmma" else None
     if direct_blocks is not None and direct_blocks != predicted_blocks:
-        raise RuntimeError(f"occupancy model mismatch for {face} {kind}: {direct_blocks} != {predicted_blocks}")
+        raise RuntimeError(
+            f"occupancy model mismatch for {face} {kind}: {direct_blocks} != {predicted_blocks}"
+        )
     return {
         "kernel": needle,
         "mangled_name": resource["mangled_name"],
@@ -124,7 +144,9 @@ def kernel_record(face, kind, rows, record, resources, occupancy):
             "direct_blocks_per_cu": direct_blocks,
             "resident_waves_per_reported_cu": predicted_blocks * waves_per_block,
             "grid_blocks_per_reported_cu": actual_blocks / REPORTED_CUS,
-            "grid_waves_per_reported_cu": actual_blocks * waves_per_block / REPORTED_CUS,
+            "grid_waves_per_reported_cu": actual_blocks
+            * waves_per_block
+            / REPORTED_CUS,
         },
     }
 
@@ -160,14 +182,24 @@ def main():
         record = next(record for record in raw["reps"] if record.get("rep") == 1)
         face_result = {"layers": info["layers"], "kernels": {}}
         for kind in ("wmma", "vector"):
-            needle = "kernel_sdpa_flash_wmma" if kind == "wmma" else "kernel_sdpav_1pass"
+            needle = (
+                "kernel_sdpa_flash_wmma" if kind == "wmma" else "kernel_sdpav_1pass"
+            )
             per_rep = []
             for item in steady:
                 matching = selected(rows, item, needle)
-                per_rep.append({"index": item.get("index"), "launches": len(matching), "gpu_ms": sum(duration_ms(row) for row in matching)})
+                per_rep.append(
+                    {
+                        "index": item.get("index"),
+                        "launches": len(matching),
+                        "gpu_ms": sum(duration_ms(row) for row in matching),
+                    }
+                )
             median_ms = statistics.median(item["gpu_ms"] for item in per_rep)
             median_launches = statistics.median(item["launches"] for item in per_rep)
-            face_result["kernels"][kind] = kernel_record(face, kind, rows, record, resources, occupancy[short])
+            face_result["kernels"][kind] = kernel_record(
+                face, kind, rows, record, resources, occupancy[short]
+            )
             face_result["kernels"][kind]["steady_trace"] = {
                 "records": len(per_rep),
                 "median_launches_per_pass": median_launches,
@@ -176,27 +208,33 @@ def main():
             }
             if kind == "wmma":
                 if median_launches != info["wmma_launches"]:
-                    raise RuntimeError(f"unexpected WMMA launch count for {face}: {median_launches}")
+                    raise RuntimeError(
+                        f"unexpected WMMA launch count for {face}: {median_launches}"
+                    )
                 matching = selected(rows, record, needle)
                 for sequence, row in enumerate(matching, 1):
-                    enumeration.append({
-                        "face": face,
-                        "rep": 1,
-                        "sequence": sequence,
-                        "dispatch_id": row["Dispatch_Id"],
-                        "grid_x": row["Grid_Size_X"],
-                        "grid_y": row["Grid_Size_Y"],
-                        "grid_z": row["Grid_Size_Z"],
-                        "workgroup_x": row["Workgroup_Size_X"],
-                        "start_ns": row["Start_Timestamp"],
-                        "end_ns": row["End_Timestamp"],
-                        "kernel": row["Kernel_Name"],
-                    })
+                    enumeration.append(
+                        {
+                            "face": face,
+                            "rep": 1,
+                            "sequence": sequence,
+                            "dispatch_id": row["Dispatch_Id"],
+                            "grid_x": row["Grid_Size_X"],
+                            "grid_y": row["Grid_Size_Y"],
+                            "grid_z": row["Grid_Size_Z"],
+                            "workgroup_x": row["Workgroup_Size_X"],
+                            "start_ns": row["Start_Timestamp"],
+                            "end_ns": row["End_Timestamp"],
+                            "kernel": row["Kernel_Name"],
+                        }
+                    )
         wmma = face_result["kernels"]["wmma"]
         reference_ms_per_launch = r154["faces"][face]["reference_ms_per_launch"]
         current_ms = wmma["steady_trace"]["median_ms_per_launch"]
         direct_blocks = wmma["occupancy_model"]["direct_blocks_per_cu"]
-        register_blocks = wmma["occupancy_model"]["register_limited_blocks_per_cu_compiler"]
+        register_blocks = wmma["occupancy_model"][
+            "register_limited_blocks_per_cu_compiler"
+        ]
         lds_blocks = wmma["occupancy_model"]["lds_limited_blocks_per_cu"]
         target_blocks = 4
         target_ms = current_ms * direct_blocks / target_blocks
@@ -207,19 +245,24 @@ def main():
             "reference_ms_per_launch": reference_ms_per_launch,
             "current_to_reference_ratio": current_ms / reference_ms_per_launch,
             "reference_blocks_per_cu": 2 if face == "phi4-mini" else None,
-            "occupancy_alone_explains_ratio": False if face == "phi4-mini" else "UNKNOWN",
-            "local_memory_binding": direct_blocks == lds_blocks and lds_blocks <= register_blocks,
+            "occupancy_alone_explains_ratio": False
+            if face == "phi4-mini"
+            else "UNKNOWN",
+            "local_memory_binding": direct_blocks == lds_blocks
+            and lds_blocks <= register_blocks,
             "register_co_limit": register_blocks == lds_blocks,
             "doubling_prediction": {
                 "model": "INVERSE_ACTIVE_BLOCKS; NOT_A_MEASURED_WALL",
                 "from_blocks_per_cu": direct_blocks,
                 "to_blocks_per_cu": target_blocks,
                 "required_local_memory_bytes_at_most": LDS_CAPACITY // target_blocks,
-                "required_vgpr_at_most": REGISTER_CAPACITY // (target_blocks * wmma["trace"]["workgroup_size"]),
+                "required_vgpr_at_most": REGISTER_CAPACITY
+                // (target_blocks * wmma["trace"]["workgroup_size"]),
                 "predicted_ms_per_launch": target_ms,
                 "signed_ms_per_layer_move": target_ms - current_ms,
                 "ms_per_layer_reduction": current_ms - target_ms,
-                "ms_per_pass_reduction_at_observed_launches": (current_ms - target_ms) * info["wmma_launches"],
+                "ms_per_pass_reduction_at_observed_launches": (current_ms - target_ms)
+                * info["wmma_launches"],
                 "remaining_ratio_to_reference": target_ms / reference_ms_per_launch,
             },
             "local_memory_only_prediction": {
@@ -248,8 +291,22 @@ def main():
     }
     analysis["r152_denominator_caveats"] = r152_caveats
     analysis["faces"]["llama32-3b"]["r152_denominator_caveats"] = r152_caveats
-    (HERE / "r157-analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    fields = ["face", "rep", "sequence", "dispatch_id", "grid_x", "grid_y", "grid_z", "workgroup_x", "start_ns", "end_ns", "kernel"]
+    (HERE / "r157-analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
+    fields = [
+        "face",
+        "rep",
+        "sequence",
+        "dispatch_id",
+        "grid_x",
+        "grid_y",
+        "grid_z",
+        "workgroup_x",
+        "start_ns",
+        "end_ns",
+        "kernel",
+    ]
     with (HERE / "launch-enumeration.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
@@ -257,33 +314,56 @@ def main():
     lines = [
         "# R157 resource and occupancy page",
         "",
-        "STATUS: READ_ONLY_NO_CARD_ANALYSIS_BANKED. SOURCE_WHEEL=" + resources["wheel"]["md5"] + ". BUILD=false. PRODUCT_CHANGE=NONE. GPU_RUN=false. PR=NONE. MERGE=NONE. VLLM=UNTOUCHED.",
+        "STATUS: READ_ONLY_NO_CARD_ANALYSIS_BANKED. SOURCE_WHEEL="
+        + resources["wheel"]["md5"]
+        + ". BUILD=false. PRODUCT_CHANGE=NONE. GPU_RUN=false. PR=NONE. MERGE=NONE. VLLM=UNTOUCHED.",
         "CAPACITY_MODEL: reported_cus=32, reported_warp=32, lds_capacity_bytes=65536, register_capacity=65536. Direct blocks-per-CU values come from the existing HIP occupancy query; the register capacity is a labelled budget model.",
     ]
     for face, result in analysis["faces"].items():
         pricing = result["pricing"]
         wmma = result["kernels"]["wmma"]
         vector = result["kernels"]["vector"]
-        lines.append(f"FACE {face}: WMMA compiler_vgpr={wmma['compiler']['vgpr_count']} trace_vgpr={wmma['trace']['vgpr_count']} dynamic_lds={wmma['local_memory']['requested_dynamic_lds_bytes']} direct_blocks_per_cu={wmma['occupancy_model']['direct_blocks_per_cu']} grid={wmma['trace']['grid']} actual_blocks={wmma['trace']['actual_blocks_per_launch']} waves={wmma['trace']['actual_waves_per_launch']}.")
-        lines.append(f"FACE {face}: VECTOR compiler_vgpr={vector['compiler']['vgpr_count']} trace_vgpr={vector['trace']['vgpr_count']} total_lds={vector['local_memory']['total_per_workgroup_bytes']} predicted_blocks_per_cu={vector['occupancy_model']['predicted_blocks_per_cu']} grid={vector['trace']['grid']} actual_blocks={vector['trace']['actual_blocks_per_launch']} waves={vector['trace']['actual_waves_per_launch']}.")
-        lines.append(f"ANSWER {face}: local_memory_binding={str(pricing['local_memory_binding']).lower()} register_co_limit={str(pricing['register_co_limit']).lower()} current_ratio_to_reference={pricing['current_to_reference_ratio']:.9f} occupancy_alone_explains_ratio={str(pricing['occupancy_alone_explains_ratio']).lower()}.")
+        lines.append(
+            f"FACE {face}: WMMA compiler_vgpr={wmma['compiler']['vgpr_count']} trace_vgpr={wmma['trace']['vgpr_count']} dynamic_lds={wmma['local_memory']['requested_dynamic_lds_bytes']} direct_blocks_per_cu={wmma['occupancy_model']['direct_blocks_per_cu']} grid={wmma['trace']['grid']} actual_blocks={wmma['trace']['actual_blocks_per_launch']} waves={wmma['trace']['actual_waves_per_launch']}."
+        )
+        lines.append(
+            f"FACE {face}: VECTOR compiler_vgpr={vector['compiler']['vgpr_count']} trace_vgpr={vector['trace']['vgpr_count']} total_lds={vector['local_memory']['total_per_workgroup_bytes']} predicted_blocks_per_cu={vector['occupancy_model']['predicted_blocks_per_cu']} grid={vector['trace']['grid']} actual_blocks={vector['trace']['actual_blocks_per_launch']} waves={vector['trace']['actual_waves_per_launch']}."
+        )
+        lines.append(
+            f"ANSWER {face}: local_memory_binding={str(pricing['local_memory_binding']).lower()} register_co_limit={str(pricing['register_co_limit']).lower()} current_ratio_to_reference={pricing['current_to_reference_ratio']:.9f} occupancy_alone_explains_ratio={str(pricing['occupancy_alone_explains_ratio']).lower()}."
+        )
         prediction = pricing["doubling_prediction"]
-        lines.append(f"PREDICTION {face}: counter=local_memory_and_registers; blocks_per_cu={prediction['from_blocks_per_cu']}->{prediction['to_blocks_per_cu']}; required_lds_at_most={prediction['required_local_memory_bytes_at_most']}; required_vgpr_at_most={prediction['required_vgpr_at_most']}; predicted_ms_per_launch={prediction['predicted_ms_per_launch']}; signed_ms_per_layer_move={prediction['signed_ms_per_layer_move']}; ms_per_pass_reduction_at_observed_launches={prediction['ms_per_pass_reduction_at_observed_launches']}; remaining_ratio_to_reference={prediction['remaining_ratio_to_reference']}.")
+        lines.append(
+            f"PREDICTION {face}: counter=local_memory_and_registers; blocks_per_cu={prediction['from_blocks_per_cu']}->{prediction['to_blocks_per_cu']}; required_lds_at_most={prediction['required_local_memory_bytes_at_most']}; required_vgpr_at_most={prediction['required_vgpr_at_most']}; predicted_ms_per_launch={prediction['predicted_ms_per_launch']}; signed_ms_per_layer_move={prediction['signed_ms_per_layer_move']}; ms_per_pass_reduction_at_observed_launches={prediction['ms_per_pass_reduction_at_observed_launches']}; remaining_ratio_to_reference={prediction['remaining_ratio_to_reference']}."
+        )
         local = pricing["local_memory_only_prediction"]
-        lines.append(f"LOCAL_ONLY {face}: target_lds={local['target_local_memory_bytes']}; predicted_blocks_per_cu={local['predicted_blocks_per_cu']}; predicted_ms_per_launch={local['predicted_ms_per_launch']}; signed_ms_per_layer_move={local['signed_ms_per_layer_move']}.")
-    lines.extend([
-        "LAUNCH_ENUMERATION: launch-enumeration.csv contains 31 phi4 rows and 27 llama32 rows from rep=1, with dispatch IDs, grid dimensions, workgroup width, timestamps, and timestamp sequence. No layer identifier is inferred.",
-        "SCOPE: no card, no build, no product-source change, no PR, no merge, no vLLM operation, and no anchor change.",
-        "",
-    ])
+        lines.append(
+            f"LOCAL_ONLY {face}: target_lds={local['target_local_memory_bytes']}; predicted_blocks_per_cu={local['predicted_blocks_per_cu']}; predicted_ms_per_launch={local['predicted_ms_per_launch']}; signed_ms_per_layer_move={local['signed_ms_per_layer_move']}."
+        )
+    lines.extend(
+        [
+            "LAUNCH_ENUMERATION: launch-enumeration.csv contains 31 phi4 rows and 27 llama32 rows from rep=1, with dispatch IDs, grid dimensions, workgroup width, timestamps, and timestamp sequence. No layer identifier is inferred.",
+            "SCOPE: no card, no build, no product-source change, no PR, no merge, no vLLM operation, and no anchor change.",
+            "",
+        ]
+    )
     (HERE / "terminal.md").write_text("\n".join(lines))
-    print(json.dumps({
-        "output": str(HERE / "r157-analysis.json"),
-        "enumeration": str(HERE / "launch-enumeration.csv"),
-        "phi4_current_ms_per_launch": analysis["faces"]["phi4-mini"]["pricing"]["current_wmma_ms_per_launch"],
-        "phi4_target_ms_per_launch": analysis["faces"]["phi4-mini"]["pricing"]["doubling_prediction"]["predicted_ms_per_launch"],
-        "rows": len(enumeration),
-    }, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "output": str(HERE / "r157-analysis.json"),
+                "enumeration": str(HERE / "launch-enumeration.csv"),
+                "phi4_current_ms_per_launch": analysis["faces"]["phi4-mini"]["pricing"][
+                    "current_wmma_ms_per_launch"
+                ],
+                "phi4_target_ms_per_launch": analysis["faces"]["phi4-mini"]["pricing"][
+                    "doubling_prediction"
+                ]["predicted_ms_per_launch"],
+                "rows": len(enumeration),
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

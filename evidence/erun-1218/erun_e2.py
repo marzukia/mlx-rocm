@@ -47,17 +47,18 @@ for i in range(3):
         }
     )
     print(
-        "ERUN-E2-STATE %s"
-        % json.dumps({k: v for k, v in runs[-1].items() if not k.endswith("_stream")}),
+        "ERUN-E2-STATE {}".format(
+            json.dumps({k: v for k, v in runs[-1].items() if not k.endswith("_stream")})
+        ),
         flush=True,
     )
 rec = {"model_id": "llama32-3b", "wheel": m.version("mlx"), "runs": runs}
-json.dump(rec, open("/tmp/erun/e2.json", "w"), indent=1)
+json.dump(rec, open("/tmp/erun/e2.json", "w"), indent=1)  # noqa: SIM115
 print(
-    "ERUN-E2-SUMMARY distinct_id128=%d distinct_idfull=%d all_match_pin=%s"
+    "ERUN-E2-SUMMARY distinct_id128=%d distinct_idfull=%d all_match_pin=%s"  # noqa: UP031
     % (
-        len(set(r["id128_sha"] for r in runs)),
-        len(set(r["idfull_sha"] for r in runs)),
+        len({r["id128_sha"] for r in runs}),
+        len({r["idfull_sha"] for r in runs}),
         all(r["id128_match_pin"] and r["idfull_match_pin"] for r in runs),
     ),
     flush=True,

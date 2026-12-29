@@ -24,7 +24,11 @@ def main():
         arm = result["arms"][name]
         payload = json.loads((root / "results" / f"{name}.json").read_text())
         trace = next((root / "traces" / name).rglob("*_kernel_trace.csv"))
-        rows = [row for row in analyzer.trace_rows(trace) if "kernel_sdpa_flash_wmma" in (row.get("Kernel_Name") or "")]
+        rows = [
+            row
+            for row in analyzer.trace_rows(trace)
+            if "kernel_sdpa_flash_wmma" in (row.get("Kernel_Name") or "")
+        ]
         segments = analyzer.log_segments(root / "logs" / f"{name}.log")
         rates = []
         for record in payload["reps"]:
@@ -32,7 +36,13 @@ def main():
                 continue
             rep = record["rep"]
             selected = sorted(
-                [row for row in rows if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]],
+                [
+                    row
+                    for row in rows
+                    if record["start_ns"]
+                    <= int(row["Start_Timestamp"])
+                    <= record["end_ns"]
+                ],
                 key=lambda row: int(row["Start_Timestamp"]),
             )
             vectors, _, _ = analyzer.phase_vectors(segments[rep])
@@ -43,13 +53,20 @@ def main():
             if len(groups) != len(selected):
                 continue
             for group, row in zip(groups, selected):
-                duration_ms = max(0, int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+                duration_ms = (
+                    max(0, int(row["End_Timestamp"]) - int(row["Start_Timestamp"]))
+                    / 1e6
+                )
                 if duration_ms > 0:
                     rates.append(sum(group) / duration_ms)
         if not rates:
             raise RuntimeError(f"no calibration rates for {name}")
         cycles_per_ms = statistics.median(rates)
-        class_ms = next(row["kernel_ms_per_pass"] for row in arm["class_rollup"] if row["class"] == "attention")
+        class_ms = next(
+            row["kernel_ms_per_pass"]
+            for row in arm["class_rollup"]
+            if row["class"] == "attention"
+        )
         stage_cycles = sum(row["cycles_per_pass"] for row in arm["stage_rollup"])
         all_cycles = arm["attention_cycles_per_pass"]
         stage_ms = stage_cycles / cycles_per_ms
@@ -75,7 +92,9 @@ def main():
             "errors": arm["errors"],
         }
         output["arms"][name] = row
-    (root / "reconciliation.json").write_text(json.dumps(output, indent=2, sort_keys=True) + "\n")
+    (root / "reconciliation.json").write_text(
+        json.dumps(output, indent=2, sort_keys=True) + "\n"
+    )
     for row in output["arms"].values():
         print(
             "RECONCILIATION arm={arm} counted_stage_cycles={counted_stage_cycles_per_pass} "
@@ -83,7 +102,9 @@ def main():
             "class_attention_ms={class_attention_ms_per_pass} ratio={reconciliation_ratio} "
             "band=0.90-1.10 status={reconciliation_status} all_phase_ms={all_phase_ms_per_pass} "
             "all_phase_ratio={all_phase_reconciliation_ratio} probe_overhead_vs_r141_ms={probe_overhead_vs_r141_ms} "
-            "coverage_ratio={coverage_ratio} per_rep_coverage_min={per_rep_coverage_min}".format(**row)
+            "coverage_ratio={coverage_ratio} per_rep_coverage_min={per_rep_coverage_min}".format(
+                **row
+            )
         )
     return 0
 

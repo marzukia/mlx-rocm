@@ -309,9 +309,9 @@ else:
     result["selected_read"] = (
         "WITNESS_DEFECT_ARRAY_COMPARED_IS_NOT_ARRAY_ROUNDED_DTYPE_QUESTION_UNJUDGED"
     )
-result["bad_case"][
-    "selection"
-] = "row-wise MLX search candidate; full reference rerun with one float64 ULP"
+result["bad_case"]["selection"] = (
+    "row-wise MLX search candidate; full reference rerun with one float64 ULP"
+)
 (out_dir / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 print("R53_GUARD_RESULT " + json.dumps(result, sort_keys=True), flush=True)
 print("R53_GUARD_DONE", flush=True)

@@ -97,7 +97,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -230,11 +230,11 @@ def card_total_bytes():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -343,13 +343,23 @@ def main():
     config_path = Path(model_dir) / "config.json"
     model_config = json.loads(config_path.read_text())
     head_width = model_config["hidden_size"] // model_config["num_attention_heads"]
-    print("R162-LOADED-HEAD-WIDTH " + json.dumps({
-        "head_width": head_width, "hidden_size": model_config["hidden_size"],
-        "num_attention_heads": model_config["num_attention_heads"],
-        "model_dir": str(model_dir),
-        "repo_head": subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
-        "wheel_so_md5": wheel_md5,
-    }, sort_keys=True), flush=True)
+    print(
+        "R162-LOADED-HEAD-WIDTH "
+        + json.dumps(
+            {
+                "head_width": head_width,
+                "hidden_size": model_config["hidden_size"],
+                "num_attention_heads": model_config["num_attention_heads"],
+                "model_dir": str(model_dir),
+                "repo_head": subprocess.check_output(
+                    ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
+                ).strip(),
+                "wheel_so_md5": wheel_md5,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     expected_tokens = FACES[face].get("prompt_tokens")
@@ -482,7 +492,7 @@ def main():
                     "packed_model_file_bytes": packed_bytes,
                 }
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 {
                     "end_ns": time.monotonic_ns(),
@@ -503,7 +513,9 @@ def main():
                     "rep": rep,
                     "wall_ms": record.get("wall_ms"),
                     "phase_ms": record.get("phase_ms"),
-                    "allocator_cache_snapshot_ms": record.get("allocator_cache_snapshot_ms"),
+                    "allocator_cache_snapshot_ms": record.get(
+                        "allocator_cache_snapshot_ms"
+                    ),
                     "hits": record.get("hits"),
                     "inserts": record.get("inserts"),
                     "evictions": record.get("evictions"),
@@ -592,7 +604,7 @@ def main():
                 "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             print("R70-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
@@ -654,7 +666,7 @@ if __name__ == "__main__":
     arm = sys.argv[4] if len(sys.argv) > 4 else "unknown"
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "face": face,

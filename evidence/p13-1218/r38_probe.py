@@ -46,7 +46,7 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("full 32-layer depth required")
@@ -57,7 +57,7 @@ def main():
     if mode == "warm":
         for rep in range(3):
             R.identity_run(model, tok, full_ids, 1)
-            B("R38-WARMUP", "rep=%d" % rep)
+            B("R38-WARMUP", "rep=%d" % rep)  # noqa: UP031
     captured_logits = {}
 
     def capture_logits(_tokens, logits):
@@ -86,8 +86,8 @@ def main():
                 logits_processors=[capture_logits],
             ):
                 tokens.append(int(token))
-        except Exception as exc:
-            error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
         finally:
             os.dup2(saved_fd, 2)
             os.close(saved_fd)

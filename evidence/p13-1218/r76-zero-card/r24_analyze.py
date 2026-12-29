@@ -103,8 +103,7 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 24 terminal",
         "",
-        "Provenance: tool_md5=%s; analyze_md5=%s; flagfile_md5=%s; wheel_so_md5=%s; profiler_md5=%s; prompt_md5=%s. Configuration overrides=none."
-        % (
+        "Provenance: tool_md5={}; analyze_md5={}; flagfile_md5={}; wheel_so_md5={}; profiler_md5={}; prompt_md5={}. Configuration overrides=none.".format(
             prov.get("tool_md5", "missing"),
             prov.get("analyze_md5", "missing"),
             prov.get("flagfile_md5", "missing"),
@@ -112,54 +111,52 @@ def write_outputs(out, result, prov, session):
             prov.get("profiler_md5", "missing"),
             prov.get("prompt_md5", "missing"),
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (
+        "Machine time: start={}; done={}; seconds={}.".format(
             timing.get("start", "missing"),
             timing.get("done", "missing"),
             timing.get("seconds", "missing"),
         ),
-        "WALL PAIR: plain_median_ms=%.3f; profile_median_ms=%.3f; accepted_ms=%.3f; floor_ms=%.2f; reproduction=%s."
-        % (
+        "WALL PAIR: plain_median_ms={:.3f}; profile_median_ms={:.3f}; accepted_ms={:.3f}; floor_ms={:.2f}; reproduction={}.".format(
             plain.get("median_ms", 0),
             profile.get("median_ms", 0),
             ACCEPTED_MS,
             FLOOR_MS,
             result.get("reproduction", False),
         ),
-        "SHA PAIR: match=%s; prompt_sha_match=%s."
-        % (result.get("sha_pair_match", False), result.get("prompt_sha_match", False)),
-        "PROFILER: status=%s; csv_rows=%s; selected_kernel_rows=%s. The support banner is in session.log."
-        % (
+        "SHA PAIR: match={}; prompt_sha_match={}.".format(
+            result.get("sha_pair_match", False), result.get("prompt_sha_match", False)
+        ),
+        "PROFILER: status={}; csv_rows={}; selected_kernel_rows={}. The support banner is in session.log.".format(
             result.get("status", "UNKNOWN"),
             result.get("profiler", {}).get("csv_rows", 0),
             result.get("profiler", {}).get("selected_kernel_rows", 0),
         ),
-        "COVERAGE: ratio=%s; band=0.85-1.0; status=%s."
-        % (
+        "COVERAGE: ratio={}; band=0.85-1.0; status={}.".format(
             result.get("coverage", {}).get("ratio", "missing"),
             result.get("status", "UNKNOWN"),
         ),
-        "PLAIN_REPS walls_ms=%s." % plain.get("walls_ms", []),
-        "PROFILE_REPS walls_ms=%s." % profile.get("walls_ms", []),
+        "PLAIN_REPS walls_ms={}.".format(plain.get("walls_ms", [])),
+        "PROFILE_REPS walls_ms={}.".format(profile.get("walls_ms", [])),
     ]
     if result.get("status") == "PARTITION":
         for name, row in result.get("classes", {}).items():
             lines.append(
-                "CLASS %s gpu_ms=%.3f launches=%d share_ratio=%.6f."
+                "CLASS %s gpu_ms=%.3f launches=%d share_ratio=%.6f."  # noqa: UP031
                 % (name, row["gpu_ms"], row["launches"], row["share_ratio"])
             )
         for row in result.get("kernels", []):
             lines.append(
-                "KERNEL %s launches=%d gpu_ms=%.3f share_ratio=%.6f."
+                "KERNEL %s launches=%d gpu_ms=%.3f share_ratio=%.6f."  # noqa: UP031
                 % (row["kernel"], row["launches"], row["gpu_ms"], row["share_ratio"])
             )
     else:
         lines.append(
-            "PARTITION: status=%s; no class rollup published."
-            % result.get("status", "UNKNOWN")
+            "PARTITION: status={}; no class rollup published.".format(
+                result.get("status", "UNKNOWN")
+            )
         )
         if result.get("error"):
-            lines.append("INSTRUMENT ERROR: %s." % result["error"])
+            lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append("No PR, no battery, and no mistral re-run.")
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
 
@@ -204,7 +201,7 @@ def main():
         )
         if len(csv_paths) != 1:
             result["status"] = "PROFILER_UNSUPPORTED"
-            result["error"] = "expected one kernel trace CSV, found %d" % len(csv_paths)
+            result["error"] = "expected one kernel trace CSV, found %d" % len(csv_paths)  # noqa: UP031
             write_outputs(out, result, prov, session)
             return
         csv_path = csv_paths[0]
@@ -316,9 +313,9 @@ def main():
             result["classes"] = class_rows
             result["kernels"] = kernel_rows
             result["launch_count"] = selected
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         result["status"] = "INSTRUMENT_FINDING"
-        result["error"] = "%s: %s" % (
+        result["error"] = "{}: {}".format(
             type(exc).__name__,
             str(exc).replace("\n", " ")[:500],
         )

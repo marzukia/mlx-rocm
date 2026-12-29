@@ -19,7 +19,6 @@ import json
 import os
 import re
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -61,7 +60,9 @@ def run_llama(gguf, prompt, n_tokens, extra=None):
     ]
     if extra:
         cmd += extra
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
+    proc = subprocess.run(
+        cmd, capture_output=True, text=True, timeout=1800, check=False
+    )
     prompt_file.unlink(missing_ok=True)
     return parse(proc.stdout + "\n" + proc.stderr)
 
@@ -91,10 +92,10 @@ def parse(output):
     # banner and command help into stdout around the generation, so slicing on
     # those markers keeps the arm clean on any recent llama.cpp build.
     start = None
-    for m in re.finditer(r"^> .*\n", output, re.M):
+    for m in re.finditer(r"^> .*\n", output, re.MULTILINE):
         start = m.end()
         break
-    end_m = re.search(r"^\[ Prompt:", output, re.M)
+    end_m = re.search(r"^\[ Prompt:", output, re.MULTILINE)
     if start is not None:
         gen = output[start : end_m.start()] if end_m else output[start:]
     else:
@@ -191,12 +192,16 @@ def main():
     try:
         cli_ver = (
             subprocess.run(
-                [llm_cli(), "--version"], capture_output=True, text=True, timeout=20
+                [llm_cli(), "--version"],
+                capture_output=True,
+                text=True,
+                timeout=20,
+                check=False,
             )
             .stdout.strip()
             .splitlines()[:1]
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         cli_ver = ["version unreadable"]
     gguf_md5 = hashlib.md5(Path(gguf).read_bytes()).hexdigest()
     lines = [
@@ -213,8 +218,10 @@ def main():
     gen, timings = run_llama(gguf, text, GEN_TOKENS, extra)
     div = diversity(gen)
     lines += [
-        f"- IDENTITY (full, gen {GEN_TOKENS}): {'PASS' if div >= 0.2 * max(len(gen.split()), 1) else 'FAIL'} "
-        f"- unique-word ratio {div}/{max(len(gen.split()), 1)}"
+        (
+            f"- IDENTITY (full, gen {GEN_TOKENS}): {'PASS' if div >= 0.2 * max(len(gen.split()), 1) else 'FAIL'} "
+            f"- unique-word ratio {div}/{max(len(gen.split()), 1)}"
+        )
     ]
     if args.short_seed:
         if args.hf_repo:
@@ -276,7 +283,7 @@ def main():
         ]
         if mmfiles:
             mmproj = hf_hub_download(args.gguf_repo, mmfiles[0])
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         mmproj = None
         print(f"mmproj lookup failed: {str(e)[:120]}")
     for s in json.loads((BATTERY / "scenarios.json").read_text()):

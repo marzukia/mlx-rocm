@@ -29,9 +29,8 @@ import hashlib
 import os
 import re
 import sys
-import time
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -46,9 +45,9 @@ N_STEPS = 5
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -82,18 +81,18 @@ def _cap_stderr(call):
 DOTFILE = "/tmp/p132b/r10a1/step%d.dot"
 
 model, tok, md = R.load_engine(model_src)
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 B(
     "0-START",
-    "round 10 the coverage audit (the unwrapped ops, by class, the measured dot counter + the [cap] counter, the same wheel/session), steps=%d"
+    "round 10 the coverage audit (the unwrapped ops, by class, the measured dot counter + the [cap] counter, the same wheel/session), steps=%d"  # noqa: UP031
     % N_STEPS,
 )
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d" % first_token)
+B("3-PREFILL-DONE", "first_token=%d" % first_token)  # noqa: UP031
 
 histograms = []
 stream = []
@@ -125,17 +124,17 @@ tot_min = min(sum(h.values()) for h in histograms)
 tot_max = max(sum(h.values()) for h in histograms)
 B(
     "DOT-TOTAL",
-    "steps=%d total_ops_per_step min=%d max=%d const=%s (the r6a 973 class, the measured dot counter)"
+    "steps=%d total_ops_per_step min=%d max=%d const=%s (the r6a 973 class, the measured dot counter)"  # noqa: UP031
     % (N_STEPS, tot_min, tot_max, "yes" if tot_min == tot_max else "NO"),
 )
 B(
     "DOT-HIST-START",
-    "the per-label histogram (the raw, the measured, the median over %d steps; count label const)"
+    "the per-label histogram (the raw, the measured, the median over %d steps; count label const)"  # noqa: UP031
     % N_STEPS,
 )
 for med, lab, const in rows:
-    B("DOT-LABEL", "%d %s const=%s" % (med, lab, const))
-B("DOT-HIST-DONE", "distinct_labels=%d" % len(rows))
+    B("DOT-LABEL", "%d %s const=%s" % (med, lab, const))  # noqa: UP031
+B("DOT-HIST-DONE", "distinct_labels=%d" % len(rows))  # noqa: UP031
 
 # the class mapping (printed alongside the raw histogram - both, the
 # integrity rule): the no-launch class (the views) vs the launch class
@@ -157,13 +156,13 @@ no_launch_total = 0
 for med, lab, const in rows:
     if lab in NO_LAUNCH:
         no_launch_total += med
-        B("MAP-NOLAUNCH", "%d %s" % (med, lab))
+        B("MAP-NOLAUNCH", "%d %s" % (med, lab))  # noqa: UP031
     else:
         launch_total += med
-        B("MAP-LAUNCH", "%d %s" % (med, lab))
+        B("MAP-LAUNCH", "%d %s" % (med, lab))  # noqa: UP031
 B(
     "MAPPING-DONE",
-    "no_launch=%d launch_class=%d (vs the [cap] measured counter below; the r7a2 vacuity class: 973 - 390 = 583)"
+    "no_launch=%d launch_class=%d (vs the [cap] measured counter below; the r7a2 vacuity class: 973 - 390 = 583)"  # noqa: UP031
     % (no_launch_total, launch_total),
 )
 
@@ -176,19 +175,18 @@ B(
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
 cur = stream[-1]
 cap_logits = model(mx.array([[cur]]), cache=cache)
 ok = mr.decode_capture_begin()
-B("CAPTURE-BEGIN", "ok=%s" % ok)
+B("CAPTURE-BEGIN", f"ok={ok}")
 if not ok:
     sys.exit(2)
 mx.eval(cap_logits)
 ok, cap_nodes = _cap_stderr(lambda: mr.decode_capture_end_record(0))
 B(
     "CAPTURE-RECORD",
-    "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)"
-    % (ok, cap_nodes),
+    f"ok={ok} cap_nodes={cap_nodes} (the [cap] value, the measured launch counter)",
 )
 if not ok:
     sys.exit(3)
@@ -207,7 +205,7 @@ WRAPPED = {
 }
 B(
     "GAP",
-    "wrapped_total=%d (the r9a1 banked, the same wheel class) measured_launch=%s gap=%s (the unwrapped launches, by class below)"
+    "wrapped_total=%d (the r9a1 banked, the same wheel class) measured_launch=%s gap=%s (the unwrapped launches, by class below)"  # noqa: UP031
     % (
         sum(WRAPPED.values()),
         cap_nodes,

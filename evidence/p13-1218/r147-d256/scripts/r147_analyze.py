@@ -15,7 +15,10 @@ case = analysis["cases"][0]
 row = row_summary["cases"][0]
 if not analysis.get("same_wheel") or not analysis.get("all_input_digests_match"):
     raise RuntimeError("R147 provenance gate failed")
-if analysis.get("wheel_md5_control") != expected_md5 or analysis.get("wheel_md5_candidate") != expected_md5:
+if (
+    analysis.get("wheel_md5_control") != expected_md5
+    or analysis.get("wheel_md5_candidate") != expected_md5
+):
     raise RuntimeError("R147 wheel mismatch")
 logs = {}
 occupancy = []
@@ -24,20 +27,30 @@ for flag in (0, 1):
     log_path = root / f"flag{flag}.log"
     lines = log_path.read_text(errors="replace").splitlines()
     logs[flag] = lines
-    selected = [line for line in lines if "[wmma-layout]" in line or "[rescale-batch]" in line]
+    selected = [
+        line for line in lines if "[wmma-layout]" in line or "[rescale-batch]" in line
+    ]
     occupancy.extend(selected)
     meta = json.loads((root / f"flag{flag}" / "d256.json").read_text())
     route[str(flag)] = {
         "flag_value": meta["flag_value"],
         "route_counters": meta["route_counters"],
-        "layout_line_count": sum("[wmma-layout] dynamic_smem=" in line for line in lines),
-        "occupancy_line_count": sum("[wmma-layout] blocks_per_CU=" in line for line in lines),
+        "layout_line_count": sum(
+            "[wmma-layout] dynamic_smem=" in line for line in lines
+        ),
+        "occupancy_line_count": sum(
+            "[wmma-layout] blocks_per_CU=" in line for line in lines
+        ),
         "rescale_batch_line_count": sum("[rescale-batch]" in line for line in lines),
         "sweep_arm_line_count": sum("R147-SWEEP-ARM" in line for line in lines),
     }
 (root / "occupancy.txt").write_text("\n".join(occupancy) + "\n")
 bitwise = case["difference"]["bitwise_equal"]
-read = "REOPEN_EXACTNESS_FLOAT32_P_NEXT" if bitwise else "SECOND_BUILT_NEGATIVE_MEMBER_PARKED"
+read = (
+    "REOPEN_EXACTNESS_FLOAT32_P_NEXT"
+    if bitwise
+    else "SECOND_BUILT_NEGATIVE_MEMBER_PARKED"
+)
 gate = {
     "case": "d256",
     "wheel_md5": expected_md5,
@@ -51,7 +64,10 @@ gate = {
     "pre_registered_read": read,
     "built_negative": not bitwise,
     "family_status": "PARKED-OPEN",
-    "unbuilt_members": ["float32-P staging build", "GPU re-tile that reproduces shipped summation order"],
+    "unbuilt_members": [
+        "float32-P staging build",
+        "GPU re-tile that reproduces shipped summation order",
+    ],
 }
 (root / "gate.json").write_text(json.dumps(gate, indent=2, sort_keys=True) + "\n")
 lines = [
@@ -65,11 +81,13 @@ lines = [
     "OCCUPANCY:",
 ]
 lines.extend(occupancy)
-lines.extend([
-    f"PRE_REGISTERED_READ: {read}; built_negative={str(not bitwise).lower()}; family_status=PARKED-OPEN.",
-    "UNBUILT_MEMBERS: float32-P staging build; GPU re-tile that reproduces shipped summation order.",
-    "SCOPE: build=false product_change=NONE vllm=UNTOUCHED pr=NONE merge=NONE.",
-])
+lines.extend(
+    [
+        f"PRE_REGISTERED_READ: {read}; built_negative={str(not bitwise).lower()}; family_status=PARKED-OPEN.",
+        "UNBUILT_MEMBERS: float32-P staging build; GPU re-tile that reproduces shipped summation order.",
+        "SCOPE: build=false product_change=NONE vllm=UNTOUCHED pr=NONE merge=NONE.",
+    ]
+)
 (root / "terminal.md").write_text("\n".join(lines) + "\n")
 for line in lines:
     if line and not line.startswith("#"):

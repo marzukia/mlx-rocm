@@ -12,7 +12,7 @@ HOST = "marz" + "uki-thebox"
 MODELS = "/mnt/" + "models"
 TAILNET = r"100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+"
 EMAIL = re.compile(r"[A-Za-z0-9_.-]+@ag\.mrzk\.io")
-DOMAIN = re.compile("junk" + "yard\\.sh", re.I)
+DOMAIN = re.compile("junk" + "yard\\.sh", re.IGNORECASE)
 REPLACEMENTS = [
     ("/home/" + OPERATOR, "<HOME>"),
     (OPERATOR, "<OPERATOR>"),

@@ -1,9 +1,7 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-import os
 import unittest
-from itertools import permutations
 
 import mlx.core as mx
 import mlx_tests
@@ -14,7 +12,7 @@ try:
     import torch.nn.functional as F
 
     has_torch = True
-except ImportError as e:
+except ImportError:
     has_torch = False
 
 

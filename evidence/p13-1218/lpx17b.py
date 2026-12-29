@@ -30,7 +30,7 @@ import importlib.util
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -42,9 +42,9 @@ from mlx_lm.generate import generate_step
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -59,7 +59,7 @@ def md5_file(path):
 
 
 def sha_stream(toks):
-    return hashlib.sha256((" ".join(map(str, toks)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, toks)).encode()).hexdigest()[:16]
 
 
 model_id, model_src, variant, rnd, unpatched_path = (
@@ -94,22 +94,21 @@ else:
 
     if variant == "C":
         os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
-    flag_note = "patched module, flag=%s" % os.environ.get(
-        "MLX_ROCM_LAST_POS_LOGITS", "<absent>"
+    flag_note = "patched module, flag={}".format(
+        os.environ.get("MLX_ROCM_LAST_POS_LOGITS", "<absent>")
     )
 
 try:
     mlx_v = _md.version("mlx")
-except Exception:
+except Exception:  # noqa: BLE001
     mlx_v = "n/a"
 try:
     lm_v = _md.version("mlx-lm")
-except Exception:
+except Exception:  # noqa: BLE001
     lm_v = "n/a"
 B(
     "L17B-ENV",
-    "variant=%s round=%s venv=%s mlx=%s mlx-lm=%s so_md5=%s tool_md5=%s module_md5=%s (%s)"
-    % (
+    "variant={} round={} venv={} mlx={} mlx-lm={} so_md5={} tool_md5={} module_md5={} ({})".format(
         variant,
         rnd,
         sys.prefix,
@@ -126,13 +125,13 @@ model, tok, md = R.load_engine(model_src)  # the auto-wrap is off; wrap manually
 mod.wrap_f32_logits(model)
 B(
     "L17B-LOAD",
-    "%s model loaded + the %s wrapper applied manually" % (model_id, variant),
+    f"{model_id} model loaded + the {variant} wrapper applied manually",
 )
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 prefill_ids = R.encode(tok, text, chat=True)
 B(
     "L17B-PROMPT",
-    "prefill_tokens=%d (the decode leg only; the prefill builds the cache, outside the timed region)"
+    "prefill_tokens=%d (the decode leg only; the prefill builds the cache, outside the timed region)"  # noqa: UP031
     % len(prefill_ids),
 )
 
@@ -151,7 +150,7 @@ def dstep():
     g = generate_step(out, model, max_tokens=2)
     next(g)
     t0 = time.perf_counter()
-    t2, lp2 = next(g)
+    _t2, lp2 = next(g)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
@@ -160,7 +159,7 @@ walls = [dstep() for _ in range(N_MEAS)]
 med = sorted(walls)[N_MEAS // 2]
 B(
     "L17B-RESULT",
-    "variant=%s round=%s walls_ms=%s median=%.2f min=%.2f (n=%d, the med5 class) stream_sha=%s (all three arms must match)"
+    "variant=%s round=%s walls_ms=%s median=%.2f min=%.2f (n=%d, the med5 class) stream_sha=%s (all three arms must match)"  # noqa: UP031
     % (
         variant,
         rnd,
@@ -171,4 +170,4 @@ B(
         sha_stream(stream),
     ),
 )
-B("L17B-DONE", "variant=%s round=%s" % (variant, rnd))
+B("L17B-DONE", f"variant={variant} round={rnd}")

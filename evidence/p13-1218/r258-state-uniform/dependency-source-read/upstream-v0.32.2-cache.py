@@ -3,19 +3,20 @@
 import copy
 from collections import deque
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import mlx.core as mx
-import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_map, tree_reduce, tree_unflatten
+
+from mlx import nn
 
 from .base import create_causal_mask
 
 
 def make_prompt_cache(
     model: nn.Module,
-    max_kv_size: Optional[int] = None,
-) -> List[Any]:
+    max_kv_size: int | None = None,
+) -> list[Any]:
     """
     Construct the model's cache for use in generation.
 
@@ -41,7 +42,7 @@ def make_prompt_cache(
 
 
 def save_prompt_cache(
-    file_name: str, cache: List[Any], metadata: Optional[Dict[str, str]] = None
+    file_name: str, cache: list[Any], metadata: dict[str, str] | None = None
 ):
     """
     Save a pre-computed prompt cache to a file.
@@ -112,14 +113,14 @@ def load_prompt_cache(file_name, return_metadata=False):
     return cache
 
 
-def can_trim_prompt_cache(cache: List[Any]) -> bool:
+def can_trim_prompt_cache(cache: list[Any]) -> bool:
     """
     Check if model's cache can be trimmed.
     """
     return all(c.is_trimmable() for c in cache)
 
 
-def trim_prompt_cache(cache: List[Any], num_tokens: int) -> List[Any]:
+def trim_prompt_cache(cache: list[Any], num_tokens: int) -> list[Any]:
     """
     Trim the model's cache by the given number of tokens.
 
@@ -135,11 +136,11 @@ def trim_prompt_cache(cache: List[Any], num_tokens: int) -> List[Any]:
     """
     if not can_trim_prompt_cache(cache) or len(cache) == 0:
         return 0
-    return [c.trim(num_tokens) for c in cache][0]
+    return next(c.trim(num_tokens) for c in cache)
 
 
 def create_attention_mask(
-    N: int, offset: int, return_array: bool, window_size: Optional[int]
+    N: int, offset: int, return_array: bool, window_size: int | None
 ):
     if window_size is not None:
         return create_causal_mask(N, offset, window_size=window_size)
@@ -554,7 +555,7 @@ class RotatingKVCache(_BaseCache):
         raise NotImplementedError("RotatingKVCache Quantization NYI")
 
     def make_mask(
-        self, N: int, window_size: Optional[int] = None, return_array: bool = False
+        self, N: int, window_size: int | None = None, return_array: bool = False
     ):
         if N > 1:
             window_size = window_size or self.max_size
@@ -594,7 +595,7 @@ class RotatingKVCache(_BaseCache):
 
 
 class ArraysCache(_BaseCache):
-    def __init__(self, size, left_padding: Optional[List[int]] = None):
+    def __init__(self, size, left_padding: list[int] | None = None):
         self.cache = [None] * size
         self.left_padding = mx.array(left_padding) if left_padding else None
         self.lengths = None
@@ -880,7 +881,7 @@ def dynamic_roll(x, shifts, axis):
 class BatchKVCache(_BaseCache):
     step = 256
 
-    def __init__(self, left_padding: List[int]):
+    def __init__(self, left_padding: list[int]):
         """
         The BatchKV cache expects inputs to be left-padded.
 
@@ -1010,10 +1011,10 @@ class BatchKVCache(_BaseCache):
         max_idx = max(self._idx, other._idx)
         L1 = L2 = 0
         if self.keys is not None:
-            B, H, L1, D = self.keys.shape
+            _, H, L1, D = self.keys.shape
             M = self.values.shape[3]
         if other.keys is not None:
-            B, H, L2, D = other.keys.shape
+            _B, H, L2, D = other.keys.shape
             M = other.values.shape[3]
         max_size = max(L1, L2)
         dtype = (self.keys if self.keys is not None else other.keys).dtype
@@ -1101,7 +1102,7 @@ class BatchKVCache(_BaseCache):
 class BatchRotatingKVCache(_BaseCache):
     step = 256
 
-    def __init__(self, max_size, left_padding: List[int]):
+    def __init__(self, max_size, left_padding: list[int]):
         self.keys = None
         self.values = None
 
@@ -1302,7 +1303,7 @@ class BatchRotatingKVCache(_BaseCache):
         raise NotImplementedError("BatchRotatingKVCache Quantization NYI")
 
     def make_mask(
-        self, N: int, window_size: Optional[int] = None, return_array: bool = False
+        self, N: int, window_size: int | None = None, return_array: bool = False
     ):
         left_padding = self.left_padding
         window_size = window_size or self.max_size
@@ -1356,10 +1357,10 @@ class BatchRotatingKVCache(_BaseCache):
         max_idx = max(self._idx, other._idx)
         L1 = L2 = 0
         if self.keys is not None:
-            B, H, L1, D = self.keys.shape
+            _, H, L1, D = self.keys.shape
             M = self.values.shape[3]
         if other.keys is not None:
-            B, H, L2, D = other.keys.shape
+            _B, H, L2, D = other.keys.shape
             M = other.values.shape[3]
         max_size = max(L1, L2)
         dtype = (self.keys if self.keys is not None else other.keys).dtype
@@ -1499,9 +1500,9 @@ class TokenBuffer:
 @dataclass
 class PromptTrieResult:
     model: Any
-    exact: Optional[List[int]]  # Exact match found
-    shorter: Optional[List[int]]  # Longest prefix with a value
-    longer: Optional[List[int]]  # Shortest value that extends beyond tokens
+    exact: list[int] | None  # Exact match found
+    shorter: list[int] | None  # Longest prefix with a value
+    longer: list[int] | None  # Shortest value that extends beyond tokens
     common_prefix: int  # Length of common prefix with any path
 
 
@@ -1509,7 +1510,7 @@ class PromptTrie:
     def __init__(self):
         self._trie = {}
 
-    def add(self, model: Any, tokens: List[int], value: Any):
+    def add(self, model: Any, tokens: list[int], value: Any):
         if model not in self._trie:
             self._trie[model] = {}
 
@@ -1522,13 +1523,13 @@ class PromptTrie:
         current["__value__"] = value
         return prev
 
-    def get(self, model: Any, tokens: List[int]):
+    def get(self, model: Any, tokens: list[int]):
         current = self._trie[model]
         for tok in tokens:
             current = current[tok]
         return current["__value__"]
 
-    def pop(self, model: Any, tokens: List[int]):
+    def pop(self, model: Any, tokens: list[int]):
         path = [self._trie[model]]
         for tok in tokens:
             path.append(path[-1][tok])
@@ -1542,7 +1543,7 @@ class PromptTrie:
             del parent[tok]
         return value
 
-    def pop_prefixes(self, model: Any, tokens: List[int]):
+    def pop_prefixes(self, model: Any, tokens: list[int]):
         values = []
         current = self._trie[model]
         for i, tok in enumerate(tokens):
@@ -1551,7 +1552,7 @@ class PromptTrie:
             current = current[tok]
         return values
 
-    def search(self, model: Any, tokens: List[int]) -> PromptTrieResult:
+    def search(self, model: Any, tokens: list[int]) -> PromptTrieResult:
         if model not in self._trie:
             return PromptTrieResult(model, None, None, None, 0)
 
@@ -1599,12 +1600,12 @@ class PromptTrie:
 class LRUPromptCache:
     @dataclass
     class CacheEntry:
-        prompt_cache: List[Any]
+        prompt_cache: list[Any]
         nbytes: int
         cache_type: str
 
     class CacheOrder:
-        def __init__(self, ordering: Optional[List[str]] = None):
+        def __init__(self, ordering: list[str] | None = None):
             self._ordering = (
                 ["assistant", "user", "system"] if ordering is None else ordering
             )
@@ -1613,10 +1614,10 @@ class LRUPromptCache:
         def __len__(self):
             return sum(len(lru) for lru in self._lrus.values())
 
-        def push(self, model: Any, tokens: List[Any], cache_type: str = "assistant"):
+        def push(self, model: Any, tokens: list[Any], cache_type: str = "assistant"):
             self._lrus[cache_type].append((model, tokens))
 
-        def remove(self, model: Any, tokens: List[Any]):
+        def remove(self, model: Any, tokens: list[Any]):
             for cache_type in self._ordering:
                 try:
                     self._lrus[cache_type].remove((model, tokens))
@@ -1649,7 +1650,7 @@ class LRUPromptCache:
     def nbytes(self):
         return self._n_bytes
 
-    def fetch_nearest_cache(self, model: Any, tokens: List[int]):
+    def fetch_nearest_cache(self, model: Any, tokens: list[int]):
         result = self._trie.search(model, tokens)
         if result.exact is not None:
             cache_entry = self._trie.get(result.model, result.exact)
@@ -1674,8 +1675,8 @@ class LRUPromptCache:
     def insert_cache(
         self,
         model: Any,
-        tokens: List[int],
-        prompt_cache: List[Any],
+        tokens: list[int],
+        prompt_cache: list[Any],
         *,
         cache_type: str = "assistant",
     ):
@@ -1714,9 +1715,7 @@ class LRUPromptCache:
             self._n_bytes -= entry.nbytes
             self._n_bytes_by_type[entry.cache_type] -= entry.nbytes
 
-    def trim_to(
-        self, *, n_sequences: Optional[int] = None, n_bytes: Optional[int] = None
-    ):
+    def trim_to(self, *, n_sequences: int | None = None, n_bytes: int | None = None):
         n_sequences = max(0, n_sequences) if n_sequences is not None else 1 << 63
         n_bytes = max(0, n_bytes) if n_bytes is not None else 1 << 63
 

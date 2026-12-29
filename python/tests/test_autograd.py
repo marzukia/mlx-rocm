@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023 Apple Inc.
 
 import gc
@@ -287,7 +288,7 @@ class TestAutograd(mlx_tests.MLXTestCase):
         with self.assertRaises(TypeError):
             mx.value_and_grad(fun, (None, None))
         with self.assertRaises(ValueError):
-            mx.value_and_grad(fun, tuple())
+            mx.value_and_grad(fun, ())
         with self.assertRaises(ValueError):
             mx.grad(fun, argnums=(0, 0))
 
@@ -300,7 +301,7 @@ class TestAutograd(mlx_tests.MLXTestCase):
         fun_value_grad = mx.value_and_grad(fun)
         fun_grad = mx.grad(fun)
 
-        (loss, a), b = fun_value_grad(mx.ones((2, 2)), mx.ones((2, 2)))
+        (_loss, a), b = fun_value_grad(mx.ones((2, 2)), mx.ones((2, 2)))
         self.assertEqual(a["loss"].item(), 4)
         self.assertTrue(mx.array_equal(b, mx.ones((2, 2))))
         self.assertTrue(mx.array_equal(a["foo"], 2 * mx.ones((2, 2))))
@@ -398,14 +399,14 @@ class TestAutograd(mlx_tests.MLXTestCase):
             y1 = 3 * y
             return w @ y1
 
-        vals, vjps = mx.vjp(h, [w_in, x_in], [cotan])
+        _, vjps = mx.vjp(h, [w_in, x_in], [cotan])
         mx.eval(vjps)
 
         self.assertTrue(mx.allclose(vjps[0], 24.0 * mx.ones(shape_in)))
         self.assertTrue(mx.allclose(vjps[1], mx.zeros(shape_in)))
 
         g = lambda x: h(w_in, x)
-        vals, vjps = mx.vjp(g, [x_in], [cotan])
+        _vals, vjps = mx.vjp(g, [x_in], [cotan])
         mx.eval(vjps)
 
         self.assertTrue(mx.allclose(vjps[0], mx.zeros(shape_in)))
@@ -731,7 +732,7 @@ class TestAutograd(mlx_tests.MLXTestCase):
         _, vjps = mx.vjp(func, (arr,), (cotan,))
         self.assertEqual(vjps[0].item(), 8.0)
 
-    def test_power_grad(self):
+    def test_power_grad(self):  # noqa: F811
         def fun(x, y):
             res = x - y
             return res**x
@@ -1105,7 +1106,7 @@ class TestAutograd(mlx_tests.MLXTestCase):
         out1, dout1 = mx.jvp(outer_f, inputs, tans)
 
         @my_double.jvp
-        def random_grads(primals, tangents):
+        def random_grads(primals, tangents):  # noqa: F811
             return {
                 "out": 2 * primals["x"] * tangents["y"]
                 + 2 * primals["y"] * tangents["x"]
@@ -1397,16 +1398,16 @@ class TestAutograd(mlx_tests.MLXTestCase):
         a = mx.arange(4)
         b = mx.array([3, 2, 1, 0])
 
-        out, jout = mx.jvp(mx.sum, primals=(a,), tangents=(b,))
+        _, jout = mx.jvp(mx.sum, primals=(a,), tangents=(b,))
         self.assertEqual(jout[0].item(), 6)
 
-        out, jout = mx.jvp(mx.prod, primals=(a,), tangents=(b,))
+        out, jout = mx.jvp(mx.prod, primals=(a,), tangents=(b,))  # noqa: RUF059
         self.assertEqual(jout[0].item(), 18)
 
-        out, jout = mx.jvp(mx.min, primals=(a,), tangents=(b,))
+        _, jout = mx.jvp(mx.min, primals=(a,), tangents=(b,))
         self.assertEqual(jout[0].item(), 3)
 
-        out, jout = mx.jvp(mx.max, primals=(a,), tangents=(b,))
+        _out, jout = mx.jvp(mx.max, primals=(a,), tangents=(b,))
         self.assertEqual(jout[0].item(), 0)
 
     def test_complex_prod_vjp(self):

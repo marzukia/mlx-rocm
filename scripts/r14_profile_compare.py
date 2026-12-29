@@ -11,13 +11,30 @@ def kernel_class(name):
     lowered = name.lower()
     if any(token in lowered for token in ("sdpa", "attention", "flash", "logsumexp")):
         return "attention"
-    if any(token in lowered for token in ("cijk", "qmm", "qmv", "gemm", "matmul", "gemv", "rocblas", "ggml", "mul_mat")):
+    if any(
+        token in lowered
+        for token in (
+            "cijk",
+            "qmm",
+            "qmv",
+            "gemm",
+            "matmul",
+            "gemv",
+            "rocblas",
+            "ggml",
+            "mul_mat",
+        )
+    ):
         return "matrix"
     return "other"
 
 
 def steady(payload):
-    return [row for row in payload.get("reps", []) if not row.get("cold") and not row.get("error")]
+    return [
+        row
+        for row in payload.get("reps", [])
+        if not row.get("cold") and not row.get("error")
+    ]
 
 
 def aggregate(payload):
@@ -52,13 +69,19 @@ def main():
     for key in sorted(set(ck) | set(ak)):
         left = ck.get(key, {"launches": 0, "duration_ms": 0.0})
         right = ak.get(key, {"launches": 0, "duration_ms": 0.0})
-        table.append({
-            "kernel_name": key[0], "grid_shape": key[1], "class": kernel_class(key[0]),
-            "control_launches": left["launches"], "candidate_launches": right["launches"],
-            "control_ms": left["duration_ms"], "candidate_ms": right["duration_ms"],
-            "launch_delta": right["launches"] - left["launches"],
-            "duration_delta_ms": right["duration_ms"] - left["duration_ms"],
-        })
+        table.append(
+            {
+                "kernel_name": key[0],
+                "grid_shape": key[1],
+                "class": kernel_class(key[0]),
+                "control_launches": left["launches"],
+                "candidate_launches": right["launches"],
+                "control_ms": left["duration_ms"],
+                "candidate_ms": right["duration_ms"],
+                "launch_delta": right["launches"] - left["launches"],
+                "duration_delta_ms": right["duration_ms"] - left["duration_ms"],
+            }
+        )
     differences = []
     for name in sorted(set(cp) | set(ap)):
         left = cp.get(name, {"launches": 0, "duration_ms": 0.0})
@@ -67,7 +90,14 @@ def main():
         candidate_mean = right["launches"] / ad
         difference = candidate_mean - control_mean
         if abs(difference) > 2:
-            differences.append({"class": name, "control_mean_launches": control_mean, "candidate_mean_launches": candidate_mean, "delta": difference})
+            differences.append(
+                {
+                    "class": name,
+                    "control_mean_launches": control_mean,
+                    "candidate_mean_launches": candidate_mean,
+                    "delta": difference,
+                }
+            )
     attention_control = cp.get("attention", {"duration_ms": 0.0})["duration_ms"] / cd
     attention_candidate = ap.get("attention", {"duration_ms": 0.0})["duration_ms"] / ad
     gate_pass = cc > 0 and ac > 0 and not differences
@@ -81,7 +111,8 @@ def main():
         status = "BUILT_NEGATIVE"
     result = {
         "method": "steady per-rep class aggregation from banked profiler analysis; class gate compares mean launches per rep",
-        "control_steady_reps": cc, "candidate_steady_reps": ac,
+        "control_steady_reps": cc,
+        "candidate_steady_reps": ac,
         "window_content_gate_pass": gate_pass,
         "window_equal": "WINDOW_EQUAL" if gate_pass else "WINDOW_UNEQUAL",
         "class_launch_differences_over_2": differences,
@@ -93,7 +124,21 @@ def main():
     }
     Path(args.output).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     Path(args.table).write_text(json.dumps(table, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({k: result[k] for k in ("window_content_gate_pass", "window_equal", "class_launch_differences_over_2", "attention_candidate_ms", "class_leg_status")}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                k: result[k]
+                for k in (
+                    "window_content_gate_pass",
+                    "window_equal",
+                    "class_launch_differences_over_2",
+                    "attention_candidate_ms",
+                    "class_leg_status",
+                )
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

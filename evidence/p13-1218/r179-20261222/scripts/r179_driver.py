@@ -10,7 +10,7 @@ import signal
 import subprocess
 import time
 import traceback
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 HOME = Path(os.environ.get("R179_REMOTE_HOME", "<HOME>"))
@@ -31,14 +31,14 @@ EXPECTED_MD5 = "637ff91e27b1ed966bec41335bd6e674"
 EXPECTED_HEAD = "ff7bb2589018cc079e375d65d5d44e89dc19fffc"
 CAP_S = 300
 START_EPOCH = int(time.time())
-START_ISO = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+START_ISO = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 FAILED = 0
 CAP_STOPPED = 0
 LOCK_HANDLE = None
 
 
 def iso(epoch):
-    return datetime.fromtimestamp(epoch, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.fromtimestamp(epoch, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def log(message):
@@ -121,9 +121,21 @@ def run_arm(session, flag):
         }
     )
     command = [
-        "timeout", "-k", "5", str(remaining), str(PROFILER),
-        "--kernel-trace", "-d", str(trace), "-f", "csv", "--", str(PY),
-        str(SCRIPTS / "r179_probe.py"), str(MODEL), str(result),
+        "timeout",
+        "-k",
+        "5",
+        str(remaining),
+        str(PROFILER),
+        "--kernel-trace",
+        "-d",
+        str(trace),
+        "-f",
+        "csv",
+        "--",
+        str(PY),
+        str(SCRIPTS / "r179_probe.py"),
+        str(MODEL),
+        str(result),
     ]
     log(
         f"R179-ARM-START label={label} flag={flag} wheel_md5={EXPECTED_MD5} "
@@ -131,7 +143,12 @@ def run_arm(session, flag):
     )
     with logfile.open("w") as handle:
         completed = subprocess.run(
-            command, cwd=REPO, env=env, stdout=handle, stderr=subprocess.STDOUT
+            command,
+            cwd=REPO,
+            env=env,
+            stdout=handle,
+            stderr=subprocess.STDOUT,
+            check=False,
         )
     rc = completed.returncode
     if rc == 124:
@@ -209,11 +226,16 @@ def main():
             {"session": "session1", "arms": ["off", "on"]},
             {"session": "session2", "arms": ["on", "off"]},
         ],
-        "common_env": {"MLX_ROCM_QMM_PATH_TRACE": "1", "MLX_ROCM_RETILE_ATTENTION": "0"},
+        "common_env": {
+            "MLX_ROCM_QMM_PATH_TRACE": "1",
+            "MLX_ROCM_RETILE_ATTENTION": "0",
+        },
         "flag_env": {"off": "MLX_ROCM_QMV_USE_WARP=0", "on": "MLX_ROCM_QMV_USE_WARP=1"},
         "hard_stop_s": CAP_S,
     }
-    (ROOT / "results/run-plan.json").write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
+    (ROOT / "results/run-plan.json").write_text(
+        json.dumps(plan, indent=2, sort_keys=True) + "\n"
+    )
     for session, order in (("session1", ("off", "on")), ("session2", ("on", "off"))):
         for flag in order:
             run_arm(session, flag)
@@ -221,12 +243,18 @@ def main():
 
 
 if __name__ == "__main__":
-    signal.signal(signal.SIGTERM, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
-    signal.signal(signal.SIGINT, lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")))
+    signal.signal(
+        signal.SIGTERM,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
+    signal.signal(
+        signal.SIGINT,
+        lambda signum, frame: (_ for _ in ()).throw(RuntimeError(f"signal {signum}")),
+    )
     rc = 1
     try:
         rc = main()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         FAILED += 1
         tb = traceback.format_exc()
         if ROOT.exists():

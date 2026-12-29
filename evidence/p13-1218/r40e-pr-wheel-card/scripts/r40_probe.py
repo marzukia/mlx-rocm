@@ -38,7 +38,7 @@ def md5_file(path):
 
 
 def stream_sha(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def _so_base():
@@ -64,13 +64,21 @@ def cache_snapshot(wheel_so):
     if counters_symbol is None or peak_symbol is None:
         return None
     fields = {
-        "hits": 0, "inserts": 24, "lru_evictions": 48,
+        "hits": 0,
+        "inserts": 24,
+        "lru_evictions": 48,
         "cache_bytes_peak": 88,
     }
-    result = {name: ctypes.c_uint64.from_address(base + counters_symbol + offset).value
-              for name, offset in fields.items()}
+    result = {
+        name: ctypes.c_uint64.from_address(base + counters_symbol + offset).value
+        for name, offset in fields.items()
+    }
     result["active_cache_peak"] = ctypes.c_uint64.from_address(base + peak_symbol).value
-    result["state"] = "churned" if result["lru_evictions"] > 0 or result["active_cache_peak"] > 6272581632 else "churn-free"
+    result["state"] = (
+        "churned"
+        if result["lru_evictions"] > 0 or result["active_cache_peak"] > 6272581632
+        else "churn-free"
+    )
     return result
 
 
@@ -83,14 +91,15 @@ def main():
     global mx, np, R
     print(f"R40-ARM-ENV-GATE venv={os.environ.get('R40_VENV', 'UNKNOWN')}", flush=True)
     try:
-        import numpy as np_module
         import mlx.core as mx_module
+        import numpy as np_module
     except Exception as exc:
         print(f"R40-ARM-ENV-GATE FAIL error={type(exc).__name__}: {exc}", flush=True)
         raise
     np = np_module
     mx = mx_module
     import run as R_module
+
     R = R_module
     gate_wheel_so = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     gate_md5 = md5_file(gate_wheel_so)
@@ -99,10 +108,14 @@ def main():
     except AttributeError:
         try:
             from importlib.metadata import version as package_version
+
             mlx_version = package_version("mlx")
-        except Exception:
+        except Exception:  # noqa: BLE001
             mlx_version = "UNKNOWN"
-    print(f"R40-ARM-ENV-GATE numpy_import=PASS mlx_core_import=PASS mlx_version={mlx_version} libmlx_so_md5={gate_md5}", flush=True)
+    print(
+        f"R40-ARM-ENV-GATE numpy_import=PASS mlx_core_import=PASS mlx_version={mlx_version} libmlx_so_md5={gate_md5}",
+        flush=True,
+    )
     expected_md5 = os.environ["R40_EXPECTED_SO_MD5"]
     wheel_so = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     actual_md5 = md5_file(wheel_so)
@@ -116,21 +129,30 @@ def main():
     if len(ids) != 978:
         raise RuntimeError(f"prompt length mismatch: {len(ids)}")
     prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
-    repo_head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+    repo_head = subprocess.check_output(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
+    ).strip()
     arm = os.environ.get("R40_ARM", "unknown")
-    print("R40-ENV " + json.dumps({
-        "arm": arm,
-        "wheel_md5": actual_md5,
-        "repo_head": repo_head,
-        "resolved_model": str(model_dir),
-        "prompt_tokens": len(ids),
-        "prompt_sha256": prompt_sha,
-        "fa_profile": "absent",
-        "decode": "FROZEN_NO_DECODE_ARM",
-        "warmup_reps": 2,
-        "measured_reps": 3,
-        "shape": "GRADED_IN_MODEL_CAUSAL",
-    }, sort_keys=True), flush=True)
+    print(
+        "R40-ENV "
+        + json.dumps(
+            {
+                "arm": arm,
+                "wheel_md5": actual_md5,
+                "repo_head": repo_head,
+                "resolved_model": str(model_dir),
+                "prompt_tokens": len(ids),
+                "prompt_sha256": prompt_sha,
+                "fa_profile": "absent",
+                "decode": "FROZEN_NO_DECODE_ARM",
+                "warmup_reps": 2,
+                "measured_reps": 3,
+                "shape": "GRADED_IN_MODEL_CAUSAL",
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
 
     for warmup in range(2):
         R.identity_run(model, tok, ids, 1)
@@ -149,8 +171,15 @@ def main():
         if cache is None:
             print(f"R40-CACHE-UNAVAILABLE arm={arm} rep={rep}", flush=True)
         else:
-            print("R40-CACHE " + json.dumps({"arm": arm, "rep": rep, **cache}, sort_keys=True), flush=True)
-        print(f"R40-REP arm={arm} rep={rep} wall_ms={wall_ms:.9f} stream_sha={stream_sha(tokens_1)}", flush=True)
+            print(
+                "R40-CACHE "
+                + json.dumps({"arm": arm, "rep": rep, **cache}, sort_keys=True),
+                flush=True,
+            )
+        print(
+            f"R40-REP arm={arm} rep={rep} wall_ms={wall_ms:.9f} stream_sha={stream_sha(tokens_1)}",
+            flush=True,
+        )
 
     tokens_8 = R.identity_run(model, tok, ids, 8)
     os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
@@ -186,22 +215,37 @@ def main():
             "logits": EXPECTED_LOGITS,
         },
     }
-    (out / "result.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-    print("R40-PROBE-DONE " + json.dumps({
-        "arm": arm, "wheel_md5": actual_md5,
-        "stream_1_pass": record["stream_sha_1"] == EXPECTED_STREAM_1,
-        "stream_8_pass": record["stream_sha_8"] == EXPECTED_STREAM_8,
-        "logits_sha256": digest,
-    }, sort_keys=True), flush=True)
+    (out / "result.json").write_text(
+        json.dumps(record, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        "R40-PROBE-DONE "
+        + json.dumps(
+            {
+                "arm": arm,
+                "wheel_md5": actual_md5,
+                "stream_1_pass": record["stream_sha_1"] == EXPECTED_STREAM_1,
+                "stream_8_pass": record["stream_sha_8"] == EXPECTED_STREAM_8,
+                "logits_sha256": digest,
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "error-result.json").write_text(json.dumps({"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2) + "\n")
+        (out_dir / "error-result.json").write_text(
+            json.dumps(
+                {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2
+            )
+            + "\n"
+        )
         print(f"R40-PROBE-ERROR {type(exc).__name__}: {exc}", flush=True)
         sys.exit(1)

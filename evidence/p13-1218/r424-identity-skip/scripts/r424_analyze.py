@@ -57,7 +57,7 @@ def main():
     pairs = []
     for number in range(1, 25, 2):
         arm1, first = load_run(number)
-        arm2, second = load_run(number + 1)
+        _arm2, second = load_run(number + 1)
         off, on = (first, second) if arm1 == "off" else (second, first)
         off_walls = off["steady"]["walls_ms"]
         on_walls = on["steady"]["walls_ms"]
@@ -276,7 +276,7 @@ def main():
             f"R424_ESTIMATOR {key} mean_ms={value['mean_ms']} pair_sem_ms={value['pair_sem_ms']} sign_agreement={value['sign_agreement']} stop_and_reprice={value['stop_and_reprice_over_0_5ms_sem']}"
             for key, value in estimators.items()
         )
-        + f"\nR424_SKIP on_skipped={on_skipped} on_total={on_total_chunks} realized_fraction={on_skipped/on_total_chunks}\n"
+        + f"\nR424_SKIP on_skipped={on_skipped} on_total={on_total_chunks} realized_fraction={on_skipped / on_total_chunks}\n"
         + f"R424_OUTPUT_GATE pass={not output_failures} failures={len(output_failures)}\n"
         + f"R424_TAIL on={on_tail}/{on_total} off={off_tail}/{off_total} fisher_p={analysis['tail']['fisher_two_sided_p']}\n"
     )

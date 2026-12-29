@@ -58,7 +58,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -67,11 +66,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3F PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3F PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -184,20 +183,20 @@ def run_pass(passname, order):
                 )
             },
         }
-        path = "/tmp/p3f/%s_N%d.json" % (passname, n)
+        path = "/tmp/p3f/%s_N%d.json" % (passname, n)  # noqa: UP031
         with open(path, "w") as f:
             json.dump(record, f, indent=1)
         print(
-            "P3F-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"
+            "P3F-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"  # noqa: UP031
             % (passname, n, med3(fs), med3(rs) * 1000, med3(rems) * 1000, path),
             flush=True,
         )
         print(
-            "P3F-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"
+            "P3F-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"  # noqa: UP031
             % (
                 passname,
                 n,
-                ["%.4f" % x for x in fs],
+                [f"{x:.4f}" for x in fs],
                 ["%.4f" % (x * 1000) for x in rs],
                 ["%.4f" % (x * 1000) for x in rems],
             ),

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate the R126 route table from the wheel's dispatch conditions."""
+
 import json
 import sys
 from pathlib import Path
@@ -60,28 +61,41 @@ def main():
     rows = []
     for name, d, rows_count, query_heads, kv_heads in CASES:
         launches = d in (64, 128, 256) and rows_count > 4
-        rows.append({
-            "case": name,
-            "head_dim": d,
-            "query_rows": rows_count,
-            "query_heads": query_heads,
-            "kv_heads": kv_heads,
-            "flag_off_branch": route(d, 0),
-            "flag_on_branch": route(d, 1),
-            "does_the_re_tiled_kernel_actually_launch": launches,
-            "evidence_status": "LAUNCHED" if launches else "NULL",
-            "deciding_lines": deciding_lines(d),
-        })
+        rows.append(
+            {
+                "case": name,
+                "head_dim": d,
+                "query_rows": rows_count,
+                "query_heads": query_heads,
+                "kv_heads": kv_heads,
+                "flag_off_branch": route(d, 0),
+                "flag_on_branch": route(d, 1),
+                "does_the_re_tiled_kernel_actually_launch": launches,
+                "evidence_status": "LAUNCHED" if launches else "NULL",
+                "deciding_lines": deciding_lines(d),
+            }
+        )
     payload = {
         "status": "R126_ZERO_CARD_ROUTE_TABLE",
         "wheel_md5": "92d30c5aa731f1cd54611553350c25b8",
         "code_head": "be75e0a26fa0d036a5c188467ae22f17a36f58e7",
         "conditions": "causal bf16; no array mask, sinks, or LSE; qL>4; native WMMA present in the recorded environment",
-        "legend": {"WMMA-C": "shipped BM64/BN64/DW128", "WMMA-R": "re-tiled BM32/BN32/DW64", "FLASH": "scalar flash", "BASIC": "framework matmul+softmax+matmul decomposition"},
-        "null_cases": [row["case"] for row in rows if not row["does_the_re_tiled_kernel_actually_launch"]],
+        "legend": {
+            "WMMA-C": "shipped BM64/BN64/DW128",
+            "WMMA-R": "re-tiled BM32/BN32/DW64",
+            "FLASH": "scalar flash",
+            "BASIC": "framework matmul+softmax+matmul decomposition",
+        },
+        "null_cases": [
+            row["case"]
+            for row in rows
+            if not row["does_the_re_tiled_kernel_actually_launch"]
+        ],
         "cases": rows,
     }
-    (out / "route-table.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (out / "route-table.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R126 route table",
         "",
@@ -94,14 +108,20 @@ def main():
     ]
     for row in rows:
         deciding = "; ".join(row["deciding_lines"])
-        lines.append(f"| {row['case']} | {row['flag_off_branch']} | {row['flag_on_branch']} | {'yes' if row['does_the_re_tiled_kernel_actually_launch'] else 'no'} | {deciding} |")
+        lines.append(
+            f"| {row['case']} | {row['flag_off_branch']} | {row['flag_on_branch']} | {'yes' if row['does_the_re_tiled_kernel_actually_launch'] else 'no'} | {deciding} |"
+        )
     lines += [
         "",
         "NULL CASES: d32 and d96. They are struck from the re-tile evidence; their matching outputs are not passes.",
         "R126-SESSION-DONE failed=0 card_minutes=0",
     ]
     (out / "page.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"cases": len(rows), "null_cases": payload["null_cases"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {"cases": len(rows), "null_cases": payload["null_cases"]}, sort_keys=True
+        )
+    )
 
 
 if __name__ == "__main__":

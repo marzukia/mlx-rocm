@@ -48,26 +48,37 @@ def main():
             trimmed = trimmed_two_two(differences)
             off_gate = off["output_gate"]
             on_gate = on["output_gate"]
-            digest_keys = ("generated_token_ids", "stream_sha", "logits_sha256", "last_logits_shape")
-            digest_match = all(off_gate.get(key) == on_gate.get(key) for key in digest_keys)
+            digest_keys = (
+                "generated_token_ids",
+                "stream_sha",
+                "logits_sha256",
+                "last_logits_shape",
+            )
+            digest_match = all(
+                off_gate.get(key) == on_gate.get(key) for key in digest_keys
+            )
             if not digest_match:
                 face_failures.append(f"output_digest_mismatch face={face} pair={pair}")
             if off["prompt_sha256"] != on["prompt_sha256"]:
                 face_failures.append(f"prompt_digest_mismatch face={face} pair={pair}")
-            pairs.append({
-                "pair": pair,
-                "off_mean_ms": statistics.mean(off_walls),
-                "on_mean_ms": statistics.mean(on_walls),
-                "off_median_ms": statistics.median(off_walls),
-                "on_median_ms": statistics.median(on_walls),
-                "pair_mean_gain_ms": statistics.mean(differences),
-                "pair_median_gain_ms": statistics.median(differences),
-                "pair_trimmed_mean_ms": statistics.mean(trimmed),
-                "trimmed_differences_ms": trimmed,
-                "output_digest_match": digest_match,
-            })
+            pairs.append(
+                {
+                    "pair": pair,
+                    "off_mean_ms": statistics.mean(off_walls),
+                    "on_mean_ms": statistics.mean(on_walls),
+                    "off_median_ms": statistics.median(off_walls),
+                    "on_median_ms": statistics.median(on_walls),
+                    "pair_mean_gain_ms": statistics.mean(differences),
+                    "pair_median_gain_ms": statistics.median(differences),
+                    "pair_trimmed_mean_ms": statistics.mean(trimmed),
+                    "trimmed_differences_ms": trimmed,
+                    "output_digest_match": digest_match,
+                }
+            )
         if len(pairs) != 8:
-            results.append({"face": face, "status": "INCOMPLETE", "hard_failures": face_failures})
+            results.append(
+                {"face": face, "status": "INCOMPLETE", "hard_failures": face_failures}
+            )
             all_hard_failures.extend(face_failures)
             continue
         trimmed_gains = [pair["pair_trimmed_mean_ms"] for pair in pairs]
@@ -92,34 +103,50 @@ def main():
         trimmed_regression = trimmed_gain < -paired_band
         regression_beyond_band = median_regression or trimmed_regression
         gates_pass = not face_failures
-        status = "PASS" if all((gain_bar, resolution_bar, signs_pass, not regression_beyond_band, gates_pass)) else "FAIL"
-        results.append({
-            "face": face,
-            "status": status,
-            "trimmed_gain_ms": trimmed_gain,
-            "pair_sem_ms": pair_sem,
-            "untouched_off_sem_ms": off_sem,
-            "gain_ge_2ms": gain_bar,
-            "gain_ge_3x_pair_sem": resolution_bar,
-            "positive_pairs": positive_pairs,
-            "paired_band_ms": paired_band,
-            "treated_minus_control_median_of_medians_ms": treated_minus_control,
-            "median_regression": median_regression,
-            "trimmed_regression": trimmed_regression,
-            "regression_beyond_band": regression_beyond_band,
-            "mean_gain_ms": mean_gain,
-            "mean_pair_sem_ms": mean_pair_sem,
-            "median_of_pairs_gain_ms": median_gain,
-            "median_pair_sem_ms": median_pair_sem,
-            "off_median_of_medians_ms": off_median_of_medians,
-            "on_median_of_medians_ms": on_median_of_medians,
-            "pairs": pairs,
-            "hard_failures": face_failures,
-        })
+        status = (
+            "PASS"
+            if all(
+                (
+                    gain_bar,
+                    resolution_bar,
+                    signs_pass,
+                    not regression_beyond_band,
+                    gates_pass,
+                )
+            )
+            else "FAIL"
+        )
+        results.append(
+            {
+                "face": face,
+                "status": status,
+                "trimmed_gain_ms": trimmed_gain,
+                "pair_sem_ms": pair_sem,
+                "untouched_off_sem_ms": off_sem,
+                "gain_ge_2ms": gain_bar,
+                "gain_ge_3x_pair_sem": resolution_bar,
+                "positive_pairs": positive_pairs,
+                "paired_band_ms": paired_band,
+                "treated_minus_control_median_of_medians_ms": treated_minus_control,
+                "median_regression": median_regression,
+                "trimmed_regression": trimmed_regression,
+                "regression_beyond_band": regression_beyond_band,
+                "mean_gain_ms": mean_gain,
+                "mean_pair_sem_ms": mean_pair_sem,
+                "median_of_pairs_gain_ms": median_gain,
+                "median_pair_sem_ms": median_pair_sem,
+                "off_median_of_medians_ms": off_median_of_medians,
+                "on_median_of_medians_ms": on_median_of_medians,
+                "pairs": pairs,
+                "hard_failures": face_failures,
+            }
+        )
         all_hard_failures.extend(face_failures)
     pass_faces = sum(row["status"] == "PASS" for row in results)
     overall = "PASS" if len(results) == 4 and pass_faces == 4 else "FAIL"
-    read = "SHIPS_SECOND_CHANGE_AFTER_PR21" if pass_faces >= 3 else "PHI4_ONLY_BRANCH_ITEM"
+    read = (
+        "SHIPS_SECOND_CHANGE_AFTER_PR21" if pass_faces >= 3 else "PHI4_ONLY_BRANCH_ITEM"
+    )
     payload = {
         "status": overall,
         "read": read,
@@ -137,7 +164,11 @@ def main():
     }
     elapsed_path = root / "ELAPSED.txt"
     if elapsed_path.is_file():
-        payload["elapsed"] = dict(line.split("=", 1) for line in elapsed_path.read_text().splitlines() if "=" in line)
+        payload["elapsed"] = dict(
+            line.split("=", 1)
+            for line in elapsed_path.read_text().splitlines()
+            if "=" in line
+        )
     (root / "RESULTS.json").write_text(json.dumps(payload, indent=2) + "\n")
     lines = []
     for row in results:
@@ -151,14 +182,43 @@ def main():
             f"treated_minus_control_median_of_medians_ms={row['treated_minus_control_median_of_medians_ms']:.9f} "
             f"mean_gain_ms={row['mean_gain_ms']:.9f} median_of_pairs_gain_ms={row['median_of_pairs_gain_ms']:.9f}"
         )
-    lines.append("R430_COUNT pairs=32 arms=64 processes=64 repetitions_per_arm=11 steady_reps=10")
-    lines.append(f"R430_STATUS={overall} READ={read} PASS_FACES={pass_faces} ARMS=64 PROCESSES=64 STEADY_REPS_PER_ARM=10 SOURCE_HEAD={EXPECTED_HEAD} WHEEL_MD5={EXPECTED_WHEEL}")
+    lines.append(
+        "R430_COUNT pairs=32 arms=64 processes=64 repetitions_per_arm=11 steady_reps=10"
+    )
+    lines.append(
+        f"R430_STATUS={overall} READ={read} PASS_FACES={pass_faces} ARMS=64 PROCESSES=64 STEADY_REPS_PER_ARM=10 SOURCE_HEAD={EXPECTED_HEAD} WHEEL_MD5={EXPECTED_WHEEL}"
+    )
     if "elapsed" in payload:
-        lines.append(f"R430_ELAPSED start_iso={payload['elapsed']['start_iso']} done_iso={payload['elapsed']['done_iso']} elapsed_s={payload['elapsed']['elapsed_s']}")
+        lines.append(
+            f"R430_ELAPSED start_iso={payload['elapsed']['start_iso']} done_iso={payload['elapsed']['done_iso']} elapsed_s={payload['elapsed']['elapsed_s']}"
+        )
     (root / "RESULTS.txt").write_text("\n".join(lines) + "\n")
-    terminal = "# R430 powered transfer terminal\n\n" + "\n".join(lines) + "\n\nNo PR head move, merge, deploy, anchor change, or vLLM touch.\n"
+    terminal = (
+        "# R430 powered transfer terminal\n\n"
+        + "\n".join(lines)
+        + "\n\nNo PR head move, merge, deploy, anchor change, or vLLM touch.\n"
+    )
     (root / "TERMINAL.md").write_text(terminal)
-    print(json.dumps({"status": overall, "read": read, "pass_faces": pass_faces, "faces": [{"face": row["face"], "status": row["status"], "trimmed_gain_ms": row.get("trimmed_gain_ms"), "pair_sem_ms": row.get("pair_sem_ms"), "untouched_off_sem_ms": row.get("untouched_off_sem_ms")} for row in results]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": overall,
+                "read": read,
+                "pass_faces": pass_faces,
+                "faces": [
+                    {
+                        "face": row["face"],
+                        "status": row["status"],
+                        "trimmed_gain_ms": row.get("trimmed_gain_ms"),
+                        "pair_sem_ms": row.get("pair_sem_ms"),
+                        "untouched_off_sem_ms": row.get("untouched_off_sem_ms"),
+                    }
+                    for row in results
+                ],
+            },
+            sort_keys=True,
+        )
+    )
     return 0
 
 

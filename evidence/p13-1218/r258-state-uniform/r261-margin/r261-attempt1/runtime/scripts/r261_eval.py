@@ -7,7 +7,9 @@ import os
 import statistics
 from pathlib import Path
 
-_spec = importlib.util.spec_from_file_location("r258_eval_for_r261", Path(__file__).with_name("r258_eval.py"))
+_spec = importlib.util.spec_from_file_location(
+    "r258_eval_for_r261", Path(__file__).with_name("r258_eval.py")
+)
 base = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(base)
 
@@ -23,13 +25,19 @@ def _numeric(value):
 def _steady_records(item):
     if not item:
         return []
-    return [record for record in (item.get("r255_repetitions") or []) if not record.get("cold") and _numeric(record.get("wall_ms"))]
+    return [
+        record
+        for record in (item.get("r255_repetitions") or [])
+        if not record.get("cold") and _numeric(record.get("wall_ms"))
+    ]
 
 
 def _valid(item, expected):
     if not item or item.get("status") != "COMPLETE" or item.get("rc") != 0:
         return False
-    if (item.get("identity") or {}).get("status") != "MATCH" or item.get("closure_gate_pass") is not True:
+    if (item.get("identity") or {}).get("status") != "MATCH" or item.get(
+        "closure_gate_pass"
+    ) is not True:
         return False
     if item.get("r257_load_witness_pass") is not True:
         return False
@@ -50,7 +58,10 @@ def _valid(item, expected):
 def _trend(records):
     if len(records) < 4:
         return {"slope_ms_per_rep": None, "se": None, "t": None}
-    xs = [record.get("rep") if isinstance(record.get("rep"), (int, float)) else index for index, record in enumerate(records)]
+    xs = [
+        record.get("rep") if isinstance(record.get("rep"), (int, float)) else index
+        for index, record in enumerate(records)
+    ]
     walls = [record["wall_ms"] for record in records]
     x_mean = statistics.mean(xs)
     y_mean = statistics.mean(walls)
@@ -58,7 +69,9 @@ def _trend(records):
     if not denominator:
         return {"slope_ms_per_rep": None, "se": None, "t": None}
     slope = sum((x - x_mean) * (y - y_mean) for x, y in zip(xs, walls)) / denominator
-    residual = sum((y - (y_mean + slope * (x - x_mean))) ** 2 for x, y in zip(xs, walls))
+    residual = sum(
+        (y - (y_mean + slope * (x - x_mean))) ** 2 for x, y in zip(xs, walls)
+    )
     se = (residual / (len(walls) - 2) / denominator) ** 0.5 if len(walls) > 2 else None
     if se:
         t = slope / se
@@ -74,9 +87,19 @@ def _process(item, expected):
     walls = [record["wall_ms"] for record in records]
     raw_median = statistics.median(walls) if walls else None
     threshold = 1.25 * raw_median if raw_median is not None else None
-    kept = [record for record in records if threshold is not None and record["wall_ms"] <= threshold]
-    stalls = [record for record in records if threshold is not None and record["wall_ms"] > threshold]
-    plateau = statistics.median([record["wall_ms"] for record in kept]) if kept else None
+    kept = [
+        record
+        for record in records
+        if threshold is not None and record["wall_ms"] <= threshold
+    ]
+    stalls = [
+        record
+        for record in records
+        if threshold is not None and record["wall_ms"] > threshold
+    ]
+    plateau = (
+        statistics.median([record["wall_ms"] for record in kept]) if kept else None
+    )
     trend = _trend(kept)
     nonstall_walls = [record["wall_ms"] for record in kept]
     w15_values = nonstall_walls[-15:] if nonstall_walls else []
@@ -85,7 +108,12 @@ def _process(item, expected):
     w5 = statistics.median(w5_values) if w5_values else None
     t = trend["t"]
     window_difference = abs(w15 - w5) if w15 is not None and w5 is not None else None
-    settled = t is not None and window_difference is not None and abs(t) < 3 and window_difference <= 1.5
+    settled = (
+        t is not None
+        and window_difference is not None
+        and abs(t) < 3
+        and window_difference <= 1.5
+    )
     return {
         "valid": _valid(item, expected),
         "raw_median_ms": raw_median,
@@ -99,7 +127,9 @@ def _process(item, expected):
         "t": t,
         "W15_ms": w15,
         "W5_ms": w5,
-        "D15_ms": trend["slope_ms_per_rep"] * 15 if trend["slope_ms_per_rep"] is not None else None,
+        "D15_ms": trend["slope_ms_per_rep"] * 15
+        if trend["slope_ms_per_rep"] is not None
+        else None,
         "window_difference_ms": window_difference,
         "settled": settled,
     }
@@ -107,7 +137,15 @@ def _process(item, expected):
 
 def _stats(values):
     if not values:
-        return {"n": 0, "mean_ms": None, "sd_ms": None, "sem_ms": None, "margin_ms": None, "margin_sem": None, "verdict": "UNEXECUTED_STATISTIC"}
+        return {
+            "n": 0,
+            "mean_ms": None,
+            "sd_ms": None,
+            "sem_ms": None,
+            "margin_ms": None,
+            "margin_sem": None,
+            "verdict": "UNEXECUTED_STATISTIC",
+        }
     mean = statistics.mean(values)
     sd = statistics.stdev(values) if len(values) > 1 else 0.0
     sem = sd / (len(values) ** 0.5) if len(values) > 1 else None
@@ -121,19 +159,31 @@ def _stats(values):
         verdict = "FAIL"
     else:
         verdict = "UNRESOLVED"
-    return {"n": len(values), "mean_ms": mean, "sd_ms": sd, "sem_ms": sem, "margin_ms": margin, "margin_sem": margin_sem, "verdict": verdict}
+    return {
+        "n": len(values),
+        "mean_ms": mean,
+        "sd_ms": sd,
+        "sem_ms": sem,
+        "margin_ms": margin,
+        "margin_sem": margin_sem,
+        "verdict": verdict,
+    }
 
 
 def _session(processes, labels):
     values = [processes[label]["plateau_ms"] for label in labels]
     result = _stats(values)
-    result.update({
-        "labels": list(labels),
-        "plateau_medians_ms": values,
-        "stall_count": sum(processes[label]["stall_count"] for label in labels),
-        "stall_indices": {label: processes[label]["stall_indices"] for label in labels},
-        "spread_ms": max(values) - min(values) if values else None,
-    })
+    result.update(
+        {
+            "labels": list(labels),
+            "plateau_medians_ms": values,
+            "stall_count": sum(processes[label]["stall_count"] for label in labels),
+            "stall_indices": {
+                label: processes[label]["stall_indices"] for label in labels
+            },
+            "spread_ms": max(values) - min(values) if values else None,
+        }
+    )
     return result
 
 
@@ -161,7 +211,12 @@ def evaluate(phases, arm_specs):
             "stop_reason": stop_reason or "UNEXECUTED_STATISTIC",
             "invalid_arms": invalid + r259_invalid,
             "arm_values": processes,
-            "reads": {"R261": {"outcome": "UNEXECUTED_STATISTIC", "invalid_arms": invalid + r259_invalid}},
+            "reads": {
+                "R261": {
+                    "outcome": "UNEXECUTED_STATISTIC",
+                    "invalid_arms": invalid + r259_invalid,
+                }
+            },
             "grade_publishes": False,
             "percentage_from_round": "NOT_PUBLISHED",
             "reference_licence": "REFERENCE_LICENCE_WITHHELD",
@@ -169,7 +224,9 @@ def evaluate(phases, arm_specs):
         }
     r259_session = _session(r259_processes, R259_LABELS)
     r261_session = _session(processes, R261_LABELS)
-    pooled_values = r259_session["plateau_medians_ms"] + r261_session["plateau_medians_ms"]
+    pooled_values = (
+        r259_session["plateau_medians_ms"] + r261_session["plateau_medians_ms"]
+    )
     pooled = _stats(pooled_values)
     pooled["labels"] = list(R259_LABELS + R261_LABELS)
     pooled["stall_count"] = r259_session["stall_count"] + r261_session["stall_count"]
@@ -216,11 +273,17 @@ def terminal_report(phases, evaluation, log, all_labels):
             continue
         values = evaluation.get("arm_values", {}).get(label, {})
         identity = (item.get("identity") or {}).get("status", "NOT_EVALUABLE")
-        log(f"R261-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} plateau_ms={values.get('plateau_ms')} raw_median_ms={values.get('raw_median_ms')} stall_count={values.get('stall_count')} stall_indices={values.get('stall_indices')} slope_ms_per_rep={values.get('slope_ms_per_rep')} slope_se={values.get('slope_se')} t={values.get('t')} W15_ms={values.get('W15_ms')} W5_ms={values.get('W5_ms')} settled={values.get('settled')}")
+        log(
+            f"R261-TERMINAL-ARM phase={label} rc={item.get('rc', 'NOT_RUN')} status={item.get('status', 'NOT_RUN')} identity={identity} plateau_ms={values.get('plateau_ms')} raw_median_ms={values.get('raw_median_ms')} stall_count={values.get('stall_count')} stall_indices={values.get('stall_indices')} slope_ms_per_rep={values.get('slope_ms_per_rep')} slope_se={values.get('slope_se')} t={values.get('t')} W15_ms={values.get('W15_ms')} W5_ms={values.get('W5_ms')} settled={values.get('settled')}"
+        )
         if item.get("r255_repetitions") is not None:
-            log(f"R261-TERMINAL-REPETITIONS phase={label} records={json.dumps(item.get('r255_repetitions', []), sort_keys=True)}")
+            log(
+                f"R261-TERMINAL-REPETITIONS phase={label} records={json.dumps(item.get('r255_repetitions', []), sort_keys=True)}"
+            )
         if item.get("whole_process_dcache_stats"):
-            log(f"R261-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}")
+            log(
+                f"R261-WHOLE-PROCESS phase={label} line={item['whole_process_dcache_stats']}"
+            )
     for name, read in evaluation.get("reads", {}).items():
         log(f"R261-READ {name} {json.dumps(read, sort_keys=True)}")
     log(f"R261-RECONCILIATION requested_processes=5 delivered_processes={len(phases)}")

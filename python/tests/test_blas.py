@@ -1,8 +1,7 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-import unittest
-from itertools import permutations
 
 import mlx.core as mx
 import mlx_tests

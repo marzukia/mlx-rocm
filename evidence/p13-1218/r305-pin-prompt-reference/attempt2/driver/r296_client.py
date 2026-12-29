@@ -10,7 +10,9 @@ import urllib.request
 from pathlib import Path
 
 EXPECTED_TOKENS = 996
-EXPECTED_PROMPT_SHA256 = "13dfa6fb98fc7b0ad82f75144496ffe35a486887e3dec82fd2cf6f1b28857d3f"
+EXPECTED_PROMPT_SHA256 = (
+    "13dfa6fb98fc7b0ad82f75144496ffe35a486887e3dec82fd2cf6f1b28857d3f"
+)
 GENERATED_TOKENS = 512
 
 
@@ -38,10 +40,14 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(model_src)
     ids = R.encode(tokenizer, text, chat=False)
     if len(ids) != EXPECTED_TOKENS:
-        raise RuntimeError(f"chat=False prompt length is {len(ids)}, expected {EXPECTED_TOKENS}")
+        raise RuntimeError(
+            f"chat=False prompt length is {len(ids)}, expected {EXPECTED_TOKENS}"
+        )
     prompt_sha = hashlib.sha256((" ".join(map(str, ids))).encode()).hexdigest()
     if prompt_sha != EXPECTED_PROMPT_SHA256:
-        raise RuntimeError(f"chat=False prompt digest is {prompt_sha}, expected {EXPECTED_PROMPT_SHA256}")
+        raise RuntimeError(
+            f"chat=False prompt digest is {prompt_sha}, expected {EXPECTED_PROMPT_SHA256}"
+        )
     prompt_record = {
         "chat_form": "chat=False",
         "prompt_tokens": len(ids),
@@ -49,10 +55,14 @@ def main():
         "prompt_digest16": prompt_sha[:16],
         "prompt_ids": ids,
     }
-    (out / "prompt-ids.json").write_text(json.dumps(prompt_record, indent=2, sort_keys=True) + "\n")
+    (out / "prompt-ids.json").write_text(
+        json.dumps(prompt_record, indent=2, sort_keys=True) + "\n"
+    )
     model_file = Path(os.environ["R296_MODEL_FILE"])
     source_model_file = Path(
-        os.environ.get("R296_SOURCE_MODEL_FILE", str(Path(model_src) / "model.safetensors"))
+        os.environ.get(
+            "R296_SOURCE_MODEL_FILE", str(Path(model_src) / "model.safetensors")
+        )
     )
     server = Path(os.environ["R296_SERVER"])
     model_md5 = md5_file(model_file)
@@ -75,7 +85,9 @@ def main():
             "build_id": build_id,
             **prompt_record,
         }
-        (out / "prompt.json").write_text(json.dumps(dry, indent=2, sort_keys=True) + "\n")
+        (out / "prompt.json").write_text(
+            json.dumps(dry, indent=2, sort_keys=True) + "\n"
+        )
         print(
             "R305-ATTEMPT2-DRY-DONE "
             + json.dumps(
@@ -107,18 +119,25 @@ def main():
             "return_tokens": True,
         }
     ).encode()
-    with urllib.request.urlopen(server_url + "/completions", data=body, timeout=120) as response:
+    with urllib.request.urlopen(
+        server_url + "/completions", data=body, timeout=120
+    ) as response:
         payload = json.loads(response.read())
     timings = payload.get("timings", {})
     processed_prompt_tokens = int(timings.get("prompt_n", -1))
     tokens_evaluated = int(payload.get("tokens_evaluated", -1))
-    if processed_prompt_tokens != EXPECTED_TOKENS or tokens_evaluated != EXPECTED_TOKENS:
+    if (
+        processed_prompt_tokens != EXPECTED_TOKENS
+        or tokens_evaluated != EXPECTED_TOKENS
+    ):
         raise RuntimeError(
             f"reference processed prompt counts are prompt_n={processed_prompt_tokens}, tokens_evaluated={tokens_evaluated}, expected {EXPECTED_TOKENS}"
         )
     tokens = payload.get("tokens") or []
     if len(tokens) != GENERATED_TOKENS:
-        raise RuntimeError(f"reference generated {len(tokens)} tokens, expected {GENERATED_TOKENS}")
+        raise RuntimeError(
+            f"reference generated {len(tokens)} tokens, expected {GENERATED_TOKENS}"
+        )
     content = payload.get("content")
     if content is None:
         content = tokenizer.decode(tokens, skip_special_tokens=False)
@@ -150,7 +169,9 @@ def main():
         },
         "http_payload": payload,
     }
-    (out / "result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (out / "result.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     print(
         "R305-ATTEMPT2-CLIENT-DONE "
         + json.dumps(

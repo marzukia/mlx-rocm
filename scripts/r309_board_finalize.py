@@ -31,17 +31,17 @@ def scrub(text, home, box):
     replacements = [
         (re.compile(re.escape(home)), "<HOME>"),
         (re.compile(r"/home/[A-Za-z0-9_.-]+"), "<HOME>"),
-        (re.compile("mar" + "zuki-[A-Za-z0-9_.-]+", re.I), "<HOST>"),
+        (re.compile("mar" + "zuki-[A-Za-z0-9_.-]+", re.IGNORECASE), "<HOST>"),
         (
             re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
             "<TAILNET>",
         ),
         (re.compile(r"192\.168\.122\.\d+"), "<GUEST_LAN>"),
         (re.compile(r"192\.168\.1\.\d+\b"), "<BOX_LAN>"),
-        (re.compile("and" + "ryo", re.I), "<OPERATOR>"),
+        (re.compile("and" + "ryo", re.IGNORECASE), "<OPERATOR>"),
         (re.compile("ne" + "on" + "vm@"), "<GUEST_USER>@"),
         (re.compile("/mnt/" + "models"), "<MODELS>"),
-        (re.compile("junk" + "yard\\.sh", re.I), "<DOMAIN>"),
+        (re.compile("junk" + "yard\\.sh", re.IGNORECASE), "<DOMAIN>"),
         (re.compile(r"[A-Za-z0-9_.-]+@" + "ag" + r"\.mrzk\.io"), "<EMAIL>"),
     ]
     for pattern, replacement in replacements:
@@ -75,14 +75,14 @@ def cache_peak(data):
 
 def identifier_patterns():
     return [
-        re.compile("mar" + "zuki-[A-Za-z0-9_.-]+", re.I),
+        re.compile("mar" + "zuki-[A-Za-z0-9_.-]+", re.IGNORECASE),
         re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
-        re.compile("and" + "ryo", re.I),
+        re.compile("and" + "ryo", re.IGNORECASE),
         re.compile("ne" + "on" + "vm@"),
         re.compile(r"192\.168\.122\.\d+"),
         re.compile(r"192\.168\.1\.\d+\b"),
         re.compile("/mnt/" + "models"),
-        re.compile("junk" + "yard\\.sh", re.I),
+        re.compile("junk" + "yard\\.sh", re.IGNORECASE),
         re.compile(r"[A-Za-z0-9_.-]+@" + "ag" + r"\.mrzk\.io"),
     ]
 
@@ -106,14 +106,13 @@ def main():
         path = raw / (face + ".json")
         if not path.exists():
             lines.append(
-                "FACE face=%s status=MISSING rc=%s elapsed_s=%s." % (face, rc, elapsed)
+                f"FACE face={face} status=MISSING rc={rc} elapsed_s={elapsed}."
             )
             continue
         data = json.loads(path.read_text())
         steady = data.get("steady", {})
         lines.append(
-            "FACE face=%s status=%s steady_n=%s median_ms=%s spread_ms=%s evictions=%s churned=%s churn_state_label=%s stream_stable=%s valid=%s cache_peak=%s wheel_so_md5=%s generate_py_md5=%s cache_py_md5=%s release=%s gen_tokens=%s prompt_tokens=%s source_head=%s record_head=%s mlx_version=%s model=%s rc=%s elapsed_s=%s."
-            % (
+            "FACE face={} status={} steady_n={} median_ms={} spread_ms={} evictions={} churned={} churn_state_label={} stream_stable={} valid={} cache_peak={} wheel_so_md5={} generate_py_md5={} cache_py_md5={} release={} gen_tokens={} prompt_tokens={} source_head={} record_head={} mlx_version={} model={} rc={} elapsed_s={}.".format(
                 face,
                 "COMPLETE" if data.get("complete") else "INCOMPLETE",
                 steady.get("n"),
@@ -140,7 +139,7 @@ def main():
             )
         )
     lines.append(
-        "BOARD run_rc=%s; no anchor percentage or verdict is computed here." % run_rc
+        f"BOARD run_rc={run_rc}; no anchor percentage or verdict is computed here."
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
     names = sorted(path.name for path in raw.iterdir() if path.is_file())
@@ -154,15 +153,15 @@ def main():
     mlx_version = os.environ.get("R309_MLX_VERSION", "unknown")
     manifest_lines = [
         "# R309 merged-wheel board manifest",
-        "source_head=%s" % source_head,
-        "record_head=%s" % record_head,
-        "mlx_version=%s" % mlx_version,
-        "tool_md5=%s" % md5(tool),
-        "finalize_md5=%s" % md5(Path(__file__).resolve()),
-        "wheel_so_md5=%s" % md5(so),
-        "prompt_md5=%s" % md5(prompt),
-        "run_rc=%s" % run_rc,
-        "scrubbed_files=%d" % len(tracked_names),
+        f"source_head={source_head}",
+        f"record_head={record_head}",
+        f"mlx_version={mlx_version}",
+        f"tool_md5={md5(tool)}",
+        f"finalize_md5={md5(Path(__file__).resolve())}",
+        f"wheel_so_md5={md5(so)}",
+        f"prompt_md5={md5(prompt)}",
+        f"run_rc={run_rc}",
+        "scrubbed_files=%d" % len(tracked_names),  # noqa: UP031
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(manifest_lines) + "\n")
@@ -227,7 +226,7 @@ def main():
     files.add(file_count_path)
     files = sorted(files)
     (file_count_path).write_text(
-        "tracked_files=%d\nmd5_verified_files=%d\nmanifest_listed_files=%d\nidentifier_hit_count=%d\n"
+        "tracked_files=%d\nmd5_verified_files=%d\nmanifest_listed_files=%d\nidentifier_hit_count=%d\n"  # noqa: UP031
         % (
             len([p for p in files if p.name not in metadata]),
             len(files),
@@ -236,11 +235,11 @@ def main():
         )
     )
     checksum_lines = [
-        "%s  %s" % (md5(path), path.relative_to(out).as_posix()) for path in files
+        f"{md5(path)}  {path.relative_to(out).as_posix()}" for path in files
     ]
     (out / "MD5SUMS").write_text("\n".join(checksum_lines) + "\n")
     print(
-        "R309-FINALIZE identifier_hits=%d identifier_files=%d md5_files=%d"
+        "R309-FINALIZE identifier_hits=%d identifier_files=%d md5_files=%d"  # noqa: UP031
         % (occurrences, len(files_with_hits), len(checksum_lines))
     )
     return 2 if occurrences else 0

@@ -106,7 +106,7 @@ def run_command(cmd: list[str]) -> str:
             if arg == "--prompt":
                 skip_next = True
     print(f"\n$ {shlex.join(printed_cmd)}")
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     output = (proc.stdout or "") + (proc.stderr or "")
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed with exit code {proc.returncode}\n{output}")
@@ -209,14 +209,14 @@ def run_mlx(cfg: dict[str, str], variant: str, args: argparse.Namespace) -> RunS
         try:
             import mlx_lm
             from mlx_lm.generate import stream_generate as lm_stream_generate
-        except Exception:
+        except Exception:  # noqa: BLE001
             mlx_lm = None
             lm_stream_generate = None
 
         try:
             from mlx_vlm import load as vlm_load
             from mlx_vlm import stream_generate as vlm_stream_generate
-        except Exception:
+        except Exception:  # noqa: BLE001
             vlm_load = None
             vlm_stream_generate = None
 
@@ -287,7 +287,7 @@ def run_mlx(cfg: dict[str, str], variant: str, args: argparse.Namespace) -> RunS
                 mx.synchronize()
 
         # Timed run
-        print(f"  Running timed generation...")
+        print("  Running timed generation...")
 
         # Use stream_generate to get accurate per-token timings in a single pass
         # This avoids running the prompt twice and eliminates tokenization overhead from the timing
@@ -307,7 +307,7 @@ def run_mlx(cfg: dict[str, str], variant: str, args: argparse.Namespace) -> RunS
             final_stats = response
 
         mx.synchronize()
-        total_time = time.perf_counter() - start_time
+        time.perf_counter() - start_time
 
         if final_stats is None:
             raise RuntimeError("Generation produced no output.")
@@ -321,13 +321,13 @@ def run_mlx(cfg: dict[str, str], variant: str, args: argparse.Namespace) -> RunS
         peak_mem_gb = None
         try:
             peak_mem_gb = mx.metal.get_peak_memory() / (1024**3)
-        except:
+        except Exception:  # noqa: BLE001
             try:
                 peak_mem_gb = mx.gpu.get_peak_memory() / (1024**3)
-            except:
+            except Exception:  # noqa: BLE001
                 try:
                     peak_mem_gb = mx.get_peak_memory() / (1024**3)
-                except:
+                except Exception:  # noqa: BLE001, S110
                     pass
 
         if args.show_raw_output:
@@ -345,7 +345,7 @@ def run_mlx(cfg: dict[str, str], variant: str, args: argparse.Namespace) -> RunS
             gen_tps=gen_tps,
             peak_mem_gb=peak_mem_gb,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         import traceback
 
         traceback.print_exc()
@@ -425,7 +425,7 @@ def run_llama_cli(
         if args.show_raw_output:
             print(output)
         return parse_llama_cli_stats(output, variant=variant, model=model_name)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return RunStats(
             variant=variant,
             backend="llama",

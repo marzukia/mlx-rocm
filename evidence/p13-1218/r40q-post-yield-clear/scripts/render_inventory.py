@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / "inventory.md"
 target = ROOT / "inventory.html"
 lines = source.read_text().splitlines()
-out = ["<!doctype html>", "<html><head><meta charset=\"utf-8\"><title>R40P generate-step source inventory</title></head><body>"]
+out = [
+    "<!doctype html>",
+    '<html><head><meta charset="utf-8"><title>R40P generate-step source inventory</title></head><body>',
+]
 in_table = False
 header_done = False
 
@@ -29,7 +32,11 @@ for line in lines:
         if all(re.fullmatch(r":?-+:?", cell) for cell in cells):
             continue
         tag = "td" if header_done else "th"
-        out.append("<tr>" + "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in cells) + "<span style=\"display:none\">;</span></tr>")
+        out.append(
+            "<tr>"
+            + "".join(f"<{tag}>{inline(cell)}</{tag}>" for cell in cells)
+            + '<span style="display:none">;</span></tr>'
+        )
         header_done = True
         continue
     if in_table:

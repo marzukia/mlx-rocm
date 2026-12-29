@@ -2,6 +2,7 @@
 """R29 file-only launch-attributable idle read from the banked R6 trace."""
 
 import csv
+import itertools
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -24,7 +25,15 @@ def kernel_class(name):
         return "dense_gemm"
     if "qmv_wide_kernel" in name:
         return "matvec"
-    if any(token in lowered for token in ("kernel_sdpav_1pass", "kernel_sdpa_flash_wmma", "flash_attention", "attention")):
+    if any(
+        token in lowered
+        for token in (
+            "kernel_sdpav_1pass",
+            "kernel_sdpa_flash_wmma",
+            "flash_attention",
+            "attention",
+        )
+    ):
         return "attention"
     return "other"
 
@@ -41,7 +50,9 @@ def branch(value_ms):
 
 def main():
     raw = json.loads((BASE / "raw/phi4-mini-unprofiled.json").read_text())
-    with (BASE / "traces/arm/node-a/2317751_kernel_trace.csv").open(newline="") as handle:
+    with (BASE / "traces/arm/node-a/2317751_kernel_trace.csv").open(
+        newline=""
+    ) as handle:
         rows = list(csv.DictReader(handle))
     reps = []
     for record in raw["reps"]:
@@ -57,7 +68,7 @@ def main():
         long_gap_count = 0
         dispatch_by_next_class = defaultdict(int)
         negative_gap_count = 0
-        for previous, following in zip(selected, selected[1:]):
+        for previous, following in itertools.pairwise(selected):
             gap = int(following["Start_Timestamp"]) - int(previous["End_Timestamp"])
             if gap < 0:
                 negative_gap_count += 1
@@ -69,7 +80,9 @@ def main():
             else:
                 dispatch_ns += gap
                 dispatch_by_next_class[kernel_class(following["Kernel_Name"])] += gap
-        kernel_sum_ns = sum(int(row["End_Timestamp"]) - int(row["Start_Timestamp"]) for row in selected)
+        kernel_sum_ns = sum(
+            int(row["End_Timestamp"]) - int(row["Start_Timestamp"]) for row in selected
+        )
         trace_start = int(selected[0]["Start_Timestamp"])
         trace_end = int(selected[-1]["End_Timestamp"])
         edge_idle_ns = max(0, trace_start - start) + max(0, end - trace_end)
@@ -83,8 +96,16 @@ def main():
         dispatch_idle_ms = dispatch_ns / 1e6
         rep_result = {
             "rep": record["rep"],
-            "raw_window": {"start_ns": start, "end_ns": end, "duration_ms": (end - start) / 1e6},
-            "trace_window": {"start_ns": trace_start, "end_ns": trace_end, "duration_ms": (trace_end - trace_start) / 1e6},
+            "raw_window": {
+                "start_ns": start,
+                "end_ns": end,
+                "duration_ms": (end - start) / 1e6,
+            },
+            "trace_window": {
+                "start_ns": trace_start,
+                "end_ns": trace_end,
+                "duration_ms": (trace_end - trace_start) / 1e6,
+            },
             "trace_rows": len(selected),
             "negative_gap_count": negative_gap_count,
             "kernel_sum_ms": kernel_sum_ns / 1e6,
@@ -95,9 +116,14 @@ def main():
             "edge_idle_ms": edge_idle_ns / 1e6,
             "idle_attributable_to_small_op_classes_ms": sum(small_op_by_class.values()),
             "small_op_dispatch_idle_by_next_class_ms": small_op_by_class,
-            "all_dispatch_idle_by_next_class_ms": {name: value / 1e6 for name, value in sorted(dispatch_by_next_class.items())},
-            "reconciliation_error_ms": (raw_wall_minus_kernel_ns - reconciliation_ns) / 1e6,
-            "reconciliation_pass": abs(raw_wall_minus_kernel_ns - reconciliation_ns) <= 1000,
+            "all_dispatch_idle_by_next_class_ms": {
+                name: value / 1e6
+                for name, value in sorted(dispatch_by_next_class.items())
+            },
+            "reconciliation_error_ms": (raw_wall_minus_kernel_ns - reconciliation_ns)
+            / 1e6,
+            "reconciliation_pass": abs(raw_wall_minus_kernel_ns - reconciliation_ns)
+            <= 1000,
             "pre_registered_branch": branch(dispatch_idle_ms),
         }
         reps.append(rep_result)
@@ -121,10 +147,19 @@ def main():
         "reps": reps,
         "summary": {
             "steady_reps": len(reps),
-            "dispatch_attributable_idle_range_ms": [min(row["dispatch_attributable_idle_ms_le_1ms"] for row in reps), max(row["dispatch_attributable_idle_ms_le_1ms"] for row in reps)],
-            "long_gap_mass_range_ms": [min(row["long_gap_census"]["mass_ms"] for row in reps), max(row["long_gap_census"]["mass_ms"] for row in reps)],
+            "dispatch_attributable_idle_range_ms": [
+                min(row["dispatch_attributable_idle_ms_le_1ms"] for row in reps),
+                max(row["dispatch_attributable_idle_ms_le_1ms"] for row in reps),
+            ],
+            "long_gap_mass_range_ms": [
+                min(row["long_gap_census"]["mass_ms"] for row in reps),
+                max(row["long_gap_census"]["mass_ms"] for row in reps),
+            ],
             "all_reconciliation_pass": all(row["reconciliation_pass"] for row in reps),
-            "per_rep_branches": [{"rep": row["rep"], "branch": row["pre_registered_branch"]} for row in reps],
+            "per_rep_branches": [
+                {"rep": row["rep"], "branch": row["pre_registered_branch"]}
+                for row in reps
+            ],
             "decision_basis": "Per-rep branches are reported; no median or mean is used to choose a verdict.",
             "r26_closure": "REOPENED_UNPRICED",
             "r28_attempt_4": "FROZEN_PENDING_CLOUDY_R29_RULING",
@@ -136,7 +171,9 @@ def main():
             "No anchor percentage, build, PR, merge, or attempt 4 is claimed.",
         ],
     }
-    (OUT / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R29 launch-attributable idle read",
         "",
@@ -164,10 +201,14 @@ def main():
     ]
     (OUT / "read.md").write_text("\n".join(lines))
     print(f"R29_STEADY_REPS {len(reps)}")
-    print(f"R29_DISPATCH_IDLE_RANGE_MS {result['summary']['dispatch_attributable_idle_range_ms'][0]:.6f} {result['summary']['dispatch_attributable_idle_range_ms'][1]:.6f}")
+    print(
+        f"R29_DISPATCH_IDLE_RANGE_MS {result['summary']['dispatch_attributable_idle_range_ms'][0]:.6f} {result['summary']['dispatch_attributable_idle_range_ms'][1]:.6f}"
+    )
     print(f"R29_ALL_RECONCILIATION_PASS {result['summary']['all_reconciliation_pass']}")
     for row in reps:
-        print(f"R29_REP {row['rep']} dispatch_ms={row['dispatch_attributable_idle_ms_le_1ms']:.6f} long_gap_count={row['long_gap_census']['count']} long_gap_ms={row['long_gap_census']['mass_ms']:.6f} small_op_ms={row['idle_attributable_to_small_op_classes_ms']:.6f} branch={row['pre_registered_branch']}")
+        print(
+            f"R29_REP {row['rep']} dispatch_ms={row['dispatch_attributable_idle_ms_le_1ms']:.6f} long_gap_count={row['long_gap_census']['count']} long_gap_ms={row['long_gap_census']['mass_ms']:.6f} small_op_ms={row['idle_attributable_to_small_op_classes_ms']:.6f} branch={row['pre_registered_branch']}"
+        )
 
 
 if __name__ == "__main__":

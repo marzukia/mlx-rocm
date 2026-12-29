@@ -59,7 +59,7 @@ full_ids = R.encode(tok, text, chat=True)
 id128_prompt, _seg = R.chat_closed_ids(tok, text, 128)
 L = len(full_ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3 PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3 PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -168,7 +168,7 @@ for i in range(3):
         }
     )
     print(
-        "P3-MEASURE-%d region=%.4f chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f instr_total=%.4f remainder=%.4f | full_wall=%.4f"
+        "P3-MEASURE-%d region=%.4f chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f instr_total=%.4f remainder=%.4f | full_wall=%.4f"  # noqa: UP031
         % (
             i,
             r * 1000,
@@ -194,21 +194,11 @@ W_sync = sorted(m["sync_ms"] for m in measures)[1]
 W_residue = sorted(m["residue_ms"] for m in measures)[1]
 remainder = W_region - (W_chunk + W_step + W_sync)
 print(
-    "P3-REGION (the driver's own region, in the driver process, med3) W=%.4f ms (the uninstrumented driver P2: 173.1; the reconstructions P1B/P1C/P2B: 148.8/149.4/151.57)"
-    % W_region,
+    f"P3-REGION (the driver's own region, in the driver process, med3) W={W_region:.4f} ms (the uninstrumented driver P2: 173.1; the reconstructions P1B/P1C/P2B: 148.8/149.4/151.57)",
     flush=True,
 )
 print(
-    "P3-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f | instr_total=%.4f remainder=%.4f"
-    % (
-        W_chunk,
-        W_step,
-        W_decode1,
-        W_sync,
-        W_residue,
-        W_chunk + W_step + W_sync,
-        remainder,
-    ),
+    f"P3-PIECES med3 chunk={W_chunk:.4f} step={W_step:.4f} decode1={W_decode1:.4f} sync={W_sync:.4f} residue={W_residue:.4f} | instr_total={W_chunk + W_step + W_sync:.4f} remainder={remainder:.4f}",
     flush=True,
 )
 print("P3-FULL-WALLS %s" % [m["full_wall_s"] for m in measures], flush=True)
@@ -234,7 +224,7 @@ json.dump(
         "pre_walls_ms": [m["region_ms"] for m in measures],
         "full_walls_s": [m["full_wall_s"] for m in measures],
     },
-    open(os.path.join(out_dir, run_tag + ".json"), "w"),
+    open(os.path.join(out_dir, run_tag + ".json"), "w"),  # noqa: SIM115
     indent=1,
 )
 print("P3-DONE", flush=True)

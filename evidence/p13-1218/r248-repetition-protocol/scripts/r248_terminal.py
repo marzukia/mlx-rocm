@@ -24,12 +24,28 @@ def main():
     third = load("attempt3")
     corrected = load("corrected-round-1")
     arm = corrected["runs"][0]
-    full = json.loads((ROOT / "corrected-round-1/A1-control-window-A-phi4-mini/r248-full.json").read_text())
+    full = json.loads(
+        (
+            ROOT / "corrected-round-1/A1-control-window-A-phi4-mini/r248-full.json"
+        ).read_text()
+    )
     evaluation = corrected["read_evaluation"]
-    original_runner = Path("/var/tmp/r244-bank/evidence/p13-1218/r245-graded-window/scripts/prompt_override_runner.py")
+    original_runner = Path(
+        "/var/tmp/r244-bank/evidence/p13-1218/r245-graded-window/scripts/prompt_override_runner.py"
+    )
     new_runner = ROOT / "scripts/r248_runner.py"
-    diff = "\n".join(difflib.unified_diff(original_runner.read_text().splitlines(), new_runner.read_text().splitlines(), fromfile="prompt_override_runner.py", tofile="r248_runner.py", lineterm=""))
-    original_probe = Path("/var/tmp/r244-bank/evidence/p13-1218/r245-graded-window/scripts/r115_probe.py")
+    diff = "\n".join(
+        difflib.unified_diff(
+            original_runner.read_text().splitlines(),
+            new_runner.read_text().splitlines(),
+            fromfile="prompt_override_runner.py",
+            tofile="r248_runner.py",
+            lineterm="",
+        )
+    )
+    original_probe = Path(
+        "/var/tmp/r244-bank/evidence/p13-1218/r245-graded-window/scripts/r115_probe.py"
+    )
     copied_probe = ROOT / "scripts/r115_probe.py"
     probe_text = copied_probe.read_text()
     start = probe_text.index("def timed_identity_run")
@@ -53,8 +69,12 @@ def main():
         "",
     ]
     (ROOT / "CAPTURE-ONLY.md").write_text("\n".join(capture_doc))
-    attempt2_log = (ROOT / "attempt2/A1-control-window-A-phi4-mini.log").read_text(errors="replace")
-    attempt2_full = json.loads((ROOT / "attempt2/A1-control-window-A-phi4-mini/r248-full.json").read_text())
+    attempt2_log = (ROOT / "attempt2/A1-control-window-A-phi4-mini.log").read_text(
+        errors="replace"
+    )
+    attempt2_full = json.loads(
+        (ROOT / "attempt2/A1-control-window-A-phi4-mini/r248-full.json").read_text()
+    )
     rep_lines = {}
     count_line = None
     for lineno, line in enumerate(attempt2_log.splitlines(), 1):
@@ -66,16 +86,39 @@ def main():
     captured = []
     for index in range(13):
         if index < len(attempt2_full["reps"]):
-            captured.append({"index": index, "logits_sha256": attempt2_full["reps"][index].get("logits_sha256"), "log_line": rep_lines.get(index), "serialized": True})
+            captured.append(
+                {
+                    "index": index,
+                    "logits_sha256": attempt2_full["reps"][index].get("logits_sha256"),
+                    "log_line": rep_lines.get(index),
+                    "serialized": True,
+                }
+            )
         else:
-            captured.append({"index": index, "logits_sha256": "NOT_SERIALIZED", "log_line": count_line, "serialized": False})
-    planted = json.loads((ROOT / "dry-run-only/corrected/planted-bad-case.json").read_text())
+            captured.append(
+                {
+                    "index": index,
+                    "logits_sha256": "NOT_SERIALIZED",
+                    "log_line": count_line,
+                    "serialized": False,
+                }
+            )
+    planted = json.loads(
+        (ROOT / "dry-run-only/corrected/planted-bad-case.json").read_text()
+    )
     audit = {
-        "attempt2": {"expected_from_observed_log": 4, "captured_count": 13, "pass": False, "captured_digests": captured},
+        "attempt2": {
+            "expected_from_observed_log": 4,
+            "captured_count": 13,
+            "pass": False,
+            "captured_digests": captured,
+        },
         "corrected": arm["digest_gate"],
         "planted_bad_case": planted,
     }
-    (ROOT / "capture-audit.json").write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n")
+    (ROOT / "capture-audit.json").write_text(
+        json.dumps(audit, indent=2, sort_keys=True) + "\n"
+    )
     gate_doc = [
         "# Digest gate audit",
         "",
@@ -122,7 +165,10 @@ def main():
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in evaluation["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in evaluation["reads"].items()
+        ],
         "- No percentage published.",
         "",
         "## Provenance",
@@ -161,7 +207,10 @@ def main():
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in evaluation["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in evaluation["reads"].items()
+        ],
         "",
         "## Correction record",
         "",
@@ -179,7 +228,19 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "capture_doc": str(ROOT / "CAPTURE-ONLY.md"), "gate_audit": str(ROOT / "GATE-AUDIT.md"), "status": corrected["status"], "read_e": evaluation["reads"]["e"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "capture_doc": str(ROOT / "CAPTURE-ONLY.md"),
+                "gate_audit": str(ROOT / "GATE-AUDIT.md"),
+                "status": corrected["status"],
+                "read_e": evaluation["reads"]["e"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

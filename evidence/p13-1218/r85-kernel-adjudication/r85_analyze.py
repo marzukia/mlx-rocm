@@ -464,7 +464,7 @@ def terminal(result):
     for bank in result["banks"]:
         prov = bank["provenance"]
         lines.append(
-            "BANK %s wheel_md5=%s repo_head=%s pre_rollback=%s raw_csv_kernel_rows=%d selected_records=%d selected_kernel_launches=%d profiled_wall_ms=%s gpu_total_ms=%s coverage_ratio=%s coverage_ok=%s."
+            "BANK %s wheel_md5=%s repo_head=%s pre_rollback=%s raw_csv_kernel_rows=%d selected_records=%d selected_kernel_launches=%d profiled_wall_ms=%s gpu_total_ms=%s coverage_ratio=%s coverage_ok=%s."  # noqa: UP031
             % (
                 bank["kind"],
                 prov.get("wheel_md5"),
@@ -481,11 +481,11 @@ def terminal(result):
         )
         if prov.get("repo_head_basis"):
             lines.append(
-                "PROVENANCE_BASIS %s: %s." % (bank["kind"], prov["repo_head_basis"])
+                "PROVENANCE_BASIS {}: {}.".format(bank["kind"], prov["repo_head_basis"])
             )
         for row in bank["families"]:
             lines.append(
-                "FAMILY %s family=%s launches=%d gpu_ms=%s share_of_profiled_wall=%s."
+                "FAMILY %s family=%s launches=%d gpu_ms=%s share_of_profiled_wall=%s."  # noqa: UP031
                 % (
                     bank["kind"],
                     row["family"],
@@ -495,7 +495,7 @@ def terminal(result):
                 )
             )
         lines.append(
-            "TOTAL %s launches=%d gpu_ms=%s profiled_wall_ms=%s coverage_ratio=%s."
+            "TOTAL %s launches=%d gpu_ms=%s profiled_wall_ms=%s coverage_ratio=%s."  # noqa: UP031
             % (
                 bank["kind"],
                 sum(row["launches"] for row in bank["families"]),
@@ -506,8 +506,7 @@ def terminal(result):
         )
         for row in bank["matmul_rates"]:
             lines.append(
-                "MATMUL %s family=%s shape=%s path=%s launches=%s gpu_ms=%s flops_per_launch_tflops=%s rate_tflops_per_s=%s branch=%s shape_basis=%s."
-                % (
+                "MATMUL {} family={} shape={} path={} launches={} gpu_ms={} flops_per_launch_tflops={} rate_tflops_per_s={} branch={} shape_basis={}.".format(
                     bank["kind"],
                     row["family"],
                     row.get("shape", "NOT_RECORDED"),
@@ -535,13 +534,14 @@ def terminal(result):
         row["branch"] == "NOT_EVALUABLE_SHAPE_NOT_RECORDED" for row in all_rate_rows
     )
     lines += [
-        "BRANCH_SUMMARY: mechanism 1 fires for %d shape rows; mechanism 2 fires for %d below-band shape rows; above-band context rows=%d; decode rows not evaluable=%d."
+        "BRANCH_SUMMARY: mechanism 1 fires for %d shape rows; mechanism 2 fires for %d below-band shape rows; above-band context rows=%d; decode rows not evaluable=%d."  # noqa: UP031
         % (mechanism_1_count, mechanism_2_count, above_count, not_evaluable_count),
         "CAVEAT: profiled walls are inflated; r24 measured +5.5 percent. Kernel durations are valid for rate arithmetic, while profiled absolute walls are not speed denominators.",
         "CAVEAT: R55b rep 2 is included in the profiler coverage population but excluded from rate scoring because the profile arm is invalid. R33 non-977 shape sets are explicitly labeled as generalized template arithmetic.",
         "CAVEAT: all quoted trace sets are pre-rollback. Wheel md5 and repo head are stamped above; R33 repo heads are timestamp-bound because the tracked payload has no repo_head field.",
-        "WINNING_BRANCH: %s. Per-kernel branch rows above are authoritative; no blended average substitutes for them."
-        % result["winning_branch"],
+        "WINNING_BRANCH: {}. Per-kernel branch rows above are authoritative; no blended average substitutes for them.".format(
+            result["winning_branch"]
+        ),
     ]
     if result["winning_branch"] == "MECHANISM_1_SELECTION_OR_STAGING":
         lines.append(

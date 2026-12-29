@@ -38,7 +38,9 @@ def main():
     source_analysis = load_json(SOURCE / "analysis.json")
     plain = load_json(SOURCE / "results/unprofiled.json")
     profiled = load_json(SOURCE / "results/profiled.json")
-    pr_analysis = load_json(REPO / "evidence/p13-1218/r166-host-allocation/analysis.json")
+    pr_analysis = load_json(
+        REPO / "evidence/p13-1218/r166-host-allocation/analysis.json"
+    )
     csv_path = SOURCE / "traces/profiled/node-a/2558677_kernel_trace.csv"
     source_md5sums = SOURCE / "MD5SUMS"
     before = {
@@ -55,8 +57,16 @@ def main():
         class_rows = {row["class"]: row for row in source_rep["class_rows"]}
         kernel_rows = source_rep["kernel_rows"]
         quant = {
-            "gpu_ms": sum(row["gpu_ms"] for row in kernel_rows if "affine_dequantize_packed_kernel" in row["kernel_name"]),
-            "launches": sum(row["launches"] for row in kernel_rows if "affine_dequantize_packed_kernel" in row["kernel_name"]),
+            "gpu_ms": sum(
+                row["gpu_ms"]
+                for row in kernel_rows
+                if "affine_dequantize_packed_kernel" in row["kernel_name"]
+            ),
+            "launches": sum(
+                row["launches"]
+                for row in kernel_rows
+                if "affine_dequantize_packed_kernel" in row["kernel_name"]
+            ),
         }
         staging = class_rows["dequant_staging"]
         values = {
@@ -83,7 +93,8 @@ def main():
                 name: value["gpu_ms"] / own_wall for name, value in values.items()
             },
             "share_of_session_unprofiled_wall": {
-                name: value["gpu_ms"] / session_unprofiled_wall for name, value in values.items()
+                name: value["gpu_ms"] / session_unprofiled_wall
+                for name, value in values.items()
             },
         }
         per_rep.append(record)
@@ -94,13 +105,16 @@ def main():
         values = [rep["classes"][name]["gpu_ms"] for rep in per_rep]
         launches = [rep["classes"][name]["launches"] for rep in per_rep]
         own_shares = [rep["share_of_own_unprofiled_wall"][name] for rep in per_rep]
-        rollup.append({
-            "class": name,
-            "median_kernel_ms_per_pass_instrument_session": median(values),
-            "median_launches_per_pass": median(launches),
-            "share_of_session_unprofiled_wall": median(values) / session_unprofiled_wall,
-            "median_share_of_own_unprofiled_wall": median(own_shares),
-        })
+        rollup.append(
+            {
+                "class": name,
+                "median_kernel_ms_per_pass_instrument_session": median(values),
+                "median_launches_per_pass": median(launches),
+                "share_of_session_unprofiled_wall": median(values)
+                / session_unprofiled_wall,
+                "median_share_of_own_unprofiled_wall": median(own_shares),
+            }
+        )
     census_counts = {"Cijk_": 0, "affine_dequantize_packed_kernel": 0}
     census_ms = {"Cijk_": 0.0, "affine_dequantize_packed_kernel": 0.0}
     total_gpu_ms = 0.0
@@ -110,7 +124,9 @@ def main():
             if row.get("Kind") != "KERNEL_DISPATCH":
                 continue
             name = row.get("Kernel_Name") or ""
-            duration = max(0, int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+            duration = (
+                max(0, int(row["End_Timestamp"]) - int(row["Start_Timestamp"])) / 1e6
+            )
             total_rows += 1
             total_gpu_ms += duration
             if name.startswith("Cijk_"):
@@ -120,15 +136,20 @@ def main():
                 census_counts["affine_dequantize_packed_kernel"] += 1
                 census_ms["affine_dequantize_packed_kernel"] += duration
     census = []
-    for name in census_counts:
-        census.append({
-            "kernel_family": name,
-            "rows": census_counts[name],
-            "gpu_ms": census_ms[name],
-            "share_of_full_session_gpu_ms": census_ms[name] / total_gpu_ms,
-            "percent_of_full_session_gpu_ms": 100 * census_ms[name] / total_gpu_ms,
-        })
-    if census_counts["Cijk_"] != EXPECTED_CIJK_ROWS or census_counts["affine_dequantize_packed_kernel"] != EXPECTED_QUANT_ROWS:
+    for name in census_counts:  # noqa: PLC0206
+        census.append(
+            {
+                "kernel_family": name,
+                "rows": census_counts[name],
+                "gpu_ms": census_ms[name],
+                "share_of_full_session_gpu_ms": census_ms[name] / total_gpu_ms,
+                "percent_of_full_session_gpu_ms": 100 * census_ms[name] / total_gpu_ms,
+            }
+        )
+    if (
+        census_counts["Cijk_"] != EXPECTED_CIJK_ROWS
+        or census_counts["affine_dequantize_packed_kernel"] != EXPECTED_QUANT_ROWS
+    ):
         raise SystemExit(f"CSV census mismatch: {census_counts}")
     after = {
         "csv_md5": md5(csv_path),
@@ -184,12 +205,14 @@ def main():
         },
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     share_lines = [
         "# R169 corrected class-share table",
         "",
         f"STATUS: BANKED_FOR_CLOUDY_REVIEW; LABEL={analysis['label']}; ABSOLUTES=INSTRUMENT_SESSION",
-        f"SESSION_UNPROFILED_WALL_MS={session_unprofiled_wall}; GRADED_PR_WALL_MS={graded_pr_wall}; DIFFERENCE_MS={session_unprofiled_wall-graded_pr_wall}",
+        f"SESSION_UNPROFILED_WALL_MS={session_unprofiled_wall}; GRADED_PR_WALL_MS={graded_pr_wall}; DIFFERENCE_MS={session_unprofiled_wall - graded_pr_wall}",
         "",
         "The dense_tensile row is the accepted R168 matrix_dense rollup relabelled. The mlx_quantised row contains only affine_dequantize_packed_kernel. Staging is reduced by that kernel so each value has one class. Shares use the session's own unprofiled wall; the per-rep column uses each rep's own wall.",
         "",
@@ -200,43 +223,64 @@ def main():
         share_lines.append(
             f"| {row['class']} | {row['median_kernel_ms_per_pass_instrument_session']} | {row['median_launches_per_pass']} | {row['share_of_session_unprofiled_wall']} | {row['median_share_of_own_unprofiled_wall']} |"
         )
-    share_lines.extend([
-        "",
-        "Full CSV census, separate from the per-rep denominator:",
-        "",
-        "| kernel family | rows | GPU ms | share of full-session GPU ms | percent |",
-        "|---|---:|---:|---:|---:|",
-    ])
+    share_lines.extend(
+        [
+            "",
+            "Full CSV census, separate from the per-rep denominator:",
+            "",
+            "| kernel family | rows | GPU ms | share of full-session GPU ms | percent |",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
     for row in census:
         share_lines.append(
             f"| {row['kernel_family']} | {row['rows']} | {row['gpu_ms']} | {row['share_of_full_session_gpu_ms']} | {row['percent_of_full_session_gpu_ms']} |"
         )
-    share_lines.extend([
-        "",
-        f"Wall difference banked: session unprofiled={session_unprofiled_wall} ms versus graded PR={graded_pr_wall} ms; difference={session_unprofiled_wall-graded_pr_wall} ms. Cross-session absolutes are not graded-wall measurements.",
-        "",
-        f"Cloudy card-total correction: {analysis['card_total_correction']['display']} ({analysis['card_total_correction']['seconds']} s). Raw CSV and R168 digests are unchanged.",
-        "",
-    ])
+    share_lines.extend(
+        [
+            "",
+            f"Wall difference banked: session unprofiled={session_unprofiled_wall} ms versus graded PR={graded_pr_wall} ms; difference={session_unprofiled_wall - graded_pr_wall} ms. Cross-session absolutes are not graded-wall measurements.",
+            "",
+            f"Cloudy card-total correction: {analysis['card_total_correction']['display']} ({analysis['card_total_correction']['seconds']} s). Raw CSV and R168 digests are unchanged.",
+            "",
+        ]
+    )
     (OUT / "SHARE.md").write_text("\n".join(share_lines))
     with (OUT / "PER-REP.csv").open("w", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["rep", "class", "kernel_ms", "unprofiled_wall_ms", "profiled_wall_ms", "share_of_own_unprofiled_wall", "share_of_session_unprofiled_wall"])
+        writer.writerow(
+            [
+                "rep",
+                "class",
+                "kernel_ms",
+                "unprofiled_wall_ms",
+                "profiled_wall_ms",
+                "share_of_own_unprofiled_wall",
+                "share_of_session_unprofiled_wall",
+            ]
+        )
         for rep in per_rep:
             for name in CLASSES + ("total_kernel",):
-                writer.writerow([
-                    rep["rep"], name, rep["classes"][name]["gpu_ms"], rep["unprofiled_wall_ms"], rep["profiled_wall_ms"],
-                    rep["share_of_own_unprofiled_wall"][name], rep["share_of_session_unprofiled_wall"][name],
-                ])
+                writer.writerow(
+                    [
+                        rep["rep"],
+                        name,
+                        rep["classes"][name]["gpu_ms"],
+                        rep["unprofiled_wall_ms"],
+                        rep["profiled_wall_ms"],
+                        rep["share_of_own_unprofiled_wall"][name],
+                        rep["share_of_session_unprofiled_wall"][name],
+                    ]
+                )
     provenance = f"""# R169 provenance
 
 Source: Cloudy's R168 partial ruling b1f104d1fadd51608856349fc51b66bedcc97827 and its R169 file-only order.
 
-Raw CSV: {csv_path}. Raw CSV MD5={before['csv_md5']}; R168 MD5SUMS MD5={before['r168_md5sums_md5']}. Both are unchanged after analysis.
+Raw CSV: {csv_path}. Raw CSV MD5={before["csv_md5"]}; R168 MD5SUMS MD5={before["r168_md5sums_md5"]}. Both are unchanged after analysis.
 
-Session unprofiled wall={session_unprofiled_wall} ms; profiled wall={session_profiled_wall} ms; graded PR wall={graded_pr_wall} ms from evidence/p13-1218/r166-host-allocation/analysis.json. Difference={session_unprofiled_wall-graded_pr_wall} ms. This is cross-session face variation, not a new graded measurement.
+Session unprofiled wall={session_unprofiled_wall} ms; profiled wall={session_profiled_wall} ms; graded PR wall={graded_pr_wall} ms from evidence/p13-1218/r166-host-allocation/analysis.json. Difference={session_unprofiled_wall - graded_pr_wall} ms. This is cross-session face variation, not a new graded measurement.
 
-The full CSV census contains {total_rows} kernel rows and {total_gpu_ms} GPU ms. Cijk_ has {census_counts['Cijk_']} rows and {census_ms['Cijk_']} GPU ms; affine_dequantize_packed_kernel has {census_counts['affine_dequantize_packed_kernel']} rows and {census_ms['affine_dequantize_packed_kernel']} GPU ms.
+The full CSV census contains {total_rows} kernel rows and {total_gpu_ms} GPU ms. Cijk_ has {census_counts["Cijk_"]} rows and {census_ms["Cijk_"]} GPU ms; affine_dequantize_packed_kernel has {census_counts["affine_dequantize_packed_kernel"]} rows and {census_ms["affine_dequantize_packed_kernel"]} GPU ms.
 
 Cloudy card-total correction: 42 + 86 + 13 + 222 + 15 = 378 s = 6 min 18 s. No card was spent for R169.
 """
@@ -261,17 +305,24 @@ File-only correction; no card. Re-label the duplicate class rows as dense_tensil
         "class_overlap_check": "mlx_quantised subtracted from dequant_staging",
         "card_total_correction_seconds": 378,
     }
-    (OUT / "verification.json").write_text(json.dumps(verification, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({
-        "output": str(OUT),
-        "per_rep_count": len(per_rep),
-        "cijk_rows": census_counts["Cijk_"],
-        "quantised_rows": census_counts["affine_dequantize_packed_kernel"],
-        "session_unprofiled_wall_ms": session_unprofiled_wall,
-        "graded_pr_wall_ms": graded_pr_wall,
-        "difference_ms": session_unprofiled_wall - graded_pr_wall,
-        "card_total_correction_seconds": 378,
-    }, sort_keys=True))
+    (OUT / "verification.json").write_text(
+        json.dumps(verification, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "output": str(OUT),
+                "per_rep_count": len(per_rep),
+                "cijk_rows": census_counts["Cijk_"],
+                "quantised_rows": census_counts["affine_dequantize_packed_kernel"],
+                "session_unprofiled_wall_ms": session_unprofiled_wall,
+                "graded_pr_wall_ms": graded_pr_wall,
+                "difference_ms": session_unprofiled_wall - graded_pr_wall,
+                "card_total_correction_seconds": 378,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

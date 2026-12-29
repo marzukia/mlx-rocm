@@ -43,7 +43,7 @@ def _walk_rope_modules(model):
         try:
             items = c() if callable(c) else c
             pairs = list(items.items()) if hasattr(items, "items") else list(items)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return
         for pair in pairs:
             child = pair[1] if isinstance(pair, tuple) else pair

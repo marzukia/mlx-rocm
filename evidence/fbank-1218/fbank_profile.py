@@ -22,15 +22,15 @@ import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("FBANK PROMPT TOKS: %d" % L, flush=True)
+print("FBANK PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
 
 layer0 = model.layers[0]
 a = layer0.self_attn
 H, Hk, D = a.n_heads, a.n_kv_heads, a.head_dim
-print("FBANK ATTN DIMS H=%s Hk=%s D=%s" % (H, Hk, D), flush=True)
+print(f"FBANK ATTN DIMS H={H} Hk={Hk} D={D}", flush=True)
 
 q = mx.random.normal((1, H, L, D), dtype=mx.bfloat16)
 k = mx.random.normal((1, Hk, L, D), dtype=mx.bfloat16)

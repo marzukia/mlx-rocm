@@ -1,18 +1,38 @@
 #!/usr/bin/env python3
 import hashlib
 import json
-import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 
 CASES = [
-    {"name": "heads_single", "case_index": 9, "rows": 128, "query_heads": 1, "kv_heads": 1, "head_dim": 128},
-    {"name": "rows64", "case_index": 5, "rows": 64, "query_heads": 24, "kv_heads": 8, "head_dim": 128},
-    {"name": "rows128", "case_index": 6, "rows": 128, "query_heads": 24, "kv_heads": 8, "head_dim": 128},
+    {
+        "name": "heads_single",
+        "case_index": 9,
+        "rows": 128,
+        "query_heads": 1,
+        "kv_heads": 1,
+        "head_dim": 128,
+    },
+    {
+        "name": "rows64",
+        "case_index": 5,
+        "rows": 64,
+        "query_heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+    },
+    {
+        "name": "rows128",
+        "case_index": 6,
+        "rows": 128,
+        "query_heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+    },
 ]
 ROOTS = {
     "r127": Path("<HOME>/r127-repeat-attempt2"),
@@ -23,8 +43,12 @@ ROOTS = {
 
 def bf16_roundtrip(a):
     u = a.view(np.uint32)
-    rounded = (u + np.uint32(0x7FFF) + ((u >> np.uint32(16)) & np.uint32(1))) & np.uint32(0xFFFF0000)
-    return ((rounded >> np.uint32(16)).astype(np.uint32) << np.uint32(16)).view(np.float32)
+    rounded = (
+        u + np.uint32(0x7FFF) + ((u >> np.uint32(16)) & np.uint32(1))
+    ) & np.uint32(0xFFFF0000)
+    return ((rounded >> np.uint32(16)).astype(np.uint32) << np.uint32(16)).view(
+        np.float32
+    )
 
 
 def array_path(root, flag, name):
@@ -62,7 +86,9 @@ def masked_softmax_output(scores, mask, v):
         weights = np.exp(masked - safe_maximum)
     weights = np.where(np.isfinite(masked), weights, np.float32(0))
     denominator = np.sum(weights, axis=-1, keepdims=True)
-    probabilities = np.divide(weights, denominator, out=np.zeros_like(weights), where=denominator != 0)
+    probabilities = np.divide(
+        weights, denominator, out=np.zeros_like(weights), where=denominator != 0
+    )
     return bf16_roundtrip(np.matmul(probabilities, v))
 
 
@@ -115,7 +141,7 @@ def metrics(candidate, hypothesis):
 def main():
     out_dir = Path(sys.argv[1])
     out_dir.mkdir(parents=True, exist_ok=True)
-    start_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    start_iso = datetime.now(UTC).isoformat().replace("+00:00", "Z")
     start_epoch = int(time.time())
     failed = 0
     rc = 0
@@ -123,13 +149,17 @@ def main():
         for case in CASES:
             name = case["name"]
             q, k, v = make_inputs(case)
-            input_sha = hashlib.sha256(q.tobytes() + k.tobytes() + v.tobytes()).hexdigest()
+            input_sha = hashlib.sha256(
+                q.tobytes() + k.tobytes() + v.tobytes()
+            ).hexdigest()
             meta_path = ROOTS["r131"] / "flag0" / f"{name}.json"
             if not meta_path.is_file():
                 raise FileNotFoundError(f"missing metadata: {meta_path}")
             meta = json.loads(meta_path.read_text())
             if input_sha != meta["input_sha256"]:
-                raise RuntimeError(f"input digest mismatch for {name}: {input_sha} != {meta['input_sha256']}")
+                raise RuntimeError(
+                    f"input digest mismatch for {name}: {input_sha} != {meta['input_sha256']}"
+                )
             arrays = {}
             for label, root in ROOTS.items():
                 for flag in (0, 1):
@@ -143,20 +173,30 @@ def main():
             for flag in (0, 1):
                 reference = arrays[f"r131_flag{flag}"]
                 cross_root[f"flag{flag}"] = {
-                    label: bool(np.array_equal(reference, arrays[f"{label}_flag{flag}"]))
+                    label: bool(
+                        np.array_equal(reference, arrays[f"{label}_flag{flag}"])
+                    )
                     for label in ROOTS
                 }
             group = case["query_heads"] // case["kv_heads"]
             k_exp = np.repeat(k, group, axis=1)
             v_exp = np.repeat(v, group, axis=1)
-            scores = np.matmul(q, np.swapaxes(k_exp, -1, -2)) * np.float32(case["head_dim"] ** -0.5)
+            scores = np.matmul(q, np.swapaxes(k_exp, -1, -2)) * np.float32(
+                case["head_dim"] ** -0.5
+            )
             rows = case["rows"]
             global_rows = np.arange(rows, dtype=np.int64)
             hypotheses = {}
-            hypotheses["H1_global_row"] = masked_softmax_output(scores, mask_for_key_end(global_rows, rows), v_exp)
-            hypotheses["H2_block_local_row"] = masked_softmax_output(scores, mask_for_key_end(global_rows % 32, rows), v_exp)
+            hypotheses["H1_global_row"] = masked_softmax_output(
+                scores, mask_for_key_end(global_rows, rows), v_exp
+            )
+            hypotheses["H2_block_local_row"] = masked_softmax_output(
+                scores, mask_for_key_end(global_rows % 32, rows), v_exp
+            )
             for shift in (-32, 0, 32):
-                hypotheses[f"H4_wrong_k_block_shift_{shift}"] = masked_softmax_output(scores, mask_for_key_end(global_rows + shift, rows), v_exp)
+                hypotheses[f"H4_wrong_k_block_shift_{shift}"] = masked_softmax_output(
+                    scores, mask_for_key_end(global_rows + shift, rows), v_exp
+                )
             for label, rescale_o, rescale_l, normalization in [
                 ("H3_OMIT_O_RESCALE", False, True, "current"),
                 ("H3_OMIT_L_RESCALE", True, False, "current"),
@@ -164,13 +204,24 @@ def main():
                 ("H3_OMIT_NORMALIZATION", True, True, "omitted"),
                 ("H3_STALE_L", True, True, "stale"),
             ]:
-                hypotheses[label] = online_global_output(scores, v_exp, rescale_o, rescale_l, normalization)
+                hypotheses[label] = online_global_output(
+                    scores, v_exp, rescale_o, rescale_l, normalization
+                )
             fits = []
             for label, output in hypotheses.items():
                 fit = {"hypothesis": label, **metrics(candidate, output)}
                 fits.append(fit)
-                print("R133-FIT " + json.dumps({"case": name, **fit}, sort_keys=True), flush=True)
-            fits.sort(key=lambda item: (-item["rows_reproduced_1e-6"], item["residual_max_abs"], item["hypothesis"]))
+                print(
+                    "R133-FIT " + json.dumps({"case": name, **fit}, sort_keys=True),
+                    flush=True,
+                )
+            fits.sort(
+                key=lambda item: (
+                    -item["rows_reproduced_1e-6"],
+                    item["residual_max_abs"],
+                    item["hypothesis"],
+                )
+            )
             result = {
                 "case": name,
                 "shape": list(candidate.shape),
@@ -182,16 +233,27 @@ def main():
                 "fits": fits,
                 "best": fits[0],
             }
-            (out_dir / f"{name}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-            print("R133-CASE " + json.dumps({"case": name, "best": fits[0], "control_h1": result["control_h1"]}, sort_keys=True), flush=True)
+            (out_dir / f"{name}.json").write_text(
+                json.dumps(result, indent=2, sort_keys=True) + "\n"
+            )
+            print(
+                "R133-CASE "
+                + json.dumps(
+                    {"case": name, "best": fits[0], "control_h1": result["control_h1"]},
+                    sort_keys=True,
+                ),
+                flush=True,
+            )
         rc = 0
     except Exception as error:
         failed = 1
         rc = 1
-        print(f"R133-ABORT {type(error).__name__}: {error}", file=sys.stderr, flush=True)
+        print(
+            f"R133-ABORT {type(error).__name__}: {error}", file=sys.stderr, flush=True
+        )
         raise
     finally:
-        done_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        done_iso = datetime.now(UTC).isoformat().replace("+00:00", "Z")
         done_epoch = int(time.time())
         (out_dir / "session.env").write_text(
             f"start_iso={start_iso}\nstart_epoch={start_epoch}\ndone_iso={done_iso}\ndone_epoch={done_epoch}\n"

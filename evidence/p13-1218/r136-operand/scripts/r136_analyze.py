@@ -4,40 +4,70 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 
 CASES = [
-    {"name": "heads_single", "case_index": 9, "rows": 128, "query_heads": 1, "kv_heads": 1, "head_dim": 128},
-    {"name": "rows64", "case_index": 5, "rows": 64, "query_heads": 24, "kv_heads": 8, "head_dim": 128},
+    {
+        "name": "heads_single",
+        "case_index": 9,
+        "rows": 128,
+        "query_heads": 1,
+        "kv_heads": 1,
+        "head_dim": 128,
+    },
+    {
+        "name": "rows64",
+        "case_index": 5,
+        "rows": 64,
+        "query_heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128,
+    },
 ]
 PATTERNS = {
-    "v": re.compile(r"R136-V y=(\d+) h=(\d+) kv_h=(\d+) k=(\d+) k_start=(\d+) dc=(\d+) d0=(\d+) row=(\d+) col=(\d+) value=(\S+)"),
-    "acc": re.compile(r"R136-ACC y=(\d+) h=(\d+) k=(\d+) k_start=(\d+) wave=(\d+) lane=(\d+) d=(\d+) e=(\d+) value=(\S+)"),
-    "tile": re.compile(r"R136-TILE y=(\d+) h=(\d+) k=(\d+) k_start=(\d+) wave=(\d+) row=(\d+) d=(\d+) col=(\d+) value=(\S+)"),
+    "v": re.compile(
+        r"R136-V y=(\d+) h=(\d+) kv_h=(\d+) k=(\d+) k_start=(\d+) dc=(\d+) d0=(\d+) row=(\d+) col=(\d+) value=(\S+)"
+    ),
+    "acc": re.compile(
+        r"R136-ACC y=(\d+) h=(\d+) k=(\d+) k_start=(\d+) wave=(\d+) lane=(\d+) d=(\d+) e=(\d+) value=(\S+)"
+    ),
+    "tile": re.compile(
+        r"R136-TILE y=(\d+) h=(\d+) k=(\d+) k_start=(\d+) wave=(\d+) row=(\d+) d=(\d+) col=(\d+) value=(\S+)"
+    ),
 }
 
 
 def bf16_roundtrip(a):
     u = a.view(np.uint32)
-    rounded = (u + np.uint32(0x7FFF) + ((u >> np.uint32(16)) & np.uint32(1))) & np.uint32(0xFFFF0000)
-    return ((rounded >> np.uint32(16)).astype(np.uint32) << np.uint32(16)).view(np.float32)
+    rounded = (
+        u + np.uint32(0x7FFF) + ((u >> np.uint32(16)) & np.uint32(1))
+    ) & np.uint32(0xFFFF0000)
+    return ((rounded >> np.uint32(16)).astype(np.uint32) << np.uint32(16)).view(
+        np.float32
+    )
 
 
 def make_inputs(case):
     rng = np.random.default_rng(9100 + case["case_index"])
-    q = rng.normal(0.0, 0.1, size=(1, case["query_heads"], case["rows"], case["head_dim"])).astype(np.float32)
-    k = rng.normal(0.0, 0.1, size=(1, case["kv_heads"], case["rows"], case["head_dim"])).astype(np.float32)
-    v = rng.normal(0.0, 1.0, size=(1, case["kv_heads"], case["rows"], case["head_dim"])).astype(np.float32)
+    q = rng.normal(
+        0.0, 0.1, size=(1, case["query_heads"], case["rows"], case["head_dim"])
+    ).astype(np.float32)
+    k = rng.normal(
+        0.0, 0.1, size=(1, case["kv_heads"], case["rows"], case["head_dim"])
+    ).astype(np.float32)
+    v = rng.normal(
+        0.0, 1.0, size=(1, case["kv_heads"], case["rows"], case["head_dim"])
+    ).astype(np.float32)
     return bf16_roundtrip(q), bf16_roundtrip(k), bf16_roundtrip(v)
 
 
 def reference_states(q_row, k_head, v_head, global_row):
     rows = k_head.shape[0]
     head_dim = q_row.shape[0]
-    scores = np.matmul(k_head, q_row) * np.float32(head_dim ** -0.5)
+    scores = np.matmul(k_head, q_row) * np.float32(head_dim**-0.5)
     m = np.float32(-np.inf)
     o = np.zeros(head_dim, dtype=np.float32)
     states = []
@@ -101,7 +131,7 @@ def main():
     run_dir = Path(sys.argv[1])
     out_dir = run_dir / "analysis"
     out_dir.mkdir(parents=True, exist_ok=True)
-    start_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    start_iso = datetime.now(UTC).isoformat().replace("+00:00", "Z")
     start_epoch = int(time.time())
     failed = 0
     rc = 0
@@ -111,7 +141,9 @@ def main():
         for case in CASES:
             name = case["name"]
             q, k, v = make_inputs(case)
-            input_sha = hashlib.sha256(q.tobytes() + k.tobytes() + v.tobytes()).hexdigest()
+            input_sha = hashlib.sha256(
+                q.tobytes() + k.tobytes() + v.tobytes()
+            ).hexdigest()
             metadata = json.loads((run_dir / "flag1" / f"{name}.json").read_text())
             if input_sha != metadata["input_sha256"]:
                 raise RuntimeError(f"input digest mismatch for {name}")
@@ -121,14 +153,24 @@ def main():
             for record in case_records["v"]:
                 key_row = record["k_start"] + record["row"]
                 column = record["d0"] + record["col"]
-                expected = np.float32(0) if key_row >= case["rows"] else v[0, record["kv_h"], key_row, column]
+                expected = (
+                    np.float32(0)
+                    if key_row >= case["rows"]
+                    else v[0, record["kv_h"], key_row, column]
+                )
                 actual = np.float32(record["value"])
                 residual = abs(float(actual) - float(expected))
                 v_max_abs = max(v_max_abs, residual)
                 if not np.array_equal(actual, expected):
-                    v_mismatches.append({**record, "expected": float(expected), "residual": residual})
+                    v_mismatches.append(
+                        {**record, "expected": float(expected), "residual": residual}
+                    )
             floor_path = Path("<HOME>/r133-reread") / f"{name}.json"
-            floor = json.loads(floor_path.read_text())["shipped_reference_floor_max_abs"] if floor_path.is_file() else 1e-6
+            floor = (
+                json.loads(floor_path.read_text())["shipped_reference_floor_max_abs"]
+                if floor_path.is_file()
+                else 1e-6
+            )
             states_by_row = {}
             tile_mismatches = []
             tile_max_abs = 0.0
@@ -142,7 +184,12 @@ def main():
                 if state_key not in states_by_row:
                     group = case["query_heads"] // case["kv_heads"]
                     kv_h = record["h"] // group
-                    states_by_row[state_key] = reference_states(q[0, record["h"], global_row], k[0, kv_h], v[0, kv_h], global_row)
+                    states_by_row[state_key] = reference_states(
+                        q[0, record["h"], global_row],
+                        k[0, kv_h],
+                        v[0, kv_h],
+                        global_row,
+                    )
                 states = states_by_row[state_key]
                 if record["k"] >= len(states):
                     missing_reference += 1
@@ -154,23 +201,44 @@ def main():
                 if residual > floor:
                     tile_beyond_floor += 1
                 if not np.array_equal(actual, expected):
-                    tile_mismatches.append({**record, "global_row": global_row, "expected": float(expected), "residual": residual, "floor": floor})
+                    tile_mismatches.append(
+                        {
+                            **record,
+                            "global_row": global_row,
+                            "expected": float(expected),
+                            "residual": residual,
+                            "floor": floor,
+                        }
+                    )
             tile_values = {}
             for record in case_records["tile"]:
                 if record["d"] == 0:
-                    tile_values.setdefault((record["y"], record["h"], record["k"], record["wave"]), []).append(np.float32(record["value"]))
+                    tile_values.setdefault(
+                        (record["y"], record["h"], record["k"], record["wave"]), []
+                    ).append(np.float32(record["value"]))
             acc_unmatched = 0
             for record in case_records["acc"]:
-                candidates = tile_values.get((record["y"], record["h"], record["k"], record["wave"]), [])
-                if not any(np.array_equal(np.float32(record["value"]), value) for value in candidates):
+                candidates = tile_values.get(
+                    (record["y"], record["h"], record["k"], record["wave"]), []
+                )
+                if not any(
+                    np.array_equal(np.float32(record["value"]), value)
+                    for value in candidates
+                ):
                     acc_unmatched += 1
             result = {
                 "case": name,
                 "input_sha256": input_sha,
                 "input_digest_match": True,
-                "dump_line_counts": {kind: len(case_records[kind]) for kind in case_records},
+                "dump_line_counts": {
+                    kind: len(case_records[kind]) for kind in case_records
+                },
                 "malformed_dump_lines": malformed[name],
-                "iteration_index_present": all("k" in record and "k_start" in record for kind in case_records for record in case_records[kind]),
+                "iteration_index_present": all(
+                    "k" in record and "k_start" in record
+                    for kind in case_records
+                    for record in case_records[kind]
+                ),
                 "staged_v": {
                     "record_count": len(case_records["v"]),
                     "mismatch_count": len(v_mismatches),
@@ -184,33 +252,70 @@ def main():
                     "not_bitwise_equal_count": len(tile_mismatches),
                     "max_abs": tile_max_abs,
                     "missing_reference_count": missing_reference,
-                    "first_beyond_floor": next((item for item in tile_mismatches if item["residual"] > floor), None),
+                    "first_beyond_floor": next(
+                        (item for item in tile_mismatches if item["residual"] > floor),
+                        None,
+                    ),
                 },
                 "fragment_to_tile": {
                     "acc_record_count": len(case_records["acc"]),
                     "unmatched_count": acc_unmatched,
                     "note": "raw fragment elements and materialized tile values are retained in run/flag1.log",
                 },
-                "candidate_read": "V_LOAD_OFFSET" if v_mismatches else ("FRAGMENT_OUTPUT_MAPPING" if tile_beyond_floor else "NO_OPERAND_SITE_SURVIVES"),
+                "candidate_read": "V_LOAD_OFFSET"
+                if v_mismatches
+                else (
+                    "FRAGMENT_OUTPUT_MAPPING"
+                    if tile_beyond_floor
+                    else "NO_OPERAND_SITE_SURVIVES"
+                ),
             }
-            (out_dir / f"{name}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+            (out_dir / f"{name}.json").write_text(
+                json.dumps(result, indent=2, sort_keys=True) + "\n"
+            )
             with (out_dir / f"{name}-records.jsonl").open("w") as handle:
                 for kind in ("v", "acc", "tile"):
                     for record in case_records[kind]:
-                        handle.write(json.dumps({"kind": kind, **record}, sort_keys=True) + "\n")
+                        handle.write(
+                            json.dumps({"kind": kind, **record}, sort_keys=True) + "\n"
+                        )
             summaries.append(result)
-            print("R136-ANALYSIS-CASE " + json.dumps({key: result[key] for key in ("case", "staged_v", "accumulator_tile", "fragment_to_tile", "candidate_read")}, sort_keys=True), flush=True)
-        (out_dir / "summary.json").write_text(json.dumps(summaries, indent=2, sort_keys=True) + "\n")
+            print(
+                "R136-ANALYSIS-CASE "
+                + json.dumps(
+                    {
+                        key: result[key]
+                        for key in (
+                            "case",
+                            "staged_v",
+                            "accumulator_tile",
+                            "fragment_to_tile",
+                            "candidate_read",
+                        )
+                    },
+                    sort_keys=True,
+                ),
+                flush=True,
+            )
+        (out_dir / "summary.json").write_text(
+            json.dumps(summaries, indent=2, sort_keys=True) + "\n"
+        )
         rc = 0
     except Exception as error:
         failed = 1
         rc = 1
-        print(f"R136-ANALYSIS-ABORT {type(error).__name__}: {error}", file=sys.stderr, flush=True)
+        print(
+            f"R136-ANALYSIS-ABORT {type(error).__name__}: {error}",
+            file=sys.stderr,
+            flush=True,
+        )
         raise
     finally:
-        done_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        done_iso = datetime.now(UTC).isoformat().replace("+00:00", "Z")
         done_epoch = int(time.time())
-        (out_dir / "session.env").write_text(f"start_iso={start_iso}\nstart_epoch={start_epoch}\ndone_iso={done_iso}\ndone_epoch={done_epoch}\nelapsed_s={done_epoch - start_epoch}\nfailed={failed}\nrc={rc}\ngpu_used=false\n")
+        (out_dir / "session.env").write_text(
+            f"start_iso={start_iso}\nstart_epoch={start_epoch}\ndone_iso={done_iso}\ndone_epoch={done_epoch}\nelapsed_s={done_epoch - start_epoch}\nfailed={failed}\nrc={rc}\ngpu_used=false\n"
+        )
     print(f"R136-ANALYSIS-SESSION-DONE failed={failed} rc={rc}", flush=True)
     return rc
 

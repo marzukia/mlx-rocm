@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Apply Cloudy's R142 strict-sweep gate to an existing comparison."""
+
 import json
 import sys
 from pathlib import Path
@@ -16,13 +17,15 @@ def main():
     for item in payload["cases"]:
         name = item["case"]
         difference = item["difference"]
-        rows.append({
-            "case": name,
-            "class": "control" if name in CONTROLS else "launched",
-            "bitwise_equal": difference["bitwise_equal"],
-            "max_abs": difference["max_abs"],
-            "entries_above_1e-3": difference["entries_above_1e-3"],
-        })
+        rows.append(
+            {
+                "case": name,
+                "class": "control" if name in CONTROLS else "launched",
+                "bitwise_equal": difference["bitwise_equal"],
+                "max_abs": difference["max_abs"],
+                "entries_above_1e-3": difference["entries_above_1e-3"],
+            }
+        )
     launched = [row for row in rows if row["class"] == "launched"]
     controls = [row for row in rows if row["class"] == "control"]
     launched_pass = sum(row["bitwise_equal"] for row in launched)
@@ -49,12 +52,29 @@ def main():
         and len(controls) == 3
         and control_pass == 3
     )
-    result["note"] = "Eight launched cases and three named controls; no harness count is changed to fit a verdict."
+    result["note"] = (
+        "Eight launched cases and three named controls; no harness count is changed to fit a verdict."
+    )
     destination.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print("R142-STRICT-SWEEP " + json.dumps({key: result[key] for key in (
-        "strict_sweep_pass", "launched_case_count", "launched_bitwise_pass_count",
-        "launched_bitwise_fail_count", "control_bitwise_pass_count",
-        "control_bitwise_fail_count", "same_wheel", "all_input_digests_match")}, sort_keys=True))
+    print(
+        "R142-STRICT-SWEEP "
+        + json.dumps(
+            {
+                key: result[key]
+                for key in (
+                    "strict_sweep_pass",
+                    "launched_case_count",
+                    "launched_bitwise_pass_count",
+                    "launched_bitwise_fail_count",
+                    "control_bitwise_pass_count",
+                    "control_bitwise_fail_count",
+                    "same_wheel",
+                    "all_input_digests_match",
+                )
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if result["strict_sweep_pass"] else 1
 
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run R193 evidence gates and write deterministic package metadata."""
+
 import hashlib
 import json
 import subprocess
@@ -28,12 +29,45 @@ def main():
     root = Path(sys.argv[1]).resolve()
     tools = Path(sys.argv[2]).resolve()
     local = root / LOCAL_REL
-    scan = subprocess.run([sys.executable, str(tools / "scripts/evidence_path_scan.py"), str(local), "--output", str(local / "path-scan.json")], text=True, capture_output=True)
-    wrap = subprocess.run([sys.executable, str(tools / "scripts/line_wrap_check.py"), str(local)], text=True, capture_output=True)
-    write_json(local / "line-wrap.json", {"exit_code": wrap.returncode, "output": wrap.stdout + wrap.stderr, "verdict": "PASS" if wrap.returncode == 0 else "FAIL"})
+    scan = subprocess.run(
+        [
+            sys.executable,
+            str(tools / "scripts/evidence_path_scan.py"),
+            str(local),
+            "--output",
+            str(local / "path-scan.json"),
+        ],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    wrap = subprocess.run(
+        [sys.executable, str(tools / "scripts/line_wrap_check.py"), str(local)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    write_json(
+        local / "line-wrap.json",
+        {
+            "exit_code": wrap.returncode,
+            "output": wrap.stdout + wrap.stderr,
+            "verdict": "PASS" if wrap.returncode == 0 else "FAIL",
+        },
+    )
     if scan.returncode or wrap.returncode:
-        raise RuntimeError(f"evidence gate failed: path={scan.returncode} wrap={wrap.returncode}\n{scan.stdout}\n{wrap.stdout}\n{wrap.stderr}")
-    write_json(local / "scrub-manifest.json", {"content_only": True, "git_authorship": "UNCHANGED", "raw_csv_content_modified": False, "kernel_source_modified": False})
+        raise RuntimeError(
+            f"evidence gate failed: path={scan.returncode} wrap={wrap.returncode}\n{scan.stdout}\n{wrap.stdout}\n{wrap.stderr}"
+        )
+    write_json(
+        local / "scrub-manifest.json",
+        {
+            "content_only": True,
+            "git_authorship": "UNCHANGED",
+            "raw_csv_content_modified": False,
+            "kernel_source_modified": False,
+        },
+    )
     files = sorted(path for path in local.rglob("*") if path.is_file())
     payload = [path for path in files if path.name not in META]
     manifest = [
@@ -49,7 +83,17 @@ def main():
         "",
     ]
     manifest.extend(f"- `{path.relative_to(local)}`" for path in payload)
-    manifest.extend(["", "## Metadata", "", "- `FILE-COUNT.txt`", "- `MANIFEST.md`", "- `MD5SUMS`", ""])
+    manifest.extend(
+        [
+            "",
+            "## Metadata",
+            "",
+            "- `FILE-COUNT.txt`",
+            "- `MANIFEST.md`",
+            "- `MD5SUMS`",
+            "",
+        ]
+    )
     (local / "MANIFEST.md").write_text("\n".join(manifest))
     (local / "FILE-COUNT.txt").write_text("")
     files = sorted(path for path in local.rglob("*") if path.is_file())
@@ -60,10 +104,24 @@ def main():
         "META_FILES=FILE-COUNT.txt,MANIFEST.md,MD5SUMS\nMD5SUMS_SELF_EXCLUSION=MD5SUMS\n"
     )
     files = sorted(path for path in local.rglob("*") if path.is_file())
-    lines = [f"{digest(path)}  {path.relative_to(local)}" for path in files if path.name != "MD5SUMS"]
+    lines = [
+        f"{digest(path)}  {path.relative_to(local)}"
+        for path in files
+        if path.name != "MD5SUMS"
+    ]
     (local / "MD5SUMS").write_text("\n".join(lines) + "\n")
     files = sorted(path for path in local.rglob("*") if path.is_file())
-    print(json.dumps({"files_total": len(files), "md5_lines": len(lines), "path_scan": "PASS", "line_wrap": "PASS"}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "files_total": len(files),
+                "md5_lines": len(lines),
+                "path_scan": "PASS",
+                "line_wrap": "PASS",
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

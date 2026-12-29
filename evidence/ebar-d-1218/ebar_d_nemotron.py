@@ -55,8 +55,8 @@ rec = {
         "raw_full": text9,
     },
 }
-json.dump(rec, open("/tmp/ebar_d/nemotron.json", "w"), indent=1)
+json.dump(rec, open("/tmp/ebar_d/nemotron.json", "w"), indent=1)  # noqa: SIM115
 print(
-    "EBAR-D-NEMOTRON-DONE wheel=%s s09_passed=%s" % (m.version("mlx"), passed),
+    "EBAR-D-NEMOTRON-DONE wheel={} s09_passed={}".format(m.version("mlx"), passed),
     flush=True,
 )

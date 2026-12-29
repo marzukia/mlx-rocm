@@ -61,7 +61,7 @@ out = {
     },
     "gate3": r3,
 }
-json.dump(out, open("/tmp/erun/" + model_id + ".json", "w"), indent=1)
+json.dump(out, open("/tmp/erun/" + model_id + ".json", "w"), indent=1)  # noqa: SIM115
 print(
     "W1BAT-FACE-DONE "
     + model_id

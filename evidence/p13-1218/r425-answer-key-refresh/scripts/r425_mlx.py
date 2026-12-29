@@ -9,7 +9,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED_HEAD = "2614117e101a6b4689c145fd4ba2f52808802af5"
@@ -28,7 +28,7 @@ def md5_file(path):
 
 
 def sha_tokens(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()
 
 
 def main():
@@ -45,9 +45,8 @@ def main():
         subprocess_head := __import__("subprocess")
         .check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True)
         .strip()
-    ):
-        if subprocess_head != EXPECTED_HEAD:
-            raise RuntimeError(f"source head mismatch: {subprocess_head}")
+    ) and subprocess_head != EXPECTED_HEAD:
+        raise RuntimeError(f"source head mismatch: {subprocess_head}")
     so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO:
@@ -65,7 +64,7 @@ def main():
         raise RuntimeError(f"graded prompt mismatch: {len(ids)} {sha_tokens(ids)}")
     out = Path(out_arg)
     out.mkdir(parents=True, exist_ok=True)
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     reps = int(os.environ.get("R425_REPS", "11"))
     walls = []
     for rep in range(reps):
@@ -88,7 +87,7 @@ def main():
         "status": "COMPLETE",
         "face": face,
         "session_start_utc": started,
-        "session_done_utc": datetime.now(timezone.utc).isoformat(),
+        "session_done_utc": datetime.now(UTC).isoformat(),
         "source_head": EXPECTED_HEAD,
         "wheel_so_md5": wheel_md5,
         "generate_py": str(generate_path),

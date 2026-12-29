@@ -4,8 +4,7 @@
 import csv
 import json
 import sys
-from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = (
@@ -24,7 +23,7 @@ def load(path):
 
 def iso(ns):
     return (
-        datetime.fromtimestamp(ns / 1e9, timezone.utc)
+        datetime.fromtimestamp(ns / 1e9, UTC)
         .isoformat(timespec="microseconds")
         .replace("+00:00", "Z")
     )

@@ -97,7 +97,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -230,11 +230,11 @@ def card_total_bytes():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -292,7 +292,8 @@ def timed_identity_run(model, tok, ids, gen_tokens):
             mx.eval([c.state for c in prompt_cache])
             prompt_processed_tokens += n_to_process
             prompt = prompt[n_to_process:]
-            if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") != "0": mx.clear_cache()
+            if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") != "0":
+                mx.clear_cache()
         phases["prompt_build_ms"] = (time.perf_counter() - started) * 1000
 
         started = time.perf_counter()
@@ -472,7 +473,7 @@ def main():
                     "packed_model_file_bytes": packed_bytes,
                 }
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 {
                     "end_ns": time.monotonic_ns(),
@@ -493,7 +494,9 @@ def main():
                     "rep": rep,
                     "wall_ms": record.get("wall_ms"),
                     "phase_ms": record.get("phase_ms"),
-                    "allocator_cache_snapshot_ms": record.get("allocator_cache_snapshot_ms"),
+                    "allocator_cache_snapshot_ms": record.get(
+                        "allocator_cache_snapshot_ms"
+                    ),
                     "hits": record.get("hits"),
                     "inserts": record.get("inserts"),
                     "evictions": record.get("evictions"),
@@ -582,7 +585,7 @@ def main():
                 "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             print("R70-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
@@ -644,7 +647,7 @@ if __name__ == "__main__":
     arm = sys.argv[4] if len(sys.argv) > 4 else "unknown"
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "face": face,

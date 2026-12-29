@@ -30,7 +30,7 @@ def read_rc(path):
 
 
 def stream_sha(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def pin_record(face, length):
@@ -119,7 +119,10 @@ def log_details(path):
             qmm = assignments(line)
         if "[rocm-alloc-stats]" in line:
             allocator_final = assignments(line)
-        if any(marker in line for marker in ("LLVM ERROR", "Disk quota", "R70-ERROR", "R40-PROBE-ERROR")):
+        if any(
+            marker in line
+            for marker in ("LLVM ERROR", "Disk quota", "R70-ERROR", "R40-PROBE-ERROR")
+        ):
             errors.append(line)
     return {
         "wmma_layout": layouts[0] if layouts else "WMMA_LAYOUT_ABSENT",
@@ -206,7 +209,9 @@ def make_arm(label, payload, log, session_label):
         "label": label,
         "session": session_label,
         "face": payload.get("face"),
-        "status": payload.get("status", "COMPLETE" if payload.get("valid") else "ERROR"),
+        "status": payload.get(
+            "status", "COMPLETE" if payload.get("valid") else "ERROR"
+        ),
         "valid": payload.get("valid"),
         "complete": payload.get("complete"),
         "error": payload.get("error"),
@@ -255,23 +260,40 @@ def cross_stage_checks(arms):
         first = find_arm(arms, "battery", face, "battery-1")
         second = find_arm(arms, "battery", face, "battery-2")
         if not first or not second:
-            checks.append({"face": face, "pass": False, "reason": "MISSING_BATTERY_ROUND"})
+            checks.append(
+                {"face": face, "pass": False, "reason": "MISSING_BATTERY_ROUND"}
+            )
             continue
         identity_gate = identity["output_gate"]
         first_gate = first["output_gate"]
         second_gate = second["output_gate"]
         item = {
             "face": face,
-            "prompt_sha_match": first["prompt_sha256"] == second["prompt_sha256"] == identity["prompt_sha256"],
-            "stream_sha_match": first_gate.get("stream_sha") == second_gate.get("stream_sha") == identity_gate.get("stream_sha"),
-            "logits_sha_match": first_gate.get("logits_sha256") == second_gate.get("logits_sha256") == identity_gate.get("logits_sha256"),
-            "token_ids_match": first_gate.get("generated_token_ids") == second_gate.get("generated_token_ids") == identity_gate.get("generated_token_ids"),
+            "prompt_sha_match": first["prompt_sha256"]
+            == second["prompt_sha256"]
+            == identity["prompt_sha256"],
+            "stream_sha_match": first_gate.get("stream_sha")
+            == second_gate.get("stream_sha")
+            == identity_gate.get("stream_sha"),
+            "logits_sha_match": first_gate.get("logits_sha256")
+            == second_gate.get("logits_sha256")
+            == identity_gate.get("logits_sha256"),
+            "token_ids_match": first_gate.get("generated_token_ids")
+            == second_gate.get("generated_token_ids")
+            == identity_gate.get("generated_token_ids"),
             "identity_valid": identity["valid"],
             "battery_valid": first["valid"] and second["valid"],
         }
         item["pass"] = all(
             item[key]
-            for key in ("prompt_sha_match", "stream_sha_match", "logits_sha_match", "token_ids_match", "identity_valid", "battery_valid")
+            for key in (
+                "prompt_sha_match",
+                "stream_sha_match",
+                "logits_sha_match",
+                "token_ids_match",
+                "identity_valid",
+                "battery_valid",
+            )
         )
         checks.append(item)
     return checks
@@ -307,7 +329,9 @@ def face_relative_checks(arms):
                 "scatter_ms": scatter,
                 "threshold_ms": threshold,
                 "rule": "pooled steady wall > median + 3*population standard deviation",
-                "outliers": [entry for entry in entries if entry["wall_ms"] > threshold],
+                "outliers": [
+                    entry for entry in entries if entry["wall_ms"] > threshold
+                ],
             }
         )
     return checks
@@ -355,7 +379,9 @@ def emit_arm(lines, arm):
         f"rep={item['rep']}:position={item['position']}:wall_ms={item['wall_ms']}:cold={item['cold']}"
         for item in arm["relative_outliers"]
     )
-    lines.append(f"RELATIVE_OUTLIERS {arm['label']}: threshold_ms={arm['relative_threshold_ms']} scatter_ms={arm['relative_scatter_ms']} values={outlier_text or 'NONE'}")
+    lines.append(
+        f"RELATIVE_OUTLIERS {arm['label']}: threshold_ms={arm['relative_threshold_ms']} scatter_ms={arm['relative_scatter_ms']} values={outlier_text or 'NONE'}"
+    )
     cold_text = ",".join(
         f"rep={item['rep']}:position={item['position']}:wall_ms={item['wall_ms']}"
         for item in arm["cold_reps"]
@@ -384,7 +410,12 @@ def main():
             arm["rc"] = rc
             arms[target].append(arm)
     r40_arms = []
-    for key in ("r40e-a1-board", "r40e-a2-candidate", "r40e-a3-candidate", "r40e-a4-board"):
+    for key in (
+        "r40e-a1-board",
+        "r40e-a2-candidate",
+        "r40e-a3-candidate",
+        "r40e-a4-board",
+    ):
         raw = ROOT / "raw" / key
         result_path = raw / "result.json"
         error_path = raw / "error-result.json"
@@ -415,9 +446,12 @@ def main():
                     "median_wall_ms": statistics.median(walls) if walls else None,
                     "cache": cache,
                     "expected_match": {
-                        "stream_1": payload.get("stream_sha_1") == expected.get("stream_1"),
-                        "stream_8": payload.get("stream_sha_8") == expected.get("stream_8"),
-                        "logits": payload.get("logits_sha256") == expected.get("logits"),
+                        "stream_1": payload.get("stream_sha_1")
+                        == expected.get("stream_1"),
+                        "stream_8": payload.get("stream_sha_8")
+                        == expected.get("stream_8"),
+                        "logits": payload.get("logits_sha256")
+                        == expected.get("logits"),
                     },
                     "logits_sha256": payload.get("logits_sha256"),
                     "final_qmm_dcache": details["final_qmm_dcache"],
@@ -426,8 +460,22 @@ def main():
                 }
             )
         else:
-            error = json.loads(error_path.read_text()) if error_path.exists() else {"status": "ERROR", "error": "MISSING_ERROR_RESULT"}
-            r40_arms.append({"arm": key, "rc": rc, "status": error.get("status"), "error": error.get("error"), "final_qmm_dcache": details["final_qmm_dcache"], "final_allocator": details["final_allocator"], "errors": details["errors"]})
+            error = (
+                json.loads(error_path.read_text())
+                if error_path.exists()
+                else {"status": "ERROR", "error": "MISSING_ERROR_RESULT"}
+            )
+            r40_arms.append(
+                {
+                    "arm": key,
+                    "rc": rc,
+                    "status": error.get("status"),
+                    "error": error.get("error"),
+                    "final_qmm_dcache": details["final_qmm_dcache"],
+                    "final_allocator": details["final_allocator"],
+                    "errors": details["errors"],
+                }
+            )
     cross = cross_stage_checks(arms)
     face_relative = face_relative_checks(arms)
     rc_files = {}
@@ -457,7 +505,9 @@ def main():
     driver_log = (ROOT / "logs" / "driver.log").read_text(errors="replace")
     logging = {
         "driver_log_complete": "R40E-SESSION-DONE" in driver_log,
-        "driver_log_last_line": driver_log.splitlines()[-1] if driver_log.splitlines() else None,
+        "driver_log_last_line": driver_log.splitlines()[-1]
+        if driver_log.splitlines()
+        else None,
         "session_env_done_iso": session.get("done_iso"),
         "note": "The driver log stopped updating after the interrupted SSH call. Per-stage logs, JSON, RC files, and session.env are preserved separately.",
         "done_line_present": "R40E-SESSION-DONE" in driver_log,
@@ -486,7 +536,12 @@ def main():
             "expected_head": EXPECTED_HEAD,
             "expected_wheel": EXPECTED_WHEEL,
             "items": provenance_items,
-            "pass": all(item["head_match"] and item["wheel_match"] and item["valid"] for item in provenance_items if item["label"].split(":")[-1] not in ("r40e-a1-board", "r40e-a4-board")),
+            "pass": all(
+                item["head_match"] and item["wheel_match"] and item["valid"]
+                for item in provenance_items
+                if item["label"].split(":")[-1]
+                not in ("r40e-a1-board", "r40e-a4-board")
+            ),
         },
         "rc_files": rc_files,
         "failed_arms": failed_arms,
@@ -499,7 +554,9 @@ def main():
             "The driver failed field includes its EXIT trap increment after the two board wheel mismatches; the two nonzero arm RCs are separately recorded.",
         ],
     }
-    (ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (ROOT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R40e PR-wheel terminal",
         "",
@@ -519,13 +576,21 @@ def main():
         for arm in arms[group]:
             emit_arm(lines, arm)
             lines.append("")
-    lines.extend(["## Per-face relative outlier screen", "", "RULE: pooled steady wall > median + 3*population standard deviation; cold reps excluded and listed separately."])
+    lines.extend(
+        [
+            "## Per-face relative outlier screen",
+            "",
+            "RULE: pooled steady wall > median + 3*population standard deviation; cold reps excluded and listed separately.",
+        ]
+    )
     for item in face_relative:
         values = ",".join(
             f"round={entry['round']}:rep={entry['rep']}:position={entry['position']}:wall_ms={entry['wall_ms']}"
             for entry in item["outliers"]
         )
-        lines.append(f"FACE_OUTLIERS face={item['face']} steady_n={item['steady_n']} median_ms={item['median_ms']} scatter_ms={item['scatter_ms']} threshold_ms={item['threshold_ms']} values={values or 'NONE'}")
+        lines.append(
+            f"FACE_OUTLIERS face={item['face']} steady_n={item['steady_n']} median_ms={item['median_ms']} scatter_ms={item['scatter_ms']} threshold_ms={item['threshold_ms']} values={values or 'NONE'}"
+        )
     lines.extend(["", "## Identity review last", ""])
     for arm in arms["identity"]:
         emit_arm(lines, arm)
@@ -533,25 +598,62 @@ def main():
     lines.extend(["Cross-stage identity checks:", ""])
     for item in cross:
         lines.append(f"CROSS_STAGE {json.dumps(item, sort_keys=True)}")
-    lines.extend(["", "Identity order: " + json.dumps(order, sort_keys=True), "", "## Phi4 paired arms", ""])
+    lines.extend(
+        [
+            "",
+            "Identity order: " + json.dumps(order, sort_keys=True),
+            "",
+            "## Phi4 paired arms",
+            "",
+        ]
+    )
     for arm in r40_arms:
         if "wall_ms" in arm:
             lines.append(
                 f"PHI4_ARM {arm['arm']}: rc={arm['rc']} status={arm['status']} wall_ms={json.dumps(arm['wall_ms'])} median_ms={arm['median_wall_ms']} fa_profile={arm['fa_profile']} decode={arm['decode']} expected_match={json.dumps(arm['expected_match'], sort_keys=True)}"
             )
-            lines.append(f"PHI4_CACHE {arm['arm']}: {json.dumps(arm['cache'], sort_keys=True)}")
-            lines.append(f"PHI4_FINAL {arm['arm']}: qmm={json.dumps(arm['final_qmm_dcache'], sort_keys=True)} allocator={json.dumps(arm['final_allocator'], sort_keys=True)} errors={json.dumps(arm['errors'])}")
+            lines.append(
+                f"PHI4_CACHE {arm['arm']}: {json.dumps(arm['cache'], sort_keys=True)}"
+            )
+            lines.append(
+                f"PHI4_FINAL {arm['arm']}: qmm={json.dumps(arm['final_qmm_dcache'], sort_keys=True)} allocator={json.dumps(arm['final_allocator'], sort_keys=True)} errors={json.dumps(arm['errors'])}"
+            )
         else:
-            lines.append(f"PHI4_ARM {arm['arm']}: rc={arm['rc']} status={arm['status']} error={arm['error']}")
+            lines.append(
+                f"PHI4_ARM {arm['arm']}: rc={arm['rc']} status={arm['status']} error={arm['error']}"
+            )
         lines.append("")
-    lines.extend(["ASSERTIONS: no percentages; decode frozen; identity order checked; raw counters and pin labels retained.", ""])
+    lines.extend(
+        [
+            "ASSERTIONS: no percentages; decode frozen; identity order checked; raw counters and pin labels retained.",
+            "",
+        ]
+    )
     terminal = "\n".join(lines)
     if "%" in terminal:
         raise RuntimeError("percentage sign found in terminal")
     (ROOT / "terminal.md").write_text(terminal)
-    document = "<!doctype html>\n<html><head><meta charset=\"utf-8\"><title>R40e terminal</title></head><body><pre>\n" + html.escape(terminal) + "\n</pre></body></html>\n"
+    document = (
+        '<!doctype html>\n<html><head><meta charset="utf-8"><title>R40e terminal</title></head><body><pre>\n'
+        + html.escape(terminal)
+        + "\n</pre></body></html>\n"
+    )
     (ROOT / "terminal.html").write_text(document)
-    print(json.dumps({"status": analysis["status"], "battery_arms": len(arms["battery"]), "clean_cache_arms": len(arms["clean-cache"]), "identity_arms": len(arms["identity"]), "r40_arms": len(r40_arms), "cross_stage_pass": all(item["pass"] for item in cross), "identity_order_pass": order["pass"], "percent_signs": terminal.count("%")}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": analysis["status"],
+                "battery_arms": len(arms["battery"]),
+                "clean_cache_arms": len(arms["clean-cache"]),
+                "identity_arms": len(arms["identity"]),
+                "r40_arms": len(r40_arms),
+                "cross_stage_pass": all(item["pass"] for item in cross),
+                "identity_order_pass": order["pass"],
+                "percent_signs": terminal.count("%"),
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

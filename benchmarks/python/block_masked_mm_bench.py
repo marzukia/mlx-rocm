@@ -158,15 +158,29 @@ def main():
 
         # Benchmark
         t_mlx = bench_mlx(
-            lambda: mx.block_masked_mm(
-                a_mx, b_mx, bs, out_mask_mx, lhs_mask_mx, rhs_mask_mx
+            lambda a_mx=a_mx, b_mx=b_mx, bs=bs, out_mask_mx=out_mask_mx, lhs_mask_mx=lhs_mask_mx, rhs_mask_mx=rhs_mask_mx: (
+                mx.block_masked_mm(
+                    a_mx,
+                    b_mx,
+                    bs,
+                    out_mask_mx,
+                    lhs_mask_mx,
+                    rhs_mask_mx,
+                )
             ),
             args.warmup,
             args.iters,
         )
         t_naive = bench_mlx(
-            lambda: mlx_naive_block_masked_mm(
-                a_mx, b_mx, bs, out_mask_mx, lhs_mask_mx, rhs_mask_mx
+            lambda a_mx=a_mx, b_mx=b_mx, bs=bs, out_mask_mx=out_mask_mx, lhs_mask_mx=lhs_mask_mx, rhs_mask_mx=rhs_mask_mx: (
+                mlx_naive_block_masked_mm(
+                    a_mx,
+                    b_mx,
+                    bs,
+                    out_mask_mx,
+                    lhs_mask_mx,
+                    rhs_mask_mx,
+                )
             ),
             args.warmup,
             args.iters,

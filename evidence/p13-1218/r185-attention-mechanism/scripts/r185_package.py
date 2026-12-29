@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run R185 evidence gates and write deterministic package metadata."""
+
 import hashlib
 import json
 import subprocess
@@ -20,11 +21,40 @@ def md5(path):
 
 
 def run_gates():
-    scan = subprocess.run([sys.executable, str(REPO / "scripts/evidence_path_scan.py"), str(ROOT), "--output", str(ROOT / "path-scan.json")], text=True, capture_output=True)
-    wrap = subprocess.run([sys.executable, str(REPO / "scripts/line_wrap_check.py"), str(ROOT)], text=True, capture_output=True)
-    (ROOT / "line-wrap.json").write_text(json.dumps({"exit_code": wrap.returncode, "output": wrap.stdout + wrap.stderr, "verdict": "PASS" if wrap.returncode == 0 else "FAIL"}, indent=2, sort_keys=True) + "\n")
+    scan = subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "scripts/evidence_path_scan.py"),
+            str(ROOT),
+            "--output",
+            str(ROOT / "path-scan.json"),
+        ],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    wrap = subprocess.run(
+        [sys.executable, str(REPO / "scripts/line_wrap_check.py"), str(ROOT)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    (ROOT / "line-wrap.json").write_text(
+        json.dumps(
+            {
+                "exit_code": wrap.returncode,
+                "output": wrap.stdout + wrap.stderr,
+                "verdict": "PASS" if wrap.returncode == 0 else "FAIL",
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
     if scan.returncode or wrap.returncode:
-        raise RuntimeError(f"evidence gate failed: path={scan.returncode} wrap={wrap.returncode}")
+        raise RuntimeError(
+            f"evidence gate failed: path={scan.returncode} wrap={wrap.returncode}"
+        )
 
 
 def main():
@@ -44,7 +74,17 @@ def main():
         "",
     ]
     manifest.extend(f"- `{path.relative_to(ROOT)}`" for path in payload)
-    manifest.extend(["", "## Metadata", "", "- `FILE-COUNT.txt`", "- `MANIFEST.md`", "- `MD5SUMS`", ""])
+    manifest.extend(
+        [
+            "",
+            "## Metadata",
+            "",
+            "- `FILE-COUNT.txt`",
+            "- `MANIFEST.md`",
+            "- `MD5SUMS`",
+            "",
+        ]
+    )
     (ROOT / "MANIFEST.md").write_text("\n".join(manifest))
     (ROOT / "FILE-COUNT.txt").write_text("")
     files = sorted(path for path in ROOT.rglob("*") if path.is_file())
@@ -58,9 +98,23 @@ def main():
         "MD5SUMS_SELF_EXCLUSION=MD5SUMS\n"
     )
     files = sorted(path for path in ROOT.rglob("*") if path.is_file())
-    lines = [f"{md5(path)}  {path.relative_to(ROOT)}" for path in files if path.name != "MD5SUMS"]
+    lines = [
+        f"{md5(path)}  {path.relative_to(ROOT)}"
+        for path in files
+        if path.name != "MD5SUMS"
+    ]
     (ROOT / "MD5SUMS").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"files_total": len(files), "md5_lines": len(lines), "path_scan": "PASS", "line_wrap": "PASS"}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "files_total": len(files),
+                "md5_lines": len(lines),
+                "path_scan": "PASS",
+                "line_wrap": "PASS",
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

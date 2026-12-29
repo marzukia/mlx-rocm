@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build R425 key pair and evidence files from the preserved raw outputs."""
 
-import hashlib
 import json
 from pathlib import Path
 
@@ -157,7 +156,7 @@ def main():
     session_lines = [
         line
         for line in (RAW / "session.log").read_text(errors="replace").splitlines()
-        if line.startswith("R425-START") or line.startswith("R425-DONE")
+        if line.startswith(("R425-START", "R425-DONE"))
     ]
     (B / "STAMPS.txt").write_text("\n".join(session_lines) + "\n")
     (B / "SOURCE-VERIFICATION.txt").write_text(
@@ -170,7 +169,7 @@ def main():
         f"R425_RUN reference_rc=0 generated=512 first8={ref['first8']} score_checksum={ref['score_checksum']}\n"
         f"R425_RUN pr_build_rc=0 generated=512 first8={mlx['first8']} score_checksum={mlx['score_checksum']}\n"
         f"R425_RUN phi4_control_rc=0 logits_sha256={phi['output_gate']['logits_sha256']} stream_sha={phi['output_gate']['stream_sha']}\n"
-        f"R425_ANTI_8_MS axes_match=true old_ms={old_median} new_ms={new_median} difference_ms={new_median-old_median}\n"
+        f"R425_ANTI_8_MS axes_match=true old_ms={old_median} new_ms={new_median} difference_ms={new_median - old_median}\n"
         f"R425_FULL_STREAM first_difference_index={first_difference} reference_vs_pr_match={first_difference is None}\n"
     )
     (B / "FINDING.md").write_text(
@@ -180,7 +179,7 @@ def main():
         f"- The full reference and PR-build streams first differ at token index {first_difference}; their score checksums are {ref['score_checksum']} and {mlx['score_checksum']}.\n"
         "- answer-key-new.json uses the PR-build stream. answer-key-old.json and reference-answer-key.json preserve the old and reference regimes.\n"
         f"- Phi4 invariance PASS: logits {phi['output_gate']['logits_sha256']} and stream {phi['output_gate']['stream_sha']}.\n"
-        f"- Anti-8-ms comparison PASS on every axis. Old prefill {old_median} ms; new prefill {new_median} ms; residual {new_median-old_median} ms is labelled session state.\n"
+        f"- Anti-8-ms comparison PASS on every axis. Old prefill {old_median} ms; new prefill {new_median} ms; residual {new_median - old_median} ms is labelled session state.\n"
         "- Frozen anchor RATE table unchanged; no percentage moved.\n"
     )
     print(

@@ -27,7 +27,9 @@ def main():
     accepted_dir = Path(sys.argv[2])
     raw = out / "raw"
     expected_wheel = os.environ["R427_EXPECTED_WHEEL"]
-    reference_wheel = os.environ.get("R427_REFERENCE_WHEEL", "30e465268d539206082cfb8a48d07702")
+    reference_wheel = os.environ.get(
+        "R427_REFERENCE_WHEEL", "30e465268d539206082cfb8a48d07702"
+    )
     digest_event = os.environ.get("R427_DIGEST_EVENT") == "1"
     rows = []
     for face in FACES:
@@ -58,7 +60,8 @@ def main():
             "inside_band": inside,
             "prompt_tokens": current.get("prompt_tokens"),
             "prompt_sha256": prompt_digest,
-            "prompt_digest_present": isinstance(prompt_digest, str) and len(prompt_digest) == 64,
+            "prompt_digest_present": isinstance(prompt_digest, str)
+            and len(prompt_digest) == 64,
             "wheel_so_md5": current.get("wheel_so_md5"),
             "wheel_matches_expected": wheel_ok,
             "wheel_matches_reference": current.get("wheel_so_md5") == reference_wheel,
@@ -77,7 +80,9 @@ def main():
         or not row["current_valid"]
         or not row["current_complete"]
     ]
-    digest_mismatch = digest_event and any(not row["wheel_matches_reference"] for row in rows)
+    digest_mismatch = digest_event and any(
+        not row["wheel_matches_reference"] for row in rows
+    )
     if digest_mismatch:
         status = "RECORD_EVENT"
     elif band_failures:
@@ -102,9 +107,21 @@ def main():
         f"{row['face']} accepted_median_ms={row['accepted_median_ms']} accepted_sem_ms={row['accepted_sem_ms']} band_low_ms={row['band_low_ms']} band_high_ms={row['band_high_ms']} current_median_ms={row['current_median_ms']} delta_ms={row['delta_ms']} inside_band={row['inside_band']} prompt_tokens={row['prompt_tokens']} prompt_sha256={row['prompt_sha256']} wheel_so_md5={row['wheel_so_md5']} phi4_output_gate_pass={row['phi4_output_gate_pass']}"
         for row in rows
     ]
-    lines.append(f"STATUS={status} BAND_FAILURES={band_failures} GATE_FAILURES={gate_failures} DIGEST_MISMATCH={digest_mismatch}")
+    lines.append(
+        f"STATUS={status} BAND_FAILURES={band_failures} GATE_FAILURES={gate_failures} DIGEST_MISMATCH={digest_mismatch}"
+    )
     (out / "BAND-CHECK.txt").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"status": status, "band_failures": band_failures, "gate_failures": gate_failures, "digest_mismatch": digest_mismatch}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "band_failures": band_failures,
+                "gate_failures": gate_failures,
+                "digest_mismatch": digest_mismatch,
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if status == "PASS" else 2
 
 

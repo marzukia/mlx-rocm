@@ -58,22 +58,23 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 27 terminal",
         "",
-        "Provenance: extract_md5=%s; replay_md5=%s; analyze_md5=%s; wheel_so_md5=%s."
-        % (
+        "Provenance: extract_md5={}; replay_md5={}; analyze_md5={}; wheel_so_md5={}.".format(
             prov.get("extract_md5"),
             prov.get("replay_md5"),
             prov.get("analyze_md5"),
             prov.get("wheel_so_md5"),
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
-        "SHAPE DIGEST: %s." % result.get("shape_list_digest_sha256", "missing"),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
+        "SHAPE DIGEST: {}.".format(result.get("shape_list_digest_sha256", "missing")),
     ]
     for row in result.get("classes", []):
         if row.get("status") != "OK":
             lines.append(
-                "CLASS index=%s status=%s error=%s."
-                % (row.get("class_index"), row.get("status"), row.get("error"))
+                "CLASS index={} status={} error={}.".format(
+                    row.get("class_index"), row.get("status"), row.get("error")
+                )
             )
             continue
         for arm in ("dense_ref", "quantized_q4", "quantized_q4_default"):
@@ -81,7 +82,7 @@ def write_outputs(out, result, prov, session):
                 continue
             item = row[arm]
             lines.append(
-                "ARM class_index=%d arm=%s median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f allocation_bytes=%d live_with_outputs_bytes=%s live_after_free_bytes=%s active_after_alloc_bytes=%s."
+                "ARM class_index=%d arm=%s median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f allocation_bytes=%d live_with_outputs_bytes=%s live_after_free_bytes=%s active_after_alloc_bytes=%s."  # noqa: UP031
                 % (
                     row["class_index"],
                     arm,
@@ -95,7 +96,7 @@ def write_outputs(out, result, prov, session):
                 )
             )
         lines.append(
-            "COMPARE class_index=%d quantized_over_dense=%.6f quantized_weighted_per_layer_ms=%.6f dense_weighted_per_layer_ms=%.6f."
+            "COMPARE class_index=%d quantized_over_dense=%.6f quantized_weighted_per_layer_ms=%.6f dense_weighted_per_layer_ms=%.6f."  # noqa: UP031
             % (
                 row["class_index"],
                 row["quantized_over_dense"],
@@ -104,7 +105,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f dense_implied_tflops_per_s=%.3f quantized_implied_tflops_per_s=%.3f."
+            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f dense_implied_tflops_per_s=%.3f quantized_implied_tflops_per_s=%.3f."  # noqa: UP031
             % (
                 row["class_index"],
                 row["flops_per_launch_gflops"],
@@ -115,8 +116,7 @@ def write_outputs(out, result, prov, session):
     if "pin_comparison" in result:
         pin = result["pin_comparison"]
         lines.append(
-            "PIN COMPARISON class_index=3 default_over_pin0=%.6f slower_fraction=%.6f status=%s action=%s."
-            % (
+            "PIN COMPARISON class_index=3 default_over_pin0={:.6f} slower_fraction={:.6f} status={} action={}.".format(
                 pin["default_over_pin0"],
                 pin["slower_fraction"],
                 pin["status"],
@@ -125,8 +125,7 @@ def write_outputs(out, result, prov, session):
         )
     if "quantized_weighted_per_layer_ms" in result:
         lines.append(
-            "WEIGHTED SUM: dense_ms_per_layer=%.6f quantized_ms_per_layer=%.6f layer_wall_ms=%.4f unit_crosscheck_ok=%s."
-            % (
+            "WEIGHTED SUM: dense_ms_per_layer={:.6f} quantized_ms_per_layer={:.6f} layer_wall_ms={:.4f} unit_crosscheck_ok={}.".format(
                 result["dense_weighted_per_layer_ms"],
                 result["quantized_weighted_per_layer_ms"],
                 LAYER_COST_MS,
@@ -134,13 +133,14 @@ def write_outputs(out, result, prov, session):
             )
         )
     lines.append(
-        "READ: status=%s; read=%s; action=%s."
-        % (result.get("status"), result.get("read"), result.get("action"))
+        "READ: status={}; read={}; action={}.".format(
+            result.get("status"), result.get("read"), result.get("action")
+        )
     )
     if result.get("state_difference"):
-        lines.append("STATE DIFFERENCE: %s." % result["state_difference"])
+        lines.append("STATE DIFFERENCE: {}.".format(result["state_difference"]))
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append(
         "REFERENCE: dense values come from accepted r26a3 with pin=0; quantized arms use real q8full model weights re-quantized to affine 4-bit. Packed-weight engine reproduction is limited to the selected projections."
     )
@@ -231,19 +231,19 @@ def main():
     pin_comparison = None
     for _position, (class_index, row) in enumerate(ordered):
         detail = {"class_index": class_index, "status": "VOID", "error": "none"}
-        dense_path = dense_bank / ("class_%d_timed_timed_unpinned.json" % class_index)
-        quant_path = out / ("class_%d_quantized_q4.json" % class_index)
+        dense_path = dense_bank / ("class_%d_timed_timed_unpinned.json" % class_index)  # noqa: UP031
+        quant_path = out / ("class_%d_quantized_q4.json" % class_index)  # noqa: UP031
         try:
             dense_data = json.loads(dense_path.read_text())
             quant_data = json.loads(quant_path.read_text())
         except (OSError, ValueError) as exc:
-            invalid.append("class %d read error: %s" % (class_index, exc))
+            invalid.append("class %d read error: %s" % (class_index, exc))  # noqa: UP031
             classes.append(detail)
             continue
         failed = valid_data(dense_data, row, shape, "timed_unpinned", "0")
         failed += valid_data(quant_data, row, shape, "quantized_q4", "0")
         if failed:
-            invalid.extend("class %d %s" % (class_index, name) for name in failed)
+            invalid.extend("class %d %s" % (class_index, name) for name in failed)  # noqa: UP031
             detail["error"] = ",".join(failed)
             classes.append(detail)
             continue
@@ -275,7 +275,7 @@ def main():
             try:
                 default_data = json.loads(default_path.read_text())
             except (OSError, ValueError) as exc:
-                invalid.append("class 3 default arm read error: %s" % exc)
+                invalid.append(f"class 3 default arm read error: {exc}")
                 detail["status"] = "VOID"
                 detail["error"] = str(exc)
                 classes.append(detail)
@@ -284,7 +284,7 @@ def main():
                 default_data, row, shape, "quantized_q4_default", "default"
             )
             if default_failed:
-                invalid.extend("class 3 default %s" % name for name in default_failed)
+                invalid.extend(f"class 3 default {name}" for name in default_failed)
                 detail["status"] = "VOID"
                 detail["error"] = ",".join(default_failed)
                 classes.append(detail)

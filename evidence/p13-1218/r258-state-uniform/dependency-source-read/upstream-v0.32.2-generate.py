@@ -8,14 +8,16 @@ import json
 import sys
 import time
 from collections import deque
+from collections.abc import Callable, Generator, Sequence
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Generator, List, Optional, Sequence, Tuple, Union
+from typing import Any
 
 import mlx.core as mx
-import mlx.nn as nn
 import numpy as np
 from mlx.utils import tree_reduce
 from transformers import PreTrainedTokenizer
+
+from mlx import nn
 
 from .generate_utils import BatchCounters, BatchCountersSnapshot, BatchStats
 from .models.cache import (
@@ -235,7 +237,7 @@ generation_stream = mx.new_thread_local_stream(mx.default_device())
 
 
 @contextlib.contextmanager
-def wired_limit(model: nn.Module, streams: Optional[List[mx.Stream]] = None):
+def wired_limit(model: nn.Module, streams: list[mx.Stream] | None = None):
     """
     A context manager to temporarily change the wired limit.
 
@@ -299,7 +301,7 @@ class GenerationResponse:
     generation_tokens: int
     generation_tps: float
     peak_memory: float
-    finish_reason: Optional[str] = None
+    finish_reason: str | None = None
 
 
 def maybe_quantize_kv_cache(prompt_cache, quantized_kv_start, kv_group_size, kv_bits):
@@ -316,17 +318,17 @@ def generate_step(
     stream: mx.Stream | mx.ThreadLocalStream = generation_stream,
     *,
     max_tokens: int = 256,
-    sampler: Optional[Sampler] = None,
-    logits_processors: Optional[List[LogitsProcessor]] = None,
-    max_kv_size: Optional[int] = None,
-    prompt_cache: Optional[Any] = None,
+    sampler: Sampler | None = None,
+    logits_processors: list[LogitsProcessor] | None = None,
+    max_kv_size: int | None = None,
+    prompt_cache: Any | None = None,
     prefill_step_size: int = 2048,
-    kv_bits: Optional[int] = None,
+    kv_bits: int | None = None,
     kv_group_size: int = 64,
     quantized_kv_start: int = DEFAULT_QUANTIZED_KV_START,
-    prompt_progress_callback: Optional[Callable[[int, int], None]] = None,
-    input_embeddings: Optional[mx.array] = None,
-) -> Generator[Tuple[mx.array, mx.array], None, None]:
+    prompt_progress_callback: Callable[[int, int], None] | None = None,
+    input_embeddings: mx.array | None = None,
+) -> Generator[tuple[mx.array, mx.array], None, None]:
     """
     A generator producing token ids based on the given prompt from the model.
 
@@ -392,7 +394,7 @@ def generate_step(
 
     sampler = sampler or greedy_sampler
 
-    def _model_call(input_tokens: mx.array, input_embeddings: Optional[mx.array]):
+    def _model_call(input_tokens: mx.array, input_embeddings: mx.array | None):
         if input_embeddings is not None:
             return model(
                 input_tokens, cache=prompt_cache, input_embeddings=input_embeddings
@@ -400,7 +402,7 @@ def generate_step(
         else:
             return model(input_tokens, cache=prompt_cache)
 
-    def _step(input_tokens: mx.array, input_embeddings: Optional[mx.array] = None):
+    def _step(input_tokens: mx.array, input_embeddings: mx.array | None = None):
         nonlocal tokens
 
         with mx.stream(stream):
@@ -490,14 +492,14 @@ def speculative_generate_step(
     *,
     num_draft_tokens: int = 2,
     max_tokens: int = 256,
-    sampler: Optional[Sampler] = None,
-    logits_processors: Optional[List[LogitsProcessor]] = None,
-    prompt_cache: Optional[Any] = None,
+    sampler: Sampler | None = None,
+    logits_processors: list[LogitsProcessor] | None = None,
+    prompt_cache: Any | None = None,
     prefill_step_size: int = 512,
-    kv_bits: Optional[int] = None,
+    kv_bits: int | None = None,
     kv_group_size: int = 64,
     quantized_kv_start: int = DEFAULT_QUANTIZED_KV_START,
-) -> Generator[Tuple[mx.array, mx.array, bool], None, None]:
+) -> Generator[tuple[mx.array, mx.array, bool], None, None]:
     """
     A generator producing token ids based on the given prompt from the model.
 
@@ -542,7 +544,7 @@ def speculative_generate_step(
     if not can_trim_prompt_cache(model_cache):
         types = {type(c).__name__ for c in model_cache if not c.is_trimmable()}
         raise ValueError(
-            f"Speculative decoding requires a trimmable prompt cache " f"(got {types})."
+            f"Speculative decoding requires a trimmable prompt cache (got {types})."
         )
 
     sampler = sampler or greedy_sampler
@@ -666,10 +668,10 @@ def speculative_generate_step(
 
 def stream_generate(
     model: nn.Module,
-    tokenizer: Union[PreTrainedTokenizer, TokenizerWrapper],
-    prompt: Union[str, mx.array, List[int]],
+    tokenizer: PreTrainedTokenizer | TokenizerWrapper,
+    prompt: str | mx.array | list[int],
     max_tokens: int = 256,
-    draft_model: Optional[nn.Module] = None,
+    draft_model: nn.Module | None = None,
     stream: mx.Stream | mx.ThreadLocalStream = generation_stream,
     **kwargs,
 ) -> Generator[GenerationResponse, None, None]:
@@ -773,8 +775,8 @@ def stream_generate(
 
 def generate(
     model: nn.Module,
-    tokenizer: Union[PreTrainedTokenizer, TokenizerWrapper],
-    prompt: Union[str, List[int]],
+    tokenizer: PreTrainedTokenizer | TokenizerWrapper,
+    prompt: str | list[int],
     verbose: bool = False,
     **kwargs,
 ) -> str:
@@ -898,7 +900,7 @@ def _build_trie(sequences):
             fail = parent["__fail__"]
             while key not in fail and fail is not trie:
                 fail = fail["__fail__"]
-            child["__fail__"] = fail[key] if key in fail else trie
+            child["__fail__"] = fail.get(key, trie)
             if "__match__" not in child and "__match__" in child["__fail__"]:
                 child["__match__"] = child["__fail__"]["__match__"]
     return trie
@@ -929,7 +931,7 @@ class StopSequences:
             self._node = node
             return node.get("__match__") is not None
 
-    def __init__(self, stop_sequences: Optional[Sequence[Sequence[int]]] = None):
+    def __init__(self, stop_sequences: Sequence[Sequence[int]] | None = None):
         self._root = _build_trie(stop_sequences) if stop_sequences else {}
 
     def matcher(self) -> "StopSequences.Matcher":
@@ -1106,15 +1108,15 @@ class PromptProcessingBatch:
     def __init__(
         self,
         model: nn.Module,
-        uids: List[int],
-        caches: List[List[Any]],
-        tokens: Optional[List[List[int]]] = None,
+        uids: list[int],
+        caches: list[list[Any]],
+        tokens: list[list[int]] | None = None,
         prefill_step_size: int = 2048,
-        samplers: Optional[List[Sampler]] = None,
-        fallback_sampler: Optional[Sampler] = None,
-        logits_processors: Optional[List[List[LogitsProcessor]]] = None,
-        stop_sequences: Optional[List[StopSequences]] = None,
-        max_tokens: Optional[List[int]] = None,
+        samplers: list[Sampler] | None = None,
+        fallback_sampler: Sampler | None = None,
+        logits_processors: list[list[LogitsProcessor]] | None = None,
+        stop_sequences: list[StopSequences] | None = None,
+        max_tokens: list[int] | None = None,
     ):
         self.model = model
         self.uids = uids
@@ -1141,7 +1143,7 @@ class PromptProcessingBatch:
     def __len__(self):
         return len(self.uids)
 
-    def extract_cache(self, idx: int) -> List[Any]:
+    def extract_cache(self, idx: int) -> list[Any]:
         return [c.extract(idx) for c in self.prompt_cache]
 
     def extend(self, batch):
@@ -1167,7 +1169,7 @@ class PromptProcessingBatch:
         new_batch.max_tokens = list(self.max_tokens)
         return new_batch
 
-    def split(self, indices: List[int]):
+    def split(self, indices: list[int]):
         indices = sorted(indices)
         indices_left = sorted(set(range(len(self.uids))) - set(indices))
         new_batch = self._copy()
@@ -1176,7 +1178,7 @@ class PromptProcessingBatch:
 
         return new_batch
 
-    def filter(self, keep: List[int]):
+    def filter(self, keep: list[int]):
         self.uids = [self.uids[idx] for idx in keep]
         if not keep:
             self.prompt_cache.clear()
@@ -1189,7 +1191,7 @@ class PromptProcessingBatch:
         self.max_tokens = [self.max_tokens[idx] for idx in keep]
         self.stop_sequences = [self.stop_sequences[idx] for idx in keep]
 
-    def prompt(self, tokens: List[List[int]]):
+    def prompt(self, tokens: list[list[int]]):
         """
         Process prompt tokens through the model.
 
@@ -1237,7 +1239,7 @@ class PromptProcessingBatch:
             mx.eval([c.state for c in self.prompt_cache])
             mx.clear_cache()
 
-    def generate(self, tokens: List[List[int]]):
+    def generate(self, tokens: list[list[int]]):
         """
         Transition from prompt processing to generation.
 
@@ -1307,22 +1309,22 @@ class GenerationBatch:
         uid: int
         token: int
         logprobs: mx.array
-        finish_reason: Optional[str]
-        prompt_cache: Optional[List[Any]]
-        all_tokens: Optional[List[int]]
+        finish_reason: str | None
+        prompt_cache: list[Any] | None
+        all_tokens: list[int] | None
 
     def __init__(
         self,
         model: nn.Module,
-        uids: List[int],
+        uids: list[int],
         inputs: mx.array,
-        prompt_cache: List[Any],
-        tokens: List[List[int]],
-        samplers: Optional[List[Sampler]],
+        prompt_cache: list[Any],
+        tokens: list[list[int]],
+        samplers: list[Sampler] | None,
         fallback_sampler: Sampler,
-        logits_processors: Optional[List[List[LogitsProcessor]]],
-        stop_sequences: List[StopSequences],
-        max_tokens: List[int],
+        logits_processors: list[list[LogitsProcessor]] | None,
+        stop_sequences: list[StopSequences],
+        max_tokens: list[int],
     ):
         self.model = model
         self.uids = uids
@@ -1381,7 +1383,7 @@ class GenerationBatch:
         self._num_tokens.extend(batch._num_tokens)
         self._matchers.extend(batch._matchers)
 
-    def _step(self) -> Tuple[List[int], List[mx.array]]:
+    def _step(self) -> tuple[list[int], list[mx.array]]:
         """
         Perform a single generation step.
 
@@ -1442,10 +1444,10 @@ class GenerationBatch:
             sti.append(ti)
         return inputs, self._current_logprobs
 
-    def extract_cache(self, idx: int) -> List[Any]:
+    def extract_cache(self, idx: int) -> list[Any]:
         return [c.extract(idx) for c in self.prompt_cache]
 
-    def filter(self, keep: List[int]):
+    def filter(self, keep: list[int]):
         """Filter the batch to keep only the specified indices."""
         self.uids = [self.uids[idx] for idx in keep]
         if not keep:
@@ -1465,7 +1467,7 @@ class GenerationBatch:
         self._num_tokens = [self._num_tokens[idx] for idx in keep]
         self._matchers = [self._matchers[idx] for idx in keep]
 
-    def next(self) -> List[Response]:
+    def next(self) -> list[Response]:
         """
         Generate the next batch of tokens.
 
@@ -1554,13 +1556,13 @@ class BatchGenerator:
         model: nn.Module,
         *,
         max_tokens: int = 128,
-        stop_tokens: Optional[Sequence[Sequence[int]]] = None,
-        sampler: Optional[Sampler] = None,
-        logits_processors: Optional[List[LogitsProcessor]] = None,
+        stop_tokens: Sequence[Sequence[int]] | None = None,
+        sampler: Sampler | None = None,
+        logits_processors: list[LogitsProcessor] | None = None,
         completion_batch_size: int = 32,
         prefill_batch_size: int = 8,
         prefill_step_size: int = 2048,
-        max_kv_size: Optional[int] = None,
+        max_kv_size: int | None = None,
         stream=None,
     ):
         self.model = model
@@ -1622,13 +1624,13 @@ class BatchGenerator:
 
     def insert(
         self,
-        prompts: List[List[int]],
-        max_tokens: Optional[List[int]] = None,
-        caches: Optional[List[List[Any]]] = None,
-        all_tokens: Optional[List[List[int]]] = None,
-        samplers: Optional[List[Sampler]] = None,
-        logits_processors: Optional[List[List[LogitsProcessor]]] = None,
-        stop_sequences: Optional[List[StopSequences]] = None,
+        prompts: list[list[int]],
+        max_tokens: list[int] | None = None,
+        caches: list[list[Any]] | None = None,
+        all_tokens: list[list[int]] | None = None,
+        samplers: list[Sampler] | None = None,
+        logits_processors: list[list[LogitsProcessor]] | None = None,
+        stop_sequences: list[StopSequences] | None = None,
     ):
         return self.insert_segments(
             [[p] for p in prompts],
@@ -1642,13 +1644,13 @@ class BatchGenerator:
 
     def insert_segments(
         self,
-        segments: List[List[List[int]]],
-        max_tokens: Optional[List[int]] = None,
-        caches: Optional[List[List[Any]]] = None,
-        all_tokens: Optional[List[List[int]]] = None,
-        samplers: Optional[List[Sampler]] = None,
-        logits_processors: Optional[List[List[LogitsProcessor]]] = None,
-        stop_sequences: Optional[List[StopSequences]] = None,
+        segments: list[list[list[int]]],
+        max_tokens: list[int] | None = None,
+        caches: list[list[Any]] | None = None,
+        all_tokens: list[list[int]] | None = None,
+        samplers: list[Sampler] | None = None,
+        logits_processors: list[list[LogitsProcessor]] | None = None,
+        stop_sequences: list[StopSequences] | None = None,
     ):
         num_segments = len(segments)
 
@@ -1929,19 +1931,19 @@ class BatchResponse:
             ``return_logprobs=True``.
     """
 
-    texts: List[str]
+    texts: list[str]
     stats: BatchStats
-    caches: Optional[List[List[Any]]]
-    token_ids: Optional[List[List[int]]] = None
-    logprobs: Optional[List[List[float]]] = None
+    caches: list[list[Any]] | None
+    token_ids: list[list[int]] | None = None
+    logprobs: list[list[float]] | None = None
 
 
 def batch_generate(
     model,
     tokenizer,
-    prompts: List[List[int]],
-    prompt_caches: Optional[List[List[Any]]] = None,
-    max_tokens: Union[int, List[int]] = 128,
+    prompts: list[list[int]],
+    prompt_caches: list[list[Any]] | None = None,
+    max_tokens: int | list[int] = 128,
     verbose: bool = False,
     return_prompt_caches: bool = False,
     return_token_ids: bool = False,

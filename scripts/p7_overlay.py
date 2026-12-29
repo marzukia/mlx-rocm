@@ -89,15 +89,15 @@ def main():
             venv_dir, "lib", "python3.14", "site-packages", "mlx_lm", "generate.py"
         )
     )
-    print("P7-OVERLAY-START %s" % __import__("time").strftime("%H:%M:%S"))
-    print("P7-OVERLAY-VENV %s" % venv_dir)
-    print("P7-OVERLAY-WHEEL %s" % m.version("mlx"))
+    print("P7-OVERLAY-START {}".format(__import__("time").strftime("%H:%M:%S")))
+    print(f"P7-OVERLAY-VENV {venv_dir}")
+    print("P7-OVERLAY-WHEEL {}".format(m.version("mlx")))
     if not os.path.exists(gen):
-        print("P7-OVERLAY-ABORT generate.py not found: %s" % gen)
+        print(f"P7-OVERLAY-ABORT generate.py not found: {gen}")
         sys.exit(1)
-    src = open(gen).read()
+    src = open(gen).read()  # noqa: SIM115
     md5_before = _md5(gen)
-    print("P7-OVERLAY-GENMD5-BEFORE %s" % md5_before)
+    print(f"P7-OVERLAY-GENMD5-BEFORE {md5_before}")
     upgraded = False
     if MARKER in src:
         if INJECT in src:
@@ -107,7 +107,7 @@ def main():
             print("P7-OVERLAY-DONE")
             return
         if OLD_INJECT not in src:
-            print("P7-OVERLAY-ABORT unrecognised overlay block: %s" % gen)
+            print(f"P7-OVERLAY-ABORT unrecognised overlay block: {gen}")
             sys.exit(1)
         src = src.replace(OLD_INJECT, INJECT, 1)
         upgraded = True
@@ -115,8 +115,7 @@ def main():
     else:
         if ANCHOR not in src:
             print(
-                "P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is %s)"
-                % gen
+                f"P7-OVERLAY-ABORT the prefill-loop anchor is not found (the pip version moved? the file is {gen})"
             )
             sys.exit(1)
         if "import os" not in src.split("def ")[0]:
@@ -132,9 +131,9 @@ def main():
                 sys.exit(1)
             print("P7-OVERLAY-IMPORT-OS added (the pip generate.py has no `import os`)")
         src = src.replace(ANCHOR, INJECT + ANCHOR, 1)
-    open(gen, "w").write(src)
+    open(gen, "w").write(src)  # noqa: SIM115
     md5_after = _md5(gen)
-    print("P7-OVERLAY-GENMD5-AFTER %s" % md5_after)
+    print(f"P7-OVERLAY-GENMD5-AFTER {md5_after}")
     # the syntax check (a broken generate.py bricks the whole venv)
     import py_compile
 

@@ -7,7 +7,6 @@ from pathlib import Path
 
 import mlx.core as mx
 import numpy as np
-
 import r70_probe
 
 EXPECTED_MD5 = os.environ["R116_EXPECTED_SO_MD5"]
@@ -31,9 +30,15 @@ mx.set_default_device(mx.gpu)
 mx.clear_cache()
 flag_value = os.environ.get("MLX_ROCM_RETILE_ATTENTION", "0")
 rng = np.random.default_rng(case["rng_seed"])
-q_np = rng.normal(0.0, 0.1, size=(1, case["query_heads"], case["rows"], case["head_dim"])).astype(np.float32)
-k_np = rng.normal(0.0, 0.1, size=(1, case["kv_heads"], case["rows"], case["head_dim"])).astype(np.float32)
-v_np = rng.normal(0.0, 1.0, size=(1, case["kv_heads"], case["rows"], case["head_dim"])).astype(np.float32)
+q_np = rng.normal(
+    0.0, 0.1, size=(1, case["query_heads"], case["rows"], case["head_dim"])
+).astype(np.float32)
+k_np = rng.normal(
+    0.0, 0.1, size=(1, case["kv_heads"], case["rows"], case["head_dim"])
+).astype(np.float32)
+v_np = rng.normal(
+    0.0, 1.0, size=(1, case["kv_heads"], case["rows"], case["head_dim"])
+).astype(np.float32)
 q = mx.array(q_np, dtype=mx.bfloat16)
 k = mx.array(k_np, dtype=mx.bfloat16)
 v = mx.array(v_np, dtype=mx.bfloat16)
@@ -41,7 +46,9 @@ mx.eval([q, k, v])
 q_actual = np.array(mx.astype(q, mx.float32))
 k_actual = np.array(mx.astype(k, mx.float32))
 v_actual = np.array(mx.astype(v, mx.float32))
-input_sha = hashlib.sha256(q_actual.tobytes() + k_actual.tobytes() + v_actual.tobytes()).hexdigest()
+input_sha = hashlib.sha256(
+    q_actual.tobytes() + k_actual.tobytes() + v_actual.tobytes()
+).hexdigest()
 before = r70_probe.snapshot()
 scale = 1.0 / (case["head_dim"] ** 0.5)
 out = mx.fast.scaled_dot_product_attention(q, k, v, scale=scale, mask="causal")
@@ -68,7 +75,11 @@ payload = {
     "resolved_library_path": str(library),
     "causal": True,
     "scale": scale,
-    "input_shapes": {"q": list(q_actual.shape), "k": list(k_actual.shape), "v": list(v_actual.shape)},
+    "input_shapes": {
+        "q": list(q_actual.shape),
+        "k": list(k_actual.shape),
+        "v": list(v_actual.shape),
+    },
     "input_sha256": input_sha,
     "input_digest_scope": "float32 values after bf16 round-trip",
     "output_shape": list(out_float.shape),
@@ -78,5 +89,7 @@ payload = {
     "counter_instrument": "r70_probe.snapshot",
     "counter_scope": "dequant_cache_process_counters",
 }
-output_path.with_suffix(".json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+output_path.with_suffix(".json").write_text(
+    json.dumps(payload, indent=2, sort_keys=True) + "\n"
+)
 print("R147-SWEEP-ARM " + json.dumps(payload, sort_keys=True), flush=True)

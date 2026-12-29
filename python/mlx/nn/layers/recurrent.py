@@ -1,7 +1,7 @@
 # Copyright © 2024 Apple Inc.
 
 import math
-from typing import Callable, Optional
+from collections.abc import Callable
 
 import mlx.core as mx
 from mlx.nn.layers.activations import tanh
@@ -41,13 +41,13 @@ class RNN(Module):
         input_size: int,
         hidden_size: int,
         bias: bool = True,
-        nonlinearity: Optional[Callable] = None,
+        nonlinearity: Callable | None = None,
     ):
         super().__init__()
 
         self.nonlinearity = nonlinearity or tanh
         if not callable(self.nonlinearity):
-            raise ValueError(
+            raise TypeError(
                 f"Nonlinearity must be callable. Current value: {nonlinearity}."
             )
 

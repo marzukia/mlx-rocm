@@ -15,7 +15,6 @@ production-relevant pair)).
 The one number = the chaining wall / the materialize wall at M=978."""
 
 import statistics
-import sys
 import time
 
 import mlx.core as mx
@@ -79,7 +78,7 @@ for t0 in range(0, K, 1024):
 oB = acc1.astype(mx.bfloat16)
 mx.eval(oA, oB)
 d1 = int(np.sum(bits(oA) != bits(oB)))
-print("W2-SELFCHECK-M1 (the section-9 control) diff=%d/%d" % (d1, N), flush=True)
+print("W2-SELFCHECK-M1 (the section-9 control) diff=%d/%d" % (d1, N), flush=True)  # noqa: UP031
 
 # self-check 2: the production pair (M=978, the prefill class): the bf16
 # full-K output vs the f32 partials cast to bf16
@@ -88,7 +87,7 @@ acc2 = chaining_f32()
 oB2 = acc2.astype(mx.bfloat16)
 mx.eval(oA2, oB2)
 d2 = int(np.sum(bits(oA2) != bits(oB2)))
-print("W2-SELFCHECK-M978 (the production pair) diff=%d/%d" % (d2, N * M), flush=True)
+print("W2-SELFCHECK-M978 (the production pair) diff=%d/%d" % (d2, N * M), flush=True)  # noqa: UP031
 
 for _ in range(3):
     materialize_arm()
@@ -106,13 +105,13 @@ for _ in range(3):
 med_m = statistics.median(tm)
 med_c = statistics.median(tc)
 print(
-    "W2-RESULT M=978 materialize=%.1f ms chaining=%.1f ms ratio(chaining/materialize)=%.4f"
-    % (med_m * 1000, med_c * 1000, med_c / med_m),
+    f"W2-RESULT M=978 materialize={med_m * 1000:.1f} ms chaining={med_c * 1000:.1f} ms ratio(chaining/materialize)={med_c / med_m:.4f}",
     flush=True,
 )
 print(
-    "W2-WALLS mat(ms)=%s cha(ms)=%s"
-    % (["%.1f" % (w * 1000) for w in tm], ["%.1f" % (w * 1000) for w in tc]),
+    "W2-WALLS mat(ms)={} cha(ms)={}".format(
+        ["%.1f" % (w * 1000) for w in tm], ["%.1f" % (w * 1000) for w in tc]
+    ),
     flush=True,
 )
 print("W2-DONE", flush=True)

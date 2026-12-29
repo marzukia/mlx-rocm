@@ -54,13 +54,13 @@ def machine_time(session):
 
 def class_result_path(out, class_index, mode, label):
     suffix = "_" + label if label else ""
-    return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))
+    return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))  # noqa: UP031
 
 
 def retention_evidence(out):
     evidence = {}
     for label in ("candidate_ip_single", "candidate_ip_per_launch"):
-        path = out / ("class_3_smoke_%s.json" % label)
+        path = out / (f"class_3_smoke_{label}.json")
         if not path.exists():
             continue
         try:
@@ -87,22 +87,22 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 26 terminal",
         "",
-        "Provenance: extract_md5=%s; replay_md5=%s; analyze_md5=%s; wheel_so_md5=%s. Configuration overrides=none."
-        % (
+        "Provenance: extract_md5={}; replay_md5={}; analyze_md5={}; wheel_so_md5={}. Configuration overrides=none.".format(
             prov.get("extract_md5", "missing"),
             prov.get("replay_md5", "missing"),
             prov.get("analyze_md5", "missing"),
             prov.get("wheel_so_md5", "missing"),
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
-        "SHAPE DIGEST: %s. Closure: 31+31+32+31=125 launches per rep; layer count=32."
-        % result.get("shape_list_digest_sha256", "missing"),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
+        "SHAPE DIGEST: {}. Closure: 31+31+32+31=125 launches per rep; layer count=32.".format(
+            result.get("shape_list_digest_sha256", "missing")
+        ),
     ]
     for label, arm in result.get("retention_arms", {}).items():
         lines.append(
-            "RETENTION ARM label=%s status=%s release_per_launch=%s launch_limit=%s."
-            % (
+            "RETENTION ARM label={} status={} release_per_launch={} launch_limit={}.".format(
                 label,
                 arm.get("status"),
                 arm.get("release_per_launch"),
@@ -111,7 +111,7 @@ def write_outputs(out, result, prov, session):
         )
         for rep in arm.get("reps", []):
             lines.append(
-                "RETENTION SAMPLE label=%s rep=%d live_with_outputs_bytes=%s live_after_free_bytes=%s peak_after_free_bytes=%s cache_after_free_bytes=%s."
+                "RETENTION SAMPLE label=%s rep=%d live_with_outputs_bytes=%s live_after_free_bytes=%s peak_after_free_bytes=%s cache_after_free_bytes=%s."  # noqa: UP031
                 % (
                     label,
                     rep.get("rep"),
@@ -124,7 +124,7 @@ def write_outputs(out, result, prov, session):
     for row in result.get("classes", []):
         if row.get("status") != "OK":
             lines.append(
-                "CLASS index=%d status=%s error=%s."
+                "CLASS index=%d status=%s error=%s."  # noqa: UP031
                 % (
                     row.get("class_index", "missing"),
                     row.get("status"),
@@ -133,7 +133,7 @@ def write_outputs(out, result, prov, session):
             )
             continue
         lines.append(
-            "CLASS index=%d status=OK M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f allocation_bytes=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f weighted_per_layer_ms=%.6f."
+            "CLASS index=%d status=OK M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f allocation_bytes=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f weighted_per_layer_ms=%.6f."  # noqa: UP031
             % (
                 row["class_index"],
                 row["M"],
@@ -149,7 +149,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "RETENTION class_index=%d release_per_launch=%s launch_limit=%s live_with_outputs_bytes=%s live_after_free_bytes=%s."
+            "RETENTION class_index=%d release_per_launch=%s launch_limit=%s live_with_outputs_bytes=%s live_after_free_bytes=%s."  # noqa: UP031
             % (
                 row["class_index"],
                 row.get("release_per_launch"),
@@ -159,7 +159,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f implied_dense_tflops_per_s=%.3f."
+            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f implied_dense_tflops_per_s=%.3f."  # noqa: UP031
             % (
                 row["class_index"],
                 row["flops_per_launch_gflops"],
@@ -168,8 +168,7 @@ def write_outputs(out, result, prov, session):
         )
     if "weighted_per_layer_ms" in result:
         lines.append(
-            "WEIGHTED SUM: X_ms_per_layer=%.6f; full_list_sum_ms=%.6f; full_list_sum_div_32_ms=%.6f; unit_crosscheck_ok=%s; units=ms/layer-equivalent."
-            % (
+            "WEIGHTED SUM: X_ms_per_layer={:.6f}; full_list_sum_ms={:.6f}; full_list_sum_div_32_ms={:.6f}; unit_crosscheck_ok={}; units=ms/layer-equivalent.".format(
                 result["weighted_per_layer_ms"],
                 result["full_list_sum_ms"],
                 result["full_list_sum_div_32_ms"],
@@ -177,12 +176,10 @@ def write_outputs(out, result, prov, session):
             )
         )
     lines.append(
-        "COVERAGE: classes_cover=%.1f%% of layer multiply-add mass; a read-(a) result prices the whole layer with this disclosure."
-        % COVERAGE_PERCENT
+        f"COVERAGE: classes_cover={COVERAGE_PERCENT:.1f}% of layer multiply-add mass; a read-(a) result prices the whole layer with this disclosure."
     )
     lines.append(
-        "READ: status=%s; X_ms_per_layer=%s; C_ms_per_layer=%.4f; ratio=%s; read=%s; action=%s."
-        % (
+        "READ: status={}; X_ms_per_layer={}; C_ms_per_layer={:.4f}; ratio={}; read={}; action={}.".format(
             result.get("status", "UNKNOWN"),
             result.get("weighted_per_layer_ms", "missing"),
             LAYER_COST_MS,
@@ -197,8 +194,9 @@ def write_outputs(out, result, prov, session):
         )
     if result.get("error"):
         lines.append(
-            "INSTRUMENT ERROR: %s; differing fields=%s."
-            % (result["error"], result.get("differing_fields", []))
+            "INSTRUMENT ERROR: {}; differing fields={}.".format(
+                result["error"], result.get("differing_fields", [])
+            )
         )
     lines.append(
         "DENSE READ ASSUMPTION: dense bfloat16 full-width weights match the cached dequant read for phi4-mini q8full; packed-weight reads are not reproduced. See r26_root_read.md."
@@ -279,7 +277,7 @@ def main():
             detail["error"] = "missing smoke or timed result"
             classes.append(detail)
             valid = False
-            differing.append("class %d missing result" % class_index)
+            differing.append("class %d missing result" % class_index)  # noqa: UP031
             continue
         smoke = json.loads(smoke_path.read_text())
         timed = json.loads(timed_path.read_text())
@@ -326,7 +324,7 @@ def main():
             detail["error"] = ",".join(failed)
             classes.append(detail)
             valid = False
-            differing.extend("class %d %s" % (class_index, name) for name in failed)
+            differing.extend("class %d %s" % (class_index, name) for name in failed)  # noqa: UP031
             continue
         median = timed["steady"]["median_ms"]
         launches = row["launches_per_rep"]

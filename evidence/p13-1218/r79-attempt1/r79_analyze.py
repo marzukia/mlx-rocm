@@ -175,10 +175,10 @@ def full(root):
             "repo_head": item["payload"].get("repo_head"),
             "errors": arm_errors,
         }
-    board_stats, board_matched, board_pooled = wall_stats(
+    board_stats, _board_matched, _board_pooled = wall_stats(
         [items[("board", p)] for p in (1, 2)]
     )
-    candidate_stats, candidate_matched, candidate_pooled = wall_stats(
+    candidate_stats, _candidate_matched, _candidate_pooled = wall_stats(
         [items[("candidate", p)] for p in (1, 2)]
     )
     errors.extend(f"board_wall:{error}" for error in board_stats["errors"])
@@ -225,7 +225,7 @@ def full(root):
     (root / "r79-results.json").write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n"
     )
-    lines = [f"# R79 register-state attention terminal", "", f"STATUS: {status}."]
+    lines = ["# R79 register-state attention terminal", "", f"STATUS: {status}."]
     lines.append(
         f"SHAPE: status={shape.get('status')} matched_median_ms={shape.get('matched_median_ms')} pooled_median_ms={shape.get('pooled_median_ms')} band_ms={SHAPE_MIN_MS}-{SHAPE_MAX_MS}"
     )
@@ -263,7 +263,7 @@ def main():
     root = Path(sys.argv[2]).resolve()
     try:
         return shape_control(root) if sys.argv[1] == "shape" else full(root)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

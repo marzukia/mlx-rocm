@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED_RATE = 111.7
@@ -24,7 +24,7 @@ def md5(path):
 
 
 def iso():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def main():
@@ -36,11 +36,33 @@ def main():
     out = Path(os.environ.get("R454_G9_OUT", "/var/tmp/r454-g9-output"))
     out.mkdir(parents=True, exist_ok=True)
     prompt = Path(prompt_text).read_text()
-    command = [cli, "-m", gguf, "-p", prompt, "-n", "512", "--temp", "0", "-ngl", "99", "-t", "8", "-v"]
+    command = [
+        cli,
+        "-m",
+        gguf,
+        "-p",
+        prompt,
+        "-n",
+        "512",
+        "--temp",
+        "0",
+        "-ngl",
+        "99",
+        "-t",
+        "8",
+        "-v",
+    ]
     started = iso()
     start_ns = time.monotonic_ns()
     try:
-        result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=int(os.environ.get("R454_G9_START_BOUND", "55")))
+        result = subprocess.run(
+            command,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=int(os.environ.get("R454_G9_START_BOUND", "55")),
+            check=False,
+        )
         rc = result.returncode
         text = (result.stdout or "") + (result.stderr or "")
     except subprocess.TimeoutExpired as exc:
@@ -51,13 +73,27 @@ def main():
     done = iso()
     log_path = out / f"start{index}.log"
     log_path.write_text(text)
-    prompt_matches = re.findall(r"prompt eval time =\s*([0-9.]+) ms /\s*(\d+) tokens", text)
-    eval_matches = re.findall(r"(?<!prompt )eval time =\s*([0-9.]+) ms /\s*(\d+) tokens", text)
-    prompt_ms, prompt_n = (float(prompt_matches[-1][0]), int(prompt_matches[-1][1])) if prompt_matches else (None, None)
-    eval_ms, eval_n = (float(eval_matches[-1][0]), int(eval_matches[-1][1])) if eval_matches else (None, None)
+    prompt_matches = re.findall(
+        r"prompt eval time =\s*([0-9.]+) ms /\s*(\d+) tokens", text
+    )
+    eval_matches = re.findall(
+        r"(?<!prompt )eval time =\s*([0-9.]+) ms /\s*(\d+) tokens", text
+    )
+    prompt_ms, prompt_n = (
+        (float(prompt_matches[-1][0]), int(prompt_matches[-1][1]))
+        if prompt_matches
+        else (None, None)
+    )
+    eval_ms, eval_n = (
+        (float(eval_matches[-1][0]), int(eval_matches[-1][1]))
+        if eval_matches
+        else (None, None)
+    )
     prompt_rate = prompt_n * 1000.0 / prompt_ms if prompt_ms else None
     eval_rate = eval_n * 1000.0 / eval_ms if eval_ms else None
-    kill_met = bool(eval_rate is not None and abs(eval_rate / EXPECTED_RATE - 1.0) <= KILL_TOLERANCE)
+    kill_met = bool(
+        eval_rate is not None and abs(eval_rate / EXPECTED_RATE - 1.0) <= KILL_TOLERANCE
+    )
     payload = {
         "start": int(index),
         "status": "COMPLETE" if rc == 0 and eval_rate is not None else "FAILED",
@@ -84,8 +120,21 @@ def main():
         "kill_condition_met": kill_met,
         "verdict": "MATCH" if kill_met else "PROBE_NOT_MATCHED",
     }
-    (out / f"start{index}.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"start": int(index), "status": payload["status"], "eval_tok_s": eval_rate, "prompt_tok_s": prompt_rate, "kill_condition_met": kill_met}, sort_keys=True))
+    (out / f"start{index}.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "start": int(index),
+                "status": payload["status"],
+                "eval_tok_s": eval_rate,
+                "prompt_tok_s": prompt_rate,
+                "kill_condition_met": kill_met,
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if payload["status"] == "COMPLETE" else 1
 
 

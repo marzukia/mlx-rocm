@@ -32,7 +32,7 @@ def relative(path, root):
 
 
 def normalize(path):
-    return path[2:] if path.startswith("./") else path
+    return path.removeprefix("./")
 
 
 def git_lines(root, *args):
@@ -160,6 +160,7 @@ def added_since(root, base_ref):
         cwd=root,
         text=True,
         capture_output=True,
+        check=False,
     )
     if result.returncode != 0:
         raise RuntimeError(result.stderr.strip() or "git diff failed")
@@ -193,6 +194,7 @@ def forward_coverage(root, base_ref):
             cwd=root,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            check=False,
         )
         if result.returncode != 0:
             new_banks.add(bank)

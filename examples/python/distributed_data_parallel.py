@@ -19,8 +19,9 @@ when the model fits on one machine but the data is large.
 import time
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.optimizers as optim
+
+from mlx import nn
 
 num_features = 100
 num_examples = 1_000

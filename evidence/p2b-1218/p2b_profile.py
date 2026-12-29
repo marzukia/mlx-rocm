@@ -22,15 +22,14 @@ import time
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import mlx.core as mx
 import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("P2B PROMPT TOKS: %d" % L, flush=True)
+print("P2B PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
 
 
 def region_wall():

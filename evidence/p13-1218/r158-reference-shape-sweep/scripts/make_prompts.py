@@ -36,7 +36,9 @@ def main():
         }
         path = output / f"phi4-{length}.json"
         path.write_text(json.dumps(payload, indent=2) + "\n")
-        print(f"R158_PROMPT length={length} sha256={payload['prompt_sha256']} path={path}")
+        print(
+            f"R158_PROMPT length={length} sha256={payload['prompt_sha256']} path={path}"
+        )
 
 
 if __name__ == "__main__":

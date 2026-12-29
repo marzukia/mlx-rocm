@@ -43,8 +43,7 @@ def main():
     raw = out / "raw"
     if not (raw / "terminal.md").exists():
         (raw / "terminal.md").write_text(
-            "# ROUND 26 terminal\n\nRun failed rc=%s; see session.log and arm logs. No read published.\n"
-            % run_rc
+            f"# ROUND 26 terminal\n\nRun failed rc={run_rc}; see session.log and arm logs. No read published.\n"
         )
     names = sorted(
         p.name for p in raw.iterdir() if p.is_file() and p.name != "finalize.log"
@@ -54,22 +53,26 @@ def main():
         dst.write_text(scrub(src.read_text(errors="replace"), home, box))
     tracked = [dst.name for _src, dst in pairs]
     lines = [
-        "# ROUND 26 attempt %s corrected run manifest" % os.environ.get("ATTEMPT", "2"),
+        "# ROUND 26 attempt {} corrected run manifest".format(
+            os.environ.get("ATTEMPT", "2")
+        ),
         "# Tracked-copy digests:",
     ]
-    lines += ["%s  %s" % (md5(out / name), name) for name in sorted(tracked)]
+    lines += [f"{md5(out / name)}  {name}" for name in sorted(tracked)]
     shape_path = raw / "shape_list.json"
     if shape_path.exists():
         shape = json.loads(shape_path.read_text())
-        lines.append("shape_list_digest_sha256=%s" % shape["shape_list_digest_sha256"])
+        lines.append(
+            "shape_list_digest_sha256={}".format(shape["shape_list_digest_sha256"])
+        )
     lines += [
         "# Provenance (hashes only):",
-        "extract_md5=%s" % md5(extract),
-        "replay_md5=%s" % md5(replay),
-        "analyze_md5=%s" % md5(analyze),
-        "wheel_so_md5=%s" % md5(so),
-        "shape_source_md5=%s" % md5(shape_source),
-        "run_rc=%s" % run_rc,
+        f"extract_md5={md5(extract)}",
+        f"replay_md5={md5(replay)}",
+        f"analyze_md5={md5(analyze)}",
+        f"wheel_so_md5={md5(so)}",
+        f"shape_source_md5={md5(shape_source)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")
@@ -93,7 +96,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad.append(f"{path}:{number}:{line}")
     print(
-        "R26-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "R26-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad))
     )
     if hits or broad:

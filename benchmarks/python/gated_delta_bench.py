@@ -3,11 +3,8 @@ import csv
 import itertools
 import os
 import time
-from datetime import datetime
-from typing import Optional, Tuple
 
 import mlx.core as mx
-import numpy as np
 
 RED_BOLD = "\033[1;31m"
 GREEN = "\033[0;32m"
@@ -76,7 +73,7 @@ def benchmark_shape(B, T, Hk, Hv, Dk, Dv, chunk_sizes):
                 * 1e3
             )
             speedups.append(ms_seq / ms_c if ms_c > 0 else float("nan"))
-        except Exception as ex:
+        except Exception as ex:  # noqa: BLE001
             print(f"  chunk {C} failed: {ex}")
             speedups.append(float("nan"))
 
@@ -115,7 +112,7 @@ def run_benchmark(run_full, to_csv=False, csv_path="benchmark_results.csv"):
     print("-" * (sum(col_widths)))
 
     for B, T, Hk, Hv, Dk, Dv in itertools.product(Bs, Ts, Hks, Hvs, Dks, Dvs):
-        shapes_s, base_time_s, speedups, base_time = benchmark_shape(
+        _shapes_s, base_time_s, speedups, base_time = benchmark_shape(
             B, T, Hk, Hv, Dk, Dv, chunk_sizes
         )
         row = [f"{B}", f"{T}", f"{Hk}", f"{Hv}", f"{Dk}", f"{Dv}", base_time_s]

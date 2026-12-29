@@ -30,7 +30,7 @@ load_s = time.time() - t0
 text = (R.BATTERY / "identity_prompt.txt").read_text()
 prefill_ids = R.encode(tok, text, chat=True)
 print(
-    "B-EPREF-START %s load=%.1f s prefill_tokens=%d (the frozen 13.48 battery, the gate2 prefill wall class)"
+    "B-EPREF-START %s load=%.1f s prefill_tokens=%d (the frozen 13.48 battery, the gate2 prefill wall class)"  # noqa: UP031
     % (model_id, load_s, len(prefill_ids)),
     flush=True,
 )
@@ -43,8 +43,7 @@ for i in range(3):
 med = statistics.median(pre_walls)
 mn = min(pre_walls)
 print(
-    "B-EPREF-RESULT %s prefill_walls_ms=%s median=%.1f min=%.1f prefill_tok_s=%.2f (the 3 replications, the gate2 class, the warmup 8 unmeasured)"
-    % (
+    "B-EPREF-RESULT {} prefill_walls_ms={} median={:.1f} min={:.1f} prefill_tok_s={:.2f} (the 3 replications, the gate2 class, the warmup 8 unmeasured)".format(
         model_id,
         ["%.1f" % (w * 1000) for w in pre_walls],
         med * 1000,

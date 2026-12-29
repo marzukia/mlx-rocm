@@ -54,7 +54,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -63,11 +62,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)  # instance A (the original)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3H PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3H PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -180,7 +179,6 @@ def record_arm(arm, n, fs, rs, rems, waits, mems, pieces, shared_full=None):
             round(shared_full, 6) if shared_full is not None else None
         ),
         "region_ms": [round(x * 1000, 4) for x in rs],
-        "region_ms": [round(x * 1000, 4) for x in rs],
         "remainder_ms": [round(x * 1000, 4) for x in rems],
         "wait_walls_s": [round(x, 6) for x in waits],
         "mem_gb": {
@@ -204,21 +202,21 @@ def record_arm(arm, n, fs, rs, rems, waits, mems, pieces, shared_full=None):
             )
         },
     }
-    path = os.path.join(OUTDIR, "%s.json" % arm)
+    path = os.path.join(OUTDIR, f"{arm}.json")
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
     fw_med3 = round(shared_full, 6) if shared_full is not None else round(med3(fs), 6)
     print(
-        "P3H-ARM %s N=%d full_wall_med3=%.6f s region_med3=%.4f ms remainder_med3=%.4f ms wait_med3=%.5f s file=%s"
+        "P3H-ARM %s N=%d full_wall_med3=%.6f s region_med3=%.4f ms remainder_med3=%.4f ms wait_med3=%.5f s file=%s"  # noqa: UP031
         % (arm, n, fw_med3, med3(rs) * 1000, med3(rems) * 1000, med3(waits), path),
         flush=True,
     )
     print(
-        "P3H-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"
+        "P3H-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"  # noqa: UP031
         % (
             arm,
             n,
-            ["%.4f" % x for x in fs],
+            [f"{x:.4f}" for x in fs],
             ["%.4f" % (x * 1000) for x in rs],
             ["%.4f" % (x * 1000) for x in rems],
         ),
@@ -236,7 +234,7 @@ fw = full_n(
     model_c, 2
 )  # the N=2 prior work, once (the shared prior work for all three measures)
 for i in range(3):
-    print("P3H-MEASURE-START cross N=2 i=%d" % i, flush=True)
+    print("P3H-MEASURE-START cross N=2 i=%d" % i, flush=True)  # noqa: UP031
     r = region_wall(model)
     act, pk, ch = mem_probe()
     rs.append(r)
@@ -245,7 +243,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((0.0, 0.0, 0.0, 0.0, 0.0))
     print(
-        "P3H-MEASURE-END cross N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3H-MEASURE-END cross N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -259,7 +257,7 @@ fs, rs, rems, waits, mems, pieces = [], [], [], [], [], []
 fw = full_n(model, 2)  # the prior N=2 work on A, once (the shared prior work)
 model_b, _, _ = R.load_engine(model_src)  # the fresh instance
 for i in range(3):
-    print("P3H-MEASURE-START fresh N=2 i=%d" % i, flush=True)
+    print("P3H-MEASURE-START fresh N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model_b)
     r = region_wall(model_b)
     act, pk, ch = mem_probe()
@@ -269,7 +267,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3H-MEASURE-END fresh N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3H-MEASURE-END fresh N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -281,7 +279,7 @@ fs, rs, rems, waits, mems, pieces = [], [], [], [], [], []
 fw = full_n(model, 2)  # the prior N=2 work on A, once (the shared prior work)
 model_b2, _, _ = R.load_engine(model_src)  # the fresh instance
 for i in range(3):
-    print("P3H-MEASURE-START freshwait N=2 i=%d" % i, flush=True)
+    print("P3H-MEASURE-START freshwait N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model_b2)
     w = device_wait()
     r = region_wall(model_b2)
@@ -292,7 +290,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3H-MEASURE-END freshwait N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f wait_wall_s=%.5f"
+        "P3H-MEASURE-END freshwait N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f wait_wall_s=%.5f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9, w),
         flush=True,
     )
@@ -302,7 +300,7 @@ record_arm("freshwait_N2", 2, fs, rs, rems, waits, mems, pieces, shared_full=fw)
 # reference in this process)
 fs, rs, rems, waits, mems, pieces = [], [], [], [], [], []
 for i in range(3):
-    print("P3H-MEASURE-START control N=2 i=%d" % i, flush=True)
+    print("P3H-MEASURE-START control N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model)
     fw = full_n(model, 2)
     r = region_wall(model)
@@ -314,7 +312,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3H-MEASURE-END control N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3H-MEASURE-END control N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -325,7 +323,7 @@ record_arm("control_N2", 2, fs, rs, rems, waits, mems, pieces)
 # time)
 fs, rs, rems, waits, mems, pieces = [], [], [], [], [], []
 for i in range(3):
-    print("P3H-MEASURE-START tailN1 N=1 i=%d" % i, flush=True)
+    print("P3H-MEASURE-START tailN1 N=1 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model)
     fw = full_n(model, 1)
     r = region_wall(model)
@@ -337,7 +335,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3H-MEASURE-END tailN1 N=1 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3H-MEASURE-END tailN1 N=1 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )

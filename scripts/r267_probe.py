@@ -8,7 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path(os.environ.get("RB_REPO", str(Path(__file__).resolve().parents[1]))).resolve()
+REPO = Path(
+    os.environ.get("RB_REPO", str(Path(__file__).resolve().parents[1]))
+).resolve()
 os.environ["RB_REPO"] = str(REPO)
 BOARD_REL = "evidence/p13-1218/reading_board.py"
 BOARD = REPO / BOARD_REL
@@ -23,11 +25,15 @@ def md5_file(path):
 
 
 def tracked_md5(relative):
-    return md5_bytes(subprocess.check_output(["git", "-C", str(REPO), "show", f"HEAD:{relative}"]))
+    return md5_bytes(
+        subprocess.check_output(["git", "-C", str(REPO), "show", f"HEAD:{relative}"])
+    )
 
 
 def verify_instrument():
-    head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+    head = subprocess.check_output(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
+    ).strip()
     relatives = [
         BOARD_REL,
         "evidence/p13-1218/reading_board_run.sh",
@@ -42,8 +48,7 @@ def verify_instrument():
         tracked = tracked_md5(relative)
         match = runtime == tracked
         print(
-            "R267-EXECUTED label=%s path=%s md5=%s tracked_md5=%s head=%s match=%s"
-            % (relative, path, runtime, tracked, head, str(match).lower()),
+            f"R267-EXECUTED label={relative} path={path} md5={runtime} tracked_md5={tracked} head={head} match={str(match).lower()}",
             flush=True,
         )
         if not match:
@@ -51,6 +56,7 @@ def verify_instrument():
                 ["git", "-C", str(REPO), "diff", "HEAD", "--", relative],
                 text=True,
                 capture_output=True,
+                check=False,
             )
             print("R267-DIFF " + relative, flush=True)
             print(diff.stdout, flush=True)
@@ -74,11 +80,11 @@ def transform_source():
         ),
         (
             "            cache_md5,\n            len(ids),",
-            "            cache_md5,\n            os.environ[\"R264_RELEASE\"],\n            int(os.environ[\"R264_GEN_TOKENS\"]),\n            len(ids),",
+            '            cache_md5,\n            os.environ["R264_RELEASE"],\n            int(os.environ["R264_GEN_TOKENS"]),\n            len(ids),',
         ),
         (
             "tokens = R.identity_run(model, tok, ids, 0)",
-            "tokens = R.identity_run(model, tok, ids, int(os.environ[\"R264_GEN_TOKENS\"]))",
+            'tokens = R.identity_run(model, tok, ids, int(os.environ["R264_GEN_TOKENS"]))',
         ),
         (
             '        "face": face,\n        "model_src": model_src,',
@@ -105,7 +111,7 @@ def write_error(face, exc):
         "arm": os.environ.get("R264_ARM", "unknown"),
         "valid": False,
         "status": "ERROR",
-        "error": "%s: %s" % (type(exc).__name__, str(exc)[:500]),
+        "error": f"{type(exc).__name__}: {str(exc)[:500]}",
     }
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
 
@@ -120,8 +126,7 @@ def main():
     verify_instrument()
     source = transform_source()
     print(
-        "R267-WRAPPER path=%s md5=%s release=%s gen_tokens=%s process_id=%s arm=%s"
-        % (
+        "R267-WRAPPER path={} md5={} release={} gen_tokens={} process_id={} arm={}".format(
             Path(__file__).resolve(),
             md5_file(__file__),
             os.environ["R264_RELEASE"],
@@ -132,7 +137,7 @@ def main():
         flush=True,
     )
     try:
-        exec(
+        exec(  # noqa: S102
             compile(source, str(BOARD), "exec"),
             {"__name__": "__main__", "__file__": str(BOARD), "__package__": None},
         )

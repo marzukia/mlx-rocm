@@ -1,12 +1,14 @@
 import os
 
 path = os.path.expanduser("~/llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu")
-src = open(path).read()
+src = open(path).read()  # noqa: SIM115
 
 # 1. the statics (after the p9s statics, before ggml_cuda_graph_evaluate_and_capture)
 anchor = "static std::atomic<double> p9s_sum_ms{0.0};\nstatic std::atomic<int>    p9s_ops{0};"
 assert anchor in src, "p9s statics anchor not found"
-statics = anchor + """
+statics = (
+    anchor
+    + """
 // P11.1 floor-sensitivity arm (the sync applied every 8th op instead
 // of every op - the discriminator for the per-call floor correction:
 // the instrument's cost should fall ~8x while the floor-corrected
@@ -15,6 +17,7 @@ statics = anchor + """
 static std::atomic<int>    p9s8_n{0};
 static std::atomic<double> p9s8_sum_ms{0.0};
 static std::atomic<int>    p9s8_ops{0};"""
+)
 src = src.replace(anchor, statics, 1)
 
 # 2. the dispatch wrap (the GGML_PERF_SYNC8 branch BEFORE the
@@ -53,13 +56,16 @@ old_ret = """    if (std::getenv("GGML_PERF_SYNC")) {
     }
 """
 assert old_ret in src, "graph-tail anchor not found"
-new_ret = old_ret + """
+new_ret = (
+    old_ret
+    + """
     if (std::getenv("GGML_PERF_SYNC8")) {
         fprintf(stderr, "[ggml-perf-sync8-graph] sum_ms=%.2f ops=%d\\n",
                 p9s8_sum_ms.load(), p9s8_ops.load());
     }
 """
+)
 src = src.replace(old_ret, new_ret, 1)
 
-open(path, "w").write(src)
+open(path, "w").write(src)  # noqa: SIM115
 print("P11-PATCH-APPLIED")

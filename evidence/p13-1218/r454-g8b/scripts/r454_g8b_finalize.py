@@ -8,13 +8,17 @@ import shutil
 import sys
 from pathlib import Path
 
-DECIDE = re.compile(r"\[gemm-decide\] M=(\d+) N=(\d+) K=(\d+) dt=(\d+) batch=(\d+) path=(\S+) algo=([0-9a-f]+)")
+DECIDE = re.compile(
+    r"\[gemm-decide\] M=(\d+) N=(\d+) K=(\d+) dt=(\d+) batch=(\d+) path=(\S+) algo=([0-9a-f]+)"
+)
 ARMS = ("SUB", "DB", "M1")
 
 
 def main():
     if len(sys.argv) != 9:
-        raise SystemExit("usage: r454_g8b_finalize.py RESULT_JSON LOG_FILE SESSION_LOG ROOT FACE WINDOW REP PINS")
+        raise SystemExit(
+            "usage: r454_g8b_finalize.py RESULT_JSON LOG_FILE SESSION_LOG ROOT FACE WINDOW REP PINS"
+        )
     result_path, log_path, session_path, root = map(Path, sys.argv[1:5])
     face, window, rep, pins_path = sys.argv[5:]
     base = json.loads(result_path.read_text())
@@ -23,9 +27,13 @@ def main():
     seen = set()
     for match in DECIDE.finditer(text):
         item = {
-            "M": match.group(1), "N": match.group(2), "K": match.group(3),
-            "dt": match.group(4), "batch": match.group(5),
-            "path": match.group(6), "algo": match.group(7),
+            "M": match.group(1),
+            "N": match.group(2),
+            "K": match.group(3),
+            "dt": match.group(4),
+            "batch": match.group(5),
+            "path": match.group(6),
+            "algo": match.group(7),
         }
         key = tuple(item.values())
         if key not in seen:
@@ -33,7 +41,11 @@ def main():
             observations.append(item)
     prompt_tokens = str(base.get("prompt_tokens", ""))
     selected = next(
-        (item for item in observations if item["dt"] == "0" and item["N"] == prompt_tokens),
+        (
+            item
+            for item in observations
+            if item["dt"] == "0" and item["N"] == prompt_tokens
+        ),
         None,
     )
     if selected is None:
@@ -58,7 +70,8 @@ def main():
         payload["selected_algorithm_blob"] = selected["algo"] if selected else None
         payload["selected_algorithm_shape"] = (
             {key: selected[key] for key in ("M", "N", "K", "dt", "batch", "path")}
-            if selected else None
+            if selected
+            else None
         )
         payload["algorithm_blob_status"] = "observed" if selected else "not_logged"
         payload["batched_recipe"] = "rocblas_f32_solution_index_0"
@@ -73,7 +86,9 @@ def main():
         }[arm]
         for record in payload.get("reps", []):
             record["gate8b_wall_ms"] = record.get(wall_key)
-        steady = [r for r in payload.get("reps", []) if not r.get("cold") and "error" not in r]
+        steady = [
+            r for r in payload.get("reps", []) if not r.get("cold") and "error" not in r
+        ]
         arm_valid = bool(
             base.get("valid")
             and checks["stream_match"]
@@ -93,16 +108,27 @@ def main():
         shutil.copyfile(log_path, directory / "log")
         with session_path.open("a") as handle:
             handle.write(
-                "R454_G8B_ARM run=%s face=%s window=%s arm=%s rep=%s valid=%s wall_key=%s\n"
-                % (payload["run_id"], face, window, arm, rep, arm_valid, wall_key)
+                "R454_G8B_ARM run={} face={} window={} arm={} rep={} valid={} wall_key={}\n".format(
+                    payload["run_id"], face, window, arm, rep, arm_valid, wall_key
+                )
             )
             handle.write(
-                "R454_G8B_OUTPUT run=%s stream_match=%s tokens_match=%s logits_match_pin=%s\n"
-                % (payload["run_id"], checks["stream_match"], checks["tokens_match"], checks["logits_match_pin"])
+                "R454_G8B_OUTPUT run={} stream_match={} tokens_match={} logits_match_pin={}\n".format(
+                    payload["run_id"],
+                    checks["stream_match"],
+                    checks["tokens_match"],
+                    checks["logits_match_pin"],
+                )
             )
             handle.write(
-                "R454_G8B_ALGORITHM run=%s selected=%s status=%s observations=%d recipe=%s\n"
-                % (payload["run_id"], selected["algo"] if selected else "NOT_LOGGED", payload["algorithm_blob_status"], len(observations), payload["batched_recipe"])
+                "R454_G8B_ALGORITHM run=%s selected=%s status=%s observations=%d recipe=%s\n"  # noqa: UP031
+                % (
+                    payload["run_id"],
+                    selected["algo"] if selected else "NOT_LOGGED",
+                    payload["algorithm_blob_status"],
+                    len(observations),
+                    payload["batched_recipe"],
+                )
             )
     return 0 if all_valid else 2
 

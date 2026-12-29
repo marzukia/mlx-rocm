@@ -9,7 +9,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-REPO = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/r116-record-consolidation").resolve()
+REPO = Path(
+    sys.argv[1] if len(sys.argv) > 1 else "/tmp/r116-record-consolidation"
+).resolve()
 ROOT = REPO / "evidence" / "p13-1218"
 OUT = ROOT / "r167-inherited-sweep"
 SOURCE_FILE = "mlx/backend/rocm/flash_attention_wmma.hip"
@@ -17,16 +19,27 @@ R162_HEAD = "61b9b3f1d62fa8ec3e213259f033ae1e0ae1f4db"
 PR_WHEEL = "637ff91e27b1ed966bec41335bd6e674"
 R166_WHEEL = "c2fca377f178d8e453b35ba7d07487ff"
 SKIP_NAMES = {
-    "analysis.json", "run-plan.json", "resolved-commands.json", "provenance.json",
-    "prompt-identity.json", "final-status.json", "answer-key-pin.json",
-    "scrub-manifest.json", "path-scan.json", "line-wrap.json",
+    "analysis.json",
+    "run-plan.json",
+    "resolved-commands.json",
+    "provenance.json",
+    "prompt-identity.json",
+    "final-status.json",
+    "answer-key-pin.json",
+    "scrub-manifest.json",
+    "path-scan.json",
+    "line-wrap.json",
 }
-ROUTE_RE = re.compile(r"(?:MLX_ROCM_R159\s*=\s*1|flag=MLX_ROCM_R159\s+value=1|r159_value=1)\b")
+ROUTE_RE = re.compile(
+    r"(?:MLX_ROCM_R159\s*=\s*1|flag=MLX_ROCM_R159\s+value=1|r159_value=1)\b"
+)
 ALLOC_RE = re.compile(r"(?:smem_bytes|dynamic_smem|smem)\s*=\s*16384\b")
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", str(REPO), *args], text=True).splitlines()
+    return subprocess.check_output(
+        ["git", "-C", str(REPO), *args], text=True
+    ).splitlines()
 
 
 def source_heads():
@@ -48,7 +61,12 @@ def source_heads():
 
 
 def head_of(payload):
-    for key in ("repo_head", "source_head", "restored_source_head", "candidate_source_head"):
+    for key in (
+        "repo_head",
+        "source_head",
+        "restored_source_head",
+        "candidate_source_head",
+    ):
         value = payload.get(key)
         if value:
             return value
@@ -57,8 +75,12 @@ def head_of(payload):
 
 def wheel_of(payload):
     for key in (
-        "wheel_so_md5", "library_md5", "restored_wheel_md5", "candidate_library_md5",
-        "candidate_wheel_md5", "control_wheel_md5",
+        "wheel_so_md5",
+        "library_md5",
+        "restored_wheel_md5",
+        "candidate_library_md5",
+        "candidate_wheel_md5",
+        "control_wheel_md5",
     ):
         value = payload.get(key)
         if value:
@@ -100,11 +122,14 @@ def load_groups():
 
 
 def canonical(group):
-    group = sorted(group, key=lambda item: (
-        0 if item[0].name.endswith("-unprofiled.json") else 1,
-        len(item[0].parts),
-        str(item[0]),
-    ))
+    group = sorted(
+        group,
+        key=lambda item: (
+            0 if item[0].name.endswith("-unprofiled.json") else 1,
+            len(item[0].parts),
+            str(item[0]),
+        ),
+    )
     return group[0]
 
 
@@ -119,7 +144,7 @@ def log_index(bank):
             if "{" not in line or "binary_source" not in line:
                 continue
             try:
-                candidate = json.loads(line[line.index("{"):])
+                candidate = json.loads(line[line.index("{") :])
             except ValueError:
                 continue
             if isinstance(candidate, dict) and candidate.get("binary_source"):
@@ -140,7 +165,12 @@ def find_log(path, payload, bank, index):
     stem = path.name.replace("-unprofiled.json", "")
     names.add(stem + ".log")
     directories = []
-    for directory in (path.parent, path.parent.parent, path.parent.parent.parent, ROOT / bank):
+    for directory in (
+        path.parent,
+        path.parent.parent,
+        path.parent.parent.parent,
+        ROOT / bank,
+    ):
         if directory.is_dir() and directory not in directories:
             directories.append(directory)
     for directory in directories:
@@ -155,13 +185,17 @@ def find_log(path, payload, bank, index):
     if parent_log.is_file():
         return parent_log, parent_log.read_text(errors="replace"), "path"
     binary = payload.get("binary_source")
-    matches = [item for item in index if binary and item[2].get("binary_source") == binary]
+    matches = [
+        item for item in index if binary and item[2].get("binary_source") == binary
+    ]
     if not matches and binary:
         for other_bank in ROOT.iterdir():
             if not other_bank.is_dir() or other_bank.name == bank:
                 continue
             for candidate in other_bank.rglob("*"):
-                if not candidate.is_file() or not (candidate.suffix == ".log" or candidate.name == "log"):
+                if not candidate.is_file() or not (
+                    candidate.suffix == ".log" or candidate.name == "log"
+                ):
                     continue
                 text = candidate.read_text(errors="replace")
                 if f'"binary_source": "{binary}"' in text:
@@ -173,7 +207,12 @@ def find_log(path, payload, bank, index):
 
 def session_text(path, bank, payload):
     directories = []
-    for directory in (path.parent, path.parent.parent, path.parent.parent.parent, ROOT / bank):
+    for directory in (
+        path.parent,
+        path.parent.parent,
+        path.parent.parent.parent,
+        ROOT / bank,
+    ):
         if directory.is_dir() and directory not in directories:
             directories.append(directory)
     binary = payload.get("binary_source") or ""
@@ -206,8 +245,11 @@ def median_steady(payload):
     if steady.get("median_ms") is not None:
         return steady["median_ms"]
     walls = [
-        row.get("wall_ms") for row in payload.get("reps", [])
-        if isinstance(row, dict) and not row.get("cold") and not row.get("error")
+        row.get("wall_ms")
+        for row in payload.get("reps", [])
+        if isinstance(row, dict)
+        and not row.get("cold")
+        and not row.get("error")
         and isinstance(row.get("wall_ms"), (int, float))
     ]
     return statistics.median(walls) if walls else None
@@ -246,7 +288,9 @@ def scan():
         record = {
             "label": "OUT_OF_CONTRACT_INHERITED",
             "path": rel,
-            "duplicate_paths": [str(item[0].relative_to(ROOT)) for item in group if item[0] != path],
+            "duplicate_paths": [
+                str(item[0].relative_to(ROOT)) for item in group if item[0] != path
+            ],
             "bank": bank,
             "binary_source": payload.get("binary_source"),
             "face": payload.get("face"),
@@ -255,8 +299,11 @@ def scan():
             "wheel_so_md5": wheel,
             "rep_count": len(payload.get("reps", [])),
             "steady_rep_count": sum(
-                1 for row in payload.get("reps", [])
-                if isinstance(row, dict) and not row.get("cold") and not row.get("error")
+                1
+                for row in payload.get("reps", [])
+                if isinstance(row, dict)
+                and not row.get("cold")
+                and not row.get("error")
             ),
             "median_ms": median_steady(payload),
             "route_evidence": route,
@@ -287,8 +334,13 @@ def changelog_rows(included):
         direct_terms.add(value)
         direct_terms.add(value[:12])
     contract_terms = {
-        "OUT_OF_CONTRACT_INHERITED", "dw_max=64", "five-argument instantiation",
-        "16,384-against-32,768", "123.3-123.7", "120.3515", "124.3741",
+        "OUT_OF_CONTRACT_INHERITED",
+        "dw_max=64",
+        "five-argument instantiation",
+        "16,384-against-32,768",
+        "123.3-123.7",
+        "120.3515",
+        "124.3741",
     }
     quoted = []
     related = []
@@ -328,9 +380,13 @@ def write_outputs(heads, wheels, included, unverified, not_inherited):
         "contract_reference_rows": related,
         "scope": "evidence/p13-1218 existing banks; no raw files copied or modified",
     }
-    (OUT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     (OUT / "out-of-contract-commits.txt").write_text("\n".join(sorted(heads)) + "\n")
-    (OUT / "unverified.json").write_text(json.dumps(unverified, indent=2, sort_keys=True) + "\n")
+    (OUT / "unverified.json").write_text(
+        json.dumps(unverified, indent=2, sort_keys=True) + "\n"
+    )
     summary = [
         "# R167 inherited-measurement sweep",
         "",
@@ -358,15 +414,20 @@ def write_outputs(heads, wheels, included, unverified, not_inherited):
     for row in related:
         row_lines.append(f"- Row {row['row']}: {row['text']}")
     (OUT / "GATE-CHANGELOG-ROWS.md").write_text("\n".join(row_lines) + "\n")
-    print(json.dumps({
-        "inherited_measurement_count": len(included),
-        "route_unverified_count": len(unverified),
-        "not_inherited_count": len(not_inherited),
-        "quoted_gate_changelog_row_count": len(quoted),
-        "contract_reference_row_count": len(related),
-        "source_commit_count": len(heads),
-        "output": str(OUT),
-    }, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "inherited_measurement_count": len(included),
+                "route_unverified_count": len(unverified),
+                "not_inherited_count": len(not_inherited),
+                "quoted_gate_changelog_row_count": len(quoted),
+                "contract_reference_row_count": len(related),
+                "source_commit_count": len(heads),
+                "output": str(OUT),
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

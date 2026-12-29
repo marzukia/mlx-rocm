@@ -62,8 +62,8 @@ def run_rep(model, tok, ids, mode, rep_index, discarded=False):
                 logits_processors=[capture_logits] if capture_output else [],
             ):
                 tokens.append(int(token))
-        except Exception as exc:
-            error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
         finally:
             os.dup2(saved_fd, 2)
             os.close(saved_fd)
@@ -76,7 +76,7 @@ def run_rep(model, tok, ids, mode, rep_index, discarded=False):
             path = line.split("path=", 1)[1].split()[0]
             path_counts[path] = path_counts.get(path, 0) + 1
     record = {
-        "arm": "%d-%s" % (N, mode),
+        "arm": "%d-%s" % (N, mode),  # noqa: UP031
         "N": N,
         "mode": mode,
         "rep": rep_index,
@@ -117,7 +117,7 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("full 32-layer depth required")

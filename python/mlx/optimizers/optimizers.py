@@ -1,6 +1,6 @@
 # Copyright © 2023-2024 Apple Inc.
 
-from typing import Callable, List, Optional, Tuple, Union
+from collections.abc import Callable
 
 import mlx.core as mx
 from mlx.nn import Module
@@ -137,12 +137,10 @@ class Optimizer:
         return self.state["learning_rate"]
 
     @learning_rate.setter
-    def learning_rate(self, learning_rate: Union[float, mx.array]):
+    def learning_rate(self, learning_rate: float | mx.array):
         self.state["learning_rate"] = mx.array(learning_rate)
 
-    def _maybe_schedule(
-        self, name: str, param: Union[float, Callable[[mx.array], mx.array]]
-    ):
+    def _maybe_schedule(self, name: str, param: float | Callable[[mx.array], mx.array]):
         """
         To be used by derived classes to optionally put a parameter on a schedule.
         """
@@ -169,13 +167,15 @@ class MultiOptimizer(Optimizer):
             should be one less than the provided optimizers.
     """
 
-    def __init__(self, optimizers, filters: list = []):
+    def __init__(self, optimizers, filters: list | None = None):
+        if filters is None:
+            filters = []
         super().__init__()
         self._state = {}
 
         if len(filters) != len(optimizers) - 1:
             raise ValueError(
-                f"Given {len(filters)} filters but {len(optimizers)-1} needed."
+                f"Given {len(filters)} filters but {len(optimizers) - 1} needed."
             )
 
         self.optimizers = optimizers
@@ -222,7 +222,7 @@ class MultiOptimizer(Optimizer):
         return self.optimizers[0].learning_rate
 
     @learning_rate.setter
-    def learning_rate(self, learning_rate: Union[float, mx.array]):
+    def learning_rate(self, learning_rate: float | mx.array):
         for o in self.optimizers:
             o.learning_rate = learning_rate
 
@@ -247,7 +247,7 @@ class SGD(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
+        learning_rate: float | Callable[[mx.array], mx.array],
         momentum: float = 0.0,
         weight_decay: float = 0.0,
         dampening: float = 0.0,
@@ -314,7 +314,7 @@ class RMSprop(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
+        learning_rate: float | Callable[[mx.array], mx.array],
         alpha: float = 0.99,
         eps: float = 1e-8,
     ):
@@ -371,7 +371,7 @@ class Adagrad(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
+        learning_rate: float | Callable[[mx.array], mx.array],
         eps: float = 1e-8,
     ):
         super().__init__()
@@ -424,7 +424,7 @@ class AdaDelta(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
+        learning_rate: float | Callable[[mx.array], mx.array],
         rho: float = 0.9,
         eps: float = 1e-6,
     ):
@@ -492,18 +492,19 @@ class Adam(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
-        betas: List[float] = [0.9, 0.999],
+        learning_rate: float | Callable[[mx.array], mx.array],
+        betas: list[float] | None = None,
         eps: float = 1e-8,
         bias_correction: bool = False,
     ):
+        if betas is None:
+            betas = [0.9, 0.999]
         super().__init__()
 
         for i, beta in enumerate(betas):
             if not 0.0 <= beta < 1.0:
                 raise ValueError(
-                    f"Adam beta{i + 1} should be in [0, 1), {beta} was provided "
-                    "instead"
+                    f"Adam beta{i + 1} should be in [0, 1), {beta} was provided instead"
                 )
 
         if not 0.0 <= eps:
@@ -573,12 +574,14 @@ class AdamW(Adam):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
-        betas: List[float] = [0.9, 0.999],
+        learning_rate: float | Callable[[mx.array], mx.array],
+        betas: list[float] | None = None,
         eps: float = 1e-8,
         weight_decay: float = 0.01,
         bias_correction: bool = False,
     ):
+        if betas is None:
+            betas = [0.9, 0.999]
         super().__init__(
             learning_rate=learning_rate,
             betas=betas,
@@ -625,10 +628,12 @@ class Adamax(Adam):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
-        betas: List[float] = [0.9, 0.999],
+        learning_rate: float | Callable[[mx.array], mx.array],
+        betas: list[float] | None = None,
         eps: float = 1e-8,
     ):
+        if betas is None:
+            betas = [0.9, 0.999]
         super().__init__(learning_rate, betas, eps)
 
     def init_single(self, parameter: mx.array, state: dict):
@@ -683,17 +688,18 @@ class Lion(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
-        betas: List[float] = [0.9, 0.99],
+        learning_rate: float | Callable[[mx.array], mx.array],
+        betas: list[float] | None = None,
         weight_decay: float = 0.0,
     ):
+        if betas is None:
+            betas = [0.9, 0.99]
         super().__init__()
 
         for i, beta in enumerate(betas):
             if not 0.0 <= beta < 1.0:
                 raise ValueError(
-                    f"Lion beta{i + 1} should be in [0, 1), {beta} was provided "
-                    "instead"
+                    f"Lion beta{i + 1} should be in [0, 1), {beta} was provided instead"
                 )
 
         self._maybe_schedule("learning_rate", learning_rate)
@@ -755,11 +761,11 @@ class Adafactor(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array], None] = None,
-        eps: Tuple[float, float] = (1e-30, 1e-3),
+        learning_rate: float | Callable[[mx.array], mx.array] | None = None,
+        eps: tuple[float, float] = (1e-30, 1e-3),
         clip_threshold: float = 1.0,
         decay_rate: float = -0.8,
-        beta_1: Optional[float] = None,
+        beta_1: float | None = None,
         weight_decay: float = 0.0,
         scale_parameter: bool = True,
         relative_step: bool = True,
@@ -887,7 +893,7 @@ class Muon(Optimizer):
 
     def __init__(
         self,
-        learning_rate: Union[float, Callable[[mx.array], mx.array]],
+        learning_rate: float | Callable[[mx.array], mx.array],
         momentum: float = 0.95,
         weight_decay: float = 0.01,
         nesterov: bool = True,
@@ -906,9 +912,9 @@ class Muon(Optimizer):
         state["v"] = mx.zeros_like(parameter)
 
     def _zeropower_via_newtonschulz5(self, X, steps: int):
-        assert (
-            X.ndim == 2
-        ), f"Expected a 2D array for Newton-Schulz iteration, got shape {X.shape} instead."
+        assert X.ndim == 2, (
+            f"Expected a 2D array for Newton-Schulz iteration, got shape {X.shape} instead."
+        )
         a, b, c = (3.4445, -4.7750, 2.0315)
         transpose_needed = X.shape[-2] > X.shape[-1]
 

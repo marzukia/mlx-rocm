@@ -24,12 +24,12 @@ def main():
     try:
         cold = json.loads((raw / "cold.json").read_text())
         warm = json.loads((raw / "warm.json").read_text())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         (out / "analysis.json").write_text(
             json.dumps({"status": "GATE_FAIL", "problems": [str(exc)]}, indent=2) + "\n"
         )
         (out / "terminal.md").write_text(
-            "# ROUND 38C terminal\n\nSTATUS: GATE_FAIL.\nERRORS: %s.\n" % exc
+            f"# ROUND 38C terminal\n\nSTATUS: GATE_FAIL.\nERRORS: {exc}.\n"
         )
         return 2
     problems = []
@@ -52,10 +52,12 @@ def main():
                 or rec.get("token_count") != 8
                 or not rec.get("logits_sha256")
             ):
-                problems.append(mode + " rep %s output gate failed" % rec.get("rep"))
+                problems.append(
+                    mode + " rep {} output gate failed".format(rec.get("rep"))
+                )
             if rec["path_label"] != expected:
                 problems.append(
-                    mode + " rep %s strict path gate failed" % rec.get("rep")
+                    mode + " rep {} strict path gate failed".format(rec.get("rep"))
                 )
     cold_reps = cold.get("reps", [])
     warm_reps = warm.get("reps", [])
@@ -84,11 +86,10 @@ def main():
         "read": read,
     }
     (out / "analysis.json").write_text(json.dumps(result, indent=2) + "\n")
-    lines = ["# ROUND 38C terminal", "", "STATUS: %s." % result["status"]]
+    lines = ["# ROUND 38C terminal", "", "STATUS: {}.".format(result["status"])]
     for mode, payload in (("COLD", cold), ("WARM", warm)):
         lines.append(
-            "ARM %s N=%s threshold_env=%s wmma_env=%s prompt_sha256=%s."
-            % (
+            "ARM {} N={} threshold_env={} wmma_env={} prompt_sha256={}.".format(
                 mode,
                 payload.get("N"),
                 payload.get("threshold_env"),
@@ -98,8 +99,7 @@ def main():
         )
         for rec in payload.get("reps", []):
             lines.append(
-                "REP %s rep=%s hits=%s inserts=%s evictions=%s decide_lines=%s path_counts=%s path_label=%s token_count=%s stream_sha=%s logits_sha256=%s error=%s."
-                % (
+                "REP {} rep={} hits={} inserts={} evictions={} decide_lines={} path_counts={} path_label={} token_count={} stream_sha={} logits_sha256={} error={}.".format(
                     mode,
                     rec.get("rep"),
                     rec.get("hits"),
@@ -115,13 +115,16 @@ def main():
                 )
             )
             lines.append(
-                "REP %s rep=%s TOKENS: %s."
-                % (mode, rec.get("rep"), json.dumps(rec.get("generated_token_ids")))
+                "REP {} rep={} TOKENS: {}.".format(
+                    mode, rec.get("rep"), json.dumps(rec.get("generated_token_ids"))
+                )
             )
-    lines.append("COMPARISON: %s." % json.dumps(result["comparison"], sort_keys=True))
-    lines.append("READ: %s." % read)
+    lines.append(
+        "COMPARISON: {}.".format(json.dumps(result["comparison"], sort_keys=True))
+    )
+    lines.append(f"READ: {read}.")
     if problems:
-        lines.append("ERRORS: %s." % "; ".join(problems))
+        lines.append("ERRORS: {}.".format("; ".join(problems)))
     lines.append(
         "No percentages, PR, anchor change, or engine change; actual elapsed time remains in session.log."
     )

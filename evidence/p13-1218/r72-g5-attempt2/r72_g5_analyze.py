@@ -35,7 +35,7 @@ def process_wall_medians(root, face, arm):
                 if isinstance(wall, (int, float))
             ]
             values.append(statistics.median(walls) if walls else None)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             values.append(None)
             errors.append(f"process{process}: {type(exc).__name__}: {exc}")
     return values, errors
@@ -84,7 +84,7 @@ def full_analysis(root):
                 candidate, _, candidate_rc = load_process(
                     root, face, "candidate", process
                 )
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 face_result["identity_load_errors"].append(f"process{process}: {exc}")
                 continue
             bo = output_summary(board, board_rc)
@@ -207,7 +207,7 @@ def main():
         raise SystemExit("usage: r72_g5_analyze.py ROOT")
     try:
         return full_analysis(Path(sys.argv[1]))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

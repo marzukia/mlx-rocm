@@ -1,8 +1,6 @@
 # Copyright © 2023 Apple Inc.
 
-import math
 import unittest
-from itertools import permutations
 
 import mlx.core as mx
 import mlx_tests
@@ -12,7 +10,7 @@ try:
     import torch
 
     has_torch = True
-except ImportError as e:
+except ImportError:
     has_torch = False
 
 try:
@@ -48,11 +46,17 @@ class TestBF16(mlx_tests.MLXTestCase):
         simple_transform=lambda x: x,
         atol_np=1e-3,
         atol_torch=1e-5,
-        np_kwargs=dict(),
-        mlx_kwargs=dict(),
-        torch_kwargs=dict(),
+        np_kwargs=None,
+        mlx_kwargs=None,
+        torch_kwargs=None,
         torch_op=None,
     ):
+        if torch_kwargs is None:
+            torch_kwargs = {}
+        if mlx_kwargs is None:
+            mlx_kwargs = {}
+        if np_kwargs is None:
+            np_kwargs = {}
         with self.subTest(reference="numpy"):
 
             def np_transform(x):

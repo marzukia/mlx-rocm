@@ -1,7 +1,8 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-from typing import Callable, Literal
+from collections.abc import Callable
+from typing import Literal
 
 import mlx.core as mx
 
@@ -393,7 +394,7 @@ def sparse(
             raise ValueError("Only tensors with 2 dimensions are supported")
 
         rows, cols = a.shape
-        num_zeros = int(math.ceil(sparsity * cols))
+        num_zeros = math.ceil(sparsity * cols)
 
         # Zero out `num_zeros` random entries in each row, so every row (output
         # feature) drops the same fraction of its input connections. Sorting a

@@ -43,7 +43,7 @@ def main():
     wheel_md5 = md5_file(wheel_path)
     if wheel_md5 != EXPECTED_SO_MD5:
         raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
-    model, tok, model_dir = R.load_engine(model_src)
+    _model, _tok, model_dir = R.load_engine(model_src)
     states = []
     import f32_logits
 
@@ -184,7 +184,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "error.json").write_text(

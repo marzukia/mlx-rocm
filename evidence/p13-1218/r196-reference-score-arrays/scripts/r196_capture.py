@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R196 reference-server capture; one fresh process per run."""
+
 import fcntl
 import hashlib
 import json
@@ -23,9 +24,17 @@ PRIOR_ELAPSED_S = float(os.environ.get("R196_PRIOR_ELAPSED_S", "0"))
 OUT = Path(os.environ.get("R196_OUT", "/var/tmp/r196-reference"))
 HOME = Path.home()
 SERVER = HOME / "llama.cpp/build-rocm/bin/llama-server"
-GGUF = HOME / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
+GGUF = (
+    HOME
+    / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
+)
 PROMPT = HOME / "r146-reference/phi4-prompt.json"
-RUNS = (("A1", "A", 1024, 1024), ("B1", "B", 2048, 512), ("A2", "A", 1024, 1024), ("B2", "B", 2048, 512))
+RUNS = (
+    ("A1", "A", 1024, 1024),
+    ("B1", "B", 2048, 512),
+    ("A2", "A", 1024, 1024),
+    ("B2", "B", 2048, 512),
+)
 START = time.time()
 START_ISO = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(START))
 
@@ -47,7 +56,9 @@ def write_json(path, value):
 
 
 def iso(epoch=None):
-    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch if epoch is not None else time.time()))
+    return time.strftime(
+        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch if epoch is not None else time.time())
+    )
 
 
 def remaining():
@@ -110,7 +121,9 @@ def numeric_floor(raw, candidates, scores, value_key):
         "min_implied_decimal_spacing": min_quanta,
         "max_implied_decimal_spacing": float(max(quanta)),
         "float32_ulp_at_max_abs": f32_at_max,
-        "entries_decimal_spacing_greater_than_float32_ulp": int(np.count_nonzero(coarser)),
+        "entries_decimal_spacing_greater_than_float32_ulp": int(
+            np.count_nonzero(coarser)
+        ),
         "payload_floor_limited": bool(min_quanta > f32_at_max),
         "method": "Decimal lexemes from raw response; spacing=10^decimal exponent; float32 spacing=np.spacing(float32(scores))",
     }
@@ -149,14 +162,43 @@ def extract_payload(payload):
 
 def start_server(run_dir, port, batch, ubatch):
     log_path = run_dir / "server.log"
-    command = [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--parallel", "1",
-               "--batch-size", str(batch), "--ubatch-size", str(ubatch), "--port", str(port),
-               "--alias", "r196-reference", "-v"]
+    command = [
+        str(SERVER),
+        "-m",
+        str(GGUF),
+        "-ngl",
+        "99",
+        "-t",
+        "8",
+        "--parallel",
+        "1",
+        "--batch-size",
+        str(batch),
+        "--ubatch-size",
+        str(ubatch),
+        "--port",
+        str(port),
+        "--alias",
+        "r196-reference",
+        "-v",
+    ]
     env = os.environ.copy()
-    env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1",
-               PYTHONUNBUFFERED="1", ROCR_VISIBLE_DEVICES="0", TMPDIR="/var/tmp")
+    env.update(
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTHONUNBUFFERED="1",
+        ROCR_VISIBLE_DEVICES="0",
+        TMPDIR="/var/tmp",
+    )
     with log_path.open("wb") as log:
-        proc = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+        proc = subprocess.Popen(
+            command,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            env=env,
+            start_new_session=True,
+        )
     deadline = time.time() + min(45.0, remaining())
     while time.time() < deadline:
         if proc.poll() is not None:
@@ -198,36 +240,70 @@ def main():
         "gguf_md5": digest(GGUF, "md5"),
         "prompt_sha256": prompt_sha,
         "prompt_tokens": len(ids),
-        "request_shape": {"max_tokens": 1, "stream": False, "ignore_eos": True, "temperature": 0,
-                          "cache_prompt": False, "n_probs": EXPECTED_VOCAB,
-                          "post_sampling_probs": False, "endpoint": "/completions"},
+        "request_shape": {
+            "max_tokens": 1,
+            "stream": False,
+            "ignore_eos": True,
+            "temperature": 0,
+            "cache_prompt": False,
+            "n_probs": EXPECTED_VOCAB,
+            "post_sampling_probs": False,
+            "endpoint": "/completions",
+        },
         "run_order": [item[0] for item in RUNS],
-        "build": "NOT_RUN", "decode": "FROZEN", "anchor": "UNCHANGED", "vllm": "UNTOUCHED",
+        "build": "NOT_RUN",
+        "decode": "FROZEN",
+        "anchor": "UNCHANGED",
+        "vllm": "UNTOUCHED",
     }
     write_json(OUT / "provenance.json", provenance)
-    print(f"R196_START iso={START_ISO} cap_s={CAP_S} prior_elapsed_s={PRIOR_ELAPSED_S} runs=4", flush=True)
+    print(
+        f"R196_START iso={START_ISO} cap_s={CAP_S} prior_elapsed_s={PRIOR_ELAPSED_S} runs=4",
+        flush=True,
+    )
     results = []
     for index, (label, form, batch, ubatch) in enumerate(RUNS):
         run_dir = OUT / "runs" / label
         run_dir.mkdir(parents=True, exist_ok=False)
         port = 59994 + index
-        record = {"run": label, "form": form, "n_batch": batch, "n_ubatch": ubatch,
-                  "port": port, "status": "RUNNING", "server_start_iso": iso()}
+        record = {
+            "run": label,
+            "form": form,
+            "n_batch": batch,
+            "n_ubatch": ubatch,
+            "port": port,
+            "status": "RUNNING",
+            "server_start_iso": iso(),
+        }
         proc = None
         try:
             if remaining() <= 0:
                 raise RuntimeError("hard stop reached before run")
             proc, command = start_server(run_dir, port, batch, ubatch)
-            record.update(server_pid=proc.pid, server_command=command, no_cache="fresh_server_process")
-            request = {"prompt": ids, "max_tokens": 1, "stream": False, "ignore_eos": True,
-                       "temperature": 0, "cache_prompt": False, "n_probs": EXPECTED_VOCAB,
-                       "post_sampling_probs": False}
+            record.update(
+                server_pid=proc.pid,
+                server_command=command,
+                no_cache="fresh_server_process",
+            )
+            request = {
+                "prompt": ids,
+                "max_tokens": 1,
+                "stream": False,
+                "ignore_eos": True,
+                "temperature": 0,
+                "cache_prompt": False,
+                "n_probs": EXPECTED_VOCAB,
+                "post_sampling_probs": False,
+            }
             body = json.dumps(request, separators=(",", ":")).encode()
             (run_dir / "request.json").write_bytes(body)
             request_start = time.time()
             record["request_start_iso"] = iso(request_start)
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/completions", data=body,
-                                        timeout=max(1.0, remaining())) as response:
+            with urllib.request.urlopen(
+                f"http://127.0.0.1:{port}/completions",
+                data=body,
+                timeout=max(1.0, remaining()),
+            ) as response:
                 raw = response.read()
             record["request_end_iso"] = iso()
             if not raw:
@@ -241,29 +317,53 @@ def main():
             usage = payload.get("usage", {})
             verbose = payload.get("__verbose", {})
             timings = payload.get("timings", {})
-            response_prompt_n = usage.get("prompt_tokens", payload.get("tokens_evaluated", timings.get("prompt_n")))
-            verbose_prompt_n = verbose.get("tokens_evaluated", payload.get("tokens_evaluated"))
-            token_gate = response_prompt_n == 978 and verbose_prompt_n in (None, 978) and log_prompt_n in (None, 978)
+            response_prompt_n = usage.get(
+                "prompt_tokens",
+                payload.get("tokens_evaluated", timings.get("prompt_n")),
+            )
+            verbose_prompt_n = verbose.get(
+                "tokens_evaluated", payload.get("tokens_evaluated")
+            )
+            token_gate = (
+                response_prompt_n == 978
+                and verbose_prompt_n in (None, 978)
+                and log_prompt_n in (None, 978)
+            )
             record.update(
-                response_bytes=len(raw), response_sha256=bytes_digest(raw), response_md5=bytes_digest(raw, "md5"),
-                scores_sha256=digest(run_dir / "scores.npy"), scores_shape=list(scores.shape), scores_dtype=str(scores.dtype),
-                score_token_order="ascending token id; source candidates aligned by id", score_value_key=value_key,
-                generated_ids=generated, response_prompt_n=response_prompt_n, verbose_prompt_n=verbose_prompt_n,
-                server_log_prompt_n=log_prompt_n, server_log_prompt_ms=log_prompt_ms,
+                response_bytes=len(raw),
+                response_sha256=bytes_digest(raw),
+                response_md5=bytes_digest(raw, "md5"),
+                scores_sha256=digest(run_dir / "scores.npy"),
+                scores_shape=list(scores.shape),
+                scores_dtype=str(scores.dtype),
+                score_token_order="ascending token id; source candidates aligned by id",
+                score_value_key=value_key,
+                generated_ids=generated,
+                response_prompt_n=response_prompt_n,
+                verbose_prompt_n=verbose_prompt_n,
+                server_log_prompt_n=log_prompt_n,
+                server_log_prompt_ms=log_prompt_ms,
                 token_identity_gate="PASS" if token_gate else "VOID",
-                token_identity_evidence={"request_id_sequence_sha256": prompt_sha, "request_body_sha256": bytes_digest(body),
-                                          "response_usage_prompt_tokens": usage.get("prompt_tokens"),
-                                          "verbose_tokens_evaluated": verbose_prompt_n, "server_log_prompt_n": log_prompt_n},
+                token_identity_evidence={
+                    "request_id_sequence_sha256": prompt_sha,
+                    "request_body_sha256": bytes_digest(body),
+                    "response_usage_prompt_tokens": usage.get("prompt_tokens"),
+                    "verbose_tokens_evaluated": verbose_prompt_n,
+                    "server_log_prompt_n": log_prompt_n,
+                },
                 payload_floor=numeric_floor(raw, candidates, scores, value_key),
                 request_elapsed_s=time.time() - request_start,
             )
             record["status"] = "COMPLETE" if token_gate else "VOID_TOKEN_IDENTITY"
-            print(f"R196_RUN {label} status={record['status']} prompt_n={response_prompt_n} log_prompt_n={log_prompt_n} "
-                  f"generated_ids={generated} scores={scores.size} raw_bytes={len(raw)} "
-                  f"payload_floor_limited={record['payload_floor']['payload_floor_limited']}", flush=True)
+            print(
+                f"R196_RUN {label} status={record['status']} prompt_n={response_prompt_n} log_prompt_n={log_prompt_n} "
+                f"generated_ids={generated} scores={scores.size} raw_bytes={len(raw)} "
+                f"payload_floor_limited={record['payload_floor']['payload_floor_limited']}",
+                flush=True,
+            )
             if form == "A" and label == "A1" and log_prompt_ms is not None:
                 print(f"R196_TIMING_CONTEXT A1_prompt_ms={log_prompt_ms}", flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             record["status"] = "ERROR"
             record["error"] = f"{type(exc).__name__}: {exc}"
             print(f"R196_RUN {label} status=ERROR error={record['error']}", flush=True)
@@ -274,14 +374,30 @@ def main():
             results.append(record)
             write_json(OUT / "summary.json", {"status": "RUNNING", "runs": results})
     done = time.time()
-    completed = sum(item["status"] in ("COMPLETE", "VOID_TOKEN_IDENTITY") for item in results)
-    summary = {"status": "COMPLETE" if completed == 4 else "INCOMPLETE", "session_start_iso": START_ISO,
-               "session_done_iso": iso(done), "elapsed_s": PRIOR_ELAPSED_S + done - START,
-               "attempt_elapsed_s": done - START, "prior_attempt_elapsed_s": PRIOR_ELAPSED_S, "cap_s": CAP_S,
-               "runs_requested": 4, "runs_completed": completed, "runs": results,
-               "build": "NOT_RUN", "decode": "FROZEN", "anchor": "UNCHANGED", "vllm": "UNTOUCHED"}
+    completed = sum(
+        item["status"] in ("COMPLETE", "VOID_TOKEN_IDENTITY") for item in results
+    )
+    summary = {
+        "status": "COMPLETE" if completed == 4 else "INCOMPLETE",
+        "session_start_iso": START_ISO,
+        "session_done_iso": iso(done),
+        "elapsed_s": PRIOR_ELAPSED_S + done - START,
+        "attempt_elapsed_s": done - START,
+        "prior_attempt_elapsed_s": PRIOR_ELAPSED_S,
+        "cap_s": CAP_S,
+        "runs_requested": 4,
+        "runs_completed": completed,
+        "runs": results,
+        "build": "NOT_RUN",
+        "decode": "FROZEN",
+        "anchor": "UNCHANGED",
+        "vllm": "UNTOUCHED",
+    }
     write_json(OUT / "summary.json", summary)
-    print(f"R196_SUMMARY status={summary['status']} runs_completed={completed}/4 elapsed_s={summary['elapsed_s']:.3f} attempt_elapsed_s={done - START:.3f}", flush=True)
+    print(
+        f"R196_SUMMARY status={summary['status']} runs_completed={completed}/4 elapsed_s={summary['elapsed_s']:.3f} attempt_elapsed_s={done - START:.3f}",
+        flush=True,
+    )
     lock.close()
     return 0 if completed == 4 else 2
 

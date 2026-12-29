@@ -236,7 +236,7 @@ def full(root, label):
     paired = paired_stats(board_items, attention_items)
     errors.extend(paired.get("errors", []))
     board = paired.get("board", {})
-    attention = paired.get("attention", {})
+    paired.get("attention", {})
     shape_pass = (
         not board.get("errors")
         and board.get("matched_median_ms") is not None
@@ -355,7 +355,7 @@ def main():
     label = sys.argv[3]
     try:
         return full(root, label)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

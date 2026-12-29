@@ -8,7 +8,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(os.environ.get("RB_REPO", str(Path(__file__).resolve().parents[2])))
@@ -33,9 +33,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -50,11 +50,11 @@ def md5_file(path):
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -88,19 +88,19 @@ def main():
         "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES",
     ):
         os.environ.pop(name, None)
-    B("RB-FACE-START", "face=%s" % face)
+    B("RB-FACE-START", f"face={face}")
     model, tok, model_dir = R.load_engine(model_src)
     so_path = Path(mx.__file__).resolve().parent / "lib" / "libmlx.so"
     wheel_md5 = md5_file(so_path)
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     weights = weight_file_bytes(model_dir)
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"  # noqa: UP031
         % (
             face,
             model_src,
@@ -119,20 +119,20 @@ def main():
         t0 = time.perf_counter()
         try:
             tokens = R.identity_run(model, tok, ids, 0)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             wall_ms = (time.perf_counter() - t0) * 1000
             after = snapshot()
             record = {
                 "rep": rep,
                 "cold": rep == 0,
                 "wall_ms": wall_ms,
-                "error": "%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                "error": f"{type(exc).__name__}: {str(exc)[:300]}",
                 "evictions": after["evictions"] - before["evictions"],
             }
             records.append(record)
             B(
                 "RB-REP-DIED",
-                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"
+                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"  # noqa: UP031
                 % (face, rep, wall_ms, record["evictions"], record["error"]),
             )
             if CONTINUE_ON_ERROR:
@@ -158,7 +158,7 @@ def main():
         records.append(record)
         B(
             "RB-REP",
-            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
+            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
             % (
                 face,
                 rep,
@@ -233,18 +233,18 @@ def main():
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "RB-STEADY",
-        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"
+        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"  # noqa: UP031
         % (
             face,
             len(walls),
-            "%.3f" % steady_result["median_ms"] if walls else "missing",
-            "%.3f" % steady_result["spread_ms"] if walls else "missing",
+            "{:.3f}".format(steady_result["median_ms"]) if walls else "missing",
+            "{:.3f}".format(steady_result["spread_ms"]) if walls else "missing",
             evictions,
             stream_stable,
             valid,
         ),
     )
-    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))
+    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))  # noqa: UP031
     return 0 if valid else 2
 
 
@@ -253,11 +253,12 @@ if __name__ == "__main__":
     out_dir = sys.argv[3] if len(sys.argv) > 3 else "."
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "RB-ERROR",
-            "face=%s %s: %s"
-            % (face, type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "face={} {}: {}".format(
+                face, type(exc).__name__, str(exc).replace("\n", " ")[:500]
+            ),
         )
         Path(out_dir).mkdir(parents=True, exist_ok=True)
         (Path(out_dir) / (face + ".json")).write_text(

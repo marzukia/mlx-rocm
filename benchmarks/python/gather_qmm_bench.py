@@ -11,7 +11,7 @@ I = 4
 
 
 def gather_sort(x, indices):
-    N, M = indices.shape
+    _N, M = indices.shape
     indices = indices.flatten()
     order = mx.argsort(indices)
     inv_order = mx.argsort(order)

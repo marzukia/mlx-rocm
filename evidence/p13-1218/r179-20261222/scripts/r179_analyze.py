@@ -89,9 +89,8 @@ def route_for(label, payload):
         "trace_files": files,
         "tiled_kernel_rows_total": len(rows),
         "reps": reps,
-        "route_observed_every_rep": bool(reps) and all(
-            item["tiled_kernel_launches"] > 0 for item in reps
-        ),
+        "route_observed_every_rep": bool(reps)
+        and all(item["tiled_kernel_launches"] > 0 for item in reps),
         "route_observed_any_rep": any(
             item["tiled_kernel_launches"] > 0 for item in reps
         ),
@@ -128,7 +127,11 @@ def numerical_difference(arms):
     a = np.load(on_path)
     b = np.load(off_path)
     if a.shape != b.shape:
-        return {"status": "SHAPE_MISMATCH", "on_shape": list(a.shape), "off_shape": list(b.shape)}
+        return {
+            "status": "SHAPE_MISMATCH",
+            "on_shape": list(a.shape),
+            "off_shape": list(b.shape),
+        }
     delta = np.abs(a.astype(np.float64) - b.astype(np.float64))
     return {
         "status": "MEASURED_AGAINST_SAME_WHEEL_CONTROL",
@@ -201,25 +204,40 @@ def main():
         if not path.exists():
             arms[label] = {"label": label, "status": "NOT_RUN", "complete": False}
             routes[label] = {"route_observed_every_rep": False, "reps": []}
-            outputs[label] = {"token_stream_match": False, "logits_checksum_match": False}
+            outputs[label] = {
+                "token_stream_match": False,
+                "logits_checksum_match": False,
+            }
             continue
         payload = json.loads(path.read_text())
         arms[label] = payload
         routes[label] = route_for(label, payload)
         outputs[label] = output_check(payload)
     on_labels = ["session1-on", "session2-on"]
-    off_labels = ["session1-off", "session2-off"]
-    checksum_moved = any(not outputs[label]["logits_checksum_match"] for label in on_labels)
-    token_moved = any(not outputs[label]["token_stream_match"] for label in on_labels)
-    output_pass = not checksum_moved and not token_moved and all(
-        arms[label].get("complete", False) for label in on_labels
+    checksum_moved = any(
+        not outputs[label]["logits_checksum_match"] for label in on_labels
     )
-    route_pass = all(routes[label].get("route_observed_every_rep", False) for label in on_labels)
+    token_moved = any(not outputs[label]["token_stream_match"] for label in on_labels)
+    output_pass = (
+        not checksum_moved
+        and not token_moved
+        and all(arms[label].get("complete", False) for label in on_labels)
+    )
+    route_pass = all(
+        routes[label].get("route_observed_every_rep", False) for label in on_labels
+    )
     pairs = []
-    for number, on, off in ((1, "session1-on", "session1-off"), (2, "session2-on", "session2-off")):
+    for number, on, off in (
+        (1, "session1-on", "session1-off"),
+        (2, "session2-on", "session2-off"),
+    ):
         on_median = arms[on].get("median_ms")
         off_median = arms[off].get("median_ms")
-        delta = off_median - on_median if on_median is not None and off_median is not None else None
+        delta = (
+            off_median - on_median
+            if on_median is not None and off_median is not None
+            else None
+        )
         pairs.append(
             {
                 "session": number,
@@ -279,15 +297,25 @@ def main():
             "excluding_condition": exclusion_record,
         },
         "paired_walls": pairs,
-        "numerical_difference": numerical_difference(arms) if checksum_moved or token_moved else {"status": "NOT_TRIGGERED"},
+        "numerical_difference": numerical_difference(arms)
+        if checksum_moved or token_moved
+        else {"status": "NOT_TRIGGERED"},
         "reads": reads,
         "primary_read": primary,
         "wall_void": not output_pass,
-        "scope": {"board_relabel": "NOT_RUN", "candidate_build": "NOT_RUN", "pr": "NOT_RUN"},
+        "scope": {
+            "board_relabel": "NOT_RUN",
+            "candidate_build": "NOT_RUN",
+            "pr": "NOT_RUN",
+        },
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    (OUT / "route-counters.json").write_text(json.dumps({"arms": routes}, indent=2, sort_keys=True) + "\n")
+    (OUT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
+    (OUT / "route-counters.json").write_text(
+        json.dumps({"arms": routes}, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R179 terminal",
         "",
@@ -320,25 +348,39 @@ def main():
             f"GATE_FILE_LINE={exclusion_record.get('gate_file_line', exclusion_record['gate_context'])}"
         )
     lines.append("WALL_SCOPE=ROUTE_NOT_OBSERVED_NO_SPEED_ITEM")
-    lines.append(f"READS=" + json.dumps(reads, sort_keys=True))
+    lines.append("READS=" + json.dumps(reads, sort_keys=True))
     lines.append("NO_BOARD_RELABEL NO_PR NO_BUILD")
     (OUT / "terminal.md").write_text("\n".join(lines) + "\n")
     rows = "".join(
-        "<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in (
-            label,
-            arms[label].get("status", "NOT_RUN"),
-            arms[label].get("wheel_so_md5", ""),
-            arms[label].get("median_ms", ""),
-            [r["tiled_kernel_launches"] for r in routes[label].get("reps", [])],
-            outputs[label].get("logits_checksum_match"),
-        )) + "</tr>"
+        "<tr>"
+        + "".join(
+            f"<td>{html.escape(str(value))}</td>"
+            for value in (
+                label,
+                arms[label].get("status", "NOT_RUN"),
+                arms[label].get("wheel_so_md5", ""),
+                arms[label].get("median_ms", ""),
+                [r["tiled_kernel_launches"] for r in routes[label].get("reps", [])],
+                outputs[label].get("logits_checksum_match"),
+            )
+        )
+        + "</tr>"
         for label in LABELS
     )
     pair_rows = "".join(
-        "<tr>" + "".join(f"<td>{html.escape(str(value))}</td>" for value in (
-            pair["session"], pair["flag_off_median_ms"], pair["flag_on_median_ms"],
-            pair["flag_off_minus_flag_on_ms"], pair["wall_bar_6ms"], pair["wall_valid"],
-        )) + "</tr>"
+        "<tr>"
+        + "".join(
+            f"<td>{html.escape(str(value))}</td>"
+            for value in (
+                pair["session"],
+                pair["flag_off_median_ms"],
+                pair["flag_on_median_ms"],
+                pair["flag_off_minus_flag_on_ms"],
+                pair["wall_bar_6ms"],
+                pair["wall_valid"],
+            )
+        )
+        + "</tr>"
         for pair in pairs
     )
     attempt_elapsed = 0
@@ -361,18 +403,29 @@ def main():
 <html><head><meta charset="utf-8"><title>R179 paired QMV route test</title></head><body>
 <h1>R179 paired QMV route test</h1>
 <p>Status: R179_ANALYZED. Primary read: {html.escape(primary)}. Build: NOT_RUN. Decode: FROZEN.</p>
-<p>Actual session elapsed: {html.escape(session.get('elapsed_s', 'NOT_AVAILABLE'))} s; cap: {html.escape(session.get('cap_s', 'NOT_AVAILABLE'))} s; cap stopped: {html.escape(session.get('cap_stopped', 'NOT_AVAILABLE'))}.</p>
-<p>Output gate: {'PASS' if output_pass else 'FAIL'}. Route proof: {'PASS' if route_pass else 'FAIL'}. Wall numbers are void when the output gate fails.</p>
-<p>Final valid session elapsed: {html.escape(session.get('elapsed_s', 'NOT_AVAILABLE'))} s. Total GPU session time across the instrument attempts: {total_elapsed} s. See ATTEMPTS.md.</p>
+<p>Actual session elapsed: {html.escape(session.get("elapsed_s", "NOT_AVAILABLE"))} s; cap: {html.escape(session.get("cap_s", "NOT_AVAILABLE"))} s; cap stopped: {html.escape(session.get("cap_stopped", "NOT_AVAILABLE"))}.</p>
+<p>Output gate: {"PASS" if output_pass else "FAIL"}. Route proof: {"PASS" if route_pass else "FAIL"}. Wall numbers are void when the output gate fails.</p>
+<p>Final valid session elapsed: {html.escape(session.get("elapsed_s", "NOT_AVAILABLE"))} s. Total GPU session time across the instrument attempts: {total_elapsed} s. See ATTEMPTS.md.</p>
 <p>Wall scope: route not observed; no speed item is claimed. {exclusion_text}</p>
 <table><thead><tr><th>Arm</th><th>Status</th><th>Wheel MD5</th><th>Median ms</th><th>Tiled launches per rep</th><th>Logits checksum match</th></tr></thead><tbody>{rows}</tbody></table>
 <table><thead><tr><th>Session</th><th>Off median ms</th><th>On median ms</th><th>Off minus on ms</th><th>6 ms bar</th><th>Wall valid</th></tr></thead><tbody>{pair_rows}</tbody></table>
 <p>Reads (a)-(d): {html.escape(json.dumps(reads, sort_keys=True))}.</p>
-<p>Reference: {html.escape(REFERENCE['source_bank'])}; wheel {html.escape(REFERENCE['source_wheel_so_md5'])}; source {html.escape(REFERENCE['source_repo_head'])}.</p>
+<p>Reference: {html.escape(REFERENCE["source_bank"])}; wheel {html.escape(REFERENCE["source_wheel_so_md5"])}; source {html.escape(REFERENCE["source_repo_head"])}.</p>
 </body></html>
 """
     (OUT / "report.html").write_text(report)
-    print(json.dumps({"primary_read": primary, "reads": reads, "output_gate": output_pass, "route": route_pass, "elapsed_s": session.get("elapsed_s")}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "primary_read": primary,
+                "reads": reads,
+                "output_gate": output_pass,
+                "route": route_pass,
+                "elapsed_s": session.get("elapsed_s"),
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

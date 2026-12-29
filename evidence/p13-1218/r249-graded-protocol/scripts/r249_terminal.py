@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     analysis = json.loads((ROOT / "attempt1/analysis.json").read_text())
     arm = analysis["runs"][0]
-    full = json.loads((ROOT / "attempt1/B2-control-window-A-phi4-mini/r249-full.json").read_text())
+    full = json.loads(
+        (ROOT / "attempt1/B2-control-window-A-phi4-mini/r249-full.json").read_text()
+    )
     evaluation = analysis["read_evaluation"]
     result = [
         "# R249 graded-protocol result",
@@ -40,7 +42,10 @@ def main():
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in evaluation["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in evaluation["reads"].items()
+        ],
         "- No percentage published.",
         "",
         "## Zero-card and lock record",
@@ -86,7 +91,10 @@ def main():
         "",
         "## Reads",
         "",
-        *[f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}" for label, item in evaluation["reads"].items()],
+        *[
+            f"- ({label}) condition_met={str(item['condition_met']).lower()} outcome={item['outcome']}"
+            for label, item in evaluation["reads"].items()
+        ],
         "",
         "## Zero-card and lock record",
         "",
@@ -105,7 +113,17 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "status": analysis["status"], "error": analysis["error"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "status": analysis["status"],
+                "error": analysis["error"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

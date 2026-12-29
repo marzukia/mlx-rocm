@@ -37,11 +37,11 @@ import run as R
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1
-print("P3M PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3M PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 
 def mem_probe():
@@ -63,7 +63,6 @@ def full_n(n):
 def instrumented_region():
     from mlx_lm.generate import (
         DEFAULT_QUANTIZED_KV_START,
-        generate_step,
         generation_stream,
         greedy_sampler,
         make_prompt_cache,
@@ -136,7 +135,7 @@ def med3(xs):
 
 gen_poll, gen_fix = [], []
 for i in range(3):
-    print("P3M-MEASURE-START i=%d" % i, flush=True)
+    print("P3M-MEASURE-START i=%d" % i, flush=True)  # noqa: UP031
     full_n(512)  # the prior work (the pollution)
     b_act, b_pk, b_ch = mem_probe()
     g1 = full_n(512)  # the GENERATION WALL (the decode leg, polluted)
@@ -147,7 +146,7 @@ for i in range(3):
     gen_poll.append(g1)
     gen_fix.append(g2)
     print(
-        "P3M-MEASURE-END i=%d gen_polluted_s=%.4f gen_fixed_s=%.4f delta_ms=%+.2f before_cache_gb=%.3f after_cache_gb=%.3f"
+        "P3M-MEASURE-END i=%d gen_polluted_s=%.4f gen_fixed_s=%.4f delta_ms=%+.2f before_cache_gb=%.3f after_cache_gb=%.3f"  # noqa: UP031
         % (i, g1, g2, (g2 - g1) * 1000.0, b_ch / 1e9, a_ch / 1e9),
         flush=True,
     )
@@ -170,19 +169,14 @@ d = record["med3"]["delta_ms"]
 if abs(d) <= 1.0:
     verdict = "GENERATION-NEUTRAL (the fix's generation-leg cost is within the run-to-run spread - the prefill gain does not cost the decode leg)"
 elif d > 0:
-    verdict = (
-        "THE FIX COSTS THE GENERATION LEG (%+.2f ms - the footnote-that-voids, said)"
-        % d
-    )
+    verdict = f"THE FIX COSTS THE GENERATION LEG ({d:+.2f} ms - the footnote-that-voids, said)"
 else:
-    verdict = (
-        "the fix is %+.2f ms FASTER on the generation leg (stated as the measurement, not a mechanism)"
-        % d
-    )
+    verdict = f"the fix is {d:+.2f} ms FASTER on the generation leg (stated as the measurement, not a mechanism)"
 print(
-    "P3M-ARM bothlegs_N512 gen_polluted_med3=%.4f s gen_fixed_med3=%.4f s delta_med3=%+.2f ms file=%s"
-    % (record["med3"]["gen_polluted_s"], record["med3"]["gen_fixed_s"], d, path),
+    "P3M-ARM bothlegs_N512 gen_polluted_med3={:.4f} s gen_fixed_med3={:.4f} s delta_med3={:+.2f} ms file={}".format(
+        record["med3"]["gen_polluted_s"], record["med3"]["gen_fixed_s"], d, path
+    ),
     flush=True,
 )
-print("P3M-VERDICT %s" % verdict, flush=True)
+print(f"P3M-VERDICT {verdict}", flush=True)
 print("P3M-DONE", flush=True)

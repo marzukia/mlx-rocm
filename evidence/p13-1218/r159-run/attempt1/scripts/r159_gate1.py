@@ -9,12 +9,16 @@ log_path = Path(sys.argv[1])
 trace_root = Path(sys.argv[2])
 out_path = Path(sys.argv[3])
 text = log_path.read_text(errors="replace")
-pattern = re.compile(r"\[wmma-layout\] blocks_per_CU=(\d+).*?dynamic_smem=(\d+).*?registers=(\d+)")
+pattern = re.compile(
+    r"\[wmma-layout\] blocks_per_CU=(\d+).*?dynamic_smem=(\d+).*?registers=(\d+)"
+)
 occupancy = []
 for match in pattern.finditer(text):
     blocks, dynamic, registers = map(int, match.groups())
     if dynamic == 16384:
-        occupancy.append({"blocks_per_cu": blocks, "dynamic_smem": dynamic, "registers": registers})
+        occupancy.append(
+            {"blocks_per_cu": blocks, "dynamic_smem": dynamic, "registers": registers}
+        )
 errors = []
 if not occupancy:
     errors.append("NO_D128_OCCUPANCY_RECORD_WITH_REGISTERS")
@@ -27,13 +31,17 @@ trace_rows = []
 for path in sorted(trace_root.rglob("*_kernel_trace.csv")):
     with path.open(errors="replace", newline="") as handle:
         for row in csv.DictReader(handle):
-            if row.get("Kind") == "KERNEL_DISPATCH" and "kernel_sdpa_flash_wmma" in (row.get("Kernel_Name") or ""):
-                trace_rows.append({
-                    "kernel": row.get("Kernel_Name", ""),
-                    "vgpr": int(row.get("VGPR_Count") or 0),
-                    "scratch": int(row.get("Scratch_Size") or 0),
-                    "lds": int(row.get("LDS_Block_Size") or 0),
-                })
+            if row.get("Kind") == "KERNEL_DISPATCH" and "kernel_sdpa_flash_wmma" in (
+                row.get("Kernel_Name") or ""
+            ):
+                trace_rows.append(
+                    {
+                        "kernel": row.get("Kernel_Name", ""),
+                        "vgpr": int(row.get("VGPR_Count") or 0),
+                        "scratch": int(row.get("Scratch_Size") or 0),
+                        "lds": int(row.get("LDS_Block_Size") or 0),
+                    }
+                )
 if not trace_rows:
     errors.append("NO_WMMA_TRACE_ROWS")
 for row in trace_rows:
@@ -52,6 +60,10 @@ result = {
 }
 out_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 for record in occupancy:
-    print(f"R159-GATE1-OCCUPANCY blocks_per_cu={record['blocks_per_cu']} dynamic_smem={record['dynamic_smem']} registers={record['registers']}")
-print(f"R159-GATE1 status={result['status']} errors={json.dumps(result['errors'], sort_keys=True)}")
+    print(
+        f"R159-GATE1-OCCUPANCY blocks_per_cu={record['blocks_per_cu']} dynamic_smem={record['dynamic_smem']} registers={record['registers']}"
+    )
+print(
+    f"R159-GATE1 status={result['status']} errors={json.dumps(result['errors'], sort_keys=True)}"
+)
 raise SystemExit(0 if not errors else 1)

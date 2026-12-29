@@ -28,7 +28,7 @@ import re as _re
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -39,9 +39,9 @@ import run as R
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -62,10 +62,11 @@ def vram_used():
             capture_output=True,
             text=True,
             timeout=20,
+            check=False,
         ).stdout
         m = _re.search(r"GPU\[0\]\s+: VRAM Total Used Memory \(B\): (\d+)", out)
         return int(m.group(1)) if m else -1
-    except Exception:
+    except Exception:  # noqa: BLE001
         return -1
 
 
@@ -78,19 +79,18 @@ B(
 
 try:
     mlx_v = _md.version("mlx")
-except Exception:
+except Exception:  # noqa: BLE001
     mlx_v = "n/a"
 try:
     lm_v = _md.version("mlx-lm")
-except Exception:
+except Exception:  # noqa: BLE001
     lm_v = "n/a"
-B("L18A-ENV", "venv=%s mlx=%s mlx-lm=%s" % (sys.prefix, mlx_v, lm_v))
+B("L18A-ENV", f"venv={sys.prefix} mlx={mlx_v} mlx-lm={lm_v}")
 import f32_logits
 
 B(
     "L18A-FILE",
-    "the flag file the arm imports: %s md5=%s tool_md5=%s"
-    % (f32_logits.__file__, md5_file(f32_logits.__file__), md5_file(__file__)),
+    f"the flag file the arm imports: {f32_logits.__file__} md5={md5_file(f32_logits.__file__)} tool_md5={md5_file(__file__)}",
 )
 
 os.environ.pop(
@@ -99,13 +99,13 @@ os.environ.pop(
 model, tok, md = R.load_engine(model_src)
 B(
     "L18A-LOAD",
-    "%s model loaded ONCE (%s) - %d REF/FIX pairs, the first-in-pair alternating, PREFILL only"
+    "%s model loaded ONCE (%s) - %d REF/FIX pairs, the first-in-pair alternating, PREFILL only"  # noqa: UP031
     % (model_id, md, pairs),
 )
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 prefill_ids = R.encode(tok, text, chat=True)
 ids = mx.array([prefill_ids], dtype=mx.int32)
-B("L18A-PROMPT", "prefill_tokens=%d" % len(prefill_ids))
+B("L18A-PROMPT", "prefill_tokens=%d" % len(prefill_ids))  # noqa: UP031
 
 
 def one_rep(arm, pair_idx, slot):
@@ -121,18 +121,18 @@ def one_rep(arm, pair_idx, slot):
     except RuntimeError as e:
         B(
             "L18A-REP-DIED",
-            "pair=%d slot=%d arm=%s DIED: %s (the capability finding, not a defect - the rep index and the requested bytes recorded)"
+            "pair=%d slot=%d arm=%s DIED: %s (the capability finding, not a defect - the rep index and the requested bytes recorded)"  # noqa: UP031
             % (pair_idx, slot, arm, str(e)[:200]),
         )
         return None
     wall = time.perf_counter() - t0
     shape = tuple(logits.shape)
     tok_id = int(mx.argmax(logits[:, -1, :], axis=-1)[0])
-    sha = hashlib.sha256(("%d" % tok_id).encode()).hexdigest()[:16]
+    sha = hashlib.sha256(("%d" % tok_id).encode()).hexdigest()[:16]  # noqa: UP031
     used = vram_used()
     B(
         "L18A-REP",
-        "pair=%d slot=%d arm=%s flag=%s shape=%s wall_ms=%.1f vram_used_bytes=%d first_token_sha=%s"
+        "pair=%d slot=%d arm=%s flag=%s shape=%s wall_ms=%.1f vram_used_bytes=%d first_token_sha=%s"  # noqa: UP031
         % (pair_idx, slot, arm, flag_val, shape, wall * 1000, used, sha),
     )
     del logits
@@ -155,18 +155,18 @@ for i in range(pairs):
         match = rec["REF"][1] == rec["FIX"][1]
         B(
             "L18A-PAIR",
-            "pair=%d delta_ms=%.1f (FIX - REF) stream_sha_match=%s (REF %s / FIX %s)"
+            "pair=%d delta_ms=%.1f (FIX - REF) stream_sha_match=%s (REF %s / FIX %s)"  # noqa: UP031
             % (i, d * 1000, match, rec["REF"][1], rec["FIX"][1]),
         )
     else:
-        B("L18A-PAIR", "pair=%d INCOMPLETE (a rep died - the capability finding)" % i)
+        B("L18A-PAIR", "pair=%d INCOMPLETE (a rep died - the capability finding)" % i)  # noqa: UP031
 
 if deltas:
     med = sorted(deltas)[len(deltas) // 2]
     mean = sum(deltas) / len(deltas)
     B(
         "L18A-SUMMARY",
-        "surviving_pairs=%d/%d delta_ms: per_pair=%s median=%.1f mean=%.1f (the paired design, one state)"
+        "surviving_pairs=%d/%d delta_ms: per_pair=%s median=%.1f mean=%.1f (the paired design, one state)"  # noqa: UP031
         % (
             surviving,
             pairs,
@@ -178,6 +178,6 @@ if deltas:
 else:
     B(
         "L18A-SUMMARY",
-        "surviving_pairs=0/%d - no pair completed (the capability finding)" % pairs,
+        "surviving_pairs=0/%d - no pair completed (the capability finding)" % pairs,  # noqa: UP031
     )
 B("L18A-DONE", "")

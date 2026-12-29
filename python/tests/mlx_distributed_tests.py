@@ -3,10 +3,11 @@
 import math
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_tests
 from mlx.nn.layers.distributed import shard_inplace, shard_linear
 from mlx.nn.utils import average_gradients, clip_grad_norm_sharded
+
+from mlx import nn
 
 
 class MLXDistributedCommonTestCase(mlx_tests.MLXTestCase):
@@ -359,7 +360,7 @@ class MLXDistributedCommonTestCase(mlx_tests.MLXTestCase):
                 grad_norm, mx.array(expected_norm), atol=self.atol, rtol=self.rtol
             )
         )
-        for k in grads_slice:
+        for k in grads_slice:  # noqa: PLC0206
             self.assertTrue(
                 mx.allclose(clipped[k], grads_slice[k], atol=self.atol, rtol=self.rtol)
             )
@@ -370,7 +371,7 @@ class MLXDistributedCommonTestCase(mlx_tests.MLXTestCase):
         )
         mx.eval(clipped, grad_norm)
         scale = max_norm / (expected_norm + 1e-6)
-        for k in grads_slice:
+        for k in grads_slice:  # noqa: PLC0206
             self.assertTrue(
                 mx.allclose(
                     clipped[k], grads_slice[k] * scale, atol=self.atol, rtol=self.rtol

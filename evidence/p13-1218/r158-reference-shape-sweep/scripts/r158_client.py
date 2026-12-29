@@ -20,17 +20,21 @@ if prompt_sha != prompt["prompt_sha256"]:
     raise RuntimeError("prompt SHA-256 mismatch")
 records = []
 for index in range(count):
-    body = json.dumps({
-        "prompt": ids,
-        "max_tokens": 1,
-        "stream": False,
-        "ignore_eos": True,
-        "temperature": 0,
-        "cache_prompt": False,
-    }).encode()
+    body = json.dumps(
+        {
+            "prompt": ids,
+            "max_tokens": 1,
+            "stream": False,
+            "ignore_eos": True,
+            "temperature": 0,
+            "cache_prompt": False,
+        }
+    ).encode()
     start = time.monotonic_ns()
     http_start = time.perf_counter()
-    with urllib.request.urlopen(url + "/completions", data=body, timeout=30) as response:
+    with urllib.request.urlopen(
+        url + "/completions", data=body, timeout=30
+    ) as response:
         payload = json.loads(response.read())
     http_wall_ms = (time.perf_counter() - http_start) * 1000
     end = time.monotonic_ns()
@@ -49,11 +53,20 @@ for index in range(count):
         "tokens_predicted": timings.get("tokens_predicted"),
     }
     records.append(record)
-    print(f"R158_REF length={expected_n} index={index} prompt_n={prompt_n} prompt_ms={record['prompt_ms']} http_wall_ms={http_wall_ms:.3f}", flush=True)
+    print(
+        f"R158_REF length={expected_n} index={index} prompt_n={prompt_n} prompt_ms={record['prompt_ms']} http_wall_ms={http_wall_ms:.3f}",
+        flush=True,
+    )
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps({
-    "prompt_sha256": prompt_sha,
-    "prompt_tokens": expected_n,
-    "request_form": "prompt_only_max_tokens_1",
-    "records": records,
-}, indent=2) + "\n")
+out.write_text(
+    json.dumps(
+        {
+            "prompt_sha256": prompt_sha,
+            "prompt_tokens": expected_n,
+            "request_form": "prompt_only_max_tokens_1",
+            "records": records,
+        },
+        indent=2,
+    )
+    + "\n"
+)

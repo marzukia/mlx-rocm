@@ -30,9 +30,7 @@ def metrics(left, right):
     left = np.asarray(left).reshape(-1).astype(np.float64)
     right = np.asarray(right).reshape(-1).astype(np.float64)
     if left.shape != right.shape:
-        raise RuntimeError(
-            "metric shape mismatch: %s != %s" % (left.shape, right.shape)
-        )
+        raise RuntimeError(f"metric shape mismatch: {left.shape} != {right.shape}")
     delta = np.abs(left - right)
     return {
         "max_abs": float(delta.max()),
@@ -154,7 +152,7 @@ def run_arm(
         if state.get("ref") is not None and state["ref"]() is not None
     ]
     if len(states) != 1:
-        raise RuntimeError("expected one f32-logits state, got %d" % len(states))
+        raise RuntimeError("expected one f32-logits state, got %d" % len(states))  # noqa: UP031
     state = states[0]
     inner = state["inner"]
     holder = state["lm_holder"]
@@ -206,7 +204,7 @@ def run_arm(
     ]
     if not candidates:
         raise RuntimeError(
-            "first decode hidden state not captured at offset %d" % target_offset
+            "first decode hidden state not captured at offset %d" % target_offset  # noqa: UP031
         )
     selected = candidates[0]
     hidden = selected["hidden"]
@@ -284,21 +282,21 @@ def run_arm(
         json.dumps(result, indent=2, sort_keys=True) + "\n"
     )
     lines = [
-        "ARBITER_ARM %d status=%s read=%s" % (n, result["status"], read),
-        "REFERENCE_OP %s dtype=%s chunk=%d"
+        "ARBITER_ARM %d status=%s read=%s" % (n, result["status"], read),  # noqa: UP031
+        "REFERENCE_OP %s dtype=%s chunk=%d"  # noqa: UP031
         % (reference_provenance["op"], reference_provenance["dtype"], CHUNK_SIZE),
     ]
     for label, item in banked.items():
         lines.append(
-            "ARBITER_%d %s %s"
+            "ARBITER_%d %s %s"  # noqa: UP031
             % (n, label, json.dumps(item["metrics_vs_f64"], sort_keys=True))
         )
     if cpu_metrics is not None:
         lines.append(
-            "CPU_LOGITS_VS_F64 %d %s" % (n, json.dumps(cpu_metrics, sort_keys=True))
+            "CPU_LOGITS_VS_F64 %d %s" % (n, json.dumps(cpu_metrics, sort_keys=True))  # noqa: UP031
         )
     for path in missing:
-        lines.append("MISSING_ARTIFACT %s" % path)
+        lines.append(f"MISSING_ARTIFACT {path}")
     (output_dir / "session.log").write_text("\n".join(lines) + "\n")
     print("\n".join(lines), flush=True)
     return result
@@ -318,10 +316,11 @@ def main():
 
     mx.set_default_device(mx.cpu)
     import f32_logits
-    import mlx.nn as nn
-    import mlx_lm.models.phi3 as phi3
     import run as R
     from mlx_lm.generate import generate_step
+    from mlx_lm.models import phi3
+
+    from mlx import nn
 
     install_cpu_adapters(mx, nn, phi3)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -341,7 +340,7 @@ def main():
                 model_src,
                 n,
                 paths,
-                out_dir / ("arm%d" % n),
+                out_dir / ("arm%d" % n),  # noqa: UP031
                 mx,
                 R,
                 f32_logits,

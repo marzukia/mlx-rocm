@@ -27,7 +27,10 @@ def render(date_string=None):
 
 
 results = {}
-for label, ds in (("pinned_banked_day", "26 Dec 2026"), ("pinned_current_day", "27 Dec 2026")):
+for label, ds in (
+    ("pinned_banked_day", "26 Dec 2026"),
+    ("pinned_current_day", "27 Dec 2026"),
+):
     n, sha = render(ds)
     results[label] = {"date_string": ds, "prompt_tokens": n, "prompt_sha256": sha}
     print(f"REPRO {label} date_string={ds} tokens={n} sha={sha}", flush=True)
@@ -53,5 +56,7 @@ payload = {
     "results": results,
 }
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / "date-pin-reproduction.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+(OUT / "date-pin-reproduction.json").write_text(
+    json.dumps(payload, indent=2, sort_keys=True) + "\n"
+)
 print("REPRO_DONE", flush=True)

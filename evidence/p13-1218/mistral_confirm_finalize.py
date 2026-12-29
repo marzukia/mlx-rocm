@@ -87,7 +87,7 @@ def main():
     lines = ["# MISTRAL 20-REP CONFIRMATION terminal", ""]
     result_path = raw / (FACE + ".json")
     if not result_path.exists():
-        lines.append("FACE %s status=MISSING rc=%s elapsed_s=%s." % (FACE, rc, elapsed))
+        lines.append(f"FACE {FACE} status=MISSING rc={rc} elapsed_s={elapsed}.")
         data = {}
     else:
         data = json.loads(result_path.read_text())
@@ -102,7 +102,7 @@ def main():
         else:
             status = "INSTRUMENT_COMPLETE_PENDING_CLOUDY_PERCENTAGE"
         lines.append(
-            "FACE %s status=%s steady_n=%d median_ms=%s spread_ms=%s worst_steady_ms=%s evictions=%s churn_state_label=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."
+            "FACE %s status=%s steady_n=%d median_ms=%s spread_ms=%s worst_steady_ms=%s evictions=%s churn_state_label=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."  # noqa: UP031
             % (
                 FACE,
                 status,
@@ -120,16 +120,14 @@ def main():
         )
     if denominator_missing():
         lines.append(
-            "DENOMINATOR %s status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
-            % FACE
+            f"DENOMINATOR {FACE} status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
         )
     else:
         lines.append(
-            "DENOMINATOR %s status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; mistral 4,197.9 tok/s, prompt_n 1077; percentage computed by Cloudy."
-            % FACE
+            f"DENOMINATOR {FACE} status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; mistral 4,197.9 tok/s, prompt_n 1077; percentage computed by Cloudy."
         )
     lines.append(
-        "CONFIRMATION run_rc=%s; no anchor percentage is computed here." % run_rc
+        f"CONFIRMATION run_rc={run_rc}; no anchor percentage is computed here."
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
     names = sorted(
@@ -140,17 +138,18 @@ def main():
         dst.write_text(scrub(src.read_text(errors="replace"), home, box))
     tracked = [dst.name for _src, dst in pairs]
     manifest_lines = [
-        "# MISTRAL 20-REP CONFIRMATION attempt %s manifest"
-        % os.environ.get("ATTEMPT", "1"),
+        "# MISTRAL 20-REP CONFIRMATION attempt {} manifest".format(
+            os.environ.get("ATTEMPT", "1")
+        ),
         "# Tracked-copy digests:",
     ]
-    manifest_lines += ["%s  %s" % (md5(out / name), name) for name in sorted(tracked)]
+    manifest_lines += [f"{md5(out / name)}  {name}" for name in sorted(tracked)]
     manifest_lines += [
         "# Provenance (hashes only):",
-        "tool_md5=%s" % md5(tool),
-        "wheel_so_md5=%s" % md5(so),
-        "prompt_md5=%s" % md5(prompt),
-        "run_rc=%s" % run_rc,
+        f"tool_md5={md5(tool)}",
+        f"wheel_so_md5={md5(so)}",
+        f"prompt_md5={md5(prompt)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(manifest_lines) + "\n")
@@ -174,7 +173,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad.append(f"{path}:{number}:{line}")
     print(
-        "MISTRAL-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "MISTRAL-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad))
     )
     if hits or broad:

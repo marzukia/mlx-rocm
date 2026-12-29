@@ -11,22 +11,22 @@ from __future__ import annotations
 import argparse
 import statistics
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import mlx.core as mx
 
 try:
     from mlx_lm import load as lm_load
     from mlx_lm.generate import stream_generate as lm_stream_generate
-except Exception:  # pragma: no cover
+except Exception:  # noqa: BLE001  # pragma: no cover
     lm_load = None
     lm_stream_generate = None
 
 try:
     from mlx_vlm import load as vlm_load
     from mlx_vlm import stream_generate as vlm_stream_generate
-except Exception:  # pragma: no cover
+except Exception:  # noqa: BLE001  # pragma: no cover
     vlm_load = None
     vlm_stream_generate = None
 
@@ -224,30 +224,18 @@ def main() -> None:
         )
 
         print(
-            "prompt_tokens={} generation_tokens={}".format(
-                runs[-1].prompt_tokens,
-                runs[-1].generation_tokens,
-            )
+            f"prompt_tokens={runs[-1].prompt_tokens} generation_tokens={runs[-1].generation_tokens}"
         )
         print(
-            "prompt_tps_mean={:.2f} prompt_tps_std={:.2f}".format(
-                prompt_tps_mean,
-                prompt_tps_std,
-            )
+            f"prompt_tps_mean={prompt_tps_mean:.2f} prompt_tps_std={prompt_tps_std:.2f}"
         )
         print(
-            "generation_tps_mean={:.2f} generation_tps_std={:.2f}".format(
-                gen_tps_mean,
-                gen_tps_std,
-            )
+            f"generation_tps_mean={gen_tps_mean:.2f} generation_tps_std={gen_tps_std:.2f}"
         )
         print(
-            "effective_gen_tps_mean={:.2f} effective_gen_tps_std={:.2f}".format(
-                eff_gen_tps_mean,
-                eff_gen_tps_std,
-            )
+            f"effective_gen_tps_mean={eff_gen_tps_mean:.2f} effective_gen_tps_std={eff_gen_tps_std:.2f}"
         )
-        print("wall_s_mean={:.3f} wall_s_std={:.3f}".format(wall_mean, wall_std))
+        print(f"wall_s_mean={wall_mean:.3f} wall_s_std={wall_std:.3f}")
         print()
 
         del model

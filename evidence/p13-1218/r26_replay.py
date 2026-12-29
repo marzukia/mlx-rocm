@@ -7,7 +7,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlx.core as mx
@@ -17,9 +17,9 @@ LAYER_COUNT = 32
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -62,7 +62,7 @@ def main():
     wheel_md5 = md5_file(so_path())
     B(
         "R26-ENV",
-        "shape_digest=%s wheel_so_md5=%s layers=%d reps=%d dtype=bfloat16 sync_policy=one_mx_eval_per_rep no_per_call_sync=true"
+        "shape_digest=%s wheel_so_md5=%s layers=%d reps=%d dtype=bfloat16 sync_policy=one_mx_eval_per_rep no_per_call_sync=true"  # noqa: UP031
         % (shape["shape_list_digest_sha256"], wheel_md5, LAYER_COUNT, N_REPS),
     )
     inputs = []
@@ -79,7 +79,7 @@ def main():
         raise RuntimeError("expanded replay does not contain 125 matmuls")
     records = []
     for rep in range(N_REPS):
-        B("R26-REP-START", "rep=%d" % rep)
+        B("R26-REP-START", "rep=%d" % rep)  # noqa: UP031
         t0 = time.perf_counter()
         outputs = [mx.matmul(a, b) for _row, a, b in work]
         mx.eval(outputs)
@@ -96,7 +96,7 @@ def main():
         )
         B(
             "R26-REP-END",
-            "rep=%d full_list_wall_ms=%.6f per_layer_wall_ms=%.6f matmul_launches=%d"
+            "rep=%d full_list_wall_ms=%.6f per_layer_wall_ms=%.6f matmul_launches=%d"  # noqa: UP031
             % (rep, wall_ms, per_layer_ms, len(work)),
         )
         del outputs
@@ -105,7 +105,7 @@ def main():
     layer_walls = [r["per_layer_wall_ms"] for r in steady]
     B(
         "R26-STEADY",
-        "n=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f median_per_layer_ms=%.6f spread_per_layer_ms=%.6f"
+        "n=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f median_per_layer_ms=%.6f spread_per_layer_ms=%.6f"  # noqa: UP031
         % (
             len(steady),
             statistics.median(full_walls),
@@ -138,9 +138,9 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R26-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         sys.exit(1)

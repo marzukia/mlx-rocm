@@ -11,7 +11,11 @@ def main():
     analysis = json.loads((ROOT / "attempt1/analysis.json").read_text())
     phase = analysis["phases"][0]
     server_log = (ROOT / "attempt1/P1-server.log").read_text(errors="replace")
-    error_lines = [line for line in server_log.splitlines() if "LLVM ERROR" in line or "Disk quota exceeded" in line]
+    error_lines = [
+        line
+        for line in server_log.splitlines()
+        if "LLVM ERROR" in line or "Disk quota exceeded" in line
+    ]
     result = [
         "# R250A graded-pair yardstick result",
         "",
@@ -74,7 +78,18 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "status": analysis["status"], "error": analysis["error"], "server_error_lines": error_lines}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "status": analysis["status"],
+                "error": analysis["error"],
+                "server_error_lines": error_lines,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

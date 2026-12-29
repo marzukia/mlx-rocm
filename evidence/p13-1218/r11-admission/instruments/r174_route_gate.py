@@ -42,7 +42,9 @@ def main():
     log_path = Path(args.arm_log)
     log_text = log_path.read_text(errors="replace")
     log_records = log_text.count(args.require_route)
-    trace_records = sum(count_trace(path, args.require_route) for path in args.arm_trace)
+    trace_records = sum(
+        count_trace(path, args.require_route) for path in args.arm_trace
+    )
     flag_ok = None
     reason = "ROUTE_RECORD_ABSENT"
     if args.arm_env:

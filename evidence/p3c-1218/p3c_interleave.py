@@ -77,7 +77,7 @@ ALLOC_OFF = {
 
 
 def _so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -100,7 +100,7 @@ def snapshot():
         for k in DCACHE_OFF:
             if d[k] < _prev[k]:
                 print(
-                    "P3C-SNAPSHOT-DEGRADED %s %d -> %d (the probe reads the wrong offset; the atexit dump is authoritative)"
+                    "P3C-SNAPSHOT-DEGRADED %s %d -> %d (the probe reads the wrong offset; the atexit dump is authoritative)"  # noqa: UP031
                     % (k, _prev[k], d[k]),
                     flush=True,
                 )
@@ -111,7 +111,7 @@ def snapshot():
 
 def snap_line(tag, d, a, kv):
     print(
-        "P3C-%s kv_bytes=%d dcache: inserts=%d evictions=%d retained=%d hits=%d | alloc: malloc_failures=%d active_cache_peak=%d reclaimed=%d"
+        "P3C-%s kv_bytes=%d dcache: inserts=%d evictions=%d retained=%d hits=%d | alloc: malloc_failures=%d active_cache_peak=%d reclaimed=%d"  # noqa: UP031
         % (
             tag,
             kv,
@@ -129,11 +129,11 @@ def snap_line(tag, d, a, kv):
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3C PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3C PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -240,8 +240,8 @@ for k in range(3):
     d_before, a_before = snapshot()
     r = region_wall()
     d_after, a_after = snapshot()
-    snap_line("MEASURE-%d-BEFORE" % k, d_before, a_before, 0)
-    snap_line("MEASURE-%d-AFTER" % k, d_after, a_after, 0)
+    snap_line("MEASURE-%d-BEFORE" % k, d_before, a_before, 0)  # noqa: UP031
+    snap_line("MEASURE-%d-AFTER" % k, d_after, a_after, 0)  # noqa: UP031
     results.append(
         {
             "i": k,
@@ -258,9 +258,9 @@ for k in range(3):
             "alloc_after": a_after,
         }
     )
-    json.dump(results[k], open("/tmp/p3c/p3c-measure-%d.json" % k, "w"), indent=1)
+    json.dump(results[k], open("/tmp/p3c/p3c-measure-%d.json" % k, "w"), indent=1)  # noqa: SIM115, UP031
     print(
-        "P3C-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f region=%.4f full_wall=%.4f"
+        "P3C-MEASURE-%d chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f region=%.4f full_wall=%.4f"  # noqa: UP031
         % (k, c * 1000, s * 1000, d1 * 1000, sy * 1000, res * 1000, r * 1000, fw),
         flush=True,
     )
@@ -289,12 +289,11 @@ W_residue = sorted(_res)[1] * 1000
 # in this log is the cross-check for the probe)
 d_final, a_final = snapshot()
 print(
-    "P3C-PIECES med3 chunk=%.4f step=%.4f decode1=%.4f sync=%.4f residue=%.4f"
-    % (W_chunk, W_step, W_decode1, W_sync, W_residue),
+    f"P3C-PIECES med3 chunk={W_chunk:.4f} step={W_step:.4f} decode1={W_decode1:.4f} sync={W_sync:.4f} residue={W_residue:.4f}",
     flush=True,
 )
 print(
-    "P3C-DELTA (the interleaved phase vs the warmup end) inserts %+d evictions %+d hits %+d | malloc_failures=%d active_cache_peak=%d reclaimed=%d"
+    "P3C-DELTA (the interleaved phase vs the warmup end) inserts %+d evictions %+d hits %+d | malloc_failures=%d active_cache_peak=%d reclaimed=%d"  # noqa: UP031
     % (
         d_final["inserts"] - d_warm["inserts"],
         d_final["lru_evictions"] - d_warm["lru_evictions"],

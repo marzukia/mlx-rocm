@@ -7,7 +7,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -21,16 +21,16 @@ N_REPS = 10
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def main():
@@ -38,7 +38,7 @@ def main():
         raise SystemExit("usage: r24_probe.py plain|profile MODEL_SRC OUT_DIR")
     arm, model_src, out_dir = sys.argv[1:]
     if arm not in {"plain", "profile"}:
-        raise SystemExit("unknown arm %s" % arm)
+        raise SystemExit(f"unknown arm {arm}")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for name in (
@@ -51,17 +51,17 @@ def main():
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))
-    prompt_sha = hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
+    prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     B(
         "R24-ENV",
-        "arm=%s prompt_tokens=978 reps=%d model=%s clock=monotonic_ns"
+        "arm=%s prompt_tokens=978 reps=%d model=%s clock=monotonic_ns"  # noqa: UP031
         % (arm, N_REPS, model_src),
     )
     records = []
     for rep in range(N_REPS):
         start_ns = time.monotonic_ns()
-        B("R24-REP-START", "arm=%s rep=%d start_ns=%d" % (arm, rep, start_ns))
+        B("R24-REP-START", "arm=%s rep=%d start_ns=%d" % (arm, rep, start_ns))  # noqa: UP031
         active_before = mx.get_active_memory()
         t0 = time.perf_counter()
         tokens = R.identity_run(model, tok, ids, 1)
@@ -81,7 +81,7 @@ def main():
         records.append(record)
         B(
             "R24-REP-END",
-            "arm=%s rep=%d wall_ms=%.3f start_ns=%d end_ns=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
+            "arm=%s rep=%d wall_ms=%.3f start_ns=%d end_ns=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
             % (
                 arm,
                 rep,
@@ -97,7 +97,7 @@ def main():
     walls = [r["wall_ms"] for r in steady]
     B(
         "R24-STEADY",
-        "arm=%s n=%d median_ms=%.3f spread_ms=%.3f"
+        "arm=%s n=%d median_ms=%.3f spread_ms=%.3f"  # noqa: UP031
         % (arm, len(walls), statistics.median(walls), max(walls) - min(walls)),
     )
     payload = {
@@ -113,15 +113,15 @@ def main():
         },
     }
     (out / (arm + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
-    B("R24-DONE", "arm=%s run_rc=0" % arm)
+    B("R24-DONE", f"arm={arm} run_rc=0")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R24-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         sys.exit(1)

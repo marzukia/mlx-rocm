@@ -52,9 +52,7 @@ def stats(line):
 def decision(line):
     if not line:
         return None
-    match = re.search(
-        r"M=(\d+) N=(\d+) K=(\d+).*?path=(\S+) algo=(\S+)", line
-    )
+    match = re.search(r"M=(\d+) N=(\d+) K=(\d+).*?path=(\S+) algo=(\S+)", line)
     if not match:
         return None
     return {
@@ -72,11 +70,7 @@ def fisher_two_sided(table):
     total = row1 + row2
 
     def probability(x):
-        return (
-            comb(row1, x)
-            * comb(row2, col1 - x)
-            / comb(total, col1)
-        )
+        return comb(row1, x) * comb(row2, col1 - x) / comb(total, col1)
 
     from math import comb
 
@@ -142,7 +136,9 @@ def read_process(path, bank, face, arm, kind, identifier):
         },
         "algorithm_blob_status": algorithm_status,
         "final_allocator_stats": stats(first_alloc["text"] if first_alloc else None),
-        "final_dequantise_cache_stats": stats(first_dcache["text"] if first_dcache else None),
+        "final_dequantise_cache_stats": stats(
+            first_dcache["text"] if first_dcache else None
+        ),
     }
 
 
@@ -184,8 +180,7 @@ def main():
         for row in phi4
     }
     final_dcache = {
-        json.dumps(row["final_dequantise_cache_stats"], sort_keys=True)
-        for row in phi4
+        json.dumps(row["final_dequantise_cache_stats"], sort_keys=True) for row in phi4
     }
     fisher_table = [[0, 5], [1, 4]]
     summary = {
@@ -195,10 +190,16 @@ def main():
         "new_builds": 0,
         "gemma_6cr": {
             "processes": len(gemma),
-            "slow_process_ids": [row["process_id"] for row in gemma if row["mode_classification"] == "slow"],
+            "slow_process_ids": [
+                row["process_id"]
+                for row in gemma
+                if row["mode_classification"] == "slow"
+            ],
             "first_math_call_unique_signatures": len(first_signatures),
             "first_math_call_signature_counts": dict(first_signatures),
-            "first_prefill_decision_count": sum(row["first_call"]["first_prefill_decision"] is not None for row in gemma),
+            "first_prefill_decision_count": sum(
+                row["first_call"]["first_prefill_decision"] is not None for row in gemma
+            ),
             "algorithm_blob_status_counts": dict(algorithm_statuses),
             "slow_mode_visible_at_or_before_first_call": False,
             "predictor": None,
@@ -206,8 +207,17 @@ def main():
         },
         "g5b_phi4": {
             "processes": len(phi4),
-            "slow_process_ids": [row["process_id"] for row in phi4 if row["mode_classification"] == "slow"],
-            "first_process_math_algo_counts": dict(Counter(decision(row["first_call"]["math_library_probe"]["text"])["algo"] for row in phi4)),
+            "slow_process_ids": [
+                row["process_id"]
+                for row in phi4
+                if row["mode_classification"] == "slow"
+            ],
+            "first_process_math_algo_counts": dict(
+                Counter(
+                    decision(row["first_call"]["math_library_probe"]["text"])["algo"]
+                    for row in phi4
+                )
+            ),
             "first_timed_prefill_decisions": phi4_decisions,
             "slow_mode_visible_at_first_timed_prefill_call": True,
             "predictor": "algo blob on the first M=200064 N=978 K=3072 gemm-decide line",
@@ -237,7 +247,9 @@ def main():
         "processes": rows,
         "summary": summary,
     }
-    (BANK / "FIRST-CALL.json").write_text(json.dumps(output, indent=2, sort_keys=True) + "\n")
+    (BANK / "FIRST-CALL.json").write_text(
+        json.dumps(output, indent=2, sort_keys=True) + "\n"
+    )
     digests = {
         "record_base": record_base,
         "source_bank_copies": {
@@ -252,7 +264,9 @@ def main():
             for row in rows
         },
     }
-    (BANK / "SOURCE-DIGESTS.json").write_text(json.dumps(digests, indent=2, sort_keys=True) + "\n")
+    (BANK / "SOURCE-DIGESTS.json").write_text(
+        json.dumps(digests, indent=2, sort_keys=True) + "\n"
+    )
     print(json.dumps(summary, indent=2, sort_keys=True))
 
 

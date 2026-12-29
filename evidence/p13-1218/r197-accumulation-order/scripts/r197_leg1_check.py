@@ -32,10 +32,15 @@ def main():
                 name = row.get("Kernel_Name", "")
                 if "flash_attn_ext_f16<128, 128, 16, 4" in name:
                     grids.add(int(row["Grid_Size_X"]))
-                if "mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>" in name:
+                if (
+                    "mul_mat_q<(ggml_type)8, 128, false, (ggml_prec)30, false, false>"
+                    in name
+                ):
                     projection_names.add(name)
         if EXPECTED_GRID_X[form] not in grids:
-            raise RuntimeError(f"{form}: expected grid {EXPECTED_GRID_X[form]} not in {sorted(grids)}")
+            raise RuntimeError(
+                f"{form}: expected grid {EXPECTED_GRID_X[form]} not in {sorted(grids)}"
+            )
         if not projection_names:
             raise RuntimeError(f"{form}: projection kernel not found")
         ntiles_x = (ROWS[form] + 15) // 16
@@ -52,7 +57,9 @@ def main():
             "blocks_per_tile": grid_x // ntiles_dst,
             "projection_kernel_confirmed": True,
         }
-    (OUT / "leg1-check.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (OUT / "leg1-check.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
     print(json.dumps(result, sort_keys=True))
 
 

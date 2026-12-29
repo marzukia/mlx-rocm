@@ -20,8 +20,8 @@ PATTERNS = [
     (re.compile("thebox" + "vm@"), "<GUEST_USER>@"),
     (re.compile(r"[A-Za-z0-9_.-]+@" + "ag" + r"\.mrzk\.io"), "<EMAIL>"),
     (re.compile(r"[A-Za-z0-9_.-]+\." + "junk" + "yard" + r"\.sh"), "<PERSONAL_DOMAIN>"),
-    (re.compile(r"\b" + OPERATOR + r"\b", re.I), "<OPERATOR>"),
-    (re.compile(r"\b" + AGENT + r"\b", re.I), "<AGENT>"),
+    (re.compile(r"\b" + OPERATOR + r"\b", re.IGNORECASE), "<OPERATOR>"),
+    (re.compile(r"\b" + AGENT + r"\b", re.IGNORECASE), "<AGENT>"),
 ]
 SKIP = {
     "scrub-manifest.json",

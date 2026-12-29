@@ -21,7 +21,7 @@ def read_env(path):
 
 
 def stream_sha(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def pin_record(face, length):

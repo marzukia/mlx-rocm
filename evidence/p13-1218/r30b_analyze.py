@@ -2,6 +2,7 @@
 """Round 30b offline prompt-arm table and conditional grid fit."""
 
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -79,24 +80,26 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 30b terminal",
         "",
-        "Provenance: probe_md5=%s; analyze_md5=%s; fit_lib_md5=%s; wheel_so_md5=%s; prompt_md5=%s; reference_md5=%s. State label=cache-warm; default pin; one process."
-        % tuple(
-            prov.get(k, "missing")
-            for k in (
-                "probe_md5",
-                "analyze_md5",
-                "fit_lib_md5",
-                "wheel_so_md5",
-                "prompt_md5",
-                "reference_md5",
+        "Provenance: probe_md5={}; analyze_md5={}; fit_lib_md5={}; wheel_so_md5={}; prompt_md5={}; reference_md5={}. State label=cache-warm; default pin; one process.".format(
+            *tuple(
+                prov.get(k, "missing")
+                for k in (
+                    "probe_md5",
+                    "analyze_md5",
+                    "fit_lib_md5",
+                    "wheel_so_md5",
+                    "prompt_md5",
+                    "reference_md5",
+                )
             )
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
     ]
     for arm in result.get("arms", []):
         lines.append(
-            "ARM %s N=%d form=%s prompt_sha256=%s n=%d median_ms=%s spread_ms=%s evictions=%s active_before_relative_range=%s state_diverged=%s."
+            "ARM %s N=%d form=%s prompt_sha256=%s n=%d median_ms=%s spread_ms=%s evictions=%s active_before_relative_range=%s state_diverged=%s."  # noqa: UP031
             % (
                 arm["name"],
                 arm["N"],
@@ -110,19 +113,19 @@ def write_outputs(out, result, prov, session):
                 arm["state_diverged"],
             )
         )
-        lines.append("ARM_WALLS %s walls_ms=%s." % (arm["name"], arm["walls_ms"]))
+        lines.append("ARM_WALLS {} walls_ms={}.".format(arm["name"], arm["walls_ms"]))
     if "position_term_P_ms" in result:
         lines.append(
-            "POSITION_TERM P_ms=%s; per_arm=%s; definition=mean(last-round mean wall minus first-round mean wall within each arm)."
-            % (result["position_term_P_ms"], result.get("position_per_arm_ms"))
+            "POSITION_TERM P_ms={}; per_arm={}; definition=mean(last-round mean wall minus first-round mean wall within each arm).".format(
+                result["position_term_P_ms"], result.get("position_per_arm_ms")
+            )
         )
     if result.get("grid"):
-        lines.append("GRID TABLE (ms): %s." % result["grid"])
+        lines.append("GRID TABLE (ms): {}.".format(result["grid"]))
     if result.get("fit"):
         fit = result["fit"]
         lines.append(
-            "FIT_GRID: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; c0_nonnegative=%s; monotonic=%s."
-            % (
+            "FIT_GRID: c0_ms={:.6f}; c1={:.9f}; c2={:.12f}; relative_se={}; control_pass={}; c0_nonnegative={}; monotonic={}.".format(
                 fit["c0_ms"],
                 fit["c1_ms_per_token"],
                 fit["c2_ms_per_token_squared"],
@@ -133,19 +136,23 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "PER_CALL_PER_TOKEN_SPLIT: %s." % result.get("per_call_per_token_split")
+            "PER_CALL_PER_TOKEN_SPLIT: {}.".format(
+                result.get("per_call_per_token_split")
+            )
         )
     else:
         lines.append(
-            "FIT_GRID: status=TABLE_ONLY; reason=%s."
-            % result.get("fit_rejection", "not admissible")
+            "FIT_GRID: status=TABLE_ONLY; reason={}.".format(
+                result.get("fit_rejection", "not admissible")
+            )
         )
     lines.append(
-        "READ: status=%s; reads=%s; action=%s."
-        % (result.get("status"), result.get("reads"), result.get("action"))
+        "READ: status={}; reads={}; action={}.".format(
+            result.get("status"), result.get("reads"), result.get("action")
+        )
     )
     if result.get("error"):
-        lines.append("INSTRUMENT ERROR: %s." % result["error"])
+        lines.append("INSTRUMENT ERROR: {}.".format(result["error"]))
     lines.append(
         "No anchor percentage, PR, merge, or graded-gain claim is made by this terminal."
     )
@@ -186,7 +193,7 @@ def main():
     try:
         data = json.loads(path.read_text())
     except (OSError, ValueError) as exc:
-        result["error"] = "probe JSON error: %s" % exc
+        result["error"] = f"probe JSON error: {exc}"
         write_outputs(out, result, prov, session)
         return
     rounds = data.get("rounds", [])
@@ -218,14 +225,14 @@ def main():
     for name in ARM_NAMES:
         rows = [rec for rec in records if rec.get("arm") == name]
         if len(rows) != 6 or name not in prompt_by_name:
-            result["error"] = "arm %s does not have six measured reps" % name
+            result["error"] = f"arm {name} does not have six measured reps"
             write_outputs(out, result, prov, session)
             return
         if any(
             rec.get("prompt_sha256") != prompt_by_name[name].get("prompt_sha256")
             for rec in rows
         ):
-            result["error"] = "arm %s prompt SHA mismatch" % name
+            result["error"] = f"arm {name} prompt SHA mismatch"
             write_outputs(out, result, prov, session)
             return
         walls = [rec["wall_ms"] for rec in rows]
@@ -239,7 +246,7 @@ def main():
                 rec["wall_ms"] for rec in rows if rec.get("round") == round_index
             ]
             if len(round_walls) != 2:
-                result["error"] = "arm %s round %d is incomplete" % (name, round_index)
+                result["error"] = "arm %s round %d is incomplete" % (name, round_index)  # noqa: UP031
                 write_outputs(out, result, prov, session)
                 return
             round_means.append(statistics.mean(round_walls))
@@ -298,7 +305,7 @@ def main():
         grid = [{"T": t, "median_ms": grid_values[t]} for t in GRID_T]
         result["grid"] = grid
         result["grid_monotonic"] = all(
-            grid_values[a] < grid_values[b] for a, b in zip(GRID_T, GRID_T[1:])
+            grid_values[a] < grid_values[b] for a, b in itertools.pairwise(GRID_T)
         )
         fit_records = []
         for entry in rounds:
@@ -338,7 +345,7 @@ def main():
                     "grid monotonicity, c0>=0, or SE(slope)/slope<=5% failed"
                 )
         except (ValueError, ZeroDivisionError) as exc:
-            fit_rejection = "fit error: %s" % exc
+            fit_rejection = f"fit error: {exc}"
     else:
         result["grid_monotonic"] = False
     result["fit_rejection"] = fit_rejection

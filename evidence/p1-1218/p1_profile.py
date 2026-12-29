@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: B023
 """P1 (cloudy 12-18 09:20Z): the phi4 prefill dequant share + the library-chained
 ceiling, at the battery's own prefill wall (the db23de31 class, the M2 base arm).
 Two profile runs in one process (the model loads once):
@@ -27,16 +28,15 @@ import time
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import mlx.core as mx
-import numpy as np
 import run as R
 from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("P1-RUN1 PROMPT TOKS: %d" % L, flush=True)
+print("P1-RUN1 PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
 
 
 def med3(fn):
@@ -59,14 +59,14 @@ for i in range(8):
 def prefill_wall():
     g = generate_step(out, model, max_tokens=2)
     t0 = time.perf_counter()
-    t2, lp2 = next(g)  # the pure prefill (the first yield)
+    _t2, lp2 = next(g)  # the pure prefill (the first yield)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
 
 T_total = med3(prefill_wall)
 print(
-    "P1-RUN1 PREFILL-WALL total=%.4f ms tok/s=%.2f" % (T_total * 1000, L / T_total),
+    f"P1-RUN1 PREFILL-WALL total={T_total * 1000:.4f} ms tok/s={L / T_total:.2f}",
     flush=True,
 )
 
@@ -76,7 +76,7 @@ H = a.n_heads
 Hk = a.n_kv_heads
 D = a.head_dim
 n_layers = len(model.layers)
-print("P1-ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)
+print("P1-ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)  # noqa: UP031
 
 # the attention kernel at the real prefill shape (q/k/v: L tokens, the SDPA path)
 q = mx.random.normal((1, H, L, D), dtype=mx.bfloat16)
@@ -140,21 +140,12 @@ for name, linear in gemm_list:
 T_gemm = gemm_total * n_layers
 T_rest = T_total - T_attn - T_gemm
 print(
-    "P1-RUN1 PREFILL-WALL total=%.4f ms/step attn=%.4f (%.1f%%) gemm=%.4f (%.1f%%) rest=%.4f (%.1f%%)"
-    % (
-        T_total * 1000,
-        T_attn * 1000,
-        T_attn / T_total * 100,
-        T_gemm * 1000,
-        T_gemm / T_total * 100,
-        T_rest * 1000,
-        T_rest / T_total * 100,
-    ),
+    f"P1-RUN1 PREFILL-WALL total={T_total * 1000:.4f} ms/step attn={T_attn * 1000:.4f} ({T_attn / T_total * 100:.1f}%) gemm={T_gemm * 1000:.4f} ({T_gemm / T_total * 100:.1f}%) rest={T_rest * 1000:.4f} ({T_rest / T_total * 100:.1f}%)",
     flush=True,
 )
 for name, t1 in detail.items():
     print(
-        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"
+        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"  # noqa: UP031
         % (
             name,
             t1 * 1000,
@@ -167,7 +158,7 @@ for name, t1 in detail.items():
 print("P1-RUN1-DONE", flush=True)
 
 # ---------------------------------------------------------------- RUN 2
-print("P1-RUN2 component probe (the real model shapes, M=%d)" % L, flush=True)
+print("P1-RUN2 component probe (the real model shapes, M=%d)" % L, flush=True)  # noqa: UP031
 GS = 64  # phi4 q8 group size (the probed class)
 for name, linear in gemm_list:
     w = linear.weight
@@ -182,10 +173,15 @@ for name, linear in gemm_list:
     D = mx.dequantize(w, scales, biases, group_size=GS, bits=bits, dtype=mx.bfloat16)
     mx.eval(D)
 
-    def tmat():
+    def tmat(w=w, scales=scales, biases=biases, bits=bits):
         t0 = time.perf_counter()
         D2 = mx.dequantize(
-            w, scales, biases, group_size=GS, bits=bits, dtype=mx.bfloat16
+            w,
+            scales,
+            biases,
+            group_size=GS,
+            bits=bits,
+            dtype=mx.bfloat16,
         )
         mx.eval(D2)
         return time.perf_counter() - t0
@@ -250,7 +246,7 @@ for name, linear in gemm_list:
     T_deq_block = med3(tdeqblock)
     nblocks = K // 1024
     print(
-        "P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d"
+        "P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d"  # noqa: UP031
         % (
             name,
             N,
@@ -279,8 +275,7 @@ for name, T_mat, T_gemm_full, T_chain, T_deq_block, nblocks, nl in globals()["P1
     deq_block = T_mat / nblocks  # the linear-work value (the conservative bound)
     if T_deq_block > deq_block:
         print(
-            "P1-CAVEAT %s: the measured block dequant %.4f ms exceeds the linear-work value %.4f ms (the strided-slice copy overhead; the ceiling uses the linear-work value)"
-            % (name, T_deq_block * 1000, deq_block * 1000),
+            f"P1-CAVEAT {name}: the measured block dequant {T_deq_block * 1000:.4f} ms exceeds the linear-work value {deq_block * 1000:.4f} ms (the strided-slice copy overhead; the ceiling uses the linear-work value)",
             flush=True,
         )
     current = T_mat + T_gemm_full
@@ -288,8 +283,7 @@ for name, T_mat, T_gemm_full, T_chain, T_deq_block, nblocks, nl in globals()["P1
     savings = (current - chaining) * nl
     wall_new -= savings
 print(
-    "P1-CEILING W=%.4f ms wall_new=%.4f ms ceiling=%.4f x required=1.37 (80%% of the reference)"
-    % (W * 1000, wall_new * 1000, W / wall_new),
+    f"P1-CEILING W={W * 1000:.4f} ms wall_new={wall_new * 1000:.4f} ms ceiling={W / wall_new:.4f} x required=1.37 (80% of the reference)",
     flush=True,
 )
 print("P1-DONE", flush=True)

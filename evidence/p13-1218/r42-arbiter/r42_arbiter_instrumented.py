@@ -1,5 +1,4 @@
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -85,11 +84,12 @@ def run_arm_and_count(*args, **kwargs):
     )
     with (output_dir / "session.log").open("a") as handle:
         handle.write(
-            "PYTHON_CALL_SUMMARY %s\n"
-            % json.dumps(result["python_call_summary"], sort_keys=True)
+            "PYTHON_CALL_SUMMARY {}\n".format(
+                json.dumps(result["python_call_summary"], sort_keys=True)
+            )
         )
     print(
-        "PYTHON_CALL_SUMMARY arm=%d %s"
+        "PYTHON_CALL_SUMMARY arm=%d %s"  # noqa: UP031
         % (result["arm"], json.dumps(result["python_call_summary"], sort_keys=True)),
         flush=True,
     )

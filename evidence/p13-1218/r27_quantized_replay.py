@@ -7,7 +7,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -30,9 +30,9 @@ CURRENT_ARM = "unknown"
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -66,7 +66,7 @@ def memory():
 
 
 def output_path(out, class_index, arm):
-    return out / ("class_%s_%s.json" % (class_index, arm))
+    return out / (f"class_{class_index}_{arm}.json")
 
 
 def main():
@@ -77,7 +77,7 @@ def main():
         )
     shape_path, position_text, arm, out_dir = sys.argv[1:]
     if arm not in {"dense_ref", "quantized_q4", "quantized_q4_default"}:
-        raise RuntimeError("unsupported arm %s" % arm)
+        raise RuntimeError(f"unsupported arm {arm}")
     position = int(position_text)
     shape = json.loads(Path(shape_path).read_text())
     canonical = json.dumps(
@@ -106,7 +106,7 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model_src = os.environ.get("R27_MODEL_SRC", "")
     if not model_src:
         raise RuntimeError("R27_MODEL_SRC is required")
@@ -119,12 +119,13 @@ def main():
         scales = params[prefix + ".scales"]
         biases = params[prefix + ".biases"]
     except KeyError as exc:
-        raise RuntimeError("missing loaded weight tensor %s" % exc)
+        raise RuntimeError(f"missing loaded weight tensor {exc}")
     dense = mx.dequantize(packed, scales, biases, group_size=64, bits=8)
     if tuple(dense.shape) != (row["M"], row["K"]):
         raise RuntimeError(
-            "weight shape mismatch: got=%s expected=%s"
-            % (tuple(dense.shape), (row["M"], row["K"]))
+            "weight shape mismatch: got={} expected={}".format(
+                tuple(dense.shape), (row["M"], row["K"])
+            )
         )
     x = mx.zeros(row["replay_A_shape"], dtype=mx.bfloat16)
     refs = [x, dense, packed, scales] + ([biases] if biases is not None else [])
@@ -157,7 +158,7 @@ def main():
     memory_after_alloc = memory()
     B(
         "R27-ENV",
-        "class_index=%d position=%d arm=%s M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s model=%s resolved_model=%s weight_name=%s source_bits=8 target_bits=%s weight_file_bytes=%d allocation_bytes=%d active_after_load_bytes=%d pin_env=%s"
+        "class_index=%d position=%d arm=%s M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s model=%s resolved_model=%s weight_name=%s source_bits=8 target_bits=%s weight_file_bytes=%d allocation_bytes=%d active_after_load_bytes=%d pin_env=%s"  # noqa: UP031
         % (
             class_index,
             position,
@@ -181,7 +182,7 @@ def main():
     )
     B(
         "R27-MEMORY",
-        "class_index=%d arm=%s active_after_alloc_bytes=%d peak_after_alloc_bytes=%d cache_after_alloc_bytes=%d"
+        "class_index=%d arm=%s active_after_alloc_bytes=%d peak_after_alloc_bytes=%d cache_after_alloc_bytes=%d"  # noqa: UP031
         % (
             class_index,
             arm,
@@ -228,7 +229,7 @@ def main():
         records.append(record)
         B(
             "R27-REP-END",
-            "class_index=%d arm=%s rep=%d wall_ms=%.6f matmul_launches=%d live_with_outputs_bytes=%d live_after_free_bytes=%d peak_after_free_bytes=%d cache_after_free_bytes=%d"
+            "class_index=%d arm=%s rep=%d wall_ms=%.6f matmul_launches=%d live_with_outputs_bytes=%d live_after_free_bytes=%d peak_after_free_bytes=%d cache_after_free_bytes=%d"  # noqa: UP031
             % (
                 class_index,
                 arm,
@@ -278,7 +279,7 @@ def main():
     output_path(out, class_index, arm).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R27-DONE",
-        "class_index=%d arm=%s run_rc=%d valid=%s median_ms=%s spread_ms=%s allocation_bytes=%d"
+        "class_index=%d arm=%s run_rc=%d valid=%s median_ms=%s spread_ms=%s allocation_bytes=%d"  # noqa: UP031
         % (
             class_index,
             arm,
@@ -297,11 +298,10 @@ if __name__ == "__main__":
     out_dir = sys.argv[4] if len(sys.argv) > 4 else "."
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R27-ERROR",
-            "class=%s arm=%s %s: %s"
-            % (
+            "class={} arm={} {}: {}".format(
                 CURRENT_CLASS,
                 arm,
                 type(exc).__name__,

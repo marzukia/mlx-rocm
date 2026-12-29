@@ -28,7 +28,7 @@ def main():
             used = int(Path(used_path).read_text())
         free = total - used
         print(
-            "L23S-VRAM-SAMPLE phase=%s sample=%d total=%d used=%d free=%d"
+            "L23S-VRAM-SAMPLE phase=%s sample=%d total=%d used=%d free=%d"  # noqa: UP031
             % (phase, sample, total, used, free),
             flush=True,
         )
@@ -39,7 +39,7 @@ def main():
         if sample < max_samples:
             time.sleep(interval)
     print(
-        "L23S-VRAM phase=%s pre_stop_free=%s samples=%d total=%d used=%d free=%d settled=%d"
+        "L23S-VRAM phase=%s pre_stop_free=%s samples=%d total=%d used=%d free=%d settled=%d"  # noqa: UP031
         % (phase, pre_stop_free, sample, total, used, free, int(settled)),
         flush=True,
     )

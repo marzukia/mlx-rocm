@@ -37,7 +37,7 @@ def shape_control(root):
         }
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if passed else 1
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {
@@ -83,7 +83,7 @@ def full(root):
     for face in FACES:
         try:
             arm = g4.analyze_arm(root, face, "candidate")
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             result["errors"].append(f"{face}: {type(exc).__name__}: {exc}")
             complete = False
             fits_80_green = False
@@ -167,7 +167,7 @@ def main():
     root = Path(sys.argv[2])
     try:
         return shape_control(root) if sys.argv[1] == "shape" else full(root)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(
             json.dumps(
                 {

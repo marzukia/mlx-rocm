@@ -59,10 +59,8 @@ def duration_ms(row):
 
 
 def read_trace(path):
-    rows = []
     with path.open(errors="replace", newline="") as handle:
-        for row in csv.DictReader(handle):
-            rows.append(row)
+        rows = list(csv.DictReader(handle))
     return rows
 
 
@@ -77,7 +75,7 @@ def session_time(session):
         }
 
     def parse(value):
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return datetime.fromisoformat(value)
 
     try:
         seconds = (parse(done.group(1)) - parse(start.group(1))).total_seconds()

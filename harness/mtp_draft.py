@@ -17,8 +17,9 @@ import time
 from pathlib import Path
 
 import mlx.core as mx
-import mlx.nn as nn
 from mlx_lm.models.cache import ConcatenateKVCache
+
+from mlx import nn
 
 
 def load_mtp_weights(model_dir):

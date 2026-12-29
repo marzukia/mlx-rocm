@@ -69,7 +69,7 @@ def main():
     prompt_path = out / "prompt_420.txt"
     prompt_path.write_text(prompt)
     print(
-        "R35B-PREPARE N=%d prompt_n=%d prefix_chars=%d prompt_sha256=%s"
+        "R35B-PREPARE N=%d prompt_n=%d prefix_chars=%d prompt_sha256=%s"  # noqa: UP031
         % (N, len(ids), len(prompt), hashlib.sha256(prompt.encode()).hexdigest()),
         flush=True,
     )
@@ -100,6 +100,7 @@ def main():
                 stdout=stream,
                 stderr=subprocess.STDOUT,
                 timeout=60,
+                check=False,
             )
             rc = proc.returncode
         except subprocess.TimeoutExpired:

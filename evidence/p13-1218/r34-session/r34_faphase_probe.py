@@ -49,28 +49,41 @@ def main():
     if len(ids) != 978:
         raise RuntimeError(f"prompt length mismatch: {len(ids)}")
     prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
-    repo_head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+    repo_head = subprocess.check_output(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
+    ).strip()
     kernel_source_md5 = md5_file(REPO / "mlx/backend/rocm/flash_attention_wmma.hip")
-    print("R34-ENV " + json.dumps({
-        "arm": "fa_profile_phase_mix",
-        "wheel_md5": actual_md5,
-        "kernel_source_md5": kernel_source_md5,
-        "repo_head": repo_head,
-        "resolved_model": str(model_dir),
-        "prompt_tokens": len(ids),
-        "prompt_sha256": prompt_sha,
-        "fa_profile": os.environ["FA_PROFILE"],
-        "r28_phase": "absent",
-        "tmpdir": os.environ.get("TMPDIR"),
-        "warmup_reps": 2,
-        "measured_reps": 3,
-        "probe_call_launches": 1,
-        "in_model_graded_pass_launches": 31,
-        "causal_mask": "absent",
-        "shape": "NON_CAUSAL_SHAPE",
-    }, sort_keys=True), flush=True)
+    print(
+        "R34-ENV "
+        + json.dumps(
+            {
+                "arm": "fa_profile_phase_mix",
+                "wheel_md5": actual_md5,
+                "kernel_source_md5": kernel_source_md5,
+                "repo_head": repo_head,
+                "resolved_model": str(model_dir),
+                "prompt_tokens": len(ids),
+                "prompt_sha256": prompt_sha,
+                "fa_profile": os.environ["FA_PROFILE"],
+                "r28_phase": "absent",
+                "tmpdir": os.environ.get("TMPDIR"),
+                "warmup_reps": 2,
+                "measured_reps": 3,
+                "probe_call_launches": 1,
+                "in_model_graded_pass_launches": 31,
+                "causal_mask": "absent",
+                "shape": "NON_CAUSAL_SHAPE",
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
     attention = model.layers[0].self_attn
-    heads, kv_heads, head_dim = attention.n_heads, attention.n_kv_heads, attention.head_dim
+    heads, kv_heads, head_dim = (
+        attention.n_heads,
+        attention.n_kv_heads,
+        attention.head_dim,
+    )
     print(f"R34-ATTN-DIMS H={heads} Hk={kv_heads} D={head_dim}", flush=True)
     q = mx.random.normal((1, heads, len(ids), head_dim), dtype=mx.bfloat16)
     k = mx.random.normal((1, kv_heads, len(ids), head_dim), dtype=mx.bfloat16)
@@ -79,7 +92,9 @@ def main():
 
     def attn_wall():
         started = time.perf_counter()
-        result = mx.fast.scaled_dot_product_attention(q, k, v, scale=1.0 / (head_dim ** 0.5))
+        result = mx.fast.scaled_dot_product_attention(
+            q, k, v, scale=1.0 / (head_dim**0.5)
+        )
         mx.eval(result)
         return (time.perf_counter() - started) * 1000
 
@@ -92,8 +107,13 @@ def main():
         wall = attn_wall()
         end_ns = time.perf_counter_ns()
         walls.append(wall)
-        records.append({"rep": rep, "start_ns": start_ns, "end_ns": end_ns, "wall_ms": wall})
-        print(f"R34-REP rep={rep} wall_ms={wall:.9f} start_ns={start_ns} end_ns={end_ns}", flush=True)
+        records.append(
+            {"rep": rep, "start_ns": start_ns, "end_ns": end_ns, "wall_ms": wall}
+        )
+        print(
+            f"R34-REP rep={rep} wall_ms={wall:.9f} start_ns={start_ns} end_ns={end_ns}",
+            flush=True,
+        )
     ordered = sorted(walls)
     payload = {
         "status": "R34_PHASE_MIX_PROBE_DONE",
@@ -114,7 +134,9 @@ def main():
         "median_ms": ordered[1],
         "sampling": "aggregate across workgroups; cycles are not wall; block-0-only print",
     }
-    (out / "result.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (out / "result.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     print(f"R34-ATTN-WALL median={ordered[1]:.4f} ms", flush=True)
     print("R34-PROBE-DONE", flush=True)
     return 0
@@ -123,9 +145,14 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "result.json").write_text(json.dumps({"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2) + "\n")
+        (out_dir / "result.json").write_text(
+            json.dumps(
+                {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2
+            )
+            + "\n"
+        )
         print(f"R34-PROBE-ERROR {type(exc).__name__}: {exc}", flush=True)
         sys.exit(1)

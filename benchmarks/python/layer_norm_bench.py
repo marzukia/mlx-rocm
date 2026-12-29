@@ -3,12 +3,10 @@
 from functools import partial
 
 import mlx.core as mx
-import mlx.nn as nn
 from time_utils import time_fn
 
 
 def layer_norm(x, w, b, eps):
-    ot = x.dtype
     x = x.astype(mx.float32)
     mu = mx.mean(x, -1, keepdims=True)
     v = mx.var(x, -1, keepdims=True)

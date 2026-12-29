@@ -2,6 +2,7 @@
 """Round 25 offline layer-scaling fit, uncertainty control, and terminal."""
 
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -108,24 +109,24 @@ def write_outputs(out, result, prov, session):
     lines = [
         "# ROUND 25 terminal",
         "",
-        "Provenance: tool_md5=%s; analyze_md5=%s; flagfile_md5=%s; wheel_so_md5=%s; prompt_md5=%s. Configuration overrides=none."
-        % (
+        "Provenance: tool_md5={}; analyze_md5={}; flagfile_md5={}; wheel_so_md5={}; prompt_md5={}. Configuration overrides=none.".format(
             prov.get("tool_md5", "missing"),
             prov.get("analyze_md5", "missing"),
             prov.get("flagfile_md5", "missing"),
             prov.get("wheel_so_md5", "missing"),
             prov.get("prompt_md5", "missing"),
         ),
-        "Machine time: start=%s; done=%s; seconds=%s."
-        % (timing["start"], timing["done"], timing["seconds"]),
+        "Machine time: start={}; done={}; seconds={}.".format(
+            timing["start"], timing["done"], timing["seconds"]
+        ),
     ]
     for L in (32, 16, 8, 1):
         arm = result.get("arms", {}).get(str(L))
         if not arm:
-            lines.append("ARM L=%d status=MISSING." % L)
+            lines.append("ARM L=%d status=MISSING." % L)  # noqa: UP031
             continue
         lines.append(
-            "ARM L=%d median_ms=%.3f steady_median_ms=%.3f spread_ms=%.3f readback_layers=%d loaded_config_layers=%d parameter_count=%d evictions=%s stream_stable=%s gate_match=%s valid=%s."
+            "ARM L=%d median_ms=%.3f steady_median_ms=%.3f spread_ms=%.3f readback_layers=%d loaded_config_layers=%d parameter_count=%d evictions=%s stream_stable=%s gate_match=%s valid=%s."  # noqa: UP031
             % (
                 L,
                 arm["median_ms"],
@@ -140,17 +141,17 @@ def write_outputs(out, result, prov, session):
                 arm["valid"],
             )
         )
-        lines.append("ARM_REPS L=%d walls_ms=%s." % (L, arm["walls_ms"]))
+        lines.append("ARM_REPS L=%d walls_ms=%s." % (L, arm["walls_ms"]))  # noqa: UP031
     if "l32_reproduction" in result:
         lines.append(
-            "L32_REPRODUCTION: accepted_ms=%.3f floor_ms=%.2f reproduction=%s."
-            % (ACCEPTED_MS, FLOOR_MS, result["l32_reproduction"])
+            "L32_REPRODUCTION: accepted_ms={:.3f} floor_ms={:.2f} reproduction={}.".format(
+                ACCEPTED_MS, FLOOR_MS, result["l32_reproduction"]
+            )
         )
     fit = result.get("fit")
     if fit:
         lines.append(
-            "FIT: status=%s; a_ms=%.6f; b_ms_per_layer=%.6f; slope_se=%.6f; relative_se=%.6f; monotonic=%s; read=%s; depth_32_work_ms=%.6f; eighty_line_gap_ms=%.1f; uncertainty_method=%s."
-            % (
+            "FIT: status={}; a_ms={:.6f}; b_ms_per_layer={:.6f}; slope_se={:.6f}; relative_se={:.6f}; monotonic={}; read={}; depth_32_work_ms={:.6f}; eighty_line_gap_ms={:.1f}; uncertainty_method={}.".format(
                 result.get("status", "UNKNOWN"),
                 fit["intercept_ms"],
                 fit["slope_ms_per_layer"],
@@ -165,14 +166,14 @@ def write_outputs(out, result, prov, session):
         )
     else:
         lines.append(
-            "FIT: status=%s; no fit published. error=%s."
-            % (result.get("status", "UNKNOWN"), result.get("error", "none"))
+            "FIT: status={}; no fit published. error={}.".format(
+                result.get("status", "UNKNOWN"), result.get("error", "none")
+            )
         )
     crosscheck = result.get("crosscheck")
     if crosscheck:
         lines.append(
-            "ALL_FIVE_CROSSCHECK: status=%s; a_ms=%.6f; b_ms_per_layer=%.6f; slope_se=%.6f; relative_se=%.6f; accepted=%s; reason=%s; uncertainty_method=%s."
-            % (
+            "ALL_FIVE_CROSSCHECK: status={}; a_ms={:.6f}; b_ms_per_layer={:.6f}; slope_se={:.6f}; relative_se={:.6f}; accepted={}; reason={}; uncertainty_method={}.".format(
                 crosscheck.get("status", "UNKNOWN"),
                 crosscheck["intercept_ms"],
                 crosscheck["slope_ms_per_layer"],
@@ -198,9 +199,9 @@ def main():
     prov = provenance()
     result = {"status": "INSTRUMENT_FINDING", "arms": {}}
     for L in (32, 16, 8, 1):
-        path = out / ("L%d.json" % L)
+        path = out / ("L%d.json" % L)  # noqa: UP031
         if not path.exists():
-            result["error"] = "missing L%d result" % L
+            result["error"] = "missing L%d result" % L  # noqa: UP031
             write_outputs(out, result, prov, session)
             return
         data = json.loads(path.read_text())
@@ -252,8 +253,8 @@ def main():
     steady_y = [arm["steady_median_ms"] for arm in ordered]
     all_fit = fit_ols(xs, all_y)
     steady_fit = fit_ols(xs, steady_y)
-    all_fit["monotonic"] = all(a < b for a, b in zip(all_y, all_y[1:]))
-    steady_fit["monotonic"] = all(a < b for a, b in zip(steady_y, steady_y[1:]))
+    all_fit["monotonic"] = all(a < b for a, b in itertools.pairwise(all_y))
+    steady_fit["monotonic"] = all(a < b for a, b in itertools.pairwise(steady_y))
     if not steady_fit["monotonic"] or steady_fit["slope_ms_per_layer"] <= 0:
         result["error"] = "non-monotonic steady wall or non-positive slope"
         write_outputs(out, result, prov, session)

@@ -94,11 +94,15 @@ def main():
     for pid, release, group in SPECS:
         data = load_json(out / f"{pid}.json")
         reps = data.get("reps") or []
-        match = re.search(r"R283-PROCESS-DONE pid=" + re.escape(pid) + r" .*? rc=(\d+)", session)
+        match = re.search(
+            r"R283-PROCESS-DONE pid=" + re.escape(pid) + r" .*? rc=(\d+)", session
+        )
         rc = int(match.group(1)) if match else -1
         steady = [row for row in reps if not row.get("cold") and "error" not in row]
         walls = [row.get("wall_ms") for row in steady]
-        counters_present = bool(reps) and all(REQUIRED_FIELDS <= set(row) for row in reps)
+        counters_present = bool(reps) and all(
+            REQUIRED_FIELDS <= set(row) for row in reps
+        )
         row = {
             "pid": pid,
             "release": release,
@@ -131,7 +135,11 @@ def main():
                 snapshots.append(json.loads(line.split(" ", 1)[1]))
             except ValueError:
                 pass
-    holder_status = "CLEAR" if snapshots and all(not (item.get("holders") or []) for item in snapshots) else "CONTAMINATED_FOR_CLASS_PRICING"
+    holder_status = (
+        "CLEAR"
+        if snapshots and all(not (item.get("holders") or []) for item in snapshots)
+        else "CONTAMINATED_FOR_CLASS_PRICING"
+    )
     identity = all(
         row["valid"]
         and row["counters_present"]
@@ -142,26 +150,42 @@ def main():
         and row["gen8_sha"] == EXPECTED_GEN8
         for row in rows.values()
     )
-    on_patterns = [row["cache_pattern"] for row in rows.values() if row["group"] == "on"]
-    off_patterns = [row["cache_pattern"] for row in rows.values() if row["group"] == "off"]
+    on_patterns = [
+        row["cache_pattern"] for row in rows.values() if row["group"] == "on"
+    ]
+    off_patterns = [
+        row["cache_pattern"] for row in rows.values() if row["group"] == "off"
+    ]
     counters_missing = sum(not row["counters_present"] for row in rows.values())
     if counters_missing:
         mechanism_read = "COUNTERS_MISSING"
-    elif all(pattern["collapses"] and pattern["regrows"] for pattern in on_patterns) and all(pattern["flat"] for pattern in off_patterns):
+    elif all(
+        pattern["collapses"] and pattern["regrows"] for pattern in on_patterns
+    ) and all(pattern["flat"] for pattern in off_patterns):
         mechanism_read = "MECHANISM_NAMED_WITH_MEASUREMENT"
     elif all(pattern["flat"] for pattern in on_patterns + off_patterns):
         mechanism_read = "CHURN_STORY_NOT_PUBLISHED"
     else:
         mechanism_read = "MECHANISM_UNRESOLVED"
     deaths = [
-        {"pid": pid, "rep": rep.get("rep"), "error": rep.get("error"), "requested_allocation_bytes": rep.get("requested_allocation_bytes")}
+        {
+            "pid": pid,
+            "rep": rep.get("rep"),
+            "error": rep.get("error"),
+            "requested_allocation_bytes": rep.get("requested_allocation_bytes"),
+        }
         for pid, row in rows.items()
         for rep in row["reps"]
         if rep.get("error")
     ]
     elapsed_match = re.search(r"R283-DONE .*active_card_elapsed_s=(\d+)", session)
     elapsed = int(elapsed_match.group(1)) if elapsed_match else None
-    complete = run_rc == 0 and all(row["valid"] and row["counters_present"] for row in rows.values()) and identity and holder_status == "CLEAR"
+    complete = (
+        run_rc == 0
+        and all(row["valid"] and row["counters_present"] for row in rows.values())
+        and identity
+        and holder_status == "CLEAR"
+    )
     status = "COMPLETE" if complete else "INSTRUMENT_FINDING"
     start_match = re.search(r"R283-START .*?record_head=([0-9a-f]+)", session)
     live_match = re.search(r"R283-START .*?live_head=([0-9a-f]+|unknown)", session)
@@ -180,7 +204,9 @@ def main():
         "raw_file_md5": raw_md5,
         "anchor_math": "not_computed",
     }
-    (out / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
+    (out / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
     lines = [
         "# R283 allocator-cache board terminal",
         "",
@@ -193,9 +219,13 @@ def main():
             f"PROCESS pid={pid}; release={row['release']}; median_ms={row['median_ms']}; spread_ms={row['spread_ms']}; counters_present={row['counters_present']}; rc={row['rc']}; cache_after_bytes={json.dumps(pattern['cache_after_bytes'])}; collapses={pattern['collapses']}; regrows={pattern['regrows']}; flat={pattern['flat']}."
         )
     for death in deaths:
-        lines.append(f"DEATH pid={death['pid']}; rep={death['rep']}; requested_allocation_bytes={death['requested_allocation_bytes']}; error={death['error']}.")
+        lines.append(
+            f"DEATH pid={death['pid']}; rep={death['rep']}; requested_allocation_bytes={death['requested_allocation_bytes']}; error={death['error']}."
+        )
     lines.append("HOLDER_SNAPSHOTS " + json.dumps(snapshots, sort_keys=True))
-    lines.append(f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed.")
+    lines.append(
+        f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed."
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     provenance = {
         "record_head": start_match.group(1) if start_match else "unknown",
@@ -208,12 +238,37 @@ def main():
         "active_card_elapsed_s": elapsed,
         "raw_file_md5": raw_md5,
     }
-    (out / "provenance.json").write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n")
-    files = sorted(path for path in out.rglob("*") if path.is_file() and path.name not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"})
-    (out / "MD5SUMS").write_text("".join(f"{md5(path)}  {path.relative_to(out)}\n" for path in files))
+    (out / "provenance.json").write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n"
+    )
+    files = sorted(
+        path
+        for path in out.rglob("*")
+        if path.is_file()
+        and path.name
+        not in {"MANIFEST.md", "MD5SUMS", "FILE-COUNT.txt", "finalize.log"}
+    )
+    (out / "MD5SUMS").write_text(
+        "".join(f"{md5(path)}  {path.relative_to(out)}\n" for path in files)
+    )
     (out / "FILE-COUNT.txt").write_text(f"{len(files)}\n")
-    (out / "MANIFEST.md").write_text("# R283 allocator-cache board bank\n\nRaw attempts are preserved outside this tree. This bank contains scrubbed summaries and raw-file MD5 evidence.\n\n" + "\n".join(f"- {path.relative_to(out)}" for path in files) + "\n")
-    print(json.dumps({"status": status, "mechanism_read": mechanism_read, "death_count": len(deaths), "active_card_elapsed_s": elapsed, "counters_missing": counters_missing}, sort_keys=True))
+    (out / "MANIFEST.md").write_text(
+        "# R283 allocator-cache board bank\n\nRaw attempts are preserved outside this tree. This bank contains scrubbed summaries and raw-file MD5 evidence.\n\n"
+        + "\n".join(f"- {path.relative_to(out)}" for path in files)
+        + "\n"
+    )
+    print(
+        json.dumps(
+            {
+                "status": status,
+                "mechanism_read": mechanism_read,
+                "death_count": len(deaths),
+                "active_card_elapsed_s": elapsed,
+                "counters_missing": counters_missing,
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if status == "COMPLETE" else 2
 
 

@@ -18,16 +18,15 @@ import time
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
 import mlx.core as mx
-import numpy as np
 import run as R
 from mlx_lm.generate import generate_step
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("PROMPT TOKS: %d" % L, flush=True)
+print("PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
 
 
 def med3(fn):
@@ -51,7 +50,7 @@ def decode_step():
     g = generate_step(out, model, max_tokens=2)
     next(g)  # the prefill + decode 1, outside the timed region
     t0 = time.perf_counter()
-    t2, lp2 = next(g)  # the pure decode step (the 980-context step)
+    _t2, lp2 = next(g)  # the pure decode step (the 980-context step)
     mx.eval(lp2)
     return time.perf_counter() - t0
 
@@ -64,7 +63,7 @@ H = a.n_heads
 Hk = a.n_kv_heads
 D = a.head_dim
 n_layers = len(model.layers)
-print("ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)
+print("ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)  # noqa: UP031
 
 # the attention kernel at the real decode shape (q: 1 token, k/v: the full
 # context, the GQA decode path)
@@ -127,22 +126,12 @@ for name, linear in gemm_list:
 T_gemm = gemm_total * n_layers
 T_rest = T_total - T_attn - T_gemm
 print(
-    "DECODE-WALL total=%.4f ms/step attn=%.4f (%.1f%%) gemm=%.4f (%.1f%%) rest=%.4f (%.1f%%) tok/s=%.2f"
-    % (
-        T_total * 1000,
-        T_attn * 1000,
-        T_attn / T_total * 100,
-        T_gemm * 1000,
-        T_gemm / T_total * 100,
-        T_rest * 1000,
-        T_rest / T_total * 100,
-        1.0 / T_total,
-    ),
+    f"DECODE-WALL total={T_total * 1000:.4f} ms/step attn={T_attn * 1000:.4f} ({T_attn / T_total * 100:.1f}%) gemm={T_gemm * 1000:.4f} ({T_gemm / T_total * 100:.1f}%) rest={T_rest * 1000:.4f} ({T_rest / T_total * 100:.1f}%) tok/s={1.0 / T_total:.2f}",
     flush=True,
 )
 for name, t1 in detail.items():
     print(
-        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"
+        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"  # noqa: UP031
         % (
             name,
             t1 * 1000,
@@ -153,7 +142,7 @@ for name, t1 in detail.items():
         flush=True,
     )
 print(
-    "ATTN per-layer=%.5f ms x%d = %.4f ms" % (T_attn1 * 1000, n_layers, T_attn * 1000),
+    "ATTN per-layer=%.5f ms x%d = %.4f ms" % (T_attn1 * 1000, n_layers, T_attn * 1000),  # noqa: UP031
     flush=True,
 )
 print("DECODE-PHASE-TABLE-DONE", flush=True)

@@ -8,7 +8,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -31,9 +31,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -48,7 +48,7 @@ def md5_file(path):
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -66,7 +66,7 @@ def snapshot():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def vram_stats():
@@ -84,7 +84,7 @@ def main():
         raise SystemExit("usage: r25_probe.py L MODEL_SRC OUT_DIR")
     requested_l = int(sys.argv[1])
     if requested_l not in {32, 16, 8, 1}:
-        raise SystemExit("unsupported L %d" % requested_l)
+        raise SystemExit("unsupported L %d" % requested_l)  # noqa: UP031
     model_src, out_dir = sys.argv[2:]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,7 @@ def main():
     free_before = vram_stats()
     B(
         "R25-FREE",
-        "phase=before_load total=%d used=%d free=%d"
+        "phase=before_load total=%d used=%d free=%d"  # noqa: UP031
         % (
             free_before["total_bytes"],
             free_before["used_bytes"],
@@ -106,7 +106,7 @@ def main():
     )
     model, tok, _md = R.load_engine(model_src)
     if len(model.model.layers) < requested_l:
-        raise RuntimeError("loaded model has fewer than %d layers" % requested_l)
+        raise RuntimeError("loaded model has fewer than %d layers" % requested_l)  # noqa: UP031
     model.model.layers = model.model.layers[:requested_l]
     model.model.num_hidden_layers = requested_l
     object.__setattr__(model.args, "num_hidden_layers", requested_l)
@@ -115,17 +115,17 @@ def main():
     params = parameter_count(model)
     if readback_layers != requested_l or loaded_config_layers != requested_l:
         raise RuntimeError(
-            "loaded layer readback mismatch: requested=%d list=%d config=%d"
+            "loaded layer readback mismatch: requested=%d list=%d config=%d"  # noqa: UP031
             % (requested_l, readback_layers, loaded_config_layers)
         )
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))
-    prompt_sha = hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
+    prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     B(
         "R25-ENV",
-        "L=%d readback_layers=%d loaded_config_layers=%d parameter_count=%d prompt_tokens=978 reps=%d model=%s"
+        "L=%d readback_layers=%d loaded_config_layers=%d parameter_count=%d prompt_tokens=978 reps=%d model=%s"  # noqa: UP031
         % (
             requested_l,
             readback_layers,
@@ -161,7 +161,7 @@ def main():
         records.append(record)
         B(
             "R25-REP",
-            "L=%d rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
+            "L=%d rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
             % (
                 requested_l,
                 rep,
@@ -190,13 +190,12 @@ def main():
         gate_match = gate_tokens == expected
         B(
             "R25-OUTPUT-GATE",
-            "L=32 generated_ids=%s pin_ids=%s match=%s"
-            % (gate_tokens, expected, gate_match),
+            f"L=32 generated_ids={gate_tokens} pin_ids={expected} match={gate_match}",
         )
     free_after = vram_stats()
     B(
         "R25-FREE",
-        "phase=after_reps total=%d used=%d free=%d"
+        "phase=after_reps total=%d used=%d free=%d"  # noqa: UP031
         % (
             free_after["total_bytes"],
             free_after["used_bytes"],
@@ -241,11 +240,11 @@ def main():
             "effective_cap": records[-1]["effective_cap"],
         },
     }
-    (out / ("L%d.json" % requested_l)).write_text(json.dumps(payload, indent=2) + "\n")
+    (out / ("L%d.json" % requested_l)).write_text(json.dumps(payload, indent=2) + "\n")  # noqa: UP031
     run_rc = 0 if structure_valid else 2
     B(
         "R25-DONE",
-        "L=%d run_rc=%d structure_valid=%s median_ms=%.3f spread_ms=%.3f"
+        "L=%d run_rc=%d structure_valid=%s median_ms=%.3f spread_ms=%.3f"  # noqa: UP031
         % (
             requested_l,
             run_rc,
@@ -260,9 +259,9 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R25-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         sys.exit(1)

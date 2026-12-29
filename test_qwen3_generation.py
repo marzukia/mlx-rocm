@@ -45,7 +45,7 @@ import pytest
 try:
     from mlx_lm import load
     from mlx_lm.generate import generate
-except Exception as exc:  # pragma: no cover
+except Exception as exc:  # noqa: BLE001  # pragma: no cover
     pytest.skip(
         f"mlx_lm is required for this test file: {exc}", allow_module_level=True
     )

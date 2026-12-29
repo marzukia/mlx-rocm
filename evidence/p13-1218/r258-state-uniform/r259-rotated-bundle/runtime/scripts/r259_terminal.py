@@ -12,26 +12,55 @@ BANK = HERE.parent
 
 
 def reconciliation():
-    meta = {"FILE-COUNT.txt", "MANIFEST.md", "MD5SUMS", "line-wrap.json", "path-scan.json", "reference-commit.json", "scrub-manifest.json", "verification.env"}
+    meta = {
+        "FILE-COUNT.txt",
+        "MANIFEST.md",
+        "MD5SUMS",
+        "line-wrap.json",
+        "path-scan.json",
+        "reference-commit.json",
+        "scrub-manifest.json",
+        "verification.env",
+    }
     payload = [
-        path for path in BANK.rglob("*")
+        path
+        for path in BANK.rglob("*")
         if path.is_file()
         and str(path.relative_to(BANK)) not in meta
         and "__pycache__" not in path.parts
         and path.suffix != ".pyc"
     ]
     manifest_path = BANK / "MANIFEST.md"
-    manifest_lines = [line for line in manifest_path.read_text().splitlines() if line.startswith("- ")] if manifest_path.exists() else []
-    return {"payload_files": len(payload), "manifest_lines": len(manifest_lines), "match": len(payload) == len(manifest_lines)}
+    manifest_lines = (
+        [
+            line
+            for line in manifest_path.read_text().splitlines()
+            if line.startswith("- ")
+        ]
+        if manifest_path.exists()
+        else []
+    )
+    return {
+        "payload_files": len(payload),
+        "manifest_lines": len(manifest_lines),
+        "match": len(payload) == len(manifest_lines),
+    }
 
 
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(os.environ.get("R258_ANALYSIS_ROOT", "/var/tmp/r258-runs"))
+    root = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else Path(os.environ.get("R258_ANALYSIS_ROOT", "/var/tmp/r258-runs"))
+    )
     stored = json.loads((root / "analysis.json").read_text())
     run_plan = json.loads((root / "run-plan.json").read_text())
     phases = stored["phases"]
     arm_specs = run_plan["arm_specs"]
-    spec = importlib.util.spec_from_file_location("r258_eval_for_terminal", HERE / os.environ.get("R258_EVAL_MODULE", "r258_eval.py"))
+    spec = importlib.util.spec_from_file_location(
+        "r258_eval_for_terminal",
+        HERE / os.environ.get("R258_EVAL_MODULE", "r258_eval.py"),
+    )
     evaluator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(evaluator)
     recomputed = evaluator.evaluate(phases, arm_specs)
@@ -44,7 +73,9 @@ def main():
         "reconciliation": recon,
         "source_analysis": str(root / "analysis.json"),
     }
-    (root / "analysis-recomputed.json").write_text(json.dumps(recomputed_record, indent=2, sort_keys=True) + "\n")
+    (root / "analysis-recomputed.json").write_text(
+        json.dumps(recomputed_record, indent=2, sort_keys=True) + "\n"
+    )
     lines = []
     evaluator.terminal_report(phases, recomputed, lines.append, list(arm_specs))
     session = stored.get("session", {})
@@ -83,7 +114,19 @@ def main():
         "",
     ]
     (root / "RESULT.md").write_text("\n".join(result_lines))
-    print(json.dumps({"status": recomputed.get("status"), "recomputation_match": match, "reconciliation": recon, "phase_count": len(phases), "terminal": str(root / "TERMINAL.md"), "result": str(root / "RESULT.md")}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "status": recomputed.get("status"),
+                "recomputation_match": match,
+                "reconciliation": recon,
+                "phase_count": len(phases),
+                "terminal": str(root / "TERMINAL.md"),
+                "result": str(root / "RESULT.md"),
+            },
+            sort_keys=True,
+        )
+    )
     return 0 if match else 1
 
 

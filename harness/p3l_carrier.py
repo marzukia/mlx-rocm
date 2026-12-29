@@ -58,7 +58,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -67,11 +66,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3L PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3L PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -185,11 +184,11 @@ def record_arm(arm, n, fs, rs, rems, resets, pieces):
             )
         },
     }
-    path = os.path.join(OUTDIR, "%s.json" % arm)
+    path = os.path.join(OUTDIR, f"{arm}.json")
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
     print(
-        "P3L-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"
+        "P3L-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms file=%s"  # noqa: UP031
         % (arm, n, med3(fs) if fs else 0.0, med3(rs) * 1000, med3(rems) * 1000, path),
         flush=True,
     )
@@ -205,7 +204,7 @@ def record_arm(arm, n, fs, rs, rems, resets, pieces):
 # the a1 run's 148.38 control was this artifact, on the record).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3L-MEASURE-START control N=512 i=%d" % i, flush=True)
+    print("P3L-MEASURE-START control N=512 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region()
     fw = full_n(
         512
@@ -226,7 +225,7 @@ for i in range(3):
     )
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3L-MEASURE-END control N=512 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3L-MEASURE-END control N=512 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -240,7 +239,7 @@ record_arm("control_N512", 512, fs, rs, rems, resets, pieces)
 # the isolation stated).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3L-MEASURE-START clearcache N=512 i=%d" % i, flush=True)
+    print("P3L-MEASURE-START clearcache N=512 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region()
     fw = full_n(512)  # the prior work (the pollution)
     b_act, b_pk, b_ch = mem_probe()
@@ -267,7 +266,7 @@ for i in range(3):
     )
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3L-MEASURE-END clearcache N=512 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"
+        "P3L-MEASURE-END clearcache N=512 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"  # noqa: UP031
         % (i, b_act / 1e9, a_act / 1e9, b_pk / 1e9, a_pk / 1e9, b_ch / 1e9, a_ch / 1e9),
         flush=True,
     )
@@ -279,7 +278,7 @@ record_arm("clearcache_N512", 512, fs, rs, rems, resets, pieces)
 # before the prior work, as arm 2 - the isolation stated).
 fs, rs, rems, resets, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3L-MEASURE-START alloffree N=512 i=%d" % i, flush=True)
+    print("P3L-MEASURE-START alloffree N=512 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region()
     fw = full_n(512)  # the prior work (the pollution)
     b_act, b_pk, b_ch = mem_probe()
@@ -310,7 +309,7 @@ for i in range(3):
     )
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3L-MEASURE-END alloffree N=512 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"
+        "P3L-MEASURE-END alloffree N=512 i=%d before_active_gb=%.3f after_active_gb=%.3f before_peak_gb=%.3f after_peak_gb=%.3f before_cache_gb=%.3f after_cache_gb=%.3f"  # noqa: UP031
         % (i, b_act / 1e9, a_act / 1e9, b_pk / 1e9, a_pk / 1e9, b_ch / 1e9, a_ch / 1e9),
         flush=True,
     )

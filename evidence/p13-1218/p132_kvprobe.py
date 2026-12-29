@@ -55,15 +55,15 @@ sxy = sum(x * y for x, y in zip(xs, ys))
 slope = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0  # us/write
 perop = {N: walls[N] / N * 1000.0 for N in NS}
 print(
-    "P132KV-kv_write_%dx%dx%dx%d: the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"
+    "P132KV-kv_write_%dx%dx%dx%d: the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"  # noqa: UP031
     % (
         1,
         NKV,
         BLOCK,
         D,
-        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
+        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),  # noqa: UP031
         slope,
-        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
+        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),  # noqa: UP031
     ),
     flush=True,
 )

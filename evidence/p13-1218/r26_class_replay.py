@@ -7,7 +7,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import mlx.core as mx
@@ -18,9 +18,9 @@ CURRENT_CLASS = "unknown"
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -48,7 +48,7 @@ def bytes_for(shape):
 def output_path(out, class_index, mode):
     label = os.environ.get("R26_RUN_LABEL", "")
     suffix = "_" + label if label else ""
-    return out / ("class_%s_%s%s.json" % (class_index, mode, suffix))
+    return out / (f"class_{class_index}_{mode}{suffix}.json")
 
 
 def main():
@@ -85,7 +85,7 @@ def main():
         os.environ.pop(name, None)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     allocations = {
         "a_bytes": bytes_for(row["replay_A_shape"]),
         "b_bytes": bytes_for(row["replay_B_shape"]),
@@ -100,7 +100,7 @@ def main():
     allocations["total_bytes"] = sum(allocations.values())
     B(
         "R26C-ENV",
-        "class_index=%d smoke_position=%d mode=%s M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s allocation_bytes=%d allocation_mode=%s pin_env=%s"
+        "class_index=%d smoke_position=%d mode=%s M=%d N=%d K=%d dt=%d batch=%d path=%s algo=%s launches_per_rep=%d launches_per_layer=%.6f shape_digest=%s wheel_so_md5=%s allocation_bytes=%d allocation_mode=%s pin_env=%s"  # noqa: UP031
         % (
             class_index,
             position,
@@ -131,7 +131,7 @@ def main():
     elif alloc_mode == "zeros":
         b = mx.zeros(row["replay_B_shape"], dtype=mx.bfloat16)
     else:
-        raise RuntimeError("unsupported allocation mode %s" % alloc_mode)
+        raise RuntimeError(f"unsupported allocation mode {alloc_mode}")
     mx.eval([a, b])
     work = [(a, b)] * row["launches_per_rep"]
     release_per_launch = os.environ.get("R26_RELEASE_PER_LAUNCH") == "1"
@@ -145,7 +145,7 @@ def main():
     }
     B(
         "R26C-MEMORY",
-        "class_index=%d mode=%s alloc_mode=%s release_per_launch=%d launch_limit=%d active_after_alloc_bytes=%d peak_after_alloc_bytes=%d cache_after_alloc_bytes=%d"
+        "class_index=%d mode=%s alloc_mode=%s release_per_launch=%d launch_limit=%d active_after_alloc_bytes=%d peak_after_alloc_bytes=%d cache_after_alloc_bytes=%d"  # noqa: UP031
         % (
             class_index,
             mode,
@@ -162,7 +162,7 @@ def main():
     rep_count = smoke_reps if mode == "smoke" else 10
     records = []
     for rep in range(rep_count):
-        B("R26C-REP-START", "class_index=%d rep=%d" % (class_index, rep))
+        B("R26C-REP-START", "class_index=%d rep=%d" % (class_index, rep))  # noqa: UP031
         t0 = time.perf_counter()
         if release_per_launch:
             for x, y in work:
@@ -193,7 +193,7 @@ def main():
         )
         B(
             "R26C-REP-END",
-            "class_index=%d rep=%d wall_ms=%.6f matmul_launches=%d live_with_outputs_bytes=%d live_after_free_bytes=%d peak_after_free_bytes=%d cache_after_free_bytes=%d"
+            "class_index=%d rep=%d wall_ms=%.6f matmul_launches=%d live_with_outputs_bytes=%d live_after_free_bytes=%d peak_after_free_bytes=%d cache_after_free_bytes=%d"  # noqa: UP031
             % (
                 class_index,
                 rep,
@@ -239,7 +239,7 @@ def main():
     output_path(out, class_index, mode).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R26C-DONE",
-        "class_index=%d mode=%s run_rc=%d valid=%s median_ms=%s spread_ms=%s allocation_bytes=%d"
+        "class_index=%d mode=%s run_rc=%d valid=%s median_ms=%s spread_ms=%s allocation_bytes=%d"  # noqa: UP031
         % (
             class_index,
             mode,
@@ -258,11 +258,10 @@ if __name__ == "__main__":
     out_dir = sys.argv[4] if len(sys.argv) > 4 else "."
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R26C-ERROR",
-            "class=%s mode=%s %s: %s"
-            % (
+            "class={} mode={} {}: {}".format(
                 CURRENT_CLASS,
                 mode,
                 type(exc).__name__,

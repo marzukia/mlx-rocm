@@ -32,12 +32,19 @@ def tracked_paths(repo, head, bank):
     paths = set(git_output(repo, *args).splitlines())
     if relative is not None:
         prefix = relative.as_posix().rstrip("/") + "/"
-        paths = {path[len(prefix):] for path in paths if path.startswith(prefix)}
+        paths = {path[len(prefix) :] for path in paths if path.startswith(prefix)}
     return paths
 
 
 def check_bank(repo, head, bank):
-    result = {"bank": str(bank), "head": head, "entries": 0, "missing_from_head": [], "md5_failures": [], "untracked_artifacts": []}
+    result = {
+        "bank": str(bank),
+        "head": head,
+        "entries": 0,
+        "missing_from_head": [],
+        "md5_failures": [],
+        "untracked_artifacts": [],
+    }
     sums = bank / "MD5SUMS"
     if not sums.is_file():
         result["status"] = "FAIL"
@@ -55,11 +62,21 @@ def check_bank(repo, head, bank):
         if not path.is_file():
             result["md5_failures"].append({"path": relative, "error": "file missing"})
         elif md5(path) != expected:
-            result["md5_failures"].append({"path": relative, "error": "digest mismatch"})
+            result["md5_failures"].append(
+                {"path": relative, "error": "digest mismatch"}
+            )
     artifacts = bank / "UNTRACKED-ARTIFACTS.txt"
     if artifacts.exists():
         result["untracked_artifacts"] = artifacts.read_text().splitlines()
-    result["status"] = "PASS" if not (result["missing_from_head"] or result["md5_failures"] or result["untracked_artifacts"]) else "FAIL"
+    result["status"] = (
+        "PASS"
+        if not (
+            result["missing_from_head"]
+            or result["md5_failures"]
+            or result["untracked_artifacts"]
+        )
+        else "FAIL"
+    )
     return result
 
 
@@ -73,7 +90,9 @@ def main():
     repo = Path(args.repo).resolve() if args.repo else banks[0].parent
     if not args.repo:
         try:
-            repo = Path(git_output(banks[0], "rev-parse", "--show-toplevel").strip()).resolve()
+            repo = Path(
+                git_output(banks[0], "rev-parse", "--show-toplevel").strip()
+            ).resolve()
         except subprocess.CalledProcessError:
             parser.error("--repo is required for banks outside a Git worktree")
     results = [check_bank(repo, args.head, bank) for bank in banks]

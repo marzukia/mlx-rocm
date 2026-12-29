@@ -52,7 +52,7 @@ def run_rep(
             ).hexdigest()
             captured_logits["last_logits_shape"] = list(array.shape)
             if capture_dir is not None and rep_index == 0:
-                np.save(capture_dir / ("logits_arm%s.npy" % arm), array)
+                np.save(capture_dir / (f"logits_arm{arm}.npy"), array)
         return logits
 
     before = snapshot()
@@ -74,8 +74,8 @@ def run_rep(
                 logits_processors=[capture_logits] if capture_output else [],
             ):
                 tokens.append(int(token))
-        except Exception as exc:
-            error = "%s: %s" % (type(exc).__name__, str(exc)[:300])
+        except Exception as exc:  # noqa: BLE001
+            error = f"{type(exc).__name__}: {str(exc)[:300]}"
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
             os.dup2(saved_fd, 2)
@@ -182,7 +182,7 @@ def main():
         raise RuntimeError("R41 requires the default pin")
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != expected_md5:
-        raise RuntimeError("wheel md5 mismatch: %s != %s" % (wheel_md5, expected_md5))
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5} != {expected_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("full 32-layer depth required")
@@ -253,7 +253,7 @@ def main():
                 )
                 entry["arms"].append(rec)
                 (
-                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))
+                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))  # noqa: UP031
                 ).write_text(json.dumps(rec, indent=2) + "\n")
                 wmma_launches = rec.get("path_counts", {}).get("qmm:WMMA", 0)
                 if wmma_launches <= 0:
@@ -313,7 +313,7 @@ def main():
             if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
                 break
         payload["round_records"].append(entry)
-        (out / ("round%d.json" % round_index)).write_text(
+        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
             json.dumps(entry, indent=2) + "\n"
         )
         if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
@@ -344,7 +344,7 @@ def main():
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R41-DONE",
-        "complete=%s stop_reason=%s actual=%d expected=%d"
+        "complete=%s stop_reason=%s actual=%d expected=%d"  # noqa: UP031
         % (payload["complete"], stop_reason, actual_records, expected_records),
     )
     return 0 if payload["complete"] else (3 if stop_reason == "OUTPUT_GATE" else 2)
@@ -353,10 +353,10 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R41-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

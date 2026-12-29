@@ -278,8 +278,7 @@ def main():
             f"DEATH pid={death['pid']}; rep={death['rep']}; error={death['error']}."
         )
     lines.append(
-        "TERMINAL run_rc=%s; milliseconds_primary=true; anchor_math=not_computed."
-        % run_rc
+        f"TERMINAL run_rc={run_rc}; milliseconds_primary=true; anchor_math=not_computed."
     )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
     provenance = {

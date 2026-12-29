@@ -57,7 +57,9 @@ def reference_configs():
             item["class"] = (
                 "prefill"
                 if item["Grid_Size_X"] == "8192"
-                else "decode" if item["Grid_Size_X"] == "7680" else "other_ext"
+                else "decode"
+                if item["Grid_Size_X"] == "7680"
+                else "other_ext"
             )
         elif "flash_attn_tile" in item["Kernel_Name"]:
             item["class"] = "tile_other"

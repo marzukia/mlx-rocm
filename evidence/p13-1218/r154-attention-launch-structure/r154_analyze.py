@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the R154 read-only launch-structure analysis from banked traces."""
+
 import csv
 import json
 from pathlib import Path
@@ -14,7 +15,11 @@ def load(rel):
 
 
 def class_row(doc, arm, key):
-    return next(row for row in doc["arms"][arm]["class_rollup"] if row.get("key") == key or row.get("class") == key)
+    return next(
+        row
+        for row in doc["arms"][arm]["class_rollup"]
+        if row.get("key") == key or row.get("class") == key
+    )
 
 
 def kernel_rows(doc, arm):
@@ -30,14 +35,24 @@ def kernel_rows(doc, arm):
             kind = "logsumexp"
         else:
             continue
-        rows.append({"kind": kind, "launches": row["median_launches"], "ms": row["median_gpu_ms"], "kernel": name})
+        rows.append(
+            {
+                "kind": kind,
+                "launches": row["median_launches"],
+                "ms": row["median_gpu_ms"],
+                "kernel": name,
+            }
+        )
     return rows
 
 
 def face(doc, arm, layers, reference_ms, reference_launches):
     total = class_row(doc, arm, "attention")
     rows = kernel_rows(doc, arm)
-    by_kind = {kind: next(row for row in rows if row["kind"] == kind) for kind in ("wmma", "vector", "logsumexp")}
+    by_kind = {
+        kind: next(row for row in rows if row["kind"] == kind)
+        for kind in ("wmma", "vector", "logsumexp")
+    }
     wmma = by_kind["wmma"]
     vector = by_kind["vector"]
     lse = by_kind["logsumexp"]
@@ -77,20 +92,37 @@ def face(doc, arm, layers, reference_ms, reference_launches):
 
 
 def phi4_trace_check():
-    path = ROOT / "evidence/p13-1218/r149-attention/traces/shipped/shipped_kernel_trace.csv"
+    path = (
+        ROOT
+        / "evidence/p13-1218/r149-attention/traces/shipped/shipped_kernel_trace.csv"
+    )
     with path.open() as handle:
-        rows = [row for row in csv.DictReader(handle) if "sdpa" in row["Kernel_Name"].lower() or "logsumexp" in row["Kernel_Name"].lower()]
+        rows = [
+            row
+            for row in csv.DictReader(handle)
+            if "sdpa" in row["Kernel_Name"].lower()
+            or "logsumexp" in row["Kernel_Name"].lower()
+        ]
     assert len(rows) % 97 == 0
     counts = []
     for start in range(0, len(rows), 97):
-        group = rows[start:start + 97]
-        counts.append({
-            "wmma": sum("flash_wmma" in row["Kernel_Name"] for row in group),
-            "vector": sum("sdpav_1pass" in row["Kernel_Name"] for row in group),
-            "logsumexp": sum("logsumexp_kernel" in row["Kernel_Name"] for row in group),
-        })
+        group = rows[start : start + 97]
+        counts.append(
+            {
+                "wmma": sum("flash_wmma" in row["Kernel_Name"] for row in group),
+                "vector": sum("sdpav_1pass" in row["Kernel_Name"] for row in group),
+                "logsumexp": sum(
+                    "logsumexp_kernel" in row["Kernel_Name"] for row in group
+                ),
+            }
+        )
     assert all(row == {"wmma": 31, "vector": 64, "logsumexp": 2} for row in counts)
-    return {"trace": "evidence/p13-1218/r149-attention/traces/shipped/shipped_kernel_trace.csv", "reps_checked": len(counts), "rows_per_rep": 97, "counts_per_rep": counts}
+    return {
+        "trace": "evidence/p13-1218/r149-attention/traces/shipped/shipped_kernel_trace.csv",
+        "reps_checked": len(counts),
+        "rows_per_rep": 97,
+        "counts_per_rep": counts,
+    }
 
 
 def main():
@@ -98,7 +130,13 @@ def main():
     llama32 = load("evidence/p13-1218/r140-partition/llama32/analysis.json")
     ref_phi4 = load("evidence/p13-1218/r146-reference/analysis.json")
     ref_llama32 = load("evidence/p13-1218/r152-reference/analysis.json")
-    ref_phi4_ms = sum(class_row(ref_phi4, arm, "attention")["kernel_ms_per_pass"] for arm in ("profiled-a", "profiled-b")) / 2
+    ref_phi4_ms = (
+        sum(
+            class_row(ref_phi4, arm, "attention")["kernel_ms_per_pass"]
+            for arm in ("profiled-a", "profiled-b")
+        )
+        / 2
+    )
     result = {
         "status": "READ_ONLY_ANALYSIS_BANKED_PENDING_CLOUDY_RULING",
         "source_tip": TIP,
@@ -107,7 +145,13 @@ def main():
         "product_change": "NONE",
         "faces": {
             "phi4-mini": face(phi4, "control", 32, ref_phi4_ms, 64),
-            "llama32-3b": face(llama32, "control", 28, class_row(ref_llama32, "profiled-a", "attention")["kernel_ms_per_pass"], 56),
+            "llama32-3b": face(
+                llama32,
+                "control",
+                28,
+                class_row(ref_llama32, "profiled-a", "attention")["kernel_ms_per_pass"],
+                56,
+            ),
         },
         "phi4_raw_trace_check": phi4_trace_check(),
         "prediction": {
@@ -134,9 +178,25 @@ def main():
     }
     result["r152_denominator_caveats"] = r152_caveats
     result["faces"]["llama32-3b"]["r152_denominator_caveats"] = r152_caveats
-    result["caveats"].append("Every llama32 reference figure taken from R152 carries prompt_n_match=false (1021 versus expected 1022) and regenerated_analysis=true.")
+    result["caveats"].append(
+        "Every llama32 reference figure taken from R152 carries prompt_n_match=false (1021 versus expected 1022) and regenerated_analysis=true."
+    )
     OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"output": str(OUT), "phi4": result["faces"]["phi4-mini"]["class_to_reference_per_launch_ratio"], "llama32": result["faces"]["llama32-3b"]["class_to_reference_per_launch_ratio"], "trace_reps_checked": result["phi4_raw_trace_check"]["reps_checked"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "output": str(OUT),
+                "phi4": result["faces"]["phi4-mini"][
+                    "class_to_reference_per_launch_ratio"
+                ],
+                "llama32": result["faces"]["llama32-3b"][
+                    "class_to_reference_per_launch_ratio"
+                ],
+                "trace_reps_checked": result["phi4_raw_trace_check"]["reps_checked"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

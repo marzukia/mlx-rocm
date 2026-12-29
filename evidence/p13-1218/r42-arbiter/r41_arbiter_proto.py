@@ -21,9 +21,10 @@ def main():
 
     mx.set_default_device(mx.cpu)
     import f32_logits
-    import mlx.nn as nn
     import run as R
     from mlx_lm.generate import generate_step
+
+    from mlx import nn
 
     def dense_qlinear_call(self, inputs):
         weight = mx.dequantize(
@@ -63,7 +64,7 @@ def main():
         probabilities = mx.softmax(scores, axis=-1, precise=True)
         return mx.matmul(probabilities, values)
 
-    import mlx_lm.models.phi3 as phi3
+    from mlx_lm.models import phi3
 
     phi3.scaled_dot_product_attention = manual_sdpa
     original_block_call = phi3.TransformerBlock.__call__
@@ -75,14 +76,14 @@ def main():
         return output
 
     phi3.TransformerBlock.__call__ = evaluated_block_call
-    model, tok, model_dir = R.load_engine(model_src)
+    model, tok, _model_dir = R.load_engine(model_src)
     states = [
         state
         for state in f32_logits._state.values()
         if state.get("ref") is not None and state["ref"]() is not None
     ]
     if len(states) != 1:
-        raise RuntimeError("expected one f32-logits state, got %d" % len(states))
+        raise RuntimeError("expected one f32-logits state, got %d" % len(states))  # noqa: UP031
     state = states[0]
     inner = state["inner"]
     holder = state["lm_holder"]
@@ -205,8 +206,7 @@ def main():
         path_np = np.load(path).reshape(-1)
         if path_np.shape != reference_np.shape:
             raise RuntimeError(
-                "%s shape %s != reference %s"
-                % (label, path_np.shape, reference_np.shape)
+                f"{label} shape {path_np.shape} != reference {reference_np.shape}"
             )
         delta = np.abs(path_np.astype(np.float64) - reference_np.astype(np.float64))
         results[label] = {

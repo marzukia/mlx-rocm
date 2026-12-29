@@ -52,20 +52,21 @@ import os
 import re
 import sys
 import time
-from pathlib import Path
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
 
 os.chdir(os.environ.get("R449_REPO", os.path.expanduser("~/mlx-rocm")))
 sys.path.insert(0, "harness")
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_lm.models.llama as _llama
 import mlx_lm.models.phi3 as _phi3
 import mlx_lm.models.rope_utils as _ru
 import run as R
 from mlx.core import rocm as mr
 from mlx_lm.generate import make_prompt_cache
+
+from mlx import nn
 
 N_STEPS = int(os.environ.get("R449_STEPS", "30"))
 DOT_STEPS = int(os.environ.get("R449_DOT_STEPS", "5"))
@@ -81,9 +82,9 @@ _enabled = [False]
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -101,7 +102,7 @@ def _time_op(cls, fn, *a, **k):
     out = fn(*a, **k)
     try:
         mx.eval(out)  # the sync (the serialized class)
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     _records.append((cls, time.perf_counter() - t0))
     return out
@@ -193,7 +194,9 @@ def library_stamp(model):
         label: {"path": str(path), "md5": md5_file(path)}
         for label, path in sorted(files.items())
     }
-    missing = [label for label in ("generate.py", "resolved_model.py") if label not in stamps]
+    missing = [
+        label for label in ("generate.py", "resolved_model.py") if label not in stamps
+    ]
     return {
         "status": "UNPROVEN" if missing else "PROVEN",
         "files": stamps,
@@ -241,20 +244,24 @@ print(
         {
             "tool_md5": md5_file(__file__),
             "wheel_so_md5": wheel_md5,
-            "module_md5": library_provenance["files"].get("resolved_model.py", {}).get("md5"),
+            "module_md5": library_provenance["files"]
+            .get("resolved_model.py", {})
+            .get("md5"),
         },
         sort_keys=True,
     ),
     flush=True,
 )
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 expected_prompt_tokens = {"phi4-mini": 978, "mistral-7b": 1079}.get(R449_FACE)
 if expected_prompt_tokens is not None and len(ids) != expected_prompt_tokens:
-    raise RuntimeError(f"prompt length mismatch: {len(ids)} != {expected_prompt_tokens}")
+    raise RuntimeError(
+        f"prompt length mismatch: {len(ids)} != {expected_prompt_tokens}"
+    )
 B(
     "0-START",
-    "round 11 the in-band coverage run (the leaf-level wrap set, the 583/583 target), steps=%d"
+    "round 11 the in-band coverage run (the leaf-level wrap set, the 583/583 target), steps=%d"  # noqa: UP031
     % N_STEPS,
 )
 cache = make_prompt_cache(model, max_kv_size=None)
@@ -265,14 +272,14 @@ first_token = int(
 )  # the prefill logits are (1, 978, V) - all prompt tokens; the [0, -1] form (the r9a1 class; the squeeze form is the decode-step shape only)
 B(
     "3-PREFILL-DONE",
-    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),
+    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),  # noqa: UP031
 )
 
 # the dot-export segment (the measured per-label histogram, the same run,
 # un-timed, the arena-free real steps; the r10 audit class, 5 steps)
 B(
     "DOT-SEGMENT-START",
-    "the measured dot histogram, %d steps (the label-to-class mapping source, the same wheel/session)"
+    "the measured dot histogram, %d steps (the label-to-class mapping source, the same wheel/session)"  # noqa: UP031
     % DOT_STEPS,
 )
 dot_hists = []
@@ -289,7 +296,7 @@ for i in range(DOT_STEPS):
     stream0.append(int(mx.argmax(mx.squeeze(logits))))
 B(
     "DOT-TOTAL",
-    "total_ops_per_step min=%d max=%d (the r6a 973 class, the measured dot counter)"
+    "total_ops_per_step min=%d max=%d (the r6a 973 class, the measured dot counter)"  # noqa: UP031
     % (
         min(sum(h.values()) for h in dot_hists),
         max(sum(h.values()) for h in dot_hists),
@@ -304,21 +311,21 @@ for lab in all_labels:
     dot_rows.append((ns[len(ns) // 2], lab))
 dot_rows.sort(key=lambda r: (-r[0], r[1]))
 for cnt, lab in dot_rows:
-    B("DOT-LABEL", "%d %s" % (cnt, lab))
-B("DOT-SEGMENT-DONE", "distinct_labels=%d" % len(dot_rows))
+    B("DOT-LABEL", "%d %s" % (cnt, lab))  # noqa: UP031
+B("DOT-SEGMENT-DONE", "distinct_labels=%d" % len(dot_rows))  # noqa: UP031
 
 # the warmup (the first decode step, outside the timed region)
 B("WARMUP", "the first decode step (the cache growth, outside the timed region)")
 _warm_logits = model(mx.array([[first_token]]), cache=cache)
 mx.eval(_warm_logits)
 _warm_tok = int(mx.argmax(mx.squeeze(_warm_logits)))
-B("WARMUP-DONE", "warm_token=%d" % _warm_tok)
+B("WARMUP-DONE", "warm_token=%d" % _warm_tok)  # noqa: UP031
 
 # the wall pair (printed FIRST, per the gate): the un-instrumented wall, then
 # the instrumented (the serialized) wall
 B(
     "WALL-UNINSTR-START",
-    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,
+    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,  # noqa: UP031
 )
 t0 = time.perf_counter()
 stream = []
@@ -330,8 +337,7 @@ for i in range(N_STEPS):
 t_uninstr = time.perf_counter() - t0
 B(
     "WALL-UNINSTR",
-    "total=%.2f ms per_step=%.4f ms (the 13.48 battery class)"
-    % (t_uninstr * 1000, t_uninstr * 1000 / N_STEPS),
+    f"total={t_uninstr * 1000:.2f} ms per_step={t_uninstr * 1000 / N_STEPS:.4f} ms (the 13.48 battery class)",
 )
 B(
     "WALL-UNINSTR-SHA",
@@ -344,7 +350,7 @@ _records.clear()
 _enabled[0] = True
 B(
     "WALL-INSTR-START",
-    "the instrumented (the serialized, the leaf-level wrap set) decode step, %d steps"
+    "the instrumented (the serialized, the leaf-level wrap set) decode step, %d steps"  # noqa: UP031
     % N_STEPS,
 )
 t0 = time.perf_counter()
@@ -358,8 +364,7 @@ t_instr = time.perf_counter() - t0
 _enabled[0] = False
 B(
     "WALL-INSTR",
-    "total=%.2f ms per_step=%.4f ms (the serialized class)"
-    % (t_instr * 1000, t_instr * 1000 / N_STEPS),
+    f"total={t_instr * 1000:.2f} ms per_step={t_instr * 1000 / N_STEPS:.4f} ms (the serialized class)",
 )
 B(
     "WALL-INSTR-SHA",
@@ -368,12 +373,7 @@ B(
 B("WALL-INSTR-HEAD", " ".join(map(str, stream2[:16])))
 B(
     "WALL-PAIR",
-    "uninstr_per_step=%.4f instr_per_step=%.4f instrument_cost=%.4f ms (the serialized overhead, stated next to every figure)"
-    % (
-        t_uninstr * 1000 / N_STEPS,
-        t_instr * 1000 / N_STEPS,
-        (t_instr - t_uninstr) * 1000 / N_STEPS,
-    ),
+    f"uninstr_per_step={t_uninstr * 1000 / N_STEPS:.4f} instr_per_step={t_instr * 1000 / N_STEPS:.4f} instrument_cost={(t_instr - t_uninstr) * 1000 / N_STEPS:.4f} ms (the serialized overhead, stated next to every figure)",
 )
 
 # the measured launch counter (the [cap] node count, the same wheel/session;
@@ -384,11 +384,11 @@ B(
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
 cur = stream2[-1]
 cap_logits = model(mx.array([[cur]]), cache=cache)
 ok = mr.decode_capture_begin()
-B("CAPTURE-BEGIN", "ok=%s" % ok)
+B("CAPTURE-BEGIN", f"ok={ok}")
 if not ok:
     sys.exit(2)
 mx.eval(cap_logits)
@@ -415,8 +415,7 @@ _m = re.search(r"\[cap\] captured (\d+) nodes", _cap_out)
 cap_nodes = int(_m.group(1)) if _m else None
 B(
     "CAPTURE-RECORD",
-    "ok=%s cap_nodes=%s (the [cap] value, the measured launch counter)"
-    % (ok, cap_nodes),
+    f"ok={ok} cap_nodes={cap_nodes} (the [cap] value, the measured launch counter)",
 )
 if not ok:
     sys.exit(3)
@@ -429,13 +428,12 @@ kvset_calls = sum(1 for c, _ in _records if c == "KVSET")
 ops_launch_equiv = ops_calls + kvset_calls  # the 64 extra Prod launches
 B(
     "OPS-SEEN",
-    "calls=%d per_step=%.1f (the leaf-level wrap set) + the KVSET 2:1 (each __setitem__ creates 2 write launches: the SliceUpdate + the SliceUpdate Prod, the same run's dot) = launch_equiv=%d per_step=%.1f (the r10 audit class)"
+    "calls=%d per_step=%.1f (the leaf-level wrap set) + the KVSET 2:1 (each __setitem__ creates 2 write launches: the SliceUpdate + the SliceUpdate Prod, the same run's dot) = launch_equiv=%d per_step=%.1f (the r10 audit class)"  # noqa: UP031
     % (ops_calls, ops_calls / N_STEPS, ops_launch_equiv, ops_launch_equiv / N_STEPS),
 )
 B(
     "OPS-EXPECTED",
-    "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage=%.1f%% (the 583/583 target: the launch_equiv vs the [cap] counter)"
-    % (cap_nodes, ops_launch_equiv / N_STEPS / cap_nodes * 100 if cap_nodes else 0.0),
+    f"n={cap_nodes} (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=614 (published for reference, NOT the ruler) op_coverage={ops_launch_equiv / N_STEPS / cap_nodes * 100 if cap_nodes else 0.0:.1f}% (the 583/583 target: the launch_equiv vs the [cap] counter)",
 )
 
 # the per-class table (BOTH columns; the floor re-derived over the 583
@@ -445,18 +443,11 @@ per_op_floor = (t_instr - t_uninstr) / ops_calls if ops_calls else 0.0
 op_sum = sum(w for _, w in _records)
 B(
     "OP-SUM",
-    "total=%.2f ms per_step=%.4f ms (the serialized class, the sync overhead included)"
-    % (op_sum * 1000, op_sum * 1000 / N_STEPS),
+    f"total={op_sum * 1000:.2f} ms per_step={op_sum * 1000 / N_STEPS:.4f} ms (the serialized class, the sync overhead included)",
 )
 B(
     "FLOOR",
-    "per_op_floor=%.2f us (the instrument overhead / the ops-calls: (%.4f - %.4f) ms / %.1f calls/step = the arithmetic on the line; the sync is per call, the KVSET call covers its 2 write launches; the assumption: the uniform per-call sync floor)"
-    % (
-        per_op_floor * 1e6,
-        t_instr * 1000 / N_STEPS,
-        t_uninstr * 1000 / N_STEPS,
-        ops_calls / N_STEPS,
-    ),
+    f"per_op_floor={per_op_floor * 1e6:.2f} us (the instrument overhead / the ops-calls: ({t_instr * 1000 / N_STEPS:.4f} - {t_uninstr * 1000 / N_STEPS:.4f}) ms / {ops_calls / N_STEPS:.1f} calls/step = the arithmetic on the line; the sync is per call, the KVSET call covers its 2 write launches; the assumption: the uniform per-call sync floor)",
 )
 class_walls = defaultdict(list)
 for cls, wall in _records:
@@ -473,16 +464,7 @@ for cls in sorted(class_walls, key=lambda c: -sum(class_walls[c])):
     serialized_pct = serialized_ms / (op_sum * 1000 / N_STEPS) * 100 if op_sum else 0.0
     B(
         "TABLE",
-        "%s n_per_step=%.1f serialized=%.4f ms (%.2f%%) floor_corrected=%.4f ms (the serialized - the floor x n; the floor x n = %.4f us x %.1f = the arithmetic)"
-        % (
-            cls,
-            n / N_STEPS,
-            serialized_ms,
-            serialized_pct,
-            floor_corrected_ms,
-            per_op_floor * 1e6,
-            n / N_STEPS,
-        ),
+        f"{cls} n_per_step={n / N_STEPS:.1f} serialized={serialized_ms:.4f} ms ({serialized_pct:.2f}%) floor_corrected={floor_corrected_ms:.4f} ms (the serialized - the floor x n; the floor x n = {per_op_floor * 1e6:.4f} us x {n / N_STEPS:.1f} = the arithmetic)",
     )
 B("TABLE-DONE", "")
 # the shares (the r10 correction: recomputed from the printed rows; the
@@ -496,22 +478,17 @@ tot_ser = op_sum * 1000 / N_STEPS
 rest_ser = tot_ser - gemm - attn
 B(
     "SHARES",
-    "the matmul (GEMM + LMHEAD_M) / attention / rest shares of the %.4f ms instrumented op_sum (the denominator = the per-step op_sum, named): GEMM+LMHEAD=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%)"
-    % (
-        tot_ser,
-        gemm,
-        gemm / tot_ser * 100 if tot_ser else 0,
-        attn,
-        attn / tot_ser * 100 if tot_ser else 0,
-        rest_ser,
-        rest_ser / tot_ser * 100 if tot_ser else 0,
-    ),
+    f"the matmul (GEMM + LMHEAD_M) / attention / rest shares of the {tot_ser:.4f} ms instrumented op_sum (the denominator = the per-step op_sum, named): GEMM+LMHEAD={gemm:.4f} ({gemm / tot_ser * 100 if tot_ser else 0:.1f}%) ATTN={attn:.4f} ({attn / tot_ser * 100 if tot_ser else 0:.1f}%) REST={rest_ser:.4f} ({rest_ser / tot_ser * 100 if tot_ser else 0:.1f}%)",
 )
 # the floor-corrected shares (the denominator = the fc row-sum total, named;
 # the r9a1 unit bug fixed - the per-step counts used directly)
-gemm_fc = gemm - per_op_floor * (
-    len(class_walls.get("GEMM", [])) + len(class_walls.get("LMHEAD_M", []))
-) * 1000 / N_STEPS
+gemm_fc = (
+    gemm
+    - per_op_floor
+    * (len(class_walls.get("GEMM", [])) + len(class_walls.get("LMHEAD_M", [])))
+    * 1000
+    / N_STEPS
+)
 attn_fc = attn - per_op_floor * len(class_walls.get("ATTN", [])) * 1000 / N_STEPS
 n_rest_fc = (
     ops_calls / N_STEPS
@@ -526,25 +503,11 @@ rest_fc = rest_ser - per_op_floor * n_rest_fc * 1000
 tot_fc = gemm_fc + attn_fc + rest_fc
 B(
     "SHARES-FC",
-    "the floor-corrected shares (the denominator = the fc row-sum total %.4f ms, named; the assumption: the uniform per-op floor): GEMM+LMHEAD=%.4f (%.1f%%) ATTN=%.4f (%.1f%%) REST=%.4f (%.1f%%)"
-    % (
-        tot_fc,
-        gemm_fc,
-        gemm_fc / tot_fc * 100 if tot_fc else 0,
-        attn_fc,
-        attn_fc / tot_fc * 100 if tot_fc else 0,
-        rest_fc,
-        rest_fc / tot_fc * 100 if tot_fc else 0,
-    ),
+    f"the floor-corrected shares (the denominator = the fc row-sum total {tot_fc:.4f} ms, named; the assumption: the uniform per-op floor): GEMM+LMHEAD={gemm_fc:.4f} ({gemm_fc / tot_fc * 100 if tot_fc else 0:.1f}%) ATTN={attn_fc:.4f} ({attn_fc / tot_fc * 100 if tot_fc else 0:.1f}%) REST={rest_fc:.4f} ({rest_fc / tot_fc * 100 if tot_fc else 0:.1f}%)",
 )
 B(
     "PARTITION",
-    "the corrected partition vs the un-instrumented wall: fc_total=%.4f ms vs wall=%.4f ms = %.1f%% (the gate: inside 85-100%% of the un-instrumented wall, else SHAPE-ONLY, no budget)"
-    % (
-        tot_fc,
-        t_uninstr * 1000 / N_STEPS,
-        tot_fc / (t_uninstr * 1000 / N_STEPS) * 100 if t_uninstr else 0,
-    ),
+    f"the corrected partition vs the un-instrumented wall: fc_total={tot_fc:.4f} ms vs wall={t_uninstr * 1000 / N_STEPS:.4f} ms = {tot_fc / (t_uninstr * 1000 / N_STEPS) * 100 if t_uninstr else 0:.1f}% (the gate: inside 85-100% of the un-instrumented wall, else SHAPE-ONLY, no budget)",
 )
 
 # the label-to-class mapping (the same run: the dot histogram + the
@@ -556,11 +519,11 @@ B(
 dot_total = sum(c for c, _ in dot_rows)
 B(
     "MAPPING",
-    "GEMM %.1f = QuantizedMatmul %d (the dot)"
+    "GEMM %.1f = QuantizedMatmul %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("GEMM", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "QuantizedMatmul"][0]
+            next(c for c, l in dot_rows if l == "QuantizedMatmul")
             if any(l == "QuantizedMatmul" for _, l in dot_rows)
             else 0
         ),
@@ -568,11 +531,11 @@ B(
 )
 B(
     "MAPPING",
-    "LMHEAD_M %.1f = Matmul %d (the dot)"
+    "LMHEAD_M %.1f = Matmul %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("LMHEAD_M", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "Matmul"][0]
+            next(c for c, l in dot_rows if l == "Matmul")
             if any(l == "Matmul" for _, l in dot_rows)
             else 0
         ),
@@ -580,11 +543,11 @@ B(
 )
 B(
     "MAPPING",
-    "LMHEAD_C %.1f = AsType %d (the dot)"
+    "LMHEAD_C %.1f = AsType %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("LMHEAD_C", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "AsType"][0]
+            next(c for c, l in dot_rows if l == "AsType")
             if any(l == "AsType" for _, l in dot_rows)
             else 0
         ),
@@ -592,11 +555,11 @@ B(
 )
 B(
     "MAPPING",
-    "ATTN %.1f = ScaledDotProductAttention %d (the dot)"
+    "ATTN %.1f = ScaledDotProductAttention %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("ATTN", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "ScaledDotProductAttention"][0]
+            next(c for c, l in dot_rows if l == "ScaledDotProductAttention")
             if any(l == "ScaledDotProductAttention" for _, l in dot_rows)
             else 0
         ),
@@ -604,11 +567,11 @@ B(
 )
 B(
     "MAPPING",
-    "ROPE %.1f = RoPE %d (the dot)"
+    "ROPE %.1f = RoPE %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("ROPE", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "RoPE"][0]
+            next(c for c, l in dot_rows if l == "RoPE")
             if any(l == "RoPE" for _, l in dot_rows)
             else 0
         ),
@@ -616,11 +579,11 @@ B(
 )
 B(
     "MAPPING",
-    "RMSNORM %.1f = RMSNorm %d (the dot)"
+    "RMSNORM %.1f = RMSNorm %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("RMSNORM", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "RMSNorm"][0]
+            next(c for c, l in dot_rows if l == "RMSNorm")
             if any(l == "RMSNorm" for _, l in dot_rows)
             else 0
         ),
@@ -628,11 +591,11 @@ B(
 )
 B(
     "MAPPING",
-    "ADD %.1f = Add %d (the dot)"
+    "ADD %.1f = Add %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("ADD", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "Add"][0]
+            next(c for c, l in dot_rows if l == "Add")
             if any(l == "Add" for _, l in dot_rows)
             else 0
         ),
@@ -640,11 +603,11 @@ B(
 )
 B(
     "MAPPING",
-    "SWIGLU %.1f = CompiledSigmoid... %d (the dot)"
+    "SWIGLU %.1f = CompiledSigmoid... %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("SWIGLU", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l.startswith("CompiledSigmoid")][0]
+            next(c for c, l in dot_rows if l.startswith("CompiledSigmoid"))
             if any(l.startswith("CompiledSigmoid") for _, l in dot_rows)
             else 0
         ),
@@ -652,16 +615,16 @@ B(
 )
 B(
     "MAPPING",
-    "KVSET %.1f calls = SliceUpdate %d + SliceUpdate Prod %d (the dot; the 2:1 - each __setitem__ creates 2 write launches)"
+    "KVSET %.1f calls = SliceUpdate %d + SliceUpdate Prod %d (the dot; the 2:1 - each __setitem__ creates 2 write launches)"  # noqa: UP031
     % (
         len(class_walls.get("KVSET", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "SliceUpdate"][0]
+            next(c for c, l in dot_rows if l == "SliceUpdate")
             if any(l == "SliceUpdate" for _, l in dot_rows)
             else 0
         ),
         (
-            [c for c, l in dot_rows if l == "SliceUpdate Prod"][0]
+            next(c for c, l in dot_rows if l == "SliceUpdate Prod")
             if any(l == "SliceUpdate Prod" for _, l in dot_rows)
             else 0
         ),
@@ -669,16 +632,16 @@ B(
 )
 B(
     "MAPPING",
-    "KVGET %.1f = Slice %d + Gather %d (the dot; the 3 Gathers = the embedding's weight/scales/biases lookups)"
+    "KVGET %.1f = Slice %d + Gather %d (the dot; the 3 Gathers = the embedding's weight/scales/biases lookups)"  # noqa: UP031
     % (
         len(class_walls.get("KVGET", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "Slice"][0]
+            next(c for c, l in dot_rows if l == "Slice")
             if any(l == "Slice" for _, l in dot_rows)
             else 0
         ),
         (
-            [c for c, l in dot_rows if l == "Gather"][0]
+            next(c for c, l in dot_rows if l == "Gather")
             if any(l == "Gather" for _, l in dot_rows)
             else 0
         ),
@@ -686,11 +649,11 @@ B(
 )
 B(
     "MAPPING",
-    "DEQUANT %.1f = Quantize %d (the dot)"
+    "DEQUANT %.1f = Quantize %d (the dot)"  # noqa: UP031
     % (
         len(class_walls.get("DEQUANT", [])) / N_STEPS,
         (
-            [c for c, l in dot_rows if l == "Quantize"][0]
+            next(c for c, l in dot_rows if l == "Quantize")
             if any(l == "Quantize" for _, l in dot_rows)
             else 0
         ),
@@ -709,7 +672,7 @@ dot_total = sum(c for c, _ in dot_rows)
 no_launch_total = sum(c for c, l in dot_rows if l in NO_LAUNCH)
 B(
     "MAPPING-DONE",
-    "call_total=%.1f/step + the KVSET 2:1 (%.1f extra launches) = launch_equiv=%.1f/step vs dot_launch_class=%d (dot_total=%d - no_launch=%d) vs [cap]=%s (the reconciliation: the 583/583 target)"
+    "call_total=%.1f/step + the KVSET 2:1 (%.1f extra launches) = launch_equiv=%.1f/step vs dot_launch_class=%d (dot_total=%d - no_launch=%d) vs [cap]=%s (the reconciliation: the 583/583 target)"  # noqa: UP031
     % (
         ops_calls / N_STEPS,
         kvset_calls / N_STEPS,
@@ -761,8 +724,12 @@ payload = {
     "uninstrumented_wall_ms_per_step": uninstrumented_ms,
     "instrumented_wall_ms_per_step": instrumented_ms,
     "instrument_cost_ms_per_step": instrumented_ms - uninstrumented_ms,
-    "uninstrumented_stream_sha256": hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest(),
-    "instrumented_stream_sha256": hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest(),
+    "uninstrumented_stream_sha256": hashlib.sha256(
+        ",".join(map(str, stream)).encode()
+    ).hexdigest(),
+    "instrumented_stream_sha256": hashlib.sha256(
+        ",".join(map(str, stream2)).encode()
+    ).hexdigest(),
     "streams_bit_identical": stream == stream2,
     "cap_nodes": cap_nodes,
     "ops_calls": ops_calls,

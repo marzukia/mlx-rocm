@@ -21,7 +21,7 @@ def main():
         path = out / "phi4-mini" / label / "phi4-mini-unprofiled.json"
         try:
             data = json.loads(path.read_text())
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             errors.append(f"{label}: {exc}")
             continue
         if data.get("repo_head") != EXPECTED_HEAD:
@@ -46,7 +46,9 @@ def main():
             continue
         medians[label] = median
         gate = "PASS" if median <= PHI4_80_LINE_MS else "FAIL"
-        print(f"R435_ARM label={label} gen_tokens={GEN_TOKENS[label]} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']} gate80={gate}")
+        print(
+            f"R435_ARM label={label} gen_tokens={GEN_TOKENS[label]} median_ms={median:.9f} steady_n={data['steady']['n']} prompt_tokens={data['prompt_tokens']} prompt_sha256={data['prompt_sha256']} wheel_md5={data['wheel_so_md5']} gate80={gate}"
+        )
     readout = "UNRESOLVED"
     if all(label in medians for label in LABELS):
         pair_terms = [medians["B1"] - medians["A1"], medians["B2"] - medians["A2"]]
@@ -55,16 +57,30 @@ def main():
             readout = "PAIRED_MEASUREMENT"
             mean_term = statistics.mean(pair_terms)
             spread = max(pair_terms) - min(pair_terms)
-            print(f"R435_REGION readout=PAIRED_MEASUREMENT pair_1_B_minus_A_ms={pair_terms[0]:.9f} pair_2_B_minus_A_ms={pair_terms[1]:.9f} mean_ms={mean_term:.9f} spread_ms={spread:.9f} A_arm_difference_ms={a_difference:.9f}")
+            print(
+                f"R435_REGION readout=PAIRED_MEASUREMENT pair_1_B_minus_A_ms={pair_terms[0]:.9f} pair_2_B_minus_A_ms={pair_terms[1]:.9f} mean_ms={mean_term:.9f} spread_ms={spread:.9f} A_arm_difference_ms={a_difference:.9f}"
+            )
         else:
             readout = "RANGE"
-            print(f"R435_REGION readout=RANGE pair_1_B_minus_A_ms={pair_terms[0]:.9f} pair_2_B_minus_A_ms={pair_terms[1]:.9f} min_ms={min(pair_terms):.9f} max_ms={max(pair_terms):.9f} A_arm_difference_ms={a_difference:.9f} borrowed_band=CORROBORATION")
+            print(
+                f"R435_REGION readout=RANGE pair_1_B_minus_A_ms={pair_terms[0]:.9f} pair_2_B_minus_A_ms={pair_terms[1]:.9f} min_ms={min(pair_terms):.9f} max_ms={max(pair_terms):.9f} A_arm_difference_ms={a_difference:.9f} borrowed_band=CORROBORATION"
+            )
         graded_values = [medians["B1"], medians["B2"]]
-        graded_verdict = "FAIL" if any(value > PHI4_80_LINE_MS for value in graded_values) else "PASS"
-        print(f"R435_GRADED_VERDICT={graded_verdict} min_ms={min(graded_values):.9f} max_ms={max(graded_values):.9f} wall_ms={PHI4_80_LINE_MS:.4f}")
+        graded_verdict = (
+            "FAIL"
+            if any(value > PHI4_80_LINE_MS for value in graded_values)
+            else "PASS"
+        )
+        print(
+            f"R435_GRADED_VERDICT={graded_verdict} min_ms={min(graded_values):.9f} max_ms={max(graded_values):.9f} wall_ms={PHI4_80_LINE_MS:.4f}"
+        )
     status = "COMPLETE" if run_rc == 0 and not errors and len(medians) == 4 else "FAIL"
-    print("R435_COUNT pairs=2 arms=4 processes=4 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 total_repetitions=44")
-    print(f"R435_STATUS={status} completed_arms={len(medians)} expected_arms=4 processes=4 errors={len(errors)} elapsed_s={elapsed} readout={readout} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}")
+    print(
+        "R435_COUNT pairs=2 arms=4 processes=4 repetitions_per_arm=11 cold_excluded=1 steady_reps=10 total_repetitions=44"
+    )
+    print(
+        f"R435_STATUS={status} completed_arms={len(medians)} expected_arms=4 processes=4 errors={len(errors)} elapsed_s={elapsed} readout={readout} source_head={EXPECTED_HEAD} wheel_md5={EXPECTED_WHEEL}"
+    )
     for error in errors:
         print(f"R435_ERROR {error}")
     return 0 if status == "COMPLETE" else 1

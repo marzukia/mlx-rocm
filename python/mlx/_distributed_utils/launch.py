@@ -1,9 +1,11 @@
 # Copyright © 2025 Apple Inc.
 
 import argparse
-import base64
+import functools
 import json
+import operator
 import os
+import platform
 import shlex
 import shutil
 import sys
@@ -274,10 +276,9 @@ def _launch_with_io(command_class, arguments, verbose):
         # Check if all are running and terminate otherwise
         if any(t.is_alive() for t in threads):
             for i, t in enumerate(threads):
-                if not t.is_alive():
-                    if exit_codes[i][0] != 0:
-                        stop = True
-                        break
+                if not t.is_alive() and exit_codes[i][0] != 0:
+                    stop = True
+                    break
         else:
             break
 
@@ -440,7 +441,7 @@ def get_mpi_libname():
             filter(lambda line: "libmpi" in line, otool_output.splitlines())
         )
         return libmpi_line.strip().split()[0].removeprefix("@rpath/")
-    except:
+    except Exception:  # noqa: BLE001
         return None
 
 
@@ -453,13 +454,13 @@ def launch_mpi(parser, hosts, args, command):
     if mpi_libname is not None:
         dyld = Path(mpirun).parent.parent / "lib"
         args.env = [
-            f"DYLD_LIBRARY_PATH={str(dyld)}",
+            f"DYLD_LIBRARY_PATH={dyld!s}",
             f"MLX_MPI_LIBNAME={mpi_libname}",
         ] + args.env
 
     log(args.verbose, f"Using '{mpirun}'")
     with tempfile.NamedTemporaryFile(mode="w") as f:
-        hosts = Counter((h.ssh_hostname for h in hosts))
+        hosts = Counter(h.ssh_hostname for h in hosts)
         for h, n in hosts.items():
             print(f"{h} slots={n}", file=f)
         f.flush()
@@ -471,14 +472,16 @@ def launch_mpi(parser, hosts, args, command):
             "--hostfile",
             f.name,
             *(["-cwd", args.cwd] if args.cwd else []),
-            *sum((["-x", e] for e in args.env), []),
-            *sum([shlex.split(arg) for arg in args.mpi_arg], []),
+            *functools.reduce(operator.iadd, (["-x", e] for e in args.env), []),
+            *functools.reduce(
+                operator.iadd, [shlex.split(arg) for arg in args.mpi_arg], []
+            ),
             "--",
             *command,
         ]
         log(args.verbose, "Running", " ".join(cmd))
         try:
-            run(cmd)
+            run(cmd, check=False)
         except KeyboardInterrupt:
             pass
 

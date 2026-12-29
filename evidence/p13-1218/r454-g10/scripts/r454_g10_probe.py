@@ -136,7 +136,9 @@ def library_stamp(model):
         label: {"path": str(path), "md5": md5_file(path)}
         for label, path in sorted(files.items())
     }
-    missing = [label for label in ("generate.py", "resolved_model.py") if label not in stamps]
+    missing = [
+        label for label in ("generate.py", "resolved_model.py") if label not in stamps
+    ]
     return {
         "status": "UNPROVEN" if missing else "PROVEN",
         "files": stamps,
@@ -149,7 +151,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -240,11 +242,11 @@ def card_total_bytes():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -327,7 +329,9 @@ def main():
     print("R442-ENV-KNOBS " + json.dumps(env_knobs, sort_keys=True), flush=True)
     text = (repo / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
-    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get("R141_PROMPT_JSON")
+    prompt_override = os.environ.get("R140_PROMPT_JSON") or os.environ.get(
+        "R141_PROMPT_JSON"
+    )
     if prompt_override:
         prompt_payload = json.loads(Path(prompt_override).read_text())
         ids = prompt_payload["ids"]
@@ -340,7 +344,9 @@ def main():
         raise RuntimeError(f"prompt length mismatch: {len(ids)} != {expected_tokens}")
     expected_prompt_sha = FACES[face].get("prompt_sha256")
     if expected_prompt_sha is not None and prompt_sha(ids) != expected_prompt_sha:
-        raise RuntimeError(f"prompt sha mismatch: {prompt_sha(ids)} != {expected_prompt_sha}")
+        raise RuntimeError(
+            f"prompt sha mismatch: {prompt_sha(ids)} != {expected_prompt_sha}"
+        )
     packed_bytes = weight_file_bytes(model_dir)
     container_bytes = sum(
         path.stat().st_size
@@ -434,7 +440,11 @@ def main():
             full_started = time.perf_counter()
             if GEN_TOKENS > 1 or DECODE_MODE:
                 tokens = R.identity_run(model, tok, ids, GEN_TOKENS)
-            full_wall_ms = (time.perf_counter() - full_started) * 1000 if GEN_TOKENS > 1 or DECODE_MODE else prefill_wall_ms
+            full_wall_ms = (
+                (time.perf_counter() - full_started) * 1000
+                if GEN_TOKENS > 1 or DECODE_MODE
+                else prefill_wall_ms
+            )
             after = snapshot()
             record.update(
                 {
@@ -445,7 +455,11 @@ def main():
                     "prefill_wall_ms": prefill_wall_ms,
                     "full_wall_ms": full_wall_ms,
                     "decode_wall_ms": full_wall_ms - prefill_wall_ms,
-                    "decode_tok_s": 1000 * (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms) if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms else None,
+                    "decode_tok_s": 1000
+                    * (GEN_TOKENS - 1)
+                    / (full_wall_ms - prefill_wall_ms)
+                    if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms
+                    else None,
                     "hits": after["hits"] - before["hits"],
                     "inserts": after["inserts"] - before["inserts"],
                     "evictions": after["evictions"] - before["evictions"],
@@ -479,6 +493,7 @@ def main():
             )
             if DIRECT_DECODE:
                 from mlx_lm.generate import make_prompt_cache
+
                 direct_cache = make_prompt_cache(model, max_kv_size=None)
                 # Match generate_step's final-token prefill boundary.
                 if len(ids) > 1:
@@ -496,12 +511,18 @@ def main():
                     direct_stream.append(direct_cur)
                 direct_wall_ms = (time.perf_counter() - direct_started) * 1000
                 record["direct_decode_wall_ms"] = direct_wall_ms
-                record["direct_decode_tok_s"] = 1000 * (GEN_TOKENS - 1) / direct_wall_ms if direct_wall_ms > 0 else None
+                record["direct_decode_tok_s"] = (
+                    1000 * (GEN_TOKENS - 1) / direct_wall_ms
+                    if direct_wall_ms > 0
+                    else None
+                )
                 record["direct_stream_sha"] = sha_stream(direct_stream)
                 record["direct_generated_token_ids"] = direct_stream
                 record["subtracted_decode_wall_ms"] = record.get("decode_wall_ms")
-                record["direct_minus_subtracted_ms"] = direct_wall_ms - record.get("decode_wall_ms", 0)
-        except Exception as exc:
+                record["direct_minus_subtracted_ms"] = direct_wall_ms - record.get(
+                    "decode_wall_ms", 0
+                )
+        except Exception as exc:  # noqa: BLE001
             record.update(
                 {
                     "end_ns": time.monotonic_ns(),
@@ -560,8 +581,16 @@ def main():
     wall_key = "decode_wall_ms" if DECODE_MODE else "prefill_wall_ms"
     walls = [record.get(wall_key, record["wall_ms"]) for record in steady]
     full_walls = [record.get("full_wall_ms", record["wall_ms"]) for record in steady]
-    decode_walls = [record.get("decode_wall_ms") for record in steady if record.get("decode_wall_ms") is not None]
-    direct_walls = [record.get("direct_decode_wall_ms") for record in steady if record.get("direct_decode_wall_ms") is not None]
+    decode_walls = [
+        record.get("decode_wall_ms")
+        for record in steady
+        if record.get("decode_wall_ms") is not None
+    ]
+    direct_walls = [
+        record.get("direct_decode_wall_ms")
+        for record in steady
+        if record.get("direct_decode_wall_ms") is not None
+    ]
     median_ms = statistics.median(walls) if walls else None
     median_full_ms = statistics.median(full_walls) if full_walls else None
     median_decode_ms = statistics.median(decode_walls) if decode_walls else None
@@ -623,7 +652,7 @@ def main():
                 "identity_8token": identity_8token,
             }
             print("R70-OUTPUT " + json.dumps(output_gate, sort_keys=True), flush=True)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
             print("R70-OUTPUT-ERROR " + output_gate["error"], flush=True)
         finally:
@@ -663,11 +692,19 @@ def main():
             "full_walls_ms": full_walls,
             "decode_walls_ms": decode_walls,
             "direct_decode_walls_ms": direct_walls,
-            "median_direct_decode_ms": statistics.median(direct_walls) if direct_walls else None,
-            "direct_decode_tok_s": (GEN_TOKENS - 1) / statistics.median(direct_walls) * 1000 if direct_walls and statistics.median(direct_walls) else None,
+            "median_direct_decode_ms": statistics.median(direct_walls)
+            if direct_walls
+            else None,
+            "direct_decode_tok_s": (GEN_TOKENS - 1)
+            / statistics.median(direct_walls)
+            * 1000
+            if direct_walls and statistics.median(direct_walls)
+            else None,
             "median_full_ms": median_full_ms,
             "median_decode_ms": median_decode_ms,
-            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000 if median_decode_ms else None,
+            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000
+            if median_decode_ms
+            else None,
         },
         "stream_stable": stream_stable,
         "stream_bank_match": stream_bank_match,
@@ -696,7 +733,7 @@ if __name__ == "__main__":
     arm = sys.argv[4] if len(sys.argv) > 4 else "unknown"
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir.mkdir(parents=True, exist_ok=True)
         payload = {
             "face": face,

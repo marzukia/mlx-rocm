@@ -27,7 +27,7 @@ def main():
         if (out / "result.json").exists()
         else {}
     )
-    session = (
+    (
         (out / "session.log").read_text(errors="replace")
         if (out / "session.log").exists()
         else ""
@@ -41,7 +41,8 @@ def main():
         and bool(result.get("source_model_file_md5"))
         and bool(result.get("server_md5"))
         and bool(result.get("build_id"))
-        and result.get("prompt_sha256") == "13dfa6fb98fc7b0ad82f75144496ffe35a486887e3dec82fd2cf6f1b28857d3f"
+        and result.get("prompt_sha256")
+        == "13dfa6fb98fc7b0ad82f75144496ffe35a486887e3dec82fd2cf6f1b28857d3f"
     )
     status = "COMPLETE" if complete else "INSTRUMENT_FINDING"
     analysis = {

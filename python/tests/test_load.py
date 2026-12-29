@@ -13,7 +13,7 @@ import numpy as np
 
 
 class TestLoad(mlx_tests.MLXTestCase):
-    dtypes = [
+    dtypes = [  # noqa: RUF012
         "uint8",
         "uint16",
         "uint32",
@@ -65,7 +65,7 @@ class TestLoad(mlx_tests.MLXTestCase):
                         load_arr_mlx_npy = np.load(save_file_mlx)
                         self.assertTrue(np.array_equal(load_arr_mlx_npy, save_arr_npy))
 
-        save_file = os.path.join(self.test_dir, f"mlx_path.npy")
+        save_file = os.path.join(self.test_dir, "mlx_path.npy")
         save_arr = mx.ones((32,))
         mx.save(Path(save_file), save_arr)
 
@@ -85,7 +85,7 @@ class TestLoad(mlx_tests.MLXTestCase):
         b = np.random.randn(8).astype(np.float64)
         c = a + 0j * b
         np.save(save_file, c)
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             out = mx.load(save_file, stream=mx.cpu)
 
     def test_load_npy_read_error(self):
@@ -119,7 +119,7 @@ class TestLoad(mlx_tests.MLXTestCase):
         # the producer_stream, but still sync to clear the errors.
         try:
             mx.synchronize(producer_stream)
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
     def test_save_over_lazily_loaded_safetensors(self):
@@ -142,7 +142,7 @@ class TestLoad(mlx_tests.MLXTestCase):
 
     def test_save_and_load_safetensors(self):
         test_file = os.path.join(self.test_dir, "test.safetensors")
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             mx.save_safetensors(test_file, {"a": mx.ones((4, 4))}, {"testing": 0})
 
         for obj in [str, Path]:
@@ -210,7 +210,7 @@ class TestLoad(mlx_tests.MLXTestCase):
                             mx.array_equal(load_dict["test"], save_dict["test"])
                         )
 
-        save_file_mlx = os.path.join(self.test_dir, f"mlx_path_test_fs.gguf")
+        save_file_mlx = os.path.join(self.test_dir, "mlx_path_test_fs.gguf")
         save_dict = {"test": mx.ones(shape)}
         mx.save_gguf(Path(save_file_mlx), save_dict)
         load_dict = mx.load(Path(save_file_mlx))
@@ -327,7 +327,7 @@ class TestLoad(mlx_tests.MLXTestCase):
         if not os.path.isdir(self.test_dir):
             os.mkdir(self.test_dir)
 
-        save_file_mlx = os.path.join(self.test_dir, f"mlx_gguf_with_metadata.gguf")
+        save_file_mlx = os.path.join(self.test_dir, "mlx_gguf_with_metadata.gguf")
         save_dict = {"test": mx.ones((4, 4), dtype=mx.int32)}
         metadata = {}
 
@@ -360,7 +360,7 @@ class TestLoad(mlx_tests.MLXTestCase):
         if not os.path.isdir(self.test_dir):
             os.mkdir(self.test_dir)
 
-        save_file_mlx = os.path.join(self.test_dir, f"mlx_gguf_with_metadata.gguf")
+        save_file_mlx = os.path.join(self.test_dir, "mlx_gguf_with_metadata.gguf")
         save_dict = {"test": mx.ones((4, 4), dtype=mx.int32)}
 
         # Test scalars and one dimensional arrays
@@ -396,7 +396,7 @@ class TestLoad(mlx_tests.MLXTestCase):
         if not os.path.isdir(self.test_dir):
             os.mkdir(self.test_dir)
 
-        save_file_mlx = os.path.join(self.test_dir, f"mlx_gguf_with_metadata.gguf")
+        save_file_mlx = os.path.join(self.test_dir, "mlx_gguf_with_metadata.gguf")
         save_dict = {"test": mx.ones((4, 4), dtype=mx.int32)}
 
         # Test string and array

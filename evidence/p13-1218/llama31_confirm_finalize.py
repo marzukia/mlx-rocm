@@ -82,7 +82,7 @@ def main():
     lines = ["# LLAMA31 20-REP CONFIRMATION terminal", ""]
     result_path = raw / (FACE + ".json")
     if not result_path.exists():
-        lines.append("FACE %s status=MISSING rc=%s elapsed_s=%s." % (FACE, rc, elapsed))
+        lines.append(f"FACE {FACE} status=MISSING rc={rc} elapsed_s={elapsed}.")
         data = {}
     else:
         data = json.loads(result_path.read_text())
@@ -95,7 +95,7 @@ def main():
         else:
             status = "INSTRUMENT_COMPLETE_PENDING_CLOUDY_PERCENTAGE"
         lines.append(
-            "FACE %s status=%s attempts=%d cold_excluded=1 surviving_steady_reps=%d median_ms=%s spread_ms=%s worst_steady_ms=%s evictions=%s churn_state_label=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."
+            "FACE %s status=%s attempts=%d cold_excluded=1 surviving_steady_reps=%d median_ms=%s spread_ms=%s worst_steady_ms=%s evictions=%s churn_state_label=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."  # noqa: UP031
             % (
                 FACE,
                 status,
@@ -115,16 +115,14 @@ def main():
     prefill_tok_s, prompt_n = denominator()
     if prefill_tok_s is None or prompt_n is None:
         lines.append(
-            "DENOMINATOR %s status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
-            % FACE
+            f"DENOMINATOR {FACE} status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
         )
     else:
         lines.append(
-            "DENOMINATOR %s status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; prefill_tok_s=%s prompt_n=%s; percentage computed by Cloudy."
-            % (FACE, prefill_tok_s, prompt_n)
+            f"DENOMINATOR {FACE} status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; prefill_tok_s={prefill_tok_s} prompt_n={prompt_n}; percentage computed by Cloudy."
         )
     lines.append(
-        "CONFIRMATION run_rc=%s; no anchor percentage is computed here." % run_rc
+        f"CONFIRMATION run_rc={run_rc}; no anchor percentage is computed here."
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
     names = sorted(
@@ -135,18 +133,19 @@ def main():
         dst.write_text(scrub(src.read_text(errors="replace"), home, box))
     tracked = [dst.name for _src, dst in pairs]
     manifest_lines = [
-        "# LLAMA31 20-REP CONFIRMATION attempt %s manifest"
-        % os.environ.get("ATTEMPT", "1"),
+        "# LLAMA31 20-REP CONFIRMATION attempt {} manifest".format(
+            os.environ.get("ATTEMPT", "1")
+        ),
         "# Tracked-copy digests:",
     ]
-    manifest_lines += ["%s  %s" % (md5(out / name), name) for name in sorted(tracked)]
+    manifest_lines += [f"{md5(out / name)}  {name}" for name in sorted(tracked)]
     manifest_lines += [
         "# Provenance (hashes only):",
-        "tool_md5=%s" % md5(tool),
-        "finalize_md5=%s" % md5(__file__),
-        "wheel_so_md5=%s" % md5(so),
-        "prompt_md5=%s" % md5(prompt),
-        "run_rc=%s" % run_rc,
+        f"tool_md5={md5(tool)}",
+        f"finalize_md5={md5(__file__)}",
+        f"wheel_so_md5={md5(so)}",
+        f"prompt_md5={md5(prompt)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(manifest_lines) + "\n")
@@ -170,7 +169,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad.append(f"{path}:{number}:{line}")
     print(
-        "LLAMA31-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "LLAMA31-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad))
     )
     if hits or broad:

@@ -65,7 +65,9 @@ def make_terminal():
         "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|",
     ]
     for item in EVALUATION["rounds"]:
-        lines.append(f"| {item['round']} | {item['control_rc']} | {number(item['control_median_ms'])} | {number(item['control_sem_ms'])} | {item['candidate_rc']} | {number(item['candidate_median_ms'])} | {number(item['candidate_minus_control_delta_ms'])} | {item['closing_rc']} | {number(item['closing_control_median_ms'])} | {boolean(item['closing_agreement_within_2_percent'])} | {boolean(item['graded'])} | {'UNQUOTED_INSTRUMENT_FINDING' if EVALUATION['reads']['c']['rounds_disagree'] else item['wall_quote_status']} |")
+        lines.append(
+            f"| {item['round']} | {item['control_rc']} | {number(item['control_median_ms'])} | {number(item['control_sem_ms'])} | {item['candidate_rc']} | {number(item['candidate_median_ms'])} | {number(item['candidate_minus_control_delta_ms'])} | {item['closing_rc']} | {number(item['closing_control_median_ms'])} | {boolean(item['closing_agreement_within_2_percent'])} | {boolean(item['graded'])} | {'UNQUOTED_INSTRUMENT_FINDING' if EVALUATION['reads']['c']['rounds_disagree'] else item['wall_quote_status']} |"
+        )
     lines += [
         "",
         "## Arm result index",
@@ -74,7 +76,9 @@ def make_terminal():
         "|---:|---|---:|---:|---|---:|---:|---:|",
     ]
     for record in RUNS:
-        lines.append(f"| {record['order_index']} | {record['label']} | {record['round']} | {record['rc']} | attempt1/results/{record['label']}.json | {number(record['median_ms'])} | {record['steady_n']} | {record['outlier_count']} |")
+        lines.append(
+            f"| {record['order_index']} | {record['label']} | {record['round']} | {record['rc']} | attempt1/results/{record['label']}.json | {number(record['median_ms'])} | {record['steady_n']} | {record['outlier_count']} |"
+        )
     lines += [
         "",
         "## Cross-round control shifts",
@@ -86,7 +90,9 @@ def make_terminal():
     for left, right in combinations(summaries, 2):
         delta = abs(left["control_median_ms"] - right["control_median_ms"])
         sem_sum = left["control_sem_ms"] + right["control_sem_ms"]
-        lines.append(f"| {left['round']}-{right['round']} | {delta:.6f} | {sem_sum:.6f} | {boolean(delta <= sem_sum)} |")
+        lines.append(
+            f"| {left['round']}-{right['round']} | {delta:.6f} | {sem_sum:.6f} | {boolean(delta <= sem_sum)} |"
+        )
     lines += [
         "",
         f"Graded round: {EVALUATION['graded_round'] or 'NONE'}; rounds disagree: {boolean(EVALUATION['reads']['c']['rounds_disagree'])}; wall assignment: CLOUDY.",
@@ -110,7 +116,9 @@ def make_result():
         "",
     ]
     for item in EVALUATION["rounds"]:
-        lines.append(f"- Round {item['round']}: control {number(item['control_median_ms'])} ms; candidate {number(item['candidate_median_ms'])} ms; delta {number(item['candidate_minus_control_delta_ms'])} ms; closing control {number(item['closing_control_median_ms'])} ms; control SEM {number(item['control_sem_ms'])} ms; graded {boolean(item['graded'])}; wall quote {'UNQUOTED_INSTRUMENT_FINDING' if EVALUATION['reads']['c']['rounds_disagree'] else item['wall_quote_status']}.")
+        lines.append(
+            f"- Round {item['round']}: control {number(item['control_median_ms'])} ms; candidate {number(item['candidate_median_ms'])} ms; delta {number(item['candidate_minus_control_delta_ms'])} ms; closing control {number(item['closing_control_median_ms'])} ms; control SEM {number(item['control_sem_ms'])} ms; graded {boolean(item['graded'])}; wall quote {'UNQUOTED_INSTRUMENT_FINDING' if EVALUATION['reads']['c']['rounds_disagree'] else item['wall_quote_status']}."
+        )
     reads = EVALUATION["reads"]
     lines += [
         "",
@@ -138,4 +146,13 @@ for record in RUNS:
     make_arm_log(record)
 make_terminal()
 make_result()
-print(json.dumps({"arm_logs": len(RUNS), "terminal": str(ROOT / "TERMINAL.md"), "result": str(ROOT / "RESULT.md")}, sort_keys=True))
+print(
+    json.dumps(
+        {
+            "arm_logs": len(RUNS),
+            "terminal": str(ROOT / "TERMINAL.md"),
+            "result": str(ROOT / "RESULT.md"),
+        },
+        sort_keys=True,
+    )
+)

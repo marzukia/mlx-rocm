@@ -12,15 +12,15 @@ HOST = "marz" + "uki"
 DOMAIN = "junk" + "yard\\.sh"
 EMAIL_DOMAIN = "ag" + ".mrzk" + ".io"
 PATTERNS = {
-    "hostname": re.compile(HOST + r"-[A-Za-z0-9_-]+", re.I),
+    "hostname": re.compile(HOST + r"-[A-Za-z0-9_-]+", re.IGNORECASE),
     "tailnet": re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
-    "operator": re.compile(OPERATOR, re.I),
+    "operator": re.compile(OPERATOR, re.IGNORECASE),
     "operator_home": re.compile("/home/" + OPERATOR),
     "guest_user": re.compile("thebox" + "vm@"),
     "guest_lan": re.compile(r"192\.168\.122\.\d+"),
     "box_lan": re.compile(r"192\.168\.1\.\d+\b"),
     "guest_models": re.compile("/mnt/" + "models"),
-    "personal_domain": re.compile(DOMAIN, re.I),
+    "personal_domain": re.compile(DOMAIN, re.IGNORECASE),
     "personal_email": re.compile(r"[A-Za-z0-9_.-]+@" + EMAIL_DOMAIN),
 }
 METADATA = {
@@ -32,7 +32,7 @@ METADATA = {
 }
 REPLACEMENTS = (
     (re.compile("/home/" + OPERATOR), "<HOME>"),
-    (re.compile(HOST + r"-[A-Za-z0-9_-]+", re.I), "<HOST>"),
+    (re.compile(HOST + r"-[A-Za-z0-9_-]+", re.IGNORECASE), "<HOST>"),
     (PATTERNS["tailnet"], "<TAILNET>"),
     (PATTERNS["operator"], "<OPERATOR>"),
     (PATTERNS["guest_user"], "<GUEST_USER>@"),

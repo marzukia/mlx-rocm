@@ -10,7 +10,14 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-FAMILIES = ("tensile_gemm", "mlx_quantised_path", "dense_matvec", "attention", "staging", "other")
+FAMILIES = (
+    "tensile_gemm",
+    "mlx_quantised_path",
+    "dense_matvec",
+    "attention",
+    "staging",
+    "other",
+)
 EXPECTED_TOK_S = 9609.1
 TOLERANCE = 0.05
 COVERAGE_BAND = (0.85, 1.0)
@@ -47,13 +54,34 @@ def family_for(name):
         return "dense_matvec"
     if name.startswith("Cijk_"):
         return "tensile_gemm"
-    if any(token in lowered for token in ("qmv_wide_kernel", "affine_dequantize_packed_kernel", "mul_mat_q", "qmm")):
+    if any(
+        token in lowered
+        for token in (
+            "qmv_wide_kernel",
+            "affine_dequantize_packed_kernel",
+            "mul_mat_q",
+            "qmm",
+        )
+    ):
         return "mlx_quantised_path"
     if "mul_mat" in lowered or "gemm" in lowered:
         return "tensile_gemm"
     if any(token in lowered for token in ("sdpa", "attention", "flash", "logsumexp")):
         return "attention"
-    if any(token in lowered for token in ("dequant", "copy_", "copybuffer", "fillbuffer", "slice_", "gather_", "staging", "quantize", "quantise")):
+    if any(
+        token in lowered
+        for token in (
+            "dequant",
+            "copy_",
+            "copybuffer",
+            "fillbuffer",
+            "slice_",
+            "gather_",
+            "staging",
+            "quantize",
+            "quantise",
+        )
+    ):
         return "staging"
     return "other"
 
@@ -64,7 +92,11 @@ def grid_shape(row):
 
 def trace_rows(path):
     with path.open(errors="replace", newline="") as handle:
-        return [row for row in csv.DictReader(handle) if row.get("Kind") == "KERNEL_DISPATCH"]
+        return [
+            row
+            for row in csv.DictReader(handle)
+            if row.get("Kind") == "KERNEL_DISPATCH"
+        ]
 
 
 def duration_ms(row):
@@ -79,7 +111,11 @@ def analyze_reference(root):
     errors = []
     raw_path = root / "raw" / "reference-profiled-a.json"
     payload = json.loads(raw_path.read_text())
-    records = [row for row in payload.get("records", []) if not row.get("warmup") and row.get("prompt_n") == 978]
+    records = [
+        row
+        for row in payload.get("records", [])
+        if not row.get("warmup") and row.get("prompt_n") == 978
+    ]
     if len(records) != 9:
         errors.append(f"STEADY_RECORD_COUNT={len(records)}")
     prompt_sha = payload.get("prompt_sha256")
@@ -98,9 +134,15 @@ def analyze_reference(root):
     provenance = read_env(root / "provenance.env")
     version_log = root / "logs" / "profiler-version.log"
     server_log = root / "logs" / "reference-profiled-a-server.log"
-    version_text = version_log.read_text(errors="replace") if version_log.exists() else ""
+    version_text = (
+        version_log.read_text(errors="replace") if version_log.exists() else ""
+    )
     server_text = server_log.read_text(errors="replace") if server_log.exists() else ""
-    unsupported = bool(re.search(r"unsupported[- ]device", version_text + "\n" + server_text, re.I))
+    unsupported = bool(
+        re.search(
+            r"unsupported[- ]device", version_text + "\n" + server_text, re.IGNORECASE
+        )
+    )
     support_banner = "version:" in version_text and "HSA version" in server_text
     if unsupported:
         errors.append("PROFILER_UNSUPPORTED_DEVICE")
@@ -126,7 +168,11 @@ def analyze_reference(root):
     kernel_series = defaultdict(list)
     if rows:
         for record in records:
-            selected = [row for row in rows if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]]
+            selected = [
+                row
+                for row in rows
+                if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]
+            ]
             if not selected:
                 errors.append(f"REP_{record.get('index')}_ZERO_ROWS")
                 continue
@@ -144,18 +190,26 @@ def analyze_reference(root):
             wall = float(record["http_wall_ms"])
             gpu_total = sum(value[1] for value in families.values())
             coverage = gpu_total / wall if wall else None
-            per_rep.append({
-                "rep": record.get("index"),
-                "wall_ms": wall,
-                "prompt_ms": float(record["prompt_ms"]),
-                "gpu_ms": gpu_total,
-                "coverage_ratio": coverage,
-                "families": families,
-                "kernel_rows": [
-                    {"family": key[0], "kernel_name": key[1], "grid_shape": key[2], "launches": value[0], "gpu_ms": value[1]}
-                    for key, value in sorted(kernels.items())
-                ],
-            })
+            per_rep.append(
+                {
+                    "rep": record.get("index"),
+                    "wall_ms": wall,
+                    "prompt_ms": float(record["prompt_ms"]),
+                    "gpu_ms": gpu_total,
+                    "coverage_ratio": coverage,
+                    "families": families,
+                    "kernel_rows": [
+                        {
+                            "family": key[0],
+                            "kernel_name": key[1],
+                            "grid_shape": key[2],
+                            "launches": value[0],
+                            "gpu_ms": value[1],
+                        }
+                        for key, value in sorted(kernels.items())
+                    ],
+                }
+            )
             for family, value in families.items():
                 pooled[family][0] += value[0]
                 pooled[family][1] += value[1]
@@ -164,48 +218,77 @@ def analyze_reference(root):
 
     if not per_rep:
         errors.append("NO_SELECTED_RECORDS")
-    coverage_values = [row["coverage_ratio"] for row in per_rep if row["coverage_ratio"] is not None]
+    coverage_values = [
+        row["coverage_ratio"] for row in per_rep if row["coverage_ratio"] is not None
+    ]
     profile_total = sum(row["wall_ms"] for row in per_rep)
     gpu_total = sum(row["gpu_ms"] for row in per_rep)
     pooled_coverage = gpu_total / profile_total if profile_total else None
-    if pooled_coverage is None or not COVERAGE_BAND[0] <= pooled_coverage <= COVERAGE_BAND[1]:
+    if (
+        pooled_coverage is None
+        or not COVERAGE_BAND[0] <= pooled_coverage <= COVERAGE_BAND[1]
+    ):
         errors.append("COVERAGE_OUT_OF_BAND")
-    if any(value is None or not COVERAGE_BAND[0] <= value <= COVERAGE_BAND[1] for value in coverage_values):
+    if any(
+        value is None or not COVERAGE_BAND[0] <= value <= COVERAGE_BAND[1]
+        for value in coverage_values
+    ):
         errors.append("PER_REP_COVERAGE_OUT_OF_BAND")
 
     total_pooled_ms = sum(value[1] for value in pooled.values())
-    pooled_shares = {family: (pooled[family][1] / total_pooled_ms if total_pooled_ms else None) for family in FAMILIES}
+    pooled_shares = {
+        family: (pooled[family][1] / total_pooled_ms if total_pooled_ms else None)
+        for family in FAMILIES
+    }
     family_rollup = []
     for family in FAMILIES:
         values = [row["families"][family] for row in per_rep]
-        family_rollup.append({
-            "family": family,
-            "median_launches_per_steady_pass": median([value[0] for value in values]),
-            "median_gpu_ms_per_steady_pass": median([value[1] for value in values]),
-            "pooled_launches": pooled[family][0],
-            "pooled_gpu_ms": pooled[family][1],
-            "pooled_share": pooled_shares[family],
-            "independent_medians_label": "independent medians, do not sum to 100 percent",
-        })
+        family_rollup.append(
+            {
+                "family": family,
+                "median_launches_per_steady_pass": median(
+                    [value[0] for value in values]
+                ),
+                "median_gpu_ms_per_steady_pass": median([value[1] for value in values]),
+                "pooled_launches": pooled[family][0],
+                "pooled_gpu_ms": pooled[family][1],
+                "pooled_share": pooled_shares[family],
+                "independent_medians_label": "independent medians, do not sum to 100 percent",
+            }
+        )
 
     kernel_rollup = []
     for (family, name, grid), values in sorted(kernel_series.items()):
-        kernel_rollup.append({
-            "family": family,
-            "kernel_name": name,
-            "grid_shape": grid,
-            "median_launches_per_steady_pass": median([value[0] for value in values]),
-            "median_gpu_ms_per_steady_pass": median([value[1] for value in values]),
-            "pooled_launches": sum(value[0] for value in values),
-            "pooled_gpu_ms": sum(value[1] for value in values),
-        })
+        kernel_rollup.append(
+            {
+                "family": family,
+                "kernel_name": name,
+                "grid_shape": grid,
+                "median_launches_per_steady_pass": median(
+                    [value[0] for value in values]
+                ),
+                "median_gpu_ms_per_steady_pass": median([value[1] for value in values]),
+                "pooled_launches": sum(value[0] for value in values),
+                "pooled_gpu_ms": sum(value[1] for value in values),
+            }
+        )
 
     ours_path = root / "scripts" / "ours-family-summary.json"
-    ours = json.loads(ours_path.read_text()) if ours_path.exists() else {"family_summary": []}
+    ours = (
+        json.loads(ours_path.read_text())
+        if ours_path.exists()
+        else {"family_summary": []}
+    )
     ours_rows = {row["family"]: row for row in ours.get("family_summary", [])}
-    ours_total_ms = sum(float(row.get("total_gpu_ms", 0.0)) for row in ours_rows.values())
+    ours_total_ms = sum(
+        float(row.get("total_gpu_ms", 0.0)) for row in ours_rows.values()
+    )
     ours_shares = {
-        family: (float(ours_rows[family].get("total_gpu_ms", 0.0)) / ours_total_ms if ours_total_ms and family in ours_rows else None)
+        family: (
+            float(ours_rows[family].get("total_gpu_ms", 0.0)) / ours_total_ms
+            if ours_total_ms and family in ours_rows
+            else None
+        )
         for family in FAMILIES
     }
     if not ours_rows:
@@ -217,26 +300,42 @@ def analyze_reference(root):
         family = row["family"]
         reference_share = row["pooled_share"]
         ours_share = ours_shares.get(family)
-        ratio = reference_share / ours_share if reference_share is not None and ours_share else None
+        ratio = (
+            reference_share / ours_share
+            if reference_share is not None and ours_share
+            else None
+        )
         ours_row = ours_rows.get(family, {})
         different_fields = []
         if ratio is not None and ratio > 1.0:
             above.append(family)
-            different_fields = ["family_share", "kernel_ms_per_pass", "launches_per_pass", "wall_ms_per_pass", "coverage_ratio", "kernel_name", "grid_shape"]
-        comparison.append({
-            "family": family,
-            "reference_pooled_share": reference_share,
-            "ours_pooled_share": ours_share,
-            "share_ratio": ratio,
-            "above_100_percent_of_ours": bool(ratio is not None and ratio > 1.0),
-            "reference_median_gpu_ms": row["median_gpu_ms_per_steady_pass"],
-            "ours_median_gpu_ms": ours_row.get("gpu_ms_per_steady_pass_median"),
-            "reference_pooled_launches": row["pooled_launches"],
-            "ours_pooled_launches": ours_row.get("total_launches"),
-            "different_fields": different_fields,
-        })
+            different_fields = [
+                "family_share",
+                "kernel_ms_per_pass",
+                "launches_per_pass",
+                "wall_ms_per_pass",
+                "coverage_ratio",
+                "kernel_name",
+                "grid_shape",
+            ]
+        comparison.append(
+            {
+                "family": family,
+                "reference_pooled_share": reference_share,
+                "ours_pooled_share": ours_share,
+                "share_ratio": ratio,
+                "above_100_percent_of_ours": bool(ratio is not None and ratio > 1.0),
+                "reference_median_gpu_ms": row["median_gpu_ms_per_steady_pass"],
+                "ours_median_gpu_ms": ours_row.get("gpu_ms_per_steady_pass_median"),
+                "reference_pooled_launches": row["pooled_launches"],
+                "ours_pooled_launches": ours_row.get("total_launches"),
+                "different_fields": different_fields,
+            }
+        )
 
-    attention_ratio = next((row["share_ratio"] for row in comparison if row["family"] == "attention"), None)
+    attention_ratio = next(
+        (row["share_ratio"] for row in comparison if row["family"] == "attention"), None
+    )
     near = attention_ratio is not None and 0.75 <= attention_ratio <= 1.25
     far_below = attention_ratio is not None and attention_ratio < 0.75
     reads = {
@@ -245,25 +344,40 @@ def analyze_reference(root):
             "status": "FIRED" if near else "NOT_FIRED",
             "attention_share_ratio": attention_ratio,
             "near_rule": "0.75 <= reference_share / ours_share <= 1.25",
-            "interpretation": "matrix route and packed 4-bit path are the target" if near else "not selected",
+            "interpretation": "matrix route and packed 4-bit path are the target"
+            if near
+            else "not selected",
         },
         "read_b": {
             "name": "reference attention far below ours",
             "status": "FIRED" if far_below else "NOT_FIRED",
             "attention_share_ratio": attention_ratio,
             "far_below_rule": "reference_share / ours_share < 0.75",
-            "interpretation": "attention gets the first structural candidate" if far_below else "not selected",
+            "interpretation": "attention gets the first structural candidate"
+            if far_below
+            else "not selected",
         },
         "read_c": {
             "name": "any reference family share above 100 percent of ours",
             "status": "FIRED" if above else "NOT_FIRED",
             "families": above,
-            "different_fields": {family: next(row["different_fields"] for row in comparison if row["family"] == family) for family in above},
-            "interpretation": "instrument finding; no win claim" if above else "no above-ours family",
+            "different_fields": {
+                family: next(
+                    row["different_fields"]
+                    for row in comparison
+                    if row["family"] == family
+                )
+                for family in above
+            },
+            "interpretation": "instrument finding; no win claim"
+            if above
+            else "no above-ours family",
         },
     }
     instrument_finding = bool(above)
-    status = "PARTITION" if not errors and not instrument_finding else "INSTRUMENT_FINDING"
+    status = (
+        "PARTITION" if not errors and not instrument_finding else "INSTRUMENT_FINDING"
+    )
     result = {
         "status": status,
         "partition_published": not errors and not instrument_finding,
@@ -272,7 +386,13 @@ def analyze_reference(root):
         "build": "NOT_RUN",
         "errors": errors,
         "instrument_finding": instrument_finding,
-        "scope": {"pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED", "anchor_change": "NONE", "product_change": "NONE"},
+        "scope": {
+            "pr": "NONE",
+            "merge": "NONE",
+            "vllm": "UNTOUCHED",
+            "anchor_change": "NONE",
+            "product_change": "NONE",
+        },
         "prompt": {"tokens": 978, "sha256": prompt_sha},
         "profiler": {
             "path": provenance.get("profiler_path"),
@@ -295,7 +415,9 @@ def analyze_reference(root):
             "tok_s": anchor_tok_s,
             "expected_tok_s": EXPECTED_TOK_S,
             "tolerance": TOLERANCE,
-            "source": str(anchor_path.relative_to(root)) if anchor_path.exists() else None,
+            "source": str(anchor_path.relative_to(root))
+            if anchor_path.exists()
+            else None,
         },
         "coverage": {
             "band": list(COVERAGE_BAND),
@@ -303,7 +425,9 @@ def analyze_reference(root):
             "per_rep_ratios": coverage_values,
             "per_rep_min": min(coverage_values) if coverage_values else None,
             "per_rep_max": max(coverage_values) if coverage_values else None,
-            "status": "PASS" if not any("COVERAGE" in error for error in errors) else "FAIL",
+            "status": "PASS"
+            if not any("COVERAGE" in error for error in errors)
+            else "FAIL",
         },
         "per_rep": per_rep,
         "family_rollup": family_rollup,
@@ -317,7 +441,9 @@ def analyze_reference(root):
         },
         "method": "select KERNEL_DISPATCH rows by each reference client start_ns/end_ns; exclude warmup; map reference kernel names explicitly into R170's six labels; coverage uses HTTP wall time",
     }
-    (root / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (root / "analysis.json").write_text(
+        json.dumps(result, indent=2, sort_keys=True) + "\n"
+    )
 
     start = read_env(root / "results" / "start.env")
     lines = [
@@ -337,11 +463,17 @@ def analyze_reference(root):
         )
     for key in ("read_a", "read_b", "read_c"):
         read = reads[key]
-        lines.append(f"{key.upper()} status={read['status']} detail={json.dumps(read, sort_keys=True)}")
+        lines.append(
+            f"{key.upper()} status={read['status']} detail={json.dumps(read, sort_keys=True)}"
+        )
     if instrument_finding:
-        lines.append(f"INSTRUMENT_FINDING families={json.dumps(above)} different_fields={json.dumps(reads['read_c']['different_fields'], sort_keys=True)}")
+        lines.append(
+            f"INSTRUMENT_FINDING families={json.dumps(above)} different_fields={json.dumps(reads['read_c']['different_fields'], sort_keys=True)}"
+        )
     lines.append(f"ERRORS: {json.dumps(errors, sort_keys=True)}")
-    lines.append("NO_PERCENTAGE_AGAINST_ANCHOR=true; no build, PR, merge, or vLLM change is published.")
+    lines.append(
+        "NO_PERCENTAGE_AGAINST_ANCHOR=true; no build, PR, merge, or vLLM change is published."
+    )
     (root / "terminal.md").write_text("\n".join(lines) + "\n")
     return 0 if status == "PARTITION" else 2
 
@@ -352,11 +484,22 @@ def main():
     root = Path(sys.argv[1]).resolve()
     try:
         return analyze_reference(root)
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         errors = [f"ANALYZER_EXCEPTION={type(error).__name__}:{error}"]
-        result = {"status": "INSTRUMENT_FINDING", "partition_published": False, "errors": errors, "decode": "FROZEN", "build": "NOT_RUN", "label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED"}
-        (root / "analysis.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-        (root / "terminal.md").write_text(f"STATUS=INSTRUMENT_FINDING\nPARTITION_PUBLISHED=false\nERRORS: {json.dumps(errors)}\nDECODE=FROZEN BUILD=NOT_RUN\n")
+        result = {
+            "status": "INSTRUMENT_FINDING",
+            "partition_published": False,
+            "errors": errors,
+            "decode": "FROZEN",
+            "build": "NOT_RUN",
+            "label": "CANDIDATE_DENOMINATOR_NOT_YET_GRADED",
+        }
+        (root / "analysis.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
+        (root / "terminal.md").write_text(
+            f"STATUS=INSTRUMENT_FINDING\nPARTITION_PUBLISHED=false\nERRORS: {json.dumps(errors)}\nDECODE=FROZEN BUILD=NOT_RUN\n"
+        )
         print(json.dumps(result, sort_keys=True), file=sys.stderr)
         return 2
 

@@ -8,7 +8,7 @@ import os
 import statistics
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -34,9 +34,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -55,7 +55,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -72,7 +72,7 @@ def snapshot():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def weight_file_bytes(model_dir):
@@ -96,17 +96,17 @@ def main():
     pin_env = os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default")
     if pin_env != "default":
         raise RuntimeError("decode battery requires default pin")
-    B("DECODE-FACE-START", "face=%s" % face)
+    B("DECODE-FACE-START", f"face={face}")
     model, tok, model_dir = R.load_engine(model_src)
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     weights = weight_file_bytes(model_dir)
     B(
         "DECODE-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d gen_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s"
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d gen_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s"  # noqa: UP031
         % (
             face,
             model_src,
@@ -153,7 +153,7 @@ def main():
                 generated_token_ids=tokens,
                 stream_sha=sha_stream(tokens),
             )
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             after = snapshot()
             record.update(
                 prefill_wall_ms=record.get("prefill_wall_ms"),
@@ -163,12 +163,12 @@ def main():
                 active_after_bytes=mx.get_active_memory(),
                 peak_after_bytes=mx.get_peak_memory(),
                 cache_after_bytes=mx.get_cache_memory(),
-                error="%s: %s" % (type(exc).__name__, str(exc)[:300]),
+                error=f"{type(exc).__name__}: {str(exc)[:300]}",
             )
         records.append(record)
         B(
             "DECODE-REP",
-            "face=%s rep=%d cold=%s prefill_wall_ms=%s full_wall_ms=%s decode_wall_ms=%s decode_tok_s=%s evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
+            "face=%s rep=%d cold=%s prefill_wall_ms=%s full_wall_ms=%s decode_wall_ms=%s decode_tok_s=%s evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
             % (
                 face,
                 rep,
@@ -272,7 +272,7 @@ def main():
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "DECODE-STEADY",
-        "face=%s n=%d decode_median_tok_s=%s decode_spread_tok_s=%s decode_median_ms=%s decode_spread_ms=%s evictions=%s stream_stable=%s valid=%s malloc_deaths=%d"
+        "face=%s n=%d decode_median_tok_s=%s decode_spread_tok_s=%s decode_median_ms=%s decode_spread_ms=%s evictions=%s stream_stable=%s valid=%s malloc_deaths=%d"  # noqa: UP031
         % (
             face,
             len(steady),
@@ -288,7 +288,7 @@ def main():
     )
     B(
         "DECODE-FACE-DONE",
-        "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid),
+        "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid),  # noqa: UP031
     )
     return 0 if valid else 2
 
@@ -296,12 +296,13 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         face = sys.argv[1] if len(sys.argv) > 1 else "unknown"
         B(
             "DECODE-ERROR",
-            "face=%s %s: %s"
-            % (face, type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "face={} {}: {}".format(
+                face, type(exc).__name__, str(exc).replace("\n", " ")[:500]
+            ),
         )
         out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

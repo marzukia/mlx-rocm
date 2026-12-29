@@ -7,7 +7,8 @@ import time
 from functools import partial
 
 import mlx.core as mx
-import mlx.nn as nn
+
+from mlx import nn
 
 
 def int_or_list(x):
@@ -203,7 +204,7 @@ def mish(x: mx.array):
     mx.eval(y)
 
 
-def leaky_relu(x):
+def leaky_relu(x):  # noqa: F811
     y = x
     for i in range(100):
         y = nn.leaky_relu(y)
@@ -224,7 +225,7 @@ def relu6(x):
     mx.eval(y)
 
 
-def softplus(x):
+def softplus(x):  # noqa: F811
     y = x
     for i in range(100):
         y = nn.softplus(y)
@@ -287,7 +288,6 @@ def rope(x):
     *_, N, D = x.shape
     ys = []
     for i in range(10):
-        shape = x.shape
         x = mx.reshape(x, (-1, N, D))
         positions = mx.arange(N)
         freqs = mx.exp(mx.arange(0.0, D // 2) / math.log(10000 / (D // 2 - 1)))

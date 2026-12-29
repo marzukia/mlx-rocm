@@ -48,9 +48,13 @@ def grid(row):
 def function_for_reference(name):
     if "fillBufferAligned" in name:
         return "setup"
-    if any(token in name for token in ("mul_mat_q", "mul_mat_vec_q", "quantize_mmq_q8_1")):
+    if any(
+        token in name for token in ("mul_mat_q", "mul_mat_vec_q", "quantize_mmq_q8_1")
+    ):
         return "matrix"
-    if any(token in name.lower() for token in ("flash", "attention", "sdpa", "logsumexp")):
+    if any(
+        token in name.lower() for token in ("flash", "attention", "sdpa", "logsumexp")
+    ):
         return "attention"
     return "small-op"
 
@@ -72,7 +76,9 @@ def family_buckets(rows, value_key):
 
 def main():
     if len(sys.argv) != 5:
-        raise SystemExit("usage: r177_analyze.py REPO_ROOT OUT_DIR REFERENCE_RERUN_ROOT REFERENCE_RC")
+        raise SystemExit(
+            "usage: r177_analyze.py REPO_ROOT OUT_DIR REFERENCE_RERUN_ROOT REFERENCE_RC"
+        )
     repo = Path(sys.argv[1]).resolve()
     out = Path(sys.argv[2]).resolve()
     rerun = Path(sys.argv[3]).resolve()
@@ -124,7 +130,7 @@ def main():
         "other": "small-op",
     }
     ref_family = {row["family"]: row for row in ref_rows}
-    our_family = {row["family"]: row for row in ours_rows}
+    {row["family"]: row for row in ours_rows}
     after = defaultdict(float)
     after_launches = defaultdict(float)
     for family, function in audit_family_function.items():
@@ -158,21 +164,23 @@ def main():
             ref_launches = after_launches[function]
             our_launches = our_after_launches[function]
         excess = our_value - ref_after
-        comparison.append({
-            "function": function,
-            "regime": "PUBLISHED_BEFORE_AND_AUDIT_SYMMETRIC_AFTER",
-            "before_reference_ms": before["reference_ms"],
-            "before_ours_ms": before["ours_ms"],
-            "before_excess_ms": before["excess_ms"],
-            "after_reference_ms": ref_after,
-            "after_ours_ms": our_value,
-            "after_excess_ms": excess,
-            "after_reference_launches_per_steady_pass": ref_launches,
-            "after_ours_launches_per_steady_pass": our_launches,
-            "rescale_factor": RESCALE,
-            "graded_ruler_excess_ms": excess * RESCALE,
-            "win_claim": "NONE",
-        })
+        comparison.append(
+            {
+                "function": function,
+                "regime": "PUBLISHED_BEFORE_AND_AUDIT_SYMMETRIC_AFTER",
+                "before_reference_ms": before["reference_ms"],
+                "before_ours_ms": before["ours_ms"],
+                "before_excess_ms": before["excess_ms"],
+                "after_reference_ms": ref_after,
+                "after_ours_ms": our_value,
+                "after_excess_ms": excess,
+                "after_reference_launches_per_steady_pass": ref_launches,
+                "after_ours_launches_per_steady_pass": our_launches,
+                "rescale_factor": RESCALE,
+                "graded_ruler_excess_ms": excess * RESCALE,
+                "win_claim": "NONE",
+            }
+        )
     write_csv(out / "BEFORE-AFTER.csv", comparison, list(comparison[0]))
 
     # Preserve the complete R174 kernel mapping and its exact bucket sensitivity.
@@ -181,7 +189,10 @@ def main():
     full = defaultdict(lambda: defaultdict(float))
     full_launches = defaultdict(lambda: defaultdict(float))
     for row in mapping_rows:
-        if row["function"] != "setup" and row["window_status"] not in ("INSIDE_9_STEADY_WINDOWS", "INSIDE_9_HARNESS_REP_WINDOWS"):
+        if row["function"] != "setup" and row["window_status"] not in (
+            "INSIDE_9_STEADY_WINDOWS",
+            "INSIDE_9_HARNESS_REP_WINDOWS",
+        ):
             continue
         engine = row["engine"]
         function = row["function"]
@@ -191,42 +202,44 @@ def main():
     for function in ("matrix", "attention", "small-op", "setup"):
         ref_value = full["reference"].get(function, 0.0)
         our_value = full["ours"].get(function, 0.0)
-        sensitivity.append({
-            "function": function,
-            "regime": "R174_COMPLETE_KERNEL_MAPPING_SENSITIVITY",
-            "reference_ms": ref_value,
-            "ours_ms": our_value,
-            "excess_ms": our_value - ref_value,
-            "reference_raw_launches": full_launches["reference"].get(function, 0),
-            "ours_raw_launches": full_launches["ours"].get(function, 0),
-            "rescale_factor": RESCALE,
-            "win_claim": "NONE",
-        })
+        sensitivity.append(
+            {
+                "function": function,
+                "regime": "R174_COMPLETE_KERNEL_MAPPING_SENSITIVITY",
+                "reference_ms": ref_value,
+                "ours_ms": our_value,
+                "excess_ms": our_value - ref_value,
+                "reference_raw_launches": full_launches["reference"].get(function, 0),
+                "ours_raw_launches": full_launches["ours"].get(function, 0),
+                "rescale_factor": RESCALE,
+                "win_claim": "NONE",
+            }
+        )
     write_csv(out / "MAPPING-SENSITIVITY.csv", sensitivity, list(sensitivity[0]))
 
     # Name the bucket boundaries rather than hiding them in a total.
     leakage = []
     for row in mapping_rows:
         name = row["kernel_name"]
-        selected = (
-            row["engine"] == "reference" and "mul_mat_vec_q" in name
-        ) or (
+        selected = (row["engine"] == "reference" and "mul_mat_vec_q" in name) or (
             row["engine"] == "ours"
             and row["grid_shape"] in ("3001344x1x1", "1000448x1x1")
             and ("copy_g_byval" in name or "copy_gg_byval" in name)
         )
         if selected:
-            leakage.append({
-                "engine": row["engine"],
-                "function": row["function"],
-                "source_family": row["source_family"],
-                "kernel_name": name,
-                "grid_shape": row["grid_shape"],
-                "gpu_ms_per_steady_pass": row["gpu_ms"],
-                "source_file": row["source_file"],
-                "source_line": row["source_line"],
-                "rescale_factor": RESCALE,
-            })
+            leakage.append(
+                {
+                    "engine": row["engine"],
+                    "function": row["function"],
+                    "source_family": row["source_family"],
+                    "kernel_name": name,
+                    "grid_shape": row["grid_shape"],
+                    "gpu_ms_per_steady_pass": row["gpu_ms"],
+                    "source_file": row["source_file"],
+                    "source_line": row["source_line"],
+                    "rescale_factor": RESCALE,
+                }
+            )
     write_csv(out / "BUCKET-BOUNDARIES.csv", leakage, list(leakage[0]))
 
     # Stream the candidate trace once and retain only the two attention classes.
@@ -236,7 +249,9 @@ def main():
         raise SystemExit(f"expected nine steady reps, got {len(reps)}")
     rep_by_id = {row["rep"]: row for row in reps}
     selected = defaultdict(list)
-    candidate_trace = repo / R168_REL / "traces/profiled/node-a/2558677_kernel_trace.csv"
+    candidate_trace = (
+        repo / R168_REL / "traces/profiled/node-a/2558677_kernel_trace.csv"
+    )
     with candidate_trace.open(newline="") as handle:
         for row in csv.DictReader(handle):
             start = int(row["Start_Timestamp"])
@@ -246,14 +261,16 @@ def main():
                 continue
             for rep in reps:
                 if rep["start_ns"] <= start <= rep["end_ns"]:
-                    selected[rep["rep"]].append({
-                        "rep": rep["rep"],
-                        "start_ns": start,
-                        "kind": kind,
-                        "kernel_name": name,
-                        "grid_shape": grid(row),
-                        "gpu_ms": max(0, int(row["End_Timestamp"]) - start) / 1e6,
-                    })
+                    selected[rep["rep"]].append(
+                        {
+                            "rep": rep["rep"],
+                            "start_ns": start,
+                            "kind": kind,
+                            "kernel_name": name,
+                            "grid_shape": grid(row),
+                            "gpu_ms": max(0, int(row["End_Timestamp"]) - start) / 1e6,
+                        }
+                    )
                     break
     if set(selected) != set(rep_by_id):
         raise SystemExit("missing attention rows in a steady rep")
@@ -265,49 +282,61 @@ def main():
         fused = [row for row in rows if row["kind"] == FUSED]
         vector = [row for row in rows if row["kind"] == VECTOR]
         if len(fused) != 31 or len(vector) != 64:
-            raise SystemExit(f"rep {rep_id}: expected 31 fused and 64 vector rows, got {len(fused)}/{len(vector)}")
+            raise SystemExit(
+                f"rep {rep_id}: expected 31 fused and 64 vector rows, got {len(fused)}/{len(vector)}"
+            )
         if any(row["grid_shape"] != "3072x16x1" for row in fused):
             raise SystemExit(f"rep {rep_id}: unexpected fused grid")
         if any(row["grid_shape"] != "24576x1x1" for row in vector):
             raise SystemExit(f"rep {rep_id}: unexpected vector grid")
-        if max(row["start_ns"] for row in fused) >= min(row["start_ns"] for row in vector):
+        if max(row["start_ns"] for row in fused) >= min(
+            row["start_ns"] for row in vector
+        ):
             raise SystemExit(f"rep {rep_id}: attention phases are not ordered")
         for index, row in enumerate(fused):
             row["layer"] = index
         for index, row in enumerate(vector):
             row["layer"] = index % 32
             row["decode_step"] = index // 32
-        rep_summary.append({
-            "rep": rep_id,
-            "fused_kernel": fused[0]["kernel_name"],
-            "fused_grid_shape": fused[0]["grid_shape"],
-            "fused_launches": len(fused),
-            "fused_gpu_ms": sum(row["gpu_ms"] for row in fused),
-            "vector_kernel": vector[0]["kernel_name"],
-            "vector_grid_shape": vector[0]["grid_shape"],
-            "vector_launches": len(vector),
-            "vector_gpu_ms": sum(row["gpu_ms"] for row in vector),
-            "decode_steps": 2,
-        })
+        rep_summary.append(
+            {
+                "rep": rep_id,
+                "fused_kernel": fused[0]["kernel_name"],
+                "fused_grid_shape": fused[0]["grid_shape"],
+                "fused_launches": len(fused),
+                "fused_gpu_ms": sum(row["gpu_ms"] for row in fused),
+                "vector_kernel": vector[0]["kernel_name"],
+                "vector_grid_shape": vector[0]["grid_shape"],
+                "vector_launches": len(vector),
+                "vector_gpu_ms": sum(row["gpu_ms"] for row in vector),
+                "decode_steps": 2,
+            }
+        )
         for layer in range(32):
             f = next((row for row in fused if row["layer"] == layer), None)
             v = [row for row in vector if row["layer"] == layer]
-            census_rows.append({
-                "rep": rep_id,
-                "layer_zero_based": layer,
-                "prefill_kernel": f["kernel_name"] if f else "NOT_RUN",
-                "prefill_grid_shape": f["grid_shape"] if f else "NOT_RUN",
-                "prefill_launches": 1 if f else 0,
-                "prefill_gpu_ms": f["gpu_ms"] if f else 0.0,
-                "decode_kernel": v[0]["kernel_name"] if v else "NOT_RUN",
-                "decode_grid_shape": v[0]["grid_shape"] if v else "NOT_RUN",
-                "decode_launches": len(v),
-                "decode_gpu_ms": sum(row["gpu_ms"] for row in v),
-                "status": "FUSED_PREFILL_AND_VECTOR_DECODE" if f else "NOT_RUN_CACHE_ONLY_PRUNED",
-                "not_run_cost_s": 0.0 if not f else "",
-                "not_on_fused_path_file_line": "/tmp/r177-model/mlx_lm_generate.py:452-461" if not f else "",
-                "rescale_factor": RESCALE,
-            })
+            census_rows.append(
+                {
+                    "rep": rep_id,
+                    "layer_zero_based": layer,
+                    "prefill_kernel": f["kernel_name"] if f else "NOT_RUN",
+                    "prefill_grid_shape": f["grid_shape"] if f else "NOT_RUN",
+                    "prefill_launches": 1 if f else 0,
+                    "prefill_gpu_ms": f["gpu_ms"] if f else 0.0,
+                    "decode_kernel": v[0]["kernel_name"] if v else "NOT_RUN",
+                    "decode_grid_shape": v[0]["grid_shape"] if v else "NOT_RUN",
+                    "decode_launches": len(v),
+                    "decode_gpu_ms": sum(row["gpu_ms"] for row in v),
+                    "status": "FUSED_PREFILL_AND_VECTOR_DECODE"
+                    if f
+                    else "NOT_RUN_CACHE_ONLY_PRUNED",
+                    "not_run_cost_s": 0.0 if not f else "",
+                    "not_on_fused_path_file_line": "/tmp/r177-model/mlx_lm_generate.py:452-461"
+                    if not f
+                    else "",
+                    "rescale_factor": RESCALE,
+                }
+            )
     write_csv(out / "ATTENTION-CENSUS.csv", census_rows, list(census_rows[0]))
     write_csv(out / "ATTENTION-REPS.csv", rep_summary, list(rep_summary[0]))
 
@@ -315,22 +344,37 @@ def main():
     for layer in range(32):
         rows = [row for row in census_rows if row["layer_zero_based"] == layer]
         first = rows[0]
-        summary.append({
-            "layer_zero_based": layer,
-            "prefill_kernel": first["prefill_kernel"],
-            "prefill_grid_shape": first["prefill_grid_shape"],
-            "prefill_launches_per_steady_pass_median": sorted(row["prefill_launches"] for row in rows)[4],
-            "prefill_gpu_ms_median": sorted(row["prefill_gpu_ms"] for row in rows)[4],
-            "decode_kernel": first["decode_kernel"],
-            "decode_grid_shape": first["decode_grid_shape"],
-            "decode_launches_per_steady_pass_median": sorted(row["decode_launches"] for row in rows)[4],
-            "decode_gpu_ms_median": sorted(row["decode_gpu_ms"] for row in rows)[4],
-            "status": first["status"],
-            "not_run_cost_s": first["not_run_cost_s"],
-            "not_on_fused_path_file_line": first["not_on_fused_path_file_line"],
-            "rescale_factor": RESCALE,
-            **{f"rep_{rep['rep']}_prefill_launches": next(row["prefill_launches"] for row in rows if row["rep"] == rep["rep"]) for rep in reps},
-        })
+        summary.append(
+            {
+                "layer_zero_based": layer,
+                "prefill_kernel": first["prefill_kernel"],
+                "prefill_grid_shape": first["prefill_grid_shape"],
+                "prefill_launches_per_steady_pass_median": sorted(
+                    row["prefill_launches"] for row in rows
+                )[4],
+                "prefill_gpu_ms_median": sorted(row["prefill_gpu_ms"] for row in rows)[
+                    4
+                ],
+                "decode_kernel": first["decode_kernel"],
+                "decode_grid_shape": first["decode_grid_shape"],
+                "decode_launches_per_steady_pass_median": sorted(
+                    row["decode_launches"] for row in rows
+                )[4],
+                "decode_gpu_ms_median": sorted(row["decode_gpu_ms"] for row in rows)[4],
+                "status": first["status"],
+                "not_run_cost_s": first["not_run_cost_s"],
+                "not_on_fused_path_file_line": first["not_on_fused_path_file_line"],
+                "rescale_factor": RESCALE,
+                **{
+                    f"rep_{rep['rep']}_prefill_launches": next(
+                        row["prefill_launches"]
+                        for row in rows
+                        if row["rep"] == rep["rep"]
+                    )
+                    for rep in reps
+                },
+            }
+        )
     write_csv(out / "ATTENTION-SUMMARY.csv", summary, list(summary[0]))
 
     package = {
@@ -396,7 +440,15 @@ def main():
             "layer_rows": census_rows,
         },
         "package_provenance": package,
-        "scope": {"card": "FROZEN", "build": "NOT_RUN", "decode": "FROZEN", "new_measurement": False, "pr": "NONE", "merge": "NONE", "vllm": "UNTOUCHED"},
+        "scope": {
+            "card": "FROZEN",
+            "build": "NOT_RUN",
+            "decode": "FROZEN",
+            "new_measurement": False,
+            "pr": "NONE",
+            "merge": "NONE",
+            "vllm": "UNTOUCHED",
+        },
     }
     write_json(out / "analysis.json", result)
     lines = [
@@ -413,14 +465,27 @@ def main():
             f"after_ours_ms={row['after_ours_ms']:.6f} after_excess_ms={row['after_excess_ms']:.6f} "
             f"rescale_factor={RESCALE} graded_ruler_excess_ms={row['graded_ruler_excess_ms']:.6f}"
         )
-    lines.extend([
-        "ATTENTION model_layers=32 fused_per_steady_pass=31 vector_per_steady_pass=64 reps=1,2,3,4,5,6,7,8,9",
-        "MISSING_LAYER layer=31 status=NOT_RUN_CACHE_ONLY_PRUNED cost_s=0.0 file_line=/tmp/r177-model/mlx_lm_generate.py:452-461",
-        "PACKAGE version=0.32.2 installed_path=<HOME>/.venvs/mlx-rocm/lib/python3.14/site-packages/mlx_lm/generate.py generate_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 modeling_phi3_md5=9a7b2286e751066858ac8562458f14c1 tree_match=NONE_AT_BASE",
-        "NO_WIN_CLAIM=true",
-    ])
+    lines.extend(
+        [
+            "ATTENTION model_layers=32 fused_per_steady_pass=31 vector_per_steady_pass=64 reps=1,2,3,4,5,6,7,8,9",
+            "MISSING_LAYER layer=31 status=NOT_RUN_CACHE_ONLY_PRUNED cost_s=0.0 file_line=/tmp/r177-model/mlx_lm_generate.py:452-461",
+            "PACKAGE version=0.32.2 installed_path=<HOME>/.venvs/mlx-rocm/lib/python3.14/site-packages/mlx_lm/generate.py generate_md5=b6d0fc6763a7cabedff830e8ea7ab1e7 modeling_phi3_md5=9a7b2286e751066858ac8562458f14c1 tree_match=NONE_AT_BASE",
+            "NO_WIN_CLAIM=true",
+        ]
+    )
     (out / "terminal.md").write_text("\n".join(lines) + "\n")
-    print(json.dumps({"output": str(out), "reference_rc": reference_rc, "census_rows": len(census_rows), "reps": len(rep_summary), "win_claim": "NONE"}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "output": str(out),
+                "reference_rc": reference_rc,
+                "census_rows": len(census_rows),
+                "reps": len(rep_summary),
+                "win_claim": "NONE",
+            },
+            sort_keys=True,
+        )
+    )
     return 0
 
 

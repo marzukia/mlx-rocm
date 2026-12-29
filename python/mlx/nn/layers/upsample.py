@@ -1,10 +1,11 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import operator
+from collections.abc import Callable
 from functools import partial, reduce
 from itertools import product
 from math import ceil
-from typing import Callable, Literal, Tuple, Union
+from typing import Literal
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -211,7 +212,7 @@ def _validate_antialias_align_corners(align_corners, antialias):
         )
 
 
-def upsample_nearest(x: mx.array, scale_factor: Tuple):
+def upsample_nearest(x: mx.array, scale_factor: tuple):
     dims = x.ndim - 2
     if dims != len(scale_factor):
         raise ValueError("A scale needs to be provided for each spatial dimension")
@@ -232,7 +233,7 @@ def upsample_nearest(x: mx.array, scale_factor: Tuple):
         return x
 
     else:
-        B, *N, C = x.shape
+        _B, *N, _C = x.shape
         indices = [slice(None)]
         for i, (n, s) in enumerate(zip(N, scale_factor)):
             indices.append(_nearest_indices(n, s, i, dims))
@@ -242,13 +243,13 @@ def upsample_nearest(x: mx.array, scale_factor: Tuple):
 
 
 def _interpolate(
-    x: mx.array, scale_factor: Tuple, indices_fn: Callable, align_corners: bool = False
+    x: mx.array, scale_factor: tuple, indices_fn: Callable, align_corners: bool = False
 ):
     dims = x.ndim - 2
     if dims != len(scale_factor):
         raise ValueError("A scale needs to be provided for each spatial dimension")
 
-    B, *N, C = x.shape
+    _B, *N, _C = x.shape
 
     # Compute the sampling grid
     indices = []
@@ -268,7 +269,7 @@ def _interpolate(
 
 
 def _interpolate_separable(
-    x: mx.array, scale_factor: Tuple, indices_fn: Callable, align_corners: bool = False
+    x: mx.array, scale_factor: tuple, indices_fn: Callable, align_corners: bool = False
 ):
     dims = x.ndim - 2
     if dims != len(scale_factor):
@@ -290,7 +291,7 @@ def _interpolate_separable(
 
 def upsample_linear(
     x: mx.array,
-    scale_factor: Tuple,
+    scale_factor: tuple,
     align_corners: bool = False,
     antialias: bool = False,
 ):
@@ -312,7 +313,7 @@ def upsample_linear(
 
 def upsample_cubic(
     x: mx.array,
-    scale_factor: Tuple,
+    scale_factor: tuple,
     align_corners: bool = False,
     antialias: bool = False,
 ):
@@ -418,7 +419,7 @@ class Upsample(Module):
 
     def __init__(
         self,
-        scale_factor: Union[float, Tuple],
+        scale_factor: float | tuple,
         mode: Literal["nearest", "linear", "cubic"] = "nearest",
         align_corners: bool = False,
         antialias: bool = False,
@@ -478,4 +479,4 @@ class Upsample(Module):
         elif self.mode == "cubic":
             return upsample_cubic(x, scale_factor, self.align_corners, self.antialias)
         else:
-            raise Exception(f"Unknown interpolation mode: {self.mode}")
+            raise ValueError(f"Unknown interpolation mode: {self.mode}")

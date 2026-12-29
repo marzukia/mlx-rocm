@@ -2,7 +2,6 @@
 
 import itertools
 import math
-import unittest
 
 import mlx.core as mx
 import mlx_tests
@@ -437,7 +436,9 @@ class TestLinalg(mlx_tests.MLXTestCase):
     def test_eig(self):
         tols = {"atol": 1e-5, "rtol": 1e-5}
 
-        def check_eigs_and_vecs(A_np, kwargs={}):
+        def check_eigs_and_vecs(A_np, kwargs=None):
+            if kwargs is None:
+                kwargs = {}
             A = mx.array(A_np)
             eig_vals, eig_vecs = mx.linalg.eig(A, stream=mx.cpu, **kwargs)
             self.assertTrue(
@@ -534,7 +535,9 @@ class TestLinalg(mlx_tests.MLXTestCase):
     def test_eigh(self):
         tols = {"atol": 1e-5, "rtol": 1e-5}
 
-        def check_eigs_and_vecs(A_np, kwargs={}):
+        def check_eigs_and_vecs(A_np, kwargs=None):
+            if kwargs is None:
+                kwargs = {}
             A = mx.array(A_np)
             eig_vals, eig_vecs = mx.linalg.eigh(A, stream=mx.cpu, **kwargs)
             eig_vals_np, _ = np.linalg.eigh(A_np, **kwargs)

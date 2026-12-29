@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import math
@@ -166,7 +167,7 @@ class TestFast(mlx_tests.MLXTestCase):
         dims, _, base, scale, offset, traditional = defaults
         x = (mx.random.uniform(shape=(2, T, dims)) * 10).astype(mx.int32)
         with self.assertRaises(ValueError):
-            y = mx.fast.rope(
+            mx.fast.rope(
                 x, dims, traditional=traditional, base=base, scale=scale, offset=offset
             )
 
@@ -373,7 +374,7 @@ class TestFast(mlx_tests.MLXTestCase):
         rx_fast = mx.fast.rope(
             x, dims, traditional=traditional, scale=scale, base=base, offset=offset
         )
-        rx_fast_single = mx.fast.rope(
+        mx.fast.rope(
             x[0:1], dims, traditional=traditional, scale=scale, base=base, offset=offset
         )
 
@@ -684,7 +685,6 @@ class TestFast(mlx_tests.MLXTestCase):
         self.assertLess(mx.abs(rx - rx_fast).max(), tolerances[dtype])
 
     def test_slice_into_layer_norm(self):
-        dim = 128
         eps = 1e-5
         x = mx.random.uniform(shape=(8, 100, 128))[:, 99:]
         rx_fast = mx.fast.layer_norm(x, weight=None, bias=None, eps=eps)

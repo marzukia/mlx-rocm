@@ -3,12 +3,11 @@
 
 import fcntl
 import hashlib
-import json
 import os
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 EXPECTED_SO = "7f741814096164ab1883328c11882965"
@@ -26,7 +25,7 @@ def md5_file(path):
 
 
 def stamp():
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
 def main():
@@ -100,7 +99,11 @@ def main():
             ]
             with (directory / "dry.log").open("w") as log:
                 dry_rc = subprocess.run(
-                    dry_command, env=dry_env, stdout=log, stderr=subprocess.STDOUT
+                    dry_command,
+                    env=dry_env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    check=False,
                 ).returncode
             (directory / "dry.rc").write_text(f"{dry_rc}\n")
             with (directory / "session.log").open("a") as process_session:
@@ -123,7 +126,11 @@ def main():
             ]
             with (directory / "unprofiled.log").open("w") as log:
                 actual_rc = subprocess.run(
-                    actual_command, env=actual_env, stdout=log, stderr=subprocess.STDOUT
+                    actual_command,
+                    env=actual_env,
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                    check=False,
                 ).returncode
             (directory / "unprofiled.rc").write_text(f"{actual_rc}\n")
             with (directory / "session.log").open("a") as process_session:
@@ -144,6 +151,7 @@ def main():
                 [python, str(analyzer), str(root), str(repo), str(so), str(prompt)],
                 stdout=log,
                 stderr=subprocess.STDOUT,
+                check=False,
             ).returncode
         with session_path.open("a") as session:
             session.write(f"R57-ANALYZE-DONE {stamp()} rc={analyze_rc}\n")
@@ -159,6 +167,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         print(f"R57-ERROR {type(exc).__name__}: {str(exc)[:500]}", file=sys.stderr)
         sys.exit(1)

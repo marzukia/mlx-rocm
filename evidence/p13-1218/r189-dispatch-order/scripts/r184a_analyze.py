@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import csv
-import hashlib
 import json
 import re
 import sys
@@ -8,7 +7,11 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve()
-REPO = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parents[4]
+REPO = (
+    Path(sys.argv[2]).resolve()
+    if len(sys.argv) > 2
+    else Path(__file__).resolve().parents[4]
+)
 PROMPT = "959d99f84f4fb30807e7cc42b3a0c3a5e4221875710801710baebb16e56200da"
 WHEEL = "a88cdbbfe172c16a45470531e94c22ef"
 PROFILER_MD5 = "132cb6a860aa84f0457251da97f6aa73"
@@ -25,12 +28,20 @@ def trace_rows(arm):
     if len(paths) != 1:
         raise RuntimeError(f"{arm}: expected one kernel trace, got {len(paths)}")
     with paths[0].open(errors="replace", newline="") as handle:
-        return [row for row in csv.DictReader(handle) if row.get("Kind") == "KERNEL_DISPATCH"]
+        return [
+            row
+            for row in csv.DictReader(handle)
+            if row.get("Kind") == "KERNEL_DISPATCH"
+        ]
 
 
 def selected(rows, record):
     return sorted(
-        (row for row in rows if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]),
+        (
+            row
+            for row in rows
+            if record["start_ns"] <= int(row["Start_Timestamp"]) <= record["end_ns"]
+        ),
         key=lambda row: int(row["Dispatch_Id"]),
     )
 
@@ -45,8 +56,14 @@ def grid(row):
 
 def reference_shape(rows, index):
     row = rows[index]
-    previous = next((rows[j] for j in range(index - 1, -1, -1)
-                     if "quantize_mmq_q8_1" in rows[j]["Kernel_Name"]), None)
+    previous = next(
+        (
+            rows[j]
+            for j in range(index - 1, -1, -1)
+            if "quantize_mmq_q8_1" in rows[j]["Kernel_Name"]
+        ),
+        None,
+    )
     if previous is None:
         raise RuntimeError("reference matrix row has no quantize predecessor")
     k = 8192 if previous["Grid_Size_Y"] == "16" else 3072
@@ -73,34 +90,49 @@ def arm_rows(arm, records, reference):
     result = []
     for record in records:
         chosen = selected(rows, record)
-        indexed_matrix = [(index, row) for index, row in enumerate(chosen)
-                          if "mul_mat_q" in row["Kernel_Name"] or row["Kernel_Name"].startswith("Cijk_")]
+        indexed_matrix = [
+            (index, row)
+            for index, row in enumerate(chosen)
+            if "mul_mat_q" in row["Kernel_Name"]
+            or row["Kernel_Name"].startswith("Cijk_")
+        ]
         if reference:
-            assigned = [(row, reference_shape(chosen, index)) for index, row in indexed_matrix]
+            assigned = [
+                (row, reference_shape(chosen, index)) for index, row in indexed_matrix
+            ]
         else:
             lines = record.get("gemm_decide", [])
             if len(lines) != len(indexed_matrix):
-                raise RuntimeError(f"{arm} rep {record.get('rep')}: {len(indexed_matrix)} matrix rows vs {len(lines)} shape lines")
+                raise RuntimeError(
+                    f"{arm} rep {record.get('rep')}: {len(indexed_matrix)} matrix rows vs {len(lines)} shape lines"
+                )
             remaining = indexed_matrix.copy()
             assigned = []
             for line in lines:
                 shape = ours_shape(line)
-                match = next((item for item in remaining if grid(item[1]) == ours_grid(shape)), None)
+                match = next(
+                    (item for item in remaining if grid(item[1]) == ours_grid(shape)),
+                    None,
+                )
                 if match is None:
-                    raise RuntimeError(f"no trace row for shape {shape} grid {ours_grid(shape)}")
+                    raise RuntimeError(
+                        f"no trace row for shape {shape} grid {ours_grid(shape)}"
+                    )
                 remaining.remove(match)
                 assigned.append((match[1], shape))
         for row, shape in assigned:
-            result.append({
-                "rep": record.get("index", record.get("rep")),
-                "shape": shape,
-                "grid": grid(row),
-                "lds": int(row["LDS_Block_Size"]),
-                "vgpr": int(row["VGPR_Count"]),
-                "duration_ms": duration_ms(row),
-                "gflop": 2 * shape[0] * shape[1] * shape[2] / 1e9,
-                "kernel_name": row["Kernel_Name"],
-            })
+            result.append(
+                {
+                    "rep": record.get("index", record.get("rep")),
+                    "shape": shape,
+                    "grid": grid(row),
+                    "lds": int(row["LDS_Block_Size"]),
+                    "vgpr": int(row["VGPR_Count"]),
+                    "duration_ms": duration_ms(row),
+                    "gflop": 2 * shape[0] * shape[1] * shape[2] / 1e9,
+                    "kernel_name": row["Kernel_Name"],
+                }
+            )
     return result
 
 
@@ -114,17 +146,30 @@ def main():
         errors.append("VEHICLE_GATE")
     if abs(gate.get("tok_s", 0) / EXPECTED_TOK_S - 1) > TOLERANCE:
         errors.append("ANCHOR_TOLERANCE")
-    if reference_result.get("prompt_sha256") != PROMPT or len(reference_result.get("records", [])) != 10:
+    if (
+        reference_result.get("prompt_sha256") != PROMPT
+        or len(reference_result.get("records", [])) != 10
+    ):
         errors.append("REFERENCE_RESULT")
     if ours_result.get("prompt_sha256") != PROMPT or not ours_result.get("complete"):
         errors.append("OURS_PROFILED_RESULT")
     for payload in [ours_result] + unprofiled:
-        if payload.get("wheel_so_md5") != WHEEL or payload.get("gguf_sha256") != "26188c6050d525376a88b04514c236c5e28a36730f1e936f2a00314212b7ba42":
+        if (
+            payload.get("wheel_so_md5") != WHEEL
+            or payload.get("gguf_sha256")
+            != "26188c6050d525376a88b04514c236c5e28a36730f1e936f2a00314212b7ba42"
+        ):
             errors.append("STAMP")
         if payload.get("output_gate", {}).get("status") != "PASS":
             errors.append("OUTPUT_GATE")
-    reference_records_available = [r for r in reference_result["records"] if not r.get("warmup") and r.get("prompt_n") == 978]
-    ours_records = [r for r in ours_result["reps"] if r.get("rep") != 0 and not r.get("error")]
+    reference_records_available = [
+        r
+        for r in reference_result["records"]
+        if not r.get("warmup") and r.get("prompt_n") == 978
+    ]
+    ours_records = [
+        r for r in ours_result["reps"] if r.get("rep") != 0 and not r.get("error")
+    ]
     if len(reference_records_available) != 9 or len(ours_records) != 4:
         errors.append("STEADY_COUNT")
     reference_records = reference_records_available[:4]
@@ -141,22 +186,44 @@ def main():
     for shape in shapes:
         ref = by_arm_shape["reference"].get(shape, [])
         ours = by_arm_shape["ours"].get(shape, [])
-        ref_reps = sorted(set(row["rep"] for row in ref))
-        ours_reps = sorted(set(row["rep"] for row in ours))
+        ref_reps = sorted({row["rep"] for row in ref})
+        ours_reps = sorted({row["rep"] for row in ours})
         matched_ref = []
         matched_ours = []
         for rep in ref_reps:
             rows = [row for row in ref if row["rep"] == rep]
-            count = min(len(rows), len([row for row in ours if row["rep"] == rep])) if ours_reps else 0
+            count = (
+                min(len(rows), len([row for row in ours if row["rep"] == rep]))
+                if ours_reps
+                else 0
+            )
             matched_ref.extend(rows[:count])
             if len(rows) > count:
-                unmatched.append({"arm": "reference", "rep": rep, "shape": shape, "excluded": len(rows) - count})
+                unmatched.append(
+                    {
+                        "arm": "reference",
+                        "rep": rep,
+                        "shape": shape,
+                        "excluded": len(rows) - count,
+                    }
+                )
         for rep in ours_reps:
             rows = [row for row in ours if row["rep"] == rep]
-            count = min(len(rows), len([row for row in ref if row["rep"] == rep])) if ref_reps else 0
+            count = (
+                min(len(rows), len([row for row in ref if row["rep"] == rep]))
+                if ref_reps
+                else 0
+            )
             matched_ours.extend(rows[:count])
             if len(rows) > count:
-                unmatched.append({"arm": "ours", "rep": rep, "shape": shape, "excluded": len(rows) - count})
+                unmatched.append(
+                    {
+                        "arm": "ours",
+                        "rep": rep,
+                        "shape": shape,
+                        "excluded": len(rows) - count,
+                    }
+                )
         for arm, rows in (("reference", matched_ref), ("ours", matched_ours)):
             for row in rows:
                 per_rep_output.append({"arm": arm, **row})
@@ -172,25 +239,27 @@ def main():
         our_ms_pass = our_ms / len(ours_reps)
         ref_rate = gflop / ref_ms_pass
         our_rate = gflop / our_ms_pass
-        per_shape.append({
-            "shape_M_N_K": shape,
-            "reference_launches_per_pass": ref_n,
-            "ours_launches_per_pass": our_n,
-            "reference_grid": sorted(set(row["grid"] for row in matched_ref)),
-            "ours_grid": sorted(set(row["grid"] for row in matched_ours)),
-            "reference_lds": sorted(set(row["lds"] for row in matched_ref)),
-            "ours_lds": sorted(set(row["lds"] for row in matched_ours)),
-            "reference_vgpr": sorted(set(row["vgpr"] for row in matched_ref)),
-            "ours_vgpr": sorted(set(row["vgpr"] for row in matched_ours)),
-            "reference_duration_ms_pooled": ref_ms,
-            "ours_duration_ms_pooled": our_ms,
-            "reference_duration_ms_per_pass": ref_ms_pass,
-            "ours_duration_ms_per_pass": our_ms_pass,
-            "gflop_per_pass_from_shape": gflop,
-            "reference_rate_tflops": ref_rate,
-            "ours_rate_tflops": our_rate,
-            "reference_over_ours_rate": ref_rate / our_rate,
-        })
+        per_shape.append(
+            {
+                "shape_M_N_K": shape,
+                "reference_launches_per_pass": ref_n,
+                "ours_launches_per_pass": our_n,
+                "reference_grid": sorted({row["grid"] for row in matched_ref}),
+                "ours_grid": sorted({row["grid"] for row in matched_ours}),
+                "reference_lds": sorted({row["lds"] for row in matched_ref}),
+                "ours_lds": sorted({row["lds"] for row in matched_ours}),
+                "reference_vgpr": sorted({row["vgpr"] for row in matched_ref}),
+                "ours_vgpr": sorted({row["vgpr"] for row in matched_ours}),
+                "reference_duration_ms_pooled": ref_ms,
+                "ours_duration_ms_pooled": our_ms,
+                "reference_duration_ms_per_pass": ref_ms_pass,
+                "ours_duration_ms_per_pass": our_ms_pass,
+                "gflop_per_pass_from_shape": gflop,
+                "reference_rate_tflops": ref_rate,
+                "ours_rate_tflops": our_rate,
+                "reference_over_ours_rate": ref_rate / our_rate,
+            }
+        )
     if not per_shape:
         raise RuntimeError("no matched shapes")
     total_gflop = sum(row["gflop_per_pass_from_shape"] for row in per_shape)
@@ -213,8 +282,11 @@ def main():
         "status": "VALID" if not errors else "INSTRUMENT_FINDING",
         "errors": errors,
         "vehicle_gate": gate,
-        "anchor": {"expected_tok_s": EXPECTED_TOK_S, "tolerance": TOLERANCE,
-                   "source": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json; copied, not re-stamped"},
+        "anchor": {
+            "expected_tok_s": EXPECTED_TOK_S,
+            "tolerance": TOLERANCE,
+            "source": "evidence/p13-1218/r146-reference/attempt2/raw/anchor-form/result.json; copied, not re-stamped",
+        },
         "method": "summed KERNEL_DISPATCH durations over steady windows; per-shape GFLOP=2*M*N*K; reference extra launches excluded by matched-prefix rule",
         "class_rate_basis": "sum of matched per-shape GFLOP divided by sum of matched per-shape durations; no average of per-shape rates",
         "reference_steady_windows_available": len(reference_records_available),
@@ -230,33 +302,91 @@ def main():
         },
         "per_shape": per_shape,
         "unmatched_launches": unmatched,
-        "pre_registered_read": {"read": read, "reference_over_ours": ratio,
-                                "target": {"a": "algorithm/tile choice inside the matrix call; priced in ms/pass",
-                                           "b": "resident full-width copy traffic; byte arithmetic per pass",
-                                           "c": "both priced; neither called; repeat ordered"}[read]},
+        "pre_registered_read": {
+            "read": read,
+            "reference_over_ours": ratio,
+            "target": {
+                "a": "algorithm/tile choice inside the matrix call; priced in ms/pass",
+                "b": "resident full-width copy traffic; byte arithmetic per pass",
+                "c": "both priced; neither called; repeat ordered",
+            }[read],
+        },
         "traffic_arithmetic": traffic,
-        "controls": {"single_pass_absolutes_used": False, "pooled_windows": True,
-                     "swiglu_class_claim": "NOT_MADE", "decode": "FROZEN", "build": "NOT_RUN"},
-        "scope": {"candidate_build": "NOT_RUN", "pr_move": "NOT_RUN", "board_relabel": "NOT_RUN", "vllm": "UNTOUCHED"},
+        "controls": {
+            "single_pass_absolutes_used": False,
+            "pooled_windows": True,
+            "swiglu_class_claim": "NOT_MADE",
+            "decode": "FROZEN",
+            "build": "NOT_RUN",
+        },
+        "scope": {
+            "candidate_build": "NOT_RUN",
+            "pr_move": "NOT_RUN",
+            "board_relabel": "NOT_RUN",
+            "vllm": "UNTOUCHED",
+        },
     }
-    (ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-    (ROOT / "TRAFFIC-ARITHMETIC.json").write_text(json.dumps(traffic, indent=2, sort_keys=True) + "\n")
-    fields = ["arm", "rep", "shape_M_N_K", "grid", "lds", "vgpr", "duration_ms", "gflop"]
+    (ROOT / "analysis.json").write_text(
+        json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+    )
+    (ROOT / "TRAFFIC-ARITHMETIC.json").write_text(
+        json.dumps(traffic, indent=2, sort_keys=True) + "\n"
+    )
+    fields = [
+        "arm",
+        "rep",
+        "shape_M_N_K",
+        "grid",
+        "lds",
+        "vgpr",
+        "duration_ms",
+        "gflop",
+    ]
     with (ROOT / "PER-REP-SHAPE.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in per_rep_output:
-            writer.writerow({"arm": row["arm"], "rep": row["rep"], "shape_M_N_K": "x".join(map(str, row["shape"])),
-                             "grid": row["grid"], "lds": row["lds"], "vgpr": row["vgpr"],
-                             "duration_ms": row["duration_ms"], "gflop": row["gflop"]})
-    fields = ["shape_M_N_K", "reference_grid", "ours_grid", "reference_lds", "ours_lds", "reference_vgpr", "ours_vgpr",
-              "reference_launches_per_pass", "ours_launches_per_pass", "reference_duration_ms_per_pass", "ours_duration_ms_per_pass",
-              "gflop_per_pass_from_shape", "reference_rate_tflops", "ours_rate_tflops", "reference_over_ours_rate"]
+            writer.writerow(
+                {
+                    "arm": row["arm"],
+                    "rep": row["rep"],
+                    "shape_M_N_K": "x".join(map(str, row["shape"])),
+                    "grid": row["grid"],
+                    "lds": row["lds"],
+                    "vgpr": row["vgpr"],
+                    "duration_ms": row["duration_ms"],
+                    "gflop": row["gflop"],
+                }
+            )
+    fields = [
+        "shape_M_N_K",
+        "reference_grid",
+        "ours_grid",
+        "reference_lds",
+        "ours_lds",
+        "reference_vgpr",
+        "ours_vgpr",
+        "reference_launches_per_pass",
+        "ours_launches_per_pass",
+        "reference_duration_ms_per_pass",
+        "ours_duration_ms_per_pass",
+        "gflop_per_pass_from_shape",
+        "reference_rate_tflops",
+        "ours_rate_tflops",
+        "reference_over_ours_rate",
+    ]
     with (ROOT / "PER-SHAPE.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in per_shape:
-            writer.writerow({key: (json.dumps(row[key]) if isinstance(row[key], list) else row[key]) for key in fields})
+            writer.writerow(
+                {
+                    key: (
+                        json.dumps(row[key]) if isinstance(row[key], list) else row[key]
+                    )
+                    for key in fields
+                }
+            )
     lines = [
         f"STATUS={analysis['status']} READ={read.upper()} REFERENCE_OVER_OURS={ratio}",
         f"VEHICLE_GATE status={gate['status']} tok_s={gate['tok_s']} expected_tok_s={EXPECTED_TOK_S} tolerance={TOLERANCE}",
@@ -266,8 +396,11 @@ def main():
         f"MATCHED_CLASS gflop_per_pass={total_gflop} reference_ms_per_pass={ref_ms} ours_ms_per_pass={our_ms} reference_rate_tflops={ref_rate} ours_rate_tflops={our_rate}",
     ]
     for row in per_shape:
-        lines.append("SHAPE M_N_K=" + "x".join(map(str, row["shape_M_N_K"])) +
-                     f" reference_grid={row['reference_grid']} ours_grid={row['ours_grid']} reference_lds={row['reference_lds']} ours_lds={row['ours_lds']} reference_vgpr={row['reference_vgpr']} ours_vgpr={row['ours_vgpr']} reference_ms_per_pass={row['reference_duration_ms_per_pass']} ours_ms_per_pass={row['ours_duration_ms_per_pass']} gflop_per_pass={row['gflop_per_pass_from_shape']} reference_rate_tflops={row['reference_rate_tflops']} ours_rate_tflops={row['ours_rate_tflops']} ratio={row['reference_over_ours_rate']}")
+        lines.append(
+            "SHAPE M_N_K="
+            + "x".join(map(str, row["shape_M_N_K"]))
+            + f" reference_grid={row['reference_grid']} ours_grid={row['ours_grid']} reference_lds={row['reference_lds']} ours_lds={row['ours_lds']} reference_vgpr={row['reference_vgpr']} ours_vgpr={row['ours_vgpr']} reference_ms_per_pass={row['reference_duration_ms_per_pass']} ours_ms_per_pass={row['ours_duration_ms_per_pass']} gflop_per_pass={row['gflop_per_pass_from_shape']} reference_rate_tflops={row['reference_rate_tflops']} ours_rate_tflops={row['ours_rate_tflops']} ratio={row['reference_over_ours_rate']}"
+        )
     lines += [
         f"UNMATCHED reference_extra_launches={sum(x['excluded'] for x in unmatched if x['arm'] == 'reference')} rule=matched-prefix-per-shape",
         f"TRAFFIC full_width_read_bytes_per_pass={traffic['full_width_read_bytes_per_pass']} formula=banked_insert_bytes/2 full_width_weight_write_bytes_estimate={traffic['full_width_weight_write_bytes_estimate']} formula=2*packed_model_file_bytes",
@@ -275,14 +408,38 @@ def main():
         "NO SPEED SENTENCE; Cloudy computes. decode=FROZEN build=NOT_RUN PR=NOT_RUN BOARD_RELABEL=NOT_RUN",
     ]
     (ROOT / "terminal.md").write_text("\n".join(lines) + "\n")
-    html = ["<!doctype html><html><head><meta charset=\"utf-8\"><title>R184a same-instrument reference pricing</title></head><body>",
-            "<h1>R184a same-instrument reference pricing</h1>", f"<p>Status: {analysis['status']}. Pre-registered read: {read.upper()}. Decode: FROZEN. Build: NOT_RUN.</p>",
-            f"<p>Vehicle gate: {gate['status']}; actual {gate['tok_s']} tok/s against copied anchor {EXPECTED_TOK_S} tok/s at tolerance {TOLERANCE}.</p>",
-            f"<p>Matched class: reference {ref_rate} TFLOP/s, ours {our_rate} TFLOP/s, ratio {ratio}. Durations are summed kernel durations over pooled steady windows.</p>",
-            "<table><tr><th>Shape M/N/K</th><th>Reference grid</th><th>Ours grid</th><th>Reference LDS/VGPR</th><th>Ours LDS/VGPR</th><th>Reference ms/pass</th><th>Ours ms/pass</th><th>GFLOP/pass</th><th>Rate ratio</th></tr>"]
+    html = [
+        '<!doctype html><html><head><meta charset="utf-8"><title>R184a same-instrument reference pricing</title></head><body>',
+        "<h1>R184a same-instrument reference pricing</h1>",
+        f"<p>Status: {analysis['status']}. Pre-registered read: {read.upper()}. Decode: FROZEN. Build: NOT_RUN.</p>",
+        f"<p>Vehicle gate: {gate['status']}; actual {gate['tok_s']} tok/s against copied anchor {EXPECTED_TOK_S} tok/s at tolerance {TOLERANCE}.</p>",
+        f"<p>Matched class: reference {ref_rate} TFLOP/s, ours {our_rate} TFLOP/s, ratio {ratio}. Durations are summed kernel durations over pooled steady windows.</p>",
+        "<table><tr><th>Shape M/N/K</th><th>Reference grid</th><th>Ours grid</th><th>Reference LDS/VGPR</th><th>Ours LDS/VGPR</th><th>Reference ms/pass</th><th>Ours ms/pass</th><th>GFLOP/pass</th><th>Rate ratio</th></tr>",
+    ]
     for row in per_shape:
-        html.append("<tr>" + "".join(f"<td>{value}</td>" for value in [row["shape_M_N_K"], row["reference_grid"], row["ours_grid"], f"{row['reference_lds']}/{row['reference_vgpr']}", f"{row['ours_lds']}/{row['ours_vgpr']}", row["reference_duration_ms_per_pass"], row["ours_duration_ms_per_pass"], row["gflop_per_pass_from_shape"], row["reference_over_ours_rate"]]) + "</tr>")
-    html += ["</table>", f"<p>Traffic arithmetic: full-width read {traffic['full_width_read_bytes_per_pass']} B/pass = banked insert bytes / 2; estimated full-width write {traffic['full_width_weight_write_bytes_estimate']} B = 2 * packed model bytes.</p>", "<p>No speed sentence; Cloudy computes.</p></body></html>"]
+        html.append(
+            "<tr>"
+            + "".join(
+                f"<td>{value}</td>"
+                for value in [
+                    row["shape_M_N_K"],
+                    row["reference_grid"],
+                    row["ours_grid"],
+                    f"{row['reference_lds']}/{row['reference_vgpr']}",
+                    f"{row['ours_lds']}/{row['ours_vgpr']}",
+                    row["reference_duration_ms_per_pass"],
+                    row["ours_duration_ms_per_pass"],
+                    row["gflop_per_pass_from_shape"],
+                    row["reference_over_ours_rate"],
+                ]
+            )
+            + "</tr>"
+        )
+    html += [
+        "</table>",
+        f"<p>Traffic arithmetic: full-width read {traffic['full_width_read_bytes_per_pass']} B/pass = banked insert bytes / 2; estimated full-width write {traffic['full_width_weight_write_bytes_estimate']} B = 2 * packed model bytes.</p>",
+        "<p>No speed sentence; Cloudy computes.</p></body></html>",
+    ]
     (ROOT / "report.html").write_text("".join(html) + "\n")
     return 0 if not errors else 2
 

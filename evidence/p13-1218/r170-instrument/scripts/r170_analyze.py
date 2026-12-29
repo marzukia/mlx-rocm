@@ -136,7 +136,9 @@ def main():
             "candidate_gate": (
                 "NOT_EVALUATED_WHEEL_REJECTED"
                 if wheel_rejected
-                else "EVALUATED" if applies else "NOT_RUN_NO_ACCEPTED_SET_FOR_WHEEL"
+                else "EVALUATED"
+                if applies
+                else "NOT_RUN_NO_ACCEPTED_SET_FOR_WHEEL"
             ),
         },
     }

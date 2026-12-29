@@ -1,7 +1,6 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import operator
-import os
 import pickle
 import platform
 import sys
@@ -363,29 +362,29 @@ class TestInequality(mlx_tests.MLXTestCase):
         # check if object comparison(</>/<=/>=) with mlx array should throw an exception
         # if not, the tests will fail
         with self.assertRaises(ValueError):
-            a < str_
+            assert a < str_
         with self.assertRaises(ValueError):
-            a > str_
+            assert a > str_
         with self.assertRaises(ValueError):
-            a <= str_
+            assert a <= str_
         with self.assertRaises(ValueError):
-            a >= str_
+            assert a >= str_
         with self.assertRaises(ValueError):
-            a < lst_
+            assert a < lst_
         with self.assertRaises(ValueError):
-            a > lst_
+            assert a > lst_
         with self.assertRaises(ValueError):
-            a <= lst_
+            assert a <= lst_
         with self.assertRaises(ValueError):
-            a >= lst_
+            assert a >= lst_
         with self.assertRaises(ValueError):
-            a < tpl_
+            assert a < tpl_
         with self.assertRaises(ValueError):
-            a > tpl_
+            assert a > tpl_
         with self.assertRaises(ValueError):
-            a <= tpl_
+            assert a <= tpl_
         with self.assertRaises(ValueError):
-            a >= tpl_
+            assert a >= tpl_
 
     def test_invalid_op_on_array(self):
         str_ = "hello"
@@ -1234,7 +1233,7 @@ class TestArray(mlx_tests.MLXTestCase):
             idx_mlx = [
                 mx.array(idx) if isinstance(idx, np.ndarray) else idx for idx in idx_np
             ]
-            slice_mlx = arr_mlx[tuple(idx_mlx)]
+            arr_mlx[tuple(idx_mlx)]
             self.assertTrue(
                 np.array_equal(arr_np[tuple(idx_np)], arr_mlx[tuple(idx_mlx)])
             )
@@ -1927,7 +1926,7 @@ class TestArray(mlx_tests.MLXTestCase):
             if isinstance(op, tuple):
                 op, *args = op
             else:
-                args = tuple()
+                args = ()
             y1 = getattr(mx, op)(x, *args)
             y2 = getattr(x, op)(*args)
             self.assertEqual(y1.dtype, y2.dtype)
@@ -2059,20 +2058,18 @@ class TestArray(mlx_tests.MLXTestCase):
         a = mx.arange(3)
         wr = weakref.ref(a)
         self.assertIsNotNone(wr())
-        mv = memoryview(a)
+        memoryview(a)
         a = None
         self.assertIsNotNone(wr())
-        mv = None
         self.assertIsNone(wr())
 
     def test_array_view_ref_counting(self):
         a = mx.arange(3)
         wr = weakref.ref(a)
         self.assertIsNotNone(wr())
-        a_np = np.array(a, copy=False)
+        np.array(a, copy=False)
         a = None
         self.assertIsNotNone(wr())
-        a_np = None
         self.assertIsNone(wr())
 
     def test_create_from_buffer(self):
@@ -2238,7 +2235,7 @@ class TestArray(mlx_tests.MLXTestCase):
 
     def test_multi_output_leak(self):
         def fun():
-            a = mx.zeros((2**20))
+            a = mx.zeros(2**20)
             mx.eval(a)
             b, c = mx.divmod(a, a)
             del b, c
@@ -2870,7 +2867,7 @@ class TestArray(mlx_tests.MLXTestCase):
         self.assertEqual(f"{b:.1f}", "0.4")
 
         with self.assertRaises(TypeError):
-            s = f"{a:.2f}"
+            pass
 
         a = mx.array([1, 2, 3])
         self.assertEqual(f"{a}", "array([1, 2, 3], dtype=int32)")

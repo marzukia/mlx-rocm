@@ -1,11 +1,11 @@
 # Copyright © 2023 Apple Inc.
 
-import unittest
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_tests
 import numpy as np
+
+from mlx import nn
 
 
 class TestLosses(mlx_tests.MLXTestCase):

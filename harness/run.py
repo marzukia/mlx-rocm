@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: B023
 """Deterministic gauntlet for the mlx-rocm stack. Greedy only.
 
 Gates (spec v0.1):
@@ -81,10 +82,11 @@ def gate_lock_check():
             ["git", "show", f"{tap}:harness/gate_lock.json"],
             cwd=ROOT,
             capture_output=True,
+            check=False,
         ).stdout
         if tap_bytes != lock_path.read_bytes():
             return {"ok": False, "binding": True, "status": "lock edited since tap"}
-    except Exception:
+    except Exception:  # noqa: BLE001
         return {
             "ok": False,
             "binding": True,
@@ -158,7 +160,6 @@ def model_dir_md5(model_dir: Path) -> dict:
 
 
 def load_engine(model_src: str):
-    import mlx.core as mx
     import mlx_lm
     from huggingface_hub import snapshot_download
 
@@ -324,7 +325,7 @@ def pin_provenance():
         for sp in site.getsitepackages():
             for d in sorted(Path(sp).glob("mlx-*.dist-info")):
                 wheel = d.name[: -len(".dist-info")]
-    except Exception:
+    except Exception:  # noqa: BLE001, S110
         pass
     rocm = "unknown"
     for f in ("/opt/rocm/rocm_version.txt", "/opt/rocm/.info/version"):
@@ -440,12 +441,12 @@ def clock_sample(duration_s=1.0, interval_ms=200):
         for p in freq_paths[:4]:
             try:
                 vals.append(int(Path(p).read_text().strip()))
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         for p in dpm_paths[:2]:
             try:
                 vals.append(Path(p).read_text().strip())
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         samples.append(vals)
         time.sleep(interval_ms / 1000.0)
@@ -459,7 +460,6 @@ def clock_sample(duration_s=1.0, interval_ms=200):
 
 
 def gate2(model, tokenizer, model_id, prefill_ids, gen_tokens, n_measures):
-    import mlx_lm
 
     pre_walls, full_walls = [], []
     identity_run(model, tokenizer, prefill_ids, 8)  # warmup, unmeasured
@@ -748,7 +748,7 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
         )
     judged = [r for r in rows if r["passed"] is not None]
     ok = len(judged) > 0 and all(r["passed"] for r in judged)
-    score = f"{sum(1 for r in judged if r["passed"])}/{len(judged)}"
+    score = f"{sum(1 for r in judged if r['passed'])}/{len(judged)}"
     if len(rows) > len(judged):
         score += f" (skipped {len(rows) - len(judged)})"
     return {"model_id": "", "ok": ok, "score": score, "rows": rows}
@@ -760,7 +760,7 @@ def gate3(model, tokenizer, gauntlet_entry, scenario_max, model_dir=None):
 def git_state():
     def run(*a):
         return subprocess.run(
-            a, cwd=ROOT, capture_output=True, text=True
+            a, cwd=ROOT, capture_output=True, text=True, check=False
         ).stdout.strip()
 
     sha = run("git", "rev-parse", "HEAD")
@@ -793,9 +793,9 @@ def runtime_info():
     def try_run(cmd, to=20):
         try:
             return subprocess.run(
-                cmd, capture_output=True, text=True, timeout=to
+                cmd, capture_output=True, text=True, timeout=to, check=False
             ).stdout.strip()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return ""
 
     info = {}
@@ -819,7 +819,7 @@ def runtime_info():
     info["amdgpu_firmware_files"] = fw.splitlines() if fw else []
     try:
         info["gpu_targets"] = try_run(["rocm_agent_enumerator"]).splitlines()
-    except Exception:
+    except Exception:  # noqa: BLE001
         info["gpu_targets"] = []
     info["clock_policy"] = "as-ran (unlocked)"
     # compiler flags: the build CMAKE_ARGS (the wheel's compiler config) as a
@@ -892,7 +892,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 str(model_dir),
                 str(n_tokens),
             ]
-        subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+        subprocess.run(cmd, capture_output=True, text=True, timeout=600, check=False)
         counts = {}
         # rocprof-sys flat-profile: functions-*.json {name: [slice ids...]}
         for p in sorted(Path(td).rglob("functions-*.json")):
@@ -901,7 +901,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 funcs = d.get("rocprofiler-systems", {}).get("functions", {})
                 for name, ids in funcs.items():
                     counts[name] = len(ids) if isinstance(ids, list) else 1
-            except Exception:
+            except Exception:  # noqa: BLE001, S110
                 pass
         if counts:
             return {
@@ -928,7 +928,7 @@ def run_kernel_trace(model_dir, n_tokens=256):
                 if key:
                     for r in rows:
                         counts[r[key]] = counts.get(r[key], 0) + 1
-            except Exception:
+            except Exception:  # noqa: BLE001, S112
                 continue
         if counts:
             return {"_tracer": "rocprofv3", "_n_tokens_traced": n_tokens, **counts}
@@ -940,7 +940,10 @@ def run_kernel_trace(model_dir, n_tokens=256):
 def dep_list():
     """deps = pip freeze, fall back to uv pip list (uv venvs ship no pip)."""
     out = subprocess.run(
-        [sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True
+        [sys.executable, "-m", "pip", "freeze"],
+        capture_output=True,
+        text=True,
+        check=False,
     ).stdout.strip()
     if out:
         return out.splitlines()
@@ -949,6 +952,7 @@ def dep_list():
             ["uv", "pip", "list", "--python", sys.executable, "--format", "freeze"],
             capture_output=True,
             text=True,
+            check=False,
         ).stdout.strip()
         return out.splitlines()
     except OSError:
@@ -1262,7 +1266,7 @@ def main():
             sys.exit(2)
         faces = []
         for mm in json.loads((HERE / "gauntlet.json").read_text())["models"]:
-            faces.append("%s %s" % (mm["id"], mm["mlx"]))
+            faces.append("{} {}".format(mm["id"], mm["mlx"]))
         r = subprocess.run(
             [
                 "bash",
@@ -1273,7 +1277,8 @@ def main():
                 args.base_venv,
                 args.base_driver,
             ]
-            + faces
+            + faces,
+            check=False,
         )
         sys.exit(r.returncode)
     if (args.set_pin or args.set_baseline) and not os.environ.get("OP_APPROVAL"):
@@ -1336,7 +1341,7 @@ def main():
                 from huggingface_hub import repo_info
 
                 revision = repo_info(entry["mlx"]).commit_sha
-            except Exception:
+            except Exception:  # noqa: BLE001
                 revision = "revision unreadable"
         kernels = run_kernel_trace(model_dir) if args.trace_kernels else None
         manifest = write_manifest(
@@ -1424,9 +1429,9 @@ def main():
                 + "\n"
             )
         print(
-            f"SLICE-DONE {model_id} | g1 {sum(1 for x in g1 if x["ok"])}/{len(g1)}"
-            f" | g3 {sum(1 for row in r3["rows"] if row["passed"])}/{sum(1 for row in r3["rows"] if row["passed"] is not None)}"
-            f" | dec {g2["decode_tok_s"]} tok/s",
+            f"SLICE-DONE {model_id} | g1 {sum(1 for x in g1 if x['ok'])}/{len(g1)}"
+            f" | g3 {sum(1 for row in r3['rows'] if row['passed'])}/{sum(1 for row in r3['rows'] if row['passed'] is not None)}"
+            f" | dec {g2['decode_tok_s']} tok/s",
             flush=True,
         )
         if args.set_baseline:
@@ -1455,7 +1460,7 @@ def main():
             import mlx.core as mx
 
             mx.metal.clear_cache()
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
     # F6: vacuous-pass guard - the run must produce the expected number of verdicts

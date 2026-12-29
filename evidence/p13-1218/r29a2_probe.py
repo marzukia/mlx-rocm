@@ -8,7 +8,7 @@ import os
 import signal
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -37,9 +37,9 @@ COUNTER_OFFSETS = {
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -58,7 +58,7 @@ def so_path():
 
 
 def so_base():
-    for line in open("/proc/self/maps"):
+    for line in open("/proc/self/maps"):  # noqa: SIM115
         if "libmlx.so" in line:
             return int(line.split()[0].split("-")[0], 16)
     raise RuntimeError("libmlx.so not in /proc/self/maps")
@@ -75,11 +75,11 @@ def snapshot():
 
 
 def sha_stream(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def prompt_sha(ids):
-    return hashlib.sha256((" ".join(map(str, ids)).encode())).hexdigest()
+    return hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
 
 
 def weight_file_bytes(model_dir):
@@ -122,20 +122,20 @@ def run_rep(model, tok, full_ids, t, round_index, rep_index, discarded=False):
             generated_token_ids=tokens,
             stream_sha=sha_stream(tokens),
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         record.update(
             wall_ms=(time.perf_counter() - t0) * 1000,
             evictions=snapshot()["evictions"] - before["evictions"],
             active_after_bytes=mx.get_active_memory(),
             peak_after_bytes=mx.get_peak_memory(),
             cache_after_bytes=mx.get_cache_memory(),
-            error="%s: %s" % (type(exc).__name__, str(exc)[:300]),
+            error=f"{type(exc).__name__}: {str(exc)[:300]}",
         )
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
     B(
         "R29A2-REP",
-        "T=%d round=%d rep=%d discarded=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
+        "T=%d round=%d rep=%d discarded=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
         % (
             t,
             round_index,
@@ -171,7 +171,7 @@ def main():
         raise RuntimeError("round 29a2 requires default pin")
     wheel_md5 = md5_file(so_path())
     if wheel_md5 != EXPECTED_SO_MD5:
-        raise RuntimeError("wheel md5 mismatch: %s" % wheel_md5)
+        raise RuntimeError(f"wheel md5 mismatch: {wheel_md5}")
     model, tok, model_dir = R.load_engine(model_src)
     if len(model.layers) != 32 or model.model.num_hidden_layers != 32:
         raise RuntimeError("round 29a2 requires full 32-layer depth")
@@ -182,7 +182,7 @@ def main():
     weights = weight_file_bytes(model_dir)
     B(
         "R29A2-ENV",
-        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 full_prompt_sha256=%s pin_env=%s warmup=3 discarded rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"
+        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 full_prompt_sha256=%s pin_env=%s warmup=3 discarded rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"  # noqa: UP031
         % (
             model_src,
             model_dir,
@@ -209,14 +209,14 @@ def main():
             if time.monotonic() - start >= SESSION_BOUND - 20:
                 B(
                     "R29A2-SESSION-STOP",
-                    "T=%d round=%d reason=session_bound" % (t, round_index),
+                    "T=%d round=%d reason=session_bound" % (t, round_index),  # noqa: UP031
                 )
                 stopped = True
                 break
             counters = snapshot()
             B(
                 "R29A2-ARM-START",
-                "T=%d round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"
+                "T=%d round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"  # noqa: UP031
                 % (
                     t,
                     round_index,
@@ -229,11 +229,11 @@ def main():
             )
             record = run_rep(model, tok, full_ids, t, round_index, round_index - 1)
             entry["arms"].append(record)
-            (out / ("round%d_T%d.json" % (round_index, t))).write_text(
+            (out / ("round%d_T%d.json" % (round_index, t))).write_text(  # noqa: UP031
                 json.dumps(record, indent=2) + "\n"
             )
         rounds.append(entry)
-        (out / ("round%d.json" % round_index)).write_text(
+        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
             json.dumps(entry, indent=2) + "\n"
         )
     output_gate = {}
@@ -250,11 +250,12 @@ def main():
             }
             B(
                 "R29A2-OUTPUT-GATE",
-                "generated_ids=%s pin_ids=%s match=%s"
-                % (gate_tokens, expected, output_gate["match"]),
+                "generated_ids={} pin_ids={} match={}".format(
+                    gate_tokens, expected, output_gate["match"]
+                ),
             )
-        except Exception as exc:
-            output_gate = {"error": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+        except Exception as exc:  # noqa: BLE001
+            output_gate = {"error": f"{type(exc).__name__}: {str(exc)[:300]}"}
     else:
         output_gate = {"skipped": "session bound"}
     complete = (
@@ -278,17 +279,17 @@ def main():
         "session_stopped": stopped,
     }
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
-    B("R29A2-DONE", "complete=%s session_stopped=%s" % (complete, stopped))
+    B("R29A2-DONE", f"complete={complete} session_stopped={stopped}")
     return 0 if complete else 2
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         B(
             "R29A2-ERROR",
-            "%s: %s" % (type(exc).__name__, str(exc).replace("\n", " ")[:500]),
+            "{}: {}".format(type(exc).__name__, str(exc).replace("\n", " ")[:500]),
         )
         out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out.mkdir(parents=True, exist_ok=True)

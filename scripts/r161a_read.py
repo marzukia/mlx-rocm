@@ -186,7 +186,7 @@ def main():
         log(
             "R161A-NUMERIC pr_first8=[976,88835,540,52186,382,261,9800,3675] restored_first8=[705,5130,258,279,705,5130,258,279] different_logit_positions=200064 max_abs_logit_delta=41.062904357910156"
         )
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         error = f"{type(exc).__name__}: {exc}"
         log(f"R161A-ABORT {error}")
         log(traceback.format_exc())

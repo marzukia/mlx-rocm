@@ -36,7 +36,9 @@ CLASSES = [
 
 
 def read(d, att, name):
-    p = os.path.join(d, "phi4_r%sa%s_%s.log" % ("12" if d == A7_D else "13", att, name))
+    p = os.path.join(
+        d, "phi4_r{}a{}_{}.log".format("12" if d == A7_D else "13", att, name)
+    )
     if not os.path.exists(p):
         return []
     return [l.rstrip("\n") for l in open(p)]
@@ -51,7 +53,7 @@ def get(lines, pat):
 
 
 def B(tag, msg):
-    print("A-%s %s" % (tag, msg), flush=True)
+    print(f"A-{tag} {msg}", flush=True)
 
 
 # the a7 REF (the un-instrumented wall, the reference)
@@ -62,8 +64,7 @@ m = get(ref, r"WALL-UNINSTR-SHA (\w+)")
 sha_ref = m.group(1) if m else None
 B(
     "REF",
-    "wall_ref=%.4f ms/step sha=%s (the a7 REF arm, reused)"
-    % (wall_ref_ms or -1, sha_ref),
+    f"wall_ref={wall_ref_ms or -1:.4f} ms/step sha={sha_ref} (the a7 REF arm, reused)",
 )
 
 # the a7 FULL (the fully-instrumented wall, the serialized context)
@@ -74,8 +75,7 @@ m = get(full, r"WALL-INSTR-SHA (\w+)")
 sha_instr = m.group(1) if m else None
 B(
     "FULL-ALL",
-    "wall_instr_all=%.4f ms/step sha=%s (the a7 FULL arm, the serialized context, the 516.9 calls/step, reused)"
-    % (wall_instr_all or -1, sha_instr),
+    f"wall_instr_all={wall_instr_all or -1:.4f} ms/step sha={sha_instr} (the a7 FULL arm, the serialized context, the 516.9 calls/step, reused)",
 )
 if sha_instr != sha_ref:
     B(
@@ -91,9 +91,9 @@ B(
 floor_rows = {}
 for C in CLASSES:
     lines = read(A7_D, A7_ATT, C)
-    m = get(lines, r"WALL-%s total=([\d.]+) ms per_step=([\d.]+) ms" % C)
+    m = get(lines, rf"WALL-{C} total=([\d.]+) ms per_step=([\d.]+) ms")
     wall_C = float(m.group(2)) if m else None
-    m = get(lines, r"PERCLASS-RESULT cls=%s calls=(\d+) per_step=([\d.]+)" % C)
+    m = get(lines, rf"PERCLASS-RESULT cls={C} calls=(\d+) per_step=([\d.]+)")
     n_ps = float(m.group(2)) if m else None
     if wall_C is None or n_ps is None or not wall_ref_ms:
         continue
@@ -102,23 +102,21 @@ for C in CLASSES:
     floor_rows[C] = overhead_us
     B(
         "FLOOR",
-        "%s %.2f us/call (the delta %.4f ms/step / %.1f calls/step)"
-        % (C, overhead_us, delta_C, n_ps),
+        f"{C} {overhead_us:.2f} us/call (the delta {delta_C:.4f} ms/step / {n_ps:.1f} calls/step)",
     )
 
 # the NOC arms (the instrumented wall with C un-instrumented)
 rows = []
 for C in CLASSES:
-    lines = read(NOC_D, NOC_ATT, "NOC%s" % C)
-    m = get(lines, r"WALL-NOC%s total=([\d.]+) ms per_step=([\d.]+) ms" % C)
+    lines = read(NOC_D, NOC_ATT, f"NOC{C}")
+    m = get(lines, rf"WALL-NOC{C} total=([\d.]+) ms per_step=([\d.]+) ms")
     wall_noC = float(m.group(2)) if m else None
-    m = get(lines, r"WALL-NOC%s-SHA (\w+)" % C)
+    m = get(lines, rf"WALL-NOC{C}-SHA (\w+)")
     sha = m.group(1) if m else None
     if sha != sha_ref:
         B(
             "SHA-GATE",
-            "FAIL: the NOC%s sha does not match the REF (the arm void, the standing instrument rule)"
-            % C,
+            f"FAIL: the NOC{C} sha does not match the REF (the arm void, the standing instrument rule)",
         )
     work_ms = (
         (wall_instr_all - wall_noC)
@@ -128,8 +126,7 @@ for C in CLASSES:
     rows.append((C, wall_noC, work_ms))
     B(
         "NOC",
-        "%s wall_noC=%.4f ms/step C_work=%.4f ms/step (the direct measurement: wall_instr_all - wall_noC, the serialized context, the pass-through class)"
-        % (C, wall_noC or -1, work_ms or -1),
+        f"{C} wall_noC={wall_noC or -1:.4f} ms/step C_work={work_ms or -1:.4f} ms/step (the direct measurement: wall_instr_all - wall_noC, the serialized context, the pass-through class)",
     )
 
 # the corrected partition (the gate: 85-100% of the un-instrumented wall)
@@ -137,8 +134,7 @@ tot_work = sum(r[2] for r in rows if r[2] is not None)
 part_pct = (tot_work / wall_ref_ms * 100.0) if wall_ref_ms else None
 B(
     "PARTITION",
-    "the corrected partition (the sum of the per-class NOC work) vs the un-instrumented wall: %.4f ms vs %.4f ms = %.1f%% (the gate: inside 85-100%% of the un-instrumented wall, else SHAPE-ONLY, no budget)"
-    % (tot_work or -1, wall_ref_ms or -1, part_pct or -1),
+    f"the corrected partition (the sum of the per-class NOC work) vs the un-instrumented wall: {tot_work or -1:.4f} ms vs {wall_ref_ms or -1:.4f} ms = {part_pct or -1:.1f}% (the gate: inside 85-100% of the un-instrumented wall, else SHAPE-ONLY, no budget)",
 )
 B(
     "PARTITION",
@@ -154,15 +150,14 @@ rows_sorted = sorted([r for r in rows if r[2] is not None], key=lambda r: -r[2])
 B(
     "RANKING",
     "the per-class work ranking (the NOC direct measurement, the partition fix): "
-    + " > ".join("%s %.4f ms/step" % (r[0], r[2]) for r in rows_sorted),
+    + " > ".join(f"{r[0]} {r[2]:.4f} ms/step" for r in rows_sorted),
 )
 
 # the KVSET per-launch (the 64 calls = 128 write launches, counted once)
-kvi = [r for r in rows if r[0] == "KVSET"][0]
+kvi = next(r for r in rows if r[0] == "KVSET")
 B(
     "KVSET",
-    "C_work=%.4f ms/step (the 64 __setitem__ calls = 128 write launches, counted once, the DEFECT 1 fix) per_launch=%.2f us (the 128 launches/step)"
-    % (kvi[2] or -1, (kvi[2] or -1) * 1000.0 / 128.0),
+    f"C_work={kvi[2] or -1:.4f} ms/step (the 64 __setitem__ calls = 128 write launches, counted once, the DEFECT 1 fix) per_launch={(kvi[2] or -1) * 1000.0 / 128.0:.2f} us (the 128 launches/step)",
 )
 
 # the gate verdict (the pre-registration)
@@ -170,8 +165,7 @@ cov_ok = True  # the a7 coverage PASS (99.6%, the 0.4% = the one expansion step,
 part_ok = part_pct is not None and 85.0 <= part_pct <= 100.0
 B(
     "GATE",
-    "coverage in band: %s (the a7 PASS: 99.6%%, the 0.4%% = the one expansion step, named); corrected partition in band: %s -> %s"
-    % (
+    "coverage in band: {} (the a7 PASS: 99.6%, the 0.4% = the one expansion step, named); corrected partition in band: {} -> {}".format(
         cov_ok,
         part_ok,
         (

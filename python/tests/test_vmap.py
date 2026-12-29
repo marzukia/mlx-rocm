@@ -1,7 +1,7 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import gc
-import unittest
 
 import mlx.core as mx
 import mlx_tests
@@ -347,11 +347,11 @@ class TestVmap(mlx_tests.MLXTestCase):
         b = mx.ones((1, 1, 1, 5))
 
         with self.assertRaises(ValueError):
-            out = mx.vmap(lambda x, y: x + y)(a, b)
+            mx.vmap(lambda x, y: x + y)(a, b)
 
         b = mx.ones((10, 5))
         with self.assertRaises(ValueError):
-            out = mx.vmap(lambda x, y: x + y, in_axes=(0, 1))(a, b)
+            mx.vmap(lambda x, y: x + y, in_axes=(0, 1))(a, b)
 
     def test_vmap_matmul(self):
         a = mx.random.uniform(shape=(2, 3, 4))
@@ -866,7 +866,7 @@ class TestVmap(mlx_tests.MLXTestCase):
         def transform_vector(t):
             return Vector([t[0] + 10, t[1] * 10])
 
-        x = State(mx.array(1), mx.array(2))
+        State(mx.array(1), mx.array(2))
 
         vmap_transform = mx.vmap(transform)
         vmap_transform_tuple = mx.vmap(transform_tuple)

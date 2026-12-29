@@ -11,13 +11,30 @@ def class_for(name):
     lowered = name.lower()
     if any(token in lowered for token in ("sdpa", "attention", "flash", "logsumexp")):
         return "attention"
-    if any(token in lowered for token in ("cijk", "qmm", "qmv", "gemm", "matmul", "gemv", "rocblas", "ggml", "mul_mat")):
+    if any(
+        token in lowered
+        for token in (
+            "cijk",
+            "qmm",
+            "qmv",
+            "gemm",
+            "matmul",
+            "gemv",
+            "rocblas",
+            "ggml",
+            "mul_mat",
+        )
+    ):
         return "matrix"
     return "other"
 
 
 def steady_rows(payload):
-    return [row for row in payload.get("reps", []) if not row.get("cold") and not row.get("error")]
+    return [
+        row
+        for row in payload.get("reps", [])
+        if not row.get("cold") and not row.get("error")
+    ]
 
 
 def aggregate(payload):
@@ -77,15 +94,22 @@ def main():
     attention = []
     for label, payload in (("control", control), ("candidate", candidate)):
         values = [
-            rep["kernel_classes"].get("attention", {})
-            for rep in steady_rows(payload)
+            rep["kernel_classes"].get("attention", {}) for rep in steady_rows(payload)
         ]
         attention.append(
             {
                 "arm": label,
                 "steady_reps": len(values),
-                "mean_attention_ms": statistics.mean(row.get("duration_ms", 0.0) for row in values) if values else None,
-                "mean_attention_launches": statistics.mean(row.get("launches", 0) for row in values) if values else None,
+                "mean_attention_ms": statistics.mean(
+                    row.get("duration_ms", 0.0) for row in values
+                )
+                if values
+                else None,
+                "mean_attention_launches": statistics.mean(
+                    row.get("launches", 0) for row in values
+                )
+                if values
+                else None,
                 "per_rep": values,
             }
         )
@@ -115,11 +139,25 @@ def main():
         "candidate_layout_lines": candidate_layout,
         "control_layout_lines": layout_lines(args.control_log),
         "contamination_rows": rows,
-        "untouched_contamination_rows": [row for row in rows if row["untouched_class"] and row["contaminated"]],
+        "untouched_contamination_rows": [
+            row for row in rows if row["untouched_class"] and row["contaminated"]
+        ],
         "pre_registered_read": read,
     }
     Path(args.output).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"output": args.output, "pre_registered_read": read, "candidate_occupancy_blocks_per_cu": occupancy, "untouched_contamination_rows": len(payload["untouched_contamination_rows"])}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "output": args.output,
+                "pre_registered_read": read,
+                "candidate_occupancy_blocks_per_cu": occupancy,
+                "untouched_contamination_rows": len(
+                    payload["untouched_contamination_rows"]
+                ),
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

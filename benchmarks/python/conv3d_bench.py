@@ -53,11 +53,11 @@ def bench_shape(N, D, H, W, C, kD, kH, kW, O, strides, padding, groups, np_dtype
     b_np = np.random.uniform(-scale, scale, (O, kD, kH, kW, int(C / groups)))
     b_prime_np = np.random.uniform(-scale, scale, (C, kD, kH, kW, int(O / groups)))
 
-    a_np, b_np, b_prime_np = map(lambda x: x.astype(np_dtype), (a_np, b_np, b_prime_np))
-    a_mx, b_mx, b_prime_mx = map(lambda x: mx.array(x), (a_np, b_np, b_prime_np))
-    a_pt, b_pt, b_prime_pt = map(
-        lambda x: torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("mps"),
-        (a_np, b_np, b_prime_np),
+    a_np, b_np, b_prime_np = (x.astype(np_dtype) for x in (a_np, b_np, b_prime_np))
+    a_mx, b_mx, b_prime_mx = (mx.array(x) for x in (a_np, b_np, b_prime_np))
+    a_pt, b_pt, b_prime_pt = (
+        torch.from_numpy(x.transpose(0, 4, 1, 2, 3)).to("mps")
+        for x in (a_np, b_np, b_prime_np)
     )
 
     torch.mps.synchronize()
@@ -130,7 +130,7 @@ if __name__ == "__main__":
     )
 
     for dtype in dtypes:
-        print(f"\n{'=' * 120}" f"\n  dtype: {dtype}" f"\n{'=' * 120}")
+        print(f"\n{'=' * 120}\n  dtype: {dtype}\n{'=' * 120}")
         print(
             f"{'(N,   D,   H,   W,   C)':<26s} {'(  O, kD, kH, kW,   C)':<24s} "
             f"{'stride':<12s} {'pads':<12s} {'groups':>6s} "
@@ -147,6 +147,6 @@ if __name__ == "__main__":
             print(
                 f"({N}, {D:3d}, {H:3d}, {W:3d}, {C:3d}), ({O:3d}, {kD:2d}, {kH:2d}, {kW:2d}, {C:3d}), "
                 f"{strides}, {padding}, {groups:6d}, "
-                f"{100. * diff:+6.1f}%  "
+                f"{100.0 * diff:+6.1f}%  "
                 f"{mlx_peak:8.1f}  {mlx_act:7.1f}  {pt_cur:7.1f}  {pt_drv:7.1f}"
             )

@@ -61,7 +61,7 @@ def run_bench(system_size, fft_sizes, backend="mlx", dim=1):
 
 def time_fft():
     x = np.array(range(2, 512))
-    system_size = int(2**26)
+    system_size = 2**26
 
     print("MLX GPU")
     with mx.stream(mx.gpu):
@@ -71,7 +71,7 @@ def time_fft():
     mps_bandwidths = run_bench(system_size=system_size, fft_sizes=x, backend="mps")
 
     print("CPU")
-    system_size = int(2**20)
+    system_size = 2**20
     with mx.stream(mx.cpu):
         cpu_bandwidths = run_bench(system_size=system_size, fft_sizes=x)
 

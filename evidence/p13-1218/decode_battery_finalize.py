@@ -84,9 +84,7 @@ def main():
         elapsed = face_time.get("elapsed_s", "missing")
         path = raw / (face + ".json")
         if not path.exists():
-            lines.append(
-                "FACE %s status=MISSING rc=%s elapsed_s=%s." % (face, rc, elapsed)
-            )
+            lines.append(f"FACE {face} status=MISSING rc={rc} elapsed_s={elapsed}.")
             continue
         data = json.loads(path.read_text())
         steady = data.get("steady", {})
@@ -96,8 +94,7 @@ def main():
             else "ERROR"
         )
         lines.append(
-            "FACE %s status=%s decode_median_tok_s=%s decode_spread_tok_s=%s decode_median_ms=%s decode_spread_ms=%s prefill_median_tok_s=%s prefill_spread_tok_s=%s steady_n=%s evictions=%s churn_state_label=%s malloc_deaths=%s wheel_so_md5=%s model=%s rc=%s elapsed_s=%s."
-            % (
+            "FACE {} status={} decode_median_tok_s={} decode_spread_tok_s={} decode_median_ms={} decode_spread_ms={} prefill_median_tok_s={} prefill_spread_tok_s={} steady_n={} evictions={} churn_state_label={} malloc_deaths={} wheel_so_md5={} model={} rc={} elapsed_s={}.".format(
                 face,
                 status,
                 steady.get("decode_median_tok_s"),
@@ -117,8 +114,7 @@ def main():
             )
         )
     lines.append(
-        "BOARD run_rc=%s; no anchor percentage is computed here; Cloudy computes percentages against the frozen pins."
-        % run_rc
+        f"BOARD run_rc={run_rc}; no anchor percentage is computed here; Cloudy computes percentages against the frozen pins."
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
     names = sorted(
@@ -129,18 +125,19 @@ def main():
             scrub((raw / name).read_text(errors="replace"), home, box)
         )
     lines = [
-        "# SEVEN-FACE DECODE BATTERY attempt %s manifest"
-        % os.environ.get("ATTEMPT", "1"),
+        "# SEVEN-FACE DECODE BATTERY attempt {} manifest".format(
+            os.environ.get("ATTEMPT", "1")
+        ),
         "# Tracked-copy digests:",
     ]
-    lines += ["%s  %s" % (md5(out / name), name) for name in sorted(names)]
+    lines += [f"{md5(out / name)}  {name}" for name in sorted(names)]
     lines += [
         "# Provenance (hashes only):",
-        "tool_md5=%s" % md5(tool),
-        "finalize_md5=%s" % md5(__file__),
-        "wheel_so_md5=%s" % md5(so),
-        "prompt_md5=%s" % md5(prompt),
-        "run_rc=%s" % run_rc,
+        f"tool_md5={md5(tool)}",
+        f"finalize_md5={md5(__file__)}",
+        f"wheel_so_md5={md5(so)}",
+        f"prompt_md5={md5(prompt)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(lines) + "\n")
@@ -164,7 +161,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad.append(f"{path}:{number}:{line}")
     print(
-        "DECODE-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "DECODE-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad))
     )
     if hits or broad:

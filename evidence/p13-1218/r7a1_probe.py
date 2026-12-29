@@ -24,7 +24,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -36,13 +36,13 @@ from mlx_lm.generate import make_prompt_cache
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-DOTFILE = "/tmp/r7a1_graph_%d.dot" % os.getpid()
+DOTFILE = "/tmp/r7a1_graph_%d.dot" % os.getpid()  # noqa: UP031
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -61,17 +61,17 @@ def kv_len(cache):
 
 
 model, tok, md = R.load_engine(model_src)
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
-B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
+B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))  # noqa: UP031
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))
+B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))  # noqa: UP031
 
 # Arm 1: the real step (the base, the r6a class, 30 steps)
-B("ARM1-START", "the real step (the base), %d steps" % N_STEPS)
+B("ARM1-START", "the real step (the base), %d steps" % N_STEPS)  # noqa: UP031
 build_walls = []
 eval_walls = []
 op_counts = []
@@ -96,14 +96,14 @@ for i in range(N_STEPS):
     stream.append(tok)
 bmed = sorted(build_walls)[len(build_walls) // 2]
 emed = sorted(eval_walls)[len(eval_walls) // 2]
-B("ARM1-BUILD-WALL", "med=%.4f ms/step n=%d" % (bmed * 1000, len(build_walls)))
-B("ARM1-EVAL-WALL", "med=%.4f ms/step n=%d" % (emed * 1000, len(eval_walls)))
+B("ARM1-BUILD-WALL", "med=%.4f ms/step n=%d" % (bmed * 1000, len(build_walls)))  # noqa: UP031
+B("ARM1-EVAL-WALL", "med=%.4f ms/step n=%d" % (emed * 1000, len(eval_walls)))  # noqa: UP031
 B(
     "ARM1-OP-COUNT",
-    "min=%d max=%d const=%s (the real step, vs the 973)"
+    "min=%d max=%d const=%s (the real step, vs the 973)"  # noqa: UP031
     % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"),
 )
-B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))
+B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))  # noqa: UP031
 B(
     "ARM1-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16],
@@ -115,12 +115,12 @@ B("ARM1-STREAM-HEAD", " ".join(map(str, stream[:16])))
 # count (the vacuity test).
 B(
     "ARM2-START",
-    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps"
+    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps"  # noqa: UP031
     % N_STEPS,
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
+B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
 record_logits = None
 replay_walls = []
 replay_kv_lens = []
@@ -133,20 +133,20 @@ for i in range(N_STEPS):
         tid = mx.array([[cur]])
         logits = model(tid, cache=cache)
         ok = mr.decode_capture_begin()
-        B("ARM2-CAPTURE-BEGIN", "ok=%s" % ok)
+        B("ARM2-CAPTURE-BEGIN", f"ok={ok}")
         if not ok:
             sys.exit(2)
         mx.eval(logits)
         B("ARM2-EVAL-DONE", "the record eval under capture")
         ok = mr.decode_capture_end_record(0)
-        B("ARM2-END-RECORD", "ok=%s" % ok)
+        B("ARM2-END-RECORD", f"ok={ok}")
         if not ok:
             sys.exit(3)
         record_logits = logits
     elif i > 0:
         mx.array([[cur]])
         ok = mr.decode_capture_replay(0)
-        B("ARM2-REPLAY", "step=%d ok=%s" % (i, ok))
+        B("ARM2-REPLAY", "step=%d ok=%s" % (i, ok))  # noqa: UP031
         if not ok:
             sys.exit(4)
         logits = record_logits
@@ -158,8 +158,8 @@ for i in range(N_STEPS):
     tok = int(mx.argmax(logits[0, -1]))
     stream2.append(tok)
 rmed = sorted(replay_walls)[len(replay_walls) // 2]
-B("ARM2-REPLAY-WALL", "med=%.4f ms/step n=%d" % (rmed * 1000, len(replay_walls)))
-B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (replay_kv_lens[0], replay_kv_lens[-1]))
+B("ARM2-REPLAY-WALL", "med=%.4f ms/step n=%d" % (rmed * 1000, len(replay_walls)))  # noqa: UP031
+B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (replay_kv_lens[0], replay_kv_lens[-1]))  # noqa: UP031
 B(
     "ARM2-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16],

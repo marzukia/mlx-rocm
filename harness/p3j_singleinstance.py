@@ -48,7 +48,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -57,11 +56,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)  # instance A (the original)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3J PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P3J PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -179,11 +178,11 @@ def record_arm(arm, n, fs, rs, rems, mems, pieces, region_only=False):
             )
         },
     }
-    path = os.path.join(OUTDIR, "%s.json" % arm)
+    path = os.path.join(OUTDIR, f"{arm}.json")
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
     print(
-        "P3J-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%s file=%s"
+        "P3J-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%s file=%s"  # noqa: UP031
         % (
             arm,
             n,
@@ -204,7 +203,7 @@ def record_arm(arm, n, fs, rs, rems, mems, pieces, region_only=False):
 # +12 ms class; if it does not reproduce the pollution, the run is void)
 fs, rs, rems, mems, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3J-MEASURE-START polluted N=2 i=%d" % i, flush=True)
+    print("P3J-MEASURE-START polluted N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model)
     fw = full_n(model, 2)
     r = region_wall(model)
@@ -215,7 +214,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3J-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3J-MEASURE-END polluted N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -228,7 +227,7 @@ del model  # free the original instance
 model_b, _, _ = R.load_engine(model_src)  # the fresh instance (one resident)
 fs, rs, rems, mems, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3J-MEASURE-START freereload N=2 i=%d" % i, flush=True)
+    print("P3J-MEASURE-START freereload N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model_b)
     r = region_wall(model_b)
     act, pk, ch = mem_probe()
@@ -237,7 +236,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3J-MEASURE-END freereload N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3J-MEASURE-END freereload N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )
@@ -252,12 +251,12 @@ t0 = time.perf_counter()
 mx.clear_cache()  # the pool release (the named call, shown executing)
 release_wall = time.perf_counter() - t0
 print(
-    "P3J-POOL-RELEASE wall=%.5f s (mx.clear_cache() executed)" % release_wall,
+    f"P3J-POOL-RELEASE wall={release_wall:.5f} s (mx.clear_cache() executed)",
     flush=True,
 )
 fs, rs, rems, mems, pieces = [], [], [], [], []
 for i in range(3):
-    print("P3J-MEASURE-START freereloadrelease N=2 i=%d" % i, flush=True)
+    print("P3J-MEASURE-START freereloadrelease N=2 i=%d" % i, flush=True)  # noqa: UP031
     c, s, d1, sy, res = instrumented_region(model_c)
     r = region_wall(model_c)
     act, pk, ch = mem_probe()
@@ -266,7 +265,7 @@ for i in range(3):
     mems.append((act, pk, ch))
     pieces.append((c, s, d1, sy, res))
     print(
-        "P3J-MEASURE-END freereloadrelease N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"
+        "P3J-MEASURE-END freereloadrelease N=2 i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f"  # noqa: UP031
         % (i, act / 1e9, pk / 1e9, ch / 1e9),
         flush=True,
     )

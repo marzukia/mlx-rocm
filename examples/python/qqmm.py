@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 from itertools import product
 
 import mlx.core as mx

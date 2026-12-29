@@ -1,7 +1,7 @@
 # Copyright © 2023-2024 Apple Inc.
 
 import math
-from typing import Callable, Optional, Union
+from collections.abc import Callable
 
 import mlx.core as mx
 from mlx.nn.layers.base import Module
@@ -26,12 +26,12 @@ def _defaults_for_mode(mode, group_size, bits):
 
 def quantize(
     model: Module,
-    group_size: int = None,
-    bits: int = None,
+    group_size: int | None = None,
+    bits: int | None = None,
     *,
     mode: str = "affine",
     quantize_input: bool = False,
-    class_predicate: Optional[Callable[[str, Module], Union[bool, dict]]] = None,
+    class_predicate: Callable[[str, Module], bool | dict] | None = None,
 ):
     """Quantize the sub-modules of a module according to a predicate.
 
@@ -123,8 +123,8 @@ class QuantizedEmbedding(Module):
         self,
         num_embeddings: int,
         dims: int,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "affine",
     ):
         super().__init__()
@@ -185,8 +185,8 @@ class QuantizedEmbedding(Module):
     def from_embedding(
         cls,
         embedding_layer: Module,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "affine",
     ):
         """Create a :obj:`QuantizedEmbedding` layer from an :obj:`Embedding` layer."""
@@ -230,8 +230,8 @@ class QuantizedLinear(Module):
         input_dims: int,
         output_dims: int,
         bias: bool = True,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "affine",
     ):
         super().__init__()
@@ -286,8 +286,8 @@ class QuantizedLinear(Module):
     def from_linear(
         cls,
         linear_layer: Module,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "affine",
     ):
         """Create a :obj:`QuantizedLinear` layer from a :obj:`Linear` layer."""
@@ -344,8 +344,8 @@ class QQLinear(Module):
         self,
         input_dims: int,
         output_dims: int,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "nvfp4",
     ):
         super().__init__()
@@ -416,8 +416,8 @@ class QQLinear(Module):
     def from_linear(
         cls,
         linear_layer: Module,
-        group_size: int = None,
-        bits: int = None,
+        group_size: int | None = None,
+        bits: int | None = None,
         mode: str = "nvfp4",
     ):
         """Create a :obj:`QQLinear` layer from a :obj:`Linear` layer."""

@@ -1,3 +1,4 @@
+# ruff: noqa: B023
 # Copyright © 2023-2024 Apple Inc.
 
 import math
@@ -571,15 +572,14 @@ class TestOps(mlx_tests.MLXTestCase):
     def test_tril(self):
         for diag in [-1, 0, 1, -2]:
             self.assertCmpNumpy([(10, 10)], mx.tril, np.tril, k=diag)
-
-        with self.assertRaises(Exception):
-            mx.tril(mx.zeros((1)))
+        with self.assertRaises(Exception):  # noqa: B017
+            mx.tril(mx.zeros(1))
 
     def test_triu(self):
         for diag in [-1, 0, 1, -2]:
             self.assertCmpNumpy([(10, 10)], mx.triu, np.triu, k=diag)
-        with self.assertRaises(Exception):
-            mx.triu(mx.zeros((1)))
+        with self.assertRaises(Exception):  # noqa: B017
+            mx.triu(mx.zeros(1))
 
     def test_minimum(self):
         x = mx.array([0.0, -5, 10.0])
@@ -3810,7 +3810,7 @@ class TestOps(mlx_tests.MLXTestCase):
     def _hadamard(self, N):
         # Matches scipy.linalg.hadamard
         H = np.array([[1]], dtype=np.int64)
-        for i in range(0, np.log2(N).astype(np.int64)):
+        for i in range(np.log2(N).astype(np.int64)):
             H = np.vstack((np.hstack((H, H)), np.hstack((H, -H))))
         return H
 

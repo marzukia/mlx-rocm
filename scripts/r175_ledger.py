@@ -4,7 +4,7 @@
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -12,9 +12,7 @@ THRESHOLD_EPOCH = 1797813716
 
 
 def iso(epoch):
-    return (
-        datetime.fromtimestamp(epoch, timezone.utc).isoformat().replace("+00:00", "Z")
-    )
+    return datetime.fromtimestamp(epoch, UTC).isoformat().replace("+00:00", "Z")
 
 
 def main():

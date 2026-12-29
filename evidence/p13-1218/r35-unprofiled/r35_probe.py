@@ -39,7 +39,7 @@ def md5_file(path):
 
 
 def stream_sha(tokens):
-    return hashlib.sha256((" ".join(map(str, tokens)).encode())).hexdigest()[:16]
+    return hashlib.sha256(" ".join(map(str, tokens)).encode()).hexdigest()[:16]
 
 
 def load_r23(lib_path):
@@ -89,28 +89,37 @@ def main():
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
         raise RuntimeError(f"prompt length mismatch: {len(ids)}")
-    repo_head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
+    repo_head = subprocess.check_output(
+        ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True
+    ).strip()
     prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
-    print("R35-ENV " + json.dumps({
-        "arm": "unprofiled_in_model_fa_profile",
-        "wheel_md5": actual_md5,
-        "repo_head": repo_head,
-        "resolved_model": str(model_dir),
-        "prompt_tokens": len(ids),
-        "prompt_sha256": prompt_sha,
-        "fa_profile": os.environ["FA_PROFILE"],
-        "r28_phase": "absent",
-        "rocprofv3": "absent",
-        "tmpdir": os.environ.get("TMPDIR"),
-        "warmup_reps": 2,
-        "measured_reps": 3,
-        "m_chunks": 1,
-        "rows_per_launch": 128,
-        "expected_fused_launches": 31,
-        "expected_decode_path_launches": 64,
-        "expected_logsumexp_launches": 2,
-        "shape": "GRADED_IN_MODEL_CAUSAL",
-    }, sort_keys=True), flush=True)
+    print(
+        "R35-ENV "
+        + json.dumps(
+            {
+                "arm": "unprofiled_in_model_fa_profile",
+                "wheel_md5": actual_md5,
+                "repo_head": repo_head,
+                "resolved_model": str(model_dir),
+                "prompt_tokens": len(ids),
+                "prompt_sha256": prompt_sha,
+                "fa_profile": os.environ["FA_PROFILE"],
+                "r28_phase": "absent",
+                "rocprofv3": "absent",
+                "tmpdir": os.environ.get("TMPDIR"),
+                "warmup_reps": 2,
+                "measured_reps": 3,
+                "m_chunks": 1,
+                "rows_per_launch": 128,
+                "expected_fused_launches": 31,
+                "expected_decode_path_launches": 64,
+                "expected_logsumexp_launches": 2,
+                "shape": "GRADED_IN_MODEL_CAUSAL",
+            },
+            sort_keys=True,
+        ),
+        flush=True,
+    )
 
     def one_token_call():
         started = time.perf_counter()
@@ -119,7 +128,10 @@ def main():
 
     for warmup in range(2):
         tokens, wall = one_token_call()
-        print(f"R35-WARMUP rep={warmup} wall_ms={wall:.9f} stream_sha={stream_sha(tokens)}", flush=True)
+        print(
+            f"R35-WARMUP rep={warmup} wall_ms={wall:.9f} stream_sha={stream_sha(tokens)}",
+            flush=True,
+        )
 
     for rep in range(3):
         rep_dir = out / f"rep-{rep}"
@@ -136,7 +148,10 @@ def main():
         mx.eval(mx.array(tokens_1, dtype=mx.int32))
         lib.mlx_r23_dump(str(dump_path).encode())
         r23 = read_dump(dump_path)
-        print(f"R35-REP-END rep={rep} wall_ms={wall_ms:.9f} stream_sha={stream_sha(tokens_1)} r23_launch_count={r23.get('launch_count', 0)} r23_eval_count={r23.get('eval_count', 0)}", flush=True)
+        print(
+            f"R35-REP-END rep={rep} wall_ms={wall_ms:.9f} stream_sha={stream_sha(tokens_1)} r23_launch_count={r23.get('launch_count', 0)} r23_eval_count={r23.get('eval_count', 0)}",
+            flush=True,
+        )
         tokens_8 = R.identity_run(model, tok, ids, 8)
         os.environ["MLX_ROCM_LAST_POS_LOGITS"] = "1"
         logits = model(mx.array([ids], dtype=mx.int32))
@@ -147,7 +162,8 @@ def main():
         gate = {
             "wall_pass": abs(wall_ms - 145.0205) <= 5.454,
             "stream_1_pass": stream_sha(tokens_1) == EXPECTED_STREAM_1,
-            "stream_8_pass": stream_sha(tokens_8) == EXPECTED_STREAM_8 and tokens_8 == EXPECTED_TOKENS_8,
+            "stream_8_pass": stream_sha(tokens_8) == EXPECTED_STREAM_8
+            and tokens_8 == EXPECTED_TOKENS_8,
             "logits_pass": digest == EXPECTED_LOGITS,
         }
         gate["pass"] = all(gate.values())
@@ -171,8 +187,13 @@ def main():
             "rows_per_launch": 128,
             "shape": "GRADED_IN_MODEL_CAUSAL",
         }
-        (rep_dir / "result.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
-        print("R35-REP-GATE " + json.dumps({"rep": rep, **gate}, sort_keys=True), flush=True)
+        (rep_dir / "result.json").write_text(
+            json.dumps(record, indent=2, sort_keys=True) + "\n"
+        )
+        print(
+            "R35-REP-GATE " + json.dumps({"rep": rep, **gate}, sort_keys=True),
+            flush=True,
+        )
         if not gate["pass"]:
             return 2
     print("R35-PROBE-DONE", flush=True)
@@ -182,9 +203,14 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         out_dir = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(".")
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "error-result.json").write_text(json.dumps({"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2) + "\n")
+        (out_dir / "error-result.json").write_text(
+            json.dumps(
+                {"status": "ERROR", "error": f"{type(exc).__name__}: {exc}"}, indent=2
+            )
+            + "\n"
+        )
         print(f"R35-PROBE-ERROR {type(exc).__name__}: {exc}", flush=True)
         sys.exit(1)

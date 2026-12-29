@@ -3,16 +3,17 @@
 import unittest
 
 import mlx.core as mx
-import mlx.nn as nn
 import mlx_tests
 import numpy as np
+
+from mlx import nn
 
 try:
     import torch
     import torch.nn.functional as F
 
     has_torch = True
-except ImportError as e:
+except ImportError:
     has_torch = False
 
 

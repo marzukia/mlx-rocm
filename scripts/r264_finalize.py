@@ -156,8 +156,7 @@ def main():
             lines.append(f"PROCESS pid={pid} status=MISSING rc={row['rc']}.")
             continue
         lines.append(
-            "PROCESS pid=%s arm=%s release=%s gen_tokens=%s plateau_ms=%s sem_ms=%s evictions=%s cache_peak_bytes=%s memory_label=%s identity=%s stream_stable=%s rc=%s."
-            % (
+            "PROCESS pid={} arm={} release={} gen_tokens={} plateau_ms={} sem_ms={} evictions={} cache_peak_bytes={} memory_label={} identity={} stream_stable={} rc={}.".format(
                 pid,
                 (
                     row.get("arm", "missing")
@@ -226,8 +225,7 @@ def main():
         and p8["stable"]
     )
     lines.append(
-        "IDENTITY_STATUS=%s p7_sha=%s p8_sha=%s."
-        % (
+        "IDENTITY_STATUS={} p7_sha={} p8_sha={}.".format(
             "PASS" if identity_pass else "DEFECT_CANDIDATE",
             p7.get("stream", "missing"),
             p8.get("stream", "missing"),
@@ -344,6 +342,7 @@ def main():
         ["python3", str(REPO / "scripts/line_wrap_check.py"), *doc_paths],
         text=True,
         capture_output=True,
+        check=False,
     )
     wrap_hits = [line for line in wrap.stdout.splitlines() if line.strip()]
     (out / "line-wrap.json").write_text(

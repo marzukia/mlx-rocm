@@ -9,24 +9,46 @@ import os
 import re
 import statistics
 import subprocess
-import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 AHOME = Path(os.environ.get("AHOME", "/home/" + "and" + "ryo"))
-CONTROL_REPO = Path(os.environ.get("R242_CONTROL_REPO", str(AHOME / "r72-pr-control-20261222")))
-CONTROL_PYROOT = Path(os.environ.get("R242_CONTROL_PYROOT", str(AHOME / "r72-pr-target-20261221")))
+CONTROL_REPO = Path(
+    os.environ.get("R242_CONTROL_REPO", str(AHOME / "r72-pr-control-20261222"))
+)
+CONTROL_PYROOT = Path(
+    os.environ.get("R242_CONTROL_PYROOT", str(AHOME / "r72-pr-target-20261221"))
+)
+REFERENCE_CWD = Path("/var/tmp/r255-reference-cwd")
 PY = Path(os.environ.get("R242_PY", str(AHOME / ".venvs/mlx-rocm-p13/bin/python")))
 PROBE = Path(os.environ.get("R242_PROBE", str(SCRIPT_DIR / "r70_probe.py")))
-WRAPPER = Path(os.environ.get("R242_WRAPPER", str(SCRIPT_DIR / "prompt_override_runner.py")))
-PROMPT_HELPER = Path(os.environ.get("R242_PROMPT_HELPER", str(SCRIPT_DIR / "r242_prompt_ids.py")))
-BANKED_FILE = Path(os.environ.get("R242_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json")))
-MODEL_SRC = Path(os.environ.get("R242_MODEL_SRC", str(AHOME / "models/Phi-4-mini-instruct-q8full")))
-SERVER = Path(os.environ.get("R242_SERVER", str(AHOME / "llama.cpp/build-rocm/bin/llama-server")))
-GGUF = Path(os.environ.get("R242_GGUF", str(AHOME / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf")))
+WRAPPER = Path(
+    os.environ.get("R242_WRAPPER", str(SCRIPT_DIR / "prompt_override_runner.py"))
+)
+PROMPT_HELPER = Path(
+    os.environ.get("R242_PROMPT_HELPER", str(SCRIPT_DIR / "r242_prompt_ids.py"))
+)
+BANKED_FILE = Path(
+    os.environ.get("R242_BANKED_FILE", str(SCRIPT_DIR.parent / "banked-board.json"))
+)
+MODEL_SRC = Path(
+    os.environ.get("R242_MODEL_SRC", str(AHOME / "models/Phi-4-mini-instruct-q8full"))
+)
+SERVER = Path(
+    os.environ.get("R242_SERVER", str(AHOME / "llama.cpp/build-rocm/bin/llama-server"))
+)
+GGUF = Path(
+    os.environ.get(
+        "R242_GGUF",
+        str(
+            AHOME
+            / ".cache/huggingface/hub/models--unsloth--Phi-4-mini-instruct-GGUF/snapshots/78eb92a46fc37e6b524df991ed9aca9bc6aa7b80/Phi-4-mini-instruct.Q8_0.gguf"
+        ),
+    )
+)
 ROOT = Path(os.environ.get("R242_RUN_ROOT", "/var/tmp/r242-runs"))
 PORT = int(os.environ.get("R242_PORT", "59999"))
 CONTROL_WHEEL = "637ff91e27b1ed966bec41335bd6e674"
@@ -42,7 +64,7 @@ PHASE_CAP_S = float(os.environ.get("R242_PHASE_CAP_S", "90"))
 MEMORY_FLOOR_BYTES = int(os.environ.get("R242_MEMORY_FLOOR_BYTES", "12000000000"))
 ROCM_SMI = "/opt/rocm/bin/rocm-smi"
 START_MONO = time.monotonic()
-START_ISO = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+START_ISO = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 SESSION_LOG = None
 EXECUTED_PHASES = []
 BANKED = None
@@ -57,7 +79,7 @@ def log(message):
 
 
 def iso_now():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def md5_file(path):
@@ -70,7 +92,9 @@ def md5_file(path):
 
 def result_digest(data):
     canonical = {key: value for key, value in data.items() if key != "result_sha256"}
-    return hashlib.sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 def remaining():
@@ -82,16 +106,31 @@ def phase_remaining(started):
 
 
 def device_snapshot():
-    result = {"target": "GPU[0]/card0", "total_bytes": None, "used_bytes": None, "free_bytes": None, "occupants": [], "raw_pids": ""}
+    result = {
+        "target": "GPU[0]/card0",
+        "total_bytes": None,
+        "used_bytes": None,
+        "free_bytes": None,
+        "occupants": [],
+        "raw_pids": "",
+    }
     card = Path("/sys/class/drm/card0/device")
     try:
         total = int((card / "mem_info_vram_total").read_text())
         used = int((card / "mem_info_vram_used").read_text())
-        result.update({"total_bytes": total, "used_bytes": used, "free_bytes": total - used})
+        result.update(
+            {"total_bytes": total, "used_bytes": used, "free_bytes": total - used}
+        )
     except (OSError, ValueError):
         pass
     try:
-        proc = subprocess.run([ROCM_SMI, "--showpids", "--csv"], capture_output=True, text=True, timeout=10)
+        proc = subprocess.run(
+            [ROCM_SMI, "--showpids", "--csv"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
         result["raw_pids"] = proc.stdout
         for line in proc.stdout.splitlines():
             if not line.startswith('"PID'):
@@ -102,10 +141,21 @@ def device_snapshot():
             fields = [item.strip() for item in row[1].split(",")]
             if len(fields) < 4:
                 continue
-            result["occupants"].append({"pid": int(row[0].strip('"')[3:]), "process": fields[0], "gpus": fields[1], "vram_used_bytes": int(fields[2]), "sdma_used_bytes": int(fields[3]), "cu_occupancy": fields[4] if len(fields) > 4 else "UNKNOWN"})
+            result["occupants"].append(
+                {
+                    "pid": int(row[0].strip('"')[3:]),
+                    "process": fields[0],
+                    "gpus": fields[1],
+                    "vram_used_bytes": int(fields[2]),
+                    "sdma_used_bytes": int(fields[3]),
+                    "cu_occupancy": fields[4] if len(fields) > 4 else "UNKNOWN",
+                }
+            )
     except (OSError, subprocess.SubprocessError, ValueError):
         result["occupants"] = [{"error": "OCCUPANT_SNAPSHOT_UNREADABLE"}]
-    result["target_occupants"] = [item for item in result["occupants"] if on_target(item)]
+    result["target_occupants"] = [
+        item for item in result["occupants"] if on_target(item)
+    ]
     return result
 
 
@@ -121,7 +171,11 @@ def on_target(occupant):
 def guard(phase):
     snapshot = device_snapshot()
     log(f"R242-GUARD phase={phase} {json.dumps(snapshot, sort_keys=True)}")
-    if not isinstance(snapshot.get("free_bytes"), int) or snapshot["free_bytes"] < MEMORY_FLOOR_BYTES or snapshot.get("target_occupants"):
+    if (
+        not isinstance(snapshot.get("free_bytes"), int)
+        or snapshot["free_bytes"] < MEMORY_FLOOR_BYTES
+        or snapshot.get("target_occupants")
+    ):
         raise RuntimeError(f"GUARD:{phase}:{json.dumps(snapshot, sort_keys=True)}")
     return snapshot
 
@@ -133,14 +187,18 @@ def poll_settled(phase, pre_stop_free):
     for sample in range(1, 51):
         snapshot = device_snapshot()
         free = snapshot.get("free_bytes")
-        log(f"R242-VRAM-SAMPLE phase={phase} sample={sample} pre_stop_free={pre_stop_free} free_bytes={free} target_occupants={json.dumps(snapshot.get('target_occupants', []), sort_keys=True)} other_occupants={json.dumps([item for item in snapshot.get('occupants', []) if item not in snapshot.get('target_occupants', [])], sort_keys=True)}")
+        log(
+            f"R242-VRAM-SAMPLE phase={phase} sample={sample} pre_stop_free={pre_stop_free} free_bytes={free} target_occupants={json.dumps(snapshot.get('target_occupants', []), sort_keys=True)} other_occupants={json.dumps([item for item in snapshot.get('occupants', []) if item not in snapshot.get('target_occupants', [])], sort_keys=True)}"
+        )
         if previous == free:
             settled = True
             break
         previous = free
         if sample < 50:
             time.sleep(0.2)
-    log(f"R242-VRAM-SETTLED phase={phase} samples={sample} pre_stop_free={pre_stop_free} free_bytes={snapshot.get('free_bytes') if snapshot else None} settled={int(settled)}")
+    log(
+        f"R242-VRAM-SETTLED phase={phase} samples={sample} pre_stop_free={pre_stop_free} free_bytes={snapshot.get('free_bytes') if snapshot else None} settled={int(settled)}"
+    )
     if not settled:
         raise RuntimeError(f"VRAM_NOT_SETTLED:{phase}")
     return snapshot
@@ -148,26 +206,52 @@ def poll_settled(phase, pre_stop_free):
 
 def summarize(walls):
     if not walls:
-        return {"n": 0, "median_ms": "NOT_RUN", "spread_ms": "NOT_RUN", "mad_ms": "NOT_RUN", "outlier_count": 0, "outlier_walls_ms": [], "outlier_cut_median_ms": "NOT_RUN"}
+        return {
+            "n": 0,
+            "median_ms": "NOT_RUN",
+            "spread_ms": "NOT_RUN",
+            "mad_ms": "NOT_RUN",
+            "outlier_count": 0,
+            "outlier_walls_ms": [],
+            "outlier_cut_median_ms": "NOT_RUN",
+        }
     median = statistics.median(walls)
     spread = max(walls) - min(walls)
     mad = statistics.median(abs(wall - median) for wall in walls)
     outliers = [wall for wall in walls if wall > 2 * median]
     cut = [wall for wall in walls if wall <= 2 * median]
-    return {"n": len(walls), "median_ms": median, "spread_ms": spread, "mad_ms": mad, "outlier_count": len(outliers), "outlier_walls_ms": outliers, "outlier_cut_median_ms": statistics.median(cut) if cut else "NOT_RUN"}
+    return {
+        "n": len(walls),
+        "median_ms": median,
+        "spread_ms": spread,
+        "mad_ms": mad,
+        "outlier_count": len(outliers),
+        "outlier_walls_ms": outliers,
+        "outlier_cut_median_ms": statistics.median(cut) if cut else "NOT_RUN",
+    }
 
 
 def write_phase(label, data):
     data["result_sha256"] = result_digest(data)
     path = ROOT / f"{label}.json"
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
-    log(f"R242-PHASE-RESULT phase={label} {json.dumps({'status': data.get('status'), 'error': data.get('error'), 'result_sha256': data['result_sha256']}, sort_keys=True)}")
+    log(
+        f"R242-PHASE-RESULT phase={label} {json.dumps({'status': data.get('status'), 'error': data.get('error'), 'result_sha256': data['result_sha256']}, sort_keys=True)}"
+    )
     return data
 
 
 def prompt_ids():
     env = control_env()
-    proc = subprocess.run([str(PY), str(PROMPT_HELPER)], cwd=CONTROL_REPO, env=env, capture_output=True, text=True, timeout=60)
+    proc = subprocess.run(
+        [str(PY), str(PROMPT_HELPER)],
+        cwd=CONTROL_REPO,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
     if proc.returncode != 0:
         raise RuntimeError(f"PROMPT_HELPER_RC_{proc.returncode}:{proc.stderr[-500:]}")
     lines = [line for line in proc.stdout.splitlines() if line.startswith("{")]
@@ -183,40 +267,111 @@ def prompt_ids():
 def control_env():
     env = os.environ.copy()
     for key in list(env):
-        if key.startswith("MLX_ROCM_") or key.startswith("MLX_HIPBLASLT_"):
+        if key.startswith(("MLX_ROCM_", "MLX_HIPBLASLT_")):
             env.pop(key, None)
-    for key in ("FA_PROFILE", "R216_INSTRUMENT", "MLX_COUNT_COPIES", "R140_PROMPT_JSON", "R141_PROMPT_JSON"):
+    for key in (
+        "FA_PROFILE",
+        "R216_INSTRUMENT",
+        "MLX_COUNT_COPIES",
+        "R140_PROMPT_JSON",
+        "R141_PROMPT_JSON",
+    ):
         env.pop(key, None)
-    env.update({"HOME": str(AHOME), "TMPDIR": "/var/tmp", "XDG_CACHE_HOME": "/var/tmp/cache", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1", "ROCR_VISIBLE_DEVICES": "0", "PYTHONPATH": f"{CONTROL_PYROOT}:{AHOME}/.venvs/mlx-rocm-p13/lib/python3.14/site-packages", "R242_CONTROL_REPO": str(CONTROL_REPO), "R242_MODEL_SRC": str(MODEL_SRC)})
+    env.update(
+        {
+            "HOME": str(AHOME),
+            "TMPDIR": "/var/tmp",
+            "XDG_CACHE_HOME": "/var/tmp/cache",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONUNBUFFERED": "1",
+            "ROCR_VISIBLE_DEVICES": "0",
+            "PYTHONPATH": f"{CONTROL_PYROOT}:{AHOME}/.venvs/mlx-rocm-p13/lib/python3.14/site-packages",
+            "R242_CONTROL_REPO": str(CONTROL_REPO),
+            "R242_MODEL_SRC": str(MODEL_SRC),
+        }
+    )
     return env
 
 
 def our_env():
     env = control_env()
-    env.update({"R70_REPO": str(CONTROL_REPO), "R70_EXPECTED_SO_MD5": CONTROL_WHEEL, "R70_BINARY_SOURCE": "R242_O", "R70_REPS": "22", "R70_OUTPUT_GATE": "1", "R70_REQUIRE_RESIDENCY": "0", "MLX_ROCM_QMM_PATH_TRACE": "1", "MLX_ROCM_LAYOUT_FUSED_STAGING": "1", "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": "2147483648", "R40R_PROBE_PATH": str(PROBE)})
+    env.update(
+        {
+            "R70_REPO": str(CONTROL_REPO),
+            "R70_EXPECTED_SO_MD5": CONTROL_WHEEL,
+            "R70_BINARY_SOURCE": "R242_O",
+            "R70_REPS": "22",
+            "R70_OUTPUT_GATE": "1",
+            "R70_REQUIRE_RESIDENCY": "0",
+            "MLX_ROCM_QMM_PATH_TRACE": "1",
+            "MLX_ROCM_LAYOUT_FUSED_STAGING": "1",
+            "MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES": "2147483648",
+            "R40R_PROBE_PATH": str(PROBE),
+        }
+    )
     return env
 
 
 def reference_command():
-    return [str(SERVER), "-m", str(GGUF), "-ngl", "99", "-t", "8", "--port", str(PORT), "--ctx-size", "2048", "-cram", "512", "-v"]
+    return [
+        str(SERVER),
+        "-m",
+        str(GGUF),
+        "-ngl",
+        "99",
+        "-t",
+        "8",
+        "--port",
+        str(PORT),
+        "--ctx-size",
+        "2048",
+        "-cram",
+        "512",
+        "-v",
+    ]
 
 
 def our_command():
-    return [str(PY), str(WRAPPER), "phi4-mini", str(MODEL_SRC), str(ROOT / "O"), "unprofiled"]
+    return [
+        str(PY),
+        str(WRAPPER),
+        "phi4-mini",
+        str(MODEL_SRC),
+        str(ROOT / "O"),
+        "unprofiled",
+    ]
 
 
 def preflight():
     if ROOT.exists():
         raise RuntimeError(f"prior output present: {ROOT}")
-    for path in (PY, PROBE, WRAPPER, PROMPT_HELPER, BANKED_FILE, MODEL_SRC, SERVER, GGUF):
+    for path in (
+        PY,
+        PROBE,
+        WRAPPER,
+        PROMPT_HELPER,
+        BANKED_FILE,
+        MODEL_SRC,
+        SERVER,
+        GGUF,
+    ):
         if not path.exists():
             raise RuntimeError(f"missing={path}")
     if md5_file(SERVER) != REFERENCE_SERVER_MD5:
         raise RuntimeError("REFERENCE_SERVER_MD5_MISMATCH")
     if md5_file(GGUF) != GGUF_MD5:
         raise RuntimeError("GGUF_MD5_MISMATCH")
-    actual = subprocess.check_output(["git", "-C", str(CONTROL_REPO), "rev-parse", "HEAD"], text=True).strip()
-    if actual != CONTROL_HEAD or subprocess.check_output(["git", "-C", str(CONTROL_REPO), "status", "--porcelain"], text=True).strip():
+    actual = subprocess.check_output(
+        ["git", "-C", str(CONTROL_REPO), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if (
+        actual != CONTROL_HEAD
+        or subprocess.check_output(
+            ["git", "-C", str(CONTROL_REPO), "status", "--porcelain"], text=True
+        ).strip()
+    ):
         raise RuntimeError(f"CONTROL_SOURCE_STATE_MISMATCH actual={actual}")
     if not (CONTROL_PYROOT / "mlx/lib/libmlx.so").exists():
         raise RuntimeError("CONTROL_LIBRARY_MISSING")
@@ -225,16 +380,43 @@ def preflight():
 
 
 def dry_run():
-    commands = {"R1": reference_command(), "O": our_command(), "R2": reference_command()}
+    commands = {
+        "R1": reference_command(),
+        "O": our_command(),
+        "R2": reference_command(),
+    }
     for phase, command in commands.items():
-        log(f"R242-DRY-RUN phase={phase} command={json.dumps(command)} reference_server_md5={REFERENCE_SERVER_MD5} gguf_md5={GGUF_MD5} control_wheel_md5={CONTROL_WHEEL}")
-    return {"status": "PASS", "commands": commands, "reference_server_md5": REFERENCE_SERVER_MD5, "gguf_md5": GGUF_MD5, "control_wheel_md5": CONTROL_WHEEL, "prompt_n": 978, "configuration_deviation": "--ctx-size 2048 -cram 512; MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=2147483648"}
+        log(
+            f"R242-DRY-RUN phase={phase} command={json.dumps(command)} reference_server_md5={REFERENCE_SERVER_MD5} gguf_md5={GGUF_MD5} control_wheel_md5={CONTROL_WHEEL}"
+        )
+    return {
+        "status": "PASS",
+        "commands": commands,
+        "reference_server_md5": REFERENCE_SERVER_MD5,
+        "gguf_md5": GGUF_MD5,
+        "control_wheel_md5": CONTROL_WHEEL,
+        "prompt_n": 978,
+        "configuration_deviation": "--ctx-size 2048 -cram 512; MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=2147483648",
+    }
 
 
 def ref_request(ids, phase, index):
-    body = json.dumps({"prompt": ids, "max_tokens": 1, "stream": False, "ignore_eos": True, "temperature": 0, "cache_prompt": False}).encode()
+    body = json.dumps(
+        {
+            "prompt": ids,
+            "max_tokens": 1,
+            "stream": False,
+            "ignore_eos": True,
+            "temperature": 0,
+            "cache_prompt": False,
+        }
+    ).encode()
     started = time.monotonic()
-    with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/completions", data=body, timeout=max(1, min(30, phase_remaining(START_MONO)))) as response:
+    with urllib.request.urlopen(
+        f"http://127.0.0.1:{PORT}/completions",
+        data=body,
+        timeout=max(1, min(30, phase_remaining(START_MONO))),
+    ) as response:
         payload = json.loads(response.read())
     http_wall = (time.monotonic() - started) * 1000
     timings = payload.get("timings", {})
@@ -243,7 +425,9 @@ def ref_request(ids, phase, index):
     if timings.get("prompt_ms") is None:
         raise RuntimeError("REFERENCE_PROMPT_MS_MISSING")
     wall = float(timings["prompt_ms"])
-    log(f"R242-REF-REP phase={phase} rep={index} prompt_n={timings.get('prompt_n')} prompt_ms={wall} predicted_ms={timings.get('predicted_ms')} cache_n={timings.get('cache_n')} tokens_predicted={timings.get('tokens_predicted')} http_wall_ms={http_wall}")
+    log(
+        f"R242-REF-REP phase={phase} rep={index} prompt_n={timings.get('prompt_n')} prompt_ms={wall} predicted_ms={timings.get('predicted_ms')} cache_n={timings.get('cache_n')} tokens_predicted={timings.get('tokens_predicted')} http_wall_ms={http_wall}"
+    )
     return wall
 
 
@@ -264,14 +448,18 @@ def reference_phase(label, ids, warmups, measured):
     start_iso = iso_now()
     pre = guard(label)
     command = reference_command()
-    log(f"R242-PHASE-START phase={label} command={json.dumps(command)} reference_server_md5={REFERENCE_SERVER_MD5} gguf_md5={GGUF_MD5} start_iso={start_iso}")
+    log(
+        f"R242-PHASE-START phase={label} command={json.dumps(command)} reference_server_md5={REFERENCE_SERVER_MD5} gguf_md5={GGUF_MD5} start_iso={start_iso}"
+    )
     proc = None
     walls = []
     error = None
     try:
         log_path = ROOT / f"{label}-server.log"
         with log_path.open("w") as handle:
-            proc = subprocess.Popen(command, cwd=AHOME, stdout=handle, stderr=subprocess.STDOUT)
+            proc = subprocess.Popen(
+                command, cwd=AHOME, stdout=handle, stderr=subprocess.STDOUT
+            )
         ready = False
         for _ in range(90):
             if phase_remaining(started) <= 0:
@@ -295,16 +483,48 @@ def reference_phase(label, ids, warmups, measured):
         proc = None
         settled = poll_settled(label + "-teardown", pre.get("free_bytes"))
         stats = summarize(walls)
-        data = {"label": label, "status": "COMPLETE", "error": None, "start_iso": start_iso, "end_iso": iso_now(), "elapsed_s": time.monotonic() - started, "command": command, "reference_server_md5": REFERENCE_SERVER_MD5, "gguf_md5": GGUF_MD5, "prompt_n": 978, "warmups_discarded": warmups, "walls_ms": walls, **stats, "device_pre_phase": pre, "device_settled": settled}
-    except Exception as exc:
+        data = {
+            "label": label,
+            "status": "COMPLETE",
+            "error": None,
+            "start_iso": start_iso,
+            "end_iso": iso_now(),
+            "elapsed_s": time.monotonic() - started,
+            "command": command,
+            "reference_server_md5": REFERENCE_SERVER_MD5,
+            "gguf_md5": GGUF_MD5,
+            "prompt_n": 978,
+            "warmups_discarded": warmups,
+            "walls_ms": walls,
+            **stats,
+            "device_pre_phase": pre,
+            "device_settled": settled,
+        }
+    except Exception as exc:  # noqa: BLE001
         error = f"{type(exc).__name__}: {exc}"
         log(f"R242-PHASE-ERROR phase={label} {error}")
         stop_server(proc)
         try:
             settled = poll_settled(label + "-error-teardown", pre.get("free_bytes"))
-        except Exception as poll_exc:
+        except Exception as poll_exc:  # noqa: BLE001
             settled = {"error": str(poll_exc)}
-        data = {"label": label, "status": "GATE_FAIL", "error": error, "start_iso": start_iso, "end_iso": iso_now(), "elapsed_s": time.monotonic() - started, "command": command, "reference_server_md5": REFERENCE_SERVER_MD5, "gguf_md5": GGUF_MD5, "prompt_n": 978, "warmups_discarded": warmups, "walls_ms": walls, **summarize(walls), "device_pre_phase": pre, "device_settled": settled}
+        data = {
+            "label": label,
+            "status": "GATE_FAIL",
+            "error": error,
+            "start_iso": start_iso,
+            "end_iso": iso_now(),
+            "elapsed_s": time.monotonic() - started,
+            "command": command,
+            "reference_server_md5": REFERENCE_SERVER_MD5,
+            "gguf_md5": GGUF_MD5,
+            "prompt_n": 978,
+            "warmups_discarded": warmups,
+            "walls_ms": walls,
+            **summarize(walls),
+            "device_pre_phase": pre,
+            "device_settled": settled,
+        }
     return write_phase(label, data)
 
 
@@ -321,10 +541,47 @@ def printed_reps(text):
 
 
 def memory_summary(records, expected_reps):
-    fields = ("rep", "cache_peak", "evictions", "non_cache_active_bytes", "effective_cap", "active_after_bytes", "allocator_cache_after_bytes", "resident_bytes", "resident_entries", "card_total_bytes", "wall_ms", "stream_sha", "generated_token_ids", "cold", "error")
+    fields = (
+        "rep",
+        "cache_peak",
+        "evictions",
+        "non_cache_active_bytes",
+        "effective_cap",
+        "active_after_bytes",
+        "allocator_cache_after_bytes",
+        "resident_bytes",
+        "resident_entries",
+        "card_total_bytes",
+        "wall_ms",
+        "stream_sha",
+        "generated_token_ids",
+        "cold",
+        "error",
+    )
     per_rep = [{key: record.get(key) for key in fields} for record in records]
-    required = ("rep", "cache_peak", "evictions", "non_cache_active_bytes", "effective_cap", "resident_entries", "card_total_bytes", "wall_ms", "stream_sha", "generated_token_ids")
-    return {"cap_stated": any(isinstance(record.get("effective_cap"), int) for record in records), "expected_reps": expected_reps, "reps_printed": len(records), "all_reps_present": len(records) == expected_reps, "memory_fields_present": len(records) == expected_reps and all(all(key in record for key in required) for record in records), "per_rep": per_rep}
+    required = (
+        "rep",
+        "cache_peak",
+        "evictions",
+        "non_cache_active_bytes",
+        "effective_cap",
+        "resident_entries",
+        "card_total_bytes",
+        "wall_ms",
+        "stream_sha",
+        "generated_token_ids",
+    )
+    return {
+        "cap_stated": any(
+            isinstance(record.get("effective_cap"), int) for record in records
+        ),
+        "expected_reps": expected_reps,
+        "reps_printed": len(records),
+        "all_reps_present": len(records) == expected_reps,
+        "memory_fields_present": len(records) == expected_reps
+        and all(all(key in record for key in required) for record in records),
+        "per_rep": per_rep,
+    }
 
 
 def our_phase():
@@ -333,7 +590,9 @@ def our_phase():
     pre = guard("O")
     command = our_command()
     env = our_env()
-    log(f"R242-PHASE-START phase=O command={json.dumps(command)} control_wheel_md5={CONTROL_WHEEL} control_head={CONTROL_HEAD} start_iso={start_iso}")
+    log(
+        f"R242-PHASE-START phase=O command={json.dumps(command)} control_wheel_md5={CONTROL_WHEEL} control_head={CONTROL_HEAD} start_iso={start_iso}"
+    )
     rc = 1
     error = None
     data = {}
@@ -344,28 +603,69 @@ def our_phase():
         log_path = ROOT / "O.log"
         with log_path.open("w") as handle:
             try:
-                proc = subprocess.run(command, cwd=CONTROL_REPO, env=env, stdout=handle, stderr=subprocess.STDOUT, timeout=max(1, phase_remaining(started)))
+                proc = subprocess.run(
+                    command,
+                    cwd=CONTROL_REPO,
+                    env=env,
+                    stdout=handle,
+                    stderr=subprocess.STDOUT,
+                    timeout=max(1, phase_remaining(started)),
+                    check=False,
+                )
                 rc = proc.returncode
             except subprocess.TimeoutExpired:
                 rc = 124
                 error = "PHASE_BOUND"
         produced = out / "phi4-mini-unprofiled.json"
         try:
-            data = json.loads(produced.read_text()) if produced.exists() else {"complete": False, "reps": []}
+            data = (
+                json.loads(produced.read_text())
+                if produced.exists()
+                else {"complete": False, "reps": []}
+            )
         except (OSError, json.JSONDecodeError):
-            data = {"complete": False, "reps": [], "parse_error": "RESULT_JSON_UNREADABLE"}
+            data = {
+                "complete": False,
+                "reps": [],
+                "parse_error": "RESULT_JSON_UNREADABLE",
+            }
         text = log_path.read_text(errors="replace")
         records = data.get("reps", []) or printed_reps(text)
         memory = memory_summary(records, 22)
-        steady = [record for record in records if not record.get("cold") and not record.get("error")]
-        walls = [record.get("wall_ms") for record in steady if isinstance(record.get("wall_ms"), (int, float))]
+        steady = [
+            record
+            for record in records
+            if not record.get("cold") and not record.get("error")
+        ]
+        walls = [
+            record.get("wall_ms")
+            for record in steady
+            if isinstance(record.get("wall_ms"), (int, float))
+        ]
         gate = data.get("output_gate") or {}
         identity8 = gate.get("identity_8token") or gate
         identity1 = gate.get("identity_1token") or {}
         banked = BANKED["faces"]["phi4-mini"]
-        checks = {"prompt_sha": data.get("prompt_sha256") == banked["prompt_sha256"], "prompt_tokens": data.get("prompt_tokens") == banked["prompt_tokens"], "stream_1": identity1.get("stream_sha") == banked["stream_1"], "stream_8": (identity8.get("stream_sha") or gate.get("stream_sha")) == banked["stream_8"], "tokens_8": (identity8.get("generated_token_ids") or gate.get("generated_token_ids")) == banked["tokens_8"], "logits": (identity8.get("logits_sha256") or gate.get("logits_sha256")) == banked["logits_sha256"]}
-        provenance = {"wheel": data.get("wheel_so_md5") == CONTROL_WHEEL, "repo_head": data.get("repo_head") == CONTROL_HEAD}
-        evaluable = bool(identity1 and identity8 and gate.get("count") == 8 and not gate.get("error"))
+        checks = {
+            "prompt_sha": data.get("prompt_sha256") == banked["prompt_sha256"],
+            "prompt_tokens": data.get("prompt_tokens") == banked["prompt_tokens"],
+            "stream_1": identity1.get("stream_sha") == banked["stream_1"],
+            "stream_8": (identity8.get("stream_sha") or gate.get("stream_sha"))
+            == banked["stream_8"],
+            "tokens_8": (
+                identity8.get("generated_token_ids") or gate.get("generated_token_ids")
+            )
+            == banked["tokens_8"],
+            "logits": (identity8.get("logits_sha256") or gate.get("logits_sha256"))
+            == banked["logits_sha256"],
+        }
+        provenance = {
+            "wheel": data.get("wheel_so_md5") == CONTROL_WHEEL,
+            "repo_head": data.get("repo_head") == CONTROL_HEAD,
+        }
+        evaluable = bool(
+            identity1 and identity8 and gate.get("count") == 8 and not gate.get("error")
+        )
         if not evaluable:
             identity_status = "IDENTITY_UNEVALUABLE"
         elif not all(provenance.values()):
@@ -376,38 +676,102 @@ def our_phase():
             identity_status = "MATCH"
         deaths = [record for record in records if record.get("error")]
         hsa = "HSA exception" in text or "HSA_STATUS_ERROR_MEMORY_FAULT" in text
-        complete = bool(rc == 0 and not hsa and data.get("complete") is True and data.get("valid") is True and len(records) == 22 and not deaths and memory["all_reps_present"] and memory["memory_fields_present"] and identity_status == "MATCH")
+        complete = bool(
+            rc == 0
+            and not hsa
+            and data.get("complete") is True
+            and data.get("valid") is True
+            and len(records) == 22
+            and not deaths
+            and memory["all_reps_present"]
+            and memory["memory_fields_present"]
+            and identity_status == "MATCH"
+        )
         stats = summarize(walls)
         if not complete or len(walls) < 21:
             stats["median_ms"] = stats["spread_ms"] = stats["mad_ms"] = "NOT_RUN"
         settled = poll_settled("O-teardown", pre.get("free_bytes"))
-        result = {"label": "O", "status": "COMPLETE" if complete else "GATE_FAIL", "error": error, "start_iso": start_iso, "end_iso": iso_now(), "elapsed_s": time.monotonic() - started, "rc": rc, "command": command, "control_wheel_md5": CONTROL_WHEEL, "control_head": CONTROL_HEAD, "library_md5": md5_file(CONTROL_PYROOT / "mlx/lib/libmlx.so"), "prompt_sha256": data.get("prompt_sha256"), "prompt_tokens": data.get("prompt_tokens"), "identity": {"status": identity_status, "evaluable": evaluable, "checks": checks, "provenance_checks": provenance}, "complete": complete, "walls_ms": walls, **stats, "memory": memory, "death_list": deaths, "device_pre_phase": pre, "device_settled": settled}
+        result = {
+            "label": "O",
+            "status": "COMPLETE" if complete else "GATE_FAIL",
+            "error": error,
+            "start_iso": start_iso,
+            "end_iso": iso_now(),
+            "elapsed_s": time.monotonic() - started,
+            "rc": rc,
+            "command": command,
+            "control_wheel_md5": CONTROL_WHEEL,
+            "control_head": CONTROL_HEAD,
+            "library_md5": md5_file(CONTROL_PYROOT / "mlx/lib/libmlx.so"),
+            "prompt_sha256": data.get("prompt_sha256"),
+            "prompt_tokens": data.get("prompt_tokens"),
+            "identity": {
+                "status": identity_status,
+                "evaluable": evaluable,
+                "checks": checks,
+                "provenance_checks": provenance,
+            },
+            "complete": complete,
+            "walls_ms": walls,
+            **stats,
+            "memory": memory,
+            "death_list": deaths,
+            "device_pre_phase": pre,
+            "device_settled": settled,
+        }
         if not complete and not error:
             result["error"] = "CONTROL_GATE_FAIL"
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         error = f"{type(exc).__name__}: {exc}"
         log(f"R242-PHASE-ERROR phase=O {error}")
         try:
             settled = poll_settled("O-error-teardown", pre.get("free_bytes"))
-        except Exception as poll_exc:
+        except Exception as poll_exc:  # noqa: BLE001
             settled = {"error": str(poll_exc)}
-        result = {"label": "O", "status": "GATE_FAIL", "error": error, "start_iso": start_iso, "end_iso": iso_now(), "elapsed_s": time.monotonic() - started, "rc": rc, "command": command, "control_wheel_md5": CONTROL_WHEEL, "control_head": CONTROL_HEAD, "device_pre_phase": pre, "device_settled": settled}
+        result = {
+            "label": "O",
+            "status": "GATE_FAIL",
+            "error": error,
+            "start_iso": start_iso,
+            "end_iso": iso_now(),
+            "elapsed_s": time.monotonic() - started,
+            "rc": rc,
+            "command": command,
+            "control_wheel_md5": CONTROL_WHEEL,
+            "control_head": CONTROL_HEAD,
+            "device_pre_phase": pre,
+            "device_settled": settled,
+        }
     return write_phase("O", result)
 
 
 def evaluate(phases):
     by_label = {item["label"]: item for item in phases}
-    if set(by_label) != {"R1", "O", "R2"} or any(item.get("status") != "COMPLETE" for item in phases):
+    if set(by_label) != {"R1", "O", "R2"} or any(
+        item.get("status") != "COMPLETE" for item in phases
+    ):
         return {"status": "NOT_EVALUATED"}
     r1 = by_label["R1"]["median_ms"]
     r2 = by_label["R2"]["median_ms"]
     our = by_label["O"]["median_ms"]
-    ref_ok = all(abs(value - REFERENCE_FACE_MS) / REFERENCE_FACE_MS * 100 <= 5 for value in (r1, r2))
+    ref_ok = all(
+        abs(value - REFERENCE_FACE_MS) / REFERENCE_FACE_MS * 100 <= 5
+        for value in (r1, r2)
+    )
     our_bank_ok = abs(our - BANK_MID_MS) / BANK_MID_MS * 100 <= 3
     our_off10 = abs(our - BANK_MID_MS) / BANK_MID_MS * 100 >= 10
-    both_ref_off = all(abs(value - REFERENCE_FACE_MS) / REFERENCE_FACE_MS * 100 > 5 for value in (r1, r2))
+    both_ref_off = all(
+        abs(value - REFERENCE_FACE_MS) / REFERENCE_FACE_MS * 100 > 5
+        for value in (r1, r2)
+    )
     bracket_disagree = abs(r2 - r1) / r1 * 100 > 3
-    conditions = {"a": ref_ok and our_bank_ok, "b": ref_ok and our_off10, "c": both_ref_off and not our_bank_ok, "d": (not ref_ok) and our_bank_ok, "e": bracket_disagree}
+    conditions = {
+        "a": ref_ok and our_bank_ok,
+        "b": ref_ok and our_off10,
+        "c": both_ref_off and not our_bank_ok,
+        "d": (not ref_ok) and our_bank_ok,
+        "e": bracket_disagree,
+    }
     if conditions["e"]:
         screening = "E_REFERENCE_BRACKET_UNSTABLE"
     elif conditions["d"]:
@@ -420,7 +784,38 @@ def evaluate(phases):
         screening = "A_BANKED_STATE"
     else:
         screening = "C_UNRESOLVED"
-    return {"status": "EVALUATED", "screening_class": screening, "conditions": conditions, "reads": {"a": {"condition_met": conditions["a"], "outcome": "BANKED_STATE" if conditions["a"] else "NOT_MET"}, "b": {"condition_met": conditions["b"], "outcome": "HARNESS_NOT" if conditions["b"] else "NOT_MET"}, "c": {"condition_met": conditions["c"], "outcome": "SURROUNDING_STATE_MOVED" if conditions["c"] else "NOT_MET"}, "d": {"condition_met": conditions["d"], "outcome": "REFERENCE_VEHICLE_OFF" if conditions["d"] else "NOT_MET"}, "e": {"condition_met": conditions["e"], "outcome": "REFERENCE_BRACKET_UNSTABLE" if conditions["e"] else "PASS"}}, "reference_face_ms": REFERENCE_FACE_MS, "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS], "R1_median_ms": r1, "R2_median_ms": r2, "O_median_ms": our}
+    return {
+        "status": "EVALUATED",
+        "screening_class": screening,
+        "conditions": conditions,
+        "reads": {
+            "a": {
+                "condition_met": conditions["a"],
+                "outcome": "BANKED_STATE" if conditions["a"] else "NOT_MET",
+            },
+            "b": {
+                "condition_met": conditions["b"],
+                "outcome": "HARNESS_NOT" if conditions["b"] else "NOT_MET",
+            },
+            "c": {
+                "condition_met": conditions["c"],
+                "outcome": "SURROUNDING_STATE_MOVED" if conditions["c"] else "NOT_MET",
+            },
+            "d": {
+                "condition_met": conditions["d"],
+                "outcome": "REFERENCE_VEHICLE_OFF" if conditions["d"] else "NOT_MET",
+            },
+            "e": {
+                "condition_met": conditions["e"],
+                "outcome": "REFERENCE_BRACKET_UNSTABLE" if conditions["e"] else "PASS",
+            },
+        },
+        "reference_face_ms": REFERENCE_FACE_MS,
+        "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS],
+        "R1_median_ms": r1,
+        "R2_median_ms": r2,
+        "O_median_ms": our,
+    }
 
 
 def main():
@@ -431,7 +826,31 @@ def main():
     ids = payload["ids"]
     ROOT.mkdir(parents=True)
     SESSION_LOG = ROOT / "session.log"
-    (ROOT / "run-plan.json").write_text(json.dumps({"start_iso": START_ISO, "cap_s": CAP_S, "phase_cap_s": PHASE_CAP_S, "executed_phase_order": ["R1", "O", "R2"], "reference_server_md5": REFERENCE_SERVER_MD5, "gguf_md5": GGUF_MD5, "control_wheel_md5": CONTROL_WHEEL, "control_head": CONTROL_HEAD, "prompt_sha256": payload["prompt_sha256"], "prompt_n": 978, "configuration_deviation": "--ctx-size 2048 -cram 512; MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=2147483648", "reference_face_ms": REFERENCE_FACE_MS, "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS], "memory_floor_bytes": MEMORY_FLOOR_BYTES, "occupant_scope": "TARGET_CARD_ONLY", "cause_line": "CAUSE=UNNAMED"}, indent=2, sort_keys=True) + "\n")
+    (ROOT / "run-plan.json").write_text(
+        json.dumps(
+            {
+                "start_iso": START_ISO,
+                "cap_s": CAP_S,
+                "phase_cap_s": PHASE_CAP_S,
+                "executed_phase_order": ["R1", "O", "R2"],
+                "reference_server_md5": REFERENCE_SERVER_MD5,
+                "gguf_md5": GGUF_MD5,
+                "control_wheel_md5": CONTROL_WHEEL,
+                "control_head": CONTROL_HEAD,
+                "prompt_sha256": payload["prompt_sha256"],
+                "prompt_n": 978,
+                "configuration_deviation": "--ctx-size 2048 -cram 512; MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES=2147483648",
+                "reference_face_ms": REFERENCE_FACE_MS,
+                "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS],
+                "memory_floor_bytes": MEMORY_FLOOR_BYTES,
+                "occupant_scope": "TARGET_CARD_ONLY",
+                "cause_line": "CAUSE=UNNAMED",
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n"
+    )
     dry = dry_run()
     (ROOT / "dry-run.json").write_text(json.dumps(dry, indent=2, sort_keys=True) + "\n")
     lock = (AHOME / "gpu.lock.1").open("a")
@@ -442,7 +861,9 @@ def main():
             raise RuntimeError("GPU_LOCK")
         lock.write("r242-repeat-control\n")
         lock.flush()
-        log(f"R242-SESSION-START iso={START_ISO} cap_s={CAP_S} phase_cap_s={PHASE_CAP_S} executed_phase_order=R1,O,R2")
+        log(
+            f"R242-SESSION-START iso={START_ISO} cap_s={CAP_S} phase_cap_s={PHASE_CAP_S} executed_phase_order=R1,O,R2"
+        )
         phases = []
         stop_reason = None
         for label in ("R1", "O", "R2"):
@@ -461,17 +882,53 @@ def main():
         final_settled = None
         if not stop_reason:
             try:
-                final_settled = poll_settled("session-teardown", phases[-1].get("device_settled", {}).get("free_bytes"))
-            except Exception as exc:
+                final_settled = poll_settled(
+                    "session-teardown",
+                    phases[-1].get("device_settled", {}).get("free_bytes"),
+                )
+            except Exception as exc:  # noqa: BLE001
                 stop_reason = f"FINAL_VRAM:{exc}"
         evaluation = evaluate(phases)
-        status = "COMPLETE" if not stop_reason and evaluation.get("status") == "EVALUATED" else "GATE_FAIL"
+        status = (
+            "COMPLETE"
+            if not stop_reason and evaluation.get("status") == "EVALUATED"
+            else "GATE_FAIL"
+        )
         done_iso = iso_now()
         elapsed = time.monotonic() - START_MONO
-        log(f"R242-SESSION-DONE iso={done_iso} elapsed_s={elapsed:.6f} executed_phase_order={json.dumps(EXECUTED_PHASES)}")
-        analysis = {"status": status, "error": stop_reason, "cause_line": "CAUSE=UNNAMED", "session": {"start_iso": START_ISO, "done_iso": done_iso, "elapsed_s": elapsed, "executed_phase_order": EXECUTED_PHASES}, "phases": phases, "read_evaluation": evaluation, "dry_run": dry, "final_settled": final_settled, "reference_face_ms": REFERENCE_FACE_MS, "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS], "percentage": "NOT_RUN", "anchor_percentage": "NOT_RUN", "decode": "FROZEN", "anchors": "UNCHANGED", "vllm": "UNTOUCHED", "pr": "UNCHANGED", "actual_elapsed_s": elapsed}
-        (ROOT / "analysis.json").write_text(json.dumps(analysis, indent=2, sort_keys=True) + "\n")
-        log(f"R242-RESULT {json.dumps({'status': status, 'error': stop_reason, 'elapsed_s': elapsed, 'phases': EXECUTED_PHASES}, sort_keys=True)}")
+        log(
+            f"R242-SESSION-DONE iso={done_iso} elapsed_s={elapsed:.6f} executed_phase_order={json.dumps(EXECUTED_PHASES)}"
+        )
+        analysis = {
+            "status": status,
+            "error": stop_reason,
+            "cause_line": "CAUSE=UNNAMED",
+            "session": {
+                "start_iso": START_ISO,
+                "done_iso": done_iso,
+                "elapsed_s": elapsed,
+                "executed_phase_order": EXECUTED_PHASES,
+            },
+            "phases": phases,
+            "read_evaluation": evaluation,
+            "dry_run": dry,
+            "final_settled": final_settled,
+            "reference_face_ms": REFERENCE_FACE_MS,
+            "bank_range_ms": [BANK_LOW_MS, BANK_HIGH_MS],
+            "percentage": "NOT_RUN",
+            "anchor_percentage": "NOT_RUN",
+            "decode": "FROZEN",
+            "anchors": "UNCHANGED",
+            "vllm": "UNTOUCHED",
+            "pr": "UNCHANGED",
+            "actual_elapsed_s": elapsed,
+        }
+        (ROOT / "analysis.json").write_text(
+            json.dumps(analysis, indent=2, sort_keys=True) + "\n"
+        )
+        log(
+            f"R242-RESULT {json.dumps({'status': status, 'error': stop_reason, 'elapsed_s': elapsed, 'phases': EXECUTED_PHASES}, sort_keys=True)}"
+        )
         return 0 if status == "COMPLETE" else 1
     finally:
         fcntl.flock(lock, fcntl.LOCK_UN)

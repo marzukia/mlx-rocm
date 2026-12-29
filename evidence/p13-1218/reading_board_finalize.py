@@ -118,29 +118,24 @@ def main():
     for face in FACES:
         if denominator_missing(face):
             lines.append(
-                "DENOMINATOR %s status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
-                % face
+                f"DENOMINATOR {face} status=MISSING source=harness/pins/llama-anchors-9070xt-1209.json."
             )
         else:
             lines.append(
-                "DENOMINATOR %s status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; percentage computed by Cloudy."
-                % face
+                f"DENOMINATOR {face} status=PRESENT source=harness/pins/llama-anchors-9070xt-1209.json; percentage computed by Cloudy."
             )
         face_time = timing.get(face, {})
         rc = face_time.get("rc", "missing")
         elapsed = face_time.get("elapsed_s", "missing")
         path = raw / (face + ".json")
         if not path.exists():
-            lines.append(
-                "FACE %s status=MISSING rc=%s elapsed_s=%s." % (face, rc, elapsed)
-            )
+            lines.append(f"FACE {face} status=MISSING rc={rc} elapsed_s={elapsed}.")
             continue
         data = json.loads(path.read_text())
         if data.get("valid") and data.get("steady", {}).get("n") == 9:
             passed += 1
             lines.append(
-                "FACE %s status=PASS median_ms=%.3f spread_ms=%.3f evictions=%s cache_peak=%s wheel_so_md5=%s generate_py_md5=%s cache_py_md5=%s release=%s gen_tokens=%s model=%s rc=%s elapsed_s=%s."
-                % (
+                "FACE {} status=PASS median_ms={:.3f} spread_ms={:.3f} evictions={} cache_peak={} wheel_so_md5={} generate_py_md5={} cache_py_md5={} release={} gen_tokens={} model={} rc={} elapsed_s={}.".format(
                     face,
                     data["steady"]["median_ms"],
                     data["steady"]["spread_ms"],
@@ -158,17 +153,17 @@ def main():
             )
         elif data.get("churned"):
             lines.append(
-                "FACE %s status=DIFFERENT_STATE evictions=%s cache_peak=%s rc=%s elapsed_s=%s."
-                % (face, data.get("evictions", []), cache_peak(data), rc, elapsed)
+                "FACE {} status=DIFFERENT_STATE evictions={} cache_peak={} rc={} elapsed_s={}.".format(
+                    face, data.get("evictions", []), cache_peak(data), rc, elapsed
+                )
             )
         else:
             error = str(data.get("error", "invalid or incomplete")).replace("\n", " ")
             lines.append(
-                "FACE %s status=ERROR error=%s cache_peak=%s rc=%s elapsed_s=%s."
-                % (face, error, cache_peak(data), rc, elapsed)
+                f"FACE {face} status=ERROR error={error} cache_peak={cache_peak(data)} rc={rc} elapsed_s={elapsed}."
             )
     lines.append(
-        "BOARD PASS_FACES=%d/7 run_rc=%s; no anchor percentage is computed here."
+        "BOARD PASS_FACES=%d/7 run_rc=%s; no anchor percentage is computed here."  # noqa: UP031
         % (passed, run_rc)
     )
     (raw / "terminal.md").write_text("\n".join(lines) + "\n")
@@ -180,19 +175,17 @@ def main():
         dst.write_text(scrub(src.read_text(errors="replace"), home, box))
     tracked_names = [dst.name for _src, dst in pairs]
     manifest_lines = [
-        "# READING-LEG BOARD attempt %s run manifest" % attempt,
+        f"# READING-LEG BOARD attempt {attempt} run manifest",
         "# Tracked-copy digests:",
     ]
-    manifest_lines += [
-        "%s  %s" % (md5(out / name), name) for name in sorted(tracked_names)
-    ]
+    manifest_lines += [f"{md5(out / name)}  {name}" for name in sorted(tracked_names)]
     manifest_lines += [
         "# Provenance (hashes only):",
-        "tool_md5=%s" % md5(tool),
-        "finalize_md5=%s" % md5(Path(__file__).resolve()),
-        "wheel_so_md5=%s" % md5(so),
-        "prompt_md5=%s" % md5(prompt),
-        "run_rc=%s" % run_rc,
+        f"tool_md5={md5(tool)}",
+        f"finalize_md5={md5(Path(__file__).resolve())}",
+        f"wheel_so_md5={md5(so)}",
+        f"prompt_md5={md5(prompt)}",
+        f"run_rc={run_rc}",
     ]
     manifest = out / "MANIFEST.md"
     manifest.write_text("\n".join(manifest_lines) + "\n")
@@ -216,7 +209,7 @@ def main():
             if re.search(r"/" + "home/[A-Za-z0-9_.-]+", line):
                 broad_hits.append(f"{path}:{number}:{line}")
     print(
-        "RB-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"
+        "RB-LEAK-SCAN operator_six_hits=%d broad_home_hits=%d"  # noqa: UP031
         % (len(hits), len(broad_hits))
     )
     if hits or broad_hits:

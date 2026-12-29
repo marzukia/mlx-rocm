@@ -3,7 +3,6 @@ import sys
 
 os.chdir("$HOME/mlx-rocm")
 sys.path.insert(0, "harness")
-import mlx.core as mx
 import run as R
 
 model, tok, md = R.load_engine("models/Phi-4-mini-instruct-q8full")

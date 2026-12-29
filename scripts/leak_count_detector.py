@@ -9,18 +9,27 @@ import subprocess
 from pathlib import Path
 
 PATTERNS = {
-    "hostname": re.compile(r"marzuki-[A-Za-z0-9_-]+", re.I),
+    "hostname": re.compile(r"marzuki-[A-Za-z0-9_-]+", re.IGNORECASE),
     "tailnet": re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+\b"),
-    "operator": re.compile(r"andryo", re.I),
-    "operator_home": re.compile(r"/home/andryo", re.I),
-    "guest_user": re.compile(r"neonvm@", re.I),
+    "operator": re.compile(r"andryo", re.IGNORECASE),
+    "operator_home": re.compile(r"/home/andryo", re.IGNORECASE),
+    "guest_user": re.compile(r"neonvm@", re.IGNORECASE),
     "guest_lan": re.compile(r"192\.168\.122\.\d+"),
-    "guest_models": re.compile(r"/mnt/models", re.I),
-    "personal_domain": re.compile(r"junkyard\.sh", re.I),
-    "personal_email": re.compile(r"[A-Za-z0-9_.-]+@ag\.mrzk\.io", re.I),
+    "guest_models": re.compile(r"/mnt/models", re.IGNORECASE),
+    "personal_domain": re.compile(r"junkyard\.sh", re.IGNORECASE),
+    "personal_email": re.compile(r"[A-Za-z0-9_.-]+@ag\.mrzk\.io", re.IGNORECASE),
 }
-for persona in ("cloudy", "monky", "franky", "frank", "piboy", "warden", "polly", "janky"):
-    PATTERNS[f"persona_{persona}"] = re.compile(rf"\b{persona}\b", re.I)
+for persona in (
+    "cloudy",
+    "monky",
+    "franky",
+    "frank",
+    "piboy",
+    "warden",
+    "polly",
+    "janky",
+):
+    PATTERNS[f"persona_{persona}"] = re.compile(rf"\b{persona}\b", re.IGNORECASE)
 
 
 def md5_file(path):
@@ -48,7 +57,16 @@ def add_text(scope, relative, text, include_path=True):
         path_occurrences = len(pattern.findall(relative)) if include_path else 0
         if not content_lines and not path_lines:
             continue
-        item = scope["classes"].setdefault(name, {"content_lines": 0, "path_lines": 0, "content_occurrences": 0, "path_occurrences": 0, "files": set()})
+        item = scope["classes"].setdefault(
+            name,
+            {
+                "content_lines": 0,
+                "path_lines": 0,
+                "content_occurrences": 0,
+                "path_occurrences": 0,
+                "files": set(),
+            },
+        )
         item["content_lines"] += content_lines
         item["path_lines"] += path_lines
         item["content_occurrences"] += content_occurrences
@@ -71,7 +89,12 @@ def finish_scope(scope):
             "total_occurrences": item["content_occurrences"] + item["path_occurrences"],
             "files": sorted(item["files"]),
         }
-    return {"classes": classes, "total_lines": scope["total_lines"], "total_occurrences": scope["total_occurrences"], "files": sorted(scope["files"])}
+    return {
+        "classes": classes,
+        "total_lines": scope["total_lines"],
+        "total_occurrences": scope["total_occurrences"],
+        "files": sorted(scope["files"]),
+    }
 
 
 def tracked_files(root):
@@ -102,7 +125,9 @@ def added_by_file(root, base, head, engine_only=False):
         if line.startswith("+++ b/"):
             current = line[6:]
             result.setdefault(current, [])
-        elif line.startswith("+") and not line.startswith("+++") and current is not None:
+        elif (
+            line.startswith("+") and not line.startswith("+++") and current is not None
+        ):
             result[current].append(line[1:])
     try:
         script_relative = Path(__file__).resolve().relative_to(root).as_posix()

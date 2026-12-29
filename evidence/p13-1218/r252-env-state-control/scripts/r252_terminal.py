@@ -27,9 +27,40 @@ def graded_reps(label):
         phase = item.get("phase_ms") or {}
         wall = item.get("wall_ms")
         closure = None
-        if isinstance(wall, (int, float)) and all(isinstance(phase.get(key), (int, float)) for key in ("prompt_build_ms", "first_decode_enqueue_ms", "first_token_sync_ms")):
-            closure = wall - phase["prompt_build_ms"] - phase["first_decode_enqueue_ms"] - phase["first_token_sync_ms"]
-        records.append({"rep": item.get("rep"), "cold": item.get("rep") == 0, "region": "A", "wall_ms": wall, "prompt_build_ms": phase.get("prompt_build_ms"), "first_decode_enqueue_ms": phase.get("first_decode_enqueue_ms"), "first_token_sync_ms": phase.get("first_token_sync_ms"), "closure_residual_ms": closure, "cache_peak": item.get("cache_peak"), "effective_cap": item.get("effective_cap"), "hits": item.get("hits"), "inserts": item.get("inserts"), "evictions": item.get("evictions"), "resident_entries": item.get("resident_entries"), "non_cache_active_bytes": item.get("non_cache_active_bytes"), "stream_sha": item.get("stream_sha")})
+        if isinstance(wall, (int, float)) and all(
+            isinstance(phase.get(key), (int, float))
+            for key in (
+                "prompt_build_ms",
+                "first_decode_enqueue_ms",
+                "first_token_sync_ms",
+            )
+        ):
+            closure = (
+                wall
+                - phase["prompt_build_ms"]
+                - phase["first_decode_enqueue_ms"]
+                - phase["first_token_sync_ms"]
+            )
+        records.append(
+            {
+                "rep": item.get("rep"),
+                "cold": item.get("rep") == 0,
+                "region": "A",
+                "wall_ms": wall,
+                "prompt_build_ms": phase.get("prompt_build_ms"),
+                "first_decode_enqueue_ms": phase.get("first_decode_enqueue_ms"),
+                "first_token_sync_ms": phase.get("first_token_sync_ms"),
+                "closure_residual_ms": closure,
+                "cache_peak": item.get("cache_peak"),
+                "effective_cap": item.get("effective_cap"),
+                "hits": item.get("hits"),
+                "inserts": item.get("inserts"),
+                "evictions": item.get("evictions"),
+                "resident_entries": item.get("resident_entries"),
+                "non_cache_active_bytes": item.get("non_cache_active_bytes"),
+                "stream_sha": item.get("stream_sha"),
+            }
+        )
     return records
 
 
@@ -42,8 +73,29 @@ def main():
         label = phase["label"]
         log_path = ROOT / "attempt1" / f"{label}.log"
         text = log_path.read_text(errors="replace") if log_path.exists() else ""
-        walls = [value for value in phase.get("walls_ms", []) if isinstance(value, (int, float))]
-        summaries.append({"label": label, "status": phase.get("status"), "rc": phase.get("rc"), "start_iso": phase.get("start_iso"), "end_iso": phase.get("end_iso"), "wheel_md5": phase.get("control_wheel_md5"), "median_ms": phase.get("median_ms"), "within_arm_range_ms": max(walls) - min(walls) if walls else "NOT_RUN", "spread_ms": phase.get("spread_ms"), "mad_ms": phase.get("mad_ms"), "steady_n": phase.get("n"), "outlier_count": phase.get("outlier_count"), "algorithm_ids": algorithm_ids(text), "death_list": phase.get("death_list", [])})
+        walls = [
+            value
+            for value in phase.get("walls_ms", [])
+            if isinstance(value, (int, float))
+        ]
+        summaries.append(
+            {
+                "label": label,
+                "status": phase.get("status"),
+                "rc": phase.get("rc"),
+                "start_iso": phase.get("start_iso"),
+                "end_iso": phase.get("end_iso"),
+                "wheel_md5": phase.get("control_wheel_md5"),
+                "median_ms": phase.get("median_ms"),
+                "within_arm_range_ms": max(walls) - min(walls) if walls else "NOT_RUN",
+                "spread_ms": phase.get("spread_ms"),
+                "mad_ms": phase.get("mad_ms"),
+                "steady_n": phase.get("n"),
+                "outlier_count": phase.get("outlier_count"),
+                "algorithm_ids": algorithm_ids(text),
+                "death_list": phase.get("death_list", []),
+            }
+        )
     result = [
         "# R252 environment-state control result",
         "",
@@ -63,7 +115,9 @@ def main():
         "",
     ]
     for item in summaries:
-        result.append(f"- {item['label']}: status={item['status']} rc={item['rc']} start={item['start_iso']} done={item['end_iso']} wheel_md5={item['wheel_md5']} median_ms={item['median_ms']} within_arm_range_ms={item['within_arm_range_ms']} spread_ms={item['spread_ms']} mad_ms={item['mad_ms']} steady_n={item['steady_n']} outlier_count={item['outlier_count']} algorithm_ids={json.dumps(item['algorithm_ids'])}.")
+        result.append(
+            f"- {item['label']}: status={item['status']} rc={item['rc']} start={item['start_iso']} done={item['end_iso']} wheel_md5={item['wheel_md5']} median_ms={item['median_ms']} within_arm_range_ms={item['within_arm_range_ms']} spread_ms={item['spread_ms']} mad_ms={item['mad_ms']} steady_n={item['steady_n']} outlier_count={item['outlier_count']} algorithm_ids={json.dumps(item['algorithm_ids'])}."
+        )
     result += [
         "",
         "## Provenance and lock",
@@ -97,14 +151,41 @@ def main():
         "",
     ]
     for item in summaries:
-        terminal.append(f"- {item['label']}: status={item['status']} rc={item['rc']} start={item['start_iso']} done={item['end_iso']} wheel_md5={item['wheel_md5']} median_ms={item['median_ms']} within_arm_range_ms={item['within_arm_range_ms']} spread_ms={item['spread_ms']} mad_ms={item['mad_ms']} steady_n={item['steady_n']} outlier_count={item['outlier_count']} algorithm_ids={json.dumps(item['algorithm_ids'])} death_list={json.dumps(item['death_list'])}.")
+        terminal.append(
+            f"- {item['label']}: status={item['status']} rc={item['rc']} start={item['start_iso']} done={item['end_iso']} wheel_md5={item['wheel_md5']} median_ms={item['median_ms']} within_arm_range_ms={item['within_arm_range_ms']} spread_ms={item['spread_ms']} mad_ms={item['mad_ms']} steady_n={item['steady_n']} outlier_count={item['outlier_count']} algorithm_ids={json.dumps(item['algorithm_ids'])} death_list={json.dumps(item['death_list'])}."
+        )
     terminal += ["", "## Environment and repetition terminal", ""]
     for label in ("E1", "E2", "E3", "E1b"):
-        terminal.append(f"- phase={label} environment_diff={json.dumps(analysis.get('environment_diffs', {}).get(label, {}), sort_keys=True)}")
+        terminal.append(
+            f"- phase={label} environment_diff={json.dumps(analysis.get('environment_diffs', {}).get(label, {}), sort_keys=True)}"
+        )
         records = graded_reps(label)
         terminal.append(f"- phase={label} records={len(records)}")
         for rep in records:
-            terminal.append("- " + " ".join(f"{key}={rep.get(key)}" for key in ("rep", "cold", "region", "wall_ms", "prompt_build_ms", "first_decode_enqueue_ms", "first_token_sync_ms", "closure_residual_ms", "cache_peak", "effective_cap", "hits", "inserts", "evictions", "resident_entries", "non_cache_active_bytes", "stream_sha")))
+            terminal.append(
+                "- "
+                + " ".join(
+                    f"{key}={rep.get(key)}"
+                    for key in (
+                        "rep",
+                        "cold",
+                        "region",
+                        "wall_ms",
+                        "prompt_build_ms",
+                        "first_decode_enqueue_ms",
+                        "first_token_sync_ms",
+                        "closure_residual_ms",
+                        "cache_peak",
+                        "effective_cap",
+                        "hits",
+                        "inserts",
+                        "evictions",
+                        "resident_entries",
+                        "non_cache_active_bytes",
+                        "stream_sha",
+                    )
+                )
+            )
     terminal += [
         "",
         "## Opening and lock witness",
@@ -121,7 +202,20 @@ def main():
         "",
     ]
     (ROOT / "TERMINAL.md").write_text("\n".join(terminal))
-    print(json.dumps({"result": str(ROOT / "RESULT.md"), "terminal": str(ROOT / "TERMINAL.md"), "execution": analysis["status"], "final_decision": evaluation["final_decision"], "publication": evaluation["publication"], "E3_median_ms": evaluation["E3_median_ms"], "E3_standard_error_ms": evaluation["E3_standard_error_ms"]}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "result": str(ROOT / "RESULT.md"),
+                "terminal": str(ROOT / "TERMINAL.md"),
+                "execution": analysis["status"],
+                "final_decision": evaluation["final_decision"],
+                "publication": evaluation["publication"],
+                "E3_median_ms": evaluation["E3_median_ms"],
+                "E3_standard_error_ms": evaluation["E3_standard_error_ms"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -72,10 +72,9 @@ rec = {
         "raw_head": text9[:500],
     },
 }
-json.dump(rec, open("/tmp/ebar_d/gemma.json", "w"), indent=1)
+json.dump(rec, open("/tmp/ebar_d/gemma.json", "w"), indent=1)  # noqa: SIM115
 print(
-    "EBAR-D-GEMMA-DONE wheel=%s id128_div_vs_pin=%s id128_bitmatch=%s s09_passed=%s"
-    % (
+    "EBAR-D-GEMMA-DONE wheel={} id128_div_vs_pin={} id128_bitmatch={} s09_passed={}".format(
         m.version("mlx"),
         first_div(pin["tokens"], stream),
         pin["tokens"] == stream,

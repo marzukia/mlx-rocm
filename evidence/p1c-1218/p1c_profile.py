@@ -28,7 +28,6 @@ import mlx.core as mx
 import run as R
 from mlx_lm.generate import (
     DEFAULT_QUANTIZED_KV_START,
-    generate_step,
     generation_stream,
     greedy_sampler,
     make_prompt_cache,
@@ -37,11 +36,11 @@ from mlx_lm.generate import (
 
 model_src = "models/Phi-4-mini-instruct-q8full"
 model, tok, md = R.load_engine(model_src)
-text = open("harness/battery/identity_prompt.txt").read()
+text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1
-print("P1C PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
+print("P1C PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -143,18 +142,7 @@ W_int = sorted(m[6] for m in _m)[1]
 W_residue = sorted(m[7] for m in _m)[1]
 W_ctx_overhead = W_ctx - (W_chunk + W_step + W_decode1 + W_sync + W_int)
 print(
-    "P1C-PIECES make=%.4f ctx_total=%.4f ctx_overhead=%.4f chunk=%.4f step=%.4f decode1=%.4f sync=%.4f int=%.4f residue=%.4f"
-    % (
-        W_make * 1000,
-        W_ctx * 1000,
-        W_ctx_overhead * 1000,
-        W_chunk * 1000,
-        W_step * 1000,
-        W_decode1 * 1000,
-        W_sync * 1000,
-        W_int * 1000,
-        W_residue * 1000,
-    ),
+    f"P1C-PIECES make={W_make * 1000:.4f} ctx_total={W_ctx * 1000:.4f} ctx_overhead={W_ctx_overhead * 1000:.4f} chunk={W_chunk * 1000:.4f} step={W_step * 1000:.4f} decode1={W_decode1 * 1000:.4f} sync={W_sync * 1000:.4f} int={W_int * 1000:.4f} residue={W_residue * 1000:.4f}",
     flush=True,
 )
 
@@ -178,16 +166,7 @@ for i in range(3):
     instr_total(do_int=False)
 W_noint = med3(lambda: instr_total(do_int=False))
 print(
-    "P1C-ABLACTIONS full=%.4f noclear=%.4f (delta=%.4f) noasync=%.4f (delta=%.4f) noint=%.4f (delta=%.4f)"
-    % (
-        W_full * 1000,
-        W_noclear * 1000,
-        (W_full - W_noclear) * 1000,
-        W_noasync * 1000,
-        (W_full - W_noasync) * 1000,
-        W_noint * 1000,
-        (W_full - W_noint) * 1000,
-    ),
+    f"P1C-ABLACTIONS full={W_full * 1000:.4f} noclear={W_noclear * 1000:.4f} (delta={(W_full - W_noclear) * 1000:.4f}) noasync={W_noasync * 1000:.4f} (delta={(W_full - W_noasync) * 1000:.4f}) noint={W_noint * 1000:.4f} (delta={(W_full - W_noint) * 1000:.4f})",
     flush=True,
 )
 print("P1C-DONE", flush=True)

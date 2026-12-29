@@ -6,7 +6,9 @@ import mlx.core as mx
 import numpy as np
 
 
-def timeit(fn, its=100, args=[]):
+def timeit(fn, its=100, args=None):
+    if args is None:
+        args = []
     for _ in range(5):
         fn(*args)
     tic = time.perf_counter()
@@ -40,7 +42,7 @@ def time_big_einsum_path():
     for _ in range(num_inputs):
         subscript = np.random.choice(chars, size=5, replace=False).tolist()
         subscripts.append("".join(subscript))
-        inputs.append(np.ones(list(char_to_dim[c] for c in subscript)))
+        inputs.append(np.ones([char_to_dim[c] for c in subscript]))
     subscripts = ",".join(subscripts)
 
     np_time = timeit(np.einsum_path, args=(subscripts, *inputs))

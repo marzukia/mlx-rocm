@@ -20,7 +20,7 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 os.chdir(os.path.expanduser("~/mlx-rocm"))
 sys.path.insert(0, "harness")
@@ -31,30 +31,30 @@ from mlx_lm.generate import make_prompt_cache
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-DOTFILE = "/tmp/r6a_graph_%d.dot" % os.getpid()
+DOTFILE = "/tmp/r6a_graph_%d.dot" % os.getpid()  # noqa: UP031
 
 
 def B(tag, msg):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"
+        "B-%s %s ts=%s.%03d"  # noqa: UP031
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
 
 
-B("0-START", "steps=%d" % N_STEPS)
+B("0-START", "steps=%d" % N_STEPS)  # noqa: UP031
 
 model, tok, md = R.load_engine(model_src)
-text = open(prompt_path).read()
+text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
-B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
+B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))  # noqa: UP031
 
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d" % first_token)
+B("3-PREFILL-DONE", "first_token=%d" % first_token)  # noqa: UP031
 
 build_walls = []
 eval_walls = []
@@ -88,15 +88,15 @@ bmean = sum(build_walls) / len(build_walls)
 emean = sum(eval_walls) / len(eval_walls)
 B(
     "10-BUILD-WALL",
-    "med=%.4f ms/step mean=%.4f n=%d" % (bmed * 1000, bmean * 1000, len(build_walls)),
+    "med=%.4f ms/step mean=%.4f n=%d" % (bmed * 1000, bmean * 1000, len(build_walls)),  # noqa: UP031
 )
 B(
     "11-EVAL-WALL",
-    "med=%.4f ms/step mean=%.4f n=%d" % (emed * 1000, emean * 1000, len(eval_walls)),
+    "med=%.4f ms/step mean=%.4f n=%d" % (emed * 1000, emean * 1000, len(eval_walls)),  # noqa: UP031
 )
 B(
     "12-OP-COUNT",
-    "min=%d max=%d const=%s"
+    "min=%d max=%d const=%s"  # noqa: UP031
     % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"),
 )
 B("13-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])

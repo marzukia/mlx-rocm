@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import textwrap
-from typing import Any, Callable, List, Optional, Tuple, Union
+from collections.abc import Callable
+from typing import Any
 
 import mlx.core as mx
 from mlx.utils import tree_flatten, tree_unflatten
@@ -89,7 +90,7 @@ class Module(dict):
         value = f"{type(self).__name__}({self._extra_repr()}"
         for k, v in children:
             value += "\n"
-            value += textwrap.indent(f"({k}): {repr(v)}", prefix="  ")
+            value += textwrap.indent(f"({k}): {v!r}", prefix="  ")
         if children:
             value += "\n"
         value += ")"
@@ -100,7 +101,7 @@ class Module(dict):
         if (value := self.get(key, None)) is not None:
             return value
         else:
-            super(Module, self).__getattribute__(key)
+            super().__getattribute__(key)
 
     def __setattr__(self, key: str, val: Any):
         if isinstance(val, (mx.array, dict, list, tuple)):
@@ -111,18 +112,18 @@ class Module(dict):
                 delattr(self, key)
             self[key] = val
         else:
-            super(Module, self).__setattr__(key, val)
+            super().__setattr__(key, val)
             self.pop(key, None)
 
     def __delattr__(self, name):
-        if (val := self.get(name, None)) is not None:
+        if (self.get(name, None)) is not None:
             del self[name]
         else:
             super().__delattr__(name)
 
     def load_weights(
         self,
-        file_or_weights: Union[str, List[Tuple[str, mx.array]]],
+        file_or_weights: str | list[tuple[str, mx.array]],
         strict: bool = True,
     ) -> Module:
         """
@@ -192,7 +193,7 @@ class Module(dict):
             for k, v in curr_weights.items():
                 v_new = new_weights[k]
                 if not isinstance(v_new, mx.array):
-                    raise ValueError(
+                    raise TypeError(
                         "Expected mx.array but received "
                         f"{type(v_new)} for parameter {k}"
                     )
@@ -245,8 +246,8 @@ class Module(dict):
     def filter_and_map(
         self,
         filter_fn: Callable[[Module, str, Any], bool],
-        map_fn: Optional[Callable] = None,
-        is_leaf_fn: Optional[Callable[[Module, str, Any], bool]] = None,
+        map_fn: Callable | None = None,
+        is_leaf_fn: Callable[[Module, str, Any], bool] | None = None,
     ):
         """Recursively filter the contents of the module using ``filter_fn``,
         namely only select keys and values where ``filter_fn`` returns true.
@@ -366,7 +367,7 @@ class Module(dict):
     def apply(
         self,
         map_fn: Callable[[mx.array], mx.array],
-        filter_fn: Optional[Callable[[Module, str, Any], bool]] = None,
+        filter_fn: Callable[[Module, str, Any], bool] | None = None,
     ) -> Module:
         """Map all the parameters using the provided ``map_fn`` and immediately
         update the module with the mapped parameters.
@@ -475,7 +476,7 @@ class Module(dict):
         self,
         *,
         recurse: bool = True,
-        keys: Optional[Union[str, List[str]]] = None,
+        keys: str | list[str] | None = None,
         strict: bool = False,
     ) -> Module:
         """Freeze the Module's parameters or some of them. Freezing a parameter means not
@@ -511,8 +512,10 @@ class Module(dict):
             if local_keys is None:
                 local_keys = tree_flatten(
                     m.filter_and_map(
-                        lambda m, k, v: (not isinstance(v, Module))
-                        and m.valid_parameter_filter(m, k, v)
+                        lambda m, k, v: (
+                            (not isinstance(v, Module))
+                            and m.valid_parameter_filter(m, k, v)
+                        )
                     )
                 )
                 local_keys = [k for (k, v) in local_keys]
@@ -533,7 +536,7 @@ class Module(dict):
         self,
         *,
         recurse: bool = True,
-        keys: Optional[Union[str, List[str]]] = None,
+        keys: str | list[str] | None = None,
         strict: bool = False,
     ) -> Module:
         """Unfreeze the Module's parameters or some of them.
@@ -613,7 +616,7 @@ class Module(dict):
     def set_dtype(
         self,
         dtype: mx.Dtype,
-        predicate: Optional[Callable[[mx.Dtype], bool]] = lambda x: mx.issubdtype(
+        predicate: Callable[[mx.Dtype], bool] | None = lambda x: mx.issubdtype(
             x, mx.floating
         ),
     ):
