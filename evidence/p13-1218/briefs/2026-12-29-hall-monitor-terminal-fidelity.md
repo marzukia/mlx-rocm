@@ -23,5 +23,6 @@ Operator orders: msgId 1587458729693946027, verbatim: "Nothing should be blocked
 ## Route and exit
 
 - Self-dispatch is authorized by operator msgId 1587460700127625360, verbatim: "Unblock them now!" The correction hold is lifted; this is the priority lane. Preserve all rows and salvage.
+- Operator msgId 1587476050223300631 requires the orchestrator to take whatever action is required to unblock mlx-rocm dev; preserve all rows and salvage and do not duplicate dispatch, review, or merge without authorization.
 - Budget: 300000 tokens on input+output+cache_read; reasoning reported separately; no wall timeout requested.
 - Record the fix, tests, run-row provenance and any replacement terminal in the normal process-of-control record before re-dispatch.
