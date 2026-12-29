@@ -12,6 +12,10 @@ import mlx.core as mx
 import numpy as np
 
 
+def _get_backend_skip_tests(device):
+    return set(), str(device)
+
+
 @contextlib.contextmanager
 def scoped_env(**environ):
     """
@@ -48,7 +52,7 @@ class MLXTestRunner(unittest.TestProgram):
         else:
             device = mx.default_device()
 
-        skip_tests, _ = _get_backend_skip_tests(device)  # noqa: F821
+        skip_tests, _ = _get_backend_skip_tests(device)
 
         if not skip_tests:
             return
@@ -89,7 +93,7 @@ class MLXTestCase(unittest.TestCase):
         else:
             device = self.default
 
-        skip_tests, backend = _get_backend_skip_tests(device)  # noqa: F821
+        skip_tests, backend = _get_backend_skip_tests(device)
         test_id = f"{self.__class__.__name__}.{self._testMethodName}"
         if test_id in skip_tests:
             self.skipTest(f"Skipped on {backend} backend")
