@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Round 24 offline kernel-CSV analysis and terminal generation."""
 
 import csv
@@ -141,12 +142,12 @@ def write_outputs(out, result, prov, session):
     if result.get("status") == "PARTITION":
         for name, row in result.get("classes", {}).items():
             lines.append(
-                "CLASS %s gpu_ms=%.3f launches=%d share_ratio=%.6f."  # noqa: UP031
+                "CLASS %s gpu_ms=%.3f launches=%d share_ratio=%.6f."
                 % (name, row["gpu_ms"], row["launches"], row["share_ratio"])
             )
         for row in result.get("kernels", []):
             lines.append(
-                "KERNEL %s launches=%d gpu_ms=%.3f share_ratio=%.6f."  # noqa: UP031
+                "KERNEL %s launches=%d gpu_ms=%.3f share_ratio=%.6f."
                 % (row["kernel"], row["launches"], row["gpu_ms"], row["share_ratio"])
             )
     else:
@@ -201,7 +202,7 @@ def main():
         )
         if len(csv_paths) != 1:
             result["status"] = "PROFILER_UNSUPPORTED"
-            result["error"] = "expected one kernel trace CSV, found %d" % len(csv_paths)  # noqa: UP031
+            result["error"] = "expected one kernel trace CSV, found %d" % len(csv_paths)
             write_outputs(out, result, prov, session)
             return
         csv_path = csv_paths[0]

@@ -297,9 +297,11 @@ def main():
             "excluding_condition": exclusion_record,
         },
         "paired_walls": pairs,
-        "numerical_difference": numerical_difference(arms)
-        if checksum_moved or token_moved
-        else {"status": "NOT_TRIGGERED"},
+        "numerical_difference": (
+            numerical_difference(arms)
+            if checksum_moved or token_moved
+            else {"status": "NOT_TRIGGERED"}
+        ),
         "reads": reads,
         "primary_read": primary,
         "wall_void": not output_pass,

@@ -121,16 +121,20 @@ def stage2_summary(arms):
             "rerun_spread_ms": abs(pr - r159),
             "spread_vs_pr_reference_ms": abs(r159 - reference),
             "nearest_banked_state": nearest,
-            "pre_registered_read": "C9_ROLLBACK_PLAN_CANDIDATE"
-            if nearest == "133.6533"
-            else "OLD_133_STATE_RETIREMENT_CANDIDATE",
+            "pre_registered_read": (
+                "C9_ROLLBACK_PLAN_CANDIDATE"
+                if nearest == "133.6533"
+                else "OLD_133_STATE_RETIREMENT_CANDIDATE"
+            ),
         }
     result["void_control_rerun"] = {
-        "status": "RERUN_COMPLETED"
-        if result["pr"]["valid"]
-        and len(result["pr"]["arms"]) == 2
-        and all(rc == 0 for rc in result["pr"]["rc_values"])
-        else "RERUN_INCOMPLETE",
+        "status": (
+            "RERUN_COMPLETED"
+            if result["pr"]["valid"]
+            and len(result["pr"]["arms"]) == 2
+            and all(rc == 0 for rc in result["pr"]["rc_values"])
+            else "RERUN_INCOMPLETE"
+        ),
         "required_by": "R40e BOARD_WHEEL_MISMATCH",
     }
     return result

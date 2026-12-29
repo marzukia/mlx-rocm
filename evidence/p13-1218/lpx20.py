@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 20: the graded identity_run region, REF/FIX alternating pairs.
 
 One process loads phi4-mini once. The timed region is the battery's
@@ -36,7 +37,7 @@ PAIRS = 5
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -97,7 +98,7 @@ text = (REPO / "harness/battery/identity_prompt.txt").read_text()
 prefill_ids = R.encode(tok, text, chat=True)
 B(
     "L20-PROMPT",
-    "prefill_tokens=%d output_gate_tokens=%d pairs=%d"  # noqa: UP031
+    "prefill_tokens=%d output_gate_tokens=%d pairs=%d"
     % (len(prefill_ids), OUTPUT_TOKENS, PAIRS),
 )
 
@@ -148,7 +149,7 @@ def output_gate(arm):
     digest, shape = checksum_probe(arm)
     B(
         "L20-OUTPUT",
-        "arm=%s generated_token_ids=%s count=%d logits_sha256=%s last_logits_shape=%s timed_stream_sha=%s"  # noqa: UP031
+        "arm=%s generated_token_ids=%s count=%d logits_sha256=%s last_logits_shape=%s timed_stream_sha=%s"
         % (arm, tokens, len(tokens), digest, shape, sha_stream(tokens)),
     )
     return tokens, digest
@@ -186,7 +187,7 @@ def timed_rep(arm, pair, slot):
         arm_ok[arm] = False
         B(
             "L20-REP-DIED",
-            "pair=%d slot=%d arm=%s wall_ms=%.2f requested_bytes=%d active_before_bytes=%d active_after_bytes=%d error=%s"  # noqa: UP031
+            "pair=%d slot=%d arm=%s wall_ms=%.2f requested_bytes=%d active_before_bytes=%d active_after_bytes=%d error=%s"
             % (
                 pair,
                 slot,
@@ -211,7 +212,7 @@ def timed_rep(arm, pair, slot):
     shapes = [shape for _, shape in records]
     B(
         "L20-REP",
-        "pair=%d slot=%d arm=%s flag=%s returned_shapes=%s wall_ms=%.2f active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d"  # noqa: UP031
+        "pair=%d slot=%d arm=%s flag=%s returned_shapes=%s wall_ms=%.2f active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d"
         % (pair, slot, arm, flag, shapes, wall * 1000, before, after, after - before),
     )
     return wall
@@ -232,13 +233,13 @@ for pair in range(PAIRS):
         pair_records.append((pair, saving))
         B(
             "L20-PAIR",
-            "pair=%d saving_ms=%.2f fix_minus_ref_ms=%.2f regression=%s"  # noqa: UP031
+            "pair=%d saving_ms=%.2f fix_minus_ref_ms=%.2f regression=%s"
             % (pair, saving * 1000, -saving * 1000, saving <= -0.010),
         )
     else:
         B(
             "L20-PAIR",
-            "pair=%d INCOMPLETE (an arm died; the finding is recorded)" % pair,  # noqa: UP031
+            "pair=%d INCOMPLETE (an arm died; the finding is recorded)" % pair,
         )
 
 if savings:
@@ -252,7 +253,7 @@ if savings:
     regression_pairs = [pair for pair, saving in pair_records if saving <= -0.010]
     B(
         "L20-SUMMARY",
-        "surviving_pairs=%d/%d paired_savings_ms=%s median_saving_ms=%.2f sem_ms=%.2f class=%s regression_pairs=%s"  # noqa: UP031
+        "surviving_pairs=%d/%d paired_savings_ms=%s median_saving_ms=%.2f sem_ms=%.2f class=%s regression_pairs=%s"
         % (
             len(savings),
             PAIRS,
@@ -264,12 +265,12 @@ if savings:
         ),
     )
 else:
-    B("L20-SUMMARY", "surviving_pairs=0/%d - no pair completed" % PAIRS)  # noqa: UP031
+    B("L20-SUMMARY", "surviving_pairs=0/%d - no pair completed" % PAIRS)
 
 for arm in ("REF", "FIX"):
     B(
         "L20-ARM-RC",
-        "arm=%s rc=%d survived=%d/%d"  # noqa: UP031
+        "arm=%s rc=%d survived=%d/%d"
         % (
             arm,
             0 if arm_ok[arm] and completed[arm] == PAIRS else 1,
@@ -279,5 +280,5 @@ for arm in ("REF", "FIX"):
     )
 
 run_rc = 0 if output_ok and all(arm_ok.values()) and len(savings) == PAIRS else 1
-B("L20-DONE", "run_rc=%d output_gate_pass=%s" % (run_rc, output_ok))  # noqa: UP031
+B("L20-DONE", "run_rc=%d output_gate_pass=%s" % (run_rc, output_ok))
 sys.exit(run_rc)

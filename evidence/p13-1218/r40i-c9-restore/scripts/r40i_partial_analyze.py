@@ -37,12 +37,16 @@ def main():
         "missing_cells": ["restored-flag", "pr-flag", "single-variable-trace-pair"],
         "pr_mean_ms": pr_mean,
         "restored_mean_ms": restored_mean,
-        "restored_minus_pr_ms": restored_mean - pr_mean
-        if pr_mean is not None and restored_mean is not None
-        else None,
-        "r40h_pristine_pr_mean_ms": A.R40H_PRISTINE_PR_MEAN
-        if hasattr(A, "R40H_PRISTINE_PR_MEAN")
-        else 151.81823447346687,
+        "restored_minus_pr_ms": (
+            restored_mean - pr_mean
+            if pr_mean is not None and restored_mean is not None
+            else None
+        ),
+        "r40h_pristine_pr_mean_ms": (
+            A.R40H_PRISTINE_PR_MEAN
+            if hasattr(A, "R40H_PRISTINE_PR_MEAN")
+            else 151.81823447346687
+        ),
         "known_good_trace_on_mean_ms": A.KNOWN_GOOD_TRACE_ON_MEAN,
         "pr_trace_on_mean_ms": A.PR_TRACE_ON_MEAN,
     }

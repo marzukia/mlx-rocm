@@ -219,20 +219,20 @@ def main():
         "prompt_tok_s": prompt_rate,
         "anchor_prompt_tok_s": anchor["prefill_tok_s"],
         "anchor_prompt_n": anchor["prompt_n"],
-        "prompt_pct_of_anchor": 100 * prompt_rate / anchor["prefill_tok_s"]
-        if prompt_rate
-        else None,
+        "prompt_pct_of_anchor": (
+            100 * prompt_rate / anchor["prefill_tok_s"] if prompt_rate else None
+        ),
         "decode_tok_s_lane": lane_rate,
         "decode_tok_s_matched": matched_rate,
         "decode_tok_s_full_window": full_rate,
         "anchor_decode_tok_s": anchor["decode_tok_s"],
         "anchor_gen_n": anchor["gen_n"],
-        "decode_pct_of_anchor_lane": 100 * lane_rate / anchor["decode_tok_s"]
-        if lane_rate
-        else None,
-        "decode_pct_of_anchor_matched": 100 * matched_rate / anchor["decode_tok_s"]
-        if matched_rate
-        else None,
+        "decode_pct_of_anchor_lane": (
+            100 * lane_rate / anchor["decode_tok_s"] if lane_rate else None
+        ),
+        "decode_pct_of_anchor_matched": (
+            100 * matched_rate / anchor["decode_tok_s"] if matched_rate else None
+        ),
         "stream_stable": stream_stable,
         "stream_bank_match": bool(successful)
         and all(

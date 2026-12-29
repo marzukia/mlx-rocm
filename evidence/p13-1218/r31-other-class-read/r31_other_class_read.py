@@ -219,9 +219,9 @@ def main():
                     "launch_site": site,
                     "count": other_counts[name],
                     "idle_ms": idle_ms,
-                    "estimated_surplus_idle_ms": idle_ms * other_surplus / other_count
-                    if other_count
-                    else 0.0,
+                    "estimated_surplus_idle_ms": (
+                        idle_ms * other_surplus / other_count if other_count else 0.0
+                    ),
                 }
             )
         rep_result = {
@@ -240,11 +240,11 @@ def main():
             <= 1000,
             "small_op_dispatch_idle_ms": small_op_idle_ns / 1e6,
             "other_dispatch_idle_ms": sum(other_idle.values()) / 1e6,
-            "surplus_other_idle_estimate_ms": (sum(other_idle.values()) / 1e6)
-            * other_surplus
-            / other_count
-            if other_count
-            else 0.0,
+            "surplus_other_idle_estimate_ms": (
+                (sum(other_idle.values()) / 1e6) * other_surplus / other_count
+                if other_count
+                else 0.0
+            ),
             "kernels": kernels,
         }
         reps.append(rep_result)

@@ -183,9 +183,11 @@ def main():
                 "fast_B_ms": FAST_B_MS,
                 "absolute_difference_ms": abs(o3_mean - FAST_B_MS),
                 "threshold_ms": 3,
-                "classification": "CLEARING_IS_RESIDUAL_MEMORY_STATE_EFFECT"
-                if read_a_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "CLEARING_IS_RESIDUAL_MEMORY_STATE_EFFECT"
+                    if read_a_fired
+                    else "NOT_FIRED"
+                ),
             },
             "b": {
                 "fired": read_b_fired,
@@ -193,9 +195,11 @@ def main():
                 "fast_A_ms": FAST_A_MS,
                 "absolute_difference_ms": abs(o3_mean - FAST_A_MS),
                 "threshold_ms": 3,
-                "classification": "CLEARING_NOT_TERM_ZERO_CARD_SOURCE_READ"
-                if read_b_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "CLEARING_NOT_TERM_ZERO_CARD_SOURCE_READ"
+                    if read_b_fired
+                    else "NOT_FIRED"
+                ),
             },
             "c": {
                 "fired": read_c_fired,

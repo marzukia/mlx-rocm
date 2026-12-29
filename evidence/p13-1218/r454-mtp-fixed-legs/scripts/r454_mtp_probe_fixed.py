@@ -168,22 +168,24 @@ def main():
         "decode_tok_s_lane_255": lane_rate,
         "decode_tok_s_matched_256": matched_rate,
         "anchor_decode_tok_s": anchor_rate,
-        "pct_of_anchor_lane_255": 100.0 * lane_rate / anchor_rate
-        if lane_rate is not None
-        else None,
-        "pct_of_anchor_matched_256": 100.0 * matched_rate / anchor_rate
-        if matched_rate is not None
-        else None,
+        "pct_of_anchor_lane_255": (
+            100.0 * lane_rate / anchor_rate if lane_rate is not None else None
+        ),
+        "pct_of_anchor_matched_256": (
+            100.0 * matched_rate / anchor_rate if matched_rate is not None else None
+        ),
         "draft_accepted": sum(r["draft_accepted"] for r in full_records),
         "draft_evaluated": sum(r["draft_evaluated"] for r in full_records),
         "draft_proposed": sum(r["draft_proposed"] for r in full_records),
         "draft_rewind_tokens": sum(r["draft_rewind_tokens"] for r in full_records),
         "draft_acceptance_aggregate": (
-            sum(r["draft_accepted"] for r in full_records)
-            / sum(r["draft_evaluated"] for r in full_records)
-        )
-        if sum(r["draft_evaluated"] for r in full_records)
-        else None,
+            (
+                sum(r["draft_accepted"] for r in full_records)
+                / sum(r["draft_evaluated"] for r in full_records)
+            )
+            if sum(r["draft_evaluated"] for r in full_records)
+            else None
+        ),
         "emitted_count_aggregate": sum(r["emitted_count"] for r in full_records),
         "requested_count_aggregate": sum(r["requested_count"] for r in full_records),
         "stream_stable": len(full_streams) == 1,

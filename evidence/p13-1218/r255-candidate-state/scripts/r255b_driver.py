@@ -727,10 +727,14 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "RESIDENCY_QUESTION_OPEN"
-            if residency_open and not s3_labels
-            else (
-                "RESIDENCY_IS_PLATEAU_COST" if read_a else "RESIDENCY_NOT_PLATEAU_COST"
+            "outcome": (
+                "RESIDENCY_QUESTION_OPEN"
+                if residency_open and not s3_labels
+                else (
+                    "RESIDENCY_IS_PLATEAU_COST"
+                    if read_a
+                    else "RESIDENCY_NOT_PLATEAU_COST"
+                )
             ),
             "first_level_ms": first_level,
             "s3_medians_ms": s3_medians,
@@ -739,9 +743,13 @@ def evaluate(phases):
         },
         "b": {
             "condition_met": read_b,
-            "outcome": "RESIDENCY_QUESTION_OPEN"
-            if residency_open and not s3_labels
-            else ("RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE"),
+            "outcome": (
+                "RESIDENCY_QUESTION_OPEN"
+                if residency_open and not s3_labels
+                else (
+                    "RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE"
+                )
+            ),
             "plateau_band_ms": list(PLATEAU_BAND_MS),
             "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3],
             "s3_medians_ms": s3_medians,
@@ -764,10 +772,14 @@ def evaluate(phases):
         },
         "e": {
             "condition_met": redirect_matters,
-            "outcome": "REDIRECT_MATTERS_IN_SESSION"
-            if redirect_matters
-            else (
-                "ENVIRONMENT_QUESTION_CLOSED" if environment_closed else "UNRESOLVED"
+            "outcome": (
+                "REDIRECT_MATTERS_IN_SESSION"
+                if redirect_matters
+                else (
+                    "ENVIRONMENT_QUESTION_CLOSED"
+                    if environment_closed
+                    else "UNRESOLVED"
+                )
             ),
             "redirect_delta_ms": redirect_delta,
             "redirect_relative_difference": redirect_relative,
@@ -777,9 +789,11 @@ def evaluate(phases):
         },
         "f": {
             "condition_met": True if reference_absent else context_only,
-            "outcome": "REFERENCE_ABSENT"
-            if reference_absent
-            else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE"),
+            "outcome": (
+                "REFERENCE_ABSENT"
+                if reference_absent
+                else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE")
+            ),
             "reference_deviations_fraction": reference_deviations,
             "anchor_face_ms": r.REFERENCE_FACE_MS,
             "absolute_percentages": "WITHHELD" if reference_absent else "NOT_PUBLISHED",
@@ -787,9 +801,11 @@ def evaluate(phases):
         },
         "g": {
             "condition_met": bool(invalid or null_arms or reference_invalid),
-            "outcome": "ARMS_EXCLUDED"
-            if invalid or null_arms or reference_invalid
-            else "NO_INVALID_ARMS",
+            "outcome": (
+                "ARMS_EXCLUDED"
+                if invalid or null_arms or reference_invalid
+                else "NO_INVALID_ARMS"
+            ),
             "invalid_arms": invalid + reference_invalid,
             "null_arms": null_arms,
         },
@@ -816,9 +832,9 @@ def evaluate(phases):
         "residency_question_open": residency_open,
         "round_label": "DISJUNCTIVE_VARIATION_SOURCES",
         "grade_publishes": False,
-        "percentage_from_round": "WITHHELD_REFERENCE_ABSENT"
-        if reference_absent
-        else "NOT_PUBLISHED",
+        "percentage_from_round": (
+            "WITHHELD_REFERENCE_ABSENT" if reference_absent else "NOT_PUBLISHED"
+        ),
         "context_only": context_only,
     }
 

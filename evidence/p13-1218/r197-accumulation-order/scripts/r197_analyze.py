@@ -199,14 +199,16 @@ def pair_metrics(control, candidate):
         "total_element_count": int(delta.size),
         "max_abs_delta": float(np.max(delta)),
         "mean_abs_delta": float(np.mean(delta)),
-        "worst_element": None
-        if worst is None
-        else {
-            "token_id": worst,
-            "control": float(control[worst]),
-            "candidate": float(candidate[worst]),
-            "abs_delta": float(delta[worst]),
-        },
+        "worst_element": (
+            None
+            if worst is None
+            else {
+                "token_id": worst,
+                "control": float(control[worst]),
+                "candidate": float(candidate[worst]),
+                "abs_delta": float(delta[worst]),
+            }
+        ),
         "float32_ulp": {
             "greater_than_steps": {
                 f">{n}": int(np.count_nonzero(ratio > n)) for n in (1, 2, 4, 8)
@@ -279,9 +281,11 @@ def main():
         )
     )
     analysis = {
-        "status": "R197_ANALYSIS_COMPLETE"
-        if token_gate and no_cache and firing["status"] == "PASS"
-        else "R197_ANALYSIS_INCOMPLETE",
+        "status": (
+            "R197_ANALYSIS_COMPLETE"
+            if token_gate and no_cache and firing["status"] == "PASS"
+            else "R197_ANALYSIS_INCOMPLETE"
+        ),
         "order": "RULING 4273 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
         "scope": {
             "card_elapsed_s": summary["elapsed_s"],
@@ -305,9 +309,9 @@ def main():
             "prompt_id_sequence_sha256": PROMPT_SHA,
             "request_bodies_identical": request_bodies_identical,
             "no_cache": "PASS" if no_cache else "FAIL",
-            "payload_floor": "PAYLOAD_FLOOR_LIMITED"
-            if floor_limited
-            else "NOT_LIMITED",
+            "payload_floor": (
+                "PAYLOAD_FLOOR_LIMITED" if floor_limited else "NOT_LIMITED"
+            ),
             "analyzer_firing": firing,
         },
         "runs": records,

@@ -172,9 +172,9 @@ def within_arm_contamination(per_rep):
 def json_safe(value):
     if isinstance(value, dict):
         return {
-            json.dumps(key, sort_keys=True)
-            if isinstance(key, tuple)
-            else str(key): json_safe(child)
+            (
+                json.dumps(key, sort_keys=True) if isinstance(key, tuple) else str(key)
+            ): json_safe(child)
             for key, child in value.items()
         }
     if isinstance(value, (list, tuple)):
@@ -240,9 +240,9 @@ def main():
                 "gpu_ms": gpu_ms,
                 "profiled_wall_ms": record["wall_ms"],
                 "unprofiled_wall_ms": plain_record["wall_ms"],
-                "coverage_ratio": gpu_ms / record["wall_ms"]
-                if record["wall_ms"]
-                else None,
+                "coverage_ratio": (
+                    gpu_ms / record["wall_ms"] if record["wall_ms"] else None
+                ),
                 "route_counters": route_counters(plain_record),
                 "stream_sha": record.get("stream_sha"),
             }
@@ -288,17 +288,19 @@ def main():
         "per_rep_coverage": per_rep_coverage,
         "coverage_gate": {
             "band": [0.85, 1.0],
-            "status": "PASS"
-            if not any("COVERAGE" in error for error in errors)
-            else "FAIL",
+            "status": (
+                "PASS" if not any("COVERAGE" in error for error in errors) else "FAIL"
+            ),
         },
         "class_rollup": class_rollup,
         "kernel_rollup": kernel_rollup,
         "contamination": {
             "method": "WITHIN_ARM_STEADY_REP_SPLIT",
-            "label": "CONTAMINATED_FOR_CLASS_PRICING"
-            if contaminated
-            else "CLEAN_FOR_CLASS_PRICING",
+            "label": (
+                "CONTAMINATED_FOR_CLASS_PRICING"
+                if contaminated
+                else "CLEAN_FOR_CLASS_PRICING"
+            ),
             "threshold_movement_ratio": 0.03,
             "rows": contamination_rows,
             "untouched_rows": [

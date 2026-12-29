@@ -108,9 +108,9 @@ def main():
                     "launches": count,
                     "duration_ms": duration_ms,
                     "flops": flops,
-                    "tflops_per_s": flops / (duration_ms / 1000) / 1e12
-                    if duration_ms
-                    else None,
+                    "tflops_per_s": (
+                        flops / (duration_ms / 1000) / 1e12 if duration_ms else None
+                    ),
                 }
         dense_duration = classes.get("dense_gemm", {}).get("duration_ms", 0.0)
         attention_duration = classes.get("attention", {}).get("duration_ms", 0.0)
@@ -125,13 +125,14 @@ def main():
             "attention_routes": attention_routes,
             "dense_routes": route_results,
             "dense_flops_tflops": dense_flops / 1e12,
-            "dense_tflops_per_s": dense_flops / (dense_duration / 1000) / 1e12
-            if dense_duration
-            else None,
-            "attention_tflops_per_s": NORMALIZED_ATTENTION_TFLOPS
-            / (attention_duration / 1000)
-            if attention_duration
-            else None,
+            "dense_tflops_per_s": (
+                dense_flops / (dense_duration / 1000) / 1e12 if dense_duration else None
+            ),
+            "attention_tflops_per_s": (
+                NORMALIZED_ATTENTION_TFLOPS / (attention_duration / 1000)
+                if attention_duration
+                else None
+            ),
         }
         reps.append(rep_result)
     if not reps:
@@ -191,9 +192,11 @@ def main():
             "duration_ms": route_metric(route, "duration_ms"),
             "per_launch_ms": route_metric(route, "duration_ms")
             / route_metric(route, "launches"),
-            "class_membership": "OUTSIDE_ATTENTION_CLASS"
-            if route == "logsumexp"
-            else "IN_ATTENTION_CLASS",
+            "class_membership": (
+                "OUTSIDE_ATTENTION_CLASS"
+                if route == "logsumexp"
+                else "IN_ATTENTION_CLASS"
+            ),
         }
         for route in ("wmma", "decode", "logsumexp")
     }

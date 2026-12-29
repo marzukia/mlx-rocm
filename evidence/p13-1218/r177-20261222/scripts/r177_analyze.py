@@ -327,13 +327,15 @@ def main():
                     "decode_grid_shape": v[0]["grid_shape"] if v else "NOT_RUN",
                     "decode_launches": len(v),
                     "decode_gpu_ms": sum(row["gpu_ms"] for row in v),
-                    "status": "FUSED_PREFILL_AND_VECTOR_DECODE"
-                    if f
-                    else "NOT_RUN_CACHE_ONLY_PRUNED",
+                    "status": (
+                        "FUSED_PREFILL_AND_VECTOR_DECODE"
+                        if f
+                        else "NOT_RUN_CACHE_ONLY_PRUNED"
+                    ),
                     "not_run_cost_s": 0.0 if not f else "",
-                    "not_on_fused_path_file_line": "/tmp/r177-model/mlx_lm_generate.py:452-461"
-                    if not f
-                    else "",
+                    "not_on_fused_path_file_line": (
+                        "/tmp/r177-model/mlx_lm_generate.py:452-461" if not f else ""
+                    ),
                     "rescale_factor": RESCALE,
                 }
             )

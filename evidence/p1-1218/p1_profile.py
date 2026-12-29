@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ruff: noqa: B023
+# ruff: noqa: B023, UP031
 """P1 (cloudy 12-18 09:20Z): the phi4 prefill dequant share + the library-chained
 ceiling, at the battery's own prefill wall (the db23de31 class, the M2 base arm).
 Two profile runs in one process (the model loads once):
@@ -36,7 +36,7 @@ model, tok, md = R.load_engine(model_src)
 text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("P1-RUN1 PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
+print("P1-RUN1 PROMPT TOKS: %d" % L, flush=True)
 
 
 def med3(fn):
@@ -76,7 +76,7 @@ H = a.n_heads
 Hk = a.n_kv_heads
 D = a.head_dim
 n_layers = len(model.layers)
-print("P1-ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)  # noqa: UP031
+print("P1-ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)
 
 # the attention kernel at the real prefill shape (q/k/v: L tokens, the SDPA path)
 q = mx.random.normal((1, H, L, D), dtype=mx.bfloat16)
@@ -145,7 +145,7 @@ print(
 )
 for name, t1 in detail.items():
     print(
-        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"  # noqa: UP031
+        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"
         % (
             name,
             t1 * 1000,
@@ -158,7 +158,7 @@ for name, t1 in detail.items():
 print("P1-RUN1-DONE", flush=True)
 
 # ---------------------------------------------------------------- RUN 2
-print("P1-RUN2 component probe (the real model shapes, M=%d)" % L, flush=True)  # noqa: UP031
+print("P1-RUN2 component probe (the real model shapes, M=%d)" % L, flush=True)
 GS = 64  # phi4 q8 group size (the probed class)
 for name, linear in gemm_list:
     w = linear.weight
@@ -246,7 +246,7 @@ for name, linear in gemm_list:
     T_deq_block = med3(tdeqblock)
     nblocks = K // 1024
     print(
-        "P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d"  # noqa: UP031
+        "P1-RUN2 %s N=%d K=%d bits=%d: T_mat=%.4f T_gemm_full=%.4f T_chain=%.4f T_deq_block=%.4f nblocks=%d"
         % (
             name,
             N,

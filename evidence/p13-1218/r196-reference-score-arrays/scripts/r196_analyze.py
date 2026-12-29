@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: SIM102
 """Independent R196 raw-payload extraction and exactness analysis."""
 
 import hashlib
@@ -370,7 +371,7 @@ def main():
         else ("PAYLOAD_FLOOR_LIMITED" if all_zero else "NOT_FIRED")
     )
     read_b = "NOT_FIRED"
-    if read_a == "NOT_FIRED" and shared_cross_change:  # noqa: SIM102
+    if read_a == "NOT_FIRED" and shared_cross_change:
         if all(
             pair["float32_ulp"]["greater_than_steps"][">1"] == 0
             and pair["bfloat16_view_changed_element_count"] == 0
@@ -378,7 +379,7 @@ def main():
         ):
             read_b = "FIRED"
     read_c = "NOT_FIRED"
-    if read_a == "NOT_FIRED" and read_b == "NOT_FIRED" and shared_cross_change:  # noqa: SIM102
+    if read_a == "NOT_FIRED" and read_b == "NOT_FIRED" and shared_cross_change:
         if all(pair["bfloat16_ulp"]["mean_ratio"] > 0.1 for pair in cross):
             read_c = "FIRED"
     read_d = (
@@ -415,9 +416,11 @@ def main():
         )
     summary = json.loads((OUT / "summary.json").read_text())
     analysis = {
-        "status": "R196_ANALYSIS_COMPLETE"
-        if len(records) == 4 and firing["status"] == "PASS"
-        else "R196_ANALYSIS_INCOMPLETE",
+        "status": (
+            "R196_ANALYSIS_COMPLETE"
+            if len(records) == 4 and firing["status"] == "PASS"
+            else "R196_ANALYSIS_INCOMPLETE"
+        ),
         "order": "RULING 4272; A/B/A-repeat/B-repeat; reference server only",
         "scope": {
             "card_elapsed_s": summary["elapsed_s"],
@@ -438,35 +441,41 @@ def main():
             "total_elapsed_s_including_failed_attempts": summary["elapsed_s"],
         },
         "gates": {
-            "token_identity": "PASS"
-            if all(
-                record["response_prompt_n"] == 978
-                and record["server_log_prompt_n"] in (None, 978)
-                for record in records
-            )
-            else "FAIL",
+            "token_identity": (
+                "PASS"
+                if all(
+                    record["response_prompt_n"] == 978
+                    and record["server_log_prompt_n"] in (None, 978)
+                    for record in records
+                )
+                else "FAIL"
+            ),
             "prompt_id_sequence_sha256": PROMPT_SHA,
             "request_bodies_identical": len(
                 {record["request_body_sha256"] for record in records}
             )
             == 1,
-            "no_cache": "PASS"
-            if len({record["server_pid"] for record in records}) == 4
-            and len({record["server_start_iso"] for record in records}) == 4
-            else "FAIL",
-            "payload_floor": "PAYLOAD_FLOOR_LIMITED"
-            if floor_limited
-            else "NOT_LIMITED",
+            "no_cache": (
+                "PASS"
+                if len({record["server_pid"] for record in records}) == 4
+                and len({record["server_start_iso"] for record in records}) == 4
+                else "FAIL"
+            ),
+            "payload_floor": (
+                "PAYLOAD_FLOOR_LIMITED" if floor_limited else "NOT_LIMITED"
+            ),
             "analyzer_firing": firing,
         },
         "runs": records,
         "generated_ids_by_form": generated,
         "pairs": pairs,
         "cross_form_difference_counts": shared_cross_change,
-        "within_form_determinism": "PASS_AT_PAYLOAD_RESOLUTION"
-        if all(pair["changed_element_count"] == 0 for pair in within)
-        and not floor_limited
-        else "PAYLOAD_FLOOR_LIMITED_OR_CHANGED",
+        "within_form_determinism": (
+            "PASS_AT_PAYLOAD_RESOLUTION"
+            if all(pair["changed_element_count"] == 0 for pair in within)
+            and not floor_limited
+            else "PAYLOAD_FLOOR_LIMITED_OR_CHANGED"
+        ),
         "reads": {"a": read_a, "b": read_b, "c": read_c, "d": read_d},
         "verdict": verdict,
         "reference_score_array_byte_exact_at_payload_resolution": all_zero

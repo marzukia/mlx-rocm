@@ -335,9 +335,13 @@ def main():
             "logits_sha256": logits_digest,
             "pass": output_ok,
         },
-        "r22": "PRIORITY"
-        if smaller_price is not None and smaller_price < 8 and status == "R23_COMPLETE"
-        else "QUEUED",
+        "r22": (
+            "PRIORITY"
+            if smaller_price is not None
+            and smaller_price < 8
+            and status == "R23_COMPLETE"
+            else "QUEUED"
+        ),
     }
     write_json(out / "results.json", payload)
     phase(

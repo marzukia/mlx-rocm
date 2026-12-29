@@ -324,9 +324,9 @@ def resolved_commands():
                 "reps_total": 21,
                 "steady_reps": 20,
                 "cold_excluded": 1,
-                "route": "MLX_ROCM_R159=1"
-                if spec["wheel"] == "candidate"
-                else "PR_DEFAULT",
+                "route": (
+                    "MLX_ROCM_R159=1" if spec["wheel"] == "candidate" else "PR_DEFAULT"
+                ),
             }
         )
     (OUT / "results/resolved-commands.json").write_text(

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """R41: dynamic-wheel prefill measurement with output and state gates."""
 
 import hashlib
@@ -255,7 +256,7 @@ def main():
                 )
                 entry["arms"].append(rec)
                 (
-                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))  # noqa: UP031
+                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))
                 ).write_text(json.dumps(rec, indent=2) + "\n")
                 if reference is not None and round_index == 1 and rep_index == 0:
                     token_match = rec["generated_token_ids"] == reference.get(
@@ -298,7 +299,7 @@ def main():
             if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
                 break
         payload["round_records"].append(entry)
-        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
+        (out / ("round%d.json" % round_index)).write_text(
             json.dumps(entry, indent=2) + "\n"
         )
         if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND"}:
@@ -329,7 +330,7 @@ def main():
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R41-DONE",
-        "complete=%s stop_reason=%s actual=%d expected=%d"  # noqa: UP031
+        "complete=%s stop_reason=%s actual=%d expected=%d"
         % (payload["complete"], stop_reason, actual_records, expected_records),
     )
     return 0 if payload["complete"] else (3 if stop_reason == "OUTPUT_GATE" else 2)

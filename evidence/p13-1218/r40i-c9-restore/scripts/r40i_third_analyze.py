@@ -201,9 +201,11 @@ def main():
                 "round": round_number,
                 "flag_median_ms": flag_median,
                 "trace_median_ms": trace_median,
-                "trace_minus_flag_ms": trace_median - flag_median
-                if flag_median is not None and trace_median is not None
-                else None,
+                "trace_minus_flag_ms": (
+                    trace_median - flag_median
+                    if flag_median is not None and trace_median is not None
+                    else None
+                ),
             }
         )
     round_comparisons = []
@@ -239,10 +241,11 @@ def main():
             "restored_flag_minus_known_good_trace_on_ms": restored_flag_mean
             - KNOWN_GOOD_TRACE_ON_MEAN,
             "restored_flag_minus_pr_trace_on_ms": restored_flag_mean - PR_TRACE_ON_MEAN,
-            "restored_noflag_minus_r40h_pristine_pr_ms": restored_noflag_mean
-            - R40H_PRISTINE_PR_MEAN
-            if restored_noflag_mean is not None
-            else None,
+            "restored_noflag_minus_r40h_pristine_pr_ms": (
+                restored_noflag_mean - R40H_PRISTINE_PR_MEAN
+                if restored_noflag_mean is not None
+                else None
+            ),
             "absolute_distance_to_known_good_ms": abs(
                 restored_flag_mean - KNOWN_GOOD_TRACE_ON_MEAN
             ),
@@ -280,12 +283,14 @@ def main():
             "trace_summary": trace_summary["trace"],
             "rounds": trace_rounds,
             "mean_trace_minus_flag_ms": (
-                trace_summary["trace"]["mean_round_median_ms"]
-                - trace_summary["flag"]["mean_round_median_ms"]
-            )
-            if trace_summary["trace"]["mean_round_median_ms"] is not None
-            and trace_summary["flag"]["mean_round_median_ms"] is not None
-            else None,
+                (
+                    trace_summary["trace"]["mean_round_median_ms"]
+                    - trace_summary["flag"]["mean_round_median_ms"]
+                )
+                if trace_summary["trace"]["mean_round_median_ms"] is not None
+                and trace_summary["flag"]["mean_round_median_ms"] is not None
+                else None
+            ),
             "single_variable": "both arms set MLX_ROCM_R159=1; only MLX_ROCM_QMM_PATH_TRACE changes",
         },
         "references": {
@@ -296,13 +301,15 @@ def main():
         "distances": distances,
         "pre_registered_read": read,
         "phi4_pins_pass": phi4_pins_pass,
-        "operator_finding": None
-        if phi4_pins_pass
-        else {
-            "status": "OPERATOR_FINDING_EXACTNESS",
-            "delta_magnitude": distances,
-            "top10_stability": "NOT_RECORDED_BY_R168_PROBE",
-        },
+        "operator_finding": (
+            None
+            if phi4_pins_pass
+            else {
+                "status": "OPERATOR_FINDING_EXACTNESS",
+                "delta_magnitude": distances,
+                "top10_stability": "NOT_RECORDED_BY_R168_PROBE",
+            }
+        ),
         "cloudy_r40h_ruling": "NO_REGRESSION_IN_SHIPPING_STATE; route benefit and logging overhead are separate",
     }
     top10_path = ROOT.parent / "top10/analysis.json"

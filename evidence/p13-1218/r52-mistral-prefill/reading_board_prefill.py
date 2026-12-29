@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """One reading-leg face: ten application-prompt reps and cache evidence."""
 
 import ctypes
@@ -35,7 +36,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -100,7 +101,7 @@ def main():
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"  # noqa: UP031
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s prompt_tokens=%d reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=post-6312ad6"
         % (
             face,
             model_src,
@@ -132,7 +133,7 @@ def main():
             records.append(record)
             B(
                 "RB-REP-DIED",
-                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"  # noqa: UP031
+                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"
                 % (face, rep, wall_ms, record["evictions"], record["error"]),
             )
             if CONTINUE_ON_ERROR:
@@ -158,7 +159,7 @@ def main():
         records.append(record)
         B(
             "RB-REP",
-            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
+            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
             % (
                 face,
                 rep,
@@ -233,7 +234,7 @@ def main():
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "RB-STEADY",
-        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"  # noqa: UP031
+        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"
         % (
             face,
             len(walls),
@@ -244,7 +245,7 @@ def main():
             valid,
         ),
     )
-    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))  # noqa: UP031
+    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))
     return 0 if valid else 2
 
 

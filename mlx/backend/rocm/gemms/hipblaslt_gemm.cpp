@@ -63,7 +63,9 @@ static int requested_split_k() {
       return 0;
     char* end = nullptr;
     long parsed = std::strtol(e, &end, 10);
-    return (end != e && parsed > 0 && parsed <= 65535) ? static_cast<int>(parsed) : 0;
+    return (end != e && parsed > 0 && parsed <= 65535)
+        ? static_cast<int>(parsed)
+        : 0;
   }();
   return value;
 }
@@ -189,13 +191,27 @@ std::pair<void*, size_t> ensure_workspace(int device_id, size_t required) {
 }
 
 static hipblasStatus_t matmul_with_requested_split(
-    hipblasLtHandle_t handle, int device_id, hipblasLtMatmulDesc_t desc,
-    const float* alpha, const void* a_ptr, hipblasLtMatrixLayout_t layout_a,
-    const void* b_ptr, hipblasLtMatrixLayout_t layout_b, const float* beta,
-    void* c_ptr, hipblasLtMatrixLayout_t layout_c, void* d_ptr,
-    hipblasLtMatrixLayout_t layout_d, const hipblasLtMatmulAlgo_t* algo,
-    void* workspace, size_t workspace_size, size_t workspace_required,
-    int M, int N, int K, hipStream_t stream) {
+    hipblasLtHandle_t handle,
+    int device_id,
+    hipblasLtMatmulDesc_t desc,
+    const float* alpha,
+    const void* a_ptr,
+    hipblasLtMatrixLayout_t layout_a,
+    const void* b_ptr,
+    hipblasLtMatrixLayout_t layout_b,
+    const float* beta,
+    void* c_ptr,
+    hipblasLtMatrixLayout_t layout_c,
+    void* d_ptr,
+    hipblasLtMatrixLayout_t layout_d,
+    const hipblasLtMatmulAlgo_t* algo,
+    void* workspace,
+    size_t workspace_size,
+    size_t workspace_required,
+    int M,
+    int N,
+    int K,
+    hipStream_t stream) {
   const int split_k = requested_split_k();
   const char* split_env = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
   static std::atomic<bool> fallback_printed{false};
@@ -204,11 +220,20 @@ static hipblasStatus_t matmul_with_requested_split(
     char ah[33] = "null";
     if (algo != nullptr)
       algo_hex_str(*algo, ah);
-    std::fprintf(stderr,
-                 "[gemm-k-split] env=%s requested=%d path=%s status=%d algo=%s "
-                 "ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
-                 split_env != nullptr ? split_env : "unset", split_k, path,
-                 (int)status, ah, workspace_required, workspace_size, M, N, K);
+    std::fprintf(
+        stderr,
+        "[gemm-k-split] env=%s requested=%d path=%s status=%d algo=%s "
+        "ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
+        split_env != nullptr ? split_env : "unset",
+        split_k,
+        path,
+        (int)status,
+        ah,
+        workspace_required,
+        workspace_size,
+        M,
+        N,
+        K);
   };
   auto start_watchdog = [&]() -> std::shared_ptr<std::atomic<bool>> {
     if (split_k <= 0 || K != 8192 || watchdog_started.exchange(true))
@@ -220,23 +245,44 @@ static hipblasStatus_t matmul_with_requested_split(
       algo_hex_str(*algo, ah);
     std::string algo_copy = ah;
     try {
-      std::thread([done, env_copy, split_k, M, N, K, algo_copy,
-                   workspace_required, workspace_size]() {
+      std::thread([done,
+                   env_copy,
+                   split_k,
+                   M,
+                   N,
+                   K,
+                   algo_copy,
+                   workspace_required,
+                   workspace_size]() {
         std::this_thread::sleep_for(std::chrono::seconds(10));
         if (!done->load()) {
-          std::fprintf(stderr,
-                       "[gemm-k-split] env=%s requested=%d path=timeout status=-1 "
-                       "algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
-                       env_copy.c_str(), split_k, algo_copy.c_str(), workspace_required,
-                       workspace_size, M, N, K);
+          std::fprintf(
+              stderr,
+              "[gemm-k-split] env=%s requested=%d path=timeout status=-1 "
+              "algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
+              env_copy.c_str(),
+              split_k,
+              algo_copy.c_str(),
+              workspace_required,
+              workspace_size,
+              M,
+              N,
+              K);
         }
       }).detach();
     } catch (...) {
-      std::fprintf(stderr,
-                   "[gemm-k-split] env=%s requested=%d path=watchdog-unavailable "
-                   "status=-1 algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
-                   env_copy.c_str(), split_k, algo_copy.c_str(), workspace_required,
-                   workspace_size, M, N, K);
+      std::fprintf(
+          stderr,
+          "[gemm-k-split] env=%s requested=%d path=watchdog-unavailable "
+          "status=-1 algo=%s ws_required=%zu ws_granted=%zu M=%d N=%d K=%d\n",
+          env_copy.c_str(),
+          split_k,
+          algo_copy.c_str(),
+          workspace_required,
+          workspace_size,
+          M,
+          N,
+          K);
     }
     return done;
   };
@@ -247,8 +293,22 @@ static hipblasStatus_t matmul_with_requested_split(
     if (trace)
       print_launch("enter", static_cast<hipblasStatus_t>(-1));
     hipblasStatus_t status = hipblasLtMatmul(
-        handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b, beta, c_ptr,
-        layout_c, d_ptr, layout_d, algo, workspace, workspace_size, stream);
+        handle,
+        desc,
+        alpha,
+        a_ptr,
+        layout_a,
+        b_ptr,
+        layout_b,
+        beta,
+        c_ptr,
+        layout_c,
+        d_ptr,
+        layout_d,
+        algo,
+        workspace,
+        workspace_size,
+        stream);
     if (call_done)
       call_done->store(true);
     if (trace)
@@ -269,12 +329,24 @@ static hipblasStatus_t matmul_with_requested_split(
   try {
     call_done = start_watchdog();
     print_launch("enter", static_cast<hipblasStatus_t>(-1));
-    hipblaslt_ext::Gemm gemm(handle, desc, alpha, a_ptr, layout_a, b_ptr, layout_b,
-                             beta, c_ptr, layout_c, d_ptr, layout_d);
+    hipblaslt_ext::Gemm gemm(
+        handle,
+        desc,
+        alpha,
+        a_ptr,
+        layout_a,
+        b_ptr,
+        layout_b,
+        beta,
+        c_ptr,
+        layout_c,
+        d_ptr,
+        layout_d);
     gemm.setMaxWorkspaceBytes(kMaxWorkspaceBytes);
     hipblaslt_ext::GemmTuning tuning;
     tuning.setSplitK(static_cast<uint16_t>(split_k));
-    hipblasStatus_t status = gemm.initialize(*algo, tuning, split_workspace, true, stream);
+    hipblasStatus_t status =
+        gemm.initialize(*algo, tuning, split_workspace, true, stream);
     if (status == HIPBLAS_STATUS_SUCCESS)
       status = gemm.run(stream);
     bool completion_timeout = false;
@@ -283,7 +355,8 @@ static hipblasStatus_t matmul_with_requested_split(
       if (hipEventCreate(&completion) == hipSuccess) {
         hipError_t event_status = hipEventRecord(completion, stream);
         if (event_status == hipSuccess) {
-          auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+          auto deadline =
+              std::chrono::steady_clock::now() + std::chrono::seconds(10);
           while (std::chrono::steady_clock::now() < deadline) {
             event_status = hipEventQuery(completion);
             if (event_status == hipSuccess)
@@ -701,10 +774,15 @@ void hipblaslt_gemm_impl(
   hipblasStatus_t status;
   const char* split_env_at_entry = std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT");
   if (K == 8192 && split_env_at_entry != nullptr) {
-    std::fprintf(stderr,
-                 "[gemm-k-split] env=%s requested=%d path=gemm-enter status=-1 "
-                 "algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
-                 split_env_at_entry, requested_split_k(), M, N, K);
+    std::fprintf(
+        stderr,
+        "[gemm-k-split] env=%s requested=%d path=gemm-enter status=-1 "
+        "algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
+        split_env_at_entry,
+        requested_split_k(),
+        M,
+        N,
+        K);
   }
   if (std::getenv("MLX_ROCM_GEMM_IMPL_TRACE") != nullptr) {
     static std::set<std::string> seen;
@@ -1170,10 +1248,15 @@ void hipblaslt_gemm_impl(
 
   if (!cache_hit) {
     if (K == 8192 && std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT") != nullptr) {
-      std::fprintf(stderr,
-                   "[gemm-k-split] env=%s requested=%d path=before-heuristic "
-                   "status=-1 algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
-                   std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT"), requested_split_k(), M, N, K);
+      std::fprintf(
+          stderr,
+          "[gemm-k-split] env=%s requested=%d path=before-heuristic "
+          "status=-1 algo=null ws_required=0 ws_granted=0 M=%d N=%d K=%d\n",
+          std::getenv("MLX_ROCM_HIPBLASLT_K_SPLIT"),
+          requested_split_k(),
+          M,
+          N,
+          K);
     }
     status = hipblasLtMatmulAlgoGetHeuristic(
         handle,
@@ -1203,8 +1286,13 @@ void hipblaslt_gemm_impl(
     static bool do_tune = std::getenv("MLX_ROCM_HIPBLASLT_TUNE") != nullptr;
     const int requested_k_split = requested_split_k();
     if (requested_k_split > 0) {
-      std::fprintf(stderr, "[gemm-k-split] requested=%d M=%d N=%d K=%d\n",
-                   requested_k_split, M, N, K);
+      std::fprintf(
+          stderr,
+          "[gemm-k-split] requested=%d M=%d N=%d K=%d\n",
+          requested_k_split,
+          M,
+          N,
+          K);
     }
 
     if (do_tune && returned_algo_count > 1) {

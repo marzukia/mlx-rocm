@@ -150,15 +150,15 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": conditions["a"],
-            "outcome": "SHIFT_INSIDE_OUR_WINDOW_A_PATH"
-            if conditions["a"]
-            else "NOT_MET",
+            "outcome": (
+                "SHIFT_INSIDE_OUR_WINDOW_A_PATH" if conditions["a"] else "NOT_MET"
+            ),
         },
         "b": {
             "condition_met": conditions["b"],
-            "outcome": "SURROUNDING_STATE_MOVES_BOTH_ENGINES"
-            if conditions["b"]
-            else "NOT_MET",
+            "outcome": (
+                "SURROUNDING_STATE_MOVES_BOTH_ENGINES" if conditions["b"] else "NOT_MET"
+            ),
         },
         "c": {
             "condition_met": conditions["c"],
@@ -166,17 +166,17 @@ def evaluate(phases):
         },
         "d": {
             "condition_met": conditions["d"],
-            "outcome": "REFERENCE_BRACKET_NOT_REPEATABLE"
-            if conditions["d"]
-            else "NOT_MET",
+            "outcome": (
+                "REFERENCE_BRACKET_NOT_REPEATABLE" if conditions["d"] else "NOT_MET"
+            ),
         },
     }
     return {
         "status": "EVALUATED",
         "reads": reads,
-        "defect_verdict": "INSTRUMENT_FINDING_FIRST"
-        if bracket_disagree
-        else "NOT_ASSIGNED",
+        "defect_verdict": (
+            "INSTRUMENT_FINDING_FIRST" if bracket_disagree else "NOT_ASSIGNED"
+        ),
         "reference_anchor_ms": anchor,
         "bank_range_ms": [bank_low, bank_high],
         "our_slow_threshold_ms": bank_high * 1.05,

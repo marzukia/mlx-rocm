@@ -655,18 +655,18 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "RESIDENCY_IS_PLATEAU_COST"
-            if read_a
-            else "RESIDENCY_NOT_PLATEAU_COST",
+            "outcome": (
+                "RESIDENCY_IS_PLATEAU_COST" if read_a else "RESIDENCY_NOT_PLATEAU_COST"
+            ),
             "first_level_ms": first_level,
             "s3_medians_ms": s3_medians,
             "differences_ms": [value - first_level for value in s3_medians],
         },
         "b": {
             "condition_met": read_b,
-            "outcome": "RESIDENCY_NOT_PLATEAU_COST"
-            if read_b
-            else "STEP_HAS_ANOTHER_CAUSE",
+            "outcome": (
+                "RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE"
+            ),
             "plateau_band_ms": list(PLATEAU_BAND_MS),
             "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3],
             "s3_medians_ms": s3_medians,
@@ -688,10 +688,14 @@ def evaluate(phases):
         },
         "e": {
             "condition_met": redirect_matters,
-            "outcome": "REDIRECT_MATTERS_IN_SESSION"
-            if redirect_matters
-            else (
-                "ENVIRONMENT_QUESTION_CLOSED" if environment_closed else "UNRESOLVED"
+            "outcome": (
+                "REDIRECT_MATTERS_IN_SESSION"
+                if redirect_matters
+                else (
+                    "ENVIRONMENT_QUESTION_CLOSED"
+                    if environment_closed
+                    else "UNRESOLVED"
+                )
             ),
             "redirect_delta_ms": redirect_delta,
             "redirect_relative_difference": redirect_relative,

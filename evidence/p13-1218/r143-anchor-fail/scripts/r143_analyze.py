@@ -285,9 +285,11 @@ def main():
                 "arms": arms,
                 "errors": errors,
                 "contamination": {
-                    "label": "CONTAMINATED_FOR_CLASS_PRICING"
-                    if contaminated
-                    else "CLEAN_FOR_CLASS_PRICING",
+                    "label": (
+                        "CONTAMINATED_FOR_CLASS_PRICING"
+                        if contaminated
+                        else "CLEAN_FOR_CLASS_PRICING"
+                    ),
                     "threshold_movement_ratio": 0.03,
                     "rows": contamination_rows,
                     "untouched_rows": [

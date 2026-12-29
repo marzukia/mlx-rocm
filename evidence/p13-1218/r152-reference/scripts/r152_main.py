@@ -85,9 +85,11 @@ def main():
             "threshold_absolute_difference": 0.03,
             "met": attention_share is not None
             and abs(attention_share - phi4_share) <= 0.03,
-            "difference": abs(attention_share - phi4_share)
-            if attention_share is not None
-            else None,
+            "difference": (
+                abs(attention_share - phi4_share)
+                if attention_share is not None
+                else None
+            ),
             "interpretation": "reference_uniformly_efficient_our_tax_shape_independent",
         },
         "read_b": {
@@ -117,9 +119,11 @@ def main():
         "anchor_form": anchor,
         "contamination": {
             "method": "WITHIN_ARM_STEADY_REP_SPLIT",
-            "label": "CONTAMINATED_FOR_CLASS_PRICING"
-            if contaminated
-            else "CLEAN_FOR_CLASS_PRICING",
+            "label": (
+                "CONTAMINATED_FOR_CLASS_PRICING"
+                if contaminated
+                else "CLEAN_FOR_CLASS_PRICING"
+            ),
             "threshold_movement_ratio": 0.03,
             "rows": contamination_rows,
             "untouched_rows": [

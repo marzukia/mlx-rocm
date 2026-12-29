@@ -370,9 +370,11 @@ def main():
     cause = (
         "Greedy tie-break at a near-equal argmax."
         if verdict == "NEAR_TIE_CONFIRMED"
-        else "Path-specific floating-point routes; the pre-registered run-to-run spread test does not confirm a near-tie argmax cause."
-        if verdict == "NEAR_TIE_REFUTED"
-        else "Scores unreachable; the near-tie hypothesis remains unproven."
+        else (
+            "Path-specific floating-point routes; the pre-registered run-to-run spread test does not confirm a near-tie argmax cause."
+            if verdict == "NEAR_TIE_REFUTED"
+            else "Scores unreachable; the near-tie hypothesis remains unproven."
+        )
     )
     faces = {face: face_summary(face, payload) for face, payload in results.items()}
     analysis = {

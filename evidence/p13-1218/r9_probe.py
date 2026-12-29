@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P13.2b round 9 (the cloudy ROUND 8 ruling item 5, the ACK: the next and
 only ordered work): OUR per-class time budget for the decode step, produced
 with the k=1 serialized instrument we already built and proved on the
@@ -78,7 +79,7 @@ _enabled = [False]
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -200,7 +201,7 @@ text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 B(
     "0-START",
-    "round 9 the per-class decode budget, the k=1 serialized instrument, steps=%d"  # noqa: UP031
+    "round 9 the per-class decode budget, the k=1 serialized instrument, steps=%d"
     % N_STEPS,
 )
 cache = make_prompt_cache(model, max_kv_size=None)
@@ -209,7 +210,7 @@ mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
 B(
     "3-PREFILL-DONE",
-    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),  # noqa: UP031
+    "first_token=%d kv_len=%d" % (first_token, getattr(cache[0], "offset", -1)),
 )
 
 # the un-instrumented wall (the r8a1 class, the 13.48 battery class)
@@ -218,10 +219,10 @@ B("WARMUP", "the first decode step (the cache growth, outside the timed region)"
 _warm_logits = model(mx.array([[first_token]]), cache=cache)
 mx.eval(_warm_logits)
 _warm_tok = int(mx.argmax(_warm_logits[0, -1]))
-B("WARMUP-DONE", "warm_token=%d" % _warm_tok)  # noqa: UP031
+B("WARMUP-DONE", "warm_token=%d" % _warm_tok)
 B(
     "WALL-UNINSTR-START",
-    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,  # noqa: UP031
+    "the un-instrumented decode step (the r8a1 class), %d steps" % N_STEPS,
 )
 t0 = time.perf_counter()
 stream = []
@@ -247,7 +248,7 @@ _records.clear()
 _enabled[0] = True
 B(
     "WALL-INSTR-START",
-    "the instrumented (the serialized) decode step, %d steps" % N_STEPS,  # noqa: UP031
+    "the instrumented (the serialized) decode step, %d steps" % N_STEPS,
 )
 t0 = time.perf_counter()
 stream2 = []
@@ -277,7 +278,7 @@ per_op_floor = (t_instr - t_uninstr) / ops_seen if ops_seen else 0.0
 op_sum = sum(w for _, w in _records)
 B(
     "OPS-SEEN",
-    "n=%d per_step=%.1f (the wrapped op-creation calls, the views not wrapped, no launch)"  # noqa: UP031
+    "n=%d per_step=%.1f (the wrapped op-creation calls, the views not wrapped, no launch)"
     % (ops_seen, ops_seen / N_STEPS),
 )
 B(
@@ -349,7 +350,7 @@ B(
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
+B("CAPTURE-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
 cur = stream2[-1]
 cap_logits = model(mx.array([[cur]]), cache=cache)
 ok = mr.decode_capture_begin()
@@ -372,7 +373,7 @@ ops_expected_code = 614
 op_coverage = (ops_seen / N_STEPS) / ops_expected * 100 if ops_expected else 0.0
 B(
     "OPS-EXPECTED",
-    "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=%d (published for reference, NOT the ruler) op_coverage=%.1f%% (the two-sided band 85-100%%; below = the views not wrapped, stated)"  # noqa: UP031
+    "n=%s (the MEASURED counter: the [cap] node count, the same wheel/session; the provenance named per the cope-check t4108 amendment) vs the code-derived class n=%d (published for reference, NOT the ruler) op_coverage=%.1f%% (the two-sided band 85-100%%; below = the views not wrapped, stated)"
     % (ops_expected, ops_expected_code, op_coverage),
 )
 B("9-DONE", "")

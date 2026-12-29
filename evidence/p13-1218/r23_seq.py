@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 23 attempt 4: sequential reference and application phases."""
 
 import ctypes
@@ -34,7 +35,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -87,7 +88,7 @@ def prompt_ids(model_src):
     tok = AutoTokenizer.from_pretrained(model_src)
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))
     return text, ids
 
 
@@ -134,8 +135,8 @@ def phase_r(model_src, server_url):
     _text, ids = prompt_ids(model_src)
     B("L23S-R-ENV", f"reference={server_url} prompt_tokens=978 reps=10 warmups=2")
     for warm in range(2):
-        ref_request(server_url, ids, "warm%d" % warm)  # noqa: UP031
-    walls = [ref_request(server_url, ids, "rep%d" % rep) for rep in range(10)]  # noqa: UP031
+        ref_request(server_url, ids, "warm%d" % warm)
+    walls = [ref_request(server_url, ids, "rep%d" % rep) for rep in range(10)]
     B(
         "L23S-R-STEADY",
         f"n=10 median_ms={statistics.median(walls) * 1000:.3f} spread_ms={(max(walls) - min(walls)) * 1000:.3f}",
@@ -153,7 +154,7 @@ def our_rep(model, tok, ids, rep):
     active_after = mx.get_active_memory()
     B(
         "L23S-OUR-REP",
-        "rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
+        "rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
         % (
             rep,
             rep == 0,
@@ -185,7 +186,7 @@ def phase_o(model_src):
     os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
     os.environ.pop("MLX_ROCM_LAST_POS_DEBUG", None)
     os.environ.pop("MLX_ROCM_QMM_DEQUANT_CACHE_MAX_BYTES", None)
-    B("L23S-O-FREE-BEFORE", "free_bytes=%d" % vram_free())  # noqa: UP031
+    B("L23S-O-FREE-BEFORE", "free_bytes=%d" % vram_free())
     model, tok, _ = R.load_engine(model_src)
     try:
         mlx_v = _md.version("mlx")
@@ -209,7 +210,7 @@ def phase_o(model_src):
             died.append(rep)
             B(
                 "L23S-OUR-DIED",
-                "rep=%d error=%s" % (rep, str(exc).replace("\n", " ")[:300]),  # noqa: UP031
+                "rep=%d error=%s" % (rep, str(exc).replace("\n", " ")[:300]),
             )
     # Rep 0 is the cold rep; exclude it by its recorded index.
     steady = [r for r in records if r["rep"] != 0]
@@ -217,7 +218,7 @@ def phase_o(model_src):
         walls = [r["wall"] for r in steady]
         B(
             "L23S-O-STEADY",
-            "n=%d median_ms=%.3f spread_ms=%.3f"  # noqa: UP031
+            "n=%d median_ms=%.3f spread_ms=%.3f"
             % (
                 len(walls),
                 statistics.median(walls) * 1000,
@@ -228,7 +229,7 @@ def phase_o(model_src):
         B("L23S-O-STEADY", "n=0 median_ms=0 spread_ms=0")
     B(
         "L23S-O-CACHE",
-        "hits=%s inserts=%s evictions=%s final_cache_peak=%d final_cap=%d final_effective_cap=%d died=%s"  # noqa: UP031
+        "hits=%s inserts=%s evictions=%s final_cache_peak=%d final_cap=%d final_effective_cap=%d died=%s"
         % (
             [r["hits"] for r in records],
             [r["inserts"] for r in records],
@@ -245,13 +246,13 @@ def phase_o(model_src):
     gate_match = gate_tokens == expected
     B(
         "L23S-O-OUTPUT-GATE",
-        "generated_ids=%s count=%d pin_ids=%s match=%s"  # noqa: UP031
+        "generated_ids=%s count=%d pin_ids=%s match=%s"
         % (gate_tokens, len(gate_tokens), expected, gate_match),
     )
     if not gate_match:
         B("L23S-O-GATE-FAIL", "full-sequence gate mismatch")
     run_rc = 1 if died or not gate_match else 0
-    B("L23S-O-DONE", "run_rc=%d died=%s gate_match=%s" % (run_rc, died, gate_match))  # noqa: UP031
+    B("L23S-O-DONE", "run_rc=%d died=%s gate_match=%s" % (run_rc, died, gate_match))
     sys.exit(run_rc)
 
 

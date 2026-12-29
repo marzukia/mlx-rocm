@@ -158,9 +158,11 @@ def final(root):
                 "in_model_graded_pass_launches": in_model_launch,
                 "causal_mask": "absent",
                 "shape": "NON_CAUSAL_SHAPE",
-                "wheel_pin_status": "ADMISSION_PASS"
-                if admission_gate.get("pass")
-                else "NON_GRADED_ROUTE",
+                "wheel_pin_status": (
+                    "ADMISSION_PASS"
+                    if admission_gate.get("pass")
+                    else "NON_GRADED_ROUTE"
+                ),
                 "scope": "aggregate across workgroups; cycles not wall",
             }
         )
@@ -243,9 +245,9 @@ def final(root):
             "all_640_rows_zero": canary_pass,
             "measured_rows_zero": all(row[8] == 0 for row in measured),
         },
-        "wheel_pin_status": "ADMISSION_PASS"
-        if admission_gate.get("pass")
-        else "NON_GRADED_ROUTE",
+        "wheel_pin_status": (
+            "ADMISSION_PASS" if admission_gate.get("pass") else "NON_GRADED_ROUTE"
+        ),
         "admission": admission_gate,
         "launch_count_comparison": {
             "probe_call_launches": probe_counts,

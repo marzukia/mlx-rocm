@@ -233,9 +233,9 @@ def invoke(spec, order_index):
             "algorithm_ids": algorithm_ids,
             "per_rep": reps,
             "output_gate": output_gate,
-            "phase_closure_median_ms": statistics.median(closures)
-            if closures
-            else None,
+            "phase_closure_median_ms": (
+                statistics.median(closures) if closures else None
+            ),
         }
     )
     full = {
@@ -341,9 +341,11 @@ def evaluate(runs):
     }
     reads["c"] = {
         "condition_met": abs(paired_gain - EXPECTED_PAIRED_GAIN_MS) <= 2.0,
-        "outcome": "PAIRED_GAIN_WITHIN_2MS"
-        if abs(paired_gain - EXPECTED_PAIRED_GAIN_MS) <= 2.0
-        else "PAIRED_GAIN_DIFFERS",
+        "outcome": (
+            "PAIRED_GAIN_WITHIN_2MS"
+            if abs(paired_gain - EXPECTED_PAIRED_GAIN_MS) <= 2.0
+            else "PAIRED_GAIN_DIFFERS"
+        ),
     }
     result.update(
         {

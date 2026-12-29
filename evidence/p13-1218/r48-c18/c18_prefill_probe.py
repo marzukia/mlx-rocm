@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """R45: pre-guard true-arithmetic 978 witness with output and state gates."""
 
 import hashlib
@@ -227,7 +228,7 @@ def main():
         if state.get("ref") is not None and state["ref"]() is not None
     ]
     if len(states) != 1:
-        raise RuntimeError("expected one f32-logits state, got %d" % len(states))  # noqa: UP031
+        raise RuntimeError("expected one f32-logits state, got %d" % len(states))
     inner = states[0]["inner"]
     original_inner_call = inner.__class__.__call__
 
@@ -316,7 +317,7 @@ def main():
                 )
                 entry["arms"].append(rec)
                 (
-                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))  # noqa: UP031
+                    out / ("arm%d_round%d_rep%d.json" % (arm, round_index, rep_index))
                 ).write_text(json.dumps(rec, indent=2) + "\n")
                 expected_path = os.environ.get("R46_EXPECT_PATH", "WMMA")
                 expected_count = rec.get("path_counts", {}).get(
@@ -384,7 +385,7 @@ def main():
             if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
                 break
         payload["round_records"].append(entry)
-        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
+        (out / ("round%d.json" % round_index)).write_text(
             json.dumps(entry, indent=2) + "\n"
         )
         if stop_reason in {"OUTPUT_GATE", "SESSION_BOUND", "PATH_GATE"}:
@@ -415,7 +416,7 @@ def main():
     (out / "probe.json").write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "R41-DONE",
-        "complete=%s stop_reason=%s actual=%d expected=%d"  # noqa: UP031
+        "complete=%s stop_reason=%s actual=%d expected=%d"
         % (payload["complete"], stop_reason, actual_records, expected_records),
     )
     return 0 if payload["complete"] else (3 if stop_reason == "OUTPUT_GATE" else 2)

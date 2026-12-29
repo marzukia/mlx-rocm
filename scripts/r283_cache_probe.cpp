@@ -1,8 +1,8 @@
 #define private public
 #include "mlx/backend/rocm/allocator.h"
 #undef private
-#include "mlx/memory.h"
 #include <cstdint>
+#include "mlx/memory.h"
 
 extern "C" void r283_cache_snapshot(std::uint64_t* out) {
   auto& base = mlx::core::allocator::allocator();

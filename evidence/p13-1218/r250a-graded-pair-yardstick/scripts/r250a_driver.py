@@ -190,9 +190,9 @@ def evaluate(phases):
         "paired_gain_ms": paired_gain,
         "paired_gain_within_2ms": gain_close,
         "within_arm_scatter_ms": scatter,
-        "gate_decision": "UNRESOLVED"
-        if unresolved
-        else ("MET" if grade_met else "NOT_MET"),
+        "gate_decision": (
+            "UNRESOLVED" if unresolved else ("MET" if grade_met else "NOT_MET")
+        ),
     }
 
 
@@ -413,7 +413,12 @@ def _main():
                         r.CONTROL_PYROOT,
                         r.CONTROL_WHEEL,
                         r.CONTROL_HEAD,
-                    ) = control_repo, control_pyroot, control_wheel, control_head
+                    ) = (
+                        control_repo,
+                        control_pyroot,
+                        control_wheel,
+                        control_head,
+                    )
                     arm = "control"
                 else:
                     (

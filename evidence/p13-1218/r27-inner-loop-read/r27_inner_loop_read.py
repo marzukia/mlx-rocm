@@ -39,9 +39,9 @@ def main():
                 "global_v_prefetch": global_v_prefetch,
                 "one_dw_slice": one_dw_slice,
             },
-            "status": "PRICED_SHORT_UNBUILT"
-            if full_s_v_k < 8
-            else "BUILD_CANDIDATE_UNBUILT",
+            "status": (
+                "PRICED_SHORT_UNBUILT" if full_s_v_k < 8 else "BUILD_CANDIDATE_UNBUILT"
+            ),
             "discriminating_prediction": "A global V double buffer can hide no more than 1.710 ms of V round-trip traffic; the full S+V+K member remains below 8 ms before occupancy cost.",
             "source": "evidence/p13-1218/r15-memory-read/read.md",
         },
@@ -53,9 +53,11 @@ def main():
             "reference_parity_ms": r16["pricing"][
                 "reference_rate_parity_ceiling_saving_ms"
             ],
-            "status": "BUILD_CANDIDATE_UNBUILT"
-            if r16["pricing"]["linear_block_scaling_saving_ms"] >= 8
-            else "PRICED_SHORT_UNBUILT",
+            "status": (
+                "BUILD_CANDIDATE_UNBUILT"
+                if r16["pricing"]["linear_block_scaling_saving_ms"] >= 8
+                else "PRICED_SHORT_UNBUILT"
+            ),
             "discriminating_prediction": "At frozen 16384 B LDS and 4 blocks/CU, BM=128 halves workgroups from 384 to 192; linear scaling predicts 13.860 ms while output pins must remain exact.",
             "source": "evidence/p13-1218/r16-parallel-decomposition/r16_price.json",
         },
@@ -68,9 +70,9 @@ def main():
                 "split_combine_with_partial_writes": r19["with_partial_writes_ms"],
                 "combine_read_final_write": r19["combine_read_final_write_ms"],
             },
-            "status": "PRICED_SHORT_UNBUILT"
-            if full_s_v_k < 8
-            else "BUILD_CANDIDATE_UNBUILT",
+            "status": (
+                "PRICED_SHORT_UNBUILT" if full_s_v_k < 8 else "BUILD_CANDIDATE_UNBUILT"
+            ),
             "discriminating_prediction": "A split-key combine with two partial O/meta states costs 0.980836398 ms; the full S+V+K barrier traffic is 6.838 ms, so rescale alone is PRICED_SHORT.",
             "source": "evidence/p13-1218/r15-memory-read/read.md and evidence/p13-1218/r19-split-key-read/r19_price.json",
         },
@@ -83,9 +85,11 @@ def main():
                 "final_normalized_write": r19["combine_read_final_write_ms"],
                 "split_combine_with_partial_writes": r19["with_partial_writes_ms"],
             },
-            "status": "PRICED_SHORT_UNBUILT"
-            if full_s_global < 8
-            else "BUILD_CANDIDATE_UNBUILT",
+            "status": (
+                "PRICED_SHORT_UNBUILT"
+                if full_s_global < 8
+                else "BUILD_CANDIDATE_UNBUILT"
+            ),
             "discriminating_prediction": "Full-tile S_global traffic is 4.274 ms bandwidth-equivalent and the final normalized write is 0.544897287 ms, so output-width reduction is PRICED_SHORT.",
             "source": "evidence/p13-1218/r15-memory-read/read.md and evidence/p13-1218/r19-split-key-read/r19_price.json",
         },
@@ -99,9 +103,11 @@ def main():
                 "r20b_split2_wall": 1.319705042988062,
                 "r20b_split4_wall": 1.9120610086247325,
             },
-            "status": "BUILD_CANDIDATE_UNBUILT"
-            if r19["priced_saving_ms"] >= 8
-            else "PRICED_SHORT_UNBUILT",
+            "status": (
+                "BUILD_CANDIDATE_UNBUILT"
+                if r19["priced_saving_ms"] >= 8
+                else "PRICED_SHORT_UNBUILT"
+            ),
             "discriminating_prediction": "Split=2 persistent workgroups price 12.879163602 ms; prior split walls of 1.319705 and 1.912061 ms are measured negative context, not closure.",
             "source": "evidence/p13-1218/r19-split-key-read/r19_price.json and evidence/p13-1218/r20b-card/RESULTS.md",
         },

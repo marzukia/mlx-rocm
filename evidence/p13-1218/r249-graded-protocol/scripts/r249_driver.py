@@ -256,9 +256,9 @@ def invoke(spec, order_index):
             "algorithm_ids": algorithm_ids,
             "per_rep": reps,
             "output_gate": output_gate,
-            "phase_closure_median_ms": statistics.median(closures)
-            if closures
-            else None,
+            "phase_closure_median_ms": (
+                statistics.median(closures) if closures else None
+            ),
         }
     )
     full = {
@@ -382,15 +382,15 @@ def evaluate(runs):
             "b": {"condition_met": read_b, "outcome": read_b_outcome},
             "c": {
                 "condition_met": read_c,
-                "outcome": "IDLE_GAP_CHANGES_LEVEL"
-                if read_c
-                else "IDLE_GAP_DOES_NOT_RELAX",
+                "outcome": (
+                    "IDLE_GAP_CHANGES_LEVEL" if read_c else "IDLE_GAP_DOES_NOT_RELAX"
+                ),
             },
             "d": {
                 "condition_met": grade_met,
-                "outcome": "80_PERCENT_GATE_MET"
-                if grade_met
-                else "MILLISECOND_SHORTFALL",
+                "outcome": (
+                    "80_PERCENT_GATE_MET" if grade_met else "MILLISECOND_SHORTFALL"
+                ),
             },
         }
     )

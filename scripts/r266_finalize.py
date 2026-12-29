@@ -228,9 +228,11 @@ def main():
                 item["failing_byte_count"],
                 item["malloc_failures"],
                 item["cache_peak"] if item["cache_peak"] is not None else "missing",
-                item["effective_cap"]
-                if item["effective_cap"] is not None
-                else "missing",
+                (
+                    item["effective_cap"]
+                    if item["effective_cap"] is not None
+                    else "missing"
+                ),
                 json.dumps(item["evictions"], separators=(",", ":")),
                 item["hits_total"],
                 item["inserts_total"],

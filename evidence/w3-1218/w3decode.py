@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """W3 (cloudy order 12-18): the decode phase table, phi4. The deficit leg
 (0/7 faces at bar on decode, best 78.9%): one decode phase table, the same
 instrument discipline as the prefill one (the 12-17 xcheck pattern):
@@ -26,7 +27,7 @@ model, tok, md = R.load_engine(model_src)
 text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
-print("PROMPT TOKS: %d" % L, flush=True)  # noqa: UP031
+print("PROMPT TOKS: %d" % L, flush=True)
 
 
 def med3(fn):
@@ -63,7 +64,7 @@ H = a.n_heads
 Hk = a.n_kv_heads
 D = a.head_dim
 n_layers = len(model.layers)
-print("ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)  # noqa: UP031
+print("ATTN DIMS H=%s Hk=%s D=%s n_layers=%d" % (H, Hk, D, n_layers), flush=True)
 
 # the attention kernel at the real decode shape (q: 1 token, k/v: the full
 # context, the GQA decode path)
@@ -131,7 +132,7 @@ print(
 )
 for name, t1 in detail.items():
     print(
-        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"  # noqa: UP031
+        "  gemm %-6s per-layer=%.5f ms x%d = %.4f ms (%.1f%%)"
         % (
             name,
             t1 * 1000,
@@ -142,7 +143,7 @@ for name, t1 in detail.items():
         flush=True,
     )
 print(
-    "ATTN per-layer=%.5f ms x%d = %.4f ms" % (T_attn1 * 1000, n_layers, T_attn * 1000),  # noqa: UP031
+    "ATTN per-layer=%.5f ms x%d = %.4f ms" % (T_attn1 * 1000, n_layers, T_attn * 1000),
     flush=True,
 )
 print("DECODE-PHASE-TABLE-DONE", flush=True)

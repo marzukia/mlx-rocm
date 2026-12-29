@@ -344,18 +344,22 @@ def analyze_reference(root):
             "status": "FIRED" if near else "NOT_FIRED",
             "attention_share_ratio": attention_ratio,
             "near_rule": "0.75 <= reference_share / ours_share <= 1.25",
-            "interpretation": "matrix route and packed 4-bit path are the target"
-            if near
-            else "not selected",
+            "interpretation": (
+                "matrix route and packed 4-bit path are the target"
+                if near
+                else "not selected"
+            ),
         },
         "read_b": {
             "name": "reference attention far below ours",
             "status": "FIRED" if far_below else "NOT_FIRED",
             "attention_share_ratio": attention_ratio,
             "far_below_rule": "reference_share / ours_share < 0.75",
-            "interpretation": "attention gets the first structural candidate"
-            if far_below
-            else "not selected",
+            "interpretation": (
+                "attention gets the first structural candidate"
+                if far_below
+                else "not selected"
+            ),
         },
         "read_c": {
             "name": "any reference family share above 100 percent of ours",
@@ -369,9 +373,9 @@ def analyze_reference(root):
                 )
                 for family in above
             },
-            "interpretation": "instrument finding; no win claim"
-            if above
-            else "no above-ours family",
+            "interpretation": (
+                "instrument finding; no win claim" if above else "no above-ours family"
+            ),
         },
     }
     instrument_finding = bool(above)
@@ -415,9 +419,9 @@ def analyze_reference(root):
             "tok_s": anchor_tok_s,
             "expected_tok_s": EXPECTED_TOK_S,
             "tolerance": TOLERANCE,
-            "source": str(anchor_path.relative_to(root))
-            if anchor_path.exists()
-            else None,
+            "source": (
+                str(anchor_path.relative_to(root)) if anchor_path.exists() else None
+            ),
         },
         "coverage": {
             "band": list(COVERAGE_BAND),
@@ -425,9 +429,9 @@ def analyze_reference(root):
             "per_rep_ratios": coverage_values,
             "per_rep_min": min(coverage_values) if coverage_values else None,
             "per_rep_max": max(coverage_values) if coverage_values else None,
-            "status": "PASS"
-            if not any("COVERAGE" in error for error in errors)
-            else "FAIL",
+            "status": (
+                "PASS" if not any("COVERAGE" in error for error in errors) else "FAIL"
+            ),
         },
         "per_rep": per_rep,
         "family_rollup": family_rollup,

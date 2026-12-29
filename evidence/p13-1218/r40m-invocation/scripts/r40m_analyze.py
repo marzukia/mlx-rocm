@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """Analyze R40m rotated arms without issuing a percentage in the terminal."""
 
 import json
@@ -75,9 +77,9 @@ def load(label):
         "driver_md5_expected": driver_match.group(2) if driver_match else None,
         "region_definition_present": "R40M-REGION-DEFINITION" in log,
         "phase_sum_present": "R40M-PHASE-SUM" in log,
-        "phase_total_median_ms": statistics.median(phase_totals)
-        if phase_totals
-        else None,
+        "phase_total_median_ms": (
+            statistics.median(phase_totals) if phase_totals else None
+        ),
         "result_files_present": all(
             (root / "results" / name).exists()
             for name in ("phi4-mini.json", "phi4-mini.rc", "gates.json")
@@ -146,11 +148,11 @@ def main():
                 "delta_le_B_spread": abs(delta) <= b["spread_ms"],
                 "delta_le_both_spreads": abs(delta) <= a["spread_ms"]
                 and abs(delta) <= b["spread_ms"],
-                "sign": "A_B_NEGATIVE"
-                if delta < 0
-                else "A_B_POSITIVE"
-                if delta > 0
-                else "ZERO",
+                "sign": (
+                    "A_B_NEGATIVE"
+                    if delta < 0
+                    else "A_B_POSITIVE" if delta > 0 else "ZERO"
+                ),
             }
         )
     signs = {item["sign"] for item in paired}
@@ -186,9 +188,9 @@ def main():
         "pre_registered_reads": {
             "a": {
                 "fired": read_a_fired,
-                "classification": "SYSTEMATIC_REGION_TERM"
-                if read_a_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "SYSTEMATIC_REGION_TERM" if read_a_fired else "NOT_FIRED"
+                ),
                 "board_basis": "B_BASED",
                 "denominator_question": "OPERATOR",
                 "published_percentage_restatement": "NONE_ON_DOER_AUTHORITY",
@@ -199,9 +201,9 @@ def main():
             },
             "b": {
                 "fired_under_conservative_both_spreads_rule": read_b_fired,
-                "classification": "RUN_ORDER_WARM_STATE"
-                if read_b_fired
-                else "NOT_SELECTED",
+                "classification": (
+                    "RUN_ORDER_WARM_STATE" if read_b_fired else "NOT_SELECTED"
+                ),
                 "rule": "every paired delta must be <= both arms within-arm spreads in every round",
                 "evaluations": paired,
             },

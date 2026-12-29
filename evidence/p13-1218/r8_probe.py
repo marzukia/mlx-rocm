@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P13.2b round 8 (the cloudy ROUND 7 ruling: the 191x is STRUCK by the
 banked log's own timestamps - the r7a2 0.0755 ms/step timed the replay
 CALL ONLY (the graph launch, the argmax excluded); the log's per-line
@@ -62,7 +63,7 @@ N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -111,12 +112,12 @@ def _cap_stderr(call):
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
-B("0-START", "round 8 the whole-step cadence, steps=%d" % N_STEPS)  # noqa: UP031
+B("0-START", "round 8 the whole-step cadence, steps=%d" % N_STEPS)
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))  # noqa: UP031
+B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))
 
 # ---- ARM2 FIRST (the swap, the cope-check ordered test): the replay (the
 # both: the arena + the capture + the (d)+(e) fixes, the r5a8 class,
@@ -126,12 +127,12 @@ B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))  
 # graph or re-dispatch eagerly) ----
 B(
     "ARM2-START",
-    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps (FIRST, the swap)"  # noqa: UP031
+    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps (FIRST, the swap)"
     % N_STEPS,
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
+B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
 t_start2 = []
 t_work2 = []
 replay_w, argmax_w2 = [], []
@@ -171,7 +172,7 @@ for i in range(N_STEPS):
         # captured graph's node count, the gap: graph replay vs eager re-dispatch)
         B(
             "ARM2-REPLAY-NODES",
-            "launch=%d nodes_submitted=%s (the [cap] value, the captured graph's node count)"  # noqa: UP031
+            "launch=%d nodes_submitted=%s (the [cap] value, the captured graph's node count)"
             % (i, cap_nodes),
         )
     t_b = time.perf_counter()
@@ -191,12 +192,12 @@ arm2_sub = sum(t_work2[i] - t_start2[i] for i in range(N_STEPS))
 arm2_cad = [t_start2[i + 1] - t_start2[i] for i in range(1, N_STEPS - 1)]
 B(
     "ARM2-WHOLE-STEP-CADENCE",
-    "med=%.4f ms/step n=%d (the replay steps, the record i=0 excluded)"  # noqa: UP031
+    "med=%.4f ms/step n=%d (the replay steps, the record i=0 excluded)"
     % (med(arm2_cad) * 1000, len(arm2_cad)),
 )
 B(
     "ARM2-TOTAL",
-    "wall=%.2f ms total_per_step=%.4f ms n=%d (the whole arm, the record included)"  # noqa: UP031
+    "wall=%.2f ms total_per_step=%.4f ms n=%d (the whole arm, the record included)"
     % (arm2_wall * 1000, arm2_wall * 1000 / N_STEPS, N_STEPS),
 )
 B(
@@ -207,7 +208,7 @@ B(
     "ARM2-GATE",
     f"subregion_total={arm2_sub * 1000:.2f} whole_step_total={arm2_wall * 1000:.2f} dev={abs(arm2_sub - arm2_wall) / arm2_wall * 100:.1f}% (the 10% gate: within = the accounting holds)",
 )
-B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (kv_lens2[0], kv_lens2[-1]))  # noqa: UP031
+B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (kv_lens2[0], kv_lens2[-1]))
 B(
     "ARM2-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16],
@@ -215,7 +216,7 @@ B(
 B("ARM2-STREAM-HEAD", " ".join(map(str, stream2[:16])))
 
 # ---- ARM1 SECOND (the swap): the real step (the base, the r6a class, N_STEPS steps) ----
-B("ARM1-START", "the real step (the base), %d steps (SECOND, the swap)" % N_STEPS)  # noqa: UP031
+B("ARM1-START", "the real step (the base), %d steps (SECOND, the swap)" % N_STEPS)
 t_start = []
 t_work = []
 build_w, eval_w, argmax_w = [], [], []
@@ -247,12 +248,12 @@ arm1_sub = sum(b + e + a for b, e, a in zip(build_w, eval_w, argmax_w))
 arm1_cad = [t_start[i + 1] - t_start[i] for i in range(N_STEPS - 1)]
 B(
     "ARM1-WHOLE-STEP-CADENCE",
-    "med=%.4f ms/step n=%d (the start-of-step-N to start-of-step-N+1)"  # noqa: UP031
+    "med=%.4f ms/step n=%d (the start-of-step-N to start-of-step-N+1)"
     % (med(arm1_cad) * 1000, len(arm1_cad)),
 )
 B(
     "ARM1-TOTAL",
-    "wall=%.2f ms total_per_step=%.4f ms n=%d"  # noqa: UP031
+    "wall=%.2f ms total_per_step=%.4f ms n=%d"
     % (arm1_wall * 1000, arm1_wall * 1000 / N_STEPS, N_STEPS),
 )
 B(
@@ -263,7 +264,7 @@ B(
     "ARM1-GATE",
     f"subregion_total={arm1_sub * 1000:.2f} whole_step_total={arm1_wall * 1000:.2f} dev={abs(arm1_sub - arm1_wall) / arm1_wall * 100:.1f}% (the 10% gate: within = the accounting holds)",
 )
-B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))  # noqa: UP031
+B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))
 B(
     "ARM1-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16],

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """R183 regime gates, profiler coverage, and DEQUANT-path partition."""
 
 import csv
@@ -109,9 +111,7 @@ def main():
             cls = (
                 "dequant_materialisation"
                 if is_dequant(name)
-                else "multiply"
-                if is_multiply(name)
-                else "everything_else"
+                else "multiply" if is_multiply(name) else "everything_else"
             )
             classes[cls]["gpu_ns"] += ns
             classes[cls]["launches"] += 1
@@ -124,9 +124,9 @@ def main():
                 "wall_ms": rec["wall_ms"],
                 "row_count": len(selected),
                 "gpu_ms": gpu_ns / 1e6,
-                "coverage_ratio": gpu_ns / 1e6 / rec["wall_ms"]
-                if rec["wall_ms"]
-                else None,
+                "coverage_ratio": (
+                    gpu_ns / 1e6 / rec["wall_ms"] if rec["wall_ms"] else None
+                ),
                 "classes": {
                     k: {"gpu_ms": v["gpu_ns"] / 1e6, "launches": v["launches"]}
                     for k, v in classes.items()
@@ -175,9 +175,7 @@ def main():
         read = (
             "a"
             if dequant_block_share >= 0.50
-            else "b"
-            if dequant_block_share < 0.25
-            else "c"
+            else "b" if dequant_block_share < 0.25 else "c"
         )
     if supported_errors:
         read = "d"
@@ -185,9 +183,9 @@ def main():
     result = {
         "status": status,
         "primary_read": read,
-        "run_validity": "VOID_FOR_FAILED_ATTEMPTS; SUPPORTED_FOLLOW_ON_VALID"
-        if errors
-        else "VALID",
+        "run_validity": (
+            "VOID_FOR_FAILED_ATTEMPTS; SUPPORTED_FOLLOW_ON_VALID" if errors else "VALID"
+        ),
         "supported_leg_errors": supported_errors,
         "reads": {
             "a": "FIRED" if read == "a" and not supported_errors else "NOT_FIRED",
@@ -245,9 +243,9 @@ def main():
                 "cijk_multiply_ms": cijk_ms,
                 "total_ms": dequant_block_ms,
                 "dequant_materialisation_share": dequant_block_share,
-                "multiply_share": cijk_ms / dequant_block_ms
-                if dequant_block_ms
-                else None,
+                "multiply_share": (
+                    cijk_ms / dequant_block_ms if dequant_block_ms else None
+                ),
             },
         },
         "kernel_rollup": [

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: SIM115
 """The canonical battery driver (the stamp order, 12-18 cloudy ruling: the
 battery driver records the wheel md5 + build fingerprint per run - a branch
 item, not a PR). H1 fix (12-18, the cloudy HOLD on the G2B clobber): the
@@ -146,7 +147,7 @@ def main():
     }
     # The per-run json (H1 i): a unique file per run - the clobber class
     # is closed inside the driver.
-    json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)  # noqa: SIM115
+    json.dump(out, open(os.path.join(out_dir, run_tag + ".json"), "w"), indent=1)
     # The per-run stdout line (H1 ii + iii): the digests + the identity
     # verdict + the binary stamp.
     print(

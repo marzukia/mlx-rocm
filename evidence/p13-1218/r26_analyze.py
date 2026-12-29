@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 26 offline per-class replay analysis and amended reads."""
 
 import hashlib
@@ -54,7 +55,7 @@ def machine_time(session):
 
 def class_result_path(out, class_index, mode, label):
     suffix = "_" + label if label else ""
-    return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))  # noqa: UP031
+    return out / ("class_%d_%s%s.json" % (class_index, mode, suffix))
 
 
 def retention_evidence(out):
@@ -111,7 +112,7 @@ def write_outputs(out, result, prov, session):
         )
         for rep in arm.get("reps", []):
             lines.append(
-                "RETENTION SAMPLE label=%s rep=%d live_with_outputs_bytes=%s live_after_free_bytes=%s peak_after_free_bytes=%s cache_after_free_bytes=%s."  # noqa: UP031
+                "RETENTION SAMPLE label=%s rep=%d live_with_outputs_bytes=%s live_after_free_bytes=%s peak_after_free_bytes=%s cache_after_free_bytes=%s."
                 % (
                     label,
                     rep.get("rep"),
@@ -124,7 +125,7 @@ def write_outputs(out, result, prov, session):
     for row in result.get("classes", []):
         if row.get("status") != "OK":
             lines.append(
-                "CLASS index=%d status=%s error=%s."  # noqa: UP031
+                "CLASS index=%d status=%s error=%s."
                 % (
                     row.get("class_index", "missing"),
                     row.get("status"),
@@ -133,7 +134,7 @@ def write_outputs(out, result, prov, session):
             )
             continue
         lines.append(
-            "CLASS index=%d status=OK M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f allocation_bytes=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f weighted_per_layer_ms=%.6f."  # noqa: UP031
+            "CLASS index=%d status=OK M=%d N=%d K=%d launches_per_rep=%d launches_per_layer=%.6f allocation_bytes=%d median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f weighted_per_layer_ms=%.6f."
             % (
                 row["class_index"],
                 row["M"],
@@ -149,7 +150,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "RETENTION class_index=%d release_per_launch=%s launch_limit=%s live_with_outputs_bytes=%s live_after_free_bytes=%s."  # noqa: UP031
+            "RETENTION class_index=%d release_per_launch=%s launch_limit=%s live_with_outputs_bytes=%s live_after_free_bytes=%s."
             % (
                 row["class_index"],
                 row.get("release_per_launch"),
@@ -159,7 +160,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f implied_dense_tflops_per_s=%.3f."  # noqa: UP031
+            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f implied_dense_tflops_per_s=%.3f."
             % (
                 row["class_index"],
                 row["flops_per_launch_gflops"],
@@ -277,7 +278,7 @@ def main():
             detail["error"] = "missing smoke or timed result"
             classes.append(detail)
             valid = False
-            differing.append("class %d missing result" % class_index)  # noqa: UP031
+            differing.append("class %d missing result" % class_index)
             continue
         smoke = json.loads(smoke_path.read_text())
         timed = json.loads(timed_path.read_text())
@@ -324,7 +325,7 @@ def main():
             detail["error"] = ",".join(failed)
             classes.append(detail)
             valid = False
-            differing.extend("class %d %s" % (class_index, name) for name in failed)  # noqa: UP031
+            differing.extend("class %d %s" % (class_index, name) for name in failed)
             continue
         median = timed["steady"]["median_ms"]
         launches = row["launches_per_rep"]

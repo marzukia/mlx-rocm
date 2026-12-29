@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 23: one warm session, five alternating application/reference pairs."""
 
 import ctypes
@@ -34,7 +35,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -133,7 +134,7 @@ def our_rep(model, tok, ids, pair):
     active_after = mx.get_active_memory()
     B(
         "L23-OUR-REP",
-        "pair=%d wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
+        "pair=%d wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
         % (
             pair,
             wall * 1000,
@@ -168,14 +169,14 @@ def main():
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("application prompt length is not 978: %d" % len(ids))  # noqa: UP031
+        raise RuntimeError("application prompt length is not 978: %d" % len(ids))
     B(
         "L23-ENV",
         f"venv={sys.prefix} so_md5={md5_file(so_path())} wheel={mlx_v} mlx-lm={lm_v} model={model_src} reference={server_url}",
     )
     B(
         "L23-PROMPT",
-        "application_prompt_tokens=%d reference_prompt_tokens=978 pairs=%d"  # noqa: UP031
+        "application_prompt_tokens=%d reference_prompt_tokens=978 pairs=%d"
         % (len(ids), PAIRS),
     )
 
@@ -191,7 +192,7 @@ def main():
     gate_match = gate_tokens == expected
     B(
         "L23-OUTPUT-GATE",
-        "generated_ids=%s count=%d pin_ids=%s match=%s first_divergence=%s"  # noqa: UP031
+        "generated_ids=%s count=%d pin_ids=%s match=%s first_divergence=%s"
         % (gate_tokens, len(gate_tokens), expected, gate_match, divergence),
     )
     if not gate_match:
@@ -199,16 +200,16 @@ def main():
         sys.exit(2)
 
     for warm in range(2):
-        ref_request(server_url, ids, "warm%d" % warm)  # noqa: UP031
+        ref_request(server_url, ids, "warm%d" % warm)
 
     our_records = []
     ref_records = []
     for pair in range(PAIRS):
         if pair % 2 == 0:
             our_records.append(our_rep(model, tok, ids, pair))
-            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))  # noqa: UP031
+            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))
         else:
-            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))  # noqa: UP031
+            ref_records.append(ref_request(server_url, ids, "pair%d" % pair))
             our_records.append(our_rep(model, tok, ids, pair))
 
     our_walls = [r["wall"] for r in our_records]

@@ -130,9 +130,9 @@ def main():
         "per_rep_cluster_evidence": clusters,
         "combined_3072_launch_count": len(combined),
         "largest_adjacent_duration_gap_ms": largest_gap[0] if largest_gap else None,
-        "largest_gap_bounds_ms": [largest_gap[1], largest_gap[2]]
-        if largest_gap
-        else None,
+        "largest_gap_bounds_ms": (
+            [largest_gap[1], largest_gap[2]] if largest_gap else None
+        ),
         "boundary_caveat": "The gap separates the clusters, but individual rep4 rows cross the auditor's approximate range boundaries; no row is hidden or averaged away.",
     }
     (ROOT / "dispatch-order.json").write_text(

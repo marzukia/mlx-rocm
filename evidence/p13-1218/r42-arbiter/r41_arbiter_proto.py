@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Prototype for Cloudy's CPU-only R41 numerical arbiter."""
 
 import json
@@ -83,7 +84,7 @@ def main():
         if state.get("ref") is not None and state["ref"]() is not None
     ]
     if len(states) != 1:
-        raise RuntimeError("expected one f32-logits state, got %d" % len(states))  # noqa: UP031
+        raise RuntimeError("expected one f32-logits state, got %d" % len(states))
     state = states[0]
     inner = state["inner"]
     holder = state["lm_holder"]

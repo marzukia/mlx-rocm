@@ -1,4 +1,4 @@
-# ruff: noqa: B023
+# ruff: noqa: B023, RUF012
 # Copyright © 2023-2026 Apple Inc.
 
 import math
@@ -968,7 +968,11 @@ class TestQuantized(mlx_tests.MLXTestCase):
                     self.assertEqual(y_q.shape, y_hat.shape)
                     self.assertLess((y_q - y_hat).abs().max(), 2e-3)
 
-    FP_TAIL_TOLS = {mx.float32: 1e-3, mx.float16: 5e-3, mx.bfloat16: 4e-2}  # noqa: RUF012
+    FP_TAIL_TOLS = {
+        mx.float32: 1e-3,
+        mx.float16: 5e-3,
+        mx.bfloat16: 4e-2,
+    }
 
     def _fp_tail_dtypes(self):
         # The half types only run on the GPU

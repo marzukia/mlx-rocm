@@ -391,9 +391,9 @@ def main():
                     "source_md5_at_exit": md5_file(loaded_path),
                     "cache_file_state": {
                         "cache_from_source": str(cache_path),
-                        "cached_attribute": str(Path(cached).resolve())
-                        if cached
-                        else "",
+                        "cached_attribute": (
+                            str(Path(cached).resolve()) if cached else ""
+                        ),
                         "cache_exists": cache_path.exists(),
                         "pycache_prefix": str(sys.pycache_prefix or ""),
                         "dont_write_bytecode": sys.dont_write_bytecode,
@@ -561,9 +561,9 @@ def main():
             "wheel_so_md5": wheel_md5,
             "probe_md5": md5_file(executed_probe),
             "loaded_module_path": str(executed_probe),
-            "expected_release_count": 1
-            if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") == "0"
-            else 2,
+            "expected_release_count": (
+                1 if os.environ.get("MLX_ROCM_PREFILL_CACHE_RELEASE", "1") == "0" else 2
+            ),
             "prompt_sha256": prompt_sha(ids),
         }
         print("R72-G5-DRY-ALLOC " + json.dumps(dry, sort_keys=True), flush=True)

@@ -245,9 +245,9 @@ def main():
             "reference_ms_per_launch": reference_ms_per_launch,
             "current_to_reference_ratio": current_ms / reference_ms_per_launch,
             "reference_blocks_per_cu": 2 if face == "phi4-mini" else None,
-            "occupancy_alone_explains_ratio": False
-            if face == "phi4-mini"
-            else "UNKNOWN",
+            "occupancy_alone_explains_ratio": (
+                False if face == "phi4-mini" else "UNKNOWN"
+            ),
             "local_memory_binding": direct_blocks == lds_blocks
             and lds_blocks <= register_blocks,
             "register_co_limit": register_blocks == lds_blocks,

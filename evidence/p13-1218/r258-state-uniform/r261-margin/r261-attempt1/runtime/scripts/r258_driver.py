@@ -1169,9 +1169,11 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "RESIDENCY_IS_PLATEAU_STEP"
-            if read_a
-            else ("RESIDENCY_NOT_PLATEAU_STEP" if max_valid else "UNJUDGED"),
+            "outcome": (
+                "RESIDENCY_IS_PLATEAU_STEP"
+                if read_a
+                else ("RESIDENCY_NOT_PLATEAU_STEP" if max_valid else "UNJUDGED")
+            ),
             "max_median_ms": max_median,
             "first_level_ms": FIRST_REP_LEVEL_MS,
             "null_arms": null_arms,
@@ -1179,9 +1181,11 @@ def evaluate(phases):
         },
         "b": {
             "condition_met": read_b,
-            "outcome": "RESIDENCY_NOT_PLATEAU_STEP"
-            if read_b
-            else ("PLATEAU_HAS_ANOTHER_CAUSE" if max_valid else "UNJUDGED"),
+            "outcome": (
+                "RESIDENCY_NOT_PLATEAU_STEP"
+                if read_b
+                else ("PLATEAU_HAS_ANOTHER_CAUSE" if max_valid else "UNJUDGED")
+            ),
             "plateau_band_ms": list(PLATEAU_BAND_MS),
             "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3],
             "max_median_ms": max_median,
@@ -1266,9 +1270,9 @@ def evaluate_r255c_unused(phases):
         reads["e"] = {
             "condition_met": bool(reference_invalid),
             "outcome": "REFERENCE_ABSENT" if reference_invalid else "VOID_AS_EXECUTED",
-            "absolute_percentages": "WITHHELD"
-            if reference_invalid
-            else "NOT_PUBLISHED",
+            "absolute_percentages": (
+                "WITHHELD" if reference_invalid else "NOT_PUBLISHED"
+            ),
             "invalid_arms": reference_invalid,
         }
         return {
@@ -1338,9 +1342,11 @@ def evaluate_r255c_unused(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "RESIDENCY_IS_PLATEAU_COST"
-            if read_a
-            else ("RESIDENCY_NOT_PLATEAU_COST" if s3_labels else "ARMS_EXCLUDED"),
+            "outcome": (
+                "RESIDENCY_IS_PLATEAU_COST"
+                if read_a
+                else ("RESIDENCY_NOT_PLATEAU_COST" if s3_labels else "ARMS_EXCLUDED")
+            ),
             "first_level_ms": first_level,
             "s3b_medians_ms": s3_medians,
             "differences_ms": [value - first_level for value in s3_medians],
@@ -1349,9 +1355,11 @@ def evaluate_r255c_unused(phases):
         },
         "b": {
             "condition_met": read_b,
-            "outcome": "RESIDENCY_NOT_PLATEAU_COST"
-            if read_b
-            else ("STEP_HAS_ANOTHER_CAUSE" if s3_labels else "ARMS_EXCLUDED"),
+            "outcome": (
+                "RESIDENCY_NOT_PLATEAU_COST"
+                if read_b
+                else ("STEP_HAS_ANOTHER_CAUSE" if s3_labels else "ARMS_EXCLUDED")
+            ),
             "plateau_band_ms": list(PLATEAU_BAND_MS),
             "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3],
             "s3b_medians_ms": s3_medians,
@@ -1360,9 +1368,11 @@ def evaluate_r255c_unused(phases):
         },
         "c": {
             "condition_met": knob_closed,
-            "outcome": "BYTE_CAP_KNOB_DOES_NOT_EXIST"
-            if knob_closed
-            else ("COUNTER_PASS" if s3_labels else "ARMS_EXCLUDED"),
+            "outcome": (
+                "BYTE_CAP_KNOB_DOES_NOT_EXIST"
+                if knob_closed
+                else ("COUNTER_PASS" if s3_labels else "ARMS_EXCLUDED")
+            ),
             "null_arms": null_arms,
             "knob_family_status": "UNJUDGED" if knob_closed else "NOT_CLOSED",
             "residency_question_status": "UNJUDGED" if knob_closed else "OPEN",
@@ -1381,9 +1391,11 @@ def evaluate_r255c_unused(phases):
         },
         "e": {
             "condition_met": reference_absent,
-            "outcome": "REFERENCE_ABSENT"
-            if reference_absent
-            else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE"),
+            "outcome": (
+                "REFERENCE_ABSENT"
+                if reference_absent
+                else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE")
+            ),
             "reference_deviations_fraction": reference_deviations,
             "anchor_face_ms": r.REFERENCE_FACE_MS,
             "absolute_percentages": "WITHHELD" if reference_absent else "NOT_PUBLISHED",
@@ -1400,9 +1412,9 @@ def evaluate_r255c_unused(phases):
         "knob_family_status": "UNJUDGED" if knob_closed else "NOT_CLOSED",
         "round_label": "PER_ARM_EXCLUSION",
         "grade_publishes": False,
-        "percentage_from_round": "WITHHELD_REFERENCE_ABSENT"
-        if reference_absent
-        else "NOT_PUBLISHED",
+        "percentage_from_round": (
+            "WITHHELD_REFERENCE_ABSENT" if reference_absent else "NOT_PUBLISHED"
+        ),
         "context_only": context_only,
     }
 
@@ -1526,10 +1538,14 @@ def evaluate_r255b_unused(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "RESIDENCY_QUESTION_OPEN"
-            if residency_open and not s3_labels
-            else (
-                "RESIDENCY_IS_PLATEAU_COST" if read_a else "RESIDENCY_NOT_PLATEAU_COST"
+            "outcome": (
+                "RESIDENCY_QUESTION_OPEN"
+                if residency_open and not s3_labels
+                else (
+                    "RESIDENCY_IS_PLATEAU_COST"
+                    if read_a
+                    else "RESIDENCY_NOT_PLATEAU_COST"
+                )
             ),
             "first_level_ms": first_level,
             "s3_medians_ms": s3_medians,
@@ -1538,9 +1554,13 @@ def evaluate_r255b_unused(phases):
         },
         "b": {
             "condition_met": read_b,
-            "outcome": "RESIDENCY_QUESTION_OPEN"
-            if residency_open and not s3_labels
-            else ("RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE"),
+            "outcome": (
+                "RESIDENCY_QUESTION_OPEN"
+                if residency_open and not s3_labels
+                else (
+                    "RESIDENCY_NOT_PLATEAU_COST" if read_b else "STEP_HAS_ANOTHER_CAUSE"
+                )
+            ),
             "plateau_band_ms": list(PLATEAU_BAND_MS),
             "expanded_band_ms": [PLATEAU_BAND_MS[0] - 3, PLATEAU_BAND_MS[1] + 3],
             "s3_medians_ms": s3_medians,
@@ -1563,10 +1583,14 @@ def evaluate_r255b_unused(phases):
         },
         "e": {
             "condition_met": redirect_matters,
-            "outcome": "REDIRECT_MATTERS_IN_SESSION"
-            if redirect_matters
-            else (
-                "ENVIRONMENT_QUESTION_CLOSED" if environment_closed else "UNRESOLVED"
+            "outcome": (
+                "REDIRECT_MATTERS_IN_SESSION"
+                if redirect_matters
+                else (
+                    "ENVIRONMENT_QUESTION_CLOSED"
+                    if environment_closed
+                    else "UNRESOLVED"
+                )
             ),
             "redirect_delta_ms": redirect_delta,
             "redirect_relative_difference": redirect_relative,
@@ -1576,9 +1600,11 @@ def evaluate_r255b_unused(phases):
         },
         "f": {
             "condition_met": True if reference_absent else context_only,
-            "outcome": "REFERENCE_ABSENT"
-            if reference_absent
-            else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE"),
+            "outcome": (
+                "REFERENCE_ABSENT"
+                if reference_absent
+                else ("CONTEXT_ONLY" if context_only else "WITHIN_ANCHOR_TOLERANCE")
+            ),
             "reference_deviations_fraction": reference_deviations,
             "anchor_face_ms": r.REFERENCE_FACE_MS,
             "absolute_percentages": "WITHHELD" if reference_absent else "NOT_PUBLISHED",
@@ -1586,9 +1612,11 @@ def evaluate_r255b_unused(phases):
         },
         "g": {
             "condition_met": bool(invalid or null_arms or reference_invalid),
-            "outcome": "ARMS_EXCLUDED"
-            if invalid or null_arms or reference_invalid
-            else "NO_INVALID_ARMS",
+            "outcome": (
+                "ARMS_EXCLUDED"
+                if invalid or null_arms or reference_invalid
+                else "NO_INVALID_ARMS"
+            ),
             "invalid_arms": invalid + reference_invalid,
             "null_arms": null_arms,
         },
@@ -1615,9 +1643,9 @@ def evaluate_r255b_unused(phases):
         "residency_question_open": residency_open,
         "round_label": "DISJUNCTIVE_VARIATION_SOURCES",
         "grade_publishes": False,
-        "percentage_from_round": "WITHHELD_REFERENCE_ABSENT"
-        if reference_absent
-        else "NOT_PUBLISHED",
+        "percentage_from_round": (
+            "WITHHELD_REFERENCE_ABSENT" if reference_absent else "NOT_PUBLISHED"
+        ),
         "context_only": context_only,
     }
 

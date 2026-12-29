@@ -123,9 +123,9 @@ def main():
                     "missing_reference_count": missing_reference,
                     "iterations": iterations,
                     "first_gross_k_by_row_group": first_gross,
-                    "first_gross_k_overall": min(gross_iterations)
-                    if gross_iterations
-                    else None,
+                    "first_gross_k_overall": (
+                        min(gross_iterations) if gross_iterations else None
+                    ),
                 }
 
             acc_metrics = measure(records[name]["acc"], "acc")

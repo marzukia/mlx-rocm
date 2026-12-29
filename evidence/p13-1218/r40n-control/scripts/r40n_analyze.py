@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """Analyze R40n controls without percentages in the terminal."""
 
 import json
@@ -142,9 +144,7 @@ def main():
             == (
                 B2_MD5
                 if arm["max_tokens"] == 2
-                else A_MD5
-                if arm["window"] == "A"
-                else B_MD5
+                else A_MD5 if arm["window"] == "A" else B_MD5
             )
             and (arm["max_tokens"] != 2 or arm["tracked_driver_md5"] == B_MD5)
             for arm in arms.values()
@@ -224,18 +224,18 @@ def main():
                 "R40M_PR_A_minus_B_delta_ms": R40M_PR_DELTA,
                 "difference_ms": read_a_difference,
                 "within_3_ms": abs(read_a_difference) <= 3,
-                "classification": "SECOND_TOKEN_CHARGED"
-                if read_a_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "SECOND_TOKEN_CHARGED" if read_a_fired else "NOT_FIRED"
+                ),
             },
             "b": {
                 "fired": read_b_fired,
                 "PR_extra_step_mean_ms": pr_extra_mean,
                 "absolute_extra_step_ms": abs(pr_extra_mean),
                 "threshold_ms": 3,
-                "classification": "EXTRA_STEP_NOT_TERM"
-                if read_b_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "EXTRA_STEP_NOT_TERM" if read_b_fired else "NOT_FIRED"
+                ),
                 "residual_after_extra_step_ms": R40M_PR_DELTA - pr_extra_mean,
                 "residual_status": "UNPRICED",
             },
@@ -247,9 +247,9 @@ def main():
                 "window_B_above_line": R40K_WINDOW_B_MS > LINE_MS,
                 "publish_both_cells": True,
                 "gate_word": "NONE_OPERATOR_DECIDES",
-                "classification": "WINDOW_A_REACHES_80_LINE"
-                if read_c_fired
-                else "NOT_FIRED",
+                "classification": (
+                    "WINDOW_A_REACHES_80_LINE" if read_c_fired else "NOT_FIRED"
+                ),
             },
             "d": {
                 "fired": read_d_fired,

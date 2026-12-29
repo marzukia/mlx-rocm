@@ -96,9 +96,9 @@ def metrics(record, window):
         "fast_decode_wall_ms": direct_ms,
         "graded_decode_tok_s": 1000 * (window - 1) / decode_ms if decode_ms else None,
         "fast_decode_tok_s": 1000 * (window - 1) / direct_ms if direct_ms else None,
-        "prefill_tok_s": 1000 * prompt_tokens / prefill_ms
-        if prompt_tokens and prefill_ms
-        else None,
+        "prefill_tok_s": (
+            1000 * prompt_tokens / prefill_ms if prompt_tokens and prefill_ms else None
+        ),
         "stream_match": stream_match,
         "graded_stream_sha": record.get("stream_sha"),
         "fast_stream_sha": record.get("direct_stream_sha"),

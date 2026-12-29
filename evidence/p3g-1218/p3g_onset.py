@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P3g (cloudy 12-18, the onset-resolution + the device-wide-wait
 discriminator, 1 run, ~2-3 min): arms N = 2, 4, 8 (the onset
 resolution: P3f showed the cost arrives fast - 1 to 8 steps = +14.5 ms
@@ -60,7 +61,7 @@ text = open("harness/battery/identity_prompt.txt").read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 L = len(ids)
 CHUNK = L - 1  # the 977-token chunk (the total-1 rule, generate.py:434)
-print("P3G PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)  # noqa: UP031
+print("P3G PROMPT TOKS: %d CHUNK: %d" % (L, CHUNK), flush=True)
 
 quantize_cache_fn = functools.partial(
     maybe_quantize_kv_cache,
@@ -167,7 +168,7 @@ def med3(xs):
 def run_variant(variant, n):
     fs, rs, rems, waits, mems, pieces = [], [], [], [], [], []
     for i in range(3):
-        print("P3G-MEASURE-START %s N=%d i=%d" % (variant, n, i), flush=True)  # noqa: UP031
+        print("P3G-MEASURE-START %s N=%d i=%d" % (variant, n, i), flush=True)
         c, s, d1, sy, res = instrumented_region()
         fw = full_n(n)
         w = device_wait() if variant == "wait" else 0.0
@@ -180,7 +181,7 @@ def run_variant(variant, n):
         mems.append((act, pk, ch))
         pieces.append((c, s, d1, sy, res))
         print(
-            "P3G-MEASURE-END %s N=%d i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f wait_wall_s=%.5f"  # noqa: UP031
+            "P3G-MEASURE-END %s N=%d i=%d active_gb=%.3f peak_gb=%.3f cache_gb=%.3f wait_wall_s=%.5f"
             % (variant, n, i, act / 1e9, pk / 1e9, ch / 1e9, w),
             flush=True,
         )
@@ -210,16 +211,16 @@ def run_variant(variant, n):
             )
         },
     }
-    path = os.path.join(OUTDIR, "%s_N%d.json" % (variant, n))  # noqa: UP031
+    path = os.path.join(OUTDIR, "%s_N%d.json" % (variant, n))
     with open(path, "w") as f:
         json.dump(record, f, indent=1)
     print(
-        "P3G-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms wait_med3=%.5f s file=%s"  # noqa: UP031
+        "P3G-ARM %s N=%d full_wall_med3=%.4f s region_med3=%.4f ms remainder_med3=%.4f ms wait_med3=%.5f s file=%s"
         % (variant, n, med3(fs), med3(rs) * 1000, med3(rems) * 1000, med3(waits), path),
         flush=True,
     )
     print(
-        "P3G-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"  # noqa: UP031
+        "P3G-ARM-MEASURES %s N=%d full=%s region=%s rem=%s"
         % (
             variant,
             n,

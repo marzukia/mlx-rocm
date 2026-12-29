@@ -179,9 +179,9 @@ def main():
     token_match = tokens == expected["generated_token_ids"]
     logits_match = logits_sha == expected["logits_sha256"]
     output_gate = {
-        "status": "PASS"
-        if token_match and logits_match and not output_error
-        else "FAIL",
+        "status": (
+            "PASS" if token_match and logits_match and not output_error else "FAIL"
+        ),
         "token_stream_match": token_match,
         "logits_checksum_match": logits_match,
         "generated_token_ids": tokens,

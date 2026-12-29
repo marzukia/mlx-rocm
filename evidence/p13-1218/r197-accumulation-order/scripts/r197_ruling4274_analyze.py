@@ -182,9 +182,11 @@ def main():
         posture = "PAYLOAD_FLOOR_LIMITED"
     comparison = "CONFIG_VS_CONFIG" if kernel_changed else "ORDER_VS_ORDER"
     analysis = {
-        "status": "R197_ANALYSIS_COMPLETE"
-        if token_gate and no_cache and moved_gate and firing["status"] == "PASS"
-        else "R197_ANALYSIS_INCOMPLETE",
+        "status": (
+            "R197_ANALYSIS_COMPLETE"
+            if token_gate and no_cache and moved_gate and firing["status"] == "PASS"
+            else "R197_ANALYSIS_INCOMPLETE"
+        ),
         "order": "RULING 4274 leg 2; n_batch=n_ubatch=4 versus 8; reference server only",
         "scope": {
             "card_elapsed_s": summary["elapsed_s"],
@@ -211,9 +213,9 @@ def main():
             "prompt_id_sequence_sha256": base.PROMPT_SHA,
             "request_bodies_identical": request_bodies_identical,
             "no_cache": "PASS" if no_cache else "FAIL",
-            "payload_floor": "PAYLOAD_FLOOR_LIMITED"
-            if floor_limited
-            else "NOT_LIMITED",
+            "payload_floor": (
+                "PAYLOAD_FLOOR_LIMITED" if floor_limited else "NOT_LIMITED"
+            ),
             "analyzer_firing": firing,
             "moved_variable": "PASS" if moved_gate else "FAIL",
             "kernel_identity": "PASS",

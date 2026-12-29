@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
+# ruff: noqa: UP031
 """R309 merged-wheel reading-leg face: cold rep plus ten steady reps."""
 
 import ctypes
@@ -45,7 +48,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -180,7 +183,7 @@ def main():
     active_loaded = mx.get_active_memory()
     B(
         "RB-ENV",
-        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d prompt_sha256=%s reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=symbol-loader"  # noqa: UP031
+        "face=%s model=%s resolved_model=%s wheel_so_md5=%s generate_py=%s generate_py_md5=%s cache_py=%s cache_py_md5=%s release=0 gen_tokens=0 prompt_tokens=%d prompt_sha256=%s reps=%d cold_excluded=1 weight_file_bytes=%d active_loaded_bytes=%d counter_layout=symbol-loader"
         % (
             face,
             model_src,
@@ -221,7 +224,7 @@ def main():
             records.append(record)
             B(
                 "RB-REP-DIED",
-                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"  # noqa: UP031
+                "face=%s rep=%d wall_ms=%.3f evictions=%d error=%s"
                 % (face, rep, wall_ms, record["evictions"], record["error"]),
             )
             if CONTINUE_ON_ERROR:
@@ -250,7 +253,7 @@ def main():
         records.append(record)
         B(
             "RB-REP",
-            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d cache_memory_before_bytes=%d cache_memory_after_bytes=%d stream_sha=%s"  # noqa: UP031
+            "face=%s rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d cache_memory_before_bytes=%d cache_memory_after_bytes=%d stream_sha=%s"
             % (
                 face,
                 rep,
@@ -285,10 +288,12 @@ def main():
             "logits_sha256": hashlib.sha256(arr.tobytes()).hexdigest(),
             "last_logits_shape": list(last.shape),
         }
-        output_gate_valid = (
-            output_gate["logits_sha256"]
-            == "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4"
-            and output_gate["stream_sha"].startswith("adc48af7")
+        output_gate_valid = output_gate[
+            "logits_sha256"
+        ] == "db90f0326f0b0c001bde9c943805ac8646ecc875015cd7b23486d16c145c2fc4" and output_gate[
+            "stream_sha"
+        ].startswith(
+            "adc48af7"
         )
         os.environ.pop("MLX_ROCM_LAST_POS_LOGITS", None)
         B("RB-OUTPUT", str(output_gate))
@@ -363,7 +368,7 @@ def main():
     (out / (face + ".json")).write_text(json.dumps(payload, indent=2) + "\n")
     B(
         "RB-STEADY",
-        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"  # noqa: UP031
+        "face=%s n=%d median_ms=%s spread_ms=%s evictions=%s stream_stable=%s valid=%s"
         % (
             face,
             len(walls),
@@ -374,7 +379,7 @@ def main():
             valid,
         ),
     )
-    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))  # noqa: UP031
+    B("RB-FACE-DONE", "face=%s run_rc=%d valid=%s" % (face, 0 if valid else 2, valid))
     return 0 if valid else 2
 
 

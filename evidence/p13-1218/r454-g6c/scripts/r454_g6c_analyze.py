@@ -100,9 +100,11 @@ def main():
         "runs": rows,
         "comparisons": comparisons,
         "steady_paired_diagnostics": paired,
-        "pre_registered_verdict": "WITHIN_2_PERCENT_HYBRID_CLEAN_ON_BOTH_FAMILIES"
-        if comparisons["steady"]["within_2_percent"]
-        else "DISAGREEMENT_RE_READ_BEFORE_PREP",
+        "pre_registered_verdict": (
+            "WITHIN_2_PERCENT_HYBRID_CLEAN_ON_BOTH_FAMILIES"
+            if comparisons["steady"]["within_2_percent"]
+            else "DISAGREEMENT_RE_READ_BEFORE_PREP"
+        ),
         "recipe_control": {
             "forced_recipe": "rocblas_f32_solution_index_0",
             "all_runs_match": len({row["batched_recipe"] for row in rows}) == 1,

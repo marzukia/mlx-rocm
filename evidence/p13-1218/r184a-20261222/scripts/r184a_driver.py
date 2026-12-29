@@ -288,9 +288,11 @@ def reference_profiled():
                 "reference_server_md5": md5(SERVER),
                 "reference_cli_md5": md5(CLI),
                 "client_rc": rc,
-                "status": "COMPLETE"
-                if len(json.loads(out.read_text()).get("records", [])) == 10
-                else "ERROR",
+                "status": (
+                    "COMPLETE"
+                    if len(json.loads(out.read_text()).get("records", [])) == 10
+                    else "ERROR"
+                ),
             },
         )
     else:
@@ -372,14 +374,17 @@ def ours(label, profiled, reference_name):
         f"elapsed_s={done - start:.3f}\nrc={rc}\nrun_form={form}\nprofiered={str(profiled).lower()}\n"
     )
     if out.exists():
-        return augment(
-            out,
-            form,
-            "our_mlx_wheel",
-            WHEEL,
-            WHEEL,
-            {"profiled": profiled, "driver_rc": rc},
-        ), rc
+        return (
+            augment(
+                out,
+                form,
+                "our_mlx_wheel",
+                WHEEL,
+                WHEEL,
+                {"profiled": profiled, "driver_rc": rc},
+            ),
+            rc,
+        )
     data = {"status": "ERROR", "driver_rc": rc, "error": "missing our-wheel result"}
     data.update(STAMPS)
     data.update(

@@ -141,12 +141,14 @@ def pristine_pair_summary(stage1, stage2):
             "method": "trace-on minus pristine; sessions are labelled and not averaged",
         }
     result["void_control_rerun"] = {
-        "status": "RERUN_COMPLETED"
-        if result["pr"]["valid"]
-        and result["r159"]["valid"]
-        and len(result["pr"]["arms"]) == 2
-        and len(result["r159"]["arms"]) == 2
-        else "RERUN_INCOMPLETE",
+        "status": (
+            "RERUN_COMPLETED"
+            if result["pr"]["valid"]
+            and result["r159"]["valid"]
+            and len(result["pr"]["arms"]) == 2
+            and len(result["r159"]["arms"]) == 2
+            else "RERUN_INCOMPLETE"
+        ),
         "required_by": "R40e BOARD_WHEEL_MISMATCH",
     }
     return result

@@ -283,9 +283,9 @@ def main():
     summary = {
         "status": "R35_PARSE_ABORT" if parse_abort else "INSTRUMENT_INFLATED_STATE",
         "parse_abort": parse_abort,
-        "parse_defect": "TRUNCATED_OR_INTERLEAVED_FAPHASE_LINES"
-        if parse_abort
-        else "NONE",
+        "parse_defect": (
+            "TRUNCATED_OR_INTERLEAVED_FAPHASE_LINES" if parse_abort else "NONE"
+        ),
         "gate_status": gate_status,
         "phase_mix_status": "RANKING_ONLY_NOT_PRICE",
         "n": len(result_records),
@@ -307,9 +307,11 @@ def main():
             "absolute_column": 136,
             "all_rows_zero": canary_pass,
             "parseable_rows_all_zero": not nonzero,
-            "verification": "PARSE_ABORT"
-            if parse_abort
-            else ("COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED"),
+            "verification": (
+                "PARSE_ABORT"
+                if parse_abort
+                else ("COMPLETE" if canary_pass else "INCOMPLETE_OR_FAILED")
+            ),
             "faphase_rows_checked": len(records),
             "parse_failures": len(records) - len(parseable),
             "parseable_rows": len(parseable),

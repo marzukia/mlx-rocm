@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 import json
 import struct
 import sys
@@ -258,9 +260,7 @@ for row in rows:
     tied = (
         "yes"
         if row["tied_embeddings"] is True
-        else "no"
-        if row["tied_embeddings"] is False
-        else "unknown"
+        else "no" if row["tied_embeddings"] is False else "unknown"
     )
     lines.append(
         f"face={row['face']} layers={row['layers']} hidden={row['hidden']} "

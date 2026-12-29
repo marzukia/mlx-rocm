@@ -235,9 +235,9 @@ def main():
             "primary": {
                 "median_paired_difference_ms_per_token": effect,
                 "difference_values_ms_per_token": differences,
-                "sample_sd_ms_per_token": statistics.stdev(differences)
-                if len(differences) > 1
-                else 0.0,
+                "sample_sd_ms_per_token": (
+                    statistics.stdev(differences) if len(differences) > 1 else 0.0
+                ),
                 "three_se_bar_ms_per_token": bar,
                 "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
                 "median_sub_at_512_minus_db_slope_ms_per_token": effect,

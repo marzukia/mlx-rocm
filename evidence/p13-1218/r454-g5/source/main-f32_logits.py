@@ -1,3 +1,5 @@
+# fmt: off
+# isort: skip_file
 """f32 final-projection wrapper (parity fix, op order 12-08; 12-09 rewrite).
 
 The engine stores the lm_head GEMM output in the model dtype (bf16/fp16 for
@@ -43,7 +45,9 @@ import mlx.core as mx
 
 from mlx import nn
 
-_state = {}  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
+_state = (
+    {}
+)  # id(lm) -> {"ref": weakref to lm, "inner", "lm_holder", "softcap", "cache"}
 
 
 def _sweep_state():

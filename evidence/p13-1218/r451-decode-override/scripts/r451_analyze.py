@@ -91,24 +91,25 @@ for face in ("phi4-mini", "mistral-7b"):
     faces[face] = {
         "pairs": pairs,
         "off_between_process_sem_ms_per_step": off_sem,
-        "three_off_sem_threshold_ms_per_step": 3 * off_sem
-        if off_sem is not None
-        else None,
+        "three_off_sem_threshold_ms_per_step": (
+            3 * off_sem if off_sem is not None else None
+        ),
         "mean_paired_delta_on_minus_off_ms_per_step": mean_delta,
-        "absolute_mean_delta_exceeds_three_off_sem": abs(mean_delta) > 3 * off_sem
-        if off_sem is not None
-        else None,
+        "absolute_mean_delta_exceeds_three_off_sem": (
+            abs(mean_delta) > 3 * off_sem if off_sem is not None else None
+        ),
         "sign_agreement": all(d > 0 for d in deltas) or all(d < 0 for d in deltas),
-        "off_first_mean_delta_ms_per_step": statistics.mean(off_first)
-        if off_first
-        else None,
-        "on_first_mean_delta_ms_per_step": statistics.mean(on_first)
-        if on_first
-        else None,
-        "order_term_diagnostic_ms_per_step": statistics.mean(off_first)
-        - statistics.mean(on_first)
-        if off_first and on_first
-        else None,
+        "off_first_mean_delta_ms_per_step": (
+            statistics.mean(off_first) if off_first else None
+        ),
+        "on_first_mean_delta_ms_per_step": (
+            statistics.mean(on_first) if on_first else None
+        ),
+        "order_term_diagnostic_ms_per_step": (
+            statistics.mean(off_first) - statistics.mean(on_first)
+            if off_first and on_first
+            else None
+        ),
         "all_processes_valid": all(
             r["valid"] and r["complete"] for r in records.values() if r["face"] == face
         ),
@@ -146,9 +147,11 @@ for attempt in (1, 2):
         }
     )
 analysis = {
-    "status": "COMPLETE"
-    if all(f["all_processes_valid"] for f in faces.values())
-    else "PARTIAL",
+    "status": (
+        "COMPLETE"
+        if all(f["all_processes_valid"] for f in faces.values())
+        else "PARTIAL"
+    ),
     "wheel_md5": "7561f76800808802b65e8e639e4d7b42",
     "result_files": len(records),
     "expected_result_files": 12,

@@ -390,9 +390,9 @@ def main():
                 "margin_range_ms": list(MARGIN_RANGE),
                 "margin_coverage_lower": MARGIN_RANGE[0] / median(milliseconds),
                 "margin_coverage_upper": MARGIN_RANGE[1] / median(milliseconds),
-                "operation_rate_operations_s": operation_rate
-                if operation_rate
-                else None,
+                "operation_rate_operations_s": (
+                    operation_rate if operation_rate else None
+                ),
             }
         )
     family_summary.sort(key=lambda item: -item["gpu_ms_per_steady_pass_median"])

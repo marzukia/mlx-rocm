@@ -104,17 +104,19 @@ def main():
     with (ROOT / "RUN-TIMES.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(
             handle,
-            fieldnames=list(records[0])
-            if records
-            else [
-                "attempt",
-                "label",
-                "start_iso",
-                "done_iso",
-                "elapsed_s",
-                "rc",
-                "timed_run_completed",
-            ],
+            fieldnames=(
+                list(records[0])
+                if records
+                else [
+                    "attempt",
+                    "label",
+                    "start_iso",
+                    "done_iso",
+                    "elapsed_s",
+                    "rc",
+                    "timed_run_completed",
+                ]
+            ),
         )
         writer.writeheader()
         writer.writerows(records)

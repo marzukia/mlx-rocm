@@ -261,9 +261,11 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": read_a,
-            "outcome": "MITIGATION_MOVED_WALL_E3_GRADED"
-            if read_a
-            else "MITIGATION_DID_NOT_MOVE_WALL",
+            "outcome": (
+                "MITIGATION_MOVED_WALL_E3_GRADED"
+                if read_a
+                else "MITIGATION_DID_NOT_MOVE_WALL"
+            ),
         },
         "b": {
             "condition_met": read_b,
@@ -271,9 +273,13 @@ def evaluate(phases):
         },
         "c": {
             "condition_met": read_c,
-            "outcome": "NO_GRADE_UNTIL_IN_BAND_CONTROL"
-            if read_c
-            else ("SCATTER_WITHIN_PUBLISHED_RANGE" if e1b_present else "E1B_NOT_RUN"),
+            "outcome": (
+                "NO_GRADE_UNTIL_IN_BAND_CONTROL"
+                if read_c
+                else (
+                    "SCATTER_WITHIN_PUBLISHED_RANGE" if e1b_present else "E1B_NOT_RUN"
+                )
+            ),
         },
         "d": {"condition_met": True, "outcome": "E3_MINUS_E1_DERIVED"},
     }

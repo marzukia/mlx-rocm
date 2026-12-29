@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """W4 repro A: the gemma id128 pos-7 stream break - minimal repro at the
 battery conditions (the 128-token closed-chat vector, 512 gen tokens, the
 harness gate1 path, the battery's load_engine). Two fresh identity runs
@@ -34,7 +35,7 @@ for run in range(2):
     stream = R.identity_run(model, tok, id128_prompt, 512)
     d = first_div(pint, stream)
     print(
-        "REPRO-A run%d: stream_n=%d pin_n=%d first_div=%d pin7=%s got7=%s"  # noqa: UP031
+        "REPRO-A run%d: stream_n=%d pin_n=%d first_div=%d pin7=%s got7=%s"
         % (
             run,
             len(stream),
@@ -57,12 +58,12 @@ for run in range(2):
     except Exception as e:  # noqa: BLE001
         print(f"REPRO-A decode-err: {e}", flush=True)
     san, notes = R.token_stream_sanity(stream, 512)
-    print("REPRO-A run%d sanity: %s notes=%s" % (run, san, notes), flush=True)  # noqa: UP031
+    print("REPRO-A run%d sanity: %s notes=%s" % (run, san, notes), flush=True)
 
 stream_f = R.identity_run(model, tok, full_ids, 512)
 d_f = first_div(pinf["tokens"], stream_f)
 print(
-    "REPRO-A idfull control: stream_n=%d pin_n=%d first_div=%d bitmatch=%s"  # noqa: UP031
+    "REPRO-A idfull control: stream_n=%d pin_n=%d first_div=%d bitmatch=%s"
     % (len(stream_f), len(pinf["tokens"]), d_f, pinf["tokens"] == stream_f),
     flush=True,
 )

@@ -1,3 +1,4 @@
+# ruff: noqa: PLW1508
 # Copyright © 2023 Apple Inc.
 
 import datetime
@@ -33,8 +34,8 @@ def get_version():
             if "#define MLX_VERSION_PATCH" in l:
                 patch = l.split()[-1]
     version = f"{major}.{minor}.{patch}"
-    pypi_release = int(os.environ.get("PYPI_RELEASE", 0))  # noqa: PLW1508
-    dev_release = int(os.environ.get("DEV_RELEASE", 0))  # noqa: PLW1508
+    pypi_release = int(os.environ.get("PYPI_RELEASE", 0))
+    dev_release = int(os.environ.get("DEV_RELEASE", 0))
     if not pypi_release or dev_release:
         today = datetime.date.today()
         version = f"{version}.dev{today.year}{today.month:02d}{today.day:02d}"
@@ -67,8 +68,8 @@ def get_version():
 #  - Wheel has only platform tags
 #  - Wheel should be built only for different platforms
 #  - Package name is back-end specific, e.g mlx-metal, mlx-cuda
-build_frontend = int(os.environ.get("MLX_BUILD_FRONTEND_PACKAGE", 0))  # noqa: PLW1508
-build_backend = int(os.environ.get("MLX_BUILD_BACKEND_PACKAGE", 0))  # noqa: PLW1508
+build_frontend = int(os.environ.get("MLX_BUILD_FRONTEND_PACKAGE", 0))
+build_backend = int(os.environ.get("MLX_BUILD_BACKEND_PACKAGE", 0))
 build_macos = platform.system() == "Darwin"
 build_cuda = "MLX_BUILD_CUDA=ON" in os.environ.get("CMAKE_ARGS", "")
 
@@ -94,7 +95,7 @@ class CMakeBuild(build_ext):
     def build_extension(self, ext: CMakeExtension) -> None:
         extdir = self._get_ext_dir(ext)
 
-        debug = int(os.environ.get("DEBUG", 0)) if self.debug is None else self.debug  # noqa: PLW1508
+        debug = int(os.environ.get("DEBUG", 0)) if self.debug is None else self.debug
         cfg = "Debug" if debug else "Release"
 
         build_temp = Path(self.build_temp) / ext.name

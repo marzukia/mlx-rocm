@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Round 30b offline prompt-arm table and conditional grid fit."""
 
 import hashlib
@@ -99,7 +100,7 @@ def write_outputs(out, result, prov, session):
     ]
     for arm in result.get("arms", []):
         lines.append(
-            "ARM %s N=%d form=%s prompt_sha256=%s n=%d median_ms=%s spread_ms=%s evictions=%s active_before_relative_range=%s state_diverged=%s."  # noqa: UP031
+            "ARM %s N=%d form=%s prompt_sha256=%s n=%d median_ms=%s spread_ms=%s evictions=%s active_before_relative_range=%s state_diverged=%s."
             % (
                 arm["name"],
                 arm["N"],
@@ -246,7 +247,10 @@ def main():
                 rec["wall_ms"] for rec in rows if rec.get("round") == round_index
             ]
             if len(round_walls) != 2:
-                result["error"] = "arm %s round %d is incomplete" % (name, round_index)  # noqa: UP031
+                result["error"] = "arm %s round %d is incomplete" % (
+                    name,
+                    round_index,
+                )
                 write_outputs(out, result, prov, session)
                 return
             round_means.append(statistics.mean(round_walls))

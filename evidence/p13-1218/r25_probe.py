@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 25: one real Phi3 depth arm per process, five timed reps."""
 
 import ctypes
@@ -33,7 +34,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -84,7 +85,7 @@ def main():
         raise SystemExit("usage: r25_probe.py L MODEL_SRC OUT_DIR")
     requested_l = int(sys.argv[1])
     if requested_l not in {32, 16, 8, 1}:
-        raise SystemExit("unsupported L %d" % requested_l)  # noqa: UP031
+        raise SystemExit("unsupported L %d" % requested_l)
     model_src, out_dir = sys.argv[2:]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -97,7 +98,7 @@ def main():
     free_before = vram_stats()
     B(
         "R25-FREE",
-        "phase=before_load total=%d used=%d free=%d"  # noqa: UP031
+        "phase=before_load total=%d used=%d free=%d"
         % (
             free_before["total_bytes"],
             free_before["used_bytes"],
@@ -106,7 +107,7 @@ def main():
     )
     model, tok, _md = R.load_engine(model_src)
     if len(model.model.layers) < requested_l:
-        raise RuntimeError("loaded model has fewer than %d layers" % requested_l)  # noqa: UP031
+        raise RuntimeError("loaded model has fewer than %d layers" % requested_l)
     model.model.layers = model.model.layers[:requested_l]
     model.model.num_hidden_layers = requested_l
     object.__setattr__(model.args, "num_hidden_layers", requested_l)
@@ -115,17 +116,17 @@ def main():
     params = parameter_count(model)
     if readback_layers != requested_l or loaded_config_layers != requested_l:
         raise RuntimeError(
-            "loaded layer readback mismatch: requested=%d list=%d config=%d"  # noqa: UP031
+            "loaded layer readback mismatch: requested=%d list=%d config=%d"
             % (requested_l, readback_layers, loaded_config_layers)
         )
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))
     prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     B(
         "R25-ENV",
-        "L=%d readback_layers=%d loaded_config_layers=%d parameter_count=%d prompt_tokens=978 reps=%d model=%s"  # noqa: UP031
+        "L=%d readback_layers=%d loaded_config_layers=%d parameter_count=%d prompt_tokens=978 reps=%d model=%s"
         % (
             requested_l,
             readback_layers,
@@ -161,7 +162,7 @@ def main():
         records.append(record)
         B(
             "R25-REP",
-            "L=%d rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
+            "L=%d rep=%d cold=%s wall_ms=%.3f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d effective_cap=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
             % (
                 requested_l,
                 rep,
@@ -195,7 +196,7 @@ def main():
     free_after = vram_stats()
     B(
         "R25-FREE",
-        "phase=after_reps total=%d used=%d free=%d"  # noqa: UP031
+        "phase=after_reps total=%d used=%d free=%d"
         % (
             free_after["total_bytes"],
             free_after["used_bytes"],
@@ -240,11 +241,11 @@ def main():
             "effective_cap": records[-1]["effective_cap"],
         },
     }
-    (out / ("L%d.json" % requested_l)).write_text(json.dumps(payload, indent=2) + "\n")  # noqa: UP031
+    (out / ("L%d.json" % requested_l)).write_text(json.dumps(payload, indent=2) + "\n")
     run_rc = 0 if structure_valid else 2
     B(
         "R25-DONE",
-        "L=%d run_rc=%d structure_valid=%s median_ms=%.3f spread_ms=%.3f"  # noqa: UP031
+        "L=%d run_rc=%d structure_valid=%s median_ms=%.3f spread_ms=%.3f"
         % (
             requested_l,
             run_rc,

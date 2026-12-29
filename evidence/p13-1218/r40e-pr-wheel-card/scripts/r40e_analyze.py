@@ -505,9 +505,9 @@ def main():
     driver_log = (ROOT / "logs" / "driver.log").read_text(errors="replace")
     logging = {
         "driver_log_complete": "R40E-SESSION-DONE" in driver_log,
-        "driver_log_last_line": driver_log.splitlines()[-1]
-        if driver_log.splitlines()
-        else None,
+        "driver_log_last_line": (
+            driver_log.splitlines()[-1] if driver_log.splitlines() else None
+        ),
         "session_env_done_iso": session.get("done_iso"),
         "note": "The driver log stopped updating after the interrupted SSH call. Per-stage logs, JSON, RC files, and session.env are preserved separately.",
         "done_line_present": "R40E-SESSION-DONE" in driver_log,

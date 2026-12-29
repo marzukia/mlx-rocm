@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P13.3 (cloudy P13.2 status ruling, filling the GPU while the build
 loops): the P13.1 shape-probe protocol at the PREFILL shapes
 (M=975 rows, the battery prompt class) for the small-op classes -
@@ -53,23 +54,35 @@ kv_x = mx.ones(
 )  # the 256-block write unit (the cache layout [B, H, L, D])
 
 CLASSES = (
-    ("norm_prefill_%dx%d" % (L, H), lambda y: norm(y), mx.ones((1, L, H))),  # noqa: UP031
     (
-        "rope_q_prefill_%dx%dx%d" % (L, 24, D),  # noqa: UP031
+        "norm_prefill_%dx%d" % (L, H),
+        lambda y: norm(y),
+        mx.ones((1, L, H)),
+    ),
+    (
+        "rope_q_prefill_%dx%dx%d" % (L, 24, D),
         lambda y: mx.fast.rope(
             y, D, traditional=False, base=10000.0, scale=1.0, offset=0
         ),
         mx.ones((1, L, 24, D)),
     ),
     (
-        "rope_k_prefill_%dx%dx%d" % (L, NKV, D),  # noqa: UP031
+        "rope_k_prefill_%dx%dx%d" % (L, NKV, D),
         lambda y: mx.fast.rope(
             y, D, traditional=False, base=10000.0, scale=1.0, offset=0
         ),
         mx.ones((1, L, NKV, D)),
     ),
-    ("add_prefill_%dx%d" % (L, H), lambda y: y + 1.0, mx.ones((1, L, H))),  # noqa: UP031
-    ("silu_mul_prefill_%dx%d" % (L, I), lambda y: silu(y) * y, mx.ones((1, L, I))),  # noqa: UP031
+    (
+        "add_prefill_%dx%d" % (L, H),
+        lambda y: y + 1.0,
+        mx.ones((1, L, H)),
+    ),
+    (
+        "silu_mul_prefill_%dx%d" % (L, I),
+        lambda y: silu(y) * y,
+        mx.ones((1, L, I)),
+    ),
 )
 
 # the warm (the kernel cache for each class)
@@ -100,9 +113,9 @@ for name, fn, init in CLASSES:
     print(
         "P133-{}: the med3 walls {}; the slope fit = {:.2f} us/call (the residuals: {})".format(
             name,
-            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),  # noqa: UP031
+            ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
             slope,
-            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),  # noqa: UP031
+            " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
         ),
         flush=True,
     )
@@ -132,14 +145,14 @@ sxy = sum(x * y for x, y in zip(xs, ys))
 slope = (n * sxy - sx * sy) / (n * sxx - sx * sx) * 1000.0
 perop = {N: walls[N] / N * 1000.0 for N in NS}
 print(
-    "P133-kv_write_prefill_%dx%dx%d (the 256-block class): the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"  # noqa: UP031
+    "P133-kv_write_prefill_%dx%dx%d (the 256-block class): the med3 walls %s; the slope fit = %.2f us/write (the residuals: %s)"
     % (
         256,
         NKV,
         D,
-        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),  # noqa: UP031
+        ", ".join("N=%d %.4f ms" % (N, walls[N]) for N in NS),
         slope,
-        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),  # noqa: UP031
+        " / ".join("N=%d %.2f us" % (N, perop[N]) for N in NS),
     ),
     flush=True,
 )

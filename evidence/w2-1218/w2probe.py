@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """W2 (cloudy order 12-18): the bit-exact chaining measurement, one number,
 no build. The section-9 library-chained composition (the library's own
 1024-block calls per projection, the f32 partials, the one bf16 cast) vs
@@ -78,7 +79,7 @@ for t0 in range(0, K, 1024):
 oB = acc1.astype(mx.bfloat16)
 mx.eval(oA, oB)
 d1 = int(np.sum(bits(oA) != bits(oB)))
-print("W2-SELFCHECK-M1 (the section-9 control) diff=%d/%d" % (d1, N), flush=True)  # noqa: UP031
+print("W2-SELFCHECK-M1 (the section-9 control) diff=%d/%d" % (d1, N), flush=True)
 
 # self-check 2: the production pair (M=978, the prefill class): the bf16
 # full-K output vs the f32 partials cast to bf16
@@ -87,7 +88,7 @@ acc2 = chaining_f32()
 oB2 = acc2.astype(mx.bfloat16)
 mx.eval(oA2, oB2)
 d2 = int(np.sum(bits(oA2) != bits(oB2)))
-print("W2-SELFCHECK-M978 (the production pair) diff=%d/%d" % (d2, N * M), flush=True)  # noqa: UP031
+print("W2-SELFCHECK-M978 (the production pair) diff=%d/%d" % (d2, N * M), flush=True)
 
 for _ in range(3):
     materialize_arm()

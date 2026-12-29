@@ -104,13 +104,13 @@ for face in ("phi4-mini", "mistral-7b"):
         ),
         "determinism_gate": "PASS" if len(stream_sets) == 1 else "FAIL_STREAM_MOVE",
         "off_between_process_sem_ms_per_step": off_sem,
-        "three_off_sem_threshold_ms_per_step": 3 * off_sem
-        if off_sem is not None
-        else None,
+        "three_off_sem_threshold_ms_per_step": (
+            3 * off_sem if off_sem is not None else None
+        ),
         "mean_paired_delta_on_minus_off_ms_per_step": mean_delta,
-        "treated_level_contrast_resolved": abs(mean_delta) > 3 * off_sem
-        if off_sem is not None
-        else None,
+        "treated_level_contrast_resolved": (
+            abs(mean_delta) > 3 * off_sem if off_sem is not None else None
+        ),
         "round_sign_agreement": all(d > 0 for d in deltas)
         or all(d < 0 for d in deltas),
         "pair_delta_spread_ms_per_step": pair_spread,
@@ -132,13 +132,15 @@ done = re.search(
     r"R452_DONE iso=(\S+) elapsed_s=(\d+) rc=(\d+) result_files=(\d+)", text
 )
 analysis = {
-    "status": "COMPLETE"
-    if len(records) == 12
-    and all(
-        f.get("all_processes_valid") and f.get("determinism_gate") == "PASS"
-        for f in faces.values()
-    )
-    else "PARTIAL_OR_GATE_FAILURE",
+    "status": (
+        "COMPLETE"
+        if len(records) == 12
+        and all(
+            f.get("all_processes_valid") and f.get("determinism_gate") == "PASS"
+            for f in faces.values()
+        )
+        else "PARTIAL_OR_GATE_FAILURE"
+    ),
     "result_files": len(records),
     "expected_result_files": 12,
     "elapsed_s": int(done.group(2)) if done else None,

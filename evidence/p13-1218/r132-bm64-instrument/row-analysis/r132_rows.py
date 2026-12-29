@@ -47,13 +47,17 @@ try:
             "differing_rows_any": int(differing.sum()),
             "total_sequence_rows": int(differing.size),
             "rows_0_31_bit_equal": bool(np.all(row_delta[:, :, :32] == 0)),
-            "rows_0_63_bit_equal": bool(np.all(row_delta[:, :, :64] == 0))
-            if candidate.shape[2] >= 64
-            else None,
+            "rows_0_63_bit_equal": (
+                bool(np.all(row_delta[:, :, :64] == 0))
+                if candidate.shape[2] >= 64
+                else None
+            ),
             "max_abs": float(delta.max()),
-            "boundary_class": "NO_DIFFERENCE"
-            if first is None
-            else ("BOUNDARY_32" if first < 64 else "BOUNDARY_64"),
+            "boundary_class": (
+                "NO_DIFFERENCE"
+                if first is None
+                else ("BOUNDARY_32" if first < 64 else "BOUNDARY_64")
+            ),
         }
         (OUT / f"{name}.json").write_text(
             json.dumps(item, indent=2, sort_keys=True) + "\n"

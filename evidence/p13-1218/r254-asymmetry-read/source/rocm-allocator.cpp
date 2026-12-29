@@ -5,8 +5,8 @@
 // CUDA's move_to_unified_memory. No custom grow/shrink HBM pool, no multi-tier
 // slab freelist — only BufferCache + hipMallocAsync + 8-byte SmallSizePool.
 
-#include "mlx/backend/rocm/allocator.h"
 #include "mlx/api.h"
+#include "mlx/backend/rocm/allocator.h"
 #include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/device.h"

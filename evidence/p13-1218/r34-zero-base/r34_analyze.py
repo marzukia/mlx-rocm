@@ -113,9 +113,9 @@ def main():
             "all_640_rows_zero": all(row[8] == 0 for row in rows),
             "measured_rows_zero": all(row[8] == 0 for row in measured),
         },
-        "wheel_pin_status": "ADMISSION_PASS"
-        if admission.get("pass")
-        else "NON_GRADED_ROUTE",
+        "wheel_pin_status": (
+            "ADMISSION_PASS" if admission.get("pass") else "NON_GRADED_ROUTE"
+        ),
         "admission": admission,
         "median_column_shares_percent": dict(zip(NAMES, median_columns)),
         "per_rep_median_column_shares_percent": per_rep,

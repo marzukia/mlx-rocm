@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Print the R268 host and device provenance from the card box."""
 
 import hashlib
@@ -48,7 +49,7 @@ def holder_snapshot(phase, prefix):
             owner = "unknown"
         try:
             cmdline = (
-                Path("/proc/%d/cmdline" % pid)  # noqa: UP031
+                Path("/proc/%d/cmdline" % pid)
                 .read_bytes()
                 .replace(b"\0", b" ")
                 .decode(errors="replace")[:500]
@@ -91,7 +92,7 @@ def main():
         check=False,
     )
     if proc.returncode != 0:
-        print("R268-PROBE-ABORT rocm_smi_rc=%d" % proc.returncode, file=sys.stderr)  # noqa: UP031
+        print("R268-PROBE-ABORT rocm_smi_rc=%d" % proc.returncode, file=sys.stderr)
         return 1
     fields = {}
     for line in proc.stdout.splitlines():

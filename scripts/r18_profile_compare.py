@@ -65,14 +65,16 @@ def class_totals(payload):
     means = {}
     for category in ("attention", "matrix", "other"):
         means[category] = {
-            "launches": statistics.mean(row[category]["launches"] for row in totals)
-            if count
-            else None,
-            "duration_ms": statistics.mean(
-                row[category]["duration_ms"] for row in totals
-            )
-            if count
-            else None,
+            "launches": (
+                statistics.mean(row[category]["launches"] for row in totals)
+                if count
+                else None
+            ),
+            "duration_ms": (
+                statistics.mean(row[category]["duration_ms"] for row in totals)
+                if count
+                else None
+            ),
         }
     return count, means
 

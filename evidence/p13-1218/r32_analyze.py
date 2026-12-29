@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Validate and summarize the Round 32 phi4-mini production-regime run."""
 
 import json
@@ -46,17 +47,17 @@ def main():
     records_by_n = {n: [] for n in EXPECTED_ARMS}
     for round_index, entry in enumerate(rounds, 1):
         if entry.get("order") != EXPECTED_ORDERS[round_index - 1]:
-            problems.append("round %d order is not rotated as registered" % round_index)  # noqa: UP031
+            problems.append("round %d order is not rotated as registered" % round_index)
         records = entry.get("arms", [])
         if len(records) != 6:
-            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
+            problems.append("round %d has %d records" % (round_index, len(records)))
         for rec in records:
             n = rec.get("N")
             if n not in records_by_n:
                 problems.append(f"unexpected arm {n}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (n, round_index))  # noqa: UP031
+                problems.append("arm %s round %d has an error" % (n, round_index))
             if rec.get("prompt_sha256") != expected_sha.get(n):
                 problems.append(f"prompt SHA mismatch at arm {n}")
             if "wall_ms" not in rec:
@@ -134,7 +135,7 @@ def main():
     ]
     for arm in arms:
         lines.append(
-            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."  # noqa: UP031
+            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."
             % (
                 arm["N"],
                 arm["n"],

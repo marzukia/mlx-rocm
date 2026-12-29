@@ -239,9 +239,9 @@ def main():
         attempt1 = {
             "session": attempt1_env,
             "build": attempt1_build,
-            "exception": traceback_path.read_text()
-            if traceback_path.is_file()
-            else None,
+            "exception": (
+                traceback_path.read_text() if traceback_path.is_file() else None
+            ),
         }
     result = {
         "status": "R166_ANALYSIS_COMPLETE",

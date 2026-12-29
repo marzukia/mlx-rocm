@@ -245,9 +245,9 @@ def main():
     print("R40Z-C-CARD " + json.dumps(provenance, sort_keys=True), flush=True)
     points = [chunked(8)]
     result = {
-        "status": "PASS"
-        if all(point["status"] == "PASS" for point in points)
-        else "FAIL",
+        "status": (
+            "PASS" if all(point["status"] == "PASS" for point in points) else "FAIL"
+        ),
         "wheel_md5": "2b522f6e106cea5048dfedd5ddbd97c8",
         "wheel_loaded": True,
         "vehicle": "HIP_device_to_device_memcpy_async",

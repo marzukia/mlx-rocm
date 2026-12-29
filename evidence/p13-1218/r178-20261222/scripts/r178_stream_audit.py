@@ -139,12 +139,14 @@ def main():
                 "selection": row["selection"],
                 "source": "mlx/backend/rocm/quantized/qmm.hip:3987-4022;4193-4210",
                 "shape_predicate": f"M={row['M']},N={row['N']},K={row['K']},bits={row['bits']}; nearest-M T=128; WMMA requires transpose affine, batch=1, N%16=0, K%64=0, group_size=64, bits 4/6/8, native WMMA",
-                "prefill_reachable": "WMMA"
-                if row["selection"] == "WMMA"
-                else "DEQUANT",
-                "observed": "COUNTERFACTUAL_MAP_MISS"
-                if row["M"] == 512
-                else "TRACKED_PREFILL_SHAPE",
+                "prefill_reachable": (
+                    "WMMA" if row["selection"] == "WMMA" else "DEQUANT"
+                ),
+                "observed": (
+                    "COUNTERFACTUAL_MAP_MISS"
+                    if row["M"] == 512
+                    else "TRACKED_PREFILL_SHAPE"
+                ),
                 **common,
             }
         )

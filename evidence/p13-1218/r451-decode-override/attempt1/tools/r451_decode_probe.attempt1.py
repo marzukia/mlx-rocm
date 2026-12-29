@@ -447,11 +447,11 @@ def main():
                     "prefill_wall_ms": prefill_wall_ms,
                     "full_wall_ms": full_wall_ms,
                     "decode_wall_ms": full_wall_ms - prefill_wall_ms,
-                    "decode_tok_s": 1000
-                    * (GEN_TOKENS - 1)
-                    / (full_wall_ms - prefill_wall_ms)
-                    if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms
-                    else None,
+                    "decode_tok_s": (
+                        1000 * (GEN_TOKENS - 1) / (full_wall_ms - prefill_wall_ms)
+                        if GEN_TOKENS > 1 and full_wall_ms > prefill_wall_ms
+                        else None
+                    ),
                     "hits": after["hits"] - before["hits"],
                     "inserts": after["inserts"] - before["inserts"],
                     "evictions": after["evictions"] - before["evictions"],
@@ -647,9 +647,9 @@ def main():
             "decode_walls_ms": decode_walls,
             "median_full_ms": median_full_ms,
             "median_decode_ms": median_decode_ms,
-            "decode_tok_s": (GEN_TOKENS - 1) / median_decode_ms * 1000
-            if median_decode_ms
-            else None,
+            "decode_tok_s": (
+                (GEN_TOKENS - 1) / median_decode_ms * 1000 if median_decode_ms else None
+            ),
         },
         "stream_stable": stream_stable,
         "stream_bank_match": stream_bank_match,

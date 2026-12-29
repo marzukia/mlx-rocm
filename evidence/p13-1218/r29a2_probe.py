@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 29a2: one warm process with three rotated scaling rounds."""
 
 import ctypes
@@ -39,7 +40,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -135,7 +136,7 @@ def run_rep(model, tok, full_ids, t, round_index, rep_index, discarded=False):
         signal.setitimer(signal.ITIMER_REAL, 0)
     B(
         "R29A2-REP",
-        "T=%d round=%d rep=%d discarded=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
+        "T=%d round=%d rep=%d discarded=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
         % (
             t,
             round_index,
@@ -182,7 +183,7 @@ def main():
     weights = weight_file_bytes(model_dir)
     B(
         "R29A2-ENV",
-        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 full_prompt_sha256=%s pin_env=%s warmup=3 discarded rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"  # noqa: UP031
+        "model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d prompt_tokens=978 full_prompt_sha256=%s pin_env=%s warmup=3 discarded rounds=3 per_arm_bound=%d session_bound=%d state_label=cache-warm"
         % (
             model_src,
             model_dir,
@@ -209,14 +210,14 @@ def main():
             if time.monotonic() - start >= SESSION_BOUND - 20:
                 B(
                     "R29A2-SESSION-STOP",
-                    "T=%d round=%d reason=session_bound" % (t, round_index),  # noqa: UP031
+                    "T=%d round=%d reason=session_bound" % (t, round_index),
                 )
                 stopped = True
                 break
             counters = snapshot()
             B(
                 "R29A2-ARM-START",
-                "T=%d round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"  # noqa: UP031
+                "T=%d round=%d active_bytes=%d peak_bytes=%d cache_bytes=%d cap=%d effective_cap=%d"
                 % (
                     t,
                     round_index,
@@ -229,11 +230,11 @@ def main():
             )
             record = run_rep(model, tok, full_ids, t, round_index, round_index - 1)
             entry["arms"].append(record)
-            (out / ("round%d_T%d.json" % (round_index, t))).write_text(  # noqa: UP031
+            (out / ("round%d_T%d.json" % (round_index, t))).write_text(
                 json.dumps(record, indent=2) + "\n"
             )
         rounds.append(entry)
-        (out / ("round%d.json" % round_index)).write_text(  # noqa: UP031
+        (out / ("round%d.json" % round_index)).write_text(
             json.dumps(entry, indent=2) + "\n"
         )
     output_gate = {}

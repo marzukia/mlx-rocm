@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """Finalize R264 paired results without computing percentages."""
 
 import json
@@ -31,9 +33,11 @@ def process_metrics(payload):
         "stream_shas": sorted(stream_shas),
         "evictions": evictions,
         "cache_peaks": cache_peaks,
-        "memory_label": "not_measured"
-        if any(evictions) or any(not value for value in cache_peaks)
-        else "measured",
+        "memory_label": (
+            "not_measured"
+            if any(evictions) or any(not value for value in cache_peaks)
+            else "measured"
+        ),
     }
 
 
@@ -99,9 +103,7 @@ def main():
         analysis["status"] = (
             "CLAIM"
             if paired_claim and identity_pass
-            else "DEFECT_CANDIDATE"
-            if not identity_pass
-            else "UNRESOLVED"
+            else "DEFECT_CANDIDATE" if not identity_pass else "UNRESOLVED"
         )
     else:
         analysis["status"] = "INCOMPLETE"

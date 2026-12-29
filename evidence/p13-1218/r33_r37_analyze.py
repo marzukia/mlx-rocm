@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Offline gates and terminals for the registered R33/R37 probes."""
 
 import csv
@@ -137,7 +138,7 @@ def profiler_result(raw, records):
     if len(csv_paths) != 1:
         return {
             "status": "PROFILER_UNSUPPORTED",
-            "error": "expected one kernel trace CSV, found %d" % len(csv_paths),  # noqa: UP031
+            "error": "expected one kernel trace CSV, found %d" % len(csv_paths),
             "profiler": {"csv_rows": 0, "selected_kernel_rows": 0},
             "coverage": {"ratio": None, "ok": False},
         }
@@ -251,7 +252,7 @@ def main():
         [str(n) for n in (978, 610, 420, 366)]
         if mode == "r33"
         else [
-            "%d-%s" % (n, state)  # noqa: UP031
+            "%d-%s" % (n, state)
             for n in (420, 489, 610, 978)
             for state in ("off", "on")
         ]
@@ -264,19 +265,19 @@ def main():
     expected_rounds = 3 if mode == "r33" else 4
     expected_per_round = len(expected_arms) * (2 if mode == "r33" else 1)
     if len(rounds) != expected_rounds:
-        problems.append("expected %d rounds" % expected_rounds)  # noqa: UP031
+        problems.append("expected %d rounds" % expected_rounds)
     records_by_arm = {name: [] for name in expected_arms}
     for round_index, entry in enumerate(rounds, 1):
         records = entry.get("arms", [])
         if len(records) != expected_per_round:
-            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
+            problems.append("round %d has %d records" % (round_index, len(records)))
         for rec in records:
             name = rec.get("arm")
             if name not in records_by_arm:
                 problems.append(f"unexpected arm {name}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (name, round_index))  # noqa: UP031
+                problems.append("arm %s round %d has an error" % (name, round_index))
             if rec.get("prompt_sha256") != expected_sha.get(name):
                 problems.append(f"prompt SHA mismatch at arm {name}")
             for field in (
@@ -368,10 +369,10 @@ def main():
         outputs_differ = False
         wall_changed = False
         for n in (420, 489, 610, 978):
-            off = by_name["%d-off" % n]  # noqa: UP031
-            on = by_name["%d-on" % n]  # noqa: UP031
-            off_gate = output_gates["%d-off" % n]  # noqa: UP031
-            on_gate = output_gates["%d-on" % n]  # noqa: UP031
+            off = by_name["%d-off" % n]
+            on = by_name["%d-on" % n]
+            off_gate = output_gates["%d-off" % n]
+            on_gate = output_gates["%d-on" % n]
             token_match = off_gate.get("generated_token_ids") == on_gate.get(
                 "generated_token_ids"
             )

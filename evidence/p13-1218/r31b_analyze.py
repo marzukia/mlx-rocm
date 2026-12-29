@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Validate and summarize the Round 31b seven-arm prompt-length run."""
 
 import itertools
@@ -41,14 +42,14 @@ def main():
     for round_index, entry in enumerate(rounds, 1):
         records = entry.get("arms", [])
         if len(records) != 14:
-            problems.append("round %d has %d records" % (round_index, len(records)))  # noqa: UP031
+            problems.append("round %d has %d records" % (round_index, len(records)))
         for rec in records:
             n = rec.get("N")
             if n not in records_by_n:
                 problems.append(f"unexpected arm {n}")
                 continue
             if rec.get("error"):
-                problems.append("arm %s round %d has an error" % (n, round_index))  # noqa: UP031
+                problems.append("arm %s round %d has an error" % (n, round_index))
             if rec.get("prompt_sha256") != expected_sha[n]:
                 problems.append(f"prompt SHA mismatch at arm {n}")
             if "wall_ms" not in rec:
@@ -148,7 +149,7 @@ def main():
     ]
     for arm in arms:
         lines.append(
-            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."  # noqa: UP031
+            "ARM N=%d n=%d median_ms=%.6f spread_ms=%.6f evictions=%s state_diverged=%s."
             % (
                 arm["N"],
                 arm["n"],

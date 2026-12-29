@@ -141,9 +141,9 @@ def evaluate(phases, arm_specs):
             },
             "read_b": {
                 "condition_met": read_b,
-                "outcome": "REPETITION_COUNT_CANNOT_DEFINE_GRADED_ARM"
-                if read_b
-                else "NOT_MET",
+                "outcome": (
+                    "REPETITION_COUNT_CANNOT_DEFINE_GRADED_ARM" if read_b else "NOT_MET"
+                ),
                 "settling_rule_required": read_b,
             },
             "read_c": {

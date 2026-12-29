@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """R258 and R259 decision rules for the amended Cloudy cards."""
 
 import json
@@ -54,9 +56,9 @@ def _values(label, item):
         return {"median_ms": None, "se_ms": None, "spread_ms": None, "walls_ms": walls}
     return {
         "median_ms": statistics.median(walls),
-        "se_ms": statistics.stdev(walls) / (len(walls) ** 0.5)
-        if len(walls) > 1
-        else 0.0,
+        "se_ms": (
+            statistics.stdev(walls) / (len(walls) ** 0.5) if len(walls) > 1 else 0.0
+        ),
         "spread_ms": max(walls) - min(walls),
         "walls_ms": walls,
     }
@@ -494,13 +496,15 @@ def _read_b(by_label, classes):
             "outcome": "ARM_VOID" if read_f else "NOT_MET",
             "speed_sentence": "WITHHELD" if read_f else "NOT_APPLICABLE",
         },
-        "sizing_question_status": "UNJUDGED"
-        if read_e
-        else ("ARMS_EXCLUDED" if identity_void else "JUDGED"),
+        "sizing_question_status": (
+            "UNJUDGED" if read_e else ("ARMS_EXCLUDED" if identity_void else "JUDGED")
+        ),
         "outcome": outcome,
-        "speed_sentence": "WITHHELD"
-        if identity_void or read_e
-        else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE",
+        "speed_sentence": (
+            "WITHHELD"
+            if identity_void or read_e
+            else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE"
+        ),
     }
 
 
@@ -653,13 +657,15 @@ def _read_r259b(by_label, classes):
         outcome = (
             "CAP_SIZE_ISOLATED"
             if read_a
-            else "FIXED_CAP_CHURNS"
-            if read_b
-            else "GROWTH_HARMFUL"
-            if read_c
-            else "PARTIAL"
-            if read_d
-            else "UNRESOLVED"
+            else (
+                "FIXED_CAP_CHURNS"
+                if read_b
+                else (
+                    "GROWTH_HARMFUL"
+                    if read_c
+                    else "PARTIAL" if read_d else "UNRESOLVED"
+                )
+            )
         )
     return {
         "pair": "R259B",
@@ -702,16 +708,20 @@ def _read_r259b(by_label, classes):
             "outcome": "ARM_VOID" if read_f else "NOT_MET",
             "speed_sentence": "WITHHELD" if read_f else "NOT_APPLICABLE",
         },
-        "sizing_question_status": "UNJUDGED"
-        if read_e
-        else ("ARMS_EXCLUDED" if identity_void else "JUDGED"),
+        "sizing_question_status": (
+            "UNJUDGED" if read_e else ("ARMS_EXCLUDED" if identity_void else "JUDGED")
+        ),
         "outcome": outcome,
-        "speed_sentence": "WITHHELD"
-        if identity_void or read_e
-        else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE",
-        "void_pairs": [{"pair": "R259B", "reason": "IDENTITY_OR_COUNTER_GATE"}]
-        if identity_void or read_e
-        else [],
+        "speed_sentence": (
+            "WITHHELD"
+            if identity_void or read_e
+            else "REPORTED_AS_CAP_SIZE_PLUS_POLICY_BUNDLE"
+        ),
+        "void_pairs": (
+            [{"pair": "R259B", "reason": "IDENTITY_OR_COUNTER_GATE"}]
+            if identity_void or read_e
+            else []
+        ),
     }
 
 
@@ -754,9 +764,11 @@ def evaluate(phases, arm_specs):
         "invalid_arms": invalid,
         "missing_arms": missing,
         "null_arms": null_arms,
-        "void_pairs": reads["R259"]["void_pairs"] + reads["R259B"]["void_pairs"]
-        if is_r259
-        else reads["R258d"]["void_pairs"],
+        "void_pairs": (
+            reads["R259"]["void_pairs"] + reads["R259B"]["void_pairs"]
+            if is_r259
+            else reads["R258d"]["void_pairs"]
+        ),
         "grade_publishes": False,
         "percentage_from_round": "NOT_PUBLISHED",
         "reference_licence": "REFERENCE_LICENCE_WITHHELD",

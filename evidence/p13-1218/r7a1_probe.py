@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P13.2b round 7 (a) (the cloudy 19:18Z ruling: the 0.29 is not yet a number -
 three holes, one session closes them): (i) THE VACUITY TEST (mandatory):
 print the captured graph's node count (the [cap] captured N nodes line, the
@@ -36,13 +37,13 @@ from mlx_lm.generate import make_prompt_cache
 model_src = sys.argv[1]
 prompt_path = sys.argv[2]
 N_STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else 30
-DOTFILE = "/tmp/r7a1_graph_%d.dot" % os.getpid()  # noqa: UP031
+DOTFILE = "/tmp/r7a1_graph_%d.dot" % os.getpid()
 
 
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -63,15 +64,15 @@ def kv_len(cache):
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
-B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))  # noqa: UP031
+B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
 cache = make_prompt_cache(model, max_kv_size=None)
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))  # noqa: UP031
+B("3-PREFILL-DONE", "first_token=%d kv_len=%d" % (first_token, kv_len(cache)))
 
 # Arm 1: the real step (the base, the r6a class, 30 steps)
-B("ARM1-START", "the real step (the base), %d steps" % N_STEPS)  # noqa: UP031
+B("ARM1-START", "the real step (the base), %d steps" % N_STEPS)
 build_walls = []
 eval_walls = []
 op_counts = []
@@ -96,14 +97,14 @@ for i in range(N_STEPS):
     stream.append(tok)
 bmed = sorted(build_walls)[len(build_walls) // 2]
 emed = sorted(eval_walls)[len(eval_walls) // 2]
-B("ARM1-BUILD-WALL", "med=%.4f ms/step n=%d" % (bmed * 1000, len(build_walls)))  # noqa: UP031
-B("ARM1-EVAL-WALL", "med=%.4f ms/step n=%d" % (emed * 1000, len(eval_walls)))  # noqa: UP031
+B("ARM1-BUILD-WALL", "med=%.4f ms/step n=%d" % (bmed * 1000, len(build_walls)))
+B("ARM1-EVAL-WALL", "med=%.4f ms/step n=%d" % (emed * 1000, len(eval_walls)))
 B(
     "ARM1-OP-COUNT",
-    "min=%d max=%d const=%s (the real step, vs the 973)"  # noqa: UP031
+    "min=%d max=%d const=%s (the real step, vs the 973)"
     % (min(op_counts), max(op_counts), "yes" if len(set(op_counts)) == 1 else "no"),
 )
-B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))  # noqa: UP031
+B("ARM1-KV-LEN", "first=%d last=%d (growing)" % (kv_lens[0], kv_lens[-1]))
 B(
     "ARM1-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16],
@@ -115,12 +116,12 @@ B("ARM1-STREAM-HEAD", " ".join(map(str, stream[:16])))
 # count (the vacuity test).
 B(
     "ARM2-START",
-    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps"  # noqa: UP031
+    "the replay (the both: the arena + the capture + the (d)+(e) fixes), %d steps"
     % N_STEPS,
 )
 mr.decode_arena_begin(512 * 1024 * 1024)
 mr.decode_arena_freeze_floor()
-B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())  # noqa: UP031
+B("ARM2-ARENA", "floor=0 high_water=%d" % mr.decode_arena_high_water())
 record_logits = None
 replay_walls = []
 replay_kv_lens = []
@@ -146,7 +147,7 @@ for i in range(N_STEPS):
     elif i > 0:
         mx.array([[cur]])
         ok = mr.decode_capture_replay(0)
-        B("ARM2-REPLAY", "step=%d ok=%s" % (i, ok))  # noqa: UP031
+        B("ARM2-REPLAY", "step=%d ok=%s" % (i, ok))
         if not ok:
             sys.exit(4)
         logits = record_logits
@@ -158,8 +159,8 @@ for i in range(N_STEPS):
     tok = int(mx.argmax(logits[0, -1]))
     stream2.append(tok)
 rmed = sorted(replay_walls)[len(replay_walls) // 2]
-B("ARM2-REPLAY-WALL", "med=%.4f ms/step n=%d" % (rmed * 1000, len(replay_walls)))  # noqa: UP031
-B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (replay_kv_lens[0], replay_kv_lens[-1]))  # noqa: UP031
+B("ARM2-REPLAY-WALL", "med=%.4f ms/step n=%d" % (rmed * 1000, len(replay_walls)))
+B("ARM2-KV-LEN", "first=%d last=%d (frozen)" % (replay_kv_lens[0], replay_kv_lens[-1]))
 B(
     "ARM2-STREAM-SHA",
     hashlib.sha256(",".join(map(str, stream2)).encode()).hexdigest()[:16],

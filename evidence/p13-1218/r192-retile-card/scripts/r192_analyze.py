@@ -413,9 +413,11 @@ def main():
                     "output_gate": payload.get("output_gate", {}).get("status"),
                     "median_ms": payload.get("median_ms"),
                     "cold_excluded_median_ms": payload.get("cold_excluded_median_ms"),
-                    "workgroups": item.get("geometry", {}).get("workgroups_per_launch")
-                    if item.get("geometry")
-                    else "",
+                    "workgroups": (
+                        item.get("geometry", {}).get("workgroups_per_launch")
+                        if item.get("geometry")
+                        else ""
+                    ),
                     "attention_kernel_sum_ms_per_pass": item.get(
                         "attention_kernel_sum_ms_per_pass", ""
                     ),

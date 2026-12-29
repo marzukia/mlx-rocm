@@ -237,9 +237,11 @@ with trace_path.open(errors="replace", newline="") as handle:
                     "source_file": path,
                     "source_line": line,
                     "source_quote": quote,
-                    "window_status": "OUTSIDE_ALL_10_CLIENT_WINDOWS"
-                    if not inside
-                    else "INSIDE_A_CLIENT_WINDOW",
+                    "window_status": (
+                        "OUTSIDE_ALL_10_CLIENT_WINDOWS"
+                        if not inside
+                        else "INSIDE_A_CLIENT_WINDOW"
+                    ),
                     "gpu_ms": ms,
                     "value_basis": "SINGLE_LAUNCH_OUTSIDE_CLIENT_WINDOWS",
                     "pooled_gpu_ms": ms,
@@ -331,9 +333,9 @@ for record in records:
             "kernel_rows": count,
             "gpu_ms": gpu_ms,
             "http_wall_ms": record["http_wall_ms"],
-            "coverage_ratio": gpu_ms / record["http_wall_ms"]
-            if record["http_wall_ms"]
-            else None,
+            "coverage_ratio": (
+                gpu_ms / record["http_wall_ms"] if record["http_wall_ms"] else None
+            ),
         }
     )
 setup_total = sum(row["gpu_ms"] for row in setup_rows)

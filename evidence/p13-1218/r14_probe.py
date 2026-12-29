@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """P13.2b round 14 (the cloudy 22:37:53 re-rank + the t4110 audit gap
 finding): the serialized instrument on the PREFILL phase of phi4-mini,
 2 runs, each with its own in-session reference arm (the standing
@@ -60,7 +61,7 @@ _enabled = [False]
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -137,13 +138,13 @@ def _prefill(cache, tag, dotfile=None):
     kv = getattr(cache[0], "offset", -1)
     B(
         f"{tag}",
-        "total=%.2f ms per_step=%.4f ms first_token=%d kv_len=%d sha=%s"  # noqa: UP031
+        "total=%.2f ms per_step=%.4f ms first_token=%d kv_len=%d sha=%s"
         % (
             t * 1000,
             t * 1000 / N_PREFILL,
             first,
             kv,
-            hashlib.sha256(("%d,%d" % (first, kv)).encode()).hexdigest()[:16],  # noqa: UP031
+            hashlib.sha256(("%d,%d" % (first, kv)).encode()).hexdigest()[:16],
         ),
     )
     mx.metal.clear_cache()  # the pool reclaim between arms (the r14a3 HBM-full finding)
@@ -158,7 +159,7 @@ text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
 B(
     "0-START",
-    "round 14 the serialized instrument on the PREFILL phase, mode=%s run=%s, prompt_tokens=%d (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named)"  # noqa: UP031
+    "round 14 the serialized instrument on the PREFILL phase, mode=%s run=%s, prompt_tokens=%d (the <= 3 prefills per process, the HBM constraint, the r14a1-a4 findings named)"
     % (mode, run, len(ids)),
 )
 
@@ -188,12 +189,12 @@ if mode == "CAP":
     mx.eval(cap_logits)
     B(
         "CAP-DOT-TOTAL",
-        "total_ops=%d (the measured dot counter, the prefill forward, the 978-token prompt class)"  # noqa: UP031
+        "total_ops=%d (the measured dot counter, the prefill forward, the 978-token prompt class)"
         % sum(hist.values()),
     )
     for lab, cnt in sorted(hist.items(), key=lambda x: (-x[1], x[0])):
-        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))  # noqa: UP031
-    B("CAP-KV", "kv_len=%d" % getattr(cache_cap[0], "offset", -1))  # noqa: UP031
+        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))
+    B("CAP-KV", "kv_len=%d" % getattr(cache_cap[0], "offset", -1))
     # the warmup prefill (the 2nd: the dcache warm check, the steady-state
     # class - the dot histogram here is the steady-state [cap] equivalent
     # (the warm dcache, the no-build class); it also confirms the 2nd
@@ -215,11 +216,11 @@ if mode == "CAP":
     hist2 = Counter(labels)
     B(
         "CAP-STEADY-TOTAL",
-        "total_ops=%d (the steady-state measured dot counter, the 2nd prefill, the warm dcache, the no-build class - the [cap] equivalent for the coverage line)"  # noqa: UP031
+        "total_ops=%d (the steady-state measured dot counter, the 2nd prefill, the warm dcache, the no-build class - the [cap] equivalent for the coverage line)"
         % sum(hist2.values()),
     )
     for lab, cnt in sorted(hist2.items(), key=lambda x: (-x[1], x[0])):
-        B("CAP-STEADY-LABEL", "%d %s" % (cnt, lab))  # noqa: UP031
+        B("CAP-STEADY-LABEL", "%d %s" % (cnt, lab))
     B("CAP-DONE", "")
 
 elif mode == "REFINSTR":
@@ -230,7 +231,7 @@ elif mode == "REFINSTR":
     t_ref, ref_first, ref_kv = _prefill(
         make_prompt_cache(model, max_kv_size=None), "REF"
     )
-    ref_sha = hashlib.sha256(("%d,%d" % (ref_first, ref_kv)).encode()).hexdigest()[:16]  # noqa: UP031
+    ref_sha = hashlib.sha256(("%d,%d" % (ref_first, ref_kv)).encode()).hexdigest()[:16]
     # the instrumented prefill (the 3rd: the serialized, the leaf-level
     # wrap set; the warm state, the fresh cache, the same KV state)
     cache_instr = make_prompt_cache(model, max_kv_size=None)
@@ -249,11 +250,11 @@ elif mode == "REFINSTR":
     instr_first = int(mx.argmax(instr_logits[0, -1]))
     instr_kv = getattr(cache_instr[0], "offset", -1)
     instr_sha = hashlib.sha256(
-        ("%d,%d" % (instr_first, instr_kv)).encode()  # noqa: UP031
+        ("%d,%d" % (instr_first, instr_kv)).encode()
     ).hexdigest()[:16]
     B(
         "INSTR",
-        "total=%.2f ms per_step=%.4f ms first_token=%d kv_len=%d sha=%s (the serialized class)"  # noqa: UP031
+        "total=%.2f ms per_step=%.4f ms first_token=%d kv_len=%d sha=%s (the serialized class)"
         % (
             t_instr * 1000,
             t_instr * 1000 / N_PREFILL,
@@ -280,7 +281,7 @@ elif mode == "REFINSTR":
     launch_equiv = ops_calls - kvset_calls + kvset_launches
     B(
         "OPS-SEEN",
-        "calls=%d (the leaf-level set, the call total published) + KVSET: the calls = %d write launches, counted once (no extra +64 for the Prod) -> launch_equiv=%d"  # noqa: UP031
+        "calls=%d (the leaf-level set, the call total published) + KVSET: the calls = %d write launches, counted once (no extra +64 for the Prod) -> launch_equiv=%d"
         % (ops_calls, kvset_launches, launch_equiv),
     )
     # the measured launch count comes from the CAP process (the same
@@ -315,7 +316,7 @@ elif mode == "REFINSTR":
         per_call_us = (sum(ws) / n * 1e6) if n else 0.0
         B(
             "TABLE",
-            "%s n=%d serialized=%.4f ms per_call=%.2f us"  # noqa: UP031
+            "%s n=%d serialized=%.4f ms per_call=%.2f us"
             % (cls, n, serialized_ms, per_call_us),
         )
     B("TABLE-DONE", "")

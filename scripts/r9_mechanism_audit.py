@@ -100,16 +100,16 @@ def main():
             {
                 "arm": label,
                 "steady_reps": len(values),
-                "mean_attention_ms": statistics.mean(
-                    row.get("duration_ms", 0.0) for row in values
-                )
-                if values
-                else None,
-                "mean_attention_launches": statistics.mean(
-                    row.get("launches", 0) for row in values
-                )
-                if values
-                else None,
+                "mean_attention_ms": (
+                    statistics.mean(row.get("duration_ms", 0.0) for row in values)
+                    if values
+                    else None
+                ),
+                "mean_attention_launches": (
+                    statistics.mean(row.get("launches", 0) for row in values)
+                    if values
+                    else None
+                ),
                 "per_rep": values,
             }
         )

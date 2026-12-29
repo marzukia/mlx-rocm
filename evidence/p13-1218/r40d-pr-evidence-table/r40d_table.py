@@ -231,9 +231,9 @@ def main():
                 "bank_session_start": bank168["session"]["start_iso"],
                 "bank_session_done": bank168["session"]["done_iso"],
                 "attribution": "INHERITED_OLDER_BUILD",
-                "pin_vintage_flag": "PIN-VINTAGE"
-                if face == "qwen35-4b"
-                else "NONE_EXPLICIT",
+                "pin_vintage_flag": (
+                    "PIN-VINTAGE" if face == "qwen35-4b" else "NONE_EXPLICIT"
+                ),
                 "operator_accepted_pin_flag": "NOT_STAGED",
                 "pin_status": pin.get("pin_status"),
                 "distinctness": pin.get("distinctness"),
@@ -243,9 +243,9 @@ def main():
                 "stream_bank_match": pin.get("stream_bank_match"),
                 "pin_blocking_reasons": pin.get("pin_blocking_reasons", []),
                 "route_evictions_total": sum(r.get("evictions", 0) for r in routes),
-                "allocator_evict_freed_calls": int(allocator_match.group(1))
-                if allocator_match
-                else None,
+                "allocator_evict_freed_calls": (
+                    int(allocator_match.group(1)) if allocator_match else None
+                ),
                 **cache,
                 "over_200_ms": {
                     "cold": cold["wall_ms"] > 200,

@@ -373,9 +373,9 @@ def evaluate(runs):
             },
             "b": {
                 "condition_met": read_b,
-                "outcome": "PROTOCOL_DOES_NOT_EXPLAIN_SESSION_STATE"
-                if read_b
-                else "NOT_MET",
+                "outcome": (
+                    "PROTOCOL_DOES_NOT_EXPLAIN_SESSION_STATE" if read_b else "NOT_MET"
+                ),
             },
             "c": {
                 "condition_met": read_c,
@@ -383,9 +383,9 @@ def evaluate(runs):
             },
             "d": {
                 "condition_met": read_d,
-                "outcome": "GAIN_PROTOCOL_INDEPENDENT"
-                if read_d
-                else "GAIN_REMEASURE_REQUIRED",
+                "outcome": (
+                    "GAIN_PROTOCOL_INDEPENDENT" if read_d else "GAIN_REMEASURE_REQUIRED"
+                ),
             },
         }
     )

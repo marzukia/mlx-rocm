@@ -1,10 +1,10 @@
 // Copyright © 2025 Apple Inc.
 
-#include "mlx/backend/rocm/device.h"
 #include <algorithm>
 #include <atomic>
 #include "mlx/api.h"
 #include "mlx/backend/rocm/allocator.h"
+#include "mlx/backend/rocm/device.h"
 #include "mlx/backend/rocm/utils.h"
 #include "mlx/backend/rocm/worker.h"
 #include "mlx/utils.h"

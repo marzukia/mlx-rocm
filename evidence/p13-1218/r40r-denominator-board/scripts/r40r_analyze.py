@@ -170,9 +170,9 @@ def main():
                         "numeric_condition": delta > spread,
                         "named_cause": "TIMED_REGIONS_DIFFER_WINDOW_A_R115_VS_WINDOW_B_R70",
                         "cause_accounts_for_delta": "UNPROVEN",
-                        "fall_through": "UNRESOLVED_PAIR"
-                        if delta > spread
-                        else "WITHIN_SPREAD",
+                        "fall_through": (
+                            "UNRESOLVED_PAIR" if delta > spread else "WITHIN_SPREAD"
+                        ),
                     }
                 )
 
@@ -190,12 +190,12 @@ def main():
                     "window_B_median_ms": b["median_ms"],
                     "window_A_spread_ms": a["spread_ms"],
                     "window_B_spread_ms": b["spread_ms"],
-                    "window_A_read": "CLEARS_80_LINE"
-                    if a["clears_80_line"]
-                    else "BELOW_80_LINE",
-                    "window_B_read": "CLEARS_80_LINE"
-                    if b["clears_80_line"]
-                    else "BELOW_80_LINE",
+                    "window_A_read": (
+                        "CLEARS_80_LINE" if a["clears_80_line"] else "BELOW_80_LINE"
+                    ),
+                    "window_B_read": (
+                        "CLEARS_80_LINE" if b["clears_80_line"] else "BELOW_80_LINE"
+                    ),
                 }
             )
 
@@ -223,9 +223,9 @@ def main():
         ) and not any(v["shipping_clears_all_rounds"] for v in face_results.values())
         read_a = {"status": "FIRED" if fired else "NOT_FIRED", "faces": face_results}
     read_b = {
-        "status": "FIRED"
-        if flips
-        else ("NOT_FIRED" if complete else "NOT_EVALUABLE_PARTIAL"),
+        "status": (
+            "FIRED" if flips else ("NOT_FIRED" if complete else "NOT_EVALUABLE_PARTIAL")
+        ),
         "flips": flips,
     }
     read_c = {
@@ -376,9 +376,11 @@ def main():
             },
             "read_e": read_e,
             "unresolved_pair_fall_through": {
-                "status": "UNRESOLVED_PAIR"
-                if any(p["fall_through"] == "UNRESOLVED_PAIR" for p in pairs)
-                else ("NOT_FIRED" if complete else "NOT_EVALUABLE_PARTIAL"),
+                "status": (
+                    "UNRESOLVED_PAIR"
+                    if any(p["fall_through"] == "UNRESOLVED_PAIR" for p in pairs)
+                    else ("NOT_FIRED" if complete else "NOT_EVALUABLE_PARTIAL")
+                ),
                 "pairs": pairs,
                 "rule": "pair delta greater than within-arm spread without a proven cause; named instrument difference is not treated as proof of the delta",
             },

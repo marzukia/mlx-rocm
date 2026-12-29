@@ -184,12 +184,14 @@ def round_summary(round_no, runs):
     graded = bool(complete and in_band and closing_agreement)
     return {
         "round": round_no,
-        "status": "GRADED"
-        if graded
-        else (
-            "CONTROL_SLOW"
-            if isinstance(control_median, (int, float)) and control_median > HIGH_MS
-            else "UNVERIFIED"
+        "status": (
+            "GRADED"
+            if graded
+            else (
+                "CONTROL_SLOW"
+                if isinstance(control_median, (int, float)) and control_median > HIGH_MS
+                else "UNVERIFIED"
+            )
         ),
         "graded": graded,
         "executed_order": [item["arm"] for item in pair],
@@ -198,9 +200,9 @@ def round_summary(round_no, runs):
         "closing_rc": closing.get("rc") if closing else None,
         "control_median_ms": control_median,
         "candidate_median_ms": candidate_median,
-        "candidate_minus_control_delta_ms": candidate_median - control_median
-        if measured
-        else None,
+        "candidate_minus_control_delta_ms": (
+            candidate_median - control_median if measured else None
+        ),
         "control_sem_ms": sem_ms(control),
         "candidate_sem_ms": sem_ms(candidate),
         "control_spread_ms": control.get("spread_ms"),
@@ -208,25 +210,27 @@ def round_summary(round_no, runs):
         "control_outlier_count": control.get("outlier_count"),
         "candidate_outlier_count": candidate.get("outlier_count"),
         "closing_control_median_ms": closing_median,
-        "closing_control_outlier_count": closing.get("outlier_count")
-        if closing
-        else None,
+        "closing_control_outlier_count": (
+            closing.get("outlier_count") if closing else None
+        ),
         "closing_agreement_within_2_percent": closing_agreement,
         "control_in_band": in_band,
         "control_identity": control.get("identity", {}).get("status"),
         "candidate_identity": candidate.get("identity", {}).get("status"),
-        "closing_identity": closing.get("identity", {}).get("status")
-        if closing
-        else None,
+        "closing_identity": (
+            closing.get("identity", {}).get("status") if closing else None
+        ),
         "control_logits_sha256": control.get("logits_sha256"),
         "candidate_logits_sha256": candidate.get("logits_sha256"),
         "closing_logits_sha256": closing.get("logits_sha256") if closing else None,
         "control_stream_sha": control.get("stream_sha"),
         "candidate_stream_sha": candidate.get("stream_sha"),
         "closing_stream_sha": closing.get("stream_sha") if closing else None,
-        "wall_quote_status": "NO_WALL_QUOTE_OUTPUT_MOVE"
-        if output_move
-        else ("MEASURED" if measured else "NOT_RUN"),
+        "wall_quote_status": (
+            "NO_WALL_QUOTE_OUTPUT_MOVE"
+            if output_move
+            else ("MEASURED" if measured else "NOT_RUN")
+        ),
         "output_move": output_move,
         "death_list": control.get("death_list", [])
         + candidate.get("death_list", [])

@@ -226,9 +226,9 @@ def main():
                 - median(slopes),
                 "difference_values_ms_per_token": differences,
                 "median_paired_difference_ms_per_token": effect,
-                "sample_sd_ms_per_token": statistics.stdev(differences)
-                if len(differences) > 1
-                else 0.0,
+                "sample_sd_ms_per_token": (
+                    statistics.stdev(differences) if len(differences) > 1 else 0.0
+                ),
                 "three_se_bar_ms_per_token": bar,
                 "bar_formula": "3 * sample_SD(two replicate-paired differences) / sqrt(2)",
                 "direction": direction,

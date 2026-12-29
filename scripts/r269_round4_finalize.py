@@ -222,9 +222,11 @@ def main():
         status = "INSTRUMENT_FINDING"
     else:
         status = read
-    json.dumps(
-        holder_snapshots[0].get("holders", []), separators=(",", ":")
-    ) if holder_snapshots and status == "INSTRUMENT_FINDING" else "none"
+    (
+        json.dumps(holder_snapshots[0].get("holders", []), separators=(",", ":"))
+        if holder_snapshots and status == "INSTRUMENT_FINDING"
+        else "none"
+    )
     lines.append(
         f"REPRODUCIBILITY reference_median_ms={REFERENCE_MEDIAN_MS:.6f} reference_three_sigma_ms={REFERENCE_THREE_SIGMA_MS:.6f} round4_median_ms={fmt(median_of_medians)} delta_ms={fmt(delta)} within_band={str(within_band).lower()} read={read}."
     )

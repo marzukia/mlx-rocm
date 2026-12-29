@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """Planted bad cases for scripts/graded_numbers_check.py.
 
 Every check that grades a number in evidence/p13-1218/GRADED-NUMBERS.md is
@@ -193,9 +195,9 @@ def run_tampered_record_case(text, tmp, root):
     source = "evidence/p13-1218/r287-candidate-delta/object-report.json"
     with open(source, encoding="utf-8") as handle:
         document = json.load(handle)
-    document["candidate_wheel_provenance"]["wheel_md5"] = (
-        "d69f4b2b0309397d38f26a4fcab4aa26"
-    )
+    document["candidate_wheel_provenance"][
+        "wheel_md5"
+    ] = "d69f4b2b0309397d38f26a4fcab4aa26"
     record = os.path.join(tmp, "tampered-build-record.json")
     with open(record, "w", encoding="utf-8") as handle:
         json.dump(document, handle)

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 27: compare five quantized arms with the accepted dense bank."""
 
 import hashlib
@@ -82,7 +83,7 @@ def write_outputs(out, result, prov, session):
                 continue
             item = row[arm]
             lines.append(
-                "ARM class_index=%d arm=%s median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f allocation_bytes=%d live_with_outputs_bytes=%s live_after_free_bytes=%s active_after_alloc_bytes=%s."  # noqa: UP031
+                "ARM class_index=%d arm=%s median_full_list_ms=%.6f spread_full_list_ms=%.6f per_launch_ms=%.6f allocation_bytes=%d live_with_outputs_bytes=%s live_after_free_bytes=%s active_after_alloc_bytes=%s."
                 % (
                     row["class_index"],
                     arm,
@@ -96,7 +97,7 @@ def write_outputs(out, result, prov, session):
                 )
             )
         lines.append(
-            "COMPARE class_index=%d quantized_over_dense=%.6f quantized_weighted_per_layer_ms=%.6f dense_weighted_per_layer_ms=%.6f."  # noqa: UP031
+            "COMPARE class_index=%d quantized_over_dense=%.6f quantized_weighted_per_layer_ms=%.6f dense_weighted_per_layer_ms=%.6f."
             % (
                 row["class_index"],
                 row["quantized_over_dense"],
@@ -105,7 +106,7 @@ def write_outputs(out, result, prov, session):
             )
         )
         lines.append(
-            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f dense_implied_tflops_per_s=%.3f quantized_implied_tflops_per_s=%.3f."  # noqa: UP031
+            "DEGENERACY class_index=%d flops_per_launch_gflops=%.3f dense_implied_tflops_per_s=%.3f quantized_implied_tflops_per_s=%.3f."
             % (
                 row["class_index"],
                 row["flops_per_launch_gflops"],
@@ -231,19 +232,19 @@ def main():
     pin_comparison = None
     for _position, (class_index, row) in enumerate(ordered):
         detail = {"class_index": class_index, "status": "VOID", "error": "none"}
-        dense_path = dense_bank / ("class_%d_timed_timed_unpinned.json" % class_index)  # noqa: UP031
-        quant_path = out / ("class_%d_quantized_q4.json" % class_index)  # noqa: UP031
+        dense_path = dense_bank / ("class_%d_timed_timed_unpinned.json" % class_index)
+        quant_path = out / ("class_%d_quantized_q4.json" % class_index)
         try:
             dense_data = json.loads(dense_path.read_text())
             quant_data = json.loads(quant_path.read_text())
         except (OSError, ValueError) as exc:
-            invalid.append("class %d read error: %s" % (class_index, exc))  # noqa: UP031
+            invalid.append("class %d read error: %s" % (class_index, exc))
             classes.append(detail)
             continue
         failed = valid_data(dense_data, row, shape, "timed_unpinned", "0")
         failed += valid_data(quant_data, row, shape, "quantized_q4", "0")
         if failed:
-            invalid.extend("class %d %s" % (class_index, name) for name in failed)  # noqa: UP031
+            invalid.extend("class %d %s" % (class_index, name) for name in failed)
             detail["error"] = ",".join(failed)
             classes.append(detail)
             continue

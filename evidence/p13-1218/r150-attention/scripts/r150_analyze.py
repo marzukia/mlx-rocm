@@ -327,9 +327,9 @@ def analyze_arm(root, name, expected_md5):
         "coverage_ratio": coverage,
         "per_rep_coverage": [row["coverage_ratio"] for row in per_rep],
         "coverage_gate": {
-            "status": "PASS"
-            if not any("coverage" in error for error in errors)
-            else "FAIL",
+            "status": (
+                "PASS" if not any("coverage" in error for error in errors) else "FAIL"
+            ),
             "band": [0.85, 1.0],
         },
         "class_rollup": class_rollup,
@@ -429,9 +429,11 @@ def main():
         "errors": errors,
         "arms": arms,
         "contamination": {
-            "label": "CONTAMINATED_FOR_CLASS_PRICING"
-            if contaminated
-            else "CLEAN_FOR_CLASS_PRICING",
+            "label": (
+                "CONTAMINATED_FOR_CLASS_PRICING"
+                if contaminated
+                else "CLEAN_FOR_CLASS_PRICING"
+            ),
             "threshold_movement_ratio": 0.03,
             "rows": rows,
             "untouched_rows": [row for row in rows if row["untouched_class"]],

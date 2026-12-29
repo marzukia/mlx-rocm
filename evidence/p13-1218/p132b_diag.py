@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
+# ruff: noqa: PLW1508, UP031
 """P13.2b (the a5 hang bisection, the A/B/C/D matrix, cloudy control C15):
 one tool, four arms, each in its own result file (one dir per attempt, the
 session START line inside). The matrix answers WHICH arm spins - the arena
@@ -40,10 +43,10 @@ N_STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 # the 512 MB window, configurable to 2 GB): the env override, the 2 GB cap
 # asserted (the sizing verdict: the headroom above the 85% cap is 2.56 GB;
 # a window > 2 GB is outside the measured-safe range).
-ARENA_BYTES = int(os.environ.get("MLX_ROCM_DECODE_ARENA_BYTES", 512 * 1024 * 1024))  # noqa: PLW1508
-assert ARENA_BYTES <= 2 * 1024 * 1024 * 1024, (
-    "the arena window is configurable to 2 GB (the sizing verdict)"
-)
+ARENA_BYTES = int(os.environ.get("MLX_ROCM_DECODE_ARENA_BYTES", 512 * 1024 * 1024))
+assert (
+    ARENA_BYTES <= 2 * 1024 * 1024 * 1024
+), "the arena window is configurable to 2 GB (the sizing verdict)"
 USE_ARENA = ARM in ("arena", "both")
 USE_CAPTURE = ARM in ("capture", "both")
 
@@ -54,7 +57,7 @@ def B(tag, msg):
     # stays); the flush is per print.
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -70,7 +73,7 @@ B(
 model, tok, md = R.load_engine(model_src)
 text = open(prompt_path).read()  # noqa: SIM115
 ids = R.encode(tok, text, chat=True)
-B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))  # noqa: UP031
+B("2-LOAD-DONE", "prompt_toks=%d" % len(ids))
 
 cache = make_prompt_cache(model, max_kv_size=None)
 
@@ -88,7 +91,7 @@ def kv_state(tag):
         ).hexdigest()[:12]
         B(
             tag,
-            "kshape=%s offset=%d start=%d ksha=%s"  # noqa: UP031
+            "kshape=%s offset=%d start=%d ksha=%s"
             % (
                 tuple(c0.keys.shape),
                 c0.offset,
@@ -104,7 +107,7 @@ kv_state("KV-PRE")
 logits = model(mx.array([ids]), cache=cache)
 mx.eval(logits)
 first_token = int(mx.argmax(logits[0, -1]))
-B("3-PREFILL-DONE", "first_token=%d" % first_token)  # noqa: UP031
+B("3-PREFILL-DONE", "first_token=%d" % first_token)
 kv_state("KV-POST-PREFILL")
 
 if USE_ARENA:
@@ -112,7 +115,7 @@ if USE_ARENA:
     mr.decode_arena_freeze_floor()
     B(
         "1-ARENA",
-        "floor=0 high_water=%d window=%d" % (mr.decode_arena_high_water(), ARENA_BYTES),  # noqa: UP031
+        "floor=0 high_water=%d window=%d" % (mr.decode_arena_high_water(), ARENA_BYTES),
     )
 
 record_logits = None
@@ -127,7 +130,11 @@ for i in range(N_STEPS):
         tid = mx.array([[cur]])
         B(
             "4-TID-ALLOC",
-            "high_water=%d" % mr.decode_arena_high_water() if USE_ARENA else "no-arena",  # noqa: UP031
+            (
+                "high_water=%d" % mr.decode_arena_high_water()
+                if USE_ARENA
+                else "no-arena"
+            ),
         )
         logits = model(tid, cache=cache)
         B("5-BUILD-DONE", "")
@@ -142,7 +149,7 @@ for i in range(N_STEPS):
         B(
             "8-END-RECORD",
             (
-                "ok=%s high_water=%d" % (ok, mr.decode_arena_high_water())  # noqa: UP031
+                "ok=%s high_water=%d" % (ok, mr.decode_arena_high_water())
                 if USE_ARENA
                 else f"ok={ok}"
             ),
@@ -156,7 +163,7 @@ for i in range(N_STEPS):
             [[cur]]
         )  # the token-id injection (the arena at offset 0, or the normal pool)
         ok = mr.decode_capture_replay(0)
-        B("9-REPLAY", "step=%d ok=%s" % (i, ok))  # noqa: UP031
+        B("9-REPLAY", "step=%d ok=%s" % (i, ok))
         if not ok:
             sys.exit(4)
         logits = record_logits
@@ -171,7 +178,7 @@ for i in range(N_STEPS):
     if USE_ARENA:
         B(
             "HW",
-            "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)"  # noqa: UP031
+            "step=%d high_water=%d overflowed=%s (the per-step working set above the floor 0; the window = %d bytes; overflow = the normal pool)"
             % (
                 i + 1,
                 mr.decode_arena_high_water(),
@@ -181,7 +188,7 @@ for i in range(N_STEPS):
         )
 
 wmed = sorted(walls)[len(walls) // 2]
-B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))  # noqa: UP031
+B("10-WALL", "arm=%s med=%.4f ms/step n=%d" % (ARM, wmed * 1000, len(walls)))
 B("11-STREAM-SHA", hashlib.sha256(",".join(map(str, stream)).encode()).hexdigest()[:16])
 B("11b-STREAM-HEAD", " ".join(map(str, stream[:16])))
 B("12-DONE", "")

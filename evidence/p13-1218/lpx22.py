@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 22: ten uninstrumented application prompt calls in one process.
 
 The counter offsets are for the accepted post-boundary libmlx.so md5
@@ -36,7 +37,7 @@ COUNTER_OFFSETS = {
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -83,7 +84,7 @@ B(
     "L22-ENV",
     f"venv={sys.prefix} so_md5={md5_file(so_path)} wheel={md} model={model_src} counter_layout=post-6312ad6 offsets={COUNTER_OFFSETS}",
 )
-B("L22-PROMPT", "prefill_tokens=%d reps=10 cold_excluded=1" % len(ids))  # noqa: UP031
+B("L22-PROMPT", "prefill_tokens=%d reps=10 cold_excluded=1" % len(ids))
 
 records = []
 died = []
@@ -100,7 +101,7 @@ for rep in range(10):
         died.append(rep)
         B(
             "L22-REP-DIED",
-            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d error=%s"  # noqa: UP031
+            "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d error=%s"
             % (
                 rep,
                 rep == 0,
@@ -140,7 +141,7 @@ for rep in range(10):
     records.append(rec)
     B(
         "L22-REP",
-        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"  # noqa: UP031
+        "rep=%d cold=%s wall_ms=%.2f hits=%d inserts=%d evictions=%d hits_total=%d inserts_total=%d evictions_total=%d cache_peak=%d cap=%d max_bytes_effective=%d active_before_bytes=%d active_after_bytes=%d active_delta_bytes=%d stream_sha=%s"
         % (
             rep,
             rec["cold"],
@@ -168,7 +169,7 @@ if steady:
     spread = max(walls) - min(walls)
     B(
         "L22-STEADY",
-        "n=%d median_ms=%.2f min_ms=%.2f max_ms=%.2f spread_ms=%.2f (rep 0 cold excluded)"  # noqa: UP031
+        "n=%d median_ms=%.2f min_ms=%.2f max_ms=%.2f spread_ms=%.2f (rep 0 cold excluded)"
         % (
             len(steady),
             med * 1000,
@@ -184,7 +185,7 @@ else:
 counter_layout_valid = bool(records) and any(r["cap"] > 0 for r in records)
 B(
     "L22-COUNTER-CHECK",
-    "layout_valid=%s reps_with_cap=%d/%d final_cap=%d"  # noqa: UP031
+    "layout_valid=%s reps_with_cap=%d/%d final_cap=%d"
     % (
         counter_layout_valid,
         sum(r["cap"] > 0 for r in records),
@@ -208,7 +209,7 @@ else:
             read = "DEQUANT_CACHE_CAPACITY_EVICTION_POLICY_TARGET"
             B(
                 "L22-READ-DETAIL",
-                "churned_n=%d nonchurned_n=%d churn_median_ms=%.2f clean_median_ms=%.2f difference_ms=%.2f"  # noqa: UP031
+                "churned_n=%d nonchurned_n=%d churn_median_ms=%.2f clean_median_ms=%.2f difference_ms=%.2f"
                 % (
                     len(churned),
                     len(nonchurned),
@@ -233,6 +234,6 @@ else:
 run_rc = 0 if not died and counter_layout_valid else 1
 B(
     "L22-DONE",
-    "run_rc=%d died=%s counter_layout_valid=%s" % (run_rc, died, counter_layout_valid),  # noqa: UP031
+    "run_rc=%d died=%s counter_layout_valid=%s" % (run_rc, died, counter_layout_valid),
 )
 sys.exit(run_rc)

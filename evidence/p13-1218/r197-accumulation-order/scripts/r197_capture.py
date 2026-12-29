@@ -330,9 +330,9 @@ def main():
                 server_pid=proc.pid,
                 server_command=command,
                 no_cache="fresh_server_process",
-                trace_directory=str(run_dir / "traces")
-                if PROFILER is not None
-                else None,
+                trace_directory=(
+                    str(run_dir / "traces") if PROFILER is not None else None
+                ),
             )
             request = {
                 "prompt": ids,

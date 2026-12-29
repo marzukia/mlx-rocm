@@ -227,9 +227,9 @@ def _group(sessions, labels, field):
         "process_means_ms": process_means,
         "process_mean_ms": _mean(process_means),
         "process_se_ms": _se(process_means),
-        "process_spread_ms": max(process_means) - min(process_means)
-        if process_means
-        else None,
+        "process_spread_ms": (
+            max(process_means) - min(process_means) if process_means else None
+        ),
         "values_ms": values,
     }
 
@@ -379,9 +379,11 @@ def combine(session1_path, session2_path):
             "condition_met": not (
                 attributed or excluded or control_weak or not v5_pass
             ),
-            "outcome": "UNCLASSIFIED"
-            if not (attributed or excluded or control_weak or not v5_pass)
-            else "NOT_MET",
+            "outcome": (
+                "UNCLASSIFIED"
+                if not (attributed or excluded or control_weak or not v5_pass)
+                else "NOT_MET"
+            ),
         },
     }
     return {

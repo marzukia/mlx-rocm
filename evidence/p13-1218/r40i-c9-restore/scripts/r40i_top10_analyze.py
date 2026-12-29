@@ -48,10 +48,12 @@ def main():
         "restored_flag_order": payloads["restored-flag"]["top10_indices"],
         "restored_noflag_order": payloads["restored-noflag"]["top10_indices"],
         "pr_flag_order": payloads["pr-flag"]["top10_indices"],
-        "verdict": "MOVED_ON_RESTORED_FLAG_CELL"
-        if payloads["restored-flag"]["top10_indices"]
-        != payloads["pr-flag"]["top10_indices"]
-        else "STABLE",
+        "verdict": (
+            "MOVED_ON_RESTORED_FLAG_CELL"
+            if payloads["restored-flag"]["top10_indices"]
+            != payloads["pr-flag"]["top10_indices"]
+            else "STABLE"
+        ),
     }
     analysis = {
         "status": "R40I_TOP10_OPERATOR_FINDING",

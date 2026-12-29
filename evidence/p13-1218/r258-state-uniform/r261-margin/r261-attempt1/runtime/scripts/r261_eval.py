@@ -127,9 +127,11 @@ def _process(item, expected):
         "t": t,
         "W15_ms": w15,
         "W5_ms": w5,
-        "D15_ms": trend["slope_ms_per_rep"] * 15
-        if trend["slope_ms_per_rep"] is not None
-        else None,
+        "D15_ms": (
+            trend["slope_ms_per_rep"] * 15
+            if trend["slope_ms_per_rep"] is not None
+            else None
+        ),
         "window_difference_ms": window_difference,
         "settled": settled,
     }

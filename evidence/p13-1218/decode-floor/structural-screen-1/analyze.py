@@ -78,9 +78,9 @@ for (face, pair, first), a in sorted(records.items()):
                 "mean_delta_ms": mean,
                 "sample_sd_ms": sd,
                 "three_se_ms": three_se,
-                "absolute_delta_exceeds_three_se": abs(median) > three_se
-                if three_se is not None
-                else None,
+                "absolute_delta_exceeds_three_se": (
+                    abs(median) > three_se if three_se is not None else None
+                ),
             }
         )
 

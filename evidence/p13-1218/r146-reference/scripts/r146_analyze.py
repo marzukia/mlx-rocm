@@ -199,9 +199,9 @@ def analyze_arm(root, mode):
         "coverage_ratio": coverage,
         "per_rep_coverage": coverage_values,
         "coverage_gate": {
-            "status": "PASS"
-            if not any("COVERAGE" in error for error in errors)
-            else "FAIL",
+            "status": (
+                "PASS" if not any("COVERAGE" in error for error in errors) else "FAIL"
+            ),
             "band": [0.85, 1.0],
         },
         "class_rollup": class_rollup,
@@ -287,15 +287,17 @@ def main():
         gaps[cls] = {
             "candidate_scaled_ms": candidate_ms,
             "reference_kernel_ms_per_pass": reference_ms,
-            "signed_gap_ms": candidate_ms - reference_ms
-            if reference_ms is not None
-            else None,
-            "absolute_gap_ms": abs(candidate_ms - reference_ms)
-            if reference_ms is not None
-            else None,
-            "at_or_above_20ms": abs(candidate_ms - reference_ms) >= 20
-            if reference_ms is not None
-            else False,
+            "signed_gap_ms": (
+                candidate_ms - reference_ms if reference_ms is not None else None
+            ),
+            "absolute_gap_ms": (
+                abs(candidate_ms - reference_ms) if reference_ms is not None else None
+            ),
+            "at_or_above_20ms": (
+                abs(candidate_ms - reference_ms) >= 20
+                if reference_ms is not None
+                else False
+            ),
         }
     eligible = [
         cls
@@ -346,9 +348,11 @@ def main():
             "denominator_changed": False,
         },
         "contamination": {
-            "label": "CONTAMINATED_FOR_CLASS_PRICING"
-            if contaminated
-            else "CLEAN_FOR_CLASS_PRICING",
+            "label": (
+                "CONTAMINATED_FOR_CLASS_PRICING"
+                if contaminated
+                else "CLEAN_FOR_CLASS_PRICING"
+            ),
             "threshold_movement_ratio": 0.03,
             "rows": contamination_rows,
             "untouched_rows": [

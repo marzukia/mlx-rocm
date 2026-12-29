@@ -82,9 +82,11 @@ def main():
         "status": status,
         "sign_split": sign_split,
         "verdict": "SPLIT" if sign_split else status,
-        "anchor_action": "MEASURED_ANCHOR_DEVIATION_WITH_SPREAD"
-        if status == "MEASURED_ANCHOR_DEVIATION_WITH_SPREAD"
-        else "NO_ANCHOR_CHANGE",
+        "anchor_action": (
+            "MEASURED_ANCHOR_DEVIATION_WITH_SPREAD"
+            if status == "MEASURED_ANCHOR_DEVIATION_WITH_SPREAD"
+            else "NO_ANCHOR_CHANGE"
+        ),
         "anchor_changed": False,
         "board_edited": False,
         "answer_key_repinned": False,

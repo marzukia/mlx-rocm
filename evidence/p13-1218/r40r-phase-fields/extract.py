@@ -111,9 +111,9 @@ def main():
                         "wall_ms": wall,
                         **values,
                         "phase_sum_ms": phase_sum,
-                        "share_of_wall": phase_sum / wall
-                        if complete and wall
-                        else None,
+                        "share_of_wall": (
+                            phase_sum / wall if complete and wall else None
+                        ),
                     }
                 )
 
@@ -125,9 +125,11 @@ def main():
             "basis": "AS-A-BANKED",
             "face": face,
             "rep_count": len(rows),
-            "summary_scope": "PHI4_15_FILES"
-            if face == "phi4-mini"
-            else "FIVE_BANK_RESULTS_EXCLUDING_PHI4",
+            "summary_scope": (
+                "PHI4_15_FILES"
+                if face == "phi4-mini"
+                else "FIVE_BANK_RESULTS_EXCLUDING_PHI4"
+            ),
             "faces_without_phase_fields": all(
                 row[field] is None for row in rows for field in FIELDS
             ),

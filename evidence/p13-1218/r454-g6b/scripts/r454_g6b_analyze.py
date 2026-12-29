@@ -151,9 +151,11 @@ def main():
             "hybrid_decode_gain_vs_full_off_ms_per_token": decode_gain,
             "hybrid_prefill_minus_full_off_ms": residual_off,
             "hybrid_prefill_minus_full_packed_ms": residual_packed,
-            "arm_pattern_branch": "BRANCH_1_HYBRID_KEEPS_DECODE_GAIN_AND_CLEARS_PREFILL_TAX"
-            if decode_gain > 0 and residual_off <= 0
-            else "BRANCH_2_PREFILL_TAX_PERSISTS",
+            "arm_pattern_branch": (
+                "BRANCH_1_HYBRID_KEEPS_DECODE_GAIN_AND_CLEARS_PREFILL_TAX"
+                if decode_gain > 0 and residual_off <= 0
+                else "BRANCH_2_PREFILL_TAX_PERSISTS"
+            ),
             "paired_verdict": "VOID_NO_VALID_WORD_OUTPUT_ALGORITHM_PAIR",
         }
         predictions[face] = {

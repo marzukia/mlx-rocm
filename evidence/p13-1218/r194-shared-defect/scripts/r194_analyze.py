@@ -73,9 +73,11 @@ def rounding_record(delta, control):
         ratio = np.divide(delta, ulp, out=np.zeros_like(delta), where=ulp > 0)
         ratio[(ulp == 0) & (delta > 0)] = np.inf
         result[name] = {
-            "formula": "delta / abs(spacing(control))"
-            if name == "float32_ulp"
-            else "delta / 2^(float32_exponent_field-134), subnormal=2^-133",
+            "formula": (
+                "delta / abs(spacing(control))"
+                if name == "float32_ulp"
+                else "delta / 2^(float32_exponent_field-134), subnormal=2^-133"
+            ),
             "screen_band": BAND,
             "within_8_count": int(np.count_nonzero(ratio <= 8)),
             "within_16_count": int(np.count_nonzero(ratio <= 16)),
@@ -125,9 +127,9 @@ def pair_record(control, candidate):
         "max_abs_delta": float(np.max(delta)),
         "mean_abs_delta": float(np.mean(delta)),
         "median_abs_delta": float(np.median(delta)),
-        "nonzero_mean_abs_delta": float(np.mean(delta[delta > 0]))
-        if np.any(delta > 0)
-        else 0.0,
+        "nonzero_mean_abs_delta": (
+            float(np.mean(delta[delta > 0])) if np.any(delta > 0) else 0.0
+        ),
         "per_row": per_row,
         "vocab_block_distribution": {
             "block_size": BLOCK,
@@ -256,9 +258,11 @@ def main():
             "read_a": "FIRED" if read_a else "NOT_FIRED",
             "read_b": "NOT_FIRED" if read_a else "FIRED",
             "verdict": verdict,
-            "campaign": "make accumulation order independent of layout unlock both routes"
-            if read_a
-            else "K=8192 primary; attention kernel is a separate larger project",
+            "campaign": (
+                "make accumulation order independent of layout unlock both routes"
+                if read_a
+                else "K=8192 primary; attention kernel is a separate larger project"
+            ),
         },
         "word_streams": {
             "R181": {

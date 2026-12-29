@@ -448,9 +448,11 @@ def main():
     floor_status = (
         "MEASURED_NET"
         if floor_published
-        else "ABORT_NEGATIVE_FLOOR"
-        if status == "ABORT_NEGATIVE_FLOOR"
-        else "NOT_PRODUCED"
+        else (
+            "ABORT_NEGATIVE_FLOOR"
+            if status == "ABORT_NEGATIVE_FLOOR"
+            else "NOT_PRODUCED"
+        )
     )
     per_site_table = {
         "population": "kernel launches",

@@ -974,7 +974,13 @@ def main():
             incomplete_arms,
             identity_gate_fail_arms,
             void_pairs,
-        ) = [], [], [], [], []
+        ) = (
+            [],
+            [],
+            [],
+            [],
+            [],
+        )
         death_faces, death_list_by_face = set(), {}
         executed_face_order = []
         stop_reason = None
@@ -1098,13 +1104,13 @@ def main():
                         "closing_control_label": closing["label"],
                         "face_control_median_ms": face_control["median_ms"],
                         "closing_control_median_ms": closing["median_ms"],
-                        "agreement_percent": abs(
-                            closing["median_ms"] - face_control["median_ms"]
-                        )
-                        / face_control["median_ms"]
-                        * 100
-                        if face_control["median_ms"]
-                        else "NOT_RUN",
+                        "agreement_percent": (
+                            abs(closing["median_ms"] - face_control["median_ms"])
+                            / face_control["median_ms"]
+                            * 100
+                            if face_control["median_ms"]
+                            else "NOT_RUN"
+                        ),
                         "face_control_spread_ms": face_control["spread_ms"],
                         "closing_control_spread_ms": closing["spread_ms"],
                         "face_control_mad_ms": face_control[

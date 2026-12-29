@@ -262,12 +262,14 @@ def main():
                     "unmatched_count": acc_unmatched,
                     "note": "raw fragment elements and materialized tile values are retained in run/flag1.log",
                 },
-                "candidate_read": "V_LOAD_OFFSET"
-                if v_mismatches
-                else (
-                    "FRAGMENT_OUTPUT_MAPPING"
-                    if tile_beyond_floor
-                    else "NO_OPERAND_SITE_SURVIVES"
+                "candidate_read": (
+                    "V_LOAD_OFFSET"
+                    if v_mismatches
+                    else (
+                        "FRAGMENT_OUTPUT_MAPPING"
+                        if tile_beyond_floor
+                        else "NO_OPERAND_SITE_SURVIVES"
+                    )
                 ),
             }
             (out_dir / f"{name}.json").write_text(

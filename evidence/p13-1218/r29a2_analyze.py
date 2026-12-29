@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """Round 29a2 offline warm-state scaling analysis."""
 
 import hashlib
@@ -132,7 +133,7 @@ def write_outputs(out, result, prov, session):
     ]
     for row in result.get("round_records", []):
         lines.append(
-            "ROUND_REP round=%d T=%d wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s."  # noqa: UP031
+            "ROUND_REP round=%d T=%d wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s."
             % (
                 row["round"],
                 row["T"],
@@ -148,7 +149,7 @@ def write_outputs(out, result, prov, session):
         )
     for arm in result.get("aggregate", []):
         lines.append(
-            "AGGREGATE T=%d n=%d median_ms=%s spread_ms=%s active_before_bytes=%s active_before_relative_range=%s state_diverged=%s."  # noqa: UP031
+            "AGGREGATE T=%d n=%d median_ms=%s spread_ms=%s active_before_bytes=%s active_before_relative_range=%s state_diverged=%s."
             % (
                 arm["T"],
                 arm["n"],
@@ -179,7 +180,7 @@ def write_outputs(out, result, prov, session):
     if result.get("fit_pooled"):
         fit = result["fit_pooled"]
         lines.append(
-            "FIT_POOLED: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."  # noqa: UP031
+            "FIT_POOLED: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."
             % (
                 fit["c0_ms"],
                 fit["c1_ms_per_token"],
@@ -192,7 +193,7 @@ def write_outputs(out, result, prov, session):
         )
     for fit in result.get("fit_rounds", []):
         lines.append(
-            "FIT_ROUND round=%d: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."  # noqa: UP031
+            "FIT_ROUND round=%d: c0_ms=%.6f; c1=%.9f; c2=%.12f; relative_se=%s; control_pass=%s; n=%d; dof=%d."
             % (
                 fit["round"],
                 fit["c0_ms"],
@@ -271,7 +272,7 @@ def main():
     for t in TS:
         rows = sorted(by_t[t], key=lambda rec: rec["round"])
         if [rec["round"] for rec in rows] != [1, 2, 3]:
-            result["error"] = "T=%d does not have one rep in each round" % t  # noqa: UP031
+            result["error"] = "T=%d does not have one rep in each round" % t
             write_outputs(out, result, prov, session)
             return
         walls = [rec["wall_ms"] for rec in rows]

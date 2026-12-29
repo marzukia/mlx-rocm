@@ -72,9 +72,11 @@ def load_arm(label):
         "evictions": evictions,
         "cache_peak_bytes": [rep.get("cache_peak") for rep in reps],
         "peak_after_bytes": [rep.get("peak_after_bytes") for rep in reps],
-        "churn_label": "CHURN-FREE"
-        if evictions and all(value == 0 for value in evictions)
-        else "CHURNED",
+        "churn_label": (
+            "CHURN-FREE"
+            if evictions and all(value == 0 for value in evictions)
+            else "CHURNED"
+        ),
         "churn_label_basis": "EVICTIONS_ONLY_CLOUDY_R40K",
         "route_env_pass": route_env_pass,
         "env_lines": env_lines,

@@ -223,29 +223,35 @@ def evaluate(phases):
     reads = {
         "a": {
             "condition_met": bracket_stable,
-            "outcome": "BRACKET_MISSING"
-            if BRACKET_MISSING
-            else ("BRACKET_STABLE" if bracket_stable else "BRACKET_UNSTABLE"),
+            "outcome": (
+                "BRACKET_MISSING"
+                if BRACKET_MISSING
+                else ("BRACKET_STABLE" if bracket_stable else "BRACKET_UNSTABLE")
+            ),
         },
         "b": {
             "condition_met": control_ok,
-            "outcome": "CONTROLS_IN_BAND"
-            if control_ok
-            else "OFF_BAND_MILLISECONDS_ONLY",
+            "outcome": (
+                "CONTROLS_IN_BAND" if control_ok else "OFF_BAND_MILLISECONDS_ONLY"
+            ),
         },
         "c": {"condition_met": grade_decision == "PASS", "outcome": grade_decision},
         "d": {
             "condition_met": abs(paired_mean - 10.99) <= 2.0,
-            "outcome": "DERIVED_PAIRED_WITHIN_2MS"
-            if abs(paired_mean - 10.99) <= 2.0
-            else "DERIVED_PAIRED_DIFFERS",
+            "outcome": (
+                "DERIVED_PAIRED_WITHIN_2MS"
+                if abs(paired_mean - 10.99) <= 2.0
+                else "DERIVED_PAIRED_DIFFERS"
+            ),
         },
         "e": {"condition_met": False, "outcome": "NO_DEATH_IN_COMPLETED_PHASES"},
         "f": {
             "condition_met": board_settled,
-            "outcome": "BOARD_SETTLED"
-            if board_settled
-            else ("BRACKET_MISSING" if BRACKET_MISSING else "UNRESOLVED"),
+            "outcome": (
+                "BOARD_SETTLED"
+                if board_settled
+                else ("BRACKET_MISSING" if BRACKET_MISSING else "UNRESOLVED")
+            ),
         },
     }
     return {
@@ -518,7 +524,12 @@ def _main():
                         r.CONTROL_PYROOT,
                         r.CONTROL_WHEEL,
                         r.CONTROL_HEAD,
-                    ) = control_repo, control_pyroot, control_wheel, control_head
+                    ) = (
+                        control_repo,
+                        control_pyroot,
+                        control_wheel,
+                        control_head,
+                    )
                     arm = "control"
                 else:
                     (

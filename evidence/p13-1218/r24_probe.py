@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 24: one 978-token application call per rep, plain or profiled."""
 
 import hashlib
@@ -23,7 +24,7 @@ N_REPS = 10
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -51,17 +52,17 @@ def main():
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     ids = R.encode(tok, text, chat=True)
     if len(ids) != 978:
-        raise RuntimeError("prompt length is not 978: %d" % len(ids))  # noqa: UP031
+        raise RuntimeError("prompt length is not 978: %d" % len(ids))
     prompt_sha = hashlib.sha256(" ".join(map(str, ids)).encode()).hexdigest()
     B(
         "R24-ENV",
-        "arm=%s prompt_tokens=978 reps=%d model=%s clock=monotonic_ns"  # noqa: UP031
+        "arm=%s prompt_tokens=978 reps=%d model=%s clock=monotonic_ns"
         % (arm, N_REPS, model_src),
     )
     records = []
     for rep in range(N_REPS):
         start_ns = time.monotonic_ns()
-        B("R24-REP-START", "arm=%s rep=%d start_ns=%d" % (arm, rep, start_ns))  # noqa: UP031
+        B("R24-REP-START", "arm=%s rep=%d start_ns=%d" % (arm, rep, start_ns))
         active_before = mx.get_active_memory()
         t0 = time.perf_counter()
         tokens = R.identity_run(model, tok, ids, 1)
@@ -81,7 +82,7 @@ def main():
         records.append(record)
         B(
             "R24-REP-END",
-            "arm=%s rep=%d wall_ms=%.3f start_ns=%d end_ns=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"  # noqa: UP031
+            "arm=%s rep=%d wall_ms=%.3f start_ns=%d end_ns=%d active_before_bytes=%d active_after_bytes=%d stream_sha=%s"
             % (
                 arm,
                 rep,
@@ -97,7 +98,7 @@ def main():
     walls = [r["wall_ms"] for r in steady]
     B(
         "R24-STEADY",
-        "arm=%s n=%d median_ms=%.3f spread_ms=%.3f"  # noqa: UP031
+        "arm=%s n=%d median_ms=%.3f spread_ms=%.3f"
         % (arm, len(walls), statistics.median(walls), max(walls) - min(walls)),
     )
     payload = {

@@ -100,9 +100,9 @@ def _metrics(item):
         "stall_indices": stalls,
         "plateau_repetitions": len(plateau_walls),
         "plateau_mean_ms": plateau_mean,
-        "plateau_median_ms": statistics.median(plateau_walls)
-        if plateau_walls
-        else None,
+        "plateau_median_ms": (
+            statistics.median(plateau_walls) if plateau_walls else None
+        ),
         "plateau_se_ms": plateau_se,
         "plateau_first3_ms": plateau_walls[:3],
         "plateau_last3_ms": plateau_walls[-3:],

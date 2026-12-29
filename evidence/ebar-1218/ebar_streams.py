@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: SIM115, UP031
 """(C) streams fix-vs-old: one model per process (the battery discipline).
 Both rungs (id128 closed-chat + idfull), 512 gen tokens, the harness
 identity_run path. Captures the stream on the CURRENT wheel (the fa1459c
@@ -28,12 +29,12 @@ out = {
     "wheel": m.version("mlx"),
     "streams": streams,
 }
-json.dump(out, open("/tmp/ebar/streams-" + model_id + ".json", "w"), indent=1)  # noqa: SIM115
+json.dump(out, open("/tmp/ebar/streams-" + model_id + ".json", "w"), indent=1)
 print(
     "EBAR-STREAM-DONE "
     + model_id
     + " wheel="
     + m.version("mlx")
-    + " id128_n=%d idfull_n=%d" % (len(streams["id128"]), len(streams["idfull"])),  # noqa: UP031
+    + " id128_n=%d idfull_n=%d" % (len(streams["id128"]), len(streams["idfull"])),
     flush=True,
 )

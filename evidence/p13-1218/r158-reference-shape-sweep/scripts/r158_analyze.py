@@ -216,9 +216,9 @@ def analyze_run(root, length):
             "attention_ms_per_launch": attention_ms / launches,
             "attention_ms_per_layer": attention_ms / LAYERS,
             "attention_work_flops_model": work_flops,
-            "attention_tflop_per_s": work_flops / (attention_ms / 1000) / 1e12
-            if attention_ms
-            else None,
+            "attention_tflop_per_s": (
+                work_flops / (attention_ms / 1000) / 1e12 if attention_ms else None
+            ),
             "work_model": "2*24*128*prompt_n^2*31; banked Cloudy normalization",
         }
     if not attention_metrics:
@@ -233,9 +233,11 @@ def analyze_run(root, length):
             "coverage_ratio": coverage,
             "per_rep_coverage": per_rep_coverage,
             "coverage_gate": {
-                "status": "PASS"
-                if not any("COVERAGE" in error for error in errors)
-                else "FAIL",
+                "status": (
+                    "PASS"
+                    if not any("COVERAGE" in error for error in errors)
+                    else "FAIL"
+                ),
                 "band": [0.85, 1.0],
             },
             "class_rollup": class_rollup,

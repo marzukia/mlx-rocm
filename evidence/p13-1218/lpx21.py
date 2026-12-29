@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 21: composition inside the application's graded prompt call.
 
 CAP and REFINSTR are separate processes. CAP exports the dot histogram from
@@ -46,7 +47,7 @@ call_shapes = []
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -123,7 +124,7 @@ text = (REPO / "harness/battery/identity_prompt.txt").read_text()
 ids = R.encode(tok, text, chat=True)
 B(
     "21-START",
-    "round 21 mode=%s run=%s prompt_tokens=%d wheel=%s" % (mode, run, len(ids), md),  # noqa: UP031
+    "round 21 mode=%s run=%s prompt_tokens=%d wheel=%s" % (mode, run, len(ids), md),
 )
 
 
@@ -187,10 +188,10 @@ if mode == "CAP":
     cap_json = outdir / "raw" / (f"cap_run{run}.json")
     cap_json.write_text(json.dumps(data, sort_keys=True))
     for lab, cnt in sorted(hist.items(), key=lambda item: (-item[1], item[0])):
-        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))  # noqa: UP031
+        B("CAP-DOT-LABEL", "%d %s" % (cnt, lab))
     B(
         "CAP-DONE",
-        "dot_file=%s total_ops=%d no_launch=%d dot_launch_class=%d stream_sha=%s call_shapes=%s"  # noqa: UP031
+        "dot_file=%s total_ops=%d no_launch=%d dot_launch_class=%d stream_sha=%s call_shapes=%s"
         % (
             dotfile,
             dot_total,
@@ -241,12 +242,12 @@ ops_expected = cap["dot_launch_class"]
 ops_coverage = launch_equiv / ops_expected * 100 if ops_expected else 0.0
 B(
     "OPS-SEEN",
-    "calls=%d kvset_calls=%d launch_equiv=%d (each KVSET call contributes its two write launches)"  # noqa: UP031
+    "calls=%d kvset_calls=%d launch_equiv=%d (each KVSET call contributes its two write launches)"
     % (ops_calls, kvset_calls, launch_equiv),
 )
 B(
     "OPS-EXPECTED",
-    "measured_dot_launch_class=%d raw_dot_total=%d no_launch=%d ops_coverage=%.2f%%"  # noqa: UP031
+    "measured_dot_launch_class=%d raw_dot_total=%d no_launch=%d ops_coverage=%.2f%%"
     % (ops_expected, cap["dot_total"], cap["no_launch"], ops_coverage),
 )
 
@@ -257,7 +258,7 @@ for cls, c, s in _records:
     class_walls[cls].append(c + s)
 B(
     "FLOOR",
-    "per_op_floor=%.2f us = (instr_ms - ref_ms) / wrapped_calls = (%.2f - %.2f) ms / %d; uniform per-call sync assumption"  # noqa: UP031
+    "per_op_floor=%.2f us = (instr_ms - ref_ms) / wrapped_calls = (%.2f - %.2f) ms / %d; uniform per-call sync assumption"
     % (per_op_floor * 1e6, instr_wall * 1000, ref_wall * 1000, ops_calls),
 )
 B("TABLE-START", "serialized and floor-corrected rows; denominators named on each line")
@@ -270,7 +271,7 @@ for cls in sorted(class_walls, key=lambda c: -sum(class_walls[c])):
     fc_rows[cls] = floor_corrected
     B(
         "TABLE",
-        "%s n=%d serialized_ms=%.4f floor_corrected_ms=%.4f floor_x_n_us=%.2f"  # noqa: UP031
+        "%s n=%d serialized_ms=%.4f floor_corrected_ms=%.4f floor_x_n_us=%.2f"
         % (cls, n, serialized * 1000, floor_corrected * 1000, per_op_floor * n * 1e6),
     )
 B("TABLE-DONE", "")
@@ -279,7 +280,7 @@ partition_coverage = tot_fc / ref_wall * 100 if ref_wall else 0.0
 gate_ok = 85.0 <= ops_coverage <= 100.0 and 85.0 <= partition_coverage <= 100.0
 B(
     "COVERAGE",
-    "ops_seen=%d ops_expected=%d ops_coverage=%.2f%% fc_total_ms=%.4f ref_wall_ms=%.4f partition_coverage=%.2f%% gate=%s"  # noqa: UP031
+    "ops_seen=%d ops_expected=%d ops_coverage=%.2f%% fc_total_ms=%.4f ref_wall_ms=%.4f partition_coverage=%.2f%% gate=%s"
     % (
         launch_equiv,
         ops_expected,
@@ -358,5 +359,5 @@ else:
     B("READ", read)
 
 run_rc = 0 if ref_tokens == instr_tokens else 1
-B("21-DONE", "run_rc=%d coverage_gate=%s" % (run_rc, gate_ok))  # noqa: UP031
+B("21-DONE", "run_rc=%d coverage_gate=%s" % (run_rc, gate_ok))
 sys.exit(run_rc)

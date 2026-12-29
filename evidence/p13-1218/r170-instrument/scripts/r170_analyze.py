@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# fmt: off
+# isort: skip_file
 """Write a round analysis with explicit wheel-named control baseline gates."""
 
 import argparse
@@ -136,9 +138,7 @@ def main():
             "candidate_gate": (
                 "NOT_EVALUATED_WHEEL_REJECTED"
                 if wheel_rejected
-                else "EVALUATED"
-                if applies
-                else "NOT_RUN_NO_ACCEPTED_SET_FOR_WHEEL"
+                else "EVALUATED" if applies else "NOT_RUN_NO_ACCEPTED_SET_FOR_WHEEL"
             ),
         },
     }

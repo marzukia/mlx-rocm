@@ -249,12 +249,12 @@ def comparison(face, window, pair):
         "executed_order": [item["arm"] for item in pair],
         "control_median_ms": control_median,
         "candidate_median_ms": candidate_median,
-        "candidate_minus_control_delta_ms": candidate_median - control_median
-        if measured
-        else "NOT_RUN",
-        "banked_window_A_wall_ms": banked["banked_wall_ms"]
-        if window == "A"
-        else "NOT_APPLICABLE",
+        "candidate_minus_control_delta_ms": (
+            candidate_median - control_median if measured else "NOT_RUN"
+        ),
+        "banked_window_A_wall_ms": (
+            banked["banked_wall_ms"] if window == "A" else "NOT_APPLICABLE"
+        ),
         "control_spread_ms": control.get("spread_ms"),
         "candidate_spread_ms": candidate.get("spread_ms"),
         "control_outlier_count": control.get("outlier_count"),
@@ -270,9 +270,11 @@ def comparison(face, window, pair):
         == banked["logits_sha256"],
         "death_list": deaths,
         "incomplete_arms": incomplete,
-        "wall_quote_status": "NO_WALL_QUOTE_OUTPUT_MOVE"
-        if output_move
-        else ("MEASURED" if measured else "NOT_RUN"),
+        "wall_quote_status": (
+            "NO_WALL_QUOTE_OUTPUT_MOVE"
+            if output_move
+            else ("MEASURED" if measured else "NOT_RUN")
+        ),
         "pair_status": pair_status,
         "cross_window": "NOT_APPLICABLE_WITHIN_REGION",
     }
@@ -401,9 +403,9 @@ def evaluate_session(runs):
             )
     return {
         "percentage_publishable": publishable,
-        "session_label": "PERCENTAGE_PUBLISHABLE"
-        if publishable
-        else "MILLISECONDS_ONLY",
+        "session_label": (
+            "PERCENTAGE_PUBLISHABLE" if publishable else "MILLISECONDS_ONLY"
+        ),
         "control_bands": control_bands,
         "output_move_faces": output_move_faces,
         "gated_face": "phi4-mini",

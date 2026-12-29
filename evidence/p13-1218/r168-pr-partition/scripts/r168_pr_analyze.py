@@ -215,9 +215,9 @@ def main():
                 "unprofiled_wall_ms": plain_record["wall_ms"],
                 "gpu_ms": gpu_ms,
                 "matrix_quantised_matmul_ms": quant_ms,
-                "coverage_ratio": gpu_ms / record["wall_ms"]
-                if record["wall_ms"]
-                else None,
+                "coverage_ratio": (
+                    gpu_ms / record["wall_ms"] if record["wall_ms"] else None
+                ),
                 "stream_sha": record.get("stream_sha"),
                 "kernel_rows": kernel_rows,
                 "class_rows": class_rows,

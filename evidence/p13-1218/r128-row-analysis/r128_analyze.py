@@ -140,9 +140,9 @@ def main():
             "all_rows_different_any": bool(rows_any.all()),
             "rows_0_31_bit_equal": first_32_equal,
             "first_32_rows_evaluated": evaluated,
-            "first_32_rows_max_abs": float(delta[:, :, :evaluated, :].max())
-            if evaluated
-            else 0.0,
+            "first_32_rows_max_abs": (
+                float(delta[:, :, :evaluated, :].max()) if evaluated else 0.0
+            ),
             "max_abs": float(delta.max()),
             "entries_different_at_all": int((delta != 0).sum()),
             "entries_different_gt_1e-3": int((delta > 1e-3).sum()),

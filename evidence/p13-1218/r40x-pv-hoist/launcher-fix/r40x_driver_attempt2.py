@@ -622,9 +622,11 @@ def occupancy_for(key, target, wheel):
                     if line.startswith("TRAFFIC_MODEL ")
                 ],
                 "global_load_store_counters": "NOT_EXPOSED",
-                "status": "PASS"
-                if proc.returncode == 0 and attributes and occupancy_lines
-                else "FAIL_VOID",
+                "status": (
+                    "PASS"
+                    if proc.returncode == 0 and attributes and occupancy_lines
+                    else "FAIL_VOID"
+                ),
             }
         )
     except Exception as exc:  # noqa: BLE001
@@ -780,9 +782,9 @@ def analyze():
                 arms[label] = {
                     "present": False,
                     "output_gate_pass": False,
-                    "rc": int(rc_path.read_text().strip())
-                    if rc_path.exists()
-                    else None,
+                    "rc": (
+                        int(rc_path.read_text().strip()) if rc_path.exists() else None
+                    ),
                 }
                 continue
             payload = json.loads(path.read_text())

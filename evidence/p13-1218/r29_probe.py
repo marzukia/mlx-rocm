@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa: UP031
 """ROUND 29: one full-depth prompt-length arm per process."""
 
 import ctypes
@@ -35,7 +36,7 @@ CURRENT_T = 0
 def B(tag, msg):
     now = datetime.now(UTC)
     print(
-        "B-%s %s ts=%s.%03d"  # noqa: UP031
+        "B-%s %s ts=%s.%03d"
         % (tag, msg, now.strftime("%H:%M:%S"), now.microsecond // 1000),
         flush=True,
     )
@@ -90,7 +91,7 @@ def main():
         raise SystemExit("usage: r29_probe.py T MODEL_SRC OUT_DIR")
     requested_t = int(sys.argv[1])
     if requested_t not in ALLOWED_T:
-        raise SystemExit("unsupported T %d" % requested_t)  # noqa: UP031
+        raise SystemExit("unsupported T %d" % requested_t)
     CURRENT_T = requested_t
     model_src, out_dir = sys.argv[2:]
     out = Path(out_dir)
@@ -109,13 +110,13 @@ def main():
     loaded_config_layers = model.model.num_hidden_layers
     if readback_layers != 32 or loaded_config_layers != 32:
         raise RuntimeError(
-            "full-depth readback mismatch: list=%d config=%d"  # noqa: UP031
+            "full-depth readback mismatch: list=%d config=%d"
             % (readback_layers, loaded_config_layers)
         )
     text = (REPO / "harness/battery/identity_prompt.txt").read_text()
     full_ids = R.encode(tok, text, chat=True)
     if len(full_ids) != 978:
-        raise RuntimeError("full prompt length is not 978: %d" % len(full_ids))  # noqa: UP031
+        raise RuntimeError("full prompt length is not 978: %d" % len(full_ids))
     ids = full_ids[:requested_t]
     if len(ids) != requested_t:
         raise RuntimeError("arm prompt length mismatch")
@@ -123,7 +124,7 @@ def main():
     pin_env = os.environ.get("MLX_ROCM_DEQUANT_F32_PIN", "default")
     B(
         "R29-ENV",
-        "T=%d readback_layers=%d loaded_config_layers=%d prompt_tokens=%d prompt_sha256=%s full_prompt_sha256=%s prompt_form=open-cut-prefix model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s reps=%d cold_excluded=1"  # noqa: UP031
+        "T=%d readback_layers=%d loaded_config_layers=%d prompt_tokens=%d prompt_sha256=%s full_prompt_sha256=%s prompt_form=open-cut-prefix model=%s resolved_model=%s wheel_so_md5=%s weight_file_bytes=%d active_loaded_bytes=%d pin_env=%s reps=%d cold_excluded=1"
         % (
             requested_t,
             readback_layers,
@@ -174,7 +175,7 @@ def main():
         records.append(record)
         B(
             "R29-REP",
-            "T=%d rep=%d cold=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"  # noqa: UP031
+            "T=%d rep=%d cold=%s wall_ms=%.6f evictions=%s active_before_bytes=%s active_after_bytes=%s peak_after_bytes=%s cache_after_bytes=%s stream_sha=%s error=%s"
             % (
                 requested_t,
                 rep,
@@ -272,11 +273,11 @@ def main():
         "output_gate": output_gate,
         "valid": valid,
     }
-    (out / ("T%d.json" % requested_t)).write_text(json.dumps(payload, indent=2) + "\n")  # noqa: UP031
+    (out / ("T%d.json" % requested_t)).write_text(json.dumps(payload, indent=2) + "\n")
     run_rc = 0 if valid else 2
     B(
         "R29-DONE",
-        "T=%d run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"  # noqa: UP031
+        "T=%d run_rc=%d valid=%s steady_n=%d median_ms=%s spread_ms=%s evictions=%s"
         % (
             requested_t,
             run_rc,
