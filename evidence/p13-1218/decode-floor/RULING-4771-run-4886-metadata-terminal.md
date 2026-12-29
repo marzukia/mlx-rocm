@@ -1,0 +1,21 @@
+# RULING-4771 — run 4886 metadata-only terminal
+
+VERDICT: VOID WITH RERUN / MEM-SOFT / ESCALATED. The run supplies no repaired terminal record, branch, pull request, or verdict. The mlx-rocm pull request remains open and is not merge-ready; the published board remains 0/10.
+
+## Evidence read this turn
+
+- Run evidence: the credential-visible run API returns ticket_not_visible_to_credential, so the preserved local record, the orchestrator’s decision card, and hall-monitor issue #1365 are the sources. The local live record has input 38479 + output 2181 + cache_read 0 = 40660 tokens, reasoning 0, three turns, verdict=null, and wall=240 seconds = 4 minutes. The token bound is not visible through this credential, so no overage percentage is claimed. The handoff records empty-final; the salvage manifest records rc=143 at 2026-12-29T14:02:59Z with stop_signal=none.
+- Issue #1365 records run 4886 ended unclean/mem-soft at 2026-12-29T14:03:06Z, peak memory=8393842688 bytes (7.8G of the 8G cap), wall=265 seconds. The local wall of 240 seconds differs by 25 seconds; both are preserved as record-fidelity discrepancies. Summary is intermediate; gate_results, artifacts, and pr_url are null.
+- Actual commits and files: the run head is 5ab0de09ec24e64d0ed0d5027cea540bd05d5bef, exactly verified main and the existing correction branch fix/1364-terminal-fidelity-budget. The worktree is clean detached at main. Hall-monitor salvage ref fleetwork-salvage/4886=3d344cd6b041739db7c8e45af2c4ba484e28ceb6 contains salvage.tar only; it is preserved and is not a delivered metadata repair. No branch or pull request was created for issue #1365.
+- Checks: pull request #1346 remains OPEN with mergeStateStatus=BEHIND at original head a08856bf3f25aad4c09a96d64a12c449d3985. The main check API returns five check runs, four successful and one skipped; no run-specific check or link-check entry was delivered for the metadata repair. The mlx-rocm board checker passes 10/10 rows at cebe0356; no hall-monitor repair row or performance result was delivered.
+- Identifier scan (single git grep tree pass plus path and staged-diff scans; tree/diff lines): hostname 0/0; tailnet 3/0; operator 13/0; operator-home 10/0; guest-user 0/0; guest-LAN 0/0; guest-models 0/0; personal-domain 6/0; personal-email 0/0; persona families aggregate 3043/0. Tree total 3075; staged diff 0.
+- Delivery: no metadata repair, API readback, run pr_url, gate result, or artifact was delivered. The original run 4876 row remains terminal_pending instead of the preserved REVIEW-PASS evidence.
+
+## Ruling
+
+- Under the standing execution-defect control, the memory-soft kill, empty final, and missing metadata repair make run 4886 VOID WITH RERUN / MEM-SOFT / ESCALATED. Preserve the original run row and salvage ref fleetwork-salvage/4886=3d344cd6b041739db7c8e45af2c4ba484e28ceb6; do not silently retry, directly edit the database, or rewrite the row.
+- The orchestrator’s decision card and hall-monitor issue #1365 require the affected repair lane to stop pending the orchestrator/operator decision. The next metadata-only repair must use the existing API lane only, restore structured gate results and missing metadata from preserved output and session evidence without inventing values, keep the original terminal state and verdict surface intact, run narrow applicable checks, and end only after API readback proves the repaired record and the original PR URL remain intact. After readback, the assigned doer self-dispatches one rebase of PR #1346 onto verified main 5ab0de09 and a fresh cross-agent xhigh review; no self-review or merge is authorized. Separately, #1364 remains stopped after run 4885 with no further pool rerun until the operator deviation decision. No code change, merge, deploy, remote history rewrite, anchor change, gate change, answer-key change, or vLLM change is authorized.
+
+## Provenance
+
+- Sources read: hall-monitor issue #1365 comment and origin card VaKxvBr70mYy; the orchestrator’s decision card mSMV8XYI5mim; preserved local live, handoff, salvage, session, and run-brief records; GitHub pull/check APIs; hosted and bare-mirror refs; mlx-rocm board checker; independent tree identifier scan; GATEKEEPER CODE C2, C4, C6, C7, C15, and C20.
