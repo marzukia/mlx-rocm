@@ -6,7 +6,7 @@ Dispatch a gap analysis between llamacpp decode paths and ours"
 
 ## Question
 
-At record head b0030cb16cd884679d5bfbd2eb5d0aeaecf6445a, which structural differences between the reference decode path and ours explain the decode deficit? Separate measured facts from hypotheses; hardware is not a cause.
+At source head b0030cb16cd884679d5bfbd2eb5d0aeaecf6445a on candidate/r242-repeat-control, which structural differences between the reference decode path and ours explain the decode deficit? Resolve the current dispatch base by ls-remote at launch and verify ancestry. Separate measured facts from hypotheses; hardware is not a cause.
 
 ## Scope and controls
 
@@ -14,7 +14,7 @@ At record head b0030cb16cd884679d5bfbd2eb5d0aeaecf6445a, which structural differ
 - Decode only. Prefill and MTP are context, not new graded rows.
 - Precision is not a resource. Do not propose a narrower or wider dtype as the speed fix; test memory layout, staging, scheduling, occupancy, kernel selection, and full-width materialisation.
 - Every gap claim needs a reference source or banked measurement. Do not invent a gate, floor, anchor, or answer key.
-- Route through the orchestrator to the doer. Do not self-dispatch while the correction hold stands.
+- Self-dispatch is authorized by operator msgId 1587397448626864140. Notify the orchestrator and supersede the earlier routed request; preserve the correction hold for all other work.
 
 ## Sources to read
 
