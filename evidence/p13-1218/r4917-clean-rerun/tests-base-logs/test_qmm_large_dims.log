@@ -1,0 +1,26 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=32840 N=16 K=128 dt=2
+[gemm-decide] M=32840 N=16 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=32840 N=16 K=128
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=32840 N=16 K=128
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[gemm-pipe] FILL M=32840 N=18 K=128 dt=2
+[gemm-decide] M=32840 N=18 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=32840 N=32 K=128 dt=2
+[gemm-decide] M=32840 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=32840 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=32840 N=33 K=128 dt=2
+[gemm-decide] M=32840 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=32840 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=64 N=33000 K=128 dt=2
+[gemm-decide] M=64 N=33000 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.615s
+
+OK
+[qmm-dcache-stats] hits=0 weak_drops=1 weak_drop_bytes=8407040 inserts=3 insert_bytes=25221120 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=16814080 max_bytes_effective=4116185088 effective_cap=4116185088 resident_entries=2 resident_bytes=16814080 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=108320416
+Warning: Resource leak detected by SharedSignalPool, 1 Signals leaked.

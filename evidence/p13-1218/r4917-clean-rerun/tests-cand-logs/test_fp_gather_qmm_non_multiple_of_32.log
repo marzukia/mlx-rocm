@@ -1,0 +1,163 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+EEEEEEEE[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=128 N=1 K=1040 dt=14
+[gemm-decide] M=128 N=1 K=1040 dt=14 batch=64 path=heuristic algo=67c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=67c20100000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=1 K=1040
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=67c20100000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=1 K=1040
+E[gemm-pipe] FILL M=128 N=50 K=1040 dt=14
+[gemm-decide] M=128 N=50 K=1040 dt=14 batch=8 path=heuristic algo=b4c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E[gemm-pipe] FILL M=1040 N=1 K=512 dt=14
+[gemm-decide] M=1040 N=1 K=512 dt=14 batch=64 path=heuristic algo=dbc60100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E[gemm-pipe] FILL M=1040 N=50 K=512 dt=14
+[gemm-decide] M=1040 N=50 K=512 dt=14 batch=8 path=heuristic algo=d0c60100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=True, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=False, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=True, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=False, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=True, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=False, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=True, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=False, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=True, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=1040, N=128, transpose=True, sorted_indices=False, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=True, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_fp_gather_qmm_non_multiple_of_32 (test_quantized.TestQuantized.test_fp_gather_qmm_non_multiple_of_32) (K=512, N=1040, transpose=False, sorted_indices=False, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1128, in check
+    self.assertLess((y_q - y_hat).abs().max(), self.FP_TAIL_TOLS[dtype])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+----------------------------------------------------------------------
+Ran 1 test in 2.929s
+
+FAILED (errors=12)
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=324322560

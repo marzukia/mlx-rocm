@@ -1,0 +1,861 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=128 N=8 K=128 dt=2
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=8 K=128
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=4e240200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=8 K=128
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[gemm-pipe] FILL M=128 N=18 K=128 dt=2
+[gemm-decide] M=128 N=18 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=8 K=128 dt=2
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=8 K=256 dt=2
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=18 K=256 dt=2
+[gemm-decide] M=128 N=18 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=8 K=256 dt=2
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=8 K=128 dt=2
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=18 K=128 dt=2
+[gemm-decide] M=256 N=18 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=8 K=128 dt=2
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=8 K=256 dt=2
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=18 K=256 dt=2
+[gemm-decide] M=256 N=18 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=8 K=256 dt=2
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=32 K=128 dt=2
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=32 K=128 dt=2
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=32 K=256 dt=2
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=32 K=256 dt=2
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=32 K=128 dt=2
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=32 K=128 dt=2
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=32 K=256 dt=2
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=32 K=256 dt=2
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=33 K=128 dt=2
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=33 K=128 dt=2
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=33 K=256 dt=2
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=33 K=256 dt=2
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=33 K=128 dt=2
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=33 K=128 dt=2
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=33 K=256 dt=2
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=33 K=256 dt=2
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=64 K=128 dt=2
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=64 K=128 dt=2
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=64 K=256 dt=2
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=128 N=64 K=256 dt=2
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=64 K=128 dt=2
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=64 K=128 dt=2
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=64 K=256 dt=2
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-pipe] FILL M=256 N=64 K=256 dt=2
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pin_first algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=18 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=18 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=18 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=18 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=18 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=8 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=32 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=33 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=128 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=128 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-decide] M=256 N=64 K=256 dt=2 batch=1 path=pipe algo=4e240200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=128, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(7628, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=128, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(1.27637, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=128, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(21920, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=128, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(19472, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=128, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(20784, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=128, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(18944, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=128, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.244385, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=128, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(11744, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=128, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.210327, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=128, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.281494, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=128, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.238037, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=128, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.524902, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=64, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.240112, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=64, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.338379, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=64, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.185547, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=64, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.412354, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=64, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.335938, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=64, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.427734, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=64, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.254395, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=64, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.214478, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=64, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.282471, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=64, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.364014, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=64, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.453125, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=32, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.238403, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=32, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.352295, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=32, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.310547, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=32, bits=2, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.325195, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=32, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.238403, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=32, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.352295, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=32, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.310547, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=32, bits=4, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.433838, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(8, 256, 128), group_size=32, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.169678, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(32, 256, 128), group_size=32, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.23938, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(33, 256, 128), group_size=32, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.337646, dtype=float16) not less than 0.0015
+
+======================================================================
+FAIL: test_qmm (test_quantized.TestQuantized.test_qmm) (shape=(64, 256, 128), group_size=32, bits=8, transposed=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 405, in test_qmm
+    self.assertLess((y_q - y_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(0.348633, dtype=float16) not less than 0.0015
+
+----------------------------------------------------------------------
+Ran 1 test in 0.607s
+
+FAILED (failures=35)
+[qmm-dcache-stats] hits=0 weak_drops=27 weak_drop_bytes=1867776 inserts=188 insert_bytes=14024704 reinserts=20 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=12156928 max_bytes_effective=4088922112 effective_cap=4088922112 resident_entries=161 resident_bytes=12156928 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=13055648
+Warning: Resource leak detected by SharedSignalPool, 1 Signals leaked.

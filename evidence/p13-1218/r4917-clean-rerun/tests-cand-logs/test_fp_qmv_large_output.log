@@ -1,0 +1,81 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+EEEEEE
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.float16, B=1, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.bfloat16, B=1, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.float32, B=1, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.float16, B=2, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: hipLaunchKernel( func, grid_dim, block_dim, params, smem_bytes, stream_) failed: invalid configuration argument
+
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.bfloat16, B=2, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: hipLaunchKernel( func, grid_dim, block_dim, params, smem_bytes, stream_) failed: invalid configuration argument
+
+======================================================================
+ERROR: test_fp_qmv_large_output (test_quantized.TestQuantized.test_fp_qmv_large_output) (dtype=mlx.core.float32, B=2, N=4096, K=512)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 770, in test_fp_qmv_large_output
+    self.assertTrue(mx.allclose(y_q, y_hat, rtol=tol, atol=tol))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: hipLaunchKernel( func, grid_dim, block_dim, params, smem_bytes, stream_) failed: invalid configuration argument
+
+----------------------------------------------------------------------
+Ran 1 test in 0.958s
+
+FAILED (errors=6)
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=520539480

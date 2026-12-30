@@ -1,0 +1,494 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+FFFFFFFFFFFFFFFFFFFFFFFFEEEEEEEEEFFFFFFFFFFFFFFFFFF
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=128, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 760, in assertTrue
+    if not expr:
+           ^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(2,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(2,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(2,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(2,), batch_B=(3,), lhs_indices=None, rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(3,), batch_B=(1,), lhs_indices=(0, 2), rhs_indices=(0,), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(3,), batch_B=(1,), lhs_indices=(0, 2), rhs_indices=(0,), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(3,), batch_B=(1,), lhs_indices=(0, 2), rhs_indices=(0,), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(3,), batch_B=(1,), lhs_indices=(0, 2), rhs_indices=(0,), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(5,), batch_B=(3,), lhs_indices=(0, 2), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(5,), batch_B=(3,), lhs_indices=(0, 2), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(5,), batch_B=(3,), lhs_indices=(0, 2), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(5,), batch_B=(3,), lhs_indices=(0, 2), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(4, 2), batch_B=(4, 1), lhs_indices=((7, 6), (5, 4), (1, 2)), rhs_indices=((2,), (0,), (1,)), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(4, 2), batch_B=(4, 1), lhs_indices=((7, 6), (5, 4), (1, 2)), rhs_indices=((2,), (0,), (1,)), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(4, 2), batch_B=(4, 1), lhs_indices=((7, 6), (5, 4), (1, 2)), rhs_indices=((2,), (0,), (1,)), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(4, 2), batch_B=(4, 1), lhs_indices=((7, 6), (5, 4), (1, 2)), rhs_indices=((2,), (0,), (1,)), transpose=False, group_size=None, bits=None, mode='affine')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=128, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=128, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=256, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=256, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=32, K=512, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=True, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=32, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+======================================================================
+FAIL: test_gather_qmm (test_quantized.TestQuantized.test_gather_qmm) (M=1, N=512, K=32, dtype=mlx.core.float32, batch_A=(1,), batch_B=(3,), lhs_indices=(0,), rhs_indices=(2, 1), transpose=False, group_size=None, bits=None, mode='mxfp8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 1454, in test_shape
+    self.assertTrue(mx.allclose(c1, c2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.365s
+
+FAILED (failures=42, errors=9)
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=9058672

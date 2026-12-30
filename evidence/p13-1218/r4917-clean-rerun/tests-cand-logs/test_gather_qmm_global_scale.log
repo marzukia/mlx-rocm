@@ -1,0 +1,680 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float32, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.float16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=4, dtype=mlx.core.bfloat16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float32, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.float16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=128, dtype=mlx.core.bfloat16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float32, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float32: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.float16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for float16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=True, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=True, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=True, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=False, M=32, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=False, M=1, B=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (E=234, dtype=mlx.core.bfloat16, transpose=False, M=256, B=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2180, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (K=256)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2212, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), 3e-2)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+======================================================================
+ERROR: test_gather_qmm_global_scale (test_quantized.TestQuantized.test_gather_qmm_global_scale) (K=2048)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-cand/python/tests/test_quantized.py", line 2212, in test_gather_qmm_global_scale
+    self.assertLess(rel_err(out, expected), 3e-2)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported dtype/bits/group_size combination for bfloat16: bits=4 gs=16
+
+----------------------------------------------------------------------
+Ran 1 test in 37.791s
+
+FAILED (errors=56)
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=263697072

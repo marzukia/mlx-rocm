@@ -1,0 +1,28 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=128 N=1 K=128 dt=0
+[gemm-decide] M=128 N=1 K=128 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=c5420200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=1 K=128
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=c5420200000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=1 K=128
+F[gemm-decide] M=128 N=1 K=128 dt=0 batch=1 path=pipe algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=128 N=1 K=256 dt=0
+[gemm-decide] M=128 N=1 K=256 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=128 N=1 K=256 dt=0 batch=1 path=pipe algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=128 N=1 K=67 dt=0
+[gemm-decide] M=128 N=1 K=67 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=128 N=1 K=67 dt=0 batch=1 path=pipe algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=1 K=128 dt=0
+[gemm-decide] M=256 N=1 K=128 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=1 K=128 dt=0 batch=1 path=pipe algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=1 K=256 dt=0
+[gemm-decide] M=256 N=1 K=256 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-decide] M=256 N=1 K=256 dt=0 batch=1 path=pipe algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+F[gemm-pipe] FILL M=256 N=1 K=67 dt=0
+[gemm-decide] M=256 N=1 K=67 dt=0 batch=1 path=pin_first algo=c5420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+Warning: Queue error - HSA_STATUS_ERROR_MEMORY_FAULT
+VGPU(0x2756bbf0) hang analysis:
+SWq=0x7060bb676000, HWq=0x705de2a00000, id=2, priority=1, Dispatch Header = 0xd02 (type=2, barrier=1, acquire=2, release=1), setup=3, grid=[512, 1, 1], workgroup=[256, 1, 1], private_seg_size=0, group_seg_size=24672, kernel_obj=0x705e18112480, kernarg_address=0x705de0645c00, completion_signal=0x0, rptr=645, wptr=654
+:0:rocdevice.cpp            :3901: 2326971835030 us:  Memory Fault Error [host: marzuki-neon, GPU index: 0, faulting addr: 0x705dca412000, kernel: Cijk_Alik_Bljk_S_B_Bias_HA_S_SAV_UserArgs_MT128x128x8_SN_LDSB0_AFC1_AG0_AGGSUA0_AGNTAB0_AFEM1_AFEM1_ASEM1_BL1_BS1_CD1_1_CLR0_CLS0_CADS0_DTLA0_DTLB0_DTLM0_DTVA0_DTVB0_DTVMXSA0_DTVMXSB0_DTVSM0_DPLB0_EPS0_ELFLR0_EMLLn1_FDSI0_GRPM1_GRVWA1_GRVWB1_GSUAMB_GLS0_HPLR0_ISA1201_ICIW0_IU1_K1_LDSTI0_LBSPPA0_LBSPPB0_LBSPPMXSA0_LBSPPMXSB0_LBSPPM0_LPA1_LPB1_LPMXSA0_LPMXSB0_LPM0_LRVW1_LWPMn1_MIAV0_MXLIBL_MXSFNS_MO40_MGRIPM1_NTn1_NTA0_NTB0_NTC0_NTD0_NTE0_NTMXSA0_NTMXSB0_NTM0_NTWS0_NVn1_NVA0_NVB0_NVC0_NVD0_NVE0_NVMXSA0_NVMXSB0_NVM0_NVWS0_NEPBS0_NLCA1_NLCB1_ONLL1_PAP0_PGL0_PGR2_PLR1_PKA0_SGROB0_SIA1_SS0_SPO0_SRVW0_SSO0_SVW1_SK0_SKFTR0_SKFDPO0_SKWS0_SKXCCM0_SNLL0_SIP1_SGRO0_TDMI0_TDMIM0_TDMS0_TIN0_THn1_THA0_THB0_THC0_THD0_THE0_THMXSA0_THMXSB0_THM0_THWS0_TT8_8_TLDS0_TLDSMn1_ULSGRO0_USL1_USLMX0_UDFMAC0_UIOFGRO0_UPLRP0_USFGROn1_USI0_VSn1_VWA1_VWB1_WSGRA0_WSGRB0_WS32_WG16_16_1_WGMXCC1]
+E

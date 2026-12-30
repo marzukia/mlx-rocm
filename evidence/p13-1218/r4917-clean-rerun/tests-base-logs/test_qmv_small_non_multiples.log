@@ -1,0 +1,70 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=3 N=18 K=32 dt=0
+[gemm-decide] M=3 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=3 N=18 K=32
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=ba420200000000000000000000000000 ws_required=0 ws_granted=0 M=3 N=18 K=32
+E[gemm-pipe] FILL M=10 N=18 K=32 dt=0
+[gemm-decide] M=10 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E[gemm-pipe] FILL M=5 N=18 K=32 dt=0
+[gemm-decide] M=5 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E[gemm-pipe] FILL M=7 N=18 K=32 dt=0
+[gemm-decide] M=7 N=18 K=32 dt=0 batch=1 path=pin_first algo=ba420200000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E
+======================================================================
+ERROR: test_qmv_small_non_multiples (test_quantized.TestQuantized.test_qmv_small_non_multiples) (M=1, K=32, N=3, batch=None, group_size=16, bits=4, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1388, in test_qmv_small_non_multiples
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_small_non_multiples (test_quantized.TestQuantized.test_qmv_small_non_multiples) (M=2, K=32, N=10, batch=None, group_size=16, bits=4, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1388, in test_qmv_small_non_multiples
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_small_non_multiples (test_quantized.TestQuantized.test_qmv_small_non_multiples) (M=1, K=32, N=5, batch=None, group_size=16, bits=4, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1388, in test_qmv_small_non_multiples
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_qmv_small_non_multiples (test_quantized.TestQuantized.test_qmv_small_non_multiples) (M=4, K=32, N=7, batch=None, group_size=16, bits=4, mode='nvfp4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1388, in test_qmv_small_non_multiples
+    self.assertLess((y_q - y_hat).abs().max(), 1e-3)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+----------------------------------------------------------------------
+Ran 1 test in 1.071s
+
+FAILED (errors=4)
+[qmm-dcache-stats] hits=0 weak_drops=0 weak_drop_bytes=0 inserts=4 insert_bytes=3200 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=3200 max_bytes_effective=4088922112 effective_cap=4088922112 resident_entries=4 resident_bytes=3200 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=81656
+Warning: Resource leak detected by SharedSignalPool, 1 Signals leaked.

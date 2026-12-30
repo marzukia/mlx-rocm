@@ -1,0 +1,88 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+EEEE[hipBLASLt caps] device 0 (gfx1201): bf16=1 fp8_e4m3=1 fp8_e5m2=1 int8=1
+[gemm-pipe] FILL M=128 N=50 K=1040 dt=14
+[gemm-decide] M=128 N=50 K=1040 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+[gemm-k-split] env=unset requested=0 path=enter status=-1 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=50 K=1040
+[gemm-k-split] env=unset requested=0 path=fallback status=0 algo=54c20100000000000000000000000000 ws_required=0 ws_granted=0 M=128 N=50 K=1040
+E[gemm-pipe] FILL M=128 N=50 K=1040 dt=14
+[gemm-decide] M=128 N=50 K=1040 dt=14 batch=1 path=pin_first algo=54c20100000000000000000000000000 ws_needed=0 ws_granted=0 ws_ptr=null
+E
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=True, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=False, dtype=mlx.core.float32)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=True, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=False, dtype=mlx.core.float16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=True, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+======================================================================
+ERROR: test_fp_qmm_non_multiple_of_32_vjp (test_quantized.TestQuantized.test_fp_qmm_non_multiple_of_32_vjp) (transpose=False, dtype=mlx.core.bfloat16)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 1068, in test_fp_qmm_non_multiple_of_32_vjp
+    self.assertLess((out - out_hat).abs().max(), tol)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/case.py", line 1295, in assertLess
+    if not a < b:
+           ^^^^^
+RuntimeError: Unsupported group_size for QuantizedMatmul: 16
+
+----------------------------------------------------------------------
+Ran 1 test in 0.666s
+
+FAILED (errors=6)
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=12796400

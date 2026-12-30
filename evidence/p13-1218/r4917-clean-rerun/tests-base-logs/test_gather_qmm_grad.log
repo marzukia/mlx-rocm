@@ -1,0 +1,19 @@
+Secondary CUID not available: AMDCUID support not enabled.
+[mlx-rocm] bound HIP device 0: gfx1201 (AMD Radeon RX 9070 XT) cus=32 warp=32 lds=64KB
+[mlx-rocm] gfx1201 native_wmma=1 cus=32 warp=32 low_cu=0 host_WARP_SIZE=32
+F
+======================================================================
+FAIL: test_gather_qmm_grad (test_quantized.TestQuantized.test_gather_qmm_grad)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/tmp/r4917-base/python/tests/test_quantized.py", line 2055, in test_gather_qmm_grad
+    self.assertTrue(mx.allclose(dx1, dx2, atol=1e-4))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: array(False, dtype=bool) is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.432s
+
+FAILED (failures=1)
+[qmm-dcache-stats] hits=0 weak_drops=0 weak_drop_bytes=0 inserts=1 insert_bytes=4194304 reinserts=0 lru_evictions=0 lru_evict_bytes=0 evict_freed_calls=0 evict_freed_entries=0 evict_freed_bytes=0 cache_bytes_peak=4194304 max_bytes_effective=4060610560 effective_cap=4060610560 resident_entries=1 resident_bytes=4194304 residency_headroom_target=0 scratch_pool_bytes=0 scratch_uses=0 scratch_bytes_peak=0 packed_read_tiles=0
+[rocm-alloc-stats] malloc_failures=0 evict_freed_calls=0 cache_reclaimed_bytes=0 active_cache_peak=6214232
