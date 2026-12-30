@@ -4160,6 +4160,26 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
       (group_size_ == 32 || group_size_ == 64 || group_size_ == 128) &&
       (x.dtype() == bfloat16 || x.dtype() == float16 || x.dtype() == float32) && has_bias &&
       (detect_rocm_hw_info(d).warp_size == 32);
+  // Per-shape decode route selection (r4914, lever: packed wide QMV selection
+  // and dequant materialisation). For M<=8 decode, small-N shapes are
+  // latency-bound in packed wide QMV (N/8 blocks, occupancy N/1024 of the
+  // 32 CU); the dequant materialisation + GEMM (warm cache from prefill)
+  // has better occupancy there. Large-N shapes stay on packed wide QMV
+  // (0.5 bytes/element vs 2 bytes/element). Env-overridable: MLX_ROCM_DECODE_SMALL_N
+  // (default 1024; 0 = off). Independent of the dequant GEMM kill switch so
+  // it also fires in the MTP leg (the target step is M=1 QMM decode).
+  static const int decode_small_n_threshold = [] {
+    const char* e = std::getenv("MLX_ROCM_DECODE_SMALL_N");
+    if (!e || !*e)
+      return 1024;
+    return std::atoi(e);
+  }();
+  const bool decode_small_n_dequant =
+      (M >= 1) && (M <= 8) && (N < decode_small_n_threshold) &&
+      (batch_count == 1) && (x_batch_count == 1) && (w_batch_count == 1) &&
+      non_batched && transpose_ && (mode_ == QuantizationMode::Affine) &&
+      (bits_ == 4 || bits_ == 8) && (K % 32 == 0) &&
+      (group_size_ == 32 || group_size_ == 64 || group_size_ == 128);
   // Row-count invariance (T4 discriminator 12-07, lane-box M-class probe): the
   // GEMM row-0 result is a class function of the M argument (threshold
   // 17/18), content-independent above row 16; the zero-canonical M=18 form
@@ -4374,8 +4394,9 @@ void QuantizedMatmul::eval_gpu(const std::vector<array>& inputs, array& out) {
   // Dequant + rocBLAS GEMM path
   // Disable with MLX_ROCM_QMM_DEQUANT_GEMM=0 if needed
   if (dequant_gemm_supported_mode && d.is_rocblas_available() &&
-      use_rocblas_dequant_path() &&
-      (force_dequant_gemm || should_prefer_dequant)) {
+      ((use_rocblas_dequant_path() &&
+        (force_dequant_gemm || should_prefer_dequant)) ||
+       decode_small_n_dequant)) {
     if (!((x_batch_count == 1) || (x_batch_count == batch_count))) {
       throw std::runtime_error(
           "Unsupported x batch shape for dequant GEMM fallback");
