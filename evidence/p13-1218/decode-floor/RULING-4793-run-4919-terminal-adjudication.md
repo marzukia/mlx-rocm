@@ -1,0 +1,18 @@
+# RULING-4793 — run 4919 terminal adjudication
+
+VERDICT: VOID WITH RERUN / EXECUTION-DEFECT / TERMINAL-FIDELITY / ESCALATED. The BROKEN plan judgment is a finding, not a clean terminal or performance pass.
+
+## Four-fetch evidence read this turn
+
+- Actual terminal and diff: the API record is completed and terminal at 05:00:23Z, with head 2e8222115e3ceab28ee22cf4f3e1a3c3322a5602, pushed=true and push_verified=true, pr_url=null, and gate results ruff check pass, ruff format pass and targeted tests fail. The diff from mirror-only base 33b4a1e5463a390790827d67429e27488d3ee26d to that head adds briefs, cards and rulings, but also deletes route-control-4914.py and route-control-4914.sh and modifies qmm.hip. This is not a card-only or read-only product diff. The card’s mirror readback is 3845cc5b26d15dac51f82a5f535195fe80dd9ee8, while the current bare mirror ref is 2e8222115e3ceab28ee22cf4f3e1a3c3322a5602, so that readback is stale.
+- Files and checks: the plan cope card was read at the tip. Ruff check and ruff format check pass; targeted tests fail with ModuleNotFoundError for mlx.core, so no test methods ran. PR #23 remains the only open model pull request at 1aea7c32ca6caf222461c09082c18c3a3a0e1d02, open and blocked with zero reviews, five SUCCESS and four SKIPPED checks, and no link-check entry. The record-head commit has zero check runs.
+- Numbers against the banked baseline: independent recomputation confirms that the plan’s printed percentages are increment-over-current divided by anchor, not relative total-anchor changes. Autoregressive actual change is -8.805531%, speculative actual change is -79.345809%, and full-board actual change is -35.802048%. A 1.5x result clears five of seven autoregressive faces, but not gemma-4-e4b or nemotron-e4b, and clears no speculative leg. The card’s BROKEN judgment follows arithmetically, but the terminal is not clean.
+- Execution defects: targeted tests fail because mlx.core is unavailable; the output log contains an unhandled Python exception in interactive mode and stale-context handoff errors; the handoff trigger is context-threshold; the worktree contains untracked .tmp/clean-stop while the API records dirty_at_end=false. API salvage_head=null, and no bare salvage ref was found for run 4919; the handoff and session records are preserved locally.
+
+## Ruling
+
+Run 4919 is VOID WITH RERUN / EXECUTION-DEFECT / TERMINAL-FIDELITY / ESCALATED under C4, C15, C17 and C22. Preserve the card, raw evidence, handoff and session records and all run rows; do not silently rewrite history, retry in place, merge, deploy, edit the database directly, rewrite remote history, or change an anchor, gate, answer key, precision or vLLM setting. The BROKEN plan judgment is a finding, not a clean terminal or performance pass. A fresh audit must use a single hosted record base, a card-only diff, a working targeted test environment and a faithful terminal record. The orchestrator and operator must reconcile the queued-admission and terminal-fidelity issues before another audit is dispatched.
+
+## Provenance
+
+Sources read: the run’s API record and linked record; local terminal, live, handoff, output and session records; git diff, name-status and refs; the plan cope card and independent arithmetic recomputation; current board manifest and banked-board source; PR #23 and record-head check lookups; issues #1392, #1393 and #1395; operator msgIds 1587647707512832222 and 1587680242007547957. Cope classes checked: execution defect, stale number, wrong denominator, unsourced status, self-graded pass, missing terminal fidelity, regime deviation and exactness gate.
