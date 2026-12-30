@@ -1,8 +1,7 @@
 # R4937 route-selection minimal rebuild card
 
 Run 4937 is the continuation of run 4936 (terminal VOID WITH RERUN under
-RULING-4803 at f5cdc869). It executes the next ROI lever rerun authorized
-by Cloudy urgent order and operator 1587808021705392169, under RULING-4802.
+RULING-4803 at f5cdc869). It executes the next ROI lever rerun authorized by Cloudy urgent order and operator 1587808021705392169, under RULING-4802.
 
 ## Provenance
 
@@ -42,10 +41,8 @@ by Cloudy urgent order and operator 1587808021705392169, under RULING-4802.
 - Five rounds per arm, arm order rotated (r1 base->cand, r2 cand->base,
   ...). Same harness, weights, prompts, windows, device (ROC_VISIBLE
   0, gfx1201) and environment in every arm: the frozen-pin banked-board
-  regime (path trace + fused staging + dequant cache cap), the probe and
-  battery pop the cache var (default-pin leg), as the banked board ran.
-- Legs per arm per round: window-A probe (7 faces, 10 reps, 1-token
-  identity), seven-face decode battery (10 reps, 512-token generation),
+  regime (path trace + fused staging + dequant cache cap), the probe and battery pop the cache var (default-pin leg), as the banked board ran.
+- Legs per arm per round: window-A probe (7 faces, 10 reps, 1-token identity), seven-face decode battery (10 reps, 512-token generation),
   MTP speculative k=1/2/3 (5 measured runs each, 256-token full leg,
   255/(full-pre) tok/s).
 - Requested-n matches the loop definition: windowA = 2 arms x 5 rounds x 7
