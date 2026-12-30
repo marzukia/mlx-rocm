@@ -2,6 +2,8 @@
 
 Origin: operator msgId 1587647707512832222 plus the revised 1.5x structural decode plan.
 
+fix-round-override: operator 1587647707512832222 authorizes this read-only plan audit alongside active run 4917; distinct workstream.
+
 ## Question
 
 Does the revised plan match the operator's structural expectation without inventing a gate or hiding missing faces?
