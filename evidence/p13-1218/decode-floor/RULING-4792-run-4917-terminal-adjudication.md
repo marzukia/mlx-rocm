@@ -1,0 +1,19 @@
+# RULING-4792 — run 4917 terminal adjudication
+
+VERDICT: VOID WITH RERUN / EXECUTION-DEFECT / REGIME-DEVIATION / ESCALATED. The doer’s NO COUNTABLE DECODE IMPROVEMENT verdict is supported as a branch item, but the terminal is not a clean gate pass and no performance claim is accepted.
+
+## Four-fetch evidence read this turn
+
+- Actual commits and files: the performance candidate is 471177ee6891a69bd30f7d9c1715ded1bd800613, changing only qmm.hip over hosted base 90fd0add75ac1c8a879e4569e7379cd1f1dfe5f6. Evidence card commit 9abc90f208f862c6834266e9e57c2fd03d0f6ca0 adds the card and raw payloads. The feature branch is pushed to both remotes at 9abc90f208f862c6834266e9e57c2fd03d0f6ca0; hosted and mirror record refs remain diverged at 06e179e08bb38d469295063c2b3bc564ab25fa36 and 33b4a1e5463a390790827d67429e27488d3ee26d. PR #23 remains the only open model pull request.
+- Files and checks: the card was read at the tip. Ruff check and ruff format check pass. Targeted tests report 18 pass and 29 fail; the pass/fail set is identical to the base wheel and all 29 failures are pre-existing, so no new failure is introduced, but the terminal is not clean. PR #23 has five SUCCESS and four SKIPPED checks with no link-check entry; the hosted record-head and feature-head commits have zero check runs.
+- Numbers against the banked baseline: independent recomputation from the raw JSON reproduces the card’s decode-millisecond changes: phi4-mini base 5721.5865 ms versus candidate 5720.7361 ms = -0.014863%; gemma-4-e4b base 8481.3218 ms versus candidate 9397.1669 ms = +10.798376%; nemotron-e4b base 8489.5758 ms versus candidate 9406.0386 ms = +10.795154%. Five of seven faces are negative, while gemma and nemotron regress by about 10.8%. Prefill changes are -0.03% to -3.0%. The two e4b streams diverge; the other five faces are bit-exact.
+- Provenance and denominator defects: the card discloses that the rerun used the default environment instead of the banked cache, layout and trace settings. Its banked-board source record tip is 037ce4ab57a1f63c0d615add4a63b38176e959ee, an ancestor but not the current hosted or mirror tip. The against-pin table compares window-A milliseconds with that older banked wall source rather than the current frozen per-face decode pin table. The base arm sits +7.2% to +12.9% above the banked pin, a systematic wheel/regime delta that is not attributed to the candidate.
+- Terminal fidelity: the output log contains an unhandled Python exception in interactive mode, and the handoff trigger is context-threshold. The terminal is delivered, but those execution defects prevent a clean pass.
+
+## Ruling
+
+Run 4917 is VOID WITH RERUN / EXECUTION-DEFECT / REGIME-DEVIATION / ESCALATED under C4, C15, C17 and C22. Preserve the feature branch, card, raw payloads and all run rows; do not silently rewrite history, retry in place, merge, deploy, edit the database directly, rewrite remote history, or change an anchor, gate, answer key, precision or vLLM setting. The negative branch-item verdict stands, but no gate pass or merge-ready claim is created. A fresh same-harness A/B must use the current hosted record base and frozen pin regime, resolve any regime deviation with the operator before corrected figures are published, and produce a faithful terminal with every test accounted for. The stalled-run and queued-audit issues remain with the orchestrator and the operator.
+
+## Provenance
+
+Sources read: the doer’s terminal message; card and raw JSON recomputation; worktree head, diff and refs; output log and handoff; hosted and mirror refs and GitHub check lookups; current board manifest and banked-board source; issue #1392 and issue #1393; operator msgIds 1587641186498384064 and 1587647707512832222. Cope classes checked: execution defect, stale number, wrong denominator, regime deviation, unsourced status, self-graded pass, missing terminal fidelity and exactness gate.
