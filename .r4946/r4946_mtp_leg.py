@@ -111,7 +111,9 @@ def main():
     lmh, embed = make_lm_head(lm)
     mtp = MTPDraft(mtp_w, lm.args)
     mtp.bind(embed, lmh)
-    ids = R.encode(tok, (repo / "harness/battery/identity_prompt.txt").read_text(), chat=True)
+    ids = R.encode(
+        tok, (repo / "harness/battery/identity_prompt.txt").read_text(), chat=True
+    )
     print(
         "MTP-ENV "
         + json.dumps(
@@ -162,7 +164,9 @@ def main():
         "prompt_sha256": prompt_sha(ids),
         "device": str(mx.default_device()),
     }
-    (out / f"mtp-k{k}.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    (out / f"mtp-k{k}.json").write_text(
+        json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    )
     print("MTP-LEG " + json.dumps(payload, sort_keys=True), flush=True)
     return 0
 

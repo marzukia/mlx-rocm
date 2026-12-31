@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """R4946 raw-payload manifest: md5 + size for every file under out/,
 with the windowA/battery/mtp JSON counts against the requested n."""
+
 import hashlib
 import json
 import sys
