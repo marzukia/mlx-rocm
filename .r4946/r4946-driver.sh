@@ -56,7 +56,7 @@ $FACES
 FACES_EOF
     echo "R4946-ARM arm=$arm round=$round phase=battery $(date -u)" | tee -a "$OUT/driver.log"
     ARM=$arm EXPECTED_SO_MD5=$MD5 OUT=$OUT/${arm}-r${round}-bat ATTEMPT=$round \
-      timeout 1500 "$R/r4946-runner-arm.sh" > "$OUT/${arm}-r${round}-bat-outer.log" 2>&1
+      timeout 1500 bash "$R/r4946-runner-arm.sh" > "$OUT/${arm}-r${round}-bat-outer.log" 2>&1
     echo "R4946-BAT arm=$arm round=$round rc=$? $(date -u)" | tee -a "$OUT/driver.log"
     echo "R4946-ARM arm=$arm round=$round phase=mtp $(date -u)" | tee -a "$OUT/driver.log"
     for k in 1 2 3; do
