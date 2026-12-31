@@ -23,7 +23,8 @@ import sys
 from pathlib import Path
 
 OUT = Path(sys.argv[1])
-BANKED = json.load(open(sys.argv[2]))
+with open(sys.argv[2]) as banked_file:
+    BANKED = json.load(banked_file)
 MTP_ANCHORS = {1: 169.01, 2: 175.81, 3: 183.16}
 ROUNDS = [1, 2, 3, 4, 5]
 FACES = [
@@ -115,9 +116,7 @@ def bat_stats(arm, face, prompt_tokens):
         ]
         if not reps:
             return {"error": "no steady reps"}
-        per_round.append(
-            statistics.median([rep["decode_wall_ms"] for rep in reps])
-        )
+        per_round.append(statistics.median([rep["decode_wall_ms"] for rep in reps]))
         steady_all.extend(rep["decode_wall_ms"] for rep in reps)
         prefill_all.extend(
             prompt_tokens * 1000.0 / rep["prefill_wall_ms"] for rep in reps
@@ -142,9 +141,7 @@ def mtp_stats(arm, k):
     streams = set()
     for r in ROUNDS:
         for j in range(1, 6):
-            d = load_json(
-                OUT / f"{arm}-r{r}-mtp-k{k}" / f"run{j}" / f"mtp-k{k}.json"
-            )
+            d = load_json(OUT / f"{arm}-r{r}-mtp-k{k}" / f"run{j}" / f"mtp-k{k}.json")
             if "error" in d or d.get("status") != "ok":
                 continue
             vals.append(d["decode_tok_s"])
@@ -193,11 +190,7 @@ for face in FACES:
         }
     if "error" not in bb and "error" not in bc:
         spread = bb["steady_max"] - bb["steady_min"]
-        delta = (
-            (bc["decode_median"] - bb["decode_median"])
-            / bb["decode_median"]
-            * 100
-        )
+        delta = (bc["decode_median"] - bb["decode_median"]) / bb["decode_median"] * 100
         row["battery"]["delta_pct"] = delta
         row["battery"]["bar_ms"] = spread
         row["battery"]["stream_match"] = (
@@ -215,9 +208,7 @@ for face in FACES:
     gc = wa_gate("cand", face)
     gates["wa_banked"][face] = {"base": gb, "cand": gc}
     if "error" not in gb and "error" not in gc:
-        same = all(
-            gb[k] == gc[k] for k in ("stream_8", "tokens_8", "logits_sha256")
-        )
+        same = all(gb[k] == gc[k] for k in ("stream_8", "tokens_8", "logits_sha256"))
         gates["wa_exactness"][face] = {
             "base_vs_cand_same": same,
             "base_banked_ok": all(
@@ -245,9 +236,7 @@ for k in (1, 2, 3):
             "cand_pct_of_anchor": c["median"] / MTP_ANCHORS[k] * 100,
             "cand_deficit_tok_s": MTP_ANCHORS[k] - c["median"],
         }
-        row["stream_match"] = (
-            b["streams"] == c["streams"] and len(b["streams"]) == 1
-        )
+        row["stream_match"] = b["streams"] == c["streams"] and len(b["streams"]) == 1
     result["mtp"][f"k{k}"] = row
     gates["mtp_stream"][f"k{k}"] = row.get("stream_match")
 
@@ -264,7 +253,9 @@ for face, row in result["faces"].items():
         if r["delta_pct"] < -bar_pct:
             gains.append(f"{face}/{leg} {r['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%")
         elif r["delta_pct"] > bar_pct:
-            regressions.append(f"{face}/{leg} {r['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%")
+            regressions.append(
+                f"{face}/{leg} {r['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%"
+            )
         # gated: only count when the exactness gate passed for this leg
         if leg == "wa":
             ok = gates["wa_exactness"].get(face, {}).get("base_vs_cand_same")
@@ -272,21 +263,31 @@ for face, row in result["faces"].items():
             ok = gates["bat_stream"].get(face)
         if ok:
             if r["delta_pct"] < -bar_pct:
-                gated_gains.append(f"{face}/{leg} {r['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%")
+                gated_gains.append(
+                    f"{face}/{leg} {r['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%"
+                )
             elif r["delta_pct"] > bar_pct:
-                gated_regressions.append(f"{face}/{leg} {r['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%")
+                gated_regressions.append(
+                    f"{face}/{leg} {r['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%"
+                )
 for leg, row in result["mtp"].items():
     if "delta_pct" in row and "bar_tok_s" in row:
         bar_pct = row["bar_tok_s"] / row["base"]["median"] * 100
         if row["delta_pct"] < -bar_pct:
             gains.append(f"mtp/{leg} {row['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%")
         elif row["delta_pct"] > bar_pct:
-            regressions.append(f"mtp/{leg} {row['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%")
+            regressions.append(
+                f"mtp/{leg} {row['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%"
+            )
         if row.get("stream_match"):
             if row["delta_pct"] < -bar_pct:
-                gated_gains.append(f"mtp/{leg} {row['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%")
+                gated_gains.append(
+                    f"mtp/{leg} {row['delta_pct']:+.3f}% < -bar {bar_pct:.3f}%"
+                )
             elif row["delta_pct"] > bar_pct:
-                gated_regressions.append(f"mtp/{leg} {row['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%")
+                gated_regressions.append(
+                    f"mtp/{leg} {row['delta_pct']:+.3f}% > +bar {bar_pct:.3f}%"
+                )
 result["verdict"] = {
     "gains": gains,
     "regressions": regressions,
