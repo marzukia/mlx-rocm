@@ -100,6 +100,20 @@ def wa_gate(arm, face):
     }
 
 
+def wa_observed(arm, face):
+    """Observed window-A values for a direct arm-to-arm comparison."""
+    d = load_json(OUT / f"{arm}-r1-wa" / face / f"{face}-unprofiled.json")
+    if "error" in d:
+        return {"error": d["error"]}
+    g = d.get("output_gate", {})
+    return {
+        "stream_8": g.get("stream_sha"),
+        "tokens_8": g.get("generated_token_ids"),
+        "logits_sha256": g.get("logits_sha256"),
+        "prompt_sha256": d.get("prompt_sha256"),
+    }
+
+
 def bat_stats(arm, face, prompt_tokens):
     per_round = []
     steady_all = []
@@ -209,9 +223,15 @@ for face in FACES:
     gc = wa_gate("cand", face)
     gates["wa_banked"][face] = {"base": gb, "cand": gc}
     if "error" not in gb and "error" not in gc:
-        same = all(
-            gb[k] == gc[k]
-            for k in ("stream_8", "tokens_8", "logits_sha256", "prompt_sha256")
+        ob = wa_observed("base", face)
+        oc = wa_observed("cand", face)
+        same = (
+            "error" not in ob
+            and "error" not in oc
+            and all(
+                ob[k] == oc[k]
+                for k in ("stream_8", "tokens_8", "logits_sha256", "prompt_sha256")
+            )
         )
         gates["wa_exactness"][face] = {
             "base_vs_cand_same": same,
