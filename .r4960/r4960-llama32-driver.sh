@@ -7,7 +7,7 @@ OUT=${OUT:-/var/tmp/r4960-llama32}
 SO_MD5=${SO_MD5:-8f1f22252fe18a7e2eb4ee9416dc5497}
 MODEL=/home/andryo/.cache/huggingface/hub/models--mlx-community--Llama-3.2-3B-Instruct-4bit/snapshots/7f0dc925e0d0afb0322d96f9255cfddf2ba5636e
 PROBE=$TREE/evidence/p13-1218/r244-region-paired-board/scripts/r115_probe.py
-WRAPPER=$TREE/evidence/p13-1218/r244-region-paired-board/scripts/prompt_override_runner.py
+WRAPPER=$TREE/.r4960/r4960_reference_runner.py
 PROMPT=$TREE/.r4960/llama32-prompt.json
 mkdir -p "$OUT"
 exec 9>/var/tmp/gpu.lock.1
